@@ -27,6 +27,7 @@ struct PendingMonsterDeathExplosion
     uint32_t actorId = 0;
     int16_t monsterId = 0;
     bool hostileToParty = false;
+    bool partyControlled = false;
     GameplayWorldPoint point = {};
     MonsterTable::MonsterStatsEntry::DamageProfile partyDamage = {};
     CombatDamageType partyDamageType = CombatDamageType::Physical;

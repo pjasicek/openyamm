@@ -1087,6 +1087,9 @@ bindings:
 - id: pet_aggressive
   name: "Pets: Aggressive, go after what fights the party (Summoner)"
   group: Combat
+- id: pet_move
+  name: "Pets: Move To (Shift + right-click, Summoner)"
+  group: Combat
 - id: pet_stay
   name: "Pets: Stay where they stand (Summoner)"
   group: Combat

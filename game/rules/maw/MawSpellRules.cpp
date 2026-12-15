@@ -16,6 +16,7 @@
 #include "game/rules/maw/MawItemRules.h"
 #include "game/rules/maw/MawMonsterRules.h"
 #include "game/rules/maw/MawRules.h"
+#include "game/rules/maw/MawSkillFormulas.h"
 #include "game/rules/maw/MawSpellFormulas.h"
 #include "game/tables/ClassMultiplierTable.h"
 #include "game/tables/ItemTable.h"
@@ -2154,6 +2155,34 @@ bool MawSpellRules::tabCyclesSpellbookSchools() const
 const SpellbookSkin *MawSpellRules::spellbookSkin(const Character &member) const
 {
     return mawClassSpellbookSkin(member.className);
+}
+
+PetBuffs MawSpellRules::petBuffs(const Party &party, size_t memberIndex, int maxHp) const
+{
+    PetBuffs buffs;
+    const Character *pOwner = party.member(memberIndex);
+    const double scale = m_rules.buffScale();
+    if (const auto heroism = m_rules.auraSkill(51, pOwner))
+    {
+        buffs.meleeMultiplier *= 1 + mawBuffMultiplier(51, *heroism, scale);
+    }
+    if (const auto hammerhands = m_rules.auraSkill(73, pOwner))
+    {
+        buffs.meleeMultiplier *= 1 + mawBuffMultiplier(73, *hammerhands, scale);
+    }
+    if (const auto haste = m_rules.auraSkill(5, pOwner))
+    {
+        buffs.haste = float(1 + mawBuffMultiplier(5, *haste, scale));
+    }
+    if (const auto shield = m_rules.auraSkill(17, pOwner))
+    {
+        buffs.magicDamageTaken = std::max(1 - mawBuffMultiplier(17, *shield, scale), 0.7);
+    }
+    if (const auto regen = m_rules.activeAura(71))
+    {
+        buffs.regeneration = mawRegenerationAuraHealthPerSecond(maxHp, regen->level, regen->skill, scale);
+    }
+    return buffs;
 }
 
 bool MawSpellRules::protectionFromMagicRaisesResistances() const

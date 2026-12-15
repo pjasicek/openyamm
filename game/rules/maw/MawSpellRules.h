@@ -106,6 +106,7 @@ public:
     bool quickCastSpreadsDebuff(uint32_t spellId) const override;
     size_t extraPermanentWisps(SkillMastery mastery) const override;
     bool protectionFromMagicRaisesResistances() const override;
+    PetBuffs petBuffs(const Party &party, size_t memberIndex, int maxHp) const override;
     bool fireSpikeReplacesOldest() const override;
     int powerDrawRefundCap(int manaCost) const override;
     // The auras a party has in effect now, by spell id: those of its conscious holders and its fixed ones with time

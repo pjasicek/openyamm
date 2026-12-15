@@ -4222,6 +4222,11 @@ PartySpellCastResult PartySpellSystem::castSpell(
         party.applyRecoveryToMember(request.casterMemberIndex, result.recoverySeconds);
     }
 
+    if (request.targetActorIndex && !isSummoningSpell(request.spellId))
+    {
+        assistPetTarget(party, worldRuntime, *request.targetActorIndex);
+    }
+
     // The spell's cooldown on a caster who paid for the cast (a scroll's, a hireling's and a debug cast have none), unless
     // the cast reset it (a solo Summoner's Bloodied Pact).
     if (request.spendMana && !summoningCooldownReset)
@@ -4933,6 +4938,11 @@ bool PartySpellSystem::isUpkeepSpell(uint32_t spellId)
 {
     const SpellId spell = spellIdFromValue(spellId);
 
+    if (spell == SpellId::SummonMendAlly || spell == SpellId::SummonWardAlly || spell == SpellId::SummonEmpowerAlly)
+    {
+        return true;
+    }
+
     if (spell == SpellId::Invisibility || spell == SpellId::GuardianAngel)
     {
         return false;
@@ -4951,7 +4961,8 @@ bool PartySpellSystem::isUpkeepSpell(uint32_t spellId)
 bool PartySpellSystem::isUpkeepBuffSpell(uint32_t spellId)
 {
     const SpellId spell = spellIdFromValue(spellId);
-    return isUpkeepSpell(spellId) && !hasQuickCastCharacterTarget(spellId) && spell != SpellId::PowerCure
+    return isUpkeepSpell(spellId) && !isSummoningSpell(spellId) && !hasQuickCastCharacterTarget(spellId)
+        && spell != SpellId::PowerCure
         && spell != SpellId::Awaken;
 }
 
@@ -4968,6 +4979,13 @@ std::optional<PartySpellSystem::UpkeepNeed> PartySpellSystem::upkeepNeed(
         || party.rules().spells.castsAsAura(party, casterIndex, spellId))
     {
         return std::nullopt;
+    }
+
+    if (isSummoningSpell(spellId))
+    {
+        float lowestPetHealth = 1.0f;
+        return summoningOrderDue(party, casterIndex, spellId, lowestPetHealth)
+            ? std::optional<UpkeepNeed>(UpkeepNeed{}) : std::nullopt;
     }
 
     const SpellId spell = spellIdFromValue(spellId);

@@ -1,0 +1,37 @@
+id: summoner.training
+title: A living Beast upgrades through training and both Summoner promotions
+world: mm6
+mode: faithful
+tags: [summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:maw"
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 5
+            skills:
+              - {name: Summoning, level: 1, mastery: 1}
+            equipment: {}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {summoned_pets: {monster_id: 85, count: 1, report: true}}
+  - damage_actor: {actor_index: last, amount: 25, by: monster}
+  - advance_runtime: {seconds: 0.1}
+  - lua_event: {source: "assert(evt.SetPlayerSkill(0, 'Summoning', 4, 2))"}
+  - advance_runtime: {seconds: 2}
+  - assert: {summoned_pets: {monster_id: 949, count: 1, bodies: 1, hp_full: false, report: true}}
+  - lua_event: {source: "assert(SetPlayerClass(0, 'Wizard')) assert(evt.SetPlayerSkill(0, 'Summoning', 7, 3))"}
+  - advance_runtime: {seconds: 2}
+  - assert: {member_state: {member_index: 0, class: Conjurer}}
+  - assert: {summoned_pets: {monster_id: 280, count: 1, bodies: 1, hp_full: false, report: true}}
+  - lua_event: {source: "assert(SetPlayerClass(0, 'ArchMage')) assert(evt.SetPlayerSkill(0, 'Summoning', 10, 4))"}
+  - advance_runtime: {seconds: 2}
+  - assert: {member_state: {member_index: 0, class: Archsummoner}}
+  - assert: {summoned_pets: {monster_id: 80, count: 1, bodies: 1, hp_full: false, report: true}}

@@ -8243,11 +8243,6 @@ bool IndoorWorldRuntime::applyIndoorActorProjectileRequest(const ActorProjectile
     // rains down on the target, as outdoors, each meteor from as high as the room's ceiling allows.
     if (isSpellId(projectileRequest.spellId, SpellId::MeteorShower))
     {
-        if (sourceState.petKind != SummonedPetKind::None)
-        {
-            spawnRequest.definition.objectFlags |= ObjectDescSparesParty;
-        }
-
         const GameplayWorldPoint &target = projectileRequest.target;
         return spawnIndoorFallingShots(
             spawnRequest,
@@ -9969,7 +9964,8 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                             == GameplayProjectileService::ProjectileState::SourceKind::Actor;
                         const int hitDamage = actorSource && actorHit.actorIndex < m_mapActorAiStates.size()
                             ? summonerPetHitDamage(m_pParty, m_guestBodies, projectile.sourceId,
-                                  m_mapActorAiStates[actorHit.actorIndex].actorId, actorHit.damage)
+                                  m_mapActorAiStates[actorHit.actorIndex].actorId, actorHit.damage,
+                                  projectile.damageType, true)
                             : actorHit.damage;
                         const int appliedDamage = applyActorShieldHit(
                             actorHit.actorIndex,
@@ -13162,12 +13158,17 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
                 continue;
             }
 
-            if (otherAiState.petKind != SummonedPetKind::None && aiState.petKind == SummonedPetKind::None
-                && aiState.lastActorAttackerId != otherAiState.actorId
-                && actorPolicyState.tauntedByActorId != otherAiState.actorId
-                && std::hypot(deltaX, deltaY) > partySenseRange)
+            bool pursuingPet = false;
+            if (otherAiState.petKind != SummonedPetKind::None && aiState.petKind == SummonedPetKind::None)
             {
-                continue;
+                const auto trace = m_petThreatMemory.find(aiState.actorId);
+                pursuingPet = trace != m_petThreatMemory.end() && trace->second.pursuedPetId == otherAiState.actorId;
+                if (!pursuingPet && aiState.lastActorAttackerId != otherAiState.actorId
+                    && actorPolicyState.tauntedByActorId != otherAiState.actorId
+                    && std::hypot(deltaX, deltaY) > partySenseRange)
+                {
+                    continue;
+                }
             }
 
             const float otherTargetZ =
@@ -13207,7 +13208,8 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
                             otherTargetPoint,
                             otherActor.sectorId).reachedTargetSector);
 
-            if (!hasLineOfSight)
+            // A pet can lead its pursuer around a corner. An attack still requires a clear combat line below.
+            if (!hasLineOfSight && !pursuingPet)
             {
                 continue;
             }
@@ -17824,7 +17826,7 @@ bool IndoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeAct
     state.summonerMemberIndex = actor.summonerMemberIndex;
     state.petKind = actor.petKind;
     state.petOwnerPlayer = actor.petOwnerPlayer;
-    state.petResistanceBonus = actor.petKind != SummonedPetKind::None ? actor.petNumbers.resistanceBonus : 0;
+    state.petNumbers = actor.petNumbers;
     state.arcane = pEffectState != nullptr ? pEffectState->arcane : GameplayActorArcaneState{};
     m_actorBehaviors.applyPresentation(actorIndex, state);
 
@@ -19972,13 +19974,21 @@ void IndoorWorldRuntime::placePetBodyNear(size_t actorIndex, float x, float y, f
     constexpr std::array<std::array<float, 2>, 5> Offsets = {
         std::array<float, 2>{-128.0f, 0.0f}, {0.0f, 128.0f}, {0.0f, -128.0f}, {128.0f, 0.0f}, {0.0f, 0.0f}};
 
+    // A free floor just behind a closed door would strand the pet before its first order.
+    const ActorPartyBody owner = actorPartyBody(mapDeltaData()->actors[actorIndex].petOwnerPlayer);
+    const GameplayWorldPoint from{owner.x, owner.y, owner.footZ + PartyTargetHeightOffset};
     for (const std::array<float, 2> &offset : Offsets)
     {
-        if (setMapActorPositionAt(actorIndex, x + offset[0], y + offset[1], z, false))
+        const float px = x + offset[0];
+        const float py = y + offset[1];
+        if (hasClearLineBetween(from, {px, py, z + PartyTargetHeightOffset})
+            && setMapActorPositionAt(actorIndex, px, py, z, false))
         {
             return;
         }
     }
+
+    setMapActorPositionAt(actorIndex, owner.x, owner.y, owner.footZ, false);
 }
 
 void IndoorWorldRuntime::collectPetBodies(std::vector<GameplayPetBodyState> &bodies) const
@@ -20159,6 +20169,13 @@ bool IndoorWorldRuntime::movePetBody(uint32_t actorId, float x, float y, float z
     playPetLook(*actorIndex, true, m_petLooks.takeAppearSound() ? SummonerPetLooks::AppearSoundId : 0);
     // It comes without its fight: its next step chooses again.
     m_mapActorAiStates[*actorIndex].petTargetActorId = 0;
+    for (auto &[id, trace] : m_petThreatMemory)
+    {
+        if (trace.pursuedPetId == actorId)
+        {
+            trace.pursuedPetId = 0;
+        }
+    }
     return true;
 }
 
@@ -20921,6 +20938,11 @@ void IndoorWorldRuntime::applyNonPartyAreaDamageToActor(
     }
 
     MapDeltaActor &targetActor = pMapDeltaData->actors[actorIndex];
+    if (killerActorId && actorIndex < m_mapActorAiStates.size())
+    {
+        damage = summonerPetHitDamage(m_pParty, m_guestBodies, *killerActorId,
+            m_mapActorAiStates[actorIndex].actorId, damage, damageType, true);
+    }
     const int16_t resolvedMonsterId = resolveIndoorActorStatsId(targetActor);
     const int appliedDamage = applyActorShieldHit(
         actorIndex,
@@ -21384,7 +21406,8 @@ bool IndoorWorldRuntime::applyActorMeleeAttackToMapActor(
     }
 
     // A solo Summoner's talents on a blow by or on one of its pets (Mark Prey, Iron Hide, the bond meter).
-    appliedDamage = summonerPetHitDamage(m_pParty, m_guestBodies, sourceActorId, targetActorId, appliedDamage);
+    appliedDamage = summonerPetHitDamage(m_pParty, m_guestBodies, sourceActorId, targetActorId,
+        appliedDamage, attackRequest.damageType, false);
 
     appliedDamage = applyActorShieldHit(
         attackRequest.targetActorIndex,
@@ -22893,6 +22916,14 @@ void IndoorWorldRuntime::replicaPetOrder(uint8_t command, uint32_t targetActorId
     if (m_replica)
     {
         replicaWorldCall(ReplicaWorldCalls::petOrder(command, targetActorId, targetDistance));
+    }
+}
+
+void IndoorWorldRuntime::replicaPetMove(const GameplayWorldPoint &point)
+{
+    if (m_replica)
+    {
+        replicaWorldCall(ReplicaWorldCalls::petMove(point));
     }
 }
 

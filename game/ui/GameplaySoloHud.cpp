@@ -7,6 +7,7 @@
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/gameplay/PartyHostileAlert.h"
+#include "game/gameplay/SummoningSpellCasts.h"
 #include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/items/QuickItemSlots.h"
 #include "game/party/PartySpellSystem.h"
@@ -71,7 +72,6 @@ constexpr float RageArcSweep = -165.0f;
 constexpr uint32_t DebuffEdge = abgr(0xc6473a);
 constexpr uint32_t TileEdge = abgr(0xa58f5f);
 constexpr uint32_t TrailFill = abgr(0xe4c793);
-constexpr uint32_t ReservedFill = abgr(0x0d1a14, 0xd0);
 constexpr uint32_t ShieldLine = abgr(0x4ad2f0);
 // A buff tile's rim as it runs out (soloBuffExpiry): amber under an hour, red in its last ten minutes (game time).
 constexpr uint32_t ExpirySoonEdge = abgr(0xf2b54a);
@@ -590,10 +590,21 @@ void renderMeter(GameplayScreenRuntime &context, const SoloPainter &painter, con
             segment.width, segment.height, 0, 0, amount, 1);
     }
     SoloPainter::Quads over;
-    if (reserved > 0)
+    if (reserved > 0 && inner.height >= 1 && inner.width > 0)
     {
         const GameplayResolvedHudLayoutElement segment = GameplayUiSkin::meterSegment(inner, 1 - reserved, 1, false);
-        painter.addFill(over, {segment.x, segment.y, segment.width, segment.height}, ReservedFill);
+        if (const auto hatch = GameplayUiSkin::reservedMeterTexture(context, health))
+        {
+            // Square tiles keep the stripes at 45 degrees even when only part of the last tile fits.
+            for (float x = 0; x < segment.width; x += segment.height)
+            {
+                const float width = std::min(segment.height, segment.width - x);
+                context.gameplayUiRuntime().submitHudTexturedQuad(hatch->textureHandle, segment.x + x, segment.y,
+                    width, segment.height, 0, 0, width / segment.height, 1);
+            }
+        }
+        painter.addFill(over, {segment.x, segment.y, std::min(segment.width, 1.2f * inner.scale), segment.height},
+            TalentGold);
     }
     painter.addFrame(over, box, Brass);
     painter.submit(over);
@@ -1087,7 +1098,11 @@ void renderSlot(GameplayScreenRuntime &context, const SoloPainter &painter, cons
         }
         if (cost || barCost)
         {
-            const std::string costText = compactCost(cost ? *cost : *barCost);
+            std::string costText = cost && *cost == 0 ? summoningReservationText(party, slot.id) : std::string{};
+            if (costText.empty())
+            {
+                costText = compactCost(cost ? *cost : *barCost);
+            }
             painter.fill(painter.rect(area.x + 0.8f, area.y + 0.8f, painter.width("SMALLNUM", 5.2f, costText) + 1.6f,
                 6.2f), abgr(0x08101c, 0xcc));
             painter.text("SMALLNUM", 5.2f, noMana ? abgr(0xff8a78) : cost ? ManaText : barCostColour, costText,

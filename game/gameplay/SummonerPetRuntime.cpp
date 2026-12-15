@@ -21,6 +21,58 @@ namespace
 {
 constexpr float NumbersCheckSeconds = 1.0f;
 
+void checkPetInterception(const IGameplayWorldRuntime &world, SummonedPet &pet, const GameplayPetBodyState &body,
+    const SummonerPetTable &table, float deltaSeconds)
+{
+    SummonedPet::MoveOrder &move = *pet.move;
+    const float distance = std::hypot(move.x - body.x, move.y - body.y);
+    const bool arrived = distance <= table.followDistance * PetFollowStartShare;
+    // A blocked trip must also release the pet back to its stance.
+    if (move.bestGap < 0.0f || distance < move.bestGap - 32.0f)
+    {
+        move.bestGap = distance;
+        move.stuckSeconds = 0.0f;
+    }
+    else
+    {
+        move.stuckSeconds += deltaSeconds;
+    }
+    move.interceptCheckSeconds -= deltaSeconds;
+    if (!arrived && move.interceptCheckSeconds > 0.0f)
+    {
+        return;
+    }
+
+    // Only scan while travelling. Check from the pet's chest, even when the party cannot see its attacker.
+    move.interceptCheckSeconds = 0.1f;
+    const float z = body.z + std::max(24.0f, body.height * 0.7f);
+    const float radius = table.meleeReach + body.radius;
+    const PetReach reach{body.flies, false, body.z, body.height};
+    float nearest = std::numeric_limits<float>::max();
+    for (size_t index : world.collectMapActorIndicesWithinRadius(body.x, body.y, z, radius, true, body.x, body.y, z))
+    {
+        GameplayRuntimeActorState actor;
+        if (!world.actorRuntimeState(index, actor) || !actor.hostileToParty || actor.partyControlled
+            || actor.dormant || actor.isDead || actor.isInvisible
+            || !petReaches(reach, actor.preciseZ, table.meleeReachHeight))
+        {
+            continue;
+        }
+
+        const float gap = std::hypot(actor.preciseX - body.x, actor.preciseY - body.y) - actor.radius;
+        if (gap < nearest)
+        {
+            nearest = gap;
+            pet.interceptedBy = actor.actorId;
+        }
+    }
+
+    if (arrived || pet.interceptedBy != 0 || move.stuckSeconds >= table.stuckSeconds)
+    {
+        pet.move.reset();
+    }
+}
+
 bool mawPets(const Party &party)
 {
     return party.rules().monsters.petRulesetRow() == "maw";
@@ -84,6 +136,15 @@ PetBodyEffects bodyEffects(const Party &party, SummonedPet &pet)
     return effects;
 }
 
+bool memberHasPet(const Party &party, size_t memberIndex, SummonedPetKind kind)
+{
+    return std::any_of(party.summonedPets().begin(), party.summonedPets().end(),
+        [memberIndex, kind](const SummonedPet &pet)
+        {
+            return pet.ownerMemberIndex == memberIndex && pet.kind == kind;
+        });
+}
+
 bool ownerHasPair(const Party &party, uint32_t memberIndex)
 {
     return memberPetCount(party, memberIndex) >= 2;
@@ -130,6 +191,9 @@ PetActorOrders petOrders(
     orders.mode = party.petMode();
     orders.role = petRole(pet);
     orders.attackActorId = party.petAttackActorId();
+    orders.assistActorId = pet.assistActorId;
+    orders.movingToPoint = pet.move.has_value();
+    orders.interceptedBy = pet.interceptedBy;
     orders.ownerX = owner.x;
     orders.ownerY = owner.y;
     orders.ownerZ = owner.footZ;
@@ -138,6 +202,12 @@ PetActorOrders petOrders(
     orders.stayX = pet.hasStayPoint ? pet.stayX : owner.x;
     orders.stayY = pet.hasStayPoint ? pet.stayY : owner.y;
     orders.stayZ = pet.hasStayPoint ? pet.stayZ : owner.footZ;
+    if (pet.move)
+    {
+        orders.stayX = pet.move->x;
+        orders.stayY = pet.move->y;
+        orders.stayZ = pet.move->z;
+    }
     orders.followDistance = table.followDistance;
     orders.guardDistance = table.guardDistance;
     orders.guardSizeShare = table.guardSizeShare;
@@ -276,12 +346,11 @@ void followHostBodies(IGameplayWorldRuntime &world, std::span<const SummonerPetP
         }
     }
 }
-}
 
-PetBodyNumbers petBodyNumbers(const Party &party, const SummonedPet &pet)
+PetBodyNumbers petBodyNumbers(const Party &party, const SummonedPet &pet, const PetBuffs &buffs)
 {
     // Empower Ally's share of the blow while it runs.
-    const int damage = pet.empowerSeconds > 0.0f
+    int damage = pet.empowerSeconds > 0.0f
         ? SummoningSpell::empoweredDamage(pet.damage, pet.empowerPercent) : int(pet.damage);
     // Its summoner's Summoning mastery adds to every resistance of its row (pets.yml mastery_resistance).
     const SummonerPetTable *pTable = party.summonerPetTable();
@@ -293,7 +362,12 @@ PetBodyNumbers petBodyNumbers(const Party &party, const SummonedPet &pet)
         summoningSkillLevel(*pOwner, mastery);
     }
 
-    return PetBodyNumbers{
+    if (petRole(pet) == SummonedPetKind::Beast)
+    {
+        damage = int(std::lround((damage + buffs.meleeDamage) * buffs.meleeMultiplier));
+    }
+
+    PetBodyNumbers body{
         .maxHp = pet.maxHp,
         .damage = damage,
         .armorClass = pet.armorClass,
@@ -302,6 +376,33 @@ PetBodyNumbers petBodyNumbers(const Party &party, const SummonedPet &pet)
             pTable != nullptr ? pTable->resistanceBonus(party.rules().monsters.petRulesetRow(), mastery) : 0,
         .setsRulesetFacts = mawPets(party),
         .meleeAlwaysHits = petRole(pet) == SummonedPetKind::Beast};
+
+    const auto power = [&](PartyBuffId group, CharacterBuffId personal)
+    {
+        const PartyBuffState *pGroup = party.partyBuff(group);
+        const CharacterBuffState *pPersonal = party.characterBuff(pet.ownerMemberIndex, personal);
+        return (pGroup ? pGroup->power : 0) + (pPersonal ? pPersonal->power : 0);
+    };
+    body.armorClass += power(PartyBuffId::Stoneskin, CharacterBuffId::Stoneskin);
+    const PartyBuffState *pProtection = party.partyBuff(PartyBuffId::ProtectionFromMagic);
+    const int all = pProtection && party.rules().spells.protectionFromMagicRaisesResistances()
+        ? pProtection->power : 0;
+    const auto resistance = [all](int bonus) { return uint8_t(std::clamp(all + bonus, 0, 199)); };
+    body.resistanceBuffs = {
+        resistance(power(PartyBuffId::FireResistance, CharacterBuffId::FireResistance)),
+        resistance(power(PartyBuffId::AirResistance, CharacterBuffId::AirResistance)),
+        resistance(power(PartyBuffId::WaterResistance, CharacterBuffId::WaterResistance)),
+        resistance(power(PartyBuffId::EarthResistance, CharacterBuffId::EarthResistance)),
+        resistance(0), // Spirit
+        resistance(power(PartyBuffId::MindResistance, CharacterBuffId::MindResistance)),
+        resistance(power(PartyBuffId::BodyResistance, CharacterBuffId::BodyResistance))};
+    return body;
+}
+}
+
+PetBodyNumbers petBodyNumbers(const Party &party, const SummonedPet &pet)
+{
+    return petBodyNumbers(party, pet, party.rules().spells.petBuffs(party, pet.ownerMemberIndex, pet.maxHp));
 }
 
 bool computeSummonedPetNumbers(
@@ -371,6 +472,9 @@ bool computeSummonedPetNumbers(
     pet.damage = std::max(1, int(std::lround(numbers.damage * share * leader)));
     pet.armorClass = numbers.armorClass;
     pet.level = level;
+    pet.protectionPercent = numbers.protectionPercent;
+    pet.regenPerSecond = numbers.regenPerSecond * share * leader
+        + party.rules().spells.petBuffs(party, memberIndex, pet.maxHp).regeneration;
     pet.currentHp = oldMaxHp > 0
         ? std::clamp(int(std::lround(double(pet.currentHp) * pet.maxHp / oldMaxHp)), 1, pet.maxHp)
         : pet.maxHp;
@@ -396,68 +500,23 @@ PetSummonResult summonPet(
         return result;
     }
 
-    // The pets that stay: at the cap a pet of the same kind goes (the oldest), else the oldest.
+    if (!canSummonPet(party, memberIndex, mastery, kind, false))
+    {
+        result.refusal = memberHasPet(party, memberIndex, kind)
+            ? Engine::tr("You already have that creature") : Engine::tr("Not enough mana to hold the creature");
+        return result;
+    }
+
     std::vector<SummonedPet> &pets = party.summonedPets();
-    std::vector<size_t> own;
-
-    for (size_t index = 0; index < pets.size(); ++index)
-    {
-        if (pets[index].ownerMemberIndex == memberIndex && isCalledPet(pets[index].kind))
-        {
-            own.push_back(index);
-        }
-    }
-
-    std::optional<size_t> dismissed;
-    const size_t cap = memberPetCap(party, memberIndex, mastery);
-
-    if (own.size() >= cap)
-    {
-        const auto sameKind = std::find_if(own.begin(), own.end(),
-            [&pets, kind](size_t index) { return pets[index].kind == kind; });
-        dismissed = sameKind != own.end() ? *sameKind : own.front();
-    }
-
-    // Below Grandmaster every other pet of the member goes too (one pet at a time).
-    std::vector<size_t> leaving;
-
-    for (const size_t index : own)
-    {
-        if (cap == 1 || (dismissed && index == *dismissed))
-        {
-            leaving.push_back(index);
-        }
-    }
-
     const SummonerPetRulesetRow &rulesetRow = pTable->rulesetRow(party.rules().monsters.petRulesetRow());
 
-    // MAW: the pet holds its share of the member's spell points while it lives, as an aura does.
-    if (rulesetRow.reservePercent > 0.0)
+    if (memberPetCount(party, memberIndex) == summonerPetCap(mastery))
     {
-        const int maximum = Party::effectiveMaximumSpellPoints(*pMember);
-        double freedPercent = 0.0;
-
-        for (const size_t index : leaving)
-        {
-            freedPercent += pets[index].reservedPercent;
-        }
-
-        const int reserved = party.rules().spells.reservedSpellPoints(party, memberIndex);
-        const int freed = int(std::floor(maximum * freedPercent / 100.0));
-        const int needed = int(std::ceil(maximum * rulesetRow.reservePercent / 100.0));
-
-        if (reserved - freed + needed > maximum)
-        {
-            result.refusal = Engine::tr("Not enough mana to hold the creature");
-            return result;
-        }
-    }
-
-    std::sort(leaving.rbegin(), leaving.rend());
-
-    for (const size_t index : leaving)
-    {
-        pets.erase(pets.begin() + std::ptrdiff_t(index));
+        // Only a missing kind can replace one of a pair of twins. The reservation transfers to it.
+        const auto leaving = std::find_if(pets.begin(), pets.end(), [memberIndex](const SummonedPet &pet)
+            { return pet.ownerMemberIndex == memberIndex && isCalledPet(pet.kind); });
+        startPetCooldown(party, *leaving);
+        pets.erase(leaving);
     }
 
     SummonedPet pet;
@@ -472,15 +531,21 @@ PetSummonResult summonPet(
     // Every pet of the member: the new one at full health, the other one's numbers for the pair.
     for (SummonedPet &ownPet : pets)
     {
-        if (ownPet.ownerMemberIndex == memberIndex)
+        if (ownPet.ownerMemberIndex == memberIndex && isCalledPet(ownPet.kind))
         {
             computeSummonedPetNumbers(party, memberIndex, monsterTable, pair, ownPet);
+            ownPet.hpToBody = true;
         }
     }
 
     pets.back().currentHp = pets.back().maxHp;
     pets.back().hpToBody = true;
     party.member(memberIndex)->lastSummonedPetKind = kind;
+    if (pet.reservedPercent > 0)
+    {
+        // Apply the new ceiling before the next cast, just like toggling an aura.
+        party.rules().spells.updateAuras(party, 0.0f);
+    }
     result.summoned = true;
     return result;
 }
@@ -509,7 +574,9 @@ std::optional<SummonerScaling> summonerScaling(const Party &party, size_t member
     scaling.skillLevel = *skill;
     scaling.mastery = mastery;
     scaling.skillPercent = rules.skillPercent.value_or(pTable->skillPercent);
-    scaling.personalityFactor = petStatFactor(*pTable, scaling.maw,
+    scaling.statFactor = petStatFactor(*pTable, scaling.maw,
+        GameMechanics::resolveCharacterDisplayedActualPrimaryStat(*pMember, uint32_t(EvtVariable::ActualIntellect),
+            party.itemTable(), party.standardItemEnchantTable(), party.specialItemEnchantTable()),
         GameMechanics::resolveCharacterDisplayedActualPrimaryStat(*pMember, uint32_t(EvtVariable::ActualPersonality),
             party.itemTable(), party.standardItemEnchantTable(), party.specialItemEnchantTable()));
     return scaling;
@@ -563,12 +630,50 @@ bool conjureTimedPets(Party &party, size_t memberIndex, PlayerId ownerPlayer, Su
     return true;
 }
 
-size_t memberPetCap(const Party &party, size_t memberIndex, SkillMastery mastery)
+bool canSummonPet(const Party &party, size_t memberIndex, SkillMastery mastery, SummonedPetKind kind, bool automatic)
 {
-    const size_t cap = summonerPetCap(mastery);
-    const bool twinBond = mastery >= SkillMastery::Master
-        && ownerTalent(party, uint32_t(memberIndex), MawSoloTalents::twinBond, false);
-    return twinBond ? std::max<size_t>(cap, 2) : cap;
+    const SummonerPetRulesetRow *pRow = petRulesetRow(party);
+    const Character *pMember = party.member(memberIndex);
+    if (!pMember || !pRow || !isCalledPet(kind) || !party.summonerPetTable()->poolMonster(kind, mastery))
+    {
+        return false;
+    }
+
+    const size_t count = memberPetCount(party, memberIndex);
+    const bool present = memberHasPet(party, memberIndex, kind);
+    if (count >= summonerPetCap(mastery))
+    {
+        return !automatic && !present && count == summonerPetCap(mastery);
+    }
+
+    const bool twins = mastery == SkillMastery::Grandmaster || (mastery == SkillMastery::Master
+        && ownerTalent(party, uint32_t(memberIndex), MawSoloTalents::twinBond, false));
+    if (present && (automatic || !twins))
+    {
+        return false;
+    }
+
+    const int maximum = Party::effectiveMaximumSpellPoints(*pMember);
+    return pRow->reservePercent <= 0.0 || party.rules().spells.reservedSpellPoints(party, memberIndex)
+        + int(std::ceil(maximum * pRow->reservePercent / 100.0)) <= maximum;
+}
+
+void assistPetTarget(Party &party, const IGameplayWorldRuntime &world, size_t actorIndex)
+{
+    GameplayRuntimeActorState target;
+    if (party.summonedPets().empty() || !world.actorRuntimeState(actorIndex, target) || !target.hostileToParty
+        || target.isDead || target.isInvisible)
+    {
+        return;
+    }
+
+    for (SummonedPet &pet : party.summonedPets())
+    {
+        if (petRole(pet) == SummonedPetKind::Fiend)
+        {
+            pet.assistActorId = target.actorId;
+        }
+    }
 }
 
 size_t memberPetCount(const Party &party, size_t memberIndex)
@@ -578,13 +683,15 @@ size_t memberPetCount(const Party &party, size_t memberIndex)
         { return pet.ownerMemberIndex == memberIndex && isCalledPet(pet.kind); }));
 }
 
-int summonerPetHitDamage(Party &party, uint32_t sourceActorId, uint32_t targetActorId, int damage)
+int summonerPetHitDamage(Party &party, uint32_t sourceActorId, uint32_t targetActorId, int damage,
+    CombatDamageType type, bool projectile)
 {
-    if (damage <= 0 || party.summonedPets().empty() || !MawSoloTalents::commandTalentsApply(party))
+    if (damage <= 0 || party.summonedPets().empty())
     {
         return damage;
     }
 
+    const bool talents = MawSoloTalents::commandTalentsApply(party);
     double scaled = damage;
 
     for (const SummonedPet &pet : party.summonedPets())
@@ -596,7 +703,7 @@ int summonerPetHitDamage(Party &party, uint32_t sourceActorId, uint32_t targetAc
             continue;
         }
 
-        if (pet.bodyActorId == sourceActorId)
+        if (talents && pet.bodyActorId == sourceActorId)
         {
             scaled *= MawSoloTalents::petDamageDealtScale(*pOwner, targetActorId);
             MawSoloTalents::gainBondFromPetHit(*pOwner, false);
@@ -604,27 +711,37 @@ int summonerPetHitDamage(Party &party, uint32_t sourceActorId, uint32_t targetAc
 
         if (pet.bodyActorId == targetActorId)
         {
-            scaled *= MawSoloTalents::petDamageTakenScale(*pOwner, pet.bulwarkSeconds > 0.0f);
-            MawSoloTalents::gainBondFromPetHit(*pOwner, true);
+            scaled *= (100 - pet.protectionPercent) / 100.0;
+            if (type != CombatDamageType::Physical || projectile)
+            {
+                const PetBuffs buffs = party.rules().spells.petBuffs(party, pet.ownerMemberIndex, pet.maxHp);
+                scaled *= type == CombatDamageType::Physical ? buffs.missileDamageTaken : buffs.magicDamageTaken;
+            }
+            if (talents)
+            {
+                scaled *= MawSoloTalents::petDamageTakenScale(*pOwner, pet.bulwarkSeconds > 0.0f);
+                MawSoloTalents::gainBondFromPetHit(*pOwner, true);
+            }
         }
     }
 
-    return std::max(0, int(std::lround(scaled)));
+    return std::max(1, int(std::lround(scaled)));
 }
 
 int summonerPetHitDamage(Party *pParty, std::span<const GameplayGuestBody> guests, uint32_t sourceActorId,
-    uint32_t targetActorId, int damage)
+    uint32_t targetActorId, int damage, CombatDamageType type, bool projectile)
 {
     if (pParty != nullptr)
     {
-        damage = summonerPetHitDamage(*pParty, sourceActorId, targetActorId, damage);
+        damage = summonerPetHitDamage(*pParty, sourceActorId, targetActorId, damage, type, projectile);
     }
 
     for (const GameplayGuestBody &guest : guests)
     {
         if (guest.pParty != nullptr && guest.pParty != pParty)
         {
-            damage = summonerPetHitDamage(*guest.pParty, sourceActorId, targetActorId, damage);
+            damage = summonerPetHitDamage(
+                *guest.pParty, sourceActorId, targetActorId, damage, type, projectile);
         }
     }
 
@@ -679,6 +796,43 @@ bool petsReachActor(const IGameplayWorldRuntime &world, const Party &party, uint
     return !anyBody;
 }
 
+std::optional<GameplayWorldPoint> movePetsTo(IGameplayWorldRuntime &world, const GameplayWorldPoint &point)
+{
+    Party *pParty = world.party();
+    const SummonerPetTable *pTable = pParty ? pParty->summonerPetTable() : nullptr;
+    if (!pTable || pParty->summonedPets().empty())
+    {
+        return std::nullopt;
+    }
+
+    const float range = world.isIndoorMap()
+        ? pTable->aggressiveEngageRadiusIndoor : pTable->aggressiveEngageRadiusOutdoor;
+    const GameplayWorldPoint eye{world.partyX(), world.partyY(), world.partyEyeZ()};
+    if (!std::isfinite(point.x) || !std::isfinite(point.y) || !std::isfinite(point.z)
+        || std::hypot(point.x - eye.x, point.y - eye.y, point.z - eye.z) > range)
+    {
+        return std::nullopt;
+    }
+
+    // Picking a creature can give its chest height. Keep the marker and the destination on the visible floor.
+    const std::optional<float> floor = world.walkerFloorHeight(point.x, point.y, point.z);
+    if (!floor || std::abs(*floor - point.z) >= PetOtherFloorHeight
+        || !world.hasClearLineBetween(eye, {point.x, point.y, *floor + 16.0f}))
+    {
+        return std::nullopt;
+    }
+
+    const GameplayWorldPoint destination{point.x, point.y, *floor};
+    pParty->setPetAttackActorId(0);
+    for (SummonedPet &pet : pParty->summonedPets())
+    {
+        pet.move = SummonedPet::MoveOrder{destination.x, destination.y, destination.z};
+        pet.interceptedBy = 0;
+    }
+    world.replicaPetMove(destination);
+    return destination;
+}
+
 PetCommand resolvePetCommand(PetCommand pressed, PetMode current)
 {
     if (pressed != PetCommand::Defend)
@@ -699,6 +853,14 @@ std::string applyPetCommand(Party &party, PetCommand command, std::optional<PetA
         return Engine::tr("No pets");
     }
 
+    const auto cancelMove = [&pets]()
+    {
+        for (SummonedPet &pet : pets)
+        {
+            pet.move.reset();
+            pet.interceptedBy = 0;
+        }
+    };
     switch (command)
     {
         case PetCommand::Attack:
@@ -722,6 +884,7 @@ std::string applyPetCommand(Party &party, PetCommand command, std::optional<PetA
                 return Engine::tr("Your Beast cannot reach it");
             }
 
+            cancelMove();
             party.setPetAttackActorId(target->actorId);
             return Engine::tr("Pets: Attack");
         case PetCommand::Recall:
@@ -734,6 +897,7 @@ std::string applyPetCommand(Party &party, PetCommand command, std::optional<PetA
                 return Engine::tr("Recall ready in {seconds} s", {{"seconds", seconds}});
             }
 
+            cancelMove();
             for (SummonedPet &pet : pets)
             {
                 pet.recallRequested = true;
@@ -743,27 +907,30 @@ std::string applyPetCommand(Party &party, PetCommand command, std::optional<PetA
             party.setPetRecallCooldownSeconds(pTable->recallCooldownSeconds);
             return Engine::tr("Pets: Recall");
         }
+        default:
+            break;
+    }
+
+    cancelMove();
+    party.setPetAttackActorId(0);
+    switch (command)
+    {
         case PetCommand::Stay:
             for (SummonedPet &pet : pets)
             {
                 pet.hasStayPoint = false;
             }
-
             party.setPetMode(PetMode::Stay);
-            party.setPetAttackActorId(0);
             return Engine::tr("Pets: Stay");
         case PetCommand::Follow:
             party.setPetMode(PetMode::Follow);
-            party.setPetAttackActorId(0);
             return Engine::tr("Pets: Follow");
         case PetCommand::Aggressive:
             party.setPetMode(PetMode::Aggressive);
-            party.setPetAttackActorId(0);
             return Engine::tr("Pets: Aggressive");
         case PetCommand::Defend:
         default:
             party.setPetMode(PetMode::Defend);
-            party.setPetAttackActorId(0);
             return Engine::tr("Pets: Defend");
     }
 }
@@ -849,7 +1016,10 @@ void SummonerPetRuntime::update(
             {
                 pet.bodyActorId = 0;
                 pet.targetActorId = 0;
+                pet.assistActorId = 0;
                 pet.hasStayPoint = false;
+                pet.move.reset();
+                pet.interceptedBy = 0;
             }
 
             if (pTable == nullptr || party.member(pet.ownerMemberIndex) == nullptr)
@@ -859,7 +1029,7 @@ void SummonerPetRuntime::update(
             }
 
             pet.ownerPlayer = entry.player;
-            const auto body = std::find_if(bodies.begin(), bodies.end(),
+            auto body = std::find_if(bodies.begin(), bodies.end(),
                 [&pet, &entry](const GameplayPetBodyState &candidate)
                 {
                     return pet.bodyActorId != 0 && candidate.actorId == pet.bodyActorId && candidate.kind == pet.kind
@@ -881,15 +1051,36 @@ void SummonerPetRuntime::update(
                 continue;
             }
 
-            const bool pair = ownerHasPair(party, pet.ownerMemberIndex);
+            if (body != bodies.end() && !pet.hpToBody)
+            {
+                pet.currentHp = std::min(body->currentHp, int(pet.maxHp));
+            }
 
             if (pMonsterTable != nullptr && (body == bodies.end() || checkNumbers))
             {
+                // Training upgrades a living pet in place, keeping its health fraction and effects.
+                if (isCalledPet(pet.kind))
+                {
+                    SkillMastery mastery = SkillMastery::None;
+                    summoningSkillLevel(*party.member(pet.ownerMemberIndex), mastery);
+                    const int16_t monsterId = pTable->poolMonster(pet.kind, mastery);
+                    if (monsterId && monsterId != pet.monsterId)
+                    {
+                        pet.monsterId = monsterId;
+                        pet.bodyActorId = 0;
+                        pet.targetActorId = 0;
+                        body = bodies.end();
+                    }
+                }
+
+                const bool pair = ownerHasPair(party, pet.ownerMemberIndex);
                 SummonedPet updated = pet;
 
                 if (computeSummonedPetNumbers(party, pet.ownerMemberIndex, *pMonsterTable, pair, updated)
                     && (updated.maxHp != pet.maxHp || updated.damage != pet.damage
-                        || updated.armorClass != pet.armorClass || updated.level != pet.level))
+                        || updated.armorClass != pet.armorClass || updated.level != pet.level
+                        || updated.protectionPercent != pet.protectionPercent
+                        || updated.regenPerSecond != pet.regenPerSecond))
                 {
                     updated.hpToBody = true;
                     pet = updated;
@@ -904,6 +1095,11 @@ void SummonerPetRuntime::update(
                 slot += pets[other].ownerMemberIndex == pet.ownerMemberIndex ? 1 : 0;
             }
 
+            if (pet.move && body != bodies.end())
+            {
+                checkPetInterception(world, pet, *body, *pTable, deltaSeconds);
+            }
+
             if (party.petMode() == PetMode::Stay && !pet.hasStayPoint && body != bodies.end())
             {
                 pet.hasStayPoint = true;
@@ -912,7 +1108,10 @@ void SummonerPetRuntime::update(
                 pet.stayZ = body->z;
             }
 
-            const PetActorOrders orders = petOrders(*pTable, party, pet, entry.body, ground, slot, indoor);
+            const PetBuffs buffs = party.rules().spells.petBuffs(party, pet.ownerMemberIndex, pet.maxHp);
+            PetActorOrders orders = petOrders(*pTable, party, pet, entry.body, ground, slot, indoor);
+            orders.ownerHaste = buffs.haste;
+            const PetBodyNumbers numbers = petBodyNumbers(party, pet, buffs);
 
             if (body == bodies.end())
             {
@@ -933,7 +1132,7 @@ void SummonerPetRuntime::update(
                 request.ownerPlayer = entry.player;
                 request.ownerMemberIndex = pet.ownerMemberIndex;
                 request.monsterId = pet.monsterId;
-                request.numbers = petBodyNumbers(party, pet);
+                request.numbers = numbers;
                 request.currentHp = std::max(1, int(pet.currentHp));
                 request.x = place->x;
                 request.y = place->y;
@@ -957,16 +1156,17 @@ void SummonerPetRuntime::update(
             }
 
             claimed.push_back(body->actorId);
+            if (pet.pendingRegen >= 1.0 && !pet.killRequested && pet.currentHp > 0)
+            {
+                const int heal = int(pet.pendingRegen);
+                pet.pendingRegen -= heal;
+                pet.currentHp += std::min(heal, pet.maxHp - pet.currentHp);
+                pet.hpToBody = true;
+            }
             const std::optional<int> hp = pet.hpToBody ? std::optional<int>(pet.currentHp) : std::nullopt;
             const bool wardFromBody = !pet.wardToBody;
             const bool damageToBody = pet.pendingDamage > 0;
-            world.updatePetBody(body->actorId, orders, petBodyNumbers(party, pet), hp, bodyEffects(party, pet));
-
-            // The body's HP and ward back to the record (a Spirit Link share sent now comes back next frame).
-            if (!pet.hpToBody && !damageToBody)
-            {
-                pet.currentHp = std::min(body->currentHp, int(pet.maxHp));
-            }
+            world.updatePetBody(body->actorId, orders, numbers, hp, bodyEffects(party, pet));
 
             if (wardFromBody && !damageToBody)
             {
@@ -974,6 +1174,11 @@ void SummonerPetRuntime::update(
             }
 
             pet.hpToBody = false;
+            if (pet.interceptedBy != 0 && pet.targetActorId == pet.interceptedBy
+                && body->targetActorId != pet.interceptedBy)
+            {
+                pet.interceptedBy = 0;
+            }
             pet.targetActorId = body->targetActorId;
             PetCatchUpWatch &watch = m_watches[body->actorId];
 
@@ -1004,7 +1209,7 @@ void SummonerPetRuntime::update(
             facts.height = std::abs(body->z - entry.body.footZ);
             facts.spotRange = std::hypot(spotX - entry.body.x, spotY - entry.body.y);
             facts.ownerAirborne = ground.airborne;
-            facts.stay = party.petMode() == PetMode::Stay;
+            facts.stay = pet.move.has_value() || party.petMode() == PetMode::Stay;
             facts.fighting = body->targetActorId != 0;
             facts.leash = orders.leash;
             facts.spotSlack = orders.followDistance;

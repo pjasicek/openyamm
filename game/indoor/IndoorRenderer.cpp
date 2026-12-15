@@ -9729,24 +9729,28 @@ void IndoorRenderer::renderPendingSpellAreaMarker(GameSession &gameSession, uint
         gameSession.gameplayScreenState().pendingSpellTarget();
     const GameplayInputFrame *pInputFrame = gameSession.currentGameplayInputFrame();
 
-    if (!pendingSpellCast.active || pInputFrame == nullptr)
+    if (pInputFrame == nullptr)
     {
         return;
     }
 
     const std::optional<GameplaySpellTargetingOverlayRenderer::AreaMarkerVisualPolicy> markerPolicy =
         GameplaySpellTargetingOverlayRenderer::resolveAreaMarkerVisualPolicy(
-            pendingSpellCast, gameSession.gameplayScreenRuntime().partyReadOnly());
+            gameSession.gameplayScreenState(), gameSession.gameplayScreenRuntime().partyReadOnly());
 
     if (!markerPolicy)
     {
         return;
     }
 
-    const std::optional<bx::Vec3> targetPoint = pendingSpellCast.hasSelectedGroundTargetPoint
-        ? std::optional<bx::Vec3>(bx::Vec3{pendingSpellCast.selectedGroundTargetX,
-            pendingSpellCast.selectedGroundTargetY, pendingSpellCast.selectedGroundTargetZ})
-        : gameplayGroundTargetPoint(pInputFrame->pointerX, pInputFrame->pointerY);
+    std::optional<bx::Vec3> targetPoint = markerPolicy->petMovePoint;
+    if (!targetPoint)
+    {
+        targetPoint = pendingSpellCast.hasSelectedGroundTargetPoint
+            ? std::optional<bx::Vec3>(bx::Vec3{pendingSpellCast.selectedGroundTargetX,
+                pendingSpellCast.selectedGroundTargetY, pendingSpellCast.selectedGroundTargetZ})
+            : gameplayGroundTargetPoint(pInputFrame->pointerX, pInputFrame->pointerY);
+    }
 
     if (targetPoint)
     {

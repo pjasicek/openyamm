@@ -267,7 +267,8 @@ party by default; a member's and a kind's when given), the party's pet order (`m
 aggressive; `attacking`: an Attack command runs) and their living bodies on the map (`fighting`: every body has a target, or none has);
 `turn_based: {pets_queued}` counts the local pets in the turn-based queue after their summoners
 (`summoner/pets_*.yml`). The pet commands are `press_action` bindings (`pet_attack`, `pet_defend`, `pet_stay`,
-`pet_follow`, `pet_recall`, `pet_aggressive`); `pet_defend` toggles Defend and Aggressive as its key does
+`pet_follow`, `pet_recall`, `pet_aggressive`, `pet_move`). Shift + right-click gives a Move To order. In a headless world use
+`console: {line: "actor pets move X Y Z"}` to supply the ground point. `pet_defend` toggles Defend and Aggressive
 (`summoner/aggressive_*.yml`). For a flying party (`summoner/flying_*.yml`) `summoned_pets` also takes `below_party`
 (every body's feet at least that far below the party's), `level_with_party` (within that height of them) and
 `on_floor` (within that height of the floor under the body).

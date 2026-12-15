@@ -41,10 +41,8 @@ struct PetSummonResult
     std::string refusal;
 };
 
-// Summon Beast or Summon Fiend for a member: a new pet of the mastery's pool monster at full health. Below
-// Grandmaster the member keeps one pet; at Grandmaster two in any mix: past the cap a pet of the same kind is replaced
-// (the oldest), else the oldest goes. Under MAW the pet reserves its share of the member's spell points, refused when
-// they cannot hold it. `ownerPlayer`: the player whose party it is (co-op).
+// Expert can keep one Beast and one Fiend. Grandmaster or Twin Bond also permits twins.
+// Recasting never refreshes a living pet. Each called pet reserves its own share of mana.
 PetSummonResult summonPet(
     Party &party,
     size_t memberIndex,
@@ -54,7 +52,7 @@ PetSummonResult summonPet(
     const MonsterTable &monsterTable);
 
 // What a Summoning spell's amount scales by for a member (SummoningSpell::anchoredAmount): the ruleset's pet anchor HP
-// at its level, its Summoning skill, pets.yml's skill percent and its Personality factor; and whether MAW's numbers
+// at its level, its Summoning skill, pets.yml's skill percent and the combined stat factor; and whether MAW's numbers
 // apply. None without the layer's table or the skill.
 struct SummonerScaling
 {
@@ -62,7 +60,7 @@ struct SummonerScaling
     int skillLevel = 0;
     SkillMastery mastery = SkillMastery::None;
     double skillPercent = 0.0;
-    double personalityFactor = 1.0;
+    double statFactor = 1.0;
     bool maw = false;
 };
 
@@ -75,9 +73,9 @@ std::optional<SummonerScaling> summonerScaling(const Party &party, size_t member
 bool conjureTimedPets(Party &party, size_t memberIndex, PlayerId ownerPlayer, SummonedPetKind kind,
     const MonsterTable &monsterTable);
 
-// How many called pets a member of this Summoning mastery keeps: one, two at Grandmaster, and two from Master with a
-// solo Summoner's Twin Bond.
-size_t memberPetCap(const Party &party, size_t memberIndex, SkillMastery mastery);
+// Automatic summons fill missing kinds only. Manual casts can also call twins at GM or with Twin Bond.
+bool canSummonPet(const Party &party, size_t memberIndex, SkillMastery mastery, SummonedPetKind kind, bool automatic);
+void assistPetTarget(Party &party, const IGameplayWorldRuntime &world, size_t actorIndex);
 // The member's called pets (Summon Beast's and Summon Fiend's: the cap's and the pair's count); Conjure Swarm's minions
 // and the champion are not counted.
 size_t memberPetCount(const Party &party, size_t memberIndex);
@@ -121,15 +119,17 @@ bool petsReachActor(const IGameplayWorldRuntime &world, const Party &party, uint
 // and starts the shared cooldown (refused while it runs). Every command is refused without a pet.
 std::string applyPetCommand(Party &party, PetCommand command, std::optional<PetAttackTarget> target, bool indoor);
 
-// A blow or a missile between two actors (both worlds' actor-on-actor hits, before shields and wards), either of which
-// may be a body of the party's pets: a solo Summoner's Mark Prey (its pet on its marked monster) and Iron Hide (on its
-// Beast while its Bulwark runs) change the damage, and a hit that lands fills the summoner's bond meter. The damage
-// unchanged outside a MAW solo run.
-int summonerPetHitDamage(Party &party, uint32_t sourceActorId, uint32_t targetActorId, int damage);
+// Both the local order and the host validate the click. Return the actual floor point for the ground marker.
+std::optional<GameplayWorldPoint> movePetsTo(IGameplayWorldRuntime &world, const GameplayWorldPoint &point);
+
+// Pet protection applies to monster attacks before shields and wards. In solo MAW, Mark Prey and Iron Hide
+// also change the damage, and a hit that lands fills the summoner's bond meter.
+int summonerPetHitDamage(Party &party, uint32_t sourceActorId, uint32_t targetActorId, int damage,
+    CombatDamageType type = CombatDamageType::Physical, bool projectile = false);
 // The same for every party of a world, its own and its guests' (co-op): a guest's pets fight in the host's world, and
 // each pet's hits count with its own summoner's talents and fill its own summoner's bond meter.
 int summonerPetHitDamage(Party *pParty, std::span<const GameplayGuestBody> guests, uint32_t sourceActorId,
-    uint32_t targetActorId, int damage);
+    uint32_t targetActorId, int damage, CombatDamageType type, bool projectile);
 
 // A party whose pets the game runs, with where its summoners stand.
 struct SummonerPetParty

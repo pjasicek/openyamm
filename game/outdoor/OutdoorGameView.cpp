@@ -11,6 +11,7 @@
 #include "game/debug/GameplayDebugTrace.h"
 #include "game/FaceEnums.h"
 #include "game/gameplay/GenericActorDialog.h"
+#include "game/rules/MonsterInspect.h"
 #include "game/fx/ParticleRenderer.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayCombatController.h"
@@ -4977,7 +4978,7 @@ void OutdoorGameView::updateActorInspectOverlayState(int width, int height, cons
                     const int monsterLevel =
                         pActorState->rulesetFacts.level > 0 ? pActorState->rulesetFacts.level : pStats->level;
                     const SpeechId speechId = GameMechanics::resolveIdentifyMonsterSpeech(
-                        pParty->rules().skills.identifyMonsterReveal(*pParty, monsterLevel),
+                        actorInspectReveal(pParty, monsterLevel, pActorState->petKind),
                         *pIdentifier,
                         monsterLevel);
 

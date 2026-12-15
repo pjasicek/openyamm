@@ -48,6 +48,7 @@ std::optional<PendingMonsterDeathExplosion> monsterDeathExplosionFor(
     pending.actorId = actor.actorId;
     pending.monsterId = actor.monsterId;
     pending.hostileToParty = actor.hostileToParty;
+    pending.partyControlled = actor.partyControlled;
     const float height = float(actor.bodyHeight > 0 ? actor.bodyHeight : actor.height);
     pending.point = {actor.preciseX, actor.preciseY, actor.preciseZ + height * 0.75f};
     pending.partyDamage = pStats->attack1Damage;
@@ -89,6 +90,7 @@ std::optional<PendingMonsterDeathExplosion> monsterDetonationFor(
     pending.actorId = actor.actorId;
     pending.monsterId = actor.monsterId;
     pending.hostileToParty = actor.hostileToParty;
+    pending.partyControlled = actor.partyControlled;
     const float height = float(actor.bodyHeight > 0 ? actor.bodyHeight : actor.height);
     pending.point = {actor.preciseX, actor.preciseY, actor.preciseZ + height * 0.5f};
     pending.detonation = true;
@@ -129,6 +131,11 @@ std::optional<int> monsterDeathExplosionDamageAt(
     float eyeZ,
     std::mt19937 &rng)
 {
+    if (pending.partyControlled)
+    {
+        return std::nullopt;
+    }
+
     const GameplayWorldPoint &point = pending.point;
     // A party is hit within the radius plus 32 of its middle, with nothing in the way of its eyes (0x4376fc).
     const float distance = std::hypot(x - point.x, y - point.y, (footZ + eyeZ) * 0.5f - point.z);

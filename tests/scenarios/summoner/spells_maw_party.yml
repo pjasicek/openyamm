@@ -48,16 +48,11 @@ steps:
   - assert:
       summoned_pets: {member_index: 0, spirit_linked: true, report: true}
   - clear_hostiles: {radius: 8000}
-  # Mend heals both; Ward and Empower on both. Under MAW one Mend heals 0.2 of the anchor (phase 7: 53 HP of the
-  # Beast's 361), less than Spirit Link's share of the blow above and this hit took (90), so it is cast twice.
+  # One Mend heals both pets after Spirit Link and a direct hit. Ward and Empower cover both.
   - damage_actor: {all: true, monster_ids: [80, 957], amount: 2}
   - advance_runtime: {seconds: 0.5}
   - assert:
       summoned_pets: {member_index: 0, count: 2, hurt: true, report: true}
-  - cast_spell: {member_index: 0, spell_id: 146, expect: applied}
-  - advance_runtime: {seconds: 0.5}
-  - assert:
-      summoned_pets: {member_index: 0, kind: fiend, hp_full: true}
   - cast_spell: {member_index: 0, spell_id: 146, expect: applied}
   - advance_runtime: {seconds: 0.5}
   - assert:

@@ -2,6 +2,7 @@
 
 #include "game/render/RuntimeShader.h"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstring>
@@ -43,7 +44,8 @@ void SpellAreaMarkerRenderer::render(
     const float deltaX = center.x - m_meshCenter.x;
     const float deltaY = center.y - m_meshCenter.y;
     const float deltaZ = center.z - m_meshCenter.z;
-    const bool moved = deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ >= RetargetDistance * RetargetDistance;
+    const float threshold = std::min(RetargetDistance, policy.radius * 0.1f);
+    const bool moved = deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ >= threshold * threshold;
     const bool changed = m_vertices.empty() || m_meshSpellId != policy.spellId
         || std::abs(m_meshRadius - policy.radius) > 0.01f || moved;
 

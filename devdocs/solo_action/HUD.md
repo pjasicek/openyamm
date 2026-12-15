@@ -101,7 +101,7 @@ place of the portrait loop when the HUD is solo. Everything is drawn with existi
 | Name, class | `renderLayoutLabel`; Fondamento gold `#f2d27a` for the name, Lucida for the class | fonts existing |
 | HP, SP bars | straight meters: track, fill by `GameplayUiSkin::healthBand` (green ≥ 66 %, amber, red ≤ 33 %, as the approved HUD), numbers centred in Arrus | `obsidian_party_meter_track` existing; fills are solid quads |
 | HP damage trail | `updatePortraitHealthTrail` on the member's `GameplayPortraitMeterState`, drawn as an amber segment | none |
-| Reserved HP/SP (MAW auras) | a dark end segment and a mark, as `renderReservedArc` and `renderReservedMark` do on the arcs; needs straight-bar versions | none |
+| Reserved HP/SP (MAW auras and pets) | Diagonal stripes at the right end and a gold mark at the available limit. The portrait arcs and straight bars share `reservedMeterTexture`. | none |
 | Personal energy shield | a thin cyan line along the HP bar's top edge (the arc's `Shield`/`ShieldFlash`/`ShieldDown` materials) | none |
 | Medallion backing | `submitHudTexturedEllipse` with the `__portrait_backing__` solid fill | none |
 | Face | the portrait texture (`resolvePortraitTextureName`) fitted at about 88 % of the ring's inner height, centred slightly low, so the whole head shows; the ellipse only trims portraits that have a background. Mistform, invisibility and incapacitation modulate it as on the party frame | existing |
@@ -190,6 +190,7 @@ main row. They are drawn in `GameplaySoloHud`, with one quad batch for all slot 
 | Special skill | talent id | the talent runtime's activation (its cooldown and recovery) |
 | Item kind | a `QuickItemSlot` (the potion radial's shape: a kind of potion or scroll) | the quick item use path in `GameplayQuickItems`; the strongest bottle or scroll of the kind first (user, 2026-11-16; the bar has no weakest-first choice, unlike the radial) |
 | Weapon action | Melee / Shoot | the battle orders' order kinds, for players who want the swing on a key |
+| Pet order (`PetCommand`, 2026-12-10) | the order (0 Attack, 1 Defend, 2 Stay, 3 Follow, 4 Recall) | a Summoner's pet order, as its key (`GameplayPetHud::issueOrder`); the mode's key and a running Attack are framed gold, Recall shows its cooldown; offered by the selector's Actions to a hero with Summoning. With Settings, Interface, Pet orders **Hidden** the row of orders under the pet frames is gone (the frames stay); these slots and the keys still give the orders |
 | Empty | — | nothing, and the key stays reserved |
 
 **Save data.**
@@ -612,7 +613,7 @@ can put there (`game/ui/GameplaySoloBarSelector.{h,cpp}`; the pure filter and as
   spells (`knownSpellIds`, the spellbook's) in book order with school and SP cost (`PartySpellSystem::manaCost`, the
   bar's check); learned active talents with rank and cooldown (MAW solo only); one row per potion and scroll kind the
   party carries (`QuickItemSlots::partyItemKinds`, as the popups) with the count; Attack (with the weapon's name) and
-  Swap weapon when a bow is equipped. What the key holds now stays listed even when not known or carried (greyed).
+  Swap weapon when a bow is equipped; a Summoner's five pet orders ("Pets: Attack" ...). What the key holds now stays listed even when not known or carried (greyed).
   A row on this key is drawn selected; a row on another key carries that key's number.
 - **Choosing** puts the thing on the key; the same thing on another key is taken off there (a move;
   `soloBarAssign`, `soloBarSameEntry`: a potion kind matches whatever bottle rule). The status line says

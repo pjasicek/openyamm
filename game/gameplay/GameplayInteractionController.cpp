@@ -83,7 +83,7 @@ constexpr uint32_t BlasterProjectileObjectId = 555;
 void acknowledgePetCommand(
     GameplayScreenRuntime &runtime,
     const IGameplayWorldRuntime &world,
-    PetCommand command,
+    std::optional<PetCommand> command,
     bool given)
 {
     GameAudioSystem *pAudio = runtime.audioSystem();
@@ -2622,6 +2622,34 @@ GameplayInteractionController::updateWorldInteractionFrame(
         }
 #endif
         result.blocked = true;
+        return result;
+    }
+
+    if (input.action(KeyboardAction::PetMove).pressed && !pendingSpellCast.active && !heldItemActive
+        && worldReady && pParty && !hoveredPortraitMemberIndex)
+    {
+        worldInteractionInputState.petMoveMarkerUntil = 0;
+        if (pParty->summonedPets().empty())
+        {
+            runtime.setStatusBarEvent(Engine::tr("No pets"));
+            return result;
+        }
+
+        const std::optional<bx::Vec3> hit =
+            pWorldRuntime->spellActionGroundTargetPoint(input.pointerX, input.pointerY);
+        const std::optional<GameplayWorldPoint> point =
+            hit ? movePetsTo(*pWorldRuntime, {hit->x, hit->y, hit->z}) : std::nullopt;
+        if (point)
+        {
+            worldInteractionInputState.petMovePoint = {point->x, point->y, point->z};
+            worldInteractionInputState.petMoveMarkerUntil = currentTickNanoseconds + 1'500'000'000ULL;
+            acknowledgePetCommand(runtime, *pWorldRuntime, std::nullopt, true);
+            runtime.setStatusBarEvent(Engine::tr("Pets moving."));
+        }
+        else
+        {
+            runtime.setStatusBarEvent(Engine::tr("Choose visible ground within range."));
+        }
         return result;
     }
 

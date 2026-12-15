@@ -107,6 +107,8 @@ public:
         };
         SmartClick smartClick = SmartClick::None;
         GameplayWorldHit pressedWorldHit;
+        bx::Vec3 petMovePoint = {0, 0, 0};
+        uint64_t petMoveMarkerUntil = 0;
 
         void clear();
     };

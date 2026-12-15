@@ -6155,36 +6155,36 @@ void OutdoorRenderer::renderPendingSpellAreaPreview(
         view.m_gameSession.gameplayScreenState().pendingSpellTarget();
     const GameplayInputFrame *pInputFrame = view.m_gameSession.currentGameplayInputFrame();
 
-    if (view.m_pOutdoorWorldRuntime == nullptr || !pendingSpellCast.active || pInputFrame == nullptr)
+    if (view.m_pOutdoorWorldRuntime == nullptr || pInputFrame == nullptr)
     {
         return;
     }
 
     const std::optional<GameplaySpellTargetingOverlayRenderer::AreaMarkerVisualPolicy> markerPolicy =
         GameplaySpellTargetingOverlayRenderer::resolveAreaMarkerVisualPolicy(
-            pendingSpellCast, view.m_gameSession.gameplayScreenRuntime().partyReadOnly());
+            view.m_gameSession.gameplayScreenState(), view.m_gameSession.gameplayScreenRuntime().partyReadOnly());
 
     if (!markerPolicy)
     {
         return;
     }
 
-    std::optional<bx::Vec3> targetPoint =
-        pendingSpellCast.hasSelectedGroundTargetPoint
-            ? std::optional<bx::Vec3>(bx::Vec3{
-                pendingSpellCast.selectedGroundTargetX,
-                pendingSpellCast.selectedGroundTargetY,
-                pendingSpellCast.selectedGroundTargetZ})
-            : view.m_pOutdoorWorldRuntime->spellActionGroundTargetPoint(pInputFrame->pointerX, pInputFrame->pointerY);
-
+    std::optional<bx::Vec3> targetPoint = markerPolicy->petMovePoint;
     if (!targetPoint)
     {
-        return;
-    }
+        targetPoint = pendingSpellCast.hasSelectedGroundTargetPoint
+            ? std::optional<bx::Vec3>(bx::Vec3{pendingSpellCast.selectedGroundTargetX,
+                pendingSpellCast.selectedGroundTargetY, pendingSpellCast.selectedGroundTargetZ})
+            : view.m_pOutdoorWorldRuntime->spellActionGroundTargetPoint(pInputFrame->pointerX, pInputFrame->pointerY);
+        if (!targetPoint)
+        {
+            return;
+        }
 
-    // The marker sits where the spell will fall: at its range limit when the cursor is further.
-    targetPoint = PartySpellSystem::resolveFallingSpellTargetPoint(
-        *view.m_pOutdoorWorldRuntime, pendingSpellCast.spellId, *targetPoint);
+        // The marker sits where the spell will fall: at its range limit when the cursor is further.
+        targetPoint = PartySpellSystem::resolveFallingSpellTargetPoint(
+            *view.m_pOutdoorWorldRuntime, pendingSpellCast.spellId, *targetPoint);
+    }
 
     const OutdoorWorldRuntime::AtmosphereState *pAtmosphereState = &view.m_pOutdoorWorldRuntime->atmosphereState();
     const OutdoorFogParameters fogParameters = buildOutdoorWorldFogParameters(
@@ -6200,12 +6200,14 @@ void OutdoorRenderer::renderPendingSpellAreaPreview(
 
     // On the terrain, or on a building's roof or a bridge where one is higher.
     const float searchZ = targetPoint->z;
+    // Keep the small pet marker visible among the grass.
+    const float lift = markerPolicy->petMovePoint ? 16.0f : 0.0f;
     view.m_spellAreaMarkerRenderer.render(viewId, *markerPolicy, *targetPoint, view.m_elapsedTime,
-        [&view, searchZ](float x, float y)
+        [&view, searchZ, lift](float x, float y)
         {
             const float terrainZ = view.m_pOutdoorMapData != nullptr
                 ? sampleOutdoorRenderedTerrainHeight(*view.m_pOutdoorMapData, x, y) : searchZ;
-            return std::max(terrainZ,
+            return lift + std::max(terrainZ,
                 view.m_pOutdoorWorldRuntime->sampleSupportFloorHeight(x, y, searchZ + 1024.0f, 2048.0f, 24.0f));
         },
         false);

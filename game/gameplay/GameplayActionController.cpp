@@ -22,6 +22,8 @@
 #include "game/party/SkillData.h"
 #include "game/party/SpellCooldowns.h"
 #include "game/party/SpellIds.h"
+#include "game/gameplay/SummonerPetRuntime.h"
+#include "game/gameplay/SummoningSpellCasts.h"
 #include "game/party/SpellSchool.h"
 #include "game/party/WorldSpells.h"
 #include "game/rules/ClassAbilities.h"
@@ -1254,7 +1256,7 @@ bool castableOrderSpell(
     size_t memberIndex,
     const Character &member,
     const BattleOrder &order,
-    const BattleOrderSituation &situation,
+    BattleOrderSituation situation,
     const std::optional<GameplayActionController::PartyAttackActorFacts> &target)
 {
     if (config.pParty == nullptr || config.pSpellTable == nullptr || config.pRuntime == nullptr
@@ -1273,6 +1275,11 @@ bool castableOrderSpell(
     const uint32_t spellId = uint32_t(pSpellEntry->id);
     const Party &party = *config.pParty;
     const std::optional<uint32_t> manaCost = PartySpellSystem::manaCost(party, member, *config.pSpellTable, spellId);
+
+    if (isSummoningSpell(spellId) && !summoningOrderDue(party, memberIndex, spellId, situation.lowestAllyHealthShare))
+    {
+        return false;
+    }
 
     // Not on its cooldown (the Summoner's spells, the class abilities), a class ability's effect over and its bar able
     // to pay, and nothing else the rules refuse: a cast refused would use the press and leave the orders below unrun.
@@ -2016,6 +2023,10 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
     const AttackOrderFacts facts = attackOrderFacts(config, party, actingMemberIndex, *pAttacker);
     const bool bModelTargetHit = facts.bModelTargetHit;
     const std::optional<PartyAttackActorFacts> &target = facts.target;
+    if (target && config.pWorldRuntime && !config.whirlwindSpin)
+    {
+        assistPetTarget(party, *config.pWorldRuntime, target->actorIndex);
+    }
     const float targetDistance = facts.targetDistance;
     const bool targetInMeleeRange = facts.targetInMeleeRange;
     const bool worldTargetInMeleeRange = facts.worldTargetInMeleeRange;
@@ -2981,7 +2992,10 @@ GameplayActionController::PartyUpkeepResult GameplayActionController::executePar
                 PartySpellSystem::manaCost(party, member, *config.pSpellTable, spellId);
 
             // A spell on its cooldown, or a class ability whose effect runs or whose bar cannot pay, waits its time.
-            if (!battleOrderConditionsHold(order, situation, manaCost.value_or(0))
+            BattleOrderSituation spellSituation = situation;
+            if ((isSummoningSpell(spellId)
+                    && !summoningOrderDue(party, memberIndex, spellId, spellSituation.lowestAllyHealthShare))
+                || !battleOrderConditionsHold(order, spellSituation, manaCost.value_or(0))
                 || !PartySpellSystem::worldAllowsSpell(party, *config.pWorldRuntime, spellId)
                 || spellCooldownRemaining(member, spellId) > 0.0f
                 || (isClassAbilitySpell(spellId)

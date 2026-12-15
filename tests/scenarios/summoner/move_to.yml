@@ -1,0 +1,71 @@
+id: summoner.move_to
+title: Move To draws a pirate, stops both pets at melee contact and works indoors
+world: mm6
+mode: faithful
+tags: [summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: standard
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 5
+            skills:
+              - {name: Summoning, level: 4, mastery: 2}
+            equipment: {}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - console: {line: "arena trace on"}
+  # The pirate has no target until the bear moves out. The party never advances.
+  - spawn_actor: {monster_id: 181, x: -7700, y: -11319, z: 161}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: none, report: true}}
+  - console: {line: "actor pets move -8328 -11319 161"}
+  - advance_runtime: {seconds: 6}
+  - assert: {summoned_pets: {mode: defend, count: 1, bodies: 1, report: true}}
+  - assert: {ai_trace: {actor_index: last, event: target, target: beast, min_count: 1, report: true}}
+  # Follow disengages the bear and draws the pirate back into the party's reach.
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 6}
+  - assert: {summoned_pets: {mode: follow, count: 1, near_party: 500, report: true}}
+  - assert: {actor_count: {monster_id: 181, near: [-9728, -11319, 900], min: 1}}
+  # A hostile blocks the path. Fight at the interception point and return after it dies.
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 1.5}
+  - press_action: {action: pet_aggressive}
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11319, z: 161}
+  - console: {line: "actor immobile last on"}
+  - console: {line: "actor pets move -8328 -11319 161"}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {actor_count: {monster_id: 195, min: 1}}
+  - assert: {summoned_pets: {mode: aggressive, count: 2, near_party: 850, fighting: true, report: true}}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 5}
+  - assert: {summoned_pets: {mode: aggressive, count: 2, near_party: 500, fighting: false, report: true}}
+  - console: {line: "actor pets move -8328 -11319 161"}
+  - advance_runtime: {seconds: 3}
+  - assert: {summoned_pets: {mode: aggressive, count: 2, far_from_party: 600, report: true}}
+  - advance_runtime: {seconds: 7}
+  - assert: {summoned_pets: {mode: aggressive, count: 2, near_party: 500, report: true}}
+  - load_map: {map: 6d01.blv}
+  - clear_hostiles: {radius: 8000}
+  # Past the closed entrance doors, send both pets down the corridor.
+  - set_pose: {map: 6d01.blv, x: 672, y: 5840, z: 0, yaw_degrees: -90}
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 3}
+  - assert: {summoned_pets: {mode: follow, count: 2, report: true}}
+  - console: {line: "actor pets move 672 5120 0"}
+  - advance_runtime: {seconds: 4}
+  - assert: {summoned_pets: {mode: follow, count: 2, bodies: 2, far_from_party: 400, report: true}}
+  - advance_runtime: {seconds: 5}
+  - assert: {summoned_pets: {mode: follow, count: 2, near_party: 500, report: true}}
+  - press_action: {action: pet_recall}
+  - advance_runtime: {seconds: 1}
+  - assert: {summoned_pets: {mode: follow, count: 2, near_party: 500, report: true}}

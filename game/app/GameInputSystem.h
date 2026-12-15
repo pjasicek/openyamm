@@ -38,6 +38,7 @@ public:
     // Whether the next frames are of play itself (no screen over it): there a right button bound to an action is that
     // action's and the Inspect key inspects (issue #85). Screens keep the right button's right clicks.
     void setRightButtonInPlay(bool inPlay);
+    void applyPetMoveShortcut(bool available);
     // Holds an action for the next frame only, so it reads as pressed there: an on-screen command for a key (the
     // touch menu ring's Quick Save, Game Speed, Unstuck).
     void pulseAction(KeyboardAction action);
@@ -155,6 +156,7 @@ private:
     bool m_rightButtonInPlay = false;
     // The right button went down in play while an action has it: it stays that action's until let go.
     bool m_rightButtonHeldAsAction = false;
+    bool m_petMoveHeld = false;
     bool m_previousMiddleMouseButtonHeld = false;
     bool m_suppressLeftMouseButtonUntilReleased = false;
     bool m_suppressRightMouseButtonUntilReleased = false;

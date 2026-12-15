@@ -24,6 +24,7 @@
 #include "game/gameplay/JournalQuestRuntime.h"
 #include "game/events/EvtEnums.h"
 #include "game/gameplay/StoryTextFormatter.h"
+#include "game/gameplay/SummonerPetRuntime.h"
 #include "game/gameplay/ReputationRuntime.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemRuntime.h"
@@ -31,6 +32,7 @@
 #include "game/party/LloydsBeaconRuntime.h"
 #include "game/rules/ClassResources.h"
 #include "game/rules/GameRules.h"
+#include "game/rules/MonsterInspect.h"
 #include "game/tables/MergedBaseTables.h"
 #include "game/tables/MonsterTable.h"
 #include "game/tables/RosterTable.h"
@@ -12217,9 +12219,7 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
             && runtimeActorState.rulesetFacts.level > 0
         ? runtimeActorState.rulesetFacts.level
         : pStats->level;
-    const IdentifyMonsterReveal reveal = pParty != nullptr
-        ? gameRulesFor(pParty).skills.identifyMonsterReveal(*pParty, monsterLevel)
-        : IdentifyMonsterReveal {};
+    const IdentifyMonsterReveal reveal = actorInspectReveal(pParty, monsterLevel, runtimeActorState.petKind);
     const std::string unknownValueText = "?";
     std::vector<std::string> attackRows = {unknownValueText};
     std::vector<std::string> damageRows = {unknownValueText};
@@ -12259,7 +12259,35 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
     // A ruleset's own numbers (MAW: the level, damage after the selected member's defences, experience).
     std::optional<MonsterInspectNumbers> rulesNumbers;
 
-    if (pParty != nullptr && reveal.attackAndDamage)
+    // MAW's enemy estimates use damage against the viewer. Pets fight actors with their own attack dice.
+    if (runtimeActorState.petKind != SummonedPetKind::None)
+    {
+        rulesNumbers.emplace();
+        rulesNumbers->level = actorState.rulesetFacts.level;
+        if (pParty)
+        {
+            for (const SummonedPet &pet : pParty->summonedPets())
+            {
+                if (pet.bodyActorId != 0 && pet.bodyActorId == runtimeActorState.actorId)
+                {
+                    SummonedPet stats = pet;
+                    if (pWorldRuntime->replica())
+                    {
+                        // Only the host runs pets. The replica has their saved fields and can derive the rest.
+                        computeSummonedPetNumbers(*pParty, pet.ownerMemberIndex, *pMonsterTable,
+                            memberPetCount(*pParty, pet.ownerMemberIndex) >= 2, stats);
+                    }
+                    rulesNumbers->level = stats.level;
+                    rulesNumbers->effectLines.push_back(Engine::tr("Monster damage reduced by {percent} %.",
+                        {{"percent", int64_t(stats.protectionPercent)}}));
+                    rulesNumbers->effectLines.push_back(Engine::tr("Regenerates {hp} HP every 10 s.",
+                        {{"hp", int64_t(std::lround(10 * stats.regenPerSecond))}}));
+                    break;
+                }
+            }
+        }
+    }
+    else if (pParty != nullptr && reveal.attackAndDamage)
     {
         const SpellEntry *pSpell =
             actorState.hasSpell1 && pSpellTable != nullptr ? pSpellTable->findByName(actorState.spell1Name) : nullptr;
@@ -13003,13 +13031,13 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
     renderMultilineTextForLayout("ActorInspectEffectsBody", effectRows, 0.0f);
 
     const MonsterRules &monsterRules = gameRulesFor(context.partyReadOnly()).monsters;
-    // A pet shows its row's resistances with its summoner's mastery bonus.
+    // Show the same mastery and active protections that apply to the pet in combat.
     const auto resistanceText =
-        [&reveal, &unknownValueText, &monsterRules, &actorState, &runtimeActorState](int value)
+        [&reveal, &unknownValueText, &monsterRules, &actorState, &runtimeActorState](int value, CombatDamageType type)
         {
             return reveal.resistances
                 ? monsterRules.monsterResistanceText(
-                      petBodyResistance(value, runtimeActorState.petResistanceBonus), actorState.rulesetFacts)
+                      petBodyResistance(value, runtimeActorState.petNumbers, type), actorState.rulesetFacts)
                 : unknownValueText;
         };
 
@@ -13037,43 +13065,43 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
 
     renderTextForLayout(
         "ActorInspectResistanceFireValue",
-        resistanceText(pStats->fireResistance),
+        resistanceText(pStats->fireResistance, CombatDamageType::Fire),
         resistanceOffset);
     renderTextForLayout(
         "ActorInspectResistanceAirValue",
-        resistanceText(pStats->airResistance),
+        resistanceText(pStats->airResistance, CombatDamageType::Air),
         resistanceOffset);
     renderTextForLayout(
         "ActorInspectResistanceWaterValue",
-        resistanceText(pStats->waterResistance),
+        resistanceText(pStats->waterResistance, CombatDamageType::Water),
         resistanceOffset);
     renderTextForLayout(
         "ActorInspectResistanceEarthValue",
-        resistanceText(pStats->earthResistance),
+        resistanceText(pStats->earthResistance, CombatDamageType::Earth),
         resistanceOffset);
     renderTextForLayout(
         "ActorInspectResistanceMindValue",
-        resistanceText(pStats->mindResistance),
+        resistanceText(pStats->mindResistance, CombatDamageType::Mind),
         resistanceOffset);
     renderTextForLayout(
         "ActorInspectResistanceSpiritValue",
-        resistanceText(pStats->spiritResistance),
+        resistanceText(pStats->spiritResistance, CombatDamageType::Spirit),
         resistanceOffset);
     renderTextForLayout(
         "ActorInspectResistanceBodyValue",
-        resistanceText(pStats->bodyResistance),
+        resistanceText(pStats->bodyResistance, CombatDamageType::Body),
         resistanceOffset);
     renderTextForLayout(
         "ActorInspectResistanceLightValue",
-        resistanceText(pStats->lightResistance),
+        resistanceText(pStats->lightResistance, CombatDamageType::Light),
         resistanceOffset);
     renderTextForLayout(
         "ActorInspectResistanceDarkValue",
-        resistanceText(pStats->darkResistance),
+        resistanceText(pStats->darkResistance, CombatDamageType::Dark),
         resistanceOffset);
     renderTextForLayout(
         "ActorInspectResistancePhysicalValue",
-        resistanceText(pStats->physicalResistance),
+        resistanceText(pStats->physicalResistance, CombatDamageType::Physical),
         resistanceOffset);
 }
 } // namespace OpenYAMM::Game

@@ -16,7 +16,6 @@ constexpr float Pi = 3.14159265f;
 constexpr float FollowSideAngle = Pi / 4.0f;
 // A pet starts walking when it is this share of the follow distance from its point, and arrives within the scripted
 // walk's arrival gap of it (not its radius: a big Beast stopped a radius short, in the view, 2026-12-10).
-constexpr float FollowStartShare = 0.25f;
 constexpr float FollowArrivalGap = 32.0f;
 // A threat whose party stands this near the summoner fights the summoner's party.
 constexpr float SamePartyDistance = 128.0f;
@@ -90,7 +89,7 @@ void walkPetTo(ActorAiFacts &actor, const PetActorOrders &orders, float x, float
     actor.target.candidates.clear();
     const float distance = distance2d(x, y, actor.movement.position.x, actor.movement.position.y);
 
-    if (!force && distance <= orders.followDistance * FollowStartShare)
+    if (!force && distance <= orders.followDistance * PetFollowStartShare)
     {
         actor.movement.movementAllowed = false;
         return;
@@ -118,7 +117,7 @@ bool petReaches(const PetReach &pet, float targetFootZ, float reachHeight)
 
 float petHomeFootZ(const PetActorOrders &orders, bool flies)
 {
-    if (orders.mode == PetMode::Stay)
+    if (orders.movingToPoint || orders.mode == PetMode::Stay)
     {
         return orders.stayZ;
     }
@@ -242,7 +241,7 @@ std::vector<PetThreat> collectPetThreats(const ActorAiFrameFacts &facts, PetThre
 
         if (fightingNow)
         {
-            nextMemory[actor.actorId] = PetThreatTrace{memorySeconds};
+            nextMemory[actor.actorId] = PetThreatTrace{memorySeconds, attackingPet ? targetActor->second->actorId : 0};
         }
         else if (const auto remembered = memory.find(actor.actorId); remembered != memory.end())
         {
@@ -308,7 +307,25 @@ uint32_t choosePetTarget(
 
     const bool aggressive = orders.mode == PetMode::Aggressive;
 
-    if (orders.mode == PetMode::Follow || (orders.mode == PetMode::Defend && petToParty > orders.leash)
+    if (orders.movingToPoint || orders.mode == PetMode::Follow)
+    {
+        return 0;
+    }
+
+    // Deal with the enemy that stopped the trip, even beyond Defend's usual radius.
+    if (orders.interceptedBy != 0)
+    {
+        for (const PetThreat &threat : threats)
+        {
+            if (threat.actorId == orders.interceptedBy && reaches(threat)
+                && distance2d(threat.x, threat.y, petX, petY) <= orders.stayReach)
+            {
+                return threat.actorId;
+            }
+        }
+    }
+
+    if ((orders.mode == PetMode::Defend && petToParty > orders.leash)
         || (aggressive && petToParty > orders.aggressiveLeash))
     {
         return 0;
@@ -328,7 +345,9 @@ uint32_t choosePetTarget(
         const bool fightsParty = fightsOwnersParty(orders, threat);
 
         // Aggressive also takes a monster that has the party as its target and senses it, fighting or not yet.
-        if ((!threat.aggressive && !(aggressive && fightsParty)) || (!fightsParty && !threat.attackingPet))
+        const bool assisting = !beast && threat.actorId == orders.assistActorId;
+        if (!assisting && ((!threat.aggressive && !(aggressive && fightsParty))
+            || (!fightsParty && !threat.attackingPet)))
         {
             continue;
         }
@@ -337,7 +356,12 @@ uint32_t choosePetTarget(
 
         if (aggressive)
         {
-            // Both kinds cover the nearest threat to the party, even while chasing another enemy.
+            if (assisting && toParty <= orders.aggressiveEngageRadius)
+            {
+                return threat.actorId;
+            }
+
+            // Otherwise cover the nearest threat to the party.
             if (toParty <= orders.aggressiveEngageRadius
                 && (toParty < bestDistance || (toParty == bestDistance && threat.actorId == currentTargetId)))
             {
@@ -350,7 +374,6 @@ uint32_t choosePetTarget(
 
         const bool meleeOnMember = fightsParty && threat.partyEdgeDistance <= orders.meleeReach;
         const bool meleeOnPet = threat.attackingPet && threat.petEdgeDistance <= orders.meleeReach;
-        const bool shooting = fightsParty && threat.ranged && !meleeOnMember;
         const float toPet = distance2d(threat.x, threat.y, petX, petY);
         int rank = 0;
 
@@ -386,9 +409,9 @@ uint32_t choosePetTarget(
         {
             rank = meleeOnMember ? 0 : meleeOnPet || threat.attackingPet ? 1 : 2;
         }
-        else
+        else if (assisting)
         {
-            rank = shooting ? 0 : meleeOnMember ? 1 : threat.attackingPet ? 2 : 3;
+            return threat.actorId;
         }
 
         const float distance = toPet - (threat.actorId == currentTargetId ? KeepTargetBonus : 0.0f);
@@ -427,7 +450,7 @@ void petHomePoint(
     float &x,
     float &y)
 {
-    if (orders.mode == PetMode::Stay)
+    if (orders.movingToPoint || orders.mode == PetMode::Stay)
     {
         x = orders.stayX;
         y = orders.stayY;
@@ -479,12 +502,9 @@ std::vector<PetStepDecision> applySummonerPets(ActorAiFrameFacts &facts, PetThre
 {
     std::vector<PetStepDecision> decisions;
     float memorySeconds = 0.0f;
-    std::unordered_map<size_t, uint32_t> actorIds;
 
-    forEachActor(facts, [&memorySeconds, &actorIds](ActorAiFacts &actor)
+    forEachActor(facts, [&memorySeconds](const ActorAiFacts &actor)
     {
-        actorIds[actor.actorIndex] = actor.actorId;
-
         if (actor.pet)
         {
             memorySeconds = std::max(memorySeconds, actor.pet->threatMemorySeconds);
@@ -528,16 +548,27 @@ std::vector<PetStepDecision> applySummonerPets(ActorAiFrameFacts &facts, PetThre
             }
         }
 
-        const auto currentId = actor.target.currentKind == ActorAiTargetKind::Actor
-            ? actorIds.find(actor.target.currentActorIndex) : actorIds.end();
-        const uint32_t currentTargetId = currentId != actorIds.end() ? currentId->second : 0;
+        const auto current = actor.target.currentKind == ActorAiTargetKind::Actor
+            ? std::find_if(threats.begin(), threats.end(), [&actor](const PetThreat &threat)
+                { return threat.actorIndex == actor.target.currentActorIndex; })
+            : threats.end();
+        const uint32_t currentTargetId = current != threats.end() ? current->actorId : 0;
         // A Fiend shoots; a Beast fights with blows, so on the ground it reaches only what comes near the ground.
         const PetReach reach{.flies = actor.stats.canFly, .ranged = kind == SummonedPetKind::Fiend,
             .footZ = actor.movement.position.z, .height = float(actor.stats.height)};
         PetStepDecision decision;
         decision.actorIndex = actor.actorIndex;
-        decision.targetActorId = choosePetTarget(orders, kind, actor.movement.position.x, actor.movement.position.y,
-            currentTargetId, threats, decision.attackEnded, reach);
+        if (kind == SummonedPetKind::Fiend && actor.runtime.motionState == ActorAiMotionState::Attacking
+            && actor.runtime.actionSeconds > 0.0f && currentTargetId != 0 && orders.mode != PetMode::Follow
+            && !orders.movingToPoint && orders.attackActorId == 0 && actor.target.currentCanSense)
+        {
+            decision.targetActorId = currentTargetId;
+        }
+        else
+        {
+            decision.targetActorId = choosePetTarget(orders, kind, actor.movement.position.x, actor.movement.position.y,
+                currentTargetId, threats, decision.attackEnded, reach);
+        }
         decisions.push_back(decision);
 
         float homeX = 0.0f;
@@ -552,7 +583,8 @@ std::vector<PetStepDecision> applySummonerPets(ActorAiFrameFacts &facts, PetThre
         const bool offHeight =
             actor.stats.canFly && std::abs(actor.movement.position.z - homeFootZ) > FlyerHeightSlack;
 
-        const bool aggressive = orders.mode == PetMode::Aggressive && orders.attackActorId == 0;
+        const bool intercept = orders.interceptedBy != 0 && decision.targetActorId == orders.interceptedBy;
+        const bool aggressive = intercept || (orders.mode == PetMode::Aggressive && orders.attackActorId == 0);
         const auto chosen = decision.targetActorId == 0 ? threats.end() : std::find_if(threats.begin(), threats.end(),
             [&decision](const PetThreat &threat) { return threat.actorId == decision.targetActorId; });
         const bool holdsChosen =
@@ -578,7 +610,7 @@ std::vector<PetStepDecision> applySummonerPets(ActorAiFrameFacts &facts, PetThre
             // A Fiend shoots from its place: it stands, and walks back once pushed fightSlack past it.
             if (!aggressive
                 && distance2d(homeX, homeY, actor.movement.position.x, actor.movement.position.y)
-                    <= orders.fightSlack + orders.followDistance * FollowStartShare)
+                    <= orders.fightSlack + orders.followDistance * PetFollowStartShare)
             {
                 actor.movement.movementAllowed = false;
                 return;
@@ -595,7 +627,7 @@ std::vector<PetStepDecision> applySummonerPets(ActorAiFrameFacts &facts, PetThre
 
         // An idle pet in the summoner's line of sight walks out of it, however near its spot (not on Stay: there
         // it holds where it was told).
-        const bool inView = decision.targetActorId == 0 && orders.mode != PetMode::Stay
+        const bool inView = decision.targetActorId == 0 && !orders.movingToPoint && orders.mode != PetMode::Stay
             && petBlocksView(orders, actor.movement.position.x, actor.movement.position.y, radius);
         walkPetTo(actor, orders, homeX, homeY, homeZ, inView || offHeight);
     });

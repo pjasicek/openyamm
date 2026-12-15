@@ -166,8 +166,6 @@ bool readRulesetRow(const YAML::Node &node, SummonerPetRulesetRow &row, std::str
         || !readNumber(node, "damage_scale", row.damageScale, error)
         || !readNumber(node, "armor_scale", row.armorScale, error)
         || !readNumber(node, "beast_min_damage", row.beastMinDamage, error)
-        || !readNumber(node, "beast_damage_per_intellect_bonus", row.beastDamagePerIntellectBonus, error)
-        || !readNumber(node, "beast_hp_per_personality_bonus", row.beastHpPerPersonalityBonus, error)
         || !readNumber(node, "extra_summoner_share", row.extraSummonerShare, error))
     {
         return false;
@@ -314,7 +312,7 @@ uint32_t summonSpellForPetKind(SummonedPetKind kind)
 
 size_t summonerPetCap(SkillMastery mastery)
 {
-    return mastery == SkillMastery::Grandmaster ? 2 : 1;
+    return mastery >= SkillMastery::Expert ? 2 : 1;
 }
 
 SummonedPetKind petRole(const SummonedPet &pet)
@@ -336,6 +334,15 @@ void advanceSummonedPetTimers(std::vector<SummonedPet> &pets, float seconds)
 
     for (SummonedPet &pet : pets)
     {
+        if (pet.currentHp > 0 && pet.currentHp < pet.maxHp && !pet.killRequested)
+        {
+            pet.pendingRegen = std::min(double(pet.maxHp), pet.pendingRegen + pet.regenPerSecond * seconds);
+        }
+        else
+        {
+            pet.pendingRegen = 0.0;
+        }
+
         if (pet.wardSeconds > 0.0f)
         {
             pet.wardSeconds = std::max(0.0f, pet.wardSeconds - seconds);
@@ -591,9 +598,26 @@ const SummonerPetRulesetRow &SummonerPetTable::rulesetRow(const std::string &rul
 
 int petBodyResistance(int rowResistance, const PetBodyNumbers &body, CombatDamageType type)
 {
-    return type == CombatDamageType::Energy || type == CombatDamageType::Irresistible
-        ? rowResistance
-        : petBodyResistance(rowResistance, body.resistanceBonus);
+    if (type == CombatDamageType::Energy || type == CombatDamageType::Irresistible)
+    {
+        return rowResistance;
+    }
+
+    int bonus = body.resistanceBonus;
+    if (type >= CombatDamageType::Fire && type <= CombatDamageType::Body)
+    {
+        bonus += body.resistanceBuffs[int(type) - int(CombatDamageType::Fire)];
+    }
+    else if (type == CombatDamageType::Arcane)
+    {
+        int total = 0;
+        for (int resistance : body.resistanceBuffs)
+        {
+            total += resistance;
+        }
+        bonus += total / 9;
+    }
+    return petBodyResistance(rowResistance, bonus);
 }
 
 int SummonerPetTable::resistanceBonus(const std::string &rulesetRowId, SkillMastery mastery) const
@@ -771,40 +795,34 @@ PetNumbers computePetNumbers(const SummonerPetTable &table, const PetScalingInpu
     const double stacking = rules.summonerShare(input.summoners);
     const double skill =
         1.0 + rules.skillPercent.value_or(table.skillPercent) / 100.0 * std::max(0, input.skillLevel);
-    const double damageFactor = petStatFactor(table, input.maw, input.intellect);
-    const double healthFactor = petStatFactor(table, input.maw, input.personality);
-
-    const double baseHp = pRow->hpShare * rules.hpScale * input.anchor.hp * step * stacking * skill;
-    double hp = baseHp * healthFactor;
+    const double stats = petStatFactor(table, input.maw, input.intellect, input.personality);
+    const double hp = pRow->hpShare * rules.hpScale * input.anchor.hp * step * stacking * skill * stats;
     double damage = rules.damageShare(*pRow) * rules.damageScale * input.anchor.damage
-        * step * stacking * skill * damageFactor * std::max(0.1, input.recoveryScale);
+        * step * stacking * skill * std::max(0.1, input.recoveryScale);
 
-    if (!input.maw && input.kind == SummonedPetKind::Beast && !input.timed)
+    if (input.kind == SummonedPetKind::Beast && !input.timed)
     {
-        // A percentage of a small blow can round away entirely. Let the usual curve overtake the floor naturally.
-        const int intellect = std::max(0, GameMechanics::primaryStatBonus(input.intellect));
-        const int personality = GameMechanics::primaryStatBonus(input.personality);
-        damage = std::max(damage, rules.beastMinDamage + intellect * rules.beastDamagePerIntellectBonus);
-        if (personality > 0)
-        {
-            hp = std::max(hp, baseHp + personality * rules.beastHpPerPersonalityBonus);
-        }
+        damage = std::max(damage, rules.beastMinDamage * stacking);
     }
 
     numbers.maxHp = std::max(1, int(std::lround(hp)));
-    numbers.damage = std::max(1, int(std::lround(damage)));
-    numbers.armorClass =
-        std::max(0, int(std::lround(pRow->armorShare * rules.armorScale * input.anchor.armorClass * step)));
+    numbers.damage = std::max(1, int(std::lround(damage * stats)));
+    numbers.armorClass = std::max(0, int(std::lround(
+        pRow->armorShare * rules.armorScale * input.anchor.armorClass * step * skill * stats)));
+    // A separate cut also covers monster missiles. A resistance of 200 would grant outright immunity.
+    const int training = 15 * int(masteryIndex(input.mastery)) + 2 * std::clamp(input.skillLevel, 0, 15);
+    numbers.protectionPercent = std::min(90, training + int(std::lround(40.0 * (stats - 1.0))));
+    numbers.regenPerSecond = numbers.maxHp * std::min(0.02, 0.008 * stats);
     return numbers;
 }
 
-double petStatFactor(const SummonerPetTable &table, bool maw, int stat)
+double petStatFactor(const SummonerPetTable &table, bool maw, int intellect, int personality)
 {
-    if (maw)
-    {
-        return 1.0 + std::max(0, stat) / std::max(1.0, table.statDivisor);
-    }
-
-    return 1.0 + GameMechanics::primaryStatBonus(stat) / 100.0;
+    const int total = std::max(0, intellect) + std::max(0, personality);
+    const double early = 0.01 * std::min(total, 50) + 0.003 * std::clamp(total - 50, 0, 100);
+    const int extra = std::max(0, total - 150);
+    const double late = maw ? extra / std::max(1.0, table.statDivisor)
+        : (GameMechanics::primaryStatBonus(total) - GameMechanics::primaryStatBonus(std::min(total, 150))) / 100.0;
+    return 1.0 + early + late;
 }
 }

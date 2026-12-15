@@ -1,7 +1,6 @@
 # A ring "of Summoning" (special 75, devdocs/plans/summoner_implementation/FOLLOWUP_SCHOOL_ENCHANTS.md) under
 # Standard: half the trained Summoning as a bonus (8 + 4), and the Beast already out takes the higher skill's numbers
-# at the pet runtime's next check (each second): 131 HP, then 136 (pets.yml of 2026-12-11; a pet retune
-# changes both, and the asserts read the first).
+# at the pet runtime's next check (each second).
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/standard_school_enchant.yml --scenario-no-color
 id: summoner.standard_school_enchant
 title: "Summoner Standard: a ring of Summoning raises the skill and the Beast's HP"
@@ -30,11 +29,11 @@ steps:
   - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
   - advance_runtime: {seconds: 1.5}
   - assert:
-      summoned_pets: {member_index: 0, count: 1, kind: beast, max_hp_max: 131, report: true}
+      summoned_pets: {member_index: 0, count: 1, kind: beast, max_hp_max: 362, report: true}
   # The ring: Summoning 12.
   - grant_item: {item_id: 137, member_index: 0, special: 75, equip: ring1}
   - assert:
       member_state: {member_index: 0, skill: Summoning, skill_level_min: 12, skill_level_max: 12}
   - advance_runtime: {seconds: 1.5}
   - assert:
-      summoned_pets: {member_index: 0, count: 1, kind: beast, max_hp_min: 132, report: true}
+      summoned_pets: {member_index: 0, count: 1, kind: beast, max_hp_min: 363, report: true}

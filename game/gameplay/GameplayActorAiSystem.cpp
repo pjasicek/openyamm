@@ -2120,8 +2120,8 @@ ActorFrameTimerAging ageActorFrameTimers(const ActorAiFacts &actor, const ActorA
     ActorFrameTimerAging result = {};
     const float deltaSeconds = std::max(0.0f, frame.fixedStepSeconds);
     const GameplayActorService actorService = {};
-    const float recoveryStepSeconds =
-        deltaSeconds * actorService.effectiveRecoveryProgressMultiplier(actor.status.spellEffects);
+    const float recoveryStepSeconds = deltaSeconds * actorService.effectiveRecoveryProgressMultiplier(
+        actor.status.spellEffects, actor.pet ? actor.pet->ownerHaste : 1.0f);
     const bool attacking = actor.runtime.motionState == ActorAiMotionState::Attacking;
 
     result.idleDecisionSeconds = std::max(0.0f, actor.runtime.idleDecisionSeconds - deltaSeconds);

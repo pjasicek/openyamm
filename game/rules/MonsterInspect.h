@@ -12,6 +12,9 @@ namespace OpenYAMM::Game
 {
 class Party;
 struct ActorRulesetFacts;
+enum class SummonedPetKind : uint8_t;
+
+IdentifyMonsterReveal actorInspectReveal(const Party *pParty, int level, SummonedPetKind petKind);
 
 // What the monster inspect panel asks the rules about the monster under the cursor.
 struct MonsterInspectQuery

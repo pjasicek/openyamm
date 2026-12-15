@@ -1,0 +1,61 @@
+id: summoner_orders_care
+title: Battle Orders check the pets for damage and missing buffs before attacking
+world: mm6
+mode: faithful
+tags: [summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:maw"
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 5
+            skills:
+              - {name: Summoning, level: 4, mastery: 2}
+              - {name: FireMagic, level: 1, mastery: 1}
+            spells: [2]
+            equipment: {}
+            battle_orders:
+              fallback: hold
+              orders:
+                - {spell: Mend Ally, ally_hp_below: 65}
+                - {spell: Summon Beast}
+                - {spell: Summon Fiend}
+                - {spell: Ward Ally}
+                - {spell: Empower Ally}
+                - {spell: Fire Bolt}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 200}
+  - cast_spell: {spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - damage_actor: {actor_index: last, amount: 1, by: monster}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {summoned_pets: {hp_full: false}}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {summoned_pets: {hp_full: true}}
+  - damage_actor: {actor_index: last, amount: 45, by: monster}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {spell_id: 144, expect: refused, expect_status_text: "already have"}
+  - assert: {summoned_pets: {count: 1, hp_full: false}}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {summoned_pets: {count: 1, hp_full: true, report: true}}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 5, spell_points: 200}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {summoned_pets: {count: 2, warded: false}}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {summoned_pets: {count: 2, warded: true, empowered: false}}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {summoned_pets: {count: 2, warded: true, empowered: true}}
+  - press_action: {action: pet_follow}
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11319, z: 200}
+  - press_action: {action: attack}
+  - assert: {projectiles: {source: party, min_count: 1}}

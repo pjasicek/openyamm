@@ -12,7 +12,8 @@ namespace OpenYAMM::Game::Coop
 // 30: the pets' Aggressive stance (PetMode 3, PetCommand 5; MULTIPLAYER_OPEN_ITEMS.md CO-240).
 // 32: Guardian Angel vitals and temple return, spell HUD effects and Finger of Death's beam.
 // 33: Assassin combo points in CharacterPut, PartyState and PartyVitals.
-constexpr uint32_t ProtocolVersion = 33;
+// 34: a guest can send its pets to a ground point (CO-246).
+constexpr uint32_t ProtocolVersion = 34;
 
 // A message of PackFromBytes or more is sent packed when that makes it smaller: its kind's byte with PackedFlag set,
 // then the rest of it packed (Engine::packBytes). The three messages of the admission are never packed, so that a

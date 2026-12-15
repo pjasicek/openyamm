@@ -1933,7 +1933,7 @@ GameplayProjectileService::buildProjectileDirectPartyDamage(
     const ProjectileState &projectile,
     int nonPartyProjectileDamage) const
 {
-    if (projectile.sourceKind == ProjectileState::SourceKind::Party)
+    if (!canProjectileCollideWithParty(projectile))
     {
         return std::nullopt;
     }
@@ -2276,7 +2276,8 @@ bool GameplayProjectileService::steerHomingProjectile(
 
 bool GameplayProjectileService::blastSparesParties(const ProjectileState &projectile)
 {
-    return (projectile.objectFlags & ObjectDescSparesParty) != 0;
+    // Allegiance at launch survives the summon disappearing before impact.
+    return projectile.fromSummonedMonster || (projectile.objectFlags & ObjectDescSparesParty) != 0;
 }
 
 bool GameplayProjectileService::areaImpactReachesParty(

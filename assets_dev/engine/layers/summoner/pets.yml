@@ -1,19 +1,6 @@
-# The Summoner's pets (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: numbers"; devdocs/hotn/CLASSES.md "What the pet
-# scales from"). Read by game/party/SummonerPets.cpp when the summoner layer is on. Starting points: phase 7 calibrates
-# them in the solo and party simulations.
-#
-# A pet's numbers at the summoner's level L:
-#   HP     = hp_share     x anchor HP(L)     x mastery step x (1 + skill x skill_percent / 100) x Personality factor
-#   damage = damage_share x anchor damage(L) x mastery step x (1 + skill x skill_percent / 100) x Intellect factor
-#   armour = armor_share  x anchor armour(L) x mastery step
-# each times its ruleset's scale (rulesets: hp_scale, damage_scale, armor_scale) and level scale (level_scale), and with
-# the ruleset's skill_percent where it has one.
-# The anchor is the ruleset's yardstick: MAW's expected character of level L (MawBalanceModel: Vitality for HP, Power
-# for damage, its armour class), Standard's median monster of level L in the monster table (its HP, its first attack's
-# damage per 100 recovery ticks, its armour class; the pet's own row's recovery turns the damage into a blow).
-# Intellect and Personality: MAW x (1 + stat / stat_divisor); Standard + the stat's effect (the 13 = 0, 15 = +1 table)
-# in percent. At Grandmaster a summoner may keep two pets, each at grandmaster_pair_share of the share.
-
+# Both Intellect and Personality contribute to HP, damage, armour, regeneration, protection, Ward and Mend.
+# Each combined point through 50 adds 1%, then 0.3% through 150. Above 150 use Standard's stat bonus
+# or MAW's stat_divisor for the excess. Summoning skill scales armour as well as HP and damage.
 # How the pets keep beside the party and whom they fight (SUMMONER_IMPLEMENTATION.md, "Pets: behaviour"). One order
 # for all of a party's pets: Defend (or its other stance, Aggressive: the Defend button toggles them), Stay or Follow,
 # and the Attack command. Distances in map units; indoor and outdoor values where they may differ.
@@ -79,7 +66,7 @@ grandmaster_pair_share: 0.75
 kinds:
   beast:
     spell: 144
-    hp_share: 1.5
+    hp_share: 3.2
     damage_share: 0.28
     armor_share: 1.0
     # Dire Wolf Yearling (mm8_wolf), the Bear (the layer's row 949, rob_bear, made for this tier; the numbers of the
@@ -87,7 +74,7 @@ kinds:
     pool: {novice: 85, expert: 949, master: 280, grandmaster: 80}
   fiend:
     spell: 147
-    hp_share: 0.5
+    hp_share: 0.8
     damage_share: 0.8
     armor_share: 0.5
     # The layer's own rows (monster_data.append.txt, bodies in actors.yml), Rise of Baa's models as CLASSES.md names
@@ -120,15 +107,7 @@ rulesets:
   standard:
     reserve_percent: 0
     cooldown_seconds: 30
-    # A called Beast deals at least 3 + 0.1 per positive Intellect bonus point before rounding.
-    # Each positive Personality bonus point adds at least 1 HP. The normal percentages take over as it grows.
     beast_min_damage: 3
-    beast_damage_per_intellect_bonus: 0.1
-    beast_hp_per_personality_bonus: 1
-    # Below level 10 the anchor stays level 10's (anchor_min_level: the table's level 1-4 monsters are rats and bugs of
-    # 3-9 HP, while a level-1 party meets New Sorpigal's level-4 goblins), tapering to 0.8 at level 1: a level-1
-    # Novice wolf has 29 HP instead of 4 (the user, 2026-12-12: "totally obliterated" by four goblins; a decider's
-    # ruling). Level 10 and up are unchanged.
     anchor_min_level: 10
     level_scale: [[1, 0.8], [10, 1.0], [30, 1.0], [60, 0.65]]
   maw:
@@ -137,13 +116,8 @@ rulesets:
     skill_percent: 0.25
     hp_scale: 1.0
     damage_scale: 3.0
-    armor_scale: 0.1
+    armor_scale: 0.4
     kind_damage_share: {fiend: 0.45}
-    # Levels 1-9 (2026-12-12, a decider's ruling on the user's MAW level-1 wolf, 15 HP, dead in seconds to four goblins):
-    # a taper from 0.36 at level 1 to level 10's 0.3. 0.32 at level 5 is the strongest point that keeps the stage-10
-    # party (a level 4-5 Summoner) inside the calibration (SUMMONER_RESULTS.md "Levels 1-9"; 0.38 failed); 0.36 at level
-    # 1 the strongest that keeps the pets' blows from falling as the summoner levels (MAW's anchor damage grows only
-    # 4-5 % a level there).
     level_scale: [[1, 0.36], [5, 0.32], [10, 0.3], [50, 0.22], [200, 0.1], [500, 0.05]]
     mastery_resistance: {novice: 0, expert: 20, master: 40, grandmaster: 60}
     extra_summoner_share: 0.4

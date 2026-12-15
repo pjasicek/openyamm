@@ -6,6 +6,7 @@
 #include "game/party/Party.h"
 #include "game/party/SpellCooldowns.h"
 #include "game/party/SpellIds.h"
+#include "game/party/SpellSchool.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/SummoningSpellRules.h"
 #include "game/rules/maw/MawSoloTalents.h"
@@ -35,7 +36,7 @@ struct PetBody
 
 bool ownPet(const SummonedPet &pet, size_t memberIndex)
 {
-    return pet.ownerMemberIndex == memberIndex && pet.currentHp > 0;
+    return pet.ownerMemberIndex == memberIndex && pet.currentHp > 0 && !pet.killRequested;
 }
 
 bool hasOwnPet(const Party &party, size_t memberIndex, bool beastOnly)
@@ -121,7 +122,7 @@ int anchoredSpellAmount(const Party &party, size_t memberIndex, int skillLevel, 
 
     const double step = pTable->masteryStep[SummoningSpell::masteryIndex(mastery)];
     return SummoningSpell::anchoredAmount(share * step, scaling->anchorHp, skillLevel, scaling->skillPercent,
-        scaling->personalityFactor);
+        scaling->statFactor);
 }
 
 int scaledAmount(const Party &party, IGameplayWorldRuntime &world, const SummoningSpellCast &cast, double share)
@@ -355,6 +356,44 @@ std::optional<std::string> summoningCastRefusal(const Party &party, const Summon
     }
 }
 
+bool summoningOrderDue(const Party &party, size_t memberIndex, uint32_t spellId, float &lowestPetHealth)
+{
+    const Character *pCaster = party.member(memberIndex);
+    if (!pCaster)
+    {
+        return false;
+    }
+
+    if (isSummonerPetSpell(spellId))
+    {
+        const CharacterSkill *pSkill = pCaster->findSkill("Summoning");
+        return pSkill && canSummonPet(party, memberIndex, pSkill->mastery, summonedPetKindForSpell(spellId), true);
+    }
+
+    const SpellId spell = spellIdFromValue(spellId);
+    if (spell == SpellId::SummonMendAlly || spell == SpellId::SummonWardAlly || spell == SpellId::SummonEmpowerAlly)
+    {
+        lowestPetHealth = 1.0f;
+        bool due = false;
+        for (const SummonedPet &pet : party.summonedPets())
+        {
+            if (!ownPet(pet, memberIndex) || pet.maxHp <= 0)
+            {
+                continue;
+            }
+
+            lowestPetHealth = std::min(lowestPetHealth, float(pet.currentHp) / float(pet.maxHp));
+            due |= spell == SpellId::SummonMendAlly ? pet.currentHp < pet.maxHp
+                : spell == SpellId::SummonWardAlly ? pet.wardHp <= 0 || pet.wardSeconds <= 0.0f
+                                                   : pet.empowerSeconds <= 0.0f;
+        }
+        return due;
+    }
+
+    return (spell != SpellId::SummonSpiritLink || pCaster->spiritLinkSeconds <= 0.0f)
+        && !summoningCastRefusal(party, {.spellId = spellId, .casterMemberIndex = memberIndex});
+}
+
 SummoningCastResult castSummoningSpell(Party &party, IGameplayWorldRuntime &world, const SummoningSpellCast &cast)
 {
     if (const std::optional<std::string> refusal = summoningCastRefusal(party, cast))
@@ -467,6 +506,8 @@ SummoningCastResult castSummoningSpell(Party &party, IGameplayWorldRuntime &worl
 
             // On Stay it holds its new place (SummonerPetRuntime takes it where it stands).
             pets[body->petIndex].hasStayPoint = false;
+            pets[body->petIndex].move.reset();
+            pets[body->petIndex].interceptedBy = 0;
 
             world.spawnSpellAreaVisual(cast.spellId, cast.casterX, cast.casterY, cast.casterZ, 0.0f);
             world.spawnSpellAreaVisual(cast.spellId, body->x, body->y, body->z, 0.0f);
@@ -527,6 +568,18 @@ SummoningCastResult castSummoningSpell(Party &party, IGameplayWorldRuntime &worl
     }
 }
 
+std::string summoningReservationText(const Party &party, uint32_t spellId)
+{
+    const SummonerPetTable *pTable = party.summonerPetTable();
+    if (!pTable || !isSummonerPetSpell(spellId))
+    {
+        return {};
+    }
+
+    const double percent = pTable->rulesetRow(party.rules().monsters.petRulesetRow()).reservePercent;
+    return percent > 0 ? Engine::tr("{percent}%", {{"percent", int64_t(std::lround(percent))}}) : std::string{};
+}
+
 std::string summoningSpellPreview(
     const Party &party,
     size_t memberIndex,
@@ -546,10 +599,11 @@ std::string summoningSpellPreview(
     const int skill = scaling->skillLevel;
     const SummoningSpell::Numbers &numbers = SummoningSpell::numbers(scaling->maw);
     // A creature's HP, blow and armour.
-    const auto stats = [](const SummonedPet &pet)
+    const auto stats = [&party](const SummonedPet &pet)
     {
+        const PetBodyNumbers body = petBodyNumbers(party, pet);
         return Engine::tr("{hp} HP, {damage} damage a blow, armour {armour}",
-            {{"hp", int64_t(pet.maxHp)}, {"damage", int64_t(pet.damage)}, {"armour", int64_t(pet.armorClass)}});
+            {{"hp", int64_t(body.maxHp)}, {"damage", int64_t(body.damage)}, {"armour", int64_t(body.armorClass)}});
     };
 
     switch (SpellId(spellId))
@@ -576,13 +630,16 @@ std::string summoningSpellPreview(
                 : Engine::tr("{creature}: {stats}.",
                       {{"creature", creatureName(monsterTable, monsterId)}, {"stats", stats(*pet)}});
 
-            if (memberPetCap(party, memberIndex, mastery) >= 2)
+            line += "\n" + Engine::tr("Monster damage reduced by {percent} %. Regenerates {hp} HP every 10 s.",
+                {{"percent", int64_t(pet->protectionPercent)}, {"hp", int64_t(std::lround(10 * pet->regenPerSecond))}});
+
+            if (summonerPetCap(mastery) >= 2)
             {
                 if (const std::optional<SummonedPet> pairPet =
                         previewPet(party, memberIndex, kind, kind, monsterId, true, monsterTable))
                 {
-                    line += "\n" + Engine::tr("Two at once: {hp} HP and {damage} damage a blow each.",
-                        {{"hp", int64_t(pairPet->maxHp)}, {"damage", int64_t(pairPet->damage)}});
+                    line += "\n" + Engine::tr("In a pair, {hp} HP and {damage} damage a blow.",
+                        {{"hp", int64_t(pairPet->maxHp)}, {"damage", int64_t(petBodyNumbers(party, *pairPet).damage)}});
                 }
             }
 

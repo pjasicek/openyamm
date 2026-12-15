@@ -1169,6 +1169,24 @@ void GameInputSystem::setRightButtonInPlay(bool inPlay)
     m_rightButtonInPlay = inPlay;
 }
 
+void GameInputSystem::applyPetMoveShortcut(bool available)
+{
+    if (m_frame.rightMouseButton.pressed && m_rightButtonInPlay && available
+        && (m_frame.isScancodeHeld(SDL_SCANCODE_LSHIFT) || m_frame.isScancodeHeld(SDL_SCANCODE_RSHIFT)))
+    {
+        m_petMoveHeld = true;
+        m_frame.actions[keyboardActionIndex(KeyboardAction::PetMove)] = {true, true, false};
+    }
+
+    // Releasing Shift first must not open Inspect or pause the world.
+    if (m_petMoveHeld)
+    {
+        m_petMoveHeld = m_frame.rightMouseButton.held;
+        m_frame.rightMouseButton = {};
+        m_frame.actions[keyboardActionIndex(KeyboardAction::Inspect)] = {};
+    }
+}
+
 void GameInputSystem::setGamepadEnabled(bool enabled)
 {
 #if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)

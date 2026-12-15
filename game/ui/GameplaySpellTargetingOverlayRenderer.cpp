@@ -9,6 +9,8 @@
 #include "game/rules/ArcaneSpellRules.h"
 #include "game/ui/GameplayHudCommon.h"
 
+#include <SDL3/SDL_timer.h>
+
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -157,18 +159,37 @@ void GameplaySpellTargetingOverlayRenderer::renderPendingSpellTargetingOverlay(
 
 std::optional<GameplaySpellTargetingOverlayRenderer::AreaMarkerVisualPolicy>
 GameplaySpellTargetingOverlayRenderer::resolveAreaMarkerVisualPolicy(
-    const GameplayScreenState::PendingSpellTargetState &pendingSpellCast,
+    const GameplayScreenState &screen,
     const Party *pParty)
 {
-    if (!pendingSpellCast.active || pendingSpellCast.targetKind != PartySpellCastTargetKind::GroundPoint)
+    const GameplayScreenState::PendingSpellTargetState &pendingSpellCast = screen.pendingSpellTarget();
+    AreaMarkerVisualPolicy policy = {};
+    if (!pendingSpellCast.active)
+    {
+        const auto &input = screen.worldInteractionInputState();
+        if (!input.petMoveMarkerUntil || SDL_GetTicksNS() >= input.petMoveMarkerUntil)
+        {
+            return std::nullopt;
+        }
+        policy.petMovePoint = input.petMovePoint;
+        policy.radius = 120.0f;
+        policy.ringColorAbgr = withAlpha(makeAbgr(108, 255, 197), 235);
+        policy.baseColorAbgr = makeAbgr(27, 180, 130);
+        policy.accentColorAbgr = makeAbgr(211, 255, 222);
+        policy.shaderSpeed = 3.2f;
+        policy.shaderFrequency = 2.0f;
+        policy.shaderPrimaryBandWidth = 0.1f;
+        policy.shaderSecondaryBandWidth = 0.06f;
+        return policy;
+    }
+
+    if (pendingSpellCast.targetKind != PartySpellCastTargetKind::GroundPoint)
     {
         return std::nullopt;
     }
 
     const SpellId spellId = spellIdFromValue(pendingSpellCast.spellId);
-    AreaMarkerVisualPolicy policy = {};
     policy.spellId = pendingSpellCast.spellId;
-
     if (spellId == SpellId::MeteorShower)
     {
         policy.radius = MeteorShowerPreviewRadius;

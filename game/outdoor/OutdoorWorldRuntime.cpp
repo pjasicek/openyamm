@@ -5274,6 +5274,7 @@ void OutdoorWorldRuntime::detonatePendingDeathExplosions()
                 hit.actorIndex,
                 hit.damage,
                 explosion.actorId,
+                result.actorDamageType,
                 shieldAttackTierForDamageType(result.actorDamageType, false));
         }
     }
@@ -7240,7 +7241,8 @@ void OutdoorWorldRuntime::applyFireSpikeTrapHit(
     }
     else
     {
-        applyMonsterAttackToMapActor(triggeredActorIndex, damage, trap.sourceId, ShieldAttackTier::Spell);
+        applyMonsterAttackToMapActor(triggeredActorIndex, damage, trap.sourceId,
+            GameMechanics::spellCombatDamageType(trap.spellId, m_pSpellTable), ShieldAttackTier::Spell);
     }
 
     // Warding Rune: whoever its blast leaves standing is rooted (it can still act), through diminishing returns.
@@ -15161,11 +15163,6 @@ bool OutdoorWorldRuntime::castSpell(const SpellCastRequest &request)
 
     if (isSpellId(request.spellId, SpellId::MeteorShower))
     {
-        if (request.sourceKind == RuntimeSpellSourceKind::Actor && petBodyIndex(request.sourceId))
-        {
-            definition.objectFlags |= ObjectDescSparesParty;
-        }
-
         return castMeteorShower(request, definition);
     }
 
@@ -17662,6 +17659,7 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                 impact.actorIndex,
                 impact.damage,
                 projectile.sourceId,
+                projectile.damageType,
                 GameplayProjectileService::projectileShieldTier(projectile));
         }
     }
@@ -17917,6 +17915,7 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                     actorHit.actorIndex,
                     actorHit.damage,
                     projectile.sourceId,
+                    projectile.damageType,
                     GameplayProjectileService::projectileShieldTier(projectile));
             }
 
@@ -18842,7 +18841,7 @@ bool OutdoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeAc
     state.summonerMemberIndex = pActor->summonerMemberIndex;
     state.petKind = pActor->petKind;
     state.petOwnerPlayer = pActor->petOwnerPlayer;
-    state.petResistanceBonus = pActor->petKind != SummonedPetKind::None ? pActor->petNumbers.resistanceBonus : 0;
+    state.petNumbers = pActor->petNumbers;
     state.arcane = pActor->arcane;
     m_actorBehaviors.applyPresentation(actorIndex, state);
 
@@ -20512,6 +20511,7 @@ bool OutdoorWorldRuntime::applyMonsterActorMeleeAttackToMapActor(
         actorIndex,
         appliedDamage,
         sourceActorId,
+        damageType,
         shieldAttackTierForDamageType(damageType, false),
         true,
         true,
@@ -20522,6 +20522,7 @@ bool OutdoorWorldRuntime::applyMonsterAttackToMapActor(
     size_t actorIndex,
     int damage,
     uint32_t sourceActorId,
+    CombatDamageType damageType,
     ShieldAttackTier shieldTier,
     bool emitAudio,
     bool allowZeroDamageHit,
@@ -20561,7 +20562,8 @@ bool OutdoorWorldRuntime::applyMonsterAttackToMapActor(
     if (pSourceActor != nullptr
         && (pSourceActor->petKind != SummonedPetKind::None || actor.petKind != SummonedPetKind::None))
     {
-        damage = summonerPetHitDamage(m_pParty, m_guestBodies, pSourceActor->actorId, actor.actorId, damage);
+        damage = summonerPetHitDamage(m_pParty, m_guestBodies, pSourceActor->actorId, actor.actorId,
+            damage, damageType, !melee);
     }
 
     // A raised shield takes the hit (no hit reaction); an exposed body takes energy at the exposed multiplier.
@@ -21474,6 +21476,14 @@ void OutdoorWorldRuntime::replicaPetOrder(uint8_t command, uint32_t targetActorI
     if (m_replica)
     {
         replicaWorldCall(ReplicaWorldCalls::petOrder(command, targetActorId, targetDistance));
+    }
+}
+
+void OutdoorWorldRuntime::replicaPetMove(const GameplayWorldPoint &point)
+{
+    if (m_replica)
+    {
+        replicaWorldCall(ReplicaWorldCalls::petMove(point));
     }
 }
 

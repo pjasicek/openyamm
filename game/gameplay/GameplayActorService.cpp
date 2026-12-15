@@ -1119,16 +1119,12 @@ float GameplayActorService::effectiveActorMoveSpeed(
     return baseMoveSpeed * slowMoveMultiplier * (darkGraspActive ? 0.5f : 1.0f);
 }
 
-float GameplayActorService::effectiveRecoveryProgressMultiplier(const GameplayActorSpellEffectState &state) const
+float GameplayActorService::effectiveRecoveryProgressMultiplier(
+    const GameplayActorSpellEffectState &state, float ownerHaste) const
 {
-    float multiplier = 1.0f / std::max(1.0f, state.slowRecoveryMultiplier);
-
-    if (state.hasteRemainingSeconds > 0.0f || state.hourOfPowerRemainingSeconds > 0.0f)
-    {
-        multiplier *= 1.5f;
-    }
-
-    return std::max(0.125f, multiplier);
+    const float haste = state.hasteRemainingSeconds > 0.0f || state.hourOfPowerRemainingSeconds > 0.0f
+        ? 1.5f : 1.0f;
+    return std::max(0.125f, std::max(haste, ownerHaste) / std::max(1.0f, state.slowRecoveryMultiplier));
 }
 
 int GameplayActorService::effectiveAttackDamageBonus(

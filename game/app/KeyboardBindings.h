@@ -173,6 +173,7 @@ enum class KeyboardAction : uint8_t
     PetPadMode,
     // The pets' Aggressive stance at once (pet_defend toggles to it; no key by default).
     PetAggressive,
+    PetMove,
     Count
 };
 

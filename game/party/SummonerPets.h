@@ -58,6 +58,18 @@ struct SummonedPet
     float stayX = 0.0f;
     float stayY = 0.0f;
     float stayZ = 0.0f;
+    // A one-shot trip. Keep the standing order and any Stay anchor intact.
+    struct MoveOrder
+    {
+        float x, y, z;
+        float interceptCheckSeconds = 0.0f;
+        float bestGap = -1.0f;
+        float stuckSeconds = 0.0f;
+
+        bool operator==(const MoveOrder &) const = default;
+    };
+    std::optional<MoveOrder> move;
+    uint32_t interceptedBy = 0;
     // Not saved: the ward was set on the party's side (a cast, its end) and goes to the body (otherwise the body's
     // ward comes to the record); damage Spirit Link moved to it, for its body to take (ward first, never below 1 HP).
     bool wardToBody = false;
@@ -66,6 +78,11 @@ struct SummonedPet
     // taunt still runs (Iron Hide's cut while it lasts).
     bool killRequested = false;
     float bulwarkSeconds = 0.0f;
+    // Derived on spawn. Accumulate regeneration on the game clock and apply it against the live body's HP.
+    int protectionPercent = 0;
+    double regenPerSecond = 0.0;
+    double pendingRegen = 0.0;
+    uint32_t assistActorId = 0;
 
     bool operator==(const SummonedPet &) const = default;
 };
@@ -83,7 +100,7 @@ const char *petModeName(PetMode mode);
 // The summon spell's kind (Summon Beast 144, Summon Fiend 147), None for any other spell.
 SummonedPetKind summonedPetKindForSpell(uint32_t spellId);
 uint32_t summonSpellForPetKind(SummonedPetKind kind);
-// How many pets a summoner of this Summoning mastery keeps at once: one, two at Grandmaster.
+// One Beast at Novice, a Beast and a Fiend from Expert, any pair at Grandmaster.
 size_t summonerPetCap(SkillMastery mastery);
 
 // A ruleset's yardstick for a pet of a summoner of some level (pets.yml): the HP, damage of a blow and armour class a
@@ -130,10 +147,8 @@ struct SummonerPetRulesetRow
     // In place of a kind's damage_share under this ruleset (kind_damage_share: {beast, fiend}), when set.
     std::optional<double> beastDamageShare;
     std::optional<double> fiendDamageShare;
-    // Minimums for a called Beast under Standard, before rounding. Larger pets use their usual percentages.
+    // Minimum base damage for a called Beast, before stat scaling.
     double beastMinDamage = 0.0;
-    double beastDamagePerIntellectBonus = 0.0;
-    double beastHpPerPersonalityBonus = 0.0;
 
     double levelFactor(int level) const;
     // The damage share of a kind's pets under this ruleset: its own, else the kind row's.
@@ -236,7 +251,6 @@ std::vector<SummonedPetAnchor> buildStandardPetAnchors(const MonsterTable &monst
 
 struct PetScalingInput
 {
-    // MAW scales by the stats themselves, Standard by their effect.
     bool maw = false;
     int summonerLevel = 1;
     int skillLevel = 0;
@@ -244,7 +258,7 @@ struct PetScalingInput
     int intellect = 0;
     int personality = 0;
     SummonedPetKind kind = SummonedPetKind::Beast;
-    // A Grandmaster keeping two pets: each at the pair share.
+    // Two called pets each use the pair share.
     bool pair = false;
     // The ruleset's anchor at the summoner's level.
     SummonedPetAnchor anchor;
@@ -262,6 +276,8 @@ struct PetNumbers
     // The damage of one blow (before the ruleset's monster-versus-monster rules).
     int damage = 1;
     int armorClass = 0;
+    int protectionPercent = 0;
+    double regenPerSecond = 0.0;
 };
 
 // The pet's numbers from its summoner (pure).
@@ -269,7 +285,6 @@ PetNumbers computePetNumbers(const SummonerPetTable &table, const PetScalingInpu
 // A pet body's resistance to a hit of a damage type: its row's with its mastery bonus (petBodyResistance); Energy and
 // Irresistible damage, which no row resists, take none.
 int petBodyResistance(int rowResistance, const PetBodyNumbers &body, CombatDamageType type);
-// The factor a summoner's stat gives (Intellect on damage, Personality on HP): MAW x (1 + stat / stat_divisor),
-// Standard + the stat's effect in percent.
-double petStatFactor(const SummonerPetTable &table, bool maw, int stat);
+// Both stats contribute equally to every pet and to Ward and Mend.
+double petStatFactor(const SummonerPetTable &table, bool maw, int intellect, int personality);
 }

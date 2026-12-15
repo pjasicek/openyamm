@@ -283,12 +283,14 @@ void showOrder(WindowState &state, size_t index)
     }
 }
 
-// An upkeep spell that keeps a buff up, so it has a time left to renew at; not a heal, a cure or Awaken.
-bool isUpkeepBuff(uint32_t spellId)
+bool petHealthOrder(const SpellEntry *pSpell)
 {
-    const SpellId spell = spellIdFromValue(spellId);
-    return PartySpellSystem::isUpkeepSpell(spellId) && !PartySpellSystem::hasQuickCastCharacterTarget(spellId)
-        && spell != SpellId::PowerCure && spell != SpellId::Awaken;
+    if (!pSpell)
+    {
+        return false;
+    }
+    const SpellId spell = spellIdFromValue(uint32_t(pSpell->id));
+    return spell == SpellId::SummonMendAlly || spell == SpellId::SummonWardAlly || spell == SpellId::SummonEmpowerAlly;
 }
 
 // Whether the member's upkeep list can take the spell: an upkeep spell the rules do not hold as an aura.
@@ -516,10 +518,18 @@ std::string conditionSummary(const GameplayScreenRuntime &context, const Charact
 
     std::vector<std::string> parts;
 
-    if (upkeep)
+    const SpellEntry *pSpell = orderSpell(context, member, order);
+    if (petHealthOrder(pSpell))
     {
-        const SpellEntry *pSpell = orderSpell(context, member, order);
-
+        parts.push_back(isSpellId(uint32_t(pSpell->id), SpellId::SummonMendAlly)
+                ? Engine::tr("when a pet is hurt") : Engine::tr("when a pet lacks it"));
+    }
+    else if (pSpell && isSummonerPetSpell(uint32_t(pSpell->id)))
+    {
+        parts.push_back(Engine::tr("when missing"));
+    }
+    else if (upkeep)
+    {
         if (order.kind == BattleOrderKind::Potion)
         {
             parts.push_back(order.renewBelowMinutes
@@ -534,7 +544,7 @@ std::string conditionSummary(const GameplayScreenRuntime &context, const Charact
                         : Engine::tr("keeps {drinks} drinks", {{"drinks", int64_t(order.stockDrinks)}}));
             }
         }
-        else if (pSpell != nullptr && !isUpkeepBuff(uint32_t(pSpell->id)))
+        else if (pSpell != nullptr && !PartySpellSystem::isUpkeepBuffSpell(uint32_t(pSpell->id)))
         {
             parts.push_back(Engine::tr("when someone needs it"));
         }
@@ -573,7 +583,8 @@ std::string conditionSummary(const GameplayScreenRuntime &context, const Charact
     {
         const int64_t percent = int64_t(*order.allyHealthBelowPercent);
         parts.push_back(order.ownHealth ? Engine::tr("own HP below {percent} %", {{"percent", percent}})
-                                        : Engine::tr("an ally below {percent} % HP", {{"percent", percent}}));
+            : petHealthOrder(pSpell) ? Engine::tr("a pet below {percent} % HP", {{"percent", percent}})
+                                     : Engine::tr("an ally below {percent} % HP", {{"percent", percent}}));
     }
 
     if (order.keepSpellPointsPercent && order.kind == BattleOrderKind::Spell)
@@ -597,7 +608,6 @@ std::string conditionSummary(const GameplayScreenRuntime &context, const Charact
 
     if (parts.empty())
     {
-        const SpellEntry *pSpell = orderSpell(context, member, order);
         const std::optional<PartySpellDescriptor> descriptor =
             pSpell != nullptr ? PartySpellSystem::describeSpell(uint32_t(pSpell->id)) : std::nullopt;
 
@@ -1196,7 +1206,7 @@ Hit hitTest(const GameplayScreenRuntime &context, const GameplayObsidianPainter 
         const bool melee = order.kind == BattleOrderKind::Melee || state.upkeep;
         const bool spell = order.kind == BattleOrderKind::Spell;
         const SpellEntry *pSpell = state.upkeep ? orderSpell(context, member, order) : nullptr;
-        const bool renews = potion || (pSpell != nullptr && isUpkeepBuff(uint32_t(pSpell->id)));
+        const bool renews = potion || (pSpell != nullptr && PartySpellSystem::isUpkeepBuffSpell(uint32_t(pSpell->id)));
         const auto nearPotionTrack = [x, y, &layout](const Rect &track)
         {
             const float pad = 4 * layout.page.scale;
@@ -1352,7 +1362,7 @@ BattleOrder upkeepOrderFor(const SpellEntry &spell)
     BattleOrder order;
     order.spellName = spell.name;
 
-    if (isUpkeepBuff(uint32_t(spell.id)))
+    if (PartySpellSystem::isUpkeepBuffSpell(uint32_t(spell.id)))
     {
         order.renewBelowMinutes = UpkeepRenewDefaultMinutes;
     }
@@ -2012,7 +2022,7 @@ void renderEditor(GameplayScreenRuntime &context, const GameplayObsidianPainter 
     if (state.upkeep)
     {
         const SpellEntry *pSpell = orderSpell(context, member, order);
-        const bool renews = pSpell != nullptr && isUpkeepBuff(uint32_t(pSpell->id));
+        const bool renews = pSpell != nullptr && PartySpellSystem::isUpkeepBuffSpell(uint32_t(pSpell->id));
         const int minutes = order.renewBelowMinutes.value_or(UpkeepRenewDefaultMinutes);
         rowText(rects.renewToggle, Engine::tr("Renew when less is left than"),
             !renews ? Engine::tr("buffs only")
@@ -2091,7 +2101,9 @@ void renderEditor(GameplayScreenRuntime &context, const GameplayObsidianPainter 
         const int percent = order.allyHealthBelowPercent.value_or(50);
         const bool on = order.allyHealthBelowPercent.has_value();
         rowText(rects.allyToggle, Engine::tr("HP is below"), std::to_string(percent) + " %", on, true);
-        const std::array<std::string, 2> whoLabels = {Engine::tr("any ally"), Engine::tr("own")};
+        const std::array<std::string, 2> whoLabels = {
+            petHealthOrder(orderSpell(context, member, order)) ? Engine::tr("any pet") : Engine::tr("any ally"),
+            Engine::tr("own")};
 
         for (size_t chip = 0; chip < whoLabels.size(); ++chip)
         {
@@ -3586,6 +3598,11 @@ void GameplayBattleOrders::applyPreset(Character &member, const SpellTable &spel
         }
         case Preset::Caster:
         {
+            addSpell(uint32_t(SpellId::SummonMendAlly), uint8_t(65));
+            addSpell(uint32_t(SpellId::SummonBeast), std::nullopt);
+            addSpell(uint32_t(SpellId::SummonFiend), std::nullopt);
+            addSpell(uint32_t(SpellId::SummonWardAlly), std::nullopt);
+            addSpell(uint32_t(SpellId::SummonEmpowerAlly), std::nullopt);
             // The strongest known single-target missile: the highest in its school's book, the later school on a tie.
             std::optional<uint32_t> best;
             uint32_t bestOrdinal = 0;
@@ -3687,6 +3704,7 @@ size_t GameplayBattleOrders::addUpkeepPreset(
 
     if (preset == UpkeepPreset::Healing)
     {
+        add(SpellId::SummonMendAlly, uint8_t(AllyMaximum), BattleOrderPlace::Anywhere);
         add(SpellId::Heal, uint8_t(AllyMaximum), BattleOrderPlace::Anywhere);
 
         for (const SpellId cure : {SpellId::CurePoison, SpellId::CureDisease, SpellId::CureWeakness,
@@ -3699,6 +3717,8 @@ size_t GameplayBattleOrders::addUpkeepPreset(
     }
 
     // The strongest first. A wider spell the member knows stands for the ones it gives.
+    add(SpellId::SummonWardAlly, std::nullopt, BattleOrderPlace::Anywhere);
+    add(SpellId::SummonEmpowerAlly, std::nullopt, BattleOrderPlace::Anywhere);
     const bool power = knows(SpellId::HourOfPower);
     const bool protection = knows(SpellId::DayOfProtection);
     const bool boon = knows(SpellId::TravelersBoon);

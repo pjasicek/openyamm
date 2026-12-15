@@ -19,7 +19,7 @@ constexpr uint16_t ObjectDescBounce = 0x0080;
 constexpr uint16_t ObjectDescTrailParticle = 0x0100;
 constexpr uint16_t ObjectDescTrailFire = 0x0200;
 constexpr uint16_t ObjectDescTrailLine = 0x0400;
-// Hesper's Blaster Cannon orb and a pet's Meteor Shower pass through parties and spare them in the blast.
+// Objects such as Hesper's Blaster Cannon orb pass through parties and spare them in the blast.
 constexpr uint16_t ObjectDescSparesParty = 0x4000;
 
 constexpr uint16_t SpriteAttrTemporary = 0x0002;

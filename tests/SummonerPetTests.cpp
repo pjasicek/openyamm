@@ -12,6 +12,7 @@
 #include "game/party/SummonerPets.h"
 #include "game/rules/ExperienceRules.h"
 #include "game/rules/GameRules.h"
+#include "game/rules/MonsterInspect.h"
 #include "game/rules/MonsterRules.h"
 #include "game/rules/maw/MawRules.h"
 #include "tests/PartySpellTestHarness.h"
@@ -192,6 +193,21 @@ std::vector<SummonedPetKind> petKinds(const Party &party)
 }
 }
 
+TEST_CASE("inspecting a pet reveals every section without Identify Monster")
+{
+    Party party = summonerParty(SkillMastery::Normal);
+    CHECK_FALSE(actorInspectReveal(&party, 200, SummonedPetKind::None).identified());
+    for (SummonedPetKind kind : {SummonedPetKind::Beast, SummonedPetKind::Fiend,
+        SummonedPetKind::Swarm, SummonedPetKind::Champion})
+    {
+        const IdentifyMonsterReveal reveal = actorInspectReveal(&party, 200, kind);
+        CHECK(reveal.identified());
+        CHECK(reveal.attackAndDamage);
+        CHECK(reveal.spellsAndEffects);
+        CHECK(reveal.resistances);
+    }
+}
+
 TEST_CASE("pets.yml: the pools, the shares and the rulesets' rows")
 {
     const SummonerPetTable &table = petTable();
@@ -238,7 +254,9 @@ TEST_CASE("pets.yml: the pools, the shares and the rulesets' rows")
     CHECK_EQ(table.aggressiveLeashIndoor, doctest::Approx(5632.0f));
     CHECK_EQ(table.aggressiveLeashOutdoor, doctest::Approx(5632.0f));
     CHECK_EQ(std::string(petModeName(PetMode::Aggressive)), "aggressive");
-    CHECK_EQ(summonerPetCap(SkillMastery::Master), 1u);
+    CHECK_EQ(summonerPetCap(SkillMastery::Normal), 1u);
+    CHECK_EQ(summonerPetCap(SkillMastery::Expert), 2u);
+    CHECK_EQ(summonerPetCap(SkillMastery::Master), 2u);
     CHECK_EQ(summonerPetCap(SkillMastery::Grandmaster), 2u);
     CHECK_EQ(summonedPetKindForSpell(144), SummonedPetKind::Beast);
     CHECK_EQ(summonedPetKindForSpell(147), SummonedPetKind::Fiend);
@@ -268,45 +286,38 @@ TEST_CASE("pet numbers under Standard grow with level, mastery and stats")
     input.mastery = SkillMastery::Master;
     input.kind = SummonedPetKind::Beast;
     input.anchor = SummonedPetAnchor{.hp = 100.0, .damage = 10.0, .armorClass = 20.0};
-    // Standard's stat effect is 0 at 13.
     input.intellect = 13;
     input.personality = 13;
     const PetNumbers numbers = computePetNumbers(table, input);
     const double skill = 1.0 + table.skillPercent / 100.0 * 10;
-    CHECK_EQ(numbers.maxHp, int(std::lround(1.5 * 100.0 * table.masteryStep[2] * skill)));
-    CHECK_EQ(numbers.armorClass, int(std::lround(1.0 * 20.0 * table.masteryStep[2])));
+    CHECK_EQ(numbers.maxHp, int(std::lround(3.2 * 100.0 * table.masteryStep[2] * skill * 1.26)));
+    CHECK_EQ(numbers.armorClass, int(std::lround(20.0 * table.masteryStep[2] * skill * 1.26)));
 }
 
-TEST_CASE("Standard Beast minimums reward early stats and give way to the usual scaling")
+TEST_CASE("both mental stats strengthen the whole pet, with diminishing returns and capped protection")
 {
     const SummonerPetTable &table = petTable();
     const MonsterTable &monsters = petMonsters();
-    PetScalingInput wolf = scalingInput(false, 1, SkillMastery::Normal, 13, SummonedPetKind::Beast,
-        table.standardAnchor(monsters, 1));
-    wolf.skillLevel = 3;
-    const PetNumbers base = computePetNumbers(table, wolf);
-    CHECK_EQ(base.damage, 3);
-
-    wolf.intellect = 25; // +5, enough for the next point of damage.
-    CHECK_EQ(computePetNumbers(table, wolf).damage, 4);
-    CHECK_EQ(computePetNumbers(table, wolf).maxHp, base.maxHp);
-    wolf.personality = 30; // +6
-    CHECK_EQ(computePetNumbers(table, wolf).maxHp, base.maxHp + 6);
-    CHECK_EQ(computePetNumbers(table, wolf).damage, 4);
-
-    wolf.timed = true;
-    CHECK_EQ(computePetNumbers(table, wolf).damage, 2);
-    CHECK_LT(computePetNumbers(table, wolf).maxHp, base.maxHp + 6);
-
-    PetScalingInput bear = scalingInput(false, 5, SkillMastery::Expert, 20, SummonedPetKind::Beast,
-        table.standardAnchor(monsters, 5));
-    bear.skillLevel = 6;
-    bear.recoveryScale = 0.8;
-    CHECK_EQ(computePetNumbers(table, bear).damage, 3);
-    bear.kind = SummonedPetKind::Fiend;
-    bear.recoveryScale = 0.6;
-    bear.anchor.damage = 1.0;
-    CHECK_EQ(computePetNumbers(table, bear).damage, 1);
+    for (const bool maw : {false, true})
+    {
+        CHECK_EQ(petStatFactor(table, maw, 0, 50), doctest::Approx(1.5));
+        CHECK_EQ(petStatFactor(table, maw, 25, 25), doctest::Approx(1.5));
+        CHECK_EQ(petStatFactor(table, maw, 150, 0), doctest::Approx(1.8));
+        CHECK_LT(petStatFactor(table, maw, 200, 0), 1.95);
+        PetScalingInput input = scalingInput(maw, 60, SkillMastery::Grandmaster, 10,
+            SummonedPetKind::Beast, {1000, 100, 1000});
+        const PetNumbers base = computePetNumbers(table, input);
+        input.personality = 140;
+        const PetNumbers strong = computePetNumbers(table, input);
+        CHECK_GT(strong.maxHp, base.maxHp);
+        CHECK_GT(strong.damage, base.damage);
+        CHECK_GT(strong.armorClass, base.armorClass);
+        CHECK_GT(strong.regenPerSecond, base.regenPerSecond);
+        CHECK_EQ(strong.protectionPercent, 90);
+        std::swap(input.intellect, input.personality);
+        CHECK_EQ(computePetNumbers(table, input).damage, strong.damage);
+        CHECK_EQ(computePetNumbers(table, input).maxHp, strong.maxHp);
+    }
 
     PetScalingInput late = scalingInput(false, 60, SkillMastery::Grandmaster, 30, SummonedPetKind::Beast,
         table.standardAnchor(monsters, 60));
@@ -345,17 +356,17 @@ TEST_CASE("pet numbers under MAW grow with level, mastery and stats")
     const PetNumbers numbers = computePetNumbers(table, input);
     const double step = table.masteryStep[2] * row.levelFactor(120);
     const double skill = 1.0 + row.skillPercent.value_or(table.skillPercent) / 100.0 * 30;
-    const double stat = 1.0 + 400 / table.statDivisor;
-    CHECK_EQ(numbers.maxHp, int(std::lround(1.5 * row.hpScale * 10000.0 * step * skill * stat)));
+    const double stat = 1.8 + 650 / table.statDivisor;
+    CHECK_EQ(numbers.maxHp, int(std::lround(3.2 * row.hpScale * 10000.0 * step * skill * stat)));
     CHECK_EQ(numbers.damage, int(std::lround(0.28 * row.damageScale * 1000.0 * step * skill * stat)));
-    CHECK_EQ(numbers.armorClass, int(std::lround(1.0 * row.armorScale * 300.0 * step)));
+    CHECK_EQ(numbers.armorClass, int(std::lround(1.0 * row.armorScale * 300.0 * step * skill * stat)));
     // Standard has no anchor of its own: the monster table's.
     const GameRules &standard = standardGameRules();
     CHECK_FALSE(standard.monsters.petAnchor(50, 4).has_value());
     CHECK_EQ(standard.monsters.petRulesetRow(), "standard");
 }
 
-TEST_CASE("a Summoner keeps one pet below Grandmaster and two at it; the other kind replaces the pet")
+TEST_CASE("Expert keeps a Beast and Fiend, and a living pet cannot be refreshed by resummoning")
 {
     const MonsterTable &monsters = petMonsters();
 
@@ -370,14 +381,19 @@ TEST_CASE("a Summoner keeps one pet below Grandmaster and two at it; the other k
     CHECK_EQ(novice.summonedPets()[0].monsterId, 85);
     CHECK_EQ(novice.summonedPets()[0].currentHp, novice.summonedPets()[0].maxHp);
 
-    // Expert: the Fiend dismisses the Beast.
+    novice.summonedPets()[0].currentHp = 1;
+    CHECK_FALSE(summonPet(novice, 0, LocalPlayer, SummonedPetKind::Beast, SkillMastery::Normal, monsters).summoned);
+    CHECK_EQ(novice.summonedPets()[0].currentHp, 1);
+
+    // Expert keeps both kinds.
     Party expert = summonerParty(SkillMastery::Expert);
     REQUIRE(summonPet(expert, 0, LocalPlayer, SummonedPetKind::Beast, SkillMastery::Expert, monsters).summoned);
     REQUIRE(summonPet(expert, 0, LocalPlayer, SummonedPetKind::Fiend, SkillMastery::Expert, monsters).summoned);
-    CHECK_EQ(petKinds(expert), std::vector<SummonedPetKind>{SummonedPetKind::Fiend});
-    CHECK_EQ(expert.summonedPets()[0].monsterId, 952);
+    REQUIRE_EQ(expert.summonedPets().size(), 2u);
+    CHECK_EQ(expert.summonedPets()[0].monsterId, 949);
+    CHECK_EQ(expert.summonedPets()[1].monsterId, 952);
 
-    // Grandmaster: two in any mix; a third replaces the one of its kind.
+    // Grandmaster also keeps both when a third cast is refused.
     Party grandmaster = summonerParty(SkillMastery::Grandmaster);
     REQUIRE(summonPet(grandmaster, 0, LocalPlayer, SummonedPetKind::Beast, SkillMastery::Grandmaster, monsters)
                 .summoned);
@@ -387,14 +403,8 @@ TEST_CASE("a Summoner keeps one pet below Grandmaster and two at it; the other k
     CHECK_EQ(petKinds(grandmaster), (std::vector<SummonedPetKind>{SummonedPetKind::Beast, SummonedPetKind::Fiend}));
     // The pair shares its strength.
     CHECK_LT(grandmaster.summonedPets()[0].maxHp, singleHp);
-    REQUIRE(summonPet(grandmaster, 0, LocalPlayer, SummonedPetKind::Fiend, SkillMastery::Grandmaster, monsters)
-                .summoned);
-    CHECK_EQ(petKinds(grandmaster), (std::vector<SummonedPetKind>{SummonedPetKind::Beast, SummonedPetKind::Fiend}));
-    REQUIRE(summonPet(grandmaster, 0, LocalPlayer, SummonedPetKind::Beast, SkillMastery::Grandmaster, monsters)
-                .summoned);
-    CHECK_EQ(petKinds(grandmaster), (std::vector<SummonedPetKind>{SummonedPetKind::Fiend, SummonedPetKind::Beast}));
-    REQUIRE(summonPet(grandmaster, 0, LocalPlayer, SummonedPetKind::Beast, SkillMastery::Grandmaster, monsters)
-                .summoned);
+    CHECK_FALSE(canSummonPet(grandmaster, 0, SkillMastery::Grandmaster, SummonedPetKind::Beast, false));
+    CHECK_FALSE(canSummonPet(grandmaster, 0, SkillMastery::Grandmaster, SummonedPetKind::Fiend, false));
     CHECK_EQ(memberPetCount(grandmaster, 0), 2u);
 
     // The commands act on every pet of the party: modes, Attack within the leash, Recall with its cooldown.
@@ -442,9 +452,11 @@ TEST_CASE("MAW: a pet holds a share of its summoner's spell points; a summoner w
     const double share = petTable().rulesetRow("maw").reservePercent;
     CHECK_EQ(party.summonedPets()[0].reservedPercent, doctest::Approx(share));
     CHECK_GT(party.rules().spells.reservedSpellPoints(party, 0), 0);
+    CHECK_EQ(party.member(0)->spellPoints, party.reachableMaximumSpellPoints(0));
     REQUIRE(summonPet(party, 0, LocalPlayer, SummonedPetKind::Fiend, SkillMastery::Grandmaster, monsters).summoned);
     const int twoPets = party.rules().spells.reservedSpellPoints(party, 0);
     CHECK_GT(twoPets, 0);
+    CHECK_EQ(party.member(0)->spellPoints, party.reachableMaximumSpellPoints(0));
     // MAW gives the pet the summoner's level.
     CHECK_EQ(party.summonedPets()[0].level, 30);
 }
@@ -559,6 +571,82 @@ TEST_CASE("a pet's body: its summoner's level for the armour roll and its master
     CHECK_FALSE(mawBody.meleeAlwaysHits);
 }
 
+TEST_CASE("Summoner pets share active party and owner buffs without changing their base stats")
+{
+    Party party = summonerParty(SkillMastery::Expert);
+    REQUIRE(summonPet(party, 0, LocalPlayer, SummonedPetKind::Beast, SkillMastery::Expert, petMonsters()).summoned);
+    SummonedPet &pet = party.summonedPets().front();
+    pet.bodyActorId = 501;
+    const PetBodyNumbers base = petBodyNumbers(party, pet);
+    const double regen = pet.regenPerSecond;
+    const int hit = summonerPetHitDamage(party, 600, 501, 1000);
+
+    party.applyPartyBuff(PartyBuffId::Heroism, 60, 12, 51, 5, SkillMastery::Expert, 1);
+    party.applyPartyBuff(PartyBuffId::FireResistance, 60, 20, 3, 5, SkillMastery::Expert, 1);
+    party.applyCharacterBuff(1, CharacterBuffId::Stoneskin, 60, 99, 38, 5, SkillMastery::Expert, 1);
+    CHECK_EQ(petBodyNumbers(party, pet).armorClass, base.armorClass);
+    party.applyCharacterBuff(0, CharacterBuffId::Stoneskin, 60, 18, 38, 5, SkillMastery::Expert, 0);
+    party.applyCharacterBuff(0, CharacterBuffId::Haste, 60, 0, 5, 5, SkillMastery::Expert, 0);
+    party.applyCharacterBuff(0, CharacterBuffId::Shield, 60, 0, 17, 5, SkillMastery::Expert, 0);
+    party.applyCharacterBuff(0, CharacterBuffId::Regeneration, 60, 4, 71, 5, SkillMastery::Expert, 0);
+    REQUIRE(computeSummonedPetNumbers(party, 0, petMonsters(), false, pet));
+    const PetBodyNumbers buffed = petBodyNumbers(party, pet);
+    CHECK_EQ(buffed.damage, base.damage + 12);
+    CHECK_EQ(buffed.armorClass, base.armorClass + 18);
+    CHECK_EQ(petBodyResistance(0, buffed, CombatDamageType::Fire), base.resistanceBonus + 20);
+    CHECK_EQ(petBodyResistance(0, buffed, CombatDamageType::Water), base.resistanceBonus);
+    CHECK_EQ(pet.regenPerSecond, doctest::Approx(regen + 2));
+    CHECK_EQ(summonerPetHitDamage(party, 600, 501, 1000, CombatDamageType::Physical, true), hit / 2);
+    CHECK_EQ(summonerPetHitDamage(party, 600, 501, 1000), hit);
+    CHECK_EQ(summonerPetHitDamage(party, 600, 501, 1000, CombatDamageType::Fire, true), hit);
+    const float haste = party.rules().spells.petBuffs(party, 0, pet.maxHp).haste;
+    CHECK_EQ(haste, 1.5f);
+    GameplayActorSpellEffectState effects;
+    effects.hasteRemainingSeconds = 10;
+    CHECK_EQ(GameplayActorService{}.effectiveRecoveryProgressMultiplier(effects, haste), 1.5f);
+
+    party.advanceTimedStates(61);
+    REQUIRE(computeSummonedPetNumbers(party, 0, petMonsters(), false, pet));
+    CHECK(petBodyNumbers(party, pet) == base);
+    CHECK_EQ(pet.regenPerSecond, regen);
+    CHECK_EQ(summonerPetHitDamage(party, 600, 501, 1000, CombatDamageType::Physical, true), hit);
+}
+
+TEST_CASE("Summoner pets inherit MAW auras on summon and lose them on release")
+{
+    MawRules maw(RulesetOptions{}, MawMapLevels{});
+    Party party = summonerParty(SkillMastery::Expert, &maw.gameRules());
+    const SpellRules &spells = party.rules().spells;
+    for (uint32_t spell : {51, 71, 85, 86})
+    {
+        REQUIRE(spells.castSourceBuff(party, spell, BuffSource::Temple));
+    }
+    spells.updateAuras(party, 0.5f);
+    REQUIRE(summonPet(party, 0, LocalPlayer, SummonedPetKind::Beast, SkillMastery::Expert, petMonsters()).summoned);
+    SummonedPet &pet = party.summonedPets().front();
+    pet.bodyActorId = 501;
+    const PetBodyNumbers buffed = petBodyNumbers(party, pet);
+    CHECK_GT(buffed.damage, pet.damage);
+    CHECK_GT(buffed.armorClass, pet.armorClass);
+    CHECK_GT(petBodyResistance(0, buffed, CombatDamageType::Air), buffed.resistanceBonus);
+    CHECK_GT(spells.petBuffs(party, 0, pet.maxHp).haste, 1.0f);
+    const double regen = pet.regenPerSecond;
+    const int hit = summonerPetHitDamage(party, 600, 501, 1000);
+    CHECK_LT(summonerPetHitDamage(party, 600, 501, 1000, CombatDamageType::Fire, true), hit);
+    CHECK_EQ(summonerPetHitDamage(party, 600, 501, 1000, CombatDamageType::Physical, true), hit);
+
+    spells.removeAllBuffs(party);
+    spells.updateAuras(party, 0.5f);
+    REQUIRE(computeSummonedPetNumbers(party, 0, petMonsters(), false, pet));
+    const PetBodyNumbers base = petBodyNumbers(party, pet);
+    CHECK_EQ(base.damage, pet.damage);
+    CHECK_EQ(base.armorClass, pet.armorClass);
+    CHECK_EQ(petBodyResistance(0, base, CombatDamageType::Air), base.resistanceBonus);
+    CHECK_LT(pet.regenPerSecond, regen);
+    CHECK_EQ(spells.petBuffs(party, 0, pet.maxHp).haste, 1.0f);
+    CHECK_EQ(summonerPetHitDamage(party, 600, 501, 1000, CombatDamageType::Fire, true), hit);
+}
+
 TEST_CASE("Only pets fighting as Beasts skip the melee armour roll")
 {
     CHECK_FALSE(PetBodyNumbers{}.meleeAlwaysHits);
@@ -601,6 +689,38 @@ uint32_t chosen(const PetActorOrders &orders, SummonedPetKind kind, const std::v
 }
 }
 
+TEST_CASE("Move To overrides formation for the trip and gives the interceptor priority")
+{
+    PetActorOrders orders;
+    orders.stayX = 2700;
+    const PetThreat archer = threatAt(1, 1300, 0);
+    orders.assistActorId = archer.actorId;
+    PetThreat blocker = threatAt(2, 2650, 0);
+    blocker.aggressive = false;
+    blocker.fightsParty = false;
+
+    for (SummonedPetKind kind : {SummonedPetKind::Beast, SummonedPetKind::Fiend})
+    {
+        for (PetMode mode : {PetMode::Defend, PetMode::Aggressive, PetMode::Follow})
+        {
+            orders.mode = mode;
+            orders.movingToPoint = true;
+            orders.interceptedBy = 0;
+            float x = 0;
+            float y = 0;
+            petHomePoint(orders, kind, {}, 32, x, y);
+            CHECK_EQ(x, 2700);
+            CHECK_EQ(chosen(orders, kind, {archer}, 350, 0), 0u);
+            orders.movingToPoint = false;
+            petHomePoint(orders, kind, {}, 32, x, y);
+            CHECK_LT(x, 500);
+            orders.interceptedBy = blocker.actorId;
+            CHECK_EQ(chosen(orders, kind, {archer, blocker}, 2400, 0), mode == PetMode::Follow ? 0u : blocker.actorId);
+            CHECK_EQ(chosen(orders, kind, {blocker}, 350, 0), 0u);
+        }
+    }
+}
+
 TEST_CASE("pet targets: the threat rule, the Beast's guard and the Fiend's range, Stay, Follow and Attack")
 {
     PetActorOrders orders;
@@ -637,12 +757,20 @@ TEST_CASE("pet targets: the threat rule, the Beast's guard and the Fiend's range
     onPet.petEdgeDistance = 50.0f;
     CHECK_EQ(chosen(orders, beast, {onPet}, 1650.0f, 0.0f), 0u);
 
-    // The Beast takes the monster in melee with the party first, the Fiend the shooter.
+    // A Fiend assists the party within its range and falls back to the closest threat.
     const PetThreat melee = threatAt(5, 100.0f, 0.0f);
     PetThreat nearShooter = threatAt(6, 600.0f, 0.0f);
     nearShooter.ranged = true;
     CHECK_EQ(chosen(orders, beast, {nearShooter, melee}), 5u);
+    CHECK_EQ(chosen(orders, fiend, {melee, nearShooter}), 5u);
+    orders.assistActorId = 6;
     CHECK_EQ(chosen(orders, fiend, {melee, nearShooter}), 6u);
+    CHECK_EQ(chosen(orders, beast, {melee, nearShooter}), 5u);
+    orders.assistActorId = 1;
+    CHECK_EQ(chosen(orders, fiend, {melee, idle}), 1u);
+    orders.assistActorId = 2;
+    CHECK_EQ(chosen(orders, fiend, {melee, hidden}), 5u);
+    orders.assistActorId = 0;
 
     // Follow: no one, even a monster that hits the party.
     orders.mode = PetMode::Follow;
@@ -722,6 +850,7 @@ TEST_CASE("pet threats: a monster on a pet waives the party's sight only with a 
     REQUIRE_EQ(threats.size(), 1u);
     CHECK_FALSE(threats[0].attackingPet);
     CHECK_FALSE(threats[0].visible);
+    CHECK(memory.empty());
     PetActorOrders orders;
     orders.engageRadius = 1536.0f;
     orders.fiendRange = 1536.0f;
@@ -736,6 +865,8 @@ TEST_CASE("pet threats: a monster on a pet waives the party's sight only with a 
     REQUIRE_EQ(threats.size(), 1u);
     CHECK(threats[0].attackingPet);
     CHECK(threats[0].aggressive);
+    REQUIRE(memory.contains(monster.actorId));
+    CHECK_EQ(memory.at(monster.actorId).pursuedPetId, pet.actorId);
     CHECK_EQ(choosePetTarget(orders, SummonedPetKind::Fiend, 0.0f, 0.0f, 0, threats, ended), 11u);
 
     // A melee monster that only chases a pet out of the party's sight (pets_wall: a Queen Cobra seeing the Beast
@@ -755,6 +886,16 @@ TEST_CASE("pet threats: a monster on a pet waives the party's sight only with a 
     CHECK(threats[0].visible);
     CHECK_FALSE(threats[0].ranged);
     CHECK_EQ(choosePetTarget(orders, SummonedPetKind::Fiend, 0.0f, 0.0f, 0, threats, ended), 11u);
+
+    // Pursuit survives a corner briefly, but cannot renew itself out of sight.
+    facts.activeActors[1].target.currentHasAttackLineOfSight = false;
+    facts.deltaSeconds = 2.1f;
+    threats = collectPetThreats(facts, memory, 4.0f);
+    CHECK_FALSE(threats[0].attackingPet);
+    REQUIRE(memory.contains(monster.actorId));
+    CHECK_EQ(memory.at(monster.actorId).pursuedPetId, pet.actorId);
+    collectPetThreats(facts, memory, 4.0f);
+    CHECK(memory.empty());
 }
 
 TEST_CASE("pet targets in Aggressive: whatever fights the party out to its yellow alert; Defend near the party")
@@ -920,6 +1061,18 @@ TEST_CASE("pets' step in Aggressive: the Fiend walks to its target until it has 
     CHECK_FALSE(facts.activeActors[0].movement.scriptedMoveTarget.has_value());
     CHECK_FALSE(facts.activeActors[0].movement.movementAllowed);
     CHECK_EQ(facts.activeActors[0].target.currentKind, ActorAiTargetKind::Actor);
+
+    // A changed focus takes effect after the current shot.
+    ActorAiFacts focus = monster;
+    focus.actorIndex = 2;
+    focus.actorId = 12;
+    facts.activeActors = {pet, monster, focus};
+    facts.activeActors[0].pet->assistActorId = 12;
+    facts.activeActors[0].runtime.motionState = ActorAiMotionState::Attacking;
+    facts.activeActors[0].runtime.actionSeconds = 0.3f;
+    CHECK_EQ(applySummonerPets(facts, memory)[0].targetActorId, 11u);
+    facts.activeActors[0].runtime.actionSeconds = 0.0f;
+    CHECK_EQ(applySummonerPets(facts, memory)[0].targetActorId, 12u);
 
     // In range but without a shot: it keeps walking.
     facts.activeActors = {pet, monster};
@@ -1258,7 +1411,7 @@ TEST_CASE("Standard's early pets: the anchor never below its minimum level, a No
         if (level == 1)
         {
             // More than its summoner's 24 HP; a goblin (1D9) needs several blows.
-            CHECK_GE(numbers.maxHp, 25);
+            CHECK_GE(numbers.maxHp, 50);
             CHECK_GE(numbers.damage, 3);
             CHECK_GE(numbers.armorClass, 4);
         }
@@ -1310,7 +1463,7 @@ TEST_CASE("early levels in both rulesets: the pets never weaken from one level t
 
                     if (isMaw && partySize == 1 && mastery == SkillMastery::Normal && level == 1)
                     {
-                        CHECK_GE(numbers.maxHp, 18);
+                        CHECK_GE(numbers.maxHp, 50);
                         CHECK_GE(numbers.damage, 3);
                     }
 

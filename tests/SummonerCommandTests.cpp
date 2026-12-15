@@ -324,19 +324,20 @@ TEST_CASE("Command path numbers on the pets: Pack Leader, Twin Bond, Swift Retur
     CHECK_FALSE(MawSoloTalents::commandTalentsApply(mawParty));
     CHECK(MawSoloTalents::commandTalentsApply(leader));
 
-    // Twin Bond: two pets from Master (each at the pair's share); without it the Fiend replaces the Beast.
-    CHECK_EQ(memberPetCap(leader, 0, SkillMastery::Master), 1u);
+    // Twin Bond opens same-kind pairs at Master for a solo Summoner only.
+    CHECK_FALSE(canSummonPet(leader, 0, SkillMastery::Master, SummonedPetKind::Beast, false));
     learn(*leader.member(0), "twin_bond", 1);
-    CHECK_EQ(memberPetCap(leader, 0, SkillMastery::Master), 2u);
-    CHECK_EQ(memberPetCap(leader, 0, SkillMastery::Expert), 1u);
-    REQUIRE(summonPet(leader, 0, LocalPlayer, SummonedPetKind::Fiend, SkillMastery::Master, monsters).summoned);
+    CHECK(canSummonPet(leader, 0, SkillMastery::Master, SummonedPetKind::Beast, false));
+    CHECK_FALSE(canSummonPet(leader, 0, SkillMastery::Master, SummonedPetKind::Beast, true));
+    CHECK_FALSE(canSummonPet(leader, 0, SkillMastery::Expert, SummonedPetKind::Beast, false));
+    REQUIRE(summonPet(leader, 0, LocalPlayer, SummonedPetKind::Beast, SkillMastery::Master, monsters).summoned);
     CHECK_EQ(leader.summonedPets().size(), 2u);
     CHECK_LE(leader.summonedPets()[0].maxHp, led.maxHp);
     REQUIRE(summonPet(plain, 0, LocalPlayer, SummonedPetKind::Fiend, SkillMastery::Master, monsters).summoned);
-    CHECK_EQ(plain.summonedPets().size(), 1u);
-    // Twin Bond counts in a solo run only.
+    CHECK_EQ(plain.summonedPets().size(), 2u);
     learn(*mawParty.member(0), "twin_bond", 1);
-    CHECK_EQ(memberPetCap(mawParty, 0, SkillMastery::Master), 1u);
+    REQUIRE(summonPet(mawParty, 0, LocalPlayer, SummonedPetKind::Beast, SkillMastery::Master, monsters).summoned);
+    CHECK_FALSE(canSummonPet(mawParty, 0, SkillMastery::Master, SummonedPetKind::Beast, false));
 
     // Swift Return: 20 / 35 / 50 % off a fallen pet's summon cooldown.
     Character &hero = *leader.member(0);
@@ -363,10 +364,10 @@ TEST_CASE("Command path numbers on the pets: Pack Leader, Twin Bond, Swift Retur
         false);
     CHECK_EQ(world.effects[0].second.seconds, doctest::Approx(plainSeconds + 3.0f));
     CHECK_EQ(leader.summonedPets()[0].bulwarkSeconds, doctest::Approx(plainSeconds + 3.0f));
-    CHECK_EQ(summonerPetHitDamage(leader, 601, 501, 100), 70);
-    // Once the Bulwark has run out the Beast takes the whole hit.
+    const int normalHit = 100 - leader.summonedPets()[0].protectionPercent;
+    CHECK_EQ(summonerPetHitDamage(leader, 601, 501, 100), int(std::lround(0.7 * normalHit)));
     advanceSummonedPetTimers(leader.summonedPets(), plainSeconds + 3.0f);
-    CHECK_EQ(summonerPetHitDamage(leader, 601, 501, 100), 100);
+    CHECK_EQ(summonerPetHitDamage(leader, 601, 501, 100), normalHit);
 }
 
 TEST_CASE("Mark Prey and the bond meter: a pet's hits on the marked monster, the fill, its limit and its drain")

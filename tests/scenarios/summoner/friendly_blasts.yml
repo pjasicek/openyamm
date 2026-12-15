@@ -1,0 +1,52 @@
+id: summoner.friendly_blasts
+title: "Friendly Fireballs and death blasts spare the party and still hit enemies"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 4, mastery: 2}
+            equipment: {}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 180, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100, spell_points: 2000}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {actor_count: {monster_id: 952, min: 1, max: 1}}
+  - assert: {member_points: {member_index: 0, health_min: 100, health_max: 100}}
+  # Force the Imp's Fireball through its owner into a bandit standing at the same spot.
+  - press_action: {action: pet_follow}
+  - fire_actor_projectile: {actor_index: last, ability: spell1}
+  - spawn_actor: {monster_id: 10, x: -9728, y: -11319, z: 200}
+  - assert: {actor_count: {monster_id: 10, hurt: false, min: 1}}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.6}
+  - assert: {member_points: {member_index: 0, health_min: 100}}
+  - assert: {actor_count: {monster_id: 10, hurt: false, max: 0}}
+
+  # A friendly Gog explodes beside a hostile one. Death blasts resolve separately from projectiles.
+  - clear_hostiles: {radius: 8000}
+  - spawn_actor: {monster_id: 162, x: -9510, y: -11319, z: 200}
+  - spawn_actor: {monster_id: 162, near_party: true, party_ally: true}
+  - damage_actor: {actor_index: last, amount: 100000, by: monster}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_visible: {actor_index: last, current_hp: 0}}
+  - assert: {actor_count: {monster_id: 162, hostile: true, hurt: true, min: 1}}
+  - assert: {member_points: {member_index: 0, health_min: 100}}
+
+  # Move away from the hostile Gog before checking a hostile caster's Fireball.
+  - set_pose: {map: oute3.odm, x: -11728, y: -11319, z: 200, yaw_degrees: 180, pitch: 0}
+  - spawn_actor: {monster_id: 18, x: -13000, y: -11319, z: 200}
+  - fire_actor_projectile: {actor_index: last, ability: spell1}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {member_points: {member_index: 0, health_max: 99}}

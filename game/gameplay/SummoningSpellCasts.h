@@ -35,6 +35,9 @@ struct SummoningSpellCast
 // Reads only the party's records, so a co-op guest's trial cast refuses as its host would.
 std::optional<std::string> summoningCastRefusal(const Party &party, const SummoningSpellCast &cast);
 
+// For Battle Orders and Upkeep, including the lowest HP share of the caster's living pets.
+bool summoningOrderDue(const Party &party, size_t memberIndex, uint32_t spellId, float &lowestPetHealth);
+
 struct SummoningCastResult
 {
     bool succeeded = false;
@@ -50,9 +53,12 @@ struct SummoningCastResult
 // Swarm and Greater Summoning add their timed pets. In a co-op guest's trial cast the world calls change nothing.
 SummoningCastResult castSummoningSpell(Party &party, IGameplayWorldRuntime &world, const SummoningSpellCast &cast);
 
+// The cost shown for a sustained summon. Empty for spells paid per cast.
+std::string summoningReservationText(const Party &party, uint32_t spellId);
+
 // The spellbook's computed line of a Summoning spell (the gold line other spells' damage takes): what the member's cast
 // would give now, at its own skill and mastery: the creature a summon calls (its HP, blow, armour and the resistance its
-// mastery adds; a Grandmaster's pair), the ward, the heal, Empower's and Spirit Link's share and time, Bulwark's time,
+// mastery adds; a pair from Expert), the ward, the heal, Empower's and Spirit Link's share and time, Bulwark's time,
 // Sacrifice's blast from its creature now, Conjure Swarm's minions and the champion. Empty for Swap, any other spell,
 // or without the layer, the skill or the creature.
 std::string summoningSpellPreview(

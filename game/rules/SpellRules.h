@@ -19,6 +19,17 @@ struct SpellbookSkin;
 struct SpellEntry;
 class SpellTable;
 
+// Active combat buffs a summon shares with its owner. Flat armour and resistances use the common buff slots.
+struct PetBuffs
+{
+    int meleeDamage = 0;
+    double meleeMultiplier = 1.0;
+    float haste = 1.0f;
+    double regeneration = 0.0;
+    double missileDamageTaken = 1.0;
+    double magicDamageTaken = 1.0;
+};
+
 // A buff spell cast under rules that make buffs auras (MAW).
 enum class AuraCastResult : uint8_t
 {
@@ -212,6 +223,7 @@ public:
     // Whether Protection from Magic's charges also add to every resistance. Standard: yes; MAW: no, its charges are
     // only a count (SPL-3).
     virtual bool protectionFromMagicRaisesResistances() const;
+    virtual PetBuffs petBuffs(const Party &party, size_t memberIndex, int maxHp) const;
     // The most spell points the first Power Draw on a spellcasting monster returns, for a cast of this cost.
     // Standard: 30; MAW: twice the cost (ArcaneSpellRules.h).
     virtual int powerDrawRefundCap(int manaCost) const;

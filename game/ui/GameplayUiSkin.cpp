@@ -276,14 +276,8 @@ void renderMeterGlow(GameplayScreenRuntime &context, const GameplayResolvedHudLa
     }
 }
 
-void renderReservedArc(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect,
-    float strokeWidth, float startDegrees, float sweepDegrees, float begin, bool health)
+std::optional<GameplayHudTextureHandle> reservedMeterTexture(GameplayScreenRuntime &context, bool health)
 {
-    begin = std::clamp(begin, 0.0f, 1.0f);
-    if (begin >= 1 || rect.width <= 0 || rect.height <= 0)
-    {
-        return;
-    }
     GameplayUiRuntime &runtime = context.gameplayUiRuntime();
     const std::string name = health ? "__obsidian_reserved_hp__" : "__obsidian_reserved_sp__";
     constexpr const char *pSignature = "reserved-hatch-v1";
@@ -316,6 +310,18 @@ void renderReservedArc(GameplayScreenRuntime &context, const GameplayResolvedHud
             runtime.setDynamicHudTextureContentSignature(name, pSignature);
         }
     }
+    return texture;
+}
+
+void renderReservedArc(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect,
+    float strokeWidth, float startDegrees, float sweepDegrees, float begin, bool health)
+{
+    begin = std::clamp(begin, 0.0f, 1.0f);
+    if (begin >= 1 || rect.width <= 0 || rect.height <= 0)
+    {
+        return;
+    }
+
     // The band's length on screen, so a tile spans one stroke width and the stripes stay at 45 degrees.
     constexpr int Steps = 32;
     float length = 0;
@@ -334,10 +340,10 @@ void renderReservedArc(GameplayScreenRuntime &context, const GameplayResolvedHud
         previousY = y;
     }
     const float stroke = strokeWidth * rect.scale;
-    if (texture)
+    if (const auto texture = reservedMeterTexture(context, health))
     {
-        runtime.submitHudTexturedArc(texture->textureHandle, rect, stroke, startDegrees, sweepDegrees, begin, 1,
-            std::max(1.0f, length / stroke));
+        context.gameplayUiRuntime().submitHudTexturedArc(texture->textureHandle, rect, stroke, startDegrees,
+            sweepDegrees, begin, 1, std::max(1.0f, length / stroke));
     }
 }
 

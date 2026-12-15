@@ -18,6 +18,7 @@ public:
     {
         uint32_t spellId = 0;
         float radius = 0.0f;
+        std::optional<bx::Vec3> petMovePoint;
         uint32_t ringColorAbgr = 0;
         uint32_t baseColorAbgr = 0;
         uint32_t accentColorAbgr = 0;
@@ -36,10 +37,9 @@ public:
         float cursorX,
         float cursorY);
 
-    // The ground marker of a spell waiting for its point: Meteor Shower, Starburst, Arcane Cage and Warding Rune
-    // (their reach at the caster's mastery, from the party); none for the others.
+    // Spell previews and the short-lived marker for a confirmed pet order.
     static std::optional<AreaMarkerVisualPolicy> resolveAreaMarkerVisualPolicy(
-        const GameplayScreenState::PendingSpellTargetState &pendingSpellCast,
+        const GameplayScreenState &screen,
         const Party *pParty);
 };
 } // namespace OpenYAMM::Game

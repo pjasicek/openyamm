@@ -23,6 +23,7 @@ Abbreviations: **KB** `game/app/KeyboardBindings.cpp` (default bindings), **TC**
 | MAW: Gather loot | G (KB:103) | the corpses' loot one by one instead | **done 2026-12-10** (user's choice): a tap or click on the map progress tab gathers as the key does (kills and crafting items, everything on a cleared map); on touch its hint reads "tap: loot all" |
 | MAW: Hold back masteries | H on the skills page (KB:112) | a MAW rule a touch player cannot use | a button on the skills page |
 | Co-op ping | `\` (KB:220) | co-op players cannot point | a button shown in co-op; chat needs the soft keyboard (see below) |
+| Summoner's pet orders | comma, period, semicolon, apostrophe, `[` (`pet_attack` ... `pet_recall`) | a Summoner could not order the pets | **done 2026-12-10** (phase 5 HUD, see "The pets' orders" below) |
 
 ## Awkward today
 
@@ -63,3 +64,22 @@ in the middle of the dimmed, paused screen with the five commands, Quick Save, Q
 stays open, showing the speed in use) and, under MAW, Unstuck; Close in the middle, a tap off the ring or Escape closes
 it. The key commands go through `GameInputSystem::pulseAction`, so they behave as their keys. Desktop: the console
 command `menuring` opens it for checks (the button itself shows on touch screens only).
+
+## The pets' orders (built 2026-12-10)
+
+While the party has a Summoner's pet (`GameplayPetHud`, `devdocs/plans/summoner_implementation/PHASE5_HUD.md`, T2 and
+the study's `touch_tb`):
+
+- The basebar's pet compartment sits at the bar's LEFT end on touch screens (at the right end it would meet Attack and
+  Spell on a 2:1 phone); the portraits keep their places, the bar grows left. The whole compartment is one tap target
+  (about 107 x 91 units): it shows the mode lit and Recall's cooldown, and a tap pauses and opens the menu ring's pet
+  page (`GameplayMenuRing::openPetOrders`: Defend, Stay, Follow and Recall on the diagonals, Recall with its cooldown,
+  the party's pets in the middle, Close below).
+- The Pet button (`OutdoorMobileButtonPet`, 80 units over Spell in the right thumb group) shows the mode's picture with
+  a claws pip: a tap is Attack (the crosshair's target, else the nearest hostile), a long press opens the same ring.
+  The context action's popup rises above it while it shows. It is a long-press zone (`GameplayTouchRole::HudLongPress`).
+- A solo run has the same Pet button and ring; its pet frames (right of the left column) open the ring on a tap.
+- The left column's lift (`touchPanelVerticalOffset`) measures the grown bar, so a group the wider bar would reach
+  rises over it as before.
+- Desktop preview for captures: `OPENYAMM_TOUCH_LAYOUT=1` loads `touch_controls.yml` and the touch forms
+  (`touchHudLayout()`); console `pethud ring` opens the pet page.

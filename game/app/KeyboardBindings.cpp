@@ -244,6 +244,8 @@ const std::array<KeyboardBindingDefinition, KeyboardActionCount> KeyboardBinding
         KeyboardBindingPage::Hidden, KeyboardBindingColumn::Left, 0, {}, true},
     {KeyboardAction::PetAggressive, "pet_aggressive", Engine::trNoop("Pets: Aggressive"), KeyboardBindingPage::Hidden,
         KeyboardBindingColumn::Left, 0, {}, true},
+    {KeyboardAction::PetMove, "pet_move", Engine::trNoop("Pets: Move To"), KeyboardBindingPage::Hidden,
+        KeyboardBindingColumn::Left, 0, {}, true},
 }};
 
 const std::array<KeyboardScancodeName, 98> KeyboardScancodeNames = {{

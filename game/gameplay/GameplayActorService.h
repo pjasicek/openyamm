@@ -209,7 +209,8 @@ public:
         int defaultMoveSpeed,
         float slowMoveMultiplier,
         bool darkGraspActive) const;
-    float effectiveRecoveryProgressMultiplier(const GameplayActorSpellEffectState &state) const;
+    float effectiveRecoveryProgressMultiplier(
+        const GameplayActorSpellEffectState &state, float ownerHaste = 1.0f) const;
     int effectiveAttackDamageBonus(
         GameplayActorAttackAbility ability,
         const GameplayActorSpellEffectState &state) const;

@@ -972,6 +972,7 @@ public:
     std::optional<GameplayPlayerBody> takeActingBodyOrder() override;
     std::vector<std::vector<uint8_t>> takeReplicaWorldCalls() override;
     void replicaPetOrder(uint8_t command, uint32_t targetActorId, float targetDistance) override;
+    void replicaPetMove(const GameplayWorldPoint &point) override;
     void setReplicaDryRun(bool dryRun) override;
     std::vector<ReplicaPositionTrigger> takeReplicaPositionTriggers() override;
     bool executeReplicaPositionTrigger(const ReplicaPositionTrigger &trigger, const GameplayPlayerBody &body) override;

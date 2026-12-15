@@ -535,7 +535,7 @@ talents:
     max_rank: 1
     icon_item: talent_twin_bond
     requires: master
-    text: "At Master you keep two pets, as a Grandmaster does (each at the pair's share)"
+    text: "At Master you can call two beasts or two fiends, as a Grandmaster can"
   # The value is the minutes between two saves (5, 4, 3); the cooldown is saved with the talents' others.
   - id: last_stand
     name: Last Stand

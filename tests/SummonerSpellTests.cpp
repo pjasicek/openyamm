@@ -198,9 +198,9 @@ TEST_CASE("Summoning spell numbers: Standard's and MAW's blocks and the pure rul
 {
     const Spell::Numbers &standard = Spell::numbers(false);
     const Spell::Numbers &maw = Spell::numbers(true);
-    CHECK_EQ(standard.wardShare, doctest::Approx(0.4));
+    CHECK_EQ(standard.wardShare, doctest::Approx(0.85));
     CHECK_EQ(standard.wardSeconds, doctest::Approx(30.0f));
-    CHECK_EQ(standard.mendShare, doctest::Approx(0.6));
+    CHECK_EQ(standard.mendShare, doctest::Approx(1.6));
     CHECK_EQ(standard.spiritLinkSeconds, doctest::Approx(60.0f));
     CHECK_EQ(standard.bulwarkRadius, doctest::Approx(768.0f));
     CHECK_EQ(standard.sacrificeRadius, doctest::Approx(512.0f));
@@ -266,10 +266,8 @@ TEST_CASE("Summoning spell numbers: Standard's and MAW's blocks and the pure rul
     CHECK_EQ(Spell::absorbByWard(ward, 0), 0);
     CHECK_EQ(ward, 5);
 
-    // MAW's Ward and Mend are smaller (phase 7: its pets are a smaller share of its anchor); everything else is MAW's
-    // as Standard's.
-    CHECK_EQ(maw.wardShare, doctest::Approx(0.13));
-    CHECK_EQ(maw.mendShare, doctest::Approx(0.2));
+    CHECK_EQ(maw.wardShare, standard.wardShare);
+    CHECK_EQ(maw.mendShare, standard.mendShare);
     CHECK_EQ(maw.swarmShare, doctest::Approx(standard.swarmShare));
     CHECK_EQ(maw.championShare, doctest::Approx(standard.championShare));
     CHECK_EQ(maw.sacrificeShare, standard.sacrificeShare);
@@ -374,6 +372,10 @@ TEST_CASE("MAW: the timed pets reserve no spell points")
 {
     MawRules maw(RulesetOptions{}, MawMapLevels{});
     Party party = spellParty(SkillMastery::Grandmaster, &maw.gameRules());
+    CHECK_EQ(summoningReservationText(party, spellIdValue(SpellId::SummonBeast)), "20%");
+    CHECK_EQ(summoningReservationText(party, spellIdValue(SpellId::SummonFiend)), "20%");
+    CHECK(summoningReservationText(party, spellIdValue(SpellId::SummonConjureSwarm)).empty());
+    CHECK(summoningReservationText(party, spellIdValue(SpellId::SummonWardAlly)).empty());
     REQUIRE(summonPet(party, 0, LocalPlayer, SummonedPetKind::Beast, SkillMastery::Grandmaster, spellMonsters())
                 .summoned);
     const int reserved = party.rules().spells.reservedSpellPoints(party, 0);
@@ -411,7 +413,7 @@ TEST_CASE("Ward, Mend, Empower and Spirit Link on the caster's pets; their timer
         CHECK_EQ(scaling->maw, maw);
         const std::array<double, 4> &steps = party.summonerPetTable()->masteryStep;
         const int ward = Spell::anchoredAmount(Spell::numbers(maw).wardShare * steps[0], scaling->anchorHp, 10,
-            scaling->skillPercent, scaling->personalityFactor);
+            scaling->skillPercent, scaling->statFactor);
         CHECK_GT(ward, 1);
         REQUIRE(castSummoningSpell(party, world, castOf(SpellId::SummonWardAlly, SkillMastery::Normal)).succeeded);
         CHECK_EQ(party.summonedPets()[0].wardHp, ward);
@@ -424,7 +426,7 @@ TEST_CASE("Ward, Mend, Empower and Spirit Link on the caster's pets; their timer
 
         // A Grandmaster's ward is the larger (step 1.2) and replaces it.
         const int grandWard = Spell::anchoredAmount(Spell::numbers(maw).wardShare * steps[3], scaling->anchorHp, 10,
-            scaling->skillPercent, scaling->personalityFactor);
+            scaling->skillPercent, scaling->statFactor);
         CHECK_GT(grandWard, ward);
         REQUIRE(castSummoningSpell(party, world, castOf(SpellId::SummonWardAlly, SkillMastery::Grandmaster)).succeeded);
         CHECK_EQ(party.summonedPets()[0].wardHp, grandWard);
@@ -438,7 +440,7 @@ TEST_CASE("Ward, Mend, Empower and Spirit Link on the caster's pets; their timer
         party.summonedPets()[1].currentHp = 1;
         REQUIRE(castSummoningSpell(party, world, castOf(SpellId::SummonMendAlly, SkillMastery::Normal)).succeeded);
         const int mend = Spell::anchoredAmount(Spell::numbers(maw).mendShare * steps[0], scaling->anchorHp, 10,
-            scaling->skillPercent, scaling->personalityFactor);
+            scaling->skillPercent, scaling->statFactor);
         REQUIRE_EQ(world.heals.size(), 1u);
         CHECK_EQ(world.heals[0], std::pair<size_t, int>(beastBody, mend));
         CHECK_EQ(party.summonedPets()[1].currentHp, std::min(party.summonedPets()[1].maxHp, 1 + mend));
@@ -778,12 +780,13 @@ TEST_CASE("the spellbook's line of the Summoning spells: the caster's creature, 
     { return summoningSpellPreview(party, 0, spellIdValue(spellId), monsters); };
 
     const Party expert = spellParty(SkillMastery::Expert);
+    CHECK(summoningReservationText(expert, spellIdValue(SpellId::SummonBeast)).empty());
     const SummonedPet bear = referencePet(SkillMastery::Expert, SummonedPetKind::Beast, 949, nullptr);
     const std::string beast = preview(expert, SpellId::SummonBeast);
     CAPTURE(beast);
     CHECK(beast.starts_with("Bear: " + std::to_string(bear.maxHp) + " HP, " + std::to_string(bear.damage)
         + " damage a blow, armour " + std::to_string(bear.armorClass) + "; resistances +10."));
-    CHECK(beast.find("Two at once") == std::string::npos);
+    CHECK(beast.find("In a pair") != std::string::npos);
     CHECK(preview(expert, SpellId::SummonFiend).starts_with("Imp: "));
     CHECK(preview(spellParty(SkillMastery::Normal), SpellId::SummonFiend).empty());
     // A Novice's creature gains no resistance: the line says none.
@@ -792,12 +795,21 @@ TEST_CASE("the spellbook's line of the Summoning spells: the caster's creature, 
     CHECK(wolf.find("resistances") == std::string::npos);
     CHECK(preview(expert, SpellId::SummonSwap).empty());
 
+    Party buffed = spellParty(SkillMastery::Expert);
+    const std::string imp = preview(buffed, SpellId::SummonFiend);
+    buffed.applyPartyBuff(PartyBuffId::Heroism, 60, 12, 51, 5, SkillMastery::Expert, 0);
+    CHECK_EQ(preview(buffed, SpellId::SummonFiend), imp);
+    buffed.applyPartyBuff(PartyBuffId::Stoneskin, 60, 17, 38, 5, SkillMastery::Expert, 0);
+    CHECK_NE(preview(buffed, SpellId::SummonFiend), imp);
+    CHECK(preview(buffed, SpellId::SummonBeast).find(std::to_string(bear.damage + 12)
+        + " damage a blow, armour " + std::to_string(bear.armorClass + 17)) != std::string::npos);
+
     // A Grandmaster keeps two: their share too.
     const Party grand = spellParty(SkillMastery::Grandmaster);
     const std::string elemental = preview(grand, SpellId::SummonBeast);
     CAPTURE(elemental);
     CHECK(elemental.starts_with("Earth Elemental: "));
-    CHECK(elemental.find("\nTwo at once: ") != std::string::npos);
+    CHECK(elemental.find("\nIn a pair, ") != std::string::npos);
 
     // Ward and Mend at the caster's mastery, as its cast gives them (the pets' steps: Expert 0.8, Grandmaster 1.2).
     const std::optional<SummonerScaling> scaling = summonerScaling(expert, 0, monsters);
@@ -806,7 +818,7 @@ TEST_CASE("the spellbook's line of the Summoning spells: the caster's creature, 
     const auto amount = [&scaling](double share)
     {
         return std::to_string(Spell::anchoredAmount(share, scaling->anchorHp, scaling->skillLevel,
-            scaling->skillPercent, scaling->personalityFactor));
+            scaling->skillPercent, scaling->statFactor));
     };
     CHECK_EQ(preview(expert, SpellId::SummonWardAlly),
         "Ward: " + amount(Spell::numbers(false).wardShare * steps[1]) + " HP on each creature for 30 s.");

@@ -7,6 +7,7 @@
 #include "game/app/GameSession.h"
 #include "game/debug/GameplayDebugTrace.h"
 #include "game/gameplay/GameplayDialogContextBuilder.h"
+#include "game/rules/MonsterInspect.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayHeldItemController.h"
@@ -2245,7 +2246,7 @@ void IndoorGameView::updateActorInspectOverlayState(int width, int height, const
                 ? actorState.rulesetFacts.level
                 : pStats->level;
             const SpeechId speechId = GameMechanics::resolveIdentifyMonsterSpeech(
-                pParty->rules().skills.identifyMonsterReveal(*pParty, monsterLevel),
+                actorInspectReveal(pParty, monsterLevel, actorState.petKind),
                 *pMember,
                 monsterLevel);
 

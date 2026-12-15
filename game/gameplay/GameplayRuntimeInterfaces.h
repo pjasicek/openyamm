@@ -314,8 +314,7 @@ struct GameplayRuntimeActorState
     // The body of a Summoner's pet and the player whose party it serves (SummonerPetRuntime); None for other actors.
     SummonedPetKind petKind = SummonedPetKind::None;
     PlayerId petOwnerPlayer = LocalPlayer;
-    // A pet's resistance on top of each of its row's, from its summoner's Summoning mastery (petBodyResistance).
-    int petResistanceBonus = 0;
+    PetBodyNumbers petNumbers;
     int currentHp = 0;
     int maxHp = 0;
     // What the ruleset resolved for the actor (empty under Standard).
@@ -1557,6 +1556,9 @@ public:
         (void)command;
         (void)targetActorId;
         (void)targetDistance;
+    }
+    virtual void replicaPetMove(const GameplayWorldPoint &)
+    {
     }
     virtual bool turnBasedActorActionInProgress() const
     {

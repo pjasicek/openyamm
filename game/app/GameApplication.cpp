@@ -3541,7 +3541,7 @@ void GameApplication::registerDebugConsoleCommands()
             // The same commands' forms that only show something have no argument or a showing one.
             const bool shows = args.empty() || first == "list" || first == "show" || first == "get" || first == "dump"
                 || first == "count" || first == "sheet" || first == "search" || first == "trace";
-            // `actor pets` is the player's Attack command (pet_attack), which goes to the host as the key's does.
+            // `actor pets` sends the player's Attack or Move To order through the same path as the keys.
             const bool refused = (world && !shows)
                 || (command.name == "actor" && !shows && first != "pets")
                 || (command.name == "time" && !args.empty())
@@ -6217,6 +6217,7 @@ void GameApplication::registerDebugConsoleCommands()
             " | actor kill <radius> | actor remaining"
             " | actor behavior [<index> <behavior-id>] | actor damage <index|last|last-N> <amount> [tier] [crit]"
             " | actor immobile <index|last> on|off | actor pets <index|last|last-N>"
+            " | actor pets move <x> <y> <z>"
             " | actor shield <index|last> [points] | actor blink <index|last> | actor charge <index|last>"
             " | actor cast <index|last> <spell-id> [skill] [mastery]"
             " | actor frenzy <index|last> | actor detonate <index|last>",
@@ -6423,6 +6424,19 @@ void GameApplication::registerDebugConsoleCommands()
                 return commandResult(true, "Shield "
                     + std::to_string(int(pShields->shieldPoints(size_t(*parsedIndex)))) + " (was "
                     + std::to_string(int(std::lround(state.shield.fraction * 100.0f))) + "%)");
+            }
+            if (context.args.size() == 5 && toLowerCopy(context.args[0]) == "pets"
+                && toLowerCopy(context.args[1]) == "move")
+            {
+                IGameplayWorldRuntime *pWorld = activeGameplayWorld();
+                const std::optional<float> x = parseFloatArgument(context.args[2]);
+                const std::optional<float> y = parseFloatArgument(context.args[3]);
+                const std::optional<float> z = parseFloatArgument(context.args[4]);
+                if (!pWorld || !x || !y || !z || !movePetsTo(*pWorld, {*x, *y, *z}))
+                {
+                    return commandResult(false, "Usage: actor pets move <x> <y> <z> (visible ground in range)");
+                }
+                return commandResult(true, "Pets moving.");
             }
             if (context.args.size() == 2 && toLowerCopy(context.args[0]) == "pets")
             {
@@ -18154,6 +18168,10 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
                            {
                                runTourConsoleLine(line, "Menu tour console: ");
                            });
+    const Party *pPetParty = m_gameSession.gameplayScreenRuntime().partyReadOnly();
+    m_gameInputSystem.applyPetMoveShortcut(pPetParty && !pPetParty->summonedPets().empty()
+        && !m_gameSession.gameplayScreenState().pendingSpellTarget().active
+        && !m_gameSession.gameplayScreenRuntime().heldInventoryItem().active);
     m_gameSession.bindCurrentGameplayInputFrame(&m_gameInputSystem.frame());
     recordFrameDiagnostics(m_framePerformanceDiagnostics.inputNanoseconds, inputBeginTickCount);
 

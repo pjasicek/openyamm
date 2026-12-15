@@ -1,5 +1,6 @@
 #include "engine/AssetFileSystem.h"
 #include "game/app/GameSession.h"
+#include "game/coop/ReplicaWorldCalls.h"
 #include "game/data/GameDataLoader.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayActionController.h"
@@ -7,11 +8,13 @@
 #include "game/gameplay/GameplayInteractionController.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/party/SpellIds.h"
+#include "game/party/SummonerPets.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/SpellRules.h"
 #include "game/ui/GameplayOverlayAdapters.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplaySoloHud.h"
+#include "game/ui/GameplaySpellTargetingOverlayRenderer.h"
 #include "game/ui/GameplayUiRuntime.h"
 #include "tests/PartySpellTestHarness.h"
 
@@ -238,6 +241,92 @@ public:
 
     int casts = 0;
 };
+}
+
+TEST_CASE("Summoner Move To immediately marks a safe point and orders both pets without casting")
+{
+    using namespace OpenYAMM;
+    using namespace OpenYAMM::Game;
+    struct PetWorld : Tests::PartySpellTestWorldRuntime
+    {
+        std::optional<bx::Vec3> spellActionGroundTargetPoint(float x, float y) const override
+        {
+            return bx::Vec3{x * 3, y, 80};
+        }
+
+        std::optional<float> walkerFloorHeight(float, float, float) const override
+        {
+            return 12.0f;
+        }
+
+        bool hasClearLineBetween(const GameplayWorldPoint &, const GameplayWorldPoint &to) const override
+        {
+            return to.x > 0;
+        }
+    } world;
+
+    const SummonerPetTable table;
+    Party party;
+    party.seed(Tests::createSpellRegressionPartySeed());
+    world.bindParty(&party);
+    world.setPartyPosition(0, 0, 0);
+    GameDataRepository data;
+    GameSession session;
+    session.bindDataRepository(&data);
+    session.bindActiveWorldRuntime(&world);
+    party.setSummonerPetTable(&table);
+    party.summonedPets().resize(2);
+    party.setPetAttackActorId(42);
+    GameplayScreenRuntime &screen = session.gameplayScreenRuntime();
+    GameSettings settings;
+    screen.bindSettings(&settings);
+    StartingSceneAdapter scene;
+    screen.bindSceneAdapter(&scene);
+    GameplayScreenState &state = session.gameplayScreenState();
+    GameplayInputFrame input = {};
+    input.screenWidth = 1600;
+    input.screenHeight = 900;
+    input.pointerX = 600;
+    input.pointerY = 350;
+    input.actions[keyboardActionIndex(KeyboardAction::PetMove)].pressed = true;
+    GameplayInteractionController::updateWorldInteractionFrame(state, session.overlayInteractionState(),
+        screen, session.gameplaySpellService(), input, {}, false);
+
+    CHECK_FALSE(state.pendingSpellTarget().active);
+    const auto marker = GameplaySpellTargetingOverlayRenderer::resolveAreaMarkerVisualPolicy(state, &party);
+    REQUIRE(marker);
+    REQUIRE(marker->petMovePoint);
+    CHECK_EQ(marker->petMovePoint->x, 1800);
+    CHECK_EQ(marker->petMovePoint->y, 350);
+    CHECK_EQ(marker->petMovePoint->z, 12);
+    state.worldInteractionInputState().petMoveMarkerUntil = 0;
+    CHECK_FALSE(GameplaySpellTargetingOverlayRenderer::resolveAreaMarkerVisualPolicy(state, &party));
+    CHECK_EQ(scene.casts, 0);
+    CHECK_EQ(party.petAttackActorId(), 0u);
+    CHECK_EQ(party.petMode(), PetMode::Defend);
+    for (const SummonedPet &pet : party.summonedPets())
+    {
+        CHECK_FALSE(pet.hasStayPoint);
+        REQUIRE(pet.move);
+        CHECK_EQ(pet.move->x, 1800);
+        CHECK_EQ(pet.move->y, 350);
+        CHECK_EQ(pet.move->z, 12);
+    }
+
+    CHECK_FALSE(ReplicaWorldCalls::execute(world, ReplicaWorldCalls::petMove({-100, 0, 0})));
+    CHECK_FALSE(ReplicaWorldCalls::execute(world, ReplicaWorldCalls::petMove({9000, 0, 0})));
+    SummonedPet &first = party.summonedPets()[0];
+    REQUIRE(first.move);
+    CHECK_EQ(first.move->x, 1800);
+    party.setPetMode(PetMode::Stay);
+    first.hasStayPoint = true;
+    first.stayX = 123;
+    CHECK(ReplicaWorldCalls::execute(world, ReplicaWorldCalls::petMove({700, 0, 12})));
+    REQUIRE(first.move);
+    CHECK_EQ(first.move->x, 700);
+    CHECK_EQ(party.petMode(), PetMode::Stay);
+    CHECK(first.hasStayPoint);
+    CHECK_EQ(first.stayX, 123);
 }
 
 TEST_CASE("solo turn-based bow reserves the turn until the arms release one shot")

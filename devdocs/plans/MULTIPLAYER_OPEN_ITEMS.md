@@ -142,6 +142,7 @@ They fail in code this work did not change. Nobody has confirmed them against a 
 
 | Id | Item | Closed |
 | --- | --- | --- |
+| CO-246 | **A guest needs to tell the host where its pets should move.** | 2026-12-15. Protocol 34 adds the PetMove world call. The host checks the ground, range and line of sight from the guest's position before sending that party's pets on a temporary trip. Their stance and Stay points are preserved. No save format change. |
 | CO-245 | **MAW Remove Curse overlooked a wounded teammate without a curse.** | 2026-12-13. Aimed and automatic targeting consult the caster's rules for healing as well as the condition. `net_maw_remove_curse.yml` |
 | CO-244 | **A guest Assassin and the host disagreed on available combo points.** | 2026-12-13. Protocol 33 carries half points in live characters and vitals. The merge accounts for guest melee gains, host projectile gains and finisher costs. `net_maw_assassin_combo.yml` and `CoopNetTests.cpp` |
 | CO-243 | **A monster could land a melee swing on a different player down the hall.** | 2026-12-13. Indoors and outdoors the monster keeps the original party until impact. The swing misses if that player leaves. `net_melee_target_indoor.yml` and `CoopRulesTests.cpp` |

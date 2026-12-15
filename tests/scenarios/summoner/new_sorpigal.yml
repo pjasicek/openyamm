@@ -1,0 +1,53 @@
+id: summoner_new_sorpigal
+title: Level five Expert summons defend their owner in New Sorpigal
+world: mm6
+mode: faithful
+tags: [summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo:maw"
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 5
+            skills:
+              - {name: Summoning, level: 4, mastery: 2}
+            equipment: {}
+            battle_orders:
+              fallback: hold
+              orders:
+                - {spell: Mend Ally, ally_hp_below: 65}
+                - {spell: Summon Beast}
+                - {spell: Summon Fiend}
+                - {spell: Ward Ally}
+                - {spell: Empower Ally}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  # The two pets reserve 20% each. Ward then spends 4 SP and Empower spends 15.
+  - assert: {member_points: {spell_points_min: 36, spell_points_max: 36}}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {member_points: {spell_points_min: 28, spell_points_max: 28}}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {member_points: {spell_points_min: 21, spell_points_max: 21}}
+  - press_action: {action: attack}
+  - assert: {member_points: {spell_points_min: 17, spell_points_max: 17}}
+  - advance_runtime: {seconds: 3.0}
+  - press_action: {action: attack}
+  - assert: {member_points: {spell_points_min: 2, spell_points_max: 2}}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {summoned_pets: {count: 2, warded: true, empowered: true}}
+  - spawn_actor: {monster_id: 550, x: -9100, y: -11140, z: 200}
+  - spawn_actor: {monster_id: 550, x: -9100, y: -11035, z: 200}
+  - spawn_actor: {monster_id: 551, x: -9100, y: -10930, z: 200}
+  - spawn_actor: {monster_id: 552, x: -9100, y: -10825, z: 200}
+  - assert: {actor_count: {hostile: true, near: [-9728, -11319, 3000], min: 4}}
+  - advance_runtime: {seconds: 30.0}
+  - assert: {actor_count: {hostile: true, near: [-9728, -11319, 3000], max: 0}}
+  - assert: {summoned_pets: {count: 2, bodies: 2, report: true}}
+  - assert: {member_points: {member_index: 0, health_min: 1}}

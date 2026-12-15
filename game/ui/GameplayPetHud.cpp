@@ -688,7 +688,7 @@ std::vector<GameplayPetHud::PetView> GameplayPetHud::memberPets(GameplayScreenRu
         return result;
     }
 
-    const size_t cap = memberPetCap(*pParty, memberIndex, pSkill->mastery);
+    const size_t cap = summonerPetCap(pSkill->mastery);
     // A solo Summoner's Swift Return shortens the wait.
     const float total = pTable->rulesetRow(pParty->rules().monsters.petRulesetRow()).cooldownSeconds
         * (MawSoloTalents::commandTalentsApply(*pParty) ? MawSoloTalents::swiftReturnScale(*pMember) : 1.0f);

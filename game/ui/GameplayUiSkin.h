@@ -100,8 +100,8 @@ std::optional<GameplayHudTextureHandle> coloredMeterTexture(const GameplayScreen
 void renderArcGlow(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect,
     float strokeWidth, float startDegrees, float sweepDegrees, uint32_t color);
 void renderMeterGlow(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect, uint32_t color);
-// The share of a portrait gauge held by auras: a dark hatched band from `begin` to the end of the arc (green-tinted
-// on the HP arc, slate on the mana arc).
+// The same hatch marks reserved HP and SP on both the solo meters and the portrait arcs.
+std::optional<GameplayHudTextureHandle> reservedMeterTexture(GameplayScreenRuntime &context, bool health);
 void renderReservedArc(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect,
     float strokeWidth, float startDegrees, float sweepDegrees, float begin, bool health);
 // The gold mark across a gauge where its free pool ends, drawn over the fill.

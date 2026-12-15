@@ -27,8 +27,7 @@ steps:
   - clear_hostiles: {radius: 8000}
   - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
   - advance_runtime: {seconds: 1.0}
-  # A hurt the Mend below makes good at once: 10 of the Griffin's 125 HP (Mend heals 17 at level 20, pets.yml of
-  # calibration v2).
+  # One Mend restores the injured Griffin.
   - damage_actor: {all: true, monster_ids: [280], amount: 1}
   - advance_runtime: {seconds: 0.5}
   - assert:

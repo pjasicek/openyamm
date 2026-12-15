@@ -27,10 +27,10 @@ size_t masteryIndex(SkillMastery mastery)
     }
 }
 
-int anchoredAmount(double share, double anchorHp, int skillLevel, double skillPercent, double personalityFactor)
+int anchoredAmount(double share, double anchorHp, int skillLevel, double skillPercent, double statFactor)
 {
     const double skill = 1.0 + skillPercent / 100.0 * std::max(0, skillLevel);
-    return std::max(1, int(std::lround(share * std::max(0.0, anchorHp) * skill * std::max(0.0, personalityFactor))));
+    return std::max(1, int(std::lround(share * std::max(0.0, anchorHp) * skill * std::max(0.0, statFactor))));
 }
 
 float empowerSeconds(const Numbers &numbers, int skillLevel)

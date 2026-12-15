@@ -37,6 +37,7 @@ enum class Call : uint8_t
     CommandTalents = 21,
     InterruptActorWindUp = 22,
     AreaLook = 23,
+    PetMove = 24,
 };
 
 // More than any blow deals; a call beyond it is not a blow.
@@ -457,6 +458,13 @@ std::vector<uint8_t> petOrder(uint8_t command, uint32_t targetActorId, float tar
     return writer.take();
 }
 
+std::vector<uint8_t> petMove(const GameplayWorldPoint &point)
+{
+    Engine::ByteWriter writer = begin(Call::PetMove);
+    writePoint(writer, point);
+    return writer.take();
+}
+
 std::vector<uint8_t> commandTalents(uint32_t memberIndex, float frenzySeconds, uint32_t markActorId, float markSeconds)
 {
     Engine::ByteWriter writer = begin(Call::CommandTalents);
@@ -730,6 +738,12 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             const float seconds = reader.f32();
             return reader.ok() && actorIndex < actorCount && std::isfinite(seconds)
                 && worldRuntime.suspendActorShield(actorIndex, seconds);
+        }
+
+        case Call::PetMove:
+        {
+            const GameplayWorldPoint point = readPoint(reader);
+            return reader.ok() && finitePoint(point) && movePetsTo(worldRuntime, point);
         }
 
         case Call::PetOrder:

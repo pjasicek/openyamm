@@ -1,6 +1,7 @@
 #include "game/rules/SpellRules.h"
 
 #include "game/party/Party.h"
+#include "game/party/SpellCooldowns.h"
 #include "game/party/SpellIds.h"
 #include "game/rules/ArcaneSpellRules.h"
 #include "game/rules/BossAffixes.h"
@@ -196,6 +197,36 @@ size_t SpellRules::extraPermanentWisps(SkillMastery) const
 bool SpellRules::protectionFromMagicRaisesResistances() const
 {
     return true;
+}
+
+PetBuffs SpellRules::petBuffs(const Party &party, size_t memberIndex, int) const
+{
+    PetBuffs buffs;
+    if (const PartyBuffState *pBuff = party.partyBuff(PartyBuffId::Heroism))
+    {
+        buffs.meleeDamage += pBuff->power;
+    }
+    for (CharacterBuffId id : {CharacterBuffId::Heroism, CharacterBuffId::Hammerhands})
+    {
+        if (const CharacterBuffState *pBuff = party.characterBuff(memberIndex, id))
+        {
+            buffs.meleeDamage += pBuff->power;
+        }
+    }
+    if (party.partyBuff(PartyBuffId::Haste) || party.characterBuff(memberIndex, CharacterBuffId::Haste))
+    {
+        buffs.haste = 1.5f;
+    }
+    if (party.partyBuff(PartyBuffId::Shield) || party.characterBuff(memberIndex, CharacterBuffId::Shield))
+    {
+        buffs.missileDamageTaken = 0.5;
+    }
+    if (const CharacterBuffState *pBuff = party.characterBuff(memberIndex, CharacterBuffId::Regeneration))
+    {
+        // Spread the owner's five-minute tick across the pet's continuous regeneration.
+        buffs.regeneration = 5.0 * std::max(1, pBuff->power) * GameSecondsPerCooldownSecond / 300.0;
+    }
+    return buffs;
 }
 
 bool SpellRules::fireSpikeReplacesOldest() const

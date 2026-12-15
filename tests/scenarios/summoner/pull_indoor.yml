@@ -1,0 +1,43 @@
+id: summoner.pull_indoor
+title: A soldier around a corner spots the bear and attacks while the party stays outside
+world: mm6
+mode: faithful
+tags: [summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: standard
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 5
+            skills:
+              - {name: Summoning, level: 4, mastery: 2}
+            equipment: {}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - load_map: {map: 6d01.blv}
+  - damage_actor: {all: true, amount: 100000}
+  - set_pose: {map: 6d01.blv, x: 672, y: 5840, z: 0, yaw_degrees: -90}
+  - advance_runtime: {seconds: 3}
+  - console: {line: "arena trace on"}
+  # The party cannot see west down the crossing. Only the bear will round the corner.
+  - spawn_actor: {monster_id: 4, x: -80, y: 4840, z: 0}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {ai_trace: {actor_index: last, event: target, target: pet, max_count: 0, report: true}}
+  - assert: {ai_trace: {actor_index: last, event: target, target: party, max_count: 0, report: true}}
+  - console: {line: "actor pets move 590 4780 0"}
+  - advance_runtime: {seconds: 5}
+  - assert: {ai_trace: {actor_index: last, decision: pursue, target: beast, min_count: 1, report: true}}
+  - assert: {ai_trace: {actor_index: last, decision: attack_melee, target: beast, min_count: 1, report: true}}
+  - assert: {ai_trace: {actor_index: last, event: target, target: party, max_count: 0, report: true}}
+  - assert: {summoned_pets: {mode: defend, count: 1, far_from_party: 750, fighting: true, report: true}}
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 6}
+  - assert: {summoned_pets: {mode: follow, near_party: 500, fighting: false, report: true}}
+  - assert: {actor_count: {monster_id: 4, near: [672, 5840, 800], min: 1}}

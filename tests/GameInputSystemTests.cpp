@@ -123,6 +123,41 @@ TEST_CASE("a right button bound to an action is that action's in play; screens a
     CHECK(frameAfterTap(walker, SDL_BUTTON_MIDDLE, true).rightMouseButton.held);
 }
 
+TEST_CASE("Shift right-click orders pets once and leaves ordinary inspect alone")
+{
+    for (SDL_Scancode shift : {SDL_SCANCODE_LSHIFT, SDL_SCANCODE_RSHIFT})
+    {
+        GameInputSystem system;
+        GameplayInputFrame &input = system.frame();
+        input.keyboardHeld[shift] = true;
+        input.rightMouseButton = {true, true, false};
+        system.applyPetMoveShortcut(true);
+        CHECK(input.rightMouseButton.pressed);
+
+        system.setRightButtonInPlay(true);
+        system.applyPetMoveShortcut(false);
+        CHECK(input.rightMouseButton.pressed);
+        CHECK_FALSE(input.action(KeyboardAction::PetMove).pressed);
+
+        system.applyPetMoveShortcut(true);
+        CHECK(input.action(KeyboardAction::PetMove).pressed);
+        CHECK_FALSE(input.rightMouseButton.held);
+
+        input = {};
+        input.rightMouseButton.held = true;
+        system.applyPetMoveShortcut(true);
+        CHECK_FALSE(input.action(KeyboardAction::PetMove).pressed);
+        CHECK_FALSE(input.rightMouseButton.held);
+
+        input.rightMouseButton.released = true;
+        system.applyPetMoveShortcut(true);
+        input.rightMouseButton = {true, true, false};
+        system.applyPetMoveShortcut(true);
+        CHECK(input.rightMouseButton.pressed);
+        CHECK_FALSE(input.action(KeyboardAction::PetMove).pressed);
+    }
+}
+
 TEST_CASE("game input discards queued taps when input is blocked or a screen suppresses the mouse")
 {
     GameInputSystem inputSystem;

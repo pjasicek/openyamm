@@ -23,6 +23,8 @@ struct PetActorOrders
     SummonedPetKind role = SummonedPetKind::Beast;
     // pet_attack: the actor every pet of the party goes for, 0 for none.
     uint32_t attackActorId = 0;
+    uint32_t assistActorId = 0;
+    float ownerHaste = 1.0f;
     // Its summoner's feet and facing (radians, the world's yaw), and its place among the summoner's pets (0 or 1: the
     // side it keeps).
     float ownerX = 0.0f;
@@ -30,7 +32,10 @@ struct PetActorOrders
     float ownerZ = 0.0f;
     float ownerYawRadians = 0.0f;
     uint32_t slot = 0;
-    // Stay: where it holds.
+    // Move To overrides the home point until arrival or melee contact, leaving mode unchanged.
+    bool movingToPoint = false;
+    uint32_t interceptedBy = 0;
+    // Where to walk for Move To, otherwise the Stay anchor.
     float stayX = 0.0f;
     float stayY = 0.0f;
     float stayZ = 0.0f;
@@ -60,6 +65,8 @@ struct PetActorOrders
     // pets.yml melee_reach_height: how far above a walking melee pet's head a monster's feet may be for its blow.
     float meleeReachHeight = 128.0f;
 };
+
+inline constexpr float PetFollowStartShare = 0.25f;
 
 // A pet body's reach (petReaches): whether it flies or shoots, its feet and its height.
 struct PetReach
@@ -141,6 +148,7 @@ struct PetThreat
 struct PetThreatTrace
 {
     float seconds = 0.0f;
+    uint32_t pursuedPetId = 0;
 };
 
 using PetThreatMemory = std::unordered_map<uint32_t, PetThreatTrace>;
@@ -152,7 +160,7 @@ std::vector<PetThreat> collectPetThreats(const ActorAiFrameFacts &facts, PetThre
 // Whom a pet fights now (0: no one), by the party's order and its kind: Follow none; the Attack command its actor
 // while it lives and stays within the leash of the party (a Fiend only within its range; `attackEnded` when it is
 // gone or past the leash); Defend a Beast the threats in melee with a member or a pet, else the nearest within the
-// guard radius of the party, a Fiend the threats within its range (shooters first); Stay a Beast the threats within
+// guard radius of the party, a Fiend the party's target or the nearest threat in range. Stay takes threats within
 // stayReach of its stay point, a Fiend those in its range. Defend's threats are aggressive, seen by the party (or
 // attacking a pet: in melee with one, or shooting one along a clear line; a melee monster merely chasing a pet out of
 // the party's sight is waited for) and within the engage radius of the party; Stay's are aggressive. Aggressive picks

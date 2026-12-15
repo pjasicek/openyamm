@@ -14,10 +14,10 @@ enum class SkillMastery;
 // spells.txt rows (MAW: its rulesets/maw/spells.txt patch); the pets' own numbers and their pool are pets.yml's.
 // Starting points: phase 7 calibrates them in the solo and party simulations.
 //
-// Amounts that scale "from skill and Personality" are shares of the ruleset's pet anchor HP at the summoner's level
+// Ward and Mend scale from the ruleset's pet anchor HP at the summoner's level
 // (pets.yml: MAW's expected character, Standard's median monster), so they follow the ruleset as the pets do, times
 // (1 + skill x skill_percent / 100), the cast's mastery step (pets.yml mastery_step: Novice 0.6 to Grandmaster 1.2, the
-// shares below being Master's) and the Personality factor of pets.yml. Seconds are real seconds (world time over
+// shares below being Master's) and the combined stat factor. Seconds are real seconds (world time over
 // 30, as spell cooldowns count: Party::advanceTimedStates), so a turn-based turn runs them by its 1.66 s.
 namespace SummoningSpell
 {
@@ -60,9 +60,9 @@ struct Numbers
 };
 
 inline constexpr Numbers StandardNumbers = {
-    .wardShare = 0.4,
+    .wardShare = 0.85,
     .wardSeconds = 30.0f,
-    .mendShare = 0.6,
+    .mendShare = 1.6,
     .empowerBaseSeconds = 30.0f,
     .empowerSecondsPerSkill = 1.0f,
     .empowerDamagePercent = {20, 20, 30, 40},
@@ -81,13 +81,11 @@ inline constexpr Numbers StandardNumbers = {
     .championScale = 1.5f,
 };
 
-// MAW: as Standard (its anchor and stat factors already differ), but a smaller link: MAW's monsters hit in spikes
-// that would empty a pet at once; and smaller Ward and Mend (phase 7 calibration): MAW's pets have a fraction of the
-// anchor (pets.yml rulesets.maw), and Ward and Mend keep to about a seventh of a Master's Beast.
+// MAW uses a smaller Spirit Link share because of its damage spikes.
 inline constexpr Numbers MawNumbers = {
-    .wardShare = 0.13,
+    .wardShare = 0.85,
     .wardSeconds = 30.0f,
-    .mendShare = 0.2,
+    .mendShare = 1.6,
     .empowerBaseSeconds = 30.0f,
     .empowerSecondsPerSkill = 1.0f,
     .empowerDamagePercent = {20, 20, 30, 40},
@@ -110,8 +108,8 @@ const Numbers &numbers(bool maw);
 // Novice to Grandmaster as 0-3 (None counts as Novice).
 size_t masteryIndex(SkillMastery mastery);
 
-// A share of the anchor HP, scaled by skill (skillPercent a point) and the Personality factor; at least 1.
-int anchoredAmount(double share, double anchorHp, int skillLevel, double skillPercent, double personalityFactor);
+// A share of the anchor HP, scaled by skill (skillPercent a point) and the combined stat factor; at least 1.
+int anchoredAmount(double share, double anchorHp, int skillLevel, double skillPercent, double statFactor);
 float empowerSeconds(const Numbers &numbers, int skillLevel);
 int empowerDamagePercent(const Numbers &numbers, SkillMastery mastery);
 // A pet's blow with Empower Ally's percent on it.

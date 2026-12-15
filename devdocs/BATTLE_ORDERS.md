@@ -205,7 +205,10 @@ Where it is set:
   - There are starting plans and Copy from another member:
     - Fighter: no orders;
     - Archer: shoot beyond melee reach;
-    - Caster: the strongest known single-target missile;
+    - Caster uses known spells in this order. Mend Ally below 65% pet HP, call a missing Beast then a missing Fiend,
+      Ward Ally, Empower Ally, then the strongest known single-target missile. The weapon fallback still applies.
+      Pet care checks only the caster's living pets. Ward and Empower wait until at least one pet lacks the effect.
+      Orders never call a duplicate or replace a living pet. Upkeep's healing and buff presets include pet care too.
     - Healer: Heal below 50 % and the cures, otherwise hold.
   - The frame is the Settings frame drawn as a nine-slice (`GameplayObsidianPainter::sliced`), so its corners stay
     sharp at any size.

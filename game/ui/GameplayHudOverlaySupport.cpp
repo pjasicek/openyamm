@@ -1891,6 +1891,14 @@ void GameplayHudOverlaySupport::updateSpellInspectOverlay(
         overlay.costLabel = Engine::localize(pClassBar->name);
         overlay.costText = ClassAbilities::costText(*pActiveMember, spellId);
     }
+    else if (pParty && overlay.manaCost == 0)
+    {
+        overlay.costText = summoningReservationText(*pParty, spellId);
+        if (!overlay.costText.empty())
+        {
+            overlay.costLabel = Engine::tr("Reserved");
+        }
+    }
 
     const SpellTooltipText text = pActiveMember != nullptr
         ? partySpellTooltip(*pParty, *pActiveMember, *pSpellEntry)

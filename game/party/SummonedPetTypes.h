@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 
 namespace OpenYAMM::Game
@@ -43,6 +44,8 @@ struct PetBodyNumbers
     int32_t armorClass = 0;
     int32_t level = 0;
     int32_t resistanceBonus = 0;
+    // Fire through Body in CombatDamageType order, in addition to the flat mastery bonus.
+    std::array<uint8_t, 7> resistanceBuffs = {};
     bool setsRulesetFacts = false;
     // Beast melee skips the target's armour roll. Damage resistance still applies.
     bool meleeAlwaysHits = false;

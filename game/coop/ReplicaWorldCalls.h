@@ -51,6 +51,7 @@ std::vector<uint8_t> dropHeldItem(const GameplayHeldItemDropRequest &request);
 // A pet command of the guest's party (SummonerPetRuntime.h applyPetCommand, PetCommand as a byte, with the Attack
 // command's target and its distance from the guest's party): the host runs the guest's pets.
 std::vector<uint8_t> petOrder(uint8_t command, uint32_t targetActorId, float targetDistance);
+std::vector<uint8_t> petMove(const GameplayWorldPoint &point);
 // A solo Summoner's Command path talents on its pets as the guest's game runs them (MAW solo, MawSoloTalents): Feeding
 // Frenzy's seconds and Mark Prey's monster and seconds, sent as each starts, is renewed or ends; the host keeps them on
 // the guest's member, where the pets it runs read them (and the pets turn on a marked monster, as Mark Prey does).

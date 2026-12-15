@@ -41,6 +41,17 @@ steps:
       summoned_pets: {count: 1, kind: beast, minimap_dots: 1, report: true}
     game: guest
   # The guest's pet commands reach the host, for the guest's party alone.
+  - console: {line: "actor pets move -8328 -11319 161"}
+    game: guest
+  - advance_runtime: {seconds: 3}
+  - assert: {summoned_pets: {player: 1, mode: defend, far_from_party: 600, report: true}}
+  - advance_runtime: {seconds: 7}
+  - assert: {summoned_pets: {player: 1, mode: defend, near_party: 500, report: true}}
+  - assert: {summoned_pets: {mode: defend}}
+  - press_action: {action: pet_follow}
+    game: guest
+  - advance_runtime: {seconds: 6}
+  - assert: {summoned_pets: {player: 1, mode: follow, near_party: 500, report: true}}
   - press_action: {action: pet_stay}
     game: guest
   - advance_runtime: {seconds: 1}
