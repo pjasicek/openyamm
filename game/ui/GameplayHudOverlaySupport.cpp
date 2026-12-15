@@ -34,6 +34,7 @@
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/ui/SpellbookUiLayout.h"
 
+#include <SDL3/SDL_timer.h>
 #include <bx/math.h>
 
 #include <algorithm>
@@ -2095,7 +2096,7 @@ void GameplayHudOverlaySupport::renderItemRarityGlow(
         }
     }
 
-    // Keep an existing rarity glow. Otherwise use one fine pale gold edge for a known enchantment.
+    // Keep an existing rarity glow. Only known enchantments without one get the gold wave.
     const bool enchantmentEdge = !color && knownEnchantment;
     if (enchantmentEdge)
     {
@@ -2115,23 +2116,46 @@ void GameplayHudOverlaySupport::renderItemRarityGlow(
         return;
     }
 
-    // A faint outer ring and a stronger inner one, each the silhouette shifted eight ways.
+    // The full outline stays visible under a soft crest sweeping up the silhouette.
     struct Ring
     {
         float radius;
         uint32_t alpha;
+        float halfBand = 0.0f;
     };
     constexpr std::array<Ring, 2> Rings = {Ring{2.4f, 0x55}, Ring{1.2f, 0xc0}};
-    constexpr std::array<Ring, 1> Edge = {Ring{0.85f, 0x68}};
+    constexpr float WaveMargin = 0.30f;
+    constexpr std::array<Ring, 5> Edge = {{
+        {0.95f, 0x78},
+        {1.6f, 0x19, WaveMargin},
+        {2.0f, 0x23, 0.22f},
+        {2.4f, 0x32, 0.14f},
+        {2.7f, 0x40, 0.07f}}};
+    float crest = 0.0f;
+    if (enchantmentEdge)
+    {
+        // Stagger nearby columns slightly. UI time keeps moving while the inventory pauses the world.
+        constexpr uint64_t PeriodMs = 2400;
+        const uint64_t delay = (65u * item.gridX) % PeriodMs;
+        const float phase = float((SDL_GetTicks() + PeriodMs - delay) % PeriodMs) / PeriodMs;
+        crest = std::lerp(1.0f + WaveMargin, -WaveMargin, phase);
+    }
+
     constexpr float Diagonal = 0.70710678f;
     constexpr std::array<std::pair<float, float>, 8> Directions = {{
         {1, 0}, {-1, 0}, {0, 1}, {0, -1}, {Diagonal, Diagonal}, {Diagonal, -Diagonal}, {-Diagonal, Diagonal},
         {-Diagonal, -Diagonal}}};
-    std::array<GameplayHudBatchQuad, Rings.size() * Directions.size()> quads;
+    std::array<GameplayHudBatchQuad, Edge.size() * Directions.size()> quads;
     size_t index = 0;
 
     for (const Ring &ring : enchantmentEdge ? std::span<const Ring>(Edge) : std::span<const Ring>(Rings))
     {
+        const float top = ring.halfBand > 0.0f ? std::max(0.0f, crest - ring.halfBand) : 0.0f;
+        const float bottom = ring.halfBand > 0.0f ? std::min(1.0f, crest + ring.halfBand) : 1.0f;
+        if (top >= bottom)
+        {
+            continue;
+        }
         const float radius = std::max(1.0f, ring.radius * scale);
 
         for (const auto &[directionX, directionY] : Directions)
@@ -2139,9 +2163,11 @@ void GameplayHudOverlaySupport::renderItemRarityGlow(
             GameplayHudBatchQuad &quad = quads[index++];
             quad.textureHandle = silhouette;
             quad.x = x + directionX * radius;
-            quad.y = y + directionY * radius;
+            quad.y = y + top * height + directionY * radius;
             quad.width = width;
-            quad.height = height;
+            quad.height = (bottom - top) * height;
+            quad.v0 = top;
+            quad.v1 = bottom;
             quad.tintAbgr = (ring.alpha << 24) | 0x00ffffffu;
             clipHudQuad(quad, pClip);
         }
