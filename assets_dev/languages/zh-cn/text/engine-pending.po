@@ -8052,10 +8052,6 @@ msgid "2.5% kill chance per skill point"
 msgstr "每点技能 2.5% 的击杀几率"
 
 #: assets_dev/engine/data_tables/spells.txt game/rules
-msgid "Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
-msgstr "大召唤者是召唤者的第二次也是最后一次晋升。大召唤者可将召唤术和炼金术修炼到宗师等级，将四种元素魔法修炼到大师等级，并可同时召唤两只宠物。"
-
-#: assets_dev/engine/data_tables/spells.txt game/rules
 msgid "Create Food works outdoors once per party each day."
 msgstr "制造食物每天每队只能在野外施放一次。"
 
@@ -8126,3 +8122,7 @@ msgstr "默认"
 #: game/ui/screens/MainMenuScreen.cpp
 msgid "Change future encounters in Settings under Gameplay."
 msgstr "要更改今后的遭遇，请到“设置”中的“玩法”。"
+
+#~ msgid ""
+#~ "Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
+#~ msgstr "大召唤者是召唤者的第二次也是最后一次晋升。大召唤者可将召唤术和炼金术修炼到宗师等级，将四种元素魔法修炼到大师等级，并可同时召唤两只宠物。"

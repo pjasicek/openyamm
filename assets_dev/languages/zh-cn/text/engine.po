@@ -75670,12 +75670,6 @@ msgid "Twin Bond"
 msgstr "双生羁绊"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/talents.yml:538
-msgid ""
-"At Master you keep two pets, as a Grandmaster does (each at the pair's share)"
-msgstr "大师级时即可像宗师一样维持两只召唤物（每只按两只时的份额）"
-
-# machine translation (Claude), review
 #: assets_dev/engine/data_tables/talents.yml:541
 msgid "Last Stand"
 msgstr "背水一战"
@@ -92520,11 +92514,6 @@ msgstr "大召唤者是召唤者的第二次也是最后一次晋升。大召唤
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/summoner/english/skill_des.append.txt:1
-msgid "Greater Summoning; two pets at once"
-msgstr "高等召唤；同时两只召唤物"
-
-# machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/skill_des.append.txt:1
 msgid "Spirit Link, Bulwark, Sacrifice Ally and Conjure Swarm"
 msgstr "灵魂链接、壁垒、牺牲盟友和群体召唤"
 
@@ -92532,23 +92521,6 @@ msgstr "灵魂链接、壁垒、牺牲盟友和群体召唤"
 #: assets_dev/engine/layers/summoner/english/skill_des.append.txt:1
 msgid "Summon Beast, Ward Ally and Mend Ally"
 msgstr "野兽召唤、盟友守护和盟友治愈"
-
-# machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/skill_des.append.txt:1
-msgid "Summon Fiend, Empower Ally and Swap"
-msgstr "恶魔召唤、盟友强化和交换"
-
-# machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/skill_des.append.txt:1
-msgid ""
-"Summoning calls creatures to fight for the summoner: a beast that holds monsters at bay and a fiend that strikes from afar, both growing stronger with the summoner. No books teach its spells: a summoner knows every Summoning spell of the rank reached."
-msgstr ""
-"召唤术召来为召唤者作战的生物：一只把怪物挡在远处的野兽和一只远程攻击的恶魔，二者都随召唤者变强。没有书籍传授它的法术：召唤者掌握已达等级的所有召唤法术。"
-
-# machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
-msgid "A bear at 80% strength."
-msgstr "一只熊，强度80%。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
@@ -92559,19 +92531,6 @@ msgstr "一只猛狼幼兽，强度60%。"
 #: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
 msgid "A griffin at full strength."
 msgstr "一只狮鹫，全强度。"
-
-# machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
-msgid ""
-"An earth elemental at 120% strength; the summoner keeps two creatures, each at 90%."
-msgstr "一只泥土元素，强度120%；召唤者可维持两只生物，每只强度90%。"
-
-# machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
-msgid ""
-"Calls a beast to fight beside the summoner: a creature that holds monsters at bay and draws their attacks. Its health, blows and armour grow with the summoner's level and skill in Summoning, its blows with Intellect and its health with Personality; each mastery calls a stronger creature with higher resistances."
-msgstr ""
-"召来一只在召唤者身旁作战的野兽：它把怪物挡在远处并吸引它们的攻击。它的生命、攻击和护甲随召唤者的等级和召唤术技能提高，攻击还随智力提高，生命还随个性提高；每个精通等级都会召来更强、抗性更高的生物。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
@@ -92647,15 +92606,6 @@ msgid "Ward Ally"
 msgstr "盟友守护"
 
 # machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/spells.append.txt:2 assets_dev/engine/layers/summoner/spells.append.txt:3
-#| msgid ""
-#| "Wraps each of the summoner's creatures in a ward that takes damage for it for 30 seconds. Its strength grows with the summoner's level, skill in Summoning and Personality; a new ward replaces a weaker one."
-msgid ""
-"Wraps each of the summoner's creatures in a ward that takes damage for it for 30 seconds. Its strength grows with the summoner's level, skill in Summoning, mastery and Personality; a new ward replaces a weaker one."
-msgstr ""
-"为召唤者的每只生物套上一层守护，在 30 秒内替其承受伤害。其强度随召唤者的等级、召唤术技能、精通等级和个性提高；新的守护会取代较弱的守护。"
-
-# machine translation (Claude), review
 #: assets_dev/engine/layers/summoner/english/spells.append.txt:3 assets_dev/engine/layers/summoner/spells.append.txt:4
 msgid "Heals at 120% strength."
 msgstr "治疗，强度120%。"
@@ -92677,14 +92627,6 @@ msgstr "治疗，全强度。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/summoner/english/spells.append.txt:3 assets_dev/engine/layers/summoner/spells.append.txt:4
-#| msgid ""
-#| "Heals each of the summoner's creatures. The healing grows with the summoner's level, skill in Summoning and Personality."
-msgid ""
-"Heals each of the summoner's creatures. The healing grows with the summoner's level, skill in Summoning, mastery and Personality."
-msgstr "治疗召唤者的每只生物。治疗量随召唤者的等级、召唤术技能、精通等级和个性提高。"
-
-# machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/spells.append.txt:3 assets_dev/engine/layers/summoner/spells.append.txt:4
 msgid "Mend Ally"
 msgstr "盟友治愈"
 
@@ -92692,24 +92634,6 @@ msgstr "盟友治愈"
 #: assets_dev/engine/layers/summoner/english/spells.append.txt:4 assets_dev/engine/layers/summoner/spells.append.txt:5
 msgid "A pit fiend at full strength."
 msgstr "一只深渊魔，全强度。"
-
-# machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/spells.append.txt:4 assets_dev/engine/layers/summoner/spells.append.txt:5
-msgid ""
-"An archdevil at 120% strength; the summoner keeps two creatures, each at 90%."
-msgstr "一只大魔鬼，强度120%；召唤者可维持两只生物，每只强度90%。"
-
-# machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/spells.append.txt:4 assets_dev/engine/layers/summoner/spells.append.txt:5
-msgid "An imp at 80% strength."
-msgstr "一只小恶魔，强度80%。"
-
-# machine translation (Claude), review
-#: assets_dev/engine/layers/summoner/english/spells.append.txt:4 assets_dev/engine/layers/summoner/spells.append.txt:5
-msgid ""
-"Calls a fiend that strikes monsters from afar beside the summoner. Its health, blows and armour grow with the summoner's level and skill in Summoning, its blows with Intellect and its health with Personality; each mastery calls a stronger creature with higher resistances."
-msgstr ""
-"召来一只在召唤者身旁远程攻击怪物的恶魔。它的生命、攻击和护甲随召唤者的等级和召唤术技能提高，攻击还随智力提高，生命还随个性提高；每个精通等级都会召来更强、抗性更高的生物。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/summoner/english/spells.append.txt:4 assets_dev/engine/layers/summoner/spells.append.txt:5
@@ -99660,13 +99584,6 @@ msgstr "药水效果结束前十游戏分钟，在状态栏提示该效果的名
 msgid "Item rarity glow"
 msgstr "物品稀有度光效"
 
-# name chosen by the translator (MMMerge 整合版, MAW 重铸版, subtitle 魔法门重生), 2026-11-08
-# imported from terms.engine.po
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1671 assets_dev/engine/ui/menu/settings_catalog.yml:338
-msgid ""
-"Outline items in their rarity colour (rulesets with rarities, such as MAW)."
-msgstr "按稀有度颜色勾勒物品轮廓（限带稀有度的规则集，如 MAW）。"
-
 # imported from engine_zz-v2.5.po
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:1707 assets_dev/engine/ui/menu/settings_catalog.yml:343
 msgid "Craftable stats"
@@ -105920,11 +105837,6 @@ msgstr "{creature}：{stats}；抗性 +{resistance}。"
 #: game/gameplay/SummoningSpellCasts.cpp:576
 msgid "{creature}: {stats}."
 msgstr "{creature}：{stats}。"
-
-# machine translation (Claude), review
-#: game/gameplay/SummoningSpellCasts.cpp:584
-msgid "Two at once: {hp} HP and {damage} damage a blow each."
-msgstr "同时两只：每只 {hp} 生命，每击 {damage} 伤害。"
 
 # machine translation (Claude), review
 #: game/gameplay/SummoningSpellCasts.cpp:592
@@ -124876,3 +124788,224 @@ msgstr "瘟疫鼠"
 #: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:94
 msgid "Frost Dragon"
 msgstr "冰霜龙"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/talents.yml:538
+msgid "At Master you can call two beasts or two fiends, as a Grandmaster can"
+msgstr "达到大师级后，你就能像宗师一样召唤两只野兽或两只恶魔"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/class.append.txt:3
+msgid ""
+"Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets of the same kind."
+msgstr "大召唤者是召唤者的第二次也是最后一次晋升。大召唤者可将召唤术和炼金术修至宗师级，将四系元素魔法修至大师级，还能召唤两只同类召唤物。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/skill_des.append.txt:1
+msgid "Greater Summoning and any two pets, including two of the same kind"
+msgstr "高等召唤，可任选两只召唤物，也可以是同类"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/skill_des.append.txt:1
+msgid ""
+"Summon Fiend, Empower Ally and Swap. Keep a beast and a fiend together."
+msgstr "恶魔召唤、盟友强化和交换。可同时保留一只野兽和一只恶魔。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/skill_des.append.txt:1
+msgid ""
+"Summoning calls creatures to fight for the summoner: a beast that holds monsters at bay and a fiend that strikes from afar, both growing stronger with Summoning and the sum of Intellect and Personality. The first 50 combined points give the largest gains, then gains slow through 150. No books teach its spells: a summoner knows every Summoning spell of the rank reached."
+msgstr ""
+"召唤术能唤来生物为召唤者而战。野兽阻挡怪物，恶魔从远处攻击。两者都会随召唤术的提升和智力与个性之和的增加而变强。两项合计的前50点收益最大，之后直到150点，收益逐渐递减。召唤法术无法通过书籍学习。召唤者自动掌握所达级别的全部召唤法术。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
+msgid "A bear at 80% strength. You may also keep a fiend."
+msgstr "发挥80%实力的熊。还可同时保留一只恶魔。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
+msgid "An earth elemental at 120% strength; any two creatures, each at 90%."
+msgstr "发挥120%实力的泥土元素。可任选两只召唤物，各发挥90%的实力。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
+msgid ""
+"Calls a beast to fight beside the summoner: a creature that holds monsters at bay and draws their attacks. Intellect and Personality together strengthen its attacks, health, armour, protection and regeneration. A fallen creature takes 30 seconds to summon again."
+msgstr ""
+"召唤一只野兽与召唤者并肩作战，阻挡怪物并吸引它们的攻击。 智力与个性之和会增强其攻击、生命、护甲、防护和再生能力。召唤物阵亡后需等待30秒才能再次召唤。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/spells.append.txt:2 assets_dev/engine/layers/summoner/spells.append.txt:3
+msgid ""
+"Wraps each of the summoner's creatures in a ward that takes damage for it for 30 seconds. Its strength grows with the summoner's level, skill in Summoning, mastery, Intellect and Personality. A new ward replaces a weaker one."
+msgstr ""
+"为每只召唤物施加一个持续30秒的护盾，替它吸收伤害。护盾强度随召唤者等级、召唤术技能点数与精通等级、智力和个性的提升而增加。新护盾会替换较弱的护盾。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/spells.append.txt:3 assets_dev/engine/layers/summoner/spells.append.txt:4
+msgid ""
+"Heals each of the summoner's creatures. The healing grows with the summoner's level, skill in Summoning, mastery, Intellect and Personality."
+msgstr "治疗召唤者的每只召唤物。治疗量随召唤者等级、召唤术技能点数与精通等级、智力和个性的提升而增加。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/spells.append.txt:4 assets_dev/engine/layers/summoner/spells.append.txt:5
+msgid "An archdevil at 120% strength; any two creatures, each at 90%."
+msgstr "发挥120%实力的大魔鬼。可任选两只召唤物，各发挥90%的实力。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/spells.append.txt:4 assets_dev/engine/layers/summoner/spells.append.txt:5
+msgid "An imp at 80% strength. You may also keep a beast."
+msgstr "发挥80%实力的小恶魔。还可同时保留一只野兽。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/spells.append.txt:4 assets_dev/engine/layers/summoner/spells.append.txt:5
+msgid ""
+"Calls a fiend that strikes monsters from afar beside the summoner. Intellect and Personality together strengthen its attacks, health, armour, protection and regeneration. A fallen creature takes 30 seconds to summon again."
+msgstr "召唤一只恶魔在召唤者身旁远程攻击怪物。 智力与个性之和会增强其攻击、生命、护甲、防护和再生能力。召唤物阵亡后需等待30秒才能再次召唤。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1688 assets_dev/engine/ui/menu/settings_catalog.yml:339
+msgid "Outline items by enchantment or rarity."
+msgstr "根据附魔效果或稀有度显示物品轮廓。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1091
+msgid "Pets: Move To (Shift + right-click, Summoner)"
+msgstr "召唤物：移动至（Shift + 右键，召唤者）"
+
+# machine translation (Codex), review
+#: game/app/KeyboardBindings.cpp:247
+msgid "Pets: Move To"
+msgstr "召唤物：移动至"
+
+# machine translation (Codex), review
+#: game/gameplay/GameplayInteractionController.cpp:2647
+msgid "Pets moving."
+msgstr "召唤物正在移动。"
+
+# machine translation (Codex), review
+#: game/gameplay/GameplayInteractionController.cpp:2651
+msgid "Choose visible ground within range."
+msgstr "请选择范围内可见的地面。"
+
+# machine translation (Codex), review
+#: game/gameplay/SummonerPetRuntime.cpp:506
+msgid "You already have that creature"
+msgstr "你已经拥有这种召唤物"
+
+# machine translation (Codex), review
+#: game/gameplay/SummoningSpellCasts.cpp:633
+msgid ""
+"Monster damage reduced by {percent} %. Regenerates {hp} HP every 10 s."
+msgstr "受到的怪物伤害降低{percent} %。 每10秒恢复{hp}点生命值。"
+
+# machine translation (Codex), review
+#: game/gameplay/SummoningSpellCasts.cpp:641
+msgid "In a pair, {hp} HP and {damage} damage a blow."
+msgstr "成对出战时，生命值为{hp}，每击造成{damage}点伤害。"
+
+# machine translation (Codex), review
+#: game/ui/GameplayBattleOrders.cpp:2105
+msgid "any pet"
+msgstr "任意召唤物"
+
+# machine translation (Codex), review
+#: game/ui/GameplayBattleOrders.cpp:525
+msgid "when a pet is hurt"
+msgstr "召唤物受伤时"
+
+# machine translation (Codex), review
+#: game/ui/GameplayBattleOrders.cpp:525
+msgid "when a pet lacks it"
+msgstr "召唤物缺少该效果时"
+
+# machine translation (Codex), review
+#: game/ui/GameplayBattleOrders.cpp:529
+msgid "when missing"
+msgstr "缺少时"
+
+# machine translation (Codex), review
+#: game/ui/GameplayBattleOrders.cpp:586
+msgid "a pet below {percent} % HP"
+msgstr "生命值低于{percent} %的召唤物"
+
+# machine translation (Codex), review
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12281
+msgid "Monster damage reduced by {percent} %."
+msgstr "受到的怪物伤害降低{percent} %。"
+
+# machine translation (Codex), review
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12283
+msgid "Regenerates {hp} HP every 10 s."
+msgstr "每10秒恢复{hp}点生命值。"
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "At Master you keep two pets, as a Grandmaster does (each at the pair's share)"
+#~ msgstr "大师级时即可像宗师一样维持两只召唤物（每只按两只时的份额）"
+
+# machine translation (Claude), review
+#~ msgid "Greater Summoning; two pets at once"
+#~ msgstr "高等召唤；同时两只召唤物"
+
+# machine translation (Claude), review
+#~ msgid "Summon Fiend, Empower Ally and Swap"
+#~ msgstr "恶魔召唤、盟友强化和交换"
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "Summoning calls creatures to fight for the summoner: a beast that holds monsters at bay and a fiend that strikes from afar, both growing stronger with the summoner. No books teach its spells: a summoner knows every Summoning spell of the rank reached."
+#~ msgstr ""
+#~ "召唤术召来为召唤者作战的生物：一只把怪物挡在远处的野兽和一只远程攻击的恶魔，二者都随召唤者变强。没有书籍传授它的法术：召唤者掌握已达等级的所有召唤法术。"
+
+# machine translation (Claude), review
+#~ msgid "A bear at 80% strength."
+#~ msgstr "一只熊，强度80%。"
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "An earth elemental at 120% strength; the summoner keeps two creatures, each at 90%."
+#~ msgstr "一只泥土元素，强度120%；召唤者可维持两只生物，每只强度90%。"
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "Calls a beast to fight beside the summoner: a creature that holds monsters at bay and draws their attacks. Its health, blows and armour grow with the summoner's level and skill in Summoning, its blows with Intellect and its health with Personality; each mastery calls a stronger creature with higher resistances."
+#~ msgstr ""
+#~ "召来一只在召唤者身旁作战的野兽：它把怪物挡在远处并吸引它们的攻击。它的生命、攻击和护甲随召唤者的等级和召唤术技能提高，攻击还随智力提高，生命还随个性提高；每个精通等级都会召来更强、抗性更高的生物。"
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "Wraps each of the summoner's creatures in a ward that takes damage for it for 30 seconds. Its strength grows with the summoner's level, skill in Summoning, mastery and Personality; a new ward replaces a weaker one."
+#~ msgstr ""
+#~ "为召唤者的每只生物套上一层守护，在 30 秒内替其承受伤害。其强度随召唤者的等级、召唤术技能、精通等级和个性提高；新的守护会取代较弱的守护。"
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "Heals each of the summoner's creatures. The healing grows with the summoner's level, skill in Summoning, mastery and Personality."
+#~ msgstr "治疗召唤者的每只生物。治疗量随召唤者的等级、召唤术技能、精通等级和个性提高。"
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "An archdevil at 120% strength; the summoner keeps two creatures, each at 90%."
+#~ msgstr "一只大魔鬼，强度120%；召唤者可维持两只生物，每只强度90%。"
+
+# machine translation (Claude), review
+#~ msgid "An imp at 80% strength."
+#~ msgstr "一只小恶魔，强度80%。"
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "Calls a fiend that strikes monsters from afar beside the summoner. Its health, blows and armour grow with the summoner's level and skill in Summoning, its blows with Intellect and its health with Personality; each mastery calls a stronger creature with higher resistances."
+#~ msgstr ""
+#~ "召来一只在召唤者身旁远程攻击怪物的恶魔。它的生命、攻击和护甲随召唤者的等级和召唤术技能提高，攻击还随智力提高，生命还随个性提高；每个精通等级都会召来更强、抗性更高的生物。"
+
+# name chosen by the translator (MMMerge 整合版, MAW 重铸版, subtitle 魔法门重生), 2026-11-08
+# imported from terms.engine.po
+#~ msgid ""
+#~ "Outline items in their rarity colour (rulesets with rarities, such as MAW)."
+#~ msgstr "按稀有度颜色勾勒物品轮廓（限带稀有度的规则集，如 MAW）。"
+
+# machine translation (Claude), review
+#~ msgid "Two at once: {hp} HP and {damage} damage a blow each."
+#~ msgstr "同时两只：每只 {hp} 生命，每击 {damage} 伤害。"
