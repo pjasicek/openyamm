@@ -93,6 +93,7 @@ is what most of the "3 attacks" and "party turn, enemy turn" reports describe.
 | TB-16 | medium | fixed | MAW's timers (poison, monster regeneration and auras, solo talents) ran on actor AI time | `maw_poison_per_turn.yml` |
 | TB-17 | medium | fixed | travelling to another map ended turn-based mode (user decision 2026-11-17: it carries over) | `kept_across_map_change.yml` |
 | TB-19 | medium | fixed | Charm removed the monster from the turn queue, so it could never attack | `charmed_actor_attacks.yml` |
+| TB-20 | high | fixed | a hidden monster frozen mid-attack stalled every group of monster actions | `hidden_attack.yml` |
 
 ### TB-1: one press acts for two members
 
@@ -307,6 +308,15 @@ combat dropped the monster on the next update. Both worlds now expose the same p
 Controlled monsters keep their initiative and use their own recovery. Summoner pets still follow their owner's turn.
 In `charmed_actor_attacks.yml` the party passes eight turns while a charmed Master Swordsman attacks a paralysed
 Minotaur Battleleader in Goblinwatch.
+
+### TB-20 — A hidden monster stalled every round
+
+The reported Goblinwatch save had a hidden Dire Wolf Yearling with 0.55 seconds left in a melee attack. Hidden
+monsters do not animate, but both worlds counted the frozen attack as still in progress. Each round waited out the
+one-second limit after movement and the three-second limit for every group of monsters acting together.
+
+Both worlds now check combat availability before counting an attack as in progress. `hidden_attack.yml` hides a
+Master Swordsman mid-swing in Goblinwatch and outdoors in New Sorpigal. The party must be ready within one second.
 
 ## Scenario support
 

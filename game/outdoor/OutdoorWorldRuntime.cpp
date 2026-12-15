@@ -9251,17 +9251,12 @@ bool OutdoorWorldRuntime::turnBasedActorActionInProgress() const
         m_mapActors.end(),
         [](const MapActorState &actor)
         {
-            if (actor.isDead || actor.aiState == ActorAiState::Dead || actor.aiState == ActorAiState::Dying
-                || actorTimeStopped(actor))
-            {
-                return false;
-            }
-
             const bool activeAttackPresentation =
                 actor.aiState == ActorAiState::Attacking
                 || actor.animation == ActorAnimation::AttackMelee
                 || actor.animation == ActorAnimation::AttackRanged;
-            return activeAttackPresentation && actor.actionSeconds > 0.0f;
+            return activeAttackPresentation && actor.actionSeconds > 0.0f
+                && !actorTimeStopped(actor) && !isActorUnavailableForCombat(actor);
         });
 }
 

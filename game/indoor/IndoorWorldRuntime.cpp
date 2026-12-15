@@ -14397,24 +14397,29 @@ void IndoorWorldRuntime::updateYellFleeing(float deltaSeconds)
 
 bool IndoorWorldRuntime::turnBasedActorActionInProgress() const
 {
-    return std::any_of(
-        m_mapActorAiStates.begin(),
-        m_mapActorAiStates.end(),
-        [](const MapActorAiState &aiState)
-        {
-            if (aiState.motionState == ActorAiMotionState::Dead
-                || aiState.motionState == ActorAiMotionState::Dying
-                || aiState.spellEffects.arcane.timeStopRemainingSeconds > 0.0f)
-            {
-                return false;
-            }
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+    const size_t actorCount = pMapDeltaData != nullptr
+        ? std::min(pMapDeltaData->actors.size(), m_mapActorAiStates.size()) : 0;
+    const GameplayActorService actorService = {};
 
-            const bool activeAttackPresentation =
-                aiState.motionState == ActorAiMotionState::Attacking
-                || aiState.animationState == ActorAiAnimationState::AttackMelee
-                || aiState.animationState == ActorAiAnimationState::AttackRanged;
-            return activeAttackPresentation && aiState.actionSeconds > 0.0f;
-        });
+    for (size_t actorIndex = 0; actorIndex < actorCount; ++actorIndex)
+    {
+        const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+        const bool activeAttackPresentation =
+            aiState.motionState == ActorAiMotionState::Attacking
+            || aiState.animationState == ActorAiAnimationState::AttackMelee
+            || aiState.animationState == ActorAiAnimationState::AttackRanged;
+
+        // A hidden actor can keep a frozen attack animation when a summon expires mid-swing.
+        if (activeAttackPresentation && aiState.actionSeconds > 0.0f
+            && !actorTimeStopped(actorIndex)
+            && !indoorActorUnavailableForCombat(pMapDeltaData->actors[actorIndex], aiState, actorService))
+        {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 std::string IndoorWorldRuntime::mapWorldId() const
