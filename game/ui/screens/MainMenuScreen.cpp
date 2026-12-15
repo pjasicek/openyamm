@@ -1334,6 +1334,8 @@ void MainMenuScreen::chooseSetting(const Setting &setting)
     {
         labels.push_back(label);
     }
+    // The single-column list needs a wheel or keyboard past eight rows. Keep every language tappable.
+    const bool language = setting.id == "language";
     confirm(setting.name, Engine::tr("Choose a value"), labels,
             [this, setting, choices](int index)
             {
@@ -1341,8 +1343,8 @@ void MainMenuScreen::chooseSetting(const Setting &setting)
                 {
                     editSetting(setting, choices[size_t(index)].first);
                 }
-            }, true);
-    if (setting.id == "language")
+            }, true, language);
+    if (language)
     {
         setModalChoiceFont(LanguageNamesFont);
     }
