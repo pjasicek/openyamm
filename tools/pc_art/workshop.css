@@ -1,0 +1,72 @@
+.toolnav { background:#162b29; color:#f8f2df; border-bottom:3px solid #b99258 }
+.toolnav nav, #workshop { max-width:1190px; margin:auto; padding-inline:clamp(14px,3vw,34px) }
+.toolnav nav, .toolnav strong { display:flex; align-items:center; flex-wrap:wrap }
+.toolnav strong { margin-right:auto; font: bold 1.28rem var(--display); padding:12px 0; gap:9px }
+.toolnav img { width:32px }
+.toolnav span { font: .72rem var(--body); text-transform:uppercase; letter-spacing:.14em; color:#d5b882 }
+.toolnav a { text-decoration:none; padding:19px 16px; color:#eee8db; font-size:.94rem }
+.toolnav a:hover, .toolnav a[aria-current] { background:#29433e; color:#ffdf9c; box-shadow:inset 0 -3px #ffd385 }
+#workshop { padding-block:26px 56px; --accent:#8d411e }
+#workshop :is(.topline, #importBar) { display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap }
+.topline > div:first-child, #importBar > div { flex:1 1 36% }
+.topline p, #workshop .small, #hint, #workshop footer, #workshop details p { color:var(--muted); font-size:.9rem }
+.topline p { margin-top:6px; font-size:1rem }
+#workshop label, #workshop select, #workshop input { font: .92rem var(--body) }
+#workshop select, #prefix { background:var(--bg); color:var(--fg); padding:6px; border:1px solid var(--line); max-width:100% }
+#prefix { width:8em }
+#workshop .btn { padding:8px 12px }
+#workshop button:disabled { opacity:.5; cursor:default }
+#workshop button:enabled:hover { border-color:var(--accent) }
+#importBar { background:var(--panel); border:1px dashed var(--line); padding:14px; margin:18px 0 0 }
+#notice { margin:6px 0 14px; color:var(--accent); overflow-wrap:anywhere; max-height:130px; overflow:auto }
+#portraitPanel, #dollPanel { display:grid; gap:24px; align-items:start; grid-template-columns:minmax(0,1fr) 360px }
+#dollPanel { grid-template-columns:minmax(320px, .75fr) minmax(0,1fr) }
+#workshop .card { padding:16px; border:1px solid var(--line); display:grid; gap:12px; background:var(--panel) }
+#portraitPanel aside, .stagepanel { position:sticky; top:10px; max-height:calc(100vh - 20px); overflow:auto }
+#workshop h2 { font-size:1.35rem; line-height:1.2; text-transform:capitalize }
+#groups h2 { margin:22px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px }
+#groups > div, #parts { display:grid; grid-template-columns:repeat(auto-fit,minmax(86px,1fr)); gap:6px }
+#groups button, #parts button { display:flex; flex-direction:column; align-items:center; padding:6px 3px; cursor:pointer;
+  border:1px solid var(--line); background:var(--panel); color:var(--fg); font: .8rem/1.26 var(--body); gap:4px }
+#workshop button[aria-pressed=true] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent) }
+#workshop button.done { color:var(--ok); font-weight:bold }
+#groups canvas, #parts canvas { width:100%; max-width:88px }
+#parts { grid-template-columns:repeat(auto-fit,minmax(78px,1fr)) }
+#parts canvas { height:68px; object-fit:contain }
+#workshop .adjust b { overflow-wrap:anywhere }
+#workshop .card, #workshop .catalog { min-width:0 }
+#workshop #expression { text-transform:none }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.duo canvas { width:100%; height:192px; object-fit:contain }
+#workshop canvas { display:block }
+#portrait, #piece, .stageview, #joint { background:repeating-conic-gradient(#8882 0 25%,#8884 0 50%) 0 0/14px 14px }
+#portrait, #piece { cursor:move; touch-action:none }
+#hud, #groups canvas { background:radial-gradient(#37433d,#121d1b); border-radius:3px }
+#workshop figcaption { overflow-wrap:anywhere }
+#usage { overflow-wrap:anywhere }
+#workshop details { font-size:.94rem; border-top:1px solid var(--line); padding-top:10px }
+#workshop summary { cursor:pointer; font-weight:bold }
+#workshop details p { margin-top:10px }
+#workshop footer { border-top:1px solid var(--line); padding-top:14px; margin-top:24px }
+.stageview { overflow:auto; max-height:calc(100vh - 98px); margin-bottom:10px }
+#doll { margin:auto; height:auto; image-rendering:pixelated }
+#doll.fit { width:min(100%, calc((100vh - 100px) * .463)) }
+#workshop .adjust { display:grid; gap:8px }
+#workshop .adjust input { width:5em }
+#workshop .inline { gap:8px 12px }
+#workshop .inline label { max-width:100% }
+#workshop .inline > * { min-width:0 }
+@media (prefers-color-scheme:dark) { #workshop { --accent:#edaa77 } }
+@media(max-width:900px) {
+  #portraitPanel, #dollPanel { grid-template-columns:minmax(0,1fr) }
+  #portraitPanel aside, .stagepanel { position:static; max-height:none }
+  #portraitPanel aside { grid-row:1 }
+  .toolnav strong { width:100%; justify-content:center }
+  .toolnav nav { justify-content:center }
+  .toolnav a { padding:9px 7px; font-size:.8rem }
+  .topline > div:first-child, #importBar > div { flex-basis:100% }
+  #workshop h1 { font-size:2rem }
+  #workshop .card { padding:12px }
+  .stageview { max-height:65vh }
+  #doll.fit { width:min(100%, 30vh) }
+}

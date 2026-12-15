@@ -1,0 +1,112 @@
+
+<link rel="stylesheet" href="pc/workshop.css">
+<script defer src="pc/data.js"></script>
+<script defer src="pc/archive.js"></script>
+<script defer src="pc/workshop.js"></script>
+<header class="toolnav">
+  <nav aria-label="Art tools">
+    <strong><img src="pc/diamond.png" alt=""> OpenYAMM <span>Art tools</span></strong>
+    <a href="#equipment">Equipment fitting</a>
+    <a href="#portraits">PC portraits</a>
+    <a href="#paperdolls">Paperdolls</a>
+  </nav>
+</header>
+<main id="workshop" hidden>
+  <div class="topline">
+    <div><h1 id="heading"></h1><p id="intro"></p></div>
+    <div class="group">
+      <label>Example <select id="example"></select></label>
+      <button class="btn" id="kit">Download starter ZIP</button>
+    </div>
+  </div>
+  <div id="importBar">
+    <button class="btn primary" id="choose">Choose PNGs</button>
+    <input id="files" type="file" accept="image/png" multiple hidden>
+    <input id="singleFile" type="file" accept="image/png" hidden>
+    <div><b id="progress"></b><p id="hint"></p></div>
+    <label>File prefix <input id="prefix" maxlength="32" value="xeen01" spellcheck="false"></label>
+    <button class="btn" id="save" disabled>Export my ZIP</button>
+  </div>
+  <p id="notice" role="status"></p>
+  <div id="portraitPanel" hidden>
+    <div class="catalog">
+      <div class="inline">
+        <label>Show <select id="filter"><option>All frames</option><option>Missing</option><option>My art</option></select></label>
+        <label><input id="examples" type="checkbox" checked> Fill gaps with examples</label>
+        <button id="sheet" class="btn">Save example sheet</button>
+      </div>
+      <div id="groups"></div>
+    </div>
+    <aside class="card">
+      <div class="inline"><button class="btn" id="prev" aria-label="Previous portrait">←</button>
+        <b id="number"></b><button class="btn" id="next" aria-label="Next portrait">→</button></div>
+      <div><h2 id="expression"></h2><p id="tip" class="small"></p></div>
+      <div class="duo">
+        <figure><canvas id="portrait" width="118" height="158" aria-label="Full portrait canvas"></canvas>
+          <figcaption id="source"></figcaption></figure>
+        <figure><canvas id="hud" width="312" height="352" aria-label="Gameplay portrait crop"></canvas>
+          <figcaption>Selected on HUD</figcaption></figure>
+      </div>
+      <div class="inline"><label><input id="ghost" type="checkbox"> Overlay example</label>
+        <label><input id="dim" type="checkbox"> Incapacitated</label></div>
+      <div class="inline"><select aria-label="Preview sequence" id="clips"></select>
+        <button class="btn" id="play">Play</button></div>
+      <p class="small" id="usage"></p>
+      <div id="editFace"></div>
+      <details><summary>Painting the set</summary>
+        <p>Use 118 × 158 transparent PNGs. Keep the eyes, chin and crown steady against the neutral frame.
+        Only the ellipse appears in the party bar. The rim and meters are preview guides.</p>
+        <p>Paint 01–56, including all the turns and mouth shapes. Death and eradication use shared game art.
+        Try the sequences to catch a jumping hairline or mirrored scar. Idle and speech are sample loops.</p>
+        <p>A sheet is 7 columns by 8 rows, left to right, with no gaps. Drop a finished 826 × 1264 sheet to split it.
+        Every nonempty cell replaces its slot.</p>
+      </details>
+    </aside>
+  </div>
+  <div id="dollPanel" hidden>
+    <div class="stagepanel">
+      <div class="stageview"><canvas id="doll" width="350" height="756" aria-label="Assembled paperdoll"></canvas></div>
+      <div class="inline"><label>Zoom <select id="magnify"><option value="0">Fit</option>
+        <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <button class="btn" id="snapshot">Save preview</button></div>
+    </div>
+    <div class="ctl">
+      <div class="inline">
+        <label>Right hand <select id="right"><option value="empty_hand">Empty</option>
+          <option value="weapon">Holding</option></select></label>
+        <label>Left hand <select id="left"><option value="left">Empty</option>
+          <option value="shield">Shield</option><option value="grip">Weapon grip</option></select></label>
+        <label>Backdrop <select id="backdrop"><option value="">Transparent</option></select></label>
+      </div>
+      <div class="inline" id="outfit"><span class="rowlabel">Try on</span></div>
+      <div class="card">
+        <div class="inline"><label>Inspect <select id="inspect"><option>Assembly</option>
+          <option>Mask</option><option>Differences</option><option>Joins</option></select></label>
+          <label><input id="substitute" type="checkbox" checked> Fill gaps with examples</label></div>
+        <p id="metrics"></p><p id="legend" class="small"></p>
+      </div>
+      <div><h2>Body &amp; hands</h2>
+        <p class="small">Choose a layer to see its pose. The character’s right is on your left.</p></div>
+      <div id="parts"></div>
+      <label><input id="trace" type="checkbox"> Overlay example on the selected layer</label>
+      <div class="card">
+        <div class="duo">
+          <figure><canvas id="piece" aria-label="Selected part"></canvas><figcaption id="size"></figcaption></figure>
+          <figure><canvas id="joint" width="170" height="154" aria-label="Close-up of connection"></canvas>
+          <figcaption>Join close-up</figcaption></figure>
+        </div>
+        <div id="editPart"></div>
+      </div>
+      <details><summary>How to build the doll</summary>
+        <p>Paint over the starter layers at their original sizes. The head and feet belong to the body.
+        Leave the shared backdrop out. The starter manifest gives each top-left position in 350 × 756 canvas pixels.</p>
+        <p>Test both right arms, then the shield and grip. Armor goes over the arms. The grip and fingers
+        sit in front. Hand options show the layers without the held item. A shared file changes both poses.</p>
+        <p>Compare bare silhouettes before trying on gear. Hair and horns can differ. Look for holes at wrists
+        and elbows and check the colors on both sides of each join. Switching body types keeps separate drafts.</p>
+      </details>
+    </div>
+  </div>
+  <footer>Files stay in this tab. Export before reloading or leaving. Your ZIP includes only your art
+    and a checklist. The game still needs a character table entry.</footer>
+</main>

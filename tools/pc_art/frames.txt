@@ -1,0 +1,56 @@
+Neutral | Resting face. Use this as your alignment reference.
+Cursed | Heavy eyelids and a drained expression
+Weak | Tired, eyes almost closed
+Asleep | Eyes closed, head tilted
+Afraid | Wide eyes and an open mouth
+Drunk | Head tilted with a loose grin
+Insane | Manic grin
+Poisoned | Sickly green complexion
+Diseased | Sores or pustules
+Paralyzed | Fixed stare
+Unconscious | Eyes closed, bruised, head slumped
+Petrified | Grey stone
+Blink | Close both eyes
+Wink | Subtle expression. Some examples keep both eyes open.
+Mouth open | Part the lips slightly
+Pursed lips | Draw the lips together
+Look up | Raise the eyes
+Look right | Glance toward the viewer’s right
+Look left | Glance toward the viewer’s left
+Look down | Lower the eyes
+Closed | Talking with lips together
+Open | Open mouth
+Teeth | Open smile showing teeth
+Round | Form an O with the mouth
+Full turn | Turn to one side
+Half turn | Halfway to the first side
+Middle | Slightly turned, between the extremes
+Half back | Halfway to the other side
+Opposite | Turn fully to the other side
+Chin up | Raise the chin
+Slightly up | Lift the chin a little
+Level | Center of the nod
+Chin down | Lower the chin
+Dodge | Tilt aside
+Duck | Duck low
+Low duck | Almost out of frame
+Minor hit | Wince with a bruise
+Moderate hit | Cuts, head turned
+Major hit | Battered, mouth open
+Smile | Small smile
+Wide smile | Big smile
+Sad | Frown
+Cast spell | Squeeze eyes shut
+Determined | Lips parted
+Pout | Push lips forward
+Scared | Raise eyebrows
+Calm | Eyes closed, relaxed
+Smug | Closed-mouth smile
+Disgust | Tongue out
+Happy | Bright expression
+Suspicious | Squint
+Faint smile | Slight smile
+Angry | Lower the brows
+Enraged | Red face and snarl
+Grin | Show teeth
+Shout | Mouth wide open
