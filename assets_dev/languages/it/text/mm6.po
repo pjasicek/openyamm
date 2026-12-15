@@ -1,0 +1,3968 @@
+# Italian translations for OpenYAMM 3.6 - MM6 01 Italiano.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the OpenYAMM 3.6 - MM6
+# 01 Italiano project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenYAMM 3.6 - MM6 01 Italiano VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-30 10:32+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: it\n"
+"Language-Team: it <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
+msgid ""
+"Your party has already completed this quest. Eligible companions are "
+"promoted to "
+msgstr ""
+"Il gruppo ha già completato questa missione. I compagni idonei vengono "
+"promossi a "
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:369
+msgid ""
+"Though your rise to high priest status was almost unseemly quick, I have "
+"never seen finer high priests in all my years.\n"
+"I am grateful for all you've done for myself and for Enroth."
+msgstr ""
+"Benché la vostra ascesa al rango di gran sacerdote sia stata quasi fin "
+"troppo rapida, in tutti questi anni non ho mai conosciuto gran sacerdoti "
+"migliori di voi.\n"
+"Vi sono grato per tutto quello che avete fatto per me e per Enroth."
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:348
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:219
+msgid ""
+"You hand the Sacred Chalice to the monks of the temple who ensconce it in"
+" the main altar."
+msgstr ""
+"Consegni il Calice Sacro ai monaci del tempio che lo sistemano "
+"sull'altare principale."
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:361
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:230
+msgid "The stone cutter and carpenter begin rebuilding the temple."
+msgstr "Il tagliapietra e il carpentiere cominciano a ricostruire il tempio."
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:459
+#, python-brace-format
+msgid "+{amount} {stat} permanent"
+msgstr "+{amount} {stat} permanente"
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:464
+#, python-brace-format
+msgid "Shrine of {name}"
+msgstr "Santuario di {name}"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:384
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:386
+msgid "Exit Door"
+msgstr "Porta di uscita"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:403
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:406
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:46
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:50
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:73
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:77
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:87
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:91
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:93
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:97
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:43
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:46
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:95
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:98
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:126
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:129
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:155
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:158
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:98
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:101
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:171
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:192
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:134
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:137
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:122
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:125
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:127
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:130
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:123
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:126
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:128
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:131
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:145
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:148
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:170
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:173
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:84
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:87
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:89
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:92
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:114
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:117
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:194
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:198
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:241
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:244
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:39
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:42
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:44
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:47
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:49
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:58
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:60
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:69
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:71
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:76
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:89
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:92
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:139
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:142
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:42
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:45
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:84
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:88
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:108
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:112
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:114
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:118
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:120
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:124
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:126
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:130
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:51
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:55
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:61
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:66
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:68
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:72
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:142
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:145
+#: assets_dev/worlds/mm6/events/maps/hive.lua:121
+#: assets_dev/worlds/mm6/events/maps/hive.lua:126
+#: assets_dev/worlds/mm6/events/maps/hive.lua:176
+#: assets_dev/worlds/mm6/events/maps/hive.lua:179
+#: assets_dev/worlds/mm6/events/maps/hive.lua:186
+#: assets_dev/worlds/mm6/events/maps/hive.lua:189
+#: assets_dev/worlds/mm6/events/maps/hive.lua:191
+#: assets_dev/worlds/mm6/events/maps/hive.lua:194
+#: assets_dev/worlds/mm6/events/maps/hive.lua:230
+#: assets_dev/worlds/mm6/events/maps/hive.lua:233
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:130
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:134
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:136
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:140
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:403
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:406
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:431
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:434
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:62
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:77
+msgid "Switch"
+msgstr "Interruttore"
+
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:148
+msgid "You've Rescued a child!  How patriarchal of you"
+msgstr "Hai salvato una bambina! Che istinto paterno!"
+
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:82
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:84
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:185
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:187
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:175
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:179
+msgid "Teleporter"
+msgstr "Teletrasporto"
+
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:97
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:101
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:103
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:107
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:109
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:113
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:115
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:119
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:121
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:125
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:127
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:131
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:133
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:138
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:140
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:145
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:177
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:182
+#: assets_dev/worlds/mm6/events/maps/6t8_mmmerge.lua:12
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:221
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:225
+msgid "Cage"
+msgstr "Gabbia"
+
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:54
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:151
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:62
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:73
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:84
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:99
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:115
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:139
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:155
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:96
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:109
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:383
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:151
+msgid "The door is locked."
+msgstr "La porta è chiusa a chiave."
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:117
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:131
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:185
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:198
+msgid "All wards must be destroyed."
+msgstr "Tutte le protezioni devono essere distrutte."
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:125
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:138
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:192
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:204
+msgid "The Door is warded."
+msgstr "La porta è protetta da un incantesimo."
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:228
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:244
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:342
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:358
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:372
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:388
+msgid "Stone Face"
+msgstr "Faccia di pietra"
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:237
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:351
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:381
+msgid "\"Ah, delicious amber!\""
+msgstr "Ah, deliziosa ambra!"
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:241
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:355
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:385
+msgid "All must have amber.  Take life force!"
+msgstr "Tutti devono avere dell'ambra. Prenderò forza vitale!"
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:285
+msgid "The chest is locked."
+msgstr "La cassa è chiusa a chiave."
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:324
+msgid "Magically Refreshing!"
+msgstr "Magicamente fresca!"
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:390
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:392
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:320
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:322
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:392
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:394
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:396
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:398
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:400
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:402
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:404
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:406
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:408
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:410
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:522
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:524
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:526
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:528
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:530
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:532
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:534
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:536
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:538
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:540
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:542
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:544
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:546
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:548
+#: assets_dev/worlds/mm6/events/maps/zdtl01.lua:46
+#: assets_dev/worlds/mm6/events/maps/zdtl01.lua:48
+msgid "Bag"
+msgstr "Borsa"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:254
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:256
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:258
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:260
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:262
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:264
+msgid "Black liquid filled barrel"
+msgstr "Barile pieno di liquido nero"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:271
+msgid "The bones feel weird (+5 Might permanent)"
+msgstr "Strane ossa… (+5 Forza permanente)"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:276
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:426
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:436
+msgid "No effect"
+msgstr "Nessun effetto"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:415
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:416
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:417
+msgid "The door will not budge"
+msgstr "La porta non si apre"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:423
+msgid "The bones feel weird (+5 Poison resistance permanent)"
+msgstr "Strane ossa… (+5 resistenza al veleno permanente)"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:433
+msgid "The bones feel weird (+5 Magic resistance permanent)"
+msgstr "Strane ossa… (+5 resistenza alla magia permanente)"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:48
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:50
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:266
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:277
+msgid "Glowing dinosaur bones"
+msgstr "Ossa fluorescenti di dinosauro"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:52
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:55
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:108
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:120
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:160
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:172
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:100
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:103
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:105
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:108
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:192
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:197
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:199
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:204
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:65
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:70
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:72
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:76
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:114
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:117
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:91
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:94
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:96
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:99
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:101
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:104
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:106
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:109
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:111
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:114
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:116
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:120
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:122
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:125
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:127
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:130
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:132
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:135
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:137
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:140
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:142
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:145
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:147
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:150
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:152
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:155
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:157
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:203
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:205
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:208
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:210
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:213
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:215
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:218
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:220
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:223
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:225
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:228
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:230
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:232
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:234
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:236
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:238
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:240
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:242
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:244
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:246
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:248
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:250
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:252
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:254
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:256
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:268
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:271
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:273
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:276
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:278
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:281
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:283
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:286
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:288
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:291
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:293
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:297
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:299
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:302
+#: assets_dev/worlds/mm6/events/maps/6d18_mmmerge.lua:14
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:117
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:120
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:135
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:141
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:143
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:149
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:151
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:154
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:156
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:159
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:165
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:168
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:416
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:439
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:304
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:307
+msgid "Lever"
+msgstr "Leva"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:68
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:81
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:128
+#: assets_dev/worlds/mm6/events/maps/hive.lua:82
+#: assets_dev/worlds/mm6/events/maps/hive.lua:269
+#: assets_dev/worlds/mm6/events/maps/hive_mmmerge.lua:119
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:103
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:148
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:419
+msgid "The door is locked"
+msgstr "La porta è chiusa a chiave"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:84
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:116
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:118
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:150
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:152
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:184
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:186
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:218
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:220
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:252
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:279
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:311
+msgid "Gold vein"
+msgstr "Vena d'oro"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:89
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:96
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:123
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:130
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:157
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:164
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:191
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:198
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:225
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:232
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:284
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:291
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:318
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:325
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:352
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:359
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:386
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:393
+msgid "Cave-in!"
+msgstr "Crollo!"
+
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:202
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:205
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:105
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:108
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:176
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:179
+msgid "Double Door"
+msgstr "Porta a due battenti"
+
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:309
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:73
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:56
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:303
+msgid "The door won't budge"
+msgstr "La porta non si apre"
+
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:330
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:339
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:349
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:357
+msgid "Mural"
+msgstr "Affresco"
+
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:74
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:76
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:78
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:80
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:82
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:84
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:86
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:88
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:90
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:92
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:103
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:105
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:107
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:109
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:111
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:113
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:115
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:117
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:119
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:121
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:123
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:125
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:127
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:129
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:131
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:133
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:92
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:94
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:96
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:98
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:100
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:102
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:104
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:106
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:108
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:110
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:112
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:114
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:128
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:130
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:140
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:142
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:144
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:146
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:148
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:150
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:152
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:154
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:156
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:158
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:160
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:162
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:164
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:166
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:168
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:170
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:172
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:174
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:176
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:178
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:180
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:182
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:184
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:186
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:224
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:226
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:246
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:248
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:250
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:253
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:255
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:258
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:260
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:263
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:265
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:268
+msgid "Wooden Door"
+msgstr "Porta di legno"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:176
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:184
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:186
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:193
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:195
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:202
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:204
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:211
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:213
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:220
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:222
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:229
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:231
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:238
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:240
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:247
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:249
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:256
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:258
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:267
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:269
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:278
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:280
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:295
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:297
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:312
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:329
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:332
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:334
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:337
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:344
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:347
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:349
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:352
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:354
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:357
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:359
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:362
+msgid "Suspicious Floor"
+msgstr "Pavimento sospetto"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:191
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:200
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:245
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:254
+msgid "Click!"
+msgstr "Click!"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:209
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:218
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:265
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:276
+msgid "Ca-Click!"
+msgstr "Clac!"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:227
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:236
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:286
+msgid "Snick!"
+msgstr "Snick!"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:290
+msgid "Magic Gate Open"
+msgstr "Porta Magica Aperta"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:298
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:331
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:336
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:341
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:346
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:351
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:356
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:361
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:132
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:138
+msgid "Trap!"
+msgstr "Trappola!"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:324
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:327
+msgid "Poisoned Spike"
+msgstr "Punta avvelenata"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:339
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:342
+msgid "Unstable rock"
+msgstr "Roccia poco stabile"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:412
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:424
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:426
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:438
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:440
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:452
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:454
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:466
+#: assets_dev/worlds/mm6/events/maps/6d08_mmmerge.lua:22
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:116
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:118
+msgid "Magic Door"
+msgstr "Porta Magica"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:414
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:428
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:442
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:456
+#: assets_dev/worlds/mm6/events/maps/6d08_mmmerge.lua:6
+msgid "Incorrect"
+msgstr "Sbagliato"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:422
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:436
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:450
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:464
+#: assets_dev/worlds/mm6/events/maps/6d08_mmmerge.lua:20
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:93
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:281
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:306
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:331
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:356
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:381
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:44
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:85
+msgid "Answer?  "
+msgstr "La risposta?  "
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:487
+msgid "Magical Wall"
+msgstr "Parete magica"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:489
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:496
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:498
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:505
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:507
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:514
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:516
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:520
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:22
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:30
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:22
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:30
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:448
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:453
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:455
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:460
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:462
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:467
+msgid "Sack"
+msgstr "Sacco"
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:118
+msgid "You are not smart enough!"
+msgstr "Non sei abbastanza intelligente!"
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:189
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:198
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:200
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:202
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:204
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:206
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:208
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:210
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:212
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:214
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:232
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:234
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:236
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:238
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:369
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:371
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:214
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:216
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:218
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:220
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:222
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:224
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:226
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:228
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:230
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:232
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:234
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:236
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:143
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:145
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:274
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:276
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:310
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:312
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:336
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:338
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:352
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:354
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:356
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:358
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:47
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:49
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:51
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:53
+#: assets_dev/worlds/mm6/events/maps/6t4.lua:92
+#: assets_dev/worlds/mm6/events/maps/6t4.lua:104
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:107
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:109
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:745
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:747
+msgid "Cabinet"
+msgstr "Armadio"
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:240
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:242
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:245
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:291
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:295
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:297
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:301
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:303
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:307
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:309
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:313
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:315
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:319
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:321
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:325
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:327
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:331
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:333
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:337
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:339
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:343
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:345
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:349
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:351
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:355
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:357
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:361
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:363
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:367
+msgid "Bookshelves"
+msgstr "Libreria"
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:243
+msgid "\"You thumb through the books, but find nothing of interest.\""
+msgstr "Guardi tra i libri, ma non trovi nulla di interessante."
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:263
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:273
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:275
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:285
+msgid "Pool"
+msgstr "Polla"
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:271
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:186
+msgid "+10 Hit points restored."
+msgstr "+10 punti ferita riacquistati."
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:283
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:363
+msgid "+10 Spell points restored."
+msgstr "+10 punti magia riacquistati."
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:78
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:87
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:95
+msgid "The Door is Locked"
+msgstr "La porta è chiusa a chiave"
+
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:207
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:379
+msgid "The Door won't budge."
+msgstr "La porta non si apre."
+
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:243
+msgid "Caught!"
+msgstr "Preso!"
+
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:253
+msgid "Rats!"
+msgstr "Topi!"
+
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:258
+msgid "Are those footsteps?"
+msgstr "Sono rumori di passi?"
+
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:158
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:160
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:166
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:168
+msgid "Wall"
+msgstr "Parete"
+
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:264
+msgid "This Door won't budge."
+msgstr "Questa porta non si apre."
+
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:42
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:44
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:46
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:48
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:50
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:52
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:54
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:56
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:58
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:60
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:62
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:64
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:66
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:68
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:74
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:76
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:82
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:84
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:86
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:88
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:90
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:92
+msgid "Skull Door"
+msgstr "Porta del Teschio"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:118
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:128
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:138
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:148
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:158
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:168
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:183
+msgid "You search the tree and find something."
+msgstr "Esamini l'albero e trovi qualcosa."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:123
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:133
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:143
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:153
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:163
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:173
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:188
+msgid "You find nothing."
+msgstr "Non trovi niente."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:191
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:221
+#: assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:30
+msgid "Evil Altar"
+msgstr "Altare del Male"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:206
+#: assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:20
+msgid "+5 Personality permanent to Druids and Clerics."
+msgstr "+5 di Personalità permanente a Druidi e Chierici."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:224
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:268
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:306
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:311
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:444
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:470
+msgid "The door will not budge."
+msgstr "La porta non si apre."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:46
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:49
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:51
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:54
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:70
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:73
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:247
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:273
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:275
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:293
+msgid "Strange rock"
+msgstr "Strana pietra"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:47
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:52
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:71
+msgid "The rock shifts at your touch."
+msgstr "La pietra si sposta non appena la tocchi."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:56
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:59
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:75
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:78
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:176
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:179
+msgid "Monolith"
+msgstr "Monolito"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:57
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:76
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:177
+msgid "The monolith feels strange to the touch."
+msgstr "Il monolito risulta strano al tocco."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:61
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:64
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:111
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:114
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:116
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:124
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:126
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:134
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:136
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:144
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:146
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:154
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:156
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:164
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:166
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:174
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:181
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:189
+msgid "Strange tree"
+msgstr "Strano albero"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:62
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:112
+msgid "The tree shakes at your touch."
+msgstr "L'albero si scuote al tuo tocco."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:80
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:83
+msgid "Nice Flower"
+msgstr "Bel fiore"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:81
+msgid "The flowers smell nice."
+msgstr "I fiori emanano un buon profumo."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:85
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:88
+msgid "Druid statue"
+msgstr "Statua druidica"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:86
+msgid "The statue shifts as your touch it."
+msgstr "La statua si sposta non appena la tocchi."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:98
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:101
+msgid "Sacred Pool"
+msgstr "Polla Sacra"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:99
+msgid "The pool shimmers as you touch it."
+msgstr "La polla risplende appena la tocchi."
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:147
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:151
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:153
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:161
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:163
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:171
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:173
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:181
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:183
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:191
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:193
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:201
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:203
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:211
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:213
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:221
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:223
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:231
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:233
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:241
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:243
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:251
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:253
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:261
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:271
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:273
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:275
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:283
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:285
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:293
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:295
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:303
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:319
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:323
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:325
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:329
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:331
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:335
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:337
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:341
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:171
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:188
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:190
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:288
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:290
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:307
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:309
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:326
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:328
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:345
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:347
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:364
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:366
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:383
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:385
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:402
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:404
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:421
+msgid "Burial niche"
+msgstr "Nicchia sepolcrale"
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:148
+msgid "Fumes make you feel sick."
+msgstr "I fumi vi fanno star male."
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:155
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:165
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:175
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:185
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:195
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:205
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:215
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:225
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:235
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:245
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:255
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:277
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:287
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:297
+msgid "You find something among the bones."
+msgstr "Trovate qualcosa tra le ossa."
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:160
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:170
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:180
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:190
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:200
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:210
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:220
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:230
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:240
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:250
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:260
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:272
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:282
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:292
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:302
+msgid "The niche is empty."
+msgstr "La nicchia è vuota."
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:267
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:269
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:257
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:259
+msgid "Gate"
+msgstr "Grata"
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:315
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:317
+msgid "Exit."
+msgstr "Uscita."
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:68
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:70
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:72
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:74
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:76
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:78
+msgid "Elevator"
+msgstr "Ascensore"
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:80
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:82
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:94
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:96
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:98
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:100
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:102
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:104
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:106
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:108
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:110
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:112
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:305
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:308
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:310
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:313
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:70
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:72
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:440
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:446
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:469
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:471
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:473
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:479
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:23
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:25
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:27
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:29
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:31
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:33
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:35
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:37
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:39
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:41
+msgid "Door."
+msgstr "Porta."
+
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:177
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:185
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:187
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:195
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:197
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:205
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:207
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:215
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:217
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:225
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:227
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:235
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:237
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:245
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:247
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:255
+msgid "Bed"
+msgstr "Letto"
+
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:179
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:189
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:199
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:209
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:219
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:229
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:239
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:249
+msgid "You find something around the bed."
+msgstr "Trovi qualcosa di fianco al letto."
+
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:184
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:194
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:204
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:214
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:224
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:234
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:244
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:254
+msgid "The bed(s) are empty."
+msgstr "I letti sono vuoti."
+
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:258
+msgid "The gate will not budge."
+msgstr "La grata non si apre."
+
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:66
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:73
+msgid "Something rumbles off in the distance."
+msgstr "Qualcosa rimbomba in lontananza."
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:109
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:113
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:128
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:132
+msgid "The door is double locked."
+msgstr "La porta è chiusa a doppia mandata."
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:211
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:225
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:239
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:253
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:267
+msgid "You are pulled through the door!"
+msgstr "Vieni trascinato attraverso la porta!"
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:364
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:370
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:372
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:377
+msgid "Chest of Drawers"
+msgstr "Cassettiera"
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:366
+msgid "You have found two keys!"
+msgstr "Hai trovato due chiavi!"
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:374
+msgid "You have found a key!"
+msgstr "Hai trovato una chiave!"
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:380
+msgid "This door won't open."
+msgstr "La porta non si apre."
+
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:322
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:332
+msgid "Wolf Altar"
+msgstr "Altare del Lupo"
+
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:345
+msgid "You find a Pearl."
+msgstr "Trovi una perla."
+
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:174
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:200
+msgid "The Door is locked"
+msgstr "La porta è chiusa a chiave"
+
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:496
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:520
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:568
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:572
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:574
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:578
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:580
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:584
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:586
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:590
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:592
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:596
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:598
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:602
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:604
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:608
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:610
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:614
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:616
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:620
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:622
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:626
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:628
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:632
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:634
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:638
+msgid "Bookcase"
+msgstr "Libreria"
+
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:499
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:359
+msgid "Found something!"
+msgstr "Trovato qualcosa!"
+
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:116
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:120
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:122
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:126
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:128
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:132
+msgid "Chandelier"
+msgstr "Candelabro"
+
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:152
+msgid "+50 Intellect permanent."
+msgstr "+50 di Intelletto permanente"
+
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:80
+msgid "Uh oh...."
+msgstr "Oh oh…"
+
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:103
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:107
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:109
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:113
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:115
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:119
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:121
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:125
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:127
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:131
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:133
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:137
+msgid "Barrel"
+msgstr "Barile"
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:173
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:179
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:181
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:187
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:194
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:200
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:315
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:321
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:333
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:360
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:407
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:414
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:441
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:448
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:450
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:473
+msgid "Sign"
+msgstr "Insegna"
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:177
+msgid ""
+"\"A silver sign reads: As the winds blow, the seasons change, and only at"
+" the end of all can the doors be opened.\""
+msgstr ""
+"Un segnale d'argento dice: Quando soffia il vento, le stagioni cambiano, "
+"e solo alla fine di tutto le porte si possono aprire."
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:185
+msgid ""
+"\"A copper sign reads: As the winds blow, the seasons change, and only at"
+" the end of all can the doors be opened.\""
+msgstr ""
+"Un segnale di rame dice: Quando soffia il vento, le stagioni cambiano, e "
+"solo alla fine di tutto le porte si possono aprire."
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:198
+msgid ""
+"\"A lapis sign reads: As the winds blow, the seasons change, and only at "
+"the end of all can the doors be opened.\""
+msgstr ""
+"Un segnale di lapislazzuli dice: Quando soffia il vento, le stagioni "
+"cambiano, e solo alla fine di tutto le porte si possono aprire."
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:215
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:262
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:278
+msgid "The door clicks."
+msgstr "La porta ha uno scatto."
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:225
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:234
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:255
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:272
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:283
+msgid "Zap!"
+msgstr "Zap!"
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:319
+msgid ""
+"\"A wooden sign reads: As the winds blow, the seasons change, and only at"
+" the end of all can the doors be opened.\""
+msgstr ""
+"Un segnale di legno dice: Quando soffia il vento, le stagioni cambiano, e"
+" solo alla fine di tutto le porte si possono aprire."
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:331
+msgid "The haunted sounds of tortured souls assail your ears."
+msgstr "I lamenti delle anime torturate ti feriscono l'orecchio."
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:365
+msgid "Refreshing."
+msgstr "Fresca!"
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:370
+msgid " +20 Hit points restored."
+msgstr " +20 punti ferita recuperati."
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:37
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:40
+msgid "Flickering Torch"
+msgstr "Torcia tremula"
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:39
+msgid "You pull the torch and it shifts in your hand"
+msgstr "Tiri la torcia ed essa si sposta"
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:55
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:57
+msgid "Full sack"
+msgstr "Sacco pieno"
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:62
+msgid "The skulls seem to sap your might"
+msgstr "I teschi sembrano prosciugare la tua forza"
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:65
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:70
+msgid "Evil Crystal"
+msgstr "Cristallo Maligno"
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:69
+msgid "You have destroyed the evil crystal"
+msgstr "Hai distrutto il cristallo del male"
+
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:126
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:133
+msgid "Cell"
+msgstr "Cella"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:102
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:127
+msgid "Altar of Might"
+msgstr "Altare della Forza"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:108
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:125
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:134
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:157
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:175
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:185
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:203
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:213
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:231
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:241
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:263
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:125
+msgid "Ouch!"
+msgstr "Ahia!"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:119
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:137
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:146
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:160
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:169
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:188
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:197
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:216
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:225
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:244
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:257
+msgid "You kneel at the altar for a moment of silent prayer."
+msgstr "Ti inginocchi davanti all'altare per pregare in silenzio."
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:129
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:149
+msgid "Altar of Life"
+msgstr "Altare della Vita"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:151
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:177
+msgid "Altar of Endurance"
+msgstr "Altare della Resistenza"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:179
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:205
+msgid "Altar of Accuracy"
+msgstr "Altare della Precisione"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:207
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:233
+msgid "Altar of Speed"
+msgstr "Altare della Velocità"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:235
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:265
+msgid "Altar of Luck"
+msgstr "Altare della Fortuna"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:267
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:273
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:496
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:502
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:504
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:510
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:512
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:518
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:528
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:534
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:536
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:542
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:544
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:550
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:552
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:558
+msgid "Plaque"
+msgstr "Targa"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:271
+msgid ""
+"\"Life above all, Accuracy before Might, Endurance before Speed, and "
+"finally, Luck.\""
+msgstr ""
+"La Vita prima di tutto, la Precisione prima della Forza, la Costituzione "
+"prima della Velocità, e infine la Fortuna."
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:287
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:297
+msgid "Altar of the Moon"
+msgstr "Altare della Luna"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:173
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:176
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:218
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:222
+msgid "Cylinder"
+msgstr "Cilindro"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:178
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:185
+#: assets_dev/worlds/mm6/events/maps/6t6_mmmerge.lua:10
+msgid "Oracle Memory Crystal"
+msgstr "Cristallo di Memoria dell'Oracolo"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:220
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:228
+msgid "Altar of Fire"
+msgstr "Altare del Fuoco"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:224
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:227
+msgid "Trial by Fire"
+msgstr "Prova del Fuoco"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:230
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:238
+msgid "Altar of Cold"
+msgstr "Altare del Freddo"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:234
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:237
+msgid "Trial by Cold"
+msgstr "Prova del Freddo"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:240
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:244
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:247
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:248
+msgid "Altar of Pain"
+msgstr "Altare del Dolore"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:255
+msgid "+10 Fire resistance permanent."
+msgstr "+10 di resistenza al Fuoco permanente."
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:262
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:277
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:292
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:307
+msgid "You're not worthy!"
+msgstr "Non sei degno!"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:265
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:278
+msgid "Shrine of Air"
+msgstr "Santuario dell'Aria"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:270
+msgid "+10 Electric resistance permanent."
+msgstr "+10 di resistenza all'Elettricità permanente."
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:280
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:293
+msgid "Shrine of Water"
+msgstr "Santuario dell'Acqua"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:285
+msgid "+10 Cold resistance permanent."
+msgstr "+10 di resistenza al Freddo permanente."
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:295
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:308
+msgid "Shrine of Earth"
+msgstr "Santuario della Terra"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:300
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:268
+msgid "+10 Magic resistance permanent."
+msgstr "+10 di resistenza alla Magia permanente."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:272
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:400
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:408
+msgid "Baa Head Two"
+msgstr "Seconda Testa di Baa"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:274
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:280
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:234
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:242
+msgid "Podium"
+msgstr "Podio"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:278
+msgid ""
+"\"Expert Perception is the key and the doors of Baa will let you be."
+"                                                                                                                                                                                                                  "
+"The Spiral then each head, talk to Baa or you'll be dead.\""
+msgstr ""
+"Percezione da Esperto è richiesta, per aprire di Baa le porte."
+"                                                                                                                                                                                                                  "
+"La Spirale poi ogni sua testa, parla a Baa o sarà la tua morte."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:298
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:306
+msgid "Chest Is locked."
+msgstr "La cassa è chiusa a chiave."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:332
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:336
+msgid "Book Case"
+msgstr "Libreria"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:394
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:398
+msgid "Baa Head One"
+msgstr "Prima Testa di Baa"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:395
+msgid "Baa One here."
+msgstr "Primo Baa qui."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:403
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:413
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:423
+msgid "Baa!  Baa!"
+msgstr "Baa! Baa!"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:406
+msgid "Baa Two ready."
+msgstr "Secondo Baa pronto."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:410
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:418
+msgid "Baa Head Three"
+msgstr "Terza Testa di Baa"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:416
+msgid "Baa Three standing by."
+msgstr "Terzo Baa in attesa."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:420
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:431
+msgid "Baa Head Four"
+msgstr "Quarta Testa di Baa"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:426
+msgid "Baa Four is a go."
+msgstr "Quarto Baa pronto."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:433
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:447
+msgid "Almighty Head of Baa."
+msgstr "Suprema Testa di Baa."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:435
+msgid "You're not worthy of Baa!"
+msgstr "Non sei degno di Baa!"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:440
+msgid "\"Follow Baa!  +50,000 Experience.\""
+msgstr "Segui Baa! +50,000 punti esperienza."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:446
+msgid "Go forth and spread the word of Baa!"
+msgstr "Vai avanti e diffondi la parola di Baa!"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:449
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:451
+msgid "Lava pool"
+msgstr "Pozza di lava"
+
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:149
+msgid "A teleporter!"
+msgstr "Un teletrasporto!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:148
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:91
+msgid "The door won't budge."
+msgstr "La porta non si apre."
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:286
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:295
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:8
+msgid "Wrong!"
+msgstr "Sbagliato!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:291
+msgid "\"Who told you!  Alright, you may pass!\""
+msgstr "Come fate a conoscerla? Bene, potete passare!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:300
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:14
+msgid "Ok!"
+msgstr "Giusto!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:312
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:319
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:323
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:26
+msgid "Restricted area - Keep out."
+msgstr "Zona riservata - Vietato l'ingresso."
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:313
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:320
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:324
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
+msgid "What's the password?"
+msgstr "Qual è la parola d'ordine?"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:121
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:123
+msgid "Door "
+msgstr "Porta "
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:180
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:189
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:198
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:207
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:216
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:228
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:254
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:267
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:279
+msgid "The way has been cleared"
+msgstr "La strada è libera"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:236
+msgid "The Book of Liches is destroyed"
+msgstr "Il Libro dei Lich è distrutto"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:241
+msgid "The Book is destroyed"
+msgstr "Il Libro è distrutto"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:350
+msgid "The fires of the dead shall burn forever"
+msgstr "I fuochi dei morti arderanno per sempre"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:412
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:446
+msgid "The crimson embers will lead the way"
+msgstr "Le braci scarlatte indicheranno la via"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:525
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:527
+msgid "Forcefield"
+msgstr "Campo di forza"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:526
+msgid "Your way is blocked."
+msgstr "La via è bloccata."
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:544
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:560
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:576
+#: assets_dev/worlds/mm6/events/maps/cd2_mmmerge.lua:24
+msgid "Steal from the dead?"
+msgstr "Derubare i morti?"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:545
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:561
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:577
+#: assets_dev/worlds/mm6/events/maps/cd2_mmmerge.lua:25
+msgid "Steal (Yes/No)?"
+msgstr "Vuoi derubare i morti (Sì/No)?"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:586
+msgid "How Clever!  +20 Skill points"
+msgstr "Complimenti! +20 Punti Abilità"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:108
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:131
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:32
+msgid "Guardian of Kriegspire"
+msgstr "Guardiano di Kriegspire"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:110
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:115
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:229
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:234
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:5
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:11
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:36
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:42
+msgid "Get Lost!"
+msgstr "Vattene!"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:126
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:29
+msgid ""
+"\"The Guardian of Kriegspire proclaims, 'For 50,000 gold, the secret will"
+" be revealed!'\""
+msgstr ""
+"Il Guardiano di Kriegspire proclama: «Per 50,000 monete d’oro ti sarà "
+"rivelato il segreto!»"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:127
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:249
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:30
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:60
+msgid "Accept (Yes/No)?"
+msgstr "Accetti (Sì/No)?"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:227
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:251
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:62
+msgid "Curator of Kriegspire"
+msgstr "Custode di Kriegspire"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:248
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:59
+msgid ""
+"\"The Curator of Kriegspire proclaims, 'For 10,000 gold you shall be "
+"healed.'\""
+msgstr ""
+"Il Custode di Kriegspire proclama: «Per 10,000 monete d’oro sarai "
+"guarito.»"
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:125
+msgid "Flush system deactivated"
+msgstr "Sistema di scarico disattivato"
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:134
+msgid "Flush system activated."
+msgstr "Sistema di scarico attivato."
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:152
+msgid "The Door Won't Budge"
+msgstr "La porta non si muove"
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:160
+msgid " +20 Hit Points"
+msgstr " +20 punti ferita"
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:237
+msgid "Flush sequence complete."
+msgstr "Sequenza di scarico completata."
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:244
+msgid "Flush sequence in progress."
+msgstr "Sequenza di scarico in corso."
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:252
+#: assets_dev/worlds/mm6/events/maps/hive.lua:254
+msgid "Protected"
+msgstr "Protetto"
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:258
+msgid "Warning!  Flush system activated!"
+msgstr "Attenzione! Sistema di scarico attivato!"
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:124
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:372
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:437
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:502
+msgid "Insert Memory module to activate Melian."
+msgstr "Inserite il modulo di memoria per attivare Melian."
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:28
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:34
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:278
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:308
+msgid "Panel"
+msgstr "Pannello"
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:292
+msgid "Power on.  Status:  All systems functional."
+msgstr "Acceso. Stato: tutti i sistemi in funzione."
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:306
+msgid "Power off.  Status:  All systems shut down."
+msgstr "Spento. Stato: tutti i sistemi inattivi."
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:32
+msgid "Stand by…"
+msgstr "Attendere..."
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:67
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:315
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:380
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:445
+msgid "\"+100,000 Experience\""
+msgstr "+100,000 punti esperienza"
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:78
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:114
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:326
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:362
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:391
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:427
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:456
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:492
+msgid "Memory module restored."
+msgstr "Modulo di memoria inserito."
+
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:22
+msgid "+50 Seven Statistic temporary"
+msgstr "+50 temporanei alle sette caratteristiche"
+
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:46
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:50
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:52
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:66
+#: assets_dev/worlds/mm6/events/maps/outa2.lua:162
+#: assets_dev/worlds/mm6/events/maps/outa2.lua:174
+#: assets_dev/worlds/mm6/events/maps/outa3.lua:40
+#: assets_dev/worlds/mm6/events/maps/outa3.lua:44
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:263
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:273
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:275
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:283
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:285
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:298
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:770
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:781
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:783
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:792
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:794
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:804
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:134
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:147
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:149
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:165
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:167
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:177
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:398
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:407
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:409
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:417
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:419
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:427
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:429
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:437
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:439
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:449
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:451
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:461
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:728
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:738
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:685
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:698
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:454
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:464
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:466
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:469
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:471
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:484
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:486
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:499
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:672
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:685
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:687
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:700
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:378
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:386
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:388
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:393
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:395
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:405
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:533
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:543
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:545
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:555
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:557
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:566
+msgid "Drink from Fountain"
+msgstr "Bevi dalla fontana."
+
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:61
+msgid "+50 Seven Statistic temporary."
+msgstr "+50 temporanei alle Sette Caratteristiche."
+
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:68
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:80
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:300
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:312
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:202
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:231
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:720
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:749
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:732
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:744
+msgid "Pedestal"
+msgstr "Piedistallo"
+
+#: assets_dev/worlds/mm6/events/maps/outa3.lua:42
+msgid "Rejuvination!"
+msgstr "Ringiovanimento!"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:203
+msgid "You are not a follower of Baa.  Begone!"
+msgstr "Non sei un seguace di Baa. Vattene!"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:221
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:223
+msgid "Demon Lair"
+msgstr "Tana dei demoni"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:226
+msgid "You feel Strange."
+msgstr "Ti senti strano."
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:252
+#: assets_dev/worlds/mm6/events/maps/outb1_mmmerge.lua:23
+msgid "+30 Level temporary.  Look Out!"
+msgstr "+30 livelli temporanei. Attenzione!"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:278
+msgid "+40 Armor class temporary."
+msgstr "+40 CA temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:293
+msgid "+5 Elemental resistance permanent."
+msgstr "+5 resistenza elementale permanente."
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:58
+msgid "+5000 Experience, -5000 Gold"
+msgstr "+5000 punti esperienza, -5000 monete d’oro"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:59
+msgid "+30 Level temporary"
+msgstr "+30 livelli temporanei"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:60
+msgid "+10 Magic resistance permanent"
+msgstr "+10 resistenza alla magia permanente"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:61
+msgid "+40 Armor class temporary"
+msgstr "+40 CA temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:62
+msgid "+5 Elemental resistance permanent"
+msgstr "+5 resistenza elementale permanente"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:229
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:292
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:355
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:418
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:481
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:544
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:607
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:170
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:233
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:296
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:359
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:422
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:485
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:548
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:172
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:247
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:310
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:373
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:436
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:499
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:562
+msgid "No one is here.  The Circus has moved."
+msgstr "Qui non c'è nessuno. Il Circo si è spostato."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:74
+msgid "+50 Luck temporary"
+msgstr "+50 Fortuna temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:75
+msgid "+5 Magic resistance permanent"
+msgstr "+5 resistenza alla magia permanente"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:754
+msgid "+50 Luck temporary."
+msgstr "+50 Fortuna temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:76
+msgid "+5 Intellect and Personality permanent"
+msgstr "+5 Intelletto e Personalità permanenti"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:763
+msgid "+5 Magic resistance permanent."
+msgstr "+5 resistenza alla magia permanente."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:77
+msgid "+30 Magic resistance temporary"
+msgstr "+30 resistenza alla magia temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:776
+msgid "+5 Intellect and Personality permanent."
+msgstr "+5 Intelletto e Personalità permanenti."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:78
+msgid "+50 Spell points restored"
+msgstr "+50 punti magia recuperati"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:787
+msgid "+30 Magic resistance temporary."
+msgstr "+30 resistenza alla magia temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:802
+msgid "+50 Spell points restored."
+msgstr "+50 punti magia recuperati."
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:142
+msgid "+10 Elemental resistance permanent."
+msgstr "+10 resistenza elementale permanente."
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:160
+msgid "+10 Seven statistics permanent."
+msgstr "+10 permanenti alle sette caratteristiche."
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:175
+msgid "+50 Hit points temporary."
+msgstr "+50 punti ferita temporanei."
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:179
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:200
+#: assets_dev/worlds/mm6/events/maps/outb3_mmmerge.lua:49
+msgid "Shrine of the Gods"
+msgstr "Santuario degli dèi"
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:199
+#: assets_dev/worlds/mm6/events/maps/outb3_mmmerge.lua:48
+msgid "+20 to all stats permanent."
+msgstr "+20 permanenti a tutte le caratteristiche."
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:44
+msgid "+10 Elemental resistance permanent"
+msgstr "+10 resistenza elementale permanente"
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:45
+msgid "+10 Seven statistics permanent"
+msgstr "+10 permanenti alle sette caratteristiche"
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:46
+msgid "+50 Hit points temporary"
+msgstr "+50 punti ferita temporanei"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:380
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:392
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:722
+msgid "Look Out!"
+msgstr "Attenzione!"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:402
+msgid "+20 Accuracy and Speed temporary."
+msgstr "+20 di Precisione e Velocità temporanee."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:412
+msgid "+20 Armor class temporary."
+msgstr "+20 CA temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:422
+msgid "+10 Level temporary."
+msgstr "+10 Livelli temporanei."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:432
+msgid "+30 Might temporary."
+msgstr "+30 di Forza temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:444
+msgid "+5 Might permanent."
+msgstr "+5 di Forza permanente."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:456
+msgid "+5 Endurance permanent."
+msgstr "+5 di Resistenza permanente."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:85
+msgid "+20 Accuracy and Speed temporary"
+msgstr "+20 di Precisione e Velocità temporanee"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:86
+msgid "+20 Armor class temporary"
+msgstr "+20 CA temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:87
+msgid "+10 Level temporary"
+msgstr "+10 Livelli temporanei"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:88
+msgid "+30 Might temporary"
+msgstr "+30 di Forza temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:89
+msgid "+5 Might permanent"
+msgstr "+5 di Forza permanente"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:90
+msgid "+5 Endurance permanent"
+msgstr "+5 di Resistenza permanente"
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:140
+msgid "+25 Hit points restored"
+msgstr "+25 punti ferita recuperati"
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:636
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:637
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:638
+msgid "Guild of Water"
+msgstr "Gilda dell'Acqua"
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:676
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:677
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:678
+msgid "Whitecap"
+msgstr "White Cap"
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:736
+msgid "+25 Hit points restored."
+msgstr "+25 punti ferita recuperati."
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:740
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:743
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:401
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:405
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:407
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:409
+msgid "Drink from Trough."
+msgstr "Bevi dall’abbeveratoio."
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:742
+msgid "Hic…"
+msgstr "Hic..."
+
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:66
+msgid "+2 Endurance permenant"
+msgstr "+2 di Resistenza permanente"
+
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:693
+msgid "+2 Endurance permenant."
+msgstr "+2 di Resistenza permanente."
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:104
+msgid "+20 Intellect and Personality temporary"
+msgstr "+20 di Intelletto e Personalità temporanee"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:105
+msgid "+25 Spell points restored"
+msgstr "+25 punti magia recuperati"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:447
+msgid "+20 Intellect and Personality temporary."
+msgstr "+20 di Intelletto e Personalità temporanee."
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:462
+msgid "+25 Spell points restored."
+msgstr "+25 punti magia recuperati."
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:468
+msgid "WOW!"
+msgstr "UAU!"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:479
+msgid "+2 Accuracy permanent."
+msgstr "+2 di Precisione permanente."
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:494
+msgid "+2 Speed permanent."
+msgstr "+2 di Velocità permanente."
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:523
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:544
+msgid "Circle of Stones"
+msgstr "Cerchio di pietre"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:568
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:582
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:596
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:517
+#: assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:12
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:149
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:678
+msgid "The Sword won't budge!"
+msgstr "La spada non si muove!"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:567
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:568
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:569
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:155
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:156
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:157
+msgid "Ironfist Castle"
+msgstr "Castello di Ironfist"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:571
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:572
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:573
+msgid "Freehaven"
+msgstr "Free Haven"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:575
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:576
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:577
+msgid "Circus (Winter)"
+msgstr "Circo (Inverno)"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:64
+msgid "+20 Might temporary"
+msgstr "+20 di Forza temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:662
+msgid "+20 Might temporary."
+msgstr "+20 di Forza temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:67
+msgid "+20 Spell points restored"
+msgstr "+20 punti magia recuperati"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:680
+msgid "+2 Intellect permanent."
+msgstr "+2 di Intelletto permanente."
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:695
+msgid "+2 Personality permanent."
+msgstr "+2 di Personalità permanente."
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:717
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:730
+msgid "Drink from Fountain of Magic"
+msgstr "Bevi alla Fontana della Magia"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:724
+msgid "+20 Spell points restored."
+msgstr "+20 punti magia recuperati."
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:178
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:197
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:444
+#: assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
+msgid ""
+"The prince has been kidnapped!  No visitors will be admitted until this "
+"crisis has been resolved!"
+msgstr ""
+"Il principe è stato rapito! Non sono ammessi visitatori finché questa "
+"crisi non sarà risolta!"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:190
+msgid ""
+"\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus"
+" thing—I hope I wasn’t too much trouble to find.  I’ll go in myself so no"
+" one will see that it was you who kidnapped me.  Thanks again, and "
+"goodbye.  I’ll remember this, and I owe you a favor! \""
+msgstr ""
+"Beh, grazie per avermi aiutato a uscire dal castello. Mi spiace per "
+"questa cosa del circo-spero che trovarmi non sia stato un grande "
+"problema. Me ne andrò da solo, così nessuno penserà che mi abbiate "
+"rapito. Grazie ancora e arrivederci. Mi ricorderò di quel che avete "
+"fatto, e vi sono debitore di un favore!"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:381
+msgid "+10 Speed temporary."
+msgstr "+10 di Velocità temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:391
+msgid "+10 Accuracy temporary."
+msgstr "+10 di Precisione temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:403
+msgid "+10 Hit Points restored."
+msgstr "+10 punti ferita recuperati."
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:424
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:427
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:429
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:431
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:433
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:436
+msgid "Keep Off!"
+msgstr "Stai alla larga!"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:487
+#: assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:86
+msgid "All Hit points restored."
+msgstr "Recuperati tutti i Punti Ferita."
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:82
+msgid "+10 Speed temporary"
+msgstr "+10 di Velocità temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:83
+msgid "+10 Accuracy temporary"
+msgstr "+10 di Precisione temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:84
+msgid "+10 Hit Points restored"
+msgstr "+10 punti ferita recuperati"
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:120
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:131
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:133
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:141
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:356
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:365
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:367
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:376
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:378
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:389
+msgid "Drink from Fountain."
+msgstr "Bevi dalla fontana."
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:126
+msgid "+20 Elemental resistance temporary."
+msgstr "+20 di resistenza elementale temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:130
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:140
+msgid "Refreshing"
+msgstr "Fresca!"
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:136
+msgid "+20 Magic resistance temporary."
+msgstr "+20 di resistenza alla Magia temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:36
+msgid "+20 Elemental resistance temporary"
+msgstr "+20 di resistenza elementale temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:37
+msgid "+20 Magic resistance temporary"
+msgstr "+20 di resistenza alla Magia temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:178
+msgid "Welcome to Misty Islands"
+msgstr "Benvenuti alle Isole Nebbiose"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:276
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:287
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:298
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:309
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:320
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:331
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:342
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:353
+msgid "There doesn't seem to be anymore apples."
+msgstr "Sembra che non ci siano altre mele."
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:371
+msgid "+10 Intellect and Personality temporary."
+msgstr "+10 di Intelletto e Personalità temporanee."
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:384
+msgid "+5 Elemental resistance temporary."
+msgstr "+5 di resistenza elementale temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:394
+msgid "+20 Luck temporary."
+msgstr "+20 di Fortuna temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:71
+msgid "+10 Spell points restored"
+msgstr "+10 punti magia riacquistati"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:72
+msgid "+10 Intellect and Personality temporary"
+msgstr "+10 di Intelletto e Personalità temporanee"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:73
+msgid "+5 Elemental resistance temporary"
+msgstr "+5 di resistenza elementale temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:74
+msgid "+20 Luck temporary"
+msgstr "+20 di Fortuna temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:111
+msgid "+5 Hit points restored"
+msgstr "+5 punti ferita recuperati"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:112
+msgid "+5 Spell points restored"
+msgstr "+5 punti magia recuperati"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:113
+msgid "+10 Might temporary"
+msgstr "+10 Forza temporanea"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:126
+msgid "Welcome to New Sorpigal"
+msgstr "Benvenuti a Nuova Sorpigal"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:364
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:366
+msgid "Rock"
+msgstr "Roccia"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:433
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:444
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:455
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:466
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:477
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:488
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:499
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:510
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:521
+msgid "You pick an apple."
+msgstr "Raccogli una mela."
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:541
+msgid "+5 Hit points restored."
+msgstr "+5 punti ferita recuperati."
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:553
+msgid "+5 Spell points restored."
+msgstr "+5 punti magia recuperati."
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:560
+msgid "+10 Might temporary."
+msgstr "+10 Forza temporanea."
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:593
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:600
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:607
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:614
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:621
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:628
+msgid ""
+"Your purse feels much lighter as you foolishly throw your money into the "
+"well."
+msgstr ""
+"La borsa ti sembra molto più leggera dopo aver scioccamente gettato il "
+"denaro nel pozzo."
+
+#: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:41
+#: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:43
+msgid "Dimensional Travel"
+msgstr "Viaggio dimensionale"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:101
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:112
+msgid "Back Door"
+msgstr "Porta posteriore"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:107
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:240
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:410
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:423
+msgid "Door won't budge."
+msgstr "La porta non si apre."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:146
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:153
+msgid "Water Temple"
+msgstr "Tempio dell'Acqua"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:162
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:166
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:170
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:174
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:178
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:182
+msgid "Radiation Damage!"
+msgstr "Danni da radiazioni!"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:187
+msgid "Crystal Skull absorbs radiation damage."
+msgstr "Il Teschio di Cristallo assorbe le radiazioni."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:190
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:192
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:260
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:283
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:285
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:308
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:310
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:333
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:335
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:358
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:360
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:383
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:46
+msgid "Cleansing Pool"
+msgstr "Vasca di purificazione."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:198
+msgid "Main Power failed.  Emergency power on."
+msgstr "Alimentazione principale guasta. Alimentazione di emergenza attiva."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:216
+msgid "Main Power restored."
+msgstr "Alimentazione principale ripristinata."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:254
+msgid "Picture"
+msgstr "Quadro"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:280
+msgid "What is the first mate's code?"
+msgstr "Qual è il codice del nostromo?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:305
+msgid "What is the navigator's code?"
+msgstr "Qual è il codice del navigatore?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:330
+msgid "What is the communication officer's code?"
+msgstr "Qual è il codice dell'ufficiale delle comunicazioni?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:355
+msgid "What is the engineer's code?"
+msgstr "Qual è il codice dell'ingegnere?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:380
+msgid "What is the doctor's code?"
+msgstr "Qual è il codice del dottore?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:417
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:429
+msgid "Flame Door"
+msgstr "Porta di Fuoco"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:441
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:446
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:120
+msgid "Control Room Entry"
+msgstr "Entrata della Sala di Controllo"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:459
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:476
+msgid "The chest is locked"
+msgstr "La cassa è chiusa a chiave."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:500
+msgid ""
+"Warning!  Sensor array controls are strictly off limits to unauthorized "
+"personnel!  Use of the Sign of Sight is restricted to communications "
+"technicians only!  A mild electric shock will be transmitted to "
+"violators."
+msgstr ""
+"Allarme! Il controllo dei raggi sensori è assolutamente vietato al "
+"personale non autorizzato! L'uso del Segnale della Vista è riservato ai "
+"tecnici delle comunicazioni! Ai contravventori verrà trasmessa una scossa"
+" di media potenza."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:508
+msgid ""
+"Warning!  Cargo lift controls are strictly off limits to unauthorized "
+"personnel!  Use of the Sign of the Scarab is restricted to supply "
+"officers only!  A mild electric shock will be transmitted to violators."
+msgstr ""
+"Allarme! Il controllo delle piattaforme di carico è assolutamente vietato"
+" al personale non autorizzato! L'uso del Segnale dello Scarabeo è "
+"riservato agli ufficiali ai rifornimenti! Ai contravventori verrà "
+"trasmessa una scossa di media potenza."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:516
+msgid "The entrance to the central pyramid lies to the South."
+msgstr "L'entrata della piramide centrale si trova a sud."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:532
+msgid "Only the one bearing the key may speak the code."
+msgstr "Solo il possessore della chiave può pronunciare il codice."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:540
+msgid "The Well of VARN must be keyed last."
+msgstr "Il pozzo di VARN dev'essere aperto per ultimo."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:548
+msgid "Warning!  Power Fluctuations!  Alert Engineering immediately!"
+msgstr "Allarme! Sbalzi di energia! Avvisare immediatamente il personale tecnico!"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:556
+msgid ""
+"\"In case of energy leak, bathe in one of the medicated pools placed for "
+"your safety and convenience.\""
+msgstr ""
+"In caso di fuga di energia, immergersi in una delle vasche mediche, "
+"approntate per i casi di emergenza."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:644
+msgid ""
+"\"With painstaking care, you are able to decipher the message of the "
+"hieroglyphs:"
+"                                                                                                                                                     "
+"Though the Crossing of the Void be a long and arduous journey, the land "
+"you find at the end will be sweet and unspoiled by ancestors or the "
+"Enemy.  Take heart that your children's children will live in a perfect "
+"world free of war, free of famine, and free of fear.  Remember your "
+"sacred duty to care for the Ship on her long Voyage and ensure her safe "
+"arrival in the Promised Land.  Tend well the Guardian and house it "
+"securely away from the ship lest both be lost in a single misfortune.\""
+msgstr ""
+"Con pazienza certosina, riuscite a decifrare i geroglifici e i diagrammi "
+"del messaggio: Anche se l'Attraversamento del Vuoto è un viaggio lungo e "
+"pieno di pericoli, la terra che troverete al vostro arrivo sarà dolce e "
+"mai toccata da antenati o dai Nemici. Vi sostenga l'idea che un giorno, i"
+" figli dei vostri figli vivranno in un mondo perfetto in cui non ci sarà "
+"guerra, né fame, né paura. Ricordate il sacro voto di prendervi cura "
+"della Nave nel corso del suo lungo viaggio verso la Terra Promessa. "
+"Custodite il Guardiano e portatelo lontano dalla nave per evitare che un "
+"incidente li distrugga entrambi."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:652
+msgid ""
+"\"With painstaking care, you are able to decipher the message of the "
+"hieroglyphs, intermixed with diagrams of devils:"
+"                                                                                          "
+"Remember our Enemy, children, and never underestimate the danger they "
+"pose.  Though you will never see one during your journey, you must be "
+"forever vigilant against invasion from the Void once the Voyage has "
+"ended.  Mighty beyond words, the Enemy is nonetheless vulnerable after a "
+"Crossing, for their numbers are small and their defenses weak.  Use the "
+"energy weapons carried on the Ship to defeat them, and never, ever engage"
+" the Enemy with lesser weapons, or you will surely perish.\""
+msgstr ""
+"Con pazienza certosina, riuscite a decifrare i geroglifici e i diagrammi "
+"del messaggio dei demoni: Ricordate i nostri Nemici, figlioli, e non "
+"sottovalutate mai il pericolo che essi costituiscono. Anche se sul vostro"
+" cammino non ne vedrete nemmeno uno, dovete sempre essere vigili contro "
+"l'invasione dal Vuoto, una volta terminato il viaggio. Potenti oltre ogni"
+" limite, i Nemici sono però vulnerabili dopo un Attraversamento perché "
+"sono poco numerosi e poco difesi. Usate le armi a energia a bordo della "
+"Nave per sconfiggerli, e non ingaggiateli mai, ripeto mai, con armi "
+"minori, o morirete sicuramente."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:69
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:95
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:87
+msgid "Well of VARN"
+msgstr "Pozzo di VARN"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:71
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:262
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:287
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:312
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:337
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:362
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:14
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:51
+msgid "Incorrect."
+msgstr "Sbagliato."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:81
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:63
+msgid "The waters part."
+msgstr "Le acque si dividono."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:87
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:78
+msgid "Access Denied.  All codes must be entered first."
+msgstr "Accesso Negato. Inserimento di tutti i codici prioritario."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:92
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:84
+msgid "What is the Captain's code?"
+msgstr "Qual è il codice del capitano?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:97
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:99
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:114
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:116
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:122
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:124
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:126
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:128
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:142
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:144
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:238
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:244
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:408
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:415
+msgid "Picture Door"
+msgstr "Porta dipinta"
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:220
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:222
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:224
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:226
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:228
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:230
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:232
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:234
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:236
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:238
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:240
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:244
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:246
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:248
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:250
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:252
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:254
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:256
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:554
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:556
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:558
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:560
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:562
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:564
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:566
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:568
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:570
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:572
+msgid "Storage Container"
+msgstr "Cassa"
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:457
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:464
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:466
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:473
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:475
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:482
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:484
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:491
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:493
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:500
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:502
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:509
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:511
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:518
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:520
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:527
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:529
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:537
+#: assets_dev/worlds/mm6/events/maps/sci-fi_mmmerge.lua:20
+msgid "Computer Terminal"
+msgstr "Terminale"
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:462
+msgid ""
+"\"Hello and welcome to this self-guided tour of the Varn Planetary "
+"Control Facility.  We gladly welcome all visitors.  As you arrive at each"
+" key area, be sure to check any of our display screens for more "
+"information.  Enjoy your tour!\""
+msgstr ""
+"Salve e benvenuti a questa visita guidata della Stazione di Controllo "
+"Planetario di Varn. Siamo lieti di ricevere la vostra vista. Arrivando a "
+"ognuna delle zone chiave, vi suggeriamo di consultare i nostri monitor "
+"per ricevere ulteriori informazioni. Buon divertimento!"
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:471
+msgid ""
+"\"This is the main equipment storage and repair facility.  By now, you "
+"may have noticed several floating Drone-bots.  They are responsible both "
+"for maintaining the key systems of this facility as well as sanitation.  "
+"If a unit becomes damaged, it is brought here to be repaired.\""
+msgstr ""
+"Questo luogo funziona da magazzino principale e officina riparazioni. "
+"Avrete sicuramente notato i numerosi droidi che volano al suo interno. "
+"Essi si occupano della messa a punto dei sistemi di questa stazione e del"
+" servizio sanitario. Se un'unità viene danneggiata, viene portata qui per"
+" la riparazione."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:480
+msgid ""
+"\"The room to your left is the main meeting hall.  Visiting dignitaries "
+"from around the world have feasted at banquets held in their honor.  In "
+"fact, it is said that at his 21st birthday party King Sheridan nearly "
+"choked to death on a piece of mogred, but was saved by a serving girl who"
+" he later married and made his Queen.  Ahh, l’amour.\""
+msgstr ""
+"La stanza alla vostra sinistra è la sala riunioni principale. I dignitari"
+" di tutto il mondo hanno festeggiato e banchettato tra le sue pareti. Si "
+"dice che qui, durante la festa del suo 21º compleanno, Re Sheridan quasi "
+"morì soffocato da un boccone di mogred, ma fu salvato da una cameriera "
+"che più tardi sposò, facendola sua Regina. Ahh, l'amore."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:489
+msgid ""
+"\"Chief Engineer Wilson’s Personal Log.  I have locked myself in Storage "
+"Room #6 but currently have no means of escape.  The drone-bots have gone "
+"mad and have started killing everyone in sight.  I was able to access the"
+" main control terminal on Level Four despite warnings of a hazardous "
+"leak, and I sent a distress signal, but since we have not had contact "
+"with any of the colonies for several weeks, I do not believe that a "
+"rescue is possible.  I have also managed to seal this facility so that "
+"the drones can not escape.  It is my hope that the colonists will be able"
+" to mount some sort of defense by the time my encryption codes are "
+"broken.  Tell Emma I love her.  Wilson out.\""
+msgstr ""
+"\"Diario Personale del Capo Ingegnere Wilson. Mi sono chiuso nel "
+"Magazzino n.6 ma al momento non ho modo di fuggire. I droidi sono "
+"impazziti e hanno cominciato a uccidere tutto ciò che si muove. Sono "
+"riuscito ad accedere al terminale di controllo principale del Quarto "
+"Livello malgrado gli allarmi di fughe di energia, e ho inviato un segnale"
+" di aiuto; non siamo riusciti a metterci in contatto con altre colonie "
+"per diverse settimane, e non credo quindi che possiamo sperare in un "
+"recupero. Sono anche riuscito a isolare questa stazione in modo che i "
+"droidi non possano scappare. Spero che i coloni saranno in grado di "
+"organizzare una qualche difesa, una volta che le mie iscrizioni in codice"
+" saranno decifrate. Dite a Emma che l'amo. Wilson.\""
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:498
+msgid ""
+"\"We apologize for any inconvenience, but we ask that all personnel "
+"evacuate the facility at this time.  Please do not be alarmed.  Thank "
+"you.\""
+msgstr ""
+"Ci scusiamo per l'inconveniente, ma invitiamo tutto il personale a "
+"evacuare immediatamente la stazione. Vi preghiamo di mantenere la calma. "
+"Grazie."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:507
+msgid ""
+"\"Before entering the Planetary Reaction Chamber, please request a pair "
+"of Safety Goggles from one of our Drones.  During peak hours of "
+"operation, this facility can generate enough power to produce a light "
+"bright enough to be seen from space.  Please avoid looking directly into "
+"the light.\""
+msgstr ""
+"Prima di entrare nella Camera del Reattore Planetario, siete pregati di "
+"richiedere un paio di Occhiali di Sicurezza da uno dei nostri droidi. Nei"
+" momenti di maggiore attività, l'energia creata è tanta da generare un "
+"bagliore visibile nello spazio. Vi preghiamo di non guardare direttamente"
+" la luce."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:516
+msgid ""
+"\"Alert, environmental controls are offline on Level Four, Sections 18 "
+"through 96.  Access restricted to drones until further notice.\""
+msgstr ""
+"Allarme: controlli ambientali fuori uso al quarto livello, sezioni dalla "
+"18 alla 96. Accesso riservato ai droidi fino a nuovo ordine."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:525
+msgid ""
+"\"Warning, intruder alert, Level Four, Section.  All drones proceed to "
+"Level Four to intercept intruders.  Reactor is offline.  Encryption "
+"integrity at 2.064%.  Warning, intruder alert, Level Four…\""
+msgstr ""
+"Allarme! Allarme intrusi, Quarto Livello. A tutti i droidi: procedere in "
+"direzione del Quarto Livello per intercettazione. Il reattore è "
+"disattivato. Integrità sicurezza al 2.064%. Allarme! Allarme intrusi, "
+"Quarto Livello..."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:535
+#: assets_dev/worlds/mm6/events/maps/sci-fi_mmmerge.lua:16
+msgid ""
+"\"Blaster weapons provide an effective, accurate ranged attack.  To "
+"operate the blaster, hold the grip comfortably in your hand, point the "
+"barrel at your target, and gently squeeze the trigger.  Should the weapon"
+" misfire, do not look into the barrel- give the weapon to an instructor "
+"and let them fix the problem.  Never point a blaster at something you do "
+"not want to vaporize.\""
+msgstr ""
+"Le armi laser consentono di colpire con precisione anche a grande "
+"distanza. Per usarle, stringete l'impugnatura con una mano, puntate la "
+"canna verso l'obiettivo, e tirate con dolcezza il grilletto. Se l'arma "
+"non dovesse funzionare, non guardate dentro la canna: datela "
+"all'istruttore che risolverà il problema. Non puntate mai l'arma contro "
+"qualcosa che non volete vaporizzare."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:540
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:545
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:550
+msgid "It's a short circuit!"
+msgstr "Corto circuito!"
+
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:111
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:147
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:230
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:234
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:236
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:240
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:242
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:246
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:248
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:252
+msgid "Sewer Grate"
+msgstr "Grata delle Fogne"
+
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:114
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:135
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:139
+msgid "Something's stashed here!"
+msgstr "C'è qualcosa conservato qui dentro!"
+
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:46
+msgid "+10 Hit points restored"
+msgstr "+10 punti ferita riacquistati"
+
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:98
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:101
+msgid "Torch"
+msgstr "Torcia"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:374
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:401
+msgid "Shelves"
+msgstr "Scaffali"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:377
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:408
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:486
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:507
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:541
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:548
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:556
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:568
+msgid "You found something!"
+msgstr "Trovi qualcosa!"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:403
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:453
+msgid "Potions for sale"
+msgstr "Pozioni in vendita"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:405
+msgid "Not enough gold"
+msgstr "Denaro insufficiente"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:455
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:477
+msgid "Pantry"
+msgstr "Dispensa"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:467
+msgid "Bad Food!"
+msgstr "Cibo marcio!"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:471
+msgid "Hic!"
+msgstr "Hic!"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:479
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:481
+msgid "Counter"
+msgstr "Bancone"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:504
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:524
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:538
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:543
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:545
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:550
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:552
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:554
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:559
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:561
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:563
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:565
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:569
+msgid "Desk"
+msgstr "Scrivania"
+
+#: assets_dev/worlds/mm6/world.yml:17
+msgid ""
+"The Kreegan Hive lies in ruins and the demons who preyed on Enroth are "
+"broken. The kingdom of the Ironfists can heal at last, and its people "
+"will long remember the heroes who walked into the heart of the Hive and "
+"returned."
+msgstr ""
+"L’alveare dei Kreegan giace in rovina e i demoni che tormentavano Enroth "
+"sono stati sconfitti. Il regno degli Ironfist può finalmente guarire e il"
+" suo popolo ricorderà a lungo gli eroi che entrarono nel cuore "
+"dell’alveare e tornarono."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:24
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:24
+msgid "You find jerked beef in the sack (+10 food)."
+msgstr "Nel sacco trovi della carne di manzo essiccata (+10 razioni)."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:29
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:29
+msgid "The sack is empty."
+msgstr "Il sacco è vuoto."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:32
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:40
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:32
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:40
+msgid "Stew filled bowl."
+msgstr "Ciotola piena di stufato."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:34
+msgid "The stew tasts good - you feel better (+5 hits)."
+msgstr "Lo stufato è buono: ti senti meglio (+5 punti ferita)."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:39
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:39
+msgid "The bowl is empty."
+msgstr "La ciotola è vuota."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:42
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:44
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:42
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:44
+msgid "Crates filled with wood chips."
+msgstr "Casse piene di trucioli di legno."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:43
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:43
+msgid "There is of nothing of value in the crates."
+msgstr "Nelle casse non c'è niente di valore."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:46
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:54
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:46
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:54
+msgid "Mead filled barrel."
+msgstr "Barile pieno di idromele."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:48
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:48
+msgid "You drink the mead and are feeling good."
+msgstr "Bevi l'idromele e ti senti bene."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:53
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:53
+msgid "The mead barrel is empty."
+msgstr "Il barile di idromele è vuoto."
+
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:34
+msgid "The stew tastes good - you feel better (+5 hits)."
+msgstr "Lo stufato è buono: ti senti meglio (+5 punti ferita)."
+
+#: assets_dev/worlds/mm6/events/maps/zddb04.lua:23
+#: assets_dev/worlds/mm6/events/maps/zddb04.lua:27
+msgid "Bench"
+msgstr "Panca"
+
+#: assets_dev/worlds/mm6/events/maps/zddb04.lua:26
+msgid "You find a small wooden dowl."
+msgstr "Trovi un piccolo piolo di legno."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:27
+msgid "The air smells stale and makes you cough."
+msgstr "L'aria è viziata e ti fa tossire."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:33
+msgid "Poisonous spores force you back."
+msgstr "Le spore velenose ti costringono a indietreggiare."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:39
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:46
+msgid "Crumbling boulder."
+msgstr "Masso friabile."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:41
+msgid "The vent brings in fresh air."
+msgstr "La presa d'aria fa entrare aria fresca."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:48
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:51
+msgid "Small switch."
+msgstr "Piccola leva."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:67
+msgid ""
+"\"A small nymph comes out of a hole in the floor thanking you for "
+"clearing the spores, he shakes your hand vigorously then disappears down "
+"the hole (which somehow disappears after him). +500 experience.\""
+msgstr ""
+"\"Una piccola ninfa esce da un buco nel pavimento e ti ringrazia per aver"
+" eliminato le spore. Ti stringe vigorosamente la mano, poi scompare nel "
+"buco (che in qualche modo scompare a sua volta). +500 punti esperienza.\""
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:130
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:132
+msgid "Boulders."
+msgstr "Massi."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:131
+msgid "This cave-in blocks any further access into the mine."
+msgstr "La frana impedisce di proseguire nella miniera."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:136
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:149
+msgid "Small rocks and debris fall from above. "
+msgstr "Sassi e detriti cadono dall'alto. "
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:30
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:58
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:60
+msgid "Looks like an earthquake hit this mine."
+msgstr "Sembra che un terremoto abbia colpito questa miniera."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:34
+msgid "The mine shakes and shifts around you."
+msgstr "La miniera trema e si assesta intorno a te."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:38
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:46
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:48
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:56
+msgid "Water filled barrel."
+msgstr "Barile pieno d'acqua."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:40
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:50
+msgid "Even though the water is dirty it still refreshes."
+msgstr "L'acqua è sporca, ma è comunque rinfrescante."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:45
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:55
+msgid "The dirty water leaves a bad taste in your mouth."
+msgstr "L'acqua sporca ti lascia un cattivo sapore in bocca."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:59
+msgid "The doors seem stuck."
+msgstr "Le porte sembrano bloccate."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:64
+msgid "As you pull the lever rocks fall from above."
+msgstr "Mentre tiri la leva, cadono delle pietre dall'alto."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:72
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:143
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:156
+msgid "You were fast enough to dodge the bigger rocks."
+msgstr "Sei abbastanza rapido da schivare le pietre più grandi."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:76
+msgid "The switch is locked in place."
+msgstr "La leva è bloccata."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:79
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:94
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:96
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:111
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:113
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:128
+msgid "Mine"
+msgstr "Miniera"
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:83
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:100
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:117
+msgid "You mine the gold with no problem."
+msgstr "Estrai l'oro senza difficoltà."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:86
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:103
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:120
+msgid "Some loose debris overhead falls on you."
+msgstr "Alcuni detriti si staccano dall'alto e ti cadono addosso."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:93
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:110
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:127
+msgid "The vein dried up."
+msgstr "Il filone si è esaurito."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:102
+msgid "Hundreds of snakes crawl out of the floor and bite you."
+msgstr "Centinaia di serpenti strisciano fuori dal pavimento e ti mordono."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:121
+msgid ""
+"\"A voice whispers -I am the spirit of the swamp, congratulations, take "
+"what you may and leave in peace-\""
+msgstr ""
+"\"Una voce sussurra -Sono lo spirito della palude, congratulazioni, "
+"prendi ciò che puoi e vattene in pace-\""
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:29
+msgid "There is a strong smell of gas pervading the air."
+msgstr "Un forte odore di gas pervade l'aria."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:33
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:41
+msgid "Small glittering pool."
+msgstr "Piccolo specchio d'acqua scintillante."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:35
+msgid "The water cools you down."
+msgstr "L'acqua ti rinfresca."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:40
+msgid "\"You drink the water, with no effect.\""
+msgstr "\"Bevi l'acqua, senza alcun effetto.\""
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:43
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:78
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:54
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:58
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:60
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:64
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:74
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:80
+msgid "Switch."
+msgstr "Leva."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:45
+msgid "The torches Ignite and so does the swamp gas."
+msgstr "Le torce si accendono e anche il gas della palude prende fuoco."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:77
+msgid "The switch does not work."
+msgstr "La leva non funziona."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:82
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:89
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:96
+msgid "Swamp gas forces you back couching and gagging."
+msgstr ""
+"Il gas della palude ti costringe a indietreggiare tra colpi di tosse e "
+"conati."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:133
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:727
+msgid "Table with implements atop."
+msgstr "Tavolo con attrezzi sopra."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:150
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:181
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:212
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:243
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:274
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:305
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:336
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:367
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:398
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:429
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:460
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:491
+msgid "You refine the crystal you harvested (+200 to its value)."
+msgstr "Raffini il cristallo che hai estratto (+200 al suo valore)."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:37
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:39
+msgid "Shard filled caskets."
+msgstr "Cassette piene di frammenti."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:38
+msgid "Barrel is filled with crystal shards (worthless)."
+msgstr "Il barile è pieno di frammenti di cristallo (senza valore)."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:41
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:43
+msgid "Sacks."
+msgstr "Sacchi."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:42
+msgid "The sacks are filled with flawed crystal shards (worthless)."
+msgstr "I sacchi sono pieni di frammenti di cristallo difettosi (senza valore)."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:45
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:51
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:53
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:59
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:61
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:67
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:69
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:75
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:77
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:83
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:85
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:91
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:93
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:99
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:101
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:107
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:109
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:115
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:117
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:123
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:125
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:131
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:729
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:732
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:749
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:755
+msgid "Crystal."
+msgstr "Cristallo."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:47
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:55
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:63
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:71
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:79
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:87
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:95
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:103
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:111
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:119
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:127
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:751
+msgid "You mine the crystal in its raw form (+300 gold)."
+msgstr "Estrai il cristallo allo stato grezzo (+300 oro)."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:515
+msgid "You see a scattered of refining tools and small crystal shavings."
+msgstr "Vedi attrezzi per la raffinazione sparsi e piccole schegge di cristallo."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:730
+msgid " This razor sharp crystal is too immature to harvest."
+msgstr ""
+" Questo cristallo tagliente come una lama non è ancora abbastanza "
+"sviluppato per essere estratto."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:736
+msgid "Someone has gone to a lot of trouble carving all these murals"
+msgstr "Qualcuno si è dato molto da fare per scolpire tutti questi rilievi"
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:740
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:743
+msgid "Carved mural."
+msgstr "Rilievo scolpito."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:741
+msgid "You study the mural and get a good feeling inside."
+msgstr "Osservi il rilievo e provi una piacevole sensazione."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:746
+msgid "The cabinet is filled with old and broken harvesting tools."
+msgstr "L'armadietto è pieno di vecchi attrezzi da estrazione rotti."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:105
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:107
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:109
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:111
+msgid "Chest."
+msgstr "Forziere."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:119
+msgid "You get a bad feeling from the bones."
+msgstr "Le ossa ti danno un brutto presentimento."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:124
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:126
+msgid "Iron Maiden"
+msgstr "Vergine di ferro"
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:125
+msgid "There's nothing but spikes in the Iron maiden."
+msgstr "Nella vergine di ferro non ci sono altro che punte acuminate."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:128
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:140
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:142
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:155
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:157
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:169
+msgid "Button"
+msgstr "Pulsante"
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:175
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:199
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:294
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:313
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:332
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:351
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:370
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:389
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:408
+msgid "You search the Burial niche and find some gold."
+msgstr "Frughi nella nicchia funeraria e trovi dell'oro."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:178
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:210
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:297
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:316
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:335
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:354
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:373
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:392
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:411
+msgid "The bones seems to charge with electricity !!."
+msgstr "Le ossa sembrano caricarsi di elettricità!!"
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:181
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:221
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:300
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:319
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:338
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:357
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:376
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:395
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:414
+msgid "These are really old bones...really old."
+msgstr "Queste ossa sono davvero vecchie... davvero vecchie."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:184
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:236
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:303
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:322
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:341
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:360
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:379
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:398
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:417
+msgid "You gain knowledge from these ancient bones."
+msgstr "Acquisisci conoscenza grazie a queste antiche ossa."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:423
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:428
+msgid "Long dead adventurer."
+msgstr "Avventuriero morto da tempo."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:425
+msgid "You search the body and find some gold."
+msgstr "Frughi nel corpo e trovi dell'oro."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:430
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:433
+msgid "Skeleton in a cage."
+msgstr "Scheletro in una gabbia."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:431
+msgid "The skeleton grabs for you."
+msgstr "Lo scheletro cerca di afferrarti."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:436
+msgid "A strange force reaches out of the wall and grabs you."
+msgstr "Una strana forza emerge dalla parete e ti afferra."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:450
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:457
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:464
+msgid "You find some half decent food in the sack."
+msgstr "Nel sacco trovi del cibo niente male."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:55
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:61
+msgid "With some muscle you move the switch down."
+msgstr "Con un po' di forza abbassi la leva."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:66
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:68
+msgid "Crates."
+msgstr "Casse."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:67
+msgid "The crates are all empty."
+msgstr "Le casse sono tutte vuote."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:76
+msgid "You flip the switch and hear grating off in the distance."
+msgstr "Azioni la leva e senti uno stridore in lontananza."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:82
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:84
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:118
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:122
+msgid "Old bones."
+msgstr "Vecchie ossa."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:86
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:93
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:95
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:98
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:100
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:103
+msgid "Wall with missing bricks."
+msgstr "Parete con alcuni mattoni mancanti."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:91
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:96
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:101
+msgid "Something slimey moves behind this brick wall."
+msgstr "Qualcosa di viscido si muove dietro questa parete di mattoni."
+
+#: assets_dev/worlds/mm6/events/maps/zdtl01.lua:34
+#: assets_dev/worlds/mm6/events/maps/zdtl01.lua:36
+msgid "Dresser"
+msgstr "Cassettiera"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:421
+msgid ""
+"\"You cannot see me, hear me or touch me.  I lie behind the stars and "
+"alter what is real, I am what you really fear, Close your eyes and come I"
+" near. What am I?\""
+msgstr ""
+"\"Non potete vedermi, sentirmi, né toccarmi.  Mi nascondo dietro le "
+"stelle e altero ciò che è reale, sono ciò che temete davvero; chiudete "
+"gli occhi e mi avvicino. Che cosa sono?\""
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:422
+msgid "dark"
+msgstr "buio"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:435
+msgid ""
+"\"I go through an apple, or point out your way, I fit in a bow, then a "
+"target, to stay. What am I?\""
+msgstr ""
+"\"Attraverso una mela o indico la via, mi adatto all’arco e poi mi fermo "
+"nel bersaglio. Che cosa sono?\""
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:436
+msgid "an arrow"
+msgstr "una freccia"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:436
+msgid "arrow"
+msgstr "freccia"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:449
+msgid ""
+"\"What consumes rocks, levels mountains, destroys wood, pushes the clouds"
+" across the sky, and can make a young one old?\""
+msgstr ""
+"\"Che cosa consuma le pietre, spiana le montagne, distrugge il legno, "
+"spinge le nuvole nel cielo e può rendere vecchio un giovane?\""
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:450
+msgid "time"
+msgstr "tempo"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:463
+msgid ""
+"\"Alive without breath, as cold as death, never thirsty ever drinking, "
+"all in mail never clinking, ever travelling, never walking, mouth ever "
+"moving, never talking.  What am I? \""
+msgstr ""
+"\"Vivo senza respiro, freddo come la morte, mai assetato e sempre a bere,"
+" in armatura senza tintinnare, sempre in viaggio senza camminare, muovo "
+"sempre la bocca senza parlare.  Che cosa sono? \""
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:464
+msgid "a fish"
+msgstr "un pesce"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:464
+msgid "fish"
+msgstr "pesce"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:244
+msgid ""
+"\"Etched into the tree a message reads:"
+"                                                                                                                                                                                                                              "
+"The first is half the forth plus one, better hurry or you'll be done!\""
+msgstr ""
+"\"Un messaggio inciso sulla corteccia dice:"
+"                                                                                                                                                                                                                              "
+"La prima è metà della quarta più uno, fate in fretta o non ci sarà "
+"scampo!\""
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:253
+msgid ""
+"\"Etched into the tree a message reads:"
+"                                                                                                                                                                                                                              "
+"The second is next to the third, oh so pretty like a bird!\""
+msgstr ""
+"\"Un messaggio inciso sulla corteccia dice:"
+"                                                                                                                                                                                                                              "
+"La seconda è accanto alla terza, bella come un uccello!\""
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:262
+msgid ""
+"\"Etched into the tree a message reads:"
+"                                                                                                                                                                                                                              "
+"The third is the first of twenty six, A through Z you'll have to mix!\""
+msgstr ""
+"\"Un messaggio inciso sulla corteccia dice:"
+"                                                                                                                                                                                                                              "
+"La terza è la prima di ventisei, dalla A alla Z mescolarle dovrete!\""
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:271
+msgid ""
+"\"Etched into the tree a message reads:"
+"                                                                                                                                                                                                                              "
+"The fifth is twice the second, five letters in all I reckon!\""
+msgstr ""
+"\"Un messaggio inciso sulla corteccia dice:"
+"                                                                                                                                                                                                                              "
+"La quinta è il doppio della seconda, cinque lettere in tutto, a quanto "
+"pare!\""
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:280
+msgid ""
+"\"Etched into the tree a message reads:"
+"                                                                                                                                                                                                                              "
+"The forth is eight from the end, Archibald really is your friend!\""
+msgstr ""
+"\"Un messaggio inciso sulla corteccia dice:"
+"                                                                                                                                                                                                                              "
+"La quarta è l’ottava dalla fine, Archibald è davvero vostro amico!\""
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:545
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:561
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:577
+#: assets_dev/worlds/mm6/events/maps/cd2_mmmerge.lua:25
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:127
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:249
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:30
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:60
+msgid "Y"
+msgstr "S"
+
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:102
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"Itotecthothesaip"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"N_emit_te__neib"
+
+#: assets_dev/worlds/mm6/events/maps/outa2.lua:165
+#: assets_dev/worlds/mm6/events/maps/outa2.lua:172
+msgid "+100 Power temporary."
+msgstr "+100 temporanei ai punti ferita e ai punti magia."
+
+#: assets_dev/worlds/mm6/events/maps/outa2.lua:182
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"nhrh_aherheatvdi"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"ednoloSrrPai_ci"
+
+#: assets_dev/worlds/mm6/events/maps/outa2.lua:42
+msgid "+100 Power temporary"
+msgstr "+100 temporanei ai punti ferita e ai punti magia"
+
+#: assets_dev/worlds/mm6/events/maps/outa3.lua:52
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"_etecpe__ersoede"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"lrt___yoeictail"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:326
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"t_haat_lt__en_lc"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"laentdnvtece__e"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:834
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"hd_scawehSfdewee"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"ag_oeeteete_od_"
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:245
+msgid ""
+"\"The surface of the obelisk is blood warm to the touch.  A message swims"
+" into view as you remove your hand:"
+"                                                                                                                                                            "
+"erbthieaeuu,_o'd\""
+msgstr ""
+"\"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo"
+" la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"_odrslhr_rsrgiv\""
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:496
+msgid ""
+"\"The surface of the obelisk is blood warm to the touch.  A message swims"
+" into view as you remove your hand:"
+"                                                                                                                                                            "
+"_ay,enis_nn_ans.\""
+msgstr ""
+"\"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo"
+" la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"lnedo_eelasig_a\""
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:783
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"lg____gtS_cln;__"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"ail,rCsta,oceil"
+
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:763
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"aoflo'h.hbtid_p_"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"n,l_oaie___ctno"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:615
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"nnaifnt_ieif_tu_"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"d_'g_ps_gaahter"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:752
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"d_re_e_Hpfotyhz_"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"aaeisi.eiv_eise"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:546
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"_t_staoi_on_oiz_"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"__saet__uriz_t."
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:163
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"oon_htfdorstusl_"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"dotcpaSasenzmi_"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:439
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"f_oteh__fe_h__e_"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"erreonelttfeam_"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:719
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims "
+"into view as you remove your hand:"
+"                                                                                                                                                            "
+"_nrh__tf__cehr__"
+msgstr ""
+"La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo "
+"la mano, vedete affiorare un messaggio:"
+"                                                                                                                                                            "
+"iie_lo_zaei_ga_"
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:108
+msgid "A voice hisses -Walk the path of the snake-."
+msgstr "Una voce sibila -Seguite il sentiero del serpente-."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:477
+msgid "A scrawled message on the brick reads   2=1  3=2  1=3"
+msgstr "Un messaggio scarabocchiato sul mattone recita   2=1  3=2  1=3"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:854
+msgid "+10 Magic permanent"
+msgstr "+10 Resistenza alla Magia permanente"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:859
+msgid "+3 Magic permanent"
+msgstr "+3 Resistenza alla Magia permanente"
+
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
+msgid "Your party has already completed this quest. Eligible companions are promoted to {class}."
+msgstr "Il gruppo ha già completato questa missione. I compagni che soddisfano i requisiti vengono promossi alla classe {class}."
+
+
+# Catalogo ufficiale mm6.pot, v3.18; aggiunta Engine 85
+msgid "Hmm..."
+msgstr "Mmm..."
+
+# Catalogo ufficiale mm6.pot, v3.18; aggiunta Engine 85
+msgid "My favorite wine is the stuff they give you for winning at the circus."
+msgstr "Il mio vino preferito è quello che ti danno quando vinci al circo."
+
+# Catalogo ufficiale mm6.pot, v3.18; aggiunta Engine 85
+msgid "Hurray!"
+msgstr "Urrà!"
+
+# Catalogo ufficiale mm6.pot, v3.18; aggiunta Engine 85
+msgid "Excellent specimen!"
+msgstr "Un esemplare eccellente!"
+
+# Traduzione identica intenzionale: nome proprio o sigla mantenuti come nell'originale.
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:214
+msgid "Rockham/Free Haven"
+msgstr "Rockham/Free Haven"
+
+# Traduzione identica intenzionale: nome proprio o sigla mantenuti come nell'originale.
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:652
+msgid "Rockham"
+msgstr "Rockham"
