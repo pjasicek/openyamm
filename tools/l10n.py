@@ -1388,6 +1388,26 @@ NOT_SHOWN = re.compile(r"std::cout|std::cerr|TRACE|Trace|trace|throw |error\s*=|
                        r"assert|static_assert|#include|\btr(?:[cn]|Noop)?\(|localize(?:Known)?\(")
 
 
+# Same reviewed MM8 journal pairs as TextCatalog.cpp. No exception for edited text.
+def reviewed_italian_history(english, italian):
+    import hashlib
+    pairs = {
+        "481f7bf72a9810d8804c382572e4f2bbceb2ca771aec1f41b2358dd0cee8c20e",  # MM8 1
+        "ca030bb9571bbdf118b151e7cbf88992920fdf39e6f90829e72782e774c27408",  # MM8 2
+        "c1096004584ac72754bd481676ca1eb4508eaaa62524d692ea4e6755ecfef4fd",  # MM8 4
+        "656aa534a266274e3680271a1292c06c6d37748e7310c40b23c964fe03eefdbc",  # MM8 6
+        "59c270461a6dc9ac5c6eb4a07e15f71177300e051d5e3175295de3073a10e87d",  # MM8 7
+        "24629c9a467c36e023766a12daec7addc4d8e75919e1ca140ef64b070127b2f6",  # MM8 9
+        "3bc7a8eff6b491a0166e7d73d13345937afe1ec4f5eff37f1ba7560479cb083f",  # MM8 11
+        "4f3824465fd71d1ce5eb1fe8f448be688cd612728931f1329c53449b6151e21b",  # MM8 12
+        "2592db69930f24f21d11a983bb9c019486ff9ab61a7c4df88f73fb94db0ae481",  # MM8 13
+        "df96b601d289b9d91e7b6d7702a3e07176a1cfb6861d53799b7f92fc65d50fce",  # MM8 16
+        "268c621f5c46ebd32b42d61eabb8f34a62e8282ffa5e104bdf6cd826b12db884",  # MM8 17
+        "16956f350a3aa3dbef0bc0b3c50756235cae14ea25175ad2bebb6b4c013aef88",  # MM8 18
+    }
+    return hashlib.sha256((english + "\0" + italian).encode("utf-8")).hexdigest() in pairs
+
+
 def cmd_check(arguments):
     problems = 0
     # The language list shows every pack's native name in every interface language.
@@ -1408,6 +1428,9 @@ def cmd_check(arguments):
                         continue
                     english = entry.plural if entry.plural is not None and form > 0 else entry.msgid
                     problem = mismatch(english, value)
+                    if (problem.startswith("story codes ") and language == "it" and domain == "engine"
+                            and not entry.context and entry.plural is None and reviewed_italian_history(english, value)):
+                        problem = ""
                     if problem and entry.plural is not None and form == 0:
                         problem = mismatch(entry.plural, value)
                     commas = decimal_commas(english, value)
