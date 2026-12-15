@@ -2704,7 +2704,16 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
     {
         if (!context.interactionState().closeOverlayLatch)
         {
-            closeScreen();
+            if (const std::optional<ItemPouch> pouch = GameplayHudOverlaySupport::inventoryPouchShown(context))
+            {
+                togglePouchTab(context, *pouch);
+                latchGameplayMenuEscape(context);
+                context.interactionState().closeOverlayLatch = true;
+            }
+            else
+            {
+                closeScreen();
+            }
         }
         return;
     }
