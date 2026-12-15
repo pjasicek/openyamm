@@ -360,6 +360,17 @@ public:
         const SpellTable &spellTable,
         uint32_t spellId,
         int mapSpellDamagePercent);
+    struct BuffPreview
+    {
+        float seconds = 0.0f;
+        int power = 0;
+        float hasteSeconds = 0.0f;
+        int minimumFireDamage = 0;
+        int maximumFireDamage = 0;
+        bool fleetFoot = false;
+    };
+    // A normal cast, including skill bonuses. Permanent effects use infinity, held auras have their own tooltips.
+    static std::optional<BuffPreview> buffPreview(const Party &party, size_t casterIndex, uint32_t spellId);
     // The HP the caster's heal spell would give one member, as a cast applies it (the ruleset's heal, else Standard's
     // Heal), before any crit; nothing for a spell that does not heal or a caster without the skill.
     static std::optional<int> healAmount(
