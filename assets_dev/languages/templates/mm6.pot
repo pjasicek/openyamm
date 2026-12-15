@@ -46,10 +46,6 @@ msgstr ""
 msgid "+{amount} {stat} permanent"
 msgstr ""
 
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:464
-msgid "Shrine of {name}"
-msgstr ""
-
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:156 assets_dev/worlds/mm6/events/maps/6d01.lua:164
 msgid "B"
 msgstr ""

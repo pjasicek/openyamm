@@ -832,6 +832,12 @@ Done (2026-11-07 and 08):
   Xeen, Hesper, the MM9 shops and the class panel. Codex and local MADLAD-400 drafts carry the machine translation
   comment for future translator review. Technical identifiers, ciphers and some names deliberately match the
   English text. The es descriptions of Danulf's cloak and Zelda's ring also regained their missing effect lists.
+- Italian (2026-12-15, bootluca, PR #178, `45caa949bb`). All seven text domains use the existing fonts.
+  The 12 adapted MM8 journal passages preserve the English party codes in order. These and 96 MM9 labels carry
+  the machine translation comment for review. Proper names, technical labels, ciphers and placeholder formats
+  intentionally match the source. Summer and Fletcher are names in the shared tables and translated words in Xeen.
+  Explicit contexts keep local wording through `update`, including Spionaggio for the Intelligence book at Ta'Sar
+  Academy. The 143 extra texts outside the templates are in `engine-pending.po` with world contexts where needed.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the

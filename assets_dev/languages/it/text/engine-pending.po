@@ -1,0 +1,936 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenYAMM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Begun"
+msgstr "Iniziata"
+
+msgid "For inspiring the engine's development."
+msgstr "Per aver ispirato lo sviluppo del motore di gioco."
+
+msgid "All saves"
+msgstr "Tutti i salvataggi"
+
+msgid "save"
+msgstr "salvataggio"
+
+#, python-brace-format
+msgid "Skill Points: {count}"
+msgstr "Punti abilità: {count}"
+
+msgid "Press a key, mouse button, or scroll the wheel."
+msgstr "Premi un tasto, un pulsante del mouse o usa la rotella."
+
+msgid "F9  Quicksave       F10  Quickload\n"
+msgstr "F9  Salva rapido       F10  Carica rapido\n"
+
+msgid "No alchemy skill"
+msgstr "Nessuna abilità Alchimia"
+
+msgid "No Alchemy skill"
+msgstr "Nessuna abilità Alchimia"
+
+msgid "Trainer Notes"
+msgstr "Note sugli istruttori"
+
+#, python-brace-format
+msgid "{count} trainers on {continent}. Click one to see where."
+msgstr ""
+"{count} istruttori su {continent}. Selezionane uno per sapere dove si trova."
+
+msgid "Change control preset"
+msgstr "Cambia profilo dei comandi"
+
+msgid "Key bindings"
+msgstr "Assegnazione dei tasti"
+
+#: game/gameplay/GameplayDialogController.cpp:4014
+msgid "You travel alone: nobody joins a solo run."
+msgstr "Viaggi in solitaria: nessuno può unirsi al gruppo."
+
+#: game/ui/GameplayHudOverlaySupport.cpp:1421
+msgid "No active buffs"
+msgstr "Nessun bonus attivo"
+
+#: assets_dev/engine/ui/menu/credits.yml:267
+msgid ""
+"pjasicek · Main developer\n"
+"With thanks to everyone testing OpenYAMM and helping make it better."
+msgstr ""
+"pjasicek · Sviluppatore principale\n"
+"Un ringraziamento a tutti coloro che collaudano OpenYAMM e contribuiscono a migliorarlo."
+
+#: assets_dev/engine/ui/menu/credits.yml:286
+msgid ""
+"Malekith\n"
+"Rawsugar\n"
+"Eksekk\n"
+"Yuji Sakai/Knightmarevive\n"
+"2D (Perduelion)\n"
+"Thor Thunderfist"
+msgstr ""
+"Malekith\n"
+"Rawsugar\n"
+"Eksekk\n"
+"Yuji Sakai/Knightmarevive\n"
+"2D (Perduelion)\n"
+"Thor Thunderfist"
+
+#: assets_dev/engine/ui/menu/credits.yml:313
+msgid ""
+"Lead developer and designer\n"
+"Co-lead designer\n"
+"Senior contributor\n"
+"Contributor\n"
+"Alchemy design\n"
+"Skill limit removal"
+msgstr ""
+"Sviluppo e progettazione principali\n"
+"Coprogettazione\n"
+"Collaboratore senior\n"
+"Collaboratore\n"
+"Progettazione dell'alchimia\n"
+"Rimozione del limite delle abilità"
+
+#: game/ui/GameplaySoloTalentsPage.cpp:326
+msgid "another path"
+msgstr "altro percorso"
+
+#: game/ui/GameplaySoloTalentsPage.cpp:475
+#, python-brace-format
+msgid ""
+"Your path is {path}. The other two stay closed until you forget your talents."
+msgstr ""
+"Il tuo percorso è {path}. Gli altri due restano chiusi finché non azzeri i talenti."
+
+#: game/ui/GameplaySoloTalentsPage.cpp:477
+msgid ""
+"Choose a path: your first rank in Arms, Archery or Arcana closes the other two until you forget your talents. The Any tree is open to every path."
+msgstr ""
+"Scegli un percorso. Il primo grado in Armi, Arco o Arti arcane blocca gli altri due finché non azzeri i talenti. I talenti comuni sono aperti a tutti."
+
+#: game/rules/maw/MawItemRules.cpp:2289
+#, python-brace-format, python-format
+msgid "Explosive Impact! ({percent} % damage per arrow)"
+msgstr "Impatto esplosivo! ({percent} % di danni per freccia)"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1063
+msgid "Damage +1 per point"
+msgstr "Danni +1 per punto"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1064
+msgid "Damage +1.5 per point"
+msgstr "Danni +1.5 per punto"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1065 assets_dev/engine/rulesets/maw/data/texts.yml:1066
+msgid "Damage +2 per point"
+msgstr "Danni +2 per punto"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:831
+msgid "Armor Class +4 per point"
+msgstr "Classe Armatura +4 per punto"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:832
+msgid "Armor Class +5 per point"
+msgstr "Classe Armatura +5 per punto"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:844
+#, python-format
+msgid "Each point adds 1 damage, 1 attack, 1 % speed"
+msgstr "Ogni punto aggiunge 1 ai danni, 1 all’attacco, 1 % alla velocità"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:845
+#, python-format
+msgid "Each point adds 1.5 damage, 1 attack, 1 % speed"
+msgstr "Ogni punto aggiunge 1.5 ai danni, 1 all’attacco, 1 % alla velocità"
+
+#: assets_dev/engine/rulesets/maw/content/skill_des_new.txt:2
+msgid ""
+"While it is on, mana soaks up part of every hit the character takes. Each spell point absorbs 1 + skill^1.4 / 60 damage, 5 at 50 points, where the skill stops. Mastery comes by itself at 6, 12 and 20 points (8, 20 and 32 on Insanity and Madness). The gem beside its name on the skills screen (or M) turns it on or off."
+msgstr ""
+"Quando è attivo, il mana assorbe parte di ogni colpo subito. Ogni punto magia assorbe 1 + skill^1.4 / 60 danni, fino a 5 a 50 punti, il limite dell’abilità. I gradi si sbloccano a 6, 12 e 20 punti (8, 20 e 32 a Pazzia e Follia). La gemma accanto al nome nella schermata delle abilità (o M) attiva o disattiva l’effetto."
+
+#: assets_dev/engine/rulesets/maw/content/class_patch.txt:8
+msgid ""
+"Shamans are warriors who use all seven schools of magic (Fire, Air, Water, Earth, Spirit, Mind and Body) to strengthen their weapon. Fire burns away part of the target's health, Earth and Spirit add melee damage, Mind and Body restore spell points and hit points with each blow, and Air and Water reduce the damage they take. Every school point also makes their spells and heals stronger."
+msgstr ""
+"Gli Sciamani sono guerrieri che potenziano l’arma con tutte e sette le scuole di magia (Fuoco, Aria, Acqua, Terra, Spirito, Mente e Corpo). Fuoco brucia parte della salute del bersaglio. Terra e Spirito aggiungono danni in mischia. Mente e Corpo ripristinano punti magia e punti ferita a ogni colpo. Aria e Acqua riducono i danni subiti. Ogni punto nelle scuole potenzia anche incantesimi e cure."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1003
+#, python-brace-format, python-format
+msgid ""
+"Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
+msgstr ""
+"Sciamano: i colpi in mischia infliggono anche danni da Fuoco pari a <good>{school_share:1}</> % dei punti ferita attuali del mostro (0.1 % per punto, minimo 1 danno per punto).\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per danni, cure e costi degli incantesimi."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1011
+#, python-brace-format
+msgid ""
+"Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
+msgstr ""
+"Sciamano: tutti i danni subiti si riducono del <good>{school_cut:1}</> %.\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per danni, cure e costi degli incantesimi."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1018
+#, python-brace-format
+msgid ""
+"Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
+msgstr ""
+"Sciamano: dopo le resistenze, ogni colpo subito perde altri <good>{school_flat_cut}</> danni.\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per danni, cure e costi degli incantesimi."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1026
+msgid ""
+"Shaman: your melee blows deal 0.5, 1, 1.5 or 2 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
+msgstr ""
+"Sciamano: i colpi in mischia infliggono 0.5, 1, 1.5 o 2 danni in più per punto ai gradi Principiante, Esperto, Maestro o Gran Maestro.\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per danni, cure e costi degli incantesimi."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1034
+#, python-brace-format
+msgid ""
+"Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
+msgstr ""
+"Sciamano: i danni in mischia aumentano del <good>{school_percent:1}</> % (1 % per punto).\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per danni, cure e costi degli incantesimi."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1041
+#, python-brace-format
+msgid ""
+"Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
+msgstr ""
+"Sciamano: ogni colpo in mischia ripristina <mana>{mind_sp}</> punti magia.\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per danni, cure e costi degli incantesimi."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1048
+#, python-brace-format
+msgid ""
+"Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
+msgstr ""
+"Sciamano: ogni colpo in mischia ripristina <good>{body_hp}</> punti ferita.\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per danni, cure e costi degli incantesimi."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1225
+#, python-brace-format
+msgid ""
+"A special Gem that raises an item's Enchant Strength: +3, +1 on a skill (choose it on the Workbench with an item that has a base enchantment).\n"
+"Max Power is the highest Enchant Strength a Primordial item can roll, scaled by the gem's tier.\n"
+"\n"
+"{combine} gems of a tier combine into 1 of the next on the Workbench. Gems drop only up to tier {drop_max_tier}: tiers above it come only from combining.\n"
+"\n"
+"Tier: <value>{tier}</>\n"
+"Max Power: <value>{max_power}</>\n"
+" Skills Max Power: <value>{skill_max}</>\n"
+"\n"
+"Item Modifier:\n"
+"Two Handed Weapons: <value>{two_handed}</>\n"
+"Body Armor: <value>{body}</>\n"
+"Helm-Boots-Gloves-Bow: <value>{helm}</>\n"
+"Rings: <value>{ring}</>"
+msgstr ""
+"Gemma speciale che aumenta la forza di un incantamento: +3, +1 se è un’abilità (selezionala al Banco da lavoro con un oggetto che abbia un incantamento base).\n"
+"La potenza massima è la forza massima dell’incantamento ottenibile su un oggetto Primordiale, in base al grado della gemma.\n"
+"\n"
+"{combine} gemme dello stesso grado ne formano 1 del grado successivo al Banco da lavoro. Si trovano gemme fino al grado {drop_max_tier}: oltre si ottengono solo combinandole.\n"
+"\n"
+"Grado: <value>{tier}</>\n"
+"Potenza massima: <value>{max_power}</>\n"
+" Potenza massima abilità: <value>{skill_max}</>\n"
+"\n"
+"Modificatore per oggetto:\n"
+"Armi a due mani: <value>{two_handed}</>\n"
+"Corazze: <value>{body}</>\n"
+"Elmi-Stivali-Guanti-Archi: <value>{helm}</>\n"
+"Anelli: <value>{ring}</>"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:744
+msgid ""
+"Each point raises the damage of the dagger, Armsmaster and special abilities by 2 % (never less than 1 per point). Critical chance falls as monsters grow stronger, up to level 600."
+msgstr ""
+"Ogni punto aumenta del 2 % i danni del pugnale, di Maestro d’armi e delle abilità speciali (almeno 1 per punto). La probabilità di critico cala contro i mostri più forti, fino al livello 600."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:752
+msgid ""
+"Each point raises the damage of the axe, Armsmaster and special abilities by 2 % (never less than 1 per point). Dwarves and Minotaurs can wield a one-handed axe in the off hand from Expert; Minotaurs hold a two-handed axe in one hand, and in the off hand from Master."
+msgstr ""
+"Ogni punto aumenta del 2 % i danni dell’ascia, di Maestro d’armi e delle abilità speciali (almeno 1 per punto). Nani e Minotauri possono impugnare un’ascia a una mano nella mano secondaria da Esperto. I Minotauri impugnano un’ascia a due mani con una sola mano e, da Maestro, anche nella mano secondaria."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:778
+#, python-brace-format
+msgid ""
+"Each point raises the damage of the mace, Armsmaster and special abilities by 2 % (never less than 1 per point). {stun_line}"
+msgstr ""
+"Ogni punto aumenta del 2 % i danni della mazza, di Maestro d’armi e delle abilità speciali (almeno 1 per punto). {stun_line}"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:833
+msgid "Armor Class +6 per point; usable with leather armor"
+msgstr "Classe Armatura +6 per punto; compatibile con le armature di cuoio"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:834
+msgid ""
+"Armor Class +6 per point; a chance to dodge a blow, growing with the skill; usable with leather armor"
+msgstr ""
+"Classe Armatura +6 per punto; la probabilità di schivare un colpo cresce con l’abilità; compatibile con le armature di cuoio"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:836
+#, python-brace-format
+msgid ""
+"Armsmaster represents a warrior's tricks of the trade with every weapon but staves: faster, smoother attacks and more powerful blows. Its damage grows with the weapon skill. Knights reach Supreme Armsmaster by themselves at a high skill: Supreme Armsmaster comes at <value>{supreme_level}</> points with Grandmaster, and each 10 points of Armsmaster then raise every melee weapon skill by 1, up to double its base. Supreme Armsmaster adds 2 damage per point."
+msgstr ""
+"Maestro d’armi raccoglie i segreti del combattimento con ogni arma tranne i bastoni: attacchi più rapidi e fluidi e colpi più potenti. I danni crescono con l’abilità nell’arma. I Cavalieri raggiungono da soli il grado supremo a <value>{supreme_level}</> punti, con Gran Maestro. Ogni 10 punti di Maestro d’armi aumentano allora di 1 tutte le abilità con armi da mischia, fino al doppio del valore base. Il grado supremo aggiunge 2 danni per punto."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:842
+msgid "Each point adds 1 attack"
+msgstr "Ogni punto aggiunge 1 all’Attacco"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:843
+msgid "Each point adds 1 damage, 1 attack"
+msgstr "Ogni punto aggiunge 1 ai danni e 1 all’Attacco"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:858
+#, python-brace-format
+msgid ""
+"Current meditation: <mana>{med_now:1}</> spell points per second (<mana>{med_next:1}</> with one more point); twice that 20 seconds after spell points last dropped, four times more again with no enemy near."
+msgstr ""
+"Meditazione attuale: <mana>{med_now:1}</> punti magia al secondo (<mana>{med_next:1}</> con un punto in più). Il ritmo raddoppia 20 secondi dopo l’ultima perdita di punti magia e quadruplica ancora senza nemici vicini."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:866
+#, python-brace-format
+msgid ""
+"Current bonuses:\n"
+"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
+"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\n"
+"Cast time: <bad>+{asc_cast} %</>"
+msgstr ""
+"Bonus attuali:\n"
+"Danni magici: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per punto abilità\n"
+"Cure: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per punto abilità\n"
+"Costo in mana: {asc_mana_change}; incantesimi di controllo: {asc_cc_mana_change}\n"
+"Tempo di lancio: <bad>+{asc_cast} %</>"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:898
+#, python-brace-format
+msgid ""
+"Now each spell point absorbs <mana>{mana_efficiency:2}</> damage. The gem beside its name on the skills page (or M) switches it: {mana_shield_state}."
+msgstr ""
+"Ora ogni punto magia assorbe <mana>{mana_efficiency:2}</> danni. La gemma accanto al nome nella scheda delle abilità (o M) attiva o disattiva l’effetto: {mana_shield_state}."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:913
+msgid ""
+"Frost, only for Death Knights: melee damage +0.5, +0.75 or +1 per point (Novice, Expert, Master; Grandmaster adds nothing more) and attack speed +1 % per point. Its mastery unlocks Icy Touch, Water Walk, Frostbite and Ice Bomb."
+msgstr ""
+"Gelo, solo per i Cavalieri della morte: danni in mischia +0.5, +0.75 o +1 per punto (Principiante, Esperto, Maestro; Gran Maestro non li aumenta) e velocità d’attacco +1 % per punto. I gradi sbloccano Tocco Gelido, Camminare sull’Acqua, Morso del Gelo e Bomba di Ghiaccio."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:930
+#, python-brace-format
+msgid ""
+"Unholy, only for Death Knights: melee damage +0.5, +0.75 or +1 per point (Novice, Expert, Master) and magic damage taken falls by <good>{school_cut:1}</> %. Its mastery unlocks Vampiric Aura, Death Coil, Death Grasp and Death Breath."
+msgstr ""
+"Empietà, solo per i Cavalieri della morte: danni in mischia +0.5, +0.75 o +1 per punto (Principiante, Esperto, Maestro) e danni magici subiti ridotti del <good>{school_cut:1}</> %. I gradi sbloccano Aura Vampirica, Spira della Morte, Presa della Morte e Soffio della Morte."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:964
+#, python-format
+msgid ""
+"Assassination: blows that spend energy, and spells, deal 2, 3, 4 or 5 more damage per point by mastery, 20 % less for each other monster near the target (up to 4). Such blows grant a combo point for offensive spells; arrows half as often. Higher levels also give more energy."
+msgstr ""
+"Assassinio: i colpi che consumano energia e gli incantesimi infliggono 2, 3, 4 o 5 danni in più per punto, secondo il grado, il 20 % in meno per ogni altro mostro vicino al bersaglio (fino a 4). Questi colpi conferiscono un punto combo per gli incantesimi offensivi; le frecce la metà delle volte. I livelli più alti danno più energia."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:974
+#, python-brace-format, python-format
+msgid ""
+"Dragons are powerful creatures with innate abilities. Like the racial abilities of Dark Elves and Vampires, Dragon abilities are cast like spells but acquired like skills: Fear from the start, then Breath Weapon, Flight and Wing Buffet at Expert, Master and Grandmaster.\n"
+"Breath damage is 20 + 2 per level (up to level {dragon_level_cap}), raised by 3, 4, 5 or 6 % per point of Dragon Ability at Novice, Expert, Master or Grandmaster. Each point also makes the breath 1.5 % slower and 1.5 % stronger. While Dragon Ability is at least as high as Fangs, bites throw monsters back."
+msgstr ""
+"I draghi sono creature possenti con doti innate. Come le capacità razziali degli Elfi Oscuri e dei Vampiri, quelle dei draghi si usano come incantesimi e si apprendono come abilità: Paura fin dall’inizio, poi Soffio, Volo e Colpo d’Ala ai gradi Esperto, Maestro e Gran Maestro.\n"
+"Il soffio infligge 20 + 2 danni per livello (fino al livello {dragon_level_cap}), più il 3, 4, 5 o 6 % per punto di abilità Drago ai gradi Principiante, Esperto, Maestro o Gran Maestro. Ogni punto rende il soffio anche l’1.5 % più lento e l’1.5 % più forte. Finché l’abilità Drago è almeno pari a Zanne, i morsi respingono i mostri."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:983
+#, python-brace-format, python-format
+msgid ""
+"Dragons use their fangs to deal atrocious damage to enemies. Damage is 30 + 2 per level (up to level {dragon_level_cap}); the Fangs skill raises it by a percentage of mastery and skill level. Each point also makes the bite 1.5 % slower and 1.5 % stronger, so fewer, heavier bites deal the same damage over time. While Dragon Ability is at least as high as Fangs, each bite also throws the monster back."
+msgstr ""
+"I draghi infliggono danni terribili con le zanne: 30 + 2 per livello (fino al livello {dragon_level_cap}). Zanne aumenta i danni di una percentuale in base al grado e al livello dell’abilità. Ogni punto rende il morso l’1.5 % più lento e l’1.5 % più forte: meno morsi, più potenti, ma gli stessi danni nel tempo. Finché l’abilità Drago è almeno pari a Zanne, ogni morso respinge anche il mostro."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:723
+#, python-brace-format
+msgid ""
+"Each point raises the damage of the staff by 2 % (never less than 1 per point). At Grandmaster, Unarmed adds half its skill to a staff's damage. From Expert, a staff in hand also adds Armor Class, and as much to the whole party's resistances: the percent below of the staff's guard (it grows with the staff's power) for each point of skill, counted as if you had 10 more points. {stun_line}{guard_line}"
+msgstr ""
+"Ogni punto aumenta del 2 % i danni del bastone (almeno 1 per punto). Al grado Gran Maestro, Combattimento senz’armi aggiunge metà del proprio livello ai danni del bastone. Da Esperto, il bastone aggiunge anche Classe Armatura e altrettanto alle resistenze del gruppo: per ogni punto, la percentuale indicata sotto della guardia del bastone, che cresce con la sua potenza. Il calcolo conta 10 punti in più. {stun_line}{guard_line}"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:735
+#, python-brace-format
+msgid ""
+"Each point raises the damage of the sword, Armsmaster and special abilities by 2 % (never less than 1 per point). From Master, a sword in hand also adds Armor Class: the percent below of the sword's guard (it grows with the sword's power) for each point of skill, counted as if you had 10 more points.{guard_line}"
+msgstr ""
+"Ogni punto aumenta del 2 % i danni della spada, di Maestro d’armi e delle abilità speciali (almeno 1 per punto). Da Maestro, la spada impugnata aggiunge anche Classe Armatura: per ogni punto, la percentuale indicata sotto della guardia della spada, che cresce con la sua potenza. Il calcolo conta 10 punti in più.{guard_line}"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:761
+#, python-brace-format
+msgid ""
+"Each point raises the damage of the spear, Armsmaster and special abilities by 2 % (never less than 1 per point). From Expert, a spear in hand also adds Armor Class: the percent below of the spear's guard (it grows with the spear's power) for each point of skill, counted as if you had 10 more points.{guard_line}"
+msgstr ""
+"Ogni punto aumenta del 2 % i danni della lancia, di Maestro d’armi e delle abilità speciali (almeno 1 per punto). Da Esperto, la lancia impugnata aggiunge anche Classe Armatura: per ogni punto, la percentuale indicata sotto della guardia della lancia, che cresce con la sua potenza. Il calcolo conta 10 punti in più.{guard_line}"
+
+#: assets_dev/engine/rulesets/maw/content/class_patch.txt:8
+msgid ""
+"Shamans are warriors who use all seven schools of magic (Fire, Air, Water, Earth, Spirit, Mind and Body) to strengthen their weapon. Fire burns away part of the target's health, Earth and Spirit add melee damage, Mind and Body restore spell points and hit points with each blow, and Air and Water reduce the damage they take. Every school point also makes their spells and heals stronger. In Austerity, Fire adds a share of each melee hit as fire damage and Earth adds melee damage, 15 % each at the reference skill, and Water takes a quarter of an average hit at your level off every hit; all three grow with the square of the skill. The reference skill is about 80 % of what a character of your level usually has. Damage spells get no Ascension, and their mana cost grows with the total school levels, as heals' does. One hit point less per level, and Dagger only up to Expert."
+msgstr ""
+"Gli Sciamani sono guerrieri che potenziano l’arma con tutte e sette le scuole di magia (Fuoco, Aria, Acqua, Terra, Spirito, Mente e Corpo). Fuoco brucia parte della salute del bersaglio. Terra e Spirito aggiungono danni in mischia. Mente e Corpo ripristinano punti magia e punti ferita a ogni colpo. Aria e Acqua riducono i danni subiti. Ogni punto nelle scuole potenzia anche incantesimi e cure. In Austerità, Fuoco aggiunge una quota di ogni colpo in mischia come danno da fuoco e Terra aumenta i danni in mischia, entrambi del 15 % all’abilità di riferimento; Acqua sottrae a ogni colpo un quarto del danno medio di un colpo al tuo livello. Tutti e tre gli effetti crescono con il quadrato dell’abilità. L’abilità di riferimento corrisponde a circa l’80 % di quella normalmente posseduta da un personaggio del tuo livello. Ascensione non si applica agli incantesimi offensivi; il loro costo in mana cresce con i livelli complessivi delle scuole, come quello delle cure. Un punto ferita in meno per livello; Pugnale al massimo fino a Esperto."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1065
+msgid ""
+"Shaman: your melee blows also deal <good>{shaman_fire_pct:1}</> % of the weapon hit as fire damage (15 % at skill {shaman_reference}, growing with the square of your skill).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost more the same way."
+msgstr ""
+"Sciamano: i colpi in mischia infliggono anche danni da fuoco pari al <good>{shaman_fire_pct:1}</> % del danno dell’arma (15 % all’abilità {shaman_reference}, cresce con il quadrato dell’abilità).\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per le cure. Ascensione non si applica agli incantesimi offensivi: il loro costo in mana cresce invece con i livelli complessivi delle scuole, così come quello delle cure."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1074
+msgid ""
+"Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost more the same way."
+msgstr ""
+"Sciamano: tutti i danni subiti si riducono del <good>{school_cut:1}</> %.\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per le cure. Ascensione non si applica agli incantesimi offensivi: il loro costo in mana cresce invece con i livelli complessivi delle scuole, così come quello delle cure."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1082
+msgid ""
+"Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances, never below a quarter of the hit: 25 % of an average hit at your level at skill {shaman_reference}, growing with the square of your skill.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost more the same way."
+msgstr ""
+"Sciamano: dopo le resistenze, ogni colpo subito perde altri <good>{school_flat_cut}</> danni, senza scendere sotto un quarto del danno del colpo: 25 % del danno medio di un colpo al tuo livello, all’abilità {shaman_reference}, con crescita pari al quadrato dell’abilità.\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per le cure. Ascensione non si applica agli incantesimi offensivi: il loro costo in mana cresce invece con i livelli complessivi delle scuole, così come quello delle cure."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1092
+msgid ""
+"Shaman: your melee damage is raised by <good>{shaman_earth_pct:1}</> % (15 % at skill {shaman_reference}, growing with the square of your skill).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost more the same way."
+msgstr ""
+"Sciamano: i danni in mischia aumentano del <good>{shaman_earth_pct:1}</> % (15 % all’abilità {shaman_reference}, cresce con il quadrato dell’abilità).\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per le cure. Ascensione non si applica agli incantesimi offensivi: il loro costo in mana cresce invece con i livelli complessivi delle scuole, così come quello delle cure."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1101
+msgid ""
+"Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost more the same way."
+msgstr ""
+"Sciamano: i danni in mischia aumentano del <good>{school_percent:1}</> % (1 % per punto).\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per le cure. Ascensione non si applica agli incantesimi offensivi: il loro costo in mana cresce invece con i livelli complessivi delle scuole, così come quello delle cure."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1109
+msgid ""
+"Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost more the same way."
+msgstr ""
+"Sciamano: ogni colpo in mischia ripristina <mana>{mind_sp}</> punti magia.\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per le cure. Ascensione non si applica agli incantesimi offensivi: il loro costo in mana cresce invece con i livelli complessivi delle scuole, così come quello delle cure."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1117
+msgid ""
+"Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost more the same way."
+msgstr ""
+"Sciamano: ogni colpo in mischia ripristina <good>{body_hp}</> punti ferita.\n"
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Ogni 7 punti complessivi nelle sette scuole valgono 1 punto di Ascensione per le cure. Ascensione non si applica agli incantesimi offensivi: il loro costo in mana cresce invece con i livelli complessivi delle scuole, così come quello delle cure."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1524
+msgid ""
+"An aura: surrounds your characters with a very hot fire that is only harmful to others. Cast focused, it deals {add} points of damage to every nearby monster for as long as they remain in the area, with no dice per point of skill. You can take it up only while its focused cost of <mana>{focus_cost}</> mana fits in your maximum spell points; holding it reserves its usual share."
+msgstr ""
+"Un’aura: circonda i personaggi di un fuoco ardente che danneggia solo gli altri. Con lancio concentrato infligge {add} danni a ogni mostro vicino finché resta nell’area, senza dadi per punto di abilità. Puoi attivarla solo se il costo concentrato di <mana>{focus_cost}</> mana non supera i tuoi punti magia massimi; mantenerla impegna la quota abituale."
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1531
+msgid ""
+"<value>Focused casting: ON</> (trained Ascension {asc_trained} is above Meditation {med_trained})\n"
+"Current bonuses at skill <value>{asc_skill:1}</>:\n"
+"Spell damage: +<good>{focus_damage_base}</> % base, +<good>{focus_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{focus_heal_base}</> % base, +<good>{focus_heal_scaling}</> % per point of skill\n"
+"Mana cost grows with the spell's own cost: a 2 mana spell costs <bad>{focus_mana_2}</>, a 10 mana spell <bad>{focus_mana_10}</>, a 30 mana spell <bad>{focus_mana_30}</>\n"
+"Cast time: <bad>+{asc_cast} %</>"
+msgstr ""
+"<value>Lancio concentrato: ATTIVO</> (Ascensione appresa {asc_trained} supera Meditazione {med_trained})\n"
+"Bonus attuali all’abilità <value>{asc_skill:1}</>:\n"
+"Danni magici: +<good>{focus_damage_base}</> % di base, +<good>{focus_damage_scaling}</> % per punto di abilità\n"
+"Cure: +<good>{focus_heal_base}</> % di base, +<good>{focus_heal_scaling}</> % per punto di abilità\n"
+"Il costo in mana cresce con il costo dell’incantesimo: uno da 2 mana costa <bad>{focus_mana_2}</>, uno da 10 mana <bad>{focus_mana_10}</>, uno da 30 mana <bad>{focus_mana_30}</>\n"
+"Tempo di lancio: <bad>+{asc_cast} %</>"
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1540
+msgid ""
+"Current bonuses:\n"
+"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
+"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\n"
+"Cast time: <bad>+{asc_cast} %</>\n"
+"\n"
+"Focused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs {med_trained}) for much stronger, much costlier spells."
+msgstr ""
+"Bonus attuali:\n"
+"Danni magici: +<good>{asc_damage_base}</> % di base, +<good>{asc_damage_scaling}</> % per punto di abilità\n"
+"Cure: +<good>{asc_heal_base}</> % di base, +<good>{asc_heal_scaling}</> % per punto di abilità\n"
+"Costo in mana: {asc_mana_change}; incantesimi di controllo: {asc_cc_mana_change}\n"
+"Tempo di lancio: <bad>+{asc_cast} %</>\n"
+"\n"
+"Lancio concentrato: DISATTIVO. Porta Ascensione sopra Meditazione (ora {asc_trained} contro {med_trained}) per incantesimi molto più potenti e costosi."
+
+# Engine 79 - chiave ufficiale v3.13
+msgid ""
+"<value>Focused casting: ON</> (trained Ascension {asc_trained} is above Meditation {med_trained})\n"
+"Current bonuses at skill <value>{asc_skill:1}</>:\n"
+"Spell damage: +<good>{focus_damage_base}</> % base, +<good>{focus_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{focus_heal_base}</> % base, +<good>{focus_heal_scaling}</> % per point of skill\n"
+"Mana cost grows with the spell's own cost: a 2 mana spell costs <bad>{focus_mana_2}</>, a 10 mana spell <bad>{focus_mana_10}</>, a 30 mana spell <bad>{focus_mana_30}</>"
+msgstr ""
+"<value>Lancio concentrato: ATTIVO</> (Ascensione appresa {asc_trained} supera Meditazione {med_trained})\n"
+"Bonus attuali all’abilità <value>{asc_skill:1}</>:\n"
+"Danni magici: +<good>{focus_damage_base}</> % di base, +<good>{focus_damage_scaling}</> % per punto di abilità\n"
+"Cure: +<good>{focus_heal_base}</> % di base, +<good>{focus_heal_scaling}</> % per punto di abilità\n"
+"Il costo in mana cresce con il costo dell’incantesimo: uno da 2 mana costa <bad>{focus_mana_2}</>, uno da 10 mana <bad>{focus_mana_10}</>, uno da 30 mana <bad>{focus_mana_30}</>"
+
+# Engine 79 - chiave ufficiale v3.13
+msgid ""
+"Current bonuses:\n"
+"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
+"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\n"
+"\n"
+"Focused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs {med_trained}) for much stronger, much costlier spells."
+msgstr ""
+"Bonus attuali:\n"
+"Danni magici: +<good>{asc_damage_base}</> % di base, +<good>{asc_damage_scaling}</> % per punto di abilità\n"
+"Cure: +<good>{asc_heal_base}</> % di base, +<good>{asc_heal_scaling}</> % per punto di abilità\n"
+"Costo in mana: {asc_mana_change}; incantesimi di controllo: {asc_cc_mana_change}\n"
+"\n"
+"Lancio concentrato: DISATTIVO. Porta Ascensione sopra Meditazione (ora {asc_trained} contro {med_trained}) per incantesimi molto più potenti e costosi."
+
+# Engine 79 - chiave ufficiale v3.13
+msgid ""
+"Current bonuses:\n"
+"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
+"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}"
+msgstr ""
+"Bonus attuali:\n"
+"Danni magici: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per punto abilità\n"
+"Cure: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per punto abilità\n"
+"Costo in mana: {asc_mana_change}; incantesimi di controllo: {asc_cc_mana_change}"
+
+# Engine 79 - chiave ufficiale v3.13
+msgid ""
+"Dragons are powerful creatures with innate abilities. Like the racial abilities of Dark Elves and Vampires, Dragon abilities are cast like spells but acquired like skills: Fear from the start, then Breath Weapon, Flight and Wing Buffet at Expert, Master and Grandmaster.\n"
+"Breath damage is 20 + 2 per level (up to level {dragon_level_cap}), raised by 3, 4, 5 or 6 % per point of Dragon Ability at Novice, Expert, Master or Grandmaster. While Dragon Ability is at least as high as Fangs, bites throw monsters back."
+msgstr ""
+"I draghi sono creature possenti con doti innate. Come le capacità razziali degli Elfi Oscuri e dei Vampiri, quelle dei draghi si usano come incantesimi e si apprendono come abilità: Paura fin dall’inizio, poi Soffio, Volo e Colpo d’Ala ai gradi Esperto, Maestro e Gran Maestro.\n"
+"Il soffio infligge 20 + 2 danni per livello (fino al livello {dragon_level_cap}), più il 3, 4, 5 o 6 % per punto di abilità Drago ai gradi Principiante, Esperto, Maestro o Gran Maestro. Finché l’abilità Drago è almeno pari a Zanne, i morsi respingono i mostri."
+
+# Engine 79 - chiave ufficiale v3.13
+msgid ""
+"Dragons use their fangs to deal atrocious damage to enemies. Damage is 30 + 2 per level (up to level {dragon_level_cap}); the Fangs skill raises it by a percentage of mastery and skill level. While Dragon Ability is at least as high as Fangs, each bite also throws the monster back."
+msgstr ""
+"I draghi infliggono danni terribili con le zanne: 30 + 2 per livello (fino al livello {dragon_level_cap}). Zanne aumenta i danni di una percentuale in base al grado e al livello dell’abilità. Finché l’abilità Drago è almeno pari a Zanne, ogni morso respinge anche il mostro."
+
+msgid "Advanced classes"
+msgstr "Classi avanzate"
+
+msgid "Adds the Barbarian, the Jarl and the Marksman."
+msgstr "Aggiunge il Barbaro, lo Jarl e il Tiratore scelto."
+
+msgid "Summoner class"
+msgstr "Classe Evocatore"
+
+msgid ""
+"Adds the Summoner, a caster who fights through summoned beasts and fiends."
+msgstr ""
+"Aggiunge l'Evocatore, un mago che combatte attraverso bestie e demoni evocati."
+
+msgid "Thunder Rune: blows add lightning that jumps to another monster"
+msgstr ""
+"Runa del tuono: i colpi generano fulmini che raggiungono un altro mostro"
+
+msgid ""
+"For 10 seconds each blow's lightning strikes one more monster within 512 of the target, or the target itself if none is that near, for 25% of the blow plus 0.25% per point of skill in Runes, at most 40%. Costs 35 Runic Power; its recovery is a third of a blow's."
+msgstr ""
+"Per 10 secondi, il fulmine di ogni colpo raggiunge un altro mostro entro 512 unità dal bersaglio, oppure il bersaglio stesso se non ce ne sono altri vicini. Infligge il 25% dei danni del colpo più 0.25% per punto in Rune, fino al 40%. Costa 35 Potere runico; il recupero è un terzo di quello di un colpo."
+
+msgid "Costs 35; cooldown 15 seconds."
+msgstr "Costo 35; attesa 15 secondi."
+
+msgid "Costs 28; cooldown 12 seconds."
+msgstr "Costo 28; attesa 12 secondi."
+
+msgid "Increases effect of all Arcane spells."
+msgstr "Aumenta l'effetto di tutti gli incantesimi arcani."
+
+msgid "Increases effect of all Summoning spells."
+msgstr "Aumenta l'effetto di tutti gli incantesimi di Evocazione."
+
+msgid "The Recluse"
+msgstr "L'Eremita"
+
+msgid "Summoner Bear"
+msgstr "Orso evocato"
+
+msgid "Summoner Imp"
+msgstr "Folletto demoniaco evocato"
+
+msgid "Summoner Pit Fiend"
+msgstr "Demone degli abissi evocato"
+
+msgid "Summoner Archdevil"
+msgstr "Arcidiavolo evocato"
+
+#, python-brace-format
+msgid ""
+"Monster difficulty · {difficulty}\n"
+"Kill XP +{xp}% · Loot upgrade chance {loot}%\n"
+"Monster density · {density}\n"
+"Bosses · {bosses}\n"
+"Scale XP and gold with density · {rewards}\n"
+"Fixed for the whole adventure."
+msgstr ""
+"Difficoltà dei mostri · {difficulty}\n"
+"PE per uccisioni +{xp}% · Probabilità di bottino migliore {loot}%\n"
+"Densità dei mostri · {density}\n"
+"Boss · {bosses}\n"
+"Adatta PE e oro alla densità · {rewards}\n"
+"Impostazioni fisse per l'intera avventura."
+
+#: game/gameplay/GameplayDialogController.cpp
+msgid "You cannot recruit companions in a one-hero MAW party."
+msgstr "Non puoi reclutare compagni in un gruppo MAW con un solo eroe."
+
+# Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
+msgid ""
+"Marksmen are the finest archers, better with a bow than anyone and useless without one. They fight with a bow or a blaster only, never a melee weapon or a shield, and learn no magic; every shot strikes harder and carries a random element, and their blasters train with the Bow skill. Mana Shield keeps them alive. They wear leather and chain, and are promoted along the Archer's quests."
+msgstr ""
+"I Tiratori scelti sono gli arcieri più abili, insuperabili con l'arco e inutili senza di esso. Combattono soltanto con un arco o un blaster, mai con armi da mischia o scudi, e non apprendono la magia. Ogni colpo infligge più danni e aggiunge un elemento casuale; i blaster sfruttano l'abilità Arco. Lo Scudo di mana li mantiene in vita. Indossano armature di cuoio e di maglia e ottengono le promozioni attraverso le missioni dell'Arciere."
+
+# Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
+msgid ""
+"Sharpshooter is the first Marksman promotion. Sharpshooters gain an extra hit point and spell point per level and may reach Grandmaster in Bow and Master in Mana Shield, Enlightenment and Body Building."
+msgstr ""
+"Tiratore esperto è la prima promozione del Tiratore scelto. I Tiratori esperti guadagnano un punto ferita e un punto magia aggiuntivi per livello e possono raggiungere Gran Maestro in Arco e Maestro in Scudo di mana, Illuminazione e Sviluppo fisico."
+
+# Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
+msgid ""
+"Deadeye is the second and last Marksman promotion. Deadeyes gain two more hit points and another spell point per level and may reach Grandmaster in Chain Armor, Perception and Enlightenment."
+msgstr ""
+"Occhio di falco è la seconda e ultima promozione del Tiratore scelto. Gli Occhi di falco guadagnano altri due punti ferita e un altro punto magia per livello e possono raggiungere Gran Maestro in Armatura di maglia, Percezione e Illuminazione."
+
+# Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
+msgid ""
+"Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning, Master in the four elemental schools, and call two pets at once."
+msgstr ""
+"Arcievocatore è la seconda e ultima promozione dell’Evocatore. Gli Arcievocatori possono raggiungere Gran Maestro in Evocazione, Maestro nelle quattro scuole elementali ed evocare due creature contemporaneamente."
+
+# Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
+msgid ""
+"Shamans are warriors who use all seven schools of magic (Fire, Air, Water, Earth, Spirit, Mind and Body) to strengthen their weapon. Fire burns away part of the target's health, Earth and Spirit add melee damage, Mind and Body restore spell points and hit points with each blow, and Air and Water reduce the damage they take. Every school point also makes their spells and heals stronger. In Austerity, Fire scales with the target's current health, Earth adds the square of its rank divided by seven to melee damage, and Water can absorb up to 80 % of a hit. Schools cost full price and increase spell costs. Shamans can learn Novice Ascension for damage spells and reach Expert with Daggers."
+msgstr ""
+"Gli Sciamani sono guerrieri che sfruttano tutte e sette le scuole di magia (Fuoco, Aria, Acqua, Terra, Spirito, Mente e Corpo) per potenziare le armi. Fuoco brucia parte della salute del bersaglio, Terra e Spirito aumentano i danni in mischia, Mente e Corpo ripristinano rispettivamente PM e PF a ogni colpo, mentre Aria e Acqua riducono i danni subiti. Ogni punto nelle scuole potenzia anche incantesimi e cure. In Austerità, Fuoco dipende dai PF attuali del bersaglio, Terra aggiunge ai danni in mischia il quadrato del proprio livello di abilità diviso per sette e Acqua può assorbire fino all'80% di un colpo. Le scuole hanno il costo pieno e aumentano il costo degli incantesimi. Gli Sciamani possono apprendere Ascensione al grado Novizio per gli incantesimi offensivi e raggiungere Esperto in Pugnale."
+
+# Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
+msgid ""
+"Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
+msgstr ""
+"Sciamano: i colpi in mischia infliggono 2, 3, 4 o 5 danni aggiuntivi per punto ai gradi Novizio, Esperto, Maestro o Gran Maestro.\n"
+"Ogni punto in una delle sette scuole aumenta inoltre dello 0.5% i danni magici dello Sciamano e dello 0.25% le cure; ogni 7 punti complessivi nelle sette scuole equivalgono a 1 punto di Ascensione per danni magici, cure e costi."
+
+# Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
+msgid ""
+"For art used in OpenYAMM, and for inspiring its new classes, the Doomfall mutators and the Rise of Baa scenario."
+msgstr ""
+"Per la grafica utilizzata in OpenYAMM e per aver ispirato le nuove classi, i modificatori Doomfall e lo scenario L'ascesa di Baa."
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:31
+msgid ""
+"Thanks to Karol, Mortis and Gryz.Malhay for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
+msgstr ""
+"Grazie a Karol, Mortis e Gryz.Malhay per aver collaudato Doomfall e segnalato errori, e a Maestro, Yuji Sakai e Malekith per il loro sostegno."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:157
+msgctxt "world:hesper"
+msgid "Unknown Hesper directive: {key}"
+msgstr "Direttiva di Hesper sconosciuta: {key}"
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
+msgctxt "world:mm6"
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to "
+msgstr ""
+"Il gruppo ha già completato questa missione. I compagni idonei vengono promossi a "
+
+#: assets_dev/worlds/mm7/events/maps/7out03_mmmerge.lua:6
+msgctxt "world:mm7"
+msgid "Bracada Desert"
+msgstr "Deserto di Bracada"
+
+# Xeen v3.3 - test di localizzazione
+msgctxt "world:xeen"
+msgid ""
+"Welcome to Vertigo. Sadly, most of the population has left because the town is infested with pests. A couple years ago I hired Joe the exterminator to rid the town of this menace, but the problem seems to be getting worse. Perhaps you could help."
+msgstr ""
+"Benvenuto a Vertigo. Purtroppo gran parte degli abitanti se n'è andata perché la città è infestata dai parassiti. Un paio d'anni fa ho assunto Joe il disinfestatore per liberarci da questa piaga, ma la situazione sembra peggiorare. Forse potresti aiutarci."
+
+# Xeen v3.4 - testi di gioco, primo lotto da sorgenti ufficiali (Vertigo,
+# Rivercity e missioni associate)
+msgctxt "world:xeen"
+msgid "Vermin"
+msgstr "Parassiti"
+
+# Xeen 3.4 - lotto 06 da missioni M3-M9, Q-C5, Q-C10, Q-C11 e PNG di X3-X4
+msgctxt "world:xeen"
+msgid "The Mad Dwarf Clan"
+msgstr "Il Clan dei Nani Folli"
+
+msgctxt "world:xeen"
+msgid "The Alacorn of Falista"
+msgstr "Il corno di Falista"
+
+msgctxt "world:xeen"
+msgid "The Sixth Mirror"
+msgstr "Il Sesto Specchio"
+
+msgctxt "world:xeen"
+msgid "Find Crodo"
+msgstr "Trova Crodo"
+
+msgctxt "world:xeen"
+msgid "The Land Below the Land"
+msgstr "La terra sotto la terra"
+
+msgctxt "world:xeen"
+msgid "The Deed to Newcastle"
+msgstr "Atto di Newcastle"
+
+msgctxt "world:xeen"
+msgid "The Walls of Newcastle"
+msgstr "Le mura di Newcastle"
+
+msgctxt "world:xeen"
+msgid "The Snakes of Asp"
+msgstr "I serpenti di Asp"
+
+msgctxt "world:xeen"
+msgid "The Scarab of Imaging"
+msgstr "Lo Scarabeo delle Immagini"
+
+#: assets_dev/worlds/xeen/data_tables/english/quests.txt:31
+msgctxt "world:xeen"
+msgid ""
+"Crodo is free. The man at the King's side is Lord Xeen; only the sword under Newcastle can kill him, and Artemus can grant the leave to dig."
+msgstr ""
+"Crodo è libero. L'uomo al fianco del re è Lord Xeen: soltanto la spada sotto Newcastle può ucciderlo. Artemus può concedere il permesso di scavare."
+
+#: assets_dev/worlds/xeen/data_tables/english/quests.txt:33
+msgctxt "world:xeen"
+msgid ""
+"The sword that can kill Lord Xeen lies in a vault under Newcastle. Its door wants a word."
+msgstr ""
+"La spada capace di uccidere Lord Xeen è in un caveau sotto Newcastle. La porta chiede una parola."
+
+#: assets_dev/worlds/xeen/data_tables/english/quests.txt:55
+msgctxt "world:xeen"
+msgid ""
+"Lord Xeen holds his castle on the clouds. Only the Xeen Slayer Sword can harm him."
+msgstr ""
+"Lord Xeen occupa il suo castello sulle nuvole. Soltanto la Spada Ammazza-Xeen può ferirlo."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:111 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1049
+msgctxt "world:xeen"
+msgid ""
+"Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that."
+msgstr ""
+"Il mese scorso qualcosa è caduto dal cielo, scavando un cratere vicino al fiume. C'era questa sfera: brilla, ronza e mi fissa. Non la voglio. Portatela a Madame Oorla: sa interpretare queste cose."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:157 assets_dev/worlds/xeen/events/common/xeen_quests.lua:5987
+msgctxt "world:xeen"
+msgid ""
+"Baron Darzog falls. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."
+msgstr ""
+"Il Barone Darzog cade. Nel pozzo, una grata nera si solleva dalla piattaforma del suo disco. Il blocco degli incantesimi rimane: è inciso nelle pietre."
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:193
+msgctxt "world:xeen"
+msgid ""
+"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. It alone can harm Lord Xeen. (Effects: +15 Might, +15 Endurance, double damage against demons)"
+msgstr ""
+"Spada a due mani di leggerezza impossibile, esperimento del re, sepolta sotto Newcastle. Solo essa può ferire Lord Xeen. (Effetti: +15 Forza, +15 Resistenza, danni doppi contro i demoni)"
+
+#: assets_dev/worlds/xeen/data_tables/english/autonote.txt:13
+msgctxt "world:xeen"
+msgid ""
+"The Xeen Slayer Sword: the only blade that can harm Lord Xeen. His castle is in the Clouds of Xeen, above Darzog's tower."
+msgstr ""
+"Spada Ammazza-Xeen: l'unica lama in grado di ferire Lord Xeen. Il suo castello è tra le nubi di Xeen, sopra la Torre di Darzog."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1138 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10106
+msgctxt "world:xeen"
+msgid ""
+"Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
+msgstr ""
+"Sandro: Grazie per avermi restituito il cuore. Sono libero da questa vita. Potete prendere i tesori di questa stanza e questa chiave. Apre la via alla mia antica dimora dall'altra parte del mondo, un luogo ora chiamato Sotterraneo della Morte. Addio, coraggiosi mortali, e buona fortuna. Ricordate: Alamar PUÒ essere sconfitto."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:75 assets_dev/worlds/xeen/events/common/xeen_quests.lua:984
+msgctxt "world:xeen"
+msgid ""
+"King's Megacredits. The King mints them for his engineers, and somehow they all end up in evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon. Fetch them; I build. Walls, keep and dungeon, five each."
+msgstr ""
+"Megacrediti reali. Il re li conia per i suoi ingegneri e chissà come finiscono tutti in covi di malvagi: il Tempio di Yak, la Tomba dei Mille Terrori e il Sotterraneo dei Golem. Voi li portate, io costruisco. Mura, mastio e sotterraneo: cinque per ciascuno."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:209 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1373
+msgctxt "world:xeen"
+msgid ""
+"Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Go with my blessing."
+msgstr ""
+"Congratulazioni! Ce l'abbiamo fatta! Il castello è libero! Non potrò mai ringraziarvi abbastanza. Ora dovete trovare nel castello la chiave della piramide e restituire la sfera al faraone. Io dovrò assolvere alcuni doveri magici fino al compimento della profezia. Andate con la mia benedizione."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:273 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1491
+msgctxt "world:xeen"
+msgid ""
+"Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it."
+msgstr ""
+"Corak è sveglio. Allora la profezia non è solo una poesia. Voi siete i Prescelti: lo dichiaro io, e gli dei dell'Olimpo vi accoglieranno sulla mia parola. Ecco il mio lasciapassare. Le barche di Lucio partono dagli imbarcaderi di Castleview e Sandcaster e dal molo di Lakeside. Nell'Olimpo si trova l'unico Scrigno delle Anime rimasto su Xeen. Serve a Corak."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:289 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1519
+msgctxt "world:xeen"
+msgid ""
+"Ah! A Soulbox! You have done well. I will hide in the box while you take me to Sheltem. Once you are in his presence, throw the box to the ground and I will come out and fight him. Be careful. If you lose the box or are killed, Xeen is doomed."
+msgstr ""
+"Ah! Uno Scrigno delle Anime! Ottimo lavoro. Mi nasconderò nello scrigno mentre mi condurrete da Sheltem. Quando sarete al suo cospetto, gettatelo a terra e ne uscirò per affrontarlo. Fate attenzione. Se perdete lo scrigno o venite uccisi, Xeen è perduto."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:507 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1714
+msgctxt "world:xeen"
+msgid ""
+"The last snowflake of Winter. Here is the Last Raindrop of Spring, and your reward. As I renew the year, so will I renew you."
+msgstr ""
+"L'ultimo fiocco di neve dell'inverno. Ecco l'ultima Goccia di pioggia primaverile e la vostra ricompensa. Come rinnovo l'anno, così rinnoverò voi."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:523 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1818
+msgctxt "world:xeen"
+msgid ""
+"You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates."
+msgstr ""
+"Avete annientato il clan ninja che mi aveva scacciato dalla mia sacra dimora. Vi sarò eternamente grato. Come ricompensa per i vostri servigi, permettetemi di riempire i vostri zaini di provviste. E chi di voi segue la via del monaco ha fatto abbastanza strada da meritare il titolo di Iniziato."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:634 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2106
+msgctxt "world:xeen"
+msgid ""
+"You have slain the monsters of the lake! Here, I insist you take this as a token of my appreciation. And my boat is yours whenever you want the island."
+msgstr ""
+"Avete ucciso i mostri del lago! Vi prego, accettate questo in segno di gratitudine. E la mia barca è a vostra disposizione ogni volta che vorrete raggiungere l'isola."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:654 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2233
+msgctxt "world:xeen"
+msgid ""
+"You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward. And any of you with elven blood in the dark: kneel. The wand remembers its own."
+msgstr ""
+"Mi avete restituito la Bacchetta Fatata! Ora la pace potrà tornare nel bosco. Accettate quest'oro come ricompensa. E chi di voi ha sangue elfico nell'oscurità, s'inginocchi. La bacchetta riconosce i suoi simili."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:661 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2274
+msgctxt "world:xeen"
+msgid ""
+"You have recovered the Holy Book of Elvenkind! The entire Elf kingdom thanks you. Please accept this gold as a reward. And ask me about the Spirit: I can teach it to the rank of Master."
+msgstr ""
+"Avete recuperato il Libro sacro degli elfi! Tutto il regno elfico vi ringrazia. Accettate quest'oro come ricompensa. E chiedetemi della magia dello Spirito: posso insegnarvela fino al grado di Maestro."
+
+# Pacchetto 21 - dialoghi NPC
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:827 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2912
+msgctxt "world:xeen"
+msgid ""
+"You went up their rope? Good. The key to my door is on the top floor, by their altar. Bring it down and let me in."
+msgstr ""
+"Siete saliti per la loro corda? Bene. La chiave della mia porta è all'ultimo piano, presso il loro altare. Portatela giù e fatemi entrare."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1012 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3565
+msgctxt "world:xeen"
+msgid ""
+"Oh, thank the Gods! You have the Chalice. For saving my life, I dub thee royal taste testers and give you this treasure."
+msgstr ""
+"Oh, grazie agli dèi! Avete il Calice. Per avermi salvato la vita, vi nomino assaggiatori reali e vi dono questo tesoro."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1591 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4321
+msgctxt "world:xeen"
+msgid ""
+"Only one sword can slay Lord Xeen. It lies in the ruins of the dungeon under Newcastle."
+msgstr ""
+"Una sola spada può uccidere Lord Xeen. Si trova nelle rovine del sotterraneo sotto Newcastle."
+
+# Xeen v3.5 - pacchetto 25
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:344 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6900
+msgctxt "world:xeen"
+msgid ""
+"A message at the base of the statue reads: Only the sword Xeen's life can take / All his plans of war unmake."
+msgstr ""
+"Un messaggio alla base della statua recita: Solo la spada a Xeen la vita può strappare / E tutti i suoi piani di guerra mandare a naufragare."
+
+# Pacchetto 26 — OpenYAMM v3.5
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:360 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7029
+msgctxt "world:xeen"
+msgid "Lord Xeen laughs. Only the Slayer Sword can touch him."
+msgstr "Lord Xeen ride. Solo la Spada Ammazza-Xeen può scalfirlo."
+
+# Pacchetto 26 — OpenYAMM v3.5
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:382 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7089
+msgctxt "world:xeen"
+msgid ""
+"The Reflector hums quietly. The creek beside it runs backwards for a moment, then thinks better of it."
+msgstr ""
+"Il Riflettore ronza sommessamente. Il ruscello accanto a esso scorre all'indietro per un istante, poi ci ripensa."
+
+# Pacchetto 26 — OpenYAMM v3.5
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:436 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7414
+msgctxt "world:xeen"
+msgid ""
+"The coffin's lid slides back and a man sits up, blinking. \"Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding.\""
+msgstr ""
+"Il coperchio del sarcofago scorre all'indietro e un uomo si mette a sedere, sbattendo le palpebre. «Permettete che mi presenti. Sono il principe Roland, fratello di re Burlock. Vi ringrazio per avermi liberato dalla camera di stasi in cui Alamar mi aveva rinchiuso. La regina Kalindra e io siamo destinati a sposarci nel mondo tra le nubi sopra la Torre di Pietra Oscura. Avete la chiave della torre, ma ve ne occorrerà un'altra per aprire il passaggio al mondo tra le nubi. La troverete nella Sfinge meridionale, dall'altro lato del mondo. Ecco l'Amuleto della Sfinge del Sud. Prendetelo. Devo tornare da mio fratello e prepararmi per le nozze.»"
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:982 assets_dev/worlds/xeen/events/common/xeen_quests.lua:9363
+msgctxt "world:xeen"
+msgid "Morgana is dead. Her robes keep glowing for a while, out of habit."
+msgstr ""
+"Morgana è morta. Le sue vesti continuano a brillare per un po', per forza d'abitudine."
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:981 assets_dev/worlds/xeen/events/common/xeen_quests.lua:9395
+msgctxt "world:xeen"
+msgid "Xenoc falls, still in the middle of a sentence about his betters."
+msgstr "Xenoc cade, ancora intento a parlare di chi gli è superiore."
+
+# Xeen v3.5 - pacchetto 46
+#: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:860
+msgctxt "world:xeen"
+msgid ""
+"Shrine of Ultimate Evil. The walls seem to lean on it, and dust runs from the ceiling. Destroy?"
+msgstr ""
+"Santuario del Male Supremo. Le pareti sembrano reggersi su di esso e dal soffitto cade della polvere. Distruggerlo?"
+
+#: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:594 assets_dev/worlds/xeen/events/maps/xeen_x5.lua:596
+msgctxt "world:xeen"
+msgid "The Earth Reflector"
+msgstr "Il Riflettore della Terra"
+
+msgctxt "world:xeen"
+msgid ""
+"Vertigo. For weeks you dreamt of an old man in a dark tower who begged you to finish \"the sword\". Then a bolt from the sky destroyed Newcastle, and you woke here among its survivors. Mayor Gunther asks your help: slimes and doom bugs plague the town. The town hall is on the main street."
+msgstr ""
+"Vertigo. Da settimane sogni un vecchio in una torre oscura che ti implora di completare «la spada». Poi un fulmine piovuto dal cielo ha distrutto Newcastle e ti sei risvegliato qui, tra i sopravvissuti. Il sindaco Gunther chiede il tuo aiuto: la città è infestata da melma e insetti della rovina. Il municipio si trova sulla strada principale."
