@@ -1394,6 +1394,42 @@ TEST_CASE("regeneration spell heals on OE five-minute ticks")
     CHECK_EQ(pTarget->health, 51);
 }
 
+TEST_CASE("Heal and Power Cure previews match health restored per party member")
+{
+    using namespace OpenYAMM::Game;
+    const auto &data = requireRegressionGameData();
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    Character &caster = *party.member(0);
+    caster.skills["BodyMagic"] = {"BodyMagic", 10, SkillMastery::Grandmaster};
+    for (size_t i = 0; i < party.members().size(); ++i)
+    {
+        party.member(i)->maxHealth = 200;
+        party.member(i)->health = 1;
+    }
+
+    PartySpellCastRequest request;
+    request.spendMana = false;
+    request.applyRecovery = false;
+    request.spellId = spellIdValue(SpellId::Heal);
+    request.targetCharacterIndex = 1;
+    const std::optional<int> heal = PartySpellSystem::healAmount(party, caster, data.spellTable, request.spellId);
+    REQUIRE(heal == 55);
+    REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+    CHECK_EQ(party.member(1)->health, 1 + *heal);
+
+    request.spellId = spellIdValue(SpellId::PowerCure);
+    request.targetCharacterIndex.reset();
+    const std::optional<int> cure = PartySpellSystem::healAmount(party, caster, data.spellTable, request.spellId);
+    REQUIRE(cure == 60);
+    REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+    for (size_t i = 0; i < party.members().size(); ++i)
+    {
+        CHECK_EQ(party.member(i)->health, 1 + (i == 1 ? *heal : 0) + *cure);
+    }
+}
+
 TEST_CASE("heal reports the selected character for portrait spell FX")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();

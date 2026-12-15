@@ -360,8 +360,8 @@ public:
         const SpellTable &spellTable,
         uint32_t spellId,
         int mapSpellDamagePercent);
-    // The HP the caster's heal spell would give one member, as a cast applies it (the ruleset's heal, else Standard's
-    // Heal), before any crit; nothing for a spell that does not heal or a caster without the skill.
+    // Healing per recipient before critical hits, using the ruleset's amount or Standard's Heal and Power Cure.
+    // Nothing for a spell that does not heal or a caster without the skill.
     static std::optional<int> healAmount(
         const Party &party,
         const Character &caster,

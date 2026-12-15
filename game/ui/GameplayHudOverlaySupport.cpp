@@ -1940,6 +1940,20 @@ void GameplayHudOverlaySupport::updateSpellInspectOverlay(
     {
         overlay.damage = spellInspectDamageLine(*damage, mapPercent);
     }
+    else if (pActiveMember != nullptr && (spellIdFromValue(spellId) == SpellId::PowerCure
+                 || PartySpellSystem::hasQuickCastCharacterTarget(spellId)))
+    {
+        if (const std::optional<int> heal =
+                PartySpellSystem::healAmount(*pParty, *pActiveMember, *context.spellTable(), spellId))
+        {
+            const std::string amount = SpellInspectNumberColorCode + std::to_string(*heal) + SpellInspectGoldColorCode;
+            overlay.damage = SpellInspectGoldColorCode;
+            overlay.damage += spellIdFromValue(spellId) == SpellId::PowerCure
+                ? Engine::tr("Restores {amount} health per party member", {{"amount", amount}})
+                : Engine::tr("Restores {amount} health", {{"amount", amount}});
+            overlay.damage += SpellInspectResetColorCode;
+        }
+    }
     // A Summoning spell's numbers for the caster (its creature, ward, heal, ...) in the damage line's place.
     else if (pActiveMember != nullptr && context.monsterTable() != nullptr)
     {
