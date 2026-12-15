@@ -2354,8 +2354,9 @@ TEST_CASE("Rise of Baa encounters and models follow the adventure when changing 
                 REQUIRE(pLevels != nullptr);
                 CHECK(pLevels->bossHealthMultiplier(14257) == (occupied ? 2.25 : 1.0));
                 CHECK(pLevels->madnessLevel("oracle.blv") == (occupied ? 307 : 0));
-                CHECK(pLevels->usesMadnessMapLevel(14264) == occupied);
-                CHECK_FALSE(pLevels->usesMadnessMapLevel(14204)); // Infected civilians stay below combatants.
+                CHECK(pLevels->usesMadnessMapLevel(14264));
+                CHECK(pLevels->usesMadnessMapLevel(14204) == !occupied); // Infected peasant
+                CHECK(pLevels->usesMadnessMapLevel(14117) == !occupied); // Delayed zombie
             }
             if (occupied)
             {

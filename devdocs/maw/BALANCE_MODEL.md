@@ -617,6 +617,9 @@ Non-natives therefore get `offset = -2 mean + ...` and land well below M. Other 
 starting maps out01, 7out01, 7d06, 7d28, oute3) use the horizontal rules of 7.3 with adjust x1 and the party bolster
 from the banks.
 
+OpenYAMM uses `Xslot = mean` for families without an encounter slot on fixed maps, so only the tier offset
+remains. Families in `madness_map_level_exclusions` retain the upstream zero slot ([deviation 225](DEVIATIONS.md)).
+
 ### 7.5 Special maps and states
 
 - **Dimension maps** (`mapvars.mapAffixes`): `L = base + extra + Power x 10 + 20`; no party bolster, no horizontal or

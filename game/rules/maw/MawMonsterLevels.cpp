@@ -163,12 +163,12 @@ bool MawMapLevels::loadWorldBalance(const std::string &text, std::string &errorM
             }
         }
 
-        for (const YAML::Node &row : root["madness_map_level_families"])
+        for (const YAML::Node &row : root["madness_map_level_exclusions"])
         {
             const int id = row.as<int>();
-            if (id <= 0 || !m_madnessMapLevelFamilies.insert(id).second)
+            if (id <= 0 || !m_madnessMapLevelExclusions.insert(id).second)
             {
-                errorMessage = "madness_map_level_families: invalid or repeated B row " + std::to_string(id);
+                errorMessage = "madness_map_level_exclusions: invalid or repeated B row " + std::to_string(id);
                 return false;
             }
         }
@@ -449,7 +449,7 @@ bool MawMapLevels::isRangedFreeMap(const std::string &mapFileName) const
 
 bool MawMapLevels::usesMadnessMapLevel(int familyB) const
 {
-    return m_madnessMapLevelFamilies.contains(familyB);
+    return !m_madnessMapLevelExclusions.contains(familyB);
 }
 
 int MawMapLevels::madnessLevel(const std::string &mapFileName) const
@@ -685,8 +685,7 @@ std::unordered_map<int, int> resolveMawMonsterLevels(
         }
 
         double adjust = 0;
-        // For an authored extra family, zero would subtract twice the entire band mean on fixed maps.
-        // Centre it on the map instead. Real encounter slots below still take precedence.
+        // A missing slot should contribute no offset. Zero subtracts twice the band mean (DEVIATIONS 225).
         double nativeSlot = fixedMadnessLevel && mapLevels.usesMadnessMapLevel(family.row(2)) ? mean : 0;
 
         for (size_t index = 0; index < natives.size(); ++index)
