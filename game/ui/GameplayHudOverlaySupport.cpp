@@ -16,6 +16,7 @@
 #include "game/mm9/Mm9HirelingTable.h"
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SkillData.h"
+#include "game/party/SpellIds.h"
 #include "game/party/SpellSchool.h"
 #include "game/party/WorldSpells.h"
 #include "game/rules/ClassAbilities.h"
@@ -105,6 +106,95 @@ SkillMastery spellInspectCasterMasteryForSpell(const Character *pCaster, uint32_
 constexpr const char *SpellInspectNumberColorCode = "\f65535";
 constexpr const char *SpellInspectGoldColorCode = "\f58930";
 constexpr const char *SpellInspectResetColorCode = "\f00000";
+
+std::string spellInspectBuffLine(const Party &party, SpellId spell, const PartySpellSystem::BuffPreview &buff)
+{
+    const auto highlight = [](const std::string &text)
+    {
+        return SpellInspectNumberColorCode + text + SpellInspectGoldColorCode;
+    };
+    const std::string power = highlight(std::to_string(buff.power));
+    std::string effect;
+    switch (spell)
+    {
+        case SpellId::FireResistance:
+        case SpellId::AirResistance:
+        case SpellId::WaterResistance:
+        case SpellId::EarthResistance:
+        case SpellId::MindResistance:
+        case SpellId::BodyResistance:
+            effect = Engine::tr("Resistance +{power}", {{"power", power}});
+            break;
+        case SpellId::DayOfProtection:
+            effect = Engine::tr("Six resistances +{power}", {{"power", power}});
+            break;
+        case SpellId::ProtectionFromMagic:
+            effect = party.rules().spells.protectionFromMagicRaisesResistances()
+                ? Engine::tr("Resistances +{power}, charges: {power}", {{"power", power}})
+                : Engine::tr("Charges: {power}", {{"power", power}});
+            break;
+        case SpellId::DayOfGods:
+            effect = Engine::tr("All attributes +{power}", {{"power", power}});
+            break;
+        case SpellId::HourOfPower:
+            effect = Engine::tr("Attack, melee damage and armor class +{power}", {{"power", power}});
+            break;
+        case SpellId::StoneSkin:
+            effect = Engine::tr("Armor class +{power}", {{"power", power}});
+            break;
+        case SpellId::Heroism:
+        case SpellId::Hammerhands:
+            effect = Engine::tr("Melee damage +{power}", {{"power", power}});
+            break;
+        case SpellId::Fate:
+        case SpellId::Bless:
+            effect = Engine::tr("Attack and shoot +{power}", {{"power", power}});
+            break;
+        case SpellId::Glamour:
+            effect = Engine::tr("Merchant +{power}", {{"power", power}});
+            break;
+        case SpellId::Regeneration:
+            effect = Engine::tr("{hp} HP every 5 minutes",
+                {{"hp", highlight(std::to_string(RegenerationHpPerPower * buff.power))}});
+            break;
+        case SpellId::Haste:
+            effect = Engine::tr("Attack recovery -{ticks} ticks", {{"ticks", HasteRecoveryTicks}});
+            break;
+        case SpellId::GuardianAngel:
+            effect = Engine::tr("Gold kept on defeat: {power}%", {{"power", power}});
+            break;
+        case SpellId::Shield:
+            effect = Engine::tr("Missile damage taken -50%");
+            break;
+        case SpellId::FireAura:
+            effect = Engine::tr("Fire damage +{minimum}-{maximum}",
+                {{"minimum", highlight(std::to_string(buff.minimumFireDamage))},
+                    {"maximum", highlight(std::to_string(buff.maximumFireDamage))}});
+            break;
+        case SpellId::TorchLight:
+            effect = Engine::tr("Power: {power}", {{"power", power}});
+            break;
+        default:
+            if (buff.fleetFoot)
+            {
+                effect = Engine::tr("Movement speed: {power}%", {{"power", power}});
+            }
+            break;
+    }
+
+    const auto duration = [&highlight](float seconds)
+    {
+        return highlight(GameplayHudOverlaySupport::formatRemainingDuration(seconds));
+    };
+    std::string line = SpellInspectGoldColorCode;
+    line += effect.empty() ? Engine::tr("Duration: {duration}", {{"duration", duration(buff.seconds)}})
+        : Engine::tr("{effect}   Duration: {duration}", {{"effect", effect}, {"duration", duration(buff.seconds)}});
+    if (buff.hasteSeconds > 0.0f)
+    {
+        line += "\n" + Engine::tr("Haste: {duration}", {{"duration", duration(buff.hasteSeconds)}});
+    }
+    return line + SpellInspectResetColorCode;
+}
 
 // "Damage: 12-36, average 24" in gold with white numbers ("9 x 12-36" for a fan of missiles), and under it in ivory a
 // ruleset's crit (MAW's): what one hit deals before the target's resistances. On a map that takes a share of every
@@ -1939,6 +2029,16 @@ void GameplayHudOverlaySupport::updateSpellInspectOverlay(
         {
             overlay.damage = std::string(SpellInspectGoldColorCode) + summoning + SpellInspectResetColorCode;
         }
+    }
+
+    if (const std::optional<PartySpellSystem::BuffPreview> buff = pActiveMember
+            ? PartySpellSystem::buffPreview(*pParty, pParty->activeMemberIndex(), spellId) : std::nullopt)
+    {
+        if (!overlay.damage.empty())
+        {
+            overlay.damage += "\n";
+        }
+        overlay.damage += spellInspectBuffLine(*pParty, spellIdFromValue(spellId), *buff);
     }
 
     overlay.sourceX = sourceRect.x;
