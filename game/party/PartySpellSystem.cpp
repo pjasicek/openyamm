@@ -1275,6 +1275,12 @@ std::optional<float> soloScrollBuffSeconds(const Party &party, const PartySpellC
     return secondsFromHours(24.0f);
 }
 
+float hourOfPowerHasteSeconds(uint32_t skillLevel, SkillMastery mastery)
+{
+    const uint32_t minutes = mastery == SkillMastery::Master ? 12 : 20;
+    return secondsFromHours(1.0f) + secondsFromMinutes(float(minutes * skillLevel));
+}
+
 // `durationOverride` replaces every part's time (a solo run's scroll).
 void applyCompositePartyBuff(
     Party &party,
@@ -1302,9 +1308,7 @@ void applyCompositePartyBuff(
             break;
         case SpellId::HourOfPower:
         {
-            const float hasteDurationSeconds = durationOverride.value_or(mastery == SkillMastery::Master
-                ? secondsFromHours(1.0f) + secondsFromMinutes(static_cast<float>(3 * 4 * skillLevel))
-                : secondsFromHours(1.0f) + secondsFromMinutes(static_cast<float>(4 * 5 * skillLevel)));
+            const float hasteDurationSeconds = durationOverride.value_or(hourOfPowerHasteSeconds(skillLevel, mastery));
             party.applyPartyBuff(PartyBuffId::Heroism, durationSeconds, power, spellId, skillLevel, mastery, casterMemberIndex);
             party.applyPartyBuff(PartyBuffId::Shield, durationSeconds, 0, spellId, skillLevel, mastery, casterMemberIndex);
             party.applyPartyBuff(PartyBuffId::Stoneskin, durationSeconds, power, spellId, skillLevel, mastery, casterMemberIndex);
@@ -4889,10 +4893,24 @@ std::vector<PartyBuffId> upkeepPartyBuffs(const Party &party, uint32_t spellId)
     return buff ? std::vector<PartyBuffId>{*buff} : std::vector<PartyBuffId>{};
 }
 
-// How long the buff of a cast by this member lasts, in game seconds (castSpell's skill and durations); nothing for a
-// spell without one or a caster without the skill.
-std::optional<float> castBuffSeconds(const Party &party, const Character &caster, uint32_t spellId)
+bool beyondHealing(const Character &member)
 {
+    return member.conditions.test(size_t(CharacterCondition::Dead))
+        || member.conditions.test(size_t(CharacterCondition::Eradicated))
+        || member.conditions.test(size_t(CharacterCondition::Petrified));
+}
+}
+
+std::optional<PartySpellSystem::BuffPreview> PartySpellSystem::buffPreview(
+    const Party &party, size_t casterIndex, uint32_t spellId)
+{
+    const Character *pCaster = party.member(casterIndex);
+    if (!pCaster || party.rules().spells.castsAsAura(party, casterIndex, spellId))
+    {
+        return std::nullopt;
+    }
+
+    const Character &caster = *pCaster;
     uint32_t skillLevel = 0;
     SkillMastery mastery = SkillMastery::None;
 
@@ -4910,9 +4928,25 @@ std::optional<float> castBuffSeconds(const Party &party, const Character &caster
 
     const std::optional<BackendSpellRule> rule = resolveBackendSpellRule(&party, spellId, mastery);
 
-    if (rule && rule->effectKind == PartySpellCastEffectKind::CharacterBuff)
+    const SpellId spell = spellIdFromValue(spellId);
+    BuffPreview preview;
+    if (spell == SpellId::FireAura || spell == SpellId::VampiricWeapon)
     {
-        return resolveCharacterBuffDurationSeconds(spellId, skillLevel, mastery);
+        const float duration = weaponEnchantSeconds(skillLevel, mastery);
+        preview.seconds = duration > 0.0f ? duration : std::numeric_limits<float>::infinity();
+        if (spell == SpellId::FireAura)
+        {
+            const ElementalDamageRange range = ItemEnchantRuntime::specialEnchantDamageRange(fireAuraKind(mastery));
+            preview.minimumFireDamage = range.minimum.fire;
+            preview.maximumFireDamage = range.maximum.fire;
+        }
+        return preview;
+    }
+    if (rule && (rule->effectKind == PartySpellCastEffectKind::CharacterBuff || spell == SpellId::Fate))
+    {
+        preview.seconds = resolveCharacterBuffDurationSeconds(spellId, skillLevel, mastery);
+        preview.power = resolveCharacterBuffPower(spellId, skillLevel, mastery);
+        return preview;
     }
 
     if (!rule || rule->effectKind != PartySpellCastEffectKind::PartyBuff)
@@ -4920,18 +4954,19 @@ std::optional<float> castBuffSeconds(const Party &party, const Character &caster
         return std::nullopt;
     }
 
-    return rule->partyBuffId == PartyBuffId::FleetFoot
+    preview.fleetFoot = rule->partyBuffId == PartyBuffId::FleetFoot;
+    preview.seconds = preview.fleetFoot
         ? fleetFootDurationSeconds(skillLevel, mastery)
         : party.rules().spells.partyBuffSeconds(party, spellId, skillLevel, mastery, false)
               .value_or(resolvePartyBuffDurationSeconds(spellId, skillLevel, mastery));
-}
-
-bool beyondHealing(const Character &member)
-{
-    return member.conditions.test(size_t(CharacterCondition::Dead))
-        || member.conditions.test(size_t(CharacterCondition::Eradicated))
-        || member.conditions.test(size_t(CharacterCondition::Petrified));
-}
+    preview.power = preview.fleetFoot ? fleetFootSpeedPercent(mastery)
+        : spell == SpellId::GuardianAngel ? guardianAngelGoldPercent(mastery)
+                                          : resolvePartyBuffPower(spellId, skillLevel, mastery);
+    if (spell == SpellId::HourOfPower && !anyPartyMemberWeak(party))
+    {
+        preview.hasteSeconds = hourOfPowerHasteSeconds(skillLevel, mastery);
+    }
+    return preview;
 }
 
 bool PartySpellSystem::isUpkeepSpell(uint32_t spellId)
@@ -5001,10 +5036,10 @@ std::optional<PartySpellSystem::UpkeepNeed> PartySpellSystem::upkeepNeed(
         return std::nullopt;
     }
 
-    const std::optional<float> castSeconds = castBuffSeconds(party, *pCaster, spellId);
+    const std::optional<BuffPreview> preview = buffPreview(party, casterIndex, spellId);
 
     // A cast that gives no time would be due again at once.
-    if (!castSeconds || *castSeconds <= 0.0f)
+    if (!preview || preview->seconds <= 0.0f)
     {
         return std::nullopt;
     }
@@ -5026,7 +5061,7 @@ std::optional<PartySpellSystem::UpkeepNeed> PartySpellSystem::upkeepNeed(
             const CharacterBuffState *pState = party.characterBuff(memberIndex, *buff);
             const float remainingSeconds = pState != nullptr ? pState->remainingSeconds : 0.0f;
 
-            if (upkeepBuffDue(remainingSeconds, *castSeconds, renewBelowMinutes)
+            if (upkeepBuffDue(remainingSeconds, preview->seconds, renewBelowMinutes)
                 && (!target || remainingSeconds < leastSeconds))
             {
                 target = memberIndex;
@@ -5041,7 +5076,7 @@ std::optional<PartySpellSystem::UpkeepNeed> PartySpellSystem::upkeepNeed(
     {
         const PartyBuffState *pState = party.partyBuff(buff);
 
-        if (upkeepBuffDue(pState != nullptr ? pState->remainingSeconds : 0.0f, *castSeconds, renewBelowMinutes))
+        if (upkeepBuffDue(pState != nullptr ? pState->remainingSeconds : 0.0f, preview->seconds, renewBelowMinutes))
         {
             return UpkeepNeed{};
         }

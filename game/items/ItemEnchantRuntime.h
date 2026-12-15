@@ -121,6 +121,7 @@ public:
         uint32_t monsterKindFlags = 0);
     // The elemental damage a blow (Melee) or an arrow (Bow) gains from its own weapons' damage enchantments and
     // artifacts, each part resisted by its element: its range, and one hit's roll.
+    static ElementalDamageRange specialEnchantDamageRange(SpecialItemEnchantKind kind);
     static ElementalDamageRange characterAttackElementalDamageRange(
         const Character &character,
         CharacterAttackMode attackMode,

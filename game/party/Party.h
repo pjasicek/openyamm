@@ -386,6 +386,14 @@ struct PartySeed
     int food = 0;
 };
 
+inline constexpr int HasteRecoveryTicks = 25;
+inline constexpr int RegenerationHpPerPower = 5;
+
+constexpr int guardianAngelGoldPercent(SkillMastery mastery)
+{
+    return mastery == SkillMastery::Grandmaster ? 90 : 50;
+}
+
 enum class PartyBuffId : uint8_t
 {
     TorchLight = 0,

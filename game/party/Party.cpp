@@ -434,11 +434,6 @@ uint32_t primaryStatWithMagicalBonus(uint32_t baseValue, int magicalBonus)
     return static_cast<uint32_t>(std::clamp<int64_t>(adjustedValue, 0, std::numeric_limits<int>::max()));
 }
 
-int guardianAngelGoldPercent(SkillMastery mastery)
-{
-    return mastery == SkillMastery::Grandmaster ? 90 : 50;
-}
-
 int currentMaximumHealth(const Character &member)
 {
     return Party::effectiveMaximumHealth(member);
@@ -9099,7 +9094,7 @@ void Party::advanceTimedStates(float deltaSeconds)
             if (isSpellId(buff.spellId, SpellId::Regeneration))
             {
                 buff.periodicAccumulatorSeconds += deltaSeconds;
-                const int healPerTick = 5 * std::max(1, buff.power);
+                const int healPerTick = RegenerationHpPerPower * std::max(1, buff.power);
 
                 while (buff.periodicAccumulatorSeconds >= OeFiveGameMinuteTickGameSeconds)
                 {
@@ -10248,7 +10243,7 @@ void Party::applyPartyBuffBonuses(Character &member) const
 
     if (partyBuff(PartyBuffId::Haste) != nullptr)
     {
-        member.attackRecoveryReductionTicks += 25;
+        member.attackRecoveryReductionTicks += HasteRecoveryTicks;
     }
 
     if (partyBuff(PartyBuffId::Shield) != nullptr)
@@ -10338,7 +10333,7 @@ void Party::applyCharacterBuffBonuses(
 
     if (activeBuff(CharacterBuffId::Haste) != nullptr && partyBuff(PartyBuffId::Haste) == nullptr)
     {
-        member.attackRecoveryReductionTicks += 25;
+        member.attackRecoveryReductionTicks += HasteRecoveryTicks;
     }
 
     if (const CharacterBuffState *pBuff = activeBuff(CharacterBuffId::Heroism))
