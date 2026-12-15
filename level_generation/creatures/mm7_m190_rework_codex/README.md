@@ -1,5 +1,17 @@
 # MM7 Dwarven Soldier, Lieutenant and Commander
 
+## Knee correction installed 2026-12-15
+
+The December 3 rework aimed the knees forward only during locomotion. Both knees bent backward at rest,
+by 42.5 mm on the right and 96.1 mm on the left. The leg solver now uses the hips' heading for every
+upright pose and follows the pelvis as the dwarf falls. The exporter checks both knees at every key.
+The corrected stance is 1.386 m tall, 2.7 cm lower. The rig scale, mesh, four locomotion clips and
+all three bindings are unchanged.
+
+[In-game tiers](review/knees/game.png) · [Side view](review/knees/side.png) ·
+[Standing into Walk2 at normal speed](review/knees/stand-walk.mp4). Left is the December 3 model.
+The viewer blends the clips over 0.1 s. The earlier review below records the original rework.
+
 ## Installed 2026-12-03
 
 The approved gait correction is installed for the MM7 Dwarven Soldier, Lieutenant and Commander. The body source starts with `cd7616f02fa6`, and the desktop cook starts with `faccc822d8bf`. Both match the approved private files byte for byte. The live axe already matched its approved source and cook. All 16 body and three axe texture payloads match the private stage, and both winding checks report zero inverted closed parts. Each of the three actor rows receives the approved walk/run/sprint strides of 1.0751, 1.7294 and 1.9465 and the melee/ranged impact time of 1.0 s. [Asset hashes, texture hashes and exact scalar changes](review/installed/assets.json) · [Installer log](review/installed/install.log)

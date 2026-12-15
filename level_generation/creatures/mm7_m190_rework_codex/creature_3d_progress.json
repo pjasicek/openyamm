@@ -4,8 +4,8 @@
     "jobs": {},
     "credit_limit": 45
   },
-  "stage": "revised_gaits_ready_for_review",
-  "review": "review/gait_correction.md",
-  "candidate_source_sha256": "cd7616f02fa6f87333751b0a8af7e4826a20029cfcb8bab409f0d521a9d09072",
-  "candidate_cook_sha256": "faccc822d8bfa9f19738e42bce4216cccc45ebbbfc4a2a20582cbe5f3ad8855c"
+  "stage": "knee_correction_installed",
+  "review": "README.md#knee-correction-installed-2026-12-15",
+  "candidate_source_sha256": "5bc359624f14921655fee1e9f5f9faf662336131d03bfa72635d49886be0f35c",
+  "candidate_cook_sha256": "164384f0bb376d7e7fc1addaa706881385b7b6661e4e392c2a825e6ec0384059"
 }

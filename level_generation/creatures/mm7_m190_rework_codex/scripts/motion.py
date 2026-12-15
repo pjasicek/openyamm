@@ -184,16 +184,25 @@ def main():
         add_clip(g,rig,role,ts,all_local)
         if role=='Death': add_clip(g,rig,'Dead',[0,1],[all_local[-1],all_local[-1]])
         print(role,flush=True)
-    # Preserve the measured world height without changing any tier's binding scale.
     grip=skin_fit.fit_grip(g);save(MET/'skin.json',dict(trunk=corrections,grip=grip))
-    m=Model(g); baseline=old.highest('Standing',0)-old.lowest('Standing',0)
-    factor=baseline/(m.highest('Standing',0)-m.lowest('Standing',0))
+    # Keep the published rig scale and strides independent of how low the standing pose crouches.
+    factor=1.0067934546000095
     nodes[oi['Rig']]['scale']=[factor]*3
     g.json['animations'].sort(key=lambda animation:old.clips[animation['name']])
     g.json,g.bin=compact(g.json,g.bin);g.json['buffers'][0]['byteLength']=len(g.bin);g.write(OUT)
     shutil.copyfile(AXE,OUT.with_name(AXE.name))
     m=Model(Glb(OUT));assert set(m.clips)==set(old.clips)
-    assert abs(m.highest('Standing',0)-baseline)<.0001
+    height=m.highest('Standing',0)-m.lowest('Standing',0)
+    assert abs(height-1.3860)<.0001
+    for role in m.clips:
+        for t in m.clip_times(role):
+            w=m.world(m.sample(role,t))
+            across=w[oi['B_L_Thigh'],:3,3]-w[oi['B_R_Thigh'],:3,3]
+            forward=np.cross(across,w[oi['B_Spine'],:3,3]-w[oi['B_Pelvis'],:3,3])
+            for side in 'RL':
+                h,k,a=(w[oi['B_'+side+'_'+part],:3,3] for part in ('Thigh','Calf','Foot'))
+                axis=normalize(a-h)
+                assert (k-h-axis*np.dot(k-h,axis))@forward>0, (role,t,side)
     motion={c:stride_audit.measure(m,c) for c in ('Walking','Walk2','Running','Sprint')}
     rows=yaml.safe_load((OLD.parent/'mm7_actors.yml').read_text())
     impact=next(e['seconds'] for e in receipt['Attack']['events'] if e['name']=='Rattack')
@@ -203,7 +212,7 @@ def main():
             a[k]=round(motion[c][0],4)
         for e in a['events'].values():e['impact']=impact
     (P/'integration/mm7_actors.yml').write_text(yaml.safe_dump(rows,sort_keys=False))
-    save(MET/'timing.json',dict(roles=receipt,strides=motion,uniform_scale=factor,standing_height=baseline,
+    save(MET/'timing.json',dict(roles=receipt,strides=motion,uniform_scale=factor,standing_height=height,
          source_animations=list(source_clips),binding_impact=impact))
     save(MET/'donor-joints.json',mapping)
 if __name__=='__main__':

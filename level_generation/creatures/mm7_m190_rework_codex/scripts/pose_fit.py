@@ -34,7 +34,6 @@ def wrists(target,rest,oi,side):
         if name==pr+'Hand' or name.startswith(pr+'Finger'):target[i,:3,:3]=delta@target[i,:3,:3]
 
 def ground(local,rig,donor,sw,oi,di,masks,src_masks,role,phase):
-    if role in ('Death','Dead'):return
     gait=role in ('Walking','Walk2','Running','Sprint')
     if gait:
         for s in 'RL':
@@ -49,7 +48,14 @@ def ground(local,rig,donor,sw,oi,di,masks,src_masks,role,phase):
             rot=toward(level,w[i,:3,:3],.1+.63*release)
             local[i][1]=R.from_matrix(w[rig.parent[i],:3,:3].T@rot).as_quat()
             local[tip][1]=rig.rest[tip][1]
-    w=rig.world(local);pv=rig.skinned_positions(w)[0][0]
+    w=rig.world(local)
+    if role=='Death':
+        # During the fall the ankles follow the animation and the pelvis turns face down.
+        goals=[w[oi['B_'+s+'_Foot'],:3,3] for s in 'RL']
+        up=w[oi['B_Spine'],:3,3]-w[oi['B_Pelvis'],:3,3]
+        solve_knees(local,rig,oi,w,goals,up)
+        return
+    pv=rig.skinned_positions(w)[0][0]
     sv=donor.skinned_positions(sw)[0][0]; hip=oi['B_Pelvis']
     lows=np.array([pv[mask,1].min() for mask in masks])
     src_lows=np.array([sv[mask,1].min() for mask in src_masks])
@@ -90,21 +96,19 @@ def ground(local,rig,donor,sw,oi,di,masks,src_masks,role,phase):
         p,k,f=w[[a,b,e],:3,3];length=np.linalg.norm(k-p)+np.linalg.norm(f-k)-.009
         offset=goal-p;yr=np.sqrt(max(.0001,length**2-offset[0]**2-offset[2]**2))
         lower=max(lower,-offset[1]-yr)
-    local[hip][0][1]-=lower;w=rig.world(local)
+    local[hip][0][1]-=lower
+    solve_knees(local,rig,oi,rig.world(local),goals,[0.,1.,0.])
+
+def solve_knees(local,rig,oi,w,goals,up):
+    # Retargeting can reverse the donor bend even at rest. Aim both knees along the hips' heading.
+    across=w[oi['B_L_Thigh'],:3,3]-w[oi['B_R_Thigh'],:3,3]
+    forward=normalize(np.cross(across,up))
     for s,goal in zip('RL',goals):
         pr='B_'+s+'_';a,b,e=[oi[pr+x] for x in ('Thigh','Calf','Foot')]
         p,k,f=w[[a,b,e],:3,3]
         upper=np.linalg.norm(k-p);shin=np.linalg.norm(f-k)
         axis=normalize(goal-p);distance=min(np.linalg.norm(goal-p),upper+shin-.0001)
-        if gait:
-            # MM7 faces +Z. This anatomical pole follows the hips' yaw, independent of how
-            # close the retargeted donor leg is to straight at heel strike and toe-off.
-            across=w[oi['B_L_Thigh'],:3,3]-w[oi['B_R_Thigh'],:3,3]
-            forward=normalize(np.cross(across,[0.,1.,0.]))
-            knee_line=normalize(forward-axis*np.dot(forward,axis))
-        else:
-            donor_axis=normalize(f-p)
-            knee_line=turn(donor_axis,axis)@normalize(k-p-donor_axis*np.dot(k-p,donor_axis))
+        knee_line=normalize(forward-axis*np.dot(forward,axis))
         x=(upper**2-shin**2+distance**2)/(2*distance)
         knee=p+axis*x+knee_line*np.sqrt(max(0,upper**2-x*x))
         ar=turn(k-p,knee-p)@w[a,:3,:3];br=turn(f-k,goal-knee)@w[b,:3,:3]
