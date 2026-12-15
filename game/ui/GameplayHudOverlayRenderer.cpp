@@ -5,7 +5,6 @@
 #include "game/gameplay/GameplayScreenRuntime.h"
 
 #include "game/items/InventoryBags.h"
-#include "game/items/ItemRuntime.h"
 #include "game/rules/GameRules.h"
 #include "game/ui/GameplayUiSkin.h"
 #include "game/ui/InventoryBagOverview.h"
@@ -17,6 +16,7 @@
 #include <cstdio>
 #include <limits>
 #include <optional>
+#include <span>
 #include <string>
 #include <vector>
 
@@ -25,12 +25,6 @@ namespace OpenYAMM::Game
 namespace
 {
 constexpr uint32_t BrokenItemTintColorAbgr = 0xff0000ffu;
-
-enum class ItemTintContext
-{
-    Inventory,
-    ShopInventory,
-};
 
 struct GoldHeapVisual
 {
@@ -78,32 +72,6 @@ PointerRenderInput pointerRenderInput(const GameplayScreenRuntime &view)
     input.mouseY = pInputFrame->pointerY;
     input.isLeftMousePressed = pInputFrame->leftMouseButton.held;
     return input;
-}
-
-uint32_t itemTintColorAbgr(
-    const InventoryItem *pItemState,
-    const ItemDefinition *pItemDefinition,
-    ItemTintContext context)
-{
-    if (pItemState == nullptr || pItemDefinition == nullptr)
-    {
-        return 0xffffffffu;
-    }
-
-    const bool isBroken = pItemState->broken;
-    const bool isUnidentified = !pItemState->identified && ItemRuntime::requiresIdentification(*pItemDefinition);
-
-    if (isBroken)
-    {
-        return BrokenItemTintColorAbgr;
-    }
-
-    if (context == ItemTintContext::ShopInventory && isUnidentified)
-    {
-        return GameplayHudOverlaySupport::UnidentifiedItemGreenAbgr;
-    }
-
-    return 0xffffffffu;
 }
 
 GoldHeapVisual classifyGoldHeapVisual(uint32_t goldAmount)
@@ -488,7 +456,14 @@ void GameplayHudOverlayRenderer::renderChestPanel(GameplayScreenRuntime &view, i
             GameplayHudOverlaySupport::renderItemRarityGlow(
                 view, item.item, *itemTexture, itemRect.x, itemRect.y, itemRect.width, itemRect.height,
                 gridMetrics.scale);
-            view.submitHudTexturedQuad(*itemTexture, itemRect.x, itemRect.y, itemRect.width, itemRect.height);
+            GameplayHudBatchQuad icon;
+            icon.textureHandle = itemTexture->textureHandle;
+            icon.x = itemRect.x;
+            icon.y = itemRect.y;
+            icon.width = itemRect.width;
+            icon.height = itemRect.height;
+            icon.tintAbgr = GameplayHudOverlaySupport::unidentifiedItemTint(view, item.item, *pItemDefinition);
+            view.gameplayUiRuntime().submitHudQuadBatch(std::span<const GameplayHudBatchQuad>(&icon, 1));
 
             if (item.item.stolen)
             {
@@ -669,10 +644,8 @@ void GameplayHudOverlayRenderer::renderInventoryNestedOverlay(
                 const InventoryItemScreenRect itemRect =
                     computeInventoryItemScreenRect(gridMetrics, item, itemWidth, itemHeight);
 
-                // OE keeps status tints unchanged between Display, Sell, Identify, and Repair.
-                const ItemTintContext tintContext =
-                    isShopInventory ? ItemTintContext::ShopInventory : ItemTintContext::Inventory;
-                uint32_t tintColor = itemTintColorAbgr(&item, pItemDefinition, tintContext);
+                uint32_t tintColor = item.broken ? BrokenItemTintColorAbgr
+                    : GameplayHudOverlaySupport::unidentifiedItemTint(view, item, *pItemDefinition, isShopInventory);
 
                 // While picking, what stays is dimmed and faded so that the pick stands out.
                 if (sellTrashPicking && !picked)

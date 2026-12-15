@@ -630,6 +630,16 @@ int skillMasteryAvailability(
 }
 }
 
+uint32_t GameplayHudOverlaySupport::unidentifiedItemTint(const GameplayScreenRuntime &view, const InventoryItem &item,
+    const ItemDefinition &definition, bool shop)
+{
+    // Shops always show unknown items. Elsewhere, holding inspect anywhere highlights the entire grid.
+    const GameplayInputFrame *pInput = view.currentGameplayInputFrame();
+    const bool showUnknown = shop || (pInput && pInput->rightMouseButton.held);
+    return showUnknown && !item.broken && !item.identified && ItemRuntime::requiresIdentification(definition)
+        ? 0xff00e100u : 0xffffffffu;
+}
+
 std::string GameplayHudOverlaySupport::formatRemainingDuration(float remainingSeconds)
 {
     if (std::isinf(remainingSeconds))

@@ -11610,14 +11610,8 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                             icon.y = itemRect.y;
                             icon.width = itemRect.width;
                             icon.height = itemRect.height;
-                            // Holding inspect shows every unknown item in the shop's green, even over an empty cell.
-                            const GameplayInputFrame *pInput = context.currentGameplayInputFrame();
-                            const bool highlight = pInput && pInput->rightMouseButton.held && !item.broken
-                                && !item.identified && ItemRuntime::requiresIdentification(*pItemDefinition);
-                            if (highlight)
-                            {
-                                icon.tintAbgr = GameplayHudOverlaySupport::UnidentifiedItemGreenAbgr;
-                            }
+                            icon.tintAbgr = GameplayHudOverlaySupport::unidentifiedItemTint(
+                                context, item, *pItemDefinition);
                             GameplayHudOverlaySupport::clipHudQuad(icon, pClip);
                             context.gameplayUiRuntime().submitHudQuadBatch(
                                 std::span<const GameplayHudBatchQuad>(&icon, 1));
@@ -11629,7 +11623,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                                 itemRect.width,
                                 itemRect.height,
                                 false,
-                                highlight ? 0xffffffffu : itemTintColorAbgr(
+                                icon.tintAbgr != 0xffffffffu ? 0xffffffffu : itemTintColorAbgr(
                                     &item, pItemDefinition, characterScreenTintContext(context)),
                                 pClip);
                         }
