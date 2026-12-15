@@ -300,6 +300,8 @@ public:
     {
         // The member a spell on one member goes to; none for a spell on the whole party.
         std::optional<size_t> targetCharacterIndex;
+        // Fire Aura targets this slot on the chosen member.
+        std::optional<EquipmentSlot> targetEquipmentSlot;
     };
     // Whether an upkeep cast of the spell by this member is due now, and at whom:
     // - a buff: it is gone, or less of it is left than renewBelowMinutes allows (upkeepBuffDue, against what this

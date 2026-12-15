@@ -1478,6 +1478,42 @@ TEST_CASE("heal reports the selected character for portrait spell FX")
     CHECK_GT(pTarget->health, 1);
 }
 
+TEST_CASE("Fire Aura upkeep picks an eligible equipped weapon and respects the renewal threshold")
+{
+    using namespace OpenYAMM::Game;
+    const auto &data = requireRegressionGameData();
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    const uint32_t aura = spellIdValue(SpellId::FireAura);
+    party.member(0)->skills["FireMagic"] = {"FireMagic", 6, SkillMastery::Expert};
+    REQUIRE(PartySpellSystem::isUpkeepBuffSpell(aura));
+    const auto due = [&]() { return PartySpellSystem::upkeepNeed(party, 0, aura, &data.spellTable, 30); };
+    Character &wearer = *party.member(1);
+    InventoryItem sword;
+    sword.objectDescriptionId = findFirstWeaponItemId(data.itemTable);
+    REQUIRE(party.tryAutoPlaceItemInMemberInventory(1, sword));
+    CHECK_FALSE(due());
+    wearer.equipment.offHand = sword.objectDescriptionId;
+    EquippedItemRuntimeState &weapon = wearer.equipmentRuntime.offHand;
+    const auto need = due();
+    REQUIRE(need);
+    CHECK(need->targetCharacterIndex == 1);
+    CHECK(need->targetEquipmentSlot == EquipmentSlot::OffHand);
+    weapon.specialEnchantId = data.specialItemEnchantTable.findId(SpecialItemEnchantKind::Flame);
+    weapon.temporaryBonusRemainingSeconds = 31 * 60;
+    CHECK_FALSE(due());
+    weapon.temporaryBonusRemainingSeconds = 29 * 60;
+    CHECK(due());
+    wearer.equipment.mainHand = sword.objectDescriptionId;
+    REQUIRE(due());
+    CHECK(due()->targetEquipmentSlot == EquipmentSlot::MainHand);
+    wearer.equipmentRuntime.mainHand.broken = true;
+    weapon.temporaryBonusRemainingSeconds = 0;
+    CHECK_FALSE(due());
+    weapon.temporaryBonusRemainingSeconds = 60;
+    weapon.specialEnchantId = data.specialItemEnchantTable.findId(SpecialItemEnchantKind::Vampiric);
+    CHECK_FALSE(due());
+}
+
 TEST_CASE("party spell backend skips character targeting for mastery-wide character buffs")
 {
     struct MasteryWideBuffCase

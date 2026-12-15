@@ -4980,7 +4980,7 @@ bool PartySpellSystem::isUpkeepSpell(uint32_t spellId)
     }
 
     if (hasQuickCastCharacterTarget(spellId) || spell == SpellId::PowerCure || spell == SpellId::Awaken
-        || characterBuffOfSpell(spell))
+        || spell == SpellId::FireAura || characterBuffOfSpell(spell))
     {
         return true;
     }
@@ -5043,6 +5043,39 @@ std::optional<PartySpellSystem::UpkeepNeed> PartySpellSystem::upkeepNeed(
     if (!preview || preview->seconds <= 0.0f)
     {
         return std::nullopt;
+    }
+
+    if (spell == SpellId::FireAura)
+    {
+        const SpecialItemEnchantTable *pEnchants = party.specialItemEnchantTable();
+        if (!party.itemTable() || !pEnchants)
+        {
+            return std::nullopt;
+        }
+
+        std::optional<UpkeepNeed> target;
+        float leastSeconds = std::numeric_limits<float>::infinity();
+        for (size_t index = 0; index < party.members().size(); ++index)
+        {
+            if (beyondHealing(*party.member(index)))
+            {
+                continue;
+            }
+            for (EquipmentSlot slot : {EquipmentSlot::MainHand, EquipmentSlot::OffHand, EquipmentSlot::Bow})
+            {
+                const ItemDefinition *pItem = party.itemTable()->get(party.equippedItemId(index, slot));
+                const EquippedItemRuntimeState *pState = party.equippedItemRuntime(index, slot);
+                if (!pItem || !pState || pState->temporaryBonusRemainingSeconds >= leastSeconds
+                    || !canApplySpellWeaponEnchant(*pItem, nullptr, pState, pEnchants, spell, preview->seconds)
+                    || !upkeepBuffDue(pState->temporaryBonusRemainingSeconds, preview->seconds, renewBelowMinutes))
+                {
+                    continue;
+                }
+                target = UpkeepNeed{index, slot};
+                leastSeconds = pState->temporaryBonusRemainingSeconds;
+            }
+        }
+        return target;
     }
 
     if (const std::optional<CharacterBuffId> buff = characterBuffOfSpell(spell))
