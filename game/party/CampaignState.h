@@ -30,6 +30,8 @@ struct JournalMapNote
 
 // Personal journal map notes take ids from here up, clear of event and quest pins.
 constexpr uint32_t PersonalJournalMapNoteIdBase = 1000000;
+// Service pins use the house id on this map, above personal notes and below the journal's entrance pins.
+constexpr uint32_t HouseJournalMapNoteIdBase = 0x40000000u;
 
 // A story the party finished (world.yml completion; "grand" for every world of the grand certificate), recorded once
 // when its certificate is given.

@@ -534,7 +534,7 @@ uint32_t nextPersonalJournalMapNoteId(const Party &party, const std::string &map
 
     for (const JournalMapNote &note : party.campaign().journalMapNotes())
     {
-        if (note.mapFileName == mapFileName && note.id >= id)
+        if (note.personal && note.mapFileName == mapFileName && note.id >= id)
         {
             id = note.id + 1;
         }

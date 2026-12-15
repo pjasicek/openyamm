@@ -96,8 +96,10 @@ std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
             if (!note.mapFileName.empty()
                 && gameplayJournalNormalizeMapFileName(note.mapFileName) == normalizedMapFileName)
             {
-                pins.push_back({note.id, note.x, note.y,
-                    note.personal ? note.text : gameplayJournalMapNoteDisplayText(note.text), note.personal, false});
+                const std::string label = note.personal ? note.text
+                    : note.id >= HouseJournalMapNoteIdBase ? Engine::localize(note.text, "house")
+                                                          : gameplayJournalMapNoteDisplayText(note.text);
+                pins.push_back({note.id, note.x, note.y, label, note.personal, false});
             }
         }
 
