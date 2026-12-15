@@ -157,7 +157,7 @@ enum class ItemTintContext
 {
     None,
     CharacterScreen,
-    // The character screen while the Show Unidentified Items key is held: unidentified items blue as well.
+    // Holding inspect or Show Unidentified Items also tints unidentified items blue.
     CharacterScreenStates,
     Held,
     Equipped,
@@ -244,12 +244,10 @@ uint32_t itemTintColorAbgr(
     return 0xffffffffu;
 }
 
-// The character screen's item tint: broken items red, and unidentified ones blue while the Show Unidentified Items key
-// (Shift) is held.
 ItemTintContext characterScreenTintContext(const GameplayScreenRuntime &context)
 {
     const GameplayInputFrame *pInput = context.currentGameplayInputFrame();
-    return pInput != nullptr && pInput->action(KeyboardAction::ShowItemStates).held
+    return pInput != nullptr && (pInput->rightMouseButton.held || pInput->action(KeyboardAction::ShowItemStates).held)
         ? ItemTintContext::CharacterScreenStates
         : ItemTintContext::CharacterScreen;
 }
@@ -9746,6 +9744,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             return renderAboveHud ? zIndex >= hudZThreshold : zIndex < hudZThreshold;
         };
     const size_t characterSourceIndex = context.selectedCharacterScreenSourceIndex();
+    const ItemTintContext tintContext = characterScreenTintContext(context);
     const bool inspectedCharacterCanAct = pCharacter != nullptr && GameMechanics::canAct(*pCharacter);
 
     CharacterSheetSummary summary = {};
@@ -10070,34 +10069,24 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             appendSignatureText(pCharacterDollEntry->rightHandOpenAsset);
             appendSignatureText(pCharacterDollEntry->rightHandHoldAsset);
 
-            const std::array<uint32_t, 9> visibleEquipmentIds = {
-                pCharacter->equipment.offHand,
-                pCharacter->equipment.mainHand,
-                pCharacter->equipment.bow,
-                pCharacter->equipment.armor,
-                pCharacter->equipment.helm,
-                pCharacter->equipment.belt,
-                pCharacter->equipment.cloak,
-                pCharacter->equipment.gauntlets,
-                pCharacter->equipment.boots,
-            };
-            const std::array<bool, 9> visibleEquipmentBrokenStates = {
-                pCharacter->equipmentRuntime.offHand.broken,
-                pCharacter->equipmentRuntime.mainHand.broken,
-                pCharacter->equipmentRuntime.bow.broken,
-                pCharacter->equipmentRuntime.armor.broken,
-                pCharacter->equipmentRuntime.helm.broken,
-                pCharacter->equipmentRuntime.belt.broken,
-                pCharacter->equipmentRuntime.cloak.broken,
-                pCharacter->equipmentRuntime.gauntlets.broken,
-                pCharacter->equipmentRuntime.boots.broken,
-            };
-
-            for (size_t equipmentIndex = 0; equipmentIndex < visibleEquipmentIds.size(); ++equipmentIndex)
-            {
-                appendSignatureNumber(visibleEquipmentIds[equipmentIndex]);
-                appendSignatureNumber(visibleEquipmentBrokenStates[equipmentIndex] ? 1 : 0);
-            }
+            const auto appendEquipment =
+                [&appendSignatureNumber, tintContext](uint32_t id, const EquippedItemRuntimeState &state)
+                {
+                    appendSignatureNumber(id);
+                    appendSignatureNumber(state.broken);
+                    appendSignatureNumber(tintContext == ItemTintContext::CharacterScreenStates && !state.identified);
+                };
+            const CharacterEquipment &gear = pCharacter->equipment;
+            const CharacterEquipmentRuntimeState &states = pCharacter->equipmentRuntime;
+            appendEquipment(gear.offHand, states.offHand);
+            appendEquipment(gear.mainHand, states.mainHand);
+            appendEquipment(gear.bow, states.bow);
+            appendEquipment(gear.armor, states.armor);
+            appendEquipment(gear.helm, states.helm);
+            appendEquipment(gear.belt, states.belt);
+            appendEquipment(gear.cloak, states.cloak);
+            appendEquipment(gear.gauntlets, states.gauntlets);
+            appendEquipment(gear.boots, states.boots);
 
             std::string backgroundAssetName = pBackgroundLayout->primaryAsset;
 
@@ -10357,7 +10346,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                     const uint32_t tintColor = itemTintColorAbgr(
                         equippedItemState ? &*equippedItemState : nullptr,
                         pItemDefinition,
-                        characterScreenTintContext(context));
+                        tintContext);
 
                     if (tintColor != 0xffffffffu)
                     {
@@ -11245,7 +11234,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                                 itemTintColorAbgr(
                                     equippedItemState ? &*equippedItemState : nullptr,
                                     pItemDefinition,
-                                    characterScreenTintContext(context)));
+                                    tintContext));
                         }
 
                         const bool equipmentSlotInteractive =
@@ -11532,7 +11521,8 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             // (a pouch's tab) names the rows it shows as `clipTop` and `clipBottom` on screen: items outside them are
             // left out and one across an edge is cut there.
             const auto renderBagItems =
-                [&context, &searchQuery, pCharacter, characterSourceIndex, inspectedCharacterCanAct, width](
+                [&context, &searchQuery, pCharacter, characterSourceIndex, inspectedCharacterCanAct, width,
+                    tintContext](
                     const std::vector<InventoryItem> &items,
                     const InventoryGridMetrics &gridMetrics,
                     uint8_t bag,
@@ -11621,7 +11611,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                                 itemRect.width,
                                 itemRect.height,
                                 false,
-                                itemTintColorAbgr(&item, pItemDefinition, characterScreenTintContext(context)),
+                                itemTintColorAbgr(&item, pItemDefinition, tintContext),
                                 pClip);
                         }
 
