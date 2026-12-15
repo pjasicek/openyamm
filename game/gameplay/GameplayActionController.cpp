@@ -3026,6 +3026,7 @@ GameplayActionController::PartyUpkeepResult GameplayActionController::executePar
             party.setActiveMemberIndex(memberIndex);
             GameplaySpellService::TargetQueries targetQueries = {};
             targetQueries.characterTargetIndex = need->targetCharacterIndex;
+            targetQueries.equipmentSlot = need->targetEquipmentSlot;
             targetQueries.characterTargetPlayer = needPlayer;
             const GameplaySpellService::MemberSpellCastResolution cast = config.pSpellService->castSpellFromMember(
                 *config.pRuntime, memberIndex, spellId, pSpellEntry->name, true, &targetQueries);

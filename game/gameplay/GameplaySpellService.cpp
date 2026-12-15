@@ -246,8 +246,16 @@ bool GameplaySpellService::tryPrepareQuickCastRequest(
     if (targetQueries.characterTargetIndex)
     {
         request.quickCast = true;
-        request.targetCharacterIndex = targetQueries.characterTargetIndex;
-        request.targetPlayer = targetQueries.characterTargetPlayer;
+        if (targetQueries.equipmentSlot)
+        {
+            request.targetItemMemberIndex = targetQueries.characterTargetIndex;
+            request.targetEquipmentSlot = targetQueries.equipmentSlot;
+        }
+        else
+        {
+            request.targetCharacterIndex = targetQueries.characterTargetIndex;
+            request.targetPlayer = targetQueries.characterTargetPlayer;
+        }
         return true;
     }
 

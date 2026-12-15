@@ -300,6 +300,8 @@ public:
     {
         // The member a spell on one member goes to; none for a spell on the whole party.
         std::optional<size_t> targetCharacterIndex;
+        // Fire Aura targets this slot on the chosen member.
+        std::optional<EquipmentSlot> targetEquipmentSlot;
     };
     // Whether an upkeep cast of the spell by this member is due now, and at whom:
     // - a buff: it is gone, or less of it is left than renewBelowMinutes allows (upkeepBuffDue, against what this
@@ -360,6 +362,17 @@ public:
         const SpellTable &spellTable,
         uint32_t spellId,
         int mapSpellDamagePercent);
+    struct BuffPreview
+    {
+        float seconds = 0.0f;
+        int power = 0;
+        float hasteSeconds = 0.0f;
+        int minimumFireDamage = 0;
+        int maximumFireDamage = 0;
+        bool fleetFoot = false;
+    };
+    // A normal cast, including skill bonuses. Permanent effects use infinity, held auras have their own tooltips.
+    static std::optional<BuffPreview> buffPreview(const Party &party, size_t casterIndex, uint32_t spellId);
     // The HP the caster's heal spell would give one member, as a cast applies it (the ruleset's heal, else Standard's
     // Heal), before any crit; nothing for a spell that does not heal or a caster without the skill.
     static std::optional<int> healAmount(

@@ -208,40 +208,51 @@ const ItemDefinition *resolveTargetItemDefinition(
     return nullptr;
 }
 
+SpecialItemEnchantKind fireAuraKind(SkillMastery mastery)
+{
+    return mastery == SkillMastery::Normal ? SpecialItemEnchantKind::Fire
+        : mastery == SkillMastery::Expert ? SpecialItemEnchantKind::Flame : SpecialItemEnchantKind::Infernos;
+}
+
+float weaponEnchantSeconds(uint32_t skillLevel, SkillMastery mastery)
+{
+    return mastery == SkillMastery::Grandmaster ? 0.0f : secondsFromHours(float(std::max(1u, skillLevel)));
+}
+
 bool canApplySpellWeaponEnchant(
     const ItemDefinition &itemDefinition,
     const InventoryItem *pInventoryItem,
-    const EquippedItemRuntimeState *pEquippedItemRuntime)
+    const EquippedItemRuntimeState *pEquippedItemRuntime,
+    const SpecialItemEnchantTable *pSpecialTable,
+    SpellId spellId,
+    float durationSeconds)
 {
-    const bool isEnchantableWeapon =
-        ItemEnchantRuntime::categoryForItem(itemDefinition) == ItemEnchantCategory::OneHandedWeapon
-        || ItemEnchantRuntime::categoryForItem(itemDefinition) == ItemEnchantCategory::TwoHandedWeapon
-        || ItemEnchantRuntime::categoryForItem(itemDefinition) == ItemEnchantCategory::Missile;
-
-    if (!isEnchantableWeapon)
+    const ItemEnchantCategory category = ItemEnchantRuntime::categoryForItem(itemDefinition);
+    if (category != ItemEnchantCategory::OneHandedWeapon && category != ItemEnchantCategory::TwoHandedWeapon
+        && category != ItemEnchantCategory::Missile)
     {
         return false;
     }
 
-    if (pInventoryItem != nullptr)
+    const auto accepts = [pSpecialTable, spellId, durationSeconds](const auto &item)
     {
-        return !pInventoryItem->broken
-            && pInventoryItem->rarity == ItemRarity::Common
-            && pInventoryItem->specialEnchantId == 0
-            && pInventoryItem->standardEnchantId == 0
-            && pInventoryItem->artifactId == 0;
-    }
+        if (item.broken || item.rarity != ItemRarity::Common || item.standardEnchantId != 0 || item.artifactId != 0)
+        {
+            return false;
+        }
+        if (item.specialEnchantId == 0)
+        {
+            return true;
+        }
 
-    if (pEquippedItemRuntime != nullptr)
-    {
-        return !pEquippedItemRuntime->broken
-            && pEquippedItemRuntime->rarity == ItemRarity::Common
-            && pEquippedItemRuntime->specialEnchantId == 0
-            && pEquippedItemRuntime->standardEnchantId == 0
-            && pEquippedItemRuntime->artifactId == 0;
-    }
-
-    return false;
+        // Zero duration means permanent. Only extend a temporary fire effect.
+        const SpecialItemEnchantEntry *pOld = pSpecialTable ? pSpecialTable->get(item.specialEnchantId) : nullptr;
+        return spellId == SpellId::FireAura && item.temporaryBonusRemainingSeconds > 0.0f && pOld != nullptr
+            && (durationSeconds == 0.0f || durationSeconds > item.temporaryBonusRemainingSeconds)
+            && (pOld->kind == SpecialItemEnchantKind::Fire || pOld->kind == SpecialItemEnchantKind::Flame
+                || pOld->kind == SpecialItemEnchantKind::Infernos);
+    };
+    return pInventoryItem ? accepts(*pInventoryItem) : pEquippedItemRuntime && accepts(*pEquippedItemRuntime);
 }
 
 bool canApplyEnchantItemSpell(const ItemDefinition &itemDefinition, const InventoryItem &item)
@@ -1264,6 +1275,12 @@ std::optional<float> soloScrollBuffSeconds(const Party &party, const PartySpellC
     return secondsFromHours(24.0f);
 }
 
+float hourOfPowerHasteSeconds(uint32_t skillLevel, SkillMastery mastery)
+{
+    const uint32_t minutes = mastery == SkillMastery::Master ? 12 : 20;
+    return secondsFromHours(1.0f) + secondsFromMinutes(float(minutes * skillLevel));
+}
+
 // `durationOverride` replaces every part's time (a solo run's scroll).
 void applyCompositePartyBuff(
     Party &party,
@@ -1291,9 +1308,7 @@ void applyCompositePartyBuff(
             break;
         case SpellId::HourOfPower:
         {
-            const float hasteDurationSeconds = durationOverride.value_or(mastery == SkillMastery::Master
-                ? secondsFromHours(1.0f) + secondsFromMinutes(static_cast<float>(3 * 4 * skillLevel))
-                : secondsFromHours(1.0f) + secondsFromMinutes(static_cast<float>(4 * 5 * skillLevel)));
+            const float hasteDurationSeconds = durationOverride.value_or(hourOfPowerHasteSeconds(skillLevel, mastery));
             party.applyPartyBuff(PartyBuffId::Heroism, durationSeconds, power, spellId, skillLevel, mastery, casterMemberIndex);
             party.applyPartyBuff(PartyBuffId::Shield, durationSeconds, 0, spellId, skillLevel, mastery, casterMemberIndex);
             party.applyPartyBuff(PartyBuffId::Stoneskin, durationSeconds, power, spellId, skillLevel, mastery, casterMemberIndex);
@@ -2848,7 +2863,9 @@ PartySpellCastResult PartySpellSystem::castSpell(
 
             if (spellId == SpellId::FireAura || spellId == SpellId::VampiricWeapon)
             {
-                if (!canApplySpellWeaponEnchant(*pTargetItemDefinition, pTargetInventoryItem, pTargetEquippedRuntime))
+                const float durationSeconds = weaponEnchantSeconds(skillLevel, skillMastery);
+                if (!canApplySpellWeaponEnchant(*pTargetItemDefinition, pTargetInventoryItem, pTargetEquippedRuntime,
+                        party.specialItemEnchantTable(), spellId, durationSeconds))
                 {
                     return makeFailureWithRecovery(
                         PartySpellCastStatus::Failed,
@@ -2857,14 +2874,8 @@ PartySpellCastResult PartySpellSystem::castSpell(
                         Engine::tr(SpellFailedText));
                 }
 
-                const SpecialItemEnchantKind enchantKind =
-                    spellId == SpellId::FireAura
-                        ? skillMastery == SkillMastery::Normal
-                            ? SpecialItemEnchantKind::Fire
-                            : skillMastery == SkillMastery::Expert
-                            ? SpecialItemEnchantKind::Flame
-                            : SpecialItemEnchantKind::Infernos
-                        : SpecialItemEnchantKind::Vampiric;
+                const SpecialItemEnchantKind enchantKind = spellId == SpellId::FireAura
+                    ? fireAuraKind(skillMastery) : SpecialItemEnchantKind::Vampiric;
                 const uint16_t enchantId = party.specialItemEnchantTable() != nullptr
                     ? party.specialItemEnchantTable()->findId(enchantKind)
                     : 0;
@@ -2877,11 +2888,6 @@ PartySpellCastResult PartySpellSystem::castSpell(
                         rule->effectKind,
                         Engine::tr(SpellFailedText));
                 }
-
-                const float durationSeconds =
-                    skillMastery == SkillMastery::Grandmaster
-                        ? 0.0f
-                        : secondsFromHours(static_cast<float>(std::max<uint32_t>(1, skillLevel)));
 
                 if (pMutableInventoryItem != nullptr)
                 {
@@ -4888,10 +4894,24 @@ std::vector<PartyBuffId> upkeepPartyBuffs(const Party &party, uint32_t spellId)
     return buff ? std::vector<PartyBuffId>{*buff} : std::vector<PartyBuffId>{};
 }
 
-// How long the buff of a cast by this member lasts, in game seconds (castSpell's skill and durations); nothing for a
-// spell without one or a caster without the skill.
-std::optional<float> castBuffSeconds(const Party &party, const Character &caster, uint32_t spellId)
+bool beyondHealing(const Character &member)
 {
+    return member.conditions.test(size_t(CharacterCondition::Dead))
+        || member.conditions.test(size_t(CharacterCondition::Eradicated))
+        || member.conditions.test(size_t(CharacterCondition::Petrified));
+}
+}
+
+std::optional<PartySpellSystem::BuffPreview> PartySpellSystem::buffPreview(
+    const Party &party, size_t casterIndex, uint32_t spellId)
+{
+    const Character *pCaster = party.member(casterIndex);
+    if (!pCaster || party.rules().spells.castsAsAura(party, casterIndex, spellId))
+    {
+        return std::nullopt;
+    }
+
+    const Character &caster = *pCaster;
     uint32_t skillLevel = 0;
     SkillMastery mastery = SkillMastery::None;
 
@@ -4909,9 +4929,25 @@ std::optional<float> castBuffSeconds(const Party &party, const Character &caster
 
     const std::optional<BackendSpellRule> rule = resolveBackendSpellRule(&party, spellId, mastery);
 
-    if (rule && rule->effectKind == PartySpellCastEffectKind::CharacterBuff)
+    const SpellId spell = spellIdFromValue(spellId);
+    BuffPreview preview;
+    if (spell == SpellId::FireAura || spell == SpellId::VampiricWeapon)
     {
-        return resolveCharacterBuffDurationSeconds(spellId, skillLevel, mastery);
+        const float duration = weaponEnchantSeconds(skillLevel, mastery);
+        preview.seconds = duration > 0.0f ? duration : std::numeric_limits<float>::infinity();
+        if (spell == SpellId::FireAura)
+        {
+            const ElementalDamageRange range = ItemEnchantRuntime::specialEnchantDamageRange(fireAuraKind(mastery));
+            preview.minimumFireDamage = range.minimum.fire;
+            preview.maximumFireDamage = range.maximum.fire;
+        }
+        return preview;
+    }
+    if (rule && (rule->effectKind == PartySpellCastEffectKind::CharacterBuff || spell == SpellId::Fate))
+    {
+        preview.seconds = resolveCharacterBuffDurationSeconds(spellId, skillLevel, mastery);
+        preview.power = resolveCharacterBuffPower(spellId, skillLevel, mastery);
+        return preview;
     }
 
     if (!rule || rule->effectKind != PartySpellCastEffectKind::PartyBuff)
@@ -4919,18 +4955,19 @@ std::optional<float> castBuffSeconds(const Party &party, const Character &caster
         return std::nullopt;
     }
 
-    return rule->partyBuffId == PartyBuffId::FleetFoot
+    preview.fleetFoot = rule->partyBuffId == PartyBuffId::FleetFoot;
+    preview.seconds = preview.fleetFoot
         ? fleetFootDurationSeconds(skillLevel, mastery)
         : party.rules().spells.partyBuffSeconds(party, spellId, skillLevel, mastery, false)
               .value_or(resolvePartyBuffDurationSeconds(spellId, skillLevel, mastery));
-}
-
-bool beyondHealing(const Character &member)
-{
-    return member.conditions.test(size_t(CharacterCondition::Dead))
-        || member.conditions.test(size_t(CharacterCondition::Eradicated))
-        || member.conditions.test(size_t(CharacterCondition::Petrified));
-}
+    preview.power = preview.fleetFoot ? fleetFootSpeedPercent(mastery)
+        : spell == SpellId::GuardianAngel ? guardianAngelGoldPercent(mastery)
+                                          : resolvePartyBuffPower(spellId, skillLevel, mastery);
+    if (spell == SpellId::HourOfPower && !anyPartyMemberWeak(party))
+    {
+        preview.hasteSeconds = hourOfPowerHasteSeconds(skillLevel, mastery);
+    }
+    return preview;
 }
 
 bool PartySpellSystem::isUpkeepSpell(uint32_t spellId)
@@ -4943,7 +4980,7 @@ bool PartySpellSystem::isUpkeepSpell(uint32_t spellId)
     }
 
     if (hasQuickCastCharacterTarget(spellId) || spell == SpellId::PowerCure || spell == SpellId::Awaken
-        || characterBuffOfSpell(spell))
+        || spell == SpellId::FireAura || characterBuffOfSpell(spell))
     {
         return true;
     }
@@ -5000,12 +5037,45 @@ std::optional<PartySpellSystem::UpkeepNeed> PartySpellSystem::upkeepNeed(
         return std::nullopt;
     }
 
-    const std::optional<float> castSeconds = castBuffSeconds(party, *pCaster, spellId);
+    const std::optional<BuffPreview> preview = buffPreview(party, casterIndex, spellId);
 
     // A cast that gives no time would be due again at once.
-    if (!castSeconds || *castSeconds <= 0.0f)
+    if (!preview || preview->seconds <= 0.0f)
     {
         return std::nullopt;
+    }
+
+    if (spell == SpellId::FireAura)
+    {
+        const SpecialItemEnchantTable *pEnchants = party.specialItemEnchantTable();
+        if (!party.itemTable() || !pEnchants)
+        {
+            return std::nullopt;
+        }
+
+        std::optional<UpkeepNeed> target;
+        float leastSeconds = std::numeric_limits<float>::infinity();
+        for (size_t index = 0; index < party.members().size(); ++index)
+        {
+            if (beyondHealing(*party.member(index)))
+            {
+                continue;
+            }
+            for (EquipmentSlot slot : {EquipmentSlot::MainHand, EquipmentSlot::OffHand, EquipmentSlot::Bow})
+            {
+                const ItemDefinition *pItem = party.itemTable()->get(party.equippedItemId(index, slot));
+                const EquippedItemRuntimeState *pState = party.equippedItemRuntime(index, slot);
+                if (!pItem || !pState || pState->temporaryBonusRemainingSeconds >= leastSeconds
+                    || !canApplySpellWeaponEnchant(*pItem, nullptr, pState, pEnchants, spell, preview->seconds)
+                    || !upkeepBuffDue(pState->temporaryBonusRemainingSeconds, preview->seconds, renewBelowMinutes))
+                {
+                    continue;
+                }
+                target = UpkeepNeed{index, slot};
+                leastSeconds = pState->temporaryBonusRemainingSeconds;
+            }
+        }
+        return target;
     }
 
     if (const std::optional<CharacterBuffId> buff = characterBuffOfSpell(spell))
@@ -5025,7 +5095,7 @@ std::optional<PartySpellSystem::UpkeepNeed> PartySpellSystem::upkeepNeed(
             const CharacterBuffState *pState = party.characterBuff(memberIndex, *buff);
             const float remainingSeconds = pState != nullptr ? pState->remainingSeconds : 0.0f;
 
-            if (upkeepBuffDue(remainingSeconds, *castSeconds, renewBelowMinutes)
+            if (upkeepBuffDue(remainingSeconds, preview->seconds, renewBelowMinutes)
                 && (!target || remainingSeconds < leastSeconds))
             {
                 target = memberIndex;
@@ -5040,7 +5110,7 @@ std::optional<PartySpellSystem::UpkeepNeed> PartySpellSystem::upkeepNeed(
     {
         const PartyBuffState *pState = party.partyBuff(buff);
 
-        if (upkeepBuffDue(pState != nullptr ? pState->remainingSeconds : 0.0f, *castSeconds, renewBelowMinutes))
+        if (upkeepBuffDue(pState != nullptr ? pState->remainingSeconds : 0.0f, preview->seconds, renewBelowMinutes))
         {
             return UpkeepNeed{};
         }

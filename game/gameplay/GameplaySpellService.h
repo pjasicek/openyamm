@@ -29,6 +29,7 @@ public:
         // the session's player it is a member of when it is another player's character (coopCharacterTarget).
         std::optional<size_t> characterTargetIndex;
         std::optional<PlayerId> characterTargetPlayer;
+        std::optional<EquipmentSlot> equipmentSlot;
     };
 
     // Whom a spell on a character goes to in a co-op session, where every player has one character. Nothing

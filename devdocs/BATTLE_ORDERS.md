@@ -98,6 +98,8 @@ its own key.
 - **Upkeep spells** (`PartySpellSystem::isUpkeepSpell`):
   - the party buffs, but not Invisibility (any other cast ends it);
   - the buffs on members: Bless, Preservation, Regeneration, Hammerhands, Pain Reflection, Glamour, Mistform;
+  - Fire Aura on equipped weapons. Each press targets one eligible main hand, off hand or bow across the party,
+    starting with the least time left. Permanent and unrelated enchantments are left alone.
   - the heals, cures and revivals a quick cast aims by itself, Power Cure and Awaken.
 - **When a spell is due** (`PartySpellSystem::upkeepNeed`):
   - A buff: it is gone, or, with **Renew when less is left than** N game minutes (5–120, 30 for a new order), less

@@ -3705,7 +3705,7 @@ size_t GameplayBattleOrders::addUpkeepPreset(
 
     for (const SpellId buff : {SpellId::DayOfGods, SpellId::HourOfPower, SpellId::DayOfProtection,
              SpellId::ProtectionFromMagic, SpellId::Preservation, SpellId::PainReflection, SpellId::Hammerhands,
-             SpellId::Regeneration, SpellId::TravelersBoon})
+             SpellId::Regeneration, SpellId::FireAura, SpellId::TravelersBoon})
     {
         add(buff, std::nullopt, BattleOrderPlace::Anywhere);
     }
