@@ -2071,32 +2071,36 @@ void GameplayHudOverlaySupport::renderItemRarityGlow(
     const std::string &mode = context.settingsSnapshot().rarityGlow;
     const GameplayInputFrame *pInput = context.currentGameplayInputFrame();
 
-    if (!rules.glowsItemRarity())
+    const bool showRarity = rules.glowsItemRarity()
+        && (mode == "always"
+            || (mode == "hold" && pInput != nullptr && pInput->action(KeyboardAction::ShowItemRarity).held));
+    const bool knownEnchantment = item.identified && context.characterScreenReadOnly().open
+        && (item.standardEnchantId != 0 || item.specialEnchantId != 0
+            || item.rulesetFields.secondStandardEnchantId != 0);
+    if (!showRarity && !knownEnchantment)
     {
         return;
     }
 
-    if (mode != "always"
-        && !(mode == "hold" && pInput != nullptr && pInput->action(KeyboardAction::ShowItemRarity).held))
+    std::optional<uint32_t> color;
+    if (showRarity)
     {
-        return;
+        // A drop the loot filter left where it fell is outlined grey instead.
+        color = item.rulesetFields.lootFiltered != 0 ? std::optional<uint32_t>(0x8c8c8cu) : rules.nameColor(item);
+        const ItemDefinition *pDefinition =
+            context.itemTable() != nullptr ? context.itemTable()->get(item.objectDescriptionId) : nullptr;
+        if (!color && pDefinition != nullptr && pDefinition->rarity != ItemRarity::Common)
+        {
+            color = 0x20d8b8u;
+        }
     }
 
-    // A drop the loot filter left where it fell is outlined grey instead (RulesetLootFilter::leaveOnGround).
-    std::optional<uint32_t> color = item.rulesetFields.lootFiltered != 0
-        ? std::optional<uint32_t>(0x8c8c8cu)
-        : rules.nameColor(item);
-
-    // Artifacts, relics and special items (the item table's material: Cycle of Life) without a colour of the rules
-    // glow teal.
-    const ItemDefinition *pDefinition =
-        context.itemTable() != nullptr ? context.itemTable()->get(item.objectDescriptionId) : nullptr;
-
-    if (!color && pDefinition != nullptr && pDefinition->rarity != ItemRarity::Common)
+    // Keep an existing rarity glow. Otherwise use one fine pale gold edge for a known enchantment.
+    const bool enchantmentEdge = !color && knownEnchantment;
+    if (enchantmentEdge)
     {
-        color = 0x20d8b8u;
+        color = 0xffe399u;
     }
-
     if (!color)
     {
         return;
@@ -2118,6 +2122,7 @@ void GameplayHudOverlaySupport::renderItemRarityGlow(
         uint32_t alpha;
     };
     constexpr std::array<Ring, 2> Rings = {Ring{2.4f, 0x55}, Ring{1.2f, 0xc0}};
+    constexpr std::array<Ring, 1> Edge = {Ring{0.85f, 0x68}};
     constexpr float Diagonal = 0.70710678f;
     constexpr std::array<std::pair<float, float>, 8> Directions = {{
         {1, 0}, {-1, 0}, {0, 1}, {0, -1}, {Diagonal, Diagonal}, {Diagonal, -Diagonal}, {-Diagonal, Diagonal},
@@ -2125,7 +2130,7 @@ void GameplayHudOverlaySupport::renderItemRarityGlow(
     std::array<GameplayHudBatchQuad, Rings.size() * Directions.size()> quads;
     size_t index = 0;
 
-    for (const Ring &ring : Rings)
+    for (const Ring &ring : enchantmentEdge ? std::span<const Ring>(Edge) : std::span<const Ring>(Rings))
     {
         const float radius = std::max(1.0f, ring.radius * scale);
 
@@ -2142,7 +2147,7 @@ void GameplayHudOverlaySupport::renderItemRarityGlow(
         }
     }
 
-    context.gameplayUiRuntime().submitHudQuadBatch(quads);
+    context.gameplayUiRuntime().submitHudQuadBatch(std::span(quads).first(index));
 }
 
 bool GameplayHudOverlaySupport::bagOverviewActive(const GameplayScreenRuntime &context)
