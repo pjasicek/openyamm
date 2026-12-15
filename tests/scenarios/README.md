@@ -30,8 +30,8 @@ arrival's facing) also that it faces within `facing_within` (default 64) of it; 
 (indoors) also that the view is drawn from the sector the party's eye stands in (a lift ridden into another room in
 turn-based mode: `xeen/fd01_lift_turn_based.yml`, `mm6/tsantsa_pit_floor_turn_based.yml`).
 
-`interact_actor: {actor_index, activated: false}` passes only when the actor refuses the use (no dialogue, no event):
-an MM9 dog (`mm9/animal_no_street_npc_dialogue.yml`).
+`interact_actor: {actor_index, activated: false}` checks that the actor refuses the use (no dialogue, no event).
+Use `last` or `last-N` for newly spawned actors (`mm6/wisp_no_dialogue.yml`).
 
 Checks added with this rule: `assert: {gold: N}` (the party's gold), `assert: {mechanism: {...}}` (as
 `assert_mechanism`), `press_action: {action: escape|cancel_dialog, expect: {dialogue_canceled: {...}}}`, and for the

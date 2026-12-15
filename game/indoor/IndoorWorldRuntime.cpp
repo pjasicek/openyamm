@@ -5732,6 +5732,7 @@ std::vector<bool> IndoorWorldRuntime::selectIndoorActiveActors(
 
     std::vector<ActorSelectionCandidate> activeActorDistances;
     activeActorDistances.reserve(pMapDeltaData->actors.size());
+    std::vector<std::pair<GameplayWorldPoint, int16_t>> petPoints;
     std::vector<size_t> pickedActorIndices;
     pickedActorIndices.reserve(std::min(pMapDeltaData->actors.size(), MaxActiveActorUpdates));
     // MM9 monsters on their loops (MM9_AI_NATIVE_RE.md section 5.4, item 4) are picked apart, as far as their senses
@@ -5776,6 +5777,18 @@ std::vector<bool> IndoorWorldRuntime::selectIndoorActiveActors(
             std::max(0.0f, length3d(deltaX, deltaY, deltaZ) - static_cast<float>(actor.radius));
         mm9Rows[actorIndex] = m_actorBehaviors.mm9LoopProfile(pAiState->monsterId, actor.mm9Civilian);
         mm9Distances[actorIndex] = distanceToParty;
+
+        if (actor.petKind != SummonedPetKind::None)
+        {
+            const int16_t sector = pAiState->sectorId >= 0 ? pAiState->sectorId : actor.sectorId;
+            activateIndoorSector(sector);
+            petPoints.emplace_back(actorTargetPoint, sector);
+            pickActor(actorIndex);
+        }
+        else if (pAiState->targetedByPartyAlly)
+        {
+            pickActor(actorIndex);
+        }
 
         if (distanceToParty > ActiveActorUpdateRange)
         {
@@ -5889,9 +5902,9 @@ std::vector<bool> IndoorWorldRuntime::selectIndoorActiveActors(
             aiState.seesPartyUnnoticed = false;
         }
 
-        if (!canDetectParty
+        const bool checkSight = (sightCheckStep + candidate.actorIndex) % IndoorActorSightCheckStepInterval == 0;
+        if (!canDetectParty && checkSight
             && candidate.detectionDistanceSquared <= detectRange * detectRange
-            && (sightCheckStep + candidate.actorIndex) % IndoorActorSightCheckStepInterval == 0
             && m_pIndoorMapData != nullptr && !vertices.empty())
         {
             const int16_t actorSectorId =
@@ -5959,6 +5972,23 @@ std::vector<bool> IndoorWorldRuntime::selectIndoorActiveActors(
             aiState.seesPartyUnnoticed =
                 canDetectParty && candidate.detectionDistanceSquared > noticeRange * noticeRange;
             canDetectParty = canDetectParty && !aiState.seesPartyUnnoticed;
+        }
+
+        // Seeing a pet wakes the monster on its usual sight tick without revealing the party.
+        if (!petPoints.empty() && checkSight && !canDetectParty && aiState.hostileToParty && !actor.dormant
+            && (actor.attributes & RuntimeSelectionBits) == 0)
+        {
+            const GameplayWorldPoint from{aiState.preciseX, aiState.preciseY,
+                aiState.preciseZ + std::max(24.0f, actor.height * ActorDirectionHeightFactor)};
+            const int16_t fromSector = aiState.sectorId >= 0 ? aiState.sectorId : actor.sectorId;
+            for (const auto &[point, sector] : petPoints)
+            {
+                if (hasIndoorCombatLineOfSight(from, fromSector, point, sector, noticeRange))
+                {
+                    actor.attributes |= static_cast<uint32_t>(EvtActorAttribute::Active);
+                    break;
+                }
+            }
         }
 
         if (canDetectParty)
@@ -6427,7 +6457,8 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
 
     for (size_t actorIndex = 0; actorIndex < m_mapActorAiStates.size(); ++actorIndex)
     {
-        const MapActorAiState &state = m_mapActorAiStates[actorIndex];
+        MapActorAiState &state = m_mapActorAiStates[actorIndex];
+        state.targetedByPartyAlly = false;
         const bool overrideEffects = hasActiveActorSpellEffectOverride(state.spellEffects);
         spellEffectOverrideMask[actorIndex] = overrideEffects;
         // Include inactive actors too. A single chooser is cheaper to handle with the direct scan.
@@ -13921,6 +13952,7 @@ void IndoorWorldRuntime::updateActorAi(float deltaSeconds)
             }
         }
 
+        markPartyAllyTargets(actorAiFacts, m_mapActorAiStates);
         applyIndoorMeteorShowerRule(actorAiFacts);
         m_actorModifiers.applyChargeHolds(actorAiFacts);
         m_actorModifiers.applyFrenzies(actorAiFacts);

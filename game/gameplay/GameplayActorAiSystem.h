@@ -48,6 +48,23 @@ public:
     ActorAiUpdate updateActorAfterWorldMovement(const ActorAiFacts &facts) const;
 };
 
+// Give a visible opponent of a party ally full AI next step even when the party is hidden or far away.
+// The opponent still chooses its own target and does not learn where the party is.
+template<class Actor>
+void markPartyAllyTargets(const ActorAiFrameFacts &frame, std::vector<Actor> &actors)
+{
+    for (const ActorAiFacts &ally : frame.activeActors)
+    {
+        const ActorTargetFacts &target = ally.target;
+        if (target.currentKind == ActorAiTargetKind::Actor && target.currentHasAttackLineOfSight
+            && gameplayActorFightsForParty(ally.identity.targetPolicy.controlMode)
+            && target.currentActorIndex < actors.size())
+        {
+            actors[target.currentActorIndex].targetedByPartyAlly = true;
+        }
+    }
+}
+
 // A post's leash on the step a world finally takes (ActorMovementIntent::leashRadius, D-54): once the actor is at or
 // beyond the leash from home (measured level), the part of its direction that leads further out is dropped, so it
 // slides along the circle or stands; a step back inside, or any step within the leash, is kept. One that ended

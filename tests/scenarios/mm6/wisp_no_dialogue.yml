@@ -1,0 +1,14 @@
+id: mm6.wisp_no_dialogue
+title: A summoned wisp has no street dialogue
+world: mm6
+mode: faithful
+tags: [mm6, spells, actors, regression]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - cast_spell: {member_index: 0, spell_id: 82, skill: 10, mastery: 4}
+  - assert: {actor_visible: {actor_index: last, monster_id: 99}}
+  - interact_actor: {actor_index: last, activated: false}
+  - load_map: {map: 6t3.blv}
+  - cast_spell: {member_index: 0, spell_id: 82, skill: 10, mastery: 4}
+  - assert: {actor_visible: {actor_index: last, monster_id: 99}}
+  - interact_actor: {actor_index: last, activated: false}

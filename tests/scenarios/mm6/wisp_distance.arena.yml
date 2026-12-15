@@ -1,0 +1,13 @@
+name: mm6_wisp_distance
+world: mm6
+map: oute3.odm
+party:
+  position: [-14600, -11319, 161]
+  invulnerable: true
+trace: true
+monsters:
+  - monster_id: 99
+    position: [-9200, -11319, 200]
+    party_ally: true
+  - monster_id: 492
+    position: [-8728, -11319, 200]

@@ -11255,7 +11255,8 @@ std::vector<bool> OutdoorWorldRuntime::selectOutdoorActiveActors(float partyX, f
             && actor.hostileToParty
             && candidate.distanceToParty > ActiveActorUpdateRange
             && candidate.distanceToParty <= HostilityLongRange;
-        candidate.provoked = actor.provokedByParty;
+        candidate.provoked = actor.provokedByParty || actor.targetedByPartyAlly;
+        actor.targetedByPartyAlly = false;
 
         activeActorCandidates.push_back(candidate);
     }
@@ -14760,6 +14761,7 @@ void OutdoorWorldRuntime::updateMapActors(float deltaSeconds, float partyX, floa
             }
         }
 
+        markPartyAllyTargets(actorAiFacts, m_mapActors);
         m_actorModifiers.applyChargeHolds(actorAiFacts);
         m_actorModifiers.applyFrenzies(actorAiFacts);
         updateActorDetonations(ActorUpdateStepSeconds);

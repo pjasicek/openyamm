@@ -2160,6 +2160,8 @@ bool scenarioWorldItemNeedsStrictIdentity(
     return pItemDefinition != nullptr && pItemDefinition->rarity != ItemRarity::Common;
 }
 
+size_t scenarioActorIndex(const ScenarioExecutionContext &context, const YAML::Node &node);
+
 bool assertScalarInteractionField(
     const ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -2174,7 +2176,11 @@ bool assertScalarInteractionField(
     }
 
     const std::string fieldName = pFieldName;
-    const std::string expected = expectNode[pFieldName].as<std::string>();
+    std::string expected = expectNode[pFieldName].as<std::string>();
+    if (fieldName == "actor_index" && expected.starts_with("last"))
+    {
+        expected = std::to_string(scenarioActorIndex(context, expectNode[pFieldName]));
+    }
     std::string actual;
 
     if (fieldName == "has_hit")
@@ -3558,7 +3564,7 @@ bool runNoOpObservation(
 
 // An actor_index field: a map actor index, or "last" for the map's last actor (one spawn_actor just summoned) and
 // "last-N" for the one N before it.
-size_t scenarioActorIndex(ScenarioExecutionContext &context, const YAML::Node &node)
+size_t scenarioActorIndex(const ScenarioExecutionContext &context, const YAML::Node &node)
 {
     const std::string text = node.as<std::string>("");
 
@@ -8867,8 +8873,8 @@ bool runInteractActor(
     }
 
     std::string failure;
-    const ScenarioInteractionResult interaction =
-        context.runtimeDriver->activateActor(step.payload["actor_index"].as<size_t>(), failure);
+    const size_t actorIndex = scenarioActorIndex(context, step.payload["actor_index"]);
+    const ScenarioInteractionResult interaction = context.runtimeDriver->activateActor(actorIndex, failure);
 
     // activated: false expects the actor to refuse the use (no dialogue, no event): an MM9 dog.
     if (step.payload["activated"] && step.payload["activated"].IsScalar() && !step.payload["activated"].as<bool>())
@@ -8876,7 +8882,7 @@ bool runInteractActor(
         if (interaction.activated)
         {
             failures.push_back(stepLocation(step) + ": interact_actor expected actor "
-                + std::to_string(step.payload["actor_index"].as<size_t>()) + " to refuse the use, but it activated");
+                + std::to_string(actorIndex) + " to refuse the use, but it activated");
             return false;
         }
 

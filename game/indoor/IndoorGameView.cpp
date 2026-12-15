@@ -922,7 +922,7 @@ std::optional<GenericActorDialogResolution> resolveIndoorActorDialog(
 {
     // A world without MMerge street NPCs (world.yml streetNpcs: MM9) gives an actor without its own NPC no group news
     // and no generated NPC: MM9's groups are its scripts', and its dogs and townsfolk without DoRude say nothing.
-    if (actor.npcId > 0 || !gameSession.streetNpcs())
+    if (actor.npcId > 0 || actor.summonerMemberIndex >= 0 || !gameSession.streetNpcs())
     {
         return std::nullopt;
     }

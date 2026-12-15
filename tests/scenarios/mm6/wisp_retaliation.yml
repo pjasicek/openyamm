@@ -1,0 +1,19 @@
+id: mm6.wisp_retaliation
+title: A Priest of Baa fights back against a wisp while the party is out of sight or range
+world: mm6
+mode: faithful
+tags: [mm6, spells, actors, regression]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  # Only the wisp is within the outdoor full AI range of 5632.
+  - ai_arena: {path: wisp_distance.arena.yml}
+  - advance_runtime: {seconds: 8}
+  - assert: {ai_trace: {arena_monster: 0, decision: attack_ranged, target: actor}}
+  - assert: {ai_trace: {arena_monster: 1, decision: [attack_spell, attack_ranged], target: actor}}
+  # The wisp is in the west passage and the party is around the corner.
+  - load_map: {map: 6t3.blv}
+  - ai_arena: {path: wisp_doorway.arena.yml}
+  - advance_runtime: {seconds: 8}
+  - assert: {ai_trace: {arena_monster: 0, decision: attack_ranged, target: actor}}
+  - assert: {ai_trace: {arena_monster: 1, decision: [attack_spell, attack_ranged], target: actor}}
+  - assert: {ai_trace: {arena_monster: 1, event: target, target: party, max_count: 0}}

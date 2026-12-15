@@ -134,6 +134,8 @@ public:
         // It sees the party within the detection range but beyond the range of its relation to the party
         // (GameplayActorService::partyNoticeRange): it thinks, as the original's AI list holds it, without noticing.
         bool seesPartyUnnoticed = false;
+        // Full AI for one step, without marking the party as detected.
+        bool targetedByPartyAlly = false;
         bool bloodSplatSpawned = false;
         ActorAiMotionState motionState = ActorAiMotionState::Standing;
         ActorAiAnimationState animationState = ActorAiAnimationState::Standing;

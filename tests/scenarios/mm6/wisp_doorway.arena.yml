@@ -1,0 +1,13 @@
+name: mm6_wisp_doorway
+world: mm6
+map: 6t3.blv
+party:
+  position: [-2350, -2110, -128]
+  invulnerable: true
+trace: true
+monsters:
+  - monster_id: 99
+    position: [-2226, -1920, -128]
+    party_ally: true
+  - monster_id: 492
+    position: [-1664, -1920, -128]
