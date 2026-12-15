@@ -1981,32 +1981,6 @@ bool MawSkillRules::followerSkillBonusesStack() const
     return false;
 }
 
-std::optional<uint32_t> MawSkillRules::statLabelRgb(const std::string &statName) const
-{
-    static constexpr std::array<std::pair<const char *, uint32_t>, 10> Colors = {{
-        {"Might", 0xff0000},
-        {"Intellect", 0xff8000},
-        {"Personality", 0x007fff},
-        {"Endurance", 0x00ff00},
-        {"Accuracy", 0xffff00},
-        {"Speed", 0x7f00ff},
-        {"Luck", 0xffffff},
-        {"HitPoints", 0x00ff00},
-        {"SpellPoints", 0x0064ff},
-        {"ArmorClass", 0xe6cc80},
-    }};
-
-    for (const auto &[pName, rgb] : Colors)
-    {
-        if (statName == pName)
-        {
-            return rgb;
-        }
-    }
-
-    return std::nullopt;
-}
-
 int MawSkillRules::followerSkillBonus(uint32_t professionId, const std::string &canonicalSkill, int tableBonus) const
 {
     if (canonicalSkill != "Learning")
@@ -2030,23 +2004,20 @@ bool MawSkillRules::followerSkillBonusNeedsSkill(const std::string &canonicalSki
 
 namespace
 {
-// The resistance rows, Fire to Body, with their item enchantments and each label in its element's colour
-// (zzMaw-Stats.lua:892-897).
 struct MawResistanceRow
 {
     const char *pName;
     CombatDamageType type;
     int CharacterResistanceSet::*pItemResistance;
-    uint32_t labelRgb;
 };
 
 constexpr std::array<MawResistanceRow, 6> MawResistanceRows = {{
-    {"FireResistance", CombatDamageType::Fire, &CharacterResistanceSet::fire, 0xff4646u},
-    {"AirResistance", CombatDamageType::Air, &CharacterResistanceSet::air, 0xadd8e6u},
-    {"WaterResistance", CombatDamageType::Water, &CharacterResistanceSet::water, 0x64b4ffu},
-    {"EarthResistance", CombatDamageType::Earth, &CharacterResistanceSet::earth, 0x994c00u},
-    {"MindResistance", CombatDamageType::Mind, &CharacterResistanceSet::mind, 0xc8c8ffu},
-    {"BodyResistance", CombatDamageType::Body, &CharacterResistanceSet::body, 0xffc0cbu}}};
+    {"FireResistance", CombatDamageType::Fire, &CharacterResistanceSet::fire},
+    {"AirResistance", CombatDamageType::Air, &CharacterResistanceSet::air},
+    {"WaterResistance", CombatDamageType::Water, &CharacterResistanceSet::water},
+    {"EarthResistance", CombatDamageType::Earth, &CharacterResistanceSet::earth},
+    {"MindResistance", CombatDamageType::Mind, &CharacterResistanceSet::mind},
+    {"BodyResistance", CombatDamageType::Body, &CharacterResistanceSet::body}}};
 }
 
 std::optional<CharacterResistanceCut> MawSkillRules::resistanceCut(
@@ -2086,7 +2057,6 @@ std::array<std::optional<CharacterResistanceCut>, 6> MawSkillRules::resistanceCu
         CharacterResistanceCut cut;
         cut.percent = 100 - taken[index];
         cut.raisedByItem = character.itemResistanceEnchants.*MawResistanceRows[index].pItemResistance > 0;
-        cut.labelRgb = MawResistanceRows[index].labelRgb;
         cuts[index] = cut;
     }
 

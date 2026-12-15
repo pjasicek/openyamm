@@ -3852,11 +3852,43 @@ TEST_CASE("MAW readiness fixes: utility auras need their full cost free, falls s
     CHECK_EQ(mawAttackDelay(inputs).delay, int(mawRound(84.5 / 1.3)));
 }
 
-TEST_CASE("Only MAW outlines items in their rarity colour; Standard MMerge has no rarity glow")
+TEST_CASE("Standard and MAW colour enchanted names alike and Standard keeps flat resistance bonuses")
 {
     MawRules rules(RulesetOptions{}, MawMapLevels{});
-    CHECK_FALSE(standardGameRules().items.glowsItemRarity());
-    CHECK(rules.gameRules().items.glowsItemRarity());
+    const ItemRules &standard = standardGameRules().items;
+    const ItemRules &maw = rules.gameRules().items;
+    InventoryItem ring;
+    ring.objectDescriptionId = 135;
+    CHECK_FALSE(standard.nameColor(ring));
+    ring.specialEnchantId = 1;
+    CHECK_EQ(standard.nameColor(ring), maw.nameColor(ring));
+    ring.standardEnchantId = 1;
+    CHECK_EQ(standard.nameColor(ring), maw.nameColor(ring));
+    ring.specialEnchantId = 0;
+    CHECK_EQ(standard.nameColor(ring), maw.nameColor(ring));
+
+    StandardItemEnchantTable enchants;
+    REQUIRE(enchants.load({{"Fire Resistance", "of Fire Resistance"}}));
+    ring.standardEnchantPower = 12;
+    ItemDefinition definition;
+    definition.itemId = ring.objectDescriptionId;
+    definition.name = "Gold Ring";
+    definition.unidentifiedName = "Ring";
+    definition.identifyRepairDifficulty = 1;
+    const auto inspect = [&]()
+    {
+        return standard.inspectLines(ring, definition, &enchants, nullptr, nullptr, false);
+    };
+    const std::vector<ItemInspectLine> lines = inspect();
+    REQUIRE_EQ(lines.size(), 1);
+    CHECK_EQ(lines[0].text, "Fire Resistance +12");
+    CHECK_EQ(lines[0].text.substr(lines[0].accentBegin, lines[0].accentLength), "Fire Resistance");
+    CHECK_EQ(lines[0].accentColor, 0xff4646u);
+    ring.identified = false;
+    CHECK(inspect().empty());
+    ring.identified = true;
+    ring.broken = true;
+    CHECK(inspect().empty());
 }
 
 TEST_CASE("A solo run's experience surcharge sets what its character trains by; banks and other games keep MAW's")

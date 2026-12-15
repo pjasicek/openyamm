@@ -61,8 +61,7 @@ public:
 
     // A glow around an item's icon in the colour the rules give its name (MAW's rarities, none for Common), else teal for
     // an artifact, relic or special item, drawn just before the icon: its silhouette in that colour in two rings around
-    // it, clipped to pClip when given. The rarity_glow setting: always, while the Show Item Rarity key is held, or
-    // never.
+    // it, clipped to pClip when given. GameplayScreenRuntime::itemRarityGlowShown applies the setting.
     // showsCraftPreview: whether item popups add, in grey, what crafting would add to the item next (rules with
     // crafting: MAW). The craft_preview setting: always, while the Show Craftable Stats key is held, or never.
     static bool showsCraftPreview(GameplayScreenRuntime &context);

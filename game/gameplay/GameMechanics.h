@@ -254,7 +254,7 @@ struct CharacterSheetSummary
     CharacterSheetValue earthResistance = {};
     CharacterSheetValue mindResistance = {};
     CharacterSheetValue bodyResistance = {};
-    std::string ageText;
+    std::optional<CharacterSheetValue> age;
     std::string experienceText;
     bool canTrainToNextLevel = false;
     std::string conditionText;

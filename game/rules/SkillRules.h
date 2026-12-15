@@ -68,8 +68,6 @@ struct CharacterResistanceCut
     double percent = 0;
     // An item's resistance enchantment raises it (MAW shows the row green).
     bool raisedByItem = false;
-    // The row label's colour as 0xRRGGBB (MAW: the element's); 0 keeps the page's.
-    uint32_t labelRgb = 0;
 };
 
 // The character's actual statistics the rows read.
@@ -230,9 +228,6 @@ public:
     virtual std::array<std::optional<CharacterResistanceCut>, 6> resistanceCuts(
         const Party &party,
         const Character &character) const;
-    // The colour (0xRRGGBB) of a stats page label (Might .. Luck, HitPoints, SpellPoints, ArmorClass); none keeps the
-    // layout's. Standard: none.
-    virtual std::optional<uint32_t> statLabelRgb(const std::string &statName) const;
     // A stats page value as the rules print it (MAW shortens every number of 10000 or more to 3 digits and K/M/B).
     // Standard: the text as it is.
     virtual std::string statValueText(const std::string &text) const;

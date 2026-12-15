@@ -1184,7 +1184,7 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
 
     if (const std::optional<std::string> value = getIniValue(document, "gameplay", "craft_preview"))
     {
-        if (validRarityGlowValue(*value))
+        if (validHoldMode(*value))
         {
             settings.craftPreview = *value;
         }

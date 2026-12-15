@@ -1826,34 +1826,6 @@ void ItemEnchantRuntime::applyStandardEnchantBonus(Character &member, StandardIt
     addStandardEnchantBonus(member, kind, amount);
 }
 
-std::string ItemEnchantRuntime::buildEnchantDescription(
-    const InventoryItem &item,
-    const StandardItemEnchantTable *pStandardTable,
-    const SpecialItemEnchantTable *pSpecialTable)
-{
-    if (item.standardEnchantId != 0 && pStandardTable != nullptr)
-    {
-        if (const StandardItemEnchantEntry *pEntry = pStandardTable->get(item.standardEnchantId))
-        {
-            if (!pEntry->statName.empty() && item.standardEnchantPower > 0)
-            {
-                return Engine::tr("{stat} +{power}",
-                    {{"stat", Engine::localize(pEntry->statName)}, {"power", int(item.standardEnchantPower)}});
-            }
-        }
-    }
-
-    if (item.specialEnchantId != 0 && pSpecialTable != nullptr)
-    {
-        if (const SpecialItemEnchantEntry *pEntry = pSpecialTable->get(item.specialEnchantId))
-        {
-            return Engine::localize(pEntry->description);
-        }
-    }
-
-    return {};
-}
-
 void ItemEnchantRuntime::applyEquippedEnchantEffects(
     const ItemDefinition &itemDefinition,
     const EquippedItemRuntimeState &runtimeState,

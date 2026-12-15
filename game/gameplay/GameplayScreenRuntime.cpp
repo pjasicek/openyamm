@@ -2200,6 +2200,23 @@ const std::vector<CoopHudPing> &GameplayScreenRuntime::coopHudPings() const
     return m_session.coopHudPings();
 }
 
+bool GameplayScreenRuntime::itemRarityGlowShown() const
+{
+    const std::string &mode = settingsSnapshot().rarityGlow;
+    if (mode == "auto")
+    {
+        return !m_session.ruleset().isStandard();
+    }
+
+    if (mode == "hold")
+    {
+        const GameplayInputFrame *pInput = currentGameplayInputFrame();
+        return pInput != nullptr && pInput->action(KeyboardAction::ShowItemRarity).held;
+    }
+
+    return mode == "always";
+}
+
 bool GameplayScreenRuntime::combatLogShown() const
 {
     if (m_pSettings == nullptr)

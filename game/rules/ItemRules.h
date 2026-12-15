@@ -50,7 +50,7 @@ struct ItemBaseStats
 };
 
 // One extra line of an item's inspect popup, in its colour (0xRRGGBB). A part of it, such as a stat's name, may have a
-// colour of its own (MAW colours each stat).
+// colour of its own.
 struct ItemInspectLine
 {
     std::string text;
@@ -59,6 +59,13 @@ struct ItemInspectLine
     size_t accentBegin = 0;
     size_t accentLength = 0;
     uint32_t accentColor = 0xffffff;
+
+    static ItemInspectLine statLine(std::string text, const std::string &stat, int type, uint32_t color = 0xffffff);
+
+    static ItemInspectLine enchantment(
+        const InventoryItem &item,
+        const StandardItemEnchantTable *pStandardTable,
+        const SpecialItemEnchantTable *pSpecialTable);
 
     // The colour where the line is drawn in one colour: the accent's when it has one.
     uint32_t singleColor() const
@@ -184,21 +191,13 @@ public:
         const ItemDefinition &itemDefinition,
         const StandardItemEnchantTable *pStandardTable,
         const SpecialItemEnchantTable *pSpecialTable) const;
-    // The "Special:" text of the inspect popup (Standard: the standard enchantment, else the special's description),
-    // empty when the rules list it among their inspect lines; the viewer may be null.
-    virtual std::string enchantDescription(
-        const InventoryItem &item,
-        const ItemDefinition &itemDefinition,
-        const StandardItemEnchantTable *pStandardTable,
-        const SpecialItemEnchantTable *pSpecialTable,
-        const Character *pViewer) const;
     // The item's description in its inspect popup when the rules write their own (MAW: potions with their numbers at
     // the potion's power); nothing for the item table's notes.
     virtual std::optional<std::string> itemDescription(const InventoryItem &item, const Character *pViewer) const;
+    static constexpr uint32_t SingleEnchantColor = 0x1eff00;
+    static constexpr uint32_t DoubleEnchantColor = 0x0096ff;
     // The colour of the item's name in its inspect popup (0xRRGGBB); nothing for the popup's own colour.
     virtual std::optional<uint32_t> nameColor(const InventoryItem &item) const;
-    // Whether items are outlined in their rarity colour (the Item rarity glow setting); Standard has no rarities.
-    virtual bool glowsItemRarity() const;
     // Whether the inventory has the item search field (MAW, for its many bags; user 2026-11-04).
     virtual bool inventorySearch() const;
     // Lines the rules add to the inspect popup below the item's type and stats (MAW: enchantments, level required).

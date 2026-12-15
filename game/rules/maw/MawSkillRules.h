@@ -81,8 +81,6 @@ public:
     // Every member regenerates HP by Regeneration and SP by Meditation each frame (MawRegen, COMBAT_SPEC §8.4).
     void updateRegeneration(Party &party, const IGameplayWorldRuntime &world, float deltaSeconds) const override;
     bool followerSkillBonusesStack() const override;
-    // MAW's coloured stats menu (ColouredStats, on by default; zzMaw-Items.lua:1438-1451).
-    std::optional<uint32_t> statLabelRgb(const std::string &statName) const override;
     // Scholar, Teacher and Instructor give Ascension +2/+4/+6, to members who have learned it (NPCFollowersSkills.lua,
     // MAW 1a0a6168, db72a6d5).
     int followerSkillBonus(uint32_t professionId, const std::string &canonicalSkill, int tableBonus) const override;

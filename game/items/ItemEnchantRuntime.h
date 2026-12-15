@@ -99,10 +99,6 @@ public:
     static void applySpecialEnchantBonus(Character &member, SpecialItemEnchantKind kind);
     // Adds one standard enchantment's bonus of `amount` to `member`.
     static void applyStandardEnchantBonus(Character &member, StandardItemEnchantKind kind, int amount);
-    static std::string buildEnchantDescription(
-        const InventoryItem &item,
-        const StandardItemEnchantTable *pStandardTable,
-        const SpecialItemEnchantTable *pSpecialTable);
     static void applyEquippedEnchantEffects(
         const ItemDefinition &itemDefinition,
         const EquippedItemRuntimeState &runtimeState,

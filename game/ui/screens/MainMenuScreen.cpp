@@ -340,7 +340,7 @@ void MainMenuScreen::loadCatalog()
             continue;
         }
         // A setting only one ruleset uses is left out of the pause menu of another ruleset's game; the main menu lists
-        // it (audit STD4-2-5: the rarity glow does nothing in Standard).
+        // it for all rulesets.
         const std::string gameRuleset = item["game_ruleset"].as<std::string>("");
         if (!gameRuleset.empty() && m_paused
             && (m_currentGame ? m_currentGame->selection.id : std::string(StandardRulesetId)) != gameRuleset)

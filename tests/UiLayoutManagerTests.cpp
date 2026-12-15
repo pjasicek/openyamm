@@ -274,6 +274,26 @@ TEST_CASE("character doll boots render above armor")
     CHECK(armorIterator < bootsIterator);
 }
 
+TEST_CASE("character and creature inspection share resistance colours")
+{
+    OpenYAMM::Game::UiLayoutManager manager;
+    REQUIRE(manager.loadLayoutText("character.yml", loadLayoutSource("assets_dev/engine/ui/gameplay/character.yml")));
+    REQUIRE(manager.loadLayoutText("actor_inspect.yml",
+        loadLayoutSource("assets_dev/engine/ui/gameplay/actor_inspect.yml")));
+    const auto *pMight = manager.findElement("CharacterStatMightLabel");
+    REQUIRE(pMight);
+    CHECK_EQ(pMight->textColorAbgr, 0xff0000ffu);
+    for (const std::string element : {"Fire", "Air", "Water", "Earth", "Mind", "Body"})
+    {
+        CAPTURE(element);
+        const auto *pStat = manager.findElement("CharacterStat" + element + "ResistanceLabel");
+        const auto *pInspect = manager.findElement("ActorInspectResistance" + element + "Label");
+        REQUIRE(pStat);
+        REQUIRE(pInspect);
+        CHECK_EQ(pStat->textColorAbgr, pInspect->textColorAbgr);
+    }
+}
+
 TEST_CASE("character inspect layout provides a skill bonus row")
 {
     const std::string inspectLayout = loadLayoutSource("assets_dev/engine/ui/gameplay/character_inspect.yml");

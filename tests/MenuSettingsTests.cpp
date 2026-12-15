@@ -32,6 +32,26 @@ TEST_CASE("creature shadow quality and LOD settings validate and persist")
     std::filesystem::remove(path);
 }
 
+TEST_CASE("item rarity glow defaults to MAW games and keeps explicit choices")
+{
+    GameSettings settings = GameSettings::createDefault();
+    CHECK_EQ(menuSettingValue(settings, "rarity_glow"), "auto");
+    CHECK_FALSE(setMenuSettingValue(settings, "rarity_glow", "invalid"));
+    CHECK_FALSE(setMenuSettingValue(settings, "craft_preview", "auto"));
+
+    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-rarity-glow.ini";
+    std::string error;
+    for (const std::string mode : {"off", "hold", "always", "auto"})
+    {
+        REQUIRE(setMenuSettingValue(settings, "rarity_glow", mode));
+        REQUIRE(saveGameSettings(path, settings, error));
+        const std::optional<GameSettings> loaded = loadGameSettings(path, error);
+        REQUIRE_MESSAGE(loaded, error);
+        CHECK_EQ(loaded->rarityGlow, mode);
+    }
+    std::filesystem::remove(path);
+}
+
 TEST_CASE("MAW number keys select a member by default and the bag choice persists")
 {
     GameSettings settings = GameSettings::createDefault();

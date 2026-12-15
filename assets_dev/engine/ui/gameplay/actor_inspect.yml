@@ -64,7 +64,7 @@ elements:
     text:
       value: Hit Points
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#00ff00'
       align_x: left
       align_y: middle
   - id: ActorInspectHitPointsValue
@@ -196,7 +196,7 @@ elements:
     text:
       value: Fire
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#ff4646'
       align_x: left
       align_y: middle
   - id: ActorInspectResistanceFireValue
@@ -220,7 +220,7 @@ elements:
     text:
       value: Air
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#add8e6'
       align_x: left
       align_y: middle
   - id: ActorInspectResistanceAirValue
@@ -244,7 +244,7 @@ elements:
     text:
       value: Water
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#64b4ff'
       align_x: left
       align_y: middle
   - id: ActorInspectResistanceWaterValue
@@ -268,7 +268,7 @@ elements:
     text:
       value: Earth
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#994c00'
       align_x: left
       align_y: middle
   - id: ActorInspectResistanceEarthValue
@@ -292,7 +292,7 @@ elements:
     text:
       value: Mind
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#c8c8ff'
       align_x: left
       align_y: middle
   - id: ActorInspectResistanceMindValue
@@ -316,7 +316,7 @@ elements:
     text:
       value: Spirit
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#c8c0a0'
       align_x: left
       align_y: middle
   - id: ActorInspectResistanceSpiritValue
@@ -340,7 +340,7 @@ elements:
     text:
       value: Body
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#ffc0cb'
       align_x: left
       align_y: middle
   - id: ActorInspectResistanceBodyValue
@@ -364,7 +364,7 @@ elements:
     text:
       value: Light
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#efe2a8'
       align_x: left
       align_y: middle
   - id: ActorInspectResistanceLightValue
@@ -388,7 +388,7 @@ elements:
     text:
       value: Dark
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#8f7aa8'
       align_x: left
       align_y: middle
   - id: ActorInspectResistanceDarkValue
@@ -412,7 +412,7 @@ elements:
     text:
       value: Physical
       font: SMALLNUM
-      color: '#e4c793'
+      color: '#c9b58a'
       align_x: left
       align_y: middle
   - id: ActorInspectResistancePhysicalValue

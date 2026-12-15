@@ -103,10 +103,14 @@ inline std::optional<CombatLogMode> parseCombatLogModeValue(std::string_view val
     return std::nullopt;
 }
 
-// "off", "hold" or "always" (gameplay.rarity_glow, gameplay.craft_preview).
-inline bool validRarityGlowValue(std::string_view value)
+inline bool validHoldMode(std::string_view value)
 {
     return value == "off" || value == "hold" || value == "always";
+}
+
+inline bool validRarityGlowValue(std::string_view value)
+{
+    return value == "auto" || validHoldMode(value);
 }
 
 // "member" or "bag" (controls.bag_number_keys).
@@ -562,10 +566,8 @@ struct GameSettings
     // Items on the ground worth nothing special glint faintly white too, so small loot shows in tall grass (OY-618).
     // Valuable, artifact, quest and coin sparkles do not depend on it.
     bool lootSparkle = true;
-    // A glow in the item's rarity colour around its icon in the inventory, chest and shop grids (rulesets with item
-    // rarities, such as MAW; Common items have none; artifacts, relics and special items glow teal): "off", "hold"
-    // (while the Show Item Rarity key, Left Alt, is held) or "always".
-    std::string rarityGlow = "always";
+    // Inventory, chest and shop outlines: "auto" (MAW only), "off", "hold" (Show Item Rarity) or "always".
+    std::string rarityGlow = "auto";
     // Item popups show, in grey, what crafting would add to the item next: "off", "hold" (the Show Craftable Stats
     // key) or "always" (gameplay.craft_preview; rulesets with crafting, such as MAW).
     std::string craftPreview = "hold";

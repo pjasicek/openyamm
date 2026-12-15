@@ -27,6 +27,7 @@
 #include "game/ui/GameplayHudCommon.h"
 #include "game/ui/GameplayJournalAuras.h"
 #include "game/ui/GameplayMapProgressBar.h"
+#include "game/ui/GameplayObsidianPainter.h"
 #include "game/ui/GameplayPetHud.h"
 #include "game/ui/GameplayPortraitGems.h"
 #include "game/ui/GameplayUiSkin.h"
@@ -961,6 +962,7 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
             {
                 overlay.active = true;
                 overlay.title = Engine::localize(pClassBar->name);
+                overlay.titleColorAbgr = GameplayObsidianColors::abgr(pClassBar->colors[0]);
                 overlay.body = ClassResources::tooltip(*pCharacter);
                 overlay.sourceX = rowRect.x;
                 overlay.sourceY = rowRect.y;
@@ -975,6 +977,7 @@ void GameplayHudOverlaySupport::updateCharacterInspectOverlay(
             }
 
             overlay.active = true;
+            overlay.titleColorAbgr = pLabelLayout->textColorAbgr;
             overlay.title = Engine::localize(
                 relabelled && !relabelled->popupTitle.empty() ? relabelled->popupTitle : pEntry->name, "stat");
             overlay.body = pEntry != nullptr ? Engine::localize(pEntry->description) : std::string();
@@ -2067,22 +2070,13 @@ void GameplayHudOverlaySupport::renderItemRarityGlow(
     float scale,
     const GameplayResolvedHudLayoutElement *pClip)
 {
-    const ItemRules &rules = gameRulesFor(context.partyReadOnly()).items;
-    const std::string &mode = context.settingsSnapshot().rarityGlow;
-    const GameplayInputFrame *pInput = context.currentGameplayInputFrame();
-
-    if (!rules.glowsItemRarity())
-    {
-        return;
-    }
-
-    if (mode != "always"
-        && !(mode == "hold" && pInput != nullptr && pInput->action(KeyboardAction::ShowItemRarity).held))
+    if (!context.itemRarityGlowShown())
     {
         return;
     }
 
     // A drop the loot filter left where it fell is outlined grey instead (RulesetLootFilter::leaveOnGround).
+    const ItemRules &rules = gameRulesFor(context.partyReadOnly()).items;
     std::optional<uint32_t> color = item.rulesetFields.lootFiltered != 0
         ? std::optional<uint32_t>(0x8c8c8cu)
         : rules.nameColor(item);
@@ -2102,8 +2096,7 @@ void GameplayHudOverlaySupport::renderItemRarityGlow(
         return;
     }
 
-    // nameColor is 0xRRGGBB; the HUD textures are ABGR.
-    const uint32_t colorAbgr = 0xff000000u | ((*color & 0xffu) << 16) | (*color & 0xff00u) | ((*color >> 16) & 0xffu);
+    const uint32_t colorAbgr = GameplayObsidianColors::abgr(*color);
     const bgfx::TextureHandle silhouette = context.gameplayUiRuntime().ensureHudTextureColor(icon, colorAbgr);
 
     if (!bgfx::isValid(silhouette))
@@ -2745,9 +2738,6 @@ std::string GameplayHudOverlaySupport::itemSearchText(
     }
 
     const ItemRules &rules = gameRulesFor(context.partyReadOnly()).items;
-    add(rules.enchantDescription(
-        item, *pDefinition, context.standardItemEnchantTable(), context.specialItemEnchantTable(), pViewer));
-
     for (const ItemInspectLine &line : rules.inspectLines(
              item, *pDefinition, context.standardItemEnchantTable(), context.specialItemEnchantTable(), pViewer,
              false))

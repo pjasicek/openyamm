@@ -1,5 +1,6 @@
 #include "game/rules/ItemRules.h"
 
+#include "engine/Localization.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemEnchantTables.h"
 #include "game/items/ItemGenerator.h"
@@ -183,29 +184,19 @@ std::string ItemRules::displayName(
     return ItemRuntime::identifiedDisplayName(item, itemDefinition, pStandardTable, pSpecialTable);
 }
 
-std::string ItemRules::enchantDescription(
-    const InventoryItem &item,
-    const ItemDefinition &,
-    const StandardItemEnchantTable *pStandardTable,
-    const SpecialItemEnchantTable *pSpecialTable,
-    const Character *) const
-{
-    return ItemEnchantRuntime::buildEnchantDescription(item, pStandardTable, pSpecialTable);
-}
-
 std::optional<std::string> ItemRules::itemDescription(const InventoryItem &, const Character *) const
 {
     return std::nullopt;
 }
 
-std::optional<uint32_t> ItemRules::nameColor(const InventoryItem &) const
+std::optional<uint32_t> ItemRules::nameColor(const InventoryItem &item) const
 {
-    return std::nullopt;
-}
+    if (item.standardEnchantId != 0 || item.specialEnchantId != 0)
+    {
+        return item.standardEnchantId != 0 && item.specialEnchantId != 0 ? DoubleEnchantColor : SingleEnchantColor;
+    }
 
-bool ItemRules::glowsItemRarity() const
-{
-    return false;
+    return std::nullopt;
 }
 
 bool ItemRules::inventorySearch() const
@@ -213,15 +204,118 @@ bool ItemRules::inventorySearch() const
     return false;
 }
 
+// A stat's colour in MAW's tooltips (itemStatName, zzMaw-Items.lua:1680-1706); skills are pale yellow.
+static uint32_t statColor(StandardItemEnchantKind kind)
+{
+    switch (kind)
+    {
+        case StandardItemEnchantKind::Might:
+            return 0xff0000;
+        case StandardItemEnchantKind::Intellect:
+            return 0xff8000;
+        case StandardItemEnchantKind::Personality:
+            return 0x007fff;
+        case StandardItemEnchantKind::Endurance:
+        case StandardItemEnchantKind::HitPoints:
+            return 0x00ff00;
+        case StandardItemEnchantKind::Accuracy:
+            return 0xffff00;
+        case StandardItemEnchantKind::Speed:
+            return 0x7f00ff;
+        case StandardItemEnchantKind::Luck:
+            return 0xffffff;
+        case StandardItemEnchantKind::SpellPoints:
+            return 0x0064ff;
+        case StandardItemEnchantKind::ArmorClass:
+            return 0xe6cc80;
+        case StandardItemEnchantKind::FireResistance:
+            return 0xff4646;
+        case StandardItemEnchantKind::AirResistance:
+            return 0xadd8e6;
+        case StandardItemEnchantKind::WaterResistance:
+            return 0x64b4ff;
+        case StandardItemEnchantKind::EarthResistance:
+            return 0x994c00;
+        case StandardItemEnchantKind::MindResistance:
+            return 0xc8c8ff;
+        case StandardItemEnchantKind::BodyResistance:
+            return 0xffc0cb;
+        default:
+            return 0xffff99;
+    }
+}
+
+// A stat line whose stat name is in the stat's colour, the rest in `color`.
+ItemInspectLine ItemInspectLine::statLine(std::string text, const std::string &stat, int type, uint32_t color)
+{
+    ItemInspectLine line {std::move(text), color};
+    const size_t at = stat.empty() ? std::string::npos : line.text.find(stat);
+
+    if (at != std::string::npos)
+    {
+        line.accentBegin = at;
+        line.accentLength = stat.size();
+        line.accentColor = statColor(StandardItemEnchantKind(type));
+    }
+
+    return line;
+}
+
+ItemInspectLine ItemInspectLine::enchantment(
+    const InventoryItem &item,
+    const StandardItemEnchantTable *pStandardTable,
+    const SpecialItemEnchantTable *pSpecialTable)
+{
+    if (item.standardEnchantId != 0 && pStandardTable != nullptr)
+    {
+        if (const StandardItemEnchantEntry *pEntry = pStandardTable->get(item.standardEnchantId))
+        {
+            if (!pEntry->statName.empty() && item.standardEnchantPower > 0)
+            {
+                const std::string stat = Engine::localize(pEntry->statName);
+                return statLine(
+                    Engine::tr("{stat} +{power}", {{"stat", stat}, {"power", int(item.standardEnchantPower)}}),
+                    stat, int(pEntry->kind));
+            }
+        }
+    }
+
+    if (item.specialEnchantId != 0 && pSpecialTable != nullptr)
+    {
+        if (const SpecialItemEnchantEntry *pEntry = pSpecialTable->get(item.specialEnchantId))
+        {
+            return {Engine::localize(pEntry->description)};
+        }
+    }
+
+    return {};
+}
+
 std::vector<ItemInspectLine> ItemRules::inspectLines(
-    const InventoryItem &,
-    const ItemDefinition &,
-    const StandardItemEnchantTable *,
-    const SpecialItemEnchantTable *,
+    const InventoryItem &item,
+    const ItemDefinition &definition,
+    const StandardItemEnchantTable *pStandardTable,
+    const SpecialItemEnchantTable *pSpecialTable,
     const Character *,
     bool) const
 {
-    return {};
+    if (item.broken || (!item.identified && ItemRuntime::requiresIdentification(definition)))
+    {
+        return {};
+    }
+
+    ItemInspectLine line = ItemInspectLine::enchantment(item, pStandardTable, pSpecialTable);
+    if (line.text.empty())
+    {
+        return {};
+    }
+
+    if (line.accentLength == 0)
+    {
+        line.text = Engine::tr("Special: {enchantment}", {{"enchantment", line.text}});
+    }
+
+    return {line};
 }
 
 bool ItemRules::previewsCrafting() const

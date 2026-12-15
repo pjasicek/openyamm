@@ -737,7 +737,7 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
     }
     if (id == "craft_preview")
     {
-        if (!validRarityGlowValue(value))
+        if (!validHoldMode(value))
         {
             return false;
         }

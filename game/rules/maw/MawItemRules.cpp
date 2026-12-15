@@ -129,63 +129,6 @@ bool isResistanceEnchant(int type)
     return type >= FirstResistanceEnchant && type <= LastResistanceEnchant;
 }
 
-// A stat's colour in MAW's tooltips (itemStatName, zzMaw-Items.lua:1680-1706); skills are pale yellow.
-uint32_t mawStatColor(int type)
-{
-    switch (StandardItemEnchantKind(type))
-    {
-        case StandardItemEnchantKind::Might:
-            return 0xff0000;
-        case StandardItemEnchantKind::Intellect:
-            return 0xff8000;
-        case StandardItemEnchantKind::Personality:
-            return 0x007fff;
-        case StandardItemEnchantKind::Endurance:
-        case StandardItemEnchantKind::HitPoints:
-            return 0x00ff00;
-        case StandardItemEnchantKind::Accuracy:
-            return 0xffff00;
-        case StandardItemEnchantKind::Speed:
-            return 0x7f00ff;
-        case StandardItemEnchantKind::Luck:
-            return 0xffffff;
-        case StandardItemEnchantKind::SpellPoints:
-            return 0x0064ff;
-        case StandardItemEnchantKind::ArmorClass:
-            return 0xe6cc80;
-        case StandardItemEnchantKind::FireResistance:
-            return 0xff4646;
-        case StandardItemEnchantKind::AirResistance:
-            return 0xadd8e6;
-        case StandardItemEnchantKind::WaterResistance:
-            return 0x64b4ff;
-        case StandardItemEnchantKind::EarthResistance:
-            return 0x994c00;
-        case StandardItemEnchantKind::MindResistance:
-            return 0xc8c8ff;
-        case StandardItemEnchantKind::BodyResistance:
-            return 0xffc0cb;
-        default:
-            return 0xffff99;
-    }
-}
-
-// A stat line whose stat name is in the stat's colour, the rest in `color`.
-ItemInspectLine mawStatLine(std::string text, const std::string &stat, int type, uint32_t color)
-{
-    ItemInspectLine line {std::move(text), color};
-    const size_t at = stat.empty() ? std::string::npos : line.text.find(stat);
-
-    if (at != std::string::npos)
-    {
-        line.accentBegin = at;
-        line.accentLength = stat.size();
-        line.accentColor = mawStatColor(type);
-    }
-
-    return line;
-}
-
 int &resistanceField(CharacterResistanceSet &resistances, int type)
 {
     switch (StandardItemEnchantKind(type))
@@ -2361,16 +2304,6 @@ std::string MawItemRules::displayName(
     return name;
 }
 
-std::string MawItemRules::enchantDescription(
-    const InventoryItem &,
-    const ItemDefinition &,
-    const StandardItemEnchantTable *,
-    const SpecialItemEnchantTable *,
-    const Character *) const
-{
-    return {};
-}
-
 std::string MawItemRules::specialText(
     const InventoryItem &item,
     const ItemDefinition &itemDefinition,
@@ -2380,7 +2313,7 @@ std::string MawItemRules::specialText(
 {
     if (m_rules.itemData().baseItem(itemDefinition.itemId) == nullptr)
     {
-        return ItemRules::enchantDescription(item, itemDefinition, pStandardTable, pSpecialTable, pViewer);
+        return ItemInspectLine::enchantment(item, pStandardTable, pSpecialTable).text;
     }
 
     // Carnage tells the least share of the shot each monster of a crowd takes: 40 %, less on the denser difficulties;
@@ -2446,12 +2379,7 @@ std::string MawItemRules::specialText(
 
     InventoryItem special = item;
     special.standardEnchantId = 0;
-    return ItemEnchantRuntime::buildEnchantDescription(special, pStandardTable, pSpecialTable);
-}
-
-bool MawItemRules::glowsItemRarity() const
-{
-    return true;
+    return ItemInspectLine::enchantment(special, pStandardTable, pSpecialTable).text;
 }
 
 bool MawItemRules::inventorySearch() const
@@ -2464,9 +2392,9 @@ std::optional<uint32_t> MawItemRules::nameColor(const InventoryItem &item) const
     switch (mawNameRarity(item, m_rules.itemData()))
     {
         case MawRarity::Uncommon:
-            return 0x1eff00;
+            return SingleEnchantColor;
         case MawRarity::Rare:
-            return 0x0096ff;
+            return DoubleEnchantColor;
         case MawRarity::Epic:
             return 0xa335ee;
         case MawRarity::Ancient:
@@ -2495,7 +2423,8 @@ ItemInspectLine MawItemRules::enchantLine(
 
     if (pBase == nullptr)
     {
-        return mawStatLine(Engine::tr("{stat} +{amount}", {{"stat", stat}, {"amount", power}}), stat, type, 0xffffff);
+        return ItemInspectLine::statLine(
+            Engine::tr("{stat} +{amount}", {{"stat", stat}, {"amount", power}}), stat, type);
     }
 
     const bool ring = itemDefinition.equipStat == "Ring";
@@ -2510,12 +2439,12 @@ ItemInspectLine MawItemRules::enchantLine(
         const double percent = mawRound((1 - 1 / (points / 100 + 1)) * 1000) / 10;
         std::ostringstream text;
         text << percent;
-        return mawStatLine(
-            Engine::tr("{stat} +{percent}%", {{"stat", stat}, {"percent", text.str()}}), stat, type, 0xffffff);
+        return ItemInspectLine::statLine(
+            Engine::tr("{stat} +{percent}%", {{"stat", stat}, {"percent", text.str()}}), stat, type);
     }
 
     const int shown = readEnchantment(type, power, first, itemDefinition, *pBase, ring);
-    return mawStatLine(Engine::tr("{stat} +{amount}", {{"stat", stat}, {"amount", shown}}), stat, type, 0xffffff);
+    return ItemInspectLine::statLine(Engine::tr("{stat} +{amount}", {{"stat", stat}, {"amount", shown}}), stat, type);
 }
 
 std::vector<ItemInspectLine> MawItemRules::inspectLines(
@@ -2631,12 +2560,14 @@ std::vector<ItemInspectLine> MawItemRules::inspectLines(
                 // MAW's immunity value reads as such (Tooltip.lua tooltipArtifactScaling).
                 if (amount >= 65000)
                 {
-                    lines.push_back(mawStatLine(Engine::tr("{stat}: Immune", {{"stat", stat}}), stat, type, 0xffffff));
+                    lines.push_back(ItemInspectLine::statLine(
+                        Engine::tr("{stat}: Immune", {{"stat", stat}}), stat, type));
                 }
                 else if (amount != 0)
                 {
-                    lines.push_back(mawStatLine(Engine::tr(amount > 0 ? "{stat} +{amount}" : "{stat} {amount}",
-                                                    {{"stat", stat}, {"amount", amount}}),
+                    lines.push_back(ItemInspectLine::statLine(
+                        Engine::tr(amount > 0 ? "{stat} +{amount}" : "{stat} {amount}",
+                            {{"stat", stat}, {"amount", amount}}),
                         stat, type, amount > 0 ? 0xffffffu : 0xff6464u));
                 }
             }
@@ -2647,8 +2578,9 @@ std::vector<ItemInspectLine> MawItemRules::inspectLines(
             if (amount != 0)
             {
                 const std::string name = Engine::localize(displaySkillName(skill), "skill");
-                lines.push_back(mawStatLine(Engine::tr(amount > 0 ? "{stat} +{amount}" : "{stat} {amount}",
-                                                {{"stat", name}, {"amount", amount}}),
+                lines.push_back(ItemInspectLine::statLine(
+                    Engine::tr(amount > 0 ? "{stat} +{amount}" : "{stat} {amount}",
+                        {{"stat", name}, {"amount", amount}}),
                     name, FirstSkillEnchant, amount > 0 ? 0xffffffu : 0xff6464u));
             }
         }

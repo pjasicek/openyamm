@@ -307,7 +307,7 @@ elements:
       text:
         value: Might
         font: Lucida
-        color: '#e5dcc7'
+        color: '#ff0000'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -335,7 +335,7 @@ elements:
       text:
         value: Intellect
         font: Lucida
-        color: '#e5dcc7'
+        color: '#ff8000'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -363,7 +363,7 @@ elements:
       text:
         value: Personality
         font: Lucida
-        color: '#e5dcc7'
+        color: '#007fff'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -391,7 +391,7 @@ elements:
       text:
         value: Endurance
         font: Lucida
-        color: '#e5dcc7'
+        color: '#00ff00'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -419,7 +419,7 @@ elements:
       text:
         value: Accuracy
         font: Lucida
-        color: '#e5dcc7'
+        color: '#ffff00'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -447,7 +447,7 @@ elements:
       text:
         value: Speed
         font: Lucida
-        color: '#e5dcc7'
+        color: '#7f00ff'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -475,7 +475,7 @@ elements:
       text:
         value: Luck
         font: Lucida
-        color: '#e5dcc7'
+        color: '#ffffff'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -503,7 +503,7 @@ elements:
       text:
         value: Hit Points
         font: Lucida
-        color: '#e5dcc7'
+        color: '#00ff00'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -531,7 +531,7 @@ elements:
       text:
         value: Spell Points
         font: Lucida
-        color: '#e5dcc7'
+        color: '#0064ff'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -559,7 +559,7 @@ elements:
       text:
         value: Armor Class
         font: Lucida
-        color: '#e5dcc7'
+        color: '#e6cc80'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -969,7 +969,7 @@ elements:
       text:
         value: Fire
         font: Lucida
-        color: '#e5dcc7'
+        color: '#ff4646'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -997,7 +997,7 @@ elements:
       text:
         value: Air
         font: Lucida
-        color: '#e5dcc7'
+        color: '#add8e6'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -1025,7 +1025,7 @@ elements:
       text:
         value: Water
         font: Lucida
-        color: '#e5dcc7'
+        color: '#64b4ff'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -1053,7 +1053,7 @@ elements:
       text:
         value: Earth
         font: Lucida
-        color: '#e5dcc7'
+        color: '#994c00'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -1081,7 +1081,7 @@ elements:
       text:
         value: Mind
         font: Lucida
-        color: '#e5dcc7'
+        color: '#c8c8ff'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647
@@ -1109,7 +1109,7 @@ elements:
       text:
         value: Body
         font: Lucida
-        color: '#e5dcc7'
+        color: '#ffc0cb'
         align_x: left
         align_y: middle
         scale: 1.0588235294117647

@@ -472,11 +472,6 @@ std::optional<CharacterResistanceCut> SkillRules::resistanceCut(const Party &, c
     return std::nullopt;
 }
 
-std::optional<uint32_t> SkillRules::statLabelRgb(const std::string &) const
-{
-    return std::nullopt;
-}
-
 std::array<std::optional<CharacterResistanceCut>, 6> SkillRules::resistanceCuts(
     const Party &party,
     const Character &character) const

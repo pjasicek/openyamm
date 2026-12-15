@@ -1685,7 +1685,7 @@ elements:
       visible: true
       interactive: false
       text:
-        value: Outline items in their rarity colour (rulesets with rarities, such as MAW).
+        value: Outline items by enchantment or rarity.
         font: menu_lucida
         color: '#aeb5a5'
         align_x: left

@@ -2091,6 +2091,18 @@ bool tryGetSplitCharacterStatValue(
         return true;
     }
 
+    if (normalizedLayoutId == "characterstatagevalue" && summary.age)
+    {
+        const CharacterSheetValue &age = *summary.age;
+        value = makeSplitCharacterStatValue(age);
+        // MM7 shows rejuvenation in yellow until current age falls below a quarter of calendar age.
+        if (age.actual < age.base && age.actual * 4 >= age.base)
+        {
+            value.actualColorAbgr = GameplayUiSkin::Low;
+        }
+        return true;
+    }
+
     if (normalizedLayoutId == "characterstatlevelvalue")
     {
         value = makeSplitCharacterStatValue(summary.level);
@@ -6786,13 +6798,7 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
                 context.mergedPotionSettingTable() != nullptr
                     ? context.mergedPotionSettingTable()->effects().find(pItemDefinition->itemId)
                     : nullptr);
-    const std::string enchantDescription = boundGameRules().items.enchantDescription(
-        resolvedItemState,
-        *pItemDefinition,
-        context.standardItemEnchantTable(),
-        context.specialItemEnchantTable(),
-        pViewer);
-    std::string setDescription;
+    std::string itemSpecialDetail;
 
     if (!showBrokenOnly && !showUnidentifiedOnly && !pItemDefinition->setId.empty())
     {
@@ -6813,28 +6819,18 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
             const std::string setName = Engine::localize(itemSetDisplayName(foundSet->setId));
             const std::initializer_list<Engine::TextArgument> setArguments = {
                 {"set", setName}, {"equipped", equippedPieces}, {"required", foundSet->requiredPieceCount}};
-            setDescription = equippedPieces >= foundSet->requiredPieceCount
+            itemSpecialDetail = equippedPieces >= foundSet->requiredPieceCount
                 ? Engine::tr("Set: {set} ({equipped}/{required}, active)", setArguments)
                 : Engine::tr("Set: {set} ({equipped}/{required}, inactive)", setArguments);
         }
     }
 
-    std::string itemSpecialDetail;
     // Lines the rules add (MAW: enchantments, legendary affix, attack speed, level required), each in its colour,
     // then the comparison with what the viewer wears.
     std::vector<ItemInspectLine> rulesetLines;
     size_t ownRulesetLineCount = 0;
     if (!showBrokenOnly && !showUnidentifiedOnly)
     {
-        if (!enchantDescription.empty())
-        {
-            itemSpecialDetail = Engine::tr("Special: {enchantment}", {{"enchantment", enchantDescription}});
-        }
-        if (!setDescription.empty())
-        {
-            itemSpecialDetail += (itemSpecialDetail.empty() ? std::string {} : "\n") + setDescription;
-        }
-
         // A Workshop mod fitted to it.
         if (const WorkshopModDefinition *pMod = resolvedItemState.workshopModId != 0
                 ? context.itemTable()->workshopMod(resolvedItemState.workshopModId) : nullptr)
@@ -7082,7 +7078,7 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
         0.0f,
         pDetailValueLayout->width * popupScale - std::abs(pDetailValueLayout->textPadX * popupScale) * 2.0f);
     const float detailTextWidth = std::max(0.0f, detailTextWidthScaled / std::max(0.1f, detailFontScale));
-    // One drawn line; a part of it may have a colour of its own (MAW's stat names).
+    // One drawn line, optionally with a coloured stat name.
     struct SpecialDetailLine
     {
         std::string text;
@@ -7092,14 +7088,10 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
         uint32_t accentAbgr = 0;
     };
     std::vector<SpecialDetailLine> specialDetailLines;
-    const auto abgrFromRgb = [](uint32_t rgb)
-    {
-        return 0xff000000u | ((rgb & 0xffu) << 16) | (rgb & 0xff00u) | ((rgb >> 16) & 0xffu);
-    };
 
     if (pDetailFont != nullptr)
     {
-        // The rules' own lines, then the special, set and mod lines (Standard's "Special:"), then the comparison.
+        // The rules' own lines, then set and mod lines, then the comparison.
         const auto addSpecialDetail = [&]()
         {
             if (!itemSpecialDetail.empty())
@@ -7125,7 +7117,7 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
 
             for (const std::string &line : wrapped)
             {
-                specialDetailLines.push_back({line, abgrFromRgb(rulesetLine.color)});
+                specialDetailLines.push_back({line, GameplayObsidianColors::abgr(rulesetLine.color)});
             }
 
             // The accent is drawn on a line that does not wrap.
@@ -7135,7 +7127,7 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
             {
                 specialDetailLines.back().accentBegin = rulesetLine.accentBegin;
                 specialDetailLines.back().accentLength = rulesetLine.accentLength;
-                specialDetailLines.back().accentAbgr = abgrFromRgb(rulesetLine.accentColor);
+                specialDetailLines.back().accentAbgr = GameplayObsidianColors::abgr(rulesetLine.accentColor);
             }
         }
 
@@ -7386,8 +7378,7 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
         nameColor && pNameLayout != nullptr && !showStatusOnly)
     {
         GameplayScreenRuntime::HudLayoutElement coloredName = *pNameLayout;
-        coloredName.textColorAbgr = 0xff000000u | ((*nameColor & 0xffu) << 16) | (*nameColor & 0xff00u)
-            | ((*nameColor >> 16) & 0xffu);
+        coloredName.textColorAbgr = GameplayObsidianColors::abgr(*nameColor);
 
         if (const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> nameRect =
                 resolveItemInspectLayout("ItemInspectName"))
@@ -7931,21 +7922,13 @@ void GameplayPartyOverlayRenderer::renderCharacterInspectOverlay(GameplayScreenR
         context.submitHudTexturedQuad(*pTexture, resolved->x, resolved->y, resolved->width, resolved->height);
     }
 
-    const auto renderSingleLine =
-        [&context, &resolveLayout](const char *pLayoutId, const std::string &text)
-        {
-            const GameplayScreenRuntime::HudLayoutElement *pLayout = context.findHudLayoutElement(pLayoutId);
-            const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> resolved = resolveLayout(pLayoutId);
-
-            if (pLayout == nullptr || !resolved || text.empty())
-            {
-                return;
-            }
-
-            context.renderLayoutLabel(*pLayout, *resolved, text);
-        };
-
-    renderSingleLine("CharacterInspectTitle", overlay.title);
+    if (const std::optional<GameplayResolvedHudLayoutElement> titleRect = resolveLayout("CharacterInspectTitle");
+        titleRect && !overlay.title.empty())
+    {
+        GameplayScreenRuntime::HudLayoutElement title = *pTitleLayout;
+        title.textColorAbgr = overlay.titleColorAbgr.value_or(title.textColorAbgr);
+        context.renderLayoutLabel(title, *titleRect, overlay.title);
+    }
 
     const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> bodyBaseRect = resolveLayout("CharacterInspectBody");
 
@@ -9769,8 +9752,6 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
     const bool powerRows = gameRulesFor(&party).skills.compactStatPowerRows();
     // The share of hits each resistance row takes off, by its value's layout id (MAW).
     std::unordered_map<std::string, CharacterResistanceCut> resistanceCuts;
-    // Their labels' colours, by the label's layout id (MAW: each element's).
-    std::unordered_map<std::string, uint32_t> statLabelColors;
     std::string ageValue = "-";
     std::string levelValue = "0 / 0";
     std::string experienceValue = "-";
@@ -9870,9 +9851,6 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
         {
             spellPointsValue = std::to_string(int(pCharacter->classResource)) + " / "
                 + std::to_string(int(pClassBar->maximum));
-            const uint32_t rgb = pClassBar->colors[0];
-            statLabelColors["characterstatspellpointslabel"] =
-                0xff000000u | (rgb & 0xffu) << 16 | (rgb & 0xff00u) | (rgb >> 16 & 0xffu);
         }
         armorClassValue = statRules.statValueText(formatSheetValue(summary.armorClass));
         conditionValue = Engine::localizeKnown(summary.conditionText);
@@ -9883,20 +9861,6 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
         vitalityRow = frameData->statRows[3];
         const std::array<std::optional<CharacterResistanceCut>, 6> &cuts = frameData->resistanceCuts;
         const std::array<const char *, 6> resistances = {"Fire", "Air", "Water", "Earth", "Mind", "Body"};
-        const std::array<const char *, 10> colouredStats = {
-            "Might", "Intellect", "Personality", "Endurance", "Accuracy", "Speed", "Luck", "HitPoints", "SpellPoints",
-            "ArmorClass"};
-
-        // The rules may colour the stat names (MAW's coloured stats menu) as they do the resistance labels.
-        for (const char *pStat : colouredStats)
-        {
-            if (const std::optional<uint32_t> rgb = gameRulesFor(&party).skills.statLabelRgb(pStat))
-            {
-                statLabelColors[toLowerCopy("CharacterStat" + std::string(pStat) + "Label")] =
-                    0xff000000u | (*rgb & 0xffu) << 16 | (*rgb & 0xff00u) | (*rgb >> 16 & 0xffu);
-            }
-        }
-
         for (size_t resistanceIndex = 0; resistanceIndex < resistances.size(); ++resistanceIndex)
         {
             const char *pResistance = resistances[resistanceIndex];
@@ -9904,20 +9868,11 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             if (const std::optional<CharacterResistanceCut> &cut = cuts[resistanceIndex])
             {
                 resistanceCuts[toLowerCopy("CharacterStat" + std::string(pResistance) + "ResistanceValue")] = *cut;
-
-                if (cut->labelRgb != 0)
-                {
-                    // 0xRRGGBB to the HUD's ABGR.
-                    const std::string labelId =
-                        toLowerCopy("CharacterStat" + std::string(pResistance) + "ResistanceLabel");
-                    statLabelColors[labelId] = 0xff000000u | (cut->labelRgb & 0xffu) << 16
-                        | (cut->labelRgb & 0xff00u) | (cut->labelRgb >> 16 & 0xffu);
-                }
             }
         }
         conditionValue = conditionRow ? Engine::localizeKnown(conditionRow->value) : conditionValue;
         quickSpellValue = quickSpellRow ? Engine::localizeKnown(quickSpellRow->value) : quickSpellValue;
-        ageValue = summary.ageText;
+        ageValue = summary.age ? formatSheetValue(*summary.age) : Engine::tr("N/A");
         levelValue = formatSheetValue(summary.level);
         experienceValue = summary.experienceText;
         canTrainToNextLevel = summary.canTrainToNextLevel;
@@ -11287,11 +11242,6 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             {
                 layoutForRender.textColorAbgr = experienceValueColorAbgr;
             }
-            else if (const auto labelColor = statLabelColors.find(normalizedLayoutId);
-                labelColor != statLabelColors.end())
-            {
-                layoutForRender.textColorAbgr = labelColor->second;
-            }
 
             std::string label = pLayout->labelText;
 
@@ -11308,6 +11258,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                 if (const ClassResourceDefinition *pClassBar = classResourceOf(*pCharacter))
                 {
                     label = Engine::localize(pClassBar->name);
+                    layoutForRender.textColorAbgr = GameplayObsidianColors::abgr(pClassBar->colors[0]);
                 }
             }
 

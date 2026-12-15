@@ -416,6 +416,7 @@ public:
     CombatActorHealthBarRuntime &enemyHealthBars() const;
     void updateEnemyHealthBars(float seconds, std::span<const GameplayCombatFeedbackEvent> events) const;
     const GameSettings &settingsSnapshot() const;
+    bool itemRarityGlowShown() const;
     // Whether the combat log's button and panel show and the log records: the combat_log setting On, or Auto in a
     // ruleset other than Standard in a world that shows it (world.yml combatLog; MM9 does not).
     bool combatLogShown() const;

@@ -332,11 +332,11 @@ settings:
   name: Item rarity glow
   type: select
   options:
+  - [auto, MAW games]
   - ['off', 'Off']
   - [hold, Hold key]
   - [always, Always]
-  desc: Outline items in their rarity colour (rulesets with rarities, such as MAW).
-  game_ruleset: maw
+  desc: Outline items by enchantment or rarity.
 - id: craft_preview
   section: interface
   group: Items
@@ -1118,6 +1118,10 @@ bindings:
   name: Show unidentified items (hold, inventory)
   group: Party & books
   context: inventory
+- id: show_item_rarity
+  name: Show item rarity (hold)
+  group: Party & books
+  context: inventory
 - id: held_item_to_pouch
   name: Held item to the loot pouch (inventory; potions and quest items to their own)
   group: Party & books
@@ -1259,11 +1263,6 @@ bindings:
   name: Knight Charge (a lone Knight)
   group: MAW
   ruleset: maw
-- id: show_item_rarity
-  name: Show item rarity (hold)
-  group: MAW
-  ruleset: maw
-  context: inventory
 - id: show_craftable_stats
   name: Show craftable stats (hold)
   group: MAW

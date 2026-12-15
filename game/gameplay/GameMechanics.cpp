@@ -1750,6 +1750,12 @@ int resolveCharacterSheetBasePrimaryStatValue(
         + resolveCharacterPrimaryStatEquippedItemBonusValue(equippedItemBonuses, rawStatId);
 }
 
+int calendarAge(const Character &character)
+{
+    return character.birthYear == 0 ? 0
+        : CharacterAgeReferenceYear + int(character.playedYears) - int(character.birthYear);
+}
+
 // The original's ageing: from 50, 100 and 150 years a primary stat's own value is scaled, Might and Endurance to
 // 75, 40 and 10 %, Intellect and Personality to 150, 100 and 10 %, Speed and Accuracy to 100, 40 and 10 %; Luck keeps
 // its value (OY-349).
@@ -2798,11 +2804,7 @@ CharacterSheetSummary GameMechanics::buildCharacterSheetSummary(
 
     if (character.birthYear > 0 && character.birthYear <= static_cast<uint32_t>(CharacterAgeReferenceYear))
     {
-        summary.ageText = std::to_string(characterAge(character));
-    }
-    else
-    {
-        summary.ageText = Engine::tr("N/A");
+        summary.age = makeSheetValue(calendarAge(character), characterAge(character));
     }
 
     summary.experienceText = std::to_string(character.experience);
@@ -4374,13 +4376,7 @@ std::optional<std::string> GameMechanics::equipRefusalReason(
 
 int GameMechanics::characterAge(const Character &character)
 {
-    if (character.birthYear == 0)
-    {
-        return std::max(0, character.ageModifier);
-    }
-
-    return std::max(0, CharacterAgeReferenceYear + int(character.playedYears) - int(character.birthYear)
-        + character.ageModifier);
+    return std::max(0, calendarAge(character) + character.ageModifier);
 }
 
 bool GameMechanics::hasWetsuitEquipped(const Character &character)

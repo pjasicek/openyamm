@@ -648,8 +648,6 @@ TEST_CASE("MAW skill popups fill every number for every class line and keep the 
             skills.resistanceCut(party, party.members()[0], "FireResistance");
         REQUIRE(plain);
         CHECK_FALSE(plain->raisedByItem);
-        // The label in the element's colour (zzMaw-Stats.lua:892).
-        CHECK_EQ(plain->labelRgb, 0xff4646u);
         party.member(0)->itemResistanceEnchants.fire = 10;
         const std::optional<CharacterResistanceCut> fire =
             skills.resistanceCut(party, party.members()[0], "FireResistance");

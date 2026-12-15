@@ -868,6 +868,14 @@ TEST_CASE("characters age with the calendar and with magical ageing (OY-349)")
     Character &member = *party.member(0);
     member.birthYear = 1150;
     CHECK_EQ(GameMechanics::characterAge(member), 18);
+    const auto checkAge = [&member](int current, int calendar)
+    {
+        const std::optional<CharacterSheetValue> age = GameMechanics::buildCharacterSheetSummary(member, nullptr).age;
+        REQUIRE(age.has_value());
+        CHECK_EQ(age->actual, current);
+        CHECK_EQ(age->base, calendar);
+    };
+    checkAge(18, 18);
 
     // Forty years of 12 months of 28 days later.
     party.setGameMinutes(40.0f * 12.0f * 28.0f * 24.0f * 60.0f + 60.0f);
@@ -877,6 +885,13 @@ TEST_CASE("characters age with the calendar and with magical ageing (OY-349)")
     // A ghost's touch adds years.
     member.ageModifier = 50;
     CHECK_EQ(GameMechanics::characterAge(member), 108);
+    checkAge(108, 58);
+
+    member.ageModifier = -60;
+    checkAge(0, 58);
+
+    member.birthYear = 0;
+    CHECK_FALSE(GameMechanics::buildCharacterSheetSummary(member, nullptr).age.has_value());
 }
 
 TEST_CASE("vendor stock gated by the world's objectives: a tiered lane shows what the party has earned")

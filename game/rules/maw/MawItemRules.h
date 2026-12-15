@@ -123,19 +123,10 @@ public:
         const ItemDefinition &itemDefinition,
         const StandardItemEnchantTable *pStandardTable,
         const SpecialItemEnchantTable *pSpecialTable) const override;
-    // None: a MAW item's enchantments and special are inspect lines of their own, the special under the stats and
-    // without the "Special:" label, as MAW's tooltip has them (Discord, 2026-11-14).
-    std::string enchantDescription(
-        const InventoryItem &item,
-        const ItemDefinition &itemDefinition,
-        const StandardItemEnchantTable *pStandardTable,
-        const SpecialItemEnchantTable *pSpecialTable,
-        const Character *pViewer) const override;
     // MAW's potion texts (zzAlchemy.lua:429-541, Tooltip.lua:83-130): heal amounts and the aura percents at the
     // potion's power, the Meditation bonus, Transcendence's step.
     std::optional<std::string> itemDescription(const InventoryItem &item, const Character *pViewer) const override;
     std::optional<uint32_t> nameColor(const InventoryItem &item) const override;
-    bool glowsItemRarity() const override;
     bool inventorySearch() const override;
     std::vector<ItemInspectLine> inspectLines(
         const InventoryItem &item,

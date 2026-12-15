@@ -205,6 +205,7 @@ public:
         // GameplayClassInfoView.h).
         bool classInfo = false;
         std::string title;
+        std::optional<uint32_t> titleColorAbgr;
         std::string body;
         CharacterInspectMasteryLine normal = {};
         CharacterInspectMasteryLine expert = {};
