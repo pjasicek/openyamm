@@ -30,9 +30,10 @@ presentation; 6 captures and tests. Each stage updates this note.
   `...BeforeTalents`).
 - **Stage 3 (built).** A bar slot of kind `Talent` (its id: the index in the table) sets
   `GameplayOverlayInteractionState::soloTalentRequested`; the world interaction frame uses it
-  (`useSoloTalent`, GameplayInteractionController.cpp), only when `GameplayScreenRuntime::soloTalents()`, out of
-  turn-based combat, with the member ready and the talent off cooldown. Strikes go through the ordinary party attack
-  with three new optional `PartyAttackConfig` fields (`talentShare`, `talentExtraBlow`, `talentShot`): the ruleset's
+  (`useSoloTalent`, GameplayInteractionController.cpp) when `GameplayScreenRuntime::soloTalents()`, with the member
+  ready and the talent off cooldown. In turn-based combat only Cleave is available as an active talent.
+  Strikes go through the ordinary party attack with three optional `PartyAttackConfig` fields
+  (`talentShare`, `talentExtraBlow`, `talentShot`): the ruleset's
   to-hit, damage, effects and experience; an extra blow plays no sound and pays no recovery, and the extra blows run
   before the one that pays (a recovering member strikes no more). Targets: `pickTalentTargets` (nearest first, in
   reach and arc). Cleave: the crosshair's monster at the full blow, up to four more in ±60° at 60 %. Whirlwind: every

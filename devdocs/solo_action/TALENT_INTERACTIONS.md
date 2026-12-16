@@ -33,9 +33,11 @@ monsters' AI, not who a blow reaches). A monster is in sight when the attack's o
 (`partyAttackActorFacts`' `lineOfSightToParty`: from the party's chest at several heights of the monster, not from
 its feet, which a slope hid), or, with its middle hidden by a door frame, a corner or a stair's edge, a line to
 either side of it (three quarters of its radius out). The talent's blow then takes the monster it was given without
-testing the middle's line again (`resolveUsableActorTarget`). Sweeping Blows sweeps around the monster the Attack
-strikes (`GameplayActionController::partyAttackActorTarget`: the one under the crosshair, else the nearest hostile),
-not only one under the crosshair. `tests/scenarios/rulesets/maw_solo_talent_targets.yml` (outdoors) and
+testing the middle's line again (`resolveUsableActorTarget`). Sweeping Blows uses the melee target chosen after
+battle orders resolve (`PartyAttackConfig::sweepAround`). In turn-based combat Cleave lands immediately from the
+bar or an order. Only its main blow spends initiative, at half melee recovery. Sweeping Blows adds no recovery
+to the ordinary swing. See `tests/scenarios/turn_based/maw_solo_cleave.yml`,
+`tests/scenarios/rulesets/maw_solo_talent_targets.yml` (outdoors) and
 `maw_solo_talent_targets_indoor.yml` (6d01: a room beyond a doorway, a monster round a corner).
 
 **No flinch** (user, 2026-11-16): Sweeping Blows' extra blows and an arrow's Chaining Arrows leaps make the monster

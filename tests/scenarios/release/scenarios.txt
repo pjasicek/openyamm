@@ -8,6 +8,7 @@ turn_based/charmed_actor_attacks.yml
 turn_based/fast_speed_monsters_walk.yml
 turn_based/hidden_attack.yml
 turn_based/item_regeneration.yml
+turn_based/maw_solo_cleave.yml
 turn_based/monster_effects_per_turn.yml
 turn_based/potion_spends_turn.yml
 turn_based/scroll_off_turn.yml

@@ -134,9 +134,6 @@ public:
     // actor under the crosshair, else the nearest hostile the fallback finds): a solo dragon rakes it, or breathes.
     static bool partyAttackTargetInMeleeReach(IGameplayWorldRuntime &world, const GameplayPartyAttackFrameInput &input,
         std::optional<size_t> directActorIndex);
-    // The actor that attack strikes, picked the same way (a solo run's Sweeping Blows sweeps around it).
-    static std::optional<size_t> partyAttackActorTarget(IGameplayWorldRuntime &world,
-        const GameplayPartyAttackFrameInput &input, std::optional<size_t> directActorIndex);
 
     struct AttackCastResult
     {
@@ -221,8 +218,10 @@ public:
     bool preferMelee = false;
         // A talent order (BattleOrderKind::Talent) whose conditions hold: uses the talent now and says whether it was
         // used (learned, off cooldown, a target or a drawn bow where it needs one). Unset, talent orders are passed
-        // over (party runs, turn-based combat, a talent's own blows).
+        // over (party runs, a talent's own blows).
         std::function<bool(const std::string &talentId)> useTalentOrder;
+        // Sweeping Blows needs the actual melee target after orders, before the main blow spends recovery.
+        std::function<void(size_t target)> sweepAround;
     };
 
     struct PartyAttackExecutionResult

@@ -1208,47 +1208,22 @@ struct TalentOrderUse
     bool swingShown = false;
 };
 
-// Sweeping Blows (a melee blow also strikes the nearest others in its arc) for the ordinary attack about to be made:
-// its target is the actor under the crosshair (directActorIndex) or, without one, the nearest hostile the attack
-// takes instead. (Chaining Arrows rides on the arrows themselves: PartyAttackConfig::chainCount.)
+// The ordinary attack has picked a melee target. Strike the nearest others before it pays recovery.
 template <typename StrikeBlow>
-void strikeFollowUpTalentBlows(GameplayScreenRuntime &runtime, IGameplayWorldRuntime &world,
-    const GameplayPartyAttackFrameInput &attackInput, std::optional<size_t> directActorIndex, bool bowDrawn,
-    StrikeBlow strike)
+void strikeFollowUpTalentBlows(IGameplayWorldRuntime &world, const GameplayPartyAttackFrameInput &attackInput,
+    const Character &member, size_t target, StrikeBlow strike)
 {
-    Party *pParty = world.party();
-    const Character *pMember = pParty != nullptr ? pParty->activeMember() : nullptr;
-    if (pMember == nullptr || !GameMechanics::canTakeGameplayAction(*pMember) || !runtime.soloTalents() || bowDrawn)
-    {
-        return;
-    }
-    const int rank = talentRank(*pMember, "sweeping_blows");
+    const int rank = talentRank(member, "sweeping_blows");
     const TalentDefinition *pTalent = rank > 0 ? soloTalentTable().find("sweeping_blows") : nullptr;
     if (pTalent == nullptr)
     {
         return;
     }
-    const std::optional<size_t> target =
-        GameplayActionController::partyAttackActorTarget(world, attackInput, directActorIndex);
-    const std::optional<GameplayPartyAttackActorFacts> facts =
-        target ? world.partyAttackActorFacts(*target, false) : std::nullopt;
-    if (!facts)
-    {
-        return;
-    }
-    const GameplayWorldPoint party = attackInput.partyPosition;
-    const float targetDistance = std::max(0.0f,
-        std::hypot(facts->position.x - party.x, facts->position.y - party.y) - float(facts->radius));
     constexpr float MeleeReach = 407.2f;
-    if (targetDistance > MeleeReach)
-    {
-        return;
-    }
-
     const size_t extra = size_t(std::max(1, int(pTalent->perRank) * rank));
     std::vector<size_t> beside = collectTalentTargets(world, attackInput, MeleeReach, pTalent->arc, extra + 1);
-    beside.erase(std::remove(beside.begin(), beside.end(), *target), beside.end());
-    const float share = talentSkillShare(*pTalent, *pMember);
+    std::erase(beside, target);
+    const float share = talentSkillShare(*pTalent, member);
     for (size_t index = 0; index < beside.size() && index < extra; ++index)
     {
         strike(TalentBlow{.actorIndex = beside[index], .share = share, .extra = true, .noHitReaction = true});
@@ -1288,7 +1263,9 @@ GameplayActionController::PartyAttackExecutionResult executePartyAttack(
 
     TurnBasedCombatRuntime &turnBasedCombatRuntime = runtime.turnBasedCombatRuntime();
     const bool spin = pTalentBlow != nullptr && pTalentBlow->spin;
-    if (turnBasedCombatRuntime.active() && !spin)
+    // Whirlwind pays for its spins together. Cleave and Sweeping Blows pay only on the main blow.
+    const bool spendsTurn = turnBasedCombatRuntime.active() && !spin && (pTalentBlow == nullptr || !pTalentBlow->extra);
+    if (spendsTurn)
     {
         if (turnBasedCombatRuntime.stage() == TurnBasedCombatStage::Movement)
         {
@@ -1328,17 +1305,16 @@ GameplayActionController::PartyAttackExecutionResult executePartyAttack(
         : currentHit.kind == GameplayWorldHitKind::Actor && currentHit.actor
             ? std::optional<size_t>(currentHit.actor->actorIndex)
             : std::nullopt;
-    // A solo run's Sweeping Blows: extra blows on the monsters beside the target, struck before the blow that pays
-    // the recovery (a recovering member strikes no more).
-    if (pTalentBlow == nullptr && runtime.soloTalents() && !turnBasedCombatRuntime.active())
+    const bool soloAttack = pTalentBlow == nullptr && runtime.soloTalents();
+    const auto sweepAround = [&](size_t target)
     {
-        strikeFollowUpTalentBlows(runtime, *pWorldRuntime, partyAttackInput, directActorIndex, bowDrawn,
+        strikeFollowUpTalentBlows(*pWorldRuntime, partyAttackInput, *pParty->activeMember(), target,
             [&](const TalentBlow &blow)
             {
                 executePartyAttack(runtime, spellService, partyAttackInput, standardHoverInput, targetQueries, decision,
                     GameplayWorldHit{}, false, &blow);
             });
-    }
+    };
 
     // Shown in combat messages, in the interface language.
     const std::string directTargetName =
@@ -1415,9 +1391,8 @@ GameplayActionController::PartyAttackExecutionResult executePartyAttack(
             .chainRadius = chainRadius,
             .preferBow = bowDrawn && !spin,
             .preferMelee = (runtime.soloRun() && !bowDrawn) || spin,
-            .useTalentOrder = pTalentBlow == nullptr && runtime.soloTalents() && !turnBasedCombatRuntime.active()
-                ? useTalentOrder
-                : std::function<bool(const std::string &)>{},
+            .useTalentOrder = soloAttack ? useTalentOrder : std::function<bool(const std::string &)>{},
+            .sweepAround = soloAttack && !bowDrawn ? sweepAround : std::function<void(size_t)>{},
         });
 
     if (pProjectiles != nullptr && attackResult.actionPerformed
@@ -1448,7 +1423,7 @@ GameplayActionController::PartyAttackExecutionResult executePartyAttack(
             : (mode == CharacterAttackMode::None || mode == CharacterAttackMode::Wand
                 ? GameplayScreenRuntime::ViewModelAction::Cast : GameplayScreenRuntime::ViewModelAction::Shot));
     }
-    if (turnBasedCombatRuntime.active() && attackResult.actionPerformed && !spin)
+    if (spendsTurn && attackResult.actionPerformed)
     {
         turnBasedCombatRuntime.applyPlayerAction(
             *pParty,
@@ -1456,7 +1431,7 @@ GameplayActionController::PartyAttackExecutionResult executePartyAttack(
             attackResult.attack.recoverySeconds);
     }
     // A member whose battle orders hold passes the turn, as the Pass key does.
-    else if (turnBasedCombatRuntime.active() && attackResult.held && !spin)
+    else if (spendsTurn && attackResult.held)
     {
         runtime.passTurnBasedTurn();
     }
@@ -1649,12 +1624,17 @@ std::string useSoloTalent(GameplayScreenRuntime &runtime, GameplaySpellService &
     IGameplayWorldRuntime *pWorld = runtime.worldRuntime();
     Party *pParty = pWorld != nullptr ? pWorld->party() : nullptr;
     const SoloTalentTable &table = soloTalentTable();
-    if (pParty == nullptr || !runtime.soloTalents() || talentIndex >= table.talents().size()
-        || runtime.turnBasedCombatRuntime().active())
+    if (pParty == nullptr || !runtime.soloTalents() || talentIndex >= table.talents().size())
     {
         return {};
     }
     const TalentDefinition &talent = table.talents()[talentIndex];
+    TurnBasedCombatRuntime &turns = runtime.turnBasedCombatRuntime();
+    if (turns.active() && (talent.id != "cleave" || soloBowDrawn(runtime, pParty->activeMember())
+            || !turns.beginPlayerActionOrFinishMovement(*pParty)))
+    {
+        return {};
+    }
     Character *pMember = pParty->activeMember();
     const int rank = pMember != nullptr ? talentRank(*pMember, talent.id) : 0;
     if (pMember == nullptr || rank <= 0 || talent.kind != TalentKind::Active)
@@ -1705,7 +1685,7 @@ std::string useSoloTalent(GameplayScreenRuntime &runtime, GameplaySpellService &
         : pOrder != nullptr            ? pOrder->recoverySpent
                                        : 0.0f;
     // A battle order's talent strikes now, as one landing at its own clip's blow does.
-    const bool landNow = atBlow || pOrder != nullptr;
+    const bool landNow = atBlow || pOrder != nullptr || turns.active();
     const float recoveryScale = talent.recovery / 100.0f;
     const auto blow = [&](std::optional<size_t> actor, float share, bool extra, bool shot)
     {
@@ -1770,11 +1750,14 @@ std::string useSoloTalent(GameplayScreenRuntime &runtime, GameplaySpellService &
         constexpr float Reach = 407.2f;
         const size_t limit = size_t(std::max(1, talent.targets));
         std::vector<size_t> targets = collectTalentTargets(*pWorld, attackInput, Reach, talent.arc, limit);
+        // A distant crosshair target must not spend the turn or displace a monster in reach.
         if (crosshairActor)
         {
-            targets.erase(std::remove(targets.begin(), targets.end(), *crosshairActor), targets.end());
-            targets.insert(targets.begin(), *crosshairActor);
-            targets.resize(std::min(targets.size(), limit));
+            const auto aimed = std::find(targets.begin(), targets.end(), *crosshairActor);
+            if (aimed != targets.end())
+            {
+                std::rotate(targets.begin(), aimed, aimed + 1);
+            }
         }
         if (targets.empty())
         {

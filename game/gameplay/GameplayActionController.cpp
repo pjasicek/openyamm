@@ -1758,13 +1758,6 @@ bool GameplayActionController::partyAttackTargetInMeleeReach(IGameplayWorldRunti
     return target && actorDistanceFromParty(*target, party) <= CharacterMeleeAttackDistance;
 }
 
-std::optional<size_t> GameplayActionController::partyAttackActorTarget(IGameplayWorldRuntime &world,
-    const GameplayPartyAttackFrameInput &input, std::optional<size_t> directActorIndex)
-{
-    const std::optional<PartyAttackActorFacts> target = partyAttackActorTargetFacts(world, input, directActorIndex);
-    return target ? std::optional<size_t>(target->actorIndex) : std::nullopt;
-}
-
 void GameplayActionController::updateCooldowns(GameplayScreenState &screenState, float deltaSeconds)
 {
     if (deltaSeconds <= 0.0f)
@@ -2140,6 +2133,10 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
 
     if (attackMode == CharacterAttackMode::Melee && target && targetInMeleeRange)
     {
+        if (config.sweepAround)
+        {
+            config.sweepAround(target->actorIndex);
+        }
         attack = GameMechanics::resolveCharacterAttackAgainstArmorClass(
             *pAttacker,
             config.pItemTable,
