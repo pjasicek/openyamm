@@ -1791,10 +1791,7 @@ msgid ""
 "Find Verhoffin's Diary.\n"
 "\n"
 "Go to the Verhoffin Ruins on the Isle of Ashes and recover Verhoffin's Diary.  Return to Johannes Bem in Thjorgard when you are finished."
-msgstr ""
-"Trova il diario di Verhoffin.\n"
-"\n"
-"Vai alle Rovine di Verhoffin sull’Isola delle Ceneri e recupera il diario di Verhoffin. Quando l’avrai trovato, torna da Johannes Bem a Thjorgard."
+msgstr "Trova il diario di Verhoffin.\n\nVai alle Rovine di Verhoffin su Isle of Ashes e recupera il diario di Verhoffin. Quando l’avrai trovato, torna da Johannes Bem a Thjorgard."
 
 #: assets_dev/worlds/mm9/data_tables/english/quests_overlay.txt:365
 msgid ""
@@ -2071,10 +2068,7 @@ msgid ""
 "Search for anyone living on this island.\n"
 "\n"
 "The Isle of Ashes is supposed to be uninhabited, but there may be someone here who would help you."
-msgstr ""
-"Cerca qualcuno che viva sull’isola.\n"
-"\n"
-"L’Isola delle Ceneri dovrebbe essere disabitata, ma forse qui c’è qualcuno che può aiutarti."
+msgstr "Cerca qualcuno che viva sull’isola.\n\nIsle of Ashes dovrebbe essere disabitata, ma forse qui c’è qualcuno che può aiutarti."
 
 #: assets_dev/worlds/mm9/data_tables/english/quests_overlay.txt:50
 msgid ""
@@ -2728,8 +2722,7 @@ msgstr "Tillhygge"
 #: assets_dev/worlds/mm9/data_tables/items.txt:145
 msgid ""
 "Tillhygge was unearthed on the Isle of Ashes in 75 AC when a group of Scavengers were picking through the remains of Verhoffin's Tower.  When they returned to the mainland, they claimed it to be haunted by the ghost of Verhoffin himself and soon sold the axe. (Effects: +10 Might, +30 Accuracy, +5 Repair Item, +5 disease damage per hit)"
-msgstr ""
-"Tillhygge fu rinvenuta sull’Isola delle Ceneri nel 75 d.C. da un gruppo di cercatori che frugava tra i resti della torre di Verhoffin. Tornati sulla terraferma, sostennero che il fantasma di Verhoffin infestasse l’ascia e se ne liberarono vendendola. (Effetti: +10 Forza, +30 Precisione, +5 Riparazione oggetti, +5 danni da malattia per colpo)"
+msgstr "Tillhygge fu rinvenuta su Isle of Ashes nel 75 d.C. da un gruppo di cercatori che frugava tra i resti della torre di Verhoffin. Tornati sulla terraferma, sostennero che il fantasma di Verhoffin infestasse l’ascia e se ne liberarono vendendola. (Effetti: +10 Forza, +30 Precisione, +5 Riparazione oggetti, +5 danni da malattia per colpo)"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:146
 msgid "Kraftig Bage"
@@ -6733,21 +6726,7 @@ msgid ""
 "M Isle of Ashes Tu Thjorgard W Drangheim Th Sturmford F Guberland Sa Lindisfarne Su Frosgard\n"
 "FROM: Lindisfarne\n"
 "M Drangheim Tu Sturmford W Guberland Th No Boat F Thronheim Sa Thjorgard Su No Boat"
-msgstr ""
-"DA: Thjorgard\n"
-"Lu: Sturmford Ma: Drangheim Me: Frosgard Gi: Guberland Ve: Lindisfarne Sa: Isola delle Ceneri Do: Thronheim\n"
-"DA: Sturmford\n"
-"Lu: Niente Ma: Drangheim Me: Niente Gi: Drangheim Ve: Drangheim Sa: Drangheim Do: Drangheim\n"
-"DA: Drangheim\n"
-"Lu: Guberland Ma: Sturmford Me: Guberland Gi: Niente Ve: Sturmford Sa: Guberland Do: Niente\n"
-"DA: Guberland\n"
-"Lu: Lindisfarne Ma: Isola delle Ceneri Me: Thronheim Gi: Thjorgard Ve: Frosgard Sa: Drangheim Do: Sturmford\n"
-"DA: Frosgard\n"
-"Lu: Lindisfarne Ma: Thronheim Me: Sturmford Gi: Guberland Ve: Thjorgard Sa: Niente Do: Drangheim\n"
-"DA: Thronheim\n"
-"Lu: Isola delle Ceneri Ma: Thjorgard Me: Drangheim Gi: Sturmford Ve: Guberland Sa: Lindisfarne Do: Frosgard\n"
-"DA: Lindisfarne\n"
-"Lu: Drangheim Ma: Sturmford Me: Guberland Gi: Niente Ve: Thronheim Sa: Thjorgard Do: Niente"
+msgstr "DA: Thjorgard\nLu: Sturmford Ma: Drangheim Me: Frosgard Gi: Guberland Ve: Lindisfarne Sa: Isle of Ashes Do: Thronheim\nDA: Sturmford\nLu: Niente Ma: Drangheim Me: Niente Gi: Drangheim Ve: Drangheim Sa: Drangheim Do: Drangheim\nDA: Drangheim\nLu: Guberland Ma: Sturmford Me: Guberland Gi: Niente Ve: Sturmford Sa: Guberland Do: Niente\nDA: Guberland\nLu: Lindisfarne Ma: Isle of Ashes Me: Thronheim Gi: Thjorgard Ve: Frosgard Sa: Drangheim Do: Sturmford\nDA: Frosgard\nLu: Lindisfarne Ma: Thronheim Me: Sturmford Gi: Guberland Ve: Thjorgard Sa: Niente Do: Drangheim\nDA: Thronheim\nLu: Isle of Ashes Ma: Thjorgard Me: Drangheim Gi: Sturmford Ve: Guberland Sa: Lindisfarne Do: Frosgard\nDA: Lindisfarne\nLu: Drangheim Ma: Sturmford Me: Guberland Gi: Niente Ve: Thronheim Sa: Thjorgard Do: Niente"
 
 #: assets_dev/worlds/mm9/data_tables/readable_items.txt:33
 msgid ""
@@ -6793,13 +6772,7 @@ msgid ""
 "Once they are all slain and come here to Arslegard that fool Hanndl will not let them in.  I've made certain that their names never appear on the Dead Roll.  He'll be forced to send them through the Dark Passageway to get a Writ of Fate.  Hanndl is too cranky to want to figure out why they have shown up.\n"
 "I'll be waiting for them there, disguised as Igrid.  I shall give them a foolish task to make them think they've earned the Writ of Fate that they find.  Of course like Tamur Leng's, that Writ will be false.\n"
 "Once Krohn finds out the mess I've made, he'll be forced to deal with me.  When he arrives, I will take him to the Hall of Storms.  I will pull the lever, and encase him in the Frost Shell.  Then victory shall be mine."
-msgstr ""
-"Metterò su carta questi progetti, così che Krohn possa sapere chi lo ha infine sconfitto. Gli mostrerò questo scritto quando egli entrerà nella sala delle tempeste, al livello superiore della tomba dei mille terrori. Gli permetterò di leggerlo mentre io attiverò l'interruttore che lo imprigionerà nel guscio di gelo: non farà neppure in tempo a pensare di doverne uscire, l'ho già sperimentato su alcuni dei terrori della tomba. Sono rimasti bloccati così bene che neppure io sono riuscito a liberarli.\n"
-"Quando Krohn sarà in trappola, prenderò Fre come moglie e modellerò il mondo secondo i miei desideri. Finiranno i giorni della gentilezza nei confronti dei mortali: tutti saranno ridotti in schiavitù e dovranno servirmi! Dopotutto, chi sono gli dei? Non sono coloro che dovrebbero dominare?\n"
-"Il mio piano procede per il meglio: quei pazzi sono salpati a bordo della barca e, \"misteriosamente\", sono finiti sull'Isola delle Ceneri... E chi hanno trovato qui? Una vecchia donna di nome Yrsa il Troll! Che naturalmente non esiste! Ho scelto quella forma per evitare che mi riconoscessero mentre comunicavo il loro presunto destino. Anche quello stupido di Tamur Leng ha abboccato all'amo e su mio invito il consiglio ha inviato il suo consigliere, Forad Darre, alla battaglia di Yorwick.\n"
-"Quando tutti saranno morti e arriveranno qui ad Arslegard, quello stupido di Hanndl non li lascerà entrare: ho fatto in modo che i loro nomi non compaiano mai sull'elenco della morte. Egli sarà pertanto costretto a inviarli nel passaggio oscuro, alla ricerca di un mandato del destino. Hanndl è troppo stupido per intuire il motivo della loro presenza.\n"
-"Io sarò là ad attenderli, travestito da Igrid: darò loro un compito assurdo da portare a termine, che gli farà credere di essersi guadagnati il mandato del destino. Naturalmente anche questo, come quello di Tamur Leng, sarà falso.\n"
-"Quando Krohn scoprirà quello che ho fatto, sarà costretto a scendere a patti con me: non appena arriverà lo condurrò nella sala delle tempeste e lo imprigionerò. Allora il trionfo sarà mio."
+msgstr "Metterò su carta questi progetti, così che Krohn possa sapere chi lo ha infine sconfitto. Gli mostrerò questo scritto quando egli entrerà nella sala delle tempeste, al livello superiore della tomba dei mille terrori. Gli permetterò di leggerlo mentre io attiverò l'interruttore che lo imprigionerà nel guscio di gelo: non farà neppure in tempo a pensare di doverne uscire, l'ho già sperimentato su alcuni dei terrori della tomba. Sono rimasti bloccati così bene che neppure io sono riuscito a liberarli.\nQuando Krohn sarà in trappola, prenderò Fre come moglie e modellerò il mondo secondo i miei desideri. Finiranno i giorni della gentilezza nei confronti dei mortali: tutti saranno ridotti in schiavitù e dovranno servirmi! Dopotutto, chi sono gli dei? Non sono coloro che dovrebbero dominare?\nIl mio piano procede per il meglio: quei pazzi sono salpati a bordo della barca e, \"misteriosamente\", sono finiti su Isle of Ashes... E chi hanno trovato qui? Una vecchia donna di nome Yrsa il Troll! Che naturalmente non esiste! Ho scelto quella forma per evitare che mi riconoscessero mentre comunicavo il loro presunto destino. Anche quello stupido di Tamur Leng ha abboccato all'amo e su mio invito il consiglio ha inviato il suo consigliere, Forad Darre, alla battaglia di Yorwick.\nQuando tutti saranno morti e arriveranno qui ad Arslegard, quello stupido di Hanndl non li lascerà entrare: ho fatto in modo che i loro nomi non compaiano mai sull'elenco della morte. Egli sarà pertanto costretto a inviarli nel passaggio oscuro, alla ricerca di un mandato del destino. Hanndl è troppo stupido per intuire il motivo della loro presenza.\nIo sarò là ad attenderli, travestito da Igrid: darò loro un compito assurdo da portare a termine, che gli farà credere di essersi guadagnati il mandato del destino. Naturalmente anche questo, come quello di Tamur Leng, sarà falso.\nQuando Krohn scoprirà quello che ho fatto, sarà costretto a scendere a patti con me: non appena arriverà lo condurrò nella sala delle tempeste e lo imprigionerò. Allora il trionfo sarà mio."
 
 #: assets_dev/worlds/mm9/data_tables/readable_items.txt:350
 msgid ""
@@ -9040,8 +9013,7 @@ msgstr "Abbiate cura di voi, figli miei."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC103.rude:1
 msgid ""
 "The sea gets dangerous around the Isle of Ashes.  Take care if you should sail near that place."
-msgstr ""
-"Il mare intorno all'Isola delle Ceneri è molto pericoloso: fate attenzione se navigate da quelle parti."
+msgstr "Il mare intorno a Isle of Ashes è molto pericoloso: fate attenzione se navigate da quelle parti."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC103.rude:2 assets_dev/worlds/mm9/dialogue/rude/NPC209.rude:3 assets_dev/worlds/mm9/dialogue/rude/NPC257.rude:2
 msgid "Climb aboard!"
@@ -15337,8 +15309,7 @@ msgstr ""
 #: assets_dev/worlds/mm9/dialogue/rude/NPC2.rude:32
 msgid ""
 "This is the Isle of Ashes.  This is where Verhoffin's Tower stood.  Now it is all a mess of ruins, and a dangerous place to boot."
-msgstr ""
-"Questa è l'Isola delle Ceneri, dove un tempo sorgeva la torre di Verhoffin. Ora sono rimaste solo rovine, è un luogo pericoloso da visitare."
+msgstr "Questa è Isle of Ashes, dove un tempo sorgeva la torre di Verhoffin. Ora sono rimaste solo rovine, è un luogo pericoloso da visitare."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC2.rude:33
 msgid "I don't know anything.  I've never been here before."
@@ -16744,7 +16715,7 @@ msgstr ""
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC239.rude:1
 msgid "We've been to see Yrsa the Troll on the Isle of Ashes."
-msgstr "Siamo venuti per vedere Yrsa il Troll dell'Isola delle Ceneri."
+msgstr "Siamo venuti per vedere Yrsa il Troll di Isle of Ashes."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC239.rude:10
 msgid ""
@@ -19986,8 +19957,7 @@ msgstr "Parlaci del Grande Cataclisma."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC31.rude:1
 msgid ""
 "The Great Cataclysm is when Verhoffin cast his spell atop his castle in the Isle of Ashes that nearly destroyed us all!"
-msgstr ""
-"Il Grande Cataclisma si è verificato quando Verhoffin ha lanciato un potente incantesimo dalla sommità della sua torre sull'Isola delle Ceneri. Il mondo è stato a un passo dalla distruzione totale!"
+msgstr "Il Grande Cataclisma si è verificato quando Verhoffin ha lanciato un potente incantesimo dalla sommità della sua torre su Isle of Ashes. Il mondo è stato a un passo dalla distruzione totale!"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC31.rude:3
 msgid "How do I visit Arslegard?"
@@ -21456,13 +21426,12 @@ msgstr ""
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC338.rude:4
 msgid "Why the Isle of Ashes?"
-msgstr "Perché sull'Isola delle Ceneri?"
+msgstr "Perché su Isle of Ashes?"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC338.rude:5
 msgid ""
 "I am rather fond of the Capstone of Order, a magical device that insures orderliness.  It seems to have fallen from Arslegard and landed in Guberland.  Go to The Gathering in Guberland, retrieve the Capstone, and take it to the Isle of Ashes."
-msgstr ""
-"Sono molto preoccupato per la pietra dell'ordine, un oggetto magico che assicura l'ordine delle cose. Sembra che sia caduta da Arslegard, finendo a Guberland. Andate all'adunanza, recuperate la pietra dell'ordine e portatela sull'Isola delle Ceneri."
+msgstr "Sono molto preoccupato per la pietra dell'ordine, un oggetto magico che assicura l'ordine delle cose. Sembra che sia caduta da Arslegard, finendo a Guberland. Andate all'adunanza, recuperate la pietra dell'ordine e portatela su Isle of Ashes."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC338.rude:6
 msgid "We've come seeking a Writ of Fate."
@@ -23134,8 +23103,7 @@ msgstr "Accidenti, siete proprio fastidiosi! Lasciatemi in pace!"
 #: assets_dev/worlds/mm9/dialogue/rude/NPC4.rude:2
 msgid ""
 "Somewhere on the Isle of Ashes, inside the ruins of Verhoffin's Tower is his diary.  We are very interested in what the diary might contain regarding what he did.  Retrieve this for us, and you shall become Mages."
-msgstr ""
-"Da qualche parte, sull'Isola delle Ceneri, dentro le rovine della torre di Verhoffin, si trova il suo diario. Probabilmente al suo interno si trovano delle spiegazioni su ciò che è accaduto: portateci quel manufatto e potrete diventare dei maghi."
+msgstr "Da qualche parte, su Isle of Ashes, dentro le rovine della torre di Verhoffin, si trova il suo diario. Probabilmente al suo interno si trovano delle spiegazioni su ciò che è accaduto: portateci quel manufatto e potrete diventare dei maghi."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC4.rude:2
 msgid "We have one of those."
@@ -27893,8 +27861,7 @@ msgstr "A più tardi."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC76.rude:9
 msgid ""
 "She spoke to me when we spent the night on the Isle of Ashes.  She said that a time would soon come when I would fight bravely."
-msgstr ""
-"Mi ha parlato quando abbiamo dormito sull'Isola delle Ceneri. Ha detto che presto sarebbe arrivato il giorno in cui avrei combattuto con coraggio."
+msgstr "Mi ha parlato quando abbiamo dormito su Isle of Ashes. Ha detto che presto sarebbe arrivato il giorno in cui avrei combattuto con coraggio."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC77.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC77.rude:5
 msgid "If you have the skill."
@@ -29349,8 +29316,7 @@ msgstr "Trova il diario di Verhoffin."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:121
 msgid ""
 "Go to the Verhoffin Ruins on the Isle of Ashes and recover Verhoffin's Diary.  Return to Johannes Bem in Thjorgard when you are finished."
-msgstr ""
-"Vai alle Rovine di Verhoffin sull’Isola delle Ceneri e recupera il diario di Verhoffin. Quando l’avrai trovato, torna da Johannes Bem a Thjorgard."
+msgstr "Vai alle Rovine di Verhoffin su Isle of Ashes e recupera il diario di Verhoffin. Quando l’avrai trovato, torna da Johannes Bem a Thjorgard."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:122
 msgid "Become a Lich."
@@ -29610,8 +29576,7 @@ msgstr "Cerca tutti gli esseri viventi presenti sull'isola."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:2
 msgid ""
 "The Isle of Ashes is supposed to be uninhabited, but there may be someone here who would help you."
-msgstr ""
-"L'Isola delle Ceneri dovrebbe essere disabitata, ma forse potrai trovare qualcuno in grado di aiutarti."
+msgstr "Isle of Ashes dovrebbe essere disabitata, ma forse potrai trovare qualcuno in grado di aiutarti."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:20
 msgid ""
@@ -30093,8 +30058,7 @@ msgstr ""
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:76
 msgid ""
 "Find a way to lure Njam into the Tomb of a Thousand Terrors.  Once there, find a way to imprison Njam the Meddler."
-msgstr ""
-"Trova la pietra dell'ordine nelle rovine della torre di Verhoffin, sull'isola di Ashes, e portala nella tomba dei mille terrori. Una volta giunto qui, trova un modo per imprigionare Njam l'Impiccione."
+msgstr "Trova la pietra dell'ordine nelle rovine della torre di Verhoffin, su Isle of Ashes, e portala nella tomba dei mille terrori. Una volta giunto qui, trova un modo per imprigionare Njam l'Impiccione."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:76
 msgid "Imprison Njam the Meddler in the Tomb of 1000 Terrors."
@@ -30823,7 +30787,7 @@ msgstr "Promosso a mago."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:4
 msgid "Escaped Isle of Ashes."
-msgstr "Sei fuggito dall'Isola delle Ceneri."
+msgstr "Sei fuggito da Isle of Ashes."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:41
 msgid "Placed Orb in Thjorgard."

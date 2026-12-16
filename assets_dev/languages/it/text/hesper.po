@@ -2570,7 +2570,7 @@ msgstr ""
 #: assets_dev/worlds/hesper/events/maps/hh_d02.lua:51 assets_dev/worlds/hesper/events/maps/hh_d02.lua:53 assets_dev/worlds/hesper/events/maps/hh_d05.lua:52
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:54
 msgid "Cinder Reach"
-msgstr "Distesa Cinerea"
+msgstr "Cinder Reach"
 
 #: assets_dev/worlds/hesper/events/maps/hh_d01.lua:29 assets_dev/worlds/hesper/events/maps/hh_d01.lua:35 assets_dev/worlds/hesper/events/maps/hh_d04.lua:289
 #: assets_dev/worlds/hesper/events/maps/hh_d04.lua:296

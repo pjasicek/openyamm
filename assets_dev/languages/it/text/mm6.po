@@ -1844,7 +1844,7 @@ msgstr "+20 di resistenza alla Magia temporanea"
 
 #: assets_dev/worlds/mm6/events/maps/oute2.lua:178
 msgid "Welcome to Misty Islands"
-msgstr "Benvenuti alle Isole Nebbiose"
+msgstr "Benvenuti alle Misty Islands"
 
 #: assets_dev/worlds/mm6/events/maps/oute2.lua:276 assets_dev/worlds/mm6/events/maps/oute2.lua:287 assets_dev/worlds/mm6/events/maps/oute2.lua:298
 #: assets_dev/worlds/mm6/events/maps/oute2.lua:309 assets_dev/worlds/mm6/events/maps/oute2.lua:320 assets_dev/worlds/mm6/events/maps/oute2.lua:331
@@ -1904,7 +1904,7 @@ msgstr "+10 Forza temporanea"
 
 #: assets_dev/worlds/mm6/events/maps/oute3.lua:126
 msgid "Welcome to New Sorpigal"
-msgstr "Benvenuti a Nuova Sorpigal"
+msgstr "Benvenuti a New Sorpigal"
 
 #: assets_dev/worlds/mm6/events/maps/oute3.lua:364 assets_dev/worlds/mm6/events/maps/oute3.lua:366
 msgid "Rock"
