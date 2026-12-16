@@ -1,0 +1,34 @@
+id: rulesets.potion_list_key_with_rings
+title: "Quick items - with the quick item rings on, the Potion List key still opens the basebar's potion popup"
+world: mm6
+mode: faithful
+tags: [rulesets, potions]
+# Issue 193: with the rings on, the Potions key opens the active member's ring, and only the basebar's button opened the
+# potion list. The Potion List key (potion_popup, unbound by default) opens the list whatever the rings setting.
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      quick_item_rings: true
+  - assert:
+      quick_item_popup: {kind: none}
+      quick_item_ring: {open: false}
+  # The Potions key opens the ring, not the list.
+  - press_action: {action: quick_item_wheel}
+  - assert:
+      quick_item_popup: {kind: none}
+      quick_item_ring: {open: true, member_index: 0}
+  # The Potion List key closes the ring and opens the list, and closes it again.
+  - press_action: {action: potion_popup}
+  - assert:
+      quick_item_popup: {kind: potions, member_index: 0}
+      quick_item_ring: {open: false}
+  - press_action: {action: potion_popup}
+  - assert:
+      quick_item_popup: {kind: none}
+  # The Scrolls key switches to the scroll list, the Potion List key back to the potions.
+  - press_action: {action: scroll_popup}
+  - assert:
+      quick_item_popup: {kind: scrolls, member_index: 0}
+  - press_action: {action: potion_popup}
+  - assert:
+      quick_item_popup: {kind: potions, member_index: 0}

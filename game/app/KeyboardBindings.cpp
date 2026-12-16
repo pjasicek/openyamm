@@ -159,6 +159,8 @@ const std::array<KeyboardBindingDefinition, KeyboardActionCount> KeyboardBinding
         KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_V, 0}, true},
     {KeyboardAction::ScrollPopup, "scroll_popup", Engine::trNoop("Scrolls"), KeyboardBindingPage::Hidden,
         KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_T, 0}, true},
+    {KeyboardAction::PotionPopup, "potion_popup", Engine::trNoop("Potion List"), KeyboardBindingPage::Hidden,
+        KeyboardBindingColumn::Left, 0, {}, true},
     // One quick-use key for the active member's first slot; the other slots are bound on demand (user, 2026-10-25).
     {KeyboardAction::QuickItem1, "quick_item_1", Engine::trNoop("Quick Potion (Slot 1)"), KeyboardBindingPage::Hidden,
         KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_N, 0}, true},

@@ -44,7 +44,7 @@ PROFILES = {"desktop": ("bc7", ROOT / "assets_dev"), "android": ("astc_4x4", ROO
 # Bump when the cooker's output for the same inputs changes (see cook_surface_textures.COOK_REVISION).
 COOK_REVISION = 2
 FACE_COLUMNS = 8
-FACE_FRAME = re.compile(r"^(\d?[a-z]+(?:\d\d-)?)(\d\d)$")
+FACE_FRAME = re.compile(r"^(\d?[a-z]+(?:\d{1,2}-)?)(\d\d)$")
 MIN_FACE_FRAMES = 40
 
 

@@ -194,6 +194,8 @@ Settings and keys:
   settings start with the rings off.
 - **Potions (V):** still the `quick_item_wheel` binding. It opens the potion popup, or the ring when the rings are on.
 - **Scrolls (T):** the new `scroll_popup` binding.
+- **Potion list (unbound):** `potion_popup` opens the potion popup also with the rings on (issue #193, a Steam Deck
+  player who wanted both lists on keys). Every letter is taken, so it has no default key.
 
 Tests:
 - **Unit tests:** `QuickItemSlotTests.cpp` covers the listing, the exact-power lookup and the preview.

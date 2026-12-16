@@ -104690,6 +104690,11 @@ msgid ""
 msgstr ""
 "Lektvary (seznam lektvarů; se zapnutými kruhy rychlých předmětů kruh aktivní postavy)"
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1323
+msgid "Potion list (also with the quick item rings on)"
+msgstr "Seznam lektvarů (i se zapnutými kruhy rychlých předmětů)"
+
 # machine translation (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1300
 msgid "Scrolls (the scroll list)"
@@ -105697,6 +105702,11 @@ msgstr "Lektvary"
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayQuickItems.cpp:1294 game/ui/GameplaySoloBarSelector.cpp:101
 msgid "Scrolls"
 msgstr "Svitky"
+
+# machine translation (Codex), review
+#: game/app/KeyboardBindings.cpp:162
+msgid "Potion List"
+msgstr "Seznam lektvarů"
 
 # machine translation (Claude), review
 #: game/app/KeyboardBindings.cpp:163

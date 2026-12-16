@@ -141,7 +141,7 @@ const std::vector<StepKeys> &stepKeyTable()
 {
     static const std::vector<StepKeys> table = {
         {ScenarioStepKind::NewGameFlow, {"start_map", "continent", "member_count", "party", "ruleset", "party_pouches",
-            "smart_click",
+            "smart_click", "quick_item_rings",
             // recorded:
             "continent_id", "continent_key", "continent_name", "source"}},
         {ScenarioStepKind::LoadMap, {"map", "pos", "direction_degrees",

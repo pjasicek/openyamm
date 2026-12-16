@@ -71,3 +71,14 @@ Use `install.py`'s `npc_picture` on frame 01 for guild pictures. The cooker now 
 Run `tools/cook_ui_textures.py` for desktop and again with `--profile android`, then `--verify` to check both.
 See [HUD art](../../../../devdocs/ASSET_COOKING_PLAN.md#10-hud-art-obsidian-illustrations-and-portrait-face-sets-implemented-2026-10-11)
 for the release PNG selection.
+
+## Contributed dolls (2026-12-16)
+
+`PC dolls 2.zip` supersedes the pilot bodies and hands for MM9 PC05–09 and PC11. PC09 and PC11 now use
+the 262×648 pc01 layout (30, −33). PC11 shares PC56's arms and has its own finger layer. The same delivery
+replaces MM7 pc31–34, MM9 PC41's open arms and the bodies of PC52–59. All 448 supplied face frames matched
+the installed PNGs. The two extras excluded on 2026-12-15 are unchanged.
+
+`minotaur_woman.zip` v1.2.2 is part of the base table (MM8 rows 83–84, guild pictures 8047–8048).
+Keep the supplied `mnf1-` and `mnf2-` prefixes. The cooker accepts single-digit family numbers, which also
+covers the four Lizardfolk families. Enabling the standalone mod alongside the base would duplicate the rows.

@@ -132,7 +132,8 @@ steering the camera toward `expect_stop`'s facing once an event has moved the pa
 and `setup_shortcut: {kind: hire_follower, id}` hires
 an NPC as a follower (`follower_keys.yml`). `assert: {quick_item_ring: {open, member_index}}` checks the potion
 radial's ring and `assert: {quick_item_popup: {kind, member_index}}` the basebar's potion or scroll popup
-(`potion_slot_keys.yml`). `debug_launch: {startup_console_file: <path>}` runs a start-of-map console file as the
+(`potion_slot_keys.yml`); scenarios run with the Quick item rings off, and `new_game_flow: {quick_item_rings: true}`
+turns them on (`potion_list_key_with_rings.yml`, issue 193). `debug_launch: {startup_console_file: <path>}` runs a start-of-map console file as the
 game does for `debug.startup_console_file`, and `debug_launch: {exit_pose: true, expect_contains: [...]}` writes the
 exit pose file of `debug.exit_pose_path` into the run's folder and checks its text (`debug/play_here.yml`, the Map
 Studio's Play here). Each run saves into its own temporary folder (`openyamm_scenario_saves/<id>-<random>`),

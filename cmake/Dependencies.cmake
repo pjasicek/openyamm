@@ -69,17 +69,42 @@ function(openyamm_configure_sdl3)
 
     if (DEFINED OPENYAMM_SDL3_SOURCE_DIR AND IS_DIRECTORY "${OPENYAMM_SDL3_SOURCE_DIR}")
         add_subdirectory("${OPENYAMM_SDL3_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/sdl3")
-        openyamm_patch_sdl3_cocoa_clipboard()
-        return()
+    else()
+        FetchContent_Declare(
+            sdl3
+            URL ${OPENYAMM_SDL3_URL}
+            URL_HASH ${OPENYAMM_SDL3_URL_HASH}
+        )
+        FetchContent_MakeAvailable(sdl3)
     endif()
-
-    FetchContent_Declare(
-        sdl3
-        URL ${OPENYAMM_SDL3_URL}
-        URL_HASH ${OPENYAMM_SDL3_URL_HASH}
-    )
-    FetchContent_MakeAvailable(sdl3)
     openyamm_patch_sdl3_cocoa_clipboard()
+
+    # SDL 5e53f67155: after an output change, closing a video stream can leave the mixer pointing at a freed device.
+    # Compile a local copy so desktop and Android builds can share the unmodified SDL source.
+    get_target_property(sdlTarget SDL3::SDL3 ALIASED_TARGET)
+    get_target_property(sdlRoot ${sdlTarget} SOURCE_DIR)
+    set(audioSource "${sdlRoot}/src/audio/SDL_audio.c")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${audioSource}")
+    file(READ "${audioSource}" audioCode)
+    if (NOT audioCode MATCHES "new_default_device->logical_devices->prev = logdev")
+        set(insertHead "new_default_device->logical_devices = logdev;")
+        string(REPLACE "${insertHead}" [=[// OpenYAMM backport of SDL 5e53f67155.
+                if (logdev->next) {
+                    logdev->next->prev = logdev;
+                }
+                new_default_device->logical_devices = logdev;]=] patchedCode "${audioCode}")
+        get_target_property(sdlSources ${sdlTarget} SOURCES)
+        if (patchedCode STREQUAL audioCode OR NOT audioSource IN_LIST sdlSources)
+            message(FATAL_ERROR "Review the SDL audio device migration patch for ${audioSource}")
+        endif()
+        set(patchedPath "${CMAKE_BINARY_DIR}/openyamm-sdl/SDL_audio.c")
+        file(CONFIGURE OUTPUT "${patchedPath}" CONTENT "${patchedCode}" @ONLY)
+        set_source_files_properties("${patchedPath}" TARGET_DIRECTORY ${sdlTarget}
+            PROPERTIES INCLUDE_DIRECTORIES "${sdlRoot}/src/audio")
+        list(REMOVE_ITEM sdlSources "${audioSource}")
+        list(APPEND sdlSources "${patchedPath}")
+        set_property(TARGET ${sdlTarget} PROPERTY SOURCES "${sdlSources}")
+    endif()
 endfunction()
 
 # Monocypher (BSD-2-Clause or CC0): Ed25519 checks of the updater's signed release manifests.

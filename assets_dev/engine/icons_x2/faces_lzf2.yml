@@ -1,0 +1,9 @@
+schema_version: 1
+frame_width: 118
+frame_height: 158
+columns: 8
+frames: [lzf2-01, lzf2-02, lzf2-03, lzf2-04, lzf2-05, lzf2-06, lzf2-07, lzf2-08, lzf2-09, lzf2-10, lzf2-11, lzf2-12, lzf2-13,
+  lzf2-14, lzf2-15, lzf2-16, lzf2-17, lzf2-18, lzf2-19, lzf2-20, lzf2-21, lzf2-22, lzf2-23, lzf2-24, lzf2-25, lzf2-26, lzf2-27,
+  lzf2-28, lzf2-29, lzf2-30, lzf2-31, lzf2-32, lzf2-33, lzf2-34, lzf2-35, lzf2-36, lzf2-37, lzf2-38, lzf2-39, lzf2-40, lzf2-41,
+  lzf2-42, lzf2-43, lzf2-44, lzf2-45, lzf2-46, lzf2-47, lzf2-48, lzf2-49, lzf2-50, lzf2-51, lzf2-52, lzf2-53, lzf2-54, lzf2-55,
+  lzf2-56]

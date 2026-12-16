@@ -89790,6 +89790,11 @@ msgid ""
 "Potions (the potion list; the active member's ring with the quick item rings on)"
 msgstr "물약 (물약 목록; 빠른 아이템 링 켜짐 시 활성 파티원의 링)"
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1323
+msgid "Potion list (also with the quick item rings on)"
+msgstr "물약 목록 (빠른 아이템 링을 켠 경우에도 사용 가능)"
+
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1300
 msgid "Scrolls (the scroll list)"
 msgstr "두루마리 (두루마리 목록)"
@@ -90594,6 +90599,11 @@ msgstr "물약"
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayQuickItems.cpp:1294 game/ui/GameplaySoloBarSelector.cpp:101
 msgid "Scrolls"
 msgstr "두루마리"
+
+# machine translation (Codex), review
+#: game/app/KeyboardBindings.cpp:162
+msgid "Potion List"
+msgstr "물약 목록"
 
 #: game/app/KeyboardBindings.cpp:163
 msgid "Quick Potion (Slot 1)"

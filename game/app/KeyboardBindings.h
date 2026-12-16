@@ -102,6 +102,9 @@ enum class KeyboardAction : uint8_t
     // popup), the basebar's scroll popup, and each of the six quick slots.
     QuickItemWheel,
     ScrollPopup,
+    // The basebar's potion popup also with the quick item rings on (issue #193); unbound by default, as every letter is
+    // taken.
+    PotionPopup,
     QuickItem1,
     QuickItem2,
     QuickItem3,

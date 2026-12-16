@@ -71,6 +71,11 @@ quieter rising tone (the unused `summon_ward_cast/v2.wav` take, installed as `su
 Refused melee hits no longer report rolled damage in the status bar. See
 `summoner/bear_corridor`, `summoner/aggro_indoor`, `summoner/move_to` and `summoner/flying_water`.
 
+**2026-12-15 · Pet damage numbers.** Actor attacks skipped floating combat text. Both worlds now report hits
+after mitigation and wards. Interface → Combat messages → Pet damage numbers adds mint numbers for damage dealt
+and coral for damage taken when floating combat text is enabled. Pet attacks have no critical roll in Standard
+or MAW. See `summoner/beast_accuracy.yml` for both directions and `summoner/aggro_outdoor.yml` for Fiend shots.
+
 **2026-12-15 · Move To.** Shift + right-click sends pets to the brief green ring without changing their stance.
 Arrival or melee contact ends the trip. Monsters can spot a pet around a corner while its owner stays out of sight.
 Follow leads enemies back and Recall regroups the pets immediately.

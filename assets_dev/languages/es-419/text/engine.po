@@ -103133,6 +103133,12 @@ msgid ""
 msgstr ""
 "Pociones (la lista; o la rueda del personaje activo si las ruedas de objetos rápidos están activadas)"
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1323
+msgid "Potion list (also with the quick item rings on)"
+msgstr ""
+"Lista de pociones (también con las ruedas de objetos rápidos activadas)"
+
 # Latin American Spanish interface rewrite (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1300
 msgid "Scrolls (the scroll list)"
@@ -104142,6 +104148,11 @@ msgstr "Pociones"
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayQuickItems.cpp:1294 game/ui/GameplaySoloBarSelector.cpp:101
 msgid "Scrolls"
 msgstr "Pergaminos"
+
+# machine translation (Codex), review
+#: game/app/KeyboardBindings.cpp:162
+msgid "Potion List"
+msgstr "Lista de pociones"
 
 # machine translation (Claude), review
 #: game/app/KeyboardBindings.cpp:163

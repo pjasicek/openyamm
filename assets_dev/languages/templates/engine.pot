@@ -79260,6 +79260,10 @@ msgid ""
 "Potions (the potion list; the active member's ring with the quick item rings on)"
 msgstr ""
 
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1323
+msgid "Potion list (also with the quick item rings on)"
+msgstr ""
+
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1300
 msgid "Scrolls (the scroll list)"
 msgstr ""
@@ -80061,6 +80065,10 @@ msgstr ""
 #: assets_dev/engine/data_tables/npc_news.txt:606 game/app/KeyboardBindings.cpp:160 game/rules/LootFilter.cpp:50
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayQuickItems.cpp:1294 game/ui/GameplaySoloBarSelector.cpp:101
 msgid "Scrolls"
+msgstr ""
+
+#: game/app/KeyboardBindings.cpp:162
+msgid "Potion List"
 msgstr ""
 
 #: game/app/KeyboardBindings.cpp:163

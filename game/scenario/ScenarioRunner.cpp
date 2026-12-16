@@ -3410,6 +3410,13 @@ bool runNewGameFlow(
             context.runtimeDriver->setSmartClickLeftAction(
                 actionName == "attack" ? KeyboardAction::Attack : KeyboardAction::Use);
         }
+
+        // `quick_item_rings: true` plays with the Gameplay setting Quick item rings on: the Potions key opens the
+        // active member's ring instead of the potion popup.
+        if (const YAML::Node rings = step.payload["quick_item_rings"])
+        {
+            context.runtimeDriver->setQuickItemRings(rings.as<bool>());
+        }
     }
 
     if (step.payload["member_count"] && step.payload["member_count"].IsScalar())

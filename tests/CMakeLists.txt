@@ -693,3 +693,12 @@ target_link_libraries(openyamm_video_streaming_tests
 )
 
 add_test(NAME openyamm_video_streaming_tests COMMAND openyamm_video_streaming_tests)
+
+# Only the bundled static build exposes SDL's internal device-change notification to the test.
+if (TARGET SDL3-static AND SDL_DUMMYAUDIO)
+    add_executable(openyamm_sdl_audio_test SdlAudioDeviceChange.c)
+    target_include_directories(openyamm_sdl_audio_test PRIVATE "$<TARGET_PROPERTY:SDL3-static,INCLUDE_DIRECTORIES>")
+    target_compile_definitions(openyamm_sdl_audio_test PRIVATE USING_GENERATED_CONFIG_H)
+    target_link_libraries(openyamm_sdl_audio_test PRIVATE SDL3-static)
+    add_test(NAME openyamm_sdl_audio_test COMMAND openyamm_sdl_audio_test)
+endif()

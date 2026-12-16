@@ -104346,6 +104346,11 @@ msgid ""
 msgstr ""
 "Tränke (Trankliste; bei Schnellgegenstand-Ringen der Ring des aktiven Mitglieds)"
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1323
+msgid "Potion list (also with the quick item rings on)"
+msgstr "Trankliste (auch bei aktivierten Schnellgegenstand-Ringen)"
+
 # machine translation (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1300
 msgid "Scrolls (the scroll list)"
@@ -105354,6 +105359,11 @@ msgstr "Tränke"
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayQuickItems.cpp:1294 game/ui/GameplaySoloBarSelector.cpp:101
 msgid "Scrolls"
 msgstr "Schriftrollen"
+
+# machine translation (Codex), review
+#: game/app/KeyboardBindings.cpp:162
+msgid "Potion List"
+msgstr "Trankliste"
 
 # machine translation (Claude), review
 #: game/app/KeyboardBindings.cpp:163

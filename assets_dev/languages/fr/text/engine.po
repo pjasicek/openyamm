@@ -103258,6 +103258,11 @@ msgid ""
 msgstr ""
 "Potions (la liste des potions ; le cercle du membre actif avec les cercles d’objets rapides activés)"
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1323
+msgid "Potion list (also with the quick item rings on)"
+msgstr "Liste des potions (même si les cercles d’objets rapides sont activés)"
+
 # machine translation (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1300
 msgid "Scrolls (the scroll list)"
@@ -104269,6 +104274,11 @@ msgstr "Potions"
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayQuickItems.cpp:1294 game/ui/GameplaySoloBarSelector.cpp:101
 msgid "Scrolls"
 msgstr "Parchemins"
+
+# machine translation (Codex), review
+#: game/app/KeyboardBindings.cpp:162
+msgid "Potion List"
+msgstr "Liste des potions"
 
 # machine translation (Claude), review
 #: game/app/KeyboardBindings.cpp:163

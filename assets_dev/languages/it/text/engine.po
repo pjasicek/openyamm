@@ -88535,6 +88535,12 @@ msgid ""
 msgstr ""
 "Pozioni (elenco delle pozioni; anello del personaggio attivo se gli anelli rapidi sono abilitati)"
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1323
+msgid "Potion list (also with the quick item rings on)"
+msgstr ""
+"Elenco delle pozioni (anche con gli anelli degli oggetti rapidi attivi)"
+
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1300
 msgid "Scrolls (the scroll list)"
 msgstr "Pergamene (elenco delle pergamene)"
@@ -89402,6 +89408,11 @@ msgstr "Pozioni"
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayQuickItems.cpp:1294 game/ui/GameplaySoloBarSelector.cpp:101
 msgid "Scrolls"
 msgstr "Pergamene"
+
+# machine translation (Codex), review
+#: game/app/KeyboardBindings.cpp:162
+msgid "Potion List"
+msgstr "Elenco delle pozioni"
 
 #: game/app/KeyboardBindings.cpp:163
 msgid "Quick Potion (Slot 1)"

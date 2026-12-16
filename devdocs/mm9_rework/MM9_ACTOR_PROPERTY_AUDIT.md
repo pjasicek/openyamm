@@ -17,7 +17,7 @@ findings").
 
 ## 1. CanDamage (fixed: FINAL_REBUILD_WORK.md B3)
 
-**Data.** `CanDamage 0` is set on 412 actors in 25 maps:
+**Original data.** `CanDamage 0` is set on 412 actors in 25 maps:
 
 - the townsfolk, shopkeepers, retainers and bank orbs of every city and region;
 - the gods of the Hall of the Gods and the six Afterworld heroes;
@@ -54,9 +54,8 @@ This covers melee, missiles, spells, area damage, reflected damage, monster blow
 
 Blocking everything is stricter than MM9. **The user's decision (2026-11-06): keep the strict flag** (it blocks all
 damage, not only physical). It is the safe choice for townsfolk and gods (no fireballing a quest giver).
-For Yanmir and Ebora it matches the rework, whose damage hooks already zero every hit. Njam is never given the flag
-(his placements are `CanDamage 1`): his behaviour (`worlds/mm9/behaviors/njam.lua`, `immune = "physical"`) keeps
-MM9's physical-only immunity, so spells still reach his vanish threshold.
+For Yanmir and Ebora it matches the rework, whose damage hooks already zero every hit. Njam's chase in Arslegard
+keeps physical immunity. His timed appearances in 1000 Terrors have the full flag.
 
 **Runtime switch.** `evt.SetMm9ActorCanReceiveDamage(actorIndex, on)` (ISceneEventContext, indoors and outdoors) is
 wrapped as `MM9.setCanDamage(index, on)` in `worlds/mm9/events/common/mm9_common.lua`. Indoors it writes the
@@ -76,20 +75,23 @@ others omit the field (the engine default is true). Pack growth already leaves s
 | COFFINMUMMY.scr | Beethoven, PetrifiedMummy0-7 (Rotters, DAT CanDamage 0, Visible 0) | Invulnerable and not solid in the coffin; `:OnPostDestroy` (the kick that breaks the coffin) sets CanDamage TRUE. | Hidden (group 80 + k) until `mummy(k)` breaks the coffin, then shown and hostile. | `mummy(k)` now also calls `MM9.setCanDamage(MUMMIES[k], true)` (mm9r_beethoven/convert.py; `MUMMIES` from `actors()`). They can be killed once awake. |
 | EBORABATH.scr | Bathhouse, Ebora (DAT CanDamage 0) | CanDamage FALSE at start and after loads; she never becomes damageable and leaves in a column of fire after three concubines die. | Damage hook zeroes her damage; removed when she escapes. | None: the DAT flag now also covers her. Not a kill target. |
 | YANMIRBASE.scr | Yanmir's Fort, Yanmir0 (DAT CanDamage 0) | `:Reset` CanDamage FALSE on start and every load (TELP); dies by the trap (or spells in MM9). | Damage hook zeroes all damage; the trap moves him into the shaft and `MM9.removeActor` takes him away, paying the key and experience. | None: the flag covers him. He is "killed" by the trap, which does not need damage. |
-| NJAM1000.inc | 1000 Terrors (NjamTaunt placement as SpawnNjam's Njam), Arslegard (NjamChase) | `:Init` CanDamage FALSE, vanishes below a random 1 500-4 500 HP (spells still hurt). | njam.lua behaviour: physical immunity, vanish at the threshold; the 1000 Terrors Lua shows him for 20-60 s. | None (deliberately): the full flag would leave the threshold unreachable. |
+| NJAM1000.inc | 1000 Terrors (NjamTaunt placement as SpawnNjam's Njam), Arslegard (NjamChase) | `:Init` CanDamage FALSE, vanishes below a random 1 500-4 500 HP (spells still hurt). | Arslegard uses the health threshold. In 1000 Terrors the map script ends each appearance after 20-60 s. | Only the timed NjamTaunt placement has the full flag. |
 | ARENAMINI.scr | The Arena: 0.3-scale figurines spawned by Arena.scr `:Init` | Invulnerable bet tokens on the counter; removed when the bout starts. | No actors: betting slips at Marker3/4 (events 110/111). | None. |
 | DESTRUCTON.scr | Destructible brushes, not actors: Frosgard City (35 ice blocks), the Sturmford region's Drawbridgechain, Thjorad Mine's CaveIn | `DamageOn` trigger sets CanDamage TRUE; the next hit destroys it. | Scene destructibles (`damage_enabled` from CanDamage); Frosgard City's ice stages in citylua.py, Sturmford's chain by `evt.DestroyDestructible` when both drawbridge chains break, the cave-in as a Lua door. | None. |
 | IMPTRICKSTER.scr | Nowhere: no DAT object or script runs it (cut Bathhouse imp) | `Disappear`/`Reappear` toggle Solid, Visible and CanDamage. | Not converted. | None. |
 | DP2MEGAHYDRA.scr | Nowhere (cut content, MM9_AI_DATA_AND_SCRIPTS.md 4.2) | `DamageOn` sets CanDamage 1. | Not converted. | None. |
 
-**No boss is left unkillable.** The hostile actors that now have the flag are:
+**Installed scenes (2026-12-16).** The Isle of Ashes sea monster attacks swimmers, so the island converter sets
+`SeaMonsterMale0`'s CanDamage to 1. Its map load also clears the immunity stored in existing saves.
+`tests/scenarios/mm9/isle_sea_monster.yml` covers both cases. Across all 44 scenes, 437 of 2,986 actors start
+protected. Of those, 408 start non-hostile, including Inventa Storca's six fleeing basilisks and the Temple of
+Honk's six pond fish. The other 29 start with hostility type 4:
 
 | Actor | Map | How it ends in the rework |
 |---|---|---|
 | Yanmir | Yanmir's Fort | The trap |
 | BigColWinPool2 | Bathhouse | Boiled by the furnace (`KillFatc`, `MM9.removeActor`); Fatc.scr never sets CanDamage TRUE |
 | The flying critters | 1000 Terrors | Removed at the end of their path |
-| SeaMonsterMale, Yrsa, Forad | Isle of Ashes | Never fought in MM9 (Forad turns hostile only on a cut OnRude branch, key 104, and stays immune) |
 | The coffin mummies | Beethoven | Turned damageable when they kick free (above) |
 
 Every map Lua reference to a flagged actor is a show, hide, position or trigger call, not a kill check.

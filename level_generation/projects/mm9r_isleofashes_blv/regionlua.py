@@ -600,6 +600,8 @@ def extend(hooks, build, script) -> None:
         "",
         "-- The map load (after ForadWorld.scr's Init, outdoor_blv.py).",
         "handlers.regionLoad = function()",
+        "    -- Saves that already visited the island carry the sea monster's old immunity.",
+        f"    MM9.setCanDamage({actor('SeaMonsterMale0')}, true)",
         "    -- game.cpp (cshell.dll 0x100a6e40) entering worlds\\isleofashes: before the cinema (key 28) and the first",
         "    -- time (key 481) it gives key 481 and plays movies\\Shipwreck.bik (MM9Shipwreck).",
         "    if not has(28) and not has(481) then",

@@ -1319,6 +1319,9 @@ bindings:
 - id: quick_item_wheel
   name: Potions (the potion list; the active member's ring with the quick item rings on)
   group: Potions
+- id: potion_popup
+  name: Potion list (also with the quick item rings on)
+  group: Potions
 - id: scroll_popup
   name: Scrolls (the scroll list)
   group: Potions

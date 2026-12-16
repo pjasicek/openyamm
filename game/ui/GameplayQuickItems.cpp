@@ -2133,8 +2133,8 @@ bool GameplayQuickItems::handleHudInput(GameplayScreenRuntime &context, const Ga
     const bool escapePressed = escape && !state.quickItemEscapeHeld;
     state.quickItemEscapeHeld = escape;
 
-    // The Potions key opens the potion popup (the active member's ring with the quick item rings on), the Scrolls key
-    // the scroll popup; each closes its own.
+    // The Potions key opens the potion popup (the active member's ring with the quick item rings on), the Potion List
+    // key the potion popup always, the Scrolls key the scroll popup; each closes its own.
     const GameplayButtonInputState &wheel = input.action(KeyboardAction::QuickItemWheel);
     const bool rings = context.settingsSnapshot().quickItemRings;
 
@@ -2142,7 +2142,7 @@ bool GameplayQuickItems::handleHudInput(GameplayScreenRuntime &context, const Ga
     {
         togglePopup(context, *pParty, QuickItemPopupKind::Scrolls);
     }
-    else if (!rings && wheel.pressed)
+    else if (input.action(KeyboardAction::PotionPopup).pressed || (!rings && wheel.pressed))
     {
         togglePopup(context, *pParty, QuickItemPopupKind::Potions);
     }

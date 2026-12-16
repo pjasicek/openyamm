@@ -235,6 +235,9 @@ struct ScenarioGameApplicationAccess
         // Looted items go to the bags in every ruleset, as the MAW scenarios expect, whatever the local New loot pouch
         // setting (unit tests cover the loot pouch: *loot pouch*).
         application.m_settings.lootPouch = false;
+        // The Potions key opens the basebar's potion popup, as the default does, whatever the local Quick item rings
+        // setting (`new_game_flow: {quick_item_rings: true}` turns them on).
+        application.m_settings.quickItemRings = false;
         // Scenarios check the combat log (the combat_log step) in every ruleset and world.
         application.m_settings.combatLog = CombatLogMode::On;
         // A scenario's `pin` never lands in the player's pin inbox, which the Map Studio imports.
@@ -2251,6 +2254,15 @@ bool ScenarioRuntimeDriver::setPartyImmortal(bool immortal, std::string &failure
 void ScenarioRuntimeDriver::setPartyPouches(bool enabled)
 {
     ScenarioGameApplicationAccess::settings(m_application).partyPouches = enabled;
+}
+
+void ScenarioRuntimeDriver::setQuickItemRings(bool enabled)
+{
+    // The views keep their own copy of the settings, which the gameplay reads.
+    GameSettings &settings = ScenarioGameApplicationAccess::settings(m_application);
+    settings.quickItemRings = enabled;
+    ScenarioGameApplicationAccess::outdoorGameView(m_application).setSettingsSnapshot(settings);
+    ScenarioGameApplicationAccess::indoorGameView(m_application).setSettingsSnapshot(settings);
 }
 
 void ScenarioRuntimeDriver::setSmartClickLeftAction(KeyboardAction action)

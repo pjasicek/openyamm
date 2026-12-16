@@ -1,0 +1,9 @@
+schema_version: 1
+frame_width: 118
+frame_height: 158
+columns: 8
+frames: [mnf2-01, mnf2-02, mnf2-03, mnf2-04, mnf2-05, mnf2-06, mnf2-07, mnf2-08, mnf2-09, mnf2-10, mnf2-11, mnf2-12, mnf2-13,
+  mnf2-14, mnf2-15, mnf2-16, mnf2-17, mnf2-18, mnf2-19, mnf2-20, mnf2-21, mnf2-22, mnf2-23, mnf2-24, mnf2-25, mnf2-26, mnf2-27,
+  mnf2-28, mnf2-29, mnf2-30, mnf2-31, mnf2-32, mnf2-33, mnf2-34, mnf2-35, mnf2-36, mnf2-37, mnf2-38, mnf2-39, mnf2-40, mnf2-41,
+  mnf2-42, mnf2-43, mnf2-44, mnf2-45, mnf2-46, mnf2-47, mnf2-48, mnf2-49, mnf2-50, mnf2-51, mnf2-52, mnf2-53, mnf2-54, mnf2-55,
+  mnf2-56]

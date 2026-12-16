@@ -6426,8 +6426,7 @@
      ],
      "boss": true,
      "script": "isle_seamon.scr"
-    },
-    "mm9_can_receive_damage": false
+    }
    },
    {
     "actor_index": 49,

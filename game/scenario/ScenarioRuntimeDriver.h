@@ -332,6 +332,8 @@ public:
     bool setPartyImmortal(bool immortal, std::string &failure);
     // The Gameplay setting Party pouches for the games started from here on (scenarios start with it off).
     void setPartyPouches(bool enabled);
+    // The Gameplay setting Quick item rings (scenarios start with it off).
+    void setQuickItemRings(bool enabled);
     // Smart Click on, with the left mouse button bound to the action (Attack: the Modern scheme, Use: the Classic).
     void setSmartClickLeftAction(KeyboardAction action);
     bool waterStatus(ScenarioWaterStatus &status, std::string &failure);

@@ -1,0 +1,17 @@
+id: mm9.isle_sea_monster
+title: The Isle of Ashes sea monster takes damage even in an older save
+world: mm9
+mode: faithful
+tags: [mm9, combat]
+steps:
+  - new_game_flow: {start_map: isleofashes.blv}
+  - damage_actor: {actor_index: 48, amount: 10}
+  - assert: {actor_count: {monster_id: 9177, hurt: true, min: 1}}
+  # Older saves stored the original placement's CanDamage 0.
+  - lua_event: {source: 'evt.SetMm9ActorCanReceiveDamage(48, false)'}
+  - damage_actor: {actor_index: 48, amount: 100000}
+  - assert: {actor_visible: {actor_index: 48, dead: false}}
+  - reload: {}
+  - damage_actor: {actor_index: 48, amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: 48, dead: true}}

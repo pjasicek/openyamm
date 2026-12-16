@@ -80,17 +80,19 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 80	1	16	99	1	x	58	-61	backdoll	lzf1bod	none	lzf1lhd	lzf1lhu	lzf1lho	lzf1rhb	none	lzf1lhu	lzf1rhd	lzf1rhu	lzf1-	0	0	8045	11	Lizardfolk female 1	mm8
 81	0	16	98	0	x	25	-36	backdolm	lzm2bod	none	lzm2lhd	lzm2lhu	lzm2lho	lzm2rhb	none	lzm2lhu	lzm2rhd	lzm2rhu	lzm2-	0	0	8044	11	Lizardfolk male 2	mm8
 82	1	16	100	1	x	58	-63	backdoll	lzf2bod	none	lzf2lhd	lzf2lhu	lzf2lho	lzf2rhb	none	lzf2lhu	lzf2rhd	lzf2rhu	lzf2-	0	0	8046	11	Lizardfolk female 2	mm8
+83	2	20	7	1	x	48	-54	backdol3	mnf1bod	none	mnf1lhd	mnf1lhu	mnf1lho	mnf1rhb	none	mnf1lhu	mnf1rhd	mnf1rhu	mnf1-	0	0	8047	3	Minotaur female	mm8
+84	2	20	5	1	x	48	-54	backdol3	mnf2bod	none	mnf2lhd	mnf2lhu	mnf2lho	mnf2rhb	none	mnf2lhu	mnf2rhd	mnf2rhu	mnf2-	0	0	8048	3	Minotaur elder female	mm8
 9001	0	4	90	0	x	29	-34	backdolm	9pc01bod	none	pc05LHo	pc05LHu	pc05LHu	pc05RHb	pc07lwp1	pc05lhu	pc05RHd	pc05RHu	9pc01-	0	0	9101	0	MM9 PC01 human male (body pc05bod)	mm9
 9002	1	16	81	1	x	60	-47	backdoll	9pc02bod	none	pc02LHd	pc02LHu	pc02LHo	pc02RHb	pc18la2b	pc02lhu	pc02RHd	pc02RHu	9pc02-	0	0	9102	0	MM9 PC02 human female (body pc02bod)	mm9
 9003	0	4	89	0	x	29	-34	backdolm	9pc03bod	none	pc07LHo	pc07LHu	pc07LHu	pc07RHb	pc07lwp1	pc07lhu	pc07RHd	pc07RHu	9pc03-	0	0	9103	0	MM9 PC03 human male (body pc07bod)	mm9
 9004	1	16	84	1	x	60	-47	backdoll	9pc04bod	none	pc04LHd	pc04LHu	pc04LHo	pc04RHb	pc18la2b	pc04lhu	pc04RHd	pc04RHu	9pc04-	0	0	9104	0	MM9 PC04 human female (body pc04bod)	mm9
-9005	0	0	94	0	x	29	-34	BackElfM	9pc05bod	none	pc34LHo	pc34LHu	pc34LHu	pc34RHb	none	pc34lhu	pc34RHd	pc34RHu	9pc05-	0	0	9105	7	MM9 PC05 elf male (body pc34bod)	mm9
-9006	1	0	80	1	x	60	-47	BackElfF	9pc06bod	none	pc31LHd	pc31LHu	pc31LHo	pc31RHb	none	pc31lhu	pc31RHd	pc31RHu	9pc06-	0	0	9106	7	MM9 PC06 elf female (body pc31bod)	mm9
-9007	0	0	93	0	x	29	-34	BackElfM	9pc07bod	none	pc33LHo	pc33LHu	pc33LHu	pc33RHb	none	pc33lhu	pc33RHd	pc33RHu	9pc07-	0	0	9107	7	MM9 PC07 elf male (body pc33bod)	mm9
-9008	1	0	85	1	x	60	-47	BackElfF	9pc08bod	none	pc32LHd	pc32LHu	pc32LHo	pc32RHb	none	pc32lhu	pc32RHd	pc32RHu	9pc08-	0	0	9108	7	MM9 PC08 elf female (body pc32bod)	mm9
-9009	0	16	88	0	x	29	-34	7backdoll	9pc09bod	none	7pc04LHo	7pc04LHu	7pc04LHd	7pc04rhb	none	7pc04lhu	7pc04rhd	7pc04rhu	9pc09-	0	0	9109	8	MM9 PC09 half-orc male (body 7pc04bod)	mm9
+9005	0	0	94	0	x	29	-34	BackElfM	9pc05bod	none	9pc05lho	9pc05lhu	9pc05lhu	9pc05rhb	none	9pc05lhu	9pc05rhd	9pc05rhu	9pc05-	0	0	9105	7	MM9 PC05 elf male (pc34bod layout)	mm9
+9006	1	0	80	1	x	60	-47	BackElfF	9pc06bod	none	9pc06lhd	9pc06lhu	9pc06lho	9pc06rhb	none	9pc06lhu	9pc06rhd	9pc06rhu	9pc06-	0	0	9106	7	MM9 PC06 elf female (pc31bod layout)	mm9
+9007	0	0	93	0	x	29	-34	BackElfM	9pc07bod	none	9pc07lho	9pc07lhu	9pc07lhu	9pc07rhb	none	9pc07lhu	9pc07rhd	9pc07rhu	9pc07-	0	0	9107	7	MM9 PC07 elf male (pc33bod layout)	mm9
+9008	1	0	85	1	x	60	-47	BackElfF	9pc08bod	none	9pc08lhd	9pc08lhu	9pc08lho	9pc08rhb	none	9pc08lhu	9pc08rhd	9pc08rhu	9pc08-	0	0	9108	7	MM9 PC08 elf female (pc32bod layout)	mm9
+9009	0	16	88	0	x	30	-33	7backdoll	9pc09bod	none	9pc09lho	9pc09lhu	9pc09lhu	9pc09rhb	none	9pc09lhu	9pc09rhd	9pc09rhu	9pc09-	0	0	9109	8	MM9 PC09 half-orc male (pc01bod layout)	mm9
 9010	1	4	79	1	x	60	-47	7backdoll	9pc10bod	none	7pc08LHd	7pc08LHu	7pc08LHo	7pc08RHb	none	7pc08lhu	7pc08RHd	7pc08RHu	9pc10-	0	0	9110	8	MM9 PC10 half-orc female (body 7pc08bod)	mm9
-9011	0	16	92	0	x	30	-31	backdolm	9pc11bod	none	pc03LHo	pc03LHu	pc03LHu	pc03RHb	pc07lwp1	pc03lhu	pc03RHd	pc03RHu	9pc11-	0	0	9111	8	MM9 PC11 half-orc male (body pc03bod)	mm9
+9011	0	16	92	0	x	30	-33	backdolm	9pc11bod	none	9pc56lho	9pc56lhu	9pc56lhu	9pc11rhb	none	9pc56lhu	9pc56rhd	9pc56rhu	9pc11-	0	0	9111	8	MM9 PC11 half-orc male (pc01bod layout)	mm9
 9012	1	8	83	1	x	60	-47	backdoll	9pc12bod	none	pc18LHd	pc18LHu	pc18LHo	pc18RHb	pc18la2b	pc18lhu	pc18RHd	pc18RHu	9pc12-	0	0	9112	8	MM9 PC12 half-orc female (body pc18bod)	mm9
 9013	4	16	91	0	x	43	-43	7backdoll	9pc13bod	none	7pc13LHd	7pc13LHu	7pc13LHo	7pc13RHb	none	7pc13lhu	7pc13RHd	7pc13RHu	9pc13-	0	0	9113	9	MM9 PC13 dwarf male (body 7pc13bod)	mm9
 9014	4	16	82	1	x	43	-43	7backdoll	9pc14bod	none	7pc16LHd	7pc16LHu	7pc16LHo	7pc16RHb	none	7pc16lhu	7pc16RHd	7pc16RHu	9pc14-	0	0	9114	9	MM9 PC14 dwarf female (body 7pc16bod)	mm9

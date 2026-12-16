@@ -95,6 +95,8 @@ class IsleOfAshes(outdoor_blv.OutdoorBlvHooks):
             story.actor_by_source[source] = actor["actor_index"]
             story.actors.append(actor)
             out.append(actor)
+        # The island's patrolling sea monster can attack swimmers, so let them fight back.
+        build.source.properties("SeaMonsterMale0")["CanDamage"] = 1
         return out + super().actors(build, sector_of_room)
 
 
