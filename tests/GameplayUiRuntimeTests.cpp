@@ -6,6 +6,7 @@
 #include "game/gameplay/CinematicLibrary.h"
 #include "game/gameplay/CinematicRuntime.h"
 #include "game/gameplay/GameplayInputFrame.h"
+#include "game/gameplay/GameplayInteractionController.h"
 #include "game/gameplay/GameplayOverlayInputController.h"
 #include "game/gameplay/GameplayScreenController.h"
 #include "game/gameplay/TrainerDirectory.h"
@@ -23,6 +24,7 @@
 #include "game/tables/WebOfWorldsTable.h"
 #include "game/ui/GameplayUiRuntime.h"
 
+#include "tests/PartySpellTestHarness.h"
 #include "tests/RegressionGameData.h"
 
 #include <doctest/doctest.h>
@@ -670,6 +672,71 @@ TEST_CASE("a cinematic that takes the view draws no first-person arms; an ambien
     REQUIRE(session.cinematicRuntime().active());
     CHECK(screen.firstPersonArmsShown());
     screen.bindSettings(nullptr);
+}
+
+TEST_CASE("Classic left click drops the held item while gamepad Use stows it (issue #132)")
+{
+    using namespace OpenYAMM::Game;
+    struct World : OpenYAMM::Tests::PartySpellTestWorldRuntime
+    {
+        std::optional<GameplayHeldItemDropRequest> buildHeldItemDropRequest() const override
+        {
+            return GameplayHeldItemDropRequest{};
+        }
+
+        bool dropHeldItemToWorld(const GameplayHeldItemDropRequest &request) override
+        {
+            droppedItem = request.item.objectDescriptionId;
+            return true;
+        }
+
+        uint32_t droppedItem = 0;
+    } world;
+    PartySeed seed;
+    seed.members.resize(1);
+    Party party;
+    party.seed(seed);
+    world.bindParty(&party);
+    GameSettings settings;
+    settings.controlScheme = ControlScheme::Classic;
+    settings.keyboard.restoreDefaults(settings.controlScheme);
+    GameDataRepository data;
+    GameSession session;
+    session.bindDataRepository(&data);
+    session.bindActiveWorldRuntime(&world);
+    GameplayScreenRuntime &screen = session.gameplayScreenRuntime();
+    screen.bindSettings(&settings);
+    screen.heldInventoryItem().active = true;
+    screen.heldInventoryItem().item.objectDescriptionId = 1;
+
+    GameplayInputFrame input = {.screenWidth = 640, .screenHeight = 480, .pointerX = 320, .pointerY = 200};
+    const auto frame = [&]()
+    {
+        GameplayInteractionController::updateWorldInteractionFrame(session.gameplayScreenState(),
+            session.overlayInteractionState(), screen, session.gameplaySpellService(), input, {}, false);
+    };
+    const size_t use = keyboardActionIndex(KeyboardAction::Use);
+    input.actions[use] = {.held = true, .pressed = true};
+    SUBCASE("left click also presses Use")
+    {
+        input.leftMouseButton = input.actions[use];
+        frame();
+        REQUIRE(screen.heldInventoryItem().active);
+        input.leftMouseButton = {.released = true};
+        input.actions[use] = input.leftMouseButton;
+        frame();
+        CHECK_EQ(world.droppedItem, 1u);
+        CHECK(party.member(0)->inventory.empty());
+    }
+    SUBCASE("gamepad")
+    {
+        input.gamepadActions[use] = input.actions[use];
+        frame();
+        CHECK_EQ(world.droppedItem, 0u);
+        REQUIRE_EQ(party.member(0)->inventory.size(), 1u);
+        CHECK_EQ(party.member(0)->inventory.front().objectDescriptionId, 1u);
+    }
+    CHECK_FALSE(screen.heldInventoryItem().active);
 }
 
 TEST_CASE("solo run: a Ctrl click off the action bar goes to the world, and the bar waits for Ctrl pressed anew")

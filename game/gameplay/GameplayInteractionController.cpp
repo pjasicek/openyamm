@@ -2872,6 +2872,10 @@ GameplayInteractionController::updateWorldInteractionFrame(
         runtime.clearContextActionState();
     }
 
+    const InputBinding leftButton = mouseButtonInputBinding(SDL_BUTTON_LEFT);
+    const InputBinding useBinding = runtime.settingsSnapshot().keyboard.binding(KeyboardAction::Use);
+    const bool leftUses = useBinding.kind == leftButton.kind && useBinding.mouseButton == leftButton.mouseButton;
+
     if (heldItemActive)
     {
 #if defined(__ANDROID__) || defined(OPENYAMM_IOS)
@@ -2888,8 +2892,9 @@ GameplayInteractionController::updateWorldInteractionFrame(
 #else
         runtime.clearContextActionState();
 #endif
-        // Use puts the held item (such as one taken from a loot bag) into the packs instead of dropping it.
-        if (input.action(KeyboardAction::Use).pressed && !pointerTakesAction(KeyboardAction::Use))
+        // Use stows the item. A left click bound to Use (Classic) must reach the world on release instead.
+        if (input.action(KeyboardAction::Use).pressed && !(leftUses && input.leftMouseButton.pressed)
+            && !pointerTakesAction(KeyboardAction::Use))
         {
             runtime.tryStowHeldInventoryItemInParty();
             worldInteractionInputState.heldInventoryDropLatch = false;
@@ -3090,12 +3095,9 @@ GameplayInteractionController::updateWorldInteractionFrame(
 #else
     const bool smartClickEnabled = runtime.settingsSnapshot().smartClick;
 #endif
-    const InputBinding leftButton = mouseButtonInputBinding(SDL_BUTTON_LEFT);
     const InputBinding attackBinding = runtime.settingsSnapshot().keyboard.binding(KeyboardAction::Attack);
-    const InputBinding useBinding = runtime.settingsSnapshot().keyboard.binding(KeyboardAction::Use);
     const bool leftAttacks =
         attackBinding.kind == leftButton.kind && attackBinding.mouseButton == leftButton.mouseButton;
-    const bool leftUses = useBinding.kind == leftButton.kind && useBinding.mouseButton == leftButton.mouseButton;
 
     if (smartClickEnabled && (leftAttacks || leftUses))
     {
