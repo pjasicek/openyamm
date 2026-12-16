@@ -1,0 +1,29 @@
+id: summoner.pets_narrow_door
+title: Move To sends the Archdevil through the narrow door in Barrow XIII
+world: mm7
+mode: faithful
+tags: [summoner]
+steps:
+  - new_game_flow:
+      start_map: 7out01.odm
+      ruleset: standard
+      party:
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills: [{name: Summoning, level: 12, mastery: 4}]
+            equipment: {}
+  - load_map: {map: mdt05.blv}
+  - damage_actor: {all: true, amount: 100000}
+  - set_pose: {map: mdt05.blv, x: -1000, y: -1610, z: 0, yaw_degrees: 0}
+  # Door 1 at x -384..-352 is only 108 wide even when fully open.
+  - execute_event: {id: 3}
+  - advance_runtime: {seconds: 4}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "actor pets move -200 -1610 0"}
+  - wait_until:
+      until: {actor_visible: {actor_index: last, monster_id: 957, near: {x: -200, y: -1610, max_distance: 135}}}
+      timeout_runtime_seconds: 4

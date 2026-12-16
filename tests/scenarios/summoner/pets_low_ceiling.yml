@@ -1,0 +1,27 @@
+id: summoner.pets_low_ceiling
+title: The Archdevil follows through Castle Darkmoor's low doorway before catch-up
+world: mm6
+mode: faithful
+tags: [summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: standard
+      party:
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills: [{name: Summoning, level: 12, mastery: 4}]
+            equipment: {}
+  - load_map: {map: cd2.blv}
+  - damage_actor: {all: true, amount: 100000}
+  - set_pose: {map: cd2.blv, x: 16432, y: 900, z: -600, yaw_degrees: 90}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 0.5}
+  # The lintel at y 1344..1472 leaves 230 units of headroom. The Archdevil stands 234 tall.
+  - set_pose: {map: cd2.blv, x: 16432, y: 1900, z: -690, yaw_degrees: 90}
+  - wait_until:
+      until: {summoned_pets: {monster_id: 957, bodies: 1, near_party: 350}}
+      timeout_runtime_seconds: 3.5

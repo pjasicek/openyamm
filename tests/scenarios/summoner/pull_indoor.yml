@@ -32,9 +32,11 @@ steps:
   - assert: {ai_trace: {actor_index: last, event: target, target: pet, max_count: 0, report: true}}
   - assert: {ai_trace: {actor_index: last, event: target, target: party, max_count: 0, report: true}}
   - console: {line: "actor pets move 590 4780 0"}
-  - advance_runtime: {seconds: 5}
+  # Start the pull on first contact. Extra bear hits can send the 13 HP soldier fleeing below 20% health.
+  - wait_until:
+      until: {ai_trace: {actor_index: last, decision: attack_melee, target: beast, min_count: 1}}
+      timeout_runtime_seconds: 5
   - assert: {ai_trace: {actor_index: last, decision: pursue, target: beast, min_count: 1, report: true}}
-  - assert: {ai_trace: {actor_index: last, decision: attack_melee, target: beast, min_count: 1, report: true}}
   - assert: {ai_trace: {actor_index: last, event: target, target: party, max_count: 0, report: true}}
   - assert: {summoned_pets: {mode: defend, count: 1, far_from_party: 750, fighting: true, report: true}}
   - press_action: {action: pet_follow}

@@ -163,6 +163,9 @@ and pet upgrades through both promotions. The new numbers deliberately exceed th
      `IGameplayWorldRuntime` (`spawnPetBody`, `updatePetBody`, `movePetBody`, `collectPetBodies`); unclaimed bodies
      vanish; a pet left behind (past the leash or on another floor) that gets no nearer for 4 s, or is over 3072
      away, is placed by its summoner, as Recall places every pet at once.
+   - **2026-12-16.** The Archdevil's height blocked Castle Darkmoor's low doorway and the world radius limit still
+     left pets too wide for Barrow XIII. `indoorActorMovementBody` caps pet movement, pathfinding and placement at
+     the party's dimensions. Combat keeps the monster's size. Covered by `pets_low_ceiling` and `pets_narrow_door`.
    - **Whom they fight** `game/gameplay/SummonerPetRules.{h,cpp}`: `applySummonerPets` runs in both worlds' AI step
      after scripted moves; it gathers the threats from the frame facts (`collectPetThreats`, 4 s memory), chooses each
      pet's target (`choosePetTarget`) and home spot (`petHomePoint`); the world's candidate filter then lets a pet

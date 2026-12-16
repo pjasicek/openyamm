@@ -131,6 +131,9 @@ limit (1) and the cooldown. Pets follow the party across map transitions and are
 beasts, troglodytes, demons, mercenaries, ghosts), apart from Elder's kobold; the summon-model preload becomes
 data-driven.
 
+Indoors, Summoner pets plan routes and move with at most the party's radius (37) and height (160). They keep their
+full size for combat and display.
+
 ### On-hit effects, school bonuses, evasion
 
 Add-on stages in the damage pipelines (`rules/DamagePipeline.h`) that the layer registers by name and the active

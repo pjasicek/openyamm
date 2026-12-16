@@ -303,6 +303,25 @@ bool indoorActorCanUseFlyingPhysics(
         && aiState.spellEffects.paralyzeRemainingSeconds <= 0.0f;
 }
 
+IndoorBodyDimensions indoorActorMovementBody(
+    const IndoorWorldRuntime::MapActorAiState &actor, const GameplayActorService *pActorService)
+{
+    IndoorBodyDimensions body{float(actor.collisionRadius), float(actor.collisionHeight)};
+    if (pActorService != nullptr)
+    {
+        body.radius = pActorService->levelCollisionRadius(body.radius);
+    }
+
+    // Pets can follow through party-sized passages. Combat and rendering keep the monster's full dimensions.
+    if (actor.petKind != SummonedPetKind::None)
+    {
+        constexpr IndoorBodyDimensions party = {};
+        body.radius = std::min(body.radius, party.radius);
+        body.height = std::min(body.height, party.height);
+    }
+    return body;
+}
+
 float normalizeIndoorAngleRadians(float angle)
 {
     while (angle <= -Pi)
@@ -11460,14 +11479,13 @@ void IndoorWorldRuntime::applyIndoorActorMovementIntegration(
         return;
     }
 
-    const float collisionHeight = static_cast<float>(aiState.collisionHeight);
     const uint16_t moveSpeed = aiState.movementSpeed != 0 ? aiState.movementSpeed : uint16_t(pStats->speed);
     const GameplayActorService fallbackActorService = {};
     const GameplayActorService *pActorService =
         m_pGameplayActorService != nullptr ? m_pGameplayActorService : &fallbackActorService;
-    // The body meets the level, and plans its routes, at most at the world's level radius limit (world.yml
-    // actorMovement): a 72-wide Queen Cobra passes Temple of Tsantsa's 128-wide corridors as it did in MM6.
-    const float collisionRadius = pActorService->levelCollisionRadius(static_cast<float>(aiState.collisionRadius));
+    const IndoorBodyDimensions body = indoorActorMovementBody(aiState, pActorService);
+    const float collisionRadius = body.radius;
+    const float collisionHeight = body.height;
     // A frenzy speeds it up (GameplayActorModifiers::applyFrenzies does the same for the AI's own intents).
     const float effectiveMoveSpeed =
         pActorService->effectiveActorMoveSpeed(
@@ -11477,9 +11495,6 @@ void IndoorWorldRuntime::applyIndoorActorMovementIntegration(
             aiState.spellEffects.darkGraspRemainingSeconds > 0.0f)
         * m_actorModifiers.moveSpeedMultiplier(actorIndex, aiState.actorId)
         * m_actorBehaviors.speedMultiplier(actorIndex, aiState.actorId);
-    IndoorBodyDimensions body = {};
-    body.radius = collisionRadius;
-    body.height = collisionHeight;
 
     IndoorMoveState moveState = {};
     moveState.x = aiState.preciseX;
@@ -15906,11 +15921,11 @@ bool IndoorWorldRuntime::placeMapActorAt(
     }
 
     const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
-    const float radius = static_cast<float>(std::max<uint16_t>(aiState.collisionRadius, 8));
-    const float height = static_cast<float>(std::max<uint16_t>(aiState.collisionHeight, 16));
     IndoorMovementController &movementController = actorMovementController();
-    const IndoorBodyDimensions body{radius, height};
-    IndoorMoveState state = movementController.initializeStateFromEyePosition(x, y, footZ + height, body);
+    IndoorBodyDimensions body = indoorActorMovementBody(aiState, nullptr);
+    body.radius = std::max(body.radius, 8.0f);
+    body.height = std::max(body.height, 16.0f);
+    IndoorMoveState state = movementController.initializeStateFromEyePosition(x, y, footZ + body.height, body);
     // A flyer, or a walker put in the air on purpose, keeps the height it is given and stands on nothing.
     const bool floating = aiState.canFly || inAir;
 
@@ -21802,12 +21817,7 @@ bool IndoorWorldRuntime::applyIndoorActorPhysicsStep(IndoorMovementController &m
 
     const bool terminalCorpse = indoorActorIsTerminalCorpse(actor, aiState);
     const bool actorCanFly = indoorActorCanUseFlyingPhysics(pStats, actor, aiState);
-    IndoorBodyDimensions body = {};
-    // As in the movement step: the body meets the level at most at the world's level radius limit.
-    body.radius = m_pGameplayActorService != nullptr
-        ? m_pGameplayActorService->levelCollisionRadius(static_cast<float>(aiState.collisionRadius))
-        : static_cast<float>(aiState.collisionRadius);
-    body.height = static_cast<float>(aiState.collisionHeight);
+    const IndoorBodyDimensions body = indoorActorMovementBody(aiState, m_pGameplayActorService);
 
     IndoorMoveState moveState = {};
     moveState.x = aiState.preciseX;
@@ -28413,10 +28423,7 @@ void IndoorWorldRuntime::applyMapReentryReset()
 
             if (m_pIndoorMapData != nullptr)
             {
-                const IndoorBodyDimensions body{
-                    static_cast<float>(aiState.collisionRadius),
-                    static_cast<float>(aiState.collisionHeight)
-                };
+                const IndoorBodyDimensions body = indoorActorMovementBody(aiState, nullptr);
                 const IndoorMoveState resetMoveState = actorMovementController().initializeStateFromEyePosition(
                     aiState.preciseX,
                     aiState.preciseY,
