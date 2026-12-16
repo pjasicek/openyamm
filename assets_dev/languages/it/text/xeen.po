@@ -50,8 +50,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:15
 msgid ""
 "Ambrose, the Queen's Knight, flies to Castle Blackfang from Griffin Pass (the Forbidden Zone's south edge). Castle Blackfang has no other way in."
-msgstr ""
-"Ambrose, cavaliere della regina, vola a Castello Blackfang dal Passo del Grifone (limite sud della Zona Proibita). Non ci sono altri accessi al castello."
+msgstr "Ambrose, cavaliere della regina, vola a Castello Blackfang dal Passo del Grifone (limite sud di The Forbidden Zone). Non ci sono altri accessi al castello."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:16
 msgid ""
@@ -62,26 +61,22 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:17
 msgid ""
 "The Great Pyramid, in the Desert of Doom: the Queen's key opens it. The Dragon Pharaoh is on the top floor."
-msgstr ""
-"La Grande Piramide, nel Deserto della Sventura: si apre con la chiave della regina. Il Faraone Drago si trova all'ultimo piano."
+msgstr "La Grande Piramide, nel Desert of Doom: si apre con la chiave della regina. Il Faraone Drago si trova all'ultimo piano."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:18
 msgid ""
 "Corak, in Escape Pod 1 (the Forbidden Zone): he hunted Sheltem across the stars. Sheltem can sense him; he needs a place to hide."
-msgstr ""
-"Corak, nella capsula di salvataggio 1 (Zona Proibita): ha inseguito Sheltem tra le stelle. Sheltem avverte la sua presenza; gli serve un nascondiglio."
+msgstr "Corak, nella capsula di salvataggio 1 (The Forbidden Zone): ha inseguito Sheltem tra le stelle. Sheltem avverte la sua presenza; gli serve un nascondiglio."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:19
 msgid ""
 "Olympus, the city of the gods: Lucio's celestial boats from Castleview, Sandcaster and Lakeside, twice a week. The only Soul Box is in Soul Storage."
-msgstr ""
-"Olimpo, città degli dèi: le imbarcazioni celesti di Lucio partono da Castleview, Sandcaster e Lakeside due volte a settimana. L'unico Scrigno delle Anime è nel Deposito delle Anime."
+msgstr "Olympus, città degli dèi: le imbarcazioni celesti di Lucio partono da Castleview, Sandcaster e Lakeside due volte a settimana. L'unico Scrigno delle Anime è nel Deposito delle Anime."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:20
 msgid ""
 "Soul Storage, Olympus: the last Soul Box is yours. Corak waits in Escape Pod 1, in the Forbidden Zone."
-msgstr ""
-"Deposito delle Anime, Olimpo: l'ultimo Scrigno delle Anime è vostro. Corak attende nella capsula di salvataggio 1, nella Zona Proibita."
+msgstr "Deposito delle Anime, Olympus: l'ultimo Scrigno delle Anime è vostro. Corak attende nella capsula di salvataggio 1, in The Forbidden Zone."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:21
 msgid ""
@@ -98,8 +93,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:23
 msgid ""
 "Castle Alamar's true-name gate: the four sundials, Fire, Air, Earth and Water Time, must all read nine (Alamar's birth number, says Atlas in Olympus) and the gate asks for Alamar's true name, Sheltem."
-msgstr ""
-"Porta del vero nome di Castello Alamar: le quattro meridiane, del Fuoco, dell'Aria, della Terra e dell'Acqua, devono segnare tutte le nove (numero di nascita di Alamar, secondo Atlas all'Olimpo). La porta chiede il vero nome di Alamar: Sheltem."
+msgstr "Porta del vero nome di Castello Alamar: le quattro meridiane, del Fuoco, dell'Aria, della Terra e dell'Acqua, devono segnare tutte le nove (numero di nascita di Alamar, secondo Atlas all'Olympus). La porta chiede il vero nome di Alamar: Sheltem."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:24
 msgid ""
@@ -116,14 +110,12 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:26
 msgid ""
 "The Skyroads' corners: say Fire at the north-west corner, Air at the north-east, Earth at the south-east, Water at the south-west, then step off."
-msgstr ""
-"Agli angoli delle Vie del Cielo: dite Fire (Fuoco) a nord-ovest, Air (Aria) a nord-est, Earth (Terra) a sud-est, Water (Acqua) a sud-ovest, poi fate un passo nel vuoto."
+msgstr "Agli angoli di The Skyroads: dite Fire (Fuoco) a nord-ovest, Air (Aria) a nord-est, Earth (Terra) a sud-est, Water (Acqua) a sud-ovest, poi fate un passo nel vuoto."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:27
 msgid ""
 "The Southern Sphinx, in the Desert of the Sphinx: Prince Roland's amulet opens it. The key to the cloud above Darkstone Tower is inside."
-msgstr ""
-"Sfinge meridionale, nel Deserto della Sfinge: si apre con l'amuleto del principe Roland. All'interno c'è la chiave della nube sopra la Torre di Pietra Oscura."
+msgstr "Sfinge meridionale, nel Desert of the Sphinx: si apre con l'amuleto del principe Roland. All'interno c'è la chiave della nube sopra la Torre di Pietra Oscura."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:28
 msgid ""
@@ -230,8 +222,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:43
 msgid ""
 "Gemsmiths: Linus (ruby, 2 gems), Simon (emerald, 4), Toby (sapphire, 6), Hector (diamond, 10), each for five rocks. Rocks: the Gemstone Mines; diamonds only from the north adit, in the Forbidden Zone."
-msgstr ""
-"Orafi: Linus (rubino, 2 gemme), Simon (smeraldo, 4), Toby (zaffiro, 6), Hector (diamante, 10), ciascuno per cinque pietre grezze. Pietre: Miniere di Gemme; diamanti solo dalla galleria nord, nella Zona Proibita."
+msgstr "Orafi: Linus (rubino, 2 gemme), Simon (smeraldo, 4), Toby (zaffiro, 6), Hector (diamante, 10), ciascuno per cinque pietre grezze. Pietre: Miniere di Gemme; diamanti solo dalla galleria nord, in The Forbidden Zone."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:44
 msgid ""
@@ -294,8 +285,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:53
 msgid ""
 "The Northern Tower, in the Desert of Doom: the Voweless Knights. On the top floor a voice asks what you seek: answer without vowels, Chlc."
-msgstr ""
-"Torre Nord, nel Deserto della Sventura: i Cavalieri Senza Voto. All'ultimo piano una voce chiede cosa cercate: rispondete senza vocali, Chlc."
+msgstr "Torre Nord, nel Desert of Doom: i Cavalieri Senza Voto. All'ultimo piano una voce chiede cosa cercate: rispondete senza vocali, Chlc."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:54
 msgid ""
@@ -340,8 +330,7 @@ msgstr "Newcastle: mura costruite (5 Megacrediti). Poi il mastio: altri 5."
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:60
 msgid ""
 "The Head Witch keeps her pass to Necropolis in a chest in her room, in the coven's north-west corner."
-msgstr ""
-"La strega suprema tiene il lasciapassare per la Necropoli in un forziere nella sua stanza, nell'angolo nord-ovest della congrega."
+msgstr "La strega suprema tiene il lasciapassare per Necropolis in un forziere nella sua stanza, nell'angolo nord-ovest della congrega."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:61
 msgid ""
@@ -352,14 +341,12 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:62
 msgid ""
 "The Enchanted Boulders of the Desert of Doom keep a dead paladin's armour. One of them asks: What am I?"
-msgstr ""
-"I Massi Incantati del Deserto della Sventura custodiscono l'armatura di un paladino morto. Uno di essi chiede: Cosa sono?"
+msgstr "I Massi Incantati del Desert of Doom custodiscono l'armatura di un paladino morto. Uno di essi chiede: Cosa sono?"
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:63
 msgid ""
 "The tribble note, in four pieces from the drains of the Olympus sewer: TR, IB, BL, ES."
-msgstr ""
-"Nota sui tribble, in quattro frammenti dagli scarichi delle fogne dell'Olimpo: TR, IB, BL, ES."
+msgstr "Nota sui tribble, in quattro frammenti dagli scarichi delle fogne dell'Olympus: TR, IB, BL, ES."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:64
 msgid "Obelisk in Vertigo Meadows: the first of seven Cloudside words, SEEK."
@@ -372,8 +359,7 @@ msgstr "Obelisco presso Rivercity: seconda parola di Cloudside, THE."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:66
 msgid "Obelisk in Lifeforce Lagoon: the third Cloudside word, HOARD."
-msgstr ""
-"Obelisco nella Laguna della Forza Vitale: terza parola di Cloudside, HOARD."
+msgstr "Obelisco nella Lifeforce Lagoon: terza parola di Cloudside, HOARD."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:67
 msgid "Obelisk in Burlock Savannah: the fourth Cloudside word, BURIED."
@@ -385,13 +371,12 @@ msgstr "Obelisco nella Tundra di Winterkill: quinta parola di Cloudside, FOR."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:69
 msgid "Obelisk in the Desert of the Sphinx: the sixth Cloudside word, THE."
-msgstr "Obelisco nel Deserto della Sfinge: sesta parola di Cloudside, THE."
+msgstr "Obelisco nel Desert of the Sphinx: sesta parola di Cloudside, THE."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:7
 msgid ""
 "Megacredits: the Temple of Yak (Rivercity's south woods), the Tomb of a Thousand Terrors (Lifeforce Lagoon), the Golem Dungeon (Winterkill Tundra, by the lagoon)."
-msgstr ""
-"Megacrediti: Tempio di Yak (boschi a sud di Rivercity), Tomba dei Mille Terrori (Laguna della Forza Vitale), Sotterraneo dei Golem (Tundra di Winterkill, presso la laguna)."
+msgstr "Megacrediti: Tempio di Yak (boschi a sud di Rivercity), Tomba dei Mille Terrori (Lifeforce Lagoon), Sotterraneo dei Golem (Tundra di Winterkill, presso la laguna)."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:70
 msgid "Obelisk on Mount Firestone: the seventh Cloudside word, SPHINX."
@@ -417,12 +402,11 @@ msgstr "Obelisco presso Lakeside: quarta parola di Darkside, BROKEN."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:75
 msgid "Obelisk in the Desert of Doom: the fifth Darkside word, TRAVEL."
-msgstr ""
-"Obelisco nel Deserto della Sventura: quinta parola di Darkside, TRAVEL."
+msgstr "Obelisco nel Desert of Doom: quinta parola di Darkside, TRAVEL."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:76
 msgid "Obelisk in the Forbidden Zone: the sixth Darkside word, PYRAMID."
-msgstr "Obelisco nella Zona Proibita: sesta parola di Darkside, PYRAMID."
+msgstr "Obelisco in The Forbidden Zone: sesta parola di Darkside, PYRAMID."
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:8
 msgid ""
@@ -746,8 +730,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:118
 msgid ""
 "Sandro the Lich cannot die while his heart lies somewhere in the Necropolis Sewer."
-msgstr ""
-"Sandro il Lich non può morire finché il suo cuore resta nascosto nelle Fogne della Necropoli."
+msgstr "Sandro il Lich non può morire finché il suo cuore resta nascosto nelle Fogne di Necropolis."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:119
 msgid ""
@@ -938,8 +921,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:37
 msgid ""
 "Dimitri sends you to Ambrose, the Queen's Knight, at Griffin Pass on the south edge of the Forbidden Zone."
-msgstr ""
-"Dimitri vi manda da Ambrose, cavaliere della regina, al Passo del Grifone, sul margine meridionale della Zona Proibita."
+msgstr "Dimitri vi manda da Ambrose, cavaliere della regina, al Passo del Grifone, sul margine meridionale di The Forbidden Zone."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:38
 msgid ""
@@ -990,20 +972,17 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:45
 msgid ""
 "The Dragon Pharaoh waits for his orb at the top of the Great Pyramid, in the Desert of Doom."
-msgstr ""
-"Il Faraone Drago aspetta la sua sfera in cima alla Grande Piramide, nel Deserto della Sventura."
+msgstr "Il Faraone Drago aspetta la sua sfera in cima alla Grande Piramide, nel Desert of Doom."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:46
 msgid ""
 "The Dragon Pharaoh has his orb. Alamar is Sheltem, a rogue guardian. The Pharaoh has cooled the lava round the second meteor in the Forbidden Zone."
-msgstr ""
-"Il Faraone Drago ha la sua sfera. Alamar è Sheltem, un guardiano ribelle. Il faraone ha raffreddato la lava attorno al secondo meteorite nella Zona Proibita."
+msgstr "Il Faraone Drago ha la sua sfera. Alamar è Sheltem, un guardiano ribelle. Il faraone ha raffreddato la lava attorno al secondo meteorite in The Forbidden Zone."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:47
 msgid ""
 "Something fell into the lava of the Forbidden Zone long ago. The Pharaoh has cooled it. He says to be polite to whoever wakes."
-msgstr ""
-"Qualcosa cadde molto tempo fa nella lava della Zona Proibita. Il faraone l'ha raffreddata e consiglia cortesia verso chi si risveglierà."
+msgstr "Qualcosa cadde molto tempo fa nella lava di The Forbidden Zone. Il faraone l'ha raffreddata e consiglia cortesia verso chi si risveglierà."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:48
 msgid ""
@@ -1014,8 +993,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:49
 msgid ""
 "The Dragon Pharaoh named you the Chosen Ones. Lucio's celestial boats sail to Olympus, where the Ancients kept a Soul Box."
-msgstr ""
-"Il Faraone Drago vi ha nominati Prescelti. Le barche celesti di Lucio portano all'Olimpo, dove gli Antichi custodivano uno Scrigno delle Anime."
+msgstr "Il Faraone Drago vi ha nominati Prescelti. Le barche celesti di Lucio portano all'Olympus, dove gli Antichi custodivano uno Scrigno delle Anime."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:5
 msgid ""
@@ -1026,14 +1004,12 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:50
 msgid ""
 "The only Soul Box left on Xeen is in Soul Storage, in Olympus. Corak needs it to hide from Sheltem."
-msgstr ""
-"L'unico Scrigno delle Anime rimasto su Xeen è nel Deposito delle Anime, sull'Olimpo. Corak ne ha bisogno per nascondersi da Sheltem."
+msgstr "L'unico Scrigno delle Anime rimasto su Xeen è nel Deposito delle Anime, sull'Olympus. Corak ne ha bisogno per nascondersi da Sheltem."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:51
 msgid ""
 "You have the Soul Box. Take it to Corak in his pod in the Forbidden Zone."
-msgstr ""
-"Avete lo Scrigno delle Anime. Portatelo a Corak, nella sua capsula nella Zona Proibita."
+msgstr "Avete lo Scrigno delle Anime. Portatelo a Corak, nella sua capsula in The Forbidden Zone."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:52
 msgid ""
@@ -1080,8 +1056,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:59
 msgid ""
 "The Dragon Pharaoh wants the Air Reflector at the north-west corner of the Desert of the Sphinx turned on."
-msgstr ""
-"Il Faraone Drago chiede di attivare il Riflettore dell'Aria nell'angolo nord-occidentale del Deserto della Sfinge."
+msgstr "Il Faraone Drago chiede di attivare il Riflettore dell'Aria nell'angolo nord-occidentale del Desert of the Sphinx."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:6
 msgid "The dwarf mines are still being over-run. Please help them."
@@ -1108,26 +1083,22 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:63
 msgid ""
 "The Dragon Pharaoh wants the Fire Sleeper woken on the Plane of Fire, below the Skyroads' north-west corner."
-msgstr ""
-"Il Faraone Drago chiede di svegliare il Dormiente del Fuoco sul Piano del Fuoco, sotto l'angolo nord-occidentale delle Vie del Cielo."
+msgstr "Il Faraone Drago chiede di svegliare il Dormiente del Fuoco sul Piano del Fuoco, sotto l'angolo nord-occidentale di The Skyroads."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:64
 msgid ""
 "The Dragon Pharaoh wants the Air Sleeper woken on the Plane of Air, below the Skyroads' north-east corner."
-msgstr ""
-"Il Faraone Drago chiede di svegliare il Dormiente dell'Aria sul Piano dell'Aria, sotto l'angolo nord-orientale delle Vie del Cielo."
+msgstr "Il Faraone Drago chiede di svegliare il Dormiente dell'Aria sul Piano dell'Aria, sotto l'angolo nord-orientale di The Skyroads."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:65
 msgid ""
 "The Dragon Pharaoh wants the Earth Sleeper woken on the Plane of Earth, below the Skyroads' south-east corner."
-msgstr ""
-"Il Faraone Drago chiede di svegliare il Dormiente della Terra sul Piano della Terra, sotto l'angolo sud-orientale delle Vie del Cielo."
+msgstr "Il Faraone Drago chiede di svegliare il Dormiente della Terra sul Piano della Terra, sotto l'angolo sud-orientale di The Skyroads."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:66
 msgid ""
 "The Dragon Pharaoh wants the Water Sleeper woken on the Plane of Water, below the Skyroads' south-west corner."
-msgstr ""
-"Il Faraone Drago chiede di svegliare il Dormiente dell'Acqua sul Piano dell'Acqua, sotto l'angolo sud-occidentale delle Vie del Cielo."
+msgstr "Il Faraone Drago chiede di svegliare il Dormiente dell'Acqua sul Piano dell'Acqua, sotto l'angolo sud-occidentale di The Skyroads."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:67
 msgid ""
@@ -1257,8 +1228,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:86
 msgid ""
 "Cyclopes have built an outpost in the Land of the Giants and eat any gnome they catch. Glom wants it burnt."
-msgstr ""
-"I ciclopi hanno costruito un avamposto nella Terra dei Giganti e divorano ogni gnomo catturato. Glom vuole incendiarlo."
+msgstr "I ciclopi hanno costruito un avamposto in The Land of the Giants e divorano ogni gnomo catturato. Glom vuole incendiarlo."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:87
 msgid ""
@@ -3175,8 +3145,7 @@ msgstr "Cappa del viandante"
 #: assets_dev/worlds/xeen/data_tables/items.txt:314
 msgid ""
 "Decorated with traditional desert patterns and fastened with a bronze sun-shaped clasp, this lightweight wrap is commonly worn by travelers crossing the Desert of the Sphinx. Its loose folds provide welcome shelter from the scorching sun, though they seem remarkably efficient at collecting sand."
-msgstr ""
-"Decorato con motivi tradizionali del deserto e chiuso da una fibbia di bronzo a forma di sole, questo leggero drappo è comunemente indossato da chi attraversa il Deserto della Sfinge. Le ampie pieghe offrono un gradito riparo dal sole cocente, sebbene sembrino straordinariamente efficaci nel raccogliere la sabbia."
+msgstr "Decorato con motivi tradizionali del deserto e chiuso da una fibbia di bronzo a forma di sole, questo leggero drappo è comunemente indossato da chi attraversa il Desert of the Sphinx. Le ampie pieghe offrono un gradito riparo dal sole cocente, sebbene sembrino straordinariamente efficaci nel raccogliere la sabbia."
 
 # Engine 79 - chiave ufficiale v3.13
 #: assets_dev/worlds/xeen/data_tables/items.txt:314
@@ -3359,13 +3328,12 @@ msgstr "Pendente del bosco fatato"
 #: assets_dev/worlds/xeen/data_tables/items.txt:329
 msgid ""
 "Fashioned from polished black onyx and engraved with ancient funerary symbols, this mysterious amulet originates from the gloomy city of Necropolis. Such ornaments were traditionally buried with the dead, although in Necropolis their owners have an unfortunate habit of returning to reclaim them."
-msgstr ""
-"Realizzato in onice nero levigato e inciso con antichi simboli funerari, questo misterioso amuleto proviene dalla cupa città della Necropoli. Simili ornamenti venivano tradizionalmente sepolti con i morti, sebbene nella Necropoli i loro proprietari abbiano la spiacevole abitudine di tornare a reclamarli."
+msgstr "Realizzato in onice nero levigato e inciso con antichi simboli funerari, questo misterioso amuleto proviene dalla cupa città di Necropolis. Simili ornamenti venivano tradizionalmente sepolti con i morti, sebbene in Necropolis i loro proprietari abbiano la spiacevole abitudine di tornare a reclamarli."
 
 # Engine 79 - chiave ufficiale v3.13
 #: assets_dev/worlds/xeen/data_tables/items.txt:329
 msgid "Necropolis Onyx Amulet"
-msgstr "Amuleto d'onice della Necropoli"
+msgstr "Amuleto d'onice di Necropolis"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:33
 msgid "Danulf the Faery King's wand, taken by the killer sprites."
@@ -3839,15 +3807,15 @@ msgstr "Lasciapassare per Sandcaster"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:47
 msgid "A pass into the Necropolis."
-msgstr "Un lasciapassare per la Necropoli."
+msgstr "Un lasciapassare per Necropolis."
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:47 assets_dev/worlds/xeen/data_tables/readable_items.txt:23
 msgid "Necropolis Pass"
-msgstr "Lasciapassare per la Necropoli"
+msgstr "Lasciapassare per Necropolis"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:48 assets_dev/worlds/xeen/data_tables/readable_items.txt:24
 msgid "Pass to Olympus"
-msgstr "Lasciapassare per l’Olimpo"
+msgstr "Lasciapassare per l’Olympus"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:48
 msgid "The Dragon Pharaoh's pass to the city of the gods."
@@ -4072,7 +4040,7 @@ msgstr "Tribble"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:74
 msgid "The only Soul Box in Olympus."
-msgstr "L’unico Scrigno delle Anime dell’Olimpo."
+msgstr "L’unico Scrigno delle Anime dell’Olympus."
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:75
 msgid "Soul Box (Corak)"
@@ -4246,23 +4214,23 @@ msgstr "Valle di Castleview"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:15
 msgid "Sprite Forest and Ogre Pass"
-msgstr "Bosco degli spiritelli e Passo degli orchi"
+msgstr "Sprite Forest and Ogre Pass"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:16
 msgid "Sandcaster and the Aging Forest"
-msgstr "Sandcaster e la Foresta dell'Invecchiamento"
+msgstr "Sandcaster and the Aging Forest"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:17
 msgid "Lakeside and Blackfang"
-msgstr "Lakeside e Blackfang"
+msgstr "Lakeside and Blackfang"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:18
 msgid "Desert of Doom"
-msgstr "Deserto della Sventura"
+msgstr "Desert of Doom"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:20
 msgid "The Skyroads"
-msgstr "Vie del Cielo"
+msgstr "The Skyroads"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:21
 msgid "Plane of Fire of Xeen"
@@ -4282,7 +4250,7 @@ msgstr "Piano dell'Acqua di Xeen"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:25
 msgid "Clouds of the Ancients"
-msgstr "Nuvole degli Antichi"
+msgstr "Clouds of the Ancients"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:26
 msgid "Shangri-La"
@@ -7160,7 +7128,7 @@ msgstr "Il Faraone Drago"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:124 assets_dev/worlds/xeen/data_tables/npc.txt:402
 msgid "Master of the Necropolis Guild"
-msgstr "Maestro della Gilda della Necropoli"
+msgstr "Maestro della Gilda di Necropolis"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:124 assets_dev/worlds/xeen/data_tables/npc.txt:402
 msgid "Mordant the Pale"
@@ -7248,7 +7216,7 @@ msgstr "Custode della Casa del Nettare"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:137 assets_dev/worlds/xeen/data_tables/npc.txt:417
 msgid "Priestess of Olympus"
-msgstr "Sacerdotessa dell'Olimpo"
+msgstr "Sacerdotessa dell'Olympus"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:137 assets_dev/worlds/xeen/data_tables/npc.txt:417
 msgid "Pythia"
@@ -9306,8 +9274,7 @@ msgstr "Zaffiri?"
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:286
 msgid ""
 "Diamonds come only from the north adit in the Forbidden Zone. Few who go there come back."
-msgstr ""
-"I diamanti si trovano solo nella galleria nord della Zona Proibita. Pochi ne tornano."
+msgstr "I diamanti si trovano solo nella galleria nord di The Forbidden Zone. Pochi ne tornano."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:286
 msgid "Diamonds?"
@@ -11261,8 +11228,7 @@ msgstr "I morti ammettono il latore. Badate alle buone maniere."
 #: assets_dev/worlds/xeen/data_tables/readable_items.txt:24
 msgid ""
 "The Chosen Ones may walk in Olympus. By the word of the Dragon Pharaoh."
-msgstr ""
-"I Prescelti possono camminare nell’Olimpo. Per parola del Faraone Drago."
+msgstr "I Prescelti possono camminare nell’Olympus. Per parola del Faraone Drago."
 
 #: assets_dev/worlds/xeen/data_tables/readable_items.txt:25
 msgid ""
@@ -11294,15 +11260,7 @@ msgid ""
 "Asp, in the savannah's swamps, has a snake problem, in that its people are becoming snakes. Winterkill, in the snows of the south-west, is a ghost town in the plain sense. Nightshadow, by the Lifeforce Lagoon, is pleasant by night and shut by day; I did not stay to learn why.\n"
 "The ruins of Newcastle lie by the lagoon. A taxman sits in a tent by the rubble and will sell them to anyone. He has not yet found anyone.\n"
 "Last, a word of advice that applies to all of Cloudside: the world is flat, and it ends. The meadows east of Vertigo stop at a cliff, and below the cliff are the stars. Mind the edge."
-msgstr ""
-"Il mondo di Xeen con 30 monete d’oro al giorno. Volume primo: Cloudside. Di Eerie il cartografo.\n"
-"C’è molto da vedere nel mondo di Xeen. Chi desidera seguire le mie orme metta in conto circa trenta monete d’oro al giorno per mantenersi e si armi di tutto punto. Xeen è tanto bella quanto letale.\n"
-"Vertigo. Una tranquilla cittadina fluviale nel verde sud-est, ancora più tranquilla da quando gran parte degli abitanti se n’è andata. Le melme sono di produzione locale e, a detta del sindaco, non sono pericolose. L’alloggio costa poco; gli stivali, dopo una settimana nella melma, non altrettanto. Da notare l’Albero dei soldi nella piazza. Nemmeno io vi ho trovato un soldo.\n"
-"Rivercity, a ovest lungo la strada che costeggia il fiume, sorge sopra e sotto un grande ponte. A Rivercity tutto ha un prezzo, acqua compresa. I ladri abitano sotto il ponte, le incantatrici lungo il molo e la gente onesta dove capita. Tenete una mano sul borsello e l’altra sull’altro borsello.\n"
-"A nord, oltre la savana, si erge il Castello di Burlock, dimora del buon re Burlock. Solo i Crociati possono varcare il portone interno, il che mi ha risparmiato la fatica. Le targhe nei corridoi valgono la passeggiata: mi dicono che su una si legga «Non preoccuparti, sii felice» (Don't worry, be happy). Non mi hanno lasciato entrare a verificare.\n"
-"Asp, nelle paludi della savana, ha un problema di serpenti, nel senso che i suoi abitanti si stanno trasformando in serpenti. Winterkill, tra le nevi del sud-ovest, è una città fantasma nel senso più letterale del termine. Nightshadow, presso la Laguna della Forza Vitale, è piacevole di notte e chiusa di giorno; non mi sono trattenuto per scoprire perché.\n"
-"Le rovine di Newcastle sorgono presso la laguna. Un esattore siede in una tenda accanto alle macerie, pronto a venderle a chiunque. Non ha ancora trovato quel chiunque.\n"
-"Infine, un consiglio valido per tutta Cloudside: il mondo è piatto, e finisce. I prati a est di Vertigo terminano su un precipizio, e sotto il precipizio ci sono le stelle. Attenti al bordo."
+msgstr "Il mondo di Xeen con 30 monete d’oro al giorno. Volume primo: Cloudside. Di Eerie il cartografo.\nC’è molto da vedere nel mondo di Xeen. Chi desidera seguire le mie orme metta in conto circa trenta monete d’oro al giorno per mantenersi e si armi di tutto punto. Xeen è tanto bella quanto letale.\nVertigo. Una tranquilla cittadina fluviale nel verde sud-est, ancora più tranquilla da quando gran parte degli abitanti se n’è andata. Le melme sono di produzione locale e, a detta del sindaco, non sono pericolose. L’alloggio costa poco; gli stivali, dopo una settimana nella melma, non altrettanto. Da notare l’Albero dei soldi nella piazza. Nemmeno io vi ho trovato un soldo.\nRivercity, a ovest lungo la strada che costeggia il fiume, sorge sopra e sotto un grande ponte. A Rivercity tutto ha un prezzo, acqua compresa. I ladri abitano sotto il ponte, le incantatrici lungo il molo e la gente onesta dove capita. Tenete una mano sul borsello e l’altra sull’altro borsello.\nA nord, oltre la savana, si erge il Castello di Burlock, dimora del buon re Burlock. Solo i Crociati possono varcare il portone interno, il che mi ha risparmiato la fatica. Le targhe nei corridoi valgono la passeggiata: mi dicono che su una si legga «Non preoccuparti, sii felice» (Don't worry, be happy). Non mi hanno lasciato entrare a verificare.\nAsp, nelle paludi della savana, ha un problema di serpenti, nel senso che i suoi abitanti si stanno trasformando in serpenti. Winterkill, tra le nevi del sud-ovest, è una città fantasma nel senso più letterale del termine. Nightshadow, presso la Lifeforce Lagoon, è piacevole di notte e chiusa di giorno; non mi sono trattenuto per scoprire perché.\nLe rovine di Newcastle sorgono presso la laguna. Un esattore siede in una tenda accanto alle macerie, pronto a venderle a chiunque. Non ha ancora trovato quel chiunque.\nInfine, un consiglio valido per tutta Cloudside: il mondo è piatto, e finisce. I prati a est di Vertigo terminano su un precipizio, e sotto il precipizio ci sono le stelle. Attenti al bordo."
 
 #: assets_dev/worlds/xeen/data_tables/readable_items.txt:3
 msgid "The World of Xeen on 30 gold a day: Cloudside"
@@ -11368,8 +11326,7 @@ msgstr "Vespera"
 #: assets_dev/worlds/xeen/data_tables/roster.txt:16
 msgid ""
 "A young dragon from the Desert of Doom. He left because the sand got into everything."
-msgstr ""
-"Un giovane drago del Deserto della Sventura. Se n’è andato perché la sabbia finiva dappertutto."
+msgstr "Un giovane drago del Desert of Doom. Se n’è andato perché la sabbia finiva dappertutto."
 
 #: assets_dev/worlds/xeen/data_tables/roster.txt:17
 msgid "Nix"
@@ -11473,7 +11430,7 @@ msgstr "Tyro"
 
 #: assets_dev/worlds/xeen/data_tables/town_portal_switch.txt:16
 msgid "Olympus"
-msgstr "Olimpo"
+msgstr "Olympus"
 
 #: assets_dev/worlds/xeen/data_tables/transport_locations.txt:10
 msgid "the Isle of Lost Souls"
@@ -12693,8 +12650,7 @@ msgstr "Adesso la indosso tutti i giorni. E mi tengo lontana dalle fogne."
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1285 assets_dev/worlds/xeen/events/common/xeen_quests.lua:11302
 msgid ""
 "You find a note that reads: Gone to Necropolis, will return soon. Please keep the place clean. I've de-activated most of the defenses so that you and your friends can roam around freely. The vampires have requested their privacy, so leave them alone. Have fun... (signed) Sandro"
-msgstr ""
-"Trovate un biglietto: sono andato alla Necropoli, torno presto. Per favore, tenete in ordine. Ho disattivato gran parte delle difese perché voi e i vostri amici possiate girare liberamente. I vampiri hanno chiesto un po' di riservatezza, quindi lasciateli in pace. Buon divertimento... (firmato) Sandro"
+msgstr "Trovate un biglietto: sono andato a Necropolis, torno presto. Per favore, tenete in ordine. Ho disattivato gran parte delle difese perché voi e i vostri amici possiate girare liberamente. I vampiri hanno chiesto un po' di riservatezza, quindi lasciateli in pace. Buon divertimento... (firmato) Sandro"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1283 assets_dev/worlds/xeen/events/common/xeen_quests.lua:11312
 msgid ""
@@ -13226,8 +13182,7 @@ msgstr "L'uccello canterino"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:176 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1295
 msgid ""
 "Ambrose is at Griffin Pass, on the south edge of the Forbidden Zone. He asks everyone who sent them. Tell him Dimitri did, and he'll listen."
-msgstr ""
-"Ambrose è al Passo del Grifone, sul margine meridionale della Zona Proibita. Chiede a tutti chi li manda: ditegli «Dimitri» e vi ascolterà."
+msgstr "Ambrose è al Passo del Grifone, sul margine meridionale di The Forbidden Zone. Chiede a tutti chi li manda: ditegli «Dimitri» e vi ascolterà."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:172 assets_dev/worlds/xeen/data_tables/npc_topic.txt:173 assets_dev/worlds/xeen/data_tables/npc_topic.txt:174
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:175 assets_dev/worlds/xeen/data_tables/npc_topic.txt:45 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1303
@@ -13392,8 +13347,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:233 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1487
 msgid ""
 "My orb. Without it I could see Alamar, but not strike him. Hear what I have seen. Alamar is not a king. He is Sheltem, a guardian the Ancients made to keep a world safe, who decided he knew better. He means to steer Xeen away from its sun and sail it like a ship. He came here in a pod from the stars. So did his pursuer, and that pod fell into lava in the Forbidden Zone. I have cooled it. Go."
-msgstr ""
-"La mia sfera. Senza di essa potevo vedere Alamar, ma non colpirlo. Ascoltate ciò che ho visto. Alamar non è un re. È Sheltem, un guardiano creato dagli Antichi per proteggere un mondo, che ha deciso di saperla più lunga di loro. Intende allontanare Xeen dal suo sole e guidarlo come una nave. È giunto qui dalle stelle in una capsula. Anche il suo inseguitore, ma la sua capsula è caduta nella lava della Zona Proibita. L'ho raffreddata. Andate."
+msgstr "La mia sfera. Senza di essa potevo vedere Alamar, ma non colpirlo. Ascoltate ciò che ho visto. Alamar non è un re. È Sheltem, un guardiano creato dagli Antichi per proteggere un mondo, che ha deciso di saperla più lunga di loro. Intende allontanare Xeen dal suo sole e guidarlo come una nave. È giunto qui dalle stelle in una capsula. Anche il suo inseguitore, ma la sua capsula è caduta nella lava di The Forbidden Zone. L'ho raffreddata. Andate."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:234 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1496
 msgid ""
@@ -13404,15 +13358,13 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:274 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1501
 msgid ""
 "Olympus. Soul Storage. One box. Do not open the others' doors; the gods are touchy about their storage."
-msgstr ""
-"Olimpo. Deposito delle Anime. Un solo scrigno. Non aprite le porte degli altri: gli dei sono suscettibili riguardo ai loro depositi."
+msgstr "Olympus. Deposito delle Anime. Un solo scrigno. Non aprite le porte degli altri: gli dei sono suscettibili riguardo ai loro depositi."
 
 # Engine 79 - chiave ufficiale v3.13
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:275 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1504
 msgid ""
 "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it. And wear my medallion: it was made when the two halves of this world were one."
-msgstr ""
-"Corak è sveglio. Allora la profezia non è solo una poesia. Voi siete i Prescelti: lo dichiaro io, e gli dei dell'Olimpo vi accoglieranno sulla mia parola. Ecco il mio lasciapassare. Le barche di Lucio partono dagli imbarcaderi di Castleview e Sandcaster e dal molo di Lakeside. Nell'Olimpo si trova l'unico Scrigno delle Anime rimasto su Xeen. Serve a Corak. E indossate il mio medaglione: fu realizzato quando le due metà di questo mondo erano una sola."
+msgstr "Corak è sveglio. Allora la profezia non è solo una poesia. Voi siete i Prescelti: lo dichiaro io, e gli dei dell'Olympus vi accoglieranno sulla mia parola. Ecco il mio lasciapassare. Le barche di Lucio partono dagli imbarcaderi di Castleview e Sandcaster e dal molo di Lakeside. Nell'Olympus si trova l'unico Scrigno delle Anime rimasto su Xeen. Serve a Corak. E indossate il mio medaglione: fu realizzato quando le due metà di questo mondo erano una sola."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:59 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1518
 msgid "The boats"
@@ -13427,8 +13379,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:277 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1523
 msgid ""
 "My boats sail the sky, friends, and only for those the Dragon Pharaoh has chosen. Come back with his word and I'll take you up to Olympus."
-msgstr ""
-"Le mie barche solcano il cielo, amici, ma solo per chi è stato scelto dal Faraone Drago. Tornate con la sua autorizzazione e vi porterò sull'Olimpo."
+msgstr "Le mie barche solcano il cielo, amici, ma solo per chi è stato scelto dal Faraone Drago. Tornate con la sua autorizzazione e vi porterò sull'Olympus."
 
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:334 assets_dev/worlds/xeen/data_tables/npc.txt:180 assets_dev/worlds/xeen/data_tables/npc_topic.txt:60
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:1526
@@ -13534,8 +13485,7 @@ msgstr "I dormienti"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:374 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1623
 msgid ""
 "Each sleeper lies on its own plane, and the planes hang below the Skyroads. Stand at a corner of the roads and the sky asks what you seek. Name the element: Fire in the north-west, Air in the north-east, Earth in the south-east, Water in the south-west. Then step off. The sleepers wake only for the Chosen Ones, and only when the Reflectors are humming."
-msgstr ""
-"Ogni dormiente giace sul proprio piano elementale, sospeso sotto le Vie del Cielo. Fermatevi a un angolo delle vie e il cielo vi chiederà cosa cercate. Pronunciate il nome dell'elemento: Fire (fuoco) a nord-ovest, Air (aria) a nord-est, Earth (terra) a sud-est, Water (acqua) a sud-ovest. Poi fate un passo nel vuoto. I dormienti si risvegliano solo per i Prescelti e solo quando i Riflettori sono in funzione."
+msgstr "Ogni dormiente giace sul proprio piano elementale, sospeso sotto The Skyroads. Fermatevi a un angolo delle vie e il cielo vi chiederà cosa cercate. Pronunciate il nome dell'elemento: Fire (fuoco) a nord-ovest, Air (aria) a nord-est, Earth (terra) a sud-est, Water (acqua) a sud-ovest. Poi fate un passo nel vuoto. I dormienti si risvegliano solo per i Prescelti e solo quando i Riflettori sono in funzione."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:69 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1630
 msgid "My brother"
@@ -14053,8 +14003,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:653 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2231
 msgid ""
 "Oh mighty heroes, your fame precedes you. Recently, a group of cyclops established an outpost near our lands, in the Land of the Giants to the south-west. They are cruel monsters that eat anyone they can catch. Please destroy them for us. We will give you what we can in return for your help."
-msgstr ""
-"O valorosi eroi, la vostra fama vi precede. Di recente un gruppo di ciclopi ha eretto un avamposto vicino alle nostre terre, nella Terra dei Giganti a sud-ovest. Sono mostri crudeli che divorano chiunque riescano a catturare. Vi prego, distruggeteli. In cambio del vostro aiuto vi daremo tutto quel che possiamo."
+msgstr "O valorosi eroi, la vostra fama vi precede. Di recente un gruppo di ciclopi ha eretto un avamposto vicino alle nostre terre, in The Land of the Giants a sud-ovest. Sono mostri crudeli che divorano chiunque riescano a catturare. Vi prego, distruggeteli. In cambio del vostro aiuto vi daremo tutto quel che possiamo."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:111 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2238
 msgid "Cyclopes"
@@ -15665,13 +15614,12 @@ msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:220 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3856
 msgid "Necropolis pass"
-msgstr "Lasciapassare per la Necropoli"
+msgstr "Lasciapassare per Necropolis"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1109 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3857
 msgid ""
 "Because they did this to me, I'll tell you where the Head Witch keeps her pass to Necropolis. It is in a chest in her room, in the north-west corner of the coven."
-msgstr ""
-"Visto quel che mi hanno fatto, vi dirò dove la Strega suprema tiene il lasciapassare per la Necropoli. È in un forziere nella sua stanza, nell'angolo nord-occidentale della congrega."
+msgstr "Visto quel che mi hanno fatto, vi dirò dove la Strega suprema tiene il lasciapassare per Necropolis. È in un forziere nella sua stanza, nell'angolo nord-occidentale della congrega."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1132 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3866
 msgid ""
@@ -16590,8 +16538,7 @@ msgstr "Torri"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1634 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4470
 msgid ""
 "Each tower requires a key for entry... but sometimes they leave the door on top of the towers unlocked. You may be able to get into some towers from the skyroads above Darkside."
-msgstr ""
-"Per entrare in ogni torre serve una chiave... ma a volte lasciano aperta la porta in cima. Potreste entrare in alcune torri dalle Vie del Cielo sopra Darkside."
+msgstr "Per entrare in ogni torre serve una chiave... ma a volte lasciano aperta la porta in cima. Potreste entrare in alcune torri da The Skyroads sopra Darkside."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:315 assets_dev/worlds/xeen/data_tables/npc_topic.txt:336 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4473
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:4557
@@ -16815,8 +16762,7 @@ msgstr "Spezie"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1659 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4570
 msgid ""
 "Pepper from Castleview, salt from the Desert of Doom. The salt is mostly sand. So is the pepper."
-msgstr ""
-"Pepe da Castleview, sale dal Deserto della Sventura. Il sale è quasi tutta sabbia. Anche il pepe."
+msgstr "Pepe da Castleview, sale dal Desert of Doom. Il sale è quasi tutta sabbia. Anche il pepe."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1660 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4574 assets_dev/worlds/xeen/events/maps/xeen_d3.lua:490
 msgid ""
@@ -17845,8 +17791,7 @@ msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1381 assets_dev/worlds/xeen/events/common/xeen_quests.lua:5151
 msgid "The Forbidden Zone. Beyond: Castle Alamar. The dead keep the road."
-msgstr ""
-"Zona Proibita. Oltre: Castello di Alamar. I morti sorvegliano la strada."
+msgstr "The Forbidden Zone. Oltre: Castello di Alamar. I morti sorvegliano la strada."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1398 assets_dev/worlds/xeen/events/common/xeen_quests.lua:5157
 msgid ""
@@ -18909,8 +18854,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:281 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6594
 msgid ""
 "Welcome to Olympus. The clouds hold you up, which takes some getting used to. Somewhere up here is Soul Storage."
-msgstr ""
-"Benvenuti sull'Olimpo. Le nuvole vi sorreggono, e ci vuole un po' per farci l'abitudine. Da qualche parte quassù si trova il Deposito delle Anime."
+msgstr "Benvenuti sull'Olympus. Le nuvole vi sorreggono, e ci vuole un po' per farci l'abitudine. Da qualche parte quassù si trova il Deposito delle Anime."
 
 # Xeen v3.5 - pacchetto 25
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:283 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6601
@@ -22720,7 +22664,7 @@ msgstr "Il bottino dei gremlin"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d1.lua:698
 msgid "North: Griffin Pass and the Forbidden Zone."
-msgstr "Nord: Passo del Grifone e Zona Proibita."
+msgstr "Nord: Passo del Grifone e The Forbidden Zone."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d1.lua:702 assets_dev/worlds/xeen/events/maps/xeen_d1.lua:704
 msgid "A pack wrapped in web"
@@ -22825,7 +22769,7 @@ msgstr "Castleview"
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:19 assets_dev/worlds/xeen/events/maps/xeen_d1.lua:796 assets_dev/worlds/xeen/events/maps/xeen_d5.lua:208
 #: assets_dev/worlds/xeen/events/maps/xeen_d5.lua:229 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:406 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:408
 msgid "The Forbidden Zone"
-msgstr "Zona Proibita"
+msgstr "The Forbidden Zone"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d1.lua:799
 msgid "The Dark Grove, Kalindra"
@@ -24700,13 +24644,13 @@ msgstr "Capsula di salvataggio 2"
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:179 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:182 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:185
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:188 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:264 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:267
 msgid "Necropolis's walls"
-msgstr "Le mura della Necropoli"
+msgstr "Le mura di Necropolis"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:191 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:549 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:552
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:560 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:563 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:566
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:571 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:574
 msgid "Necropolis's gate"
-msgstr "La porta della Necropoli"
+msgstr "La porta di Necropolis"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:194 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:197 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:199
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:202 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:205 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:207
@@ -24757,7 +24701,7 @@ msgstr "La Piazza del Lutto"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:273 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:276
 msgid "The Mirror of Necropolis"
-msgstr "Lo Specchio della Necropoli"
+msgstr "Lo Specchio di Necropolis"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:279 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:281
 msgid "A skull on the plinth"
@@ -24849,7 +24793,7 @@ msgstr "Il carro funebre di un pellegrino"
 
 #: assets_dev/worlds/xeen/data_tables/town_portal_switch.txt:15 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:420 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:229
 msgid "Necropolis"
-msgstr "Necropoli"
+msgstr "Necropolis"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:423
 msgid "Griffin Pass, Castleview"
@@ -24896,7 +24840,7 @@ msgstr "La Tomba Silenziosa"
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:124 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:12 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:7
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:9
 msgid "Necropolis Guild"
-msgstr "Gilda della Necropoli"
+msgstr "Gilda di Necropolis"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:132 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:71 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:73
 #: assets_dev/worlds/xeen/events/maps/xeen_d6.lua:76
@@ -25056,7 +25000,7 @@ msgstr "Mercante degli Elementi"
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:887 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:890 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:893
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:896
 msgid "The Mirror of Olympus"
-msgstr "Lo Specchio dell'Olimpo"
+msgstr "Lo Specchio dell'Olympus"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:142 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:564 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:566
 msgid "House of Adonis"
@@ -25081,11 +25025,11 @@ msgstr "Lago Celeste"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:139 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:584 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:586
 msgid "Olympus Guild of Light"
-msgstr "Gilda della Luce dell'Olimpo"
+msgstr "Gilda della Luce dell'Olympus"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:140 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:589 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:591
 msgid "Olympus Guild of Spirit"
-msgstr "Gilda dello Spirito dell'Olimpo"
+msgstr "Gilda dello Spirito dell'Olympus"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:147 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:594 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:596
 msgid "House of Hera"
@@ -25105,7 +25049,7 @@ msgstr "Casa del Nettare"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:137 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:614 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:616
 msgid "Temple of Olympus"
-msgstr "Tempio dell'Olimpo"
+msgstr "Tempio dell'Olympus"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:138 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:619 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:621
 msgid "The Hall of Heroes"
@@ -28918,8 +28862,7 @@ msgstr "Schermi"
 #: assets_dev/worlds/xeen/events/maps/xeen_dd17.lua:598
 msgid ""
 "The screens show the Forbidden Zone from a dozen windows: the lava moat, the road, the gate."
-msgstr ""
-"Gli schermi mostrano la Zona Proibita da una dozzina di inquadrature: il fossato di lava, la strada, il portone."
+msgstr "Gli schermi mostrano The Forbidden Zone da una dozzina di inquadrature: il fossato di lava, la strada, il portone."
 
 # Xeen v3.5 - pacchetto 42
 #: assets_dev/worlds/xeen/events/maps/xeen_dd17.lua:609 assets_dev/worlds/xeen/events/maps/xeen_dd17.lua:618
@@ -29560,7 +29503,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/events/maps/xeen_dd21.lua:217 assets_dev/worlds/xeen/events/maps/xeen_dd21.lua:219 assets_dev/worlds/xeen/events/maps/xeen_dd21.lua:222
 #: assets_dev/worlds/xeen/events/maps/xeen_dd21.lua:224
 msgid "Climb up to the Necropolis"
-msgstr "Salire alla Necropoli"
+msgstr "Salire a Necropolis"
 
 # Xeen v3.5 - pacchetto 43
 #: assets_dev/worlds/xeen/events/maps/xeen_dd21.lua:235 assets_dev/worlds/xeen/events/maps/xeen_dd21.lua:241
@@ -29576,8 +29519,7 @@ msgstr "Il cancello del condotto di scarico è aperto."
 #: assets_dev/worlds/xeen/events/maps/xeen_dd21.lua:25
 msgid ""
 "Sandro's crypts under the Necropolis. Below them runs the sewer, where his heart is said to lie."
-msgstr ""
-"Le cripte di Sandro, sotto la Necropoli. Ancora più in basso scorrono le fogne, dove si dice che giaccia il suo cuore."
+msgstr "Le cripte di Sandro, sotto Necropolis. Ancora più in basso scorrono le fogne, dove si dice che giaccia il suo cuore."
 
 # Xeen v3.5 - pacchetto 43
 #: assets_dev/worlds/xeen/events/maps/xeen_dd21.lua:253 assets_dev/worlds/xeen/events/maps/xeen_dd21.lua:259 assets_dev/worlds/xeen/events/maps/xeen_dd26.lua:109
@@ -29912,7 +29854,7 @@ msgstr "Cyrano vende la parola d'ordine."
 # Xeen v3.5 - pacchetto 44
 #: assets_dev/worlds/xeen/events/maps/xeen_dd26.lua:60 assets_dev/worlds/xeen/events/maps/xeen_dd26.lua:62
 msgid "Climb up to Olympus"
-msgstr "Salire all'Olimpo"
+msgstr "Salire all'Olympus"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:165 assets_dev/worlds/xeen/events/maps/xeen_dd26.lua:70 assets_dev/worlds/xeen/events/maps/xeen_dd26.lua:72
 msgid "Pets Unlimited"
@@ -30106,7 +30048,7 @@ msgstr "Siete troppo deboli per aprire il sarcofago."
 # Xeen v3.5 - pacchetto 44
 #: assets_dev/worlds/xeen/events/maps/xeen_fd03.lua:142 assets_dev/worlds/xeen/events/maps/xeen_fd03.lua:144
 msgid "Climb to the Clouds of the Ancients"
-msgstr "Salire alle Nuvole degli Antichi"
+msgstr "Salire alle Clouds of the Ancients"
 
 # Xeen v3.5 - pacchetto 44
 #: assets_dev/worlds/xeen/events/maps/xeen_fd03.lua:147 assets_dev/worlds/xeen/events/maps/xeen_fd03.lua:156 assets_dev/worlds/xeen/events/maps/xeen_fd03.lua:159
@@ -30224,8 +30166,7 @@ msgstr "Uscire dalla Torre di Pietra Oscura"
 #: assets_dev/worlds/xeen/events/maps/xeen_fd03.lua:432
 msgid ""
 "Darkstone Tower: black stone, polished like a mirror. Far above, the stair to the Clouds of the Ancients."
-msgstr ""
-"Torre di Pietra Oscura: pietra nera, lucida come uno specchio. Lassù, la scala per le Nuvole degli Antichi."
+msgstr "Torre di Pietra Oscura: pietra nera, lucida come uno specchio. Lassù, la scala per le Clouds of the Ancients."
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:166 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:1002 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:1004
 msgid "The Wyrm's Hall"
@@ -30492,12 +30433,12 @@ msgstr "21 orizzontale"
 # Xeen v3.5 - pacchetto 45
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:193
 msgid "21 Across: Castle beyond the Forbidden Zone. Alamar."
-msgstr "21 orizzontale: Castello oltre la Zona Proibita. Alamar."
+msgstr "21 orizzontale: Castello oltre The Forbidden Zone. Alamar."
 
 # Xeen v3.5 - pacchetto 45
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "21 Across: Castle beyond the Forbidden Zone. Answer?"
-msgstr "21 orizzontale: Castello oltre la Zona Proibita. Risposta?"
+msgstr "21 orizzontale: Castello oltre The Forbidden Zone. Risposta?"
 
 # Xeen v3.5 - pacchetto 45
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
@@ -30537,7 +30478,7 @@ msgstr "24 orizzontale"
 # Xeen v3.5 - pacchetto 45
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:226
 msgid "24 Across: City of the undead. Necropolis."
-msgstr "24 orizzontale: Città dei non morti. Necropolis (Necropoli)."
+msgstr "24 orizzontale: Città dei non morti. Necropolis (Necropolis)."
 
 # Xeen v3.5 - pacchetto 45
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:229
@@ -32599,7 +32540,7 @@ msgstr "Fattorie"
 # Xeen v3.5 - pacchetto 48
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:663
 msgid "Newcastle, Lifeforce Lagoon"
-msgstr "Newcastle, Laguna della Forza Vitale"
+msgstr "Newcastle, Lifeforce Lagoon"
 
 # Xeen v3.5 - pacchetto 48
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:694
@@ -33026,7 +32967,7 @@ msgstr "Il Gloomwood"
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:7 assets_dev/worlds/xeen/events/maps/xeen_x3.lua:623 assets_dev/worlds/xeen/events/maps/xeen_x4.lua:892
 #: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:618 assets_dev/worlds/xeen/events/maps/xeen_x5.lua:633
 msgid "Lifeforce Lagoon"
-msgstr "Laguna della Forza Vitale"
+msgstr "Lifeforce Lagoon"
 
 # Xeen v3.5 - pacchetto 48
 #: assets_dev/worlds/xeen/events/maps/xeen_x3.lua:626
@@ -33741,7 +33682,7 @@ msgstr ""
 # Xeen v3.5 - pacchetto 49
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:843
 msgid "Lifeforce Lagoon: south. Mind the floods."
-msgstr "Laguna della Forza Vitale: a sud. Attenti alle inondazioni."
+msgstr "Lifeforce Lagoon: a sud. Attenti alle inondazioni."
 
 # Xeen v3.5 - pacchetto 49
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:856
@@ -34004,7 +33945,7 @@ msgstr "Segnavia"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:405
 msgid "North: the Desert of the Sphinx."
-msgstr "Nord: il Deserto della Sfinge."
+msgstr "Nord: il Desert of the Sphinx."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:409
 msgid "Freeda's tent"
@@ -34182,7 +34123,7 @@ msgstr "Da Kai Wu"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:10 assets_dev/worlds/xeen/events/maps/xeen_x5.lua:648
 msgid "Desert of the Sphinx"
-msgstr "Deserto della Sfinge"
+msgstr "Desert of the Sphinx"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:654
 msgid "Kai Wu's monastery"

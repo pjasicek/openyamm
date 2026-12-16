@@ -410,7 +410,7 @@ msgstr "IIOLBHSB_"
 #: assets_dev/worlds/mm7/events/maps/7d24.lua:397 assets_dev/worlds/mm7/events/maps/7d24.lua:399 assets_dev/worlds/mm7/events/maps/7d24.lua:401
 #: assets_dev/worlds/mm7/events/maps/7d24.lua:403
 msgid "Leave Stone City"
-msgstr "Uscita dalla Città di Pietra"
+msgstr "Uscita da Stone City"
 
 #: assets_dev/worlds/mm7/events/maps/7d24_mmmerge.lua:11 assets_dev/worlds/mm7/events/maps/7d30_mmmerge.lua:5 assets_dev/worlds/mm7/events/maps/d03_mmmerge.lua:5
 msgid "Enter the Throne Room"
@@ -477,7 +477,7 @@ msgstr "La porta è bloccata"
 
 #: assets_dev/worlds/mm7/events/maps/7d29.lua:639 assets_dev/worlds/mm7/events/maps/7d29.lua:641
 msgid "Leave Castle Harmondale"
-msgstr "Uscita dal Castello di Vallechiara"
+msgstr "Uscita dal Castello di Harmondale"
 
 #: assets_dev/worlds/mm7/events/maps/7d30.lua:557 assets_dev/worlds/mm7/events/maps/7d30.lua:559
 msgid "Leave Castle Lambent"
@@ -586,7 +586,7 @@ msgstr "+5 punti magia recuperati"
 
 #: assets_dev/worlds/mm7/events/maps/7out01.lua:77
 msgid "Welcome to Emerald Isle"
-msgstr "Benvenuti all'Isola di Smeraldo"
+msgstr "Benvenuti a Emerald Island"
 
 #: assets_dev/worlds/mm7/events/maps/7out02.lua:1244 assets_dev/worlds/mm7/events/maps/7out03.lua:377
 msgid "Hut"
@@ -594,7 +594,7 @@ msgstr "Capanna"
 
 #: assets_dev/worlds/mm7/events/maps/7out02.lua:1254 assets_dev/worlds/mm7/events/maps/7out02.lua:1269 assets_dev/worlds/mm7/events/maps/7out02_mmmerge.lua:9
 msgid "Enter Castle Harmondale"
-msgstr "Entrata nel Castello di Vallechiara"
+msgstr "Entrata nel Castello di Harmondale"
 
 #: assets_dev/worlds/mm7/events/maps/7out02.lua:1271 assets_dev/worlds/mm7/events/maps/7out02.lua:1273
 msgid "Enter the White Cliff Caves"
@@ -610,7 +610,7 @@ msgstr "Ovest per l'Erathia"
 
 #: assets_dev/worlds/mm7/events/maps/7out02.lua:746
 msgid "South to Barrow Downs"
-msgstr "Sud per i Colli Rocciosi"
+msgstr "Sud per The Barrow Downs"
 
 #: assets_dev/worlds/mm7/events/maps/7out02.lua:748
 msgid "East"
@@ -853,7 +853,7 @@ msgstr "Piazza"
 
 #: assets_dev/worlds/mm7/events/maps/7out03.lua:756
 msgid "East to Harmondale"
-msgstr "Est per Vallechiara"
+msgstr "Est per Harmondale"
 
 #: assets_dev/worlds/mm7/events/maps/7out03.lua:758
 msgid "North to Deyja Moors"
@@ -1211,7 +1211,7 @@ msgstr "IUAO_R_NA"
 
 #: assets_dev/worlds/mm7/events/maps/out11.lua:416 assets_dev/worlds/mm7/events/maps/out11.lua:418 assets_dev/worlds/mm7/events/maps/out11_mmmerge.lua:5
 msgid "Enter Stone City"
-msgstr "Entrata nella Città di Pietra"
+msgstr "Entrata in Stone City"
 
 #: assets_dev/worlds/mm7/events/maps/out11.lua:420 assets_dev/worlds/mm7/events/maps/out11.lua:422
 msgid "Enter Mansion"
@@ -1301,11 +1301,9 @@ msgstr "Entrata nel Baratro"
 #: assets_dev/worlds/mm7/world.yml:25
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
-msgstr ""
-"Recuperato l’Oscillatore dimensionale, il Portale degli Antichi è aperto. La guerra per l’eredità degli Antichi è finita, Vallechiara si erge fiera tra i regni e Antagarich guarda a un futuro più luminoso."
+msgstr "Recuperato l’Oscillatore dimensionale, il Portale degli Antichi è aperto. La guerra per l’eredità degli Antichi è finita, Harmondale si erge fiera tra i regni e Antagarich guarda a un futuro più luminoso."
 
 #: assets_dev/worlds/mm7/world.yml:30
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
-msgstr ""
-"Recuperato l’Oscillatore dimensionale, la Forgia del Cielo arde di nuovo nelle profondità del Baratro, e le sue antiche armi rispondono all’Oscurità e ai signori di Vallechiara che l’hanno servita. Antagarich non dimenticherà il nuovo potere che sorge al suo interno."
+msgstr "Recuperato l’Oscillatore dimensionale, la Forgia del Cielo arde di nuovo nelle profondità del Baratro, e le sue antiche armi rispondono all’Oscurità e ai signori di Harmondale che l’hanno servita. Antagarich non dimenticherà il nuovo potere che sorge al suo interno."
