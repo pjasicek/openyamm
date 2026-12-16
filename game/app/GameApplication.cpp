@@ -13712,6 +13712,16 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
         {
             m_gameSession.applyNamedGlobalVarsToRuntime(*pEventRuntimeState);
 
+            // Shared Arena gates use CurrentContinent() to return to the party's point of departure.
+            if (selectedMap->map.arena && !party.lastOutdoorMapFileName().empty())
+            {
+                if (const MapStatsEntry *pOrigin =
+                        m_gameDataLoader.getMapStats().findByFileName(party.lastOutdoorMapFileName()))
+                {
+                    setActiveHistoryContinent(*pEventRuntimeState, pOrigin->mergedContinentId);
+                }
+            }
+
             EventRuntime eventRuntime(&m_gameDataLoader.getHouseTable(), &m_gameDataLoader.getNpcDialogTable());
 
             // A replica's host has run the map's load events; their results are in the state it sent.

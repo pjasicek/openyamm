@@ -27,3 +27,6 @@ steps:
   - execute_event: {id: 60002}
   - assert:
       state_dump_named_global_var: {name: MawArenaLevel, value: 0}
+  - execute_event: {id: 501}
+  - select_topic: {match_label: OK}
+  - assert: {map: out02.odm}

@@ -187,6 +187,7 @@ reason).
 | N8.8 | P3 | MMMerge's four extra quick spells (ExtraQuickSpells.lua), in both rulesets (user, 2026-10-25): spellbook buttons 1-4 above the attack spell set or clear the selected spell, hovering names it; Quick Spell 1-4 (F5-F8, Combat key group) cast the active member's slot through the quick spell's path, attacking when the slot is empty or the caster lacks the mana at their mastery (MMMerge checks the novice cost; only Wizard Eye differs). `Character::extraQuickSpellNames`, save 122; tests in GameplaySpellServiceTests and RulesetTests | done 2026-10-25 |
 | N8.9 | P3 | Outdoor strafing used 0.75 of the walking speed (running ×2), faster than indoors, MM8 and MAW. Both rulesets now strafe at half the walking speed outdoors as indoors (running: the walking speed, MAW's fasterStrafing), user 2026-10-25; forward and backward speeds unchanged (`OutdoorMovementTuning::strafeMultiplier`) | done 2026-10-25 |
 | L8.3 | — | Saving Goobers | no port (no base quest) |
+| N8.10 | P2 | Endless Arena gates return to the last outdoor continent. Boss loot earns its Arena bonus over 60 levels (DEVIATIONS 226) | done 2026-12-16 |
 | L8.4 | — | Doom-mode content, Beyond Madness dimension rules ([PHASE9_SCOPE](PHASE9_SCOPE.md), done 2026-10-24) | done 2026-10-24 |
 
 ## 9. Interface and convenience

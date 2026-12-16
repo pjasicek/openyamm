@@ -1424,11 +1424,11 @@ void MawItemRules::rollEnchantments(
     const double dropLevel = request.dropLevel ? double(*request.dropLevel)
         : shop                                 ? ShopLevelShare * state.totalLevel()
                                                : m_rules.mapDropLevel();
-    // A dimension map raises the enchant tier from power 28 and the upgrade chances by its affixes; the Arena raises
-    // the tier by 20 (GetEnchantTierBonus, GetRarityMultiplier).
+    // Earn MAW's +20 Arena bonus one tier per three cleared levels (roughly 18 monster levels).
+    const int arenaBonus = m_rules.currentMap() == "d42.blv" ? std::clamp((m_rules.arenaLevel() - 1) / 3, 0, 20) : 0;
     const MawDimensionRun *pRun = m_rules.dimensionRun(m_rules.currentMap());
     const int tierBonus = (pRun != nullptr ? std::max((int(pRun->power) - 28) / 2, 0) : 0)
-        + (m_rules.currentMap() == "d42.blv" ? 20 : 0) + (request.upgradedAtCap ? 1 : 0);
+        + arenaBonus + (request.upgradedAtCap ? 1 : 0);
     const int grade = std::clamp(request.treasureLevel, 1, 6);
     const int lootTier = mawLootTier(grade, dropLevel, request.boss, request.omnipotent, tierBonus, unitDraw(rng));
 

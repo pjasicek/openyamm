@@ -1108,6 +1108,36 @@ TEST_CASE("MAW's Endless Arena: wave corpses carry no gold or item, the wave bos
     CHECK_EQ(boss.loot.itemChance, 100);
 }
 
+TEST_CASE("MAW Endless Arena earns one enchant tier per three cleared levels up to twenty")
+{
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    const OpenYAMM::Tests::RegressionGameData &data = OpenYAMM::Tests::regressionGameData();
+    const ItemRollTables tables{data.itemTable, data.standardItemEnchantTable, data.specialItemEnchantTable};
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData());
+    // Omnipotent fixes the rarity and strength roll. Grade 3, level 15, boss and Omnipotent give tier 6.
+    const ItemGenerationRequest request{.treasureLevel = 3, .mode = ItemGenerationMode::MonsterLoot,
+        .allowRareItems = false, .dropLevel = 15, .boss = true, .omnipotent = true};
+    const auto checkTier = [&](int level, int tier)
+    {
+        rules.setArenaLevel(level);
+        std::mt19937 rng(11);
+        InventoryItem sword;
+        sword.objectDescriptionId = 1;
+        rules.gameRules().items.rollEnchantments(sword, *data.itemTable.get(1), tables, request, nullptr, rng);
+        CHECK_EQ(sword.rulesetFields.secondStandardEnchantPower,
+            mawEnchantStrength(tier, MawRarity::Celestial, 25, rules.lootConfig()));
+    };
+
+    rules.setCurrentMap("d42.blv");
+    checkTier(1, 6);
+    checkTier(3, 6);
+    checkTier(4, 7);
+    checkTier(61, 26);
+    checkTier(100, 26);
+    rules.setCurrentMap("out02.odm");
+    checkTier(100, 6);
+}
+
 TEST_CASE("MAW Omnipotent bosses' corpses roll a Celestial item, other bosses' do not")
 {
     MercenaryMap world;
