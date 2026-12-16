@@ -38,8 +38,15 @@ steps:
   - damage_actor: {actor_index: last, amount: 50, expect: refused}
   - assert:
       summoned_pets: {kind: beast, bodies: 1, hp_full: true}
+  # An unlearned spell exercises the weapon fallback with the status bar active.
+  - play_lua: {source: "status()"}
+  - party_attack: {actor_index: last, attack_spell: Armageddon, count: 40, min_weapon_attacks: 40, max_hit_rate: 0}
+  - play_lua: {source: 'local lines = status(); assert(lines == "", lines)'}
   # Friendly fire on: the blow lands; the Beast stays the party's (still a pet, on Stay, fighting no one).
   - set_ruleset: {options: friendlyfire}
+  - party_attack: {actor_index: last, attack_spell: Armageddon, count: 40, min_hit_rate: 0.01}
+  - play_lua: {source: 'assert(status():find("Orin"), "missing friendly-fire hit feedback")'}
+  - assert: {combat_log: {dealt_min: 1}}
   - damage_actor: {actor_index: last, amount: 50}
   - advance_runtime: {seconds: 2.0}
   - assert:

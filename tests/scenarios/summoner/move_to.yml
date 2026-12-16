@@ -62,8 +62,10 @@ steps:
   - advance_runtime: {seconds: 3}
   - assert: {summoned_pets: {mode: follow, count: 2, report: true}}
   - console: {line: "actor pets move 672 5120 0"}
-  - advance_runtime: {seconds: 4}
-  - assert: {summoned_pets: {mode: follow, count: 2, bodies: 2, far_from_party: 400, report: true}}
+  # With a clear approach both pets can already be on their way back at four seconds.
+  - wait_until:
+      until: {summoned_pets: {mode: follow, count: 2, bodies: 2, far_from_party: 400}}
+      timeout_runtime_seconds: 4
   - advance_runtime: {seconds: 5}
   - assert: {summoned_pets: {mode: follow, count: 2, near_party: 500, report: true}}
   - press_action: {action: pet_recall}

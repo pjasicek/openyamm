@@ -20041,22 +20041,27 @@ void IndoorWorldRuntime::applyPetRulesetFacts(MapDeltaActor &actor)
 
 void IndoorWorldRuntime::placePetBodyNear(size_t actorIndex, float x, float y, float z)
 {
-    // Beside the point where there is room, else on it.
-    constexpr std::array<std::array<float, 2>, 5> Offsets = {
-        std::array<float, 2>{-128.0f, 0.0f}, {0.0f, 128.0f}, {0.0f, -128.0f}, {128.0f, 0.0f}, {0.0f, 0.0f}};
+    const PlayerId player = mapDeltaData()->actors[actorIndex].petOwnerPlayer;
+    const auto guest = std::find_if(m_guestBodies.begin(), m_guestBodies.end(),
+        [player](const GameplayGuestBody &body) { return body.player == player; });
+    const GameplayPlayerBody owner = guest != m_guestBodies.end() ? guest->body
+        : GameplayPlayerBody{partyX(), partyY(), partyFootZ(), gameplayCameraYawRadians()};
 
     // A free floor just behind a closed door would strand the pet before its first order.
-    const ActorPartyBody owner = actorPartyBody(mapDeltaData()->actors[actorIndex].petOwnerPlayer);
     const GameplayWorldPoint from{owner.x, owner.y, owner.footZ + PartyTargetHeightOffset};
-    for (const std::array<float, 2> &offset : Offsets)
+    const auto place = [&](float px, float py)
     {
-        const float px = x + offset[0];
-        const float py = y + offset[1];
-        if (hasClearLineBetween(from, {px, py, z + PartyTargetHeightOffset})
-            && setMapActorPositionAt(actorIndex, px, py, z, false))
-        {
-            return;
-        }
+        return hasClearLineBetween(from, {px, py, z + PartyTargetHeightOffset})
+            && setMapActorPositionAt(actorIndex, px, py, z, false);
+    };
+
+    // Try the follow point, then straight behind and to either side if the corridor is too narrow.
+    const float dx = 128.0f * std::cos(owner.yawRadians);
+    const float dy = 128.0f * std::sin(owner.yawRadians);
+    if (((x != owner.x || y != owner.y) && place(x, y)) || place(owner.x - dx, owner.y - dy)
+        || place(owner.x - dy, owner.y + dx) || place(owner.x + dy, owner.y - dx))
+    {
+        return;
     }
 
     setMapActorPositionAt(actorIndex, owner.x, owner.y, owner.footZ, false);
@@ -20241,7 +20246,7 @@ bool IndoorWorldRuntime::movePetBody(uint32_t actorId, float x, float y, float z
     // It fades where it was and steps out of its circle beside its summoner (a catch-up, Recall).
     playPetLook(*actorIndex, false, 0);
     placePetBodyNear(*actorIndex, x, y, z);
-    playPetLook(*actorIndex, true, m_petLooks.takeAppearSound() ? SummonerPetLooks::AppearSoundId : 0);
+    playPetLook(*actorIndex, true, 0);
     // It comes without its fight: its next step chooses again.
     m_mapActorAiStates[*actorIndex].petTargetActorId = 0;
     for (auto &[id, trace] : m_petThreatMemory)

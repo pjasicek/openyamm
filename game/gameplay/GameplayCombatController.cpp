@@ -1757,6 +1757,12 @@ void GameplayCombatController::handlePartyAttackPresentation(
         }
     }
 
+    // A successful hit roll can still be refused by the world, e.g. a protected pet.
+    if (!attack.attacked)
+    {
+        return;
+    }
+
     const std::string status = formatPartyAttackStatusText(
         attack.attackerName,
         displayedActorName(attack.targetName),
@@ -1769,14 +1775,14 @@ void GameplayCombatController::handlePartyAttackPresentation(
 
     // Missiles sound their criticals where they land (handlePendingCombatEvents).
     if (pRuntime != nullptr && attack.actionPerformed && attack.attack.mode == CharacterAttackMode::Melee
-        && attack.attacked && attack.attack.hit && attack.attack.criticalDamage && attack.appliedDamage
+        && attack.attack.hit && attack.attack.criticalDamage && attack.appliedDamage
         && *attack.appliedDamage > 0)
     {
         pRuntime->playCriticalHitSound();
     }
 
     if (pRuntime != nullptr && pRuntime->party() != nullptr && attack.actionPerformed
-        && attack.attack.mode == CharacterAttackMode::Melee && attack.attacked && attack.attack.hit
+        && attack.attack.mode == CharacterAttackMode::Melee && attack.attack.hit
         && attack.appliedDamage)
     {
         recordPartyHitStatistics(*pRuntime->party(), attack.memberIndex, attack.attack.damageType,
@@ -1788,7 +1794,7 @@ void GameplayCombatController::handlePartyAttackPresentation(
     CombatLog *pLog = recordingCombatLog();
 
     if (pLog != nullptr && attack.actionPerformed && attack.attack.mode == CharacterAttackMode::Melee
-        && attack.attacked && attack.attack.hit && attack.appliedDamage && *attack.appliedDamage > 0)
+        && attack.attack.hit && attack.appliedDamage && *attack.appliedDamage > 0)
     {
         CombatLogEntry entry;
         entry.kind = CombatLogKind::Dealt;

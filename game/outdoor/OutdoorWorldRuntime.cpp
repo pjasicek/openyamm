@@ -25349,7 +25349,7 @@ bool OutdoorWorldRuntime::movePetBody(uint32_t actorId, float x, float y, float 
     actor.homeX = actor.x;
     actor.homeY = actor.y;
     actor.homeZ = actor.z;
-    playPetLook(*actorIndex, true, m_petLooks.takeAppearSound() ? SummonerPetLooks::AppearSoundId : 0);
+    playPetLook(*actorIndex, true, 0);
     // It comes without its fight: its next step chooses again.
     m_mapActors[*actorIndex].petTargetActorId = 0;
     return true;

@@ -64,6 +64,13 @@ The mockups (party HUD with one or more Summoners and their pets, the solo HUD, 
 
 ## Progress
 
+**2026-12-16 · Bear and pet feedback.** Fixed westward indoor placement that could put a pet in the crosshair.
+Try its rear follow point first, then behind the owner, then either side. The bear now renders at scale 225
+(previously 300). Catch-up keeps the circle and fade silently. Recall has its own sound. Empower Ally uses a
+quieter rising tone (the unused `summon_ward_cast/v2.wav` take, installed as `summon_empower_cast.wav`).
+Refused melee hits no longer report rolled damage in the status bar. See
+`summoner/bear_corridor`, `summoner/aggro_indoor`, `summoner/move_to` and `summoner/flying_water`.
+
 **2026-12-15 · Move To.** Shift + right-click sends pets to the brief green ring without changing their stance.
 Arrival or melee contact ends the trip. Monsters can spot a pet around a corner while its owner stays out of sight.
 Follow leads enemies back and Recall regroups the pets immediately.

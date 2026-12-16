@@ -89,3 +89,6 @@ steps:
       timeout_runtime_seconds: 15
   - assert:
       summoned_pets: {member_index: 0, bodies: 1, on_floor: 48, near_party: 700, report: true}
+  # Catch-up shows the circle again, but only the original summon plays the arrival sound.
+  - assert: {pet_looks: {appear_min: 2, fade_min: 1, report: true}}
+  - assert: {sound_played: {sound_id: 47112, min: 1, max: 1}}

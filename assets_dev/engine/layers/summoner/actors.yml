@@ -8,12 +8,11 @@
 # and the rows cast the stand-ins' spells, so each body casts with its ranged clip (none of the models has a cast
 # clip). Check a change with --headless-validate-actor-models --all-worlds, which lists every binding the game refuses.
 actors:
-# The brown bear (lane L11, rob_bear_claude/), the Beast's Expert tier: one look (the GLB's own material). Scale 300:
-# 300 long and 209 tall, the Pack Leader's height on a heavier body. The walk (0.670 m) and run (1.05 m) play inside
-# the gait window for Spd 259-517 (the row's 315 at x0.92). The swipe lands 0.45 s in; it has no missile or spell.
+# The Expert Beast (lane L11, rob_bear_claude/) is 225 long and about 157 tall to leave room in the view.
+# Keep its combat dimensions and the model's measured strides. The swipe lands 0.45 s in.
 - descriptor: Summoner Bear
   model: engine/models/rob_bear.glb
-  scale: 300
+  scale: 225
   yaw_offset: -1.570796327
   height: 170
   radius: 100

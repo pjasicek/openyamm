@@ -95,14 +95,14 @@ Every game has the Summoner: there is no layer toggle since 2026-12-11. `GameDat
 
 | Symptom | Look first |
 |---|---|
-| A pet stands in the view, wanders, won't follow, gets stuck | `SummonerPetRules` spots (`guard_*`, `view_clear_angle`, `follow_distance`), then `SummonerPetRuntime` catch-up (`stuck_seconds`, `teleport_distance`) |
+| A pet stands in the view, wanders, won't follow, gets stuck | `SummonerPetRules` spots (`guard_*`, `view_clear_angle`, `follow_distance`), then `SummonerPetRuntime` catch-up (`stuck_seconds`, `teleport_distance`). Check `IndoorWorldRuntime::placePetBodyNear` and `summoner/bear_corridor` for tight rooms. |
 | A pet fights something it shouldn't, or doesn't fight a threat | The threat rule in `SummonerPetRules` (`engage_radius`, `guard_radius`, `threat_memory_seconds`, `melee_reach`; Defend's are 1536 indoors and outdoors since 2026-12-12); a peaceful target: `resolvePetTargetPolicy` |
 | In Aggressive a pet runs too far, ignores a monster that targets the party, or a Fiend stands out of range | `aggressive_engage_radius` (5120), `aggressive_leash` (5632) in `pets.yml`; the Aggressive branch of `choosePetTarget` and `applySummonerPets`; the world gives a pet only a target it has a line to (both worlds' pet target filter); scenarios `aggressive_outdoor`, `aggressive_indoor` |
 | A monster ignores or wrongly picks a pet; it attacks through a wall | `petTargetRank`; the indoor combat line in `IndoorWorldRuntime`; outdoor hostility in `OutdoorWorldRuntime`; `partyLineOfSight` |
 | Attack is refused or runs off too far | `applyPetCommand`, `leash`, `petsReachActor` |
 | A walking pet is wrong while the party flies or swims | `SummonerPetRules` flying rules (`melee_reach_height`), `SummonerPetRuntime` catch-up; scenarios `flying_*` |
 | A pet is too strong or weak, or HP and damage look wrong | `computePetNumbers` and `pets.yml`. Any change goes through the simulation, and the scenarios that pin numbers change with it (below). |
-| The party's spells or arrows hurt a pet | `CombatRules::harmsPets` |
+| The party appears to hurt a pet | `CombatRules::harmsPets` for HP, `GameplayCombatController::handlePartyAttackPresentation` for melee status messages. Check `summoner/bear_corridor` and `aggro_friendly_fire*`. |
 | A pet's kill gives no experience, bounty or MAW map progress | `killedByParty` (outdoors), `markPetKill` (indoors), `rewardRulesetMapProgress` |
 | A Summoning spell does the wrong thing | `SummoningSpellRules` (numbers by mastery), `SummoningSpellCasts` (target, cost, cooldown); battle orders skipping a spell on cooldown: `GameplayActionController` and `PartySpellSystem` (the advanced classes' phase 3) |
 | HUD: wrong badge, button or tooltip, or it overlaps | `GameplayPetHud`, `PetHudLayout.h` (unit-tested in `PetHudLayoutTests`); touch: `TouchHudLayout.h` |
