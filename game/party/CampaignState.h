@@ -30,6 +30,23 @@ struct JournalMapNote
 
 // Personal journal map notes take ids from here up, clear of event and quest pins.
 constexpr uint32_t PersonalJournalMapNoteIdBase = 1000000;
+// A doorway the party used to another map (CampaignState::rememberMapTransition): the base plus the map event id in
+// the low 16 bits, plus 0x10000 for each further doorway of that event. The text is the target map's file name.
+constexpr uint32_t TransitionJournalMapNoteIdBase = 0x20000000u;
+// A service house the party opened: the base plus the house id. The text is the house's English name.
+constexpr uint32_t HouseJournalMapNoteIdBase = 0x40000000u;
+// Uses of one map event closer than this (world units, one terrain tile) are one doorway, as in tools/map_entrances.py.
+constexpr float MapTransitionMergeDistance = 512.0f;
+
+inline bool isTransitionJournalMapNote(uint32_t noteId)
+{
+    return noteId >= TransitionJournalMapNoteIdBase && noteId < HouseJournalMapNoteIdBase;
+}
+
+inline bool isHouseJournalMapNote(uint32_t noteId)
+{
+    return noteId >= HouseJournalMapNoteIdBase && noteId < 0x80000000u;
+}
 
 // A story the party finished (world.yml completion; "grand" for every world of the grand certificate), recorded once
 // when its certificate is given.
@@ -124,6 +141,10 @@ public:
     void setJournalMapNote(const JournalMapNote &note);
     // Removes the note with this map and id; false when there is none.
     bool removeJournalMapNote(const std::string &mapFileName, uint32_t noteId);
+    // Pins a doorway of map event eventId at (x, y) that leads to targetMapFileName (lowercase file names). A doorway
+    // already pinned for that event within MapTransitionMergeDistance keeps its place and takes the new target.
+    void rememberMapTransition(
+        const std::string &mapFileName, uint16_t eventId, int32_t x, int32_t y, const std::string &targetMapFileName);
 
     int32_t eventVariableValue(uint16_t variableId) const;
     void setEventVariableValue(uint16_t variableId, int32_t value);

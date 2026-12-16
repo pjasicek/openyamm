@@ -1,0 +1,34 @@
+id: journal.visited_services
+title: "New Sorpigal shops, training grounds and travel services stay on the journal map"
+world: mm6
+mode: faithful
+tags: [journal, houses, shops, regression]
+steps:
+  - load_map: {map: oute3.odm}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      journal_map_note: {map: oute3.odm, id: 1073743407, present: false}
+  - lua_event: {source: "evt.EnterHouse(1583)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert:
+      dialog: {active: true, house_dialog: true, source_id: 1583}
+      journal_map_note: {map: oute3.odm, id: 1073743407, text: "New Sorpigal Training Grounds"}
+  - press_action: {action: cancel_dialog}
+  - lua_event: {source: "evt.EnterHouse(22)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert:
+      dialog: {active: true, house_dialog: true, source_id: 22}
+  - press_action: {action: cancel_dialog}
+  - lua_event: {source: "evt.EnterHouse(470)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert:
+      dialog: {active: true, house_dialog: true, source_id: 470}
+  - press_action: {action: cancel_dialog}
+  - save_game: visited
+  - load_game: visited
+  - assert:
+      journal_map_note: {map: oute3.odm, id: 1073742294, text: "New Sorpigal Coach Company"}
+  - assert:
+      journal_map_note: {map: oute3.odm, id: 1073741846, text: "The Knife Shoppe"}
+  - assert:
+      journal_map_note: {map: oute3.odm, id: 1073743407, text: "New Sorpigal Training Grounds"}

@@ -28,6 +28,8 @@ struct GameplayKnownMapEntrance
     float y = 0.0f;
     // English (MapEntrance::name); localized where drawn.
     std::string name;
+    // MapEntrance::targetMapFileName (lowercase).
+    std::string targetMapFileName;
 };
 
 // True when the outdoor reveal mask (side cells a side over the terrain frame's +/-halfExtent) has fully explored the
@@ -68,7 +70,8 @@ constexpr uint32_t MapEntranceJournalPinIdBase = 0x80000000u;
 std::string gameplayJournalMapNoteDisplayText(const std::string &text);
 
 // The campaign's notes on the map (lowercase file name) in id order, then the known entrances. A note the game wrote
-// is in the language's words; one the player typed is as typed.
+// is in the language's words; one the player typed is as typed; a used doorway's (isTransitionJournalMapNote) is its
+// target map's file name, named where drawn. A used doorway that a known entrance already marks is left out.
 std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
     const CampaignState *pCampaign,
     const std::string &normalizedMapFileName,

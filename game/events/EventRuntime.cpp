@@ -8013,6 +8013,16 @@ int luaMoveToMap(lua_State *pLuaState)
     // A move to another map is a transition request, as a house's or a map edge's is (scenarios assert on it).
     if (move.mapName.has_value())
     {
+        // The clicked doorway goes on the journal map as soon as it offers travel, even if the party declines.
+        Party *pParty = writableParty(pLuaState);
+
+        if (pParty != nullptr && pExecutionContext != nullptr && pRuntimeState->activeEventMapNoteSourcePoint)
+        {
+            const EventRuntimeState::MapNoteSourcePoint &point = *pRuntimeState->activeEventMapNoteSourcePoint;
+            pParty->campaign().rememberMapTransition(toLowerCopy(pRuntimeState->mapFileName),
+                pExecutionContext->currentEventId, point.x, point.y, toLowerCopy(*move.mapName));
+        }
+
         EventRuntimeState::MapTransitionTrace trace = {};
         trace.sourceKind = "lua_event";
         trace.eventId = move.traceEventId;

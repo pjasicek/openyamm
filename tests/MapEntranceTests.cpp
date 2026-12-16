@@ -179,3 +179,56 @@ TEST_CASE("the journal map's pins are the map's notes in id order, then the know
     CHECK(findGameplayJournalMapPin(pins, 3) == nullptr);
     CHECK(gameplayJournalMapPins(nullptr, "hh_kreegfall.odm", entrances).size() == 1);
 }
+
+TEST_CASE("a used doorway is one journal map pin per doorway of its event")
+{
+    CampaignState campaign;
+    campaign.rememberMapTransition("oute3.odm", 102, 1000, 2000, "6d02.blv");
+    // Another click on the same door, a little to the side.
+    campaign.rememberMapTransition("oute3.odm", 102, 1200, 2100, "6d02.blv");
+    REQUIRE(campaign.journalMapNotes().size() == 1);
+    const JournalMapNote *pFirst = campaign.findJournalMapNote("oute3.odm", TransitionJournalMapNoteIdBase + 102);
+    REQUIRE(pFirst != nullptr);
+    CHECK(pFirst->x == 1000);
+    CHECK(pFirst->text == "6d02.blv");
+    CHECK_FALSE(pFirst->personal);
+
+    // The same event on a distant door takes the next slot; a door whose target changed keeps its pin.
+    campaign.rememberMapTransition("oute3.odm", 102, 9000, 2000, "6d02.blv");
+    campaign.rememberMapTransition("oute3.odm", 102, 1000, 2000, "6d03.blv");
+    REQUIRE(campaign.journalMapNotes().size() == 2);
+    CHECK(campaign.findJournalMapNote("oute3.odm", TransitionJournalMapNoteIdBase + 0x10000 + 102) != nullptr);
+    CHECK(campaign.findJournalMapNote("oute3.odm", TransitionJournalMapNoteIdBase + 102)->text == "6d03.blv");
+
+    // No pin for a move within the map, without an event, or without a map.
+    campaign.rememberMapTransition("oute3.odm", 103, 0, 0, "oute3.odm");
+    campaign.rememberMapTransition("oute3.odm", 0, 0, 0, "6d02.blv");
+    campaign.rememberMapTransition("", 103, 0, 0, "6d02.blv");
+    CHECK(campaign.journalMapNotes().size() == 2);
+    CHECK(isTransitionJournalMapNote(TransitionJournalMapNoteIdBase + 102));
+    CHECK_FALSE(isTransitionJournalMapNote(HouseJournalMapNoteIdBase + 1));
+    CHECK(isHouseJournalMapNote(HouseJournalMapNoteIdBase + 1));
+    CHECK_FALSE(isHouseJournalMapNote(MapEntranceJournalPinIdBase));
+}
+
+TEST_CASE("a used doorway's pin gives way to the world's entrance marker for that doorway")
+{
+    CampaignState campaign;
+    campaign.rememberMapTransition("hh_kreegfall.odm", 12, 400, 8100, "hh_hall_of_sins.blv");
+    campaign.rememberMapTransition("hh_kreegfall.odm", 13, 600, 7900, "hh_gullet.blv");
+    campaign.rememberMapTransition("hh_kreegfall.odm", 14, 9000, 9000, "hh_hall_of_sins.blv");
+
+    // A large gate: the marker sits at the centre of all its faces, over 128 units from the clicked one.
+    const std::vector<GameplayKnownMapEntrance> entrances = {
+        {4, 384.4f, 7935.6f, "Hall of Sins", "hh_hall_of_sins.blv"}};
+    const std::vector<GameplayJournalMapPin> pins = gameplayJournalMapPins(&campaign, "hh_kreegfall.odm", entrances);
+    REQUIRE(pins.size() == 3);
+    // The Gullet leads elsewhere and the far door is another doorway into the hall: both keep their pins.
+    CHECK(pins[0].id == TransitionJournalMapNoteIdBase + 13);
+    CHECK(pins[0].text == "hh_gullet.blv");
+    CHECK(pins[1].id == TransitionJournalMapNoteIdBase + 14);
+    CHECK(pins[2].entrance);
+
+    // Before the area is explored, the doorway's own pin shows.
+    CHECK(gameplayJournalMapPins(&campaign, "hh_kreegfall.odm", {}).size() == 3);
+}

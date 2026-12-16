@@ -4999,6 +4999,39 @@ GameplayDialogController::PresentPendingDialogResult GameplayDialogController::p
         context.eventRuntimeState.dialogueState.hostHouseId = originalContext.sourceId;
     }
 
+    // A service house the party opened stays on the journal map at the first doorway used.
+    if (originalContext.kind == DialogueContextKind::HouseService && pPendingHouseEntry != nullptr
+        && resolveHouseServiceType(*pPendingHouseEntry) != HouseServiceType::None && !pPendingHouseEntry->name.empty()
+        && context.pParty != nullptr && context.pCurrentMap != nullptr && !context.pCurrentMap->fileName.empty()
+        && (originalContext.mapNoteSourcePoint || context.pWorldRuntime != nullptr))
+    {
+        CampaignState &campaign = context.pParty->campaign();
+        const uint32_t noteId = HouseJournalMapNoteIdBase + pPendingHouseEntry->id;
+        const std::string noteMapFileName = toLowerCopy(context.pCurrentMap->fileName);
+
+        if (campaign.findJournalMapNote(noteMapFileName, noteId) == nullptr)
+        {
+            JournalMapNote note = {};
+            note.id = noteId;
+            note.mapFileName = noteMapFileName;
+            // Saved: English, as every stored text (devdocs/LOCALIZATION.md).
+            note.text = pPendingHouseEntry->name;
+
+            if (originalContext.mapNoteSourcePoint)
+            {
+                note.x = originalContext.mapNoteSourcePoint->x;
+                note.y = originalContext.mapNoteSourcePoint->y;
+            }
+            else
+            {
+                note.x = int32_t(std::lround(context.pWorldRuntime->partyX()));
+                note.y = int32_t(std::lround(context.pWorldRuntime->partyY()));
+            }
+
+            campaign.setJournalMapNote(note);
+        }
+    }
+
     // Keep the doorway where the visit succeeded, even if the party learns Guardian Angel later.
     if (pPendingHouseEntry && resolveHouseServiceType(*pPendingHouseEntry) == HouseServiceType::Temple
         && context.pParty && context.pWorldRuntime && context.pCurrentMap && !context.pCurrentMap->fileName.empty())

@@ -5,6 +5,7 @@
 #include "game/gameplay/ReputationRuntime.h"
 
 #include <algorithm>
+#include <cmath>
 #include <random>
 
 namespace OpenYAMM::Game
@@ -222,6 +223,49 @@ void CampaignState::setJournalMapNote(const JournalMapNote &note)
         }
     }
 
+    m_journalMapNotes.push_back(note);
+}
+
+void CampaignState::rememberMapTransition(
+    const std::string &mapFileName, uint16_t eventId, int32_t x, int32_t y, const std::string &targetMapFileName)
+{
+    if (mapFileName.empty() || targetMapFileName.empty() || mapFileName == targetMapFileName || eventId == 0)
+    {
+        return;
+    }
+
+    // Doorways of one event take consecutive slots and are never removed, so the next free slot is their count.
+    uint32_t doorwayCount = 0;
+
+    for (JournalMapNote &note : m_journalMapNotes)
+    {
+        if (note.mapFileName != mapFileName || !isTransitionJournalMapNote(note.id) || (note.id & 0xffffu) != eventId)
+        {
+            continue;
+        }
+
+        if (std::hypot(float(note.x) - float(x), float(note.y) - float(y)) < MapTransitionMergeDistance)
+        {
+            note.text = targetMapFileName;
+            return;
+        }
+
+        ++doorwayCount;
+    }
+
+    const uint32_t noteId = TransitionJournalMapNoteIdBase + eventId + doorwayCount * 0x10000u;
+
+    if (!isTransitionJournalMapNote(noteId))
+    {
+        return;
+    }
+
+    JournalMapNote note = {};
+    note.id = noteId;
+    note.x = x;
+    note.y = y;
+    note.mapFileName = mapFileName;
+    note.text = targetMapFileName;
     m_journalMapNotes.push_back(note);
 }
 

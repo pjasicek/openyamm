@@ -21,6 +21,7 @@
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/AwardRuntime.h"
 #include "game/gameplay/GameplayInputFrame.h"
+#include "game/gameplay/HouseInteraction.h"
 #include "game/gameplay/JournalArcomageRuntime.h"
 #include "game/gameplay/JournalQuestRuntime.h"
 #include "game/events/EvtEnums.h"
@@ -30,6 +31,7 @@
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemRuntime.h"
 #include "game/items/PriceCalculator.h"
+#include "game/party/CampaignState.h"
 #include "game/party/LloydsBeaconRuntime.h"
 #include "game/rules/ClassResources.h"
 #include "game/rules/GameRules.h"
@@ -481,6 +483,117 @@ void renderSearchField(
     }
 }
 
+// The colour of a pin the game placed for a used doorway or an opened service house; other pins keep their textures.
+enum class JournalPinTint
+{
+    None,
+    Doorway,
+    Training,
+    Shop,
+    Travel,
+};
+
+JournalPinTint journalPinTint(GameplayScreenRuntime &context, const GameplayJournalMapPin &pin)
+{
+    if (isTransitionJournalMapNote(pin.id))
+    {
+        return JournalPinTint::Doorway;
+    }
+
+    const HouseTable *pHouseTable = isHouseJournalMapNote(pin.id) ? context.houseTable() : nullptr;
+    const HouseEntry *pHouse = pHouseTable != nullptr ? pHouseTable->get(pin.id - HouseJournalMapNoteIdBase) : nullptr;
+
+    if (pHouse == nullptr)
+    {
+        return JournalPinTint::None;
+    }
+
+    switch (resolveHouseServiceType(*pHouse))
+    {
+        case HouseServiceType::TrainingHall:
+            return JournalPinTint::Training;
+        case HouseServiceType::Shop:
+            return JournalPinTint::Shop;
+        case HouseServiceType::Transport:
+            return JournalPinTint::Travel;
+        default:
+            return JournalPinTint::None;
+    }
+}
+
+// The red map pin in the tint's colour: doorways orange, training halls blue, shops green, travel yellow. Made once
+// per tint from the pin's pixels (BGRA), keeping its dark rim, highlights and alpha.
+std::optional<GameplayHudTextureHandle> tintedJournalPinTexture(GameplayScreenRuntime &context, JournalPinTint tint)
+{
+    const char *pTextureName = tint == JournalPinTint::Doorway ? "__map_pin_doorway__"
+        : tint == JournalPinTint::Training ? "__map_pin_training__"
+        : tint == JournalPinTint::Shop ? "__map_pin_shop__"
+        : "__map_pin_travel__";
+    GameplayUiRuntime &ui = context.gameplayUiRuntime();
+    const std::optional<GameplayHudTextureHandle> source = ui.ensureHudTextureLoaded("map-pin");
+
+    if (!source)
+    {
+        return std::nullopt;
+    }
+
+    std::optional<GameplayHudTextureHandle> texture = ui.findCachedDynamicHudTexture(pTextureName, source->textureName);
+
+    if (!texture)
+    {
+        int width = 0;
+        int height = 0;
+        const std::vector<uint8_t> *pSourcePixels = ui.hudTexturePixels(source->textureName, width, height);
+
+        if (pSourcePixels == nullptr || pSourcePixels->empty())
+        {
+            return std::nullopt;
+        }
+
+        std::vector<uint8_t> pixels = *pSourcePixels;
+
+        for (size_t index = 0; index + 3 < pixels.size(); index += 4)
+        {
+            const uint8_t red = pixels[index + 2];
+            const uint8_t green = pixels[index + 1];
+            const uint8_t orange = uint8_t((red + green) / 2);
+
+            switch (tint)
+            {
+                case JournalPinTint::Doorway:
+                    pixels[index + 1] = orange;
+                    break;
+                case JournalPinTint::Training:
+                    pixels[index] = red;
+                    pixels[index + 1] = orange;
+                    pixels[index + 2] = green;
+                    break;
+                case JournalPinTint::Shop:
+                    pixels[index + 1] = red;
+                    pixels[index + 2] = green;
+                    break;
+                default:
+                    pixels[index + 1] = red;
+                    break;
+            }
+        }
+
+        texture = ui.ensureDynamicHudTexture(pTextureName, width, height, pixels);
+
+        if (!texture)
+        {
+            return std::nullopt;
+        }
+
+        ui.setDynamicHudTextureContentSignature(pTextureName, source->textureName);
+    }
+
+    // Drawn at the source pin's layout size, not its pixel size.
+    texture->width = source->width;
+    texture->height = source->height;
+    return texture;
+}
+
 void renderRuntimeMapNotes(
     GameplayScreenRuntime &context,
     const GameplayScreenRuntime::ResolvedHudLayoutElement &mapResolved,
@@ -500,8 +613,16 @@ void renderRuntimeMapNotes(
             const char *pTextureName = pin.entrance
                 ? (highlighted ? MapEntranceMarkerHoverTextureName : MapEntranceMarkerTextureName)
                 : highlighted ? "map-pin2" : pin.personal ? "map-pin-personal" : "map-pin";
-            const std::optional<GameplayScreenRuntime::HudTextureHandle> pinTexture =
-                context.gameplayUiRuntime().ensureHudTextureLoaded(pTextureName);
+            // A tinted pin keeps its colour while highlighted and grows instead, so its kind stays readable.
+            const JournalPinTint tint = journalPinTint(context, pin);
+            std::optional<GameplayHudTextureHandle> pinTexture =
+                tint != JournalPinTint::None ? tintedJournalPinTexture(context, tint) : std::nullopt;
+            const float scale = pinTexture && highlighted ? mapResolved.scale * 1.3f : mapResolved.scale;
+
+            if (!pinTexture)
+            {
+                pinTexture = context.gameplayUiRuntime().ensureHudTextureLoaded(pTextureName);
+            }
 
             if (!pinTexture)
             {
@@ -517,8 +638,8 @@ void renderRuntimeMapNotes(
                 mapResolved.height,
                 journalScreen,
                 pMinimapState);
-            const float pinWidth = static_cast<float>(pinTexture->width) * mapResolved.scale;
-            const float pinHeight = static_cast<float>(pinTexture->height) * mapResolved.scale;
+            const float pinWidth = float(pinTexture->width) * scale;
+            const float pinHeight = float(pinTexture->height) * scale;
 
             submitJournalTextureClipped(
                 context,
@@ -908,9 +1029,12 @@ void renderJournalMapTextFields(
         }
         else if (pActiveNote != nullptr)
         {
-            // A door says which dungeon it leads into, by the dungeon's name.
-            context.renderLayoutLabel(*pNoteLayout, *noteResolved,
-                pActiveNote->entrance ? Engine::localize(pActiveNote->text) : pActiveNote->text);
+            // A door says which map it leads into, by the map's name.
+            const std::string label = isTransitionJournalMapNote(pActiveNote->id)
+                ? Engine::localize(context.mapDisplayName(pActiveNote->text))
+                : pActiveNote->entrance ? Engine::localize(pActiveNote->text)
+                                        : pActiveNote->text;
+            context.renderLayoutLabel(*pNoteLayout, *noteResolved, label);
         }
         else
         {
