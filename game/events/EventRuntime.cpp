@@ -11,6 +11,7 @@
 #include "game/gameplay/HouseInteraction.h"
 #include "game/gameplay/ReputationRuntime.h"
 #include "game/items/ItemGenerator.h"
+#include "game/party/MapTransitionNotes.h"
 #include "game/party/PlaythroughStatistics.h"
 #include "game/StringUtils.h"
 #include "game/party/Party.h"
@@ -8013,6 +8014,14 @@ int luaMoveToMap(lua_State *pLuaState)
     // A move to another map is a transition request, as a house's or a map edge's is (scenarios assert on it).
     if (move.mapName.has_value())
     {
+        // Discover the entrance when the interaction offers travel, even if the player declines the prompt.
+        const auto &point = pRuntimeState->activeEventMapNoteSourcePoint;
+        if (Party *pParty = writableParty(pLuaState); point && pParty && pExecutionContext)
+        {
+            rememberMapTransition(pParty->campaign(), toLowerCopy(pRuntimeState->mapFileName),
+                pExecutionContext->currentEventId, point->x, point->y, toLowerCopy(*move.mapName));
+        }
+
         EventRuntimeState::MapTransitionTrace trace = {};
         trace.sourceKind = "lua_event";
         trace.eventId = move.traceEventId;

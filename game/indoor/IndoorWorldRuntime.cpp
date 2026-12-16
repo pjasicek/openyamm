@@ -22123,6 +22123,14 @@ bool IndoorWorldRuntime::activateWorldHit(const GameplayWorldHit &hit)
     // A decoration's click: the chest it opens opens its lid (openChestDecoration).
     EventRuntimeState *pEvents = eventRuntimeState();
     const std::optional<uint32_t> previousKey = pEvents != nullptr ? pEvents->activeEventDecorationKey : std::nullopt;
+    const std::optional<EventRuntimeState::MapNoteSourcePoint> previousPoint =
+        pEvents ? pEvents->activeEventMapNoteSourcePoint : std::nullopt;
+    if (pEvents && hit.eventTarget)
+    {
+        const bx::Vec3 &point = hit.eventTarget->hitPoint;
+        pEvents->activeEventMapNoteSourcePoint =
+            EventRuntimeState::MapNoteSourcePoint{int32_t(std::lround(point.x)), int32_t(std::lround(point.y))};
+    }
     if (pEvents != nullptr && hit.eventTarget && hit.eventTarget->targetKind == GameplayWorldEventTargetKind::Entity)
     {
         pEvents->activeEventDecorationKey = hit.eventTarget->eventIdPrimary != 0
@@ -22136,6 +22144,7 @@ bool IndoorWorldRuntime::activateWorldHit(const GameplayWorldHit &hit)
             ++pEvents->decorationUses[*pEvents->activeEventDecorationKey];
         }
         pEvents->activeEventDecorationKey = previousKey;
+        pEvents->activeEventMapNoteSourcePoint = previousPoint;
     }
     return activated;
 }

@@ -4999,6 +4999,28 @@ GameplayDialogController::PresentPendingDialogResult GameplayDialogController::p
         context.eventRuntimeState.dialogueState.hostHouseId = originalContext.sourceId;
     }
 
+    // Only an open service counts. Keep the first doorway even when a later menu has no source point.
+    if (originalContext.kind == DialogueContextKind::HouseService && pPendingHouseEntry != nullptr
+        && resolveHouseServiceType(*pPendingHouseEntry) != HouseServiceType::None
+        && !pPendingHouseEntry->name.empty() && context.pParty != nullptr && context.pCurrentMap != nullptr
+        && !context.pCurrentMap->fileName.empty() && (originalContext.mapNoteSourcePoint || context.pWorldRuntime))
+    {
+        CampaignState &campaign = context.pParty->campaign();
+        const uint32_t id = HouseJournalMapNoteIdBase + pPendingHouseEntry->id;
+        const std::string map = toLowerCopy(context.pCurrentMap->fileName);
+        if (campaign.findJournalMapNote(map, id) == nullptr)
+        {
+            const auto &point = originalContext.mapNoteSourcePoint;
+            campaign.setJournalMapNote({
+                .id = id,
+                .x = point ? point->x : int32_t(std::lround(context.pWorldRuntime->partyX())),
+                .y = point ? point->y : int32_t(std::lround(context.pWorldRuntime->partyY())),
+                .mapFileName = map,
+                .text = pPendingHouseEntry->name,
+            });
+        }
+    }
+
     // Keep the doorway where the visit succeeded, even if the party learns Guardian Angel later.
     if (pPendingHouseEntry && resolveHouseServiceType(*pPendingHouseEntry) == HouseServiceType::Temple
         && context.pParty && context.pWorldRuntime && context.pCurrentMap && !context.pCurrentMap->fileName.empty())

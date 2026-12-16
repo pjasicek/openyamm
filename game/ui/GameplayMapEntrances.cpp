@@ -2,6 +2,7 @@
 
 #include "engine/Localization.h"
 #include "game/party/CampaignState.h"
+#include "game/party/MapTransitionNotes.h"
 #include "game/tables/MapEntranceTable.h"
 #include "game/ui/GameplayJournalMapUi.h"
 #include "game/ui/GameplayOverlayTypes.h"
@@ -96,8 +97,11 @@ std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
             if (!note.mapFileName.empty()
                 && gameplayJournalNormalizeMapFileName(note.mapFileName) == normalizedMapFileName)
             {
-                pins.push_back({note.id, note.x, note.y,
-                    note.personal ? note.text : gameplayJournalMapNoteDisplayText(note.text), note.personal, false});
+                // Transition notes keep the destination file name. Resolve it in the active world's language on hover.
+                const std::string label = note.personal || isTransitionJournalMapNote(note.id) ? note.text
+                    : note.id >= HouseJournalMapNoteIdBase ? Engine::localize(note.text, "house")
+                                                          : gameplayJournalMapNoteDisplayText(note.text);
+                pins.push_back({note.id, note.x, note.y, label, note.personal, false});
             }
         }
 
@@ -107,6 +111,15 @@ std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
 
     for (const GameplayKnownMapEntrance &entrance : knownEntrances)
     {
+        // A world may already mark this doorway from its exploration mask. Keep just the interacted pin here.
+        if (std::any_of(pins.begin(), pins.end(), [&entrance](const GameplayJournalMapPin &pin)
+            {
+                return isTransitionJournalMapNote(pin.id)
+                    && std::hypot(entrance.x - pin.x, entrance.y - pin.y) < 128.0f;
+            }))
+        {
+            continue;
+        }
         pins.push_back({MapEntranceJournalPinIdBase + uint32_t(entrance.index), int32_t(std::lround(entrance.x)),
             int32_t(std::lround(entrance.y)), entrance.name, false, true});
     }

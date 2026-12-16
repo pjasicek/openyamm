@@ -1,0 +1,56 @@
+id: journal.discovered_entrances
+title: "Using a dungeon entrance marks it even if the party declines travel"
+world: mm6
+mode: faithful
+tags: [journal, travel, regression]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      journal_map_note: {map: oute3.odm, id: 536871014, present: false}
+  - press_interact:
+      pose: {map: oute3.odm, x: -21456, y: -320, z: 217, yaw_degrees: 90, pitch_degrees: 0}
+      expect: {kind: event_target, triggered_event: 102}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert:
+      dialog: {active: true, title: Abandoned Temple}
+      journal_map_note: {map: oute3.odm, id: 536871014, text: "6d02.blv"}
+  - press_action: {action: cancel_dialog}
+  - save_game: entrance
+  - load_game: entrance
+  - assert:
+      journal_map_note: {map: oute3.odm, id: 536871014, text: "6d02.blv"}
+  - advance_runtime: {seconds: 1}
+  # Another click on the same doorway must not allocate a second pin for event 102.
+  - press_interact:
+      pose: {map: oute3.odm, x: -21408, y: -320, z: 217, yaw_degrees: 90, pitch_degrees: 0}
+      expect: {kind: event_target, triggered_event: 102}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - press_action: {action: cancel_dialog}
+  - assert:
+      journal_map_note: {map: oute3.odm, id: 536936550, present: false}
+  - advance_runtime: {seconds: 1}
+  # Goblinwatch is locked without its key.
+  - press_interact:
+      pose: {map: oute3.odm, x: -18432, y: -14982, z: 1600, yaw_degrees: 270, pitch_degrees: 0}
+      expect: {kind: event_target, triggered_event: 101}
+  - assert:
+      journal_map_note: {map: oute3.odm, id: 536871013, present: false}
+  # The hidden route to Dragonsand moves immediately, without a confirmation prompt.
+  - press_interact:
+      pose: {map: oute3.odm, x: -12632, y: -6440, z: 537, yaw_degrees: 270, pitch_degrees: 0}
+      expect: {kind: event_target, triggered_event: 104}
+  - assert:
+      journal_map_note: {map: oute3.odm, id: 536871016, text: "outb3.odm"}
+  # Check the other direction at an indoor exit.
+  - load_map: {map: 6d01.blv}
+  - advance_runtime: {seconds: 1}
+  - clear_hostiles: {radius: 30000}
+  - set_pose: {map: 6d01.blv, x: 576, y: 6800, z: 193, yaw: 1.5708, pitch_degrees: 0}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: trigger, pointer: [639, 479]}
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - assert:
+      dialog: {active: true, title: Goblinwatch}
+      journal_map_note: {map: 6d01.blv, id: 536870963, text: "oute3.odm"}
