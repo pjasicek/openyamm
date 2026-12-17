@@ -123,7 +123,10 @@ public:
     std::string mapStateKey(const std::string &mapFileName, const std::string &instanceId) const;
     // Drops the states of map instances the rules no longer keep (MonsterRules::liveMapInstances).
     void discardEndedMapInstances();
+    // The session's copy of the clock, as of the last hand-over from the map (load, save, map change).
     float gameMinutes() const;
+    // The loaded map's running clock, or the session's copy when no map runs.
+    float liveGameMinutes() const;
     void setGameMinutes(float gameMinutes);
     // The rules this game is played by; the loaded tables must match (GameApplication::activateRuleset).
     const RulesetSelection &ruleset() const;

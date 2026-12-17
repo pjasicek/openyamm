@@ -1250,6 +1250,11 @@ float GameSession::gameMinutes() const
     return m_gameMinutes;
 }
 
+float GameSession::liveGameMinutes() const
+{
+    return m_pActiveWorldRuntime != nullptr ? m_pActiveWorldRuntime->gameMinutes() : m_gameMinutes;
+}
+
 void GameSession::setGameMinutes(float gameMinutes)
 {
     m_gameMinutes = std::max(0.0f, gameMinutes);

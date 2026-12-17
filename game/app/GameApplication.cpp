@@ -6726,11 +6726,7 @@ void GameApplication::registerDebugConsoleCommands()
 
             if (context.args.empty() || toLowerCopy(context.args[0]) == "get")
             {
-                // The loaded map's running clock; the session's copy is as old as the last hand-over from the map.
-                const IGameplayWorldRuntime *pWorldRuntime = m_gameSession.activeWorldRuntime();
-                const float minutes =
-                    pWorldRuntime != nullptr ? pWorldRuntime->gameMinutes() : m_gameSession.gameMinutes();
-                return commandResult(true, "Current date: " + formatDebugGameDate(minutes));
+                return commandResult(true, "Current date: " + formatDebugGameDate(m_gameSession.liveGameMinutes()));
             }
 
             const std::string action = toLowerCopy(context.args[0]);
@@ -16989,7 +16985,8 @@ void GameApplication::openMenuScreen(bool paused)
         // In the interface language, as the journal's map title (issue #31).
         location = Engine::localizeKnown(map->map.name);
     }
-    const int days = int(m_gameSession.gameMinutes()) / (24 * 60);
+    // The running clock: the session's copy is as old as the last save or load (issue #198).
+    const int days = int(m_gameSession.liveGameMinutes()) / (24 * 60);
     const std::string date =
         Engine::tr("{world} - Day {day}",
                    {{"world", Engine::localizeKnown(m_activeWorldManifest.name)}, {"day", int64_t(days + 1)}});
@@ -17263,7 +17260,7 @@ void GameApplication::openSaveGameScreen()
             resumeMenuGameplay();
             return true;
         },
-        location, m_gameSession.gameMinutes(), m_menuSavePreviewBmp, saveFoodCost());
+        location, m_gameSession.liveGameMinutes(), m_menuSavePreviewBmp, saveFoodCost());
     pScreen->configureCurrentPlaythrough(
         m_gameSession.playthroughStatistics().playthroughId(),
         m_gameSession.playthroughStatistics().lifetime().playedSeconds,
