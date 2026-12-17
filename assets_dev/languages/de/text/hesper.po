@@ -1314,11 +1314,6 @@ msgid "Brood Heart"
 msgstr "Brutherz"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
-msgid "Cerberus"
-msgstr "Zerberus"
-
-# machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr "Dreikiefer"
@@ -1518,11 +1513,6 @@ msgstr "Brutwirt der Dämmerlinge"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
 msgid "Kreegan Drudge"
 msgstr "Kreeganischer Fronarbeiter"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
-msgid "Pit Lord"
-msgstr "Grubenfürst"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
@@ -2608,11 +2598,6 @@ msgstr ""
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr ""
 "Der Aufgedunsene ist geplatzt. Das meiste von ihm klebt jetzt an Euch."
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
-msgid "Directives"
-msgstr "Anweisungen"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:60

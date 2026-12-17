@@ -11,6 +11,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace OpenYAMM::Game
@@ -131,14 +132,25 @@ struct LayerDefinition
     };
 
     // A class the layer adds to character creation (`classes`): offered on every continent to every race that may be
-    // a `racesLike`. `traits`: the line's rules the class view lists (creation's Choose Class, the character
-    // screen's class view). A new character of the class starts without battle orders, as every class (the
-    // user, 2026-12-12).
+    // a `racesLike`, or to the races named in `races` (a scenario's own race). `traits`: the line's rules the class
+    // view lists (creation's Choose Class, the character screen's class view). A new character of the class starts
+    // without battle orders, as every class (the user, 2026-12-12).
     struct OfferedClass
     {
         std::string className;
         std::string racesLike;
+        std::vector<std::string> races;
         std::vector<ClassTrait> traits;
+    };
+
+    // A race the layer adds to character creation (`races`: {race, race_id, resistances}), as character_selection.yml's
+    // race_class_availability names one; it offers the layer classes that name it. `resistances` ({fire: 20, ...}):
+    // its new characters' base resistances by element, in file order.
+    struct OfferedRace
+    {
+        uint32_t raceId = 0;
+        std::string name;
+        std::vector<std::pair<std::string, int>> resistances;
     };
 
     std::string id;
@@ -150,6 +162,21 @@ struct LayerDefinition
     // The class kinds the layer adds that follow another kind's promotion quests (`promotion_lines`: kind -> kind).
     std::map<uint32_t, uint32_t> promotionLines;
     std::vector<OfferedClass> classes;
+    std::vector<OfferedRace> races;
+    // `exclusive_creation: true` (a scenario's own party, Mandate of the Hive's Kreegans): character creation offers
+    // only the layer's races, and they only the layer's classes.
+    bool exclusiveCreation = false;
+    // `spellbook: {class_schools_only: true}`: a member's spellbook shows only the schools its class can learn (a cap
+    // above None in the class tables), whatever other magic skills it holds (Mandate of the Hive's Kreegans).
+    bool spellbookClassSchoolsOnly = false;
+    // `party_death: {keep_gold: true}`: a defeated party wakes with its gold.
+    bool keepGoldOnDefeat = false;
+    // `cards: {<continent key>: {caption}}`: a scenario's own start line on the new-game screen's continent cards
+    // (Mandate of the Hive: "Begin at Ashfall, before the Hive"). English; the screen localizes it.
+    std::map<std::string, std::string> cardCaptions;
+    // `objectives`: QBits counted with the world's objectives (world.yml `objectives`) while the layer is active; a
+    // vendor's stock row with min_objectives waits for that many (Mandate of the Hive: the purged cities).
+    std::vector<uint32_t> objectiveQBits;
 
     // The contributions to an engine or world table that apply under the ruleset, in order.
     std::vector<const RulesetTableContribution *> findTables(

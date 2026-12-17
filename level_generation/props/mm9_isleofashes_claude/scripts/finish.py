@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Finish one isle prop: work/<prop>_export.glb -> materials (alpha mode, double-sided, unlit, emission, extras) ->
-tools/link_static_model_lods.py -> checks (one mesh node, LOD triangles decreasing, COLOR_0 on every primitive, base
-on the ground, check_winding.py: 0 inverted closed parts) -> work/mm9_deco_<prop>.glb; --install hands it to
+tools/link_static_model_lods.py -> the overlay z-fight fix (tools/mm9_import_discovery/glb_overlay_zfight.py) ->
+checks (one mesh node, LOD triangles decreasing, COLOR_0 on every primitive, base on the ground, check_winding.py: 0
+inverted closed parts) -> work/mm9_deco_<prop>.glb; --install hands it to
 tools/install_model.py --world mm9 (source in assets_source/engine/models/, cooked runtime copy in assets_dev).
 Usage: finish.py <prop>... [--install]"""
 import os
@@ -13,6 +14,8 @@ HERE = Path(__file__).resolve().parents[1]
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / 'tools'))
 import link_static_model_lods as link  # noqa: E402
+sys.path.insert(0, str(REPO / 'tools/mm9_import_discovery'))
+import glb_overlay_zfight  # noqa: E402
 
 # A flame card turns about its own centre ("card"): a plain billboard drops the model's depth and stands on the model's
 # vertical axis, which puts the flame of a torch whose head leans off that axis over the bracket.
@@ -57,6 +60,9 @@ def finish(prop, install):
             material.setdefault('extras', {}).update(spec['extras'])
     if any(n.get('name', '').endswith('_LOD1') for n in document['nodes']):
         link.link(document)
+    # coplanar overlays (bands on the body, back-to-back double-sided sheets) z-fight: tools/mm9_import_discovery/
+    # glb_overlay_zfight.py moves them 0.5 units out or turns the sheets single-sided (pin review p11, ruling Q18)
+    document, binary, _, _ = glb_overlay_zfight.fix(document, binary)
     out = HERE / 'work' / f'mm9_deco_{prop}.glb'
     link.write_glb(out, document, binary)
     document, _ = link.read_glb(out)

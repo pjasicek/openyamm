@@ -285,6 +285,32 @@ Rollout (female peasant, male peasant, mage) with shared tools in `claude_shared
 - The export assigns the head material from `head`. The mage's export leaves head UVs out of its staff-strip remap.
 Credits: 10 per head (goblin 87/100, female peasant 95/100, male peasant 25/100, mage 20/100).
 
+Retextures of a base mesh with one primitive (Rise of Baa R route, 2026-12-11; scripts in
+`rise_of_baa/scripts/l6_head_*.py`, servant, devotee, prophet, recruit and crossbowman). These lessons refine the
+goblin rules above:
+- **Split the head off the base first.** `l6_head_split.py` moves the head faces into their own primitive on every
+  LOD and shadow mesh, by head-bone weight plus whole parts (hair, beard, eyes, helmet), with the seam at a collar,
+  wrap or coif edge. The build adds it after the body apply, so the body layout and its paints stay valid.
+- **Match the head to the body's skin on the same face, not across the neck.** On these models the neck seam is
+  under a collar, wrap, coif or beard, so seam pairs read leather or cloth as skin. The recruit's "body skin" came
+  out at L 9, which darkened every face. The reference is the body paint's own skin carried onto the head surface
+  through the same triangles. Match in Lab when head and body differ by more than 3 in a or b (prophet,
+  crossbowman: a warm orange head on a neutral body), otherwise luminance only.
+- **Keep body region rules off the face.** A colour rule such as the servant's red check coat or the crossbowman's
+  brown leather caught 11–24 % of the face texels. `head_split.json` lists the body regions allowed on the head
+  (`head_regions`).
+- **When each tier has its own head paint, keep the painted skin and hair** and match them to the ramped body. The
+  skin ramp broke the recruit's faces into patches. Keep the ramp only when one head paint serves several skins
+  (devotee).
+- **Head masters need the body's identity.** Crossbowman A's head master came back darker than its corrected light
+  body masters. A Lab grade of face, ears and neck in a skin mask (`rob_crossbowman_claude/scripts/head_skin_grade.py`,
+  written to `references_hd/head/clean/`) fixed it before upload.
+- **A ramped head takes the ramp's top stops on its highlights and eyes.** The devotee's skin ramp ends in gold, so
+  the nose tip, lips, lids and the eye whites under the skin region turned yellow. `l6_head_touch.py`
+  (`scripts/head_touch.json`, run by `l6_head_paint.sh`) holds the skin highlights below the top stops and takes the
+  eye whites out of the skin region. Before touching eyes, check which surface shows them: darkening the prophet's
+  eye shells changed nothing, because the visible eyes are painted on the face.
+
 ### Problem heads: project and bake (instead of a graft)
 
 When the head's shape itself is wrong, generate a head-only Meshy multi-image model from the head turnaround

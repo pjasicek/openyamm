@@ -7,6 +7,7 @@
 #include "game/indoor/IndoorGeometryUtils.h"
 #include "game/FaceEnums.h"
 
+#include <algorithm>
 #include <chrono>
 #include <array>
 #include <filesystem>
@@ -324,6 +325,45 @@ TEST_CASE("indoor authored closed lift retains its floor and opens upward throug
         }
         CHECK(vertices.front().z == 0);
     }
+}
+
+TEST_CASE("indoor linear mechanism extra room is its faces' room behind")
+{
+    SourceFixture fixture;
+    fixture.useGltfNodes(R"([{"name":"ROOM_a","mesh":0},{"name":"ROOM_b","mesh":0,"translation":[512,0,0]},)"
+                         R"({"name":"MECH_door","mesh":0,"translation":[256,0,0]}])",
+                         "[0,1,2]");
+    EditorIndoorGeometryRoomMetadata roomA;
+    roomA.id = "room_a";
+    roomA.sourceNodeNames = {"ROOM_a", "MECH_door"};
+    EditorIndoorGeometryRoomMetadata roomB;
+    roomB.id = "room_b";
+    roomB.sourceNodeNames = {"ROOM_b"};
+    fixture.metadata.rooms = {roomA, roomB};
+    EditorIndoorGeometryMechanismMetadata mechanism;
+    mechanism.id = "door";
+    mechanism.sourceNodeNames = {"MECH_door"};
+    mechanism.doorId = 3;
+    mechanism.moveAxis = {0, 0, 1};
+    mechanism.moveLength = 128;
+    mechanism.extraRoomIds = {"room_b"};
+    fixture.metadata.mechanisms.push_back(mechanism);
+    std::string error;
+    const std::optional<EditorIndoorGeometryMetadata> metadata = loadIndoorGeometryMetadataFromText(
+        serializeIndoorGeometryMetadata(fixture.metadata), error);
+    REQUIRE_MESSAGE(metadata.has_value(), error);
+    IndoorSourceGeometryCompileResult result;
+    REQUIRE_MESSAGE(compileIndoorSourceGeometry(fixture.source, *metadata, result, error), error);
+    REQUIRE(result.generatedDoors.size() == 1);
+    const OpenYAMM::Game::MapDeltaDoor &door = result.generatedDoors.front().door;
+    REQUIRE(door.sectorIds.size() == 2);
+    REQUIRE(door.faceIds.size() == 1);
+    const OpenYAMM::Game::IndoorFace &face = result.indoorGeometry.faces[door.faceIds.front()];
+    CHECK(face.roomNumber == door.sectorIds[0]);
+    CHECK(face.roomBehindNumber == door.sectorIds[1]);
+    CHECK(face.roomBehindNumber != face.roomNumber);
+    const std::vector<uint16_t> &extraFaces = result.indoorGeometry.sectors[door.sectorIds[1]].faceIds;
+    CHECK(std::find(extraFaces.begin(), extraFaces.end(), door.faceIds.front()) != extraFaces.end());
 }
 
 TEST_CASE("indoor mechanism default source pose is the native open baseline")

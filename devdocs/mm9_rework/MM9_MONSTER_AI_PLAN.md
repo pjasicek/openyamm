@@ -258,7 +258,11 @@ rules.
 - Fliers and turrets never double their sight and hearing (only BaseCrawl's SetupTarget does).
 - lobber.scr never sets `g_lastLobberLaunch`, so its 5-10 s wait never runs: a Lobber launches at every attack check
   its native `CanLob` allows (its attack ready and fewer than five pods alive, `0x1002a160`: the pod list at `+0xbcc`,
-  count `+0xbe0`, a pod leaves it when its link breaks). The profile's `pod_cooldown_min/max` are therefore unused.
+  count `+0xbe0`, a pod leaves it when its link breaks). Deliberate change (ruling Q1 of pin archive p11, 2026-12-17):
+  OpenYAMM runs the wait, drawing `pod_cooldown_min/max` at each launch, and stops a Lobber after `pod_total` pods (10;
+  0 is no limit). In turn-based combat, where the loops do not run, a Lobber's granted action is a pod while CanLob,
+  its wait (run by the world time of completed turns) and the total allow. A pod's launcher and a Lobber's launch count
+  are saved (save version 232).
 - BaseSwim's land rule runs before BaseCrawl's 30 s hold and asks only whether the target is in water: a dry swimmer
   (Bathhouse's three spores stand in rooms) runs from any dry target it notices.
 - A swimmer in water targets only what is in water (`AISwimFly` CanTarget `0x1001c950`); a target it already holds is

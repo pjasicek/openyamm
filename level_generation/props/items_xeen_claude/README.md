@@ -163,19 +163,60 @@ source. 191 bindings, every model 0 inverted closed parts.
   `review/ingame_u22w/0*.png`, `review/ingame_u22w/game.log`): no placeholder, no load error, no "has no 3D model"
   line; all lie flat, part of them in a patch of tall grass.
 
+**Fourth delivery, U-24 / D-255 (2026-12-17): 12 of 23 designs built, installed and bound; the 11 Meshy designs
+wait for the Meshy plan** (armour sets 21-22 x12660-x12665, the great maces x12790-x12793, the artifacts and relics
+x12550-x12561 and Concordia x12521; `classify.py` reads `tools/xeen/armour_art.yml` sets 21-22 and its D-255
+`accessories` rows read only: new kinds `great_mace` (family mace, auto_weapon; the two artifact maces in
+`MESHY_ACCESSORIES`) and `armor`, `helm`, `boots`, which take the ladder's lengths). 203 bindings, every installed
+model 0 inverted closed parts, `item_model_shapes.py --check` current; cooked for desktop (install) and Android
+(`tools/cook_models.py --profile android --only 'worlds/xeen/world_items/models/*'`, 20 textures); `cook_models.py
+--verify` reports nothing under `worlds/xeen` (its 270 problems are missing Android textures of engine models).
+- **Relief (8):** x12660 Adamantine Paragon Plate, x12663 Volcanin Plate and the artifact body armour x12554 Shogun,
+  x12555 Dominion, x12556 Silent Lotus Garb, x12557 Midnight, x12558 Warbound, x12559 Galvanus (template `armour`,
+  747-1,204 triangles, 120.5). Review `review/final_u24_relief.png`.
+- **Blender `auto_weapon` (4):** x12790 Great Mace, x12791 Heavy Morningstar, x12792 Dwarven Pulverizer, x12793
+  Sovereign Greatmace (1,896-4,148 triangles, 191.7-234.0 long). auto_weapon read every head's shape, so no Meshy;
+  but its default head (a slab of the icon's outline 0.7 shafts thick) read as a flat cut-out, so `build_xeen.py` has
+  three new design options (`design_overrides.yml`): `head_flanges: 3` (the head's outline as three thin slabs turned
+  60 degrees apart about the shaft, six flanges round a lathed core at 60 % width; x12790, x12793), `head_ball` (a
+  ball where the spikes erode away, 25 cone spikes out to the outline's reach; x12791) and `settle_long` (turned
+  about X so the lower hull's edge under the vertex mean is level: the mace lies on its head and butt instead of
+  floating at the butt; 1.3-10.2 degrees); x12792 is `family: hammer2h` (a block head as thick as the hammer
+  family's). Codex paint 4/4 first try, every view registered. Clay `review/plain_u24_maces.png`, review
+  `review/final_u24_maces.png`.
+- **Meshy (11), not built: 0 credits spent.** Masters (the originals centred, `meshy_masters.py armour`; sheet
+  `review/master_u24_meshy.png`) and the requests `meshy/requests/<d>_st_v1.json` are ready for x12661, x12662,
+  x12664, x12665, x12552, x12521, x12553, x12560, x12561 (helms and boots) and x12550, x12551 (`lay: long`; `mace`
+  is now in `designs.py` LONG_FAMILIES). The lease was claimed with limit 500 (`credit_limit_history`), but Meshy
+  refused the first four submissions with HTTP 402 "Task creation on the free plan is no longer supported" (the
+  primary account still holds 5,102 credits; the last successful jobs in the repository are of 2026-12-12). No task
+  was created and nothing was charged; the four refused receipts were removed so the same job names can be
+  submitted. To resume once the plan is renewed: claim (`--budget 500`), submit and download the eleven jobs as in
+  "How to rerun" step 3, `stand_meshy.py`, `pipeline.py`, `install_xeen.py`, the Android cook and `--u24` again.
+- The paint briefs of the four maces saw the original on a black box (`xitem.py reference` keys a magenta
+  background; `meshy_masters.py armour <d>`, which D-249 ran first, centres the transparent original): the paintings
+  match the originals' colours and registered, so they stay; `design_painting.png` was rewritten afterwards.
+- In game (X1 Vertigo Meadows, `scripts/ingame_check.py --u24`, all 23 dropped, `build/game/openyamm` of
+  2026-12-17; `review/ingame_u24/0*.png`, `review/ingame_u24/game.log`): no load error; "has no 3D model" and the
+  placeholder only for the 11 Meshy designs. The reliefs lie flat; the maces lie on head and butt. The long rows are
+  150 apart, so the Pulverizer lies under the Sovereign Greatmace's head there; close and top shots in
+  `review/ingame_u24/close/`, `top/`, and the Pulverizer and Great Mace dropped alone in `single/` (tours
+  `tour_close.yml`, `tour_top.yml`, `tour_single*.yml`). The Pulverizer's gold head reads darker brown in game than
+  in Cycles, under the meadow's grass.
+
 ## Routes (routes.tsv, classification.json)
 
-213 designs (`x<file suffix>`): the 64 icons of the first pass, the armour ladder's 30, D-247 Q8's 70, U-22's 15
-and D-249's 35 (x12500 was already counted, dropped, before its new picture);
+236 designs (`x<file suffix>`): the 64 icons of the first pass, the armour ladder's 30, D-247 Q8's 70, U-22's 15,
+D-249's 35 (x12500 was already counted, dropped, before its new picture) and D-255's 23;
 the seven base icons (katana, scimitar, flamberge, naginata, glaive, great axe, flail) serve every tier of their weapon.
 
 | Route | Designs | What |
 |---|---:|---|
-| blender | 77 | `build_xeen.py`: `auto_weapon` from the icon silhouette (wand, whistle, emerald handle, the six Wakazashi, D-249's 29 weapons, artifacts and the Xeen Slayer Sword), `rock` (10: stones, rocks, melon, tribble, scarab), `outline_slab` (3: sigil, golem stone, root), sphere, disc, book, amulet, upright vessels (jar, bell), custom builders (coin, crystals, widget, magnifying glass, two soul boxes, cube, two bridles, scepter, four `ring_xeen` rings, five `nunchakas`, the Three-Section Staff) |
+| blender | 81 | `build_xeen.py`: `auto_weapon` from the icon silhouette (wand, whistle, emerald handle, the six Wakazashi, D-249's 29 weapons, artifacts and the Xeen Slayer Sword, D-255's four great maces), `rock` (10: stones, rocks, melon, tribble, scarab), `outline_slab` (3: sigil, golem stone, root), sphere, disc, book, amulet, upright vessels (jar, bell), custom builders (coin, crystals, widget, magnifying glass, two soul boxes, cube, two bridles, scepter, four `ring_xeen` rings, five `nunchakas`, the Three-Section Staff) |
 | reuse | 2 | Ligono's Skull -> `engine/world_items/models/item_skull.glb`, Golden Dragon Statuette -> `item_statuet5.glb` (the engine bindings' lengths) |
-| meshy | 75 | Sculptural, lane S's 7 (below), the armour ladder's 30 helms and boots (sets 1-10 and 16-20), D-247's 33 (helms, boots, gauntlets, cloaks, belts, three artifact rings) and D-249's 5 polearms and staves: Meshy Smart Topology shapes stood up by `stand_meshy.py`, then the same paint + mask bake |
+| meshy | 86 | Sculptural, lane S's 7 (below), the armour ladder's 30 helms and boots (sets 1-10 and 16-20), D-247's 33 (helms, boots, gauntlets, cloaks, belts, three artifact rings), D-249's 5 polearms and staves and D-255's 11 (not built yet: Meshy's plan): Meshy Smart Topology shapes stood up by `stand_meshy.py`, then the same paint + mask bake |
 | dropped | 22 | Not quest items (scope change above): built and painted, not installed or bound |
-| relief | 37 | Body armour (20), shields (12), amulets (5): engine icon relief from the HD original (`build_relief.py`, template per design) |
+| relief | 45 | Body armour (28), shields (12), amulets (5): engine icon relief from the HD original (`build_relief.py`, template per design) |
 
 Binding length: the icon's longest opaque side in logical pixels x 0.9 (MM9's rule); the standing items (jar, bell,
 the Meshy statuettes and dolls) take the icon's width, so they stand about as tall as the icon shows them.
@@ -232,14 +273,15 @@ this project's paint + mask bake). `scripts/meshy_masters.py` (lane S's) writes 
    folded stack) before `request`; a retried shape `meshy_masters.py request --v2 <d>` and `meshy_job: <d>_st_v2` in
    `design_overrides.yml`. `stand_meshy.py` options (designs.py or `design_overrides.yml`): `settle`,
    `settle_limit`, `lay` (gauntlets), `lay: flat` (rings), `drop_inside` (loose pieces), `hair_cap`, `min_part`.
-   `auto_weapon` `guard_span: [first, last]` (icon rows) forces the guard rows when the icon's guard is openwork.
+   `auto_weapon` `guard_span: [first, last]` (icon rows) forces the guard rows when the icon's guard is openwork;
+   `head_flanges`, `head_ball`, `settle_long` for mace heads (D-255).
    A Codex canvas that is not 3:4: `codex_tex/<d>/superseded/` and the image resampled to 1536x2048 as the next raw.
 4. `SHEET_CELL=220 python3 -I scripts/sheet.py <out.png> final <d>...` (icon, painting, three renders per design).
 5. `python3 scripts/install_xeen.py <d>...` (winding check, `tools/install_model.py --world-items --world xeen`,
    ledger.json, then the bindings file with the reuse lines and `tools/item_model_shapes.py`);
    `--bindings` rewrites the bindings only.
 6. In game: `scripts/ingame_check.py` (its docstring has the commands; `--armour` for the armour ladder, `--d247`
-   for the second delivery, `--u22` for armour sets 16-20, `--u22w` for the third delivery).
+   for the second delivery, `--u22` for armour sets 16-20, `--u22w` for the third delivery, `--u24` for the fourth).
 
 ## Known compromises
 

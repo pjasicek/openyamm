@@ -1650,10 +1650,11 @@ std::pair<double, double> MawSkillRules::regenerationPerSecond(const Party &part
 
 void MawSkillRules::applyProgressionMasteries(Party &party) const
 {
-    static constexpr std::array<const char *, 25> SwitchedSkills = {
+    static constexpr std::array<const char *, 29> SwitchedSkills = {
         "Staff", "Sword", "Dagger", "Axe", "Spear", "Bow", "Mace", "Blaster", "Shield", "LeatherArmor", "ChainArmor",
         "PlateArmor", "FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic",
-        "LightMagic", "DarkMagic", "ArcaneMagic", "DarkElfAbility", "VampireAbility", "DragonAbility",
+        "LightMagic", "DarkMagic", "ArcaneMagic", "DarkElfAbility", "VampireAbility", "DragonAbility", "Hellfire", "Void",
+        "Brood", "Dominion",
     };
     const bool horizontal = skillMode() != MawSkillMode::Normal;
     const bool switched = m_horizontalApplied && *m_horizontalApplied != horizontal;

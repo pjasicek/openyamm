@@ -12,7 +12,9 @@
 #include "game/events/EventRuntime.h"
 #include "game/gameplay/InteractiveDecorationRules.h"
 #include "game/maps/ActorModelManifest.h"
+#include "game/maps/MapBackFaceCulling.h"
 #include "game/maps/MapIdentity.h"
+#include "game/party/SpellSchool.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/MonsterRules.h"
 #include "game/rules/maw/MawNpcPresence.h"
@@ -1213,6 +1215,34 @@ std::string GameDataLoader::activeScenarioRoot() const
         ? std::string() : layerPackageRoot(std::string(adventureScenarioId(m_activeScenario)));
 }
 
+bool GameDataLoader::layersKeepGoldOnDefeat() const
+{
+    return std::any_of(m_layers.begin(), m_layers.end(), [](const LayerDefinition &layer)
+    {
+        return layer.keepGoldOnDefeat;
+    });
+}
+
+bool GameDataLoader::layersShowClassSchoolsOnly() const
+{
+    return std::any_of(m_layers.begin(), m_layers.end(), [](const LayerDefinition &layer)
+    {
+        return layer.spellbookClassSchoolsOnly;
+    });
+}
+
+std::vector<uint32_t> GameDataLoader::layerObjectiveQBits() const
+{
+    std::vector<uint32_t> qbits;
+
+    for (const LayerDefinition &layer : m_layers)
+    {
+        qbits.insert(qbits.end(), layer.objectiveQBits.begin(), layer.objectiveQBits.end());
+    }
+
+    return qbits;
+}
+
 std::string GameDataLoader::activeRulesetRoot() const
 {
     return m_activeRuleset.id != StandardRulesetId ? rulesetPackageRoot(m_activeRuleset.id) : std::string();
@@ -1807,6 +1837,11 @@ const SummonerPetTable *GameDataLoader::getSummonerPetTable() const
     return m_summonerPetTable ? &*m_summonerPetTable : nullptr;
 }
 
+const HiveMindTable *GameDataLoader::getHiveMindTable() const
+{
+    return m_hiveMindTable ? &*m_hiveMindTable : nullptr;
+}
+
 bool GameDataLoader::loadLayers(const Engine::AssetFileSystem &assetFileSystem)
 {
     m_layers.clear();
@@ -1891,6 +1926,36 @@ bool GameDataLoader::loadSummonerPetTable(const Engine::AssetFileSystem &assetFi
         }
 
         m_summonerPetTable = std::move(table);
+    }
+
+    return true;
+}
+
+bool GameDataLoader::loadHiveMindTable(const Engine::AssetFileSystem &assetFileSystem)
+{
+    m_hiveMindTable.reset();
+
+    // The last layer that has one (the Kreegan scenario's).
+    for (const LayerDefinition &layer : m_layers)
+    {
+        const std::string path = layerPackageRoot(layer.id) + "hive_mind.yml";
+
+        if (!assetFileSystem.exists(path))
+        {
+            continue;
+        }
+
+        const std::optional<std::string> text = assetFileSystem.readTextFile(path);
+        std::string error;
+        std::optional<HiveMindTable> table = text ? HiveMindTable::parse(*text, error) : std::nullopt;
+
+        if (!table)
+        {
+            std::cerr << "Failed to load " << path << ": " << (text ? error : "unreadable") << '\n';
+            return false;
+        }
+
+        m_hiveMindTable = std::move(table);
     }
 
     return true;
@@ -2956,6 +3021,52 @@ bool GameDataLoader::loadHouseTable(const Engine::AssetFileSystem &assetFileSyst
                         {
                             std::cerr << tableName << " row id is outside package '" << manifest.id
                                       << "' " << rangeLabel << " range: " << row[0] << '\n';
+                            return false;
+                        }
+                        resultRows.push_back(row);
+                    }
+                }
+            }
+
+            // A loaded layer's rows (layer.yml `table: vendors.txt` with an `append` file), in its houses range: a
+            // scenario's shops with fixed stock, such as the Kreegans' Forge.
+            for (const LayerDefinition &layer : m_layers)
+            {
+                for (const RulesetTableContribution *pTable :
+                    layer.findTables(std::string("engine/data_tables/") + tableName + ".txt", m_activeRuleset.id))
+                {
+                    const auto range = std::find_if(layer.idRanges.begin(), layer.idRanges.end(),
+                        [](const ContentIdRangeDefinition &entry) { return entry.domain == "houses"; });
+                    std::vector<std::vector<std::string>> contributionRows;
+                    const std::string contributionPath = layerPackageRoot(layer.id) + pTable->appendPath;
+
+                    if (range == layer.idRanges.end() || pTable->appendPath.empty()
+                        || !loadTextTableRows(assetFileSystem, contributionPath, contributionRows))
+                    {
+                        std::cerr << "Failed to read " << tableName << " rows of layer '" << layer.id
+                                  << "' (an append file in its houses range): " << contributionPath << '\n';
+                        return false;
+                    }
+
+                    for (const std::vector<std::string> &row : contributionRows)
+                    {
+                        if (row.empty() || row[0].empty() || row[0] == idColumnHeader)
+                        {
+                            continue;
+                        }
+                        const unsigned long rowId = std::strtoul(row[0].c_str(), nullptr, 10);
+                        if (rowId < range->begin || rowId > range->end)
+                        {
+                            std::cerr << tableName << " row id is outside layer '" << layer.id
+                                      << "' houses range: " << row[0] << '\n';
+                            return false;
+                        }
+                        // A layer ships inside the engine package: a shop naming another package would make every
+                        // save with its stock ask for a package no game has.
+                        if (tableName != "vendor_stock" && (row.size() < 2 || row[1] != "engine"))
+                        {
+                            std::cerr << tableName << " row " << row[0] << " of layer '" << layer.id
+                                      << "' must name the engine package\n";
                             return false;
                         }
                         resultRows.push_back(row);
@@ -4148,11 +4259,41 @@ bool GameDataLoader::loadMergedBaseTables(const Engine::AssetFileSystem &assetFi
         return true;
     };
 
-    // The classes the layers add to character creation (LayerDefinition::classes), by their class_extra ids.
+    // The races and classes the layers add to character creation (LayerDefinition::races, classes), the classes by
+    // their class_extra ids; a layer with exclusive_creation then offers only its own races.
     const auto addLayerClasses = [this]() -> bool
     {
+        std::vector<uint32_t> exclusiveRaceIds;
+        bool exclusive = false;
+
         for (const LayerDefinition &layer : m_layers)
         {
+            for (const LayerDefinition::OfferedRace &race : layer.races)
+            {
+                for (const auto &[element, value] : race.resistances)
+                {
+                    if (!MergedCharacterSelectionTable::isResistanceElement(element))
+                    {
+                        std::cerr << "Layer " << layer.id << " gives race " << race.name << " a resistance to '"
+                                  << element << "', which is no element\n";
+                        return false;
+                    }
+                }
+
+                if (!m_mergedCharacterSelectionTable.addRace(race.raceId, race.name, race.resistances))
+                {
+                    std::cerr << "Layer " << layer.id << " adds race " << race.raceId << ", which already exists\n";
+                    return false;
+                }
+
+                if (layer.exclusiveCreation)
+                {
+                    exclusiveRaceIds.push_back(race.raceId);
+                }
+            }
+
+            exclusive = exclusive || layer.exclusiveCreation;
+
             for (const LayerDefinition::OfferedClass &offered : layer.classes)
             {
                 std::optional<uint32_t> classId;
@@ -4172,8 +4313,25 @@ bool GameDataLoader::loadMergedBaseTables(const Engine::AssetFileSystem &assetFi
                     return false;
                 }
 
+                if (!offered.races.empty())
+                {
+                    if (!m_mergedCharacterSelectionTable.addClassForRaces(offered.className, *classId, offered.races))
+                    {
+                        std::cerr << "Layer " << layer.id << " offers " << offered.className << " to a race no table "
+                                  << "or layer adds\n";
+                        return false;
+                    }
+
+                    continue;
+                }
+
                 m_mergedCharacterSelectionTable.addClassLike(offered.className, *classId, offered.racesLike);
             }
+        }
+
+        if (exclusive)
+        {
+            m_mergedCharacterSelectionTable.offerOnlyRaces(exclusiveRaceIds);
         }
 
         return true;
@@ -4376,6 +4534,7 @@ bool GameDataLoader::loadMergedBaseTables(const Engine::AssetFileSystem &assetFi
         && appendWorldNewGameContinents()
         && addLayerClasses()
         && loadSummonerPetTable(assetFileSystem)
+        && loadHiveMindTable(assetFileSystem)
         && loadClassResourceTable(assetFileSystem)
         && loadBaseYamlTable(
             "race_skills.yml",
@@ -4600,6 +4759,15 @@ bool GameDataLoader::loadRulesetData(const Engine::AssetFileSystem &assetFileSys
             balance && !mapLevels.loadWorldBalance(*balance, error))
         {
             std::cerr << "Failed to load " << balancePath << ": " << error << '\n';
+            return false;
+        }
+
+        // The scenario's own MAW base items (its blaster ladder's rungs), as a world's item_bases.yml.
+        const std::string basesPath = activeScenarioRoot() + "rulesets/maw/item_bases.yml";
+        if (const std::optional<std::string> bases = assetFileSystem.readTextFile(basesPath);
+            bases && !itemData.loadWorldBases(*bases, error))
+        {
+            std::cerr << "Failed to load " << basesPath << ": " << error << '\n';
             return false;
         }
     }
@@ -5156,6 +5324,36 @@ bool GameDataLoader::loadMonsterProjectileTable(const Engine::AssetFileSystem &a
         }
     }
 
+    // A layer's own missile tokens and party guns (layers/<id>/monster_projectiles.yml, objects in the layer's objects
+    // id range), after the worlds': a scenario's blasters (the Kreegans' six tiers).
+    for (const LayerDefinition &layer : m_layers)
+    {
+        const std::string addOnPath = layerPackageRoot(layer.id) + "monster_projectiles.yml";
+
+        if (!assetFileSystem.exists(addOnPath))
+        {
+            continue;
+        }
+
+        const auto objectRange = std::find_if(layer.idRanges.begin(), layer.idRanges.end(),
+            [](const ContentIdRangeDefinition &range) { return range.domain == "objects"; });
+        const std::optional<std::string> text = assetFileSystem.readTextFile(addOnPath);
+        std::string addOnError;
+
+        if (objectRange == layer.idRanges.end() || !text)
+        {
+            std::cerr << "Failed to load " << addOnPath << ": the layer needs an objects id range\n";
+            return false;
+        }
+
+        if (!m_monsterProjectileTable.loadWorldYaml(
+                *text, layer.id, objectRange->begin, objectRange->end, addOnError))
+        {
+            std::cerr << "Failed to load " << addOnPath << ": " << addOnError << '\n';
+            return false;
+        }
+    }
+
     for (size_t index = engineTokenCount; index < m_monsterProjectileTable.entries().size(); ++index)
     {
         worldTokens.push_back(m_monsterProjectileTable.entries()[index].token);
@@ -5182,6 +5380,16 @@ bool GameDataLoader::loadSpellTable(const Engine::AssetFileSystem &assetFileSyst
         return false;
     }
 
+    std::string castsAsError;
+    std::unordered_map<uint32_t, uint32_t> castsAs = m_spellTable.castsAsSpells(castsAsError);
+
+    if (!castsAsError.empty())
+    {
+        std::cerr << "Invalid spell table " << spellsPath << ": " << castsAsError << '\n';
+        return false;
+    }
+
+    registerCastsAsSpells(std::move(castsAs));
     return true;
 }
 
@@ -6170,7 +6378,8 @@ bool GameDataLoader::loadSelectedMap(
         m_monsterTable,
         m_objectTable,
         mapLoadPurpose,
-        MapCompanionLoadOptions{.rulesetRoot = activeRulesetRoot(), .doomfallDensity = doomfallDensity,
+        MapCompanionLoadOptions{.rulesetRoot = activeRulesetRoot(), .scenarioRoot = activeScenarioRoot(),
+            .doomfallDensity = doomfallDensity,
             .surfaceMaterials = m_surfaceMaterials,
             .surfaceGlowWorlds = surfaceGlowWorlds,
             .actorNpcNames = {&m_npcDialogTable, &m_mergedNpcProfessionTable}},
@@ -6188,6 +6397,23 @@ bool GameDataLoader::loadSelectedMap(
 
     m_selectedMap.emplace(std::move(*loadedMap));
     m_selectedMapRenderSourcePixelsReleased = false;
+    // world.yml backFaceCulling: which of the map's faces the renderers draw from their front side only.
+    if (const std::vector<WorldManifest> *pWorlds = mountedWorldManifests(assetFileSystem))
+    {
+        const std::string worldId = normalizeWorldId(selectedMap->worldId);
+        const auto world = std::find_if(pWorlds->begin(), pWorlds->end(),
+            [&worldId](const WorldManifest &manifest) { return manifest.id == worldId; });
+        const BackFaceCulling culling = m_backFaceCullingOverride.value_or(
+            world != pWorlds->end() ? world->backFaceCulling : BackFaceCulling::Off);
+        if (m_selectedMap->outdoorMapData)
+        {
+            applyBackFaceCulling(*m_selectedMap->outdoorMapData, culling);
+        }
+        if (m_selectedMap->indoorMapData)
+        {
+            applyBackFaceCulling(*m_selectedMap->indoorMapData, culling);
+        }
+    }
     m_lastReleasedMapRenderSourcePixelBytes = 0;
 
     applyMergedContinentSettingsToSelectedMap(assetFileSystem);

@@ -1,0 +1,10 @@
+A magical soul bond forming: two clear glassy singing tones, one high and one low, gliding toward each other and merging into one warm shimmering chord, with a single soft heartbeat thump underneath, then a gentle fading sparkle. Tonal and ethereal. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -10

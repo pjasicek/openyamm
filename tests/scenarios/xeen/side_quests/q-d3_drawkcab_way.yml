@@ -189,6 +189,8 @@ steps:
           if gain ~= 9000 then error("member " .. i .. ": Reger paid " .. gain) end
         end
         if classes() ~= "Master Knight Cleric Sorcerer" then error("the Drawkcab promotion: " .. classes()) end
+        for _ = 1, 3 do if held() ~= 0 then stow() end end
+        if item_count(12556) ~= 1 then error("Silent Lotus Garb (12556) from Reger: " .. item_count(12556)) end
         log("Q-D3 done: " .. classes())
   # started stays set; its journal line ends with done (the quest file's until).
   - assert: {qbit_set: [113060, 113061, 113062, 113063, 113064, 113065, 113066]}

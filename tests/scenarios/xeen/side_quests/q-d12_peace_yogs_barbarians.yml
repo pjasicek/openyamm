@@ -56,6 +56,7 @@ steps:
           local gain = experience(i) - recall("xp" .. i)
           if gain ~= 1000 then error("member " .. i .. " Q-D12 experience " .. gain) end
         end
+        if item_count(12558) ~= 0 then error("Warbound (12558) on the peace route") end
         log("Q-D12 peace done")
   - assert: {food: 30}
   - assert: {actor_count: {monster_id: 11100, hostile: true, max: 0}}

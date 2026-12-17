@@ -390,7 +390,7 @@ std::optional<AuraReport> MawSpellRules::auraReport(const Party &party) const
             continue;
         }
 
-        const CharacterSkill *pSkill = pHolder->findSkill(mawSpellSchoolSkill(spellId));
+        const CharacterSkill *pSkill = mawAuraHolderSkill(*pHolder, spellId);
         MawAuraSource source;
         source.skill = std::min(pSkill != nullptr ? double(pSkill->level) : 0.0, pAura->skillCap);
         source.mastery = pSkill != nullptr ? int(pSkill->mastery) : 0;

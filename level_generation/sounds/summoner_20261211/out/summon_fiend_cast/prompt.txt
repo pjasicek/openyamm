@@ -1,0 +1,10 @@
+An infernal summoning: a crackle of hot embers igniting, a dark whoosh of fire rising from the ground, a low menacing demonic growl rumbling underneath, ending in a sharp sizzle. One isolated close game sound, dry, no music, no human voice.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -9

@@ -5,6 +5,7 @@
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/rules/GameRules.h"
+#include "game/ui/GameplayHiveMind.h"
 #include "game/ui/GameplayObsidianPainter.h"
 #include "game/ui/GameplayPetHud.h"
 #include "game/ui/GameplayUiSkin.h"
@@ -52,6 +53,8 @@ enum class Command
     QuickLoad,
     GameSpeed,
     Unstuck,
+    // The hive mind, in a game that has one (GameplayHiveMind).
+    HiveMind,
     // The pet orders' page (openPetOrders).
     PetDefend,
     PetStay,
@@ -102,6 +105,11 @@ std::vector<Entry> entries(const GameplayScreenRuntime &context)
         result.push_back({Command::Unstuck, ""});
     }
 
+    if (GameplayHiveMind::available(context))
+    {
+        result.push_back({Command::HiveMind, ""});
+    }
+
     return result;
 }
 
@@ -127,6 +135,8 @@ std::string caption(Command command, bool aggressive)
             return Engine::tr("Game Speed");
         case Command::Unstuck:
             return Engine::tr("Unstuck");
+        case Command::HiveMind:
+            return Engine::tr("Hive Mind");
         case Command::PetDefend:
         case Command::PetStay:
         case Command::PetFollow:
@@ -236,6 +246,9 @@ void act(GameplayScreenRuntime &context, Command command)
             break;
         case Command::Unstuck:
             context.interactionState().pulsedAction = KeyboardAction::Unstuck;
+            break;
+        case Command::HiveMind:
+            GameplayHiveMind::toggle(context);
             break;
         case Command::PetDefend:
         case Command::PetStay:

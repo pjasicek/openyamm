@@ -54,3 +54,9 @@ x12812: {drop_inside: [[0.96, 5.57, 2.29, 4.0]]}   # Panacea: Meshy left one ora
 x12500: {guard_span: [258, 277]}   # Xeen Slayer Sword
 x12816: {guard_span: [296, 346]}   # Axiom
 x12820: {guard_span: [212, 251]}   # Destiny: the crane guard
+# Fourth delivery (U-24, D-255): the great maces' heads (build_xeen.py auto_weapon; a slab of the icon's outline
+# read as a flat cut-out), each laid on its head and butt (settle_long) instead of floating at the butt.
+x12790: {head_flanges: 3, settle_long: true}       # Great Mace: six flanges round a lathed core
+x12791: {head_ball: true, settle_long: true}       # Heavy Morningstar: a ball with 25 spikes
+x12792: {family: hammer2h, settle_long: true}      # Dwarven Pulverizer: a block head as thick as the hammer family's
+x12793: {head_flanges: 3, settle_long: true}       # Sovereign Greatmace: six flanges round a lathed core

@@ -216,3 +216,10 @@ skip_lights: []
 treasure:
   bonus_near: [LichSummoner, LichKing0, LichKing1]
   themed_near: [Crate0, Crate10, Crate20, BonePile0, BonePile1, BonePile2]
+# The two open-riser stairs down to the lower hall (treads 61 deep, 41 apart in height, 21-unit gaps) have no MM9
+# invisible wedge: a monster (step 40) could not climb them, and MM9's rails across them broke (rail_check
+# 2026-12-17: AITrk450>453, 464>465, 484>465, 496>453). An invisible ramp over each, through the treads' downhill
+# edges from the landing (0) to the hall floor (-655) between the stringers (floors.walk_ramps), native corners
+walk_ramps:
+  west_stair: [[-3912, 7619, 0], [-3912, 7946, 0], [-2602, 7946, -655], [-2602, 7619, -655]]
+  east_stair: [[471, 4506, 0], [471, 4833, 0], [-839, 4833, -655], [-839, 4506, -655]]

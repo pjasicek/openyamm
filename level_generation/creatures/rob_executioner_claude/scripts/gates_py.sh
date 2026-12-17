@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Numeric gates without Blender on export/rob_archdevil.glb (outputs in review/gates/, summary in review/gates/summary.txt):
+# arm and hand gate (every clip), collapse, motion audit vs MM9 STAGE1DEMON (mm9_lesserdemon), floor audit, texture
+# quality, reduction UV audit, detached parts, winding, bone lengths. (copy of rob_horned_demon_claude gates_py.sh)
+set -uo pipefail
+here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"; repo=/home/pjasicek/github/OpenYAMM
+G="$repo/level_generation/creatures/claude_shared/gltf_venv/bin/python"; C="$repo/level_generation/creatures/claude_shared"
+E="$here/export/rob_archdevil.glb"; M9="$repo/assets_source/worlds/mm9/models/mm9_lesserdemon.glb"
+O="$here/review/gates"; mkdir -p "$O" "$here/review/motion"
+S="$O/summary.txt"; : > "$S"
+NOCLOTH=1 "$G" "$here/scripts/arm_hand_gate.py" "$E" "$O/arm_hand.json" --side L=' L ' --side R=' R ' --outer-only --exact 2>&1 | grep -v Unexpected > "$O/arm_hand.txt"
+echo "== arm_hand" >> "$S"; cat "$O/arm_hand.txt" >> "$S"
+"$G" "$here/scripts/collapse_gate.py" "$E" "$O/collapse.json" > "$O/collapse.txt" 2>&1
+echo "== collapse" >> "$S"; tail -20 "$O/collapse.txt" >> "$S"
+"$G" "$C/motion_audit.py" "$E" "$M9" --out "$here/review/motion" > "$O/motion_audit.txt" 2>&1
+echo "== motion vs MM9" >> "$S"; python3 "$here/scripts/motion_cmp.py" "$here/review/motion/rob_archdevil.json" "$here/review/motion/mm9_lesserdemon.json" >> "$S" 2>&1
+echo "== floor (floor_check.py; floor_audit.py needs an installed binding)" >> "$S"; "$G" "$here/scripts/floor_check.py" "$E" 2>&1 | grep -v Unexpected | tail -25 >> "$S"
+echo "== texture_quality" >> "$S"; "$G" "$C/texture_quality.py" "$E" 2>&1 | grep -v Unexpected | tail -6 >> "$S"
+echo "== reduction_uv_audit" >> "$S"; "$G" "$C/reduction_uv_audit.py" "$E" "$here/export/rob_archdevil_runtime_lod0.glb" 2>&1 | grep -v Unexpected | tail -6 >> "$S"
+echo "== detached" >> "$S"; "$G" "$C/detached_parts_audit.py" "$E" --fps 24 2>&1 | grep -v Unexpected | tail -8 >> "$S"
+echo "== winding" >> "$S"; "$G" "$repo/level_generation/decorations/mm8_3d/animated/scripts/check_winding.py" "$E" 2>&1 | tail -2 >> "$S"
+echo "== bone lengths" >> "$S"; python3 "$C/bone_length_audit.py" "$E" 2>&1 | tail -3 >> "$S"
+echo DONE >> "$S"

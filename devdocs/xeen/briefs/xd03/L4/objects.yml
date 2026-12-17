@@ -243,7 +243,7 @@ lights:
     pulse: {intensity: [0.8, 1], frequency: 1.3, phase: 0.6}
   - id: light:flambeau_4
     room: room:furnace_hall
-    at: [3500, 3700]
+    at: [3420, 3700]
     height: 112
     radius: 600
     color: [255, 150, 70]
@@ -308,7 +308,7 @@ lights:
     pulse: {intensity: [0.4, 1], frequency: 0.2, phase: 0.66}
   - id: light:geode_4
     room: room:geode_grotto
-    at: [-60, 1840]
+    at: [60, 1880]
     height: 96
     radius: 700
     color: [90, 150, 255]
@@ -917,7 +917,8 @@ decorations:
   - id: deco:flambeau_far_2
     room: room:furnace_hall
     decoration: flamb00
-    at: [3484, 3728]
+    at: [3420, 3700]
+    notes: "F104 (XD-03 p094, 2026-12-17): 151 clear of the north doorway's east jamb (was 61 and in the dwarves' line; a Mad Dwarf walked in place against it)."
   - id: deco:flambeau_near_1
     room: room:furnace_hall
     decoration: flamb00
@@ -983,7 +984,8 @@ decorations:
   - id: deco:geode_crystal_5
     room: room:geode_grotto
     decoration: crys6
-    at: [560, 2480]
+    at: [530, 2508]
+    notes: "F104 (2026-12-17, tools/xeen/check_prop_slots.py): moved from [560, 2480], the slot to its neighbour narrower than a Cave Spider's body (120)."
   - id: deco:geode_crystal_6
     room: room:geode_grotto
     decoration: crys5
@@ -1004,7 +1006,8 @@ decorations:
   - id: deco:geode_glow_2
     room: room:geode_grotto
     decoration: crystl0
-    at: [1089, 1564]
+    at: [1080, 1546]
+    notes: "F104 (XD-03 p095, 2026-12-17): 136 clear of stalagmite_3 (was 116, a Cave Spider's body 120 wedged in the slot; tools/xeen/check_prop_slots.py)."
   - id: deco:geode_glow_3
     room: room:geode_grotto
     decoration: crystl0
@@ -1016,7 +1019,8 @@ decorations:
   - id: deco:geode_glow_5
     room: room:geode_grotto
     decoration: crystl0
-    at: [-60, 1840]
+    at: [60, 1880]
+    notes: "F104 (2026-12-17, tools/xeen/check_prop_slots.py): moved from [-60, 1840], between geode_crystal_4 and geode_crystal_8 with slots of 42 and 60 to them, narrower than a Cave Spider's body (120)."
   - id: deco:geode_stalagmite_4
     room: room:geode_grotto
     decoration: stlmite1
@@ -1050,7 +1054,8 @@ decorations:
   - id: deco:hoard_bowl
     room: room:king_hoard
     decoration: 7dec08
-    at: [2900, 6950]
+    at: [3090, 6870]
+    notes: "F98 (XD-03 p096 'flying prop', 2026-12-17): on the floor beside the second gold heap, no longer on its clicked panel, which hides when looted (tools/xeen/check_props_support.py support.on_hidden)."
   - id: deco:hoard_goblets_1
     room: room:king_hoard
     decoration: 7dec48
@@ -1145,7 +1150,8 @@ decorations:
   - id: deco:lower_crystal_3
     room: room:geode_lower
     decoration: crys6
-    at: [250, 300]
+    at: [181, 246]
+    notes: "F104 (2026-12-17, tools/xeen/check_prop_slots.py): moved from [250, 300], the slot to its neighbour narrower than a Cave Spider's body (120)."
   - id: deco:lower_crystal_4
     room: room:geode_lower
     decoration: crclstr
@@ -1185,7 +1191,8 @@ decorations:
   - id: deco:prospector_bones
     room: room:mole_warren
     decoration: 7dec18
-    at: [4640, 640]
+    at: [4530, 600]
+    notes: "F104 (2026-12-17, tools/xeen/check_prop_slots.py): moved from [4640, 640]; the slot between it and the prospector was 36, narrower than a Cave Spider's body (120)."
   - id: deco:ramp_torch
     room: room:sentry_cut
     decoration: torch01

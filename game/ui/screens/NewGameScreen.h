@@ -13,6 +13,7 @@
 
 #include <array>
 #include <functional>
+#include <map>
 #include <memory>
 #include <optional>
 #include <random>
@@ -143,6 +144,8 @@ public:
     // Whether the continent can start a game: its selection row, its start map (continent_settings.txt death map 1)
     // and that map in its world's package.
     bool continentOffered(const std::string &continentKey) const;
+    // A continent card's start line: the chosen scenario layer's own (LayerDefinition::cardCaptions), else the card's.
+    std::string continentCardCaption(const MergedCharacterSelectionContinent &continent);
     void drawCharacterCreation(float deltaSeconds);
     void drawCreationHeader();
     void drawCreationRoster(bool input);
@@ -282,6 +285,10 @@ public:
     RulesetSelection m_creationRulesSelection;
     // Standard first, then the installed ruleset packages.
     std::vector<RulesetDefinition> m_rulesets;
+    // The chosen scenario layer's card captions, read when the scenario changes (the screen runs on the tables loaded
+    // before the scenario's layer).
+    AdventureScenario m_cardCaptionsScenario = AdventureScenario::Original;
+    std::map<std::string, std::string> m_scenarioCardCaptions;
     // The options last chosen for each ruleset in this run, so switching rulesets back and forth keeps them.
     std::unordered_map<std::string, RulesetOptions> m_rulesetOptions;
     enum class RulesPage

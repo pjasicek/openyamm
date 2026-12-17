@@ -298,7 +298,8 @@
     "ROOM_r01",
     "TRIGGER_shared_r05_r01",
     "TRIGGER_shared_r02_r01",
-    "DECOR_Prop15"
+    "DECOR_Prop15",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 0
   },
@@ -348,7 +349,8 @@
     "LIGHT_Light34",
     "LIGHT_Light68",
     "DECOR_ForestTree21",
-    "DECOR_Prop0"
+    "DECOR_Prop0",
+    "TRIGGER_propbox_r03"
    ],
    "min_ambient_light_level": 15
   },
@@ -381,7 +383,8 @@
     "DECOR_BansheeProp3",
     "DECOR_BansheeProp2",
     "DECOR_BansheeProp1",
-    "DECOR_BansheeProp0"
+    "DECOR_BansheeProp0",
+    "TRIGGER_propbox_r05"
    ],
    "min_ambient_light_level": 8
   },
@@ -529,7 +532,8 @@
     "TRIGGER_shared_r09_r14",
     "TRIGGER_shared_r13_r14",
     "MECH_TeleportDoor1",
-    "DECOR_Prop34"
+    "DECOR_Prop34",
+    "TRIGGER_propbox_r14"
    ],
    "min_ambient_light_level": 0
   },
@@ -545,6 +549,7 @@
    "id": "room_r16",
    "source_nodes": [
     "ROOM_r16",
+    "TRIGGER_shared_r07_r16",
     "TRIGGER_opaque_r16",
     "TRIGGER_shared_r20_r16",
     "TRIGGER_shared_r17_r16",
@@ -553,7 +558,6 @@
     "TRIGGER_shared_r19_r16",
     "TRIGGER_shared_r15_r16",
     "TRIGGER_shared_r22_r16",
-    "TRIGGER_shared_r07_r16",
     "TRIGGER_invisible_r16",
     "MECH_Door1",
     "MECH_Door2",
@@ -574,7 +578,8 @@
     "DECOR_Mirror0",
     "DECOR_Mirror1",
     "DECOR_Mirror2",
-    "DECOR_Mirror3"
+    "DECOR_Mirror3",
+    "TRIGGER_propbox_r16"
    ],
    "min_ambient_light_level": 30
   },
@@ -593,7 +598,8 @@
     "ROOM_r18",
     "TRIGGER_shared_r21_r18",
     "TRIGGER_shared_r12_r18",
-    "DECOR_TeleportMarker0"
+    "DECOR_TeleportMarker0",
+    "TRIGGER_propbox_r18"
    ],
    "min_ambient_light_level": 0
   },
@@ -725,7 +731,8 @@
     "MECH_TrapRoomDoor1",
     "MECH_TrapRoomDoor2",
     "DECOR_Spikes1",
-    "DECOR_Prop35"
+    "DECOR_Prop35",
+    "TRIGGER_propbox_r23"
    ],
    "min_ambient_light_level": 0
   },
@@ -1105,6 +1112,12 @@
    "back_room": "room_r16"
   },
   {
+   "id": "shared_r07_r16",
+   "source_node": "TRIGGER_shared_r07_r16",
+   "flags": [],
+   "back_room": "room_r07"
+  },
+  {
    "id": "opaque_r16",
    "source_node": "TRIGGER_opaque_r16",
    "flags": []
@@ -1150,12 +1163,6 @@
    "source_node": "TRIGGER_shared_r22_r16",
    "flags": [],
    "back_room": "room_r22"
-  },
-  {
-   "id": "shared_r07_r16",
-   "source_node": "TRIGGER_shared_r07_r16",
-   "flags": [],
-   "back_room": "room_r07"
   },
   {
    "id": "invisible_r16",
@@ -1577,6 +1584,55 @@
     "event_id": 220,
     "type": "click"
    }
+  },
+  {
+   "id": "propbox_r23",
+   "source_node": "TRIGGER_propbox_r23",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r03",
+   "source_node": "TRIGGER_propbox_r03",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r14",
+   "source_node": "TRIGGER_propbox_r14",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r18",
+   "source_node": "TRIGGER_propbox_r18",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r05",
+   "source_node": "TRIGGER_propbox_r05",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r16",
+   "source_node": "TRIGGER_propbox_r16",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [
@@ -1698,7 +1754,10 @@
     "move_length": 164,
     "open_speed": 51,
     "close_speed": 51
-   }
+   },
+   "extra_rooms": [
+    "room_r01"
+   ]
   },
   {
    "id": "CanyonDoorL0_INV",
@@ -1718,7 +1777,10 @@
     "move_length": 164,
     "open_speed": 51,
     "close_speed": 51
-   }
+   },
+   "extra_rooms": [
+    "room_r01"
+   ]
   },
   {
    "id": "CanyonDoorR0",
@@ -1738,7 +1800,10 @@
     "move_length": 164,
     "open_speed": 51,
     "close_speed": 51
-   }
+   },
+   "extra_rooms": [
+    "room_r01"
+   ]
   },
   {
    "id": "CanyonDoorR0_INV",
@@ -1758,7 +1823,10 @@
     "move_length": 164,
     "open_speed": 51,
     "close_speed": 51
-   }
+   },
+   "extra_rooms": [
+    "room_r01"
+   ]
   },
   {
    "id": "DB_TeleporterCage0",
@@ -1798,7 +1866,10 @@
     "move_length": 307,
     "open_speed": 64,
     "close_speed": 64
-   }
+   },
+   "extra_rooms": [
+    "room_r16"
+   ]
   },
   {
    "id": "DesertRoomDoor1",
@@ -1818,7 +1889,10 @@
     "move_length": 246,
     "open_speed": 179,
     "close_speed": 179
-   }
+   },
+   "extra_rooms": [
+    "room_r04"
+   ]
   },
   {
    "id": "Door1",
@@ -1838,7 +1912,10 @@
     "move_length": 492,
     "open_speed": 154,
     "close_speed": 154
-   }
+   },
+   "extra_rooms": [
+    "room_r10"
+   ]
   },
   {
    "id": "Door2",
@@ -1858,7 +1935,10 @@
     "move_length": 492,
     "open_speed": 154,
     "close_speed": 154
-   }
+   },
+   "extra_rooms": [
+    "room_r15"
+   ]
   },
   {
    "id": "Door3",
@@ -1878,7 +1958,10 @@
     "move_length": 492,
     "open_speed": 154,
     "close_speed": 154
-   }
+   },
+   "extra_rooms": [
+    "room_r19"
+   ]
   },
   {
    "id": "Door4",
@@ -1898,7 +1981,10 @@
     "move_length": 492,
     "open_speed": 154,
     "close_speed": 154
-   }
+   },
+   "extra_rooms": [
+    "room_r16"
+   ]
   },
   {
    "id": "Door5",
@@ -1918,7 +2004,10 @@
     "move_length": 492,
     "open_speed": 154,
     "close_speed": 154
-   }
+   },
+   "extra_rooms": [
+    "room_r16"
+   ]
   },
   {
    "id": "Door6",
@@ -1938,7 +2027,10 @@
     "move_length": 492,
     "open_speed": 154,
     "close_speed": 154
-   }
+   },
+   "extra_rooms": [
+    "room_r16"
+   ]
   },
   {
    "id": "DoubleDoorL40",
@@ -1958,7 +2050,10 @@
     "move_length": 164,
     "open_speed": 102,
     "close_speed": 102
-   }
+   },
+   "extra_rooms": [
+    "room_r08"
+   ]
   },
   {
    "id": "DoubleDoorR40",
@@ -1978,7 +2073,10 @@
     "move_length": 164,
     "open_speed": 102,
     "close_speed": 102
-   }
+   },
+   "extra_rooms": [
+    "room_r08"
+   ]
   },
   {
    "id": "ElevatorObj",
@@ -2058,7 +2156,10 @@
     "move_length": 246,
     "open_speed": 179,
     "close_speed": 179
-   }
+   },
+   "extra_rooms": [
+    "room_r24"
+   ]
   },
   {
    "id": "ExitRoomTempleDoor0",
@@ -2078,7 +2179,10 @@
     "move_length": 77,
     "open_speed": 102,
     "close_speed": 102
-   }
+   },
+   "extra_rooms": [
+    "room_r25"
+   ]
   },
   {
    "id": "ExitRoomTempleDoor1",
@@ -2098,7 +2202,10 @@
     "move_length": 77,
     "open_speed": 102,
     "close_speed": 102
-   }
+   },
+   "extra_rooms": [
+    "room_r25"
+   ]
   },
   {
    "id": "FlameCage",
@@ -2178,7 +2285,10 @@
     "move_length": 246,
     "open_speed": 179,
     "close_speed": 512
-   }
+   },
+   "extra_rooms": [
+    "room_r06"
+   ]
   },
   {
    "id": "MountainForestDoor",
@@ -2198,7 +2308,10 @@
     "move_length": 246,
     "open_speed": 179,
     "close_speed": 179
-   }
+   },
+   "extra_rooms": [
+    "room_r02"
+   ]
   },
   {
    "id": "Painting",
@@ -2338,7 +2451,10 @@
     "move_length": 384,
     "open_speed": 64,
     "close_speed": 64
-   }
+   },
+   "extra_rooms": [
+    "room_r18"
+   ]
   },
   {
    "id": "TeleportDoor1",
@@ -2358,7 +2474,10 @@
     "move_length": 205,
     "open_speed": 64,
     "close_speed": 64
-   }
+   },
+   "extra_rooms": [
+    "room_r09"
+   ]
   },
   {
    "id": "TrapRoomDoor1",
@@ -2378,7 +2497,10 @@
     "move_length": 236,
     "open_speed": 179,
     "close_speed": 179
-   }
+   },
+   "extra_rooms": [
+    "room_r22"
+   ]
   },
   {
    "id": "TrapRoomDoor2",
@@ -2398,7 +2520,10 @@
     "move_length": 236,
     "open_speed": 179,
     "close_speed": 179
-   }
+   },
+   "extra_rooms": [
+    "room_r22"
+   ]
   }
  ],
  "entities": [

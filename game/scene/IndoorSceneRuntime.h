@@ -149,8 +149,9 @@ public:
     void prepareTimers();
     // advanceGameTime false (turn-based combat): everything but the clock, its timers and schedules.
     bool advanceSimulation(float deltaMilliseconds, bool advanceGameTime = true);
-    // Doors and lifts only, while a held world (a screenshot tour) keeps game time frozen.
-    bool advanceMechanisms(float deltaMilliseconds);
+    // Doors and lifts only, while a held world (a screenshot tour) keeps game time frozen. advanceGameTime false
+    // (turn-based combat, a held world) pauses the doors' auto-close countdown, which runs on game time.
+    bool advanceMechanisms(float deltaMilliseconds, bool advanceGameTime = false);
     bool activateEvent(
         uint16_t eventId,
         const std::string &sourceKind,

@@ -154,6 +154,94 @@ def face_basis(points):
     return axis_u, axis_v
 
 
+def convex_hull_2d(points):
+    """The convex hull of 2D points, counter-clockwise, without collinear or repeated points (monotone chain)."""
+    unique = sorted(set((float(x), float(y)) for x, y in points))
+    if len(unique) < 3:
+        return unique
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lower, upper = [], []
+    for point in unique:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], point) <= 0:
+            lower.pop()
+        lower.append(point)
+    for point in reversed(unique):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], point) <= 0:
+            upper.pop()
+        upper.append(point)
+    return lower[:-1] + upper[:-1]
+
+
+def chart_basis(points):
+    """The in-plane basis of an outdoor face's lightmap chart: the face_basis plane (and winding), turned to the
+    face's smallest bounding rectangle, which lies along one of its hull's edges.
+
+    A thin face then lies along its chart, not across it. Pin 100 (MM8 out06, Mystical Mayhem): a 45-degree plinth
+    strip 11 units wide had face_basis's axis-aligned chart, so it ran diagonally through a 9 x 9 texel box and every
+    texel centre missed it (they fell on its edge): Cycles wrote none, and the strip drew black."""
+    basis = face_basis(points)
+    if basis is None:
+        return None
+    axis_u, axis_v = basis
+    coords = [(sum(p[k] * axis_u[k] for k in range(3)), sum(p[k] * axis_v[k] for k in range(3))) for p in points]
+    hull = convex_hull_2d(coords)
+    best = None
+    for index, start in enumerate(hull):
+        end = hull[(index + 1) % len(hull)]
+        length = math.hypot(end[0] - start[0], end[1] - start[1])
+        if length < 1e-9:
+            continue
+        cu, cv = (end[0] - start[0]) / length, (end[1] - start[1]) / length
+        along = [x * cu + y * cv for x, y in hull]
+        across = [y * cu - x * cv for x, y in hull]
+        area = (max(along) - min(along)) * (max(across) - min(across))
+        # The first of equal rectangles: a rectangle keeps its first edge's direction.
+        if best is None or area < best[0] * (1 - 1e-9):
+            best = (area, cu, cv)
+    if best is None:
+        return basis
+    _, cu, cv = best
+    # A rotation within the plane: the winding (axis_u x axis_v) is kept.
+    turned_u = tuple(cu * axis_u[k] + cv * axis_v[k] for k in range(3))
+    turned_v = tuple(-cv * axis_u[k] + cu * axis_v[k] for k in range(3))
+    return turned_u, turned_v
+
+
+def chart_size(coords, spacing, minimum=4, limit=64):
+    """The (width, height) in texels of a face's chart, its chart coordinates ``coords`` spanning the texel centres
+    from the first to the last (bake_outdoor's light UVs): a texel per ``spacing`` units, at least ``minimum`` each
+    way. Cycles bakes a texel only where its centre lies inside the face, so a chart in which no centre lies strictly
+    inside (a thin or slanted sliver) doubles, up to ``limit`` each way, until one does."""
+    us = [u for u, _ in coords]
+    vs = [v for _, v in coords]
+    lo_u, lo_v = min(us), min(vs)
+    span_u, span_v = max(max(us) - lo_u, 1), max(max(vs) - lo_v, 1)
+    width = max(minimum, math.ceil(span_u / spacing) + 1)
+    height = max(minimum, math.ceil(span_v / spacing) + 1)
+    while True:
+        local = [((u - lo_u) / span_u * (width - 1), (v - lo_v) / span_v * (height - 1)) for u, v in coords]
+        if any(strictly_inside(local, column, row) for row in range(height) for column in range(width)) \
+                or (width >= limit and height >= limit):
+            return width, height
+        width, height = min(width * 2, max(limit, width)), min(height * 2, max(limit, height))
+
+
+def strictly_inside(polygon, x, y, margin=1e-3):
+    """Whether (x, y) lies inside the 2D polygon and at least ``margin`` from each of its edges."""
+    if not point_in_polygon(polygon, x, y):
+        return False
+    for index, (x1, y1) in enumerate(polygon):
+        x2, y2 = polygon[index - 1]
+        dx, dy = x2 - x1, y2 - y1
+        squared = dx * dx + dy * dy
+        t = 0 if squared == 0 else max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / squared))
+        if (x1 + t * dx - x) ** 2 + (y1 + t * dy - y) ** 2 < margin * margin:
+            return False
+    return True
+
+
 def plane_chart_basis(normal):
     """An orthonormal in-plane basis for a lightmap chart, aligned with the world where it can be: world X and the
     in-plane Y for floors and ceilings, the horizontal and the slope direction for walls. Faces of the same plane
@@ -292,3 +380,59 @@ def group_coplanar_faces(faces, normal_tolerance=1e-3, distance_tolerance=1.0, w
     for index in range(len(faces)):
         groups.setdefault(find(index), []).append(index)
     return sorted(groups.values(), key=lambda group: group[0])
+
+
+def covering_faces(polygons, normal_tolerance=1e-3, distance_tolerance=0.5):
+    """Faces that lie wholly inside another face of the same plane and facing: {covered position: covering
+    position}. ``polygons`` lists each face's 3D corners (None for a face left out). Cycles' rays from a face hit a
+    coplanar face over it at zero distance, so a covered face bakes black (MM8's boat trims, a sliver under each
+    hull side: pin 100's survey). The coverer is the largest face that holds all of a face's corners and the middle
+    of each of its fan triangles (edges included, within ``distance_tolerance``); of two identical faces the first
+    covers the second. A coverer is never covered itself."""
+    planes = {}
+    shapes = []
+    scale = 1 / normal_tolerance
+    for index, points in enumerate(polygons):
+        shapes.append(None)
+        if points is None or len(points) < 3:
+            continue
+        normal = newell_normal(points)
+        length = math.sqrt(sum(value * value for value in normal))
+        if length < 1e-6:
+            continue
+        normal = tuple(value / length for value in normal)
+        distance = sum(normal[axis] * points[0][axis] for axis in range(3))
+        axis_u, axis_v = plane_chart_basis(normal)
+        flat = [(sum(p[k] * axis_u[k] for k in range(3)), sum(p[k] * axis_v[k] for k in range(3))) for p in points]
+        middles = [tuple((flat[0][k] + flat[i][k] + flat[i + 1][k]) / 3 for k in range(2))
+                   for i in range(1, len(flat) - 1)]
+        shapes[index] = (flat, middles, length / 2)
+        key = tuple(round(value * scale) for value in normal) + (round(distance / distance_tolerance),)
+        planes.setdefault(key, []).append(index)
+
+    def holds(outer, x, y):
+        if point_in_polygon(outer, x, y):
+            return True
+        for index, (x1, y1) in enumerate(outer):
+            x2, y2 = outer[index - 1]
+            dx, dy = x2 - x1, y2 - y1
+            squared = dx * dx + dy * dy
+            t = 0 if squared == 0 else max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / squared))
+            if (x1 + t * dx - x) ** 2 + (y1 + t * dy - y) ** 2 <= distance_tolerance * distance_tolerance:
+                return True
+        return False
+
+    covered = {}
+    for members in planes.values():
+        # Largest first (ties by position): a face's coverer comes before it and is never covered itself.
+        ordered = sorted(members, key=lambda index: (-shapes[index][2], index))
+        for rank, index in enumerate(ordered):
+            flat, middles, _ = shapes[index]
+            for other in ordered[:rank]:
+                if other in covered:
+                    continue
+                outer = shapes[other][0]
+                if all(holds(outer, x, y) for x, y in flat + middles):
+                    covered[index] = other
+                    break
+    return covered

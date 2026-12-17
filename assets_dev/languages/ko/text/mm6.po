@@ -50,10 +50,6 @@ msgstr "석공과 목수가 신전 재건을 시작합니다."
 msgid "+{amount} {stat} permanent"
 msgstr "{stat} +{amount} (영구)"
 
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:464
-msgid "Shrine of {name}"
-msgstr "{name}의 성소"
-
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:156 assets_dev/worlds/mm6/events/maps/6d01.lua:164
 msgid "B"
 msgstr "B"
@@ -2575,17 +2571,15 @@ msgstr "카운터"
 msgid "Desk"
 msgstr "책상"
 
-#: assets_dev/worlds/mm6/world.yml:25
+#: assets_dev/worlds/mm6/world.yml:28
 msgid ""
 "The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
 msgstr ""
 "크리건 하이브는 폐허가 되었고 엔로스를 유린하던 악마들은 무너졌습니다. 아이언피스트 왕국은 마침내 상처를 치유할 수 있게 되었으며, 하이브의 심장부로 걸어 들어가 살아 돌아온 영웅들은 백성들의 기억 속에 오래도록 남을 것입니다."
 
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to "
-msgstr "파티가 이미 이 퀘스트를 완료했습니다. 자격이 있는 동료들이 다음 직업으로 승급합니다: "
+#~ msgid "Shrine of {name}"
+#~ msgstr "{name}의 성소"
 
-#: assets_dev/worlds/mm6/events/maps/6d08.lua:422
-msgid "dark"
-msgstr "어둠"
+#~ msgid ""
+#~ "Your party has already completed this quest. Eligible companions are promoted to "
+#~ msgstr "파티가 이미 이 퀘스트를 완료했습니다. 자격이 있는 동료들이 다음 직업으로 승급합니다: "

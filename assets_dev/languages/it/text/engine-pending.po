@@ -808,7 +808,8 @@ msgstr ""
 msgctxt "world:xeen"
 msgid ""
 "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it."
-msgstr "Corak è sveglio. Allora la profezia non è solo una poesia. Voi siete i Prescelti: lo dichiaro io, e gli dei dell'Olympus vi accoglieranno sulla mia parola. Ecco il mio lasciapassare. Le barche di Lucio partono dagli imbarcaderi di Castleview e Sandcaster e dal molo di Lakeside. Nell'Olympus si trova l'unico Scrigno delle Anime rimasto su Xeen. Serve a Corak."
+msgstr ""
+"Corak è sveglio. Allora la profezia non è solo una poesia. Voi siete i Prescelti: lo dichiaro io, e gli dei dell'Olympus vi accoglieranno sulla mia parola. Ecco il mio lasciapassare. Le barche di Lucio partono dagli imbarcaderi di Castleview e Sandcaster e dal molo di Lakeside. Nell'Olympus si trova l'unico Scrigno delle Anime rimasto su Xeen. Serve a Corak."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:289 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1519
 msgctxt "world:xeen"

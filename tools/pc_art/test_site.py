@@ -114,8 +114,32 @@ def test(page, url, captures):
     upload({"xeen01rhd.png": exported["xeen01rhd.png"]})
     assert page.inner_text("#metrics") == shifted
     page.select_option("#inspect", "Assembly")
-    page.check('#outfit input[value="Armor"]')
+    page.select_option('#outfit select[data-slot="Armor"]', "10110")
+    page.select_option('#outfit select[data-slot="Helm"]', "109")
     capture("armor")
+    page.click("#compare")
+    expect(page.locator("#galleryTitle")).to_contain_text("Every armor")
+    page.locator("#galleryGrid button").nth(50).wait_for()
+    capture("gallery")
+    page.locator("#galleryGrid button").nth(3).click()
+    assert page.input_value('#outfit select[data-slot="Armor"]') != "10110"
+    for t in range(5):
+        page.select_option("#example", str(t))
+        ready()
+        for slot in ("Armor", "Helm", "Belt", "Boots", "Cloak"):
+            if page.is_disabled(f'#outfit select[data-slot="{slot}"]'):
+                continue
+            page.select_option("#compareSlot", slot)
+            for pose in ("weapon", "empty_hand"):
+                page.select_option("#right", pose)
+                count = page.locator(f'#outfit select[data-slot="{slot}"] option').count() - 1
+                expect(page.locator("#galleryGrid button")).to_have_count(count)
+                expect(page.locator("#galleryTitle")).to_contain_text(f"· {count}")
+                page.wait_for_load_state("networkidle")
+    assert not errors, errors
+    page.click("#closeGallery")
+    page.select_option("#example", "0")
+    ready()
     page.click('a[href="#portraits"]')
     ready()
     assert "55 / 56" in page.inner_text("#progress")
@@ -149,7 +173,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP, signal.SIGALRM):
         signal.signal(sig, interrupt)
-    signal.alarm(120)
+    signal.alarm(300)
     with serve(args.site) as site, sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
         try:

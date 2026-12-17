@@ -1,5 +1,6 @@
 #include "game/gameplay/PlayerCommands.h"
 #include "game/gameplay/TurnBasedCombatRuntime.h"
+#include "game/ui/GameplayHiveMind.h"
 #include "game/ui/GameplayBuffHud.h"
 #include "game/ui/GameplayFormationBuilder.h"
 #include "game/ui/GameplayJournalAuras.h"
@@ -590,6 +591,17 @@ void GameplayHudInputController::handleGameplayHudButtonInput(
                 return {GameplayHudPointerTargetType::ContextActionButton, contextActionState.primaryIndex};
             }
 
+            if (MinimapCluster::CommandStudsShown && GameplayHiveMind::available(context))
+            {
+                const std::optional<GameplayResolvedHudLayoutElement> stud =
+                    GameplayHiveMind::studRect(context, config.screenWidth, config.screenHeight);
+
+                if (stud && context.isPointerInsideResolvedElement(*stud, pointerX, pointerY))
+                {
+                    return {GameplayHudPointerTargetType::HiveMindButton};
+                }
+            }
+
             const std::pair<const char *, GameplayHudPointerTargetType> targets[] = {
                 {
                     activeGameplayButtonLayoutId(
@@ -797,6 +809,9 @@ void GameplayHudInputController::handleGameplayHudButtonInput(
                 break;
             case GameplayHudPointerTargetType::StatisticsButton:
                 context.openQuickReferenceOverlay(GameplayUiController::QuickReferencePage::Statistics);
+                break;
+            case GameplayHudPointerTargetType::HiveMindButton:
+                GameplayHiveMind::toggle(context);
                 break;
             case GameplayHudPointerTargetType::QuickCastButton:
                 context.interactionState().gameplayHudQuickCastRequested = true;

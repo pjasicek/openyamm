@@ -7,6 +7,9 @@ d1:
   thing:justine_tent:
     at: [56.0, 40.0]
     height: 1184
+  thing:mill_chest:
+    at: [77.6, 47.8]
+    height: 1088
   thing:sardaj_tent_1:
     at: [87.7, 24.4]
     height: 1536
@@ -22,6 +25,12 @@ d4:
   thing:circle_ring:
     at: [50.0, 90.0]
     height: 1344
+  thing:falls_chest:
+    at: [101.0, 63.4]
+    height: 1056
+  thing:frozen_pilgrim:
+    at: [64.6, 31.0]
+    height: 2208
 d5:
   thing:munchies_1:
     at: [38.0, 95.0]
@@ -81,7 +90,7 @@ x1:
     at: [84.4, 32.6]
     height: 1152
   thing:well_northeast:
-    at: [60.7, 40.3]
+    at: [60.3, 40.35]
     height: 1152
   thing:well_spring:
     at: [66.0, 21.5]
@@ -103,6 +112,9 @@ x2:
   thing:grave_5:
     at: [83.6, 79.4]
     height: 1120
+  thing:island_chest:
+    at: [32.6, 61.6]
+    height: 768
   thing:lair_dress_1:
     at: [24.9, 31.0]
     height: 960
@@ -112,6 +124,9 @@ x2:
   thing:lair_dress_6:
     at: [24.05, 30.15]
     height: 960
+  thing:shore_chest:
+    at: [35.6, 77.4]
+    height: 736
   thing:yak_dress_3:
     at: [60.3, 99.3]
     height: 1088
@@ -119,6 +134,9 @@ x2:
     at: [63.7, 99.3]
     height: 1088
 x3:
+  thing:pilgrim_pack:
+    at: [29.3, 80.3]
+    height: 960
   thing:ranger_tent_1:
     at: [26.2, 33.2]
     height: 1344
@@ -135,6 +153,9 @@ x4:
   thing:eyrie_bones_3:
     at: [43.7, 41.0]
     height: 2144
+  thing:gargoyle_roost:
+    at: [88.0, 37.2]
+    height: 2368
   thing:herders_well:
     at: [40.4, 101.0]
     height: 992
@@ -166,15 +187,27 @@ x5:
   thing:freeda_tent:
     at: [83.4, 43.6]
     height: 1568
+  thing:frozen_sledge:
+    at: [89.6, 53.4]
+    height: 1024
+  thing:giants_cairn:
+    at: [48.6, 85.6]
+    height: 1632
   thing:hot_spring:
     at: [104.0, 66.6]
     height: 864
+  thing:ogre_chest:
+    at: [102.6, 36.4]
+    height: 1568
   thing:ogre_fire:
     at: [101.4, 37.9]
     height: 1472
   thing:ogre_tent:
     at: [99.6, 35.8]
     height: 1664
+  thing:outpost_chest:
+    at: [46.0, 92.1]
+    height: 2304
   thing:outpost_tent:
     at: [42.4, 92.0]
     height: 2304
@@ -195,9 +228,16 @@ x5:
     at: [60.0, 30.0]
     height: 1344
 x6:
+  thing:mesa_nest:
+    at: [66.0, 34.6]
+    height: 2240
   thing:oasis_fountain:
     at: [46.6, 61.2]
     height: 1216
+  thing:prospector_box:
+    at: [99.75, 100.3]
+    height: 2656
+    margin: 0
   thing:prospector_tent:
     at: [98.8, 100.7]
     height: 2688

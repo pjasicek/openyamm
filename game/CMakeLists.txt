@@ -216,6 +216,9 @@ add_library(openyamm_game STATIC
     indoor/IndoorPortalDebugView.cpp
     indoor/IndoorRendererPortalDebug.cpp
     indoor/IndoorWorldRuntime.cpp
+    maps/BackFaceCulling.cpp
+    maps/MapBackFaceCulling.cpp
+    maps/BackFaceCullingExport.cpp
     maps/MapAssetLoader.cpp
     maps/DecorationModelPlacement.cpp
     maps/ActorModelManifest.cpp
@@ -226,6 +229,7 @@ add_library(openyamm_game STATIC
     maps/MapStateCarryOver.cpp
     tables/MapStats.cpp
     gameplay/MasteryTeacherDialog.cpp
+    gameplay/HiveMindServices.cpp
     gameplay/TrainerDirectory.cpp
     gameplay/HouseDoors.cpp
     gameplay/QuestHandInMarkers.cpp
@@ -236,6 +240,7 @@ add_library(openyamm_game STATIC
     tables/MonsterRelationAddOns.cpp
     tables/MergedBaseTables.cpp
     tables/WebOfWorldsTable.cpp
+    tables/HiveMindTable.cpp
     tables/MapEntranceTable.cpp
     tables/PotionEffectTable.cpp
     rules/BossAffixes.cpp
@@ -322,6 +327,7 @@ add_library(openyamm_game STATIC
     outdoor/TerrainBushSet.cpp
     outdoor/TerrainDecorationData.cpp
     outdoor/TerrainDecorationRenderer.cpp
+    outdoor/OutdoorTerrainFloorCover.cpp
     outdoor/OutdoorTerrainMaterials.cpp
     outdoor/OutdoorRenderer.cpp
     outdoor/OutdoorMeadow.cpp
@@ -408,6 +414,7 @@ add_library(openyamm_game STATIC
     ui/GameplayModalOverlays.cpp
     ui/GameplayFormationBuilder.cpp
     ui/GameplayWebOfWorlds.cpp
+    ui/GameplayHiveMind.cpp
     ui/GameplayBattleOrders.cpp
     ui/ClassInfoPanel.cpp
     ui/GameplayClassInfoView.cpp

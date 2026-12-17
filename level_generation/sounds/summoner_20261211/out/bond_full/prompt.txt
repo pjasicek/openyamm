@@ -1,0 +1,10 @@
+A power meter filling up to full: a quick rising shimmering tone ending in a bright clear ping, a low feral heartbeat thump under it. Short. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 0.9
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 60
+loudness_db: -11

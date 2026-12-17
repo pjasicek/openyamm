@@ -362,9 +362,15 @@ float mm9TurretScanTurnRadians(float angleUnit, float sideUnit)
     return sign * degrees * DegreesToRadians;
 }
 
-bool mm9TurretCanLob(bool attackReady, int livePods)
+bool mm9TurretCanLob(bool attackReady, int livePods, int launchedPods, int podTotal, float cooldownSeconds)
 {
-    return attackReady && livePods < Mm9TurretMaxPods;
+    return attackReady && cooldownSeconds <= 0.0f && livePods < Mm9TurretMaxPods
+        && (podTotal <= 0 || launchedPods < podTotal);
+}
+
+float mm9TurretPodCooldownSeconds(float minSeconds, float maxSeconds, float unit)
+{
+    return minSeconds + (std::max(minSeconds, maxSeconds) - minSeconds) * std::clamp(unit, 0.0f, 1.0f);
 }
 
 float mm9TurretShotChance(bool clearShot)

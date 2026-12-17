@@ -46,6 +46,14 @@ std::vector<std::filesystem::path> buildLuaScriptSidecarPathCandidates(
     const std::optional<std::filesystem::path> &geometryPath,
     const std::optional<std::filesystem::path> &scenePath);
 
+// An adventure scenario's common map scripts (`scenarioRoot` events/common/*.lua), in name order; empty for Original.
+std::vector<std::string> buildLuaScenarioCommonPathCandidates(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::string &scenarioRoot);
+
+// The map's script followed by its overlays: the mounted packages', the active ruleset's, then the active scenario's,
+// whose common scripts come first (events/common/*.lua for every map; events/common.lua only when the map has a
+// scenario overlay, as Rise of Baa's).
 std::string appendLuaScriptOverlays(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &baseName,

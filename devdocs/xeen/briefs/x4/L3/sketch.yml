@@ -36,6 +36,14 @@ heights:
       drop: 576
       down: right
       notes: The castle rise's south face over the village (the gate's ramp climbs it).
+    - line: [[76, 41], [78, 41]]
+      drop: 960
+      down: right
+      notes: "D-251: the falls' cliff west of the sheet, rock from the shelf down to the pool."
+    - line: [[83, 41], [86, 41]]
+      drop: 960
+      down: right
+      notes: "D-251: the falls' cliff east of the sheet."
   terraces:
     - polygon: [[23, 49], [34, 49], [34, 57], [23, 57]]
       height: 1344
@@ -87,6 +95,10 @@ heights:
       height: 1888
       slope: 0
       notes: "Castle Burlock's rise (D-11.2: 1,900): a step of 576 over the village, the range behind."
+    - polygon: [[76, 39.5], [85, 39.5], [85, 41.2], [76, 41.2]]
+      height: 1600
+      slope: 0
+      notes: "D-251: the shelf between the tarn and the falls' cliff, 64 over the tarn (the lip's notch is FALLS_CHANNEL)."
     - polygon: [[75.98, 74.98], [77.02, 74.98], [77.02, 78.02], [75.98, 78.02]]
       height: 768
       notes: "D-170: the land at The King's Bridge's end, its lowest across it (common/wild.py bridge_ends)"
@@ -121,6 +133,10 @@ heights:
     - polygon: [[83.98, 101.98], [84.02, 101.98], [84.02, 102.02], [83.98, 102.02]]
       height: 704
       notes: "D-170: the land under Nystor's jetty's deck (common/wild.py bridge_ends)"
+    - polygon: [[87, 36], [89, 36], [89, 38], [87, 38]]
+      height: 2368
+      slope: 1
+      notes: level land under A heap of shiny things (common/level_pads.py)
     - polygon: [[39, 100], [42, 100], [42, 102], [39, 102]]
       height: 992
       slope: 1
@@ -144,7 +160,7 @@ heights:
   grid:
     step: 4
     unit: 32
-    rows: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [79, 76, 80, 79, 90, 91, 99, 97, 101, 103, 105, 112, 111, 110, 99, 98, 100, 108, 109, 104, 102, 90, 88, 78, 76, 67, 67, 62, 58, 57, 49, 52], [90, 91, 87, 86, 93, 96, 106, 106, 113, 111, 114, 114, 117, 116, 111, 111, 108, 114, 109, 110, 106, 102, 100, 92, 86, 71, 69, 62, 66, 66, 64, 63], [83, 91, 88, 92, 92, 93, 94, 93, 101, 103, 114, 113, 118, 107, 100, 94, 95, 104, 100, 70, 67, 86, 90, 87, 77, 67, 63, 61, 57, 56, 57, 60], [78, 79, 75, 80, 79, 86, 83, 84, 83, 83, 88, 88, 96, 86, 83, 72, 74, 75, 72, 50, 50, 64, 74, 70, 57, 54, 57, 61, 57, 52, 57, 66], [68, 68, 69, 68, 64, 66, 61, 67, 64, 69, 66, 64, 63, 56, 56, 55, 56, 55, 59, 22, 22, 34, 53, 49, 46, 55, 56, 55, 58, 63, 61, 58], [54, 49, 55, 53, 57, 55, 51, 50, 48, 47, 45, 40, 41, 42, 59, 59, 59, 42, 35, 23, 22, 29, 40, 42, 49, 55, 55, 58, 61, 62, 61, 56], [46, 41, 38, 40, 45, 43, 42, 42, 42, 43, 43, 44, 41, 41, 59, 59, 59, 41, 34, 25, 22, 38, 41, 41, 47, 57, 57, 55, 58, 62, 56, 51], [34, 37, 41, 41, 41, 42, 42, 42, 42, 43, 43, 41, 41, 41, 41, 41, 41, 41, 39, 22, 22, 34, 36, 39, 47, 55, 58, 58, 53, 50, 54, 57], [33, 35, 41, 44, 36, 39, 40, 41, 42, 38, 38, 39, 42, 40, 41, 41, 41, 40, 36, 22, 22, 35, 41, 40, 44, 44, 50, 50, 49, 48, 49, 55], [32, 38, 41, 36, 35, 35, 32, 37, 41, 37, 29, 31, 35, 39, 41, 41, 41, 39, 34, 23, 22, 31, 40, 43, 44, 44, 40, 42, 39, 37, 42, 44], [43, 37, 35, 36, 35, 35, 35, 35, 32, 29, 30, 43, 43, 32, 32, 32, 34, 34, 34, 23, 22, 33, 34, 34, 40, 41, 34, 32, 36, 36, 31, 29], [41, 39, 32, 32, 40, 35, 35, 35, 27, 30, 31, 34, 34, 31, 31, 32, 34, 34, 34, 23, 22, 28, 26, 28, 31, 32, 31, 31, 31, 34, 33, 26], [39, 35, 35, 39, 41, 35, 35, 35, 26, 31, 37, 35, 30, 31, 33, 33, 33, 33, 33, 22, 22, 29, 25, 26, 35, 38, 32, 28, 30, 31, 29, 29], [34, 40, 41, 40, 39, 34, 27, 30, 33, 33, 33, 33, 33, 32, 33, 33, 33, 31, 31, 22, 22, 26, 31, 35, 33, 32, 38, 32, 27, 32, 34, 34], [35, 37, 44, 43, 36, 35, 31, 34, 33, 33, 33, 33, 33, 32, 31, 30, 32, 33, 32, 22, 22, 30, 37, 35, 31, 34, 52, 45, 42, 47, 38, 36], [38, 40, 38, 36, 36, 34, 36, 37, 33, 33, 33, 33, 33, 32, 31, 32, 31, 31, 31, 22, 22, 29, 31, 34, 25, 43, 55, 51, 56, 51, 41, 30], [39, 35, 35, 36, 37, 39, 42, 35, 33, 33, 33, 33, 33, 32, 31, 31, 28, 30, 33, 22, 22, 29, 29, 27, 32, 43, 51, 62, 65, 40, 29, 28], [40, 38, 32, 35, 44, 42, 32, 30, 32, 32, 32, 33, 32, 30, 31, 31, 31, 25, 30, 22, 23, 25, 24, 27, 32, 47, 67, 61, 56, 38, 32, 26], [37, 38, 40, 39, 38, 38, 34, 30, 26, 35, 39, 38, 28, 30, 31, 33, 41, 35, 29, 22, 23, 27, 23, 31, 43, 47, 67, 60, 66, 45, 32, 34], [39, 41, 40, 40, 37, 37, 35, 34, 34, 32, 29, 31, 30, 32, 32, 33, 36, 33, 30, 22, 22, 28, 35, 33, 32, 40, 43, 48, 53, 36, 34, 33], [46, 48, 53, 50, 42, 42, 46, 46, 31, 31, 37, 36, 44, 32, 32, 37, 31, 31, 28, 22, 22, 31, 34, 31, 31, 27, 34, 62, 51, 29, 29, 34], [50, 47, 46, 50, 51, 46, 45, 48, 31, 31, 37, 44, 47, 46, 45, 41, 27, 30, 31, 22, 22, 31, 34, 31, 31, 28, 34, 40, 36, 31, 27, 27], [47, 47, 48, 48, 51, 53, 47, 37, 25, 31, 46, 44, 45, 44, 41, 40, 30, 29, 28, 22, 23, 26, 23, 28, 33, 33, 33, 33, 30, 28, 30, 30], [53, 51, 47, 50, 54, 50, 42, 38, 26, 33, 51, 48, 38, 37, 43, 47, 30, 29, 30, 22, 23, 24, 24, 28, 36, 40, 31, 25, 27, 34, 33, 30], [51, 54, 53, 48, 47, 48, 43, 39, 32, 37, 46, 41, 39, 40, 42, 46, 36, 31, 26, 22, 23, 25, 28, 35, 36, 31, 28, 27, 28, 32, 37, 34], [52, 50, 50, 51, 46, 41, 44, 50, 36, 29, 39, 40, 41, 44, 46, 44, 30, 32, 29, 22, 22, 32, 37, 32, 28, 28, 29, 31, 34, 34, 30, 31]]
+    rows: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [79, 76, 80, 79, 90, 91, 99, 97, 101, 103, 105, 112, 111, 110, 99, 98, 100, 108, 109, 104, 102, 90, 88, 78, 76, 67, 67, 62, 58, 57, 49, 52], [90, 91, 87, 86, 93, 96, 106, 106, 113, 111, 114, 114, 117, 116, 111, 111, 108, 114, 109, 110, 106, 102, 100, 92, 86, 71, 69, 62, 66, 66, 64, 63], [83, 91, 88, 92, 92, 93, 94, 93, 101, 103, 114, 113, 118, 107, 100, 94, 95, 104, 94, 53, 52, 74, 90, 87, 77, 67, 63, 61, 57, 56, 57, 60], [78, 79, 75, 80, 79, 86, 83, 84, 83, 83, 88, 88, 96, 86, 83, 72, 74, 75, 72, 50, 50, 64, 74, 70, 57, 54, 57, 61, 57, 52, 57, 66], [68, 68, 69, 68, 64, 66, 61, 67, 64, 69, 66, 64, 63, 56, 56, 55, 56, 55, 59, 22, 22, 34, 53, 49, 46, 55, 56, 55, 58, 63, 61, 58], [54, 49, 55, 53, 57, 55, 51, 50, 48, 47, 45, 40, 41, 42, 59, 59, 59, 42, 35, 23, 22, 29, 40, 42, 49, 55, 55, 58, 61, 62, 61, 56], [46, 41, 38, 40, 45, 43, 42, 42, 42, 43, 43, 44, 41, 41, 59, 59, 59, 41, 34, 25, 22, 38, 41, 41, 47, 57, 57, 55, 58, 62, 56, 51], [34, 37, 41, 41, 41, 42, 42, 42, 42, 43, 43, 41, 41, 41, 41, 41, 41, 41, 39, 22, 22, 34, 36, 39, 47, 55, 58, 58, 53, 50, 54, 57], [33, 35, 41, 44, 36, 39, 40, 41, 42, 38, 38, 39, 42, 40, 41, 41, 41, 40, 36, 22, 22, 35, 41, 40, 44, 44, 50, 50, 49, 48, 49, 55], [32, 38, 41, 36, 35, 35, 32, 37, 41, 37, 29, 31, 35, 39, 41, 41, 41, 39, 34, 23, 22, 31, 40, 43, 44, 44, 40, 42, 39, 37, 42, 44], [43, 37, 35, 36, 35, 35, 35, 35, 32, 29, 30, 43, 43, 32, 32, 32, 34, 34, 34, 23, 22, 33, 34, 34, 40, 41, 34, 32, 36, 36, 31, 29], [41, 39, 32, 32, 40, 35, 35, 35, 27, 30, 31, 34, 34, 31, 31, 32, 34, 34, 34, 23, 22, 28, 26, 28, 31, 32, 31, 31, 31, 34, 33, 26], [39, 35, 35, 39, 41, 35, 35, 35, 26, 31, 37, 35, 30, 31, 33, 33, 33, 33, 33, 22, 22, 29, 25, 26, 35, 38, 32, 28, 30, 31, 29, 29], [34, 40, 41, 40, 39, 34, 27, 30, 33, 33, 33, 33, 33, 32, 33, 33, 33, 31, 31, 22, 22, 26, 31, 35, 33, 32, 38, 32, 27, 32, 34, 34], [35, 37, 44, 43, 36, 35, 31, 34, 33, 33, 33, 33, 33, 32, 31, 30, 32, 33, 32, 22, 22, 30, 37, 35, 31, 34, 52, 45, 42, 47, 38, 36], [38, 40, 38, 36, 36, 34, 36, 37, 33, 33, 33, 33, 33, 32, 31, 32, 31, 31, 31, 22, 22, 29, 31, 34, 25, 43, 55, 51, 56, 51, 41, 30], [39, 35, 35, 36, 37, 39, 42, 35, 33, 33, 33, 33, 33, 32, 31, 31, 28, 30, 33, 22, 22, 29, 29, 27, 32, 43, 51, 62, 65, 40, 29, 28], [40, 38, 32, 35, 44, 42, 32, 30, 32, 32, 32, 33, 32, 30, 31, 31, 31, 25, 30, 22, 23, 25, 24, 27, 32, 47, 67, 61, 56, 38, 32, 26], [37, 38, 40, 39, 38, 38, 34, 30, 26, 35, 39, 38, 28, 30, 31, 33, 41, 35, 29, 22, 23, 27, 23, 31, 43, 47, 67, 60, 66, 45, 32, 34], [39, 41, 40, 40, 37, 37, 35, 34, 34, 32, 29, 31, 30, 32, 32, 33, 36, 33, 30, 22, 22, 28, 35, 33, 32, 40, 43, 48, 53, 36, 34, 33], [46, 48, 53, 50, 42, 42, 46, 46, 31, 31, 37, 36, 44, 32, 32, 37, 31, 31, 28, 22, 22, 31, 34, 31, 31, 27, 34, 62, 51, 29, 29, 34], [50, 47, 46, 50, 51, 46, 45, 48, 31, 31, 37, 44, 47, 46, 45, 41, 27, 30, 31, 22, 22, 31, 34, 31, 31, 28, 34, 40, 36, 31, 27, 27], [47, 47, 48, 48, 51, 53, 47, 37, 25, 31, 46, 44, 45, 44, 41, 40, 30, 29, 28, 22, 23, 26, 23, 28, 33, 33, 33, 33, 30, 28, 30, 30], [53, 51, 47, 50, 54, 50, 42, 38, 26, 33, 51, 48, 38, 37, 43, 47, 30, 29, 30, 22, 23, 24, 24, 28, 36, 40, 31, 25, 27, 34, 33, 30], [51, 54, 53, 48, 47, 48, 43, 39, 32, 37, 46, 41, 39, 40, 42, 46, 36, 31, 26, 22, 23, 25, 28, 35, 36, 31, 28, 27, 28, 32, 37, 34], [52, 50, 50, 51, 46, 41, 44, 50, 36, 29, 39, 40, 41, 44, 46, 44, 30, 32, 29, 22, 22, 32, 37, 32, 28, 28, 29, 31, 34, 34, 30, 31]]
     notes: Written by output/studio_cal/x4/tools/land.py from its height function.
   nodes:
     - at: [41, 81]
@@ -153,23 +169,27 @@ heights:
       notes: "D-95: the xd25_stair's sunken approach, 224 under the land; its ramp rises south to row 82."
     - at: [45, 41]
       unit: 32
-      rows: [[57, 57, 57], [57, 57, 57]]
-      notes: "D-219: XD-26's throat at the mouth's floor."
+      rows: [[57, 57, 57], [57, 57, 57], [57, 57, 57]]
+      notes: "D-219: XD-26's throat at the mouth's floor; F101: its apron."
+    - at: [80, 40]
+      unit: 32
+      rows: [[47, 47]]
+      notes: "D-251: the falls' channel through the shelf, under its top water (the lip's notch)."
 water:
   bodies:
     - id: water:falls_pool
       kind: pond
       level: 640
-      polygon: [[78, 41], [84, 41], [84, 47], [78, 47]]
+      polygon: [[78, 42], [84, 42], [84, 47], [78, 47]]
       notes: The pool under the falls.
     - id: water:tarn
       kind: pond
       level: 1536
-      polygon: [[77, 36], [84, 36], [84, 40], [77, 40]]
+      polygon: [[77, 35], [84, 35], [84, 38], [77, 38]]
       notes: The tarn in the range that spills over the falls.
   rivers:
     - id: water:river
-      line: [[81, 45], [80, 52], [80, 58], [81, 64], [81, 70], [80, 76], [81, 82], [80, 88], [79, 94], [79, 100], [80, 106], [79, 112], [79, 120], [79, 128]]
+      line: [[81, 45], [80, 52], [80, 58], [81, 64], [81, 70], [80, 76], [81, 82], [80, 88], [82, 90], [82, 92], [79, 94], [79, 100], [80, 106], [79, 112], [79, 120], [79, 128]]
       width_cells: 3
       level: 640
       notes: "The Great River's upper reach: from the falls pool south past the castle and the lists, under the King's Bridge, past Nystor's landing, out at x 79 to X2."
@@ -227,7 +247,7 @@ roads:
     width: road
     surface: soil
   - link: link:eyrie_path
-    line: [[36, 62], [38, 57], [40, 55], [43, 49], [46, 42]]
+    line: [[36, 62], [38, 57], [40, 55], [43, 49], [46, 44]]
     width: lane
     surface: dirt
   - link: link:druid_path
@@ -253,7 +273,7 @@ districts:
   - space: town:burlock
     polygon: [[55, 50], [69, 50], [69, 62], [55, 62]]
     plots:
-      - {building: building:burlock_temple, at: [56, 51], facing: s, door_to: zone:burlock_square, parts: [{id: nave, at: [64, 96], size: [896, 1088], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {s: [post_left, wall, window, wall, window, wall, post_right]}, windows: alternate, roof: gable, roof_pitch: 50, eaves: 24, verge: 40, ridge_along: ns}, {id: bell, at: [992, 96], size: [224, 224], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 768, windows: none, roof: hip, roof_pitch: 60, eaves: 24}], textures: {base: cwb1}, house: 4153, title: Chapel of the Crown, kit: stone, door: {part: nave, wall: s}}
+      - {building: building:burlock_temple, at: [56, 51], facing: s, door_to: zone:burlock_square, parts: [{id: nave, at: [64, 96], size: [896, 1088], signs: [{wall: s, bay: 0, texture: sgtempl, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {s: [post_left, wall, window, wall, window, wall, post_right]}, windows: alternate, roof: gable, roof_pitch: 50, verge: 40, ridge_along: ns}, {id: bell, at: [960, 96], size: [224, 224], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 768, windows: none, roof: hip, roof_pitch: 60}], textures: {base: cwb1}, house: 4153, title: Chapel of the Crown, kit: stone, door: {part: nave, wall: s}}
       - {building: building:burlock_tavern, at: [59, 52], facing: s, door_to: zone:burlock_square, parts: [{id: body, at: [64, 64], size: [896, 800], porches: [{wall: s, depth: 128, height: 224, posts: 24, floor: 16}], signs: [{wall: s, bay: 0, texture: 7sgtvrn, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {s: [post_left, wall, window, wall, window, wall, post_right]}, roof: gable, roof_pitch: 48, eaves: 24, verge: 40, ridge_along: ns}], textures: {base: cwb1}, house: 4156, title: The Jousting Pig, kit: timber, door: {part: body, wall: s}}
       - {building: building:burlock_weapons, at: [64, 51.5], facing: s, door_to: zone:burlock_square, parts: [{id: body, at: [48, 64], size: [716, 608], signs: [{wall: s, bay: 0, texture: sgweapon, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvswall, window: xvswin}, roof: gable, roof_pitch: 45, verge: 40, ridge_along: ns}, {id: chimney, at: [652, 144], size: [96, 96], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, windows: none, roof: flat}, {id: shed, at: [764, 128], size: [212, 512], posts: 24, textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 256, windows: none, roof: lean_to}], textures: {base: cwb1}, house: 4151, title: The Royal Armoury, kit: stone, door: {part: body, wall: s}}
       - {building: building:burlock_armour, at: [66.5, 51.5], facing: s, door_to: zone:burlock_square, parts: [{id: body, at: [96, 80], size: [832, 576], signs: [{wall: s, bay: 0, texture: 7sgarm, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {s: [post_left, window, wall, window, wall, post_right]}, roof: none}, {id: upper, at: [48, 48], size: [928, 656], bottom: 256, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, roof: gable, roof_pitch: 50, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1}, house: 4152, title: Plate and Mail by Royal Appointment, kit: plaster, door: {part: body, wall: s}}
@@ -510,7 +530,7 @@ areas:
     kind: encounter
     count: 1
     slot: 3
-    circle: {at: [76, 40], r: 0.5}
+    circle: {at: [77, 40], r: 0.5}
   - id: pop:red_hills
     index: 1
     kind: encounter
@@ -1073,6 +1093,9 @@ ground:
   - material: soil
     polygon: [[104, 84], [108, 84], [108, 88], [104, 88]]
     notes: the ogres' hollow
+  - material: soil
+    polygon: [[77, 89], [80, 89], [80, 93], [77, 93]]
+    notes: "D-254: the barge's sandbar (bare dirt; the shore's beach sand round it)"
 structures:
   - id: thing:castle_burlock
     kind: building
@@ -1284,15 +1307,15 @@ structures:
     decoration: rock26
   - id: thing:falls
     kind: waterfall
-    line: [[80.5, 40.2], [80.5, 42.5]]
+    line: [[80.5, 41.2], [80.5, 43.5]]
     width: 1024
     title: The falls
     top: 1536
     lean: 448
     foot: 640
-    spread: 1.3
-    back: 768
-    pool: 256
+    spread: 1
+    back: 1792
+    pool: 0
   - id: thing:olympian_fountain
     kind: fountain
     at: [75.5, 48]
@@ -2060,9 +2083,26 @@ structures:
       - {id: mill, at: [64, 64], size: [896, 896], textures: {door: xvdoor, gable: xvwall, post_left: xvwall, post_right: xvwall, ridge: xvridge, roof: xvthat, trim: xvbeam, wall: xvwall, window: xvwall}, wall_height: 256, eaves: 24, verge: 40, title: Burnt-out mill, effects: [{lua: "evt.SimpleMessage(\"The miller's last ledger, charred at the edges: \\\"Gargoyles again off the falls. Took the lambs and the weathercock.\\\"\")"}], ruin: {height: [96, 256], gaps: 0.25}}
     door: none
     title: Burnt-out mill
+  - id: thing:barge_hull
+    kind: building
+    at: [77.9, 89.9]
+    size: [1.5, 2.3]
+    turn: 12
+    kit: poor
+    textures: {base: 7trimd, post_left: 7trimd, post_right: 7trimd, trim: 7trimd, wall: 7trimd}
+    parts:
+      - {id: hull, at: [64, 64], size: [384, 1024], wall_height: 192, windows: none, roof: none}
+    door: none
+    title: A barge aground
+    notes: "D-254: a river barge aground on the sandbar, a wreck (no door)."
+    ruin:
+      height: [64, 192]
+      gaps: 0.3
+      thickness: 32
+      seed: 6
   - id: thing:sunken_barge
     kind: crate
-    at: [78, 91]
+    at: [78.4, 91]
     title: A barge's cargo box
     chest: {level: 2, random_items: 2}
   - id: thing:joe_wagon
@@ -2111,7 +2151,9 @@ structures:
     facing: w
     parts:
       - {id: house, at: [48, 48], size: [928, 672], textures: {door: xvdoor, gable: xvwall, post_left: xvwall, post_right: xvwall, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwall}, wall_height: 320, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ew}
-    door: none
+    door:
+      part: house
+      wall: s
     title: Nystor's boathouse
   - id: thing:saddlebags
     kind: crate

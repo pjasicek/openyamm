@@ -59,6 +59,8 @@ struct IndoorFace
     bool isPortal = false;
     // Explicit scene membership in a fixed 3D decoration's physical shell. Its invisible geometry also stops sight and missiles.
     bool decorationCollision = false;
+    // The world's backFaceCulling (game/maps/BackFaceCulling.h) culls this face's back, decided when the map loads.
+    bool backCulled = false;
 };
 
 struct IndoorSector
@@ -386,6 +388,9 @@ struct IndoorMapData
     std::shared_ptr<const IndoorBakedLighting> bakedLighting;
     // The scene's translucent faces, sorted by face index (empty for every map without them).
     std::vector<IndoorTranslucentFace> translucentFaces;
+    // Per face, 1 where the face is a see-through liquid (liquids.yml opacity below 1: MM9's sewer slime, clear
+    // pools), set at map load from the liquid table; empty for every map without one.
+    std::vector<uint8_t> seeThroughLiquidFaceMask;
     // The scene's `opaque_faces`, sorted: faces drawn opaque whatever their texture's alpha (MM9's window glass without
     // its Translucent flag, devdocs/INDOOR_TRANSLUCENT_FACES.md "Opaque faces"); empty for every map without them.
     std::vector<uint16_t> opaqueFaces;
@@ -448,6 +453,9 @@ struct IndoorMapData
     // Scene `water_volumes`: MM9's deep water, swum and dived in (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md).
     // Empty for every map without them: no water state, breath or swimming.
     std::vector<IndoorWaterVolume> waterVolumes;
+    // Per water volume, 1 where a see-through liquid face lies on its top (set at map load with
+    // seeThroughLiquidFaceMask); 0 or missing: opaque, hiding what is wholly under it from Wizard Eye.
+    std::vector<uint8_t> waterVolumeSeeThrough;
     // Scene `destructibles`, sorted by id (empty for every MM6-MM8 map).
     std::vector<IndoorDestructible> destructibles;
     // Per face: 1 for a face of a destructible (its cog), which party missiles and blows hit even while it is
@@ -477,13 +485,16 @@ inline bool indoorDestructibleHitFace(const IndoorMapData &indoorMapData, size_t
 const IndoorFaceTranslucency *findIndoorFaceTranslucency(const IndoorMapData &indoorMapData, size_t faceIndex);
 
 // A see-through face the party walks through and that runs no event (the scene's translucent faces: MM9's perception
-// outline over a secret door, a sink's water): a click or the use key passes through it to what lies behind (Drangheim
-// Prison's Door2 sits between the two faces of its outline).
+// outline over a secret door, a sink's water, a spider web; a see-through liquid: Beethoven's sewer slime): a click or
+// the use key passes through it to what lies behind (Drangheim Prison's Door2 sits between the two faces of its
+// outline, loot lies under the slime), and so does sight (indoorSegmentBlockedByCombatFace). An opaque liquid blocks.
 inline bool indoorFacePassesPicks(
     const IndoorMapData &indoorMapData, size_t faceIndex, uint16_t cogTriggered, uint32_t attributes)
 {
     return cogTriggered == 0 && hasFaceAttribute(attributes, FaceAttribute::Untouchable)
-        && findIndoorFaceTranslucency(indoorMapData, faceIndex) != nullptr;
+        && ((faceIndex < indoorMapData.seeThroughLiquidFaceMask.size()
+                && indoorMapData.seeThroughLiquidFaceMask[faceIndex] != 0)
+            || findIndoorFaceTranslucency(indoorMapData, faceIndex) != nullptr);
 }
 // Whether the scene lists the face in `opaque_faces` (its texture's alpha is not a cut-out there).
 bool isIndoorFaceOpaque(const IndoorMapData &indoorMapData, size_t faceIndex);

@@ -1,0 +1,18 @@
+# Sites of tools/xeen/check_props_support.py found when a rule was added, on maps not rebuilt in that round: printed
+# as `pending` (not failed) until their map's next rebuild fixes them; a listed site that passes is an error.
+# Key: "<check> <chest title or prop name>".
+# 2026-12-17 (F98/D-253, agent xeen-p11 lane): support.slope, a chest on land spanning more than 32 under its
+# footprint; common/level_pads.py `auto` pads chests over 24 of relief (CHEST_RELIEF) at the map's next rebuild.
+xeen_d6:
+  - support.slope A dead prospector's pack
+# 2026-12-17 (D-253, XD-27 p093): support.over_fall, a rock indoors with part of its model over a ledge's lip (each
+# moved back from the edge in its map's generator at its next rebuild).
+xeen_dd10c:
+  - support.over_fall lava_rock_w
+xeen_fd01:
+  - support.over_fall shaft_rock_2
+xeen_xd12:
+  - support.over_fall rock_01
+  - support.over_fall rock_11
+  - support.over_fall rock_21
+  - support.over_fall rock_31

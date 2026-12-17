@@ -120,6 +120,7 @@ Party buildConfiguredParty(
     party.setClassSkillTable(&data.classSkillTable());
     party.setTrainerDirectory(&data.trainerDirectory());
     party.setSummonerPetTable(data.summonerPetTable());
+    party.setHiveMindTable(data.hiveMindTable());
     party.restoreSnapshot(snapshot);
     return party;
 }

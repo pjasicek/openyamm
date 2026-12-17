@@ -157,7 +157,7 @@ struct HouseEntry
     int closeHour = 0;
     std::string enterText;
     std::vector<std::string> offeredSkills;
-    // The skill cell said `none`: it teaches nothing, rather than its type's skills.
+    // The skill cell said `none`: it teaches nothing, rather than its type's skills (and shows no "Learn Skills").
     bool teachesNothing = false;
     // A price switched by an objective (house_data cell 25, "qbit:multiplier"): once the party has the QBit, the
     // house's price multiplier is priceAfterQBit (HouseTable::get answers with the switched entry). 0: none.

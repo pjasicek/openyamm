@@ -4521,6 +4521,11 @@ TEST_CASE("temple healing price follows the original weekday multiplier without 
     eradicated.conditionStartGameMinutes[eradicatedIndex] = 6.0f * MinutesPerDay;
     houseEntry.priceMultiplier = 500.0f;
     CHECK_EQ(OpenYAMM::Game::PriceCalculator::templeHealPrice(&eradicated, houseEntry), 35000);
+
+    // A row priced at 0 heals for nothing, whatever the condition.
+    houseEntry.priceMultiplier = 0.0f;
+    CHECK_EQ(OpenYAMM::Game::PriceCalculator::templeHealPrice(&eradicated, houseEntry), 0);
+    CHECK_EQ(OpenYAMM::Game::PriceCalculator::templeHealPrice(&wounded, houseEntry), 0);
 }
 
 TEST_CASE("knockouts from damage record their start time for the temple healing price")

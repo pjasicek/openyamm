@@ -248,6 +248,8 @@ const std::array<KeyboardBindingDefinition, KeyboardActionCount> KeyboardBinding
         KeyboardBindingColumn::Left, 0, {}, true},
     {KeyboardAction::PetMove, "pet_move", Engine::trNoop("Pets: Move To"), KeyboardBindingPage::Hidden,
         KeyboardBindingColumn::Left, 0, {}, true},
+    {KeyboardAction::HiveMind, "hive_mind", Engine::trNoop("Hive Mind"), KeyboardBindingPage::Hidden,
+        KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_H, 0}, true},
 }};
 
 const std::array<KeyboardScancodeName, 98> KeyboardScancodeNames = {{

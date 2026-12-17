@@ -2,13 +2,13 @@
   "base": {
     "bake": "output/mm9_rework/bakes/hallofthegods",
     "carried_over": false,
-    "geometry_hash": "efaebc60ba26c03c",
-    "lighting_sha256": "282f974a977a32da7cb85015dcb2942cfcb7e55c5bf990ac0d0597ab6f4b7959",
+    "geometry_hash": "01106286021c6a33",
+    "lighting_sha256": "74b20af22e9522a24f10e6b91b4143b78f9f82ab66d703ee0131a6cade8eeeaf",
     "recipe": {
-      "backend": "5.3.0",
+      "backend": "5.3.1",
       "extra_lights": [],
-      "geometry_helper_sha256": "aa0823810bcf2fbed4da16c0d50b7ddc57e1e54e684f1a31381fc0eee3e49332",
-      "producer_sha256": "ded3384081980de459a4782726c59e6e20303caca10503ab4a5efa2b4aebca71",
+      "geometry_helper_sha256": "ad6d96bcb290762a5a57b52f62f7b0fbab466e51cf32bad2c327db1a8f1aca81",
+      "producer_sha256": "c688e8a8ed37da008286c1e63913205978f0a9cbd4e73945f21a682c284c1537",
       "profile": {
         "ambient_colour": [
           1.0,

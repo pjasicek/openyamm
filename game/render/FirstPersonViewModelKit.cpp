@@ -146,7 +146,8 @@ std::string FirstPersonViewModel::packagedModelPath(const Kit &kit)
 
 uint32_t FirstPersonViewModel::armVariant(const Engine::ModelAsset &arms, uint32_t raceId)
 {
-    // character_selection.yml race ids. Lizardfolk share the goblin's olive skin.
+    // character_selection.yml race ids (12: Mandate of the Hive's Kreegans, a red-brown carapace). Lizardfolk share
+    // the goblin's olive skin.
     switch (raceId)
     {
         case 1:
@@ -160,6 +161,8 @@ uint32_t FirstPersonViewModel::armVariant(const Engine::ModelAsset &arms, uint32
         case 8:
         case 11:
             return arms.findMaterialVariant("goblin").value_or(0);
+        case 12:
+            return arms.findMaterialVariant("kreegan").value_or(0);
         default:
             return 0;
     }

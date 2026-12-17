@@ -269,6 +269,7 @@ events:
   evt:thing:west_well: 186
   evt:thing:wreck_bottle: 192
   evt:thing:wreck_chest: 191
+  evt:yog_death: 270
 containers:
   chest:thing:camp_chest: 20
   chest:thing:heretic_pack: 22
@@ -324,6 +325,7 @@ map_vars:
   shrine_today: 1
   wayside_today: 0
   west_well_today: 2
+  yog_fallen: 9
 sounds:
   sound:bed_darkside_1: 1
   sound:bed_darkside_10: 2

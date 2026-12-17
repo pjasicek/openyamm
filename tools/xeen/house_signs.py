@@ -49,8 +49,12 @@ SIGNS = {
     'throne': set(),
     'residence': {'xscaleb', 'xljail', 'xlstorage'},
 }
-# kinds that may hang no sign: MM8's temples hang none; town halls, thrones, homes and mirrors are not shops
-UNSIGNED_OK = {'temple', 'town_hall', 'throne', 'residence', 'mirror'}
+# kinds that may hang no sign: town halls, thrones, homes and mirrors are not shops. D-252 (2026-12-17): every
+# temple hangs one (xstemple, or MM7's caduceus sgtempl), though MM8's temples hang none.
+UNSIGNED_OK = {'town_hall', 'throne', 'residence', 'mirror'}
+# D-252: temples found unsigned when the rule changed, on maps not rebuilt in that round (map key -> house ids):
+# warnings until their map's next rebuild hangs the sign; a listed temple that hangs one is an error (drop it).
+PENDING_SIGN = {'D6': {4752}}
 # service houses with no wall to hang a sign on (D-92 (a)): house id -> why. Empty: every service hangs one.
 NO_WALL = {}
 
@@ -94,8 +98,14 @@ def sign_problems(key, sketch, houses):
                 want = ', '.join(sorted(allowed)) or 'none'
                 errors.append(f'{key}: house {house_id} {house["name"]} ({door}, {kind}) hangs {sign}; '
                               f'its kind hangs {want}')
+        if signs and house_id in PENDING_SIGN.get(key, ()):
+            errors.append(f'{key}: house {house_id} {house["name"]} ({door}) hangs its sign now: drop it from '
+                          'PENDING_SIGN')
         if not signs and allowed and kind not in UNSIGNED_OK:
-            if house_id in NO_WALL:
+            if house_id in PENDING_SIGN.get(key, ()):
+                warnings.append(f'{key}: house {house_id} {house["name"]} ({door}, {kind}) hangs no sign yet '
+                                '(D-252, PENDING_SIGN: its map\'s next rebuild)')
+            elif house_id in NO_WALL:
                 warnings.append(f'{key}: house {house_id} {house["name"]} ({door}, {kind}) hangs no sign: '
                                 f'{NO_WALL[house_id]} (NO_WALL)')
             else:

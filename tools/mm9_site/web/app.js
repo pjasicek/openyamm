@@ -91,6 +91,8 @@
       let asc = opts.asc !== false;
       let open = null;
       function draw() {
+        const note = opts.note?.();
+        if (note) { el.innerHTML = note; return; }
         let rows = opts.rows();
         if (sortKey) {
           const col = opts.columns.find((c) => c.key === sortKey);
@@ -673,7 +675,7 @@
         main.innerHTML = pageHead(QUEST_TABS[1][1], "Quests", SITE.questTabs.sideLead || "Grouped by where the quest giver stands.") + questTabs(route) + walkToggle() +
           `<div class="story">${order.filter((r) => groups[r]).map((r) => `<section class="story-chapter"><h2>${esc(r)}</h2>${groups[r].map((q) => questBlock(q, walk[q.id], "h3")).join("")}</section>`).join("")}</div>`;
       } else {
-        main.innerHTML = pageHead("Promotions", "Quests", LEADS.promotions) + questTabs(route) + walkToggle() +
+        main.innerHTML = pageHead("Promotions", "Quests", [LEADS.promotions, SITE.promotionNote].filter(Boolean).join(" ")) + questTabs(route) + walkToggle() +
           `<div class="story">${G.promotions.map((p) => {
             const qs = p.quests.map((k) => quests[k]).filter(Boolean);
             const at = p.at[0];
@@ -967,8 +969,8 @@
 
     // Teachers -----------------------------------------------------------------------------------------------------
 
-    function pageTeachers() {
-      const skills = [...new Set(G.teachers.map((t) => t.skill))].sort();
+    function pageTeachers(skill) {
+      const skills = [...new Set(G.teachers.map((t) => t.skill).concat(G.summoningNote ? ["Summoning"] : []))].sort();
       const racialMasters = [...new Set(G.teachers.filter((t) => t.racial && t.mastery === "Grandmaster").map((t) => `${t.name} in ${t.region}`))];
       const racialLead = racialMasters.length ? ` The racial abilities (Dark Elf, Vampire and Dragon) are taught by every training hall's keeper up to Master, and up to Grandmaster by ${esc(racialMasters.join(" and "))}: each member learns the ability they have, as far as their race and class allow.` : "";
       main.innerHTML = pageHead("Teachers", "", LEADS.teachers + racialLead) +
@@ -976,8 +978,10 @@
          <select class="field" id="ts" aria-label="Skill"><option value="">All skills</option>${skills.map((s) => `<option>${esc(s)}</option>`).join("")}</select>
          <select class="field" id="tm" aria-label="Mastery"><option value="">All masteries</option>${Object.keys(MASTERY_ORDER).map((m) => `<option>${m}</option>`).join("")}</select></div><div id="tt"></div>`;
       const f = document.getElementById("tf"), s = document.getElementById("ts"), mm = document.getElementById("tm");
+      if (skills.includes(skill)) s.value = skill;
       if (pendingFilter) { f.value = pendingFilter; pendingFilter = null; }
       const t = table(document.getElementById("tt"), {
+        note: () => (s.value === "Summoning" || /\bsummon/i.test(f.value)) && G.summoningNote,
         rows: () => {
           const q = f.value.trim().toLowerCase();
           return G.teachers.filter((x) => (!s.value || x.skill === s.value) && (!mm.value || x.mastery === mm.value) &&
@@ -1345,6 +1349,8 @@
     // Search
 
     const searchIndex = [];
+    if (G.summoningNote)
+      searchIndex.push({ n: "Summoning mastery", k: "Skill progression", h: "#teachers-Summoning", x: "Summoner Summoning trainers" });
     G.quests.forEach((q) => searchIndex.push({ n: q.title, k: "Quest", h: `#quest-${q.id}` }));
     G.maps.forEach((m) => {
       searchIndex.push({ n: m.name, k: "Map", h: `#map-${m.id}` });
@@ -1416,7 +1422,7 @@
       else if (head === "maps") pageMaps();
       else if (head === "map") pageMap(rest[0], rest[1]);
       else if (head === "travel") pageTravel();
-      else if (head === "teachers") pageTeachers();
+      else if (head === "teachers") pageTeachers(arg);
       else if (head === "shops") pageShops();
       else if (head === "faq") pageFaq();
       else if (head === "page") pageDoc(arg);

@@ -449,23 +449,33 @@ bool render(GameplayScreenRuntime &context, const GameplayHouseShopLedgerView &v
         : Engine::tr("{count} for sale", {{"count", view.model.itemsForSale}});
 
     painter.text("DialogueShopLedgerFooter", layout.footer, forSale);
-    const Party *pParty = context.partyReadOnly();
-    const CampaignState::HouseStockState *pStockState =
-        pParty != nullptr ? pParty->campaign().houseStockState(view.pHouseEntry->id) : nullptr;
 
-    if (pStockState != nullptr && context.worldRuntime() != nullptr)
+    if (const std::optional<std::string> restock = restockText(context, *view.pHouseEntry))
     {
-        const float minutesLeft = pStockState->nextRefreshGameMinutes - context.worldRuntime()->gameMinutes();
-        const int days = std::max(1, int(std::ceil(minutesLeft / (24.0f * 60.0f))));
-        const std::string restock = days == 1
-            ? Engine::tr("New stock tomorrow")
-            : Engine::trn("New stock in {days} day", "New stock in {days} days", uint64_t(days), {{"days", days}});
-        const float restockWidth = textWidth(context, "DialogueShopLedgerFooter", restock, s);
+        const float restockWidth = textWidth(context, "DialogueShopLedgerFooter", *restock, s);
         painter.text("DialogueShopLedgerFooter", {layout.footer.x + layout.footer.width - restockWidth,
-            layout.footer.y, restockWidth + s, layout.footer.height, s}, restock);
+            layout.footer.y, restockWidth + s, layout.footer.height, s}, *restock);
     }
 
     return hoveredRow.has_value();
+}
+
+std::optional<std::string> restockText(GameplayScreenRuntime &context, const HouseEntry &house)
+{
+    const Party *pParty = context.partyReadOnly();
+    const CampaignState::HouseStockState *pStockState =
+        pParty != nullptr ? pParty->campaign().houseStockState(house.id) : nullptr;
+
+    if (pStockState == nullptr || context.worldRuntime() == nullptr)
+    {
+        return std::nullopt;
+    }
+
+    const float minutesLeft = pStockState->nextRefreshGameMinutes - context.worldRuntime()->gameMinutes();
+    const int days = std::max(1, int(std::ceil(minutesLeft / (24.0f * 60.0f))));
+    return days == 1
+        ? Engine::tr("New stock tomorrow")
+        : Engine::trn("New stock in {days} day", "New stock in {days} days", uint64_t(days), {{"days", days}});
 }
 
 std::optional<std::string> hoverText(

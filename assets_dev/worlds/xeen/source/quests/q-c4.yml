@@ -22,6 +22,7 @@ qbits:
 
 items:
   kensei: "Kensei, Kai Wu's gauntlets (D-247); Kai Wu gives them at the hand-in."
+  kabuto: "Kabuto, Helm of the Ivory Warlord (D-255): the clan master's death gives it."
 
 npcs:
   4521:              # Kai Wu
@@ -53,8 +54,9 @@ hooks:
     status: true   # D-90: experience, a find's answer or a death on the status line
     where: "the clan master's death in the pagoda's top hall (A2's boss row 11123 Clan Master, level 42; a kill timer, as XD-05's drums)"
     sets: [clan_master_slain]
+    gives: [kabuto]
     once: true
-    text: "The clan master falls. You have dishonored the Ninjas by entering the Pagoda. They surely will not return to reclaim it."
+    text: "The clan master falls. You have dishonored the Ninjas by entering the Pagoda. They surely will not return to reclaim it. His helm, Kabuto, rolls to a stop at your feet, still scowling."
 
 rewards: {xp: 16000, gold: 0}
 playthrough: "X5: Kai Wu (The Pagoda). XD-22: the clan master. X5: Kai Wu (The Pagoda): food, Monks promoted."

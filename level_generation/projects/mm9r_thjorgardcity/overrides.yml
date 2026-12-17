@@ -23,6 +23,10 @@ map:
   split_minor_rooms: true
   split_retry: true
   thin_walls: true
+# Props the clearance gate (dungeon/prop_clearance.py) accepts within 1 unit of a drawn face, with the reason.
+prop_clearance_gate:
+  Shelfitems27: "a 59.5-high jar on a shelf whose board above is 61 over it: its top stays 0.5 under that board's
+    underside, which faces it (no face of the two is ever seen from the side the other is drawn on)"
 plan_levels:
   street: [-100, 160]
   upper: [160, 600]
@@ -228,3 +232,7 @@ city:
   outdoor_view: true                 # view distance and haze as an outdoor map's, not MM9's grey fog (INDOOR_OPEN_SKY.md)
   view_distance_scale: 0.5           # 8 096 units at the default view distance setting (16 192), the user's choice
   half_steps: true                   # invisible half steps onto standable raised floors 50-66 high (CITY_PLAYBOOK "Raised floors")
+# MM9 monster routes our walkers cannot join, accepted (dungeon/audit.py rail_breaks; rail_check.py 2026-12-17)
+rail_breaks_explained:
+  AITrk294>AITrk293: AITrk293 lies wholly under the dining table Table20 (solid, with its box collider since F5); no monster stands there
+  AITrk296>AITrk293: AITrk293 lies wholly under the dining table Table20 (solid, with its box collider since F5); no monster stands there

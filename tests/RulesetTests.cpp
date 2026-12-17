@@ -486,7 +486,7 @@ TEST_CASE("Rise of Baa is an independent adventure scenario under both rulesets"
         CHECK(restored->ruleset == selection);
     }
 
-    selection.options.scenario = AdventureScenario(2);
+    selection.options.scenario = AdventureScenario(3);
     CHECK_FALSE(rulesetOptionsValid(selection.options));
     REQUIRE(applyRulesetOptionIds("original", selection.options));
     CHECK(selection.options.scenario == AdventureScenario::Original);
@@ -508,8 +508,14 @@ TEST_CASE("Standard friendly fire defaults on and older saves keep each ruleset'
         REQUIRE_MESSAGE(current.has_value(), error);
         CHECK_FALSE(current->ruleset.options.preferences.friendlyFire);
 
-        // Version 229 has the same layout. Its friendly fire flag only applied to MAW.
+        // Version 229 has the same layout but for the buffs' display spells (231). Its friendly fire flag only
+        // applied to MAW.
         std::vector<uint8_t> bytes = SaveIndoorResetCarryCuts::serialize(save);
+        const std::vector<size_t> buffCuts = SaveIndoorResetCarryCuts::buffDisplaySpellOffsets(save);
+        for (auto it = buffCuts.rbegin(); it != buffCuts.rend(); ++it)
+        {
+            bytes.erase(bytes.begin() + std::ptrdiff_t(*it));
+        }
         const uint32_t version = 229;
         std::memcpy(bytes.data() + 8, &version, sizeof(version));
         const auto legacy = SaveSections::decodeGame(bytes, error);
@@ -1085,6 +1091,14 @@ void eraseActorArcaneStates(std::vector<uint8_t> &bytes, const std::vector<Actor
         const size_t end = findValue(bytes, actor.arcane.cageRemainingSeconds) + sizeof(float) + sizeof(bool);
         REQUIRE_EQ(end - begin, 4 * sizeof(float) + sizeof(int) + 2 * sizeof(bool));
         eraseBytes(bytes, begin, end - begin + 2 * sizeof(float));
+        // Then a Lobber pod's launcher and a Lobber's launch count (save version 232): none and 0 here.
+        size_t podOwner = 0;
+        int launchedPods = -1;
+        std::memcpy(&podOwner, bytes.data() + begin, sizeof(podOwner));
+        std::memcpy(&launchedPods, bytes.data() + begin + sizeof(podOwner), sizeof(launchedPods));
+        REQUIRE_EQ(podOwner, static_cast<size_t>(-1));
+        REQUIRE_EQ(launchedPods, 0);
+        eraseBytes(bytes, begin, sizeof(podOwner) + sizeof(launchedPods));
     }
 }
 
@@ -1233,6 +1247,26 @@ void moveSummaryToLegacyPlaces(
     const size_t sceneKindEnd = HeaderSize + sizeof(OpenYAMM::Game::SceneKind);
     bytes.insert(bytes.begin() + static_cast<std::ptrdiff_t>(sceneKindEnd), map.begin(), map.end());
 }
+}
+
+TEST_CASE("a Lobber's launch count and its pods' launcher survive a save (ruling Q1 of pin archive p11)")
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData save = minimalSave();
+    auto &actors = save.outdoorWorld.mapActors;
+    actors.resize(2);
+    actors[0].mm9World.launchedPods = 7;
+    actors[1].mm9World.podOwnerActorIndex = 0;
+    const auto path = makeTemporaryRoot("lobber_pods").replace_extension(".oysav");
+    std::string error;
+    REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error);
+    const auto restored = loadGameDataFromPath(path, error);
+    REQUIRE_MESSAGE(restored.has_value(), error);
+    REQUIRE_EQ(restored->outdoorWorld.mapActors.size(), 2);
+    CHECK_EQ(restored->outdoorWorld.mapActors[0].mm9World.launchedPods, 7);
+    CHECK_EQ(restored->outdoorWorld.mapActors[0].mm9World.podOwnerActorIndex, static_cast<size_t>(-1));
+    CHECK_EQ(restored->outdoorWorld.mapActors[1].mm9World.podOwnerActorIndex, 0u);
+    std::filesystem::remove(path);
 }
 
 TEST_CASE("an outdoor spawn keeps its original and combat headings when saved, including the older single-heading save")

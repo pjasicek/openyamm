@@ -154,14 +154,22 @@ heights:
       height: 1568
       slope: 1
       notes: level land under Campfire (common/level_pads.py)
+    - polygon: [[89, 53], [90, 53], [90, 54], [89, 54]]
+      height: 1024
+      slope: 1
+      notes: level land under A trader's sledge (common/level_pads.py)
+    - polygon: [[48, 85], [49, 85], [49, 86], [48, 86]]
+      height: 1632
+      slope: 1
+      notes: level land under A giant's grave goods (common/level_pads.py)
     - polygon: [[103, 65], [105, 65], [105, 68], [103, 68]]
       height: 864
       slope: 1
       notes: level land under Hot spring (common/level_pads.py)
-    - polygon: [[40, 90], [46, 90], [46, 95], [40, 95]]
+    - polygon: [[40, 90], [44, 90], [44, 94], [40, 94]]
       height: 2304
       slope: 1
-      notes: "level land under The Cyclops' outpost (common/level_pads.py); level land under The Cyclops' outpost (common/level_pads.py)"
+      notes: level land under The Cyclops' outpost (common/level_pads.py)
     - polygon: [[46, 35], [48, 35], [48, 38], [46, 38]]
       height: 1024
       slope: 1
@@ -174,10 +182,22 @@ heights:
       height: 1344
       slope: 1
       notes: level land under Well of Accuracy (common/level_pads.py)
+    - polygon: [[102, 36], [103, 36], [103, 37], [102, 37]]
+      height: 1568
+      slope: 1
+      notes: level land under Chest (common/level_pads.py)
     - polygon: [[98, 34], [101, 34], [101, 37], [98, 37]]
       height: 1664
       slope: 1
       notes: level land under The ogres' camp (common/level_pads.py)
+    - polygon: [[45, 91], [47, 91], [47, 93], [45, 93]]
+      height: 2304
+      slope: 1
+      notes: level land under The cyclopes' hoard (common/level_pads.py)
+    - polygon: [[44, 92], [46, 92], [46, 95], [44, 95]]
+      height: 2304
+      slope: 1
+      notes: level land under The Cyclops' outpost (common/level_pads.py)
     - polygon: [[82, 42], [85, 42], [85, 45], [82, 45]]
       height: 1568
       slope: 1
@@ -204,6 +224,15 @@ heights:
       unit: 32
       rows: [[44, 44]]
       notes: "D-219: XD-10's north mouth's throat"
+    - at: [64, 92]
+      unit: 32
+      rows:
+        - [37, 37, 37, 37]
+      notes: "F101: the warren's apron"
+    - at: [77, 82]
+      unit: 32
+      rows: [[37, 37], [37, 37]]
+      notes: "F101: XD-10's south mouth's apron"
   peaks:
     - {polygon: [[97, 73], [105, 73], [105, 79], [97, 79]], count: 5, height: [1450, 1800], radius: [1.5, 2.5], profile: cone, spacing: 2, seed: 3, notes: "The Golem Rocks: a knot of grey stone behind the face."}
     - {polygon: [[80, 67], [85, 67], [86, 102], [82, 102]], count: 9, height: [2900, 3400], radius: [1.5, 2.5], profile: cone, spacing: 3, seed: 5, notes: The spur's crest broken into tops (D-6.1).}
@@ -288,7 +317,7 @@ districts:
     plots:
       - {building: building:winterkill_houses, index: 12, at: [31.5, 36.5], facing: s, parts: [{id: body, at: [64, 64], size: [384, 384], textures: {base: cnb, door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvthat, trim: xvbeam, wall: xvwall, window: xvwin}, roof: hip, roof_pitch: 38, eaves: 24}], textures: {base: cwb1}, house: 4268, title: Snow House, kit: poor, door: {part: body, wall: s}, condition: {qbit: winterkill_liberated}, else_effects: [{lua: "evt.SimpleMessage(\"Snow drifted to the latch. A ghost walks through the wall to look at you, then walks back.\")"}]}
       - {building: building:winterkill_tavern, at: [33, 36], facing: s, parts: [{id: body, at: [64, 64], size: [896, 544], porches: [{wall: s, depth: 128, height: 224, posts: 24, floor: 16}], signs: [{wall: s, bay: 0, texture: 7sgtvrn, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {base: cnb, door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 48, eaves: 24, verge: 40, ridge_along: ns}], textures: {base: cwb1}, house: 4252, title: The Frozen Flagon, kit: timber, door: {part: body, wall: s}, condition: {qbit: winterkill_liberated}, else_effects: [{lua: "evt.SimpleMessage(\"Frost on the inside of the windows. Something inside is laughing at nothing.\")"}]}
-      - {building: building:winterkill_temple, at: [35.5, 35], facing: s, parts: [{id: nave, at: [64, 320], size: [1152, 896], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {s: [post_left, window, wall, window, wall, window, wall, window, post_right]}, roof: gable, roof_pitch: 50, eaves: 24, verge: 40, verge_walls: [s], ridge_along: ns}, {id: tower, at: [496, 64], size: [288, 288], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 768, windows: none, roof: hip, roof_pitch: 62}], textures: {base: cwb1}, house: 4253, title: Temple of the Thaw, kit: stone, door: {part: nave, wall: s}, condition: {qbit: winterkill_liberated}, else_effects: [{lua: "evt.SimpleMessage(\"The doors are frozen shut. A cold voice behind them recites a funeral.\")"}]}
+      - {building: building:winterkill_temple, at: [35.5, 35], facing: s, parts: [{id: nave, at: [64, 320], size: [1152, 896], signs: [{wall: s, bay: 0, texture: sgtempl, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {s: [post_left, window, wall, window, wall, window, wall, window, post_right]}, roof: gable, roof_pitch: 50, eaves: 24, verge: 40, verge_walls: [s], ridge_along: ns}, {id: tower, at: [496, 64], size: [288, 288], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 768, windows: none, roof: hip, roof_pitch: 62}], textures: {base: cwb1}, house: 4253, title: Temple of the Thaw, kit: stone, door: {part: nave, wall: s}, condition: {qbit: winterkill_liberated}, else_effects: [{lua: "evt.SimpleMessage(\"The doors are frozen shut. A cold voice behind them recites a funeral.\")"}]}
       - {building: building:winterkill_houses, index: 1, at: [38.5, 36], facing: s, parts: [{id: body, at: [64, 64], size: [384, 544], porches: [{wall: s, depth: 128, height: 224, posts: 24, floor: 16}], textures: {base: cnb, door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 48, eaves: 24, verge: 40, ridge_along: ns}], textures: {base: cwb1}, house: 4257, title: Ottilie's House, kit: plaster, door: {part: body, wall: s}, condition: {qbit: winterkill_liberated}, else_effects: [{lua: "evt.SimpleMessage(\"Snow drifted to the latch. A ghost walks through the wall to look at you, then walks back.\")"}]}
       - {building: building:winterkill_armour, at: [40, 36], facing: s, parts: [{id: body, at: [96, 80], size: [576, 576], signs: [{wall: s, bay: 0, texture: 7sgarm, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {base: cnb, door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: none}, {id: upper, at: [48, 48], size: [672, 656], bottom: 256, textures: {base: cnb, door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, roof: gable, roof_pitch: 50, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1}, house: 4255, title: Furs and Fittings, kit: plaster, door: {part: body, wall: s}, condition: {qbit: winterkill_liberated}, else_effects: [{lua: "evt.SimpleMessage(\"Closed. Empty coats hang in the window and turn to watch you.\")"}]}
       - {building: building:winterkill_houses, index: 9, at: [41.5, 39], facing: s, parts: [{id: body, at: [64, 64], size: [384, 384], textures: {base: cnb, door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvwall, window: xvwin}, roof: hip, roof_pitch: 38, eaves: 24}], textures: {base: cwb1}, house: 4265, title: The Chandlery, kit: grey, door: {part: body, wall: s}, condition: {qbit: winterkill_liberated}, else_effects: [{lua: "evt.SimpleMessage(\"Snow drifted to the latch. A ghost walks through the wall to look at you, then walks back.\")"}]}
@@ -309,7 +338,7 @@ districts:
     polygon: [[64, 27], [75, 27], [75, 37], [64, 37]]
     plots:
       - {building: building:monastery_training, at: [65, 28.5], facing: s, parts: [{id: body, at: [64, 512], size: [1408, 704], signs: [{wall: s, bay: 0, texture: 7sgtrain, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {s: [post_left, wall, window, wall, window, wall, window, wall, window, wall, post_right]}, roof: gable, roof_pitch: 40, verge: 40, ridge_along: ew}, {id: wing, at: [96, 64], size: [691, 480], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 256, windows: none, roof: lean_to}], textures: {base: cwb1}, house: 4270, title: Kai Wu's Monastery, kit: stone, door: {part: body, wall: s}}
-      - {building: building:monastery_temple, at: [70.5, 28.5], facing: w, parts: [{id: nave, at: [64, 64], size: [896, 1152], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {w: [post_left, window, wall, window, wall, window, wall, window, post_right]}, roof: gable, roof_pitch: 50, eaves: 24, verge: 40, verge_walls: [w], ridge_along: ew}, {id: tower, at: [928, 496], size: [288, 288], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 768, windows: none, roof: hip, roof_pitch: 62}], textures: {base: cwb1}, house: 4271, title: Hall of Stillness, kit: stone, door: {part: nave, wall: w}}
+      - {building: building:monastery_temple, at: [70.5, 28.5], facing: w, parts: [{id: nave, at: [64, 64], size: [896, 1152], signs: [{wall: w, bay: 0, texture: sgtempl, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {w: [post_left, window, wall, window, wall, window, wall, window, post_right]}, roof: gable, roof_pitch: 50, eaves: 24, verge: 40, verge_walls: [w], ridge_along: ew}, {id: tower, at: [928, 496], size: [288, 288], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 768, windows: none, roof: hip, roof_pitch: 62}], textures: {base: cwb1}, house: 4271, title: Hall of Stillness, kit: stone, door: {part: nave, wall: w}}
   - space: town:glom
     polygon: [[42, 78], [48, 78], [48, 83], [42, 83]]
     plots:
@@ -1248,9 +1277,9 @@ structures:
     kind: stairs
     line: [[70.6, 39.6], [70.6, 36.5]]
     width: 448
-    rise: 700
     textures: {wall: cnb}
     notes: The stair up Kai Wu's crag.
+    top: 1900
   - id: thing:cloister_wall
     kind: wall
     line: [[69.9, 36.3], [64.3, 36.3], [64.3, 27.3], [74.2, 27.3], [74.2, 36.3], [71.3, 36.3]]
@@ -1672,7 +1701,7 @@ structures:
     decoration: 7dec18
   - id: thing:giants_cairn
     kind: chest
-    at: [51.2, 88.05]
+    at: [48.6, 85.6]
     title: A giant's grave goods
     chest: {level: 3, random_items: 3}
   - id: thing:cairn_1

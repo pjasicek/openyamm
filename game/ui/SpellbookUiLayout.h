@@ -34,10 +34,10 @@ struct SpellbookSchoolUiDefinition
     SpellbookTabColumn column = SpellbookTabColumn::Right;
 };
 
-inline constexpr size_t SpellbookSchoolCount = 16;
+inline constexpr size_t SpellbookSchoolCount = 20;
 
 // In tab order: the right column top-down (Fire to Dark, the racial pages), then the left column top-down (Arcane,
-// Summoning, the class ability pages Fury and Runes). MAW's Tab key and the page a member first sees follow it.
+// Summoning, the class ability pages Fury and Runes, the Kreegan schools Hellfire, Void, Brood and Dominion). MAW's Tab key and the page a member first sees follow it.
 const std::array<SpellbookSchoolUiDefinition, SpellbookSchoolCount> &spellbookSchoolUiDefinitions();
 
 const SpellbookSchoolUiDefinition *findSpellbookSchoolUiDefinition(SpellbookSchool school);

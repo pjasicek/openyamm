@@ -72,7 +72,7 @@ Corrections to first impressions, from reading the files:
 | H5 | Class content: the Summoner and its Summoning school, the Jarl (Runes page), the Barbarian (rage, Fury page), the Marksman (bow or blaster only, the pack's Artificer); the Witch and a hex school only if these land | H4 | L |
 
 H1 and H2 are implemented for both rulesets in all six worlds. H3 covers MM6–MM8. It shares its cult models with the Kreegan
-campaign (`devdocs/kreegan/BATTLES.md` uses Baa priests and the cult's temples; its item E27 rolls "Baa's people" on
+campaign (`devdocs/kreegan/v1/BATTLES.md` uses Baa priests and the cult's temples; its item E27 rolls "Baa's people" on
 fallen maps), so build those models once for both.
 
 ## Ids

@@ -1303,11 +1303,6 @@ msgid "Brood Heart"
 msgstr "Srdce plodu"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
-msgid "Cerberus"
-msgstr "Kerberos"
-
-# machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr "Trojtlam"
@@ -1507,11 +1502,6 @@ msgstr "Přízrak nesoucí plod"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
 msgid "Kreegan Drudge"
 msgstr "Kreeganský dříč"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
-msgid "Pit Lord"
-msgstr "Pekelný pán"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
@@ -2567,11 +2557,6 @@ msgstr "Psovod Vharg je mrtvý. Psům zřejmě nechybí."
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:583
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr "Naběhlý pukl. Většina z něj je teď na vás."
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
-msgid "Directives"
-msgstr "Rozkazy"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:60

@@ -1,0 +1,3 @@
+Saved all five armoured views and their untouched raw PNGs in [fix_edit](level_generation/creatures/rob_griffin_claude/references_hd/tier_c/raw/fix_edit/). Appended prompts, input SHA-256 hashes and outputs to [generation_runs.json](level_generation/creatures/rob_griffin_claude/references_hd/tier_c/generation_runs.json).
+
+All five retain their generated alpha and 1536 × 1024 canvas. Built-in image generation introduced some changes outside the armour, with silhouette overlap ranging from 94.4% to 96.6%. Exact pixel preservation was not achieved.

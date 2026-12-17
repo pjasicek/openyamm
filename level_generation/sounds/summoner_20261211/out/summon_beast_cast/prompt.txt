@@ -1,0 +1,10 @@
+A druid calling a wild beast with magic: a deep warm resonant horn-like magical tone swelling up, rustling wind through leaves, a distant wolf howl blended into a shimmering amber glow, ending in a soft low thump. One isolated close game sound, dry, no music, no human voice.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -9

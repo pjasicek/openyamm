@@ -298,7 +298,8 @@
     "DECOR_Wyrd1stat",
     "DECOR_Wyrd2stat",
     "DECOR_Wyrd3stat",
-    "DECOR_Prop3"
+    "DECOR_Prop3",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 31
   }
@@ -317,6 +318,13 @@
    "source_node": "TRIGGER_nonsolid_r01",
    "flags": [
     "untouchable"
+   ]
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
    ]
   }
  ],

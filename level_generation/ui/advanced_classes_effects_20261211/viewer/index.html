@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbarian and Jarl effects</title>
+<meta name="claude:search" content="A review page of the Barbarian's and the Jarl's ability effects and sounds in OpenYAMM: native game captures of each effect frame by frame, and audio players for the nine generated sounds with every take. Dark storm-blue and blood-red page, like a game's effects reel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1218;--band:#171c26;--ink:#e9ecf2;--dim:#a3acbd;--rage:#e53a28;--storm:#6eafff;--line:#2a3242}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1ec;--band:#e6e2d8;--ink:#1a1d24;--dim:#545c6a;--rage:#b8261a;--storm:#1f5fb8;--line:#cfc8b8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(100deg,#3a0d0a 0%,#141826 48%,#0b2447 100%);color:#f4f1ea;padding:28px 16px 22px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,48px)/1.05 Cinzel,serif;margin:0 0 10px}
+h2{font:600 26px/1.1 Cinzel,serif;margin:0 0 14px}
+h3{font-size:19px;margin:0}
+header p{margin:0;max-width:70ch;color:#d6dbe6}
+main{padding:20px 16px 48px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+nav button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--band);color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{border-color:var(--storm);box-shadow:inset 0 -3px 0 var(--storm)}
+nav button.rage[aria-pressed=true]{border-color:var(--rage);box-shadow:inset 0 -3px 0 var(--rage)}
+#stage{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#frame{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block;object-fit:contain}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.who{color:var(--dim);font-size:15px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip button{flex:none;scroll-snap-align:start;border:2px solid transparent;border-radius:5px;padding:0;background:none;cursor:pointer;color:var(--dim);font:inherit;font-size:13px}
+.strip button[aria-pressed=true]{border-color:var(--storm);color:var(--ink)}
+.strip img{display:block;width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.controls button,.controls a{font:inherit;min-height:44px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--band);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+section{margin-top:40px}
+.sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.sound{background:var(--band);border:1px solid var(--line);border-radius:8px;padding:14px}
+.sound audio{width:100%;margin:8px 0}
+.sound p{margin:4px 0;color:var(--dim);font-size:15px}
+.sound .takes{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.sound .takes audio{width:160px;height:34px;margin:0}
+.id{font-variant-numeric:tabular-nums;color:var(--storm)}
+.summary{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 16px}
+.summary b{display:block;font:700 30px/1.1 Cinzel,serif}
+:focus-visible{outline:3px solid var(--storm);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Barbarian and Jarl: effects and sounds</h1>
+<p>Phase 6b of the advanced classes. Native game captures, slowed to 0.15x; a capture's time is game seconds after its
+cue. The casts play in front of the party, Thunderclap's cone at the Jarl's feet, and the blow looks where they land.</p>
+</div></header>
+<main>
+<nav id="tabs" aria-label="Effects"></nav>
+<div id="stage">
+  <div class="meta"><h3 id="title">Loading</h3><span class="who" id="who"></span></div>
+  <img id="frame" alt="">
+  <div class="controls">
+    <button id="prev" type="button">Previous frame</button>
+    <button id="play" type="button">Play</button>
+    <button id="next" type="button">Next frame</button>
+    <a id="full" href="#" target="_blank" rel="noopener">Full size</a>
+  </div>
+  <div class="strip" id="strip"></div>
+  <p id="note"></p>
+</div>
+<section>
+  <h2>Sounds</h2>
+  <div class="summary" id="summary"></div>
+  <div class="sounds" id="sounds"></div>
+</section>
+</main>
+<script>
+{
+const data = {"effects": [{"id": "fire-rune-cast", "title": "Fire Rune: cast", "who": "Jarl", "note": "In front of the party: a hammer-strike flare, a fiery cross, an orange ground ring, flames and embers rising.", "frames": [{"t": 0.1, "src": "img/01_fire_rune_cast_010.jpg"}, {"t": 0.35, "src": "img/01_fire_rune_cast_035.jpg"}, {"t": 0.7, "src": "img/01_fire_rune_cast_070.jpg"}]}, {"id": "thunder-rune-cast", "title": "Thunder Rune: cast", "who": "Jarl", "note": "A white flash, arcs crackling ahead, a blue ground ring and glints rising.", "frames": [{"t": 0.1, "src": "img/02_thunder_rune_cast_010.jpg"}, {"t": 0.35, "src": "img/02_thunder_rune_cast_035.jpg"}, {"t": 0.7, "src": "img/02_thunder_rune_cast_070.jpg"}]}, {"id": "rune-blow", "title": "Mace blow with both runes", "who": "Jarl", "note": "The mace blow with Fire Rune's flame and Thunder Rune's lightning as its accents, the dust under the pushed soldier, and the lightning leaping to the soldier beside it.", "frames": [{"t": 0.02, "src": "img/03_rune_blow_002.jpg"}, {"t": 0.05, "src": "img/03_rune_blow_005.jpg"}, {"t": 0.08, "src": "img/03_rune_blow_008.jpg"}, {"t": 0.12, "src": "img/03_rune_blow_012.jpg"}, {"t": 0.2, "src": "img/03_rune_blow_020.jpg"}, {"t": 0.35, "src": "img/03_rune_blow_035.jpg"}, {"t": 0.6, "src": "img/03_rune_blow_060.jpg"}]}, {"id": "rune-blow-again", "title": "The next blow", "who": "Jarl", "note": "The same on the second blow (the off-hand mace).", "frames": [{"t": 0.02, "src": "img/04_rune_blow_again_002.jpg"}, {"t": 0.05, "src": "img/04_rune_blow_again_005.jpg"}, {"t": 0.08, "src": "img/04_rune_blow_again_008.jpg"}, {"t": 0.12, "src": "img/04_rune_blow_again_012.jpg"}, {"t": 0.2, "src": "img/04_rune_blow_again_020.jpg"}, {"t": 0.35, "src": "img/04_rune_blow_again_035.jpg"}]}, {"id": "thunderclap", "title": "Thunderclap from the caster", "who": "Jarl", "note": "A white flash at the Jarl's feet and a storm-blue wall of force rushing 400 forward over a 105 degree arc (between the 90 and 120 degree cones), a ground shock arc, arcs and dust blown ahead. The soldiers it strikes are stunned.", "frames": [{"t": 0.04, "src": "img/05_thunderclap_004.jpg"}, {"t": 0.12, "src": "img/05_thunderclap_012.jpg"}, {"t": 0.25, "src": "img/05_thunderclap_025.jpg"}, {"t": 0.45, "src": "img/05_thunderclap_045.jpg"}, {"t": 0.8, "src": "img/05_thunderclap_080.jpg"}]}, {"id": "thunderclap-behind", "title": "Thunderclap from behind", "who": "Jarl", "note": "The same look seen from 420 behind the caster's spot.", "frames": [{"t": 0.04, "src": "img/06_thunderclap_behind_004.jpg"}, {"t": 0.12, "src": "img/06_thunderclap_behind_012.jpg"}, {"t": 0.25, "src": "img/06_thunderclap_behind_025.jpg"}, {"t": 0.45, "src": "img/06_thunderclap_behind_045.jpg"}]}, {"id": "cleave-cast", "title": "Cleave: cast", "who": "Barbarian", "note": "Two wide red-steel slashes sweeping across the view, a red flare and sparks.", "frames": [{"t": 0.1, "src": "img/07_cleave_cast_010.jpg"}, {"t": 0.35, "src": "img/07_cleave_cast_035.jpg"}, {"t": 0.7, "src": "img/07_cleave_cast_070.jpg"}]}, {"id": "cleave-blow", "title": "Cleave's blow", "who": "Barbarian", "note": "The axe blow on the middle soldier, and the same blow and contact look on each soldier beside it that the blow sweeps into.", "frames": [{"t": 0.02, "src": "img/08_cleave_blow_002.jpg"}, {"t": 0.05, "src": "img/08_cleave_blow_005.jpg"}, {"t": 0.1, "src": "img/08_cleave_blow_010.jpg"}, {"t": 0.2, "src": "img/08_cleave_blow_020.jpg"}, {"t": 0.35, "src": "img/08_cleave_blow_035.jpg"}]}, {"id": "second-wind", "title": "Second Wind", "who": "Barbarian", "note": "A warm red-gold heal burst, a ground ring, a heartbeat pulse, motes and wisps rising.", "frames": [{"t": 0.1, "src": "img/09_second_wind_010.jpg"}, {"t": 0.35, "src": "img/09_second_wind_035.jpg"}, {"t": 0.7, "src": "img/09_second_wind_070.jpg"}, {"t": 1.1, "src": "img/09_second_wind_110.jpg"}]}, {"id": "frenzy-cast", "title": "Frenzy: cast", "who": "Barbarian", "note": "A blood-red flare beating three times, rays, a red shock ring, red streaks and dark smoke.", "frames": [{"t": 0.1, "src": "img/10_frenzy_cast_010.jpg"}, {"t": 0.35, "src": "img/10_frenzy_cast_035.jpg"}, {"t": 0.7, "src": "img/10_frenzy_cast_070.jpg"}]}, {"id": "frenzy-hud", "title": "Frenzy on the HUD", "who": "Barbarian", "note": "While Frenzy rages, both gauges around the portrait glow blood red.", "frames": [{"t": 0.5, "src": "img/11_frenzy_hud_050.jpg"}, {"t": 1.0, "src": "img/11_frenzy_hud_100.jpg"}]}, {"id": "solo-fire-rune", "title": "Solo: Fire Rune on the maces", "who": "Jarl, solo", "note": "Orange motes stream along both maces in the first-person view while the rune burns.", "frames": [{"t": 0.4, "src": "img/12_solo_fire_rune_040.jpg"}, {"t": 1.2, "src": "img/12_solo_fire_rune_120.jpg"}]}, {"id": "solo-both-runes", "title": "Solo: both runes", "who": "Jarl, solo", "note": "Orange and storm-blue motes share the maces; the unit frame's bar is the Runic Power bar.", "frames": [{"t": 0.4, "src": "img/13_solo_both_runes_040.jpg"}, {"t": 1.2, "src": "img/13_solo_both_runes_120.jpg"}]}, {"id": "solo-rune-swing", "title": "Solo: a swing with the runes", "who": "Jarl, solo", "note": "The weapon trail takes the rune's colour (the maces have no element of their own).", "frames": [{"t": 0.08, "src": "img/14_solo_rune_swing_008.jpg"}, {"t": 0.16, "src": "img/14_solo_rune_swing_016.jpg"}, {"t": 0.24, "src": "img/14_solo_rune_swing_024.jpg"}]}, {"id": "solo-frenzy", "title": "Solo: Frenzy", "who": "Barbarian, solo", "note": "Red motes along the axe, and the portrait medallion glowing blood red (in place of the danger glow) while Frenzy rages.", "frames": [{"t": 0.4, "src": "img/15_solo_frenzy_040.jpg"}, {"t": 1.2, "src": "img/15_solo_frenzy_120.jpg"}]}, {"id": "solo-frenzy-swing", "title": "Solo: a swing in Frenzy", "who": "Barbarian, solo", "note": "The trail in Frenzy's red.", "frames": [{"t": 0.08, "src": "img/16_solo_frenzy_swing_008.jpg"}, {"t": 0.16, "src": "img/16_solo_frenzy_swing_016.jpg"}, {"t": 0.24, "src": "img/16_solo_frenzy_swing_024.jpg"}]}], "sounds": [{"name": "fury_cleave_cast", "id": 47201, "when": "Cast of Cleave (spell 155)", "prompt": "A warrior readying a mighty sweeping strike: a heavy steel blade whirled through the air in one wide deep whoosh, a gritty ringing scrape of metal and an aggressive low rumble. One isolated close game sound, dry, no music, no human voice.", "pick": "v3.wav", "src": "audio/fury_cleave_cast.mp3", "takes": [{"name": "v1", "src": "audio/fury_cleave_cast_v1.mp3"}, {"name": "v2", "src": "audio/fury_cleave_cast_v2.mp3"}, {"name": "v3", "src": "audio/fury_cleave_cast_v3.mp3"}]}, {"name": "fury_second_wind_cast", "id": 47202, "when": "Cast of Second Wind (156)", "prompt": "A battle-worn fighter getting a second wind: one deep strong heartbeat thump, a warm rushing swell of energy rising up through the body, ending in a powerful gust and a low resonant glowing hum. One isolated close game sound, dry, no music, no human voice.", "pick": "v3.wav", "src": "audio/fury_second_wind_cast.mp3", "takes": [{"name": "v1", "src": "audio/fury_second_wind_cast_v1.mp3"}, {"name": "v2", "src": "audio/fury_second_wind_cast_v2.mp3"}, {"name": "v3", "src": "audio/fury_second_wind_cast_v3.mp3"}]}, {"name": "fury_frenzy_cast", "id": 47203, "when": "Cast of Frenzy (157)", "prompt": "A berserker rage unleashed: a fast pounding double heartbeat, a savage distorted roaring surge of red-hot energy, crackling and rising, aggressive and urgent, ending in a heavy punch. One isolated close game sound, dry, no music, no human voice.", "pick": "v1.wav", "src": "audio/fury_frenzy_cast.mp3", "takes": [{"name": "v1", "src": "audio/fury_frenzy_cast_v1.mp3"}, {"name": "v2", "src": "audio/fury_frenzy_cast_v2.mp3"}, {"name": "v3", "src": "audio/fury_frenzy_cast_v3.mp3"}]}, {"name": "runes_fire_rune_cast", "id": 47204, "when": "Cast of Fire Rune (158)", "prompt": "A glowing fire rune burned into a steel war hammer: a sharp hammer strike on an anvil, a hot sizzle, flames whooshing to life along the metal and a deep crackling ember roar. One isolated close game sound, dry, no music, no voice.", "pick": "v3.wav", "src": "audio/runes_fire_rune_cast.mp3", "takes": [{"name": "v1", "src": "audio/runes_fire_rune_cast_v1.mp3"}, {"name": "v2", "src": "audio/runes_fire_rune_cast_v2.mp3"}, {"name": "v3", "src": "audio/runes_fire_rune_cast_v3.mp3"}]}, {"name": "runes_thunderclap_cast", "id": 47205, "when": "Cast of Thunderclap (159)", "prompt": "Two heavy war hammers smashed together: a huge thunderclap boom, a cracking lightning snap, a powerful shockwave rushing outward through the air and a deep rolling rumble of thunder fading. One isolated close game sound, dry, no music, no voice.", "pick": "v1.wav", "src": "audio/runes_thunderclap_cast.mp3", "takes": [{"name": "v1", "src": "audio/runes_thunderclap_cast_v1.mp3"}, {"name": "v2", "src": "audio/runes_thunderclap_cast_v2.mp3"}, {"name": "v3", "src": "audio/runes_thunderclap_cast_v3.mp3"}]}, {"name": "runes_thunder_rune_cast", "id": 47206, "when": "Cast of Thunder Rune (160)", "prompt": "A storm rune charged into a steel war hammer: a rising electric hum, crackling static arcs dancing over metal, a sharp bright lightning zap and a short distant thunder rumble. One isolated close game sound, dry, no music, no voice.", "pick": "v3.wav", "src": "audio/runes_thunder_rune_cast.mp3", "takes": [{"name": "v1", "src": "audio/runes_thunder_rune_cast_v1.mp3"}, {"name": "v2", "src": "audio/runes_thunder_rune_cast_v2.mp3"}, {"name": "v3", "src": "audio/runes_thunder_rune_cast_v3.mp3"}]}, {"name": "rune_fire_hit", "id": 47207, "when": "A landed blow while Fire Rune burns", "prompt": "A short burst of flame on a hit: a quick fiery whoomph and a crackle of embers, a brief hot sizzle tail. No metal, no thud. One isolated close game sound, dry, no music, no voice.", "pick": "v1.wav", "src": "audio/rune_fire_hit.mp3", "takes": [{"name": "v1", "src": "audio/rune_fire_hit_v1.mp3"}, {"name": "v2", "src": "audio/rune_fire_hit_v2.mp3"}, {"name": "v3", "src": "audio/rune_fire_hit_v3.mp3"}]}, {"name": "rune_thunder_hit", "id": 47208, "when": "A landed blow while Thunder Rune runs", "prompt": "A quick lightning arc leaping between two targets: a sharp electric zap and crackle, a tiny bright thunder snap. Very short. One isolated close game sound, dry, no music, no voice.", "pick": "v3.wav", "src": "audio/rune_thunder_hit.mp3", "takes": [{"name": "v1", "src": "audio/rune_thunder_hit_v1.mp3"}, {"name": "v2", "src": "audio/rune_thunder_hit_v2.mp3"}, {"name": "v3", "src": "audio/rune_thunder_hit_v3.mp3"}]}, {"name": "jarl_knockback", "id": 47209, "when": "A Jarl's blow shoving the monster back", "prompt": "A heavy body shoved back by a blow: a deep short muffled thump and a quick scuff of feet skidding on dirt. Short and dry. One isolated close game sound, no music, no voice.", "pick": "v2.wav", "src": "audio/jarl_knockback.mp3", "takes": [{"name": "v1", "src": "audio/jarl_knockback_v1.mp3"}, {"name": "v2", "src": "audio/jarl_knockback_v2.mp3"}, {"name": "v3", "src": "audio/jarl_knockback_v3.mp3"}]}], "charged": 354, "requests": 27};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const $ = id => document.getElementById(id);
+let effect = 0, frame = 0, timer = null;
+
+function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play'; }
+
+function show() {
+  const e = data.effects[effect];
+  const f = e.frames[frame];
+  $('title').textContent = e.title;
+  $('who').textContent = `${e.who} · frame ${frame + 1} of ${e.frames.length} · ${f.t.toFixed(2)} s`;
+  $('note').textContent = e.note;
+  $('frame').src = f.src;
+  $('frame').alt = `${e.title} at ${f.t.toFixed(2)} s`;
+  $('full').href = f.src;
+  document.querySelectorAll('#tabs button').forEach((b, i) => b.setAttribute('aria-pressed', i === effect));
+  document.querySelectorAll('#strip button').forEach((b, i) => b.setAttribute('aria-pressed', i === frame));
+}
+
+function pick(index) {
+  effect = index; frame = 0; stop();
+  const e = data.effects[effect];
+  $('strip').innerHTML = e.frames.map((f, i) =>
+    `<button type="button" data-i="${i}"><img src="${esc(f.src)}" alt="" loading="lazy">${f.t.toFixed(2)} s</button>`).join('');
+  if (location.hash !== '#' + e.id) history.replaceState(null, '', '#' + e.id);
+  show();
+}
+
+$('tabs').innerHTML = data.effects.map((e, i) =>
+  `<button type="button" data-i="${i}" class="${e.who.startsWith('Barbarian') ? 'rage' : ''}">${esc(e.title)}</button>`).join('');
+$('tabs').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) pick(+b.dataset.i); });
+$('strip').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { stop(); frame = +b.dataset.i; show(); } });
+const step = d => { const n = data.effects[effect].frames.length; frame = (frame + d + n) % n; show(); };
+$('prev').addEventListener('click', () => { stop(); step(-1); });
+$('next').addEventListener('click', () => { stop(); step(1); });
+$('play').addEventListener('click', () => {
+  if (timer) { stop(); return; }
+  $('play').textContent = 'Pause';
+  timer = setInterval(() => step(1), 450);
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'ArrowLeft') { stop(); step(-1); }
+  if (ev.key === 'ArrowRight') { stop(); step(1); }
+});
+
+$('summary').innerHTML = `<div><b>${data.sounds.length}</b>sounds installed</div>` +
+  `<div><b>${data.requests}</b>ElevenLabs requests</div><div><b>${data.charged}</b>credits charged</div>`;
+$('sounds').innerHTML = data.sounds.map(s => `<div class="sound">
+  <h3>${esc(s.name)} <span class="id">${s.id}</span></h3>
+  <p>${esc(s.when)}</p>
+  <audio controls preload="none" src="${esc(s.src)}"></audio>
+  <div class="takes">Takes (installed ${esc(s.pick)}): ${s.takes.map(t =>
+    `<span>${esc(t.name)} <audio controls preload="none" src="${esc(t.src)}"></audio></span>`).join('')}</div>
+  <p>Prompt: ${esc(s.prompt)}</p></div>`).join('');
+
+const start = data.effects.findIndex(e => '#' + e.id === location.hash);
+pick(start >= 0 ? start : 0);
+window.addEventListener('hashchange', () => {
+  const i = data.effects.findIndex(e => '#' + e.id === location.hash);
+  if (i >= 0 && i !== effect) pick(i);
+});
+}
+</script>
+</body>
+</html>

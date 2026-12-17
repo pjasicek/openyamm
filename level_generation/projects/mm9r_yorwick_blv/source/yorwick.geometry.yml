@@ -409,6 +409,7 @@
    "source_nodes": [
     "ROOM_r01",
     "TRIGGER_invisible_r01",
+    "TRIGGER_shared_r02_r01",
     "LIGHT_Light139",
     "LIGHT_Light141",
     "LIGHT_Light138",
@@ -424,7 +425,8 @@
     "DECOR_obj_Chair124",
     "DECOR_obj_Table33",
     "DECOR_obj_Bookcase55",
-    "DECOR_obj_Bookcase65"
+    "DECOR_obj_Bookcase65",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 20
   },
@@ -784,7 +786,8 @@
     "TRIGGER_hint_PerceptionBrush8_0",
     "TRIGGER_hint_PerceptionBrush8_1",
     "TRIGGER_hint_PerceptionBrush8_2",
-    "LIGHT_fire_Fire3"
+    "LIGHT_fire_Fire3",
+    "TRIGGER_propbox_r02"
    ],
    "min_ambient_light_level": 20
   }
@@ -804,6 +807,12 @@
    "flags": [
     "invisible"
    ]
+  },
+  {
+   "id": "shared_r02_r01",
+   "source_node": "TRIGGER_shared_r02_r01",
+   "flags": [],
+   "back_room": "room_r02"
   },
   {
    "id": "invisible_r02",
@@ -1153,6 +1162,20 @@
     "untouchable"
    ],
    "cog_number": 23219
+  },
+  {
+   "id": "propbox_r02",
+   "source_node": "TRIGGER_propbox_r02",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [

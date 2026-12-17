@@ -37,23 +37,23 @@
   },
   "face_attribute_overrides": [
    {
-    "face_index": 1294,
+    "face_index": 1289,
     "legacy_attributes": 4194304
    },
    {
-    "face_index": 1295,
+    "face_index": 1290,
     "legacy_attributes": 4194304
    },
    {
-    "face_index": 1296,
+    "face_index": 1291,
     "legacy_attributes": 4194304
    },
    {
-    "face_index": 1297,
+    "face_index": 1292,
     "legacy_attributes": 4194304
    },
    {
-    "face_index": 1298,
+    "face_index": 1293,
     "legacy_attributes": 4194304
    }
   ],
@@ -638,7 +638,7 @@
    "position": {
     "x": 4188,
     "y": 5802,
-    "z": 1013
+    "z": 1014
    },
    "item_id": 10567,
    "random_item_pool": [],
@@ -657,7 +657,7 @@
    "position": {
     "x": 4188,
     "y": 4819,
-    "z": 1050
+    "z": 1051
    },
    "item_id": 10565,
    "random_item_pool": [],
@@ -676,7 +676,7 @@
    "position": {
     "x": 3533,
     "y": 6129,
-    "z": 1050
+    "z": 1051
    },
    "item_id": 10566,
    "random_item_pool": [],
@@ -695,7 +695,7 @@
    "position": {
     "x": 4188,
     "y": 5474,
-    "z": 1013
+    "z": 1014
    },
    "item_id": 10564,
    "random_item_pool": [],
@@ -714,7 +714,7 @@
    "position": {
     "x": 3369,
     "y": 5474,
-    "z": 1071
+    "z": 1072
    },
    "item_id": 10563,
    "random_item_pool": [],

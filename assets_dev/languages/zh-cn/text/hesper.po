@@ -1243,11 +1243,6 @@ msgid "Brood Heart"
 msgstr "母巢之心"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
-msgid "Cerberus"
-msgstr "三头地狱犬"
-
-# imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr "三颚"
@@ -1447,11 +1442,6 @@ msgstr "暗影虫宿主"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
 msgid "Kreegan Drudge"
 msgstr "克里根苦力"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
-msgid "Pit Lord"
-msgstr "深渊领主"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
@@ -2453,11 +2443,6 @@ msgstr "犬舍总管瓦尔格死了。猎犬们似乎并不想他。"
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:583
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr "肿胀者爆开了。现在它大半在你身上。"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
-msgid "Directives"
-msgstr "指令"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:60

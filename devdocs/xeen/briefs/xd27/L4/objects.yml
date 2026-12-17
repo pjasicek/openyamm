@@ -367,7 +367,7 @@ decorations:
   - id: deco:den_bed_1
     room: room:bone_den
     decoration: 7dec01
-    at: [-2560, 2176]
+    at: [-2629, 2187]
   - id: deco:den_bed_2
     room: room:bone_den
     decoration: trasheap
@@ -485,7 +485,7 @@ decorations:
   - id: deco:kennel_bowl
     room: room:kennel
     decoration: foodbowl
-    at: [1543, 3565]
+    at: [1597, 3516]
   - id: deco:kennel_bucket
     room: room:kennel
     decoration: Bucket
@@ -530,11 +530,11 @@ decorations:
   - id: deco:larder_sack_2
     room: room:larder
     decoration: bag01
-    at: [-3456, 4224]
+    at: [-3454, 4217]
   - id: deco:larder_sack_3
     room: room:larder
     decoration: bag_A
-    at: [-3584, 4256]
+    at: [-3250, 3700]
   - id: deco:larder_torch
     room: room:larder
     decoration: torch01
@@ -626,7 +626,7 @@ decorations:
   - id: deco:mouth_skulls_w
     room: room:mouth
     decoration: sklplrev
-    at: [-415, 392]
+    at: [-469, 396]
   - id: deco:mouth_torch_e
     room: room:mouth
     decoration: torskul0
@@ -679,7 +679,7 @@ decorations:
   - id: deco:quarry_heap_6
     room: room:quarry
     decoration: rock10
-    at: [608, 5536]
+    at: [564, 5526]
   - id: deco:quarry_heap_7
     room: room:quarry
     decoration: rock03
@@ -687,11 +687,11 @@ decorations:
   - id: deco:quarry_rubble_1
     room: room:quarry
     decoration: 7dec11
-    at: [-704, 6176]
+    at: [-560, 5980]
   - id: deco:quarry_rubble_2
     room: room:quarry
     decoration: 6rock06
-    at: [-832, 5888]
+    at: [-800, 5760]
   - id: deco:quarry_torch_1
     room: room:quarry
     decoration: torskul0
@@ -719,7 +719,7 @@ decorations:
   - id: deco:yard_cask
     room: room:gate_yard
     decoration: 7dec21
-    at: [640, 1504]
+    at: [653, 1557]
   - id: deco:yard_fire
     room: room:gate_yard
     decoration: 7dec02

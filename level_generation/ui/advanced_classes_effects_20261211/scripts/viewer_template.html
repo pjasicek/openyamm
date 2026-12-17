@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbarian and Jarl effects</title>
+<meta name="claude:search" content="A review page of the Barbarian's and the Jarl's ability effects and sounds in OpenYAMM: native game captures of each effect frame by frame, and audio players for the nine generated sounds with every take. Dark storm-blue and blood-red page, like a game's effects reel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1218;--band:#171c26;--ink:#e9ecf2;--dim:#a3acbd;--rage:#e53a28;--storm:#6eafff;--line:#2a3242}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1ec;--band:#e6e2d8;--ink:#1a1d24;--dim:#545c6a;--rage:#b8261a;--storm:#1f5fb8;--line:#cfc8b8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(100deg,#3a0d0a 0%,#141826 48%,#0b2447 100%);color:#f4f1ea;padding:28px 16px 22px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,48px)/1.05 Cinzel,serif;margin:0 0 10px}
+h2{font:600 26px/1.1 Cinzel,serif;margin:0 0 14px}
+h3{font-size:19px;margin:0}
+header p{margin:0;max-width:70ch;color:#d6dbe6}
+main{padding:20px 16px 48px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+nav button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--band);color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{border-color:var(--storm);box-shadow:inset 0 -3px 0 var(--storm)}
+nav button.rage[aria-pressed=true]{border-color:var(--rage);box-shadow:inset 0 -3px 0 var(--rage)}
+#stage{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#frame{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block;object-fit:contain}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.who{color:var(--dim);font-size:15px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip button{flex:none;scroll-snap-align:start;border:2px solid transparent;border-radius:5px;padding:0;background:none;cursor:pointer;color:var(--dim);font:inherit;font-size:13px}
+.strip button[aria-pressed=true]{border-color:var(--storm);color:var(--ink)}
+.strip img{display:block;width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.controls button,.controls a{font:inherit;min-height:44px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--band);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+section{margin-top:40px}
+.sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.sound{background:var(--band);border:1px solid var(--line);border-radius:8px;padding:14px}
+.sound audio{width:100%;margin:8px 0}
+.sound p{margin:4px 0;color:var(--dim);font-size:15px}
+.sound .takes{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.sound .takes audio{width:160px;height:34px;margin:0}
+.id{font-variant-numeric:tabular-nums;color:var(--storm)}
+.summary{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 16px}
+.summary b{display:block;font:700 30px/1.1 Cinzel,serif}
+:focus-visible{outline:3px solid var(--storm);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Barbarian and Jarl: effects and sounds</h1>
+<p>Phase 6b of the advanced classes. Native game captures, slowed to 0.15x; a capture's time is game seconds after its
+cue. The casts play in front of the party, Thunderclap's cone at the Jarl's feet, and the blow looks where they land.</p>
+</div></header>
+<main>
+<nav id="tabs" aria-label="Effects"></nav>
+<div id="stage">
+  <div class="meta"><h3 id="title">Loading</h3><span class="who" id="who"></span></div>
+  <img id="frame" alt="">
+  <div class="controls">
+    <button id="prev" type="button">Previous frame</button>
+    <button id="play" type="button">Play</button>
+    <button id="next" type="button">Next frame</button>
+    <a id="full" href="#" target="_blank" rel="noopener">Full size</a>
+  </div>
+  <div class="strip" id="strip"></div>
+  <p id="note"></p>
+</div>
+<section>
+  <h2>Sounds</h2>
+  <div class="summary" id="summary"></div>
+  <div class="sounds" id="sounds"></div>
+</section>
+</main>
+<script>
+{
+const data = /*DATA*/null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const $ = id => document.getElementById(id);
+let effect = 0, frame = 0, timer = null;
+
+function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play'; }
+
+function show() {
+  const e = data.effects[effect];
+  const f = e.frames[frame];
+  $('title').textContent = e.title;
+  $('who').textContent = `${e.who} · frame ${frame + 1} of ${e.frames.length} · ${f.t.toFixed(2)} s`;
+  $('note').textContent = e.note;
+  $('frame').src = f.src;
+  $('frame').alt = `${e.title} at ${f.t.toFixed(2)} s`;
+  $('full').href = f.src;
+  document.querySelectorAll('#tabs button').forEach((b, i) => b.setAttribute('aria-pressed', i === effect));
+  document.querySelectorAll('#strip button').forEach((b, i) => b.setAttribute('aria-pressed', i === frame));
+}
+
+function pick(index) {
+  effect = index; frame = 0; stop();
+  const e = data.effects[effect];
+  $('strip').innerHTML = e.frames.map((f, i) =>
+    `<button type="button" data-i="${i}"><img src="${esc(f.src)}" alt="" loading="lazy">${f.t.toFixed(2)} s</button>`).join('');
+  if (location.hash !== '#' + e.id) history.replaceState(null, '', '#' + e.id);
+  show();
+}
+
+$('tabs').innerHTML = data.effects.map((e, i) =>
+  `<button type="button" data-i="${i}" class="${e.who.startsWith('Barbarian') ? 'rage' : ''}">${esc(e.title)}</button>`).join('');
+$('tabs').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) pick(+b.dataset.i); });
+$('strip').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { stop(); frame = +b.dataset.i; show(); } });
+const step = d => { const n = data.effects[effect].frames.length; frame = (frame + d + n) % n; show(); };
+$('prev').addEventListener('click', () => { stop(); step(-1); });
+$('next').addEventListener('click', () => { stop(); step(1); });
+$('play').addEventListener('click', () => {
+  if (timer) { stop(); return; }
+  $('play').textContent = 'Pause';
+  timer = setInterval(() => step(1), 450);
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'ArrowLeft') { stop(); step(-1); }
+  if (ev.key === 'ArrowRight') { stop(); step(1); }
+});
+
+$('summary').innerHTML = `<div><b>${data.sounds.length}</b>sounds installed</div>` +
+  `<div><b>${data.requests}</b>ElevenLabs requests</div><div><b>${data.charged}</b>credits charged</div>`;
+$('sounds').innerHTML = data.sounds.map(s => `<div class="sound">
+  <h3>${esc(s.name)} <span class="id">${s.id}</span></h3>
+  <p>${esc(s.when)}</p>
+  <audio controls preload="none" src="${esc(s.src)}"></audio>
+  <div class="takes">Takes (installed ${esc(s.pick)}): ${s.takes.map(t =>
+    `<span>${esc(t.name)} <audio controls preload="none" src="${esc(t.src)}"></audio></span>`).join('')}</div>
+  <p>Prompt: ${esc(s.prompt)}</p></div>`).join('');
+
+const start = data.effects.findIndex(e => '#' + e.id === location.hash);
+pick(start >= 0 ? start : 0);
+window.addEventListener('hashchange', () => {
+  const i = data.effects.findIndex(e => '#' + e.id === location.hash);
+  if (i >= 0 && i !== effect) pick(i);
+});
+}
+</script>
+</body>
+</html>

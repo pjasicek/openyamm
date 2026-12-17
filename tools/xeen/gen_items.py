@@ -36,10 +36,10 @@ EFFECT_COLUMNS = ['might', 'intellect', 'personality', 'endurance', 'speed', 'ac
                   'mind_resistance', 'body_resistance', 'spirit_resistance', 'skill_bonuses', 'weapon_damage',
                   'recovery_reduction_ticks', 'health_regen_per_second', 'spell_regen_per_second', 'effect_flags',
                   # Hesper's columns (ItemTable parseContentEffect 28-37), then a weapon's own elemental damage per
-                  # hit, "Fire:20-40" (DECISIONS D-249).
+                  # hit, "Fire:20-40" (DECISIONS D-249), and per-cent physical damage taken, -25 a quarter less (D-255).
                   'energy_resistance', 'personal_shield', 'shield_regen_delay', 'hum_points', 'ranged_damage_pct',
                   'melee_damage_pct', 'spell_damage_pct', 'energy_damage_taken_pct', 'gun_recovery_reduction_ticks',
-                  'melee_recovery_reduction_ticks', 'elemental_damage']
+                  'melee_recovery_reduction_ticks', 'elemental_damage', 'physical_damage_taken_pct']
 ITEMS_HEADER = ['Item #', 'Pic File', 'Name', 'Value', 'Equip Stat', 'Skill Group', 'Mod1', 'Mod2', 'material',
                 'ID/Rep/St', 'Not identified name', 'Sprite Index', 'VarA', 'VarB', 'Equip X', 'Equip Y', 'Notes',
                 'package_id', 'canonical_id', 'source_item_id', 'content_flags', 'normalized_tier', 'use_action',
@@ -127,6 +127,11 @@ class Items:
         row[3] = str(spec.get('value', row[3] or 0))
         if spec.get('equip'):
             row[4] = spec['equip']
+        if spec.get('skill'):
+            # A weapon on a peer of another skill (D-255: the two-handed maces on the four-dice two-handed swords and
+            # axes): the skill group, and the unidentified name that goes with it.
+            row[5] = spec['skill']
+            row[10] = f"Two-Handed {spec['skill']}" if row[4] == 'Weapon2' else spec['skill']
         if 'damage' in spec:
             row[6] = str(spec['damage'])
         if 'bonus' in spec:
@@ -229,14 +234,16 @@ ARMOUR_SLOTS = ('Armor', 'Helm', 'Boots', 'Cloak', 'Belt')
 ARMOUR_ID_RANGE = range(12600, 12700)
 # The second delivery (DECISIONS U-21, D-246): gauntlets, shields, cloaks, belts, rings, amulets, Wakazashi (Sword)
 # and Nunchakas (Mace) with art of their own; its artifacts and relics (D-247) at 12800-12899 wear their own art too.
-ACCESSORY_SLOTS = ('Gauntlets', 'Shield', 'Cloak', 'Belt', 'Ring', 'Amulet', 'Weapon')
+# The fourth delivery's two-handed maces (D-255) follow the Nunchakas in this block: Weapon2.
+ACCESSORY_SLOTS = ('Gauntlets', 'Shield', 'Cloak', 'Belt', 'Ring', 'Amulet', 'Weapon', 'Weapon2')
 ACCESSORY_ID_RANGE = range(12700, 12800)
 # The third delivery (DECISIONS U-22, D-249): bardiches, flamberges, glaives, katanas, naginatas and staves in blocks
 # of ten from 12830 (12890 the slings', not integrated yet); its artifacts and relics 12814-12829 wear their own art,
-# and so does a row with `own_art: true` (the Xeen Slayer Sword 12500, whose id predates the range).
+# and so does a row with `own_art: true` (the Xeen Slayer Sword 12500, whose id predates the range). The fourth
+# delivery's (U-24, D-255) are 12550-12599, and Concordia takes over 12521 (`own_art: true`).
 WEAPON_SLOTS = ('Weapon', 'Weapon2', 'Weapon1or2')
 WEAPON_ID_RANGE = range(12830, 12900)
-OWN_ART_ARTIFACT_RANGE = range(12800, 12830)
+OWN_ART_ARTIFACT_RANGES = (range(12550, 12600), range(12800, 12830))
 ENGINE_ICONS = xeenlib.ASSETS / 'engine' / 'icons_x2'
 
 
@@ -294,7 +301,8 @@ def add_armour(items, armour, section='armour', id_range=ARMOUR_ID_RANGE, slots=
     of their own, rolled and sold only in Xeen (World:xeen). `like` gives the engine columns the row does not set
     (equip slot, skill, material, unidentified name); damage/bonus are the armour value (Mod1 base, Mod2 bonus) or the
     weapon's dice and bonus; `weights` the random_items weights for treasure levels 1-6; `tier` the normalized tier;
-    `shop: false` adds NoShop; `grip` overrides a held item's scaled Equip X/Y."""
+    `shop: false` adds NoShop; `grip` overrides a held item's scaled Equip X/Y; `skill` a weapon's skill group (the
+    two-handed maces on two-handed sword and axe peers, D-255)."""
     if not armour:
         return
     doll_points = load_doll_points()
@@ -370,9 +378,9 @@ def build(ctx):
         # engine's EquipWithoutSkill); the skill still adds its bonus for those who have it.
         if spec.get('any_class'):
             flags = flags + ['EquipWithoutSkill']
-        # The second delivery's artifacts (D-247, 12800-12899) wear the contributor's art; every other one an engine
-        # item's skin (U-1).
-        own = spec.get('id') in OWN_ART_ARTIFACT_RANGE or spec.get('own_art', False)
+        # The contributed artifacts (D-247, D-249: 12800-12829; D-255: 12550-12599) wear the contributor's art; every
+        # other one an engine item's skin (U-1).
+        own = any(spec.get('id') in id_range for id_range in OWN_ART_ARTIFACT_RANGES) or spec.get('own_art', False)
         points = None
         if own:
             spec, _, points = own_art(items, spec, where, doll_points)

@@ -1,5 +1,5 @@
 format: 1
-counter: 99
+counter: 121
 pins:
   - id: pin:p1
     text: npc stuck
@@ -715,3 +715,252 @@ pins:
         revision: 568c84fa1ba245885c210de87edf7a2e
         status: resolved
         pictures: [.oymap/pins/pictures/p32-r1.png, .oymap/pins/pictures/p32-r1-2.png]
+  - id: pin:p33
+    text: missing texture
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [-25.979, 11140.677, 641]
+      yaw_radians: 0.09
+      pitch_degrees: 44.854
+      heading_yaw_units: 29
+    picture: .oymap/pins/pictures/p33.png
+    author: user
+    created: 2026-12-14T20:13:36
+    status: resolved
+    from: 20261214-201336-xeen_x1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F97: the gable apex is closed (studio verges closed at the eaves line, ridge beam undersides; check_faces roofs.open_soffit); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:13
+        revision: 53f475873748eeed6dbc722cd6d367cd
+        status: resolved
+        pictures: [.oymap/pins/pictures/p33-r1.png]
+  - id: pin:p34
+    text: missing texture
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [1303.548, 11008.584, 641]
+      yaw_radians: 1.542
+      pitch_degrees: 46.865
+      heading_yaw_units: 503
+    picture: .oymap/pins/pictures/p34.png
+    author: user
+    created: 2026-12-14T20:13:45
+    status: resolved
+    from: 20261214-201345-xeen_x1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F97: the gable apex is closed (studio verges closed at the eaves line, ridge beam undersides; check_faces roofs.open_soffit); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:13
+        revision: 53f475873748eeed6dbc722cd6d367cd
+        status: resolved
+        pictures: [.oymap/pins/pictures/p34-r1.png]
+  - id: pin:p35
+    text: missing texture
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [679.532, 8999.349, 627.459]
+      yaw_radians: 3.699
+      pitch_degrees: 23.057
+      heading_yaw_units: 1206
+    picture: .oymap/pins/pictures/p35.png
+    author: user
+    created: 2026-12-14T20:13:55
+    status: resolved
+    from: 20261214-201355-xeen_x1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F97: the gable apex is closed (studio verges closed at the eaves line, ridge beam undersides; check_faces roofs.open_soffit); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:13
+        revision: 53f475873748eeed6dbc722cd6d367cd
+        status: resolved
+        pictures: [.oymap/pins/pictures/p35-r1.png]
+  - id: pin:p36
+    text: missing texture
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [22.639, 9003.749, 627.734]
+      yaw_radians: 4.756
+      pitch_degrees: 35.974
+      heading_yaw_units: 1550
+    picture: .oymap/pins/pictures/p36.png
+    author: user
+    created: 2026-12-14T20:14:00
+    status: resolved
+    from: 20261214-201400-xeen_x1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F97: the gable apex is closed (studio verges closed at the eaves line, ridge beam undersides; check_faces roofs.open_soffit); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:13
+        revision: 53f475873748eeed6dbc722cd6d367cd
+        status: resolved
+        pictures: [.oymap/pins/pictures/p36-r1.png]
+  - id: pin:p37
+    text: looks strange
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [-418.583, 11067.146, 641]
+      yaw_radians: 2.045
+      pitch_degrees: -18.557
+      heading_yaw_units: 667
+    picture: .oymap/pins/pictures/p37.png
+    author: user
+    created: 2026-12-14T20:23:33
+    status: resolved
+    from: 20261214-202333-xeen_x1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F99: the parts meet / the tops are closed (check_part_gaps parts.gap, parts.open_top); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:13
+        revision: 53f475873748eeed6dbc722cd6d367cd
+        status: resolved
+        pictures: [.oymap/pins/pictures/p37-r1.png]
+  - id: pin:p38
+    text: monster is stuck on the shield
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [-10557.216, -7820.851, 628.826]
+      yaw_radians: 4.57
+      pitch_degrees: -2.376
+      heading_yaw_units: 1489
+    picture: .oymap/pins/pictures/p38.png
+    author: user
+    created: 2026-12-14T20:47:54
+    status: open
+    from: 20261214-204754-xeen_x1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F104: reproduced as tests/scenarios/xeen/x1_p062_skeletons_sign.yml (two skeletons south of the forest signpost, turn-based). On 2026-12-17 it passed 2 of 3 runs; in the third one skeleton stayed at the board's north-east corner, 427 off, queued behind the other. Left open: the actor's route round a BModel corner when another walker holds the way (engine, D-208/D-209 avoidance)."
+        created: 2026-12-17T15:13:22
+        revision: 53f475873748eeed6dbc722cd6d367cd
+        pictures: [.oymap/pins/pictures/p38-r1.png]
+  - id: pin:p39
+    text: "woke?"
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [-10252.097, 9830.092, 641]
+      yaw_radians: 4.206
+      pitch_degrees: -9.925
+      heading_yaw_units: 1371
+    picture: .oymap/pins/pictures/p39.png
+    author: user
+    created: 2026-12-14T21:03:09
+    status: open
+    from: 20261214-210309-xeen_x1.yml
+  - id: pin:p40
+    text: close the gap
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [11788.766, -9537.846, 865]
+      yaw_radians: 6.259
+      pitch_degrees: -5.593
+      heading_yaw_units: 2040
+    picture: .oymap/pins/pictures/p40.png
+    author: user
+    created: 2026-12-14T21:29:00
+    status: resolved
+    from: 20261214-212900-xeen_x1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F99: the parts meet / the tops are closed (check_part_gaps parts.gap, parts.open_top); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:14
+        revision: 53f475873748eeed6dbc722cd6d367cd
+        status: resolved
+        pictures: [.oymap/pins/pictures/p40-r1.png]
+  - id: pin:p41
+    text: also close this. :D
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [11665.88, -9325.059, 2862.334]
+      yaw_radians: 5.357
+      pitch_degrees: -55.793
+      heading_yaw_units: 1746
+    picture: .oymap/pins/pictures/p41.png
+    author: user
+    created: 2026-12-14T21:29:25
+    status: resolved
+    from: 20261214-212925-xeen_x1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F99: the parts meet / the tops are closed (check_part_gaps parts.gap, parts.open_top); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:14
+        revision: 53f475873748eeed6dbc722cd6d367cd
+        status: resolved
+        pictures: [.oymap/pins/pictures/p41-r1.png]
+  - id: pin:p42
+    text: you have to pin the skin on the face. It is moving.
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [2057.597, -345.566, 577]
+      yaw_radians: 5.99
+      pitch_degrees: -13.405
+      heading_yaw_units: 1952
+    picture: .oymap/pins/pictures/p42.png
+    author: user
+    created: 2026-12-14T21:33:16
+    status: open
+    from: 20261214-213316-xeen_x1.yml
+  - id: pin:p43
+    text: the entrance needs more ground
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [9216.657, 16216.794, 1239.266]
+      yaw_radians: 1.593
+      pitch_degrees: -3.025
+      heading_yaw_units: 519
+    picture: .oymap/pins/pictures/p43.png
+    author: user
+    created: 2026-12-15T13:47:37
+    status: resolved
+    from: 20261215-134737-xeen_x1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F101: level ground (an apron) before the mouth (door_check mouths.apron)"
+        created: 2026-12-17T15:13:16
+        revision: 53f475873748eeed6dbc722cd6d367cd
+        status: resolved
+        pictures: [.oymap/pins/pictures/p43-r1.png]
+  - id: pin:p44
+    text: the entrance needs more ground
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [-1014.074, 17506.711, 1449.031]
+      yaw_radians: 1.576
+      pitch_degrees: -4.108
+      heading_yaw_units: 514
+    picture: .oymap/pins/pictures/p44.png
+    author: user
+    created: 2026-12-15T13:48:18
+    status: resolved
+    from: 20261215-134818-xeen_x1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F101: level ground (an apron) before the mouth (door_check mouths.apron)"
+        created: 2026-12-17T15:13:16
+        revision: 53f475873748eeed6dbc722cd6d367cd
+        status: resolved
+        pictures: [.oymap/pins/pictures/p44-r1.png]

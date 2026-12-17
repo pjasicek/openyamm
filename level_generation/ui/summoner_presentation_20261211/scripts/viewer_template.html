@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summoner presentation review</title>
+<meta name="claude:search" content="Review page of a fantasy role-playing game's Summoner class presentation: in-game captures of summoning circles, pet spell effects and Feeding Frenzy at their key moments, the class's new sounds to play, the class picture and effect textures. A dark gallery with filmstrips per effect and an audio list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game studio's review sheet, calm and exact.
+   IDEA: a summoner's grimoire: each effect a page with its moments in a strip.
+   PICTURE: the in-game captures themselves, large, with a frame strip under each.
+   COLOUR and TYPE: night ink ground, amber summoning gold accent, teal support; Cinzel titles, Alegreya Sans text.
+   LAYOUT: section links, effects gallery, sounds list, art; stacks to one column under 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe4,#14120f);--panel:light-dark(#fffaf0,#1e1b16);--ink:light-dark(#1d1a15,#efe6d4);
+--mute:light-dark(#6b6255,#a89d88);--gold:light-dark(#9a5a00,#f0a63c);--teal:light-dark(#0e6f6a,#4fc7bd);--line:light-dark(#d9cdb6,#3a342a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,46px);color:var(--gold)}h2{font-size:28px;margin-top:1.4em}h3{font-size:20px}
+.lead{color:var(--mute);max-width:70ch;margin:0}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:6px;font-size:14px}
+nav a:hover,nav a:focus-visible{border-color:var(--gold);outline:none}
+.fx{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:18px 0}
+.fx header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}.fx header p{margin:0;color:var(--mute)}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;margin-top:10px;cursor:zoom-in}
+.stage img{width:100%;height:100%;object-fit:contain;display:block}
+.stage span{position:absolute;left:10px;bottom:8px;background:#000a;color:#fff;padding:2px 8px;border-radius:4px;font-size:13px}
+.strip{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scroll-snap-type:x mandatory}
+.strip button{flex:0 0 auto;width:132px;padding:0;border:2px solid transparent;border-radius:5px;background:none;cursor:pointer;scroll-snap-align:start;color:var(--mute);font:13px "Alegreya Sans",sans-serif}
+.strip button img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:3px}
+.strip button[aria-pressed=true]{border-color:var(--gold);color:var(--ink)}
+.strip button:focus-visible{outline:2px solid var(--teal)}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:500}td.id{font-variant-numeric:tabular-nums;white-space:nowrap}
+td code{color:var(--teal);font-size:14px}audio{width:220px;max-width:100%;height:36px}
+.small{font-size:14px;color:var(--mute)}
+.art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:10px}
+.art figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.art img{width:100%;display:block;border-radius:4px;background:#000}.art figcaption{margin-top:6px;color:var(--mute);font-size:14px}
+dialog{border:0;padding:0;background:#000;max-width:96vw;max-height:94vh}dialog img{max-width:96vw;max-height:94vh;display:block}
+dialog::backdrop{background:#000c}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}audio{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="band">
+<h1>The Summoner's own looks and sounds</h1>
+<p class="lead">Phase 6 of the Summoner: summoning circles where pets appear and fades where they go, the Summoning spells' own effects in place of borrowed ones, Feeding Frenzy's own look, 17 new sounds and the class picture. Captures are native engine shots on the road before New Sorpigal, slowed to 0.15x so each lands on its moment; the time under each frame is game seconds after the cast.</p>
+<nav class="scroll" id="nav"><a href="#effects">Effects</a><a href="#sounds">Sounds</a><a href="#art">Class picture and textures</a></nav>
+<h2 id="effects">Effects in the game</h2>
+<div id="fx"></div>
+<h2 id="sounds">Sounds</h2>
+<p class="lead">ElevenLabs sound effects, three takes each; the pick is installed in <code>engine/audio/summoner/</code>. Pet orders reuse the interface click, and Attack adds the pet's own attack sound.</p>
+<table class="stack"><thead><tr><th>Sound</th><th>Id</th><th>Play</th><th>Prompt</th></tr></thead><tbody id="snd"></tbody></table>
+<h2 id="art">Class picture and textures</h2>
+<div class="art" id="artgrid"></div>
+<p class="small">Built by level_generation/ui/summoner_presentation_20261211/scripts/build_viewer.py.</p>
+</div>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+{
+const DATA = /*DATA*/null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fx = document.getElementById('fx');
+fx.innerHTML = DATA.effects.map(e => `<section class="fx" id="${esc(e.id)}"><header><h3>${esc(e.title)}</h3><p>${esc(e.note)}</p></header>
+<div class="stage"><img alt="${esc(e.title)}" src="${esc(e.frames[0].src)}"><span>${e.frames[0].t.toFixed(2)} s</span></div>
+<div class="strip">${e.frames.map((f, i) => `<button type="button" aria-pressed="${i === 0}" data-src="${esc(f.src)}" data-t="${f.t.toFixed(2)}"><img alt="" loading="lazy" src="${esc(f.src)}">${f.t.toFixed(2)} s</button>`).join('')}</div></section>`).join('');
+fx.addEventListener('click', ev => {
+  const b = ev.target.closest('.strip button');
+  const section = ev.target.closest('.fx');
+  if (b) {
+    section.querySelectorAll('.strip button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    section.querySelector('.stage img').src = b.dataset.src;
+    section.querySelector('.stage span').textContent = b.dataset.t + ' s';
+    return;
+  }
+  const stage = ev.target.closest('.stage');
+  if (stage) {
+    const d = document.getElementById('zoom');
+    d.querySelector('img').src = stage.querySelector('img').src;
+    d.showModal();
+  }
+});
+document.getElementById('zoom').addEventListener('click', ev => ev.currentTarget.close());
+document.getElementById('snd').innerHTML = DATA.sounds.map(s => `<tr><td><code>${esc(s.name)}</code>${s.note ? `<div class="small">${esc(s.note)}</div>` : ''}</td><td class="id">${s.id}</td><td><audio controls preload="none" src="audio/${esc(s.name)}.wav"></audio></td><td class="small">${esc(s.prompt)}</td></tr>`).join('');
+document.getElementById('artgrid').innerHTML = DATA.extras.map(x => `<figure><img alt="${esc(x.title)}" src="${esc(x.src)}"><figcaption>${esc(x.title)}</figcaption></figure>`).join('');
+document.getElementById('nav').insertAdjacentHTML('beforeend', DATA.effects.map(e => `<a href="#${esc(e.id)}">${esc(e.title)}</a>`).join(''));
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+  const b = document.activeElement && document.activeElement.closest && document.activeElement.closest('.strip button');
+  if (!b) return;
+  const next = ev.key === 'ArrowRight' ? b.nextElementSibling : b.previousElementSibling;
+  if (next) { next.focus(); next.click(); next.scrollIntoView({block: 'nearest', inline: 'nearest'}); ev.preventDefault(); }
+});
+}
+</script>
+</body>
+</html>

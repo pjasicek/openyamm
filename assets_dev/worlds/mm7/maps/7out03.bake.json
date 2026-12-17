@@ -1,8 +1,16 @@
 {
-  "asset_helper_sha256": "21a30a76c9361bd6689ade3fb30d8d2118cf2781068d1cbff67950b4ba987373",
-  "backend": "5.2.2 LTS",
-  "geometry_helper_sha256": "aa0823810bcf2fbed4da16c0d50b7ddc57e1e54e684f1a31381fc0eee3e49332",
-  "producer_sha256": "127a2a0458bd58c62673a5ff8578c6a472d2de39bf3733582c6705c838425e79",
+  "asset_helper_sha256": "e389cdf1a28f6df02011b5971425e4c8e6964b32b109b65fc9ffb8d0fc0e3262",
+  "backend": "5.3.1",
+  "geometry_helper_sha256": "ad6d96bcb290762a5a57b52f62f7b0fbab466e51cf32bad2c327db1a8f1aca81",
+  "land_shade_groups": [
+    [
+      10
+    ],
+    [
+      16
+    ]
+  ],
+  "producer_sha256": "41250791b7a0acb53b03c75243299dd6e83b136af8dc63af244b17282631f12a",
   "profile": {
     "azimuth": 315,
     "building_page_size": 1024,

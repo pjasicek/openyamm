@@ -1,5 +1,6 @@
 # Q-C11 Crystals of Piezoelectricity (QUESTS 2.1; the crystals lie behind Asp's transformer, Q-C5). Owner: A3.
-# Format: devdocs/xeen/formats/QUESTS_FORMAT.md. The source pays the Megavolts spell; an item of treasure level 3.
+# Format: devdocs/xeen/formats/QUESTS_FORMAT.md. The source pays the Megavolts spell; an item of treasure level 3,
+# here Galvanus, Falagar's own experiment (D-255).
 id: Q-C11
 title: Crystals of Piezoelectricity
 act: II
@@ -19,6 +20,7 @@ qbits:
 
 items:
   piezo_crystals: "the Crystals of Piezoelectricity; the transformer's housing in XD-25; Falagar takes them."
+  galvanus: "Galvanus, Falagar's piezoelectric chainmail (D-255): Falagar gives it at the hand-in."
 
 npcs:
   4304:              # Falagar
@@ -31,8 +33,8 @@ npcs:
             afterword: true
             text: "Carlawna is my sister, by the way. She never tells anyone. I tell everyone."
           - when: {item: piezo_crystals}
-            text: "Thank the Gods! You've recovered the crystals. You are truly great adventurers. As a reward, take this. A wizard's house is full of things a wizard has stopped using."
-            do: [{take: piezo_crystals}, {set: done}, {clear: started}, {xp: 3000}, {treasure: 3}]
+            text: "Thank the Gods! You've recovered the crystals. You are truly great adventurers. As a reward, take this: Galvanus, my experiment. The crystals in it turn a blow into spell points. My assistant tested it, until he resigned. Wear it; I have plenty of hammers."
+            do: [{take: piezo_crystals}, {set: done}, {clear: started}, {xp: 3000}, {give: galvanus}]
           - when: {qbit: started}
             text: "You haven't brought me my Crystals of Piezoelectricity. Perhaps they are in Asp."
           - text: "This region is in a lot of danger. First, my sister Carlawna's Scarab of Imaging was stolen, and now my Crystals of Piezoelectricity have been taken. Last night I remembered a story told to me as a boy about a strange machine that produced reptile creatures. This machine could be powered by using Crystals of Piezoelectricity and a Scarab of Imaging. I never gave much validity to the story because a mad wizard told it to me, but now I can't help but think it's true. Get my Crystals back and there will be a reward."
@@ -51,5 +53,5 @@ hooks:
     text: "In the housing, still warm: a cluster of blue crystals that crackle when you touch them. Falagar's, no doubt."
     else_text: "The housing is empty."
 
-rewards: {xp: 3000, gold: 0}
+rewards: {xp: 3000, gold: 0, items: "Galvanus (D-255)"}
 playthrough: "X4: Falagar (Crystals). XD-25 after the transformer: the crystal housing. X4: Falagar (Crystals)."

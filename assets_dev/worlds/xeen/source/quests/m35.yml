@@ -44,6 +44,7 @@ awards:
 items:
   xeens_scepter: "Lord Xeen's throne (scepter hook); the Pharaoh's (Act VI)"
   xeen_slayer_sword: "One melee hit with M23's sword breaks Lord Xeen's protection."
+  dominion: "Dominion, Lord Xeen's Immortal Plate (D-255): his death gives it."
 
 npcs:
   4401:              # King Burlock
@@ -149,11 +150,12 @@ hooks:
     window: "a voiced line that ends the act (Lord Xeen's death)"
     where: "Lord Xeen's death at his throne (A7, level 85, once per save)"
     sets: [lord_xeen_slain]
+    gives: [dominion]
     once: true
     locked: true     # voiced (D-38): the quoted words
     voice: {speaker: Lord Xeen, line: "You have no idea what you have broken."}
     sound: xeen_vo_lord_xeen_death
-    text: "\"You have no idea what you have broken.\" Lord Xeen falls, and the face he wore at court, Prince Roland's, slides off him like wet paper."
+    text: "\"You have no idea what you have broken.\" Lord Xeen falls, and the face he wore at court, Prince Roland's, slides off him like wet paper. His plate, Dominion, stays standing a moment longer than he did."
   scepter:
     map: XD-19
     gate: order

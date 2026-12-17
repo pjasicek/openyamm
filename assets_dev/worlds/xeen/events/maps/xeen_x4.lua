@@ -1114,3 +1114,6 @@ RegisterEvent(189, nil, function()
     evt.SetSprite(30001, 0)
     evt.SetSprite(30002, 0)
 end)
+
+-- evt:name:thing:barge_hull
+RegisterEvent(190, "A barge aground", nil, "A barge aground")

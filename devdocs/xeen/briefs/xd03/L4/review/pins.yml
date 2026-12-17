@@ -1,5 +1,5 @@
 format: 1
-counter: 2
+counter: 8
 pins:
   - id: pin:p1
     text: i guess this is intended
@@ -31,3 +31,69 @@ pins:
     created: 2026-11-23T15:23:17
     status: open
     from: 20261123-152317-xeen_xd03.yml
+  - id: pin:p3
+    text: they are stuck. The props get them stuck.
+    source: game
+    world: xeen
+    map: xeen_xd03.blv
+    pose:
+      position: [4127.016, 3238.281, -512]
+      yaw_radians: 2.4
+      pitch_degrees: -8.083
+      heading_yaw_units: 782
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-12-15T17:45:44
+    status: resolved
+    from: 20261215-174544-xeen_xd03.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F104: the prop slots there are closed or wider than the widest walker (check_prop_slots); scenario tests/scenarios/xeen/xd03_p094_dwarves_flambeau.yml passes"
+        created: 2026-12-17T15:13:17
+        revision: 8b232e2d0395516603fc1dde70057122
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png]
+  - id: pin:p4
+    text: they are stuck. The props get them stuck.
+    source: game
+    world: xeen
+    map: xeen_xd03.blv
+    pose:
+      position: [1528.182, 1556.827, -605.662]
+      yaw_radians: 2.554
+      pitch_degrees: -17.21
+      heading_yaw_units: 832
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-12-15T17:46:36
+    status: resolved
+    from: 20261215-174636-xeen_xd03.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F104: the prop slots there are closed or wider than the widest walker (check_prop_slots); scenario tests/scenarios/xeen/xd03_spider_geode_slot.yml passes"
+        created: 2026-12-17T15:13:18
+        revision: 8b232e2d0395516603fc1dde70057122
+        status: resolved
+        pictures: [.oymap/pins/pictures/p4-r1.png]
+  - id: pin:p5
+    text: flying prop
+    source: game
+    world: xeen
+    map: xeen_xd03.blv
+    pose:
+      position: [3119.473, 6786.956, -320]
+      yaw_radians: 2.512
+      pitch_degrees: -25.332
+      heading_yaw_units: 819
+    picture: .oymap/pins/pictures/p5.png
+    author: user
+    created: 2026-12-15T17:52:38
+    status: resolved
+    from: 20261215-175238-xeen_xd03.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F98: placed on its support (D-253 props stand on the drawn land; the lying cask 7dec21 closed; prop moved where it overhung; check_props_support)"
+        created: 2026-12-17T15:13:18
+        revision: 8b232e2d0395516603fc1dde70057122
+        status: resolved
+        pictures: [.oymap/pins/pictures/p5-r1.png]

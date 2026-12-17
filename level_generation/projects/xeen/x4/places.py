@@ -59,8 +59,10 @@ EYRIE_FLOOR = 1824                    # the land at its front (as the studio too
 # D-219 (2026-11-30, door_check.py mouths.choked): the eyrie's throat level with its floor. Its front row and
 # the row behind it (y 42 and 41, x 45 to 47) at the floor: the peak's land under the mouth and beside it
 # (2,240 in row 41, the shell buried in it) rose 178 over the floor inside the mouth
-EYRIE_NODES = {'at': [EYRIE_AT[0] - 1, EYRIE_AT[1]], 'unit': 32, 'rows': [[EYRIE_FLOOR // 32] * 3 for _ in range(2)],
-               'notes': "D-219: XD-26's throat at the mouth's floor."}
+# F101 (2026-12-17, door_check.py mouths.apron): a third row, the apron before the mouth's front (the land fell 98
+# under the floor there, the shell's front on a ledge's edge)
+EYRIE_NODES = {'at': [EYRIE_AT[0] - 1, EYRIE_AT[1]], 'unit': 32, 'rows': [[EYRIE_FLOOR // 32] * 3 for _ in range(3)],
+               'notes': "D-219: XD-26's throat at the mouth's floor; F101: its apron."}
 XD02_ADIT_ARRIVAL = (2720, 5184, 256, 0)
 # D-15 (3): A6's own pedestal caps (installed 2026-11-20; XD-02's xnbasred/xnbasblu stood in before)
 CAP_RED, CAP_BLUE = 'xnpedred', 'xnpedblu'   # inside XD-02's collapsed west adit, past the fall, facing east (A7)
@@ -157,7 +159,7 @@ def _chapel(facing, fp):
     W_, H_ = K.plot_extent(facing, fp)
     parts = [{'id': 'nave', 'at': [64, 96], 'size': [W_ - 384, H_ - 192], 'wall_height': 384, 'roof': 'gable',
               'roof_pitch': 50, 'ridge_along': 'ns', 'windows': 'alternate'},
-             {'id': 'bell', 'at': [W_ - 288, 96], 'size': [224, 224], 'wall_height': 768, 'roof': 'hip',
+             {'id': 'bell', 'at': [W_ - 320, 96], 'size': [224, 224], 'wall_height': 768, 'roof': 'hip',
               'roof_pitch': 60, 'windows': 'none', 'textures': {'roof': '7hhr1rf'}}]
     return parts, {'part': 'nave', 'wall': facing}
 
@@ -191,6 +193,10 @@ def add_plot(space, bid, index, house, fp, at, facing, kit, door_to=None):
         plot['else_effects'] = [msg(CLOSED[house])]
     if kind == 'chapel':
         parts, door = _chapel(facing, fp)
+        if extra.get('sign'):
+            # D-252 (2026-12-17): every temple hangs its sign (the chapel dropped it), as the kit's houses do
+            parts[0]['signs'] = [{'wall': facing, 'bay': 0, 'texture': extra['sign'], 'hang': True,
+                                  'size': K.sign_size(extra['sign']), 'out': 48, 'bottom': 120}]
     else:
         roof = K.THATCH if kit == 'poor' else K.ROOFS.get(kit)
         parts, door = K.shape(kind, plot['facing'], fp, kit, sign=extra.get('sign'), roof_tex=roof)
@@ -376,8 +382,11 @@ def structures():
     # face is drawn with a level face's waves and read as a plain dark slab; the top water reaches only over the cut
     # row before the lip (back 768: it lay 1,088 up the tarn, 2 over its water) and the foot water only a half cell
     # out into the pool (768 before, a second slab over the pool's water)
-    S({'id': 'thing:falls', 'kind': 'waterfall', 'line': [[80.5, 40.2], [80.5, 42.5]], 'top': LD.TARN_H,
-       'foot': LD.RIVER_LVL, 'width': 1024, 'back': 768, 'pool': 256, 'lean': 448, 'spread': 1.3,
+    # D-251 (2026-12-17, p088-p090): off the shelf's cliff (land.py), the sheet no wider at its foot than at its lip
+    # (spread 1.0, between its rocks), the top water reaching back into the tarn through the channel (back 1792: the
+    # tarn ends at y 38) and no foot water: the pool's own water is the river's, nothing stands proud of it
+    S({'id': 'thing:falls', 'kind': 'waterfall', 'line': [[80.5, LD.FALLS_CLIFF_Y + 0.2], [80.5, LD.FALLS_CLIFF_Y + 2.5]],
+       'top': LD.TARN_H, 'foot': LD.RIVER_LVL, 'width': 1024, 'back': 1792, 'pool': 0, 'lean': 448, 'spread': 1.0,
        'title': 'The falls'})
     S({'id': 'thing:olympian_fountain', 'kind': 'fountain', 'at': [75.5, 48.0], 'title': 'Olympian Fountain',
        'tiers': [[96, 48]], 'textures': {'wall': 'chb1'},
@@ -557,7 +566,17 @@ def structures():
                   'ruin': {'height': [96, 256], 'gaps': 0.25}, 'title': 'Burnt-out mill',
                   'effects': [msg("The miller's last ledger, charred at the edges: \"Gargoyles again off the falls. Took the "
                        "lambs and the weathercock.\"")]}]})
-    S({'id': 'thing:sunken_barge', 'kind': 'crate', 'at': [78.0, 91.0], 'title': "A barge's cargo box",
+    # D-254 (2026-12-17, p085 "is this intended?"): L1's "river barge aground on a sandbar, its cargo box still
+    # aboard": the barge's hull lies on the sandbar (land.py RIVER_BEND, joined to the west bank) as the X3 and D1 wrecks
+    # do (a roofless ruined timber hull), the box (the same crate, title, contents and event) aboard in its middle
+    S({'id': 'thing:barge_hull', 'kind': 'building', 'at': [77.9, 89.9], 'size': [1.5, 2.3], 'kit': 'poor',
+       'door': 'none', 'title': 'A barge aground', 'turn': 12,
+       'ruin': {'height': [64, 192], 'gaps': 0.3, 'thickness': 32, 'seed': 6},
+       'textures': {role: '7trimd' for role in ('wall', 'post_left', 'post_right', 'base')},
+       'parts': [{'id': 'hull', 'at': [64, 64], 'size': [384, 1024], 'wall_height': 192, 'roof': 'none',
+                  'windows': 'none'}],
+       'notes': 'D-254: a river barge aground on the sandbar, a wreck (no door).'})
+    S({'id': 'thing:sunken_barge', 'kind': 'crate', 'at': [78.4, 91.0], 'title': "A barge's cargo box",
        'chest': {'level': 2, 'random_items': 2}})
     S({'id': 'thing:joe_wagon', 'kind': 'tent', 'at': [88.4, 86.6], 'size': [640, 1024], 'height': 352,
        'title': "Joe's wagon", 'open': True})
@@ -578,7 +597,9 @@ def structures():
        **({'house': NYSTOR_HOUSE} if NYSTOR_HOUSE else
           {'effects': [msg('Captain Nystor\'s boat calls here on its way upriver. Ask at his dock in Rivercity.')]})})
     S({'id': 'thing:nystor_boathouse', 'kind': 'building', 'at': [83, 98.5], 'size': [2, 1.5], 'kit': 'timber',
-       'facing': 'w', 'door': 'none', 'title': "Nystor's boathouse",
+       # D-250 (X4 p086 "put a door here", 2026-12-17): its kit's door on the side the path passes (south), opening
+       # nothing (a locked door, D-189)
+       'facing': 'w', 'door': {'part': 'house', 'wall': 's'}, 'title': "Nystor's boathouse",
        'parts': [{'id': 'house', 'at': [48, 48], 'size': [928, 672], 'wall_height': 320, 'roof': 'gable',
                   'ridge_along': 'ew', 'roof_pitch': 36, 'textures': {'roof': 'hhm1rf'}}]})
     # ======== chests with a reason in the south and west

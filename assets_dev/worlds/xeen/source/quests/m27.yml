@@ -35,6 +35,7 @@ awards:
 items:
   kalindra_crown: "Queen Kalindra's crown; her bedroom safe in DD-03 (stage 4); the Queen takes it"
   pyramid_key: "the key to the Great Pyramid; the Queen gives it (M28)"
+  concordia: "Concordia, Kalindra's Crown of Unity (D-255; 12521): the Queen gives it with the key."
 
 npcs:
   5001:              # Queen Kalindra
@@ -48,8 +49,8 @@ npcs:
             afterword: true
             text: "My crown, my castle, my thanks. The Pharaoh will want his orb back, and he does not like to wait. Neither, I find, do I."
           - when: {item: kalindra_crown}
-            text: "My crown. Put it on my head, quickly, before the hunger comes back. ... There. I am myself. Ambrose will fly me home after dark; the sun and I are not friends yet. Take this: the key to the Great Pyramid. Alamar wanted it so badly he took a castle to hide it."
-            do: [{take: kalindra_crown}, {give: pyramid_key}, {set: done}, {award: queen}, {xp: 12000},
+            text: "My crown. Put it on my head, quickly, before the hunger comes back. ... There. I am myself. Ambrose will fly me home after dark; the sun and I are not friends yet. Take this: the key to the Great Pyramid. Alamar wanted it so badly he took a castle to hide it. And this crown, Concordia. It was made for the day our two worlds are one. I have one crown on my head already, and it nearly ate me."
+            do: [{take: kalindra_crown}, {give: pyramid_key}, {give: concordia}, {set: done}, {award: queen}, {xp: 12000},
                  {move_npc: [5001, 4501]}, {lua: "XeenQuests.hook(\"m27.ambrose_return\")"}]
           - when: {qbit: queen_found}
             text: "The safe in my bedroom. Three, thirty-one, sixty-two. Hurry. I am trying very hard not to look at your necks."

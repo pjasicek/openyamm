@@ -831,6 +831,8 @@ struct EventRuntimeState
     std::unordered_set<uint32_t> unavailableNpcIds;
     std::vector<HiredNpcFollower> hiredNpcFollowers;
     bool pendingDimensionDoorOverlay = false;
+    // evt.OpenTownPortal(): the Town Portal window opens, free, as a Gate Master's (a gate stone's way home).
+    bool pendingTownPortalOverlay = false;
     DialogueRuntimeState dialogueState;
     std::array<uint8_t, 125> decorVars = {};
     // decorVars still use the numbering of saves before MMerge's campfire list (SaveVersionMMergeCampfireDecorVars);

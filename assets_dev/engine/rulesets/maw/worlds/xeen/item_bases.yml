@@ -65,6 +65,12 @@ bases:
   12657: [6, 0, 0, 58, 58]  # Celestial Aegis Plate; MAW base of 880 Noble Plate Armor
   12658: [6, 0, 0, 13, 13]  # Celestial Aegis Helmet; MAW base of 895 Mogred Helm
   12659: [6, 0, 0, 13, 13]  # Celestial Aegis Boots; MAW base of 1721 Ultimate Boots
+  12660: [6, 0, 0, 58, 58]  # Adamantine Paragon Plate; MAW base of 880 Noble Plate Armor
+  12661: [6, 0, 0, 14, 14]  # Adamantine Paragon Helmet; MAW base of 113 Dragon Helm
+  12662: [6, 0, 0, 14, 14]  # Adamantine Paragon Boots; MAW base of 136 Dragonning Boots
+  12663: [6, 0, 0, 64, 64]  # Volcanin Plate; MAW base of 98 Dragoning Plate
+  12664: [6, 0, 0, 15, 15]  # Volcanin Helmet; MAW base of 1695 Angelic Helm
+  12665: [6, 0, 0, 15, 15]  # Volcanin Boots; MAW base of 921 Paladin Boots
   12700: [1, 0, 0, 3, 15]  # Leatherbound Gloves; MAW base of 1712 Gauntlets
   12701: [2.25, 0, 0, 6, 15]  # Bronze Gauntlets; MAW base of 1713 Knight Gauntlets
   12702: [3.5, 0, 0, 8, 14]  # Coralweave Gauntlets; MAW base of 129 Steel Gauntlets
@@ -106,6 +112,10 @@ bases:
   12781: [2.25, 2, 0, 0, 0]  # Reinforced Nunchakas; MAW base of 853 Spiked Mace
   12782: [3.5, 2, 0, 0, 0]  # War Nunchakas; MAW base of 1654 Thunder Mace
   12783: [4.75, 2, 0, 0, 0]  # Master Nunchakas; MAW base of 69 Reverend Sceptre
+  12790: [1, 4, 1, 0, 0]  # Great Mace; MAW base of 6 Iron Two-Handed Sword
+  12791: [3.5, 4, 1, 0, 0]  # Heavy Morningstar; MAW base of 809 Great Sword
+  12792: [3.5, 4, 1, 0, 0]  # Dwarven Pulverizer; MAW base of 1609 Barbarian Flamberge
+  12793: [6, 4, 1, 0, 0]  # Sovereign Greatmace; MAW base of 810 Heroic Sword
   12830: [1, 3, 1, 0, 0]  # Bardiche; MAW base of 36 Two-Handed Axe
   12831: [2.25, 3, 1, 0, 0]  # Steel Bardiche; MAW base of 37 Footman's Axe
   12832: [3.5, 3, 1, 0, 0]  # Elite Bardiche; MAW base of 38 Minotaur War Axe
@@ -141,6 +151,8 @@ artifacts:
   12506: {drop: 0, base: weapon, dice: 5, two_handed: false, own_effects: true}  # Elder Long Bow
   12528: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Vespar's Staff
   12530: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Wyrmfang
+  12550: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Dawnbringer
+  12551: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # The Many-Jawed King
   12808: {drop: 0, base: weapon, dice: 2, two_handed: false, own_effects: true}  # Harmony
   12809: {drop: 0, base: weapon, dice: 2, two_handed: false, own_effects: true}  # Whisper
   12810: {drop: 0, base: weapon, dice: 2, two_handed: false, own_effects: true}  # Malice

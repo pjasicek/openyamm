@@ -1,0 +1,3 @@
+Saved all five tier A views, nine raw returns, the [review sheet](level_generation/creatures/rob_corrupted_elf_claude/references_hd/heads/masters_hf/a/selected_views_review.png), and [generation log with prompts](level_generation/creatures/rob_corrupted_elf_claude/references_hd/heads/masters_hf/a/generation_runs.json).
+
+**Alignment caveat:** The selected views are 1024 × 1024. The profile eyes remain approximately 12–18 pixels high. Generated outlines and alpha differ from the bases. Alpha conformance was left untouched as instructed.

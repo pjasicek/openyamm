@@ -676,6 +676,9 @@ struct GameplayPartySpellProjectileRequest
 {
     uint32_t casterMemberIndex = 0;
     uint32_t spellId = 0;
+    // The spell whose row gives the missile its object, impact object and sound: the cast's own spell when spellId is
+    // the one it casts as (castsAsSpellId); 0: spellId.
+    uint32_t lookSpellId = 0;
     uint32_t skillLevel = 0;
     SkillMastery skillMastery = SkillMastery::None;
     int damage = 0;
@@ -706,6 +709,10 @@ struct GameplayPartySpellProjectileRequest
     // What the caster's rules noted for its blast on a party (CombatRules::partyBlastFacts), filled on the caster's
     // own game.
     std::optional<PartyBlastFacts> partyBlast;
+    // The missile shatters where it ends into one shard per damage here, each rolled at the cast (Ice Blast's ball
+    // and its projectileCount shards); empty: it strikes as itself. A set bit: that shard's damage was a critical hit.
+    std::vector<int> falloutDamages;
+    uint32_t falloutCriticalMask = 0;
 };
 
 enum class GameplayProjectileVisualMode
@@ -1811,6 +1818,12 @@ public:
         return false;
     }
     virtual bool castPartySpellProjectile(const GameplayPartySpellProjectileRequest &request) = 0;
+    // While a spell that casts as another is cast (PartySpellSystem::castSpell): the spell cast, whose look the cast's
+    // world effects wear (impacts on creatures, marks of its debuffs; spellLookFor); 0 after the cast.
+    virtual void setCastLookSpellId(uint32_t lookSpellId)
+    {
+        (void)lookSpellId;
+    }
     virtual bool applyPartySpellToActor(
         size_t actorIndex,
         uint32_t spellId,

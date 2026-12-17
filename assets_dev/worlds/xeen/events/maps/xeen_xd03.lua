@@ -260,7 +260,7 @@ RegisterEvent(26, "The shaft head: the hills north of Vertigo", function()
         evt.StatusText("The hatch is barred from outside until the shaft's counterweight runs free.", 6)
         return
     end
-    evt.MoveToMap(-1024, 17565, 1500, 1536, 0, 0, 0, 0, "xeen_x1.odm")
+    evt.MoveToMap(-1024, 17565, 1436, 1536, 0, 0, 0, 0, "xeen_x1.odm")
     evt.StatusText("You push up the hatch: daylight, wind and the hills north of Vertigo.", 6)
 end, "The shaft head: the hills north of Vertigo")
 

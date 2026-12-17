@@ -1,0 +1,41 @@
+# Pins 009/117 (p11): in turn-based mode a party shot the queue waits on vanished only past 5120 (MM8's turn-based
+# object range), so in MM9 a Fire Bolt hit monsters 3800-5120 away, past the HUD's green line, which real time refuses
+# (party_hit_reach.yml). The world's party hit reach (MM9 3800) now holds turn-based shots too
+# (GameplayProjectileService: the shorter of the two). Isle of Ashes' sea floor, as in party_hit_reach.yml.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/party_hit_reach_turn_based.yml --scenario-no-color
+id: mm9.party_hit_reach_turn_based
+title: "MM9 turn-based: a party Fire Bolt stops at the 3800 hit reach, not at 5120"
+world: mm9
+mode: faithful
+tags: [mm9, combat, turn_based, projectiles]
+steps:
+  - new_game_flow:
+      start_map: isleofashes.blv
+  - setup_shortcut: {kind: immortal, value: true}
+  - cast_spell: {member_index: 0, spell_id: 27, skill: 10, mastery: 3}
+  # Beyond the reach: 4100 north of the party.
+  - set_pose: {map: isleofashes.blv, x: 9096, y: -13000, z: -985, yaw_degrees: 90, pitch: 0}
+  - spawn_actor: {monster_id: 9131, x: 9000, y: -8900, z: -985}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true}}
+  - cast_spell: {member_index: 0, spell_id: 2, skill: 10, mastery: 3, actor_index: last}
+  - advance_runtime: {seconds: 4}
+  - assert:
+      actor_count: {name: Horde Leader, hurt: true, max: 0}
+  - press_action: combat
+  - advance_runtime: {seconds: 1}
+  # Within the reach: 3300 south of the party at the sea's north end, far from the first.
+  - set_pose: {map: isleofashes.blv, x: 9096, y: 2000, z: -985, yaw_degrees: -90, pitch: 0}
+  - spawn_actor: {monster_id: 9131, x: 9000, y: -1300, z: -985}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true}}
+  - cast_spell: {member_index: 0, spell_id: 2, skill: 10, mastery: 3, actor_index: last}
+  - advance_runtime: {seconds: 4}
+  - assert:
+      actor_count: {name: Horde Leader, hurt: true, min: 1, max: 1}

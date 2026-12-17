@@ -1298,12 +1298,14 @@ msgstr "Uscita dall'Atrio del Baratro"
 msgid "Enter the Pit"
 msgstr "Entrata nel Baratro"
 
-#: assets_dev/worlds/mm7/world.yml:25
+#: assets_dev/worlds/mm7/world.yml:28
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
-msgstr "Recuperato l’Oscillatore dimensionale, il Portale degli Antichi è aperto. La guerra per l’eredità degli Antichi è finita, Harmondale si erge fiera tra i regni e Antagarich guarda a un futuro più luminoso."
+msgstr ""
+"Recuperato l’Oscillatore dimensionale, il Portale degli Antichi è aperto. La guerra per l’eredità degli Antichi è finita, Harmondale si erge fiera tra i regni e Antagarich guarda a un futuro più luminoso."
 
-#: assets_dev/worlds/mm7/world.yml:30
+#: assets_dev/worlds/mm7/world.yml:33
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
-msgstr "Recuperato l’Oscillatore dimensionale, la Forgia del Cielo arde di nuovo nelle profondità del Baratro, e le sue antiche armi rispondono all’Oscurità e ai signori di Harmondale che l’hanno servita. Antagarich non dimenticherà il nuovo potere che sorge al suo interno."
+msgstr ""
+"Recuperato l’Oscillatore dimensionale, la Forgia del Cielo arde di nuovo nelle profondità del Baratro, e le sue antiche armi rispondono all’Oscurità e ai signori di Harmondale che l’hanno servita. Antagarich non dimenticherà il nuovo potere che sorge al suo interno."

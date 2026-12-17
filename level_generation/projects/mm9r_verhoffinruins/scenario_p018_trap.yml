@@ -1,0 +1,124 @@
+# Pin 018 (output/pins_fb/p11_20261217/mm9_gameplay_findings.md): the torture chamber's door shooters (DoorShooter0/1,
+# verhoffinruins.lua handlers 204 and 156). The script reads the leaves' real states (evt.GetDoorState), so a leaf
+# that closed by itself (CloseWaitTime 8 s) counts as shut; the shooters fire along MM9's fixed line (+x, east across
+# the chamber), not at the party; a save with ShootersOn = 1 and both leaves shut loads with the shooters off.
+#   ./build/game/openyamm --asset-root "$PWD/assets_dev" --headless-run-scenario \
+#       level_generation/projects/mm9r_verhoffinruins/scenario_p018_trap.yml --scenario-no-color
+# Door ids: TortureChamberDoor1 (leaf 1, "off") 65, TortureChamberDoor0 (leaf 0, "on") 66.
+id: mm9r_verhoffinruins.p018_trap
+title: "Pin 018: the torture door's shooters follow the leaves' real states"
+world: mm9
+mode: faithful
+tags: [mm9, verhoffinruins]
+steps:
+  - new_game_flow:
+      start_map: verhoffinruins.blv
+      ruleset: {id: maw, difficulty: maw, progression: free}
+  - play_lua: {source: "clear_hostiles(60000)"}
+  - set_pose: {map: verhoffinruins.blv, x: -4150, y: -3727, z: -328, yaw_degrees: 180, pitch: 0}
+  - note: {text: "The pentagram solved: TortureChamberDoor1 opens (its OpenTrigger: shooters off), then closes by itself."}
+  # Leaf1Open = 1: what the puzzle's end recorded in the old script (it fails here: ShootersOn 1 for good); the
+  # script now reads the doors and ignores it.
+  - lua_event: {source: "evt.SetMapVar('PuzzleSolved', 1); evt.SetMapVar('Leaf1Open', 1); evt.SetDoorState(65, DoorAction.Open)"}
+  - advance_runtime: {seconds: 2}
+  - assert: {mechanism: {id: 65, state: open}}
+  - advance_runtime: {seconds: 12}
+  - assert: {mechanism: {id: 65, state: closed}}
+  - note: {text: "A click opens both shut leaves: on, then off (MM9's order). The shooters stay off (was: on for good)."}
+  - execute_event: {id: 204}
+  - advance_runtime: {seconds: 2}
+  - assert: {mechanism: {id: 65, state: open}}
+  - assert: {mechanism: {id: 66, state: open}}
+  - assert: {state_dump_named_map_var: {name: ShootersOn, value: 0}}
+  - set_pose: {map: verhoffinruins.blv, x: -5800, y: -3666, z: -328, yaw_degrees: 180, pitch: 0}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 30}
+  - assert: {state_dump_named_map_var: {name: ShotsFired, value: 0}}
+  - assert: {party_health: {full: true}}
+  - assert: {mechanism: {id: 65, state: closed}}
+  - assert: {mechanism: {id: 66, state: closed}}
+  - note: {text: "MM9's trap: leaf 1 open, a click opens leaf 0 (on) and shuts leaf 1: the shooters fire down their line."}
+  - lua_event: {source: "evt.SetDoorState(65, DoorAction.Open)"}
+  - advance_runtime: {seconds: 2}
+  - assert: {mechanism: {id: 65, state: open}}
+  - execute_event: {id: 204}
+  - advance_runtime: {seconds: 2}
+  - assert: {mechanism: {id: 66, state: open}}
+  - assert: {state_dump_named_map_var: {name: ShootersOn, value: 1}}
+  - note: {text: "Off the shooters' line (south of it) the bolts pass by: no hit in 5 s of shots (a hit shows for 0.25 s)."}
+  - set_pose: {map: verhoffinruins.blv, x: -5800, y: -4300, z: -328, yaw_degrees: 180, pitch: 0}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {party_health: {full: true}}
+  - assert: {state_dump_named_map_var: {name: Shot, value: 1}}
+  - note: {text: "On DoorShooter0's line the bolts strike the party."}
+  - set_pose: {map: verhoffinruins.blv, x: -5800, y: -3666, z: -328, yaw_degrees: 180, pitch: 0}
+  - advance_runtime: {seconds: 6}
+  - assert: {combat_log: {taken_min: 1}}
+  - advance_runtime: {seconds: 2}
+  - note: {text: "Both leaves shut by themselves; the next click opens both (on, then off) and the shots stop."}
+  - advance_runtime: {seconds: 12}
+  - assert: {mechanism: {id: 65, state: closed}}
+  - assert: {mechanism: {id: 66, state: closed}}
+  - execute_event: {id: 204}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_named_map_var: {name: ShootersOn, value: 0}}
+  - lua_event: {source: "evt.SetMapVar('ShotsAtOff', evt.GetMapVar('ShotsFired', 0))"}
+  - advance_runtime: {seconds: 30}
+  - lua_event: {source: "evt.SetMapVar('ShotsAfterOff', evt.GetMapVar('ShotsFired', 0) - evt.GetMapVar('ShotsAtOff', 0))"}
+  - assert: {state_dump_named_map_var: {name: ShotsAfterOff, value: 0}}
+  - note: {text: "An old save: ShootersOn = 1 and the old leaf record with both leaves shut loads with the shooters off."}
+  - assert: {mechanism: {id: 65, state: closed}}
+  - assert: {mechanism: {id: 66, state: closed}}
+  - lua_event: {source: "evt.SetMapVar('ShootersOn', 1); evt.SetMapVar('Leaf0Open', 1); evt.SetMapVar('Leaf1Open', 1)"}
+  - assert: {state_dump_named_map_var: {name: ShootersOn, value: 1}}
+  - save_game: {name: p018_stuck}
+  - load_game: {name: p018_stuck}
+  - advance_runtime: {seconds: 1}
+  - assert: {state_dump_named_map_var: {name: ShootersOn, value: 0}}
+  - assert: {state_dump_named_map_var: {name: Leaf0Open, value: 0}}
+  - assert: {state_dump_named_map_var: {name: Leaf1Open, value: 0}}
+  - note: {text: "A save with leaf 0 open keeps its shooters on (MM9's state; the fix-up touches only a shut door)."}
+  - lua_event: {source: "evt.SetDoorState(66, DoorAction.Open); evt.SetMapVar('ShootersOn', 1)"}
+  - advance_runtime: {seconds: 1}
+  - save_game: {name: p018_open}
+  - load_game: {name: p018_open}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_named_map_var: {name: ShootersOn, value: 1}}

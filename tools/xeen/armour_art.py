@@ -50,15 +50,20 @@ ICON_BOX = {'armor': (206, 206), 'helm': (144, 144), 'boots': (144, 144),
             'belt': (150, 90), 'ring': (64, 64), 'amulet': (88, 88), 'wakazashi': (64, 258), 'nunchakas': (120, 258),
             # The third delivery's weapons (D-249); the Xeen Slayer Sword keeps Iron Feather's 1x6 footprint.
             'bardiche': (150, 532), 'flamberge': (120, 464), 'glaive': (134, 576), 'naginata': (134, 576),
-            'katana': (90, 368), 'staff': (154, 576), 'slayer_sword': (90, 378)}
+            'katana': (90, 368), 'staff': (154, 576), 'slayer_sword': (90, 378),
+            # The fourth delivery's two-handed maces (D-255): 2x8 cells, like the bardiches' height.
+            'great_mace': (154, 532)}
 # The accessories (U-21): their kinds and which of them have paper-doll layers. The engine draws a worn cloak from
 # <icon>v<n>a only, and doll types 2 and 3 (minotaur, troll) from variant 1 (GameplayScreenRuntime
 # usesAlternateCloakEquippedVariant): the contributor's v1, v2, v5 become v1a, v2a, v5a, and types 2 and 3 place the
 # v1 layer top-centre on the box of the contributor's own v3 / v4 drawing (D-247). Belts are v1-v5 as delivered.
-ACCESSORY_KINDS = ('gauntlets', 'small_shield', 'large_shield', 'cloak', 'belt', 'ring', 'amulet', 'wakazashi',
-                   'nunchakas', 'bardiche', 'flamberge', 'glaive', 'naginata', 'katana', 'staff', 'slayer_sword')
+ACCESSORY_KINDS = SLOTS + ('gauntlets', 'small_shield', 'large_shield', 'cloak', 'belt', 'ring', 'amulet', 'wakazashi',
+                   'nunchakas', 'bardiche', 'flamberge', 'glaive', 'naginata', 'katana', 'staff', 'slayer_sword',
+                   'great_mace')
 DOLL_KINDS = ('cloak', 'belt')
-SLAYER_SWORD = 12500  # the Xeen Slayer Sword's own picture (D-249 Q5)
+# Accessory ids: the deliveries' normal items and artifacts 12700-12899, and the own-art artifacts 12500-12599 (the
+# Xeen Slayer Sword's picture, D-249 Q5; the fourth delivery's artifacts and Concordia 12521, D-255).
+ACCESSORY_ID_RANGES = (range(12500, 12600), range(12700, 12900))
 CLOAK_DRAWN = (0, 1, 4)   # doll types whose own cloak layer the engine draws
 CLOAK_ON_V1 = (2, 3)      # doll types the engine draws with variant 1
 ICON_OPAQUE = 240         # an icon pixel at or above this alpha is made opaque (Kensei's body is 247)
@@ -149,6 +154,32 @@ def doll_layers(folder: Path, prefix: str, slot: str, where: str) -> dict[int, d
     return layers
 
 
+def install_worn(writer: Writer, report: dict, folder: Path, icon_file: str, doll: str, slot: str, identifier: int,
+                 where: str) -> list[list[int]]:
+    """One worn armour, helm or boots piece: its icon and its doll layers; returns its doll offsets."""
+    name = f'xeen_item_{identifier}'
+    icon, icon_stats = clean_alpha(Image.open(folder / icon_file))
+    icon = icon.crop(icon.getbbox())
+    icon.thumbnail(ICON_BOX[slot], Image.Resampling.LANCZOS)
+    writer.put(ICON_ROOT / f'{name}.png', png_bytes(icon))
+    report[name] = {'icon': list(icon.size), **{f'icon_{k}': v for k, v in icon_stats.items()}}
+
+    points = [[0, 0] for _ in range(6)]
+    for doll_type, poses in doll_layers(folder, doll, slot, where).items():
+        cleaned = {suffix: clean_alpha(image) for suffix, image in poses.items()}
+        boxes = [image.getbbox() for image, _ in cleaned.values() if image.getbbox()]
+        if not boxes:
+            raise xeenlib.BuildError(f'{where}: {doll}v{doll_type + 1} is empty')
+        box = even_box((min(b[0] for b in boxes), min(b[1] for b in boxes),
+                        max(b[2] for b in boxes), max(b[3] for b in boxes)), CANVAS)
+        points[doll_type] = [box[0] // TIER, box[1] // TIER]
+        for suffix, (image, stats) in cleaned.items():
+            layer = f'{name}v{doll_type + 1}{suffix}'
+            writer.put(ICON_ROOT / f'{layer}.png', png_bytes(image.crop(box)))
+            report[layer] = {'box': list(box), **stats}
+    return points
+
+
 def install(check: bool) -> dict:
     manifest = xeenlib.load_yaml(MANIFEST)
     source_root = xeenlib.ROOT / manifest['source_root']
@@ -159,31 +190,9 @@ def install(check: bool) -> dict:
     for spec in manifest['sets']:
         folder = source_root / spec['folder']
         for slot in SLOTS:
-            where = f"armour_art.yml set {spec['n']} {slot}"
-            art = spec[slot]
             identifier = item_id(spec['n'], slot)
-            name = f'xeen_item_{identifier}'
-
-            icon, icon_stats = clean_alpha(Image.open(folder / art['icon']))
-            icon = icon.crop(icon.getbbox())
-            icon.thumbnail(ICON_BOX[slot], Image.Resampling.LANCZOS)
-            writer.put(ICON_ROOT / f'{name}.png', png_bytes(icon))
-            report[name] = {'icon': list(icon.size), **{f'icon_{k}': v for k, v in icon_stats.items()}}
-
-            points = [[0, 0] for _ in range(6)]
-            for doll_type, poses in doll_layers(folder, art['doll'], slot, where).items():
-                cleaned = {suffix: clean_alpha(image) for suffix, image in poses.items()}
-                boxes = [image.getbbox() for image, _ in cleaned.values() if image.getbbox()]
-                if not boxes:
-                    raise xeenlib.BuildError(f"{where}: {art['doll']}v{doll_type + 1} is empty")
-                box = even_box((min(b[0] for b in boxes), min(b[1] for b in boxes),
-                                max(b[2] for b in boxes), max(b[3] for b in boxes)), CANVAS)
-                points[doll_type] = [box[0] // TIER, box[1] // TIER]
-                for suffix, (image, stats) in cleaned.items():
-                    layer = f'{name}v{doll_type + 1}{suffix}'
-                    writer.put(ICON_ROOT / f'{layer}.png', png_bytes(image.crop(box)))
-                    report[layer] = {'box': list(box), **stats}
-            offsets[identifier] = points
+            offsets[identifier] = install_worn(writer, report, folder, spec[slot]['icon'], spec[slot]['doll'], slot,
+                                               identifier, f"armour_art.yml set {spec['n']} {slot}")
 
     accessory_root = xeenlib.ROOT / manifest['accessories_root']
     for spec in manifest.get('accessories') or []:
@@ -191,9 +200,13 @@ def install(check: bool) -> dict:
         where = f'armour_art.yml accessory {identifier}'
         if kind not in ACCESSORY_KINDS:
             raise xeenlib.BuildError(f'{where}: kind {kind!r} is not one of {ACCESSORY_KINDS}')
-        if identifier in offsets or not (12700 <= identifier <= 12899 or identifier == SLAYER_SWORD):
-            raise xeenlib.BuildError(f'{where}: accessory ids are 12700-12899 and {SLAYER_SWORD}, each once')
+        if identifier in offsets or not any(identifier in id_range for id_range in ACCESSORY_ID_RANGES):
+            raise xeenlib.BuildError(f'{where}: accessory ids are 12500-12599 and 12700-12899, each once')
         folder = accessory_root / spec['folder']
+        if kind in SLOTS:
+            offsets[identifier] = install_worn(writer, report, folder, spec['icon'], spec['doll'], kind, identifier,
+                                               where)
+            continue
         name = f'xeen_item_{identifier}'
         icon, icon_stats = clean_alpha(Image.open(folder / spec['icon']))
         rgba = np.array(icon)

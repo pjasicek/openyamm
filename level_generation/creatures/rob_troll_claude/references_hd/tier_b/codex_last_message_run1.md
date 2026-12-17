@@ -1,0 +1,4 @@
+Created [00_three_quarter.png](/home/pjasicek/github/OpenYAMM/level_generation/creatures/rob_troll_claude/references_hd/tier_b/00_three_quarter.png) and [generation_runs.json](/home/pjasicek/github/OpenYAMM/level_generation/creatures/rob_troll_claude/references_hd/tier_b/generation_runs.json). Both raw drafts are retained; draft 1 was selected with alpha IoU 0.9744 versus 0.9676. Alpha is unchanged and the selected/raw files are byte-identical.
+
+Skipped: RUN 2, contact sheet, builds, and model work.  
+Risk: the generated silhouette is not pixel-identical to the base; maximum measured outward deviation is 7.8 px.

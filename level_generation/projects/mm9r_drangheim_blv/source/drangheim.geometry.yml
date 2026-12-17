@@ -567,6 +567,7 @@
     "TRIGGER_opaque_r01",
     "TRIGGER_cog20057_r01",
     "STATIC_glass0_r01",
+    "STATIC_glass1_r01",
     "TRIGGER_barrier_r01",
     "MECH_Door0",
     "MECH_RotatingDoor0",
@@ -711,7 +712,8 @@
     "LIGHT_fire_Fire1",
     "LIGHT_fire_Fire2",
     "LIGHT_fire_Fire3",
-    "LIGHT_fire_Fire4"
+    "LIGHT_fire_Fire4",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 20
   }
@@ -1025,6 +1027,13 @@
     "untouchable"
    ],
    "cog_number": 23196
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [

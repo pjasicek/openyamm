@@ -551,8 +551,8 @@ TEST_CASE("first-person arms select the race skin on both hands and forearms")
         FirstPersonViewModel::packagedModelPath({}));
     REQUIRE_MESSAGE(loaded, loaded.error);
     const Engine::ModelAsset &arms = *loaded.asset;
-    const std::array<std::string, 12> skins = {
-        "", "vampire", "darkelf", "minotaur", "troll", "", "", "", "goblin", "", "", "goblin"};
+    const std::array<std::string, 13> skins = {
+        "", "vampire", "darkelf", "minotaur", "troll", "", "", "", "goblin", "", "", "goblin", "kreegan"};
     for (uint32_t race = 0; race < skins.size(); ++race)
     {
         CAPTURE(race);

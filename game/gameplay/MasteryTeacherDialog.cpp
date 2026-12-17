@@ -171,7 +171,11 @@ int masteryTeacherCost(const std::string &skillName, SkillMastery targetMastery)
             || canonicalSkill == "EarthMagic"
             || canonicalSkill == "SpiritMagic"
             || canonicalSkill == "MindMagic"
-            || canonicalSkill == "BodyMagic")
+            || canonicalSkill == "BodyMagic"
+            || canonicalSkill == "Hellfire"
+            || canonicalSkill == "Void"
+            || canonicalSkill == "Brood"
+            || canonicalSkill == "Dominion")
         {
             return 1000;
         }

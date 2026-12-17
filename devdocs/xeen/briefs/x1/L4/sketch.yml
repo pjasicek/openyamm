@@ -106,7 +106,7 @@ heights:
       height: 1152
       slope: 1
       notes: "level land under thing:way_in_dress_20 (common/level_pads.py); level land under Campfire (common/level_pads.py)"
-    - polygon: [[60, 39], [62, 39], [62, 41], [60, 41]]
+    - polygon: [[59, 39], [61, 39], [61, 41], [59, 41]]
       height: 1152
       slope: 1
       notes: level land under Well (common/level_pads.py)
@@ -133,6 +133,14 @@ heights:
       unit: 32
       rows: [[43, 43, 43]]
       notes: "D-219: the orc caves' throat"
+    - at: [81, 31]
+      unit: 32
+      rows: [[43, 43, 43], [43, 43, 43]]
+      notes: "F101: the orc caves' apron"
+    - at: [61, 29]
+      unit: 32
+      rows: [[44, 44, 44], [44, 44, 44]]
+      notes: "F101: the shaft head's apron"
 water:
   bodies:
     - id: water:delta
@@ -1273,11 +1281,11 @@ scatter:
   - id: scatter:town_trees
     decoration: 7tree16
     count: 1
-    circle: {at: [59.68, 39.25], r: 0.25}
+    circle: {at: [59.18, 40.61], r: 0.25}
   - id: scatter:town_trees
     decoration: 7tree13
     count: 1
-    circle: {at: [58.71, 41.52], r: 0.25}
+    circle: {at: [60.3, 41.24], r: 0.25}
   - id: scatter:town_trees
     decoration: 7tree16
     count: 1
@@ -1871,7 +1879,7 @@ structures:
       - text: Cool water.
   - id: thing:well_northeast
     kind: well
-    at: [60.7, 40.3]
+    at: [60.3, 40.35]
     frame: {height: 224, roof: gable, roof_height: 64}
     title: Well
     effects:
@@ -1932,7 +1940,7 @@ structures:
     title: Market stall
   - id: thing:shed_ne
     kind: building
-    at: [60.4, 38.95]
+    at: [60, 38.95]
     size: [1, 0.75]
     turn: 0
     kit: poor
@@ -2047,7 +2055,7 @@ structures:
     decoration: 7dec21
   - id: thing:prop_14
     kind: decoration
-    at: [60.3, 39.6]
+    at: [59.75, 39.5]
     decoration: 7dec11
   - id: thing:prop_15
     kind: decoration
@@ -2236,7 +2244,7 @@ structures:
     size: [1024, 1024]
     height: 448
     textures: {door: 7solid01, shell: cnb}
-    floor: 1472
+    floor: 1408
     title: The Clan King's shaft
     into: {map: xeen_xd03.blv, at: [4288, 7168, 1216], facing: 1024}
     condition: {qbit: 110031}
@@ -2247,7 +2255,7 @@ structures:
     form: wedge
   - id: thing:witch_tower_door
     kind: doorway
-    at: [88, 82.4]
+    at: [88, 82.62]
     turn: 180
     height: 352
     width: 192
@@ -2507,8 +2515,7 @@ structures:
     decoration: 7dec16
   - id: thing:way_in_dress_33
     kind: decoration
-    at: [60.65, 28.8]
-    raise: -23
+    at: [61.25, 29.35]
     decoration: 7dec16
   - id: thing:way_in_dress_34
     kind: decoration
@@ -2596,8 +2603,8 @@ structures:
     kit: stone
     facing: s
     parts:
-      - {id: base, shape: round, at: [1024, 1024], radius: 640, sides: 10, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 768, windows: none, roof: none}
-      - {id: mid, shape: round, at: [1088, 960], radius: 544, sides: 10, bottom: 768, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 768, windows: alternate, roof: none}
+      - {id: base, shape: round, at: [1024, 1024], radius: 640, sides: 10, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 768, windows: none, roof: flat}
+      - {id: mid, shape: round, at: [1088, 960], radius: 544, sides: 10, bottom: 768, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 768, windows: alternate, roof: flat}
       - {id: top, shape: round, at: [1152, 896], radius: 480, sides: 10, bottom: 1536, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, roof: xtslate, trim: xvbeam, wall: xvtwall, window: xvtwall}, wall_height: 640, windows: none, roof: cone, roof_pitch: 70}
     door: none
     title: The Witch Tower

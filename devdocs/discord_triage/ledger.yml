@@ -5873,13 +5873,13 @@ items:
   notes: Owner confirmed it is on his backlog.
 - id: OY-302
   kind: bug
-  status: open
+  status: done
   title: Ice Blast behaves like Poison Spray
   summary: Ice Blast fans out like Poison Spray instead of flying as one ball that bursts into shards.
   tags:
   - spells
   reported: '2026-11-02'
-  updated: '2026-11-07'
+  updated: '2026-12-17'
   sources:
   - https://discord.com/channels/1563263436400623696/1563532826832535633/1566626398330683423
   - https://discord.com/channels/1563263436400623696/1563532826832535633/1566635139998416907
@@ -5895,6 +5895,10 @@ items:
     not used for gameplay. The fan behaviour has been there since early versions. Some players prefer it. Recommendation:
     Implement the original: a single projectile that spawns ricocheting fallout shards on impact. Confirm with the user first,
     since players like the shotgun version; the Blaster Shotgun reuses this arc.'
+  resolution: 'Ruled by the deciders for pin 016 of archive p11 (Q3): one ball (object 3090) that shatters where it strikes
+    into its projectileCount shards (3092), each rolled at the cast under the caster''s rules, ricocheting off walls
+    (Death Blossom''s fallout path made general: GameplayProjectileService::falloutObjects, buildFalloutSpawnRequests).
+    Poison Spray and the Blaster fan are unchanged. Scenario mm9/ice_blast_shatters.yml; not yet committed.'
 - id: OY-303
   kind: bug
   status: done

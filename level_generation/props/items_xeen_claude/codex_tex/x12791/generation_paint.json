@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit image 1 paint_mask_guide.png only. Lock its alpha pixel for pixel. Transparent 1536x2048 portrait 3:4 PNG. Recolor only existing grey pixels in place. Image 2 design_reference.png supplies surface detail only and image 3 icon_x8.png supplies colors only. Ignore their backgrounds and proportions. No redesign, zoom or layout change.\nPreserve huge transparent spaces. 3 columns x 4 rows of 512px square cells. Ten tiny silhouettes. Row 1: two small end-on spiky balls at (256,256) and (768,256), diameter 154px including spikes, foreshortened stub on first. Third view head (1132,256) shaft extending slightly down-right to (1503,322). Row 2: left view head (403,768) shaft extending down-left to (33,835), center upright view head (768,620) butt (767,991), right blank. Shafts only 22 pixels thick. Rows 3 and 4 exact duplicates offset 1024px down, rightmost cell row 4 blank.\nTop half only: unlit albedo of heavy morningstar. Weathered dark warm iron sphere, sharp faceted iron spikes, tiny rivets and engraved metalwork matching reference. Two oxblood dark red leather wrapped grip sections separated by fluted iron sleeve and riveted iron bands, pointed iron pommel. No lighting, shadows, AO, reflections, hot highlights, glow, ground, outlines, text or grid.\nBottom half only: flat material ID stencil. Pure solid #FF0000 red entire spiked balls and ALL iron including bands and butt. Pure solid #00FF00 green only leather grip segments. No gradients, shading, outlines, texture, detail or color blending whatsoever in bottom half. Keep all gaps and empty areas fully alpha transparent.",
+  "inputs": [
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12791/paint_mask_guide.png",
+      "sha256": "c109c71e11bc1e4bab3f0e2ae8ea4beb61a3861b5e9eab43c12c0ab0af42e996"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12791/design_reference.png",
+      "sha256": "b34182f44916a116bedd35d4b416fd3bd8423377ee326e3075b913945b989f59"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12791/icon_x8.png",
+      "sha256": "e4ec67bfaa8d38f453c3068b96ca55df3cdc03c2ea9a4acfde0a7594a4b7693f"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a283b8-bc58-75b2-ab0e-adbcd1fa8b77/exec-12d14a10-46f7-4006-8af2-2899fcf820b5.png",
+  "output": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12791/paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

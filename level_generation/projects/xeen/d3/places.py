@@ -927,8 +927,20 @@ def fruit_huts(S):
     for key, at, title, stat, cond, text, boon, shape, dress in huts:
         bit = player_bit('fruit_%s' % key)
         b = {'id': 'thing:%s_hut' % key, 'at': [at[0] - shape['size'][0] / 2, at[1] - shape['size'][1] / 2],
-             'kit': 'poor', 'door': 'none', 'title': title}
+             'kit': 'poor', 'title': title}
         b.update(shape)
+        # D-250 (2026-12-17, town_fit_check buildings.no_door): a closed hut shows its kit's door, opening nothing (a
+        # locked door, D-189), on the side of its basket ("by the door"); a round hut's door on its first facet
+        hut = b['parts'][0]
+        if hut.get('shape') == 'round':
+            b['door'] = {'part': hut['id']}
+        else:
+            off = (dress[1][1][0] - at[0], dress[1][1][1] - at[1])
+            # with a stoop up to its sill (F100, town_fit_check doors.high_sill: the fig hut's sill stood 36 over the
+            # ground before it)
+            b['door'] = {'part': hut['id'], 'wall': ('e' if off[0] > 0 else 'w') if abs(off[0]) > abs(off[1])
+                         else ('s' if off[1] > 0 else 'n'),
+                         'step': {'depth': 96, 'height': 0, 'front': -48, 'overhang': 16}}
         S(b)
         click = {'id': 'thing:%s_basket' % key, 'kind': 'decoration', 'decoration': dress[1][0],
                  'at': [round(dress[1][1][0], 3), round(dress[1][1][1], 3)], 'title': title}

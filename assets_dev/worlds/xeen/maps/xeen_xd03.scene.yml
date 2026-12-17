@@ -1159,7 +1159,7 @@ pulsing_lights:
     radius: [600, 600, 1.3, 0.6]
     start_on: true
   - key: 40009
-    position: [3500, 3700, -400]
+    position: [3420, 3700, -400]
     color: [255, 150, 70]
     intensity: [0.8, 1, 1.3, 0.9]
     radius: [600, 600, 1.3, 0.9]
@@ -1207,7 +1207,7 @@ pulsing_lights:
     radius: [700, 700, 0.2, 0.66]
     start_on: true
   - key: 40031
-    position: [-60, 1840, -544]
+    position: [60, 1880, -544]
     color: [90, 150, 255]
     intensity: [0.4, 1, 0.2, 0.5]
     radius: [700, 700, 0.2, 0.5]

@@ -1,0 +1,19 @@
+# spider close-up review
+
+Sheets judged: head, feet, body, attack_strip, motion_misc of spider_a (rob_spider), spider_b and spider_c
+(rob_spider_widow); raw panels opened where noted (crops in `review_work/`). Accepted departures not repeated here
+(`rob_spider_claude/n/README.md`): the Run2/Sprint leg brush near the hip, the corpse on its back, tarsi crossing in
+3 of 25 Death frames, B/C's large abdomen.
+
+| # | Severity | Tier(s) | Sheet, panel | What | Likely cause | Fix |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | visible | spider_b, spider_c | head front/quarter; body front/back (`review_work/b_hf_top.png`, `b_hq_top.png`, `b_front.png`) | The widow's pedicel is a long straight-walled light-grey "stalk" between cephalothorax and abdomen, seen from the front (the player's usual view). Its face is a flat, unshaded, lighter panel with sawtooth spikes where it meets the abdomen surface, plus cream specks (A's paint) at the spike tips. Maestro's xm1203/xm1204 abdomen sits straight against the cephalothorax with no stalk | mesh (abd_variant scale 1.3/1.8/1.75, pitched 20° and raised 3.5 cm about the pedicel, stretches the 3 cm Thorax->Abdomen blend band into a tube; the abdomen's front cap intersects it) | In `abd_variant.py` scale and pitch the abdomen piece about its own front cap, not the pedicel, and move it forward so it meets the cephalothorax; or keep the blend band at rest scale and repaint the band with the abdomen ramp; then check the front view against xm1203. **fixed (F4, 2f7369e2). Refitted the abdomen and tucked the upper waist rim on both widow skins. See the `review/shots_f4/` comparisons in the Spider project.** |
+| 2 | minor | spider_a | head quarter (`review_work/a_hq_pedicel.png`) | A small see-through triangular gap (background grey shows) at the join between the rear of the cephalothorax and the abdomen | mesh (rigid pieces not closed at the pedicel) | Close the gap: extend the pedicel blend 1-2 cm or add a small filler cap under the abdomen's front |
+| 3 | minor | spider_b, spider_c | head quarter, upper femur at the knee (`review_work/b_hq_knee.png`) | Femur end next to the knee ball has a ragged, torn-looking paint rim and a lighter scuffed patch, from A's cream/black knee band carried through the ramp | paint | Feather the leg region's band edge at the knee in the region mask (or flatten that band before the ramp) |
+| 4 | minor | spider_b | body front/right (`review_work/b_front.png`, `b_right.png`) | A's violet-and-cream blotch checker ghosts through the plain black abdomen as faint lighter round patches | paint (shared base luminance under the ramp) | Low-pass or flatten the abdomen region's luminance for the B ramp (C already has its own base) |
+| 5 | minor | spider_b, spider_c | motion_misc Dead quarter/right | The corpse rests on the large abdomen with the cephalothorax and the fan of straight legs held up above it; the legs are nearly straight (about 1.2x body length up), not curled over the body as the README's corpse fold intends | clip (corpse_fold tuned on A's small abdomen; widow abdomen props the body) | Raise FOLD/FOLD_T for the widow clips so the legs curl, and pitch the corpse so the cephalothorax touches the floor |
+| 6 | minor | spider_a, spider_b, spider_c | attack_strip quarter 0.429 s (contact) | At contact one raised front leg stands vertical with its tibia hanging straight down in front of the abdomen (reads as a broken leg in the quarter view) | clip (MM6 attack deltas on 3x longer legs, ATTACK_AMP 1.15) | Bend the raised leg's tibia forward toward the target at the contact frames |
+
+No feet through the floor or floating in Standing, Walk2 or Attack (tips on the floor line in every feet and walk
+panel), no fang or mandible faults (fangs attached to the chelicerae and painted correctly in all three tiers), no
+leg seen entering the abdomen in Walk2 or Attack, abdomen follows the thorax smoothly through the strike.

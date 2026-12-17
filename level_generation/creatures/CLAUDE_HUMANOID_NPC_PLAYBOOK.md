@@ -179,6 +179,18 @@ Every arm, wrist, hand and prop fault was measurable before the user saw it. Bef
    clips from behind.
 2. **Prop in the fist, from the item art**, grip solved per finger; check the prop direction against the forearm
    for the weapon type (blade ~90°; a spear along the thrust needs the underhand carry above).
+   **Grip gate: a closed fist covers the front of the handle** (Rise of Baa audit lane F1, 2026-12-12). Wrap angles
+   and finger-to-handle gaps passed loose hooks: the brute goblin's fist (wraps 116-159°, haft 3.6 cm off the palm)
+   and the swordsman's (fingertips under the grip, palm flat above it) both passed and read as open hands from the
+   palm side. `rise_of_baa/scripts/grip_audit_gate.py` now fails a frame whose front cover (share of the handle's
+   far side, 40-140° round it between the outer finger roots, with long-finger skin on it) is below
+   `--min-front-cover 35`. Calibration on Standing: swordsman before 29.3 and brute goblin 32.6 fail; mm6_bar1 47.0,
+   crusader 85.4, titan 50.0, skeleton 43.6, recruit 60.8, fallen angel 38.1 and plague zombie 36.9 pass; devil 31.4
+   and the soldier's spear hand 30.7 fail and get new fists. Fingers too short for the handle (the swordsman's
+   gauntlet: phalanges 2.1/2.6/2.5 cm on a 13.3 cm palm, 2.6 cm grip) cannot be solved closed: every extra curl
+   enters the handle. Lengthen the finger chains first (`rob_swordsman_claude/scripts/lengthen_fingers.py`: joints
+   moved along their chain, skin by its own weights, every LOD alike; ×1.6, thumb ×1.4 there, front 29 -> 53), then
+   solve with `fist_solve_rob.py --pack --thumb-front 10 --thumb-front-cos 0.8` and check the palm-side view.
 3. **Key poses from the native frames as intent**, not traced: they are drawn for a front camera.
 4. **Targets in a body frame** (chest or shoulder heading), hands kept outside the body envelope.
 5. **Numbers on every frame:** contacts (G6), wrist swing ≤ 60°, forearm twist continuous and ≲ 90°, upper-arm

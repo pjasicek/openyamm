@@ -62,6 +62,11 @@ middle of its faces. Errors:
   stands more than CHOKE (32) over the floor at its front, sampled every 32: the ground rises inside the mouth and
   hides the dark face (D6's adit: 287 at the face, a strip of 80 left). Also the throat of a `shelter` or `blocked`
   mouth. The floor is the mouth's `floor`, else the land at its front's middle, in the land's steps of 32.
+- `mouths.apron` (F101, 2026-12-17, X1 p081/p082 "the entrance needs more ground"): before a mouth the party
+  enters (a `cave_mouth` or a wedge `hatch` with `into`), from 32 to APRON_DEPTH (256) out from its front, the land
+  across the shell's width (90 %) lies more than APRON (32) under the mouth's floor, or across the opening's width more
+  than APRON over it: the shell's front corners hang over a falling slope (the orc caves' shell on a hump, the shaft
+  head's wings on the hill's edge). Fix: level an apron at the floor in front of the mouth (the map's `heights.nodes`).
 - `doors.off_steps`: a door with steps before it (a model named `..._steps` or `..._stairs` whose box starts within
   128 of the door's wall and lies before it) whose middle is more than 32 from the steps' middle along the wall.
 
@@ -398,6 +403,8 @@ MOUTH_LEAST = 384.0       # D-219: an entered mouth is at least this wide and hi
 ADIT_MOUTH = (512.0, 448.0)   # ... a timbered adit this wide and high
 CHOKE = 32.0              # the land or the shell this far over the front's floor inside the throat chokes it
 CHOKE_STEP = 32.0
+APRON = 32.0              # F101: the land before a mouth this far under (or, before the opening, over) its floor
+APRON_DEPTH = 256.0
 
 
 def mouth_shape(thing):
@@ -446,6 +453,31 @@ def mouths(stem, odm, sketch, sketch_path, errors, lines):
                 errors.append(f"error mouths.small: {tid} ({thing.get('kind')}) is entered through an opening "
                               f"{width:.0f} x {height:.0f}: a mouth the party enters is at least {least[0]:.0f} x "
                               f"{least[1]:.0f}" + (" (a timbered adit, D-219)" if least == ADIT_MOUTH else " (D-219)"))
+        if entered and tid in mp.models:
+            # F101: mouths.apron (see the module's docstring)
+            size = thing.get("size") or [1024, 1024]
+            turn = math.radians(float(thing.get("turn") or 0.0))
+            looks = np.array([-math.sin(turn), -math.cos(turn)])
+            side = np.array([-looks[1], looks[0]])
+            front = np.array(mp.cell_to_world(thing["at"]), float) + looks * float(size[1]) * 0.5
+            floor = thing.get("floor")
+            floor = float(floor) if floor is not None else float(mp.terrain.ground(front[0], front[1]))
+            worst = (0.0, None, "")
+            for v in np.arange(32.0, APRON_DEPTH + 0.5, 32.0):
+                for u in np.arange(-float(size[0]) * 0.45, float(size[0]) * 0.45 + 0.5, 32.0):
+                    q = front + looks * v + side * u
+                    land = float(mp.terrain.ground(q[0], q[1]))
+                    if floor - land > worst[0]:
+                        worst = (floor - land, q, "under")
+                    if abs(u) <= width * 0.5 and land - floor > worst[0]:
+                        worst = (land - floor, q, "over")
+            lines.append(f"{stem} {tid} apron: the land before it at most {worst[0]:.0f} {worst[2] or 'off'} its "
+                         f"floor {floor:.0f}")
+            if worst[0] > APRON:
+                cell = mp.world_to_cell(*worst[1])
+                errors.append(f"error mouths.apron: {tid} ({thing.get('kind')}): the land {worst[0]:.0f} {worst[2]} "
+                              f"its floor ({floor:.0f}) before its front at cell ({cell[0]:.2f}, {cell[1]:.2f}): the "
+                              "shell stands on a hump or a ledge; level an apron at the floor before the mouth (F101)")
         if thing.get("kind") != "cave_mouth" or tid not in mp.models:
             lines.append(f"{stem} {tid} mouth {form} {width:.0f} x {height:.0f} into={entered}")
             continue

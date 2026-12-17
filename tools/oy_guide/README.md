@@ -45,3 +45,8 @@ installs it with sudo into `/var/www/html/openyamm/guide/`. The old separate gui
 
 `#` is the front page; `#<book>/` a book's home; after the slash, the book's own routes (`#mm9/quest-<id>`,
 `#xeen/map-<map>-<poi>`, `#maw/classes`, `#maw/tips/<heading>`; see the books' READMEs).
+
+`#maw/teachers-Summoning` filters the Skills without teachers table to Summoning and shows the promotion requirements. The composite build adds
+the Standard explanation to individual world books and expands their promotion quests using the engine's class
+layers. The MAW book also counts honorary promotions. Rebuild the MAW book before assembling the guide when
+the class layers change.

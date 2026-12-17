@@ -1,0 +1,34 @@
+# Pin 016 of archive p11 and Discord OY-302: Ice Blast was seven shards fanned from the caster (as Poison Spray). Now,
+# as its description says, one ball (object 3090) flies to what it strikes and shatters there into its
+# projectileCount shards (object 3092), each with its own damage roll, ricocheting off walls (GameplayProjectileService
+# falloutObjects and buildFalloutSpawnRequests). Isle of Ashes' sea floor, as in party_hit_reach.yml.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/ice_blast_shatters.yml --scenario-no-color
+id: mm9.ice_blast_shatters
+title: "Ice Blast: one ball that shatters into seven shards where it strikes"
+world: mm9
+mode: faithful
+tags: [mm9, combat, spells, projectiles]
+steps:
+  - new_game_flow:
+      start_map: isleofashes.blv
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: isleofashes.blv, x: 9096, y: -13000, z: -985, yaw_degrees: 90, pitch: 0}
+  # It stands at x 9192 (the spawn's placement moves it off the party's line).
+  - spawn_actor: {monster_id: 9131, x: 9096, y: -11800, z: -985}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.5}
+  - cast_spell: {member_index: 0, spell_id: 32, skill: 10, mastery: 3, target_point: [9192, -11800, -930]}
+  - advance_runtime: {seconds: 0.05}
+  - assert:
+      projectiles: {source: party, object_name: Ice Blast, min_count: 1, max_count: 1}
+  - assert:
+      projectiles: {source: party, object_name: shard, max_count: 0}
+  # The ball meets the Horde Leader 1 200 away within 0.3 s and bursts all round from just before it: the shards
+  # flying back at it strike it, the rest fly on.
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      projectiles: {source: party, object_name: Ice Blast, max_count: 0}
+  - assert:
+      projectiles: {source: party, object_name: shard, min_count: 3, max_count: 6, report: true}
+  - assert:
+      actor_count: {name: Horde Leader, hurt: true, min: 1, max: 1}

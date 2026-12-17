@@ -78,6 +78,14 @@ The following earlier views include the building draw fix but predate the comple
 These demonstrate native runtime shading, not a Blender preview. Existing texture-painted highlights
 and shadows remain in the original albedo; baking cannot remove them or add missing geometric ornament.
 
+Pin 100 (2026-12-17, MM8 Mystical Mayhem) showed a black 45° plinth strip. Its chart lay along the face's longest
+fan edge, and no texel centre fell inside the strip, so Cycles baked none of its texels. `black_faces.py` found 691
+such sky-facing faces on 30 of the 42 MM6–MM8 bakes: 623 with no texel centre inside and 62 lying inside a larger
+coplanar face. The producer now charts along each face's smallest rectangle and gives a covered face its cover's
+chart (README, "Black faces open to the sky"). Those 30 maps were re-baked and installed the same day; the
+check now flags 2 faces, both on MM7 7out04 (`Dock4c_E` floors 57 and 58, which partly overlap each other).
+Captures: `output/pins_fb/p11_20261217/after/mm6_mm8/p100_before.png` and `p100_after.png`.
+
 ## Softer New Sorpigal shadows
 
 New Sorpigal was rebaked with sky energy **0.35** (previously 0.25) and sun energy **2.6**

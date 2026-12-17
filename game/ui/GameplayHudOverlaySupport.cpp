@@ -242,6 +242,13 @@ std::string personalBuffName(
     size_t buffIndex,
     const CharacterBuffState &buff)
 {
+    // A buff cast by a spell that casts as its spell (Casts As) wears that spell's name.
+    if (const SpellEntry *pDisplay = buff.displaySpellId != 0 && pSpellTable != nullptr
+            ? pSpellTable->findById(int(buff.displaySpellId)) : nullptr)
+    {
+        return partySpellName(&party, member, *pDisplay);
+    }
+
     const SpellEntry *pSpell =
         buff.spellId != 0 && pSpellTable != nullptr ? pSpellTable->findById(int(buff.spellId)) : nullptr;
 
@@ -256,6 +263,15 @@ std::string personalBuffName(
     }
 
     return GameplayPersonalBuffNames[buffIndex];
+}
+
+// A party buff's localized name: the spell cast's when it casts as the buff's spell (Casts As), else the slot's.
+std::string partyBuffName(const SpellTable *pSpellTable, PartyBuffId id, const PartyBuffState &buff)
+{
+    const SpellEntry *pDisplay = buff.displaySpellId != 0 && pSpellTable != nullptr
+        ? pSpellTable->findById(int(buff.displaySpellId)) : nullptr;
+    return Engine::localize(
+        pDisplay != nullptr ? pDisplay->name : std::string(GameplayBuffHudDefinitions[size_t(id)].pName), "spell");
 }
 
 // A buff's time left, or the rules' text while a member holds it as an aura.
@@ -1351,7 +1367,7 @@ void GameplayHudOverlaySupport::updateBuffInspectOverlay(
             }
             if (pPartyBuff != nullptr)
             {
-                overlay.title = Engine::localize(GameplayBuffHudDefinitions[tile->index].pName, "spell");
+                overlay.title = partyBuffName(context.spellTable(), PartyBuffId(tile->index), *pPartyBuff);
                 overlay.body = formatBuffDuration(*pParty, pPartyBuff->spellId, pPartyBuff->remainingSeconds,
                     formatRemainingDuration);
                 if (pPartyBuff->power > 0)
@@ -1470,7 +1486,7 @@ void GameplayHudOverlaySupport::updateBuffInspectOverlay(
             {
                 const PartyBuffState &buff = *pParty->partyBuff(id);
                 appendPopupBodyLine(overlay.body, Engine::tr("{buff} - {duration}",
-                    {{"buff", Engine::localize(definition.pName, "spell")},
+                    {{"buff", partyBuffName(context.spellTable(), id, buff)},
                     {"duration",
                         formatBuffDuration(*pParty, buff.spellId, buff.remainingSeconds, formatRemainingDuration)}}));
             }
@@ -1496,7 +1512,7 @@ void GameplayHudOverlaySupport::updateBuffInspectOverlay(
     if (inspected)
     {
         const PartyBuffState *pBuff = pParty->partyBuff(inspected->id);
-        overlay.title = Engine::localize(GameplayBuffHudDefinitions[size_t(inspected->id)].pName, "spell");
+        overlay.title = partyBuffName(context.spellTable(), inspected->id, *pBuff);
         overlay.body = formatBuffDuration(*pParty, pBuff->spellId, pBuff->remainingSeconds, formatRemainingDuration);
         if (pBuff->power > 0)
         {

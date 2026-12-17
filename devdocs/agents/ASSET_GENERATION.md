@@ -1,6 +1,6 @@
 # Asset generation: maps, creatures, sprites and 3D models
 
-Moved from the root `AGENTS.md` on 2026-11-24, unchanged. Read the section for the asset kind you work on.
+Read the section for the asset kind you work on.
 
 ## Level generation
 
@@ -11,6 +11,10 @@ Moved from the root `AGENTS.md` on 2026-11-24, unchanged. Read the section for t
 - For creating or revising indoor/outdoor maps, start with [Level Generation](../../level_generation/README.md), even when
   the user does not name the document. Follow its applicable indoor/outdoor workflow, reference studies, calibration,
   and current pipeline-status notes; example maps are references, not universal layouts or exporters.
+- For MM6–MM8 static BLV and outdoor BModel face textures, follow the
+  [4× surface texture playbook](../../level_generation/textures_x4/PLAYBOOK.md). Claude runs `tex.py` to manage the
+  inventory, checks and staging. Codex only generates images through the `codex exec` workers launched by `tex.py gen`.
+  The 2× tier comes from the 4× masters. Terrain, decorations, sky and animated liquids are outside this workflow.
 - Geometric detail on existing MM6–MM8 BModels (an appended untouchable model with eaves, frames, sills, coping) is an
   experimental project, shelved by the user on 2026-11-12: do not apply it to maps. To resume it, start with its
   [handoff](../../level_generation/projects/mm6_sorpigal_geometry_pilot/HANDOFF.md), then the
@@ -75,6 +79,12 @@ Moved from the root `AGENTS.md` on 2026-11-24, unchanged. Read the section for t
   Its geometry-only triangle reduction (no retexture) is the default for heavy models: see the batch page above, §4.
 - Keep asset-generation checks focused on visuals and quick manifest/alpha/placement validation. Renderer work and
   its runtime tests are separate scope; proposed engine deltas are not automatically part of each generation task.
+
+## House videos
+
+For looping candlelight, smoke and magical effects from a still painting, see the
+[Oracle guide](../../level_generation/projects/arcane_guilds/interiors/README.md#animating-a-still-house-picture)
+for the renderer, export commands and size comparisons.
 
 ## Decoration and effect restoration
 

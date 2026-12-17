@@ -42,9 +42,9 @@ RELIEF_TEMPLATE = {'armor': 'armour', 'shield': 'shields', 'amulet': 'amulets', 
 WEAPON = (['metal', 'leather', 'cloth', 'horn', 'gem'], 'metal', 2400, None)
 # Route meshy (sculptural, lane S): dolls by default; the statuettes are one material (design_overrides.yml).
 MESHY = (['cloth', 'leather', 'metal', 'horn'], 'cloth', 3000, None)
-# Long weapons on route meshy (D-249's polearms and staves): Meshy stands them up as painted; stand_meshy.py lays them
-# down along +Y, as the engine's weapon models lie.
-LONG_FAMILIES = {'spear', 'staff', 'sword', 'sword2h', 'axe2h'}
+# Long weapons on route meshy (D-249's polearms and staves, D-255's artifact maces): Meshy stands them up as
+# painted; stand_meshy.py lays them down along +Y, as the engine's weapon models lie.
+LONG_FAMILIES = {'spear', 'staff', 'sword', 'sword2h', 'axe2h', 'mace'}
 MASK_NOTES = {'horn': 'wood, bone, horn, stone, parchment, paper and other matte non-metal solids'}
 
 

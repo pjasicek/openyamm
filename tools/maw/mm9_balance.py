@@ -62,6 +62,20 @@ def read_items(path):
     return {int(row[0]): dict(zip(header, row)) for row in rows[header_index + 1:] if row and row[0].strip().isdigit()}
 
 
+def read_engine_items():
+    """The merged base items plus MAW's own rows (content/items_*.append.txt: headerless, in the base's columns)."""
+    path = ROOT / "assets_dev/engine/data_tables/items.txt"
+    items = read_items(path)
+    with open(path, encoding="utf-8", errors="replace") as file:
+        header = next(row for row in csv.reader(file, delimiter="\t") if row and row[0] == "Item #")
+    for append in sorted((MAW / "content").glob("items_*.append.txt")):
+        with open(append, encoding="utf-8", errors="replace") as file:
+            for row in csv.reader(file, delimiter="\t"):
+                if row and row[0].strip().isdigit():
+                    items[int(row[0])] = dict(zip(header, row))
+    return items
+
+
 def read_monsters():
     monsters = {}
     with open(WORLD / "data_tables/monster_data.txt", encoding="utf-8", errors="replace") as file:
@@ -208,7 +222,7 @@ def derive_bases(balance):
     top_strength = float(strength_rule.get("best_at_top_quality", 1.15))
     overrides = {int(item_id): value for item_id, value in (rules.get("overrides") or {}).items()}
 
-    engine = read_items(ROOT / "assets_dev/engine/data_tables/items.txt")
+    engine = read_engine_items()
     mm9 = read_items(WORLD / "data_tables/items.txt")
     maw_bases = yaml.safe_load(open(MAW / "data/items.yml"))["bases"]
 

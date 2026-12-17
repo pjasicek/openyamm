@@ -389,10 +389,13 @@ bool isSupportedContentEffectFlag(const std::string &flag)
         "BreakChance2SelfDamage",
         "BypassArmorChance20",
         "CarriedPartyEffect",
+        "CurseImmunity",
+        "DeathImmunity",
         "DisableDivineIntervention",
         "DiseaseWeaponDamage",
         "EncounterChancePlus15Percent",
         "EnrageOnHit5Grandmaster",
+        "EradicationImmunity",
         "Everlasting",
         "ExperienceGainMinus15Percent",
         "FeatherFalling",
@@ -552,6 +555,8 @@ bool parseContentEffect(
 
         effect.elementalDamage.push_back(damage);
     }
+
+    effect.physicalDamageTakenPercent = parseInt(getCell(row, startColumn + 39));
 
     for (const std::string &flag : effect.flags)
     {

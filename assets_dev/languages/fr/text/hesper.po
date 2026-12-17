@@ -1319,11 +1319,6 @@ msgid "Brood Heart"
 msgstr "Cœur de couvée"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
-msgid "Cerberus"
-msgstr "Cerbère"
-
-# machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr "Trois-Gueules"
@@ -1523,11 +1518,6 @@ msgstr "Hôte de couvée des crépusculaires"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
 msgid "Kreegan Drudge"
 msgstr "Manœuvre kreegan"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
-msgid "Pit Lord"
-msgstr "Seigneur des abîmes"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
@@ -2615,11 +2605,6 @@ msgstr ""
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:583
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr "L’Enflé a éclaté. Vous en avez la majeure partie sur vous."
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
-msgid "Directives"
-msgstr "Directives"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:60

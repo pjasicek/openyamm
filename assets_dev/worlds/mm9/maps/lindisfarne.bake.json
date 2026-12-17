@@ -2,13 +2,13 @@
   "base": {
     "bake": "output/mm9_rework/bakes/lindisfarne",
     "carried_over": false,
-    "geometry_hash": "8e3a2cf841ae0715",
-    "lighting_sha256": "1eaeaa0c1c30581dca04dd329670448da18cb5ee2ad1dbe98fbedac2de99a458",
+    "geometry_hash": "25476f8665f776d6",
+    "lighting_sha256": "cd167225feebafcc15265906b591ab10274e97b34c033406cc5a2b62ea82207a",
     "recipe": {
-      "backend": "5.3.0",
+      "backend": "5.3.1",
       "extra_lights": [],
-      "geometry_helper_sha256": "aa0823810bcf2fbed4da16c0d50b7ddc57e1e54e684f1a31381fc0eee3e49332",
-      "producer_sha256": "ded3384081980de459a4782726c59e6e20303caca10503ab4a5efa2b4aebca71",
+      "geometry_helper_sha256": "ad6d96bcb290762a5a57b52f62f7b0fbab466e51cf32bad2c327db1a8f1aca81",
+      "producer_sha256": "c688e8a8ed37da008286c1e63913205978f0a9cbd4e73945f21a682c284c1537",
       "profile": {
         "ambient_colour": [
           1.0,

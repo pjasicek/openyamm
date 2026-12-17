@@ -28,7 +28,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 230;
+constexpr uint32_t SaveVersion = 233;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -441,6 +441,13 @@ constexpr uint32_t SaveVersionAdventureScenario = 228;
 constexpr uint32_t SaveVersionMapDoomfall = 229;
 // Older Standard games wrote the unused MAW preference but always allowed hits on peaceful actors.
 constexpr uint32_t SaveVersionStandardFriendlyFire = 230;
+// Buffs remember the spell cast when it casts as the buff's spell (PartyBuffState::displaySpellId).
+constexpr uint32_t SaveVersionBuffDisplaySpell = 231;
+// MM9 Lobbers' pods remember their launcher and the launcher its launch count (ActorMm9WorldFacts podOwnerActorIndex,
+// launchedPods; pod_total). Older saves have neither: their pods count for nobody, as when they were made.
+constexpr uint32_t SaveVersionLobberPods = 232;
+// An Ice Blast ball in flight keeps its shards' damages (ProjectileState::falloutDamages).
+constexpr uint32_t SaveVersionIceBlastShards = 233;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -2330,6 +2337,7 @@ void writeValue(BinaryWriter &writer, const PartyBuffState &value)
     writeValue(writer, value.skillMastery);
     writeValue(writer, value.power);
     writeValue(writer, value.casterMemberIndex);
+    writeValue(writer, value.displaySpellId);
 }
 
 bool readValue(BinaryReader &reader, PartyBuffState &value)
@@ -2339,7 +2347,8 @@ bool readValue(BinaryReader &reader, PartyBuffState &value)
         && readValue(reader, value.skillLevel)
         && readValue(reader, value.skillMastery)
         && readValue(reader, value.power)
-        && readValue(reader, value.casterMemberIndex);
+        && readValue(reader, value.casterMemberIndex)
+        && (reader.version() < SaveVersionBuffDisplaySpell || readValue(reader, value.displaySpellId));
 }
 
 void writeValue(BinaryWriter &writer, const CharacterBuffState &value)
@@ -2351,6 +2360,7 @@ void writeValue(BinaryWriter &writer, const CharacterBuffState &value)
     writeValue(writer, value.skillMastery);
     writeValue(writer, value.power);
     writeValue(writer, value.casterMemberIndex);
+    writeValue(writer, value.displaySpellId);
 }
 
 bool readValue(BinaryReader &reader, CharacterBuffState &value)
@@ -2361,7 +2371,8 @@ bool readValue(BinaryReader &reader, CharacterBuffState &value)
         && readValue(reader, value.skillLevel)
         && readValue(reader, value.skillMastery)
         && readValue(reader, value.power)
-        && readValue(reader, value.casterMemberIndex);
+        && readValue(reader, value.casterMemberIndex)
+        && (reader.version() < SaveVersionBuffDisplaySpell || readValue(reader, value.displaySpellId));
 }
 
 void writeValue(BinaryWriter &writer, const CampaignState::HouseStockState &value)
@@ -3075,6 +3086,8 @@ void writeValue(BinaryWriter &writer, const IndoorWorldRuntime::MapActorAiState 
     writeValue(writer, value.crowdSideSign);
     writeValue(writer, value.suppressLowHealthFlee);
     writeValue(writer, value.angeredByParty);
+    writeValue(writer, value.mm9World.podOwnerActorIndex);
+    writeValue(writer, value.mm9World.launchedPods);
 }
 
 bool readValue(BinaryReader &reader, IndoorWorldRuntime::MapActorAiState &value)
@@ -3136,7 +3149,10 @@ bool readValue(BinaryReader &reader, IndoorWorldRuntime::MapActorAiState &value)
         && (reader.version() < SaveVersionIndoorSaveLoadParity || readValue(reader, value.crowdEscapeAttempts))
         && (reader.version() < SaveVersionIndoorSaveLoadParity || readValue(reader, value.crowdSideSign))
         && (reader.version() < SaveVersionOutdoorRuntimeSaveParity || readValue(reader, value.suppressLowHealthFlee))
-        && (reader.version() < SaveVersionActorAngeredByParty || readValue(reader, value.angeredByParty));
+        && (reader.version() < SaveVersionActorAngeredByParty || readValue(reader, value.angeredByParty))
+        && (reader.version() < SaveVersionLobberPods
+            || (readValue(reader, value.mm9World.podOwnerActorIndex)
+                && readValue(reader, value.mm9World.launchedPods)));
 }
 
 void writeValue(BinaryWriter &writer, const ActorBehaviorSpell &value)
@@ -5036,6 +5052,8 @@ void writeValue(BinaryWriter &writer, const OutdoorWorldRuntime::MapActorState &
     writeValue(writer, value.arcane);
     writeValue(writer, value.petKind);
     writeValue(writer, value.petOwnerPlayer);
+    writeValue(writer, value.mm9World.podOwnerActorIndex);
+    writeValue(writer, value.mm9World.launchedPods);
 }
 
 // Versions 133-168 saved the reach of a far hit after provokedByParty; it is read and dropped.
@@ -5234,7 +5252,10 @@ bool readValue(BinaryReader &reader, OutdoorWorldRuntime::MapActorState &value)
 
     return (reader.version() < SaveVersionArcaneActorState || readValue(reader, value.arcane))
         && (reader.version() < SaveVersionSummonerPets
-            || (readValue(reader, value.petKind) && readValue(reader, value.petOwnerPlayer)));
+            || (readValue(reader, value.petKind) && readValue(reader, value.petOwnerPlayer)))
+        && (reader.version() < SaveVersionLobberPods
+            || (readValue(reader, value.mm9World.podOwnerActorIndex)
+                && readValue(reader, value.mm9World.launchedPods)));
 }
 
 void writeValue(BinaryWriter &writer, const OutdoorWorldRuntime::ChestItemState &value)
@@ -5483,6 +5504,7 @@ void writeValue(BinaryWriter &writer, const GameplayProjectileService::Projectil
         writeValue(writer, homing.lost);
         writeValue(writer, homing.lockRadiansPerSecond);
     }
+    writeValue(writer, value.falloutDamages);
 }
 
 // A homing missile keeps its target across a save (save version 135), with its shield tier, its explosion radius
@@ -5575,7 +5597,8 @@ bool readValue(BinaryReader &reader, GameplayProjectileService::ProjectileState 
         && (reader.version() < SaveVersionFullProjectileState || readValue(reader, value.sectorId))
         && (reader.version() < SaveVersionFullProjectileState || readValue(reader, value.isSettled))
         && readValue(reader, value.isExpired)
-        && (reader.version() < SaveVersionProjectileHoming || readProjectileHoming(reader, value));
+        && (reader.version() < SaveVersionProjectileHoming || readProjectileHoming(reader, value))
+        && (reader.version() < SaveVersionIceBlastShards || readValue(reader, value.falloutDamages));
 }
 
 void writeValue(BinaryWriter &writer, const GameplayProjectileService::ProjectileImpactState &value)

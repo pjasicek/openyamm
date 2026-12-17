@@ -34,7 +34,7 @@
     const mapName = (id) => (maps[id] ? maps[id].name : id);
     const fmt = (n) => Number(n).toLocaleString("en-US");
     const modes = G.modes || [];
-    const GROUP_NAMES = { classic: "Classic", new: "New in MAW", racial: "Racial", other: "Other" };
+    const GROUP_NAMES = { classic: "Classic", new: "New in MAW", openyamm: "OpenYAMM", racial: "Racial", other: "Other" };
     const continentOfName = Object.fromEntries(G.continents.map((c) => [c.name, c.id]));
     // "MM6 Enroth": the game a continent comes from, in its colour.
     function contBadge(id, withName = true) {
@@ -712,23 +712,34 @@
       return list && list !== x.skill ? `<br><span class="muted">${esc(list)}</span>` : "";
     }
 
-    function teacherTable(el) {
-      const skills = [...new Set((G.teachers || []).map((t) => t.skill))].sort();
+    function teacherTable(el, skill) {
+      const automatic = G.teacherless || [];
+      const skills = [...new Set([...G.teachers, ...automatic].map((t) => t.skill))].sort();
       const modeIds = modes.map((m) => [m.id, m.name]);
       const mode0 = store.get("mode", modeIds.length ? modeIds[0][0] : "");
-      el.innerHTML = `<div class="toolbar">${seg("tc", [["", "All"], ...G.continents.map((c) => [c.name, `${c.world.toUpperCase()} ${c.name}`])], store.get("tcont", ""))}
+      el.innerHTML = `<div class="toolbar">${seg("tc", [["", "All"], ...G.continents.map((c) => [c.name, `${c.world.toUpperCase()} ${c.name}`])], skill ? "" : store.get("tcont", ""))}
         <input class="field" id="tf" type="search" placeholder="Filter by skill, teacher or place" aria-label="Filter teachers">
         <select class="field" id="ts" aria-label="Skill"><option value="">All skills</option>${skills.map((s) => `<option>${esc(s)}</option>`).join("")}</select>
         <select class="field" id="tm" aria-label="Mastery"><option value="">All masteries</option>${Object.keys(MASTERY_ORDER).map((m) => `<option>${m}</option>`).join("")}</select>
         ${modeIds.length ? `<label class="muted">Needs for <select class="field" id="tmode" aria-label="Progression mode">${modeIds.map(([v, n]) => `<option value="${esc(v)}" ${v === mode0 ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>` : ""}</div><div id="tt"></div>`;
       const f = el.querySelector("#tf"), s = el.querySelector("#ts"), mm = el.querySelector("#tm"), c = el.querySelector("#tc"), md = el.querySelector("#tmode");
+      if (skills.includes(skill)) s.value = skill;
       if (pendingFilter) { f.value = pendingFilter; pendingFilter = null; }
-      const t = table(el.querySelector("#tt"), {
+      const lessons = el.querySelector("#tt");
+      const mastery = document.createElement("div");
+      el.appendChild(mastery);
+      const t = table(lessons, {
         rows: () => {
           const words = f.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
           const cont = segValue(c);
-          return (G.teachers || []).filter((x) => (!cont || x.continent === cont) && (!s.value || x.skill === s.value) && (!mm.value || x.mastery === mm.value) &&
-            words.every((w) => `${x.name} ${x.skill} ${x.mastery} ${x.house || ""} ${x.map_name || ""} ${x.region || ""} ${x.continent}`.toLowerCase().includes(w)));
+          const matches = (x, extra) => (!s.value || x.skill === s.value) &&
+            words.every((w) => `${x.skill} ${extra}`.toLowerCase().includes(w));
+          const rows = G.teachers.filter((x) => (!cont || x.continent === cont) && (!mm.value || x.mastery === mm.value) &&
+            matches(x, `${x.name} ${x.mastery} ${x.house || ""} ${x.map_name || ""} ${x.region || ""} ${x.continent}`));
+          const automaticRows = automatic.filter((x) => matches(x, `${x.learned} trainers teachers expert master grandmaster`));
+          mastery.innerHTML = teacherlessBlock(automaticRows);
+          lessons.hidden = !rows.length && automaticRows.length > 0;
+          return rows;
         },
         sort: "skill",
         rowClass: (x) => `tint tint-${continentOfName[x.continent] || ""}`,
@@ -748,15 +759,22 @@
       bindSeg(c, (v) => { store.set("tcont", v); t.draw(); });
     }
 
-    function pageTeachers() {
-      main.innerHTML = pageHead("Teachers", "", "Every Expert, Master and Grandmaster lesson on MAW's five worlds, as the game's journal trainer finder lists them under MAW, with the skill level each mastery needs in your progression mode. MAW also seats some teachers in extra houses so every continent has them; those are tagged MAW.") +
-        `<div id="teach"></div>` + teacherlessBlock();
-      teacherTable(document.getElementById("teach"));
+    function pageTeachers(skill) {
+      main.innerHTML = pageHead("Teachers", "", "Choose a progression mode to see the skill level required for each lesson. The MAW tag marks extra locations where you can find a teacher.") +
+        `<div id="teach"></div>`;
+      teacherTable(document.getElementById("teach"), skill);
     }
-    function teacherlessBlock() {
-      const list = G.teacherless || [];
+    function teacherlessBlock(list) {
       if (!list.length) return "";
-      return `<h2>Skills without teachers</h2><p class="muted">These skills reach their masteries on their own at these skill levels.</p><div class="table-wrap"><table><thead><tr><th>Skill</th>${modes.map((m) => `<th class="num">${esc(m.name)}</th>`).join("")}</tr></thead><tbody>${list.map((s) => `<tr><td><b>${esc(s.skill)}</b></td>${modes.map((m) => `<td class="num">${s.levels && s.levels[m.id] ? s.levels[m.id].join(" / ") : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="muted">Expert / Master / Grandmaster.</p>`;
+      const headings = modes.map((m) => `<th class="num">${esc(m.name)}</th>`).join("");
+      const rows = list.map((s) => `<tr><td><b>${esc(s.skill)}</b></td>${modes.map((m) =>
+        `<td class="num nowrap">${s.levels[m.id].join(" / ")}</td>`).join("")}</tr>`).join("");
+      const summoning = list.some((s) => s.skill === "Summoning")
+        ? `<p><b>Summoning</b> starts at Novice. Summoners can reach Expert. Master requires Conjurer and Grandmaster requires Archsummoner. Promotion unlocks any ranks and spells you already qualify for.</p>` : "";
+      const austerity = list.some((s) => ["Fury", "Runes", "Summoning"].includes(s.skill))
+        ? `<p class="muted">In Austerity, Fury, Runes and Summoning use 4 / 7 / 10.</p>` : "";
+      return `<h2>Skills without teachers</h2><p class="muted">Expert / Master / Grandmaster unlock automatically at these base skill levels, up to your class limit.</p>
+        <div class="table-wrap"><table><thead><tr><th>Skill</th>${headings}</tr></thead><tbody>${rows}</tbody></table></div>${summoning}${austerity}`;
     }
 
     // ---------------------------------------------------------------------------------------------------------------
@@ -816,6 +834,7 @@
         (base ? `<p class="muted">${esc(base)}</p>` : "") +
         `<div class="two-col"><section class="section"><h2>Tiers</h2>${tierTable}${tiers.some((t) => t.elder) ? `<p class="muted" style="font-size:.85rem;margin-top:6px">Elder, Ultimate, Supreme: the line's final promotion done on two, three, or any four of the five worlds. <a href="#promotions/stacking">Stacking</a></p>` : ""}</section>` +
         (c.notes && c.notes.length ? `<section class="section prose"><h2>Mechanics</h2><ul>${c.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>` : "") + `</div>` +
+        (c.id === "summoner" ? '<p><a href="#teachers-Summoning">How to reach Expert, Master and Grandmaster in Summoning</a></p>' : "") +
         `<section class="section"><h2>Promotions</h2>${promotionSteps(c)}</section>` +
         `<section class="section"><h2>Mastery limits</h2><p class="muted">The highest mastery each tier can learn: N Novice, E Expert, M Master, G Grandmaster, S Supreme.</p>${skills}</section>`;
     }
@@ -824,7 +843,7 @@
       const steps = c.promotions || [];
       if (!steps.length) return `<p class="muted">No promotion.</p>`;
       return `<div class="table-wrap"><table><thead><tr><th>Continent</th><th>Promotes to</th><th>Who and where</th><th>Task</th><th></th></tr></thead><tbody>${steps.map((s) => {
-        const where = [s.giver, s.house].filter(Boolean).map(esc).join(", ");
+        const where = [...new Set([s.giver, s.house].filter(Boolean))].map(esc).join(", ");
         const map = s.map && maps[Path(s.map)] ? mapLink(Path(s.map), s.at && s.at.map === Path(s.map) ? s.at.poi : null, s.map_name) : esc(s.map_name || "");
         const tags = (s.path ? ` <span class="tag">${esc(s.path)} path</span>` : "") + (s.counts === false ? ` <span class="tag" title="Does not count for MAW's cross-continent promotion or Elder / Ultimate / Supreme">quest only</span>` : "");
         return `<tr class="tint tint-${continentOfName[s.continent] || ""}"><td class="nowrap">${contBadge(s.continent)}</td><td>${esc(s.tier)}${s.step === "final" ? "" : ' <span class="muted">(middle)</span>'}${tags}</td><td>${where}${map ? `<br><span class="muted">${map}</span>` : ""}</td><td>${esc(s.task || "")}</td><td class="nowrap">${s.at ? showBtn(s.at.map, s.at.poi, "Map") : ""}</td></tr>`;
@@ -955,6 +974,7 @@
 
     const searchIndex = [];
     G.maps.forEach((m) => searchIndex.push({ n: m.name, k: `${continents[m.continent].name} map`, h: `#map-${m.id}`, x: m.file }));
+    (G.teacherless || []).forEach((s) => searchIndex.push({ n: `${s.skill} mastery`, k: "Skill progression", h: `#teachers-${encodeURIComponent(s.skill)}`, x: `${s.learned} ${s.skill} trainers` }));
     (G.teachers || []).forEach((t) => searchIndex.push({ n: `${t.mastery} ${t.skill}`, k: `${t.name}, ${t.continent}`, h: (t.at || [])[0] ? `#map-${t.at[0].map}-${t.at[0].poi}` : "#teachers", x: t.name }));
     (G.classes || []).forEach((c) => searchIndex.push({ n: c.name, k: "Class", h: `#class-${c.id}`, x: c.tiers.map((t) => t.name).join(" ") }));
     G.maps.forEach((m) => (m.pois || []).forEach((p) => {
@@ -1038,7 +1058,7 @@
       else if (head === "locations") pageLocations();
       else if (head === "continent") pageContinent(rest[0]);
       else if (head === "map") pageMap(rest[0], rest[1]);
-      else if (head === "teachers") pageTeachers();
+      else if (head === "teachers") pageTeachers(rest.join("-"));
       else if (head === "planner") pagePlanner();
       else if (head === "class") pageClass(rest.join("-"));
       else if (TITLES[head]) pageContent(head, TITLES[head]);

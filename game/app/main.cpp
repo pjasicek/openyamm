@@ -16,6 +16,7 @@
 #include "game/app/OpenYammMain.h"
 #include "game/content/RulesetOptions.h"
 #include "game/indoor/IndoorBakeSceneExport.h"
+#include "game/maps/BackFaceCullingExport.h"
 #include "game/outdoor/HeadlessOutdoorDiagnostics.h"
 #include "game/scenario/ScenarioHeadlessCommand.h"
 
@@ -86,12 +87,13 @@ void printUsage(std::ostream &stream, const char *pProgram)
            << "  --headless-open-actor <map> <actor-index>\n"
            << "  --headless-run-dialog-sequence <map> <event-id> <action-index>...\n"
            << "  --headless-run-regression-suite <suite>\n"
-           << "  --headless-validate-actor-models [--all-worlds] [--scenario original|rise_of_baa]\n"
+           << "  --headless-validate-actor-models [--all-worlds] [--scenario original|rise_of_baa|kreegan]\n"
            << "  --headless-profile-map-load-full <map>\n"
            << "  --headless-dump-outdoor-navigation <map>\n"
            << "  --headless-check-indoor-reachability <map.blv> <pairs.yml> <output.yml>\n"
            << "  --headless-export-decoration-models <map> <output-directory>\n"
            << "  --headless-export-decoration-lights <map> <output-file>\n"
+           << "  --headless-export-face-culling <map> <output-file>\n"
            << "  --headless-export-indoor-bake-scene <map.blv> <output.json>\n"
            << "  --headless-verify-outdoor-world-item-floor <map>\n"
            << "  --headless-verify-outdoor-save-roundtrip <map> <chest-event-id> <mechanism-event-id>\n"
@@ -752,6 +754,11 @@ int runGame(int argc, char **argv, OpenYAMM::Engine::LogFile &logFile)
     {
         OpenYAMM::Game::HeadlessGameplayDiagnostics diagnostics(config);
         return diagnostics.runExportDecorationLights(argv[0], arguments[1], arguments[2]);
+    }
+
+    if (arguments.size() == 3 && arguments[0] == "--headless-export-face-culling")
+    {
+        return OpenYAMM::Game::exportBackFaceCulling(config, argv[0], arguments[1], arguments[2]);
     }
 
     if (arguments.size() == 3 && arguments[0] == "--headless-export-indoor-bake-scene")

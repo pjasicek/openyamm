@@ -48,8 +48,9 @@ arrivals:
    reason: 'lands before the golem door, facing north (xd09/gen.py)'}
 - {map: xeen_x5, dungeon: xeen_xd10, name: 'entrance:xd10_north', offset: [256, 259, 0],
    reason: 'lands outside the north mouth, facing south (xd10/gen.py)'}
-- {map: xeen_x5, dungeon: xeen_xd10, name: 'entrance:xd10_south', offset: [259, -256, 128],
-   reason: 'lands outside the south mouth, facing west (xd10/gen.py)'}
+- {map: xeen_x5, dungeon: xeen_xd10, name: 'entrance:xd10_south', offset: [259, -256, 64],
+   reason: 'lands outside the south mouth, facing west (xd10/gen.py), 32 over the land; the name rose 64 with the
+     apron before the mouth (F101, 2026-12-17)'}
 - {map: xeen_x6, dungeon: xeen_xd14, name: 'entrance:xd14_gate', offset: [0, -256, 0],
    reason: 'lands on the terrace in front of the gatehouse, facing south (xd14/gen.py)'}
 - {map: xeen_x6, dungeon: xeen_xd15, name: 'entrance:xd15_door', offset: [0, -512, 0],

@@ -72,9 +72,9 @@ void shapeOutdoorFallLand(
     std::vector<size_t> &dried,
     std::vector<std::string> &warnings);
 
-// The faces of one: the top water from up the stream to the lip, the sheet (let through, its picture running down),
-// the foot water, the rock sides and the banks. The sheet's faces are added to `sheetFaces`, the level water's to
-// `waterFaces`.
+// The faces of one: the top water from up the stream to the lip, the sheet (let through, its picture running down,
+// clamped to the gap between its rock sides), the foot water, the rock sides and the banks. The sheet's faces are
+// added to `sheetFaces`, the level water's to `waterFaces`.
 void raiseOutdoorFall(
     const OutdoorFallPlan &fall,
     OutdoorModelBuilder &builder,

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summoner HUD mockups: viewer</title>
+<meta name="claude:search" content="A viewer for game HUD mockups that show summoned pets in a fantasy RPG interface: party portraits, a solo pet frame like WoW's, touch controls for phones and a gamepad layout. Switch between proposals, states and screen widths, and browse the captured screenshots.">
+<style>
+  @font-face { font-family: Alegreya; src: url("fonts/alegreya_variable.ttf"); }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101311; color: #e6dcc4; font: 15px/1.5 system-ui, sans-serif; }
+  header { padding: 18px 24px 6px; }
+  h1 { font: 600 26px/1.2 Alegreya, Georgia, serif; color: #f2d27a; margin: 0 0 6px; }
+  h2 { font: 600 20px/1.2 Alegreya, Georgia, serif; color: #f2d27a; margin: 26px 0 8px; }
+  h3 { font: 600 18px/1.2 Alegreya, Georgia, serif; color: #f2d27a; margin: 0 0 4px; }
+  p { margin: 4px 0 10px; max-width: 1100px; }
+  a { color: #f2d27a; }
+  main { padding: 0 24px 40px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+  .row .label { width: 110px; color: #a99d80; font-size: 13px; }
+  button { background: #1c221e; color: #e6dcc4; border: 1px solid #5d4a28; border-radius: 4px; padding: 5px 11px;
+    font: 14px system-ui, sans-serif; cursor: pointer; }
+  button:hover { border-color: #b8975a; }
+  button.on { background: #3a2c10; border-color: #f2d27a; color: #fff2cf; }
+  button.rec::after { content: ' ★'; color: #f2d27a; }
+  #frameBox { position: relative; overflow: hidden; background: #000; border: 1px solid #5d4a28; margin-top: 10px; }
+  #frameBox iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #000; }
+  #info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 12px; }
+  #info ul { margin: 4px 0; padding-left: 20px; }
+  .meta { color: #a99d80; font-size: 13px; }
+  #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  #gallery figure { margin: 0; background: #181d1a; border: 1px solid #3a3020; border-radius: 4px; padding: 6px; }
+  #gallery img { width: 100%; display: block; cursor: pointer; }
+  #gallery figcaption { font-size: 12px; color: #cfc6ae; margin-top: 4px; }
+  #gallery figcaption a { margin-left: 6px; }
+  #galleryFilter { margin-bottom: 10px; }
+  @media (max-width: 900px) { #info { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>The Summoner's pets in the HUD: mockup viewer</h1>
+  <p>Every mockup is shown live from <code>index.html</code>, scaled to fit. The switches below choose the view, its
+  state, its screen width and, on touch, party or solo and whether the pet menu is open. ★ marks the recommended
+  proposal for each surface. The proposals, trade-offs and recommendation are in <a href="README.md">README.md</a>.
+  The <b>Global pet bar</b> row holds the user's decision of 10 December: proposal A's pet badges, and one set of
+  orders for all the party's pets (Attack, Defend, Stay, Follow, Recall). G4 builds the orders into the basebar
+  itself (a carved compartment at its right end, Codex-painted art; a compass and a grid layout, and its touch form);
+  G1 to G3 are the earlier placements of a separate bar. S1 and T2 with the same orders, and the gamepad note.
+  The backdrops are native captures of the installed HUD. The pets, pet bars and touch controls are drawn by the
+  page, and the values are simulated.</p>
+</header>
+<main>
+  <div class="row" id="viewRow"><span class="label">Proposals</span></div>
+  <div class="row" id="globalRow"><span class="label">Global pet bar</span></div>
+  <div class="row" id="stateRow"><span class="label">State</span></div>
+  <div class="row" id="aspectRow"><span class="label">Width</span></div>
+  <div class="row" id="modeRow"><span class="label">Mode</span></div>
+  <div class="row" id="openRow"><span class="label">Menu</span></div>
+  <div class="row"><span class="label"></span><span class="meta" id="sizeNote"></span>
+    <a id="fullLink" href="#" target="_blank">open at full size</a></div>
+  <div id="frameBox"><iframe id="frame" title="mockup"></iframe></div>
+  <div id="info"><div id="infoView"></div><div id="infoState"></div></div>
+
+  <h2>Captures</h2>
+  <p class="meta">Written by <code>shoot.sh</code> with headless Chrome at each view's own size. Click a capture to
+  load it above. <span id="captureCount"></span></p>
+  <div class="row" id="galleryFilter"></div>
+  <div id="gallery"></div>
+</main>
+<script src="captures/manifest.js"></script>
+<script>
+// The mockup page: index.html beside viewer.html; published as an Artifact the viewer is the entry page (index.html)
+// and the mockup page is served as mockup.html.
+const MOCKUP = location.pathname.endsWith('viewer.html') ? 'index.html' : 'mockup.html';
+const WIDTHS = { '16x9': 1600, '4x3': 1200, '21x9': 2100, '2x1': 1800, '20x9': 2000 };
+const ASPECT_NAMES = { '16x9': '16:9', '4x3': '4:3', '21x9': '21:9', '2x1': '2:1 phone', '20x9': '20:9 phone' };
+
+const PARTY_STATES = {
+  one: ['One Summoner, one pet', 'The second member is a Summoner with a Dire Wolf on Assist.'],
+  gm2: ['Grandmaster, two pets', 'A Grandmaster Summoner with an Earth Elemental (Assist) and a Pit Fiend (Hold).'],
+  three: ['Three Summoners, five pets', 'Members 1, 3 and 5 are Summoners. Member 1: an Earth Elemental under attack ' +
+    '(the aggro ring) and a dead Imp whose summon is ready in 18 s. Member 3, selected: a Griffin at 22 % HP on Hold. ' +
+    'Member 5: a Dire Wolf on Passive and a Pit Fiend on Assist. All three stances are shown.'],
+  mm9: ['MM9 with hirelings', 'A Summoner with a wolf and an Imp under attack, with two MM9 hirelings on the rail ' +
+    'under the minimap. The pets must not use the rail.'],
+};
+const SOLO_STATES = {
+  one: ['One pet', 'A Dire Wolf on Assist.'],
+  two: ['Two pets', 'A wolf and an Imp: a Grandmaster, or the Twin Bond talent from Master.'],
+  dead: ['Dead pet, cooldown', 'The wolf is dead and its summon is ready in 24 s. The Imp is under attack.'],
+  hold: ['Hold stance', 'The wolf holds its place.'],
+  bond: ['Bond meter filling', 'The command path\'s bond meter is at 68 %.'],
+  frenzy: ['Bond full: Feeding Frenzy', 'The meter is full and Feeding Frenzy is lit on the pet bar.'],
+  timed: ['Timed Swarm and Champion', 'Beside the wolf, a Conjure Swarm (14 of 20 s) and a Greater Summoning ' +
+    'champion (22 of 30 s) with their timers.'],
+};
+const VIEWS = {
+  party_a: { tab: 'Party A ★', kind: 'party', rec: true, title: 'A · Medallions in the frame',
+    shows: ['Up to two pet medallions sit in the gap beside their Summoner\'s portrait, inside the basebar frame. Each ' +
+      'shows the pet\'s face, an HP ring, a stance chip and the aggro ring. A dead pet shows a cooldown disc.',
+      'The pet bar (Attack, Assist, Hold, Passive, Recall and the summon spells) is a crest over the selected ' +
+      'Summoner\'s portrait. The combat log plate moves up above it.',
+      'The basebar keeps its size and needs no new screen space. With five members the medallions are small (12 ' +
+      'units).'] },
+  party_b: { tab: 'Party B', kind: 'party', title: 'B · Pet tabs over the portrait',
+    shows: ['An Obsidian tab rises over each Summoner\'s portrait, with its pets at hireling scale (20 × 27). The ' +
+      'faces are easier to read than A\'s.',
+      'The pet bar is a two-column grid in the bottom-right corner, headed by the owner\'s face.',
+      'The tabs take a band above the basebar. The combat log plate moves up again.'] },
+  party_c: { tab: 'Party C', kind: 'party', title: 'C · One pet rail',
+    shows: ['All pets sit on one rail down the free left edge: the hireling rail mirrored, 34 × 46 faces, each tagged ' +
+      'with its owner\'s face.',
+      'The pet bar is a column of studs beside the owner\'s pets. It has the most room for faces.',
+      'The faces are far from their owners, and on touch the rail meets the left button column.'] },
+  solo_s1: { tab: 'Solo S1 ★', kind: 'solo', rec: true, title: 'S1 · WoW pet frame',
+    shows: ['A pet frame (face, name, HP bar, stance chip and timer bar) under the unit frame, right of the action ' +
+      'column, as in WoW. A pet bar row sits under the frames.',
+      'The bond meter takes the rage arc\'s place round the hero\'s medallion and turns gold when Feeding Frenzy is ' +
+      'ready.'] },
+  solo_s2: { tab: 'Solo S2', kind: 'solo', title: 'S2 · Pet moons',
+    shows: ['Small round pet medallions hang under the unit frame\'s box.',
+      'The pet commands are keys 7 to 0 of the action column. No new bar is needed, but four of the ten keys are ' +
+      'taken. The bond meter is drawn round the first pet.'] },
+  solo_s3: { tab: 'Solo S3', kind: 'solo', title: 'S3 · Bottom-centre pet panel',
+    shows: ['The pet frames and the pet bar sit at the bottom centre, which a solo run leaves free, close to the ' +
+      'line of sight. The bond meter is a bar over the pet bar.',
+      'The panel sits where the party basebar would be, and on touch it meets the solo touch bar.'] },
+  touch_t1: { tab: 'Touch T1', kind: 'touch', title: 'T1 · Pet button and thumb fan',
+    shows: ['An 80-unit Pet button above Spell. A tap sends the pets at the target.',
+      'Holding it opens a fan of six 64-unit buttons under the thumb: the stances inside, Recall and the summons ' +
+      'outside. Sliding and letting go chooses one, and the game does not pause.'] },
+  touch_t2: { tab: 'Touch T2 ★', kind: 'touch', rec: true, title: 'T2 · Pet button and pet ring',
+    shows: ['The same Pet button. A tap sends the pets at the target.',
+      'A long press pauses the game and opens the pet ring in the middle of the screen, like the menu ring. The ' +
+      'pets\' faces are in the centre (tap one to command it alone), with eight 78-unit commands round them and ' +
+      'Close below.'] },
+  touch_t3: { tab: 'Touch T3', kind: 'touch', title: 'T3 · Pet plates on the thumb',
+    shows: ['No new button: the selected Summoner\'s two pets sit as plates over Attack and Spell, so the pet frame ' +
+      'and its control are one.',
+      'A tap cycles the stance and a long press opens T2\'s ring. The plates do not fit a third pet or a timed ' +
+      'summon.'] },
+  global_g4: { tab: 'G4 compass ★ chosen', group: 'global', kind: 'builtin', title: 'G4 · Built into the basebar: the pet compass (the user\'s pick, default)',
+    shows: ['While the party has a pet, the basebar grows a carved compartment at its right end, inside the frame\'s ' +
+      'full height: a divider pillar like the frame\'s borders, a recessed panel and a brass pet compass. Nothing ' +
+      'stands above the bar; the status plate, the scroll and potion sockets and the minimap keep their places.',
+      'Attack is the large centre button, 29 units (0.61 of a portrait face\'s 47.5-unit width; 55 px at 900 p, ' +
+      '66 px at 1080 p). Defend (top), Stay (right), Follow (bottom) and Recall (left) are 19.4 units (0.41 of a ' +
+      'face; 36 and 44 px). The lit button is the mode; Recall\'s cooldown is a dark sweep with the seconds left.',
+      'The bar grows 100 units and stays centred: 546 units with five members, 624 with the ornaments, so it fits ' +
+      '4:3 (640) with 8 units to spare at each side. Without a pet the compartment is absent and the bar is ' +
+      'today\'s.',
+      'Art: Codex image generation from the shipped Obsidian pieces (art/g4/CODEX_BRIEF.md): the panel, the ' +
+      'pillar, the medallion with empty wells, the rims (normal, lit, pressed) and the five order pictures: claws ' +
+      '(Attack), a shield (Defend), an anchor (Stay), a trailing arrow (Follow), an arrow round a point (Recall), ' +
+      'picked at the real size from two Codex candidates each (art/g4/glyph_compare.png).',
+      'The compartment\'s top and bottom bands continue the bar\'s own, and the panel and pillar stand between the ' +
+      'frame\'s gold rails, so there is no step at the join.',
+      'The user chose G4 on 10 December: this compass by default, the grid as the alternative in Settings, Interface.'] },
+  global_g4g: { tab: 'G4 grid (setting)', group: 'global', kind: 'builtin', title: 'G4 alternative · Built into the basebar: a 2 × 3 grid (the setting\'s alternative)',
+    shows: ['The same compartment with a recessed plate of six square wells: Attack and Recall, Defend and Stay, ' +
+      'Follow and a mode gem in the mode\'s colour.',
+      'All five buttons are 20 units (0.42 of a face\'s width; 37 px at 900 p, 45 at 1080 p): Attack is no bigger ' +
+      'than the rest, but the bar grows only 69 units (593 with the ornaments).',
+      'The lit mode has a gold inner edge; the gem repeats its colour.'] },
+  touch_tb: { tab: 'Touch G4', group: 'global', kind: 'touch', title: 'Touch · G4\'s compartment as one tap target',
+    shows: ['At the bar\'s right end the compartment would meet Attack and Spell on a 2:1 phone (today\'s bar already ' +
+      'ends where the group begins), so on touch it sits at the left end and the portraits stay where they are; the ' +
+      'left ornament keeps 14 units from the left button column at 2:1 (67 at 20:9).',
+      'The whole compartment (117 × 92 units) is one tap target: it shows the mode lit and Recall\'s cooldown, and ' +
+      'a tap pauses and opens the orders\' ring (Defend, Stay, Follow, Recall).',
+      'Attack is a tap on the Pet button over Spell, which now always shows the claws: one tap in a fight, with ' +
+      'no long press.'] },
+  global_g1: { tab: 'G1', group: 'global', kind: 'global', title: 'G1 · Docked on the basebar, left end',
+    shows: ['The five orders as a row of brass studs standing on the basebar\'s top edge at its left end, above the ' +
+      'scroll socket\'s ornament (the socket stays clear). Attack | Defend, Stay, Follow | Recall: the active mode ' +
+      'is lit, Recall shows its 15 s cooldown.',
+      'Its right edge stops 3 units left of the status plate at its widest (330.67 units, centred), so a long ' +
+      'two-line message never meets it, at 4:3 as at 21:9.',
+      'Shown only while the party has a pet. Next to the pet badges, so the eye goes from the pets to their orders.'] },
+  global_g2: { tab: 'G2', group: 'global', kind: 'global', title: 'G2 · Column under the minimap cluster',
+    shows: ['A column of the five studs under the minimap disc, left of the follower toggle and formation button.',
+      'It keeps 3 units clear of the MM9 hireling rail (see the mm9 state), so it cannot sit right under the two ' +
+      'buttons.',
+      'Far from the pet badges at the bottom; it competes with the rail for the right edge.'] },
+  global_g3: { tab: 'G3', group: 'global', kind: 'global', title: 'G3 · Column on the right end ornament',
+    shows: ['A column of the five studs standing on the basebar\'s right end ornament, above the potion socket, ' +
+      'which stays clear.',
+      'A tall column over the world at the lower right. On a 2:1 phone the same place would meet the Attack ' +
+      'group (the bar is hidden on touch, but the place would not carry over).'] },
+  solo_sg: { tab: 'Solo S1', group: 'global', kind: 'solo', title: 'Solo · S1 with the five orders',
+    shows: ['S1\'s pet frames, without per-pet stance chips (the mode is global), and a row of the five orders under ' +
+      'them: the active mode lit, Recall\'s cooldown on its button.',
+      'Summon Beast, Summon Fiend and Feeding Frenzy are spells and abilities on keys 1 to 3 of the action column; ' +
+      'the bond meter stays in the rage arc\'s place.'] },
+  touch_tg: { tab: 'Touch T2', group: 'global', kind: 'touch', title: 'Touch · T2 with the global orders',
+    shows: ['The desktop bar is hidden on touch (no small controls). The 80-unit Pet button over Spell shows the ' +
+      'current mode\'s icon, with a small claws pip: a tap is Attack, all pets at the party\'s target.',
+      'A long press pauses and opens the ring: Defend, Stay, Follow and Recall (its cooldown on the button) at the ' +
+      'menu ring\'s size, all the party\'s pets in the middle, Close below.'] },
+  gamepad: { tab: 'Gamepad', group: 'global', kind: 'gamepad', title: 'Gamepad · the Back layer (global orders)',
+    shows: ['The Back layer is full today. The proposal takes D-pad right (Always Run) and D-pad left (Land).',
+      'Back + D-pad right: a tap is Attack (all pets at the party\'s target), a hold is Recall. Back + D-pad left: ' +
+      'a tap cycles the mode (Defend, Stay, Follow), a hold opens the pet ring with the four orders (right stick ' +
+      'to point, A to choose).',
+      'Orders are global: no member to select first. Always Run stays a setting and a rebindable action; holding ' +
+      'Fly Down lands, as on touch.'] },
+  icons: { tab: 'Icons', kind: 'icons', title: 'Icons · glyph-free illustrations',
+    shows: ['The order, earlier stance and spell icons the mockups use, at full and HUD size, and the three global modes.'] },
+};
+
+const q = new URLSearchParams(location.search);
+const PARTY_GLOBAL_STATES = {
+  three: ['Three Summoners, five pets', 'Five pets of three Summoners, all under one order: Defend is lit, Recall ' +
+    'has 9 of its 15 s left. The status plate shows a long message on two lines.'],
+  mm9: ['MM9 with hirelings', 'One Summoner\'s two pets with two MM9 hirelings on the rail; Stay is lit, Recall ' +
+    'is ready.'],
+};
+
+const G4_STATES = {
+  one: ['1 member', 'A Summoner alone with a Dire Wolf; Defend is lit. The bar is at its narrowest, the compartment ' +
+    'beside the one portrait.'],
+  trio: ['3 members', 'The second member is a Grandmaster Summoner with an Earth Elemental and a Pit Fiend; Stay is ' +
+    'lit and Attack is shown pressed.'],
+  three: ['5 members, three Summoners', 'Five pets of three Summoners under one order: Defend is lit, Recall has 9 ' +
+    'of its 15 s left.'],
+  follow: ['5 members, Follow', 'The same party on Follow (never attack), Recall ready.'],
+  nopet: ['No pet', 'No Summoner\'s pet: the compartment is absent and the bar is today\'s, unchanged.'],
+};
+
+const sel = {
+  view: VIEWS[q.get('view')] ? q.get('view') : 'party_a',
+  state: q.get('state'), aspect: q.get('aspect'), mode: q.get('mode') || 'party', open: q.get('open') === '1',
+  zoom: q.get('zoom') === '1',
+};
+
+function normalise()
+{
+  const k = VIEWS[sel.view].kind;
+  if (k === 'builtin')
+  {
+    if (!G4_STATES[sel.state]) sel.state = 'three';
+    if (!['16x9', '4x3', '21x9'].includes(sel.aspect)) sel.aspect = '16x9';
+  }
+  else if (k === 'global')
+  {
+    if (!PARTY_GLOBAL_STATES[sel.state]) sel.state = 'three';
+    if (!['16x9', '4x3', '21x9'].includes(sel.aspect)) sel.aspect = '16x9';
+  }
+  else if (k === 'party')
+  {
+    if (!PARTY_STATES[sel.state]) sel.state = 'three';
+    if (!['16x9', '4x3', '21x9'].includes(sel.aspect)) sel.aspect = '16x9';
+  }
+  else if (k === 'solo')
+  {
+    if (!SOLO_STATES[sel.state]) sel.state = 'two';
+    sel.aspect = '16x9';
+  }
+  else if (k === 'touch')
+  {
+    if (!['2x1', '20x9'].includes(sel.aspect)) sel.aspect = '2x1';
+    if (sel.view === 'touch_tb') sel.mode = 'party';
+  }
+  else
+  {
+    sel.aspect = '16x9';
+  }
+}
+
+function query()
+{
+  const v = VIEWS[sel.view];
+  const parts = [`view=${sel.view}`];
+  if (['party', 'solo', 'global', 'builtin'].includes(v.kind)) parts.push(`state=${sel.state}`);
+  if (['party', 'touch', 'global', 'builtin'].includes(v.kind)) parts.push(`aspect=${sel.aspect}`);
+  if (v.kind === 'touch') parts.push(`mode=${sel.mode}`, `open=${sel.open ? 1 : 0}`);
+  if ((v.kind === 'party' || v.kind === 'builtin') && sel.zoom) parts.push('zoom=1');
+  return parts.join('&');
+}
+
+function buttons(rowId, items, current, onPick)
+{
+  const row = document.getElementById(rowId);
+  row.querySelectorAll('button').forEach((b) => b.remove());
+  row.style.display = items.length ? 'flex' : 'none';
+  items.forEach(([key, label, extraClass]) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    if (key === current) b.classList.add('on');
+    if (extraClass) b.classList.add(extraClass);
+    b.addEventListener('click', () => { onPick(key); update(); });
+    row.appendChild(b);
+  });
+}
+
+function update()
+{
+  normalise();
+  const v = VIEWS[sel.view];
+  buttons('viewRow', Object.entries(VIEWS).filter(([, d]) => !d.group).map(([k, d]) => [k, d.tab]), sel.view, (k) => { sel.view = k; });
+  buttons('globalRow', Object.entries(VIEWS).filter(([, d]) => d.group).map(([k, d]) => [k, d.tab]), sel.view, (k) => { sel.view = k; });
+  const states = v.kind === 'party' ? PARTY_STATES : v.kind === 'global' ? PARTY_GLOBAL_STATES
+    : v.kind === 'builtin' ? G4_STATES : v.kind === 'solo' ? SOLO_STATES : {};
+  buttons('stateRow', Object.entries(states).map(([k, d]) => [k, d[0]]), sel.state, (k) => { sel.state = k; });
+  const aspects = ['party', 'global', 'builtin'].includes(v.kind) ? ['16x9', '4x3', '21x9'] : v.kind === 'touch' ? ['2x1', '20x9'] : [];
+  const aspectItems = aspects.map((a) => [a, ASPECT_NAMES[a]]);
+  if (v.kind === 'party' || v.kind === 'builtin') aspectItems.push(['zoom', sel.zoom ? 'zoom 2× (on)' : 'zoom 2×']);
+  buttons('aspectRow', aspectItems, sel.aspect, (k) => { if (k === 'zoom') sel.zoom = !sel.zoom; else sel.aspect = k; });
+  buttons('modeRow', v.kind === 'touch' && sel.view !== 'touch_tb' ? [['party', 'Party'], ['solo', 'Solo']] : [], sel.mode, (k) => { sel.mode = k; });
+  buttons('openRow', v.kind === 'touch' ? [['closed', 'Closed'], ['open', 'Open']] : [], sel.open ? 'open' : 'closed',
+    (k) => { sel.open = k === 'open'; });
+
+  const url = `${MOCKUP}?${query()}&export=1`;
+  const frame = document.getElementById('frame');
+  if (frame.getAttribute('src') !== url) frame.setAttribute('src', url);
+  document.getElementById('fullLink').href = url;
+  try { history.replaceState(null, '', `?${query()}`); } catch (e) { /* a sandboxed host may refuse it */ }
+  fit();
+
+  const list = v.shows.map((s) => `<li>${s}</li>`).join('');
+  document.getElementById('infoView').innerHTML = `<h3>${v.title}</h3><ul>${list}</ul>`;
+  let stateHtml = '';
+  if (states[sel.state]) stateHtml += `<h3>State: ${states[sel.state][0]}</h3><p>${states[sel.state][1]}</p>`;
+  if (v.kind === 'touch')
+  {
+    stateHtml += `<h3>Touch: ${sel.mode}, ${ASPECT_NAMES[sel.aspect]}, menu ${sel.open ? 'open' : 'closed'}</h3>` +
+      `<p>The touch layout is the game's own (touch_controls.yml): the left column, Attack, Spell and Quick Cast. ` +
+      `The command studs are hidden, as on touch screens. ${sel.view === 'touch_tb'
+        ? 'Three Summoners\' five pets with A\'s badges; Defend is the mode, Recall has 9 s left.'
+        : sel.view === 'touch_tg'
+        ? (sel.mode === 'party' ? 'The party view shows A\'s pet badges for three Summoners\' five pets; Defend is the mode, Recall has 9 s left.'
+          : 'The solo view keeps S1\'s pet frames, moved right of the Menu button, and the 2 × 5 solo touch bar; Defend is the mode, Recall has 9 s left.')
+        : sel.mode === 'party'
+        ? 'The party view keeps A\'s medallions for a Grandmaster Summoner with two pets.'
+        : 'The solo view keeps S1\'s pet frames, moved right of the Menu button, and the 2 × 5 solo touch bar.'}</p>`;
+  }
+  if (['party', 'global', 'builtin'].includes(v.kind))
+  {
+    stateHtml += `<p class="meta">Width: ${ASPECT_NAMES[sel.aspect]} (${WIDTHS[sel.aspect]} × 900).</p>`;
+  }
+  document.getElementById('infoState').innerHTML = stateHtml;
+}
+
+function fit()
+{
+  const w = WIDTHS[sel.aspect];
+  const box = document.getElementById('frameBox');
+  const pad = parseFloat(getComputedStyle(box.parentElement).paddingLeft) * 2;
+  const avail = Math.max(320, box.parentElement.clientWidth - pad - 2);
+  const s = Math.min(1, avail / w);
+  const frame = document.getElementById('frame');
+  frame.style.width = `${w}px`;
+  frame.style.height = '900px';
+  frame.style.transform = `scale(${s})`;
+  box.style.width = `${Math.round(w * s)}px`;
+  box.style.height = `${Math.round(900 * s)}px`;
+  document.getElementById('sizeNote').textContent = `${w} × 900 shown at ${Math.round(s * 100)} %.`;
+}
+
+// gallery of captures (captures/manifest.js, written by shoot.sh)
+const CAPS = window.CAPTURES || [];
+let galleryGroup = 'all';
+function renderGallery()
+{
+  const groups = [['all', 'All'], ['global_', 'Global bar'], ['party_', 'Party'], ['solo_', 'Solo'], ['touch_', 'Touch'], ['gamepad', 'Gamepad'], ['icons', 'Icons']];
+  const row = document.getElementById('galleryFilter');
+  row.innerHTML = '';
+  groups.forEach(([key, label]) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    if (key === galleryGroup) b.classList.add('on');
+    b.addEventListener('click', () => { galleryGroup = key; renderGallery(); });
+    row.appendChild(b);
+  });
+  const shown = CAPS.filter((c) => galleryGroup === 'all' || c.file.startsWith(galleryGroup));
+  document.getElementById('captureCount').textContent = CAPS.length
+    ? `${CAPS.length} captures, ${shown.length} shown.` : 'No captures yet: run shoot.sh.';
+  document.getElementById('gallery').innerHTML = shown.map((c, i) =>
+    `<figure><img loading="lazy" src="captures/${c.file}" alt="${c.caption}" data-q="${c.query}">` +
+    `<figcaption>${c.caption}<a href="captures/${c.file}" target="_blank">png</a></figcaption></figure>`).join('');
+  document.querySelectorAll('#gallery img').forEach((img) => img.addEventListener('click', () => {
+    const p = new URLSearchParams(img.dataset.q);
+    sel.view = p.get('view');
+    sel.state = p.get('state');
+    sel.aspect = p.get('aspect');
+    sel.mode = p.get('mode') || sel.mode;
+    sel.open = p.get('open') === '1';
+    sel.zoom = p.get('zoom') === '1';
+    update();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+}
+
+window.addEventListener('resize', fit);
+update();
+renderGallery();
+</script>
+</body>
+</html>

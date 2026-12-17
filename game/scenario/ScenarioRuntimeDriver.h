@@ -170,6 +170,12 @@ struct ScenarioSpellCastRequest
     bool ui = false;
     // Cast as a quick spell: a missile spell takes target_point when no monster is given (the crosshair's ground).
     bool quickCast = false;
+    // Town Portal's window (or a spell cast as Town Portal): the destination with this label on the window's pages,
+    // as a click on its pin. A destination the window does not offer (absent, or its QBit not set) is refused.
+    std::optional<std::string> townPortalLabel;
+    // Lloyd's Beacon's window (or a spell cast as it): set (true) or recall (false) the beacon in this slot.
+    std::optional<bool> beaconSet;
+    uint8_t beaconSlot = 0;
 };
 
 struct ScenarioPartyAttackResult
@@ -259,6 +265,9 @@ public:
     // controls hold it (no mouse look) with the pointer resting at that point of the 640x480 view.
     bool holdGameplayAction(KeyboardAction action, float seconds, std::string &failure,
         const std::optional<std::array<float, 2>> &pointer = std::nullopt);
+    // A left click at a point of the 640x480 view under the Classic controls: one frame with the button down, one
+    // with it up, through the game's own input path (a fullscreen screen's buttons).
+    bool clickPointer(float x, float y, std::string &failure);
     // Holds this gamepad state for `seconds`, through the game's own gamepad mapping (GamepadMapper) with the default
     // bindings: buttons held across steps stay held until a step lets go of them.
     bool holdGamepad(const GamepadState &state, float seconds, std::string &failure);

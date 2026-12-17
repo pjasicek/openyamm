@@ -164,7 +164,8 @@ std::array<RaceStatRule, CreationStatCount> raceRulesForData(
 }
 
 // A race as the sheet names it: character_selection.yml names races by identifier ("DarkElf"), the race tables and the
-// language packs by name ("Dark Elf"); Lizardfolk has no race table row of its own.
+// language packs by name ("Dark Elf"); Lizardfolk and Kreegan (Mandate of the Hive) have no race table row of their
+// own.
 std::string raceDisplayName(const std::string &race)
 {
     if (race == "DarkElf")
@@ -175,6 +176,11 @@ std::string raceDisplayName(const std::string &race)
     if (race == "Lizardfolk")
     {
         return Engine::tr("Lizardfolk");
+    }
+
+    if (race == "Kreegan")
+    {
+        return Engine::tr("Kreegan");
     }
 
     return Engine::localizeKnown(race);
@@ -237,7 +243,7 @@ const std::vector<CreationSkillGroup> &creationSkillGroups()
          {"Shield", "LeatherArmor", "ChainArmor", "PlateArmor", "Dodging", "Cover", "Retaliation", "ManaShield"}},
         {std::string(Engine::trNoop("Magic")),
          {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic",
-          "DarkMagic", "ArcaneMagic", "Summoning", "Fury", "Runes"}},
+          "DarkMagic", "ArcaneMagic", "Summoning", "Fury", "Runes", "Hellfire", "Void", "Brood", "Dominion"}},
         {std::string(Engine::trNoop("Racial")), {"DarkElfAbility", "VampireAbility", "DragonAbility"}},
         {std::string(Engine::trNoop("Misc")),
          {"IdentifyItem", "Merchant", "RepairItem", "Bodybuilding", "Meditation", "Perception", "Regeneration",

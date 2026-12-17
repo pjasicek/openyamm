@@ -3773,7 +3773,7 @@ bool Party::applyPotionExplosionToMember(size_t memberIndex, uint8_t damageLevel
 
     if (damageLevel >= 4)
     {
-        applyMemberCondition(memberIndex, CharacterCondition::Eradicated);
+        applyUnblockableMemberCondition(memberIndex, CharacterCondition::Eradicated, m_gameMinutes);
         breakPotionExplosionItems(m_members[memberIndex], 0);
         return true;
     }
@@ -5363,7 +5363,7 @@ void Party::updateDaysWithoutRest(float gameMinutes)
 
             if (percent(rng) < 5 * m_daysWithoutRest)
             {
-                applyMemberCondition(memberIndex, CharacterCondition::Dead, gameMinutes);
+                applyUnblockableMemberCondition(memberIndex, CharacterCondition::Dead, gameMinutes);
             }
 
             if (percent(rng) < 10 * m_daysWithoutRest)
@@ -6137,6 +6137,12 @@ size_t Party::hiredNpcFollowerCount() const
     return m_hiredNpcFollowers.size();
 }
 
+bool Party::hasHiredNpcFollower(uint32_t npcId) const
+{
+    return std::any_of(m_hiredNpcFollowers.begin(), m_hiredNpcFollowers.end(),
+        [npcId](const HiredNpcFollower &follower) { return follower.npcId == npcId; });
+}
+
 void Party::setHiredNpcFollowerAbilityUsedDay(uint32_t npcId, uint32_t day)
 {
     for (HiredNpcFollower &follower : m_hiredNpcFollowers)
@@ -6324,6 +6330,16 @@ void Party::setSummonerPetTable(const SummonerPetTable *pTable)
 const SummonerPetTable *Party::summonerPetTable() const
 {
     return m_pSummonerPetTable;
+}
+
+void Party::setHiveMindTable(const HiveMindTable *pTable)
+{
+    m_pHiveMindTable = pTable;
+}
+
+const HiveMindTable *Party::hiveMindTable() const
+{
+    return m_pHiveMindTable;
 }
 
 const std::vector<SummonedPet> &Party::summonedPets() const
@@ -9442,6 +9458,7 @@ void Party::applyPartyBuff(
     buff.skillMastery = skillMastery;
     buff.power = power;
     buff.casterMemberIndex = casterMemberIndex;
+    buff.displaySpellId = spellId == m_castMechanicSpellId ? m_castDisplaySpellId : 0;
     rebuildMagicalBonusesFromBuffs();
 }
 
@@ -9469,7 +9486,14 @@ void Party::applyCharacterBuff(
     buff.skillMastery = skillMastery;
     buff.power = power;
     buff.casterMemberIndex = casterMemberIndex;
+    buff.displaySpellId = spellId == m_castMechanicSpellId ? m_castDisplaySpellId : 0;
     rebuildMagicalBonusesFromBuffs();
+}
+
+void Party::setCastDisplaySpell(uint32_t mechanicSpellId, uint32_t displaySpellId)
+{
+    m_castMechanicSpellId = mechanicSpellId;
+    m_castDisplaySpellId = displaySpellId;
 }
 
 void Party::applyTemporaryPrimaryStatBonus(uint32_t statIndex, int power, float durationSeconds)
@@ -9721,9 +9745,27 @@ bool Party::applyMemberCondition(size_t memberIndex, CharacterCondition conditio
 bool Party::applyMemberCondition(
     size_t memberIndex, CharacterCondition condition, float gameMinutes, float expireGameMinutes)
 {
-    Character *pMember = combatant(memberIndex);
+    const Character *pMember = combatant(memberIndex);
 
     if (pMember == nullptr || hasConditionImmunity(*pMember, condition))
+    {
+        return false;
+    }
+
+    return setMemberCondition(memberIndex, condition, gameMinutes, expireGameMinutes);
+}
+
+bool Party::applyUnblockableMemberCondition(size_t memberIndex, CharacterCondition condition, float gameMinutes)
+{
+    return setMemberCondition(memberIndex, condition, gameMinutes, 0.0f);
+}
+
+bool Party::setMemberCondition(
+    size_t memberIndex, CharacterCondition condition, float gameMinutes, float expireGameMinutes)
+{
+    Character *pMember = combatant(memberIndex);
+
+    if (pMember == nullptr)
     {
         return false;
     }

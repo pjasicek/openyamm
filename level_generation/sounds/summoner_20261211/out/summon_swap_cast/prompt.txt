@@ -1,0 +1,10 @@
+A magical place swap: two quick whooshes crossing each other in opposite directions, a soft hollow teleport pop with a short shimmering tail. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 60
+loudness_db: -9

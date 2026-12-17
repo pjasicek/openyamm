@@ -98,6 +98,11 @@ def build_breakables(build) -> None:
             polygons = build.source.polygons(name)
             points = np.concatenate([p.points for p in polygons])
             owner = room_id(build.rooms.owner(rule.get("owner_lt", (points.min(0) + points.max(0)) / 2)))
+            # the room across the brush is its faces' room behind, as a door's (movers.room_across): Training Hall's
+            # breakable wall in the west hall's doorway was a hole from the hall
+            from .movers import room_across
+            across = room_across(points, owner, build.rooms)
+            across = across if across in getattr(build, "present", ()) else None
             click = rule.get("click", True)
             event = 0
             if click is True and not properties.get("TriggerDestroyOnly"):
@@ -108,12 +113,15 @@ def build_breakables(build) -> None:
             for polygon in polygons:
                 polygon.notes["cog"] = cog
                 invisible = polygon.role == "invisible"
-                node = f"TRIGGER_cog{cog}{'i' if invisible else ''}_{owner[5:]}"
+                back = across if not invisible else None
+                node = f"TRIGGER_cog{cog}{'i' if invisible else ''}_{back[5:] + '_' if back else ''}{owner[5:]}"
                 build.package.add_polygon(node, polygon, build.stats)
                 if node not in build.package.room_nodes[owner]:
                     build.package.room_nodes[owner].append(node)
                     surface = {"id": node[8:], "source_node": node, "flags": ["invisible"] if invisible else [],
                                "cog_number": cog}
+                    if back:
+                        surface["back_room"] = back
                     if event:
                         surface["trigger"] = {"event_id": event, "type": "click"}
                     build.package.metadata["surfaces"].append(surface)

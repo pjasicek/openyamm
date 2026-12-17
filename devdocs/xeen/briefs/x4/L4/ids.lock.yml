@@ -68,6 +68,7 @@ events:
   evt:name:building:burlock_weapons: 6
   evt:name:building:carlawna_hut: 62
   evt:name:building:falagar_hut: 64
+  evt:name:thing:barge_hull: 190
   evt:name:thing:castle_burlock: 66
   evt:name:thing:lists_stand: 67
   evt:name:thing:mill_ruin: 72

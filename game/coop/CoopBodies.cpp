@@ -139,6 +139,8 @@ constexpr uint32_t RaceGoblin = 8;
 constexpr uint32_t RaceDwarf = 9;
 constexpr uint32_t RaceZombie = 10;
 constexpr uint32_t RaceLizardfolk = 11;
+// Mandate of the Hive's race (layers/kreegan): MM6's devils.
+constexpr uint32_t RaceKreegan = 12;
 constexpr uint32_t SexFemale = 1;
 
 // The models that stand for a race, a sex and a kind of class, best first: those of the worlds' monsters and
@@ -153,11 +155,12 @@ struct BodyRow
     std::array<std::string_view, 6> descriptors;
 };
 
-constexpr std::array<BodyRow, 42> BodyRows = {{
+constexpr std::array<BodyRow, 43> BodyRows = {{
     {RaceDragon, BodySex::Any, BodyKind::Any, {"Wimpy Dragon A", "Dragon A", "ADragon A", "DragonLand A", "", ""}},
     {RaceUndead, BodySex::Any, BodyKind::Any,
         {"Lich A", "BLich A", "MM9 Lich A", "Necromancer (monster) A", "Skeleton A", ""}},
     {RaceZombie, BodySex::Any, BodyKind::Any, {"Zombie A", "Ghoul A", "MM9 Zombie A", "", "", ""}},
+    {RaceKreegan, BodySex::Any, BodyKind::Any, {"Demon A", "DemonFly A", "Devil A", "", "", ""}},
     {RaceTroll, BodySex::Any, BodyKind::Any, {"Troll A", "ATroll A", "Troll Pesant A", "", "", ""}},
     {RaceMinotaur, BodySex::Any, BodyKind::Any,
         {"Minotaur A", "BMinotaur A", "AMinotaur A", "Minotaur Pesant A", "", ""}},

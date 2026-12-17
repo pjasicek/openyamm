@@ -116,3 +116,8 @@ treasure:
   bonus_near: [Magreeb0, HalfOrcCaptain0]
   avoid_near:
     - {name: TicketMaster, radius: 3000}
+# Walking surfaces MM9 left out, where its rails crossed (rail_check 2026-12-17; floors.walk_ramps, native corners):
+# the plank walk north of the shore (top 1679, x -9643 to -9233) ends at y 7745 43 over the terrain (1623-1643):
+# a step over the monsters' 40 (AITrk42>AITrk44); a wedge from under the terrain up to its end
+walk_ramps:
+  plank_walk_end: [[-9643, 7605, 1610], [-9233, 7605, 1610], [-9233, 7745, 1679], [-9643, 7745, 1679]]

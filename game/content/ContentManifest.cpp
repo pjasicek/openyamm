@@ -816,6 +816,19 @@ bool parseManifestRoot(const YAML::Node &root, WorldManifest &manifest, std::str
         manifest.surfaceGlowContent = glowNode.as<bool>();
     }
 
+    if (const YAML::Node cullingNode = root["backFaceCulling"])
+    {
+        const std::optional<BackFaceCulling> culling =
+            cullingNode.IsScalar() ? parseBackFaceCulling(cullingNode.as<std::string>()) : std::nullopt;
+        if (!culling)
+        {
+            errorMessage = "world.yml backFaceCulling must be original, twins or off";
+            return false;
+        }
+
+        manifest.backFaceCulling = *culling;
+    }
+
     if (const YAML::Node chestArtifactsNode = root["chestArtifactsOnly"])
     {
         if (!chestArtifactsNode.IsScalar())

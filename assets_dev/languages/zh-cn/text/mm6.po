@@ -58,11 +58,6 @@ msgstr "石匠和木匠开始重建神庙。"
 msgid "+{amount} {stat} permanent"
 msgstr "{stat}永久+{amount}"
 
-# imported from zh-cn-todo-2.po
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:464
-msgid "Shrine of {name}"
-msgstr "{name}神殿"
-
 # machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:156 assets_dev/worlds/mm6/events/maps/6d01.lua:164
 msgid "B"
@@ -3142,10 +3137,14 @@ msgid "Desk"
 msgstr "书桌"
 
 # imported from packs (base v1.21)
-#: assets_dev/worlds/mm6/world.yml:25
+#: assets_dev/worlds/mm6/world.yml:28
 msgid ""
 "The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
 msgstr "克里根巢穴化为废墟，祸害恩洛斯的恶魔也已被击溃。艾恩法斯特王国终于可以疗伤复原，人民将长久铭记那些深入巢穴核心、又平安归来的英雄。"
+
+# imported from zh-cn-todo-2.po
+#~ msgid "Shrine of {name}"
+#~ msgstr "{name}神殿"
 
 # imported from packs (base v1.21)
 #~ msgid ""

@@ -142,23 +142,41 @@ def _append_columns(rows: list[list[str]], added: list[list[str]], key_column: i
 
 
 @lru_cache(maxsize=None)
+def class_layers():
+    """Always-on classes in engine load order. Each layer appends its own class columns."""
+    roots = [ASSETS / 'engine' / 'layers' / name for name in ('summoner', 'advanced_classes')]
+    return {root: yaml.safe_load((root / 'layer.yml').read_text()) for root in roots}
+
+
+@lru_cache(maxsize=None)
 def _engine_table(name: str) -> tuple:
     rows = read_rows(TABLES / name)
-    for entry in ruleset().get('tables') or []:
+    sources = {MAW: ruleset()}
+    if name.startswith('class_'):
+        sources.update(class_layers())
+    for root, source in sources.items():
+        _apply_tables(rows, name, root, source)
+    return tuple(tuple(row) for row in rows)
+
+
+def _apply_tables(rows, name, root, source):
+    for entry in source.get('tables') or []:
         if entry.get('world') or entry['table'] != name:
             continue
-        patch = read_rows(MAW / entry['path'])
+        path = entry.get('path', '')
+        if path.startswith('rulesets/') and not path.startswith('rulesets/maw/'):
+            continue
         if entry['mode'] == 'replace':
-            rows = patch
+            rows[:] = read_rows(root / path)
             continue
         key_column = _key_column(entry['keyColumn'])
         header_row = int(entry.get('headerRow', 0))
-        _apply_overrides(rows, patch, key_column, header_row)
+        if path:
+            _apply_overrides(rows, read_rows(root / path), key_column, header_row)
         if entry.get('append'):
-            rows.extend(read_rows(MAW / entry['append']))
+            rows.extend(read_rows(root / entry['append']))
         if entry.get('appendColumns'):
-            _append_columns(rows, read_rows(MAW / entry['appendColumns']), key_column, header_row)
-    return tuple(tuple(row) for row in rows)
+            _append_columns(rows, read_rows(root / entry['appendColumns']), key_column, header_row)
 
 
 def table(name: str) -> list[list[str]]:

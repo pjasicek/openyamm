@@ -328,6 +328,15 @@ std::vector<uint8_t> spellProjectile(const GameplayPartySpellProjectileRequest &
     writer.f32(request.chainShare);
     writer.f32(request.chainRadius);
     writeOptionalPartyBlast(writer, request.partyBlast);
+    writer.u32(request.lookSpellId);
+    writer.u8(uint8_t(std::min<size_t>(request.falloutDamages.size(), 32)));
+
+    for (size_t shardIndex = 0; shardIndex < std::min<size_t>(request.falloutDamages.size(), 32); ++shardIndex)
+    {
+        writer.i32(request.falloutDamages[shardIndex]);
+    }
+
+    writer.u32(request.falloutCriticalMask);
     return writer.take();
 }
 
@@ -648,9 +657,20 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             request.chainShare = readFinite(reader);
             request.chainRadius = readFinite(reader);
             request.partyBlast = readOptionalPartyBlast(reader);
+            request.lookSpellId = reader.u32();
+            const uint8_t shardCount = reader.u8();
+            bool saneShards = shardCount <= 32;
 
-            if (!reader.ok() || !saneDamage(request.damage) || !finitePoint(source) || !finitePoint(target)
-                || (request.targetActorIndex && *request.targetActorIndex >= actorCount))
+            for (uint8_t shardIndex = 0; saneShards && shardIndex < shardCount; ++shardIndex)
+            {
+                request.falloutDamages.push_back(reader.i32());
+                saneShards = saneDamage(request.falloutDamages.back());
+            }
+
+            request.falloutCriticalMask = reader.u32();
+
+            if (!reader.ok() || !saneShards || !saneDamage(request.damage) || !finitePoint(source)
+                || !finitePoint(target) || (request.targetActorIndex && *request.targetActorIndex >= actorCount))
             {
                 return false;
             }

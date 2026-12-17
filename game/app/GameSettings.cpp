@@ -2543,6 +2543,16 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         settings.screenshotTourPath = trimCopy(*value);
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "debug", "back_face_culling"))
+    {
+        settings.debugBackFaceCulling = parseBackFaceCulling(trimCopy(*value));
+        if (!settings.debugBackFaceCulling)
+        {
+            error = "back_face_culling must be original, twins or off.";
+            return std::nullopt;
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "debug", "startup_console_file"))
     {
         settings.startupConsoleFile = trimCopy(*value);

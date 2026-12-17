@@ -277,7 +277,8 @@ TEST_CASE("the arcane spellbook page heads the left tab column and names its ele
         SpellbookSchool::Fire, SpellbookSchool::Air, SpellbookSchool::Water, SpellbookSchool::Earth,
         SpellbookSchool::Spirit, SpellbookSchool::Mind, SpellbookSchool::Body, SpellbookSchool::Light,
         SpellbookSchool::Dark, SpellbookSchool::DarkElf, SpellbookSchool::Vampire, SpellbookSchool::Dragon,
-        SpellbookSchool::Arcane, SpellbookSchool::Summoning, SpellbookSchool::Fury, SpellbookSchool::Runes};
+        SpellbookSchool::Arcane, SpellbookSchool::Summoning, SpellbookSchool::Fury, SpellbookSchool::Runes,
+        SpellbookSchool::Hellfire, SpellbookSchool::Void, SpellbookSchool::Brood, SpellbookSchool::Dominion};
     bool leftColumnReached = false;
 
     for (size_t place = 0; place < definitions.size(); ++place)

@@ -3321,17 +3321,24 @@ void applyDelayedAttackSound(const ActorAiFacts &actor, ActorAiUpdate &update)
 void applyMm9PodLaunch(const ActorAiFacts &actor, ActorAiUpdate &update, float actionLeftSeconds)
 {
     constexpr float PodLaunchDistance = 128.0f;
+    constexpr uint32_t PodCooldownSalt = 0x7c2d5e13u;
     ActorMm9State state = update.state.mm9.value_or(actor.runtime.mm9);
     state.podLaunchPending = false;
     state.hitRecoveryArmed = true;
     state.hitActionLeftSeconds = actionLeftSeconds;
-    update.state.mm9 = state;
     update.state.attackImpactTriggered = true;
 
     if (!actor.tactics.mm9Profile || actor.tactics.mm9Profile->podLaunchMonsterId == 0)
     {
+        update.state.mm9 = state;
         return;
     }
+
+    // The data's 5-10 s between launches (lobber.scr's own wait), drawn at each launch.
+    const Mm9AiProfile &profile = *actor.tactics.mm9Profile;
+    state.podCooldownSeconds = mm9TurretPodCooldownSeconds(profile.podCooldownMinSeconds,
+        profile.podCooldownMaxSeconds, mm9Unit(actor.actorId, state.rollCount++, PodCooldownSalt));
+    update.state.mm9 = state;
 
     float directionX = std::cos(actor.runtime.yawRadians);
     float directionY = std::sin(actor.runtime.yawRadians);
@@ -5665,6 +5672,7 @@ Mm9PreludeResult AI_Mm9Prelude(ActorAiFacts &actor, const ActorAiFrameFacts &fra
     state.chaseSeconds += stepSeconds;
     state.searchDelaySeconds = std::max(0.0f, state.searchDelaySeconds - stepSeconds);
     state.shotCheckSeconds = std::max(0.0f, state.shotCheckSeconds - timerStep);
+    state.podCooldownSeconds = std::max(0.0f, state.podCooldownSeconds - stepSeconds);
     state.sinceShotSeconds = state.sinceShotSeconds >= 0.0f ? state.sinceShotSeconds + stepSeconds : -1.0f;
     state.sinceFleeSeconds += stepSeconds;
     state.reachRetrySeconds = std::max(0.0f, state.reachRetrySeconds - timerStep);
@@ -6778,7 +6786,9 @@ bool AI_Mm9TurretEngage(ActorAiCommandContext &ai)
     state.shotCheckSeconds = Mm9TurretAttackCheckSeconds;
     const bool ready = actorAttackReady(actor, frame);
 
-    if (profile.podLaunchMonsterId != 0 && mm9TurretCanLob(ready, actor.mm9World.livePods))
+    if (profile.podLaunchMonsterId != 0
+        && mm9TurretCanLob(ready, actor.mm9World.livePods, actor.mm9World.launchedPods, profile.podTotal,
+            state.podCooldownSeconds))
     {
         const GameplayActorAttackAbility ability = actor.stats.attackConstraints.attack1IsRanged
             || !actor.stats.attackConstraints.attack2IsRanged ? GameplayActorAttackAbility::Attack1
@@ -6823,6 +6833,32 @@ bool AI_Mm9TurretEngage(ActorAiCommandContext &ai)
 // Phase 5: a monster whose behaviour script picks its attacks (Dragon.scr; ActorMm9ScriptFacts::drivesAttacks). It
 // holds and faces its target, turning at the script's rate (FaceObject), and starts an attack only when the script
 // names one and its attack is ready (else the attack is dropped: note not_ready, and the script tries again).
+// A Lobber in turn-based combat, where MM9's loops do not run (ruling Q1 of pin archive p11): its granted action is a
+// pod while it may lob (the caps, and its cooldown run by the world time of completed turns), else its native action.
+bool AI_Mm9TurretTurnBasedPod(ActorAiCommandContext &ai)
+{
+    const ActorAiFacts &actor = ai.actor();
+    const ActorAiFrameFacts &frame = *ai.frame();
+    const Mm9AiProfile *pProfile = mm9LoopProfile(actor);
+
+    if (frame.turnBased.mode == ActorTurnBasedMode::RealTime || pProfile == nullptr
+        || pProfile->archetype != Mm9AiArchetype::Turret || pProfile->podLaunchMonsterId == 0
+        || actor.behavior.mm9Script.drivesAttacks
+        || !mm9TurretCanLob(actorAttackReady(actor, frame), actor.mm9World.livePods, actor.mm9World.launchedPods,
+            pProfile->podTotal, actor.runtime.mm9.podCooldownSeconds))
+    {
+        return false;
+    }
+
+    const GameplayActorAttackAbility ability = actor.stats.attackConstraints.attack1IsRanged
+        || !actor.stats.attackConstraints.attack2IsRanged ? GameplayActorAttackAbility::Attack1
+        : GameplayActorAttackAbility::Attack2;
+    mm9State(ai).podLaunchPending = true;
+    AI_Mm9Strike(ai, ability, false);
+    ai.decide(ActorAiDecisionKind::PodLaunch, "turn_based");
+    return true;
+}
+
 bool AI_Mm9ScriptedEngage(ActorAiCommandContext &ai)
 {
     const ActorAiFacts &actor = ai.actor();
@@ -8617,6 +8653,11 @@ bool AI_AttackOrPursue(ActorAiCommandContext &ai)
     if (mm9WalkerLoopActive(actor, pFrame))
     {
         return AI_Mm9Engage(ai, engagement);
+    }
+
+    if (AI_Mm9TurretTurnBasedPod(ai))
+    {
+        return true;
     }
 
     // A pursuit under way keeps the ability rolled as it began (the roll before the stored count): MM8 decides only

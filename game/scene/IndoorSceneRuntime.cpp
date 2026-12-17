@@ -706,7 +706,7 @@ bool IndoorSceneRuntime::advanceSimulation(float deltaMilliseconds, bool advance
     if (m_worldRuntime.replica())
     {
         updatePartyFaceTriggers();
-        return advanceMechanisms(deltaMilliseconds);
+        return advanceMechanisms(deltaMilliseconds, true);
     }
 
     // Turn-based combat moves the clock once per completed turn (advanceTurnBasedGameMinutes); the party's steps still
@@ -756,10 +756,10 @@ bool IndoorSceneRuntime::advanceSimulation(float deltaMilliseconds, bool advance
         }
     }
 
-    return advanceMechanisms(deltaMilliseconds) || stateChanged;
+    return advanceMechanisms(deltaMilliseconds, advanceGameTime) || stateChanged;
 }
 
-bool IndoorSceneRuntime::advanceMechanisms(float deltaMilliseconds)
+bool IndoorSceneRuntime::advanceMechanisms(float deltaMilliseconds, bool advanceGameTime)
 {
     if (!m_eventRuntimeState || !m_mapDeltaData || deltaMilliseconds <= 0.0f)
     {
@@ -823,7 +823,13 @@ bool IndoorSceneRuntime::advanceMechanisms(float deltaMilliseconds)
         if (hasMovers)
         {
             advanceMoverSpins(MechanismStepMilliseconds);
-            advanceMoverAutoClose(MechanismStepMilliseconds);
+
+            // An open door's auto-close countdown is game time (MM9's CloseWaitTime): it waits while turn-based
+            // combat or a held world stops the clock, so a door does not shut while a turn is planned.
+            if (advanceGameTime)
+            {
+                advanceMoverAutoClose(MechanismStepMilliseconds);
+            }
             applyMoverBodyRules(previousMechanisms);
             carryPartyOnRotatingMovers(previousMechanisms);
         }

@@ -1,0 +1,3 @@
+RUN 1 could not produce an image: built-in image generation rejected all three attempts at input moderation as violence, including the prompt-only attempt without sprite attachments.
+
+Recorded attempts and input hashes in [generation_runs.json](/home/pjasicek/github/OpenYAMM/level_generation/creatures/rob_crossbowman_claude/references_hd/prop_crossbow/generation_runs.json). No raw image, `00_three_quarter.png`, or review sheet was fabricated. Stopped as instructed.

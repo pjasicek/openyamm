@@ -1,0 +1,59 @@
+id: mm9.ai.lobber_pod_total
+title: An MM9 Lobber waits 5-10 s between pods and stops after its tenth
+world: mm9
+mode: faithful
+tags: [mm9, actors, ai, arena]
+steps:
+  - note:
+      text: >-
+        Ruling Q1 of pin archive p11 (pins 134/136): MM9's lobber.scr never ran its own 5-10 s wait, so a Lobber lobbed
+        at every attack check while fewer than five pods lived, and killing pods only fed it more. Now the profile's
+        pod_cooldown_min/max is drawn at each launch and pod_total (10) ends its launches. The party kills the pods
+        that reach it (actor kill 500 spares the Lobber, 700 away).
+  - new_game_flow:
+      start_map: thearena.blv
+  - ai_arena: {path: lobber_pod_total.arena.yml}
+  - advance_runtime: {seconds: 15}
+  # At least 5 s apart: no more than three launches in any 14 s.
+  - assert:
+      ai_trace: {arena_monster: 0, decision: pod_launch, within_seconds: 14, min_count: 1, max_count: 3}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - advance_runtime: {seconds: 10}
+  - console: {line: "actor kill 500"}
+  - ai_trace_dump: {arena_monster: 0, decisions_only: true}
+  - assert:
+      ai_trace: {arena_monster: 0, decision: pod_launch, min_count: 10, max_count: 10}
+  - assert: {actor_count: {monster_id: 9086, min: 1, max: 1}}

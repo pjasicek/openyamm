@@ -1,0 +1,10 @@
+A gentle magical healing spell on an animal: a warm soft rising chime, a soothing breathy swell, a contented low animal purr underneath, sparkling fade. One isolated close game sound, dry, no music, no human voice.
+
+kind: sfx
+duration: 1.3
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 50
+loudness_db: -10

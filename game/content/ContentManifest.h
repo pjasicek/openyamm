@@ -1,6 +1,7 @@
 #pragma once
 
 #include "engine/AssetFileSystem.h"
+#include "game/maps/BackFaceCulling.h"
 
 #include <cstddef>
 #include <array>
@@ -303,6 +304,10 @@ struct WorldManifest
     // and draw their glow channel on the ordinary shading (MapCompanionLoadOptions::surfaceGlowWorlds). Xeen; default
     // false, so MM6-MM9 draw no glow with the setting off.
     bool surfaceGlowContent = false;
+    // world.yml backFaceCulling: `original` draws the world's BModel and BLV faces from their front side only, as the
+    // original MM6-MM8 engines did; `twins` culls only the hidden side of back-to-back faces; `off` (default) draws
+    // both sides (game/maps/BackFaceCulling.h, devdocs/BACK_FACE_CULLING.md).
+    BackFaceCulling backFaceCulling = BackFaceCulling::Off;
     // world.yml chestArtifactsOnly: true gives this world's random artifacts and relics only from level-7 chest slots
     // (no 5% roll on level-6 loot), and a level-7 slot with none left gives gold and a level-6 item instead of
     // nothing. MM9, whose black chests hold them (the user, 2026-11-06); default false.

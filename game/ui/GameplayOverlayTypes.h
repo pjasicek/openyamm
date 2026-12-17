@@ -666,6 +666,8 @@ enum class GameplayHudPointerTargetType
     InventoryButton,
     QuickReferenceButton,
     StatisticsButton,
+    // The hive mind's stud on the minimap rim (GameplayHiveMind).
+    HiveMindButton,
     QuickCastButton,
     AttackButton,
     TriggerButton,

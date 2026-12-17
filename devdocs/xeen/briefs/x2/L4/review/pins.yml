@@ -1,5 +1,5 @@
 format: 1
-counter: 49
+counter: 76
 pins:
   - id: pin:p1
     text: z-fighting
@@ -351,3 +351,302 @@ pins:
         revision: 5a2d544bfc10418860e8c555571d8d60
         status: resolved
         pictures: [.oymap/pins/pictures/p15-r2.png]
+  - id: pin:p16
+    text: on the barrel are missing textures
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [844.587, 10838.617, 1025]
+      yaw_radians: 0.436
+      pitch_degrees: -30.098
+      heading_yaw_units: 142
+    picture: .oymap/pins/pictures/p16.png
+    author: user
+    created: 2026-12-14T22:32:15
+    status: resolved
+    from: 20261214-223215-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F98: placed on its support (D-253 props stand on the drawn land; the lying cask 7dec21 closed; prop moved where it overhung; check_props_support)"
+        created: 2026-12-17T15:13:14
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p16-r1.png]
+  - id: pin:p17
+    text: wrong text
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [3854.448, 10969.388, 1025]
+      yaw_radians: 0.824
+      pitch_degrees: -10.574
+      heading_yaw_units: 269
+    picture: .oymap/pins/pictures/p17.png
+    author: user
+    created: 2026-12-14T22:33:28
+    status: open
+    from: 20261214-223328-xeen_x2.yml
+  - id: pin:p18
+    text: maybe add a another step here
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [4353.135, 8220.463, 1060]
+      yaw_radians: 5.675
+      pitch_degrees: -39.271
+      heading_yaw_units: 1850
+    picture: .oymap/pins/pictures/p18.png
+    author: user
+    created: 2026-12-14T22:42:29
+    status: resolved
+    from: 20261214-224229-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F100: the stair runs to the terrace / the door has a stoop (stairs top, town_fit_check stairs.head_gap, doors.high_sill)"
+        created: 2026-12-17T15:13:14
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p18-r1.png]
+  - id: pin:p19
+    text: both barrels are flying
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [4215.737, 4231.551, 624.056]
+      yaw_radians: 4.931
+      pitch_degrees: -22.718
+      heading_yaw_units: 1607
+    picture: .oymap/pins/pictures/p19.png
+    author: user
+    created: 2026-12-14T22:43:26
+    status: resolved
+    from: 20261214-224326-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F98: placed on its support (D-253 props stand on the drawn land; the lying cask 7dec21 closed; prop moved where it overhung; check_props_support)"
+        created: 2026-12-17T15:13:14
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p19-r1.png]
+  - id: pin:p20
+    text: maybe add a another step here
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [4377.228, 2959.714, 1025]
+      yaw_radians: 0.811
+      pitch_degrees: -31.072
+      heading_yaw_units: 264
+    picture: .oymap/pins/pictures/p20.png
+    author: user
+    created: 2026-12-14T22:43:34
+    status: resolved
+    from: 20261214-224334-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F100: the stair runs to the terrace / the door has a stoop (stairs top, town_fit_check stairs.head_gap, doors.high_sill)"
+        created: 2026-12-17T15:13:14
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p20-r1.png]
+  - id: pin:p21
+    text: "wasn't here a cave as a dungeon door?"
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [1728.631, 4264.734, 619.908]
+      yaw_radians: 4.252
+      pitch_degrees: -3.768
+      heading_yaw_units: 1386
+    picture: .oymap/pins/pictures/p21.png
+    author: user
+    created: 2026-12-14T22:44:18
+    status: open
+    from: 20261214-224418-xeen_x2.yml
+  - id: pin:p22
+    text: a strange building
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [1731.712, 2370.481, 1025]
+      yaw_radians: 0.059
+      pitch_degrees: -2.839
+      heading_yaw_units: 19
+    picture: .oymap/pins/pictures/p22.png
+    author: user
+    created: 2026-12-14T22:44:48
+    status: resolved
+    from: 20261214-224448-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F102 / D-250: the house shows its kit's door; Arnold's Gym's lean-to takes timbered bays (town_fit_check buildings.no_door)"
+        created: 2026-12-17T15:13:15
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p22-r1.png]
+  - id: pin:p23
+    text: both barrels are flying
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [6647.509, 4164.549, 632.431]
+      yaw_radians: 4.438
+      pitch_degrees: -22.749
+      heading_yaw_units: 1447
+    picture: .oymap/pins/pictures/p23.png
+    author: user
+    created: 2026-12-14T23:40:11
+    status: resolved
+    from: 20261214-234011-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F98: placed on its support (D-253 props stand on the drawn land; the lying cask 7dec21 closed; prop moved where it overhung; check_props_support)"
+        created: 2026-12-17T15:13:15
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p23-r1.png]
+  - id: pin:p24
+    text: monster is stuck
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [-2361.765, -1414.995, 1025]
+      yaw_radians: 5.492
+      pitch_degrees: 4.725
+      heading_yaw_units: 1790
+    picture: .oymap/pins/pictures/p24.png
+    author: user
+    created: 2026-12-15T00:27:17
+    status: resolved
+    from: 20261215-002717-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F104: the prop slots there are closed or wider than the widest walker (check_prop_slots); scenario tests/scenarios/xeen/x2_p075_sprites_south_houses.yml passes"
+        created: 2026-12-17T15:13:15
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p24-r1.png]
+  - id: pin:p25
+    text: "maybe close this gap?"
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [8395.377, -5345.45, 1025]
+      yaw_radians: 4.724
+      pitch_degrees: -8.579
+      heading_yaw_units: 1540
+    picture: .oymap/pins/pictures/p25.png
+    author: user
+    created: 2026-12-15T00:39:43
+    status: resolved
+    from: 20261215-003943-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F99: the parts meet / the tops are closed (check_part_gaps parts.gap, parts.open_top); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:15
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p25-r1.png]
+  - id: pin:p26
+    text: maybe put a stair here
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [7117.628, -5858.877, 925.852]
+      yaw_radians: 6.24
+      pitch_degrees: -7.094
+      heading_yaw_units: 2034
+    picture: .oymap/pins/pictures/p26.png
+    author: user
+    created: 2026-12-15T00:48:24
+    status: resolved
+    from: 20261215-004824-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F100: the stair runs to the terrace / the door has a stoop (stairs top, town_fit_check stairs.head_gap, doors.high_sill)"
+        created: 2026-12-17T15:13:15
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p26-r1.png]
+  - id: pin:p27
+    text: "maybe close this gap?"
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [-432.448, -17703.877, 995.568]
+      yaw_radians: 4.702
+      pitch_degrees: 1.569
+      heading_yaw_units: 1533
+    picture: .oymap/pins/pictures/p27.png
+    author: user
+    created: 2026-12-15T00:52:53
+    status: resolved
+    from: 20261215-005253-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F99: the parts meet / the tops are closed (check_part_gaps parts.gap, parts.open_top); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:15
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p27-r1.png]
+  - id: pin:p28
+    text: "maybe close this gap?"
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [-1651.057, -17725.576, 1089]
+      yaw_radians: 4.721
+      pitch_degrees: 0.177
+      heading_yaw_units: 1539
+    picture: .oymap/pins/pictures/p28.png
+    author: user
+    created: 2026-12-15T00:52:58
+    status: resolved
+    from: 20261215-005258-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F99: the parts meet / the tops are closed (check_part_gaps parts.gap, parts.open_top); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:16
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p28-r1.png]
+  - id: pin:p29
+    text: chest is flying
+    source: game
+    world: xeen
+    map: xeen_x2.odm
+    pose:
+      position: [-14764.287, 1357.602, 577]
+      yaw_radians: 3.2
+      pitch_degrees: -14.906
+      heading_yaw_units: 1043
+    picture: .oymap/pins/pictures/p29.png
+    author: user
+    created: 2026-12-15T01:25:40
+    status: resolved
+    from: 20261215-012540-xeen_x2.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F98: placed on its support (D-253 props stand on the drawn land; the lying cask 7dec21 closed; prop moved where it overhung; check_props_support)"
+        created: 2026-12-17T15:13:16
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        status: resolved
+        pictures: [.oymap/pins/pictures/p29-r1.png]
+      - author: agent:xeen-p11
+        text: "Where the chest went: it moved about 920 west, from the island's shore slope onto its level top. It now stands at [-16077, 1229] with its base at 768, and the land is 768 under every corner. It is out of sight from the pinned pose because the island's rise hides it. Same chest, same event 144 (OpenChest 1, level 2, 3 random items)."
+        created: 2026-12-17T15:16:27
+        revision: 53d293866220daf73f95f8c3711ea4ec
+        pictures: [.oymap/pins/pictures/p29-r2.png]

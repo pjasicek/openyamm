@@ -717,17 +717,25 @@ TEST_CASE("MM9 flier rules follow BaseFly.inc, FlyRange.inc and Banshee.scr")
     CHECK(OpenYAMM::Game::mm9FlierStyle(profile).backOffRise == doctest::Approx(0.2f));
 }
 
-TEST_CASE("MM9 turret rules follow lobber.scr and the native CanLob")
+TEST_CASE("MM9 turret rules follow lobber.scr, the native CanLob and the pod caps")
 {
     CHECK(OpenYAMM::Game::mm9TurretScanSeconds(0.0f) == doctest::Approx(5.0f));
     CHECK(OpenYAMM::Game::mm9TurretScanSeconds(1.0f) == doctest::Approx(15.0f));
     constexpr float Degree = 3.14159265f / 180.0f;
     CHECK(OpenYAMM::Game::mm9TurretScanTurnRadians(0.0f, 0.9f) == doctest::Approx(20.0f * Degree));
     CHECK(OpenYAMM::Game::mm9TurretScanTurnRadians(1.0f, 0.1f) == doctest::Approx(-120.0f * Degree));
-    // CanLob: its attack ready and fewer than five pods; the script's own 5-10 s wait never runs.
-    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 4));
-    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 5));
-    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(false, 0));
+    // CanLob: its attack ready and fewer than five pods; ruling Q1 (pin archive p11) adds the script's own 5-10 s wait
+    // and a lifetime total (pod_total, 0: no limit).
+    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 4, 0, 10, 0.0f));
+    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 5, 0, 10, 0.0f));
+    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(false, 0, 0, 10, 0.0f));
+    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 0, 0, 10, 0.5f));
+    CHECK_FALSE(OpenYAMM::Game::mm9TurretCanLob(true, 0, 10, 10, 0.0f));
+    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 0, 9, 10, 0.0f));
+    CHECK(OpenYAMM::Game::mm9TurretCanLob(true, 0, 500, 0, 0.0f));
+    CHECK(OpenYAMM::Game::mm9TurretPodCooldownSeconds(5.0f, 10.0f, 0.0f) == doctest::Approx(5.0f));
+    CHECK(OpenYAMM::Game::mm9TurretPodCooldownSeconds(5.0f, 10.0f, 0.5f) == doctest::Approx(7.5f));
+    CHECK(OpenYAMM::Game::mm9TurretPodCooldownSeconds(5.0f, 10.0f, 1.0f) == doctest::Approx(10.0f));
     // Without a clear shot it shoots only when GetRandomInt 0, 100 is not below 75.
     CHECK(OpenYAMM::Game::mm9TurretShotChance(true) == doctest::Approx(1.0f));
     CHECK(OpenYAMM::Game::mm9TurretShotChance(false) == doctest::Approx(26.0f / 101.0f));

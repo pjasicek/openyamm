@@ -1036,13 +1036,14 @@ std::vector<InventoryItem> generateGuildSpellbookStock(
 }
 
 // A vendor's fixed stock for one restock: the page of the restock's turn. A tiered lane (a row gated by the world's
-// objectives, min_objectives) shows instead every row the party has earned, in page and slot order, a page's worth at
-// a time, each restock the next (wrapping; a short list repeats).
+// objectives, min_objectives) shows instead every row the party has earned, in page and slot order: a ledger (it
+// scrolls) all of them, a shelf a page's worth at a time, each restock the next (wrapping; a short list repeats).
 std::vector<InventoryItem> deterministicStockItems(
     const ItemTable &itemTable,
     const std::vector<HouseEntry::DeterministicStockPage> &pages,
     uint32_t refreshSequence,
-    size_t objectivesDone)
+    size_t objectivesDone,
+    bool ledger)
 {
     if (pages.empty())
     {
@@ -1073,9 +1074,11 @@ std::vector<InventoryItem> deterministicStockItems(
 
     if (tiered)
     {
-        for (size_t slot = 0; slot < pageSize && !earned.empty(); ++slot)
+        const size_t shownCount = ledger ? earned.size() : (earned.empty() ? 0 : pageSize);
+
+        for (size_t slot = 0; slot < shownCount; ++slot)
         {
-            shown.push_back(earned[(pageOrdinal * pageSize + slot) % earned.size()]);
+            shown.push_back(ledger ? earned[slot] : earned[(pageOrdinal * pageSize + slot) % earned.size()]);
         }
     }
     else
@@ -1134,12 +1137,14 @@ CampaignState::HouseStockState &ensureHouseStockGenerated(
             itemTable,
             houseEntry.deterministicStandardStockPages,
             state.refreshSequence,
-            party.objectivesDone());
+            party.objectivesDone(),
+            houseEntry.shopBuyView == ShopBuyView::Ledger);
         state.specialStock = deterministicStockItems(
             itemTable,
             houseEntry.deterministicSpecialStockPages,
             state.refreshSequence,
-            party.objectivesDone());
+            party.objectivesDone(),
+            houseEntry.shopBuyView == ShopBuyView::Ledger);
         state.spellbookStock.clear();
         const ItemRules &fixedStockRules = gameRulesFor(&party).items;
 

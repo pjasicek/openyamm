@@ -5,14 +5,14 @@
 # five sapphire veins (q-d7.dug); back down to the God, who takes 10,000 gold, sets the three refill bits and clears
 # dug. Out by the ramp and the adit, west back to the vale; the west adit into DD-10A (its entry refills its veins and
 # clears refill_a): the timbered gallery, the ruby stope's five veins; out by the adit. Linus: five ruby rocks and two
-# gems make the Ruby Broadsword (A2's 12540).
+# gems make a random Crimson armour piece (12651-12653, D-255).
 # Routes: devdocs/xeen/briefs/dd10a/L4/playtest.yml, playtest_exit.yml; dd10b/L4/playtest.yml, playtest_exit.yml;
 # d1/L4/playtest.yml (the gemsmiths' doors, the west adit, D1 event 187); d2/L4/playtest.yml (the east adit, D2
 # event 44).
 # Quest logic: source/quests/q-d7.yml.
 #   python3 tests/playthrough/xeen/run.py 53
 id: xeen.playthrough.53_gemstone_mines
-title: "Xeen playthrough 53: the Gemstone Mines: the God of Minerals, sapphire and ruby veins, Linus's Ruby Broadsword"
+title: "Xeen playthrough 53: the Gemstone Mines: the God of Minerals, sapphire and ruby veins, Linus's Crimson armour piece"
 world: xeen
 mode: faithful
 tags: [xeen, playthrough]
@@ -208,7 +208,7 @@ steps:
   - assert: {map: xeen_d1.odm}
   - assert: {party_position: {x: -9728, y: 20480, radius: 160, z_min: 1560, z_max: 1660}}
   - play_lua: {source: "wait(1); for _ = 1, 3 do if not close() then break end end"}
-  # Linus: five ruby rocks and two gems make the Ruby Broadsword.
+  # Linus: five ruby rocks and two gems make a random Crimson armour piece (D-255).
   - set_pose: {map: xeen_d1.odm, x: -16275, y: 19764, z: 1600, yaw: 1.5708, pitch: 0.0}
   - advance_runtime: {seconds: 0.5}
   - clear_hostiles: {radius: 3000}
@@ -216,7 +216,9 @@ steps:
       source: |
         local gems = 0
         for _, id in ipairs({177, 178, 179, 180, 181, 182, 183, 184, 185, 186}) do gems = gems + item_count(id) end
-        remember("gems", gems); remember("ruby", item_count(12357)); remember("sword", item_count(12540))
+        remember("gems", gems); remember("ruby", item_count(12357)); local pieces = 0
+        for id = 12651, 12653 do pieces = pieces + item_count(id) end
+        remember("pieces", pieces)
   - press_interact: {expect: {kind: event_target}}
   - assert:
       dialog: {active: true, source_id: 4945}
@@ -232,7 +234,9 @@ steps:
         for _, id in ipairs({177, 178, 179, 180, 181, 182, 183, 184, 185, 186}) do gems = gems + item_count(id) end
         if item_count(12357) ~= recall("ruby") - 5 then error("Linus took " .. (recall("ruby") - item_count(12357)) .. " ruby rocks") end
         if gems ~= recall("gems") - 2 then error("Linus took " .. (recall("gems") - gems) .. " gems") end
-        if item_count(12540) ~= recall("sword") + 1 then error("no Ruby Broadsword (12540)") end
+        local pieces = 0
+        for id = 12651, 12653 do pieces = pieces + item_count(id) end
+        if pieces ~= recall("pieces") + 1 then error("no Crimson piece (12651-12653)") end
         log("53 done: " .. classes() .. "; experience " .. experience(0) .. "; gold " .. gold() .. "; gems " .. gems .. "; Energy Disks " .. item_count(12334) .. "; sapphire rocks " .. item_count(12359))
   - assert: {qbit_set: [113140, 113142, 113143, 113144, 117160, 117200]}
   - assert: {qbit_clear: [113141]}

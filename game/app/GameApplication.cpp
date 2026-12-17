@@ -3026,7 +3026,11 @@ bool isStarterMagicSkill(const std::string &skillName)
         || canonicalName == "LightMagic"
         || canonicalName == "DarkMagic"
         || canonicalName == "ArcaneMagic"
-        || canonicalName == "Summoning";
+        || canonicalName == "Summoning"
+        || canonicalName == "Hellfire"
+        || canonicalName == "Void"
+        || canonicalName == "Brood"
+        || canonicalName == "Dominion";
 }
 
 void addStarterInventoryItem(Character &character, InventoryItem item)
@@ -12454,6 +12458,7 @@ void GameApplication::applyCurrentSettingsToActiveRuntime()
 {
     m_gameDataLoader.setActorModels(m_settings.actorModels, m_settings.actorModelsManifest);
     m_gameDataLoader.setSurfaceMaterials(m_settings.surfaceMaterials);
+    m_gameDataLoader.setBackFaceCullingOverride(m_settings.debugBackFaceCulling);
     m_gameSession.gameplayUiRuntime().bindSpriteAtlasCache(m_spriteAtlasCache);
     m_gameSession.gameplayUiRuntime().bindActorModelPreview(m_actorModelPreview);
     m_gameSession.gameplayUiRuntime().bindActorTalkPortrait(m_actorTalkPortrait);
@@ -13069,8 +13074,8 @@ std::optional<CinematicLibrary> GameApplication::loadMapCinematics(const MapAsse
 
     // Its overlays (`<stem>_<name>.cinematics.yml`): merged by cinematic id, in the scene overlays' order. One that
     // does not parse is left out.
-    for (const std::string &overlayPath : buildCinematicsOverlayPathCandidates(
-             *m_pAssetFileSystem, fileName, m_gameDataLoader.activeRulesetRoot()))
+    for (const std::string &overlayPath : buildCinematicsOverlayPathCandidates(*m_pAssetFileSystem, fileName,
+             m_gameDataLoader.activeRulesetRoot(), m_gameDataLoader.activeScenarioRoot()))
     {
         const std::optional<std::string> overlayText = m_pAssetFileSystem->readTextFile(overlayPath);
 
@@ -13184,7 +13189,11 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
     m_gameSession.setWorldCombatLog(m_activeWorldManifest.combatLog);
     m_gameSession.setWorldHum(m_activeWorldManifest.hum);
     m_gameSession.setWorldFloorBurn(m_activeWorldManifest.floorBurn);
-    m_gameSession.setWorldObjectiveQBits(m_activeWorldManifest.objectiveQBits);
+    // The world's objectives and the loaded layers' (a scenario's own, such as the Kreegans' purged cities).
+    std::vector<uint32_t> objectiveQBits = m_activeWorldManifest.objectiveQBits;
+    const std::vector<uint32_t> layerObjectiveQBits = m_gameDataLoader.layerObjectiveQBits();
+    objectiveQBits.insert(objectiveQBits.end(), layerObjectiveQBits.begin(), layerObjectiveQBits.end());
+    m_gameSession.setWorldObjectiveQBits(objectiveQBits);
 
     if (selectedMap->outdoorMapData)
     {
@@ -13884,6 +13893,7 @@ void GameApplication::bindPartyDependencies(Party &party)
     party.setClassSkillTable(&data.classSkillTable());
     party.setTrainerDirectory(&data.trainerDirectory());
     party.setSummonerPetTable(data.summonerPetTable());
+    party.setHiveMindTable(data.hiveMindTable());
     party.setMm9HirelingTable(&data.mm9HirelingTable());
     // MM9's hirelings wait behind in a world without their table (every world but MM9).
     party.setMm9HirelingsAlong(!data.mm9HirelingTable().entries().empty());
@@ -18421,6 +18431,7 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
     {
         updatePendingInputPrompt();
         processPendingDimensionDoorOverlay();
+        processPendingTownPortalOverlay();
     }
     recordFrameDiagnostics(m_framePerformanceDiagnostics.pendingStateNanoseconds, pendingPromptBeginTickCount);
 
@@ -20012,6 +20023,43 @@ bool GameApplication::processPendingDimensionDoorOverlay()
     return true;
 }
 
+bool GameApplication::processPendingTownPortalOverlay()
+{
+    EventRuntimeState *pRuntimeState = m_gameplayController.eventRuntimeState();
+
+    if (pRuntimeState == nullptr || !pRuntimeState->pendingTownPortalOverlay)
+    {
+        return false;
+    }
+
+    pRuntimeState->pendingTownPortalOverlay = false;
+
+    GameplayScreenRuntime &screenRuntime = m_gameSession.gameplayScreenRuntime();
+
+    if (!screenRuntime.ensureTownPortalDestinationsLoaded())
+    {
+        screenRuntime.setStatusBarEvent(Engine::tr("Town Portal data missing"));
+        return false;
+    }
+
+    // As a Gate Master casts it (GameplayDialogController, CastTownPortal): free, at Grandmaster.
+    const Party *pParty = screenRuntime.partyReadOnly();
+    const size_t casterMemberIndex = pParty != nullptr ? pParty->activeMemberIndex() : 0;
+    screenRuntime.openUtilitySpellOverlay(
+        GameplayUiController::UtilitySpellOverlayMode::TownPortal,
+        spellIdValue(SpellId::TownPortal),
+        casterMemberIndex);
+    GameplayUiController::UtilitySpellOverlayState &overlay = screenRuntime.utilitySpellOverlay();
+    overlay.skillLevelOverride = 10;
+    overlay.skillMasteryOverride = SkillMastery::Grandmaster;
+    overlay.spendMana = false;
+    overlay.applyRecovery = false;
+    overlay.bypassGameplayCasterValidation = true;
+    screenRuntime.resetUtilitySpellOverlayInteractionState();
+    screenRuntime.setStatusBarEvent(Engine::tr("Choose Town Portal destination"), 4.0f);
+    return true;
+}
+
 void GameApplication::handleCompletedPartyDefeatScreen()
 {
     if (!m_pendingPartyDefeatRespawnMapFileName.has_value() && !m_pendingPartyDefeatReloadAutosave)
@@ -20511,8 +20559,10 @@ void GameApplication::applyPartyDefeatConsequences()
     Party &party = m_pMapSceneRuntime->party();
     // The lost fight ends turn-based mode, which the respawn's map change would otherwise carry over.
     m_gameSession.turnBasedCombatRuntime().end(&party, m_gameSession.activeWorldRuntime(), false);
-    // world.yml partyDeath keepGold: MM9's wake takes no gold (cshell.dll 0x100a4e50 only heals the party).
-    const bool keepGold = worldPartyDeathApplies() && m_activeWorldManifest.partyDeath.keepGold;
+    // world.yml partyDeath keepGold: MM9's wake takes no gold (cshell.dll 0x100a4e50 only heals the party); a
+    // scenario layer's party_death keep_gold (Mandate of the Hive) keeps it on every map.
+    const bool keepGold = (worldPartyDeathApplies() && m_activeWorldManifest.partyDeath.keepGold)
+        || m_gameDataLoader.layersKeepGoldOnDefeat();
     const int lostGold = keepGold ? 0 : party.goldLostOnDefeat();
 
     if (lostGold > 0)

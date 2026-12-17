@@ -1,0 +1,23 @@
+{
+  "prompt": "Precise object edit. Image 1 paint_mask_guide.png is the locked canvas. Preserve its alpha pixel for pixel including all large transparent margins. Image 2 design_reference.png for details only. Image 3 icon_x8.png for color only. Retain tiny six-spoke end views at (256,256),(768,256), slanted side view head left at (1280,256), opposite side head right at (256,768), upright view (768,768). Repeat exactly 1024px down in mask colors. No grid lines. Mask has red head, red collars, yellow wood alternating with green wrapped grip sections, red butt spike.\n- `paint_mask_guide.png`: 1536x2048 transparent sheet, three columns by FOUR rows of 512x512 cells. Rows 1-2 and rows\n  3-4 hold the same five grey orthographic renders of the exact 3D model: FRONT, BACK, LEFT / RIGHT, TOP, empty.\n\nTask: use your built-in image generation tool to paint the guide sheet. Output ONE PNG with a transparent background\nand a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,\nsize and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.\n\n- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Great Mace: a two-handed mace lying flat: a heavy flanged head of dark riveted iron with six thick flanges, a long reddish-brown wooden shaft with iron bands and a criss-cross leather wrap, an iron spike at the butt.\n- Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no\n  outlines, no antialiased colour blends inside:\n  - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)\n  - pure green #00FF00: every leather part (straps, padding, hide, suede) and fur\n  - pure blue #0000FF: every cloth part (tabards, quilting, linings, cords, ribbons) and hair\n  - pure yellow #FFFF00: every matte non-metal solid (wood, bone, horn, stone, parchment, paper, wax)\n  - pure black #000000: every gemstone, crystal, glass, pearl, enamel or liquid seen through glass\n  Every pixel of each silhouette gets exactly one of these colours; nothing outside the silhouettes.\n- `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.\n- `icon_x8.png`: the original game icon (magenta is background), the colour reference.\n\nObject: Great Mace: a two-handed mace lying flat: a heavy flanged head of dark riveted iron with six thick flanges, a long reddish-brown wooden shaft with iron bands and a criss-cross leather wrap, an iron spike at the butt\n\n- Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.\n- Keep every gap and opening exactly as in the guide and fully transparent.\n- Unlit base colour only: no lighting, no cast shadows, no ambient occlusion, no hot highlights or reflections, no\n  glow halo, sparkles or aura outside the silhouette, no ground, no outlines, no text.\n- The empty cells (column 3 of row 2 and row 4) stay empty and transparent.\n\n\nCorrection: the fourth row MUST stay centered at 87.5% canvas height. The upright mask spike ends at 98.4% height very close to the bottom edge. At 1086x1448 output the two upright views span y=385..700 and y=1109..1424 and the two left-pointing handles end at x=23 y=580 and x=23 y=1304. Duplicate the top half alpha exactly into the bottom half. Do not shift bottom objects upward.",
+  "inputs": [
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12790/paint_mask_guide.png",
+      "sha256": "fe557381d5cadbea68142ed9805825eea539cd5aa84d77e6b6232570021fdd95"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12790/design_reference.png",
+      "sha256": "f161d0b95699b4623158e9475c465ca473c7d12966641d3f11cf1824a54ee1aa"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12790/icon_x8.png",
+      "sha256": "5071898edb5828cba99511b1914bab12c7f2a47d089a5872424055a433f151f4"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a283b8-bc57-7b30-977d-9036dd7096a9/exec-236e6988-fcd7-43e6-ba27-3c1b988c5420.png",
+  "output": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12790/paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

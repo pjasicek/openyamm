@@ -1363,53 +1363,55 @@ bool compileMechanismModel(
 
     refreshSectorCounts(sector);
 
-    // A rotating mover (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md): its faces keep the sector list of their
-    // stored pose but take facet type 0, their kind following the current normal, and belong also to the other room
-    // the swing enters. Its direction is zero and its travel in tenths of a degree, so the rest is an ordinary door.
+    // A mechanism's extra room (at most one): its faces belong also to that room, as the room behind them, so they
+    // are drawn and collide from it too (a rotating mover's swing enters it; a door standing between two rooms is
+    // seen from both). A rotating mover (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md): its faces keep the sector
+    // list of their stored pose but take facet type 0, their kind following the current normal. Its direction is
+    // zero and its travel in tenths of a degree, so the rest is an ordinary door.
     const bool rotatingMover = toLowerCopy(trimCopy(pMechanismMetadata->kind)) == "rotating";
     std::optional<uint16_t> extraSectorIndex;
 
-    if (rotatingMover)
+    if (pMechanismMetadata->extraRoomIds.size() > 1)
     {
-        if (pMechanismMetadata->extraRoomIds.size() > 1)
+        errorMessage = "Mechanism has more than one extra room: " + pMechanismMetadata->id;
+        return false;
+    }
+
+    if (!pMechanismMetadata->extraRoomIds.empty())
+    {
+        const auto extraRoom = roomSectorById.find(pMechanismMetadata->extraRoomIds.front());
+
+        if (extraRoom == roomSectorById.end())
         {
-            errorMessage = "Rotating mechanism has more than one extra room: " + pMechanismMetadata->id;
+            errorMessage = "Mechanism names an unknown room: " + pMechanismMetadata->id;
             return false;
         }
 
-        if (!pMechanismMetadata->extraRoomIds.empty())
+        if (extraRoom->second != sectorIndex)
         {
-            const auto extraRoom = roomSectorById.find(pMechanismMetadata->extraRoomIds.front());
-
-            if (extraRoom == roomSectorById.end())
-            {
-                errorMessage = "Rotating mechanism names an unknown room: " + pMechanismMetadata->id;
-                return false;
-            }
-
-            if (extraRoom->second != sectorIndex)
-            {
-                extraSectorIndex = extraRoom->second;
-            }
+            extraSectorIndex = extraRoom->second;
         }
+    }
 
-        for (uint16_t faceIndex : appendedFaceIds)
-        {
-            Game::IndoorFace &face = indoorGeometry.faces[faceIndex];
-
-            if (extraSectorIndex)
-            {
-                face.roomBehindNumber = *extraSectorIndex;
-                appendFaceToSector(indoorGeometry.sectors[*extraSectorIndex], faceIndex, face.facetType);
-            }
-
-            face.facetType = 0;
-        }
+    for (uint16_t faceIndex : appendedFaceIds)
+    {
+        Game::IndoorFace &face = indoorGeometry.faces[faceIndex];
 
         if (extraSectorIndex)
         {
-            refreshSectorCounts(indoorGeometry.sectors[*extraSectorIndex]);
+            face.roomBehindNumber = *extraSectorIndex;
+            appendFaceToSector(indoorGeometry.sectors[*extraSectorIndex], faceIndex, face.facetType);
         }
+
+        if (rotatingMover)
+        {
+            face.facetType = 0;
+        }
+    }
+
+    if (extraSectorIndex)
+    {
+        refreshSectorCounts(indoorGeometry.sectors[*extraSectorIndex]);
     }
 
     Game::IndoorSceneDoor sceneDoor = {};

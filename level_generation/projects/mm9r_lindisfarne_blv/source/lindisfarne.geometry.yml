@@ -811,7 +811,8 @@
     "TRIGGER_hint_PerceptionBrush13_1",
     "TRIGGER_hint_PerceptionBrush13_2",
     "LIGHT_fire_Fire3",
-    "LIGHT_fire_Fire4"
+    "LIGHT_fire_Fire4",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 20
   }
@@ -1417,6 +1418,13 @@
     "untouchable"
    ],
    "cog_number": 23036
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [

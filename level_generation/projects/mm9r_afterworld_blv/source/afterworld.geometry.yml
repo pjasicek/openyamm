@@ -177,7 +177,8 @@
     "DECOR_fire_AbsolutionFire",
     "DECOR_fire_RebirthFire",
     "DECOR_fire_Fire0",
-    "LIGHT_fire_Fire0"
+    "LIGHT_fire_Fire0",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 20
   }
@@ -187,6 +188,13 @@
   {
    "id": "invisible_r01",
    "source_node": "TRIGGER_invisible_r01",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
    "flags": [
     "invisible"
    ]

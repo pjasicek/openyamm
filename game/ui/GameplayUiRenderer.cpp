@@ -1,3 +1,4 @@
+#include "game/ui/GameplayHiveMind.h"
 #include "game/ui/GameplayHudGeometry.h"
 #include "engine/Localization.h"
 #include "game/ui/GameplayUiSkin.h"
@@ -518,7 +519,7 @@ std::string compactLedgerAmount(int64_t amount)
 // the map and the five command studs on its right rim. The time is the clock's label; the buff medallions (off a solo
 // run) are GameplayBuffHud's.
 void renderMinimapCluster(GameplayScreenRuntime &context, const Party &party, int width, int height,
-    float pointerX, float pointerY)
+    float pointerX, float pointerY, float nearestHostile)
 {
     const std::optional<GameplayResolvedHudLayoutElement> frame =
         context.resolveHudLayoutElement("OutdoorMinimapFrame", width, height, 0, 0);
@@ -606,6 +607,12 @@ void renderMinimapCluster(GameplayScreenRuntime &context, const Party &party, in
         GameplayUiSkin::renderTexture(context, hovered ? "obsidian_hud_stud_hover" : "obsidian_hud_stud",
             {stud->x - (side - stud->width) * 0.5f, stud->y - (side - stud->height) * 0.5f, side, side, scale});
         GameplayUiSkin::renderTexture(context, pIconLayout->primaryAsset, *icon);
+    }
+
+    if (MinimapCluster::CommandStudsShown && GameplayHiveMind::available(context))
+    {
+        GameplayHiveMind::renderStud(context, width, height, pointerX, pointerY,
+            nearestHostile < PartyYellowAlertDistance);
     }
 }
 
@@ -1988,7 +1995,7 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
     {
         // The status cluster round the minimap (over the alert's glow); off a solo run its medallions next.
         drawAlertGlow();
-        renderMinimapCluster(context, party, width, height, characterMouseX, characterMouseY);
+        renderMinimapCluster(context, party, width, height, characterMouseX, characterMouseY, nearestHostile);
         renderGameplayBuffHud(context, width, height);
         if (context.worldRuntime() != nullptr)
         {

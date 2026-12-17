@@ -171,6 +171,11 @@ public:
         // A party spell's missile: what the caster's rules noted for its blast on a party
         // (GameplayPartySpellProjectileRequest::partyBlast); not saved.
         std::optional<PartyBlastFacts> partyBlast;
+        // It shatters where it ends into one shard per damage here (Ice Blast's ball,
+        // GameplayPartySpellProjectileRequest::falloutDamages); saved. The shards whose damage was a critical hit
+        // (bit per shard); not saved.
+        std::vector<int> falloutDamages;
+        uint32_t falloutCriticalMask = 0;
         // An event's missile (evt.FireMissile): it passes the party, whose damage the event deals itself, and bursts
         // at its target when its flight time ends unless it strikes something first; saved.
         bool eventMissile = false;
@@ -277,8 +282,10 @@ public:
         float chainRadius = 0.0f;
         std::shared_ptr<bool> hitCredit;
         bool quietBlast = false;
-        // ProjectileState::partyBlast.
+        // ProjectileState::partyBlast, falloutDamages and falloutCriticalMask.
         std::optional<PartyBlastFacts> partyBlast;
+        std::vector<int> falloutDamages;
+        uint32_t falloutCriticalMask = 0;
         // An event's missile (ProjectileState::eventMissile), reaching its target in flightSeconds (0: at the
         // object's speed).
         bool eventMissile = false;
@@ -575,6 +582,23 @@ public:
         ProjectileBounceSurfaceFacts bounceSurface;
     };
 
+    // Where a missile bursts into shards (Death Blossom, Ice Blast's ball): the point and the unit direction the
+    // shards leave around (away from the surface struck, or on along its flight).
+    struct ProjectileFallout
+    {
+        GameplayWorldPoint point;
+        float normalX = 0.0f;
+        float normalY = 0.0f;
+        float normalZ = 1.0f;
+    };
+
+    // The objects a missile's shards fly as and burst into.
+    struct ProjectileFalloutObjects
+    {
+        int objectId = 0;
+        int impactObjectId = 0;
+    };
+
     struct ProjectileFrameBounceResult
     {
         GameplayWorldPoint point;
@@ -671,7 +695,7 @@ public:
         std::optional<ProjectileFrameAreaImpactResult> areaImpact;
         std::optional<ProjectileFrameFxRequest> fxRequest;
         std::optional<ProjectileAudioRequest> audioRequest;
-        std::optional<GameplayWorldPoint> deathBlossomFalloutPoint;
+        std::optional<ProjectileFallout> fallout;
         std::vector<ProjectileSpawnRequest> spawnedProjectiles;
         std::optional<ProjectileWardBlock> wardBlock;
         // Where a projectile that hit something ends: the hit point, not its last stepped position.
@@ -982,18 +1006,17 @@ public:
         float stopVelocity,
         float groundDamping) const;
     void settleProjectile(ProjectileState &projectile) const;
-    std::vector<ProjectileSpawnRequest> buildDeathBlossomFalloutSpawnRequests(
+    // The shards a missile bursts into where it ends (ProjectileFrameResult::fallout), for every world: Death
+    // Blossom's eight falling around the point, Ice Blast's ricocheting away from what the ball struck.
+    static std::optional<ProjectileFalloutObjects> falloutObjects(const ProjectileState &projectile);
+    std::vector<ProjectileSpawnRequest> buildFalloutSpawnRequests(
         const ProjectileState &projectile,
         const ProjectileDefinition &shardDefinition,
-        float x,
-        float y,
-        float z) const;
-    std::vector<ProjectileSpawnResult> spawnDeathBlossomFalloutProjectiles(
+        const ProjectileFallout &fallout) const;
+    std::vector<ProjectileSpawnResult> spawnFalloutProjectiles(
         const ProjectileState &projectile,
         const ProjectileDefinition &shardDefinition,
-        float x,
-        float y,
-        float z);
+        const ProjectileFallout &fallout);
     bool shouldSpawnProjectileImpactVisual(
         const ProjectileState &projectile,
         const ProjectileImpactVisualDefinition &definition) const;

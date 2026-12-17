@@ -1,0 +1,28 @@
+# Party creation with the Summoner layer on, 1600 x 900 (scripts/capture_menu.sh): New Game, Rules..., "Summoner
+# class" on, Use These Rules, Enroth, the class box, Summoner, Choose.
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/summoner_presentation_20261211/captures
+exit: true
+steps:
+  - wait: 3
+  - click: [1272, 513]
+  - wait: 2
+  - click: [1341, 274]
+  - wait: 1.5
+  - click: [1340, 305]
+  - wait: 0.6
+  - click: [1307, 800]
+  - wait: 1.2
+  - click: [544, 530]
+  - wait: 2.5
+  - click: [418, 195]
+  - wait: 1.0
+  - click: [644, 585]
+  - wait: 0.8
+  - pointer_move: [1200, 860]
+  - wait: 0.4
+  - capture: party_creation_choose_class
+  - click: [1360, 155]
+  - wait: 1.2
+  - pointer_move: [1000, 860]
+  - wait: 0.4
+  - capture: party_creation_summoner

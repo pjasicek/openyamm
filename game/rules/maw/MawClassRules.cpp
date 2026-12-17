@@ -805,8 +805,9 @@ MawSpellstrikeDivisor mawSpellstrikeDivisor(
 {
     static constexpr std::array<const char *, 9> WeaponSkills = {
         "Staff", "Sword", "Dagger", "Axe", "Spear", "Bow", "Mace", "Blaster", "Unarmed"};
-    static constexpr std::array<const char *, 10> MagicSchools = {"FireMagic", "AirMagic", "WaterMagic",
-        "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic"};
+    static constexpr std::array<const char *, 14> MagicSchools = {"FireMagic", "AirMagic", "WaterMagic",
+        "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic", "Hellfire",
+        "Void", "Brood", "Dominion"};
     // masteryOf: the trained mastery, or the asked one for the asked skill.
     const auto masteryOf = [&](const char *pSkill)
     {

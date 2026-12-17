@@ -627,7 +627,7 @@ std::vector<std::string> artifactPowerLines(
         std::vector<CharacterCondition> conditions;
         std::string_view name;
     };
-    const std::array<Immunity, 9> immunities = {{
+    const std::array<Immunity, 11> immunities = {{
         {{CharacterCondition::Cursed}, Engine::trNoop("Curse")},
         {{CharacterCondition::Weak}, Engine::trNoop("Weakness")},
         {{CharacterCondition::Asleep}, Engine::trNoop("Sleep")},
@@ -639,6 +639,8 @@ std::vector<std::string> artifactPowerLines(
             Engine::trNoop("Disease")},
         {{CharacterCondition::Paralyzed}, Engine::trNoop("Paralysis")},
         {{CharacterCondition::Petrified}, Engine::trNoop("Stone")},
+        {{CharacterCondition::Dead}, Engine::trNoop("Death")},
+        {{CharacterCondition::Eradicated}, Engine::trNoop("Eradication")},
     }};
     std::vector<std::string> names;
 
@@ -2795,8 +2797,16 @@ std::vector<ItemInspectLine> MawItemRules::inspectLines(
     if (isWeapon(itemDefinition))
     {
         // A halberd's pace is that of the skill the viewer would wield it with (Tooltip.lua:709-716).
-        const std::string skill = pViewer != nullptr ? mawWeaponSkill(*pViewer, itemDefinition)
-                                                     : canonicalSkillName(itemDefinition.skillGroup);
+        std::string skill = pViewer != nullptr ? mawWeaponSkill(*pViewer, itemDefinition)
+                                               : canonicalSkillName(itemDefinition.skillGroup);
+
+        // A class blaster paces as the bow it shoots as (ClassMawBlaster::paceSkill).
+        if (const ClassMawBlaster *pPaced = pViewer != nullptr ? ClassWeapons::mawBlaster(*pViewer) : nullptr;
+            pPaced != nullptr && canonicalSkillName(itemDefinition.skillGroup) == "Blaster")
+        {
+            skill = pPaced->paceSkill();
+        }
+
         const bool twoHanded = pBase->twoHanded;
         int recovery = mawItemRecovery(weaponBaseRecovery(skill), fields.itemPower * 5, twoHanded);
 
@@ -3887,9 +3897,9 @@ std::vector<ItemInspectLine> MawItemRules::comparisonLines(
     const InventoryItem &item,
     const ItemDefinition &itemDefinition) const
 {
-    static constexpr std::array<const char *, 12> Wearable = {
+    static constexpr std::array<const char *, 13> Wearable = {
         "Weapon", "Weapon2", "Weapon1or2", "Missile", "Armor", "Shield", "Helm", "Belt", "Cloak", "Gauntlets", "Boots",
-        "Ring"};
+        "Ring", "Amulet"};
     const Character *pMember = party.member(memberIndex);
 
     if (pMember == nullptr || party.itemTable() == nullptr

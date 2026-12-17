@@ -108,7 +108,7 @@ steps:
   - walk_to: {x: 832, y: 3200, z: 640, radius: 64, timeout_seconds: 20, close_dialogs: true}
   # D-82 point 5: no member down before Dimitri's hand-in (it reads every member's experience or class).
   - play_lua: {source: "local shown, down = {}, {}; for i = 0, 3 do local c = conditions(i); shown[#shown + 1] = '[' .. c .. ']'; for _, n in ipairs({'Dead', 'Eradicated', 'Petrified', 'Paralyzed', 'Unconscious'}) do if (' ' .. c .. ' '):find(' ' .. n .. ' ', 1, true) then down[#down + 1] = 'member ' .. i .. ' ' .. c; break end end end; log('PARTY 31 before Dimitri\\'s hand-in: ' .. table.concat(shown, ' ')); if #down > 0 then error('PARTY DOWN before Dimitri\\'s hand-in (D-82 5): ' .. table.concat(down, ' | ')) end"}
-  # Dimitri (The dungeon): done, 6,000 experience each, the Cavalier rises a Champion.
+  # Dimitri (The dungeon): done, 6,000 experience each, the Cavalier rises a Champion, Dawnbringer given (D-255).
   - play_lua: {source: "for i = 0, 3 do remember('xp' .. i, experience(i)) end; click(21); wait(0.8)"}
   - assert: {dialog: {active: true, source_id: 5004}}
   - select_topic: {action_id: 46003, match_label: "Quest"}
@@ -120,6 +120,7 @@ steps:
           if xp ~= 6000 then error("member " .. i .. ": Dimitri paid " .. xp .. " experience, not 6000") end
         end
         if classes() ~= "Champion Crusader Wizard RangerLord" then error("T2-A: " .. classes()) end
+        if held() ~= 12550 and item_count(12550) ~= 1 then error("no Dawnbringer (12550) from Dimitri (D-255)") end
         log("T2-A done: " .. classes() .. "; experience " .. experience(0))
   - assert: {qbit_set: [114522]}
   # Asked again: nobody left to promote, the quiet cells' line, nothing paid.

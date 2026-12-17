@@ -36,6 +36,10 @@ Open <http://127.0.0.1:8899/#portraits>. The build replaces its marked section o
 - Doll parts use the first fitting example per type, the character and doll tables and the native character
   screen layer order. The layout JSON records physical pixels measured right and down. Game table X is half
   the physical X and Y is negative half the physical Y. Shared files appear once in the ZIP.
+- Try on lists every engine and MM9 armor, helm, belt, boots and cloak with fitted art for the shape. Files and
+  positions come from `complex_item_pictures.txt` and the suffix rules of
+  `tools/mm9_import_discovery/render_paperdoll_equipment_preview.py`; the build copies them to `pc/gear/`
+  (about 120 MB, fetched only when chosen). "Show all on my doll" draws the artist's doll in every item of one slot.
 - Match is the intersection of visible pixels divided by their union, before equipment or background.
   Any nonzero alpha counts. With the left hand empty the target is the fitting pack's published mask.
   Other left-hand poses use the assembled example. Overlap and color continuity still need visual review.

@@ -52,6 +52,8 @@ def _footprint(thing):
         return half, half
     if thing.get('size'):
         return thing['size'][0] / 1024.0, thing['size'][1] / 1024.0
+    if thing.get('kind') == 'chest':
+        return CHEST_HALF / 512.0, CHEST_HALF / 512.0
     radius = float(thing.get('radius', FOUNTAIN_RADIUS)) / 512.0
     for tier in thing.get('tiers') or []:
         radius = max(radius, (float(thing.get('radius', FOUNTAIN_RADIUS)) + float(tier[0])) / 512.0)
@@ -299,6 +301,11 @@ import deco_footprint  # noqa: E402
 KEPT = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'level_pads.yml')
 PAD_KINDS = {'tent', 'fountain', 'well', 'portal', 'crate', 'stone_ring'}
 PAD_RELIEF = 32          # land this uneven under a set piece's footprint gets a pad
+# F98/D-253 (2026-12-17, X2 p080 "chest is flying"): a chest is a BModel, so the drawn land does not yield under it
+# (the yield is the decorations'); the land under one spanning more than this gets a pad. tools/xeen/
+# check_props_support.py support.slope (32 across the footprint) and support.drawn_gap (the drawn land 24 under it).
+CHEST_RELIEF = 24
+CHEST_HALF = 64          # a shipped chest's half length (96 x 64, any turn)
 SINK_DROP = 16           # a natural decoration this far over its rim's lowest land sinks to it
 SINK_LEAST = 32          # decorations smaller than this (half length) are left alone
 SINK_RING = 0.75
@@ -413,8 +420,9 @@ def auto(sketch, key):
             if mid - ring > SINK_DROP:
                 thing['raise'] = -int(round(mid - ring))
                 notes.append('sink %s (%s) %d to its rim' % (tid, name, mid - ring))
-        elif kind in PAD_KINDS:
-            if tid in chosen or (_relief(terrain, thing) > PAD_RELIEF and not _wet_under(sketch, thing)):
+        elif kind in PAD_KINDS or kind == 'chest':
+            relief = CHEST_RELIEF if kind == 'chest' else PAD_RELIEF
+            if tid in chosen or (_relief(terrain, thing) > relief and not _wet_under(sketch, thing)):
                 chosen.add(tid)
     present = {thing.get('id') for thing in sketch.get('structures') or []}
     chosen = (chosen & present) - listed     # a thing PADS lists by hand is laid by apply(sketch, key), not here

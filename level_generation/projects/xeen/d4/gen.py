@@ -463,6 +463,8 @@ def add_plot(space, bid, index, at, facing, fp, grade, kind, extra):
                 'wall_height': 416, 'roof': 'gable', 'roof_pitch': 50, 'ridge_along': 'ns'}
         tower = {'id': 'tower', 'at': [Wp // 2 - 144, 64 if facing == 's' else Hp - 352], 'size': [288, 288],
                  'wall_height': 832, 'roof': 'hip', 'roof_pitch': 62, 'windows': 'none'}
+        # D-252 (2026-12-17): every temple hangs a sign, MM7's caduceus
+        nave['signs'] = [{'wall': facing, 'bay': 0, 'texture': 'sgtempl', 'hang': True, 'size': [64, 64], 'out': 48, 'bottom': 120}]
         plot['parts'] = [nave, tower]
         plot['door'] = {'part': 'nave', 'wall': facing}
     elif kind == 'guild':
@@ -801,7 +803,11 @@ def build():
         # mouth's front (y 39, x 44 to 46: under the mouth and beside it) at the floor; the crag's land stayed there
         # (the shell lies buried in it) and rose 80 over the floor inside the mouth
         'nodes': [{'at': [44, 39], 'unit': 32, 'rows': [[LAIR_FLOOR // 32] * 3],
-                   'notes': "D-219: DD-23's throat at the mouth's floor."}],
+                   'notes': "D-219: DD-23's throat at the mouth's floor."},
+                  # F101 (2026-12-17, door_check.py mouths.apron): the apron before the front (the land fell 160
+                  # under the floor there, the shell on the crag's lip)
+                  {'at': [44, 40], 'unit': 32, 'rows': [[LAIR_FLOOR // 32] * 3, [LAIR_FLOOR // 32] * 3],
+                   'notes': "F101: DD-23's apron."}],
     }
     nb, sb = lake_bodies()
     water = {
@@ -1232,8 +1238,10 @@ def build():
         S(deco('thing:grove_tree_%d' % (i + 1), d, (GROVE[0] + r * math.cos(a), GROVE[1] + r * math.sin(a))))
     # Ector's cabin (no house: Ector talks outside it, q-d21) and his chopping block
     ex, ey = ECTOR_CABIN
-    S({'id': 'thing:ector_cabin', 'kind': 'building', 'at': [ex, ey], 'size': [2, 1.5], 'kit': 'grey', 'door': 'none',
-       'facing': 's', 'floor': ECTOR_H, 'title': "Ector's cabin",
+    # D-250 (2026-12-17, town_fit_check buildings.no_door): the cabin shows its door on its front (south), opening
+    # nothing (a locked door, D-189)
+    S({'id': 'thing:ector_cabin', 'kind': 'building', 'at': [ex, ey], 'size': [2, 1.5], 'kit': 'grey',
+       'door': {'part': 'cabin', 'wall': 's'}, 'facing': 's', 'floor': ECTOR_H, 'title': "Ector's cabin",
        'parts': [{'id': 'cabin', 'at': [64, 64], 'size': [896, 640], 'wall_height': 256, 'roof': 'gable',
                   'roof_pitch': 40, 'ridge_along': 'ew', 'windows': 'alternate',
                   'textures': {'wall': 't06a01', 'window': 't06a04', 'roof': 'xlslatemos', 'trim': 't06a10',

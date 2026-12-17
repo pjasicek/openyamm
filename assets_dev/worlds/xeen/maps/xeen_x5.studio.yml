@@ -1,7 +1,7 @@
 # Written by oymap install: the Map Studio project this map was built from. The game's `pin` copies it into
 # every pin made on the map; `oymap pins import` files the pin into that project.
 project: "/home/pjasicek/github/OpenYAMM/devdocs/xeen/briefs/x5/L4"
-revision: "75471bd4684d6fc7bc2796a01247fcad"
+revision: "f7fe9d8d3b4473aab6279a44b67a0d6e"
 lock_hash: "d9da5a5c8f8b1bcb41c2fee50d30d977"
 # Where a party arrives (`into: {map, arrival}` and a neighbour's `arrival: <name>` of other maps).
 arrivals:
@@ -13,4 +13,4 @@ arrivals:
   - {name: "entrance:winterkill_square", at: [-13824, 11264, 1008], facing: 1536}
   - {name: "entrance:xd09_door", at: [18432, -3072, 960], facing: 1536}
   - {name: "entrance:xd10_north", at: [16384, 9728, 1408], facing: 512}
-  - {name: "entrance:xd10_south", at: [6656, -9216, 1088], facing: 0}
+  - {name: "entrance:xd10_south", at: [6656, -9216, 1152], facing: 0}

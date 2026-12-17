@@ -1,0 +1,8 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/command_talent_icons_20261211/captures
+exit: true
+steps:
+  - wait: 4
+  - pointer_move: [10, 10]
+  - console: talent page
+  - wait: 0.6
+  - capture: talents_command_tab

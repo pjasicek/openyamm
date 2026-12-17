@@ -218,6 +218,26 @@ FLAT_MOVER_MIN_LT = 32.0            # ... and at least this wide both ways (some
 FLAT_MOVER_REACH = (1.0, 1.5, 2.0)  # voxels over its top and under its underside where the rooms are read
 
 
+def side_rooms(points: np.ndarray, rooms) -> tuple[str, str]:
+    """The rooms on the two sides of a mover (LT points): at the middle of its box a voxel and a half beyond each face
+    of its thinnest horizontal side."""
+    low, high = points.min(axis=0), points.max(axis=0)
+    centre, size = (low + high) / 2, high - low
+    axis = 0 if size[0] <= size[2] else 2
+    found = []
+    for sign in (1.0, -1.0):
+        point = centre.copy()
+        point[axis] += sign * (size[axis] / 2 + 1.5 * rooms.grid.size)
+        found.append(room_id(rooms.owner(point)))
+    return found[0], found[1]
+
+
+def room_across(points: np.ndarray, owner: str, rooms) -> str | None:
+    """The room on the other side of a mover from its owner (side_rooms): the first that is not the owner's, else
+    None."""
+    return next((room for room in side_rooms(points, rooms) if room != owner), None)
+
+
 def flat_mover_owner(points: np.ndarray, rooms) -> np.ndarray | None:
     """A point in the air over a flat mover's top (LT) when its top and underside face different rooms (a trap door,
     hatch or lid over a pit or shaft), else None. The rooms are the labelled air straight over the top's centre and
@@ -398,7 +418,26 @@ def build_movers(source, plan: dict, package, rooms, stats: Counter, mover_event
             # A mover's walkable glass (a floor grate the party stands on: Chasm of the Dead's Gratetrap0) stays in the
             # main part: the party rides the mechanism it stands on, and a separate glass part would push it as an
             # obstacle (the grate reversed under the party, 2026-11-07); it draws alpha-tested
+            # a moving pane is seen from both rooms it stands between: two-sided (rooms.GLASS_DEFAULTS)
+            for p in solid:
+                p.notes["glass_two_sided"] = True
             kinds = [glass.kind(p) if glass and p.normal[1] < 0.7 else None for p in solid]
+            # A door between two rooms is seen from both: its faces take the room across it as their room behind (the
+            # compiler's extra room), or the engine drew a door from the other room only when its own was in the portal
+            # walk (2026-12-17, the visibility gate: Bathhouse's doors were holes from the corridor they face).
+            if spin is None and not extra_rooms:
+                # a door whose middle lies in a third room (the corner of a cell block: Drangheim Prison's door 5)
+                # belongs to the rooms on its two sides
+                sides = side_rooms(points, rooms)
+                if "owner_lt" not in rule and flat_owner is None and owner not in sides and sides[0] != sides[1] \
+                        and (present is None or set(sides) <= set(present)):
+                    owner = sides[0]
+                    stats["movers_owned_by_a_side_room"] += 1
+                extra = room_across(points, owner, rooms)
+                extra = extra or (below if below != owner else None)
+                if extra is not None and (present is None or extra in present):
+                    extra_rooms = [extra]
+                    stats["movers_with_a_room_behind"] += 1
             parts = [(node, [p for p, k in zip(solid, kinds) if k is None], [], None),
                      (node + "_INV", [p for p in polygons if p.role == "invisible"], ["invisible"], None)]
             parts += [(f"{node}_GLASS{k}", [p for p, kk in zip(solid, kinds) if kk == k], [], k)

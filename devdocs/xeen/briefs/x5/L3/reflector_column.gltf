@@ -1,0 +1,96 @@
+{
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 16,
+   "max": [
+    96.0,
+    96.0,
+    384
+   ],
+   "min": [
+    -96.0,
+    -96.0,
+    0.0
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 16,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5123,
+   "count": 24,
+   "type": "SCALAR"
+  }
+ ],
+ "asset": {
+  "generator": "tools/xeen/kit_pieces.py reflector (D-214)",
+  "version": "2.0"
+ },
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 192,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 128,
+   "byteOffset": 192,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 48,
+   "byteOffset": 320,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 368,
+   "uri": "data:application/octet-stream;base64,AADAwgAAwMIAAAAAAADAQgAAwMIAAAAAAADAQgAAwMIAAMBDAADAwgAAwMIAAMBDAADAQgAAwMIAAAAAAADAQgAAwEIAAAAAAADAQgAAwEIAAMBDAADAQgAAwMIAAMBDAADAQgAAwEIAAAAAAADAwgAAwEIAAAAAAADAwgAAwEIAAMBDAADAQgAAwEIAAMBDAADAwgAAwEIAAAAAAADAwgAAwMIAAAAAAADAwgAAwMIAAMBDAADAwgAAwEIAAMBDAAAAAAAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAAAAAAAEAAgAAAAIAAwAEAAUABgAEAAYABwAIAAkACgAIAAoACwAMAA0ADgAMAA4ADwA="
+  }
+ ],
+ "materials": [
+  {
+   "name": "panel"
+  }
+ ],
+ "meshes": [
+  {
+   "name": "reflector",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "TEXCOORD_0": 1
+     },
+     "indices": 2,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "reflector"
+  }
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ]
+}

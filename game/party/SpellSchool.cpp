@@ -3,6 +3,9 @@
 #include "game/party/SkillData.h"
 #include "game/party/SpellIds.h"
 
+#include <algorithm>
+#include <unordered_map>
+
 namespace OpenYAMM::Game
 {
 uint32_t spellTierSlot(uint32_t spellId)
@@ -108,6 +111,26 @@ std::optional<std::string> resolveMagicSkillName(uint32_t spellId)
         return "Runes";
     }
 
+    if (spellIdInRange(spellId, SpellId::KreeganEmberLight, SpellId::KreeganAnnihilate))
+    {
+        return "Hellfire";
+    }
+
+    if (spellIdInRange(spellId, SpellId::KreeganHiveEye, SpellId::KreeganStarfall))
+    {
+        return "Void";
+    }
+
+    if (spellIdInRange(spellId, SpellId::KreeganMend, SpellId::KreeganRehatch))
+    {
+        return "Brood";
+    }
+
+    if (spellIdInRange(spellId, SpellId::KreeganMindLash, SpellId::KreeganQueensMercy))
+    {
+        return "Dominion";
+    }
+
     if (spellIdInRange(spellId, SpellId::Glamour, SpellId::DarkfireBolt))
     {
         return "DarkElfAbility";
@@ -193,6 +216,26 @@ std::optional<std::pair<uint32_t, uint32_t>> spellIdRangeForMagicSkill(const std
     if (canonicalSkillNameValue == "Runes")
     {
         return {{spellIdValue(SpellId::RunesThunderRune), spellIdValue(SpellId::RunesThunderclap)}};
+    }
+
+    if (canonicalSkillNameValue == "Hellfire")
+    {
+        return {{spellIdValue(SpellId::KreeganEmberLight), spellIdValue(SpellId::KreeganAnnihilate)}};
+    }
+
+    if (canonicalSkillNameValue == "Void")
+    {
+        return {{spellIdValue(SpellId::KreeganHiveEye), spellIdValue(SpellId::KreeganStarfall)}};
+    }
+
+    if (canonicalSkillNameValue == "Brood")
+    {
+        return {{spellIdValue(SpellId::KreeganMend), spellIdValue(SpellId::KreeganRehatch)}};
+    }
+
+    if (canonicalSkillNameValue == "Dominion")
+    {
+        return {{spellIdValue(SpellId::KreeganMindLash), spellIdValue(SpellId::KreeganQueensMercy)}};
     }
 
     if (canonicalSkillNameValue == "DarkElfAbility")
@@ -327,5 +370,49 @@ std::optional<MasteryKnownSpell> masteryKnownSpell(uint32_t spellId)
     }
 
     return std::nullopt;
+}
+
+namespace
+{
+// castsAsSpellId's map, set by each data load from spells.txt's Casts As column (registerCastsAsSpells).
+std::unordered_map<uint32_t, uint32_t> CastsAsSpells;
+}
+
+void registerCastsAsSpells(std::unordered_map<uint32_t, uint32_t> castsAs)
+{
+    CastsAsSpells = std::move(castsAs);
+}
+
+uint32_t castsAsSpellId(uint32_t spellId)
+{
+    const std::unordered_map<uint32_t, uint32_t>::const_iterator it = CastsAsSpells.find(spellId);
+    return it != CastsAsSpells.end() ? it->second : spellId;
+}
+
+bool castsAsAnotherSpell(uint32_t spellId)
+{
+    return CastsAsSpells.contains(spellId);
+}
+
+std::vector<uint32_t> spellsCastingAs(uint32_t baseSpellId)
+{
+    std::vector<uint32_t> spells;
+
+    for (const auto &[spellId, baseId] : CastsAsSpells)
+    {
+        if (baseId == baseSpellId)
+        {
+            spells.push_back(spellId);
+        }
+    }
+
+    std::sort(spells.begin(), spells.end());
+    return spells;
+}
+
+uint32_t spellLookFor(uint32_t mechanicSpellId, uint32_t lookSpellId)
+{
+    return lookSpellId != 0 && lookSpellId != mechanicSpellId && castsAsSpellId(lookSpellId) == mechanicSpellId
+        ? lookSpellId : mechanicSpellId;
 }
 }

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fury and Runes presentation review</title>
+<meta name="claude:search" content="A review page for two new ability pages of a fantasy role-playing game's spellbook, Fury and Runes: interactive parchment pages whose hand-drawn ability pictures light up on hover, the new class pictures for the Barbarian, Jarl and Marksman, and in-game captures at 16:9 and 4:3 of the pages, the battle orders, the quick reference and the class choice. Dark iron and ember styling, like a game art review sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121313;--panel:#1d1f1f;--line:#3a3d3b;--ink:#f1ebe2;--soft:#bfb6a8;--rage:#f07a66;--rune:#5fe0cf;--acc:var(--rage)}
+body.runes{--acc:var(--rune)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px)}h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}h3{font-size:20px}
+p{margin:.4em 0}.soft{color:var(--soft)}.small{font-size:14px}
+a{color:var(--acc)}code{overflow-wrap:anywhere;color:#ffd9a8}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:#0b0c0c}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{text-decoration:none;color:var(--soft);flex:none}nav a:hover{color:var(--acc)}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.book .sp .a{transition:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+.book{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;box-shadow:0 20px 60px #000a}
+.book>img{position:absolute}.book>img.pg{inset:0;width:100%;height:100%}
+.book .sp{position:absolute;cursor:pointer;background:none;border:0;padding:0}
+.book .sp img{width:100%;height:100%;display:block}
+.book .sp .a{position:absolute;inset:0;opacity:0;transition:opacity .12s}
+.book .sp:hover .a,.book .sp:focus-visible .a,.book .sp.on .a{opacity:1}
+.book .sp:focus-visible{outline:2px solid var(--acc)}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.detail .lv{color:var(--acc);font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pair figure{margin:0;background:#e9dcc0;border-radius:6px;padding:6px}.pair img{width:100%;display:block}
+.pair figcaption{color:#4a2e1a;text-align:center;margin:2px 0 0}
+.icons{display:flex;gap:14px;align-items:end;margin-top:12px;flex-wrap:wrap}
+.icons figure{margin:0;text-align:center}.icons span{display:block;background:#0d1515;border:1px solid #6d6447;border-radius:4px;padding:2px}
+.icons img{display:block;object-fit:contain}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:500 15px "Alegreya Sans",sans-serif;min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid var(--line);
+  background:#262828;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--acc)}.chip.pick{border-color:var(--acc);background:#3a2a26}
+body.runes .chip.pick{background:#1f3633}
+.chip:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shots figure{margin:0}.shots img{width:100%;border-radius:4px;display:block;cursor:zoom-in;background:#000}
+figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+.classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.cls{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.cls .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:10px 0}
+.scroll{overflow-x:auto}
+.cls .stone{background:#16201d;border-radius:6px;padding:8px;display:flex;gap:10px;align-items:end}
+.cls .stone img{display:block}
+.cls .was{opacity:.75}
+.art{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.art figure{margin:0;background:#0f0f0f;border:1px solid var(--line);border-radius:6px;padding:10px}
+.art img{width:100%;aspect-ratio:1;object-fit:contain;display:block;cursor:zoom-in}
+dialog{border:0;padding:0;background:#000;max-width:96vw}dialog img{display:block;max-width:96vw;max-height:88vh}
+dialog::backdrop{background:#000c}
+.close{position:absolute;top:8px;right:8px}
+ul.notes li{margin:.35em 0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+th{color:var(--soft);font-weight:500}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){.shots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="scroll"><a href="#book">Pages</a><a href="#captures">In the game</a><a href="#classes">Class pictures</a><a href="#texts">Texts</a><a href="#art">Masters</a><a href="#notes">Notes</a></nav>
+<main>
+<section class="band" id="book"><div class="wrap">
+  <h1>Fury and Runes, painted</h1>
+  <p class="soft">The Barbarian's and the Jarl's ability pages as they see them: their page's tab alone at the top of the
+  left strip (neither has a magic school). Hover a picture for its lit state; click it for the ability. The lit
+  picture is also the ability's icon in battle orders, the solo bar and the buff row.</p>
+  <div class="chips" id="pages" role="group" aria-label="Page"></div>
+  <div class="hero">
+    <div class="book" id="bookPage"></div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="band alt" id="captures"><div class="wrap">
+  <h2>In the game</h2>
+  <p class="soft">Native captures from the game with the installed files. Party: Bjorn (Chieftain, Grandmaster Fury),
+  Sigrun (Warlord, Grandmaster Runes), Hakon (Barbarian, Novice Fury), Ari (Deadeye) and Ilsa (Sorcerer). Click a
+  capture to enlarge it.</p>
+  <div class="chips" id="ratio" role="group" aria-label="Window shape"></div>
+  <div class="shots" id="shots"></div>
+</div></section>
+
+<section class="band" id="classes"><div class="wrap">
+  <h2>Class pictures</h2>
+  <p class="soft">Party creation's class pictures, at the three sizes the screen draws them, on its stone colour; the
+  stand-in each replaces (the Knight's sword, the Archer's bow) is shown beside it, and the other variant painted.</p>
+  <div class="classes" id="classList"></div>
+</div></section>
+
+<section class="band alt" id="texts"><div class="wrap">
+  <h2>Where SP is named for a bar class</h2>
+  <p class="soft">The Barbarian and the Jarl have no spell points: their rage and Runic Power bars take SP's place.</p>
+  <div class="scroll"><table><thead><tr><th>Place</th><th>Before</th><th>Now</th></tr></thead><tbody id="textRows"></tbody></table></div>
+</div></section>
+
+<section class="band" id="art"><div class="wrap">
+  <h2>Masters</h2>
+  <p class="soft">Codex image generation with the original spellbook vignettes, medallions and tabs as references. The
+  medallion scenes are toned to the original discs; ring, banner and word come from the original page.</p>
+  <div class="art" id="artGrid"></div>
+</div></section>
+
+<section class="band alt" id="notes"><div class="wrap">
+  <h2>Where things are</h2>
+  <ul class="notes" id="notesList"></ul>
+</div></section>
+</main>
+<dialog id="box"><img id="boxImg" alt=""><button class="chip close" id="boxClose">Close</button></dialog>
+<script>
+{
+const DATA = /*DATA*/null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+const book = document.getElementById('bookPage'), detail = document.getElementById('detail');
+const pageBox = document.getElementById('pages');
+let page = null;
+
+function showSpell(id) {
+  const s = page.spells.find(x => x.id === id);
+  book.querySelectorAll('.sp').forEach(b => b.classList.toggle('on', +b.dataset.id === id));
+  detail.innerHTML = `<div class="lv">${esc(page.word)} · ${esc(s.mastery)} · spell ${s.spell_id}</div><h2>${esc(s.name)}</h2>
+    <p>${esc(s.note)}</p><div class="pair"><figure><img src="book/${esc(s.b)}" alt="${esc(s.name)}, normal">
+    <figcaption>normal</figcaption></figure><figure><img src="book/${esc(s.a)}" alt="${esc(s.name)}, lit">
+    <figcaption>lit</figcaption></figure></div>
+    <p class="small soft">As an icon (orders 26, solo bar 20, buff row 14 units):</p>
+    <div class="icons">${[52, 40, 28].map(px => `<figure><span><img src="book/${esc(s.a)}" alt="" style="width:${px}px;height:${px}px"></span>
+    <figcaption>${px}px</figcaption></figure>`).join('')}</div>
+    <p class="small soft">Asked for: ${esc(s.subject)}</p>`;
+}
+function showPage(key) {
+  page = DATA.pages[key];
+  document.body.classList.toggle('runes', key === 'runes');
+  pageBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('pick', c.dataset.k === key));
+  book.innerHTML = `<img class="pg" src="book/${esc(page.page)}" alt="${esc(page.word)} spellbook page">` +
+    page.tabs.map(t => `<img src="book/${esc(t.file)}" alt="${esc(t.school)} tab" style="left:${pct(t.x, 640)};
+      top:${pct(t.y, 480)};width:${pct(t.w, 640)};height:${pct(t.h, 480)}">`).join('') +
+    page.spells.map(s => `<button class="sp" data-id="${s.id}" aria-label="${esc(s.name)}" style="left:${pct(s.x - s.w / 2, 640)};
+      top:${pct(s.y - s.h / 2, 480)};width:${pct(s.w, 640)};height:${pct(s.h, 480)}">
+      <img src="book/${esc(s.b)}" alt=""><img class="a" src="book/${esc(s.a)}" alt=""></button>`).join('');
+  showSpell(1);
+}
+pageBox.innerHTML = Object.keys(DATA.pages).map(k => `<button class="chip" data-k="${esc(k)}">${esc(DATA.pages[k].word)}</button>`).join('');
+pageBox.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) showPage(c.dataset.k); });
+book.addEventListener('click', e => { const b = e.target.closest('.sp'); if (b) showSpell(+b.dataset.id); });
+showPage(Object.keys(DATA.pages)[0]);
+
+const ratios = Object.keys(DATA.captures);
+const ratioBox = document.getElementById('ratio'), shotBox = document.getElementById('shots');
+function showRatio(key) {
+  ratioBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('pick', c.dataset.k === key));
+  shotBox.innerHTML = DATA.captures[key].map(c => `<figure><img src="${esc(c.file)}" data-big="${esc(c.file)}"
+    alt="${esc(c.caption)}" loading="lazy"><figcaption>${esc(c.caption)}</figcaption></figure>`).join('');
+}
+ratioBox.innerHTML = ratios.map(k => `<button class="chip" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+ratioBox.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) showRatio(c.dataset.k); });
+if (ratios.length) showRatio(ratios[0]);
+
+const sizes = [64, 52, 38];
+document.getElementById('classList').innerHTML = DATA.classes.map(c => `<article class="cls">
+  <h3>${esc(c.name)}</h3><p class="small soft">${esc(c.why)}</p>
+  <div class="row"><div class="stone">${sizes.map(px => `<img src="${esc(c.file)}" alt="${esc(c.name)}" style="width:${px}px;height:${px}px">`).join('')}</div>
+  <div class="stone was" title="the stand-in it replaces">${sizes.slice(1).map(px => `<img src="${esc(c.was)}" alt="the stand-in" style="width:${px}px;height:${px}px">`).join('')}</div></div>
+  <p class="small soft">Other variant painted:</p><div class="stone"><img src="${esc(c.other)}" alt="other variant" style="width:64px;height:64px"></div>
+  </article>`).join('');
+
+document.getElementById('textRows').innerHTML = DATA.texts.map(t => `<tr><td>${esc(t.place)}</td><td>${esc(t.before)}</td><td>${esc(t.now)}</td></tr>`).join('');
+document.getElementById('artGrid').innerHTML = DATA.art.map(a => `<figure><img src="${esc(a.file)}" data-big="${esc(a.file)}"
+  alt="${esc(a.caption)}" loading="lazy"><figcaption>${esc(a.caption)}</figcaption></figure>`).join('');
+document.getElementById('notesList').innerHTML = DATA.notes.map(n => `<li>${esc(n)}</li>`).join('');
+
+const box = document.getElementById('box'), boxImg = document.getElementById('boxImg');
+document.addEventListener('click', e => {
+  const img = e.target.closest('img[data-big]');
+  if (img) { boxImg.src = img.dataset.big; boxImg.alt = img.alt; box.showModal(); }
+});
+document.getElementById('boxClose').addEventListener('click', () => box.close());
+box.addEventListener('click', e => { if (e.target === box) box.close(); });
+}
+</script>
+</body>
+</html>

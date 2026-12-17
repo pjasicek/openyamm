@@ -1,0 +1,23 @@
+{
+  "prompt": "Precise-object-edit. Recolor only the existing opaque pixels of image 1 paint_mask_guide.png, locking the alpha channel exactly. Return its entire transparent 1536x2048 portrait 3:4 PNG atlas. Image 2 design_reference provides engraved detail and materials, image 3 icon_x8 provides colors only. Ignore their backgrounds and framing. Do not redraw, enlarge, move, rotate or redesign the grey shapes. Retain all the large transparent blank margins and gaps. No text, lines or grid.\nThree columns by four rows of 512px square cells. Row 1 tiny six-spoked end views centered (256,256) and (768,256) only 134x118 each, then horizontal mace head left at (1110,256) butt at (1503,302). Row 2 opposite horizontal mace butt (33,814) head (425,768), then vertical mace at x768 y545 to 991, then empty transparent. Repeat exactly 1024 px below for rows 3-4.\nUpper half five views: unlit albedo Sovereign Greatmace. Polished silver steel flanged head with fine gold trim, engraved inner swirls and scrollwork, faceted blue diamond sapphires in every flange, gold crown point, slim sapphire-blue wrapped grip spiraled with gold, gold collars with sapphires, gold butt spike. Match reference facets and ornaments at miniature scale. No lighting, cast shadows, AO, hot highlights, reflections, glow, sparkles, ground or outlines.\nLower half same five silhouettes as pure flat material ID maps only. Solid bright pure red #FF0000 for ALL metal including silver and gold, pure black #000000 for gems crystal glass pearl enamel and liquid through glass, pure green #00FF00 for leather and fur, pure blue #0000FF for cloth cords hair, pure yellow #FFFF00 for matte nonmetal solids such as wood bone stone. Each pixel one exact color. No shading, texture, outlines, gradients or blended edges inside masks. Keep row 4 column 3 empty. Everything outside guide alpha fully transparent.",
+  "inputs": [
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12793/paint_mask_guide.png",
+      "sha256": "7edf8d00c32f5b4fb294557dc5438d5d7fb4b1df17361358aff2d79a61f9a213"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12793/design_reference.png",
+      "sha256": "1b54bec6ab976696204b3cdea28dca8433a713fd7664a54db2305faa25148d34"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12793/icon_x8.png",
+      "sha256": "f4c3d5d90a2286441d8cc05232af73fed43c8a90dc493657e5faa5ecddcfe79e"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a283b8-bc56-70a3-9df5-94ad91ab9540/exec-8a515bfa-644c-4077-ac6c-2ed2fa8b65c3.png",
+  "output": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12793/paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

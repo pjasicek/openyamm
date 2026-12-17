@@ -120,6 +120,8 @@ steps:
         local s = tostring(status())
         if not string.find(s, [[You have dishonored the Ninjas by entering the Pagoda.]], 1, true) then error("status line: " .. s) end
   - play_lua: {source: "close(); if not qbit(112081) then error('q-c4.clan_master_slain 112081 not set') end"}
+  # D-255: the clan master's death gives Kabuto (12552), once.
+  - play_lua: {source: "for _ = 1, 3 do if held() ~= 0 then stow() end end; if item_count(12552) ~= 1 then error('Kabuto (12552) after the clan master: ' .. item_count(12552)) end"}
   - assert: {actor_visible: {actor_index: 2, dead: true}}
   # Back down the way up: the top stair, the gallery, the armoury door, the crane stair into the Hall of Screens, the
   # maze, the west stair, the dojo and the kitchen ladder; out by the north door. (The gallery's rope is no way down

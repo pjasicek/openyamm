@@ -1498,6 +1498,8 @@ TEST_CASE("roofs: flat can be stood on, lean-to rises to the back, a gable's end
     // A verge: the slopes run on 48 past each gable end (the ridge east-west, the house 1024 along it), a barge board
     // 24 high under the roof's edge at each end, two per end; the gable faces stay in the end walls' planes. F71: a
     // soffit under each slope's run past each end, 24 under it, facing down, from the end wall's plane to the verge.
+    // F97 (2026-12-17): each verge's box closed at the eaves line, an upright end facing along the slope (no fascia:
+    // from the soffit up to the slope's foot), one per slope and end.
     const Game::OutdoorBModel verged = raised(", roof: gable, roof_height: 200, eaves: 0, fascia: 0, verge: 48, "
         "textures: {wall: wallx, window: wallx, door: doorx, post_left: wallx, post_right: wallx, roof: roofx, "
         "gable: gablex, trim: trimx}");
@@ -1505,13 +1507,17 @@ TEST_CASE("roofs: flat can be stood on, lean-to rises to the back, a gable's end
     CHECK(verged.maxZ == 640 + 256 + 200);
     size_t boards = 0;
     size_t soffits = 0;
+    size_t closedEnds = 0;
 
     for (const Game::OutdoorBModelFace &face : verged.faces)
     {
-        const bool board = face.textureName == "trimx" && face.polygonType == 1;
+        const bool upright = face.textureName == "trimx" && face.polygonType == 1;
+        const bool closedEnd = upright && std::abs(faceNormal(verged, face)[1]) > 0.9;
+        const bool board = upright && !closedEnd;
         boards += board ? 1 : 0;
+        closedEnds += closedEnd ? 1 : 0;
 
-        if (face.textureName == "trimx" && !board)
+        if (face.textureName == "trimx" && !upright)
         {
             // Under the slope, parallel to it, facing down; within the 48 past one end wall.
             const std::array<double, 3> normal = faceNormal(verged, face);
@@ -1550,15 +1556,16 @@ TEST_CASE("roofs: flat can be stood on, lean-to rises to the back, a gable's end
 
     CHECK(boards == 4);
     CHECK(soffits == 4);
-    // `verge_walls: [e]`: only the east end runs on (a shed against the west end): two boards and two soffits, the
-    // west end flush.
+    CHECK(closedEnds == 4);
+    // `verge_walls: [e]`: only the east end runs on (a shed against the west end): two boards, two soffits and two
+    // closed ends (F97), the west end flush.
     const Game::OutdoorBModel eastOnly = raised(", roof: gable, roof_height: 200, eaves: 0, fascia: 0, verge: 48, "
         "verge_walls: [e], textures: {roof: roofx, gable: gablex, trim: trimx}");
     CHECK(eastOnly.maxX - eastOnly.minX == 1024 + 48);
     CHECK(std::count_if(eastOnly.faces.begin(), eastOnly.faces.end(), [](const Game::OutdoorBModelFace &face)
     {
         return face.textureName == "trimx";
-    }) == 4);
+    }) == 6);
     // Refused off a gable: a hip has no gable ends.
     {
         Project project = buildingProject("      - {building: building:home, at: [40, 40], facing: s, roof: hip, "
@@ -6668,6 +6675,105 @@ TEST_CASE("a waterfall: top water to the lip, a free sheet to the pool, foot wat
     }
 
     CHECK(leaningSheets == 1);
+
+    // D-251 (X4's falls, p088-p090): the sheet is clamped to the gap between its rocks: at its top and its foot each
+    // edge lies at most 32 inside its crag's inner face (where the crag crosses the sheet's plane at that height, else
+    // its nearest point), so no sheet shows beside a rock. The lip is at x -7168, y 0, the water falling north (+y).
+    const auto sheetEdgesInRocks = [&](const Falls &built, double sketchTop, double sketchFoot)
+    {
+        const Game::OutdoorBModel &of = built.things.models[0];
+        std::array<std::vector<std::array<std::array<double, 3>, 3>>, 2> crags;
+        const Game::OutdoorBModelFace *pSheet = nullptr;
+
+        for (const Game::OutdoorBModelFace &face : of.faces)
+        {
+            if ((face.attributes & passes) != 0)
+            {
+                pSheet = &face;
+                continue;
+            }
+
+            if ((face.attributes & fluid) != 0 || face.vertexIndices.size() != 3)
+            {
+                continue;
+            }
+
+            std::array<std::array<double, 3>, 3> triangle = {};
+            bool bank = true;
+            double across = 0.0;
+
+            for (size_t index = 0; index < 3; ++index)
+            {
+                const Game::OutdoorBModelVertex &vertex = of.vertices[face.vertexIndices[index]];
+                triangle[index] = {vertex.x + 7168.0, static_cast<double>(vertex.y), static_cast<double>(vertex.z)};
+                bank = bank && vertex.y <= 1 && vertex.z >= 1600;
+                across += triangle[index][0];
+            }
+
+            if (!bank)
+            {
+                crags[across > 0.0 ? 1 : 0].push_back(triangle);
+            }
+        }
+
+        REQUIRE(pSheet != nullptr);
+        REQUIRE((!crags[0].empty() && !crags[1].empty()));
+        bool narrowed = false;
+
+        for (const uint16_t index : pSheet->vertexIndices)
+        {
+            const Game::OutdoorBModelVertex &corner = of.vertices[index];
+            const double across = corner.x + 7168.0;
+            const double z = corner.z;
+            double crossing = 1.0e9;
+            double nearest = 1.0e9;
+
+            for (const std::array<std::array<double, 3>, 3> &triangle : crags[across > 0.0 ? 1 : 0])
+            {
+                std::vector<std::array<double, 2>> cut;
+
+                for (size_t edge = 0; edge < 3; ++edge)
+                {
+                    const std::array<double, 3> &p = triangle[edge];
+                    const std::array<double, 3> &q = triangle[(edge + 1) % 3];
+
+                    if ((p[2] - z) * (q[2] - z) < 0.0 || (p[2] == z && q[2] != z))
+                    {
+                        const double t = (z - p[2]) / (q[2] - p[2]);
+                        cut.push_back({p[1] + (q[1] - p[1]) * t, p[0] + (q[0] - p[0]) * t});
+                    }
+                }
+
+                if (cut.size() < 2)
+                {
+                    continue;
+                }
+
+                nearest = std::min({nearest, std::fabs(cut[0][1]), std::fabs(cut[1][1])});
+
+                if ((cut[0][0] - corner.y) * (cut[1][0] - corner.y) <= 0.0 && cut[0][0] != cut[1][0])
+                {
+                    const double t = (corner.y - cut[0][0]) / (cut[1][0] - cut[0][0]);
+                    crossing = std::min(crossing, std::fabs(cut[0][1] + (cut[1][1] - cut[0][1]) * t));
+                }
+            }
+
+            const double inner = crossing < 1.0e9 ? crossing : nearest;
+            CHECK(std::fabs(across) <= inner + 32.0 + 2.0);
+            const double sketch = z > 1000.0 ? sketchTop : sketchFoot;
+            CHECK(std::fabs(across) <= sketch + 1.0);
+            narrowed = narrowed || std::fabs(across) < sketch - 1.0;
+        }
+
+        return narrowed;
+    };
+    sheetEdgesInRocks(leaning, 256.0, 256.0 * 1.7);
+    // Big crags standing in over the sheet's edges: the sheet is narrowed to the gap between them.
+    const Falls crowded = falls("line: [[50, 64], [50, 60]], top: 1664, foot: 640, width: 512, lean: 384, "
+        "spread: 1.7, rock_size: 640");
+    REQUIRE(crowded.issues.empty());
+    CHECK(sheetEdgesInRocks(crowded, 256.0, 256.0 * 1.7));
+
     // F29: with rock sides only the land under the sheet is cut (beside it a pit lay beyond the crags); with none,
     // every node whose cell the sheet crosses, as the upright fall above.
     CHECK(ground(leaning.lowered, 50, 64) <= 640.0);

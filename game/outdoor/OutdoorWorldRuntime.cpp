@@ -9308,6 +9308,8 @@ void OutdoorWorldRuntime::advanceTurnBasedWorldTime(float seconds)
             continue;
         }
 
+        // A Lobber's wait between pods runs by the turns' world time (its loop runs it in real time).
+        actor.mm9.podCooldownSeconds = std::max(0.0f, actor.mm9.podCooldownSeconds - seconds);
         GameplayActorSpellEffectState state = buildGameplayActorSpellEffectState(actor);
         const bool defaultHostileToParty = m_pMonsterTable->isHostileToParty(
             m_pGameplayActorService->relationMonsterId(actor.monsterId, actor.ally));
@@ -9720,7 +9722,8 @@ void OutdoorWorldRuntime::burnWithImmolation(PlayerId player, const Party &party
             actor.preciseZ + static_cast<float>(actor.height) * 0.5f,
             true,
             true,
-            actorIndex);
+            actorIndex,
+            pBuff->displaySpellId);
 
         const uint32_t seed =
             actor.actorId * 2654435761u
@@ -12214,6 +12217,7 @@ void OutdoorWorldRuntime::applyActorSpawnRequests(const std::vector<ActorSpawnRe
             if (!spawnRequest.mm9Spawned)
             {
                 m_mapActors[podIndex].mm9World.podOwnerActorIndex = spawnRequest.sourceActorIndex;
+                ++m_mapActors[spawnRequest.sourceActorIndex].mm9World.launchedPods;
             }
         }
     }
@@ -15173,13 +15177,16 @@ bool OutdoorWorldRuntime::castSpell(const SpellCastRequest &request)
         return false;
     }
 
-    const SpellEntry *pSpellEntry = m_pSpellTable->findById(static_cast<int>(request.spellId));
+    // The spell's row, wearing its own look when it casts as request.spellId (spellEntryWearingLook).
+    const std::optional<SpellEntry> spellEntry =
+        spellEntryWearingLook(*m_pSpellTable, request.spellId, request.lookSpellId);
 
-    if (pSpellEntry == nullptr)
+    if (!spellEntry)
     {
         return false;
     }
 
+    const SpellEntry *pSpellEntry = &*spellEntry;
     ResolvedProjectileDefinition definition = {};
 
     if (!resolveSpellDefinition(*pSpellEntry, *m_pObjectTable, definition))
@@ -15254,15 +15261,17 @@ bool OutdoorWorldRuntime::castDirectSpellProjectile(
         0.0f);
 }
 
-bool OutdoorWorldRuntime::spawnDeathBlossomFalloutProjectiles(
+// A missile that bursts where it ends (GameplayProjectileService::falloutObjects): Death Blossom's shards fall around
+// the point, Ice Blast's ricochet away from what its ball struck.
+bool OutdoorWorldRuntime::spawnFalloutProjectiles(
     const ProjectileState &projectile,
-    float x,
-    float y,
-    float z)
+    const GameplayProjectileService::ProjectileFallout &fallout)
 {
+    const std::optional<GameplayProjectileService::ProjectileFalloutObjects> objects =
+        GameplayProjectileService::falloutObjects(projectile);
     ResolvedProjectileDefinition definition = {};
 
-    if (!resolveObjectProjectileDefinition(4092, 4091, definition))
+    if (!objects || !resolveObjectProjectileDefinition(objects->objectId, objects->impactObjectId, definition))
     {
         return false;
     }
@@ -15274,7 +15283,7 @@ bool OutdoorWorldRuntime::spawnDeathBlossomFalloutProjectiles(
     const GameplayProjectileService::ProjectileDefinition projectileDefinition =
         buildGameplayProjectileDefinition(definition, objectSpriteFrameIndex);
     const std::vector<GameplayProjectileService::ProjectileSpawnResult> falloutResults =
-        projectileService().spawnDeathBlossomFalloutProjectiles(projectile, projectileDefinition, x, y, z);
+        projectileService().spawnFalloutProjectiles(projectile, projectileDefinition, fallout);
     bool spawnedAny = false;
 
     for (const GameplayProjectileService::ProjectileSpawnResult &spawnResult : falloutResults)
@@ -15286,7 +15295,7 @@ bool OutdoorWorldRuntime::spawnDeathBlossomFalloutProjectiles(
                 spawnResult,
                 spawnEffects,
                 projectileSourceKindName(spawnResult.projectile.sourceKind),
-                "death_blossom_fallout_zero_distance"))
+                "fallout_zero_distance"))
         {
             spawnedAny = true;
         }
@@ -15426,6 +15435,8 @@ bool OutdoorWorldRuntime::spawnSpellProjectile(
     spawnRequest.chainShare = request.chainShare;
     spawnRequest.chainRadius = request.chainRadius;
     spawnRequest.partyBlast = request.partyBlast;
+    spawnRequest.falloutDamages = request.falloutDamages;
+    spawnRequest.falloutCriticalMask = request.falloutCriticalMask;
     spawnRequest.attackBonus = request.attackBonus;
     spawnRequest.useActorHitChance = request.useActorHitChance;
     spawnRequest.damageType = request.damageType;
@@ -18037,13 +18048,9 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
             frameResult.endPoint.value_or(GameplayWorldPoint{projectile.x, projectile.y, projectile.z}));
     }
 
-    if (frameResult.deathBlossomFalloutPoint)
+    if (frameResult.fallout)
     {
-        spawnDeathBlossomFalloutProjectiles(
-            projectileSnapshot,
-            frameResult.deathBlossomFalloutPoint->x,
-            frameResult.deathBlossomFalloutPoint->y,
-            frameResult.deathBlossomFalloutPoint->z);
+        spawnFalloutProjectiles(projectileSnapshot, *frameResult.fallout);
     }
 
     for (const GameplayProjectileService::ProjectileSpawnRequest &spawnRequest : frameResult.spawnedProjectiles)
@@ -22731,7 +22738,7 @@ bool OutdoorWorldRuntime::applyPartySpellToMapActor(
             ^ spellId * 3266489917u
             ^ projectileService().allocateProjectileImpactId();
         m_pWorldFxSystem->spawnPartyActorDebuffFx(
-            spellId,
+            spellLookFor(spellId, m_castLookSpellId),
             seed,
             actorIndex,
             actor.preciseX,
@@ -22946,6 +22953,11 @@ bool OutdoorWorldRuntime::applyPartySpellToMapActor(
     return false;
 }
 
+void OutdoorWorldRuntime::setCastLookSpellId(uint32_t lookSpellId)
+{
+    m_castLookSpellId = lookSpellId;
+}
+
 bool OutdoorWorldRuntime::spawnImmediateSpellVisual(
     uint32_t spellId,
     float x,
@@ -22953,23 +22965,26 @@ bool OutdoorWorldRuntime::spawnImmediateSpellVisual(
     float z,
     bool centerVertically,
     bool preferImpactObject,
-    size_t targetActorIndex)
+    size_t targetActorIndex,
+    uint32_t lookSpellId)
 {
     if (m_pSpellTable == nullptr || m_pObjectTable == nullptr)
     {
         return false;
     }
 
-    const SpellEntry *pSpellEntry = m_pSpellTable->findById(static_cast<int>(spellId));
+    // The spell's row wearing the objects of the spell cast, when that casts as it (Casts As).
+    const std::optional<SpellEntry> spellEntry = spellEntryWearingLook(*m_pSpellTable, spellId,
+        spellLookFor(spellId, lookSpellId != 0 ? lookSpellId : m_castLookSpellId));
 
-    if (pSpellEntry == nullptr)
+    if (!spellEntry)
     {
         return false;
     }
 
     ResolvedProjectileDefinition definition = {};
 
-    if (!resolveSpellDefinition(*pSpellEntry, *m_pObjectTable, definition))
+    if (!resolveSpellDefinition(*spellEntry, *m_pObjectTable, definition))
     {
         return false;
     }
@@ -26726,6 +26741,7 @@ bool OutdoorWorldRuntime::castPartySpellProjectile(const GameplayPartySpellProje
     worldRequest.sourcePartyMemberIndex = request.casterMemberIndex;
     worldRequest.ability = MonsterAttackAbility::Spell1;
     worldRequest.spellId = request.spellId;
+    worldRequest.lookSpellId = request.lookSpellId;
     worldRequest.skillLevel = request.skillLevel;
     worldRequest.skillMastery = static_cast<uint32_t>(request.skillMastery);
     worldRequest.damage = request.damage;
@@ -26746,6 +26762,8 @@ bool OutdoorWorldRuntime::castPartySpellProjectile(const GameplayPartySpellProje
     worldRequest.chainShare = request.chainShare;
     worldRequest.chainRadius = request.chainRadius;
     worldRequest.partyBlast = request.partyBlast;
+    worldRequest.falloutDamages = request.falloutDamages;
+    worldRequest.falloutCriticalMask = request.falloutCriticalMask;
     const uint32_t firstProjectileId = projectileService().nextProjectileId();
     const bool cast = castPartySpell(worldRequest);
 
@@ -27413,7 +27431,9 @@ bool OutdoorWorldRuntime::tryGetGameplayMinimapState(GameplayMinimapState &state
     }
     else
     {
-        state.textureName = toLowerCopy(std::filesystem::path(m_map.fileName).stem().string());
+        state.textureName = m_pOutdoorMapData != nullptr && !m_pOutdoorMapData->minimapTextureName.empty()
+            ? toLowerCopy(m_pOutdoorMapData->minimapTextureName)
+            : toLowerCopy(std::filesystem::path(m_map.fileName).stem().string());
         state.zoom = 512.0f;
     }
 

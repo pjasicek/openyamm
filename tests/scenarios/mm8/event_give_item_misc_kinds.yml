@@ -1,0 +1,739 @@
+# Pins 102/103 (p11): an event's random item of type Misc (evt.GiveItem(level, const.ItemType.Misc), an ore smith's
+# "Make Item", quest rewards) gave only potions, reagents and gems. It now draws from vanilla's skill-Misc pool less the
+# armour pieces Armor_ gives: rings, wands, spell scrolls, recipes and books too (EventRuntime.cpp
+# matchesRandomGiveItemType). 30 rolls at treasure level 6; the ranges below are the item ids of those kinds (most of
+# them, their equip stats Ring, WeaponW, Sscroll, Mscroll, Book in engine/data_tables/items.txt).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm8/event_give_item_misc_kinds.yml --scenario-no-color
+id: mm8.event_give_item_misc_kinds
+title: "An event's random Misc item can be a ring, wand, scroll or book (Make Item)"
+world: mm8
+mode: faithful
+tags: [mm8, items, events, regression]
+steps:
+  - new_game_flow: {start_map: out06.odm}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: "remember('kinds', 0); remember('rolls', 0)"}
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua: {source: "remember('before', pack_items())"}
+  - lua_event: {source: 'evt.GiveItem(6, 22)'}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      source: |
+        local function counts(text)
+          local result = {}
+          for id, count in text:gmatch('(%d+)x(%d+)') do result[tonumber(id)] = tonumber(count) end
+          return result
+        end
+        local before, after = counts(recall('before')), counts(pack_items())
+        local h = held()
+        for id, count in pairs(after) do
+          if count > (before[id] or 0) then h = id end
+        end
+        if h == 0 then error('no item came') end
+        local n = 0
+        for _, r in ipairs({{137,146},{152,176},{300,398},{400,498},{700,774},{922,961},{1102,1300},{1475,1487},{1500,1582},{1722,1761},{1802,2018},{2120,2169},{2202,2293}}) do
+          if h >= r[1] and h <= r[2] then n = 1 end
+        end
+        remember('kinds', recall('kinds') + n)
+        remember('rolls', recall('rolls') + 1)
+        if held() == h then stow() end
+        discard(h)
+  - play_lua:
+      source: |
+        log('MISC_KINDS ' .. recall('kinds') .. ' of ' .. recall('rolls'))
+        if recall('kinds') == 0 then error('no ring, wand, scroll or book in 30 Misc rolls') end

@@ -907,6 +907,10 @@ constexpr const char *MagicSkillNames[] = {
     "Summoning",
     "Fury",
     "Runes",
+    "Hellfire",
+    "Void",
+    "Brood",
+    "Dominion",
 };
 
 constexpr const char *ArmorSkillNames[] = {
@@ -4520,7 +4524,8 @@ std::string OutdoorGameView::terrainMaterialsStatus() const
     const OutdoorTerrainMaterials::Stats &stats = m_terrainMaterials.stats();
     out << " active=yes triangles=" << stats.triangles << " single_material=" << stats.singleTriangles << " chunks=" << m_terrainMaterials.chunks().size()
         << " deviation_max=" << stats.maximumDeviation << " deviation_mean=" << stats.meanLandDeviation
-        << " gpu_mb=" << double(stats.gpuBytes) / (1024.0 * 1024.0);
+        << " gpu_mb=" << double(stats.gpuBytes) / (1024.0 * 1024.0)
+        << " under_floors=" << stats.coveredTriangles << " clipped_by_floors=" << stats.clippedTriangles;
     return out.str();
 }
 

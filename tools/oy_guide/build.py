@@ -10,6 +10,7 @@ two book apps and data/books.js with each book's front-page card).
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -21,6 +22,9 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "output" / "oy_guide"
 WEB = Path(__file__).resolve().parent / "web"
 PUBLIC = "https://jasicek.net/openyamm/"
+sys.path.insert(0, str(ROOT / "tools/maw_site"))
+import classes  # noqa: E402
+import teachers  # noqa: E402
 
 # Tab order is the bar's order. "app" names the front end: world (tools/mm9_site/web/app.js) or maw
 # (tools/maw_site/web/app.js). A book with "draft": True is built locally but left out of the public site
@@ -51,6 +55,32 @@ BOOKS = [
      "lead": "The optional MAW ruleset on every world: classes, progression modes, map levels, teachers, crafting."},
 ]
 SEARCH_HINT = {"world": "Search NPCs, quests, items…", "maw": "Search maps, teachers, classes…"}
+
+
+def add_world_classes(book: str, data: dict):
+    """Follow the engine's class lines without MAW's honorary promotions."""
+    points = {(m["id"], p["id"]): p for m in data["maps"] for p in m["pois"]}
+
+    def describe(locations, text):
+        for at in locations:
+            point = points[at["map"], at["poi"]]
+            point["d"] = ". ".join(filter(None, (point.get("d", "").rstrip("."), text)))
+
+    for promotion in data["promotions"]:
+        extra = classes.layer_promotions(promotion["classes"])
+        promotion["classes"] += extra
+        if extra:
+            describe(promotion["at"], ", ".join(f"{a} → {b}" for a, b in extra))
+
+    site = data.setdefault("site", {})
+    if book == "mm8":
+        site["promotionNote"] = ("The Champion quest takes Barbarians and Jarls straight to Chieftain and Warlord. "
+                                 "In Standard, Marksmen and Summoners must travel to another world for promotion.")
+    elif book in ("mm7", "mm9", "xeen"):
+        route = {"mm7": "Light path to Arch Mage", "mm9": "Mage quest", "xeen": "Jewel of Ages quest"}[book]
+        site["promotionNote"] = ("In Standard, the Lich quest cannot promote a Conjurer. "
+                                 f"Follow the {route} to reach Archsummoner.")
+    data["summoningNote"] = teachers.summoning_note()
 
 
 def book_stats(book: dict, data: dict) -> list[list]:
@@ -108,6 +138,17 @@ def wrap_page(page: str) -> str:
             f'<body>\n{page}</body>\n</html>\n')
 
 
+def version(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+
+
+def write_index(out: Path) -> None:
+    # Keep browsers from combining a new guide with cached scripts from an earlier build.
+    page = (out / "page.html").read_text(encoding="utf-8")
+    page = re.sub(r'<script src="([^"]+\.js)"', lambda m: f'<script src="{m[1]}?v={version(out / m[1])}"', page)
+    (out / "index.html").write_text(wrap_page(page), encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--out", type=Path, default=OUT)
@@ -131,12 +172,15 @@ def main() -> int:
             missing.append(book["id"])
             continue
         data = move_assets(read_guide(guide), book["id"])
+        if book["app"] == "world" and data.get("promotions"):
+            add_world_classes(book["id"], data)
         (out / book["id"] / "data").mkdir(parents=True)
         (out / book["id"] / "data" / "guide.js").write_text(
             f"(window.GUIDES = window.GUIDES || {{}})[{json.dumps(book['id'])}] = "
             + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
         images = link_tree(site / "img", out / book["id"] / "img") if (site / "img").exists() else 0
-        cards.append({**book, "searchHint": SEARCH_HINT[book["app"]], "stats": book_stats(book, data)})
+        cards.append({**book, "searchHint": SEARCH_HINT[book["app"]], "stats": book_stats(book, data),
+                      "version": version(out / book["id"] / "data" / "guide.js")})
         print(f"{book['id']}: {images} images")
 
     (out / "data" / "books.js").write_text(
@@ -146,7 +190,7 @@ def main() -> int:
     shutil.copy2(ROOT / "tools" / "maw_site" / "web" / "app.js", out / "maw.js")
     for name in ("shell.js", "shell.css", "page.html"):
         shutil.copy2(WEB / name, out / name)
-    (out / "index.html").write_text(wrap_page((WEB / "page.html").read_text(encoding="utf-8")), encoding="utf-8")
+    write_index(out)
     print(f"wrote {out} ({len(cards)} books)" + (f"; not built yet: {', '.join(missing)}" if missing else ""))
     return 0
 

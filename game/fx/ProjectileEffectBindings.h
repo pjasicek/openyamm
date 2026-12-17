@@ -96,7 +96,8 @@ private:
 // variants: a list of {monsters: [picture names], ...} whose fields override the recipe's for projectiles those
 // monsters throw. A top-level water_splash names the impact effect of a projectile falling into water. A top-level
 // objects map binds projectiles by object name (a world's own missiles) with the same keys plus impact_light
-// {rgb, radius}; it wins over the recipe and its variants. Each object binding names a flight and an impact.
+// {rgb, radius}; it wins over the recipe and its variants. Each object binding names an impact, and a flight unless
+// the object never flies (a spell's strike on a creature).
 // A missing file binds nothing; an unknown recipe, key or effect id fails the load.
 bool loadProjectileEffectBindings(
     const Engine::AssetFileSystem &assetFileSystem,

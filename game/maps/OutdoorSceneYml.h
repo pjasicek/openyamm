@@ -185,6 +185,15 @@ struct OutdoorSceneData
     // `terrain.void`: cell rectangles [x0, y0, x1, y1] (inclusive, tile_map cells, y 0 the north row) where the
     // world ends: no terrain, water or ground plants are drawn and the sky shows space below the horizon.
     std::vector<std::array<int, 4>> terrainVoidRects;
+    // A scene overlay's `terrain.tiles`: cell rectangles [x0, y0, x1, y1, tile] (inclusive, tile_map cells) painted
+    // with a raw tile_map id over the map's own tiles, in order (a scenario repainting ground it builds on).
+    std::vector<std::array<int, 5>> terrainTileRects;
+    // A scene overlay's `terrain.materials`: the asset path of a terrain material file (tools/terrain_materials.py
+    // weights --overlay) drawn instead of the world's own for the map; its weights lie beside it.
+    std::string terrainMaterialsPath;
+    // A scene overlay's `minimap_texture`: the HUD texture (icons) drawn as the map's minimap and journal map instead
+    // of the one named after the map, for an overlay that repaints the ground.
+    std::string minimapTextureName;
     std::vector<OutdoorSceneSurfaceAnimation> surfaceAnimations;
     std::vector<OutdoorSceneInteractiveFace> interactiveFaces;
     std::vector<OutdoorScenePerceptionFace> perceptionFaces;

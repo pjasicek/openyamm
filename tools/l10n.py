@@ -1022,6 +1022,9 @@ def extract_yaml(template):
             if (layer / "layer.yml").is_file():
                 extract_yaml_values(template, layer / "layer.yml", "engine",
                                     lambda keys, key: "traits" in keys and key in ("traits", "text", "bonus", "malus"))
+                # A scenario's own start lines on the new-game continent cards (NewGameScreen::continentCardCaption).
+                extract_yaml_values(template, layer / "layer.yml", "engine",
+                                    lambda keys, key: "cards" in keys and key == "caption")
     # Dimension Door's door names, printed under the portals.
     if (ENGINE / "data_tables" / "dimension_doors.yml").is_file():
         extract_yaml_values(template, ENGINE / "data_tables" / "dimension_doors.yml", "engine",

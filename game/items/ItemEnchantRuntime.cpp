@@ -274,7 +274,11 @@ bool isSpellSchoolSkill(const std::string &skillName)
         || skillName == "MindMagic"
         || skillName == "SpiritMagic"
         || skillName == "WaterMagic"
-        || skillName == "ArcaneMagic";
+        || skillName == "ArcaneMagic"
+        || skillName == "Hellfire"
+        || skillName == "Void"
+        || skillName == "Brood"
+        || skillName == "Dominion";
 }
 
 void addSkillBonus(Character &member, const std::string &skillName, int amount)
@@ -1930,6 +1934,13 @@ void ItemEnchantRuntime::applyContentEffect(
     member.energyDamageTakenPercent += effect.energyDamageTakenPercent;
     member.gunRecoveryReductionTicks += effect.gunRecoveryReductionTicks;
     member.meleeRecoveryReductionTicks += effect.meleeRecoveryReductionTicks;
+
+    // Physical damage taken from monsters (physical_damage_taken_pct): -25 takes a quarter less, never below none.
+    if (effect.physicalDamageTakenPercent != 0)
+    {
+        member.physicalDamageTakenMultiplier *= float(std::max(0, 100 + effect.physicalDamageTakenPercent)) / 100.0f;
+    }
+
     member.magicalBonuses.intellect += effect.intellect;
     member.magicalBonuses.personality += effect.personality;
     member.magicalBonuses.endurance += effect.endurance;
@@ -2006,6 +2017,20 @@ void ItemEnchantRuntime::applyContentEffect(
         else if (flag == "InsanityImmunity")
         {
             addConditionImmunity(member, CharacterCondition::Insane);
+        }
+        // Inflicted curses, deaths and eradications only (monster touches, spells, events): death from lost hit
+        // points is set without the immunity check (updateMemberIncapacitatedCondition), so the wearer still dies.
+        else if (flag == "CurseImmunity")
+        {
+            addConditionImmunity(member, CharacterCondition::Cursed);
+        }
+        else if (flag == "DeathImmunity")
+        {
+            addConditionImmunity(member, CharacterCondition::Dead);
+        }
+        else if (flag == "EradicationImmunity")
+        {
+            addConditionImmunity(member, CharacterCondition::Eradicated);
         }
         else if (flag == "StoneImmunity")
         {

@@ -23,6 +23,11 @@ culling: game/outdoor/OutdoorRenderer.cpp and game/indoor/IndoorRenderer.cpp set
   in turn until no face has more such edges than agreeing ones; what stays flipped is listed.
 - `shell.rim_gap` (error, F79 2026-11-27): a hatch's shell (pit frame, wedge mound) with an open edge more than
   RIM_GAP over the land: an overhang showing its dark underside (D4's guild back stair over the street, p3).
+- `roofs.open_soffit` (error, F97 2026-12-17): a model's sloped underside (a verge's soffit under a gable's overhang,
+  facing down at a slope) with an edge that meets no other face of its model: the overhang's box is open there and the
+  slope's underside and the gable show through from below (D1 p035, X1 p057-p060: the verge's end at the eaves line
+  and the step to the eaves' flat soffit were never closed). Sampled every OPEN_SOFFIT_STEP along each edge; a point is
+  closed when it lies on another face of the model (within a unit of its plane and polygon).
 - `shell.open_edge` (error): a ruin's wall (a structure with `ruin:` in the map's sketch, or an indoor object with
   `ruin:`) must be a closed shell above the ground: every edge of its faces over the land is shared by another face.
   An open edge is a wall end or a corner seen as a paper-thin sheet (the Ruined watchtower on X1).
@@ -459,6 +464,38 @@ class Rays:
                     backed[face.index] = face
         return fronts, backs, met
 
+    def enclosed(self, point, side, skip) -> bool:
+        """Outdoors: whether `point` lies inside a solid standing on the land. Of the 26 rays on `side`'s half, too
+        few (under INSIDE) meet a face's front first or reach the sky; a ray that meets a face from behind, or the land
+        before any face (a step block or a wall end has no underside: the land closes it), counts as closed.
+        F97 follow-up (2026-12-17, X2's quay stairs run up over the terrace's slope to its top: their step blocks and
+        the retaining walls' ends beside them touch above the land, which the six rays of open_at read as open)."""
+        if point[2] < self.terrain.height(point[0], point[1]) - 2.0:
+            return True     # under the land: nothing sees it
+        opened = met = 0
+        for direction in self.SPHERE:
+            if sum(direction[axis] * side[axis] for axis in range(3)) < -0.3:
+                continue
+            met += 1
+            result, face = self.ray_meets(point, direction, skip)
+            reach = self.REACH
+            if face is not None:
+                found = self.hit(face, point, unit(direction))
+                reach = found[0] if found else self.REACH
+            landed = False
+            if direction[2] < 0:
+                t = 4.0
+                while t < reach:
+                    under = [point[axis] + direction[axis] * t for axis in range(3)]
+                    if under[2] < self.terrain.height(under[0], under[1]):
+                        landed = True
+                        break
+                    t += 16.0
+            if landed:
+                continue
+            opened += result in ('none', 'front')
+        return met > 0 and opened / met < self.INSIDE
+
     def inside(self, first: Face, second: Face, centre, way: float, skip) -> bool:
         """Whether the side `way` (along `first`'s normal or against it) of a back-to-back pair measures as the
         inside of a solid: its open share under INSIDE, or a face of a solid that lost faces only to covers
@@ -617,6 +654,13 @@ def coplanar_findings(faces: list[Face], terrain: Terrain | None = None,
             # D-213: a block's face the studio no longer builds lets those rays out of the block to meet its
             # cover's front; the pair's own face still shows such a block (Rays.lost_face).
             if terrain is None and all(rays.inside(first, second, centre, way, skip) for way in (1.0, -1.0)):
+                continue
+            # Outdoors, two solids on the land touching in the pair's plane (Rays.enclosed on both sides)
+            # (8 off the plane: the rays' slight skew carried a ray from 2 off out past the edge of a top it met)
+            if terrain is not None and all(rays.enclosed([centre[axis] + first.normal[axis] * way * 8.0
+                                                          for axis in range(3)],
+                                                         [first.normal[axis] * way for axis in range(3)], skip)
+                                           for way in (1.0, -1.0)):
                 continue
         rule = 'faces.coplanar' if same else 'faces.back_to_back'
         findings.append({'rule': rule, 'severity': 'error', 'model': first.model, 'other': second.model,
@@ -804,6 +848,93 @@ def shell_findings(faces: list[Face], ruins: set[str], terrain: Terrain | None) 
                                  'wall ends or corners drawn as single sheets' % (
                                      model, len(edges), total, [round(c) for c in first[0]],
                                      [round(c) for c in first[1]])})
+    return findings
+
+
+OPEN_SOFFIT_STEP = 8.0
+OPEN_SOFFIT_LENGTH = 12.0     # open runs shorter than this along one edge are not counted
+
+
+_FLAT_CACHE = {}
+
+
+def _flat_of(face: Face):
+    key = id(face)
+    cached = _FLAT_CACHE.get(key)
+    if cached is None or cached[0] is not face:
+        u, v = basis(face.normal)
+        flat = [(sum(p[axis] * u[axis] for axis in range(3)), sum(p[axis] * v[axis] for axis in range(3)))
+                for p in face.points]
+        box = tuple((min(p[axis] for p in face.points), max(p[axis] for p in face.points)) for axis in range(3))
+        cached = (face, u, v, flat, box)
+        _FLAT_CACHE[key] = cached
+    return cached
+
+
+def _on_face(face: Face, point, slack: float = 1.0) -> bool:
+    """Whether `point` lies on the face: within `slack` of its plane and of its polygon."""
+    _, u, v, flat, box = _flat_of(face)
+    for axis in range(3):
+        if point[axis] < box[axis][0] - slack or point[axis] > box[axis][1] + slack:
+            return False
+    if abs(sum(face.normal[axis] * point[axis] for axis in range(3)) + face.d) > slack:
+        return False
+    x = sum(point[axis] * u[axis] for axis in range(3))
+    y = sum(point[axis] * v[axis] for axis in range(3))
+    if point_in(flat, x, y):
+        return True
+    for index, a in enumerate(flat):
+        b = flat[(index + 1) % len(flat)]
+        if point_line_distance((x, y, 0.0), (a[0], a[1], 0.0), (b[0], b[1], 0.0)) <= slack:
+            low_x, high_x = sorted((a[0], b[0]))
+            low_y, high_y = sorted((a[1], b[1]))
+            if low_x - slack <= x <= high_x + slack and low_y - slack <= y <= high_y + slack:
+                return True
+    return False
+
+
+def soffit_findings(faces: list[Face]) -> list[dict]:
+    """roofs.open_soffit: sloped undersides of a model with an open edge (see the module's text)."""
+    findings = []
+    by_model = defaultdict(list)
+    for face in faces:
+        by_model[face.model].append(face)
+    for model, members in sorted(by_model.items()):
+        if not (model.startswith('building:') or model.startswith('thing:')):
+            continue
+        open_runs = []
+        for face in members:
+            if not -0.97 < face.normal[2] < -0.2:
+                continue
+            others = [other for other in members if other is not face]
+            for index, a in enumerate(face.points):
+                b = face.points[(index + 1) % len(face.points)]
+                length = math.dist(a, b)
+                if length < OPEN_SOFFIT_LENGTH:
+                    continue
+                steps = max(2, int(length / OPEN_SOFFIT_STEP))
+                run = 0.0
+                worst = (0.0, None)
+                for step in range(1, steps):
+                    t = step / steps
+                    point = tuple(a[axis] + (b[axis] - a[axis]) * t for axis in range(3))
+                    if any(_on_face(other, point) for other in others):
+                        run = 0.0
+                        continue
+                    run += length / steps
+                    if run > worst[0]:
+                        worst = (run, point)
+                if worst[0] >= OPEN_SOFFIT_LENGTH:
+                    open_runs.append((worst[0], worst[1], face.texture))
+        if open_runs:
+            total = sum(run for run, _, _ in open_runs)
+            first = max(open_runs)
+            findings.append({'rule': 'roofs.open_soffit', 'severity': 'error', 'model': model, 'other': '',
+                             'textures': sorted({texture for _, _, texture in open_runs}), 'area': round(total),
+                             'at': [round(c) for c in first[1]],
+                             'text': '%s: %d sloped undersides with an open edge (%d units in all; the longest %d at '
+                                     '%s): an overhang open from below' % (model, len(open_runs), total, first[0],
+                                                                           [round(c) for c in first[1]])})
     return findings
 
 
@@ -1105,6 +1236,7 @@ def check_map(path: Path, assets: Path, cache: Path) -> list[dict]:
     findings = coplanar_findings(faces, terrain, see_through(assets) if terrain is None else frozenset())
     if terrain is not None:
         findings += on_land_findings(faces, terrain)
+        findings += soffit_findings(faces)
     project = project_of(path.stem)
     ruins, shells, hatches = set(), set(), set()
     if project is not None:

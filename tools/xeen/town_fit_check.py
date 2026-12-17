@@ -94,6 +94,22 @@ draws it (wall_check.py's terrain and models). Errors:
   every kind of thing (a house, a gatehouse, a doorway). A level step up to a door that the party climbs (a pod's
   hatch over its skirt, 92) is not one; a door picture more than SILL_HIGH over the ground is no door on the ground
   (a crest over a gate).
+- `doors.high_sill` (F100, 2026-12-17, X2 p077 "maybe put a stair here"): a door's sill more than HIGH_SILL (32) over
+  what the party stands on 32 before it (the land, or a step's or a deck's top), across the door: the door sits on
+  a bare foundation course over the ground (Tito's Chapel). Give it a `step` (the studio's stoop, `front` for a
+  street lower than the sill) or level the land before it.
+- `stairs.head_gap` (F100, X2 p069/p071 "maybe add another step here"): an outdoor flight (`kind: stairs`) whose top
+  (the land under its foot, plus `raise` and `rise`) differs by more than HEAD_GAP (32) from what lies just past its
+  head (32 to 160 beyond, across its width less 32 each side): a ramp of earth or a drop between the top tread and
+  the terrace (the quay stairs stopped short of Rivercity's terraces, the land behind them falling into the wall's
+  cut). Fix: the flight from level land to level land, its top on the terrace's first full row. A flight up to a
+  door (a door's sill within HEAD_GAP of its top, within its width and 64 past its head: X1's town hall steps) is not
+  judged: the door's threshold is its level.
+- `buildings.no_door` (D-250, 2026-12-17, X4 p086 "put a door here"): a closed, roofed building (`door: none`, a part
+  with walls and a gable, hip, cone or flat roof) that is not a stall or tent, an open-sided shed or lean-to, a ruin or
+  wreck, a wall tower, gatehouse or keep piece, a chimney, a monument, shrine or machine (NO_DOOR_EXEMPT words in its
+  id or title), nor a piece of a building with a door elsewhere: it shows no door on any side. Give it its kit's door
+  (a plot `door` that opens nothing: a locked door, D-189), or keep it in town_fit_kept.yml with its reason.
 - `props.in_wall` (F40): a decoration whose disc (its radius in decoration_data.txt) reaches more than PROP_INTO into
   a solid upright face of a model, at the decoration's height: a barrel through a tent's wall (Ebenezer's tent, X3
   p2), a crate in a house. A decoration placed on purpose in a model (D4's beacons on Blackfang's wall walk) is
@@ -138,6 +154,14 @@ STEP = 48
 BRIDGE_STEP = 32         # a deck's end this far over or under what is beyond it
 HOUSE_GAP = 128          # a house this near another building is jammed (a body of 74 cannot pass; reads as one lump)
 PROP_INTO = 8            # a decoration's disc this far into a model's face
+HIGH_SILL = 32           # F100: a door's sill this far over the ground 32 before it stands on a bare foundation
+HEAD_GAP = 32            # F100: the land past a flight's head this far off its top tread
+# D-250: words of a doorless building's id or title that exempt it from buildings.no_door
+NO_DOOR_EXEMPT = ('stall', 'tent', 'shed', 'lean', 'ruin', 'wreck', 'burn', 'broken', 'fallen', 'roofless',
+                  'tower', 'gate', 'wall', 'keep', 'castle', 'chimney', 'monument', 'shrine', 'pyramid', 'frame',
+                  'capstone', 'bench', 'pile', 'stocks', 'gibbet', 'stand', 'chest', 'rope', 'machine', 'clock',
+                  'bell', 'sphinx', 'spar', 'adit', 'pylon', 'book', 'lookout', 'post', 'pier', 'lintel', 'window',
+                  'watch', 'tree', 'crown', 'shelter', 'hide', 'precinct', 'arena', 'lair', 'warzone')
 CONTAINERS = ('barrel', 'cask', 'keg', 'crate', 'sack', 'box', 'bucket')   # measured by their model's width too
 WALL_FLUSH = 32          # ... unless it backs onto the wall within this (flush)
 PIECE_KINDS = ('tent', 'well', 'fountain', 'obelisk', 'crate', 'stone_ring', 'portal', 'model')
@@ -331,6 +355,11 @@ def check_doors(mp, errors, listing):
             if listing:
                 print('  %s %s door %s: ground %d and %d under the sill (32 and 96 before it)' % (
                     mp.stem, record['name'], face['texture_name'], gaps[0], gaps[1]))
+            if HIGH_SILL < gaps[0] <= SILL_STEP and not (gaps[1] > SILL_DROP and gaps[1] - gaps[0] >= SILL_FALL):
+                errors.append(('doors.high_sill', mp.stem, record['name'], 'its door %s stands %d over the ground 32 '
+                               'before it (cell %.2f, %.2f): a door on a bare foundation course; give it a `step` '
+                               '(a stoop) or level the land before it (F100)' % (
+                                   face['texture_name'], gaps[0], *W.world_to_cell(*c))))
             if gaps[0] <= SILL_HIGH and (gaps[0] > SILL_STEP or (gaps[1] > SILL_DROP
                                                               and gaps[1] - gaps[0] >= SILL_FALL)):
                 errors.append(('doors.no_ground', mp.stem, record['name'], 'the ground before its door %s lies %d '
@@ -1439,6 +1468,87 @@ def check_ramps(mp, errors, listing):
                                    rise, run, *W.world_to_cell(*q), 'ramp' if rule == 'walls.ramp' else 'trench')))
 
 
+def door_sills(mp):
+    """(middle [x, y], sill z) of every door face of the map's models (door_check.py's door classes)."""
+    import door_check as D
+    classes = D.load_classes(xeenlib.ROOT / 'assets_dev')
+    out = []
+    for record in mp.records:
+        verts = np.array([[v['x'], v['y'], v['z']] for v in record['vertices']], float)
+        for face in record['faces']:
+            row = classes.get(face['texture_name'].lower())
+            if not row or not row.get('door'):
+                continue
+            pts = verts[face['vertex_indices'][:face['vertex_count']]]
+            if len(pts) >= 3:
+                out.append((pts[:, :2].mean(0), float(pts[:, 2].min())))
+    return out
+
+
+def check_stair_heads(mp, errors, listing):
+    """F100 stairs.head_gap (see the module's docstring)."""
+    models = list(mp.all_models())
+    doors = door_sills(mp)
+    for tid, s in mp.things.items():
+        if s.get('kind') != 'stairs' or not isinstance(s.get('line'), list) or len(s['line']) != 2:
+            continue
+        foot, head = world(s['line'][0]), world(s['line'][1])
+        way = head - foot
+        length = float(np.linalg.norm(way))
+        if length < 1.0:
+            continue
+        way /= length
+        across = np.array([-way[1], way[0]])
+        half = max(float(s.get('width', 256.0)) * 0.5 - 32.0, 0.0)
+        top = float(s['top']) if 'top' in s else (float(mp.terrain.ground(foot[0], foot[1])) + float(s.get('raise', 0.0))
+                                                  + float(s.get('rise', 256.0)))
+        own = [m for m in models if m.name != tid]
+        # a flight up to a door (X1's town hall steps): the door's sill at its top tread, within its width and 64
+        # past its head, is the level it climbs to
+        if any(abs(sill - top) <= HEAD_GAP and float(np.linalg.norm(c - head)) <= half + 32.0 + 64.0
+               for c, sill in doors):
+            if listing:
+                print('  %s %s stairs: up to a door' % (mp.stem, tid))
+            continue
+        worst = (0.0, None)
+        for f in (32.0, 96.0, 160.0):
+            for u in (-half, 0.0, half):
+                p = head + way * f + across * u
+                z = float(mp.terrain.ground(p[0], p[1]))
+                deck = _up_z(own, p, top=top + HEAD_GAP + 8)
+                if deck is not None and deck > z:
+                    z = deck
+                if abs(z - top) > abs(worst[0]):
+                    worst = (z - top, p)
+        if listing:
+            print('  %s %s stairs: top %d, past the head at most %+d' % (mp.stem, tid, top, worst[0]))
+        if abs(worst[0]) > HEAD_GAP:
+            errors.append(('stairs.head_gap', mp.stem, tid, 'the ground past its head lies %+d off its top tread (%d) '
+                           'at cell (%.2f, %.2f): the flight stops short of the level it climbs to; run it from level '
+                           'land to level land (F100)' % (worst[0], top, *W.world_to_cell(*worst[1]))))
+
+
+def check_no_door(mp, errors, listing):
+    """D-250 buildings.no_door (see the module's docstring)."""
+    for tid, s in mp.things.items():
+        if s.get('kind') != 'building' or s.get('door') != 'none':
+            continue
+        words = (str(tid) + ' ' + str(s.get('title') or '')).lower()
+        if any(word in words for word in NO_DOOR_EXEMPT):
+            continue
+        parts = [part for part in s.get('parts') or [] if isinstance(part, dict)]
+        closed = [part for part in parts if str(part.get('roof', 'gable')) in ('gable', 'hip', 'cone', 'flat')
+                  and not part.get('posts') and 'bottom' not in part and float(part.get('wall_height', 256)) >= 192]
+        if not closed:
+            continue
+        if listing:
+            print('  %s %s: doorless, %d closed parts' % (mp.stem, tid, len(closed)))
+        errors.append(('buildings.no_door', mp.stem, tid, '%r is a closed, roofed building with `door: none`: it shows '
+                       'no door on any side; give it its kit\'s door (a plot `door` that opens nothing, D-189) on the '
+                       'side facing its street, or keep it in town_fit_kept.yml with the reason (D-250)'
+                       % (s.get('title') or tid)))
+
+
 def check_map(stem, odm=None, sketch=None, listing=False):
     errors = []
     mp = FitMap(stem, odm, sketch)
@@ -1464,6 +1574,8 @@ def check_map(stem, odm=None, sketch=None, listing=False):
     check_doorways(mp, errors, listing)
     check_buttresses(mp, errors, listing)
     check_snow(mp, errors, listing)
+    check_stair_heads(mp, errors, listing)
+    check_no_door(mp, errors, listing)
     return errors
 
 
@@ -1531,6 +1643,20 @@ def main():
     errors, kept = drop_kept(errors)
     for rule, stem, what, text, reason in kept:
         print('kept %s %s %s: %s (%s)' % (rule, stem, what, text, reason))
+    # 2026-12-17: the sites town_fit_pending.yml lists (found when a rule was added, on maps not rebuilt in that round)
+    # are warnings here too, as in towns.py --strict; a listed site that passes now is an error (drop it)
+    known, seen, waiting = pending(), set(), []
+    for rule, stem, what, text in errors:
+        key = (stem, '%s %s' % (rule, what))
+        seen.add(key)
+        if key in known:
+            waiting.append((rule, stem, what, text))
+            print('pending %s %s %s: %s (until its map\'s next rebuild)' % (rule, stem, what, text))
+    errors = [e for e in errors if e not in waiting]
+    checked = set(args.stems) if args.stems else ({stem} if args.odm else set(outdoor_stems()))
+    for stem, entry in sorted(known - seen):
+        if stem in checked:
+            errors.append(('pending.fixed', stem, entry, 'fixed: drop it from tools/xeen/town_fit_pending.yml'))
     for rule, stem, what, text in errors:
         print('ERROR %s %s %s: %s' % (rule, stem, what, text))
     print('town_fit_check: %d error(s)' % len(errors))

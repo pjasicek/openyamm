@@ -209,7 +209,8 @@ For each job:
    ```
 
    Staging hard-links `assets_dev` (seconds, no extra disk), writes only the new tier directory, and never writes
-   through a linked file. A stage is a snapshot: restage after other `assets_dev` changes (new models, maps),
+   through a linked file. `--world W` restages only that world's tier folder; the others keep `assets_dev`'s cooked,
+   installed files. A stage is a snapshot: restage after other `assets_dev` changes (new models, maps),
    otherwise the game can fail to load assets added since. `play` passes extra `--set` options to `tools/run_game.sh`, for example a screenshot
    tour. In-game review is per map or batch, not per texture.
 

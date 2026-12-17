@@ -215,7 +215,9 @@ CharacterCombatRows mawCombatRows(
 
         const std::string skill = mawWeaponSkill(character, *pItem);
 
-        if ((bow && skill == "Bow") || (!bow && isMeleeWeaponSkill(skill)))
+        // The class blaster rolls the ranged rows on the skill it trains on (Bow for the Marksman, Blaster for the
+        // Kreegan lines).
+        if ((bow && (skill == "Bow" || blasterAsBow)) || (!bow && isMeleeWeaponSkill(skill)))
         {
             weapons.push_back({pItem, &state, skill, bow});
         }

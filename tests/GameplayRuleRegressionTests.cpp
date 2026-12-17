@@ -8035,6 +8035,80 @@ TEST_CASE("lua evt.GiveItem grants an item identified when asked (audit FCOR-2-8
     CHECK(plainUnidentified);
 }
 
+TEST_CASE("lua evt.GiveItem with {enchant = true} rolls a fixed item's loot enchantment (Xeen's gemsmiths, D-255)")
+{
+    constexpr uint32_t LeatherJerkin = 84;
+    constexpr size_t Gifts = 80;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> scriptedProgram = loadSyntheticScriptedProgram(
+        "evt.map[1] = function()\n"
+        "    for _ = 1, 80 do\n"
+        "        evt.GiveItem(5, 0, 84, {enchant = true, identified = true})\n"
+        "    end\n"
+        "    for _ = 1, 80 do\n"
+        "        evt.GiveItem(5, 0, 84)\n"
+        "        evt.GiveItem(5, 0, 84, {identified = true})\n"
+        "    end\n"
+        "end\n",
+        "@SyntheticGiveItemEnchant.lua",
+        OpenYAMM::Game::ScriptedEventScope::Map);
+    REQUIRE(scriptedProgram.has_value());
+
+    std::ifstream mawItems(
+        std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/rulesets/maw/data/items.yml");
+    const std::string mawItemsText((std::istreambuf_iterator<char>(mawItems)), std::istreambuf_iterator<char>());
+    OpenYAMM::Game::MawItemData mawItemData;
+    std::string error;
+    REQUIRE_MESSAGE(mawItemData.loadFromYaml(mawItemsText, error), error);
+    OpenYAMM::Game::MawRules maw(OpenYAMM::Game::RulesetOptions{}, OpenYAMM::Game::MawMapLevels{}, mawItemData);
+
+    for (const OpenYAMM::Game::GameRules *pRules : {&OpenYAMM::Game::standardGameRules(), &maw.gameRules()})
+    {
+        CAPTURE(pRules == &maw.gameRules());
+        OpenYAMM::Game::Party party = {};
+        party.setRules(pRules);
+        party.setItemTable(&gameData.itemTable);
+        party.setItemEnchantTables(&gameData.standardItemEnchantTable, &gameData.specialItemEnchantTable);
+        party.seed(createRegressionPartySeed());
+        OpenYAMM::Game::EventRuntime eventRuntime = {};
+        OpenYAMM::Game::EventRuntimeState runtimeState = {};
+        REQUIRE(eventRuntime.executeEventById(scriptedProgram, std::nullopt, 1, runtimeState, &party, nullptr));
+        REQUIRE_EQ(runtimeState.grantedItems.size(), 3 * Gifts);
+        size_t enchanted = 0;
+
+        for (size_t index = 0; index < runtimeState.grantedItems.size(); ++index)
+        {
+            const OpenYAMM::Game::InventoryItem &item = runtimeState.grantedItems[index];
+            const bool hasEnchantment = item.standardEnchantId != 0 || item.specialEnchantId != 0
+                || item.rulesetFields.secondStandardEnchantId != 0;
+            // The fixed item stays itself (no ruleset swaps it for an artifact).
+            CHECK_EQ(item.objectDescriptionId, LeatherJerkin);
+            CHECK_EQ(item.artifactId, 0);
+
+            if (index < Gifts)
+            {
+                CHECK(item.identified);
+                enchanted += hasEnchantment ? 1 : 0;
+            }
+            else
+            {
+                // Without the option the level stays ignored, as MM6-MM8 scripts expect.
+                CHECK_FALSE(hasEnchantment);
+                CHECK_EQ(item.rulesetFields.lootRarity, 0);
+
+                if ((index - Gifts) % 2 == 1)
+                {
+                    CHECK(item.identified);
+                }
+            }
+        }
+
+        // Level 5 enchants some and leaves some plain.
+        CHECK_GT(enchanted, 0u);
+        CHECK_LT(enchanted, Gifts);
+    }
+}
+
 TEST_CASE("lua event runtime supports evt jump alias")
 {
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> scriptedProgram = loadSyntheticScriptedProgram(

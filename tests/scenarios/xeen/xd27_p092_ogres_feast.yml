@@ -1,0 +1,36 @@
+# F104 (2026-12-17 player review, XD-27 p092 [-401, 2211, 0] "they are stuck. The props get them stuck."): the party
+# by the feast's sacks and cauldron, turn-based, solo. Ogres (11060) and an Ogre Brute (11061, radius 63) from the
+# spawn markers north and east ([576, 3008], [128, 3424]) come round the feast props and stop about 360 from the
+# party, in MM6-MM8's melee reach (307.2 from the body's edge), and swing. On the 2026-12-17 game every one stands
+# within 400 after 12 turns.
+#   build/game/openyamm --headless-run-scenario tests/scenarios/xeen/xd27_p092_ogres_feast.yml --scenario-no-color
+id: xeen.f104.xd27_p092_ogres_feast
+title: "F104: XD-27 ogres close on the party at the feast and swing from their reach (xeen_xd27.blv)"
+world: xeen
+mode: faithful
+tags: [xeen, ai, movement, turn_based, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_xd27.blv
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Gryz, class: Knight, level: 65, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "wait(1); for _ = 1, 3 do if not close() then break end end"}
+  - set_pose: {map: xeen_xd27.blv, x: -401.3, y: 2210.7, z: 0.0, yaw: 1.527, pitch: 0}
+  - clear_hostiles: {radius: 40000}
+  - advance_runtime: {seconds: 0.2}
+  - spawn_actor: {monster_id: 11060, x: 576, y: 3008, z: 0}
+  - spawn_actor: {monster_id: 11060, x: 640, y: 3008, z: 0}
+  - spawn_actor: {monster_id: 11061, x: 128, y: 3424, z: -76}
+  - advance_runtime: {seconds: 0.2}
+  - press_action: combat
+  - assert: {turn_based: {active: true}}
+  - turn_based_turns: {count: 12}
+  - assert: {actor_visible: {actor_index: last-2, near: {x: -401.3, y: 2210.7, max_distance: 385}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: -401.3, y: 2210.7, max_distance: 385}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last, near: {x: -401.3, y: 2210.7, max_distance: 385}, report_state: true}}

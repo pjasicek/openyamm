@@ -8,13 +8,17 @@ Choose the ruleset, party size and adventure scenario before starting. The save 
 |---|---|---|---|
 | **Ruleset** | Standard (MMMerge), MAW | the core numbers and mechanics | upstream's: we stay faithful, every difference is logged (`devdocs/maw/DEVIATIONS.md`), and no power system of our own is added |
 | **Party** | a party of five, a solo run | how many heroes; the solo presentation (arms, the solo HUD, the action bar) and **the talents** | ours: solo play is our mode |
-| **Scenario** | Original (default), Rise of Baa | changes to the adventure in the worlds it covers | preserves the ruleset's progression and difficulty |
+| **Scenario** | Original (default), Rise of Baa, Mandate of the Hive (Enroth only) | changes to the adventure in the worlds it covers; a scenario may bring its own race and classes and offer only them | preserves the ruleset's progression and difficulty |
 | **Permanent layers** | class packs such as the Summoner | always available at character creation | ours, with numbers for both rulesets |
 
 Permanent layers stay enabled in every game (`rulesetLayers()` in `game/content/RulesetOptions.cpp`). The player
 can ignore a class. A scenario changes the world around the party, so the player opts in on the continent screen.
 `GameDataLoader` composes the ruleset, the permanent layers, then the selected scenario's layer. Each layer has
-a manifest in `assets_dev/engine/layers/<id>/layer.yml`. Original adds nothing.
+a manifest in `assets_dev/engine/layers/<id>/layer.yml`. Original adds nothing. A scenario layer may also lay scene
+overlays over the worlds' maps (`maps/<stem>_<name>.scene.yml`, applied after the world's and the ruleset's), add
+Lua to every map (`events/common/*.lua`) or to one (`events/maps/<stem>_<name>.lua`), add races (`races`), offer
+its classes to them only (`classes[].races`, `exclusive_creation`) and keep a defeated party's gold
+(`party_death`). A scenario played on one continent (Mandate of the Hive: Enroth) greys the other cards.
 
 Saves from versions 215 to 217 still carry an obsolete layer list, read and discarded. Saves before version 228
 open as Original. The scenario stays fixed. The [Doomfall sliders](hotn/MUTATORS.md) can change for future map
@@ -54,6 +58,7 @@ preserving their combat behaviour. MAW saves keep their stored choice.
 | [One-hero bonuses](maw/UPSTREAM_SYNC_3c6c990f.md) | MAW | regular party started with one hero, recruitment locked, never Solo | — |
 | Doomfall sliders (difficulty, density, bosses) | both | both | [Saved mutators](hotn/MUTATORS.md) |
 | Rise of Baa | both | both | [Adventure scenario](hotn/RISE_OF_BAA.md) |
+| Mandate of the Hive (Kreegan race 12, classes 77-84, Ashfall start) | both | both | [Adventure scenario](kreegan/README.md), `kreegan` |
 | The Summoner and Summoning (with the solo Command path) | both | both | `summoner` ([CLASSES](hotn/CLASSES.md)) |
 
 ## Test corners

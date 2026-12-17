@@ -1791,7 +1791,10 @@ msgid ""
 "Find Verhoffin's Diary.\n"
 "\n"
 "Go to the Verhoffin Ruins on the Isle of Ashes and recover Verhoffin's Diary.  Return to Johannes Bem in Thjorgard when you are finished."
-msgstr "Trova il diario di Verhoffin.\n\nVai alle Rovine di Verhoffin su Isle of Ashes e recupera il diario di Verhoffin. Quando l’avrai trovato, torna da Johannes Bem a Thjorgard."
+msgstr ""
+"Trova il diario di Verhoffin.\n"
+"\n"
+"Vai alle Rovine di Verhoffin su Isle of Ashes e recupera il diario di Verhoffin. Quando l’avrai trovato, torna da Johannes Bem a Thjorgard."
 
 #: assets_dev/worlds/mm9/data_tables/english/quests_overlay.txt:365
 msgid ""
@@ -2068,7 +2071,10 @@ msgid ""
 "Search for anyone living on this island.\n"
 "\n"
 "The Isle of Ashes is supposed to be uninhabited, but there may be someone here who would help you."
-msgstr "Cerca qualcuno che viva sull’isola.\n\nIsle of Ashes dovrebbe essere disabitata, ma forse qui c’è qualcuno che può aiutarti."
+msgstr ""
+"Cerca qualcuno che viva sull’isola.\n"
+"\n"
+"Isle of Ashes dovrebbe essere disabitata, ma forse qui c’è qualcuno che può aiutarti."
 
 #: assets_dev/worlds/mm9/data_tables/english/quests_overlay.txt:50
 msgid ""
@@ -2722,7 +2728,8 @@ msgstr "Tillhygge"
 #: assets_dev/worlds/mm9/data_tables/items.txt:145
 msgid ""
 "Tillhygge was unearthed on the Isle of Ashes in 75 AC when a group of Scavengers were picking through the remains of Verhoffin's Tower.  When they returned to the mainland, they claimed it to be haunted by the ghost of Verhoffin himself and soon sold the axe. (Effects: +10 Might, +30 Accuracy, +5 Repair Item, +5 disease damage per hit)"
-msgstr "Tillhygge fu rinvenuta su Isle of Ashes nel 75 d.C. da un gruppo di cercatori che frugava tra i resti della torre di Verhoffin. Tornati sulla terraferma, sostennero che il fantasma di Verhoffin infestasse l’ascia e se ne liberarono vendendola. (Effetti: +10 Forza, +30 Precisione, +5 Riparazione oggetti, +5 danni da malattia per colpo)"
+msgstr ""
+"Tillhygge fu rinvenuta su Isle of Ashes nel 75 d.C. da un gruppo di cercatori che frugava tra i resti della torre di Verhoffin. Tornati sulla terraferma, sostennero che il fantasma di Verhoffin infestasse l’ascia e se ne liberarono vendendola. (Effetti: +10 Forza, +30 Precisione, +5 Riparazione oggetti, +5 danni da malattia per colpo)"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:146
 msgid "Kraftig Bage"
@@ -6726,7 +6733,21 @@ msgid ""
 "M Isle of Ashes Tu Thjorgard W Drangheim Th Sturmford F Guberland Sa Lindisfarne Su Frosgard\n"
 "FROM: Lindisfarne\n"
 "M Drangheim Tu Sturmford W Guberland Th No Boat F Thronheim Sa Thjorgard Su No Boat"
-msgstr "DA: Thjorgard\nLu: Sturmford Ma: Drangheim Me: Frosgard Gi: Guberland Ve: Lindisfarne Sa: Isle of Ashes Do: Thronheim\nDA: Sturmford\nLu: Niente Ma: Drangheim Me: Niente Gi: Drangheim Ve: Drangheim Sa: Drangheim Do: Drangheim\nDA: Drangheim\nLu: Guberland Ma: Sturmford Me: Guberland Gi: Niente Ve: Sturmford Sa: Guberland Do: Niente\nDA: Guberland\nLu: Lindisfarne Ma: Isle of Ashes Me: Thronheim Gi: Thjorgard Ve: Frosgard Sa: Drangheim Do: Sturmford\nDA: Frosgard\nLu: Lindisfarne Ma: Thronheim Me: Sturmford Gi: Guberland Ve: Thjorgard Sa: Niente Do: Drangheim\nDA: Thronheim\nLu: Isle of Ashes Ma: Thjorgard Me: Drangheim Gi: Sturmford Ve: Guberland Sa: Lindisfarne Do: Frosgard\nDA: Lindisfarne\nLu: Drangheim Ma: Sturmford Me: Guberland Gi: Niente Ve: Thronheim Sa: Thjorgard Do: Niente"
+msgstr ""
+"DA: Thjorgard\n"
+"Lu: Sturmford Ma: Drangheim Me: Frosgard Gi: Guberland Ve: Lindisfarne Sa: Isle of Ashes Do: Thronheim\n"
+"DA: Sturmford\n"
+"Lu: Niente Ma: Drangheim Me: Niente Gi: Drangheim Ve: Drangheim Sa: Drangheim Do: Drangheim\n"
+"DA: Drangheim\n"
+"Lu: Guberland Ma: Sturmford Me: Guberland Gi: Niente Ve: Sturmford Sa: Guberland Do: Niente\n"
+"DA: Guberland\n"
+"Lu: Lindisfarne Ma: Isle of Ashes Me: Thronheim Gi: Thjorgard Ve: Frosgard Sa: Drangheim Do: Sturmford\n"
+"DA: Frosgard\n"
+"Lu: Lindisfarne Ma: Thronheim Me: Sturmford Gi: Guberland Ve: Thjorgard Sa: Niente Do: Drangheim\n"
+"DA: Thronheim\n"
+"Lu: Isle of Ashes Ma: Thjorgard Me: Drangheim Gi: Sturmford Ve: Guberland Sa: Lindisfarne Do: Frosgard\n"
+"DA: Lindisfarne\n"
+"Lu: Drangheim Ma: Sturmford Me: Guberland Gi: Niente Ve: Thronheim Sa: Thjorgard Do: Niente"
 
 #: assets_dev/worlds/mm9/data_tables/readable_items.txt:33
 msgid ""
@@ -6772,7 +6793,13 @@ msgid ""
 "Once they are all slain and come here to Arslegard that fool Hanndl will not let them in.  I've made certain that their names never appear on the Dead Roll.  He'll be forced to send them through the Dark Passageway to get a Writ of Fate.  Hanndl is too cranky to want to figure out why they have shown up.\n"
 "I'll be waiting for them there, disguised as Igrid.  I shall give them a foolish task to make them think they've earned the Writ of Fate that they find.  Of course like Tamur Leng's, that Writ will be false.\n"
 "Once Krohn finds out the mess I've made, he'll be forced to deal with me.  When he arrives, I will take him to the Hall of Storms.  I will pull the lever, and encase him in the Frost Shell.  Then victory shall be mine."
-msgstr "Metterò su carta questi progetti, così che Krohn possa sapere chi lo ha infine sconfitto. Gli mostrerò questo scritto quando egli entrerà nella sala delle tempeste, al livello superiore della tomba dei mille terrori. Gli permetterò di leggerlo mentre io attiverò l'interruttore che lo imprigionerà nel guscio di gelo: non farà neppure in tempo a pensare di doverne uscire, l'ho già sperimentato su alcuni dei terrori della tomba. Sono rimasti bloccati così bene che neppure io sono riuscito a liberarli.\nQuando Krohn sarà in trappola, prenderò Fre come moglie e modellerò il mondo secondo i miei desideri. Finiranno i giorni della gentilezza nei confronti dei mortali: tutti saranno ridotti in schiavitù e dovranno servirmi! Dopotutto, chi sono gli dei? Non sono coloro che dovrebbero dominare?\nIl mio piano procede per il meglio: quei pazzi sono salpati a bordo della barca e, \"misteriosamente\", sono finiti su Isle of Ashes... E chi hanno trovato qui? Una vecchia donna di nome Yrsa il Troll! Che naturalmente non esiste! Ho scelto quella forma per evitare che mi riconoscessero mentre comunicavo il loro presunto destino. Anche quello stupido di Tamur Leng ha abboccato all'amo e su mio invito il consiglio ha inviato il suo consigliere, Forad Darre, alla battaglia di Yorwick.\nQuando tutti saranno morti e arriveranno qui ad Arslegard, quello stupido di Hanndl non li lascerà entrare: ho fatto in modo che i loro nomi non compaiano mai sull'elenco della morte. Egli sarà pertanto costretto a inviarli nel passaggio oscuro, alla ricerca di un mandato del destino. Hanndl è troppo stupido per intuire il motivo della loro presenza.\nIo sarò là ad attenderli, travestito da Igrid: darò loro un compito assurdo da portare a termine, che gli farà credere di essersi guadagnati il mandato del destino. Naturalmente anche questo, come quello di Tamur Leng, sarà falso.\nQuando Krohn scoprirà quello che ho fatto, sarà costretto a scendere a patti con me: non appena arriverà lo condurrò nella sala delle tempeste e lo imprigionerò. Allora il trionfo sarà mio."
+msgstr ""
+"Metterò su carta questi progetti, così che Krohn possa sapere chi lo ha infine sconfitto. Gli mostrerò questo scritto quando egli entrerà nella sala delle tempeste, al livello superiore della tomba dei mille terrori. Gli permetterò di leggerlo mentre io attiverò l'interruttore che lo imprigionerà nel guscio di gelo: non farà neppure in tempo a pensare di doverne uscire, l'ho già sperimentato su alcuni dei terrori della tomba. Sono rimasti bloccati così bene che neppure io sono riuscito a liberarli.\n"
+"Quando Krohn sarà in trappola, prenderò Fre come moglie e modellerò il mondo secondo i miei desideri. Finiranno i giorni della gentilezza nei confronti dei mortali: tutti saranno ridotti in schiavitù e dovranno servirmi! Dopotutto, chi sono gli dei? Non sono coloro che dovrebbero dominare?\n"
+"Il mio piano procede per il meglio: quei pazzi sono salpati a bordo della barca e, \"misteriosamente\", sono finiti su Isle of Ashes... E chi hanno trovato qui? Una vecchia donna di nome Yrsa il Troll! Che naturalmente non esiste! Ho scelto quella forma per evitare che mi riconoscessero mentre comunicavo il loro presunto destino. Anche quello stupido di Tamur Leng ha abboccato all'amo e su mio invito il consiglio ha inviato il suo consigliere, Forad Darre, alla battaglia di Yorwick.\n"
+"Quando tutti saranno morti e arriveranno qui ad Arslegard, quello stupido di Hanndl non li lascerà entrare: ho fatto in modo che i loro nomi non compaiano mai sull'elenco della morte. Egli sarà pertanto costretto a inviarli nel passaggio oscuro, alla ricerca di un mandato del destino. Hanndl è troppo stupido per intuire il motivo della loro presenza.\n"
+"Io sarò là ad attenderli, travestito da Igrid: darò loro un compito assurdo da portare a termine, che gli farà credere di essersi guadagnati il mandato del destino. Naturalmente anche questo, come quello di Tamur Leng, sarà falso.\n"
+"Quando Krohn scoprirà quello che ho fatto, sarà costretto a scendere a patti con me: non appena arriverà lo condurrò nella sala delle tempeste e lo imprigionerò. Allora il trionfo sarà mio."
 
 #: assets_dev/worlds/mm9/data_tables/readable_items.txt:350
 msgid ""
@@ -9013,7 +9040,8 @@ msgstr "Abbiate cura di voi, figli miei."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC103.rude:1
 msgid ""
 "The sea gets dangerous around the Isle of Ashes.  Take care if you should sail near that place."
-msgstr "Il mare intorno a Isle of Ashes è molto pericoloso: fate attenzione se navigate da quelle parti."
+msgstr ""
+"Il mare intorno a Isle of Ashes è molto pericoloso: fate attenzione se navigate da quelle parti."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC103.rude:2 assets_dev/worlds/mm9/dialogue/rude/NPC209.rude:3 assets_dev/worlds/mm9/dialogue/rude/NPC257.rude:2
 msgid "Climb aboard!"
@@ -15309,7 +15337,8 @@ msgstr ""
 #: assets_dev/worlds/mm9/dialogue/rude/NPC2.rude:32
 msgid ""
 "This is the Isle of Ashes.  This is where Verhoffin's Tower stood.  Now it is all a mess of ruins, and a dangerous place to boot."
-msgstr "Questa è Isle of Ashes, dove un tempo sorgeva la torre di Verhoffin. Ora sono rimaste solo rovine, è un luogo pericoloso da visitare."
+msgstr ""
+"Questa è Isle of Ashes, dove un tempo sorgeva la torre di Verhoffin. Ora sono rimaste solo rovine, è un luogo pericoloso da visitare."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC2.rude:33
 msgid "I don't know anything.  I've never been here before."
@@ -19957,7 +19986,8 @@ msgstr "Parlaci del Grande Cataclisma."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC31.rude:1
 msgid ""
 "The Great Cataclysm is when Verhoffin cast his spell atop his castle in the Isle of Ashes that nearly destroyed us all!"
-msgstr "Il Grande Cataclisma si è verificato quando Verhoffin ha lanciato un potente incantesimo dalla sommità della sua torre su Isle of Ashes. Il mondo è stato a un passo dalla distruzione totale!"
+msgstr ""
+"Il Grande Cataclisma si è verificato quando Verhoffin ha lanciato un potente incantesimo dalla sommità della sua torre su Isle of Ashes. Il mondo è stato a un passo dalla distruzione totale!"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC31.rude:3
 msgid "How do I visit Arslegard?"
@@ -21431,7 +21461,8 @@ msgstr "Perché su Isle of Ashes?"
 #: assets_dev/worlds/mm9/dialogue/rude/NPC338.rude:5
 msgid ""
 "I am rather fond of the Capstone of Order, a magical device that insures orderliness.  It seems to have fallen from Arslegard and landed in Guberland.  Go to The Gathering in Guberland, retrieve the Capstone, and take it to the Isle of Ashes."
-msgstr "Sono molto preoccupato per la pietra dell'ordine, un oggetto magico che assicura l'ordine delle cose. Sembra che sia caduta da Arslegard, finendo a Guberland. Andate all'adunanza, recuperate la pietra dell'ordine e portatela su Isle of Ashes."
+msgstr ""
+"Sono molto preoccupato per la pietra dell'ordine, un oggetto magico che assicura l'ordine delle cose. Sembra che sia caduta da Arslegard, finendo a Guberland. Andate all'adunanza, recuperate la pietra dell'ordine e portatela su Isle of Ashes."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC338.rude:6
 msgid "We've come seeking a Writ of Fate."
@@ -23103,7 +23134,8 @@ msgstr "Accidenti, siete proprio fastidiosi! Lasciatemi in pace!"
 #: assets_dev/worlds/mm9/dialogue/rude/NPC4.rude:2
 msgid ""
 "Somewhere on the Isle of Ashes, inside the ruins of Verhoffin's Tower is his diary.  We are very interested in what the diary might contain regarding what he did.  Retrieve this for us, and you shall become Mages."
-msgstr "Da qualche parte, su Isle of Ashes, dentro le rovine della torre di Verhoffin, si trova il suo diario. Probabilmente al suo interno si trovano delle spiegazioni su ciò che è accaduto: portateci quel manufatto e potrete diventare dei maghi."
+msgstr ""
+"Da qualche parte, su Isle of Ashes, dentro le rovine della torre di Verhoffin, si trova il suo diario. Probabilmente al suo interno si trovano delle spiegazioni su ciò che è accaduto: portateci quel manufatto e potrete diventare dei maghi."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC4.rude:2
 msgid "We have one of those."
@@ -27861,7 +27893,8 @@ msgstr "A più tardi."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC76.rude:9
 msgid ""
 "She spoke to me when we spent the night on the Isle of Ashes.  She said that a time would soon come when I would fight bravely."
-msgstr "Mi ha parlato quando abbiamo dormito su Isle of Ashes. Ha detto che presto sarebbe arrivato il giorno in cui avrei combattuto con coraggio."
+msgstr ""
+"Mi ha parlato quando abbiamo dormito su Isle of Ashes. Ha detto che presto sarebbe arrivato il giorno in cui avrei combattuto con coraggio."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC77.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC77.rude:5
 msgid "If you have the skill."
@@ -29316,7 +29349,8 @@ msgstr "Trova il diario di Verhoffin."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:121
 msgid ""
 "Go to the Verhoffin Ruins on the Isle of Ashes and recover Verhoffin's Diary.  Return to Johannes Bem in Thjorgard when you are finished."
-msgstr "Vai alle Rovine di Verhoffin su Isle of Ashes e recupera il diario di Verhoffin. Quando l’avrai trovato, torna da Johannes Bem a Thjorgard."
+msgstr ""
+"Vai alle Rovine di Verhoffin su Isle of Ashes e recupera il diario di Verhoffin. Quando l’avrai trovato, torna da Johannes Bem a Thjorgard."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:122
 msgid "Become a Lich."
@@ -29576,7 +29610,8 @@ msgstr "Cerca tutti gli esseri viventi presenti sull'isola."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:2
 msgid ""
 "The Isle of Ashes is supposed to be uninhabited, but there may be someone here who would help you."
-msgstr "Isle of Ashes dovrebbe essere disabitata, ma forse potrai trovare qualcuno in grado di aiutarti."
+msgstr ""
+"Isle of Ashes dovrebbe essere disabitata, ma forse potrai trovare qualcuno in grado di aiutarti."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:20
 msgid ""
@@ -30058,7 +30093,8 @@ msgstr ""
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:76
 msgid ""
 "Find a way to lure Njam into the Tomb of a Thousand Terrors.  Once there, find a way to imprison Njam the Meddler."
-msgstr "Trova la pietra dell'ordine nelle rovine della torre di Verhoffin, su Isle of Ashes, e portala nella tomba dei mille terrori. Una volta giunto qui, trova un modo per imprigionare Njam l'Impiccione."
+msgstr ""
+"Trova la pietra dell'ordine nelle rovine della torre di Verhoffin, su Isle of Ashes, e portala nella tomba dei mille terrori. Una volta giunto qui, trova un modo per imprigionare Njam l'Impiccione."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:76
 msgid "Imprison Njam the Meddler in the Tomb of 1000 Terrors."
@@ -33028,12 +33064,12 @@ msgstr "Tira"
 #: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:306 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:517 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:815
 #: assets_dev/worlds/mm9/events/maps/frosgard.lua:114 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:510 assets_dev/worlds/mm9/events/maps/guberland.lua:710
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:715 assets_dev/worlds/mm9/events/maps/hallofthegods.lua:109 assets_dev/worlds/mm9/events/maps/inventastorca.lua:402
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:521 assets_dev/worlds/mm9/events/maps/lichlab.lua:680 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:133
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:523 assets_dev/worlds/mm9/events/maps/lichlab.lua:680 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:133
 #: assets_dev/worlds/mm9/events/maps/lindisfarnemonastery.lua:421 assets_dev/worlds/mm9/events/maps/mountainpass.lua:141 assets_dev/worlds/mm9/events/maps/ruinedtemple.lua:397
 #: assets_dev/worlds/mm9/events/maps/sturmford.lua:157 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:486 assets_dev/worlds/mm9/events/maps/tasaracademy.lua:367
 #: assets_dev/worlds/mm9/events/maps/thearena.lua:385 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1047 assets_dev/worlds/mm9/events/maps/thjorgard.lua:732
 #: assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:412 assets_dev/worlds/mm9/events/maps/thronheim.lua:90 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:578
-#: assets_dev/worlds/mm9/events/maps/traininghall.lua:424 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:496 assets_dev/worlds/mm9/events/maps/wizardslab.lua:586
+#: assets_dev/worlds/mm9/events/maps/traininghall.lua:424 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:505 assets_dev/worlds/mm9/events/maps/wizardslab.lua:586
 #: assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:497 assets_dev/worlds/mm9/events/maps/yorwick.lua:244
 msgid "Map load"
 msgstr "Caricamento della mappa"
@@ -33069,7 +33105,7 @@ msgstr "Caricamento della mappa"
 msgid "Lever"
 msgstr "Leva"
 
-#: assets_dev/worlds/mm9/events/maps/1000terrors.lua:920 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:467 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:488
+#: assets_dev/worlds/mm9/events/maps/1000terrors.lua:920 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:476 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:497
 msgid "Button"
 msgstr "Pulsante"
 
@@ -33097,11 +33133,11 @@ msgstr "Provocazione"
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:929 assets_dev/worlds/mm9/events/maps/bootcamp.lua:280 assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:681
 #: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:540 assets_dev/worlds/mm9/events/maps/drangheim.lua:174 assets_dev/worlds/mm9/events/maps/drangheimcity.lua:326
 #: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:821 assets_dev/worlds/mm9/events/maps/frosgard.lua:122 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:543
-#: assets_dev/worlds/mm9/events/maps/guberland.lua:719 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:734 assets_dev/worlds/mm9/events/maps/isleofashes.lua:525
+#: assets_dev/worlds/mm9/events/maps/guberland.lua:719 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:734 assets_dev/worlds/mm9/events/maps/isleofashes.lua:527
 #: assets_dev/worlds/mm9/events/maps/lindisfarne.lua:147 assets_dev/worlds/mm9/events/maps/sturmford.lua:170 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:503
 #: assets_dev/worlds/mm9/events/maps/templeofhonk.lua:263 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1088 assets_dev/worlds/mm9/events/maps/thjorgard.lua:742
 #: assets_dev/worlds/mm9/events/maps/thjorgardcity.lua:437 assets_dev/worlds/mm9/events/maps/thronheim.lua:95 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:598
-#: assets_dev/worlds/mm9/events/maps/traininghall.lua:434 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:500 assets_dev/worlds/mm9/events/maps/wizardslab.lua:595
+#: assets_dev/worlds/mm9/events/maps/traininghall.lua:434 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:509 assets_dev/worlds/mm9/events/maps/wizardslab.lua:595
 #: assets_dev/worlds/mm9/events/maps/yorwick.lua:252
 msgid "Shared objects"
 msgstr "Oggetti condivisi"
@@ -33822,7 +33858,7 @@ msgstr "Cinema dwarves_and_humans: done"
 msgid "Aymril Banito"
 msgstr "Aymril Banito"
 
-#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:474 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:480 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:470
+#: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:474 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:480 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:479
 msgid "Cell door"
 msgstr "Porta della cella"
 
@@ -33857,7 +33893,7 @@ msgid "Chadwick Boorsley"
 msgstr "Chadwick Boorsley"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/mm9/events/maps/frosgard.lua:112 assets_dev/worlds/mm9/events/maps/guberland.lua:643 assets_dev/worlds/mm9/events/maps/isleofashes.lua:504
+#: assets_dev/worlds/mm9/events/maps/frosgard.lua:112 assets_dev/worlds/mm9/events/maps/guberland.lua:643 assets_dev/worlds/mm9/events/maps/isleofashes.lua:506
 #: assets_dev/worlds/mm9/events/maps/lindisfarne.lua:131 assets_dev/worlds/mm9/events/maps/sturmford.lua:156 assets_dev/worlds/mm9/events/maps/thjorgard.lua:665
 #: assets_dev/worlds/mm9/events/maps/thronheim.lua:88 assets_dev/worlds/mm9/events/maps/yorwick.lua:236
 msgid "Stat stone"
@@ -34025,7 +34061,7 @@ msgid "Tamur Leng"
 msgstr "Tamur Leng"
 
 #: assets_dev/worlds/mm9/data_tables/hirelings.txt:15 assets_dev/worlds/mm9/data_tables/monster_data.txt:220 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:3
-#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:494 assets_dev/worlds/mm9/events/maps/isleofashes.lua:518
+#: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:494 assets_dev/worlds/mm9/events/maps/isleofashes.lua:520
 msgid "Forad Darre"
 msgstr "Forad Darre"
 
@@ -34746,51 +34782,51 @@ msgstr "Sfera del collegamento"
 msgid "+10 Might for 1 hour"
 msgstr "+10 Forza per 1 ora"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:505
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:507
 msgid "Isle cinema: monsters"
 msgstr "Isle cinema: monsters"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:506
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:508
 msgid "Isle cinema: fortWall"
 msgstr "Isle cinema: fortWall"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:507
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:509
 msgid "Isle cinema: shooter"
 msgstr "Isle cinema: shooter"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:508
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:510
 msgid "Isle cinema: shooter0"
 msgstr "Isle cinema: shooter0"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:509
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:511
 msgid "Isle cinema: sink"
 msgstr "Isle cinema: sink"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:510
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:512
 msgid "Isle cinema: exit"
 msgstr "Isle cinema: uscita"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:511
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:513
 msgid "Isle cinema: done"
 msgstr "Isle cinema: done"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:513
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:515
 msgid "Lectern"
 msgstr "leggio"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:516 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:546 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:547
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:518 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:546 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:547
 msgid "Yrsa"
 msgstr "Yrsa"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:517
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:519
 msgid "Yrsa: dialogue exit"
 msgstr "Yrsa: dialogue exit"
 
-#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:519
+#: assets_dev/worlds/mm9/events/maps/isleofashes.lua:521
 msgid "Forad Darre: dialogue exit"
 msgstr "Forad Darre: dialogue exit"
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:138 assets_dev/worlds/mm9/events/maps/isleofashes.lua:520
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:138 assets_dev/worlds/mm9/events/maps/isleofashes.lua:522
 msgid "Annud Redeye"
 msgstr "Annud Redeye"
 
@@ -35710,8 +35746,8 @@ msgstr "carrello minerario"
 msgid "Board"
 msgstr "Tavola"
 
-#: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:987 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:484 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:485
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:486 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:487
+#: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:987 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:493 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:494
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:495 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:496
 msgid "Valve"
 msgstr "Valvola"
 
@@ -36238,39 +36274,39 @@ msgstr ""
 "...poi hanno preso a combattersi fra loro, per via dell'invidia VERDE. Se non mi fosse piaciuto vederli combattere, avrei potuto fermarli... Gli uomini però si sono divertiti e alcuni di loro hanno anche scommesso...\n"
 "...trovato nella regione barbarica nota come Cheh'dian. Era un metallo ARANCIONE, in qualche modo simile all'oro. Durante i miei esperimenti l'ho trovato perfetto per la magia... Penso di avere bisogno di maggiori quantità di questa sostanza."
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:236
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:241
 msgid "The valve will not turn."
 msgstr "La valvola non gira."
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:471 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:472
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:480 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:481
 msgid "Bolt"
 msgstr "Chiavistello"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:476
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:485
 msgid "Headsman's block"
 msgstr "Ceppo del boia"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:477
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:486
 msgid "Writ"
 msgstr "Mandato del destino"
 
 #: assets_dev/worlds/mm9/data_tables/items.txt:329 assets_dev/worlds/mm9/data_tables/items.txt:330 assets_dev/worlds/mm9/data_tables/items.txt:342
 #: assets_dev/worlds/mm9/data_tables/items.txt:348 assets_dev/worlds/mm9/data_tables/readable_items.txt:252 assets_dev/worlds/mm9/data_tables/readable_items.txt:258
-#: assets_dev/worlds/mm9/data_tables/readable_items.txt:299 assets_dev/worlds/mm9/data_tables/readable_items.txt:320 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:479
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:480
+#: assets_dev/worlds/mm9/data_tables/readable_items.txt:299 assets_dev/worlds/mm9/data_tables/readable_items.txt:320 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:488
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:489
 msgid "Scrap of Diary"
 msgstr "Frammento di diario"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:481
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:490
 msgid "BreakOut1 broken"
 msgstr "BreakOut1 broken"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:482
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:491
 msgid "BreakOut0 broken"
 msgstr "BreakOut0 broken"
 
-#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:246 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:73
+#: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:251 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:73
 msgid "The button does not move."
 msgstr "Il pulsante non si muove."
 

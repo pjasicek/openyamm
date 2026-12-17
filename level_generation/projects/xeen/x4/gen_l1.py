@@ -274,7 +274,9 @@ ROADS = [
     ('link:x3_road', [[40.5, 88.4], [40.5, 92.5], [38, 97], [36, 102], [SOUTH_X3_X, 128]], 'road', 'soil'),
     ('link:west_road', [[0, WEST_Y], [19, WEST_Y], [28, 61], [36, 62], [44, 65], [50, 69], [56, 73], [62.5, 76]],
      'road', 'soil'),
-    ('link:eyrie_path', [[36, 62], [38, 57], [40, 55], [43, 49], [46, 42]], 'lane', None),
+    # F101 (2026-12-17, door_check mouths.apron): the path ends below the eyrie's apron (44); run on to the mouth (42)
+    # its bed graded the apron rows down the slope, the land 98 under the mouth's floor before its front
+    ('link:eyrie_path', [[36, 62], [38, 57], [40, 55], [43, 49], [46, 44]], 'lane', None),
     ('link:druid_path', [[30, 61.2], [27, 66], [26, 69]], 'lane', None),
     ('link:falls_path', [[69, 57.5], [73, 55], [76, 51], [77, 48]], 'lane', None),
     ('link:quintain_track', [[62.5, 76], [62, 84], [60, 92], [57, 100], [56, 102]], 'lane', None),

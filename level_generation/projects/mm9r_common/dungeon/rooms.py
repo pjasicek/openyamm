@@ -331,6 +331,10 @@ def _side_room(rooms: NearestRoom, polygon: Polygon, sign: float) -> int:
 # `opaque_faces`: Bootcamp's stained glass, drangheimcityglass, showed its alpha-0 texels as holes to the sky; the
 # see-through panes of Sturmford City's locked houses showed their empty interiors).
 GLASS_DEFAULTS = {"opacity": 1.0, "tint": [1.0, 1.0, 1.0], "two_sided": False}
+# A pane with reachable air on both sides (glass_portals) or on a door leaf (movers.py) is drawn from both sides,
+# whatever the texture's settings: a one-sided pane is culled from its back, and the view through it from there showed
+# the clear colour or the sky (Boot Camp's church window from the nave, pins 001, 002, 105, 106; 266 one-sided panes
+# there, 14 maps; 2026-12-17). Only panes with air on their front alone (glass_backed) stay one-sided.
 # How far behind a pane with air on its front only the converter looks for a face that it would show (LT).
 GLASS_BACKING_REACH = 1024.0
 GLASS_GRADED_SHARE = 0.2        # texels with alpha in 8-247: alpha meant as translucency, not a cut-out
@@ -457,10 +461,11 @@ class Glass:
         if settings is None:
             return None
         alpha = self.brush_alpha(polygon)
-        key = (polygon.texture.lower(), round(alpha, 3))
+        two_sided = bool(settings.get("two_sided")) or bool(polygon.notes.get("glass_two_sided"))
+        key = (polygon.texture.lower(), round(alpha, 3), two_sided)
         if key not in self._kind_of:
             self._kind_of[key] = len(self.kinds)
-            self.kinds.append(dict(settings, opacity=round(settings["opacity"] * alpha, 3)))
+            self.kinds.append(dict(settings, opacity=round(settings["opacity"] * alpha, 3), two_sided=two_sided))
         return self._kind_of[key]
 
 
@@ -483,6 +488,7 @@ def glass_portals(rooms: NearestRoom, polygons: list[Polygon], glass: Glass, sta
             continue
         polygon.role = "glass"
         polygon.notes["glass_room"] = front
+        polygon.notes["glass_two_sided"] = True          # air on both sides (GLASS_DEFAULTS)
         if front == back:
             stats["glass_clear"] += 1
             continue

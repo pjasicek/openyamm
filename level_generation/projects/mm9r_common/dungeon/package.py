@@ -47,6 +47,10 @@ def face_rings(project, points_lt: np.ndarray, front_lt: np.ndarray, uv_px: np.n
         return []
     if normal @ front < 0:
         points, uv_px = points[::-1], uv_px[::-1]
+    unit = front / max(np.linalg.norm(front), 1e-9)
+    if folded_needle(points, unit):
+        stats["folded_needles_dropped"] += 1
+        return []
     if len(points) <= 128 and planar(points.astype(float)):
         count = len(points)
         sharp = max(range(count), key=lambda i: np.linalg.norm(np.cross(points[(i + 1) % count] - points[i],
@@ -55,13 +59,10 @@ def face_rings(project, points_lt: np.ndarray, front_lt: np.ndarray, uv_px: np.n
         stats["native_polygons"] += 1
         return [(points[order], uv_px[order])]
     stats["triangulated_polygons"] += 1
-    triangles = []
-    for i in range(1, len(points) - 1):
-        triangle = points[[0, i, i + 1]]
-        if np.linalg.norm(np.cross(triangle[1] - triangle[0], triangle[2] - triangle[0])) < 1.0:
-            continue
-        triangles.append((triangle, uv_px[[0, i, i + 1]]))
-    return triangles
+    triangles = [(corners, uvs) for corners, uvs, _ in triangles_over_ring(points, uv_px, points, uv_px, None)]
+    kept = [(corners, uvs) for corners, uvs in triangles if not folded_needle(corners, unit)]
+    stats["folded_needles_dropped"] += len(triangles) - len(kept)
+    return kept
 
 
 T_JUNCTION_REACH = 0.75     # native units: a vertex this close to another face's edge (not its end) sits on it
@@ -140,7 +141,9 @@ def repair_t_junctions(faces: list, stats: Counter) -> list:
         if len(candidate) > 128 or not planar(candidate.astype(float)):
             # The vertex rounds up to a unit off the face's plane (or the ring grows too long): the face becomes
             # triangles over the new ring, each flat, which keep every ring vertex on their edges.
-            result[index] = triangles_over_ring(points, uvs, candidate, np.array(new_uvs, float), material)
+            triangles = triangles_over_ring(points, uvs, candidate, np.array(new_uvs, float), material)
+            result[index] = [t for t in triangles if not folded_needle(t[0], normal)]
+            stats["folded_needles_dropped"] += len(triangles) - len(result[index])
             stats["t_junction_faces_split"] += 1
             continue
         # Start again at the sharpest corner (face_rings): the compiler reads a face's type from its first three
@@ -154,12 +157,80 @@ def repair_t_junctions(faces: list, stats: Counter) -> list:
     return result
 
 
+# The narrowest triangle a fan may make (native units: twice its area over its longest edge). A fan from a corner
+# that lies on a straight run of the ring's vertices (a merged polygon's diagonal with a vertex in its middle) made a
+# triangle along the run as wide as the rounding left it: Sturmford's 0.6 x 1 131 terrain sliver, tilted by the
+# rounding and standing on the grass as an invisible wall (pins 114, 115, 2026-12-17). Such a fan is not used.
+MIN_TRIANGLE_WIDTH = 2.0
+
+
+NEEDLE_WIDTH, NEEDLE_LENGTH, NEEDLE_FOLD_COS = 1.0, 50.0, 0.94     # blv_checks.needle_faces' gate
+
+
+def folded_needle(points: np.ndarray, normal: np.ndarray) -> bool:
+    """A native face narrower than NEEDLE_WIDTH over NEEDLE_LENGTH whose own plane, after rounding to whole units, is
+    more than 20 degrees off the plane it was cut from (`normal`, unit): a sliver of no visible size that the party
+    collides with as with a fence across its line (Sturmford's grass alley, pins 114/115). Dropped: the crack it
+    leaves is under a unit wide."""
+    points = np.round(np.asarray(points, float))          # as the BLV stores them: whole units
+    own = np.cross(points, np.roll(points, -1, axis=0)).sum(axis=0)
+    area2 = float(np.linalg.norm(own))
+    longest = float(np.sqrt(((points[:, None] - points[None]) ** 2).sum(-1)).max())
+    if longest < NEEDLE_LENGTH or area2 / 2 / longest >= NEEDLE_WIDTH:
+        return False
+    return area2 == 0 or abs(float(own @ normal)) / area2 < NEEDLE_FOLD_COS
+
+
+def folded_among_neighbours(rings: list) -> set:
+    """Indices of the faces (integer native rings) narrower than NEEDLE_WIDTH over NEEDLE_LENGTH that no neighbour
+    sharing two of their corners lies within NEEDLE_FOLD_COS of (blv_checks.needle_faces' test): a sliver standing
+    out of the surface it belongs to, which the party collides with as with a fence across its line."""
+    def unit_normal(points):
+        normal = np.cross(points, np.roll(points, -1, axis=0)).sum(axis=0).astype(float)
+        length = np.linalg.norm(normal)
+        return normal / length if length > 0 else normal, length
+
+    candidates = {}
+    for index, points in enumerate(rings):
+        points = np.asarray(points, float)
+        normal, area2 = unit_normal(points)
+        longest = float(np.sqrt(((points[:, None] - points[None]) ** 2).sum(-1)).max())
+        if longest >= NEEDLE_LENGTH and area2 / longest < NEEDLE_WIDTH:
+            candidates[index] = normal
+    if not candidates:
+        return set()
+    keys = {tuple(int(v) for v in point) for index in candidates for point in rings[index]}
+    by_vertex = defaultdict(set)
+    for index, points in enumerate(rings):
+        for point in points:
+            key = tuple(int(v) for v in point)
+            if key in keys:
+                by_vertex[key].add(index)
+    folded = set()
+    for index, normal in candidates.items():
+        shared = Counter(other for point in rings[index] for other in by_vertex[tuple(int(v) for v in point)]
+                         if other != index)
+        if not any(count >= 2 and abs(float(unit_normal(np.asarray(rings[other], float))[0] @ normal))
+                   >= NEEDLE_FOLD_COS for other, count in shared.items()):
+            folded.add(index)
+    return folded
+
+
+def triangle_width(a: np.ndarray, b: np.ndarray, c: np.ndarray) -> float:
+    """Twice a triangle's area over its longest edge: its height over that edge."""
+    area2 = float(np.linalg.norm(np.cross(b - a, c - a)))
+    longest = max(float(np.linalg.norm(b - a)), float(np.linalg.norm(c - b)), float(np.linalg.norm(a - c)))
+    return area2 / longest if longest > 0 else 0.0
+
+
 def triangles_over_ring(points: np.ndarray, uvs: np.ndarray, ring: np.ndarray, ring_uvs: np.ndarray,
                         material) -> list:
     """Triangles covering a convex face whose ring (`ring`, with T-junction vertices inserted into its edges) is no
     longer planar, each ring edge an edge of a triangle (a T-junction vertex must stay a vertex): a fan from a corner
-    whose two edges gained no vertex (n - 2 triangles), else a fan from the face's middle (n triangles)."""
+    whose two edges gained no vertex (n - 2 triangles) and that makes no triangle narrower than MIN_TRIANGLE_WIDTH,
+    else a fan from the face's middle (n triangles). With `ring` the face's own points, every corner may be the fan's."""
     count = len(ring)
+    ring_f = ring.astype(float)
     original = {tuple(int(v) for v in point) for point in points}
     corners = [i for i in range(count) if tuple(int(v) for v in ring[i]) in original]
     for origin in corners:
@@ -168,7 +239,7 @@ def triangles_over_ring(points: np.ndarray, uvs: np.ndarray, ring: np.ndarray, r
             continue
         order = [(origin + k) % count for k in range(count)]
         fan = [[order[0], order[k], order[k + 1]] for k in range(1, count - 1)]
-        if all(np.linalg.norm(np.cross(ring[b] - ring[a], ring[c] - ring[a])) >= 1.0 for a, b, c in fan):
+        if all(triangle_width(ring_f[a], ring_f[b], ring_f[c]) >= MIN_TRIANGLE_WIDTH for a, b, c in fan):
             return [(ring[t], ring_uvs[t], material) for t in fan]
     # the middle, at a whole unit, its texel coordinate from the face's (affine) mapping
     middle = np.round(points.mean(0)).astype(np.int64)
@@ -180,7 +251,7 @@ def triangles_over_ring(points: np.ndarray, uvs: np.ndarray, ring: np.ndarray, r
         j = (i + 1) % count
         corners3 = np.array([middle, ring[i], ring[j]])
         if np.linalg.norm(np.cross(corners3[1] - corners3[0], corners3[2] - corners3[0])) < 1.0:
-            continue
+            continue            # an edge through the middle (a face thinner than a unit): no area to cover
         triangles.append((corners3, np.array([middle_uv, ring_uvs[i], ring_uvs[j]]), material))
     return triangles
 
@@ -257,6 +328,25 @@ class SourcePackage:
         replacements = iter(repair_t_junctions(faces, stats))
         for name in drawn:
             self.nodes[name] = [new for _ in range(len(self.nodes[name])) for new in next(replacements)]
+        # needles folded out of their neighbours' plane (a DAT sliver triangle at a stair's edge, tilted on its own),
+        # in every node that collides: drawn or invisible, static, mover or a map's own (no portals, markers or
+        # untouchable surfaces)
+        untouchable = {surface["source_node"] for surface in self.metadata["surfaces"]
+                       if "untouchable" in (surface.get("flags") or [])}
+        solid = [name for name in self.nodes
+                 if not name.startswith(("PORTAL_", "DECOR_", "LIGHT_")) and name not in untouchable]
+        faces = [face for name in solid for face in self.nodes[name]]
+        folded = folded_among_neighbours([face[0] for face in faces])
+        index = 0
+        for name in solid:
+            kept = []
+            for face in self.nodes[name]:
+                if index not in folded:
+                    kept.append(face)
+                index += 1
+            if kept or not self.nodes[name]:          # a node of needles alone stays (the compiler wants no empty node)
+                stats["folded_needles_dropped"] += len(self.nodes[name]) - len(kept)
+                self.nodes[name] = kept
 
     def write(self, glb_path: Path, metadata_path: Path):
         nodes = []

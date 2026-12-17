@@ -20,6 +20,9 @@ qbits:
   liches_slain: {id: 114521, pending: "phase 3-4: DD-03 dungeon, the cell block's group of five liches dead (hook liches, D-26)"}
   done: {id: 114522, note: "Dimitri paid; Cavaliers became Champions"}
 
+items:
+  dawnbringer: "Dawnbringer, the warrior monks' two-handed mace (D-255): Dimitri gives it at the end of his test."
+
 npcs:
   5004:              # Dimitri
     topics:
@@ -33,8 +36,8 @@ npcs:
           - when: {qbit: done}
             text: "The cells are quiet. The guard can sleep in the guardroom again, instead of on the stairs."
           - when: {qbit: liches_slain}
-            text: "Quiet down there. Truly quiet. Those of you who ride and fight as knights: kneel. ... Rise, Champions of the Darkside. The rest of you: the Queen's thanks, and mine."
-            do: [{set: done}, {xp: 6000}, {promote: dimitri}]
+            text: "Quiet down there. Truly quiet. Those of you who ride and fight as knights: kneel. ... Rise, Champions of the Darkside. The rest of you: the Queen's thanks, and mine. And take Dawnbringer from the armoury. The monks who made it meant it for the undead; the guard only ever used it to hold the cell door shut."
+            do: [{set: done}, {give: dawnbringer}, {xp: 6000}, {promote: dimitri}]
           - when: {qbit: started}
             text: "The liches are still down there. You can hear them filing their nails. On the bars."
           - text: "When the dungeon came back, so did the liches we locked up in it. We could cage them, never kill them. You could. Clear the cells, and I have a title for the knights among you."

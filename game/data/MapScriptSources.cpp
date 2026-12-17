@@ -209,6 +209,34 @@ std::vector<std::filesystem::path> buildLuaScriptSidecarPathCandidates(
     return candidates;
 }
 
+std::vector<std::string> buildLuaScenarioCommonPathCandidates(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::string &scenarioRoot)
+{
+    std::vector<std::string> candidates;
+
+    if (scenarioRoot.empty())
+    {
+        return candidates;
+    }
+
+    const std::string directory = scenarioRoot + "events/common";
+
+    for (const std::string &entry : assetFileSystem.enumerate(directory))
+    {
+        if (toLowerCopy(entry).ends_with(".lua"))
+        {
+            candidates.push_back(directory + "/" + entry);
+        }
+    }
+
+    std::sort(candidates.begin(), candidates.end(), [](const std::string &left, const std::string &right)
+    {
+        return toLowerCopy(left) < toLowerCopy(right);
+    });
+    return candidates;
+}
+
 std::string appendLuaScriptOverlays(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &baseName,
@@ -218,32 +246,48 @@ std::string appendLuaScriptOverlays(
     const std::string &scenarioRoot)
 {
     std::string combinedLuaSource = luaSource;
+    const auto append = [&](const std::string &path, const std::string &label)
+    {
+        if (const std::optional<std::string> source = assetFileSystem.readTextFile(path))
+        {
+            combinedLuaSource += "\n\n" + label + path + "\n" + *source + "\n";
+            resolvedPath += " + " + path;
+        }
+    };
 
+    // The scenario's common scripts: events/common/*.lua for every map, in name order; events/common.lua (Rise of
+    // Baa's) only in front of the map's own scenario overlays.
+    const std::vector<std::string> scenarioCommon = buildLuaScenarioCommonPathCandidates(assetFileSystem, scenarioRoot);
     bool scenarioStarted = false;
+    const auto startScenario = [&](bool withOverlays)
+    {
+        scenarioStarted = true;
+
+        for (const std::string &path : scenarioCommon)
+        {
+            append(path, "-- scenario common: ");
+        }
+
+        if (withOverlays)
+        {
+            append(scenarioRoot + "events/common.lua", "-- scenario common: ");
+        }
+    };
+
     for (const std::string &overlayPath :
          buildLuaScriptOverlayPathCandidates(assetFileSystem, baseName, rulesetRoot, scenarioRoot))
     {
         if (!scenarioStarted && !scenarioRoot.empty() && overlayPath.starts_with(scenarioRoot))
         {
-            scenarioStarted = true;
-            const std::string common = scenarioRoot + "events/common.lua";
-            if (const std::optional<std::string> source = assetFileSystem.readTextFile(common))
-            {
-                combinedLuaSource += "\n\n" + *source + "\n";
-                resolvedPath += " + " + common;
-            }
+            startScenario(true);
         }
 
-        const std::optional<std::string> overlaySource = assetFileSystem.readTextFile(overlayPath);
+        append(overlayPath, "-- map overlay: ");
+    }
 
-        if (!overlaySource)
-        {
-            continue;
-        }
-
-        combinedLuaSource += "\n\n-- map overlay: " + overlayPath + "\n";
-        combinedLuaSource += *overlaySource;
-        resolvedPath += " + " + overlayPath;
+    if (!scenarioStarted && !scenarioCommon.empty())
+    {
+        startScenario(false);
     }
 
     return combinedLuaSource;

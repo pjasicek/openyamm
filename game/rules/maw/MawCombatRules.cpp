@@ -687,7 +687,12 @@ double weaponLevelDamage(const MawRules &rules, const HeldWeapon &weapon, int pa
 // A weapon's own pace (getItemRecovery) from the base recovery of the skill it is wielded with and its level.
 int weaponRecovery(const MawRules &rules, const HeldWeapon &weapon)
 {
-    const WeaponSkillNumbers *pNumbers = weaponSkillNumbers(mawWeaponSkill(*weapon.pWearer, *weapon.pItem));
+    // A class blaster shot as a bow paces as the bow it shoots as (ClassMawBlaster::paceSkill).
+    const ClassMawBlaster *pClassBlaster = weapon.missile ? ClassWeapons::mawBlaster(*weapon.pWearer) : nullptr;
+    const bool classBlaster =
+        pClassBlaster != nullptr && canonicalSkillName(weapon.pItem->skillGroup) == "Blaster";
+    const WeaponSkillNumbers *pNumbers = weaponSkillNumbers(
+        classBlaster ? pClassBlaster->paceSkill() : mawWeaponSkill(*weapon.pWearer, *weapon.pItem));
     return mawItemRecovery(pNumbers != nullptr ? pNumbers->baseRecovery : UnknownWeaponRecovery,
         itemLevel(rules, *weapon.pItem, *weapon.pState, *weapon.pWearer), isTwoHanded(*weapon.pItem));
 }
@@ -1539,6 +1544,17 @@ MawCombatRules::MawCombatRules(MawRules &rules)
 
             hit.amount = mitigatedDamage(hit, hit.amount, hit.attackerFacts.level);
         });
+    // The items' share of a monster's physical hit (physical_damage_taken_pct, PhysicalDamageReduction3Percent), as
+    // Standard's physical-taken stage; after mitigation, which recomputes a trap's damage from scratch.
+    m_damageToCharacter.add(
+        "physical-taken",
+        [](CharacterDamageHit &hit)
+        {
+            if (hit.monsterAttack && hit.type == CombatDamageType::Physical)
+            {
+                hit.amount = std::max(0, int(mawRound(hit.amount * hit.pCharacter->physicalDamageTakenMultiplier)));
+            }
+        });
     m_damageToCharacter.add(
         "mist-form",
         [](CharacterDamageHit &hit)
@@ -1724,7 +1740,9 @@ MawAttackDelay mawCharacterAttackDelay(
         const EquippedItemRuntimeState &rangedState =
             blasterAsBow ? character.equipmentRuntime.mainHand : character.equipmentRuntime.bow;
         const std::string skill = blasterAsBow ? pClassBlaster->skill : canonicalSkillName(ranged.skillGroup);
-        const WeaponSkillNumbers *pNumbers = weaponSkillNumbers(skill);
+        // The pace and speed row of the bow it shoots as (shoots_as; the Marksman's skill itself), paid with the
+        // level of the skill it trains on.
+        const WeaponSkillNumbers *pNumbers = weaponSkillNumbers(blasterAsBow ? pClassBlaster->paceSkill() : skill);
         inputs.baseRecovery = mawItemRecovery(
             pNumbers != nullptr ? pNumbers->baseRecovery : UnknownWeaponRecovery,
             itemLevel(rules, ranged, rangedState, character),
@@ -4818,13 +4836,13 @@ void MawCombatRules::characterDamaged(Party &party, size_t memberIndex) const
 
     if (pMember->health < -fullHealth)
     {
-        party.applyMemberCondition(memberIndex, CharacterCondition::Dead);
+        party.applyUnblockableMemberCondition(memberIndex, CharacterCondition::Dead, party.gameMinutes());
         pMember->spellPoints = 0;
     }
 
     if (pMember->health < -2 * fullHealth)
     {
-        party.applyMemberCondition(memberIndex, CharacterCondition::Eradicated);
+        party.applyUnblockableMemberCondition(memberIndex, CharacterCondition::Eradicated, party.gameMinutes());
     }
 }
 

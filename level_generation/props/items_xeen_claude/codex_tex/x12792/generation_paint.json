@@ -1,0 +1,23 @@
+{
+  "prompt": "Precise-object-edit. Edit image 1 paint_mask_guide.png in place. Lock its alpha exactly. Output ONE transparent 1536x2048 3:4 portrait PNG. Only recolour grey pixels. Image 2 design_reference.png is the ornament/material reference, image 3 icon_x8.png colour reference only. Preserve all huge transparent spaces. No resizing, redrawing, moving, rotating or adding objects. Invisible 3 columns x 4 rows of 512px cells.\nUpper half: paint five tiny orthographic views with crisp unlit albedo of Dwarven Pulverizer. Dark iron and bronze square block head, gold interwoven knot panels, bronze riveted corners, dark metal shaft with bronze and gold bands, two dark brown braided leather grips separated by a small gold anvil plaque, bronze butt cap. Follow reference facets, swirls and engravings at scale. No lighting, highlights, reflections, occlusion, shadows, glow, outlines, text or ground.\nRow 1: two SHORT horizontal rectangular end-on heads only with central boss (x175-337 and 687-849, y229-283), then thin horizontal hammer head left handle right (x1057-1503 y229-283). Row 2: thin horizontal hammer handle left head right (x33-479 y741-795), upright hammer head above handle (x687-849 y545-991), empty transparent right.\nLower half: same five shapes exactly 1024 pixels lower, MATERIAL ID MASK ONLY. Solid flat pure red #FF0000 throughout each silhouette including ALL metals, except two short leather grip sections per handle flat pure green #00FF00. Metal plaque between grips stays red. Both short rectangular end views solid red. No interior detail, no shading, texture, contours or blending. If present only: cloth/hair blue #0000FF, matte nonmetal solids yellow #FFFF00, gems/glass/enamel black #000000. Keep bottom right cell completely empty. Transparent outside silhouettes throughout.",
+  "inputs": [
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12792/paint_mask_guide.png",
+      "sha256": "9411d6aa802cba16816167a3531e25e0822dd1bfb24eaf5f42162dcb35747135"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12792/design_reference.png",
+      "sha256": "fddb71e237393762bf8c01bf65e9ab62a665d2b4820059ca2ae698dbd92903ff"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12792/icon_x8.png",
+      "sha256": "ff3838a898d2bfeabd4c9b922cfa053334f5bff60e800c5eb9b666ad1dd77091"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a283b8-bc57-7d62-8b93-b92cfd1fe507/exec-96ba4a40-35b8-463d-8119-dec73bca2633.png",
+  "output": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12792/paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

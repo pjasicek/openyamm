@@ -851,7 +851,8 @@ void placeBushes(const TerrainDecorationConfig &config, const std::vector<Terrai
 }
 
 TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
-    const std::array<std::string, 256> &textures, const TerrainDecorationConfig &config, float terrainSmoothing)
+    const std::array<std::string, 256> &textures, const TerrainDecorationConfig &config, float terrainSmoothing,
+    const OutdoorTerrainPropYield &propYield)
 {
     TerrainDecorationPlacement result;
     result.mapMinimum = -map.terrainHalfExtent();
@@ -995,7 +996,7 @@ TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
     };
     plantGround.height = [&](float px, float py)
     {
-        return terrainSmoothing > 0.0f ? outdoorSmoothedTerrainHeight(map, outdoorWorldToGridXFloat(map, px),
+        return terrainSmoothing > 0.0f ? outdoorDrawnTerrainHeight(map, propYield, outdoorWorldToGridXFloat(map, px),
             outdoorWorldToGridYFloat(map, py), terrainSmoothing) : sampleOutdoorRenderedTerrainHeight(map, px, py);
     };
     plantGround.normal = [&](float px, float py)
@@ -1085,7 +1086,7 @@ TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
                         const float px = outdoorGridCornerWorldX(map, x) + u * 512.0f;
                         const float py = outdoorGridCornerWorldY(map, y) - v * 512.0f;
                         const float z = terrainSmoothing > 0.0f
-                            ? outdoorSmoothedTerrainHeight(map, float(x) + u, float(y) + v, terrainSmoothing)
+                            ? outdoorDrawnTerrainHeight(map, propYield, float(x) + u, float(y) + v, terrainSmoothing)
                             : sampleOutdoorRenderedTerrainHeight(map, px, py);
                         const float scale = 0.7f + 0.6f * randomUnit(state);
                         const float yaw = randomUnit(state) * 6.2831853f;

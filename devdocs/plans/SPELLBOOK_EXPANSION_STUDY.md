@@ -160,7 +160,7 @@ Keeping the new spells and dropping the duplicates leaves about 35. Every school
 Pages 2 are uneven (2-6 spells). Recommendation: a page-2 layout for six spells with larger pictures, filled in
 mastery order, so a short page does not look half empty; new spells can be added later. Navigation by a page-turn
 corner on each school page (bottom right), not a second row of tabs: the tab column is already full with nine schools
-plus racial pages.
+plus racial pages. (New schools are a different matter: since 2026-12-11 they take the left tab column, section 8.)
 
 What exists to build on:
 - The MAW class books (`devdocs/maw/CLASS_SPELLBOOKS.md` §7) already draw pages from data: per page its art and each
@@ -489,7 +489,18 @@ scripts and how to rebuild each part).
   cell), Novice to Grandmaster, nudged by `scripts/layout_page.py` so gaps are even (`layout.json`; the user found
   the Fire page's slots left free spots while some pictures crowded). The engine's spell elements take the centres
   from `mockup/page.json`, not the Fire page's. Runtime x2 icons are in the study's `runtime_x2/` (`sbar000`,
-  `sbar01a/b`..`sbar11a/b`, `stard/staru`) and not installed yet.
+  `sbar01a/b`..`sbar11a/b`, `stard/staru`), installed 2026-12-08.
+- **Tab place (decided 2026-12-11, the user's request).** The Arcane tab first sat in the right column under Dark (a
+  tenth fixed place), which left the racial pages closing up on a debug character with every page. The user marked the
+  left page's edge strip (the book's left 38 px, from the top down to the four buttons) for the new schools: Arcane
+  and Summoning (and a later school, a possible Witch, say) now stack there from the top, only those the member has,
+  as 40 x 35 left-facing tabs (`stard_l/staru_l`, `stsmd_l/stsmu_l`: the original tab mirrored with the emblem coin
+  pasted back unmirrored; Summoning got its own emblem, a paw in a summoning circle, by Codex image generation).
+  The right column keeps Fire to Dark at nine fixed places (`SpellbookFixedTabCount` 9) and stacks the racial pages
+  below at full pitch. The school definitions carry the column (`SpellbookSchoolUiDefinition::column`) and list the
+  right column top-down, then the left: MAW's Tab key, the first page a member sees and the Battle Orders spell
+  list follow that order (Arcane now after the racial pages). The MAW class books share the frame, left strip
+  included, so their tabs do the same. Study and captures: `level_generation/ui/spellbook_left_tabs_20261211/`.
 - **Effects.** 24 effects in `engine/effects/authored/projectile_library.yml` (`arcane_school_effects()` in
   `tools/fx/generate_projectile_effects.py`) and five sprites (`arcane_rune_circle`, `arcane_clock_ring`,
   `arcane_mark_sigil`, `arcane_silence_sigil`, `arcane_shard`). Nothing binds them until the spells exist.
@@ -572,6 +583,9 @@ Solo play (solo action mode) differs from party play in two spells:
    Grandmaster topic), NPC rows in the teacher houses, teacher autonotes, `tools/trainer_places.py` rerun, the ledger.
 4. MM9: the elemental magic teachers' rows gain the Arcane topics. Where MM9 sells Arcane books is open.
 5. Arcane spellbook items, guild stock, scrolls, loot (section 7, step 3).
+6. Items with +Arcane (done 2026-12-11): the ring and amulet special "of Arcane Magic", Standard's id 74 (half the
+   trained skill), MAW's 81 (item power / 4 + 5, at most the trained skill), rolled as "of Fire Magic" is; with it "of
+   Summoning" (75, MAW 82) for the Summoner ([ARCANE_IMPLEMENTATION.md](ARCANE_IMPLEMENTATION.md) step 8).
 
 ### Saves
 

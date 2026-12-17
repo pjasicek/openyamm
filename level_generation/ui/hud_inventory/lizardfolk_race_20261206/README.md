@@ -5,6 +5,9 @@ Each holds `PoseA`–`PoseD` and `Tail` (2048×1559 RGBA, all layers on one shar
 (2048×2090 RGBA busts). This folder holds the scripts, briefs and review pages; what is installed in the game is listed
 under "Implemented" below.
 
+Since 2026-12-17 four more lizardfolk portraits from the artist's own pack sit beside these four (rows 85-88): see
+"Artist doll pack 0.3.3" at the end. The sections below record the first four.
+
 ## What the poses are
 
 `diff.py` compares the poses pixel by pixel (`review/diff.png`):
@@ -175,3 +178,28 @@ lines over the MM6-MM8 sound types), `gen_jobs.py` -> `jobs.yml`, `install.py`, 
 - Installed: `engine/audio/voices/lizardfolk/v<set>_<slot>.wav` (IMA ADPCM 22 kHz mono), sounds 9400-9783 in
   `engine/data_tables/sounds.txt`, voice sets 97 (Male A, row 79 lzm1), 98 (Male B, row 81 lzm2), 99 (Female A, row
   80 lzf1) and 100 (Female B, row 82 lzf2) in `character_voices.txt`, each the default voice of its portrait.
+
+## Artist doll pack 0.3.3 (2026-12-17)
+
+The artist sent `lizardmen_dolls-0.3.3.zip`, a named mod (`mod.yml`, a `character_data.txt` override) with four new
+lizardfolk: clothed bodies (tunic, wrap, belts, bracers), new heads (an orange-crested green pair, a blue-finned pair)
+and all 56 face frames painted by the artist, the condition frames included. The mod overrode rows 79-82; the user
+(2026-12-17): "restore the old four, these ones are another ones". So they are four more portraits in the base:
+
+| Row | Prefix | Pack files | Body X, Y | Background | Roster | Voice set |
+|---|---|---|---|---|---|---|
+| 85 | `lzm3` | `lzm1*`, `ydm1-` | 26, -32 | `backdolm` | 8049 | 97 |
+| 86 | `lzf3` | `lzf1*`, `ydf1-` | 58, -47 | `backdolm` | 8051 | 99 |
+| 87 | `lzm4` | `lzm2*`, `ydm2-` | 25, -36 | `backdoll` | 8050 | 98 |
+| 88 | `lzf4` | `lzf2*`, `ydf2-` | 58, -52 | `backdoll` | 8052 | 100 |
+
+- Doll layers and faces copied under the new prefixes into `assets_dev/engine/icons_x2`; Body Y and Background are
+  the pack's values (each colour pair shares a backdrop), Body X as rows 79-82. `tools/cook_ui_textures.py` (desktop
+  and `--profile android`) cooked `faces_lz{m3,f3,m4,f4}`. The voices are the first four's sets, shared until these
+  get their own.
+- The pack had no roster portraits of the new heads (it kept the old `npc8043`-`npc8046`). `npc8049`-`npc8052` were
+  cut from each set's frame 01 (90 px wide window centred, bottom on row 128, Lanczos to 126x146 on the old painted
+  backdrop): about 1.4x upscaled, so slightly soft. Sharper ones from the artist would replace them.
+- Checked in game (MAW `testparty mid lizardfolk`, character screen, fully geared and with most gear taken off; the
+  art was first tried in rows 79-82, and the fifth member is row 85 after the move): weapons sit in the fists,
+  shields, helms, boots and belts fit, bare feet stand on the floor line, arms join the bodies cleanly.

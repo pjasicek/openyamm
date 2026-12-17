@@ -37,23 +37,45 @@ def to_rect(obj, rect):
     return obj
 
 
-def far_head(level):
-    """The far end's head: a flat disc at z = 0 inside the bottom hoop, facing down (outward)."""
-    segments = (16, 12, 8, 6)[level]
-    r = bb.radius(0.0)
-    bm = bmesh.new(); uvl = bm.loops.layers.uv.verify()
-    ring = [bm.verts.new((u(r) * math.sin(2 * math.pi * s / segments), -u(r) * math.cos(2 * math.pi * s / segments),
-                          u(0.4))) for s in reversed(range(segments))]
-    f = bm.faces.new(ring)
-    for loop in f.loops:
-        loop[uvl].uv = (bb.LID_C[0] + loop.vert.co.x / u(r) * bb.LID_R * 0.9,
-                        bb.LID_C[1] + loop.vert.co.y / u(r) * bb.LID_R * 0.9)
-    bmesh.ops.triangulate(bm, faces=bm.faces)
-    obj = pl.to_object('farhead', bm, bb.mats_cache['Barrel'], False)
-    if obj.data.polygons[0].normal.z > 0:
+def face_down(obj):
+    """Turn an open part so that its faces on the z = 0 end look down (outward at the far end)."""
+    down = sum(p.normal.z * p.area for p in obj.data.polygons if abs(p.normal.z) > 0.5)
+    if down > 0:
         bm = bmesh.new(); bm.from_mesh(obj.data)
         bmesh.ops.reverse_faces(bm, faces=bm.faces); bm.to_mesh(obj.data); bm.free()
+        obj.data.update()
     return obj
+
+
+def far_head(level):
+    """The far end's head, the mirror of body()'s lid end, so the wall's open base ring is closed with no gap: on
+    LOD0/1 a chime from the bottom hoop's outer ring in by CHIME and down into the cask by lid_depth, then the head
+    disc; on LOD2/3 the head disc on the base ring itself. The ring has the wall's segments and radius
+    (wall_profile's first point) and the disc uses the lid's region of the atlas; everything faces outward (down).
+    (Until 2026-12-17 the head was a 16-gon of radius(0) inside the 24-gon hoop ring, leaving an open ring through
+    which the staves' back faces showed: Xeen X2 pin p067.)"""
+    segments = bb.SPEC.get('segments', (24, 16, 10, 8))[level]
+    base_r = bb.wall_profile(level)[0][0]
+    parts = []
+    head_r, head_z = base_r, 0.0
+    if level < 2:
+        head_r, head_z = base_r - bb.CHIME, bb.SPEC['lid_depth']
+        parts.append(face_down(bb.lathe_uv('farchime', [(base_r, 0.0, bb.WOOD_V),
+                                                        (head_r, 0.0, bb.WOOD_V + 0.004),
+                                                        (head_r, head_z, bb.WOOD_V + 0.012)],
+                                           segments, bb.mats_cache['Barrel'], smooth=False)))
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.verify()
+    ring = []
+    for s in range(segments):
+        a = 2 * math.pi * s / segments    # lathe_uv's vertex formula, so the disc meets the ring exactly
+        ring.append(bm.verts.new((u(head_r) * math.sin(a + math.pi), -u(head_r) * math.cos(a + math.pi), u(head_z))))
+    f = bm.faces.new(ring)
+    for loop in f.loops:
+        loop[uvl].uv = (bb.LID_C[0] + loop.vert.co.x / u(head_r) * bb.LID_R * 0.9,
+                        bb.LID_C[1] + loop.vert.co.y / u(head_r) * bb.LID_R * 0.9)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    parts.append(face_down(pl.to_object('farhead', bm, bb.mats_cache['Barrel'], False)))
+    return parts
 
 
 def tap(level):
@@ -89,7 +111,7 @@ if __name__ == '__main__':
     lay = Matrix.Rotation(HEAD_YAW, 4, 'Z') @ Matrix.Rotation(math.radians(90), 4, 'Y')
     lods = []
     for level in range(4):
-        parts = bb.body(level, bb.mats_cache) + [far_head(level)] + tap(level)
+        parts = bb.body(level, bb.mats_cache) + far_head(level) + tap(level)
         for obj in parts:
             dlib.apply(obj)
         name = 'Cask' if level == 0 else f'Cask_LOD{level}'

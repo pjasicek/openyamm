@@ -124,6 +124,60 @@ float outdoorSmoothedTerrainHeight(const OutdoorMapData &map, float gridX, float
 // Keeps a rendered terrain grid (side x side vertices, steps per native cell) under the BModels' upward-facing faces:
 // the smoothed surface may rise above the native one the BModels were fitted to, through pools, channels and floors.
 void capRenderedTerrainUnderBModels(const OutdoorMapData &map, std::vector<float> &heights, int side, int steps);
+// Decorations stand on the native triangles, so the drawn land yields to them (Xeen D-253, every world): under the
+// footprint of each decoration standing on the terrain the smoothing falls to nothing, so every rendered triangle
+// touching the footprint has native corners, and it comes back to full over one rendered mesh step. Built once when
+// the terrain mesh is; the mesh and the grass both read it (outdoorDrawnTerrainHeight).
+struct OutdoorTerrainPropFootprint
+{
+    float x = 0.0f;
+    float y = 0.0f;
+    float radius = 0.0f;
+};
+
+class OutdoorTerrainPropYield
+{
+public:
+    OutdoorTerrainPropYield() = default;
+    // steps: the rendered mesh's vertices per native cell.
+    OutdoorTerrainPropYield(
+        const OutdoorMapData &map,
+        const std::vector<OutdoorTerrainPropFootprint> &footprints,
+        int steps);
+    // The share of the smoothing kept at a terrain grid point: 0 where a rendered triangle with this corner touches a
+    // footprint, 1 one mesh step beyond that and everywhere away from props.
+    float smoothingWeight(float gridX, float gridY) const;
+    size_t footprintCount() const
+    {
+        return m_footprints.size();
+    }
+
+private:
+    struct GridFootprint
+    {
+        float gridX = 0.0f;
+        float gridY = 0.0f;
+        float radius = 0.0f;
+    };
+
+    int m_cells = 0;
+    float m_step = 1.0f;
+    std::vector<GridFootprint> m_footprints;
+    // Per native cell, the footprints reaching it: m_cellFootprints[m_cellFirst[cell] .. m_cellFirst[cell + 1]).
+    std::vector<uint32_t> m_cellFirst;
+    std::vector<uint32_t> m_cellFootprints;
+};
+
+// Whether a decoration whose base is at z stands on the terrain: no more than a step (24) over the highest native
+// ground under its footprint (not on a BModel's floor or hung on a wall) and not buried more than 64 under the lowest.
+bool outdoorDecorationStandsOnTerrain(const OutdoorMapData &map, float x, float y, float z, float radius);
+// The drawn terrain at a grid point: the smoothed surface with the smoothing yielding to the props.
+float outdoorDrawnTerrainHeight(
+    const OutdoorMapData &map,
+    const OutdoorTerrainPropYield &yield,
+    float gridX,
+    float gridY,
+    float smoothing);
 // The largest upward normal component among the rendered triangles touching each terrain vertex.
 std::vector<float> outdoorTerrainVertexFaceUp(const std::vector<float> &heights, int side, float spacing);
 bx::Vec3 sampleOutdoorRenderedTerrainNormal(const OutdoorMapData &outdoorMapData, float x, float y);

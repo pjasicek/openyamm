@@ -1031,10 +1031,6 @@ msgstr "폐허 수호자"
 msgid "Brood Heart"
 msgstr "군체 심장"
 
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
-msgid "Cerberus"
-msgstr "케르베로스"
-
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr "세 턱"
@@ -1196,10 +1192,6 @@ msgstr "어스름괴 군체 숙주"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
 msgid "Kreegan Drudge"
 msgstr "크리건 잡역병"
-
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
-msgid "Pit Lord"
-msgstr "지옥군주"
 
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
 msgid "Pit Tyrant"
@@ -2016,10 +2008,6 @@ msgstr "사육장주 바르그가 죽었습니다. 사냥개들은 그를 별로
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:583
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr "부풀어 오른 자가 터졌습니다. 그 잔해 대부분이 지금 당신들 몸에 묻어 있습니다."
-
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
-msgid "Directives"
-msgstr "지령"
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:60
 msgid ""
@@ -3867,14 +3855,5 @@ msgid ""
 msgstr ""
 "군체 여왕은 죽었고 군체는 무너졌다. 헤스퍼의 불길은 식어가고 폭풍은 잦아들었으며, 크리건은 이 세계에서 다시는 일어나지 못할 것이다."
 
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:61
-msgid "Pit Fiend"
-msgstr "지옥마귀"
-
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:86
-msgid "Bulwark"
-msgstr "보루"
-
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:157
-msgid "Unknown Hesper directive: {key}"
-msgstr "알 수 없는 헤스퍼 지령: {key}"
+#~ msgid "Unknown Hesper directive: {key}"
+#~ msgstr "알 수 없는 헤스퍼 지령: {key}"

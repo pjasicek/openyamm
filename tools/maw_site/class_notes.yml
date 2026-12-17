@@ -137,6 +137,32 @@ kinds:
       - "Rotation (R on the skills page): each quick-cast slot swaps to a random known spell of its kind after a cast."
       - "Ascension is the average of its four schools, read at Grandmaster."
 
+  21:
+    name: Summoner
+    group: openyamm
+    notes:
+      - "Follow the Sorcerer quests. In MAW, a Lich quest can count toward Archsummoner without turning you into a Lich."
+      - "You start with Novice Summoning. Raising the skill unlocks ranks and spells automatically. Conjurer allows Master and Archsummoner allows Grandmaster."
+      - "Each pet reserves spell points while alive. Grandmasters can keep two pets at once."
+  22:
+    name: Barbarian
+    group: openyamm
+    notes:
+      - "Follow the Knight quests. In Jadame, the Champion quest takes both Barbarians and Warmongers straight to Chieftain."
+      - "Build Rage by dealing or taking damage. Spend it on Fury abilities."
+  23:
+    name: Jarl
+    group: openyamm
+    notes:
+      - "Follow the Knight quests. In Jadame, the Champion quest takes both Jarls and Thanes straight to Warlord."
+      - "Wield a mace in each hand. Damaging mace hits generate Runic Power for Runes."
+  24:
+    name: Marksman
+    group: openyamm
+    notes:
+      - "Follow the Archer quests. In MAW, the Dark Elf promotion in Jadame also counts toward Deadeye."
+      - "Fire a bow at any range. Spell points power Mana Shield."
+
 # Race rules the race tables do not show (MawClassRules.cpp raceNotes, CLASSES_SPELLS_SPEC.md §6.4), by race.
 races:
   Vampire:

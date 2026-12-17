@@ -4,6 +4,7 @@
 #include "game/app/GamepadBindings.h"
 #include "game/app/KeyboardBindings.h"
 #include "game/gameplay/CharacterAttackTuning.h"
+#include "game/maps/BackFaceCulling.h"
 #include "game/ui/PetHudLayout.h"
 
 #include <SDL3/SDL.h>
@@ -442,6 +443,9 @@ struct GameSettings
     uint32_t screenshotBurstCount = 1;
     float screenshotBurstIntervalMs = 100.0f;
     std::string screenshotTourPath;
+    // [debug] back_face_culling (original, twins, off): every map's back-face culling instead of its world's
+    // (world.yml backFaceCulling), for before/after captures; a one-shot launch directive like the screenshot keys.
+    std::optional<BackFaceCulling> debugBackFaceCulling;
     // A file of debug console commands run once, after the first map has loaded ([debug] startup_console_file): the
     // Map Studio's Play here puts the party at the browser's camera with it (`tp x y z yaw pitch`), and test switches.
     std::string startupConsoleFile;

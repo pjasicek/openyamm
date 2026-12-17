@@ -516,6 +516,24 @@ TEST_CASE("MAW's power report and the item popup's Power and Vitality comparison
     CHECK(lines.front().text.starts_with("Power: +"));
     CHECK_EQ(lines.front().color, 0x00ff00u);
 
+    // Amulets compare as every other worn piece does (pin 150): one of Might over a plain one adds melee power.
+    const ItemDefinition &amulet = *items.get(147);
+    REQUIRE_EQ(amulet.equipStat, "Amulet");
+    InventoryItem mightAmulet;
+    mightAmulet.objectDescriptionId = 147;
+    mightAmulet.standardEnchantId = 1;
+    mightAmulet.standardEnchantPower = 25;
+    Party enchanted = party;
+    enchanted.setItemEnchantTables(&OpenYAMM::Tests::regressionGameData().standardItemEnchantTable,
+        &OpenYAMM::Tests::regressionGameData().specialItemEnchantTable);
+    InventoryItem plainAmulet;
+    plainAmulet.objectDescriptionId = 147;
+    REQUIRE(enchanted.forceEquippedItem(0, EquipmentSlot::Amulet, plainAmulet));
+    const std::vector<ItemInspectLine> amuletLines =
+        rules.gameRules().items.comparisonLines(enchanted, 0, mightAmulet, amulet);
+    REQUIRE_FALSE(amuletLines.empty());
+    CHECK(amuletLines.front().text.starts_with("Power: +"));
+
     // Standard compares nothing.
     CHECK(standardItemRules().comparisonLines(party, 0, stronger, sword).empty());
 

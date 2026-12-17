@@ -50,7 +50,7 @@ std::string canonicalLookupKey(const std::string &value)
 // Skill ids are positions in this list. The 40 classic skills keep their MMerge ids (teacher topics name skills by
 // id); the technology skills are appended from FirstTechnologySkillId and never renumber the classic ones, and the
 // ruleset skills follow from FirstRulesetSkillId.
-const std::array<std::string, 53> CanonicalSkillNames = {
+const std::array<std::string, 57> CanonicalSkillNames = {
     "Staff",
     "Sword",
     "Dagger",
@@ -104,6 +104,10 @@ const std::array<std::string, 53> CanonicalSkillNames = {
     "Summoning",
     "Fury",
     "Runes",
+    "Hellfire",
+    "Void",
+    "Brood",
+    "Dominion",
 };
 
 const std::vector<std::string> WeaponSheetSkillNames = {
@@ -115,6 +119,7 @@ const std::vector<std::string> WeaponSheetSkillNames = {
 const std::vector<std::string> MagicSheetSkillNames = {
     "FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic",
     "DarkMagic", "ArcaneMagic", "Summoning", "DarkElfAbility", "VampireAbility", "DragonAbility", "Fury", "Runes",
+    "Hellfire", "Void", "Brood", "Dominion",
 };
 
 // A ruleset's Cover, Retaliation and Mana Shield follow the armour skills, as in MAW (zzMAW-Skills.lua:2185-2214).
@@ -190,6 +195,10 @@ const std::unordered_map<std::string, std::string> SkillAliases = {
     {"arcane", "ArcaneMagic"},
     {"summoningmagic", "Summoning"},
     {"cybernetics", "Implants"},
+    {"hellfiremagic", "Hellfire"},
+    {"voidmagic", "Void"},
+    {"broodmagic", "Brood"},
+    {"dominionmagic", "Dominion"},
 };
 
 const std::unordered_map<std::string, std::string_view> DisplaySkillNames = {
@@ -226,6 +235,10 @@ const std::unordered_map<std::string, std::string_view> DisplaySkillNames = {
     {"Summoning", Engine::trNoop("Summoning")},
     {"Fury", Engine::trNoop("Fury")},
     {"Runes", Engine::trNoop("Runes")},
+    {"Hellfire", Engine::trNoop("Hellfire")},
+    {"Void", Engine::trNoop("Void")},
+    {"Brood", Engine::trNoop("Brood")},
+    {"Dominion", Engine::trNoop("Dominion")},
 };
 
 std::map<std::string, std::string> RulesetDisplaySkillNames;

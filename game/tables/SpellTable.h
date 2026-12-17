@@ -5,6 +5,7 @@
 #include <array>
 #include <cstdint>
 #include <functional>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -47,6 +48,10 @@ struct SpellEntry
     // Seconds before a character may cast it again, beside the recovery (column Cooldown Seconds; 0: none).
     // game/party/SpellCooldowns.h.
     float cooldownSeconds = 0.0f;
+    // The spell whose mechanic this one uses (column Casts As; 0: its own). game/party/SpellSchool.h castsAsSpellId.
+    // Such a row whose four cost (or four recovery) cells are empty takes the base spell's, so each ruleset's numbers
+    // reach it.
+    int castsAsSpellId = 0;
 };
 
 // A spell's numbers when the party casts it at one mastery.
@@ -72,6 +77,9 @@ public:
     // caster knows), else the one findByName returns (OY-337).
     const SpellEntry *findByName(const std::string &name, const std::function<bool(const SpellEntry &)> &prefer) const;
     const std::vector<SpellEntry> &entries() const;
+    // Each row with a Casts As spell, by id. Empty when a row names a missing spell or one that itself casts as
+    // another (error says which).
+    std::unordered_map<uint32_t, uint32_t> castsAsSpells(std::string &error) const;
 
 private:
     std::vector<SpellEntry> m_entries;
@@ -80,4 +88,9 @@ private:
     // The earlier rows of a name that a later row took over in m_entryIndexByNormalizedName.
     std::unordered_map<std::string, std::vector<size_t>> m_shadowedEntryIndicesByName;
 };
+
+// The table's row of mechanicSpellId wearing lookSpellId's missile object, impact object and sound: the missile of a
+// spell that casts as another (castsAsSpellId) flies by the base spell's rules and looks like its own. The base row
+// alone when lookSpellId is 0, the same spell or has no missile object; null for an unknown mechanicSpellId.
+std::optional<SpellEntry> spellEntryWearingLook(const SpellTable &table, uint32_t mechanicSpellId, uint32_t lookSpellId);
 }

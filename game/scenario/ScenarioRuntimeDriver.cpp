@@ -209,6 +209,14 @@ uint64_t dialogLinesHash(const EventDialogContent &dialog)
 
 struct ScenarioGameApplicationAccess
 {
+    // As the game's frame does after the gameplay update: a Dimension Door or Town Portal window an event asked for
+    // (a pedestal, a gate stone) opens.
+    static void openPendingTravelWindows(GameApplication &application)
+    {
+        application.processPendingDimensionDoorOverlay();
+        application.processPendingTownPortalOverlay();
+    }
+
     static bool loadGameData(GameApplication &application, Engine::AssetFileSystem &assetFileSystem)
     {
         // Headless scenarios do not render the menu frames that trigger deferred common-data loading.
@@ -819,6 +827,45 @@ bool ScenarioRuntimeDriver::holdGameplayAction(KeyboardAction action, float seco
     session.updateGameplay(input, 0.0f, false);
     session.bindCurrentGameplayInputFrame(nullptr);
     return finish(true);
+}
+
+bool ScenarioRuntimeDriver::clickPointer(float x, float y, std::string &failure)
+{
+    if (worldRuntime() == nullptr)
+    {
+        failure = "a click requires an active world";
+        return false;
+    }
+
+    GameSettings &settings = ScenarioGameApplicationAccess::settings(m_application);
+    const GameSettings savedSettings = settings;
+    const auto applySettings = [this](const GameSettings &applied)
+    {
+        ScenarioGameApplicationAccess::settings(m_application) = applied;
+        ScenarioGameApplicationAccess::outdoorGameView(m_application).setSettingsSnapshot(applied);
+        ScenarioGameApplicationAccess::indoorGameView(m_application).setSettingsSnapshot(applied);
+    };
+    GameSettings classicSettings = savedSettings;
+    classicSettings.controlScheme = ControlScheme::Classic;
+    applySettings(classicSettings);
+
+    // A window an event opened (the gate stone's Town Portal) is up before the player clicks in it.
+    ScenarioGameApplicationAccess::openPendingTravelWindows(m_application);
+    GameSession &session = ScenarioGameApplicationAccess::gameSession(m_application);
+    GameplayInputFrame input = {};
+    input.screenWidth = ScenarioViewWidth;
+    input.screenHeight = ScenarioViewHeight;
+    input.pointerX = x;
+    input.pointerY = y;
+    input.leftMouseButton = {true, true, false};
+    session.updateGameplay(input, 0.0f, false);
+    input.leftMouseButton = {false, false, true};
+    session.updateGameplay(input, 0.0f, false);
+    input.leftMouseButton = {};
+    session.updateGameplay(input, 0.0f, false);
+    session.bindCurrentGameplayInputFrame(nullptr);
+    applySettings(savedSettings);
+    return true;
 }
 
 bool ScenarioRuntimeDriver::holdGamepad(const GamepadState &state, float seconds, std::string &failure)
@@ -4428,6 +4475,63 @@ bool ScenarioRuntimeDriver::castSpell(
         hit.container->sourceKind = GameplayWorldContainerSourceKind::Chest;
         hit.container->sourceIndex = *request.telekinesisChest;
         castRequest.telekinesisTarget = hit;
+    }
+
+    if (request.townPortalLabel)
+    {
+        GameplayScreenRuntime &runtime =
+            ScenarioGameApplicationAccess::gameSession(m_application).gameplayScreenRuntime();
+        const GameplayTownPortalDestination *pDestination = nullptr;
+
+        if (runtime.ensureTownPortalDestinationsLoaded())
+        {
+            for (const GameplayTownPortalContinent &continent : runtime.townPortalContinents())
+            {
+                for (const GameplayTownPortalDestination &destination : continent.destinations)
+                {
+                    const bool unlocked =
+                        destination.unlockQBitId == 0 || pParty->campaign().hasQuestBit(destination.unlockQBitId);
+
+                    if (destination.label == *request.townPortalLabel && unlocked)
+                    {
+                        pDestination = &destination;
+                    }
+                }
+            }
+        }
+
+        if (pDestination == nullptr)
+        {
+            status = PartySpellCastStatus::Failed;
+            statusText = "Town Portal offers no " + *request.townPortalLabel;
+            return true;
+        }
+
+        castRequest.utilityAction = PartySpellUtilityActionKind::TownPortalDestination;
+        castRequest.hasUtilityMapMove = true;
+        castRequest.utilityActionId = pDestination->id;
+        castRequest.utilityMapMoveMapName = pDestination->mapName;
+        castRequest.utilityMapMoveX = pDestination->x;
+        castRequest.utilityMapMoveY = pDestination->y;
+        castRequest.utilityMapMoveZ = pDestination->z;
+        castRequest.utilityMapMoveDirectionDegrees = pDestination->directionDegrees;
+        castRequest.utilityMapMoveUseMapStartPosition = pDestination->useMapStartPosition;
+        castRequest.utilityStatusText = pDestination->label;
+    }
+
+    if (request.beaconSet)
+    {
+        castRequest.utilityAction = *request.beaconSet
+            ? PartySpellUtilityActionKind::LloydsBeaconSet : PartySpellUtilityActionKind::LloydsBeaconRecall;
+        castRequest.utilitySlotIndex = request.beaconSlot;
+
+        // As the window's set: the map's file and the view's heading.
+        if (*request.beaconSet)
+        {
+            castRequest.utilityMapMoveMapName = currentMapFileName();
+            castRequest.utilityMapMoveDirectionDegrees =
+                int32_t(std::lround(currentPose().yawRadians * 180.0f / 3.14159265358979323846f));
+        }
     }
 
     if (request.scroll)

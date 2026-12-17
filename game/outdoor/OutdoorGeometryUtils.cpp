@@ -1086,4 +1086,129 @@ void capRenderedTerrainUnderBModels(const OutdoorMapData &map, std::vector<float
         }
     }
 }
+
+OutdoorTerrainPropYield::OutdoorTerrainPropYield(
+    const OutdoorMapData &map,
+    const std::vector<OutdoorTerrainPropFootprint> &footprints,
+    int steps)
+    : m_cells(std::max(map.terrainSide - 1, 1))
+    , m_step(1.0f / float(std::max(steps, 1)))
+{
+    for (const OutdoorTerrainPropFootprint &footprint : footprints)
+    {
+        if (footprint.radius > 0.0f)
+        {
+            m_footprints.push_back({outdoorWorldToGridXFloat(map, footprint.x),
+                outdoorWorldToGridYFloat(map, footprint.y), footprint.radius / float(OutdoorMapData::TerrainTileSize)});
+        }
+    }
+    if (m_footprints.empty())
+    {
+        return;
+    }
+    // The native cells a footprint reaches: its radius, the mesh step whose corners stay native and the blend step.
+    const auto cellRange = [this](const GridFootprint &footprint, int axis, bool last)
+    {
+        const float reach = footprint.radius + 2.0f * m_step;
+        const float centre = axis == 0 ? footprint.gridX : footprint.gridY;
+        return std::clamp(int(std::floor(last ? centre + reach : centre - reach)), 0, m_cells - 1);
+    };
+    const size_t cellCount = size_t(m_cells) * size_t(m_cells);
+    m_cellFirst.assign(cellCount + 1, 0);
+    for (int pass = 0; pass < 2; ++pass)
+    {
+        std::vector<uint32_t> fill;
+        if (pass == 1)
+        {
+            for (size_t cell = 0; cell < cellCount; ++cell)
+            {
+                m_cellFirst[cell + 1] += m_cellFirst[cell];
+            }
+            m_cellFootprints.resize(m_cellFirst[cellCount]);
+            fill.assign(m_cellFirst.begin(), m_cellFirst.end() - 1);
+        }
+        for (uint32_t index = 0; index < uint32_t(m_footprints.size()); ++index)
+        {
+            const GridFootprint &footprint = m_footprints[index];
+            for (int cellY = cellRange(footprint, 1, false); cellY <= cellRange(footprint, 1, true); ++cellY)
+            {
+                for (int cellX = cellRange(footprint, 0, false); cellX <= cellRange(footprint, 0, true); ++cellX)
+                {
+                    const size_t cell = size_t(cellY) * size_t(m_cells) + size_t(cellX);
+                    if (pass == 0)
+                    {
+                        ++m_cellFirst[cell + 1];
+                    }
+                    else
+                    {
+                        m_cellFootprints[fill[cell]++] = index;
+                    }
+                }
+            }
+        }
+    }
+}
+
+float OutdoorTerrainPropYield::smoothingWeight(float gridX, float gridY) const
+{
+    if (m_cellFirst.empty())
+    {
+        return 1.0f;
+    }
+    const int cellX = std::clamp(int(std::floor(gridX)), 0, m_cells - 1);
+    const int cellY = std::clamp(int(std::floor(gridY)), 0, m_cells - 1);
+    const size_t cell = size_t(cellY) * size_t(m_cells) + size_t(cellX);
+    float weight = 1.0f;
+    for (uint32_t slot = m_cellFirst[cell]; slot < m_cellFirst[cell + 1]; ++slot)
+    {
+        const GridFootprint &footprint = m_footprints[m_cellFootprints[slot]];
+        // The distance from the footprint to the square of the four mesh cells around the point: under the radius,
+        // one of the rendered triangles with this corner touches the footprint.
+        const float outX = std::max(std::abs(gridX - footprint.gridX) - m_step, 0.0f);
+        const float outY = std::max(std::abs(gridY - footprint.gridY) - m_step, 0.0f);
+        const float blend = (std::sqrt(outX * outX + outY * outY) - footprint.radius) / m_step;
+        if (blend <= 0.0f)
+        {
+            return 0.0f;
+        }
+        if (blend < 1.0f)
+        {
+            weight = std::min(weight, blend * blend * (3.0f - 2.0f * blend));
+        }
+    }
+    return weight;
+}
+
+bool outdoorDecorationStandsOnTerrain(const OutdoorMapData &map, float x, float y, float z, float radius)
+{
+    // What the party steps onto still counts as under the base; deeper than this a decoration is sunk on purpose.
+    constexpr float Step = 24.0f;
+    constexpr float Buried = 64.0f;
+    const float gridX = outdoorWorldToGridXFloat(map, x);
+    const float gridY = outdoorWorldToGridYFloat(map, y);
+    const float reach = std::max(radius, 0.0f) / float(OutdoorMapData::TerrainTileSize);
+    float lowest = outdoorNativeTerrainHeight(map, gridX, gridY);
+    float highest = lowest;
+    for (int direction = 0; direction < 8 && reach > 0.0f; ++direction)
+    {
+        const float angle = float(direction) * 0.78539816f;
+        const float height = outdoorNativeTerrainHeight(map, gridX + reach * std::cos(angle),
+            gridY + reach * std::sin(angle));
+        lowest = std::min(lowest, height);
+        highest = std::max(highest, height);
+    }
+    return z <= highest + Step && z >= lowest - Buried;
+}
+
+float outdoorDrawnTerrainHeight(
+    const OutdoorMapData &map,
+    const OutdoorTerrainPropYield &yield,
+    float gridX,
+    float gridY,
+    float smoothing)
+{
+    // The departure from the native triangles scales with the smoothing, so a share of it is a share of the departure.
+    return outdoorSmoothedTerrainHeight(map, gridX, gridY,
+        smoothing > 0.0f ? smoothing * yield.smoothingWeight(gridX, gridY) : 0.0f);
+}
 }

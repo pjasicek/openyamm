@@ -1,0 +1,15 @@
+# wraith close-up review
+
+Mesh, skin, clips and dagger are the base mm7_m430's (README). Faults 1, 2 and 4 come from the base. They are not accepted departures in the README, so they are listed here. B's collar painted over the soft hair is accepted and not listed. The hands inside the sleeves in Standing are base behaviour.
+
+| # | Severity | Tier(s) | Sheet, panel | What | Likely cause | Fix |
+|---|---|---|---|---|---|---|
+| 1 | visible | A, B, C | motion_misc, Death end and Dead quarter | The corpse's robe skirt stands open with its hollow inside facing up: a large black cavity in the quarter view of the lying body. | clip | Re-key the end of Death/Dead so the skirt bones fold flat over the legs, or close the hem opening with an inner cap that takes the robe paint. **fixed (F1, F2 and F4, c3512675). The skirt opening shrinks from 24 to 21% and still shows in some views. The dagger settles 3.53 cm up.** |
+| 2 | visible | A, B, C | attack_strip, Attack 0.643 s quarter/right | At the wind-up, the dagger blade passes through the head, and the right sleeve stands straight up above the head as a rigid spike. | clip | Move the wind-up's right hand back, out of the skull, and give the sleeve bones a hanging pose in that key. **fixed (F1, F2 and F4, c3512675). The sleeve folds down at the wind-up. The blade crosses the face only in projection. See fix_F4final.** |
+| 3 | visible | C | head, all; body | The crown is only a faint painted band. Maestro xm1225 wears a tall spiked crown. This is the README's open item, not an accepted one. | mesh | Add crown spikes as geometry on the head joint (C only), painted dark iron. **fixed (F1, F2 and F4, c3512675). C has a studded band and ten raised points at every detail level. A and B have no crown.** |
+| 4 | minor | A, B, C | grip, Dagger_R hit sideB/distal; contact distal | In Hit the index and middle fingers splay off the handle, and the grip is a loose open cage. At contact the ring of fingers barely reaches the handle in the distal view. | clip | Run fist_solve_rob.py on Hit with the four fingers too (not --fingers 0), radius 0.012, --keep-motion. |
+| 5 | minor | A, B, C | head, right/back | A small triangular notch or fold in the hair shell behind the right ear (pale on A and C, dark on B, where the hood is painted). | mesh | Flatten or weld the folded triangle in the hair shell. |
+| 6 | minor | A, B, C | head, quarter | A small white fleck on the cheek beside the nose. | paint | Clone skin over the fleck in each tier's head paint. |
+| 7 | minor | B | head, front/quarter | The upper chest at the neckline carries a smeared brown-purple strip, stretched across the collar edge. | UV | Re-fill the collar seam gutter, and blend the neckline in the B paint. |
+| 8 | minor | C | hands, both forearms; body | The brown sleeve region begins with a ragged, hard-edged boundary mid upper arm. | paint | Clean the region-mask edge to a straight hem line at the elbow. |
+| 9 | minor | C | body, back | A dark slit at the centre of the back hem. | paint | Fill the slit with the hem colour, or check it for a gap in the hem mesh. |

@@ -1,5 +1,5 @@
 format: 1
-counter: 41
+counter: 56
 pins:
   - id: pin:p1
     text: maybe move the bridge a bit more left
@@ -294,3 +294,172 @@ pins:
         text: "D-188: Winterkill's mirror (the only place the hint can go) now says, until Ghosts of Winterkill is done: \"A pale face looks back from the mirror. It is not yours. The dead hold Winterkill, and its glass with them. Mayor Randon, by the gongs, wants them driven out.\" After the quest one touch adds Winterkill to the mirrors and Town Portal (tests/scenarios/xeen/x5_winterkill_mirror_opens.yml)."
         created: 2026-11-26T09:39:41
         revision: 3c804c9904ce3aaf843ea10a2dd00adc
+  - id: pin:p14
+    text: needs a shied for a healer
+    source: game
+    world: xeen
+    map: xeen_x4.odm
+    pose:
+      position: [-3014.792, 5098.477, 1313]
+      yaw_radians: 2.545
+      pitch_degrees: 7.556
+      heading_yaw_units: 830
+    picture: .oymap/pins/pictures/p14.png
+    author: user
+    created: 2026-12-15T14:30:11
+    status: resolved
+    from: 20261215-143011-xeen_x4.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F105 / D-252: the temple hangs a sign (house_signs.py, temples no longer exempt)"
+        created: 2026-12-17T15:13:16
+        revision: c62f181a8f518e1250422012d4a3e35b
+        status: resolved
+        pictures: [.oymap/pins/pictures/p14-r1.png]
+  - id: pin:p15
+    text: black potions are still not under the GM Category
+    source: game
+    world: xeen
+    map: xeen_x4.odm
+    pose:
+      position: [-1842.682, 3072.873, 1313]
+      yaw_radians: 5.184
+      pitch_degrees: -2.035
+      heading_yaw_units: 1690
+    picture: .oymap/pins/pictures/p15.png
+    author: user
+    created: 2026-12-15T14:32:47
+    status: open
+    from: 20261215-143247-xeen_x4.yml
+  - id: pin:p16
+    text: "is this intended?"
+    source: game
+    world: xeen
+    map: xeen_x4.odm
+    pose:
+      position: [7591.426, -13565.54, 641]
+      yaw_radians: 3.681
+      pitch_degrees: -17.196
+      heading_yaw_units: 1200
+    picture: .oymap/pins/pictures/p16.png
+    author: user
+    created: 2026-12-15T15:15:07
+    status: resolved
+    from: 20261215-151507-xeen_x4.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "D-254: the cargo box is aboard a timber wreck on a sandbar in the river bend"
+        created: 2026-12-17T15:13:16
+        revision: c62f181a8f518e1250422012d4a3e35b
+        status: resolved
+        pictures: [.oymap/pins/pictures/p16-r1.png]
+  - id: pin:p17
+    text: put a door here
+    source: game
+    world: xeen
+    map: xeen_x4.odm
+    pose:
+      position: [10334.191, -18747.77, 735.416]
+      yaw_radians: 1.859
+      pitch_degrees: -3.814
+      heading_yaw_units: 606
+    picture: .oymap/pins/pictures/p17.png
+    author: user
+    created: 2026-12-15T15:15:32
+    status: resolved
+    from: 20261215-151532-xeen_x4.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F102 / D-250: the house shows its kit's door; Arnold's Gym's lean-to takes timbered bays (town_fit_check buildings.no_door)"
+        created: 2026-12-17T15:13:16
+        revision: c62f181a8f518e1250422012d4a3e35b
+        status: resolved
+        pictures: [.oymap/pins/pictures/p17-r1.png]
+  - id: pin:p18
+    text: they are stuck
+    source: game
+    world: xeen
+    map: xeen_x4.odm
+    pose:
+      position: [-20073.393, 3115.115, 1286.389]
+      yaw_radians: 1.453
+      pitch_degrees: -2.932
+      heading_yaw_units: 474
+    picture: .oymap/pins/pictures/p18.png
+    author: user
+    created: 2026-12-15T15:32:41
+    status: resolved
+    from: 20261215-153241-xeen_x4.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F104: the prop slots there are closed or wider than the widest walker (check_prop_slots); scenario tests/scenarios/xeen/x4_p087_gargoyles_tents.yml passes"
+        created: 2026-12-17T15:13:17
+        revision: c62f181a8f518e1250422012d4a3e35b
+        status: resolved
+        pictures: [.oymap/pins/pictures/p18-r1.png]
+  - id: pin:p19
+    text: here something missing
+    source: game
+    world: xeen
+    map: xeen_x4.odm
+    pose:
+      position: [6656.813, 12084.562, 641]
+      yaw_radians: 0.333
+      pitch_degrees: 9.103
+      heading_yaw_units: 108
+    picture: .oymap/pins/pictures/p19.png
+    author: user
+    created: 2026-12-15T15:50:20
+    status: resolved
+    from: 20261215-155020-xeen_x4.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F103 / D-251: a rock cliff with a lip and a shelf behind the falls, the sheet within its rock gap, the pool flush (check_falls); the pinned pose is now inside the new cliff"
+        created: 2026-12-17T15:13:17
+        revision: c62f181a8f518e1250422012d4a3e35b
+        status: resolved
+        pictures: [.oymap/pins/pictures/p19-r1.png]
+  - id: pin:p20
+    text: here something missing
+    source: game
+    world: xeen
+    map: xeen_x4.odm
+    pose:
+      position: [8340.353, 10823.781, 641]
+      yaw_radians: 1.577
+      pitch_degrees: 15.833
+      heading_yaw_units: 514
+    picture: .oymap/pins/pictures/p20.png
+    author: user
+    created: 2026-12-15T15:50:26
+    status: resolved
+    from: 20261215-155026-xeen_x4.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F103 / D-251: a rock cliff with a lip and a shelf behind the falls, the sheet within its rock gap, the pool flush (check_falls); the pinned pose is now inside the new cliff"
+        created: 2026-12-17T15:13:17
+        revision: c62f181a8f518e1250422012d4a3e35b
+        status: resolved
+        pictures: [.oymap/pins/pictures/p20-r1.png]
+  - id: pin:p21
+    text: here something missing
+    source: game
+    world: xeen
+    map: xeen_x4.odm
+    pose:
+      position: [10692.979, 11547.75, 641]
+      yaw_radians: 2.439
+      pitch_degrees: 9.877
+      heading_yaw_units: 795
+    picture: .oymap/pins/pictures/p21.png
+    author: user
+    created: 2026-12-15T15:51:03
+    status: resolved
+    from: 20261215-155103-xeen_x4.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F103 / D-251: a rock cliff with a lip and a shelf behind the falls, the sheet within its rock gap, the pool flush (check_falls); the pinned pose is now inside the new cliff"
+        created: 2026-12-17T15:13:17
+        revision: c62f181a8f518e1250422012d4a3e35b
+        status: resolved
+        pictures: [.oymap/pins/pictures/p21-r1.png]

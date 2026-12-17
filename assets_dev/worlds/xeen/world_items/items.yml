@@ -47,6 +47,12 @@ items:
   - {icon: xeen_item_12400, model: worlds/xeen/world_items/models/item_xeen_12400.glb, length: 52.2, bounds: [-21.5, -26.1, 0, 21.5, 26.1, 10.2]}   # Eerie's Guide to Cloudside
   - {icon: xeen_item_12500, model: worlds/xeen/world_items/models/item_xeen_12500.glb, length: 160.7, bounds: [-20.3, -80.4, 0, 20.3, 80.4, 8.1]}   # Xeen Slayer Sword
   - {icon: xeen_item_12523, model: worlds/xeen/world_items/models/item_xeen_12523.glb, length: 43.2, bounds: [-7, -21.6, 0, 7, 21.6, 2.1]}   # Barok's Pendant
+  - {icon: xeen_item_12554, model: worlds/xeen/world_items/models/item_xeen_12554.glb, length: 120.5, bounds: [-48.3, -60.3, 0, 48.3, 60.3, 10.4]}   # Shogun
+  - {icon: xeen_item_12555, model: worlds/xeen/world_items/models/item_xeen_12555.glb, length: 120.5, bounds: [-60.2, -59.1, 0, 60.2, 59.1, 12.4]}   # Dominion
+  - {icon: xeen_item_12556, model: worlds/xeen/world_items/models/item_xeen_12556.glb, length: 120.5, bounds: [-40.9, -60.2, 0, 40.9, 60.2, 9.6]}   # Silent Lotus Garb
+  - {icon: xeen_item_12557, model: worlds/xeen/world_items/models/item_xeen_12557.glb, length: 120.5, bounds: [-41.8, -60.2, 0, 41.8, 60.2, 9.2]}   # Midnight
+  - {icon: xeen_item_12558, model: worlds/xeen/world_items/models/item_xeen_12558.glb, length: 120.5, bounds: [-55.4, -60.2, 0, 55.4, 60.2, 11.4]}   # Warbound
+  - {icon: xeen_item_12559, model: worlds/xeen/world_items/models/item_xeen_12559.glb, length: 120.5, bounds: [-55.1, -60.2, 0, 55.1, 60.2, 11.6]}   # Galvanus
   - {icon: xeen_item_12600, model: worlds/xeen/world_items/models/item_xeen_12600.glb, length: 120.5, bounds: [-44.1, -60.2, 0, 44.1, 60.2, 10.7]}   # Wooden Armor
   - {icon: xeen_item_12601, model: worlds/xeen/world_items/models/item_xeen_12601.glb, length: 57.1, bounds: [-28.6, -27.8, 0, 28.6, 27.8, 56.9]}   # Wooden Helmet
   - {icon: xeen_item_12602, model: worlds/xeen/world_items/models/item_xeen_12602.glb, length: 61.2, bounds: [-30.6, -28.4, 0, 30.6, 28.4, 53.6]}   # Wooden Boots
@@ -107,6 +113,8 @@ items:
   - {icon: xeen_item_12657, model: worlds/xeen/world_items/models/item_xeen_12657.glb, length: 120.5, bounds: [-38.8, -60.2, 0, 38.8, 60.2, 9.2]}   # Celestial Aegis Plate
   - {icon: xeen_item_12658, model: worlds/xeen/world_items/models/item_xeen_12658.glb, length: 44.6, bounds: [-19.2, -22.3, 0, 19.2, 22.3, 48.6]}   # Celestial Aegis Helmet
   - {icon: xeen_item_12659, model: worlds/xeen/world_items/models/item_xeen_12659.glb, length: 54.9, bounds: [-27.4, -19.3, 0, 27.4, 19.3, 63.9]}   # Celestial Aegis Boots
+  - {icon: xeen_item_12660, model: worlds/xeen/world_items/models/item_xeen_12660.glb, length: 120.5, bounds: [-44.2, -60.2, 0, 44.2, 60.2, 9.8]}   # Adamantine Paragon Plate
+  - {icon: xeen_item_12663, model: worlds/xeen/world_items/models/item_xeen_12663.glb, length: 120.5, bounds: [-45.1, -60.3, 0, 45.1, 60.3, 10]}   # Volcanin Plate
   - {icon: xeen_item_12700, model: worlds/xeen/world_items/models/item_xeen_12700.glb, length: 65.7, bounds: [-17.1, -32.8, 0, 17.1, 32.8, 23.3]}   # Leatherbound Gloves
   - {icon: xeen_item_12701, model: worlds/xeen/world_items/models/item_xeen_12701.glb, length: 63.5, bounds: [-14.5, -31.8, 0, 14.5, 31.8, 22.2]}   # Bronze Gauntlets
   - {icon: xeen_item_12702, model: worlds/xeen/world_items/models/item_xeen_12702.glb, length: 61.6, bounds: [-19.3, -30.8, 0, 19.3, 30.8, 20.9]}   # Coralweave Gauntlets
@@ -148,6 +156,10 @@ items:
   - {icon: xeen_item_12781, model: worlds/xeen/world_items/models/item_xeen_12781.glb, length: 112.5, bounds: [-28.6, -56.2, 0, 28.6, 56.2, 16.1]}   # Reinforced Nunchakas
   - {icon: xeen_item_12782, model: worlds/xeen/world_items/models/item_xeen_12782.glb, length: 108.0, bounds: [-27.6, -54, 0, 27.6, 54, 15.6]}   # War Nunchakas
   - {icon: xeen_item_12783, model: worlds/xeen/world_items/models/item_xeen_12783.glb, length: 93.6, bounds: [-22.5, -46.8, 0, 22.5, 46.8, 12.9]}   # Master Nunchakas
+  - {icon: xeen_item_12790, model: worlds/xeen/world_items/models/item_xeen_12790.glb, length: 221.4, bounds: [-35, -110.7, 0, 35, 110.7, 61.5]}   # Great Mace
+  - {icon: xeen_item_12791, model: worlds/xeen/world_items/models/item_xeen_12791.glb, length: 212.0, bounds: [-36.2, -106, 0, 36.2, 106, 71.4]}   # Heavy Morningstar
+  - {icon: xeen_item_12792, model: worlds/xeen/world_items/models/item_xeen_12792.glb, length: 191.7, bounds: [-34.7, -95.8, 0, 34.7, 95.8, 22.5]}   # Dwarven Pulverizer
+  - {icon: xeen_item_12793, model: worlds/xeen/world_items/models/item_xeen_12793.glb, length: 234.0, bounds: [-35, -117, 0, 35, 117, 61.4]}   # Sovereign Greatmace
   - {icon: xeen_item_12800, model: worlds/xeen/world_items/models/item_xeen_12800.glb, length: 39.6, bounds: [-18.7, -19.8, 0, 18.7, 19.8, 3.5]}   # Solaris
   - {icon: xeen_item_12801, model: worlds/xeen/world_items/models/item_xeen_12801.glb, length: 67.5, bounds: [-33.7, -33.8, 0, 33.7, 33.8, 31.4]}   # Equinox
   - {icon: xeen_item_12802, model: worlds/xeen/world_items/models/item_xeen_12802.glb, length: 79.2, bounds: [-39.6, -37.6, 0, 39.6, 37.6, 42.9]}   # Glamour

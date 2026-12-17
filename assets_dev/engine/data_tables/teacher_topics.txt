@@ -107,9 +107,9 @@ TopicId	Notes	SkillId	Mastery	TextId	Req. Gold	Req. Skill
 405	Expert Armsmaster	35	1	405		
 406	Master Armsmaster	35	2	406		
 407	Grand Master Armsmaster	35	3	407		
-408	Expert Stealing	36	1	408		
-409	Master Stealing	36	2	409		
-410	Grand Master Stealing	36	3	410		
+408	Expert Stealing	36	1	1376		
+409	Master Stealing	36	2	1377		
+410	Grand Master Stealing	36	3	1378		
 411	Expert Alchemy	37	1	411		
 412	Master Alchemy	37	2	412		
 413	Grand Master Alchemy	37	3	413		

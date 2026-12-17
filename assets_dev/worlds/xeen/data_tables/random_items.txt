@@ -160,6 +160,12 @@ Random Item Generation By Treasure Level 1 - 6
 12657	xeen_item_12657	0	0	0	0	5	11	Celestial Aegis Plate
 12658	xeen_item_12658	0	0	0	2	3	3	Celestial Aegis Helmet
 12659	xeen_item_12659	0	0	0	0	2	3	Celestial Aegis Boots
+12660	xeen_item_12660	0	0	0	0	5	11	Adamantine Paragon Plate
+12661	xeen_item_12661	0	0	0	2	3	3	Adamantine Paragon Helmet
+12662	xeen_item_12662	0	0	0	0	2	3	Adamantine Paragon Boots
+12663	xeen_item_12663	0	0	0	0	5	11	Volcanin Plate
+12664	xeen_item_12664	0	0	0	0	0	1	Volcanin Helmet
+12665	xeen_item_12665	0	0	0	0	2	3	Volcanin Boots
 12700	xeen_item_12700	2	6	6	4	2	0	Leatherbound Gloves
 12701	xeen_item_12701	2	6	6	4	2	0	Bronze Gauntlets
 12702	xeen_item_12702	0	3	5	7	5	0	Coralweave Gauntlets
@@ -201,6 +207,10 @@ Random Item Generation By Treasure Level 1 - 6
 12781	xeen_item_12781	0	6	6	3	0	0	Reinforced Nunchakas
 12782	xeen_item_12782	0	0	5	7	4	0	War Nunchakas
 12783	xeen_item_12783	0	0	5	7	4	0	Master Nunchakas
+12790	xeen_item_12790	8	2	0	0	0	0	Great Mace
+12791	xeen_item_12791	0	8	6	3	0	0	Heavy Morningstar
+12792	xeen_item_12792	0	0	5	7	3	0	Dwarven Pulverizer
+12793	xeen_item_12793	0	0	5	7	3	0	Sovereign Greatmace
 12830	xeen_item_12830	8	2	0	0	0	0	Bardiche
 12831	xeen_item_12831	0	8	6	3	0	0	Steel Bardiche
 12832	xeen_item_12832	0	0	5	7	3	0	Elite Bardiche

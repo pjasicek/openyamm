@@ -297,6 +297,14 @@ TEST_CASE("a world's MAW balance adds its maps, story bands and completion exclu
     // A map both lists is an error.
     MawMapLevels twice = exampleMapLevels();
     CHECK_FALSE(twice.loadWorldBalance("maps:\n  out02.odm: {band: [1, 2, 3]}\n", error));
+
+    // Without a band, a listed map's entry only leaves monsters out of its clear (a scenario's sparring pit).
+    MawMapLevels pit = exampleMapLevels();
+    const std::array<double, 3> band = pit.band("out02.odm");
+    REQUIRE_MESSAGE(pit.loadWorldBalance("maps:\n  out02.odm: {completion_exclude: [9107]}\n", error), error);
+    CHECK_FALSE(pit.countsForCompletion("out02.odm", guard));
+    CHECK(pit.countsForCompletion("out02.odm", grunt));
+    CHECK(pit.band("out02.odm") == band);
 }
 
 TEST_CASE("Beyond Madness centres extra families on fixed maps unless excluded and respects native slots")

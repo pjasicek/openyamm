@@ -2748,7 +2748,7 @@ m35.lord_xeen:
   where: Lord Xeen's death at his throne (A7, level 85, once per save)
   sets: {lord_xeen_slain: 111706}
   reads: {}
-  gives: {}
+  gives: {dominion: 12555}
   needs: {}
   takes: {}
   call: XeenQuests.hook("m35.lord_xeen")
@@ -4871,7 +4871,7 @@ q-c4.clan_master:
     drums)
   sets: {clan_master_slain: 112081}
   reads: {}
-  gives: {}
+  gives: {kabuto: 12552}
   needs: {}
   takes: {}
   call: XeenQuests.hook("q-c4.clan_master")
@@ -5689,6 +5689,29 @@ q-d12.sardaj:
   needs: {}
   takes: {}
   call: XeenQuests.hook("q-d12.sardaj")
+q-d12.warbound:
+  quest: Q-D12
+  map: D1
+  where: 'Q-D12''s violent route (D-255): the yog and camp hooks call this; it gives Warbound once, whichever comes first'
+  sets: {warbound_found: 113246}
+  reads: {hostile: 113242}
+  gives: {warbound: 12558}
+  needs: {}
+  takes: {}
+  call: XeenQuests.hook("q-d12.warbound")
+  gate: beat
+  once: true
+q-d12.yog:
+  quest: Q-D12
+  map: D1
+  where: Yog's death (the Sardaj chief, talking actor 4953, on the camp's ground; D1's next pass wires it, CHANGES_FOR_BUILT_MAPS)
+  sets: {hostile: 113242, done: 113243}
+  reads: {}
+  gives: {}
+  needs: {}
+  takes: {}
+  call: XeenQuests.hook("q-d12.yog")
+  once: true
 q-d13.hoard:
   quest: Q-D13
   map: DD-11C

@@ -210,3 +210,14 @@ portals:
 treasure:
   bonus_near: [PivotTreasurePanel1]
   themed_near: [Altar0, Altar3, Altar6, Altar10, Altar13, Altar16, Altar20, Altar24, Altar27, Altar30]
+# MM9 monster routes our walkers cannot join, accepted (dungeon/audit.py rail_breaks; rail_check.py 2026-12-17)
+rail_breaks_explained:
+  AITrk83>AITrk84: AITrk84 lies under the corpse chute Chute0 (solid, with its box collider since F5); no monster stands there
+# Walking surfaces MM9 left out, where its rails crossed (rail_check 2026-12-17; floors.walk_ramps, native corners):
+# the plank bridge (planks 82 wide at 328 with 20-unit gaps over spikes at 246: AITrk542>543) gets an invisible deck
+# over its planks (not over the trap plank west of x -6267), and the sunken hall's two 41-unit steps (monsters step
+# 40: AITrk424>431, 430>432) get an invisible wedge each, 82 long
+walk_ramps:
+  plank_bridge: [[-6267, 9830, 328], [-5652, 9830, 328], [-5652, 10158, 328], [-6267, 10158, 328]]
+  hall_step_north: [[-14172, 25764, 1208], [-12206, 25764, 1208], [-12206, 25846, 1249], [-14172, 25846, 1249]]
+  hall_step_south: [[-14172, 23962, 1208], [-12206, 23962, 1208], [-12206, 23880, 1249], [-14172, 23880, 1249]]

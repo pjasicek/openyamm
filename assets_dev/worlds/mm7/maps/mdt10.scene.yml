@@ -23,6 +23,11 @@ environment:
     strong_distance: 0
   ceiling: 0
   map_extra_reserved_hex: "000000000000000000000000000000000000000000000000"
+party_start_points:
+  - start_index: 0
+    source_name: StartPoint0
+    position: [442, -1112, 1]
+    direction_degrees: 90
 spawns:
   - spawn_index: 0
     position:

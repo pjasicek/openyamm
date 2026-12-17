@@ -19,10 +19,9 @@ Horizontal, 2000/10000/50000 Doom, 10000/50000/250000 Road to Insanity, 15000/30
 (1 + the learner's other skills of that kind already at that mastery or remembered at it; MAW's four own skills do not
 count): masteryTeacherCost. The utility skills keep Standard's 4/7/10 and the topic's price (or the engine's default
 price for the skill). A topic's own Req. Skill, when set, is a further floor. Cover, Mana Shield, Enlightenment and
-Retaliation have no teachers: their masteries come at fixed skill levels (teacherlessMasteryLadders).
+Retaliation gain mastery at fixed levels. Fury, Runes and Summoning use the mode's levels and promotion caps.
 
-Chedian (MM9) is not playable under MAW yet (rulesets/maw/ruleset.yml `worlds`, devdocs/maw/MM9_SUPPORT.md). Its
-lessons come from the MM9 guide's data (output/mm9_site/data/guide.js, rebuilt when missing or older than its
+Chedian's lessons come from the MM9 guide's data (output/mm9_site/data/guide.js, rebuilt when missing or older than its
 sources); an MM9 lesson goes through the same evaluateSkillMasteryTraining as the others, so the same MAW requirements
 and prices are given for it. MM9's "Learn" lessons (first rank) are left out like the other continents' learning
 places.
@@ -64,7 +63,7 @@ DISPLAY_NAMES = {
     'VampireAbility': 'Vampire Ability', 'DragonAbility': 'Dragon Ability', 'IdentifyItem': 'Identify Item',
     'RepairItem': 'Repair Item', 'Bodybuilding': 'Body Building', 'IdentifyMonster': 'Identify Monster',
     'DisarmTraps': 'Disarm Traps', 'EnergyGuns': 'Energy Guns', 'EnergyBlades': 'Energy Blades',
-    'ShieldTech': 'Shield Tech', 'ManaShield': 'Mana Shield',
+    'ShieldTech': 'Shield Tech', 'ManaShield': 'Mana Shield', 'ArcaneMagic': 'Arcane Magic',
 }
 DISPLAY_NAMES.update(T.ruleset().get('skillNames') or {})
 
@@ -142,7 +141,7 @@ SKILL_ALIASES = {
     'earth': 'EarthMagic', 'spirit': 'SpiritMagic', 'mind': 'MindMagic', 'body': 'BodyMagic', 'light': 'LightMagic',
     'dark': 'DarkMagic', 'darkelf': 'DarkElfAbility', 'vampire': 'VampireAbility', 'dragon': 'DragonAbility',
     'iditem': 'IdentifyItem', 'repair': 'RepairItem', 'bbuilding': 'Bodybuilding', 'meditate': 'Meditation',
-    'disarm': 'DisarmTraps', 'disarmtrap': 'DisarmTraps', 'identmon': 'IdentifyMonster',
+    'disarm': 'DisarmTraps', 'disarmtrap': 'DisarmTraps', 'identmon': 'IdentifyMonster', 'arcane': 'ArcaneMagic',
 }
 
 
@@ -403,7 +402,24 @@ def teacherless() -> list[dict]:
             levels[mode['id']] = list(ladder['insanity' if insanity else 'normal'])
         rows.append({'skill': skill_name(canonical), 'skill_id': canonical, 'levels': levels,
                      'learned': TEACHERLESS_LEARNED[canonical]})
+    for skill, owner in [('Fury', 'Barbarian'), ('Runes', 'Jarl'), ('Summoning', 'Summoner')]:
+        rows.append({'skill': skill, 'skill_id': skill, 'levels': REQUIRED_LEVEL, 'learned': owner})
     return rows
+
+
+def summoning_note() -> str:
+    """Show the class and skill requirements in place of a trainer list."""
+    intro = ('<strong>Summoning</strong> has no trainer. Summoners start at Novice. Spend skill points on '
+             'Summoning to unlock each mastery and its spells automatically. You need no spellbooks.')
+    e, m, g = STANDARD_LEVEL
+    return (f'<section class="card"><p>{intro}</p>'
+            '<p>Each column shows the earliest class that can reach that rank. If your base skill is already '
+            'high enough, promotion unlocks the rank immediately.</p>'
+            '<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Expert · Summoner</th>'
+            '<th>Master · Conjurer</th><th>Grandmaster · Archsummoner</th></tr></thead>'
+            f'<tbody><tr><td>Standard</td><td>{e}</td><td>{m}</td><td>{g}</td></tr></tbody></table></div>'
+            '<p>In builds with automatic Summoning, loading an older save grants any ranks you already qualify '
+            'for. If you still see a Summoning lesson, your build predates this change.</p></section>')
 
 
 def build(include_chedian: bool = True, xeen: dict | None = None) -> dict:

@@ -1,5 +1,7 @@
 #include "game/fx/WorldFxSystem.h"
 #include "game/content/ContentManifest.h"
+#include "game/content/RulesetDefinition.h"
+#include "game/content/RulesetOptions.h"
 #include "game/fx/ActorModelAim.h"
 
 #include "game/gameplay/ActorAiTrace.h"
@@ -4221,6 +4223,20 @@ bool WorldFxSystem::loadNamedEffectLibrary(
             }
         }
     }
+    // Each layer's own missiles (layers/<id>/effects/projectiles.yml, the same objects-only schema: the Kreegan
+    // spells' objects), read whether or not this game plays with the layer: an object binds nothing until a table
+    // names it.
+    std::vector<std::string_view> layers = rulesetLayers();
+    const std::vector<std::string_view> scenarioLayers = adventureScenarioLayers();
+    layers.insert(layers.end(), scenarioLayers.begin(), scenarioLayers.end());
+    for (const std::string_view layer : layers)
+    {
+        if (!loadWorldProjectileObjectBindings(assetFileSystem,
+                layerPackageRoot(std::string(layer)) + "effects/projectiles.yml", library, projectileBindings, error))
+        {
+            return false;
+        }
+    }
     for (const auto &[descriptor, binding] : m_actorModelBindings)
     {
         if (!binding.ambientEffect.empty() && library.find(binding.ambientEffect) == nullptr)
@@ -5204,6 +5220,12 @@ void WorldFxSystem::spawnActorDebuffFx(
     float frontDirectionY,
     size_t actorIndex)
 {
+    // A spell that casts as another (Casts As) and binds no mark of its own wears its base spell's.
+    if (castsAsAnotherSpell(spellId)
+        && m_spellAuraEffectBindings.findOwn(SpellAuraKind::CreatureDebuff, spellId).empty())
+    {
+        spellId = castsAsSpellId(spellId);
+    }
     // A spell whose hold is shown while it lasts (setActorHoldFx) has only its own onset look besides it (Arcane
     // Mark's brand), never the default one.
     const bool held = !m_spellAuraEffectBindings.find(SpellAuraKind::CreatureHold, spellId).empty();
@@ -5240,8 +5262,9 @@ void WorldFxSystem::spawnPartyActorDebuffFx(
     float partyX,
     float partyY)
 {
+    // spellId may be a spell that casts as another (its own mark, spawnActorDebuffFx); its bolt is its base spell's.
     const ProjectileEffectBinding *pBinding = projectileEffectBinding(
-        FxRecipes::classifyProjectileRecipe(static_cast<int>(spellId), "", "", 0),
+        FxRecipes::classifyProjectileRecipe(static_cast<int>(castsAsSpellId(spellId)), "", "", 0),
         0);
     if (pBinding == nullptr || pBinding->flight.empty())
     {

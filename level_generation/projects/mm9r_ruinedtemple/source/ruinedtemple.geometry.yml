@@ -240,6 +240,7 @@
    "id": "room_r01",
    "source_nodes": [
     "ROOM_r01",
+    "TRIGGER_shared_r04_r01",
     "TRIGGER_shared_r02_r01",
     "TRIGGER_nonsolid_r01",
     "STATIC_glass0_r01",
@@ -247,21 +248,21 @@
     "TRIGGER_barrier_r01",
     "MECH_DestructableBrush6",
     "MECH_glass1_INV",
-    "MECH_glass1_GLASS0",
+    "MECH_glass1_GLASS1",
     "MECH_glass6",
     "MECH_glass6_INV",
     "MECH_glass2_INV",
-    "MECH_glass2_GLASS0",
+    "MECH_glass2_GLASS1",
     "MECH_glass3_INV",
-    "MECH_glass3_GLASS0",
+    "MECH_glass3_GLASS1",
     "MECH_glass4_INV",
-    "MECH_glass4_GLASS0",
+    "MECH_glass4_GLASS1",
     "MECH_glass7_INV",
-    "MECH_glass7_GLASS0",
+    "MECH_glass7_GLASS1",
     "MECH_glass5_INV",
-    "MECH_glass5_GLASS0",
+    "MECH_glass5_GLASS1",
     "MECH_glass8_INV",
-    "MECH_glass8_GLASS0",
+    "MECH_glass8_GLASS1",
     "LIGHT_Light24",
     "LIGHT_Light4",
     "LIGHT_Light42",
@@ -396,7 +397,8 @@
     "TRIGGER_perception_PerceptionBrush0_2",
     "TRIGGER_perception_PerceptionBrush0_4",
     "TRIGGER_perception_PerceptionBrush0_6",
-    "TRIGGER_perception_PerceptionBrush0_8"
+    "TRIGGER_perception_PerceptionBrush0_8",
+    "TRIGGER_propbox_r04"
    ],
    "min_ambient_light_level": 20
   },
@@ -651,6 +653,12 @@
   }
  ],
  "surfaces": [
+  {
+   "id": "shared_r04_r01",
+   "source_node": "TRIGGER_shared_r04_r01",
+   "flags": [],
+   "back_room": "room_r04"
+  },
   {
    "id": "shared_r02_r01",
    "source_node": "TRIGGER_shared_r02_r01",
@@ -1686,6 +1694,13 @@
     "untouchable"
    ],
    "cog_number": 310
+  },
+  {
+   "id": "propbox_r04",
+   "source_node": "TRIGGER_propbox_r04",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [
@@ -1707,7 +1722,10 @@
     "move_length": 123,
     "open_speed": 179,
     "close_speed": 179
-   }
+   },
+   "extra_rooms": [
+    "room_r01"
+   ]
   },
   {
    "id": "AltarDoorRight",
@@ -1727,7 +1745,10 @@
     "move_length": 123,
     "open_speed": 179,
     "close_speed": 179
-   }
+   },
+   "extra_rooms": [
+    "room_r01"
+   ]
   },
   {
    "id": "CaveInLeft",
@@ -1927,7 +1948,10 @@
     "move_length": 307,
     "open_speed": 64,
     "close_speed": 64
-   }
+   },
+   "extra_rooms": [
+    "room_r08"
+   ]
   },
   {
    "id": "DestructableBrush6",
@@ -1970,10 +1994,10 @@
    }
   },
   {
-   "id": "glass1_GLASS0",
+   "id": "glass1_GLASS1",
    "kind": "linear",
    "source_nodes": [
-    "MECH_glass1_GLASS0"
+    "MECH_glass1_GLASS1"
    ],
    "door": {
     "door_id": 15,
@@ -2050,10 +2074,10 @@
    }
   },
   {
-   "id": "glass2_GLASS0",
+   "id": "glass2_GLASS1",
    "kind": "linear",
    "source_nodes": [
-    "MECH_glass2_GLASS0"
+    "MECH_glass2_GLASS1"
    ],
    "door": {
     "door_id": 19,
@@ -2090,10 +2114,10 @@
    }
   },
   {
-   "id": "glass3_GLASS0",
+   "id": "glass3_GLASS1",
    "kind": "linear",
    "source_nodes": [
-    "MECH_glass3_GLASS0"
+    "MECH_glass3_GLASS1"
    ],
    "door": {
     "door_id": 21,
@@ -2130,10 +2154,10 @@
    }
   },
   {
-   "id": "glass4_GLASS0",
+   "id": "glass4_GLASS1",
    "kind": "linear",
    "source_nodes": [
-    "MECH_glass4_GLASS0"
+    "MECH_glass4_GLASS1"
    ],
    "door": {
     "door_id": 23,
@@ -2170,10 +2194,10 @@
    }
   },
   {
-   "id": "glass7_GLASS0",
+   "id": "glass7_GLASS1",
    "kind": "linear",
    "source_nodes": [
-    "MECH_glass7_GLASS0"
+    "MECH_glass7_GLASS1"
    ],
    "door": {
     "door_id": 25,
@@ -2210,10 +2234,10 @@
    }
   },
   {
-   "id": "glass5_GLASS0",
+   "id": "glass5_GLASS1",
    "kind": "linear",
    "source_nodes": [
-    "MECH_glass5_GLASS0"
+    "MECH_glass5_GLASS1"
    ],
    "door": {
     "door_id": 27,
@@ -2250,10 +2274,10 @@
    }
   },
   {
-   "id": "glass8_GLASS0",
+   "id": "glass8_GLASS1",
    "kind": "linear",
    "source_nodes": [
-    "MECH_glass8_GLASS0"
+    "MECH_glass8_GLASS1"
    ],
    "door": {
     "door_id": 29,
@@ -2327,7 +2351,10 @@
     "move_length": 225,
     "open_speed": 256,
     "close_speed": 256
-   }
+   },
+   "extra_rooms": [
+    "room_r04"
+   ]
   },
   {
    "id": "HiddenDoor2",
@@ -2347,7 +2374,10 @@
     "move_length": 225,
     "open_speed": 256,
     "close_speed": 256
-   }
+   },
+   "extra_rooms": [
+    "room_r03"
+   ]
   },
   {
    "id": "HiddenDoor3",
@@ -2367,7 +2397,10 @@
     "move_length": 225,
     "open_speed": 256,
     "close_speed": 256
-   }
+   },
+   "extra_rooms": [
+    "room_r06"
+   ]
   },
   {
    "id": "LeftDoor",
@@ -2387,7 +2420,10 @@
     "move_length": 225,
     "open_speed": 256,
     "close_speed": 384
-   }
+   },
+   "extra_rooms": [
+    "room_r04"
+   ]
   },
   {
    "id": "MainButton",
@@ -2487,7 +2523,10 @@
     "move_length": 8,
     "open_speed": 51,
     "close_speed": 51
-   }
+   },
+   "extra_rooms": [
+    "room_r09"
+   ]
   },
   {
    "id": "PrisonButton3",
@@ -2507,7 +2546,10 @@
     "move_length": 8,
     "open_speed": 51,
     "close_speed": 51
-   }
+   },
+   "extra_rooms": [
+    "room_r09"
+   ]
   },
   {
    "id": "PrisonBars",
@@ -2547,7 +2589,10 @@
     "move_length": 205,
     "open_speed": 51,
     "close_speed": 51
-   }
+   },
+   "extra_rooms": [
+    "room_r08"
+   ]
   },
   {
    "id": "PrisonEntrance",
@@ -2567,7 +2612,10 @@
     "move_length": 225,
     "open_speed": 384,
     "close_speed": 256
-   }
+   },
+   "extra_rooms": [
+    "room_r07"
+   ]
   },
   {
    "id": "PrisonEntrance2",
@@ -2587,7 +2635,10 @@
     "move_length": 225,
     "open_speed": 384,
     "close_speed": 256
-   }
+   },
+   "extra_rooms": [
+    "room_r06"
+   ]
   },
   {
    "id": "RopeWheel",
@@ -2607,7 +2658,10 @@
     "move_length": 0,
     "open_speed": 1,
     "close_speed": 1
-   }
+   },
+   "extra_rooms": [
+    "room_r09"
+   ]
   },
   {
    "id": "SecondButton",
@@ -2687,7 +2741,10 @@
     "move_length": 225,
     "open_speed": 256,
     "close_speed": 256
-   }
+   },
+   "extra_rooms": [
+    "room_r04"
+   ]
   },
   {
    "id": "SunButton2",
@@ -2747,7 +2804,10 @@
     "move_length": 225,
     "open_speed": 256,
     "close_speed": 256
-   }
+   },
+   "extra_rooms": [
+    "room_r03"
+   ]
   },
   {
    "id": "UpDoor",
@@ -2767,7 +2827,10 @@
     "move_length": 225,
     "open_speed": 256,
     "close_speed": 384
-   }
+   },
+   "extra_rooms": [
+    "room_r01"
+   ]
   },
   {
    "id": "WO_CounterBalance",

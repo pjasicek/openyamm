@@ -122,6 +122,12 @@ x12656	xeen_item_12656	boots	Verdant Sovereign Boots	12656	meshy
 x12657	xeen_item_12657	armor	Celestial Aegis Plate	12657	relief	relief
 x12658	xeen_item_12658	helm	Celestial Aegis Helmet	12658	meshy	
 x12659	xeen_item_12659	boots	Celestial Aegis Boots	12659	meshy	
+x12660	xeen_item_12660	armor	Adamantine Paragon Plate	12660	relief	relief
+x12661	xeen_item_12661	helm	Adamantine Paragon Helmet	12661	meshy	
+x12662	xeen_item_12662	boots	Adamantine Paragon Boots	12662	meshy	
+x12663	xeen_item_12663	armor	Volcanin Plate	12663	relief	relief
+x12664	xeen_item_12664	helm	Volcanin Helmet	12664	meshy	
+x12665	xeen_item_12665	boots	Volcanin Boots	12665	meshy	
 x12700	xeen_item_12700	gauntlets	Leatherbound Gloves	12700	meshy	
 x12701	xeen_item_12701	gauntlets	Bronze Gauntlets	12701	meshy	
 x12702	xeen_item_12702	gauntlets	Coralweave Gauntlets	12702	meshy	
@@ -212,3 +218,20 @@ x12821	xeen_item_12821	spear	Scorpion	12821	blender	auto_weapon
 x12822	xeen_item_12822	spear	Tranquility	12822	blender	auto_weapon
 x12823	xeen_item_12823	staff	Cataclysm	12823	meshy	
 x12500	xeen_item_12500	sword2h	Xeen Slayer Sword	12500	blender	auto_weapon
+x12790	xeen_item_12790	mace	Great Mace	12790	blender	auto_weapon
+x12791	xeen_item_12791	mace	Heavy Morningstar	12791	blender	auto_weapon
+x12792	xeen_item_12792	mace	Dwarven Pulverizer	12792	blender	auto_weapon
+x12793	xeen_item_12793	mace	Sovereign Greatmace	12793	blender	auto_weapon
+x12550	xeen_item_12550	mace	Dawnbringer	12550	meshy	
+x12551	xeen_item_12551	mace	The Many-Jawed King	12551	meshy	
+x12552	xeen_item_12552	helm	Kabuto	12552	meshy	
+x12521	xeen_item_12521	helm	Concordia	12521	meshy	
+x12553	xeen_item_12553	helm	Paradox	12553	meshy	
+x12554	xeen_item_12554	armor	Shogun	12554	relief	relief
+x12555	xeen_item_12555	armor	Dominion	12555	relief	relief
+x12556	xeen_item_12556	armor	Silent Lotus Garb	12556	relief	relief
+x12557	xeen_item_12557	armor	Midnight	12557	relief	relief
+x12558	xeen_item_12558	armor	Warbound	12558	relief	relief
+x12559	xeen_item_12559	armor	Galvanus	12559	relief	relief
+x12560	xeen_item_12560	boots	Zephyr	12560	meshy	
+x12561	xeen_item_12561	boots	Permafrost	12561	meshy	

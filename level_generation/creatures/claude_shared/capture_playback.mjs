@@ -1,6 +1,7 @@
 // Record every viewer clip at normal and half speed; called by tools/run_creature_review.py.
 import {spawn} from 'node:child_process';
 import {readFile, writeFile, mkdir, mkdtemp, rm} from 'node:fs/promises';
+import {rmSync} from 'node:fs';
 const [base, output, ...specs] = process.argv.slice(2);
 await mkdir(output, {recursive: true});
 const profile = await mkdtemp('/tmp/openyamm-viewer-shots-');
@@ -8,6 +9,10 @@ const browser = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--dis
   '--enable-unsafe-swiftshader', '--remote-debugging-port=0', '--remote-allow-origins=*', '--no-first-run',
   '--user-data-dir=' + profile, 'about:blank'], {stdio: ['ignore', 'ignore', 'ignore']});
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Never leave Chrome behind: a signal (timeout, tool time limit) or a hang skips the finally block below.
+const stop = code => { browser.kill('SIGKILL'); try { rmSync(profile, {recursive: true, force: true}); } catch {} process.exit(code); };
+for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(sig, () => stop(3));
+setTimeout(() => { console.error('capture_playback: overall time limit reached'); stop(5); }, 60 * 60 * 1000).unref();
 let ws, serial = 0;
 try {
   let port;

@@ -1279,6 +1279,102 @@ TEST_CASE("projectile that hits something ends at the hit point for its flight e
     CHECK(service.takeEndedProjectiles().empty());
 }
 
+TEST_CASE("Ice Blast's ball shatters off a wall into its own shards, which ricochet (pin 016, OY-302)")
+{
+    GameplayProjectileService service;
+    GameplayProjectileService::ProjectileState ball = makePartyProjectile();
+    ball.spellId = static_cast<int>(SpellId::IceBlast);
+    ball.objectName = "Ice Blast";
+    ball.x = 0.0f;
+    ball.y = 0.0f;
+    ball.z = 64.0f;
+    ball.velocityX = 4000.0f;
+    ball.lifetimeTicks = 1000;
+    ball.falloutDamages = {11, 12, 13, 14, 15, 16, 17};
+    ball.falloutCriticalMask = 1u << 3;
+
+    // A wall ahead, its normal turned either way: the shards leave back off it.
+    GameplayProjectileService::ProjectileFrameFacts facts = {};
+    facts.deltaSeconds = 1.0f / 60.0f;
+    facts.hasCollision = true;
+    facts.collision.kind = GameplayProjectileService::ProjectileFrameCollisionKind::World;
+    facts.collision.point = {60.0f, 0.0f, 64.0f};
+    facts.collision.bounceSurface.canBounce = true;
+    facts.collision.bounceSurface.normalX = 1.0f;
+    facts.collision.bounceSurface.normalZ = 0.0f;
+
+    const GameplayProjectileService::ProjectileFrameResult result = service.updateProjectileFrame(ball, facts);
+    CHECK(result.expireProjectile);
+    CHECK_FALSE(result.directActorImpact.has_value());
+    CHECK_FALSE(result.areaImpact.has_value());
+    REQUIRE(result.fallout.has_value());
+    CHECK_EQ(result.fallout->normalX, doctest::Approx(-1.0f));
+    REQUIRE(GameplayProjectileService::falloutObjects(ball).has_value());
+    CHECK_EQ(GameplayProjectileService::falloutObjects(ball)->objectId, 3092);
+
+    GameplayProjectileService::ProjectileDefinition shard = {};
+    shard.speed = 4000.0f;
+    shard.lifetimeTicks = 768;
+    shard.radius = 16;
+    const std::vector<GameplayProjectileService::ProjectileSpawnRequest> shards =
+        service.buildFalloutSpawnRequests(ball, shard, *result.fallout);
+    REQUIRE_EQ(shards.size(), 7u);
+
+    for (size_t shardIndex = 0; shardIndex < shards.size(); ++shardIndex)
+    {
+        const GameplayProjectileService::ProjectileSpawnRequest &request = shards[shardIndex];
+        CHECK_EQ(request.damage, 11 + int(shardIndex));
+        CHECK_EQ(request.critical, shardIndex == 3);
+        CHECK(request.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Party);
+        CHECK_EQ(request.definition.spellId, static_cast<int>(SpellId::IceBlast));
+        CHECK_LT(request.sourceX, 60.0f);
+        CHECK_LT(request.targetX, request.sourceX);
+        CHECK(request.falloutDamages.empty());
+    }
+
+    // Off a monster the shards leave all round (as the original's burst), at the original's speed.
+    facts.collision.kind = GameplayProjectileService::ProjectileFrameCollisionKind::Actor;
+    GameplayProjectileService::ProjectileState second = ball;
+    const GameplayProjectileService::ProjectileFrameResult struck = service.updateProjectileFrame(second, facts);
+    REQUIRE(struck.fallout.has_value());
+    CHECK_EQ(struck.fallout->normalZ, doctest::Approx(1.0f));
+    CHECK_FALSE(struck.directActorImpact.has_value());
+    const std::vector<GameplayProjectileService::ProjectileSpawnRequest> burst =
+        service.buildFalloutSpawnRequests(second, shard, *struck.fallout);
+    REQUIRE_EQ(burst.size(), 7u);
+    int eastward = 0;
+    int westward = 0;
+
+    for (const GameplayProjectileService::ProjectileSpawnRequest &request : burst)
+    {
+        CHECK_EQ(request.definition.speed, doctest::Approx(1000.0f));
+        eastward += request.targetX > request.sourceX + 100.0f ? 1 : 0;
+        westward += request.targetX < request.sourceX - 100.0f ? 1 : 0;
+    }
+
+    CHECK_GE(eastward, 2);
+    CHECK_GE(westward, 2);
+
+    // A shard ricochets off a wall at full speed, even flying level.
+    GameplayProjectileService::ProjectileState flying = makePartyProjectile();
+    flying.spellId = static_cast<int>(SpellId::IceBlast);
+    flying.objectName = "shard";
+    flying.velocityX = 4000.0f;
+    flying.lifetimeTicks = 1000;
+    facts.collision.kind = GameplayProjectileService::ProjectileFrameCollisionKind::World;
+    const GameplayProjectileService::ProjectileFrameResult ricochet = service.updateProjectileFrame(flying, facts);
+    REQUIRE(ricochet.bounce.has_value());
+    CHECK_FALSE(ricochet.expireProjectile);
+    CHECK_EQ(ricochet.bounce->bounceFactor, doctest::Approx(1.0f));
+    CHECK_FALSE(ricochet.fallout.has_value());
+
+    // A monster's Ice Blast (no shards) strikes as itself.
+    GameplayProjectileService::ProjectileState monsterBall = ball;
+    monsterBall.falloutDamages.clear();
+    CHECK_FALSE(GameplayProjectileService::falloutObjects(monsterBall).has_value());
+    CHECK_FALSE(service.updateProjectileFrame(monsterBall, facts).fallout.has_value());
+}
+
 TEST_CASE("projectile lifetime advances at 128hz instead of render-frame rate")
 {
     GameplayProjectileService service;

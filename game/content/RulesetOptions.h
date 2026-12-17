@@ -24,6 +24,8 @@ enum class AdventureScenario : uint8_t
 {
     Original = 0,
     RiseOfBaa = 1,
+    // Mandate of the Hive (devdocs/kreegan/): MM6 played as Kreegans, on Enroth only.
+    Kreegan = 2,
 };
 
 enum class RulesetDifficulty : uint8_t
@@ -236,6 +238,9 @@ struct RulesetSelection
 std::string_view adventureScenarioId(AdventureScenario scenario);
 std::string_view adventureScenarioName(AdventureScenario scenario);
 std::optional<AdventureScenario> parseAdventureScenario(std::string_view id);
+// The one new-game continent (character_selection.yml key) a scenario is played on, or empty when it plays on every
+// continent (Mandate of the Hive: Enroth).
+std::string_view adventureScenarioContinent(AdventureScenario scenario);
 std::string_view rulesetDifficultyId(RulesetDifficulty difficulty);
 std::string_view rulesetDifficultyName(RulesetDifficulty difficulty);
 std::optional<RulesetDifficulty> parseRulesetDifficulty(std::string_view id);
@@ -264,6 +269,8 @@ RulesetLootFilter rulesetLootFilterFromLegacyRarity(uint8_t rarity);
 // Every layer, by id in id order: the packages every game loads (GameDataLoader), whatever its ruleset.
 const std::vector<std::string_view> &rulesetLayers();
 bool isRulesetLayer(std::string_view id);
+// The layers of the adventure scenarios but Original (layers/<scenario id>), each loaded only in its scenario's games.
+std::vector<std::string_view> adventureScenarioLayers();
 // Applies colon-separated option ids in any order, including scenarios ("hell:horizontal:rise_of_baa").
 // False on an unknown id.
 bool applyRulesetOptionIds(std::string_view ids, RulesetOptions &options);

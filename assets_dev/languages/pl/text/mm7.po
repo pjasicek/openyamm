@@ -1010,11 +1010,6 @@ msgstr "Wejdź do Fortu Riverstride"
 msgid "Enter Castle Gryphonheart"
 msgstr "Wejdź do Zamku Gryphonheart"
 
-# machine translation (Claude), review
-#: assets_dev/worlds/mm7/events/maps/7out03_mmmerge.lua:6
-msgid "Bracada Desert"
-msgstr "Pustynia Bracada"
-
 # imported from PL (MMMerge localization)
 #: assets_dev/worlds/mm7/events/maps/7out04.lua:108 assets_dev/worlds/mm7/events/maps/7out04.lua:427
 msgid "+50 Earth Resistance (Temporary)"
@@ -1521,18 +1516,22 @@ msgid "Enter the Pit"
 msgstr "Wejdź do Czeluści"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:25
+#: assets_dev/worlds/mm7/world.yml:28
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "Po odzyskaniu przetwornika oscylacyjnego Wrota do Starożytnych stoją otworem. Wojna o dziedzictwo Starożytnych dobiegła końca, Harmondale dumnie stoi pośród królestw, a Antagarich spogląda ku jaśniejszej epoce."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:30
+#: assets_dev/worlds/mm7/world.yml:33
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""
 "Po odzyskaniu przetwornika oscylacyjnego Niebiańska Kuźnia znów płonie w głębinach Czeluści, a jej pradawna broń jest posłuszna Ciemności i lordom Harmondale, którzy jej służyli. Antagarich nie zapomni nowej potęgi, która rośnie pośród niego."
+
+# machine translation (Claude), review
+#~ msgid "Bracada Desert"
+#~ msgstr "Pustynia Bracada"
 
 # machine translation (Claude), review
 #~ msgid "MMMerge Harmondale scavenger advertisement"

@@ -3506,7 +3506,8 @@ def cmd_stage(args):
     # Hard links: no data duplication. New tier directories below are replaced, never written through.
     subprocess.run(['cp', '-al', str(ROOT / 'assets_dev'), str(assets)], check=True)
     receipt = {'run': args.run, 'tier': args.tier, 'created': now(), 'worlds': {}}
-    for world in WORLDS:
+    # Worlds left out with --world keep assets_dev's own (cooked, installed) tier files.
+    for world in args.world or WORLDS:
         tier_dir = assets / 'worlds' / world / f'textures_{args.tier}'
         if tier_dir.exists():
             shutil.rmtree(tier_dir)
@@ -3763,6 +3764,8 @@ def main():
     p.add_argument('run')
     p.add_argument('--tier', choices=['x4', 'x2'], default='x4')
     p.add_argument('--baseline', action='store_true', help='stage ESRGAN only, for before/after comparisons')
+    p.add_argument('--world', action='append', choices=WORLDS,
+                   help='restage only these worlds\' tier folders (default all)')
     p = sub.add_parser('install')
     p.add_argument('--tier', choices=['x4'], default='x4')
     p.add_argument('--world', action='append', choices=WORLDS)

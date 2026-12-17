@@ -43,7 +43,7 @@ quests:
   - {id: enroth_master_archer, continent: Enroth, npc: 800, promotes: {Warrior Mage: Master Archer},
      bits: [1657, 1658], quest: 1146}
 
-  # Antagarich (MM7): a first promotion, then a Light or a Dark one by the path the party chose.
+  # Antagarich (MM7): the chosen path determines the second promotion except for Druids, who can take either.
   - {id: antagarich_rogue, continent: Antagarich, npc: 354, promotes: {Thief: Rogue}, bits: [1560, 1561], quest: 530}
   - {id: antagarich_spy, continent: Antagarich, npc: 354, promotes: {Rogue: Spy}, bits: [1562, 1563], quest: 531,
      path: Light}
@@ -102,9 +102,9 @@ quests:
   - {id: antagarich_great_druid, continent: Antagarich, npc: 389, promotes: {Druid: Great Druid}, bits: [1613, 1614],
      quest: 561}
   - {id: antagarich_arch_druid, continent: Antagarich, npc: 389, promotes: {Great Druid: Arch Druid},
-     bits: [1615, 1616], quest: 566, path: Light}
+     bits: [1615, 1616], quest: 566}
   - {id: antagarich_warlock, continent: Antagarich, npc: 390, promotes: {Great Druid: Warlock}, bits: [1617, 1618],
-     quest: 567, path: Dark}
+     quest: 567}
 
   # Jadame (MM8): one promotion per line; MM8's racial classes start at the first tier.
   - id: jadame_patriarch

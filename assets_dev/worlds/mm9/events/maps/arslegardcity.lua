@@ -92,7 +92,7 @@ end
 -- without 352) pays 80 000 experience and 5 000 gold (352).
 handlers[50104] = function()
     if not has(352) and has(351) then
-        MM9.giveKey(352); MM9.giveExperience(18500) -- MM9 GiveExp 80000, mm9_quest_xp_profile.yml
+        MM9.giveKey(352); MM9.giveExperience(80000)
         MM9.giveGold(5000); quest()
     end
 end

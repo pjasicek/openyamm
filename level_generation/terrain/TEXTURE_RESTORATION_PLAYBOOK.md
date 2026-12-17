@@ -1,5 +1,8 @@
 # MM6–MM8 static texture restoration: 2× and 4×
 
+> Historical study. For production, follow the [4× surface texture playbook](../textures_x4/PLAYBOOK.md)
+> for both the 4× masters and the derived 2× tier.
+
 Generate fresh, faithful artwork while preserving the map's material scale, layouts and joins. A large PNG with
 enlarged raster grain is a failed result. Generate shared materials once, then build related textures from those
 same materials and independently restored foreground artwork.

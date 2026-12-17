@@ -88,6 +88,38 @@ const std::array<SpellbookSchoolUiDefinition, SpellbookSchoolCount> SpellbookSch
         3,
         SpellbookTabColumn::Left
     },
+    {
+        SpellbookSchool::Hellfire,
+        "SpellbookPageHellfire",
+        "SpellbookSchoolButtonHellfire",
+        spellIdValue(SpellId::KreeganEmberLight),
+        11,
+        SpellbookTabColumn::Left
+    },
+    {
+        SpellbookSchool::Void,
+        "SpellbookPageVoid",
+        "SpellbookSchoolButtonVoid",
+        spellIdValue(SpellId::KreeganHiveEye),
+        11,
+        SpellbookTabColumn::Left
+    },
+    {
+        SpellbookSchool::Brood,
+        "SpellbookPageBrood",
+        "SpellbookSchoolButtonBrood",
+        spellIdValue(SpellId::KreeganMend),
+        11,
+        SpellbookTabColumn::Left
+    },
+    {
+        SpellbookSchool::Dominion,
+        "SpellbookPageDominion",
+        "SpellbookSchoolButtonDominion",
+        spellIdValue(SpellId::KreeganMindLash),
+        11,
+        SpellbookTabColumn::Left
+    },
 }};
 }
 
@@ -162,6 +194,14 @@ const char *spellbookSchoolDisplayName(SpellbookSchool school)
             return Engine::trNoop("Fury").data();
         case SpellbookSchool::Runes:
             return Engine::trNoop("Runes").data();
+        case SpellbookSchool::Hellfire:
+            return Engine::trNoop("Hellfire").data();
+        case SpellbookSchool::Void:
+            return Engine::trNoop("Void").data();
+        case SpellbookSchool::Brood:
+            return Engine::trNoop("Brood").data();
+        case SpellbookSchool::Dominion:
+            return Engine::trNoop("Dominion").data();
     }
 
     return "";
@@ -454,6 +494,82 @@ std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal
             "Thunderrune",
             "Thunderbolt",
             "Thunderclap",
+        }};
+
+        return spellLayoutIdForSuffixes(suffixes);
+    }
+
+    if (school == SpellbookSchool::Hellfire)
+    {
+        static constexpr std::array<const char *, 11> suffixes = {{
+            "Emberlight",
+            "Hellbolt",
+            "Ashward",
+            "Burningclaws",
+            "Bloodrage",
+            "Hellfireorb",
+            "Brimstonespikes",
+            "Pyre",
+            "Rainofruin",
+            "Helltide",
+            "Annihilate",
+        }};
+
+        return spellLayoutIdForSuffixes(suffixes);
+    }
+
+    if (school == SpellbookSchool::Void)
+    {
+        static constexpr std::array<const char *, 11> suffixes = {{
+            "Hiveeye",
+            "Drift",
+            "Voidsparks",
+            "Frostshard",
+            "Voidward",
+            "Voidlash",
+            "Acidspit",
+            "Soar",
+            "Hivegate",
+            "Voidanchor",
+            "Starfall",
+        }};
+
+        return spellLayoutIdForSuffixes(suffixes);
+    }
+
+    if (school == SpellbookSchool::Brood)
+    {
+        static constexpr std::array<const char *, 11> suffixes = {{
+            "Mend",
+            "Purgevenom",
+            "Broodblessing",
+            "Rot",
+            "Regrow",
+            "Cleanse",
+            "Hardenshell",
+            "Rebirth",
+            "Sharedblood",
+            "Massmend",
+            "Rehatch",
+        }};
+
+        return spellLayoutIdForSuffixes(suffixes);
+    }
+
+    if (school == SpellbookSchool::Dominion)
+    {
+        static constexpr std::array<const char *, 11> suffixes = {{
+            "Mindlash",
+            "Steelthemind",
+            "Unbind",
+            "Hivefury",
+            "Hold",
+            "Clearmind",
+            "Dread",
+            "Dayofthehive",
+            "Queensglare",
+            "Hourofdominion",
+            "Queensmercy",
         }};
 
         return spellLayoutIdForSuffixes(suffixes);

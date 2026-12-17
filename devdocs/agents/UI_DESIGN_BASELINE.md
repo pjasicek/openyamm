@@ -55,6 +55,18 @@ earlier studies. Read it before changing the look or layout of any UI screen.
   applies the same split arcs, selected rim/diamond and lower indicators to inventory, house dialogue and the other
   shared overlay screens. Keep their existing portrait dimensions, fixed 4:3 frame and clear status/input rail;
   overlay selection continues to identify the inspected member even while the party is recovering.
+- **Summoner pet HUD (user's pick 2026-12-10, G4 + proposal A, S1, T2)**: while the party has a pet the party basebar
+  grows a carved compartment at its right end (divider pillar, recessed panel, the orders as a brass compass with
+  Attack in the middle, or a 2 x 3 grid: Settings, Interface, Pet orders); the lit button is the mode, Recall shows
+  its cooldown, Attack shows pressed while it runs; pet badges (face, HP ring, a dead pet's cooldown, aggro mark) sit
+  right of each Summoner's portrait. Solo: pet frames under the unit frame and the five orders as a row (the action
+  bar can hold them too). Touch: the
+  compartment at the bar's left end is one tap target opening the menu ring's pet page; an 80-unit Pet button over
+  Spell (tap Attack, long press the ring). Without pets the bar is today's. Pet orders **Hidden** (user, 2026-12-10:
+  orders by keys alone): no compartment (the bar today's width), no order row under the solo frames; the badges, the
+  solo frames, the touch Pet button and the status plate's "Pets: ..." lines stay. Design:
+  [study](../../level_generation/ui/summoner_hud_20261210/README.md); geometry `game/ui/PetHudLayout.h`, drawing
+  `game/ui/GameplayPetHud.cpp`; captures in the study's `native/captures/raw/`.
 - For the separate centred 4:3 inventory and house-dialogue screens, the user selected **Carved Obsidian**
   (2026-09-27). Follow the [full-screen design reference](../../level_generation/ui/hud_overlay_study_20260927/README.md)
   for the current refinements. Native fullscreen chrome includes the clear status/input rail from 2116; retain
@@ -113,6 +125,10 @@ earlier studies. Read it before changing the look or layout of any UI screen.
   [runtime staging bundle](../../level_generation/ui/menu_study_20260928/runtime_stage/README.md).
   It preserves blank graphics, Fondamento/Arrus/Lucida fonts, layout YAML drafts and integration contracts.
   This is an approved design handoff; native menu activation remains separate work.
+- Credits (user, 2026-12-11): the revision 03 frame keeps its title and Back button, but the fixed columns became one
+  scrolling list with larger text (headings 20, text 18 design units; wheel anywhere, scrollbar, drag, arrow, page,
+  Home and End keys). Entries, people and links live in `assets_dev/engine/ui/menu/credits_entries.yml`; add new
+  credits there, not as layout elements.
 - The party creation screen is the user-chosen **C2** layout (2026-11-01): a roster rail, an identity/attributes/race
   strip, the learnable skills in three columns coloured by best mastery (grey Normal, white Expert, turquoise Master,
   gold Grandmaster) and a full-height paperdoll, with portrait/voice/class pickers, a mastery table and a party board;
@@ -122,3 +138,10 @@ earlier studies. Read it before changing the look or layout of any UI screen.
   (2026-11-02): the frame's end ornaments carry carved sockets (socket v2), whose scroll (left) and potion (right)
   buttons open paused lists of what the party carries. The per-portrait quick item rings of the earlier radial study
   are a setting, off by default.
+- Spellbook tabs (user's request 2026-12-11): the right column keeps the original book: Fire to Dark at fixed places
+  and the racial pages (Dark Elf, Vampire, Dragon) stacked below, only those the member has. Schools added since
+  (Arcane, Summoning, any later one) take a left column on the left page's edge strip, from the top down to the book's
+  buttons: 40 x 35 left-facing tabs (rounded end to the left, emblem coin unmirrored, art `stard_l`, `stsmd_l`...),
+  packed from the top. The column is the school definition's `column` (`game/ui/SpellbookUiLayout.cpp`); tab order is
+  the right column top-down, then the left. Class books (MAW Death Knight, Assassin) share the frame and do the same.
+  Study: [left tabs](../../level_generation/ui/spellbook_left_tabs_20261211/README.md).

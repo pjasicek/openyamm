@@ -1,6 +1,7 @@
 #include "game/render/RuntimeShader.h"
 #include "engine/Localization.h"
 #include "game/rules/GameRules.h"
+#include "game/render/BackFaceCullState.h"
 #include "game/render/CinematicGrading.h"
 #include "game/indoor/IndoorRenderer.h"
 #include "game/indoor/IndoorBakedLighting.h"
@@ -11334,7 +11335,7 @@ void IndoorRenderer::renderWaterReflections(const bx::Vec3 &forward,
             }
             submitTexturedBatch(batchIndex, reflection.worldView, lights, nullptr, reflection.camera,
                 reflectedYaw, reflectedPitch, width, height, false, clip,
-                reflection.projectionScale);
+                reflection.projectionScale, true);
         }
         bgfx::setUniform(m_worldClipPlaneUniform, clip.data());
         applySceneSkyFog();
@@ -11383,7 +11384,7 @@ void IndoorRenderer::renderWaterReflections(const bx::Vec3 &forward,
 bool IndoorRenderer::submitTexturedBatch(size_t batchIndex, uint16_t viewId,
     const IndoorDrawLightSet &lights, const Engine::LightGridTextures *pLightGrid, const bx::Vec3 &eye, float yaw,
     float pitch, int width, int height, bool secretFacesDetected, const std::array<float, 4> &clipPlane,
-    float projectionScale)
+    float projectionScale, bool mirrored)
 {
     if (batchIndex >= m_texturedBatches.size() || m_texturedBatches[batchIndex].drawGroup >= m_texturedDrawGroups.size())
     {
@@ -11394,7 +11395,7 @@ bool IndoorRenderer::submitTexturedBatch(size_t batchIndex, uint16_t viewId,
     const IndoorFaceGroupDraw draw = {batch.drawGroup, false, range.firstIndex, range.indexCount};
     return submitTexturedFaces(m_texturedDrawGroups[batch.drawGroup], draw, batch.translucent ? &batch : nullptr,
         viewId, lights, pLightGrid, eye, yaw, pitch, width, height, secretFacesDetected, clipPlane, false,
-        projectionScale);
+        projectionScale, mirrored);
 }
 
 size_t IndoorRenderer::submitMainViewFaces(const std::vector<uint8_t> &drawnBatches, int width, int height,
@@ -11482,7 +11483,8 @@ std::optional<size_t> IndoorRenderer::drawableFaceFrame(const TexturedDrawGroup 
 bool IndoorRenderer::submitTexturedFaces(const TexturedDrawGroup &group, const IndoorFaceGroupDraw &draw,
     const TexturedBatch *pTranslucentBatch, uint16_t viewId, const IndoorDrawLightSet &lights,
     const Engine::LightGridTextures *pLightGrid, const bx::Vec3 &eye, float yaw, float pitch, int width, int height,
-    bool secretFacesDetected, const std::array<float, 4> &clipPlane, bool terrainDepthWritten, float projectionScale)
+    bool secretFacesDetected, const std::array<float, 4> &clipPlane, bool terrainDepthWritten, float projectionScale,
+    bool mirrored)
 {
     const std::array<float, 4> secretPulseParams = {secretFacesDetected ? 1.0f : 0.0f, m_elapsedTime, 0.0f, 0.0f};
     const std::optional<size_t> drawableFrame = drawableFaceFrame(group, draw);
@@ -11616,7 +11618,8 @@ bool IndoorRenderer::submitTexturedFaces(const TexturedDrawGroup &group, const I
         BGFX_STATE_WRITE_RGB
         | BGFX_STATE_WRITE_A
         | BGFX_STATE_WRITE_Z
-        | BGFX_STATE_DEPTH_TEST_LEQUAL | BGFX_STATE_MSAA);
+        | BGFX_STATE_DEPTH_TEST_LEQUAL | BGFX_STATE_MSAA
+        | backFaceCullState(group.key.backCulled, mirrored));
 
     if (group.terrain)
     {
@@ -12938,13 +12941,19 @@ bool IndoorRenderer::rebuildAllTexturedBatches(uint64_t &texturedBuildNanosecond
         const bool terrainFace = isTerrainFace(faceIndex);
         const bool singleMaterialTerrain = isSingleMaterialTerrainFace(faceIndex);
         const int32_t lightmapPage = terrainFace ? -1 : faceLightmap.page;
+        // Drawn from its front only (world.yml backFaceCulling), unless its texture has see-through texels (a grate,
+        // a web) the scene does not mark opaque: those show their back through the gaps.
+        const bool seeThrough = materialTexture != texturesByName.end()
+            && materialTexture->second->hasTransparentPixels && !isIndoorFaceOpaque(*m_pIndoorMapData, faceIndex);
+        const bool backCulled = face.backCulled && pTranslucency == nullptr && !terrainFace && waterColorAbgr == 0
+            && !seeThrough;
         // A translucent face is a batch of its own, sorted with the others each frame.
         const std::string batchKey = (pTranslucency != nullptr ? "T" + std::to_string(faceIndex) : std::string())
             + "#" + std::to_string(lightmapPage) + "#" + normalizedTextureName
             + "#" + std::to_string(sectorId)
             + "#" + std::to_string(backSectorId)
             + "#" + std::to_string(waterColorAbgr)
-            + (singleMaterialTerrain ? "#S" : "");
+            + (singleMaterialTerrain ? "#S" : "") + (backCulled ? "#C" : "");
         size_t batchIndex = 0;
         const std::unordered_map<std::string, size_t>::const_iterator batchIterator =
             batchIndicesByTexture.find(batchKey);
@@ -12975,7 +12984,7 @@ bool IndoorRenderer::rebuildAllTexturedBatches(uint64_t &texturedBuildNanosecond
 
             // Its draw group: the batches of every sector with the same draw state (a translucent face alone).
             const IndoorFaceDrawGroupKey groupKey = {normalizedTextureName, lightmapPage, waterColorAbgr,
-                pTranslucency != nullptr ? int32_t(faceIndex) : -1, singleMaterialTerrain};
+                pTranslucency != nullptr ? int32_t(faceIndex) : -1, singleMaterialTerrain, backCulled};
             const auto groupIterator = groupIndicesByKey.find(groupKey);
             if (groupIterator != groupIndicesByKey.end())
             {

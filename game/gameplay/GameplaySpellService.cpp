@@ -16,6 +16,7 @@
 #include "game/party/LloydsBeaconRuntime.h"
 #include "game/party/Party.h"
 #include "game/party/SpellIds.h"
+#include "game/party/SpellSchool.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/SpellRules.h"
 #include "game/tables/SpellTable.h"
@@ -251,7 +252,7 @@ bool GameplaySpellService::tryPrepareQuickCastRequest(
         return true;
     }
 
-    if (spellIdFromValue(request.spellId) == SpellId::Fear)
+    if (spellIdFromValue(castsAsSpellId(request.spellId)) == SpellId::Fear)
     {
         request.quickCast = true;
 
@@ -314,7 +315,7 @@ bool otherPlayerNeedsSpell(uint32_t spellId, const CoopAidPlayer::Member &other,
         return true;
     }
 
-    switch (spellIdFromValue(spellId))
+    switch (spellIdFromValue(castsAsSpellId(spellId)))
     {
         case SpellId::RaiseDead: return ails({Dead});
         case SpellId::Resurrection: return ails({Dead, Eradicated});
@@ -562,7 +563,7 @@ bool GameplaySpellService::tryResolveQuickCastRequest(
                 return actorIndex && PartySpellSystem::isUsableSpellActorTarget(*pWorldRuntime, *actorIndex, true);
             };
             request.targetActorIndex = targetQueries.preferredActorIndex;
-            if (request.targetActorIndex && isSpellId(request.spellId, SpellId::FingerOfDeath))
+            if (request.targetActorIndex && isSpellId(castsAsSpellId(request.spellId), SpellId::FingerOfDeath))
             {
                 return usable(request.targetActorIndex);
             }
@@ -778,7 +779,7 @@ GameplaySpellService::SpellRequestResolution GameplaySpellService::resolveSpellR
 
     if (requiresTargetSelection(resolution.castResult))
     {
-        if (isSpellId(request.spellId, SpellId::Telekinesis)
+        if (isSpellId(castsAsSpellId(request.spellId), SpellId::Telekinesis)
             && !GameplayHeldItemController::tryDisplaceHeldInventoryItem(runtime))
         {
             runtime.setStatusBarEvent(Engine::tr("Finish current action"));
@@ -1044,7 +1045,8 @@ PartySpellCastResult GameplaySpellService::castSpell(
 
     // Whirlwind's spins are its turn-based action (GameplayInteractionController strikes them all at once, then the
     // turn passes with the member's melee recovery).
-    const bool spinsAreTheAction = result.succeeded() && isSpellId(request.spellId, SpellId::FuryWhirlwind);
+    const bool spinsAreTheAction =
+        result.succeeded() && isSpellId(castsAsSpellId(request.spellId), SpellId::FuryWhirlwind);
 
     if (turnBasedRecovery && !spinsAreTheAction
         && (result.recoverySeconds > 0.0f || result.status == PartySpellCastStatus::NotEnoughSpellPoints))
@@ -1095,10 +1097,10 @@ bool GameplaySpellService::isQuickCastable(const PartySpellDescriptor &descripto
 
 bool GameplaySpellService::usesGroundTargetMarker(uint32_t spellId)
 {
-    return isSpellId(spellId, SpellId::MeteorShower)
-        || isSpellId(spellId, SpellId::Starburst)
-        || isSpellId(spellId, SpellId::ArcaneCage)
-        || isSpellId(spellId, SpellId::ArcaneWardingRune);
+    return isSpellId(castsAsSpellId(spellId), SpellId::MeteorShower)
+        || isSpellId(castsAsSpellId(spellId), SpellId::Starburst)
+        || isSpellId(castsAsSpellId(spellId), SpellId::ArcaneCage)
+        || isSpellId(castsAsSpellId(spellId), SpellId::ArcaneWardingRune);
 }
 
 bool GameplaySpellService::requiresTargetSelection(const PartySpellCastResult &result)
@@ -1143,7 +1145,7 @@ bool GameplaySpellService::tryOpenSelectionUi(
 
     runtime.closeSpellbookOverlay();
 
-    if (isSpellId(request.spellId, SpellId::TownPortal))
+    if (isSpellId(castsAsSpellId(request.spellId), SpellId::TownPortal))
     {
         if (!runtime.ensureTownPortalDestinationsLoaded())
         {
@@ -1160,7 +1162,7 @@ bool GameplaySpellService::tryOpenSelectionUi(
         return true;
     }
 
-    if (isSpellId(request.spellId, SpellId::LloydsBeacon))
+    if (isSpellId(castsAsSpellId(request.spellId), SpellId::LloydsBeacon))
     {
         const Party *pParty = runtime.partyReadOnly();
         const Character *pCaster = pParty != nullptr ? pParty->member(request.casterMemberIndex) : nullptr;
@@ -1190,7 +1192,7 @@ void GameplaySpellService::applySuccessFeedback(
     }
 
     // The host checks the food cap and today's use again and returns its own gain, chime and status.
-    if (m_session.coopReplica() && isSpellId(request.spellId, SpellId::CreateFood))
+    if (m_session.coopReplica() && isSpellId(castsAsSpellId(request.spellId), SpellId::CreateFood))
     {
         return;
     }
@@ -1199,7 +1201,7 @@ void GameplaySpellService::applySuccessFeedback(
     runtime.playSpeechReaction(request.casterMemberIndex, SpeechId::CastSpell, false);
     runtime.noteSpellCast();
 
-    if (isSpellId(request.spellId, SpellId::Awaken) && !result.affectedCharacterIndices.empty())
+    if (isSpellId(castsAsSpellId(request.spellId), SpellId::Awaken) && !result.affectedCharacterIndices.empty())
     {
         runtime.playSpeechReaction(result.affectedCharacterIndices.front(), SpeechId::Awaken, true);
     }
@@ -1232,7 +1234,7 @@ void GameplaySpellService::applySuccessFeedback(
     }
 
     // Terrify's roar shakes the caster's view briefly.
-    if (isSpellId(request.spellId, SpellId::FuryTerrify))
+    if (isSpellId(castsAsSpellId(request.spellId), SpellId::FuryTerrify))
     {
         m_session.cinematicRuntime().shake().start(
             ClassAbilityLooks::TerrifyShakeIntensity, ClassAbilityLooks::TerrifyShakeSeconds);
@@ -1271,7 +1273,7 @@ void GameplaySpellService::applyFailureFeedback(
         runtime.closeUtilitySpellOverlayAfterSpellResolution(request.spellId);
     }
 
-    if (isSpellId(request.spellId, SpellId::CreateFood) && result.status == PartySpellCastStatus::Failed
+    if (isSpellId(castsAsSpellId(request.spellId), SpellId::CreateFood) && result.status == PartySpellCastStatus::Failed
         && result.recoverySeconds == 0.0f)
     {
         runtime.setStatusBarEvent(result.statusText);

@@ -125,3 +125,10 @@ treasure:
 # completely (the user, 2026-11-09). It floats on the surface instead, flat (pose), its underside 2 units above it.
 pickups:
   Manuscript: {pose: [0, 0, 0], offset: [0, 0, 26]}
+
+# Air no seeded object reaches: the lower sewers' outlet pipe behind the iron grate (WorldObject2) closes the voxel
+# pass, so its walls stood over unreached air and its black end cap was dropped: the party saw the void through the
+# grate (pin 143, 2026-12-17). Seeded, the pipe is air of its own room, which the visibility pass merges into the
+# canal's (it is seen without a portal)
+seeds:
+  - [-1586, -1184, -896]              # the pipe behind pin 143's grate (native -4060, -2294, -3031)

@@ -216,7 +216,7 @@
 41306	Why have you come to me empty handed? Did you expect congratulations? The final hour approaches while you dawdle here!	m26 npc 4954 Quest	Xeen
 41307	"Somewhere far off, glass hums. Across the Darkside, the mirrors wake."	m26.mirror_switch text	Xeen
 41350	"My crown, my castle, my thanks. The Pharaoh will want his orb back, and he does not like to wait. Neither, I find, do I."	m27 npc 5001 Quest	Xeen
-41351	"My crown. Put it on my head, quickly, before the hunger comes back. ... There. I am myself. Ambrose will fly me home after dark; the sun and I are not friends yet. Take this: the key to the Great Pyramid. Alamar wanted it so badly he took a castle to hide it."	m27 npc 5001 Quest	Xeen
+41351	"My crown. Put it on my head, quickly, before the hunger comes back. ... There. I am myself. Ambrose will fly me home after dark; the sun and I are not friends yet. Take this: the key to the Great Pyramid. Alamar wanted it so badly he took a castle to hide it. And this crown, Concordia. It was made for the day our two worlds are one. I have one crown on my head already, and it nearly ate me."	m27 npc 5001 Quest	Xeen
 41352	"The safe in my bedroom. Three, thirty-one, sixty-two. Hurry. I am trying very hard not to look at your necks."	m27 npc 5001 Quest	Xeen
 41353	"Stay back. Count Blackfang made me what I am, and I am hungry all the time. Only my own crown can undo it. It is in the safe in my bedroom, in my own castle: three, thirty-one, sixty-two. Bring it, Crusaders. Please."	m27 npc 5001 Quest	Xeen
 41354	"Are you ready to leave this awful place, friends? Then hold on."	m27 npc 5512 Fly us out	Xeen
@@ -364,7 +364,7 @@
 41766	The Scepter of Temporal Distortion lies across the arms of the throne. The whole castle seems to hold its breath. Take it?	m35.scepter_ask text	Xeen
 41767	Xeen's Pet lies still. Its cage door was never locked.	m35.pet text	Xeen
 41768	"Lord Xeen looks up from his throne and laughs. ""The King's little crusaders, all this way up. Kneel, and I may let you fall gently."""	m35.lord_xeen_sight text	Xeen
-41769	"""You have no idea what you have broken."" Lord Xeen falls, and the face he wore at court, Prince Roland's, slides off him like wet paper."	m35.lord_xeen text	Xeen
+41769	"""You have no idea what you have broken."" Lord Xeen falls, and the face he wore at court, Prince Roland's, slides off him like wet paper. His plate, Dominion, stays standing a moment longer than he did."	m35.lord_xeen text	Xeen
 41770	"You take the Scepter of Temporal Distortion from the throne. Behind it, the Sixth Mirror begins to sing."	m35.scepter text	Xeen
 41771	"An empty throne, and a mirror frame with nothing in it."	m35.scepter else_text	Xeen
 41772	"Lord Xeen sits on his throne, holding his scepter, and smiles with somebody else's face."	m35.scepter fail_text	Xeen
@@ -419,25 +419,26 @@
 41931	"Water Sleeper: The Guardian has not informed me of your status as Chosen Ones. Much as I would like to, I am unable to fully awaken."	m38.sleeper_water state 3	Xeen
 41932	The sky says nothing. The road still ends in nothing.	m38.corner_wrong text	Xeen
 41950	"My brother is home. The real one, this time; he eats. He tells me there is to be a wedding on a cloud, to a queen I have never met. Go and make sure it happens, Crusaders. I am too old to be surprised twice."	m39 npc 4401 My brother	Xeen
-41951	"The stair under the ruin is sealed with Sheltem's mark. The Cube of Power hums, and the mark goes out."	m39.depths_door text	Xeen
-41952	"A stair leads down under the ruin, sealed with Sheltem's mark. Nothing you carry means anything to it."	m39.depths_door fail_text	Xeen
-41953	"The statue speaks as you approach: Not only is Alamar a wise and just ruler, Alamar is sporting, as well. Alamar graciously grants clever opponents a chance to defeat him by leaving hints and clues. But know this: Alamar takes pleasure in the failure of his opponents, especially when they come close to success. And you WILL fail."	m39.statue text	Xeen
-41954	The statue says nothing more. Alamar has had his say.	m39.statue else_text	Xeen
-41955	The message on the plaque reads: Nine is the time.	m39.plaque_nine text	Xeen
-41956	"The skull sees the Cube of Power and says, ""Access granted."""	m39.skull_door text	Xeen
-41957	"The skull says, ""Access denied! You do not have the proper I.D."""	m39.skull_door fail_text	Xeen
-41958	"Far to the west, a wall grinds down into the floor."	m39.lever_west text	Xeen
-41959	The lever won't budge.	m39.lever_west else_text	Xeen
-41960	"Far to the east, a wall grinds down into the floor."	m39.lever_east text	Xeen
-41961	The lever won't budge.	m39.lever_east else_text	Xeen
-41962	You draw the bolt.	m39.grate_bolt text	Xeen
-41963	Bolted from the other side.	m39.grate_bolted text	Xeen
-41964	Its light is out. Its twin stands outside the gate.	m39.pyramid text	Xeen
-41965	You climb down through smoke and rubble to the floor of what was Castle Alamar.	m39.shaft_arrival text	Xeen
-41966	"In the chest, on a velvet cushion: a key of black stone, cold as the bottom of a well. Darkstone Tower's."	m39.darkstone_key text	Xeen
-41967	An empty velvet cushion.	m39.darkstone_key else_text	Xeen
-41968	"The coffin's lid slides back and a man sits up, blinking. ""Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding. And take Destiny, my blade. I shall carry flowers from now on."""	m39.roland text	Xeen
-41969	"An empty stasis coffin, still faintly cold."	m39.roland else_text	Xeen
+41951	"My brother is home. The real one, this time; he eats. He tells me there is to be a wedding on a cloud, to a queen I have never met. Go and make sure it happens, Crusaders, and go in this: Shogun, an eastern warlord's armour that has stood in my hall since my grandfather's day. Nobody in the court could stand up in it. I am too old to be surprised twice."	m39 npc 4401 My brother	Xeen
+41952	"The stair under the ruin is sealed with Sheltem's mark. The Cube of Power hums, and the mark goes out."	m39.depths_door text	Xeen
+41953	"A stair leads down under the ruin, sealed with Sheltem's mark. Nothing you carry means anything to it."	m39.depths_door fail_text	Xeen
+41954	"The statue speaks as you approach: Not only is Alamar a wise and just ruler, Alamar is sporting, as well. Alamar graciously grants clever opponents a chance to defeat him by leaving hints and clues. But know this: Alamar takes pleasure in the failure of his opponents, especially when they come close to success. And you WILL fail."	m39.statue text	Xeen
+41955	The statue says nothing more. Alamar has had his say.	m39.statue else_text	Xeen
+41956	The message on the plaque reads: Nine is the time.	m39.plaque_nine text	Xeen
+41957	"The skull sees the Cube of Power and says, ""Access granted."""	m39.skull_door text	Xeen
+41958	"The skull says, ""Access denied! You do not have the proper I.D."""	m39.skull_door fail_text	Xeen
+41959	"Far to the west, a wall grinds down into the floor."	m39.lever_west text	Xeen
+41960	The lever won't budge.	m39.lever_west else_text	Xeen
+41961	"Far to the east, a wall grinds down into the floor."	m39.lever_east text	Xeen
+41962	The lever won't budge.	m39.lever_east else_text	Xeen
+41963	You draw the bolt.	m39.grate_bolt text	Xeen
+41964	Bolted from the other side.	m39.grate_bolted text	Xeen
+41965	Its light is out. Its twin stands outside the gate.	m39.pyramid text	Xeen
+41966	You climb down through smoke and rubble to the floor of what was Castle Alamar.	m39.shaft_arrival text	Xeen
+41967	"In the chest, on a velvet cushion: a key of black stone, cold as the bottom of a well. Darkstone Tower's."	m39.darkstone_key text	Xeen
+41968	An empty velvet cushion.	m39.darkstone_key else_text	Xeen
+41969	"The coffin's lid slides back and a man sits up, blinking. ""Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding. And take Destiny, my blade. I shall carry flowers from now on."""	m39.roland text	Xeen
+41970	"An empty stasis coffin, still faintly cold."	m39.roland else_text	Xeen
 42000	"Nice to see you again, adventurers! The widget that you brought to me is fascinating! I turn it over every morning. It still does nothing. Marvellous."	m40 npc 5704 Quest	Xeen
 42001	Really? You have one? A widget! Then the Chime of Opening is yours. Make it so!	m40 npc 5704 Quest	Xeen
 42002	"So you've come to me for the Chime of Opening. What could you possibly offer me in exchange? I've been around for thousands of years and I've seen everything... well, almost everything. There is one mysterious item that I haven't seen. It's called a widget. Go and see Halon the Efficient, the clockmaker, whose workshop stands east of Darkstone Tower in Winterkill Tundra. He's the one who first told me of it. Then don't come back 'til you find one!"	m40 npc 5704 Quest	Xeen
@@ -527,7 +528,7 @@
 42702	There are still Ninja in my Pagoda. I cannot go home until they are gone.	q-c4 npc 4521 Quest	Xeen
 42703	"I am a peace loving old monk driven from my sacred home. I used to live in the Pagoda due south from here until the Evil Ninja clan drove me out. I am too old to fight, but perhaps you, being so strong and well-armed, could rid my home of these evil clansmen. I could reward you."	q-c4 npc 4521 Quest	Xeen
 42704	"A monk who has not been initiated? Sit. Breathe. Stand up. That's all it is, really. The rest you already did."	q-c4 npc 4521 Promotion	Xeen
-42705	The clan master falls. You have dishonored the Ninjas by entering the Pagoda. They surely will not return to reclaim it.	q-c4.clan_master text	Xeen
+42705	"The clan master falls. You have dishonored the Ninjas by entering the Pagoda. They surely will not return to reclaim it. His helm, Kabuto, rolls to a stop at your feet, still scowling."	q-c4.clan_master text	Xeen
 42750	Thank you for saving us! Eve hasn't hissed in a week. I've started to miss it.	q-c5 npc 4301 Quest	Xeen
 42751	The curse is over. People are walking out of the cellars on two legs. Here: the town collected this for you. Some of it was in snakeskins.	q-c5 npc 4301 Quest	Xeen
 42752	"Still snakes. Eve says the stones round the well have something to say. Eve says a lot of things now, and all of them with an s."	q-c5 npc 4301 Quest	Xeen
@@ -623,7 +624,7 @@
 43004	"Among the gargoyles' shiny things: a jewelled scarab, and a tag on a string: ""Deliver to Asp: one scarab."""	q-c10.scarab text	Xeen
 43005	The chest is empty.	q-c10.scarab else_text	Xeen
 43050	"Carlawna is my sister, by the way. She never tells anyone. I tell everyone."	q-c11 npc 4304 Quest	Xeen
-43051	"Thank the Gods! You've recovered the crystals. You are truly great adventurers. As a reward, take this. A wizard's house is full of things a wizard has stopped using."	q-c11 npc 4304 Quest	Xeen
+43051	"Thank the Gods! You've recovered the crystals. You are truly great adventurers. As a reward, take this: Galvanus, my experiment. The crystals in it turn a blow into spell points. My assistant tested it, until he resigned. Wear it; I have plenty of hammers."	q-c11 npc 4304 Quest	Xeen
 43052	You haven't brought me my Crystals of Piezoelectricity. Perhaps they are in Asp.	q-c11 npc 4304 Quest	Xeen
 43053	"This region is in a lot of danger. First, my sister Carlawna's Scarab of Imaging was stolen, and now my Crystals of Piezoelectricity have been taken. Last night I remembered a story told to me as a boy about a strange machine that produced reptile creatures. This machine could be powered by using Crystals of Piezoelectricity and a Scarab of Imaging. I never gave much validity to the story because a mad wizard told it to me, but now I can't help but think it's true. Get my Crystals back and there will be a reward."	q-c11 npc 4304 Quest	Xeen
 43054	"In the housing, still warm: a cluster of blue crystals that crackle when you touch them. Falagar's, no doubt."	q-c11.crystals text	Xeen
@@ -799,7 +800,7 @@
 44159	"Ah, listeners! Live on time; emit no evil. Lepers repel. Congratulations! I dub thee a member of the Drawkcab! We study the palindrome, the word that reads the same both ways. Brother Reger, outside the walls, will ask you for it."	q-d3 npc 4926 Lesson	Xeen
 44160	"Order wrong the. Otto first, Brother. Lesson one."	q-d3 npc 4926 Lesson	Xeen
 44161	"Pleased to see you, fellow Drawkcabs."	q-d3 npc 4950 Quest	Xeen
-44162	"Correct. You are truly a Drawkcab! Those of you who walk the inner way walk it now as Masters. Backwards, naturally."	q-d3 npc 4950 Quest	Xeen
+44162	"Correct. You are truly a Drawkcab! Those of you who walk the inner way walk it now as Masters. Backwards, naturally. Kai Wu's monastery sent this garb for whoever earned it: the Silent Lotus. Wear it the right way round; I did not, for a year."	q-d3 npc 4950 Quest	Xeen
 44163	"Correct. A Drawkcab truly are you. Masters, though, ready not yet are you. Return when the Queen's castle stands higher."	q-d3 npc 4950 Quest	Xeen
 44164	"There is a word for what the monks of Castleview study. Say it at my door, not in my ear."	q-d3 npc 4950 Quest	Xeen
 44165	Wrong. Go visit the monks of Castleview for enlightenment and return to me when you feel you are ready.	q-d3 npc 4950 Quest	Xeen
@@ -855,18 +856,18 @@
 44327	"Fountain. The water is cool and refreshing, and colder than it looks. (+5 Water resistance, permanent)"	q-d6.fountain_water state 1	Xeen
 44328	The water is cool and refreshing.	q-d6.fountain_body state 0	Xeen
 44329	"Fountain. The water is cool and refreshing, with a bitter end that your stomach decides to like. (+5 Body resistance, permanent)"	q-d6.fountain_body state 1	Xeen
-44350	Five ruby rocks and two gems. Give me an hour. There. Ruby. Mind the edge.	q-d7 npc 4945 Quest	Xeen
+44350	"Five ruby rocks and two gems. Give me an hour. There: a piece of Crimson armour, ruby in every plate. Which piece? Whichever the ruby wanted to be."	q-d7 npc 4945 Quest	Xeen
 44351	"The rocks are fine. The fee is two gems, and you have the rocks."	q-d7 npc 4945 Quest	Xeen
-44352	"With 5 Ruby rocks I will make a weapon or piece of armor for you. The cost is 2 gems. The rocks are in the Gemstone Mines; I'm sorry, but you don't have enough Ruby rocks."	q-d7 npc 4945 Quest	Xeen
-44353	Five emerald rocks and four gems. Emerald steel never dulls. Neither does my invoice.	q-d7 npc 4946 Quest	Xeen
+44352	"With 5 Ruby rocks I will make a piece of armor for you. The cost is 2 gems. The rocks are in the Gemstone Mines; I'm sorry, but you don't have enough Ruby rocks."	q-d7 npc 4945 Quest	Xeen
+44353	"Five emerald rocks and four gems. A piece of the Verdant Sovereign, then. Emerald steel never dulls. Neither does my invoice."	q-d7 npc 4946 Quest	Xeen
 44354	"Rocks, yes. Gems, no. Four gems."	q-d7 npc 4946 Quest	Xeen
-44355	"With 5 Emerald rocks I will make a weapon or piece of armor for you. The cost is 4 gems. I'm sorry, but you don't have enough Emerald rocks. Come back when you do!"	q-d7 npc 4946 Quest	Xeen
-44356	"Five sapphire rocks, six gems. Sapphire keeps you cool under fire. Literally. Don't test it on me."	q-d7 npc 4947 Quest	Xeen
+44355	"With 5 Emerald rocks I will make a piece of armor for you. The cost is 4 gems. I'm sorry, but you don't have enough Emerald rocks. Come back when you do!"	q-d7 npc 4946 Quest	Xeen
+44356	"Five sapphire rocks, six gems. One piece of the Celestial Aegis. Sapphire keeps you cool under fire. Literally. Don't test it on me."	q-d7 npc 4947 Quest	Xeen
 44357	Six gems. Then we talk sapphire.	q-d7 npc 4947 Quest	Xeen
-44358	"With 5 Sapphire rocks I will make a weapon or piece of armor for you. The cost is 6 gems. I'm sorry, but you don't have enough Sapphire rocks. Come back when you do!"	q-d7 npc 4947 Quest	Xeen
-44359	"Five diamonds, ten gems. Diamonds are forever. So was the wait. Here."	q-d7 npc 4948 Quest	Xeen
+44358	"With 5 Sapphire rocks I will make a piece of armor for you. The cost is 6 gems. I'm sorry, but you don't have enough Sapphire rocks. Come back when you do!"	q-d7 npc 4947 Quest	Xeen
+44359	"Five diamonds, ten gems. A piece of the Adamantine Paragon. Diamonds are forever. So was the wait. Here."	q-d7 npc 4948 Quest	Xeen
 44360	Ten gems. Diamonds don't cut themselves.	q-d7 npc 4948 Quest	Xeen
-44361	"With 5 diamonds I can make a weapon or piece of armor for you. The cost is 10 gems. I'm sorry, but you don't have enough diamonds. Come back when you do!"	q-d7 npc 4948 Quest	Xeen
+44361	"With 5 diamonds I can make a piece of armor for you. The cost is 10 gems. I'm sorry, but you don't have enough diamonds. Come back when you do!"	q-d7 npc 4948 Quest	Xeen
 44362	Split and cold. Whatever hatched here was eaten by whatever lives here now.	q-d7.cold_nest text	Xeen
 44363	The mountains are full. Empty them first.	q-d7.god_of_minerals state 0	Xeen
 44364	"The God of Minerals refills the mines for 10,000 gold. Minerals are not cheap. Gods are worse."	q-d7.god_of_minerals state 1	Xeen
@@ -951,6 +952,8 @@
 44604	We will fill your packs with food so that your journey will be without hunger.	q-d12 npc 4953 Help against Alamar	Xeen
 44605	"Smoke rises into the sky as you put the camp to the torch. Among the ashes, the tribe's small hoard of gold."	q-d12.camp text	Xeen
 44606	Ash and blackened tent poles.	q-d12.camp else_text	Xeen
+44607	Yog falls with a roar that the whole vale hears.	q-d12.yog text	Xeen
+44608	"Yog's chainmail, Warbound, lies where he left it. It is very heavy, and somehow still angry."	q-d12.warbound text	Xeen
 44650	Hobstadt wants all. You give two thousand. Hobstadt cannot count past two thousand. Good. Go where you like.	q-d13 npc 5110 Give gold	Xeen
 44651	"That is not all. That is not anything. Give gold, give one, or fight."	q-d13 npc 5110 Give gold	Xeen
 44652	Another troll? Hobstadt take him too. One night. (Morning.) War Troll. Hobstadt has two friends now.	q-d13 npc 5110 Sacrifice one	Xeen
@@ -1303,7 +1306,7 @@
 45950	"Another thief in your company? How useful. Rise, Rogue. Don't touch anything on the way out."	t1-e npc 4404 Promotion	Xeen
 46000	"Another knight in your company. Kneel. ... Rise, Champion of the Darkside. That's the whole ceremony; we lost the trumpets."	t2-a npc 5004 Quest	Xeen
 46001	"The cells are quiet. The guard can sleep in the guardroom again, instead of on the stairs."	t2-a npc 5004 Quest	Xeen
-46002	"Quiet down there. Truly quiet. Those of you who ride and fight as knights: kneel. ... Rise, Champions of the Darkside. The rest of you: the Queen's thanks, and mine."	t2-a npc 5004 Quest	Xeen
+46002	"Quiet down there. Truly quiet. Those of you who ride and fight as knights: kneel. ... Rise, Champions of the Darkside. The rest of you: the Queen's thanks, and mine. And take Dawnbringer from the armoury. The monks who made it meant it for the undead; the guard only ever used it to hold the cell door shut."	t2-a npc 5004 Quest	Xeen
 46003	The liches are still down there. You can hear them filing their nails. On the bars.	t2-a npc 5004 Quest	Xeen
 46004	"When the dungeon came back, so did the liches we locked up in it. We could cage them, never kill them. You could. Clear the cells, and I have a title for the knights among you."	t2-a npc 5004 Quest	Xeen
 46005	"Prisoner list. One Lich, known as Vexor the Black, to be held indefinitely, for the crime of Necromancy. One Lich, known as Clemon the Dead, the same. One Lich, known as Saxar the Permanent, the same. One Lich, known as Morgrath the Grey, the same. One Lich, known as Ulvane the Unrepentant, the same. One Bone Dragon, formerly Iron Vithnipravad, to be held until proper reburial can be arranged. One Bone Dragon, formerly Argonax, the same. One Bone Dragon, formerly Drothnavod the Weighty (A.K.A. Scraps), the same."	t2-a.cells text	Xeen

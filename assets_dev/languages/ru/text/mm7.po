@@ -1010,11 +1010,6 @@ msgstr "Войти в Форт Риверстрайд"
 msgid "Enter Castle Gryphonheart"
 msgstr "Войти в замок Грифонхарт"
 
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-#: assets_dev/worlds/mm7/events/maps/7out03_mmmerge.lua:6
-msgid "Bracada Desert"
-msgstr "Пустыня Бракада"
-
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: assets_dev/worlds/mm7/events/maps/7out04.lua:108 assets_dev/worlds/mm7/events/maps/7out04.lua:427
 msgid "+50 Earth Resistance (Temporary)"
@@ -1520,14 +1515,14 @@ msgid "Enter the Pit"
 msgstr "Войти в Бездну"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:25
+#: assets_dev/worlds/mm7/world.yml:28
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "Волновой Разрушитель возвращен, и Врата Древних открыты. Война за наследие Древних окончена, Хармондейл гордо стоит среди королевств, а Антагрич смотрит навстречу светлому веку."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:30
+#: assets_dev/worlds/mm7/world.yml:33
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""
@@ -1547,6 +1542,10 @@ msgstr "Выпить напиток"
 msgctxt "world:mm7"
 msgid "You Pray"
 msgstr "Вы молитесь"
+
+# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
+#~ msgid "Bracada Desert"
+#~ msgstr "Пустыня Бракада"
 
 # machine translation (Claude), review
 #~ msgid "MMMerge Harmondale scavenger advertisement"

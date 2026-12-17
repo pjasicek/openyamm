@@ -1,6 +1,7 @@
 """Expected-value fight simulator over the harness's engine numbers (out.jsonl + meta.json).
 One solo character against N B-tier monsters of level M that all attack from the first second."""
 import json, math, sys, collections, os
+import power_unit
 
 from simdir import S as _S
 S = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] not in ('', '-') else _S
@@ -13,6 +14,7 @@ rows = {}
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'out.jsonl'
 for line in open(S + '/' + OUT):
     d = json.loads(line); rows[d['id']] = d
+power_unit.check(rows.values(), OUT)
 
 groups = collections.defaultdict(dict)
 for cid, d in rows.items():
@@ -69,7 +71,8 @@ def fight(group, N, potions=False, magic=False):
     attacks = []
     melee_dmg = d0['emp_melee_per_attack']; melee_rec = d0['emp_melee_recovery']
     if build == 'archer':
-        attacks.append(dict(kind='bow', dmg=d0['ranged_dps']*d0['bow_delay_s'], rec=d0['bow_delay_s'], cost=0, aoe=False,
+        attacks.append(dict(kind='bow', dmg=power_unit.per_attack(d0['ranged_dps'], d0['bow_delay_ticks'], d0),
+                            rec=d0['bow_delay_s'], cost=0, aoe=False,
                             leech=d0['leech_ranged']))
     if build == 'dragon' and d0['breath_recovery'] > 0:
         attacks.append(dict(kind='breath', dmg=d0['breath_per_attack'], rec=d0['breath_recovery'], cost=0, aoe=True,
@@ -78,11 +81,11 @@ def fight(group, N, potions=False, magic=False):
         if d.get('spell_recovery_s', 0) <= 0 or d.get('spell_dps', 0) <= 0:
             continue   # not known at this stage (the class has not got the mastery yet)
         if spell in ('Incinerate', 'Light Bolt', 'Fire Bolt', 'Lightning Bolt'):
-            attacks.append(dict(kind=spell, dmg=d['spell_dps']*d['spell_recovery_s'], rec=d['spell_recovery_s'],
-                                cost=d['spell_cost'], aoe=False, leech=d['leech_spell']))
+            attacks.append(dict(kind=spell, dmg=power_unit.per_attack(d['spell_dps'], d['spell_recovery_ticks'], d),
+                                rec=d['spell_recovery_s'], cost=d['spell_cost'], aoe=False, leech=d['leech_spell']))
         if spell == 'Fireball':
-            attacks.append(dict(kind=spell, dmg=d['spell_dps']*d['spell_recovery_s'], rec=d['spell_recovery_s'],
-                                cost=d['spell_cost'], aoe=True, leech=d['leech_spell']))
+            attacks.append(dict(kind=spell, dmg=power_unit.per_attack(d['spell_dps'], d['spell_recovery_ticks'], d),
+                                rec=d['spell_recovery_s'], cost=d['spell_cost'], aoe=True, leech=d['leech_spell']))
     attacks.append(dict(kind='melee', dmg=melee_dmg, rec=melee_rec, cost=0, aoe=False, leech=d0['leech_melee']))
     sp_regen = d0['sp_per_s']
     # assassin energy

@@ -435,7 +435,7 @@ private:
     mutable RuntimeGeometryCache m_runtimeGeometryCache;
 
     std::vector<uint8_t> buildCollisionFaceMask() const;
-    // The runtime cache's monster-only wall mask, or null when this controller has none.
+    // The runtime cache's monster-only wall mask, or null when this controller has none or a flying move resolves.
     const std::vector<uint8_t> *actorBarrierFaceMask() const;
     SweptCollisionRequest buildSweptCollisionRequest(
         const IndoorMoveState &state,
@@ -535,6 +535,9 @@ private:
     ) const;
     IndoorSlopeRule m_slopeRule = IndoorSlopeRule::Actor;
     bool m_blockedByActorBarriers = false;
+    // Set while resolveMove runs a flying move: the monster-only walls hold walkers alone (MM9's flyers do not check
+    // its AIBarrier brushes), so a flyer neither collides with them nor rests on their tops.
+    mutable bool m_resolvingFlyingMove = false;
     std::vector<IndoorActorCollision> m_actorColliders;
     std::vector<IndoorCylinderCollision> m_decorationColliders;
     std::vector<IndoorCylinderCollision> m_spriteObjectColliders;

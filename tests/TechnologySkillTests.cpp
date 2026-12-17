@@ -16,6 +16,7 @@
 #include "game/maps/SaveGame.h"
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
+#include "game/rules/GameRules.h"
 #include "game/tables/HouseTable.h"
 #include "game/StringUtils.h"
 #include "tests/RegressionGameData.h"
@@ -164,7 +165,7 @@ TEST_CASE("technology skills are appended after the classic skill ids")
         "IdentifyMonster", "Armsmaster", "Stealing", "Alchemy", "Learning", "Throwing"};
     const std::vector<std::string> allSkills = allCanonicalSkillNames();
 
-    REQUIRE_EQ(allSkills.size(), 53u);
+    REQUIRE_EQ(allSkills.size(), 57u);
     CHECK(std::equal(classicSkills.begin(), classicSkills.end(), allSkills.begin()));
     CHECK_EQ(FirstTechnologySkillId, 40u);
     CHECK_EQ(skillNameForSkillId(40).value_or(""), "EnergyGuns");
@@ -178,13 +179,17 @@ TEST_CASE("technology skills are appended after the classic skill ids")
     // Arcane Magic, the tenth magic school, came after Implants.
     CHECK_EQ(skillNameForSkillId(ArcaneMagicSkillId).value_or(""), "ArcaneMagic");
     CHECK_EQ(ArcaneMagicSkillId, 49u);
+    // Mandate of the Hive's four schools came after Runes.
+    CHECK_EQ(skillNameForSkillId(HellfireSkillId).value_or(""), "Hellfire");
+    CHECK_EQ(skillNameForSkillId(DominionSkillId).value_or(""), "Dominion");
+    CHECK_EQ(HellfireSkillId, 53u);
     // Summoning, the Summoner layer's school, came after Arcane Magic.
     CHECK_EQ(skillNameForSkillId(SummoningSkillId).value_or(""), "Summoning");
     CHECK_EQ(SummoningSkillId, 50u);
     // Fury and Runes, the advanced_classes layer's, came after Summoning.
     CHECK_EQ(skillNameForSkillId(FurySkillId).value_or(""), "Fury");
     CHECK_EQ(skillNameForSkillId(RunesSkillId).value_or(""), "Runes");
-    CHECK_FALSE(skillNameForSkillId(53).has_value());
+    CHECK_FALSE(skillNameForSkillId(57).has_value());
     CHECK_EQ(canonicalSkillName("Arcane"), "ArcaneMagic");
     CHECK_EQ(canonicalSkillName("arcane"), "ArcaneMagic");
     CHECK_EQ(canonicalSkillName("Arcane Magic"), "ArcaneMagic");
@@ -243,7 +248,7 @@ TEST_CASE("the sheet's skill groups are unchanged and Technology shows only with
         std::vector<std::string>{"LeatherArmor", "ChainArmor", "PlateArmor", "Shield", "Dodging", "Cover", "Retaliation",
             "ManaShield"});
     CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Misc).size(), implantsAvailable() ? 13u : 12u);
-    CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Magic).size(), 16u);
+    CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Magic).size(), 20u);
     CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Technology),
         std::vector<std::string>{"EnergyGuns", "EnergyBlades", "ShieldTech", "Hacking"});
 
@@ -862,6 +867,142 @@ TEST_CASE("an item's InsanityImmunity flag keeps its wearer sane (Xeen's Tranqui
     CHECK(member.magicalConditionImmunities.test(static_cast<size_t>(CharacterCondition::Fear)));
 }
 
+// The engine's items plus a Xeen-style ring (12818) whose item_effects row is `effectRow` (column 0 its id, 1 its
+// profile; the effect columns from 2).
+bool loadItemTableWithEffectRing(ItemTable &table, const std::vector<std::string> &effectRow, std::string &errorMessage)
+{
+    OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1));
+    std::vector<std::vector<std::string>> itemRows =
+        rowsFromText(*assetFileSystem.readTextFile("engine/data_tables/items.txt"));
+    const std::vector<std::vector<std::string>> randomItemRows =
+        rowsFromText(*assetFileSystem.readTextFile("engine/data_tables/random_items.txt"));
+    itemRows.push_back(rowsFromText(
+        "12818\txeen_item_12818\tDominion Ring\t30000\tRing\tMisc\t0\t0\tRelic\t0\tDominion Ring\t0\t0\t0\t0\t0"
+        "\tA ring.\txeen\txeen:item/dominion_ring\t12818\tUnique\t6\t\t\t\txeen:item_effect/dominion_ring\n").front());
+    REQUIRE(table.load(assetFileSystem, itemRows, randomItemRows));
+    return table.loadContentEffectRows({effectRow}, errorMessage);
+}
+
+std::vector<std::string> dominionRingEffectRow(const std::string &flags, const std::string &physicalTakenPercent)
+{
+    std::vector<std::string> row(42);
+    row[0] = "12818";
+    row[1] = "xeen:item_effect/dominion_ring";
+    row[29] = flags;
+    row[41] = physicalTakenPercent;
+    return row;
+}
+
+TEST_CASE("an item's CurseImmunity, DeathImmunity and EradicationImmunity flags (Xeen's Dominion, D-255)")
+{
+    ItemContentEffect effect = {};
+    effect.flags = {"CurseImmunity", "DeathImmunity", "EradicationImmunity"};
+    Character member = {};
+    ItemEnchantRuntime::applyContentEffect(effect, member, WeaponDamageScope::AllAttacks);
+    CHECK(member.magicalConditionImmunities.test(static_cast<size_t>(CharacterCondition::Cursed)));
+    CHECK(member.magicalConditionImmunities.test(static_cast<size_t>(CharacterCondition::Dead)));
+    CHECK(member.magicalConditionImmunities.test(static_cast<size_t>(CharacterCondition::Eradicated)));
+    CHECK_FALSE(member.magicalConditionImmunities.test(static_cast<size_t>(CharacterCondition::Insane)));
+
+    // The table takes them in effect_flags.
+    ItemTable table = {};
+    std::string errorMessage;
+    REQUIRE_MESSAGE(loadItemTableWithEffectRing(table,
+                        dominionRingEffectRow("CurseImmunity|DeathImmunity|EradicationImmunity", ""), errorMessage),
+        errorMessage);
+    CHECK_EQ(table.get(12818)->contentEffect.flags.size(), 3u);
+}
+
+TEST_CASE("a DeathImmunity wearer refuses an inflicted death but still dies at zero hit points (D-255)")
+{
+    ItemTable table = {};
+    std::string errorMessage;
+    REQUIRE_MESSAGE(loadItemTableWithEffectRing(
+                        table, dominionRingEffectRow("DeathImmunity|EradicationImmunity", ""), errorMessage),
+        errorMessage);
+    const auto wearer = [&table]()
+    {
+        Party party = makeParty({makeMember("Ada", "Knight")}, 0);
+        party.setItemTable(&table);
+        party.setItemEnchantTables(&gameData().standardItemEnchantTable, &gameData().specialItemEnchantTable);
+        std::optional<InventoryItem> held;
+        REQUIRE(party.tryEquipItemOnMember(0, EquipmentSlot::Ring1,
+            ItemGenerator::makeInventoryItem(12818, table, ItemGenerationMode::Generic), std::nullopt, false, held));
+        REQUIRE(party.hasMemberConditionImmunity(0, CharacterCondition::Dead));
+        REQUIRE(party.hasMemberConditionImmunity(0, CharacterCondition::Eradicated));
+        return party;
+    };
+    const auto has = [](const Party &party, CharacterCondition condition)
+    {
+        return party.members()[0].conditions.test(static_cast<size_t>(condition));
+    };
+
+    // A monster's death touch, a spell, an event: refused.
+    Party touched = wearer();
+    CHECK_FALSE(touched.applyBlockableMemberCondition(0, CharacterCondition::Dead, 10.0f));
+    CHECK_FALSE(touched.applyMemberCondition(0, CharacterCondition::Eradicated));
+    CHECK_FALSE(has(touched, CharacterCondition::Dead));
+    CHECK_FALSE(has(touched, CharacterCondition::Eradicated));
+
+    // Hit points lost below the death line kill the wearer all the same.
+    Party struck = wearer();
+    struck.applyDamageToMember(0, 10000, "");
+    CHECK(has(struck, CharacterCondition::Dead));
+
+    // So do the originals' unblockable deaths (going without rest, a potion's explosion, a genie lamp).
+    Party exploded = wearer();
+    CHECK(exploded.applyPotionExplosionToMember(0, 4));
+    CHECK(has(exploded, CharacterCondition::Eradicated));
+}
+
+TEST_CASE("item_effects physical_damage_taken_pct scales monsters' physical hits in Standard (Dominion, D-255)")
+{
+    ItemTable table = {};
+    std::string errorMessage;
+    REQUIRE_MESSAGE(loadItemTableWithEffectRing(table, dominionRingEffectRow("", "-25"), errorMessage), errorMessage);
+    CHECK_EQ(table.get(12818)->contentEffect.physicalDamageTakenPercent, -25);
+
+    // A table written before the column loads with none.
+    ItemTable older = {};
+    std::vector<std::string> shortRow = dominionRingEffectRow("", "");
+    shortRow.resize(41);
+    REQUIRE_MESSAGE(loadItemTableWithEffectRing(older, shortRow, errorMessage), errorMessage);
+    CHECK_EQ(older.get(12818)->contentEffect.physicalDamageTakenPercent, 0);
+
+    Character plain = {};
+    Character warded = {};
+    ItemEnchantRuntime::applyContentEffect(table.get(12818)->contentEffect, warded, WeaponDamageScope::AllAttacks);
+    CHECK_EQ(warded.physicalDamageTakenMultiplier, doctest::Approx(0.75f));
+    Character immune = {};
+    ItemContentEffect beyond = {};
+    beyond.physicalDamageTakenPercent = -150;
+    ItemEnchantRuntime::applyContentEffect(beyond, immune, WeaponDamageScope::AllAttacks);
+    CHECK_EQ(immune.physicalDamageTakenMultiplier, doctest::Approx(0.0f));
+
+    const auto taken = [](const Character &character, CombatDamageType type, bool monsterAttack)
+    {
+        std::mt19937 rng(3);
+        CharacterDamageHit hit = {};
+        hit.amount = 100;
+        hit.type = type;
+        hit.pCharacter = &character;
+        hit.pItemTable = &gameData().itemTable;
+        hit.pStandardItemEnchantTable = &gameData().standardItemEnchantTable;
+        hit.pSpecialItemEnchantTable = &gameData().specialItemEnchantTable;
+        hit.monsterAttack = monsterAttack;
+        hit.pRng = &rng;
+        return standardGameRules().combat.damageToCharacter(hit);
+    };
+    REQUIRE_EQ(taken(plain, CombatDamageType::Physical, true), 100);
+    CHECK_EQ(taken(warded, CombatDamageType::Physical, true), 75);
+    CHECK_EQ(taken(immune, CombatDamageType::Physical, true), 0);
+    // Only a monster's physical hit: a fall and a fire bolt keep their damage.
+    CHECK_EQ(taken(warded, CombatDamageType::Physical, false), taken(plain, CombatDamageType::Physical, false));
+    CHECK_EQ(taken(warded, CombatDamageType::Fire, true), taken(plain, CombatDamageType::Fire, true));
+}
+
 TEST_CASE("characters age with the calendar and with magical ageing (OY-349)")
 {
     Party party = makeParty({makeMember("Ada", "Knight")}, 0);
@@ -954,6 +1095,36 @@ TEST_CASE("vendor stock gated by the world's objectives: a tiered lane shows wha
     CHECK(shown(0) == std::vector<uint32_t>{1, 2, 1, 2, 1, 2, 1, 2});
     CHECK(shown(3) == std::vector<uint32_t>{1, 2, 3, 1, 2, 3, 1, 2});
     CHECK(shown(7) == std::vector<uint32_t>{1, 2, 3, 4, 1, 2, 3, 4});
+
+    // A ledger (it scrolls) lists every earned row once, in page and slot order.
+    std::vector<std::string> ledgerRow = vendorRow;
+    ledgerRow[0] = "9451";
+    ledgerRow[2] = "9451";
+    ledgerRow[3] = "hesper:vendor/9451";
+    ledgerRow.resize(35);
+    ledgerRow[34] = "Ledger";
+    std::vector<std::vector<std::string>> ledgerStock;
+    const std::array<std::pair<uint32_t, uint32_t>, 4> tiers = {{{1, 0}, {2, 0}, {3, 1}, {4, 2}}};
+    for (size_t slot = 0; slot < tiers.size(); ++slot)
+    {
+        ledgerStock.push_back({"9451", "standard", "0", std::to_string(slot), std::to_string(tiers[slot].first), "1",
+            "1", "0", "0", "0", "1", std::to_string(tiers[slot].second)});
+    }
+    HouseTable ledgerTable;
+    REQUIRE_MESSAGE(ledgerTable.appendVendorRows({ledgerRow}, {{"9451", "hesper", "9451", "0"}}, ledgerStock, error),
+        error);
+    const HouseEntry *pLedger = ledgerTable.get(9451);
+    REQUIRE(pLedger != nullptr);
+    Party party = makeParty({makeMember("Ada", "Knight")}, 0);
+    party.setObjectiveQBits({100040, 100041});
+    party.campaign().setQuestBit(100040, true);
+    std::vector<uint32_t> ids;
+    for (const InventoryItem &item : HouseServiceRuntime::ensureStock(party, ItemTable{}, StandardItemEnchantTable{},
+             SpecialItemEnchantTable{}, *pLedger, 0.0f, HouseStockMode::ShopStandard))
+    {
+        ids.push_back(item.objectDescriptionId);
+    }
+    CHECK(ids == std::vector<uint32_t>{1, 2, 3});
 }
 
 TEST_CASE("a world's curated enchantment pool: its loot rolls only the enchantments it lists, special by class")

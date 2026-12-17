@@ -1,0 +1,37 @@
+# F104 (2026-12-17 player review, X1 p062 [-10557, -7821, 629] "monster is stuck on the shield"): a skeleton by
+# thing:sign_forest, a diagonal board on a post (BModel [-10786..-10545, -9762..-9521]; not 7dec11, a dirt mound 750
+# from the pin). Two Skeletons (11240) south of the board, the party 540 north of it, turn-based, solo: both come round
+# the board and stand in their melee reach (307.2 + 48). On the game of 2026-12-17 11:54 both stand within 370 after 12
+# turns; on the 11:38 game one stayed at the board's north-east corner, 427 off, held between the board and the other
+# skeleton (outdoor walkers at radius 40, the actor's own route round a BModel corner): kept as the record of it.
+#   build/game/openyamm --headless-run-scenario tests/scenarios/xeen/x1_p062_skeletons_sign.yml --scenario-no-color
+id: xeen.f104.x1_p062_skeletons_sign
+title: "F104: X1 skeletons come round the forest sign board to the party (xeen_x1.odm)"
+world: xeen
+mode: faithful
+tags: [xeen, ai, movement, turn_based, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_x1.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Gryz, class: Knight, level: 65, skills: [], equipment: {}}
+  - note:
+      text: X1's opening message is a modal message that stops the world; it is read and closed first.
+  - advance_runtime: {seconds: 3, present_dialogs: true}
+  - press_action: {action: escape, expect_before: {dialog: {active: true}}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: xeen_x1.odm, x: -10665, y: -9100, z: 640, yaw: 4.71, pitch: 0}
+  - clear_hostiles: {radius: 40000}
+  - advance_runtime: {seconds: 0.2}
+  - spawn_actor: {monster_id: 11240, x: -10690, y: -10150, z: 640}
+  - spawn_actor: {monster_id: 11240, x: -10600, y: -10100, z: 640}
+  - advance_runtime: {seconds: 0.2}
+  - press_action: combat
+  - assert: {turn_based: {active: true}}
+  - turn_based_turns: {count: 12}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: -10665, y: -9100, max_distance: 370}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last, near: {x: -10665, y: -9100, max_distance: 370}, report_state: true}}

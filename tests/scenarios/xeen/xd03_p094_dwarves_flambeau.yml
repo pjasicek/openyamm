@@ -1,0 +1,39 @@
+# F104 (2026-12-17 player review, XD-03 p094 [4127, 3238, -512] yaw 2.4 "they are stuck. The props get them stuck.",
+# the picture: a Mad Dwarf pressed against a flambeau at the furnace hall's north doorway). deco:flambeau_far_2
+# (flamb00, radius 30 at [3484, 3728]) stands 61 clear of the doorway's east jamb corner (3584, 3776) and in the way
+# of a walker coming out of the north hall (sector 17) towards the lava bank. A Mad Dwarf (11050, radius 48) meets it
+# nearly head on; its slide leads to the jamb corner, too narrow to pass (probably D-208's detour,
+# IndoorMovementController.cpp roundColliderDetour, then sends it back round the far side and its next step walks it
+# into the flambeau again). On the 2026-12-17 game it walks in place at (3435, 3789), touching the flambeau, facing
+# the party 884 away, for good (real time and turn-based alike). Spawned 160 further south ([3400, 3750]) it comes
+# round and strikes from about 350.
+# Fix (data, devdocs/xeen/briefs/xd03/L4/objects.yml, deco:flambeau_far_2 and its light:flambeau_4):
+# [3484, 3728] -> [3420, 3700], 151 clear of the jamb corner (tools/xeen/check_prop_slots.py slot.wall). After 15 s
+# of real time the dwarf stands within 400 of the party. Fails on the installed map of 2026-12-17.
+#   build/game/openyamm --headless-run-scenario tests/scenarios/xeen/xd03_p094_dwarves_flambeau.yml --scenario-no-color
+id: xeen.f104.xd03_p094_dwarves_flambeau
+title: "F104: a Mad Dwarf comes out of the north doorway past the flambeau to the party (xeen_xd03.blv)"
+world: xeen
+mode: faithful
+tags: [xeen, ai, movement, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_xd03.blv
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Gryz, class: Knight, level: 65, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "wait(1); for _ = 1, 3 do if not close() then break end end"}
+  # The player's spot on the lava bank, looking at the doorway.
+  - set_pose: {map: xeen_xd03.blv, x: 4127.0, y: 3238.3, z: -512.0, yaw: 2.4, pitch: 0}
+  - clear_hostiles: {radius: 40000}
+  - advance_runtime: {seconds: 0.2}
+  - spawn_actor: {monster_id: 11050, x: 3300, y: 3950, z: -512}
+  - advance_runtime: {seconds: 5}
+  - assert: {actor_visible: {actor_index: last, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, near: {x: 4127, y: 3238, max_distance: 400}, report_state: true}}

@@ -1981,10 +1981,6 @@ msgstr ""
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr ""
 
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
-msgid "Directives"
-msgstr ""
-
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:60
 msgid ""
 "Gate secured. Four regions of Kreegan, one brood, and you. Start with the crucible in Ashgate."

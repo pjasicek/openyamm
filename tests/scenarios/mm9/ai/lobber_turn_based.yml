@@ -1,0 +1,22 @@
+id: mm9.ai.lobber_turn_based
+title: An MM9 Lobber launches pods as its turn-based action, its wait run by the turns' world time
+world: mm9
+mode: faithful
+tags: [mm9, actors, ai, arena, turn_based]
+steps:
+  - note:
+      text: >-
+        Ruling Q1 of pin archive p11: MM9's loops do not run in turn-based combat, so a Lobber only ever shot there.
+        Now its granted action is a pod while it may lob (fewer than five alive, fewer than pod_total launched, its
+        5-10 s wait run by the world time of completed turns).
+  - new_game_flow:
+      start_map: thearena.blv
+  - ai_arena: {path: lobber_pod_total.arena.yml}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: combat
+  - turn_based_turns: {count: 20, max_seconds: 180}
+  - assert: {turn_based: {active: true}}
+  - ai_trace_dump: {arena_monster: 0, decisions_only: true}
+  - assert:
+      ai_trace: {arena_monster: 0, decision: pod_launch, min_count: 2, max_count: 5}
+  - assert: {actor_count: {monster_id: 9084, min: 2, max: 5}}

@@ -1,0 +1,11 @@
+A surge of feral power: a fast rising pulse of energy, two strong heartbeat thumps, a fierce rushing swell ending in a short punchy flare. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -9
+score_bias: power

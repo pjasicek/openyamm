@@ -317,9 +317,10 @@ bool parseWorldProjectileObjectBindings(
                 error = error.empty() ? context + ": expected a binding map" : error;
                 return false;
             }
-            if (binding.flight.empty() || binding.impact.empty())
+            // An object that never flies (a spell's strike on a creature, Kreegan Pyre) names only its impact.
+            if (binding.impact.empty())
             {
-                error = context + ": an object binding names a flight and an impact effect";
+                error = context + ": an object binding names an impact effect";
                 return false;
             }
             if (bindings.containsObject(objectName))
@@ -371,9 +372,9 @@ bool parseProjectileEffectBindings(
                     error = error.empty() ? context + ": expected a binding map" : error;
                     return false;
                 }
-                if (binding.flight.empty() || binding.impact.empty())
+                if (binding.impact.empty())
                 {
-                    error = context + ": an object binding names a flight and an impact effect";
+                    error = context + ": an object binding names an impact effect";
                     return false;
                 }
                 bindings.setObject(objectName, std::move(binding));

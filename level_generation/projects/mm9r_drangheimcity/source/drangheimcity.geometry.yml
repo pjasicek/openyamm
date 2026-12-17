@@ -18,51 +18,16 @@
  },
  "materials": [
   {
-   "id": "sky04",
-   "source_material": "sky04",
-   "texture": "sky04",
-   "texture_width": 512,
-   "texture_height": 512
-  },
-  {
-   "id": "THJOKC1XMK",
-   "source_material": "THJOKC1XMK",
-   "texture": "THJOKC1XMK",
+   "id": "THJOCO2Z9G",
+   "source_material": "THJOCO2Z9G",
+   "texture": "THJOCO2Z9G",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "THJOCKUY0Y",
-   "source_material": "THJOCKUY0Y",
-   "texture": "THJOCKUY0Y",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJO3573PD",
-   "source_material": "THJO3573PD",
-   "texture": "THJO3573PD",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "REGMJ007A9",
-   "source_material": "REGMJ007A9",
-   "texture": "REGMJ007A9",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJO44ZTOM",
-   "source_material": "THJO44ZTOM",
-   "texture": "THJO44ZTOM",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOXAA44B",
-   "source_material": "THJOXAA44B",
-   "texture": "THJOXAA44B",
+   "id": "THJO4XGSLD",
+   "source_material": "THJO4XGSLD",
+   "texture": "THJO4XGSLD",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -74,90 +39,6 @@
    "texture_height": 64
   },
   {
-   "id": "DOOK9R0F95",
-   "source_material": "DOOK9R0F95",
-   "texture": "DOOK9R0F95",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOXNRGRI",
-   "source_material": "THJOXNRGRI",
-   "texture": "THJOXNRGRI",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "BENC25QRWI",
-   "source_material": "BENC25QRWI",
-   "texture": "BENC25QRWI",
-   "texture_width": 64,
-   "texture_height": 64
-  },
-  {
-   "id": "DBLA1LE2LC",
-   "source_material": "DBLA1LE2LC",
-   "texture": "DBLA1LE2LC",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "KLUSGCF6M3",
-   "source_material": "KLUSGCF6M3",
-   "texture": "KLUSGCF6M3",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJO5YIZ06",
-   "source_material": "THJO5YIZ06",
-   "texture": "THJO5YIZ06",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOZZ6Y06",
-   "source_material": "THJOZZ6Y06",
-   "texture": "THJOZZ6Y06",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOHDLFEJ",
-   "source_material": "THJOHDLFEJ",
-   "texture": "THJOHDLFEJ",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "ASHWC9K8KR",
-   "source_material": "ASHWC9K8KR",
-   "texture": "ASHWC9K8KR",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOMMVUBZ",
-   "source_material": "THJOMMVUBZ",
-   "texture": "THJOMMVUBZ",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THROUO7M8B",
-   "source_material": "THROUO7M8B",
-   "texture": "THROUO7M8B",
-   "texture_width": 256,
-   "texture_height": 256
-  },
-  {
-   "id": "THJO4XGSLD",
-   "source_material": "THJO4XGSLD",
-   "texture": "THJO4XGSLD",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
    "id": "RWOOMBH4KX",
    "source_material": "RWOOMBH4KX",
    "texture": "RWOOMBH4KX",
@@ -165,135 +46,44 @@
    "texture_height": 256
   },
   {
-   "id": "STUR8FPUII",
-   "source_material": "STUR8FPUII",
-   "texture": "STUR8FPUII",
+   "id": "THJOVA2WD7",
+   "source_material": "THJOVA2WD7",
+   "texture": "THJOVA2WD7",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "DRAN1IHBG3",
-   "source_material": "DRAN1IHBG3",
-   "texture": "DRAN1IHBG3",
+   "id": "THJO8X5SX0",
+   "source_material": "THJO8X5SX0",
+   "texture": "THJO8X5SX0",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "STURXVOR0T",
-   "source_material": "STURXVOR0T",
-   "texture": "STURXVOR0T",
-   "texture_width": 256,
-   "texture_height": 256
-  },
-  {
-   "id": "DRAN6MYOPQ",
-   "source_material": "DRAN6MYOPQ",
-   "texture": "DRAN6MYOPQ",
+   "id": "THJOXAA44B",
+   "source_material": "THJOXAA44B",
+   "texture": "THJOXAA44B",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "THRO4OOC83",
-   "source_material": "THRO4OOC83",
-   "texture": "THRO4OOC83",
-   "texture_width": 256,
-   "texture_height": 256
+   "id": "SPIK67HFER",
+   "source_material": "SPIK67HFER",
+   "texture": "SPIK67HFER",
+   "texture_width": 64,
+   "texture_height": 128
+  },
+  {
+   "id": "WIND41JATM",
+   "source_material": "WIND41JATM",
+   "texture": "WIND41JATM",
+   "texture_width": 128,
+   "texture_height": 128
   },
   {
    "id": "DRANDTKL9O",
    "source_material": "DRANDTKL9O",
    "texture": "DRANDTKL9O",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "TRAI6437MJ",
-   "source_material": "TRAI6437MJ",
-   "texture": "TRAI6437MJ",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "RIVEWCYVK1",
-   "source_material": "RIVEWCYVK1",
-   "texture": "RIVEWCYVK1",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "RUIN9XACJ2",
-   "source_material": "RUIN9XACJ2",
-   "texture": "RUIN9XACJ2",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "FROSUFE58J",
-   "source_material": "FROSUFE58J",
-   "texture": "FROSUFE58J",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "FROS19SSR6",
-   "source_material": "FROS19SSR6",
-   "texture": "FROS19SSR6",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "ASHC8RLG33",
-   "source_material": "ASHC8RLG33",
-   "texture": "ASHC8RLG33",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THROI96JO3",
-   "source_material": "THROI96JO3",
-   "texture": "THROI96JO3",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "CHAIF3VQ5B",
-   "source_material": "CHAIF3VQ5B",
-   "texture": "CHAIF3VQ5B",
-   "texture_width": 64,
-   "texture_height": 64
-  },
-  {
-   "id": "THJONBWR6Q",
-   "source_material": "THJONBWR6Q",
-   "texture": "THJONBWR6Q",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJO6WYX9K",
-   "source_material": "THJO6WYX9K",
-   "texture": "THJO6WYX9K",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOYLWUDD",
-   "source_material": "THJOYLWUDD",
-   "texture": "THJOYLWUDD",
-   "texture_width": 256,
-   "texture_height": 256
-  },
-  {
-   "id": "THJO7YKBNP",
-   "source_material": "THJO7YKBNP",
-   "texture": "THJO7YKBNP",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOOKGSQ6",
-   "source_material": "THJOOKGSQ6",
-   "texture": "THJOOKGSQ6",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -319,6 +109,118 @@
    "texture_height": 128
   },
   {
+   "id": "CHAIF3VQ5B",
+   "source_material": "CHAIF3VQ5B",
+   "texture": "CHAIF3VQ5B",
+   "texture_width": 64,
+   "texture_height": 64
+  },
+  {
+   "id": "THROUO7M8B",
+   "source_material": "THROUO7M8B",
+   "texture": "THROUO7M8B",
+   "texture_width": 256,
+   "texture_height": 256
+  },
+  {
+   "id": "THRO4OOC83",
+   "source_material": "THRO4OOC83",
+   "texture": "THRO4OOC83",
+   "texture_width": 256,
+   "texture_height": 256
+  },
+  {
+   "id": "DUNG8UJJNP",
+   "source_material": "DUNG8UJJNP",
+   "texture": "DUNG8UJJNP",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "STURTUFF78",
+   "source_material": "STURTUFF78",
+   "texture": "STURTUFF78",
+   "texture_width": 256,
+   "texture_height": 256
+  },
+  {
+   "id": "THJOXNRGRI",
+   "source_material": "THJOXNRGRI",
+   "texture": "THJOXNRGRI",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJON9HSLY",
+   "source_material": "THJON9HSLY",
+   "texture": "THJON9HSLY",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOHYYF9U",
+   "source_material": "THJOHYYF9U",
+   "texture": "THJOHYYF9U",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "STUR8FPUII",
+   "source_material": "STUR8FPUII",
+   "texture": "STUR8FPUII",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "STUC28EWLC",
+   "source_material": "STUC28EWLC",
+   "texture": "STUC28EWLC",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "STUCROUGK2",
+   "source_material": "STUCROUGK2",
+   "texture": "STUCROUGK2",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOVO6JBJ",
+   "source_material": "THJOVO6JBJ",
+   "texture": "THJOVO6JBJ",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOM1VT9B",
+   "source_material": "THJOM1VT9B",
+   "texture": "THJOM1VT9B",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOXE9P56",
+   "source_material": "THJOXE9P56",
+   "texture": "THJOXE9P56",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOSZLKBZ",
+   "source_material": "THJOSZLKBZ",
+   "texture": "THJOSZLKBZ",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "DRAN1IHBG3",
+   "source_material": "DRAN1IHBG3",
+   "texture": "DRAN1IHBG3",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "TRAI0CM0OE",
    "source_material": "TRAI0CM0OE",
    "texture": "TRAI0CM0OE",
@@ -333,6 +235,13 @@
    "texture_height": 128
   },
   {
+   "id": "THJO2OFJIN",
+   "source_material": "THJO2OFJIN",
+   "texture": "THJO2OFJIN",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "DARK1V1JE6",
    "source_material": "DARK1V1JE6",
    "texture": "DARK1V1JE6",
@@ -340,9 +249,37 @@
    "texture_height": 128
   },
   {
+   "id": "THJOYLWUDD",
+   "source_material": "THJOYLWUDD",
+   "texture": "THJOYLWUDD",
+   "texture_width": 256,
+   "texture_height": 256
+  },
+  {
+   "id": "FROS19SSR6",
+   "source_material": "FROS19SSR6",
+   "texture": "FROS19SSR6",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "STUR9MH3QU",
    "source_material": "STUR9MH3QU",
    "texture": "STUR9MH3QU",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "STURXVOR0T",
+   "source_material": "STURXVOR0T",
+   "texture": "STURXVOR0T",
+   "texture_width": 256,
+   "texture_height": 256
+  },
+  {
+   "id": "THJO5LFMMI",
+   "source_material": "THJO5LFMMI",
+   "texture": "THJO5LFMMI",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -368,9 +305,23 @@
    "texture_height": 128
   },
   {
+   "id": "FORT362YNH",
+   "source_material": "FORT362YNH",
+   "texture": "FORT362YNH",
+   "texture_width": 256,
+   "texture_height": 256
+  },
+  {
    "id": "THJOUPY3ZA",
    "source_material": "THJOUPY3ZA",
    "texture": "THJOUPY3ZA",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "DRAN6MYOPQ",
+   "source_material": "DRAN6MYOPQ",
+   "texture": "DRAN6MYOPQ",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -379,13 +330,6 @@
    "source_material": "STURFPAXNN",
    "texture": "STURFPAXNN",
    "texture_width": 512,
-   "texture_height": 256
-  },
-  {
-   "id": "STURTUFF78",
-   "source_material": "STURTUFF78",
-   "texture": "STURTUFF78",
-   "texture_width": 256,
    "texture_height": 256
   },
   {
@@ -431,13 +375,6 @@
    "texture_height": 128
   },
   {
-   "id": "BENCWNCQAS",
-   "source_material": "BENCWNCQAS",
-   "texture": "BENCWNCQAS",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
    "id": "TRAIQK55M4",
    "source_material": "TRAIQK55M4",
    "texture": "TRAIQK55M4",
@@ -448,13 +385,6 @@
    "id": "STURAU4GDG",
    "source_material": "STURAU4GDG",
    "texture": "STURAU4GDG",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOHYYF9U",
-   "source_material": "THJOHYYF9U",
-   "texture": "THJOHYYF9U",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -480,76 +410,6 @@
    "texture_height": 128
   },
   {
-   "id": "THJO8KIDNO",
-   "source_material": "THJO8KIDNO",
-   "texture": "THJO8KIDNO",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJO7RSO44",
-   "source_material": "THJO7RSO44",
-   "texture": "THJO7RSO44",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "SPIK67HFER",
-   "source_material": "SPIK67HFER",
-   "texture": "SPIK67HFER",
-   "texture_width": 64,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOVA2WD7",
-   "source_material": "THJOVA2WD7",
-   "texture": "THJOVA2WD7",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "STUCROUGK2",
-   "source_material": "STUCROUGK2",
-   "texture": "STUCROUGK2",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "STUC28EWLC",
-   "source_material": "STUC28EWLC",
-   "texture": "STUC28EWLC",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOVO6JBJ",
-   "source_material": "THJOVO6JBJ",
-   "texture": "THJOVO6JBJ",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOM1VT9B",
-   "source_material": "THJOM1VT9B",
-   "texture": "THJOM1VT9B",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOXE9P56",
-   "source_material": "THJOXE9P56",
-   "texture": "THJOXE9P56",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "FORT362YNH",
-   "source_material": "FORT362YNH",
-   "texture": "FORT362YNH",
-   "texture_width": 256,
-   "texture_height": 256
-  },
-  {
    "id": "THJOC0S9OU",
    "source_material": "THJOC0S9OU",
    "texture": "THJOC0S9OU",
@@ -557,9 +417,100 @@
    "texture_height": 128
   },
   {
+   "id": "BENC25QRWI",
+   "source_material": "BENC25QRWI",
+   "texture": "BENC25QRWI",
+   "texture_width": 64,
+   "texture_height": 64
+  },
+  {
+   "id": "THJOOKGSQ6",
+   "source_material": "THJOOKGSQ6",
+   "texture": "THJOOKGSQ6",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "RIVEWCYVK1",
+   "source_material": "RIVEWCYVK1",
+   "texture": "RIVEWCYVK1",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "FROSUFE58J",
+   "source_material": "FROSUFE58J",
+   "texture": "FROSUFE58J",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOJ5RW2P",
+   "source_material": "THJOJ5RW2P",
+   "texture": "THJOJ5RW2P",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THROI96JO3",
+   "source_material": "THROI96JO3",
+   "texture": "THROI96JO3",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJO6WYX9K",
+   "source_material": "THJO6WYX9K",
+   "texture": "THJO6WYX9K",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "STURI2CRMO",
+   "source_material": "STURI2CRMO",
+   "texture": "STURI2CRMO",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THROLYUAWV",
+   "source_material": "THROLYUAWV",
+   "texture": "THROLYUAWV",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJONBWR6Q",
+   "source_material": "THJONBWR6Q",
+   "texture": "THJONBWR6Q",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJO7YKBNP",
+   "source_material": "THJO7YKBNP",
+   "texture": "THJO7YKBNP",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJO8KIDNO",
+   "source_material": "THJO8KIDNO",
+   "texture": "THJO8KIDNO",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "THJO4BIEQU",
    "source_material": "THJO4BIEQU",
    "texture": "THJO4BIEQU",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOKC1XMK",
+   "source_material": "THJOKC1XMK",
+   "texture": "THJOKC1XMK",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -578,9 +529,9 @@
    "texture_height": 128
   },
   {
-   "id": "THJOCO2Z9G",
-   "source_material": "THJOCO2Z9G",
-   "texture": "THJOCO2Z9G",
+   "id": "STURVHKJJK",
+   "source_material": "STURVHKJJK",
+   "texture": "STURVHKJJK",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -592,6 +543,13 @@
    "texture_height": 128
   },
   {
+   "id": "THJOAR0EXG",
+   "source_material": "THJOAR0EXG",
+   "texture": "THJOAR0EXG",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "THJORY8Y1W",
    "source_material": "THJORY8Y1W",
    "texture": "THJORY8Y1W",
@@ -599,9 +557,51 @@
    "texture_height": 128
   },
   {
+   "id": "THJO4AK6BC",
+   "source_material": "THJO4AK6BC",
+   "texture": "THJO4AK6BC",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THROH1YS90",
+   "source_material": "THROH1YS90",
+   "texture": "THROH1YS90",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "THJO72GLLY",
    "source_material": "THJO72GLLY",
    "texture": "THJO72GLLY",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOSUFHKI",
+   "source_material": "THJOSUFHKI",
+   "texture": "THJOSUFHKI",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOXTX7KH",
+   "source_material": "THJOXTX7KH",
+   "texture": "THJOXTX7KH",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "ASHWC9K8KR",
+   "source_material": "ASHWC9K8KR",
+   "texture": "ASHWC9K8KR",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOMMVUBZ",
+   "source_material": "THJOMMVUBZ",
+   "texture": "THJOMMVUBZ",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -627,142 +627,30 @@
    "texture_height": 128
   },
   {
-   "id": "TRAIUGLI2Q",
-   "source_material": "TRAIUGLI2Q",
-   "texture": "TRAIUGLI2Q",
+   "id": "REFIODS5S6",
+   "source_material": "REFIODS5S6",
+   "texture": "REFIODS5S6",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "THJO2VLG4N",
-   "source_material": "THJO2VLG4N",
-   "texture": "THJO2VLG4N",
+   "id": "THJOFT37IE",
+   "source_material": "THJOFT37IE",
+   "texture": "THJOFT37IE",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "STUREK2AUQ",
-   "source_material": "STUREK2AUQ",
-   "texture": "STUREK2AUQ",
+   "id": "THJO8KIBBG",
+   "source_material": "THJO8KIBBG",
+   "texture": "THJO8KIBBG",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "DRAN7KSA90",
-   "source_material": "DRAN7KSA90",
-   "texture": "DRAN7KSA90",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJO67D3JX",
-   "source_material": "THJO67D3JX",
-   "texture": "THJO67D3JX",
-   "texture_width": 256,
-   "texture_height": 256
-  },
-  {
-   "id": "DRANX5U4W3",
-   "source_material": "DRANX5U4W3",
-   "texture": "DRANX5U4W3",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJO8X5SX0",
-   "source_material": "THJO8X5SX0",
-   "texture": "THJO8X5SX0",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "WIND41JATM",
-   "source_material": "WIND41JATM",
-   "texture": "WIND41JATM",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "DUNG8UJJNP",
-   "source_material": "DUNG8UJJNP",
-   "texture": "DUNG8UJJNP",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJON9HSLY",
-   "source_material": "THJON9HSLY",
-   "texture": "THJON9HSLY",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOSZLKBZ",
-   "source_material": "THJOSZLKBZ",
-   "texture": "THJOSZLKBZ",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJO2OFJIN",
-   "source_material": "THJO2OFJIN",
-   "texture": "THJO2OFJIN",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJO5LFMMI",
-   "source_material": "THJO5LFMMI",
-   "texture": "THJO5LFMMI",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOJ5RW2P",
-   "source_material": "THJOJ5RW2P",
-   "texture": "THJOJ5RW2P",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "STURI2CRMO",
-   "source_material": "STURI2CRMO",
-   "texture": "STURI2CRMO",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THROLYUAWV",
-   "source_material": "THROLYUAWV",
-   "texture": "THROLYUAWV",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "STURVHKJJK",
-   "source_material": "STURVHKJJK",
-   "texture": "STURVHKJJK",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOAR0EXG",
-   "source_material": "THJOAR0EXG",
-   "texture": "THJOAR0EXG",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOXTX7KH",
-   "source_material": "THJOXTX7KH",
-   "texture": "THJOXTX7KH",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOMSOMEK",
-   "source_material": "THJOMSOMEK",
-   "texture": "THJOMSOMEK",
+   "id": "THJOHDLFEJ",
+   "source_material": "THJOHDLFEJ",
+   "texture": "THJOHDLFEJ",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -774,9 +662,72 @@
    "texture_height": 128
   },
   {
+   "id": "THJO7RSO44",
+   "source_material": "THJO7RSO44",
+   "texture": "THJO7RSO44",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJO5YIZ06",
+   "source_material": "THJO5YIZ06",
+   "texture": "THJO5YIZ06",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOCKUY0Y",
+   "source_material": "THJOCKUY0Y",
+   "texture": "THJOCKUY0Y",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOMSOMEK",
+   "source_material": "THJOMSOMEK",
+   "texture": "THJOMSOMEK",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJO3573PD",
+   "source_material": "THJO3573PD",
+   "texture": "THJO3573PD",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "THJO8X5OPQ",
    "source_material": "THJO8X5OPQ",
    "texture": "THJO8X5OPQ",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "TRAIUGLI2Q",
+   "source_material": "TRAIUGLI2Q",
+   "texture": "TRAIUGLI2Q",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "REGMJ007A9",
+   "source_material": "REGMJ007A9",
+   "texture": "REGMJ007A9",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJO44ZTOM",
+   "source_material": "THJO44ZTOM",
+   "texture": "THJO44ZTOM",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJO2VLG4N",
+   "source_material": "THJO2VLG4N",
+   "texture": "THJO2VLG4N",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -791,6 +742,13 @@
    "id": "THJO418EEO",
    "source_material": "THJO418EEO",
    "texture": "THJO418EEO",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "KLUSGCF6M3",
+   "source_material": "KLUSGCF6M3",
+   "texture": "KLUSGCF6M3",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -830,44 +788,86 @@
    "texture_height": 128
   },
   {
-   "id": "THJO4AK6BC",
-   "source_material": "THJO4AK6BC",
-   "texture": "THJO4AK6BC",
+   "id": "STUREK2AUQ",
+   "source_material": "STUREK2AUQ",
+   "texture": "STUREK2AUQ",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "THROH1YS90",
-   "source_material": "THROH1YS90",
-   "texture": "THROH1YS90",
+   "id": "sky04",
+   "source_material": "sky04",
+   "texture": "sky04",
+   "texture_width": 512,
+   "texture_height": 512
+  },
+  {
+   "id": "TRAI6437MJ",
+   "source_material": "TRAI6437MJ",
+   "texture": "TRAI6437MJ",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "THJOSUFHKI",
-   "source_material": "THJOSUFHKI",
-   "texture": "THJOSUFHKI",
+   "id": "DRAN7KSA90",
+   "source_material": "DRAN7KSA90",
+   "texture": "DRAN7KSA90",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "REFIODS5S6",
-   "source_material": "REFIODS5S6",
-   "texture": "REFIODS5S6",
+   "id": "DRANX5U4W3",
+   "source_material": "DRANX5U4W3",
+   "texture": "DRANX5U4W3",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "THJOFT37IE",
-   "source_material": "THJOFT37IE",
-   "texture": "THJOFT37IE",
+   "id": "THJO67D3JX",
+   "source_material": "THJO67D3JX",
+   "texture": "THJO67D3JX",
+   "texture_width": 256,
+   "texture_height": 256
+  },
+  {
+   "id": "BENCWNCQAS",
+   "source_material": "BENCWNCQAS",
+   "texture": "BENCWNCQAS",
    "texture_width": 128,
    "texture_height": 128
   },
   {
-   "id": "THJO8KIBBG",
-   "source_material": "THJO8KIBBG",
-   "texture": "THJO8KIBBG",
+   "id": "DOOK9R0F95",
+   "source_material": "DOOK9R0F95",
+   "texture": "DOOK9R0F95",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "DBLA1LE2LC",
+   "source_material": "DBLA1LE2LC",
+   "texture": "DBLA1LE2LC",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOZZ6Y06",
+   "source_material": "THJOZZ6Y06",
+   "texture": "THJOZZ6Y06",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "RUIN9XACJ2",
+   "source_material": "RUIN9XACJ2",
+   "texture": "RUIN9XACJ2",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "ASHC8RLG33",
+   "source_material": "ASHC8RLG33",
+   "texture": "ASHC8RLG33",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -974,220 +974,138 @@
   {
    "id": "room_r01",
    "source_nodes": [
-    "ROOM_r01"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r02",
-   "source_nodes": [
-    "ROOM_r02"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r03",
-   "source_nodes": [
-    "ROOM_r03"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r04",
-   "source_nodes": [
-    "ROOM_r04"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r05",
-   "source_nodes": [
-    "ROOM_r05"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r06",
-   "source_nodes": [
-    "ROOM_r06",
-    "TRIGGER_shared_r20_r06",
-    "MECH_TrainingDoor1",
-    "MECH_TrainingDoor0",
-    "LIGHT_Light157",
-    "LIGHT_Light156",
-    "DECOR_Cabinet5",
-    "DECOR_Dresser6",
-    "DECOR_Bed7",
-    "DECOR_WallTorch73"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r07",
-   "source_nodes": [
-    "ROOM_r07",
-    "TRIGGER_invisible_r07",
-    "LIGHT_Light163",
-    "LIGHT_Light162",
-    "DECOR_WallTorch76",
-    "DECOR_Cabinet6",
-    "DECOR_Prop36",
-    "DECOR_Prop41"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r08",
-   "source_nodes": [
-    "ROOM_r08",
-    "TRIGGER_invisible_r08",
-    "MECH_SmalHouse2Door",
-    "LIGHT_Light139",
-    "LIGHT_Light138",
-    "DECOR_Dresser5",
-    "DECOR_Cabinet4",
-    "DECOR_Table9",
-    "DECOR_Chair18",
-    "DECOR_Bedmed1",
-    "DECOR_Prop5",
-    "DECOR_WallTorch64"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r09",
-   "source_nodes": [
-    "ROOM_r09",
-    "TRIGGER_invisible_r09",
-    "MECH_SmalHouse1Door",
-    "LIGHT_Light131",
-    "LIGHT_Light133",
-    "LIGHT_Light130",
-    "LIGHT_Light132",
-    "DECOR_Cabinet1",
-    "DECOR_Table8",
-    "DECOR_Chair17",
-    "DECOR_Chair16",
-    "DECOR_Dresser4",
-    "DECOR_Bedmed0",
-    "DECOR_WallTorch60",
-    "DECOR_WallTorch61"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r10",
-   "source_nodes": [
-    "ROOM_r10"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r11",
-   "source_nodes": [
-    "ROOM_r11",
-    "TRIGGER_invisible_r11",
-    "TRIGGER_shared_r14_r11",
-    "TRIGGER_shared_r20_r11",
-    "TRIGGER_opaque_r11",
-    "TRIGGER_shared_r19_r11"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r12",
-   "source_nodes": [
-    "ROOM_r12",
-    "TRIGGER_invisible_r12",
-    "MECH_RotatingDoor3",
-    "LIGHT_Light159",
-    "LIGHT_Light161",
-    "LIGHT_Light158",
-    "LIGHT_Light160",
-    "DECOR_Barrel9",
-    "DECOR_Crate5",
-    "DECOR_Crate6",
-    "DECOR_Crate7",
-    "DECOR_Crate8",
-    "DECOR_Barrel11",
-    "DECOR_Crate10",
-    "DECOR_Crate11",
-    "DECOR_Crate12",
-    "DECOR_Barrel14",
-    "DECOR_Barrel12",
-    "DECOR_Barrel8",
-    "DECOR_WallTorch74",
-    "DECOR_WallTorch75"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r13",
-   "source_nodes": [
-    "ROOM_r13",
-    "TRIGGER_nonsolid_r13",
-    "TRIGGER_shared_r19_r13",
-    "MECH_StairDoor",
-    "MECH_StoreDoor1",
-    "MECH_StoreDoor2",
-    "LIGHT_Light14",
-    "DECOR_Box3",
-    "DECOR_Box2",
-    "DECOR_Box1",
-    "DECOR_Box0",
-    "DECOR_Shelfitems17",
-    "DECOR_Shelfitems20",
-    "DECOR_Shelfitems19",
-    "DECOR_Shelfitems18",
-    "DECOR_Shelfitems16",
-    "DECOR_Wine9",
-    "DECOR_Wine8",
-    "DECOR_Wine5",
-    "DECOR_Wine4",
-    "DECOR_Wine1",
-    "DECOR_Wine3",
-    "DECOR_Jug0",
-    "DECOR_Jug2",
-    "DECOR_Basket0fruit14",
-    "DECOR_Basket0fruit13",
-    "DECOR_Basket0fruit12",
-    "DECOR_Basket0fruit11",
-    "DECOR_Basket0fruit10",
-    "DECOR_Basket0fruit7",
-    "DECOR_Basket0fruit6",
-    "DECOR_Crate4",
-    "DECOR_Crate3",
-    "DECOR_Barrel7",
-    "DECOR_Barrel6",
-    "DECOR_CandleProp12"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r14",
-   "source_nodes": [
-    "ROOM_r14",
-    "TRIGGER_invisible_r14",
-    "TRIGGER_nonsolid_r14",
-    "TRIGGER_shared_r20_r14",
-    "TRIGGER_shared_r11_r14",
-    "TRIGGER_opaque_r14",
-    "TRIGGER_opaque_r11_r14",
-    "TRIGGER_opaque_r20_r14",
+    "ROOM_r01",
+    "STATIC_glass0_r01",
+    "TRIGGER_invisible_r01",
+    "TRIGGER_shared_r15_r01",
+    "STATIC_glass1_r01",
+    "STATIC_glass2_r01",
+    "TRIGGER_shared_r08_r01",
+    "STATIC_glass3_r01",
+    "TRIGGER_nonsolid_r01",
+    "TRIGGER_shared_r09_r01",
+    "TRIGGER_opaque_r01",
+    "TRIGGER_shared_r16_r01",
+    "TRIGGER_shared_r12_r01",
+    "TRIGGER_shared_r13_r01",
+    "TRIGGER_shared_r07_r01",
+    "TRIGGER_barrier_r01",
+    "MECH_AlchemistDoorRight",
+    "MECH_AlchemistDoorLeft",
+    "MECH_BlacksmithDoor0",
+    "MECH_BlacksmithDoor1",
+    "MECH_HouseDoor1",
+    "MECH_HouseDoor2",
+    "MECH_InnDoorRight",
+    "MECH_InnDoorLeft",
+    "MECH_MayorHouseDoor",
+    "MECH_MayorHouseDoor2",
+    "MECH_MayorHouseDoor3",
+    "MECH_NewHouseDoor1",
+    "MECH_NewHouseDoor0",
+    "MECH_RotatingDoor0",
+    "MECH_RotatingDoor2",
+    "MECH_RotatingDoor1",
+    "MECH_SettlersDoor",
+    "MECH_SettlersDoor0",
+    "MECH_SmithShackDoor",
     "MECH_TempleDoorRight",
     "MECH_TempleDoorLeft",
     "MECH_TempleUpperDoor",
+    "MECH_TownHallDoorRight",
+    "MECH_TownHallDoorLeft",
+    "MECH_TrainingDoor1",
+    "MECH_TrainingDoor0",
+    "LIGHT_Light135",
+    "LIGHT_Light137",
     "LIGHT_Light141",
     "LIGHT_Light143",
     "LIGHT_Light145",
     "LIGHT_Light147",
     "LIGHT_Light149",
     "LIGHT_Light151",
+    "LIGHT_Light153",
+    "LIGHT_Light155",
+    "LIGHT_Light157",
+    "LIGHT_Light4",
+    "LIGHT_Light5",
+    "LIGHT_Light156",
+    "LIGHT_Light134",
+    "LIGHT_Light136",
     "LIGHT_Light140",
     "LIGHT_Light142",
     "LIGHT_Light144",
     "LIGHT_Light146",
     "LIGHT_Light150",
+    "LIGHT_Light152",
+    "LIGHT_Light154",
+    "LIGHT_Light16",
+    "LIGHT_Light17",
+    "LIGHT_Light1",
+    "LIGHT_Light2",
+    "LIGHT_Light15",
+    "LIGHT_Light19",
+    "LIGHT_Light23",
+    "LIGHT_Light0",
+    "LIGHT_Light3",
+    "LIGHT_Light30",
+    "LIGHT_Light28",
+    "LIGHT_Light32",
+    "LIGHT_Light12",
+    "LIGHT_Light13",
+    "LIGHT_Light7",
+    "LIGHT_Light9",
+    "DECOR_Prop3",
+    "DECOR_Prop2",
+    "DECOR_Bookcase60",
+    "DECOR_Bookcase59",
+    "DECOR_Bookcase57",
+    "DECOR_Woodbin1",
+    "DECOR_Weaponrack3",
+    "DECOR_Weaponrack2",
+    "DECOR_SmithHammer",
+    "DECOR_Shield3",
+    "DECOR_Shield2",
+    "DECOR_Shelfitems15",
+    "DECOR_Shelfitems14",
+    "DECOR_Armor1",
+    "DECOR_Anvil",
+    "DECOR_Prop6",
+    "DECOR_Coatrack0",
+    "DECOR_Table6",
+    "DECOR_Chair13",
+    "DECOR_Chair12",
+    "DECOR_Cabinet2",
+    "DECOR_Bed5",
+    "DECOR_Dresser2",
+    "DECOR_Platestack1",
+    "DECOR_Platestack0",
+    "DECOR_Stein8",
+    "DECOR_Stein7",
+    "DECOR_Stein6",
+    "DECOR_Stein5",
+    "DECOR_Pitcher6",
+    "DECOR_Pitcher5",
+    "DECOR_Barstool9",
+    "DECOR_Barstool8",
+    "DECOR_Barstool7",
+    "DECOR_Barstool11",
+    "DECOR_Barstool10",
+    "DECOR_Barrel2",
+    "DECOR_Barrel1",
+    "DECOR_Barrel10",
+    "DECOR_Coatrack1",
+    "DECOR_Table5",
+    "DECOR_Table4",
+    "DECOR_Table3",
+    "DECOR_Prop1",
+    "DECOR_Dresser3",
+    "DECOR_Bed6",
+    "DECOR_Cabinet3",
+    "DECOR_Coatrack2",
+    "DECOR_Table7",
+    "DECOR_Chair15",
+    "DECOR_Chair14",
     "DECOR_Bookcase11",
     "DECOR_Bookcase10",
     "DECOR_Bookcase9",
@@ -1208,51 +1126,6 @@
     "DECOR_Bench3",
     "DECOR_Bench2",
     "DECOR_Bench1",
-    "DECOR_CandleProp16",
-    "DECOR_WallTorch65",
-    "DECOR_WallTorch66",
-    "DECOR_WallTorch67",
-    "DECOR_WallTorch68",
-    "DECOR_WallTorch69",
-    "DECOR_WallTorch70"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r15",
-   "source_nodes": [
-    "ROOM_r15",
-    "TRIGGER_invisible_r15",
-    "TRIGGER_shared_r17_r15",
-    "MECH_TowerDoor",
-    "LIGHT_Light22"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r16",
-   "source_nodes": [
-    "ROOM_r16",
-    "TRIGGER_shared_r18_r16",
-    "LIGHT_Light24",
-    "DECOR_Prop4",
-    "DECOR_TownPortal0",
-    "DECOR_TownPortal0Clean",
-    "DECOR_Bed15"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r17",
-   "source_nodes": [
-    "ROOM_r17",
-    "TRIGGER_nonsolid_r17",
-    "TRIGGER_shared_r20_r17",
-    "TRIGGER_shared_r15_r17",
-    "TRIGGER_shared_r18_r17",
-    "MECH_TownHallDoorRight",
-    "MECH_TownHallDoorLeft",
-    "LIGHT_Light19",
     "DECOR_Banner4",
     "DECOR_Banner3",
     "DECOR_Banner2",
@@ -1267,73 +1140,9 @@
     "DECOR_Armor5",
     "DECOR_Armor3",
     "DECOR_Throne0",
-    "DECOR_Chair42",
-    "DECOR_Table14",
-    "DECOR_Chair41",
-    "DECOR_Chair40",
-    "DECOR_Chair39",
-    "DECOR_Chair38",
-    "DECOR_Chair37",
-    "DECOR_Table13",
-    "DECOR_CandleProp17",
-    "DECOR_CandleProp18",
-    "DECOR_CandleProp19",
-    "DECOR_Prop15"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r18",
-   "source_nodes": [
-    "ROOM_r18",
-    "TRIGGER_invisible_r18",
-    "TRIGGER_shared_r17_r18",
-    "TRIGGER_shared_r16_r18",
-    "MECH_MayorHouseDoor2",
-    "MECH_MayorHouseDoor3",
-    "LIGHT_Light153",
-    "LIGHT_Light155",
-    "LIGHT_Light152",
-    "LIGHT_Light154",
-    "DECOR_WallTorch71",
-    "DECOR_WallTorch72"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r19",
-   "source_nodes": [
-    "ROOM_r19",
-    "TRIGGER_shared_r20_r19",
-    "TRIGGER_shared_r13_r19",
-    "TRIGGER_shared_r23_r19",
-    "TRIGGER_shared_r11_r19"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r20",
-   "source_nodes": [
-    "ROOM_r20",
-    "TRIGGER_invisible_r20",
-    "TRIGGER_shared_r19_r20",
-    "TRIGGER_shared_r28_r20",
-    "STATIC_glass0_r20",
-    "TRIGGER_shared_r27_r20",
-    "TRIGGER_shared_r14_r20",
-    "TRIGGER_shared_r11_r20",
-    "TRIGGER_opaque_r20",
-    "TRIGGER_opaque_r14_r20",
-    "TRIGGER_shared_r17_r20",
-    "TRIGGER_shared_r15_r20",
-    "TRIGGER_shared_r31_r20",
-    "STATIC_glass1_r20",
-    "TRIGGER_shared_r24_r20",
-    "TRIGGER_shared_r26_r20",
-    "TRIGGER_shared_r25_r20",
-    "TRIGGER_shared_r06_r20",
-    "LIGHT_Light0",
-    "LIGHT_Light3",
+    "DECOR_Cabinet5",
+    "DECOR_Dresser6",
+    "DECOR_Bed7",
     "DECOR_SpinningDummy0",
     "DECOR_SpinningDummy1",
     "DECOR_Target1",
@@ -1342,11 +1151,46 @@
     "DECOR_Strawdummyrack2",
     "DECOR_Strawdummyrack1",
     "DECOR_Strawdummyrack0",
+    "DECOR_Chair42",
+    "DECOR_Table14",
+    "DECOR_Chair41",
+    "DECOR_Chair40",
+    "DECOR_Chair39",
+    "DECOR_Chair38",
+    "DECOR_Chair37",
+    "DECOR_Table13",
+    "DECOR_Cart3",
+    "DECOR_Cart2",
     "DECOR_Cart1",
     "DECOR_Horsepost0",
+    "DECOR_Wheellight2",
+    "DECOR_WallTorch62",
+    "DECOR_WallTorch63",
+    "DECOR_CandleProp13",
+    "DECOR_Wheellight3",
+    "DECOR_CandleProp14",
+    "DECOR_CandleProp15",
+    "DECOR_CandleProp16",
+    "DECOR_WallTorch65",
+    "DECOR_WallTorch66",
+    "DECOR_WallTorch67",
+    "DECOR_WallTorch68",
+    "DECOR_WallTorch69",
+    "DECOR_WallTorch70",
+    "DECOR_CandleProp17",
+    "DECOR_CandleProp18",
+    "DECOR_CandleProp19",
+    "DECOR_WallTorch71",
+    "DECOR_WallTorch72",
+    "DECOR_WallTorch73",
+    "DECOR_Prop17",
     "DECOR_Prop16",
+    "DECOR_Prop15",
     "DECOR_Prop14",
     "DECOR_WellMMIX0",
+    "DECOR_Barrel0",
+    "DECOR_Clover0",
+    "DECOR_Clover1",
     "TRIGGER_hint_PerceptionBrush0_0",
     "TRIGGER_hint_PerceptionBrush0_1",
     "TRIGGER_hint_PerceptionBrush0_2",
@@ -1372,83 +1216,6 @@
     "TRIGGER_hint_PerceptionBrush4_5",
     "TRIGGER_hint_PerceptionBrush4_6",
     "TRIGGER_hint_PerceptionBrush4_7",
-    "TRIGGER_hint_PerceptionBrush13_0",
-    "TRIGGER_hint_PerceptionBrush13_1",
-    "TRIGGER_hint_PerceptionBrush13_2",
-    "TRIGGER_hint_PerceptionBrush13_3",
-    "TRIGGER_hint_PerceptionBrush13_4",
-    "TRIGGER_hint_PerceptionBrush13_5",
-    "TRIGGER_hint_PerceptionBrush13_6",
-    "TRIGGER_hint_PerceptionBrush13_7",
-    "TRIGGER_hint_PerceptionBrush13_8"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r21",
-   "source_nodes": [
-    "ROOM_r21",
-    "TRIGGER_shared_r28_r21"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r22",
-   "source_nodes": [
-    "ROOM_r22",
-    "STATIC_glass1_r22",
-    "TRIGGER_invisible_r22",
-    "TRIGGER_shared_r15_r22",
-    "STATIC_glass0_r22",
-    "STATIC_glass2_r22",
-    "TRIGGER_shared_r08_r22",
-    "STATIC_glass3_r22",
-    "TRIGGER_shared_r19_r22",
-    "TRIGGER_shared_r20_r22",
-    "TRIGGER_shared_r28_r22",
-    "TRIGGER_shared_r35_r22",
-    "TRIGGER_shared_r34_r22",
-    "TRIGGER_shared_r36_r22",
-    "TRIGGER_shared_r37_r22",
-    "TRIGGER_shared_r27_r22",
-    "TRIGGER_shared_r09_r22",
-    "TRIGGER_shared_r14_r22",
-    "TRIGGER_shared_r11_r22",
-    "TRIGGER_opaque_r11_r22",
-    "TRIGGER_opaque_r20_r22",
-    "TRIGGER_opaque_r14_r22",
-    "TRIGGER_shared_r17_r22",
-    "TRIGGER_shared_r18_r22",
-    "TRIGGER_shared_r16_r22",
-    "TRIGGER_shared_r12_r22",
-    "TRIGGER_shared_r13_r22",
-    "TRIGGER_shared_r31_r22",
-    "TRIGGER_shared_r24_r22",
-    "TRIGGER_shared_r23_r22",
-    "TRIGGER_opaque_r23_r22",
-    "TRIGGER_shared_r07_r22",
-    "TRIGGER_shared_r21_r22",
-    "TRIGGER_barrier_r22",
-    "MECH_AlchemistDoorRight",
-    "MECH_AlchemistDoorLeft",
-    "MECH_HouseDoor1",
-    "MECH_HouseDoor2",
-    "MECH_MayorHouseDoor",
-    "MECH_RotatingDoor0",
-    "MECH_RotatingDoor2",
-    "LIGHT_Light23",
-    "LIGHT_Light30",
-    "LIGHT_Light28",
-    "LIGHT_Light32",
-    "LIGHT_Light12",
-    "LIGHT_Light13",
-    "LIGHT_Light7",
-    "LIGHT_Light9",
-    "DECOR_Cart3",
-    "DECOR_Cart2",
-    "DECOR_Barrel0",
-    "DECOR_Clover0",
-    "DECOR_Clover1",
     "TRIGGER_hint_PerceptionBrush5_0",
     "TRIGGER_hint_PerceptionBrush5_1",
     "TRIGGER_hint_PerceptionBrush5_2",
@@ -1491,6 +1258,15 @@
     "TRIGGER_hint_PerceptionBrush12_5",
     "TRIGGER_hint_PerceptionBrush12_6",
     "TRIGGER_hint_PerceptionBrush12_7",
+    "TRIGGER_hint_PerceptionBrush13_0",
+    "TRIGGER_hint_PerceptionBrush13_1",
+    "TRIGGER_hint_PerceptionBrush13_2",
+    "TRIGGER_hint_PerceptionBrush13_3",
+    "TRIGGER_hint_PerceptionBrush13_4",
+    "TRIGGER_hint_PerceptionBrush13_5",
+    "TRIGGER_hint_PerceptionBrush13_6",
+    "TRIGGER_hint_PerceptionBrush13_7",
+    "TRIGGER_hint_PerceptionBrush13_8",
     "TRIGGER_hint_PerceptionBrush14_0",
     "TRIGGER_hint_PerceptionBrush14_1",
     "TRIGGER_hint_PerceptionBrush14_2",
@@ -1499,1314 +1275,329 @@
     "TRIGGER_hint_PerceptionBrush15_2",
     "TRIGGER_hint_PerceptionBrush16_0",
     "TRIGGER_hint_PerceptionBrush16_1",
-    "TRIGGER_hint_PerceptionBrush16_2"
+    "TRIGGER_hint_PerceptionBrush16_2",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 20
   },
   {
-   "id": "room_r23",
+   "id": "room_r07",
    "source_nodes": [
-    "ROOM_r23",
-    "TRIGGER_nonsolid_r23",
-    "TRIGGER_shared_r19_r23",
-    "TRIGGER_opaque_r23",
-    "MECH_SettlersDoor0",
-    "LIGHT_Light17",
-    "DECOR_Prop6",
-    "DECOR_Coatrack0",
-    "DECOR_Table6",
-    "DECOR_Chair13",
-    "DECOR_Chair12",
-    "DECOR_Cabinet2",
-    "DECOR_Bed5",
-    "DECOR_Dresser2",
-    "DECOR_CandleProp15"
+    "ROOM_r07",
+    "TRIGGER_invisible_r07",
+    "TRIGGER_shared_r01_r07",
+    "LIGHT_Light163",
+    "LIGHT_Light162",
+    "DECOR_WallTorch76",
+    "DECOR_Cabinet6",
+    "DECOR_Prop36",
+    "DECOR_Prop41",
+    "TRIGGER_propbox_r07"
    ],
    "min_ambient_light_level": 20
   },
   {
-   "id": "room_r24",
+   "id": "room_r08",
    "source_nodes": [
-    "ROOM_r24",
-    "TRIGGER_invisible_r24",
-    "TRIGGER_shared_r20_r24",
-    "MECH_InnDoorRight",
-    "MECH_InnDoorLeft",
-    "MECH_RotatingDoor1",
-    "LIGHT_Light4",
-    "LIGHT_Light5",
-    "LIGHT_Light1",
-    "LIGHT_Light2",
-    "DECOR_Prop2",
-    "DECOR_Platestack1",
-    "DECOR_Platestack0",
-    "DECOR_Stein8",
-    "DECOR_Stein7",
-    "DECOR_Stein6",
-    "DECOR_Stein5",
-    "DECOR_Pitcher6",
-    "DECOR_Pitcher5",
-    "DECOR_Barstool9",
-    "DECOR_Barstool8",
-    "DECOR_Barstool7",
-    "DECOR_Barstool11",
-    "DECOR_Barstool10",
-    "DECOR_Barrel2",
-    "DECOR_Barrel1",
-    "DECOR_Barrel10",
-    "DECOR_Coatrack1",
-    "DECOR_Table5",
-    "DECOR_Table4",
-    "DECOR_Table3",
-    "DECOR_Wheellight2",
-    "DECOR_Wheellight3"
+    "ROOM_r08",
+    "TRIGGER_invisible_r08",
+    "TRIGGER_shared_r01_r08",
+    "MECH_SmalHouse2Door",
+    "LIGHT_Light139",
+    "LIGHT_Light138",
+    "DECOR_Dresser5",
+    "DECOR_Cabinet4",
+    "DECOR_Table9",
+    "DECOR_Chair18",
+    "DECOR_Bedmed1",
+    "DECOR_Prop5",
+    "DECOR_WallTorch64",
+    "TRIGGER_propbox_r08"
    ],
    "min_ambient_light_level": 20
   },
   {
-   "id": "room_r25",
+   "id": "room_r09",
    "source_nodes": [
-    "ROOM_r25",
-    "TRIGGER_shared_r26_r25",
-    "TRIGGER_shared_r20_r25",
-    "MECH_NewHouseDoor1",
-    "MECH_NewHouseDoor0"
+    "ROOM_r09",
+    "TRIGGER_invisible_r09",
+    "TRIGGER_shared_r01_r09",
+    "MECH_SmalHouse1Door",
+    "LIGHT_Light131",
+    "LIGHT_Light133",
+    "LIGHT_Light130",
+    "LIGHT_Light132",
+    "DECOR_Cabinet1",
+    "DECOR_Table8",
+    "DECOR_Chair17",
+    "DECOR_Chair16",
+    "DECOR_Dresser4",
+    "DECOR_Bedmed0",
+    "DECOR_WallTorch60",
+    "DECOR_WallTorch61",
+    "TRIGGER_propbox_r09"
    ],
    "min_ambient_light_level": 20
   },
   {
-   "id": "room_r26",
+   "id": "room_r12",
    "source_nodes": [
-    "ROOM_r26",
-    "TRIGGER_shared_r20_r26",
-    "TRIGGER_shared_r25_r26",
-    "LIGHT_Light135",
-    "LIGHT_Light137",
-    "LIGHT_Light134",
-    "LIGHT_Light136",
-    "DECOR_Bookcase60",
-    "DECOR_Bookcase59",
-    "DECOR_Bookcase57",
-    "DECOR_WallTorch62",
-    "DECOR_WallTorch63"
+    "ROOM_r12",
+    "TRIGGER_invisible_r12",
+    "TRIGGER_shared_r01_r12",
+    "MECH_RotatingDoor3",
+    "LIGHT_Light159",
+    "LIGHT_Light161",
+    "LIGHT_Light158",
+    "LIGHT_Light160",
+    "DECOR_Barrel9",
+    "DECOR_Crate5",
+    "DECOR_Crate6",
+    "DECOR_Crate7",
+    "DECOR_Crate8",
+    "DECOR_Barrel11",
+    "DECOR_Crate10",
+    "DECOR_Crate11",
+    "DECOR_Crate12",
+    "DECOR_Barrel14",
+    "DECOR_Barrel12",
+    "DECOR_Barrel8",
+    "DECOR_WallTorch74",
+    "DECOR_WallTorch75"
    ],
    "min_ambient_light_level": 20
   },
   {
-   "id": "room_r27",
+   "id": "room_r13",
    "source_nodes": [
-    "ROOM_r27",
-    "TRIGGER_nonsolid_r27",
-    "TRIGGER_shared_r20_r27",
-    "TRIGGER_invisible_r27",
-    "MECH_BlacksmithDoor0",
-    "MECH_BlacksmithDoor1",
-    "MECH_SmithShackDoor",
-    "LIGHT_Light15",
-    "DECOR_Prop3",
-    "DECOR_Woodbin1",
-    "DECOR_Weaponrack3",
-    "DECOR_Weaponrack2",
-    "DECOR_SmithHammer",
-    "DECOR_Shield3",
-    "DECOR_Shield2",
-    "DECOR_Shelfitems15",
-    "DECOR_Shelfitems14",
-    "DECOR_Armor1",
-    "DECOR_Anvil",
-    "DECOR_CandleProp13",
-    "DECOR_Prop17"
+    "ROOM_r13",
+    "TRIGGER_nonsolid_r13",
+    "TRIGGER_shared_r01_r13",
+    "MECH_StairDoor",
+    "MECH_StoreDoor1",
+    "MECH_StoreDoor2",
+    "LIGHT_Light14",
+    "DECOR_Box3",
+    "DECOR_Box2",
+    "DECOR_Box1",
+    "DECOR_Box0",
+    "DECOR_Shelfitems17",
+    "DECOR_Shelfitems20",
+    "DECOR_Shelfitems19",
+    "DECOR_Shelfitems18",
+    "DECOR_Shelfitems16",
+    "DECOR_Wine9",
+    "DECOR_Wine8",
+    "DECOR_Wine5",
+    "DECOR_Wine4",
+    "DECOR_Wine1",
+    "DECOR_Wine3",
+    "DECOR_Jug0",
+    "DECOR_Jug2",
+    "DECOR_Basket0fruit14",
+    "DECOR_Basket0fruit13",
+    "DECOR_Basket0fruit12",
+    "DECOR_Basket0fruit11",
+    "DECOR_Basket0fruit10",
+    "DECOR_Basket0fruit7",
+    "DECOR_Basket0fruit6",
+    "DECOR_Crate4",
+    "DECOR_Crate3",
+    "DECOR_Barrel7",
+    "DECOR_Barrel6",
+    "DECOR_CandleProp12"
    ],
    "min_ambient_light_level": 20
   },
   {
-   "id": "room_r28",
+   "id": "room_r15",
    "source_nodes": [
-    "ROOM_r28",
-    "TRIGGER_invisible_r28",
-    "TRIGGER_shared_r20_r28",
-    "TRIGGER_shared_r21_r28"
+    "ROOM_r15",
+    "TRIGGER_invisible_r15",
+    "TRIGGER_shared_r01_r15",
+    "MECH_TowerDoor",
+    "LIGHT_Light22"
    ],
    "min_ambient_light_level": 20
   },
   {
-   "id": "room_r29",
+   "id": "room_r16",
    "source_nodes": [
-    "ROOM_r29"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r30",
-   "source_nodes": [
-    "ROOM_r30"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r31",
-   "source_nodes": [
-    "ROOM_r31",
-    "TRIGGER_nonsolid_r31",
-    "TRIGGER_shared_r20_r31",
-    "STATIC_glass1_r31",
-    "MECH_SettlersDoor",
-    "LIGHT_Light16",
-    "DECOR_Prop1",
-    "DECOR_Dresser3",
-    "DECOR_Bed6",
-    "DECOR_Cabinet3",
-    "DECOR_Coatrack2",
-    "DECOR_Table7",
-    "DECOR_Chair15",
-    "DECOR_Chair14",
-    "DECOR_CandleProp14"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r33",
-   "source_nodes": [
-    "ROOM_r33"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r34",
-   "source_nodes": [
-    "ROOM_r34"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r35",
-   "source_nodes": [
-    "ROOM_r35"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r36",
-   "source_nodes": [
-    "ROOM_r36"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r37",
-   "source_nodes": [
-    "ROOM_r37"
+    "ROOM_r16",
+    "TRIGGER_shared_r01_r16",
+    "LIGHT_Light24",
+    "DECOR_Prop4",
+    "DECOR_TownPortal0",
+    "DECOR_TownPortal0Clean",
+    "DECOR_Bed15",
+    "TRIGGER_propbox_r16"
    ],
    "min_ambient_light_level": 20
   },
   {
    "id": "room_r38",
    "source_nodes": [
-    "ROOM_r38"
+    "ROOM_r38",
+    "TRIGGER_shared_r01_r38"
    ],
    "min_ambient_light_level": 20
   }
  ],
  "portals": [
   {
-   "id": "TempleDoorPortal",
-   "source_node": "PORTAL_TempleDoorPortal",
-   "front_room": "room_r20",
-   "back_room": "room_r14"
-  },
-  {
-   "id": "OldPortal1",
-   "source_node": "PORTAL_OldPortal1",
-   "front_room": "room_r23",
-   "back_room": "room_r22"
-  },
-  {
-   "id": "OldPortal2",
-   "source_node": "PORTAL_OldPortal2",
-   "front_room": "room_r31",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "TempleUpperDoorPortal",
-   "source_node": "PORTAL_TempleUpperDoorPortal",
-   "front_room": "room_r14",
-   "back_room": "room_r22"
-  },
-  {
    "id": "TowerDoorPortal",
    "source_node": "PORTAL_TowerDoorPortal",
    "front_room": "room_r15",
-   "back_room": "room_r17"
-  },
-  {
-   "id": "NewHousePortal",
-   "source_node": "PORTAL_NewHousePortal",
-   "front_room": "room_r25",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "TrainingPortal",
-   "source_node": "PORTAL_TrainingPortal",
-   "front_room": "room_r20",
-   "back_room": "room_r06"
-  },
-  {
-   "id": "InnDoorPortal",
-   "source_node": "PORTAL_InnDoorPortal",
-   "front_room": "room_r20",
-   "back_room": "room_r24"
-  },
-  {
-   "id": "Tavernportal",
-   "source_node": "PORTAL_Tavernportal",
-   "front_room": "room_r20",
-   "back_room": "room_r24"
-  },
-  {
-   "id": "BlacksmithPortal",
-   "source_node": "PORTAL_BlacksmithPortal",
-   "front_room": "room_r27",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "MayorHouseDoor",
-   "source_node": "PORTAL_MayorHouseDoor",
-   "front_room": "room_r22",
-   "back_room": "room_r18"
-  },
-  {
-   "id": "MayorHouseDoor2",
-   "source_node": "PORTAL_MayorHouseDoor2",
-   "front_room": "room_r18",
-   "back_room": "room_r22"
+   "back_room": "room_r01"
   },
   {
    "id": "MayorDoorPortal",
    "source_node": "PORTAL_MayorDoorPortal",
-   "front_room": "room_r18",
+   "front_room": "room_r01",
    "back_room": "room_r16"
   },
   {
    "id": "WarehousePortal",
    "source_node": "PORTAL_WarehousePortal",
    "front_room": "room_r12",
-   "back_room": "room_r22"
+   "back_room": "room_r01"
   },
   {
    "id": "BDWarehouse",
    "source_node": "PORTAL_BDWarehouse",
    "front_room": "room_r12",
-   "back_room": "room_r22"
+   "back_room": "room_r01"
   },
   {
    "id": "SmalHouse1Door",
    "source_node": "PORTAL_SmalHouse1Door",
    "front_room": "room_r09",
-   "back_room": "room_r22"
+   "back_room": "room_r01"
   },
   {
    "id": "SmalHouse2Door",
    "source_node": "PORTAL_SmalHouse2Door",
    "front_room": "room_r08",
-   "back_room": "room_r22"
+   "back_room": "room_r01"
   },
   {
    "id": "StoreDoorPortal",
    "source_node": "PORTAL_StoreDoorPortal",
    "front_room": "room_r13",
-   "back_room": "room_r22"
-  },
-  {
-   "id": "TownHallDoorPortal",
-   "source_node": "PORTAL_TownHallDoorPortal",
-   "front_room": "room_r20",
-   "back_room": "room_r17"
-  },
-  {
-   "id": "street_12_1",
-   "source_node": "PORTAL_street_12_1",
-   "front_room": "room_r01",
-   "back_room": "room_r05"
-  },
-  {
-   "id": "street_12_2",
-   "source_node": "PORTAL_street_12_2",
-   "front_room": "room_r37",
-   "back_room": "room_r36"
-  },
-  {
-   "id": "street_12_3",
-   "source_node": "PORTAL_street_12_3",
-   "front_room": "room_r02",
    "back_room": "room_r01"
   },
   {
    "id": "street_12_4",
    "source_node": "PORTAL_street_12_4",
    "front_room": "room_r38",
-   "back_room": "room_r37"
-  },
-  {
-   "id": "street_12_5",
-   "source_node": "PORTAL_street_12_5",
-   "front_room": "room_r03",
-   "back_room": "room_r02"
+   "back_room": "room_r01"
   },
   {
    "id": "street_12_6",
    "source_node": "PORTAL_street_12_6",
-   "front_room": "room_r28",
+   "front_room": "room_r01",
    "back_room": "room_r38"
-  },
-  {
-   "id": "street_12_7",
-   "source_node": "PORTAL_street_12_7",
-   "front_room": "room_r04",
-   "back_room": "room_r03"
-  },
-  {
-   "id": "street_12_9",
-   "source_node": "PORTAL_street_12_9",
-   "front_room": "room_r28",
-   "back_room": "room_r04"
-  },
-  {
-   "id": "street_12_11",
-   "source_node": "PORTAL_street_12_11",
-   "front_room": "room_r10",
-   "back_room": "room_r05"
-  },
-  {
-   "id": "street_12_13",
-   "source_node": "PORTAL_street_12_13",
-   "front_room": "room_r28",
-   "back_room": "room_r10"
-  },
-  {
-   "id": "street_12_14",
-   "source_node": "PORTAL_street_12_14",
-   "front_room": "room_r20",
-   "back_room": "room_r11"
-  },
-  {
-   "id": "street_12_19",
-   "source_node": "PORTAL_street_12_19",
-   "front_room": "room_r33",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "street_12_21",
-   "source_node": "PORTAL_street_12_21",
-   "front_room": "room_r36",
-   "back_room": "room_r33"
-  },
-  {
-   "id": "roofline_1_1",
-   "source_node": "PORTAL_roofline_1_1",
-   "front_room": "room_r22",
-   "back_room": "room_r01"
-  },
-  {
-   "id": "roofline_2_1",
-   "source_node": "PORTAL_roofline_2_1",
-   "front_room": "room_r22",
-   "back_room": "room_r02"
-  },
-  {
-   "id": "roofline_3_1",
-   "source_node": "PORTAL_roofline_3_1",
-   "front_room": "room_r22",
-   "back_room": "room_r03"
-  },
-  {
-   "id": "roofline_4_1",
-   "source_node": "PORTAL_roofline_4_1",
-   "front_room": "room_r22",
-   "back_room": "room_r04"
-  },
-  {
-   "id": "roofline_5_1",
-   "source_node": "PORTAL_roofline_5_1",
-   "front_room": "room_r22",
-   "back_room": "room_r05"
-  },
-  {
-   "id": "roofline_5_2",
-   "source_node": "PORTAL_roofline_5_2",
-   "front_room": "room_r22",
-   "back_room": "room_r05"
-  },
-  {
-   "id": "roofline_10_1",
-   "source_node": "PORTAL_roofline_10_1",
-   "front_room": "room_r22",
-   "back_room": "room_r10"
-  },
-  {
-   "id": "roofline_11_1",
-   "source_node": "PORTAL_roofline_11_1",
-   "front_room": "room_r22",
-   "back_room": "room_r11"
   },
   {
    "id": "roofline_15_1",
    "source_node": "PORTAL_roofline_15_1",
-   "front_room": "room_r22",
+   "front_room": "room_r01",
    "back_room": "room_r15"
-  },
-  {
-   "id": "roofline_20_1",
-   "source_node": "PORTAL_roofline_20_1",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_2",
-   "source_node": "PORTAL_roofline_20_2",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_3",
-   "source_node": "PORTAL_roofline_20_3",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_4",
-   "source_node": "PORTAL_roofline_20_4",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_5",
-   "source_node": "PORTAL_roofline_20_5",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_6",
-   "source_node": "PORTAL_roofline_20_6",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_7",
-   "source_node": "PORTAL_roofline_20_7",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_8",
-   "source_node": "PORTAL_roofline_20_8",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_9",
-   "source_node": "PORTAL_roofline_20_9",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_10",
-   "source_node": "PORTAL_roofline_20_10",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_11",
-   "source_node": "PORTAL_roofline_20_11",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_12",
-   "source_node": "PORTAL_roofline_20_12",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_13",
-   "source_node": "PORTAL_roofline_20_13",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_14",
-   "source_node": "PORTAL_roofline_20_14",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_15",
-   "source_node": "PORTAL_roofline_20_15",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_16",
-   "source_node": "PORTAL_roofline_20_16",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_17",
-   "source_node": "PORTAL_roofline_20_17",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_18",
-   "source_node": "PORTAL_roofline_20_18",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_19",
-   "source_node": "PORTAL_roofline_20_19",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_20",
-   "source_node": "PORTAL_roofline_20_20",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_21",
-   "source_node": "PORTAL_roofline_20_21",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_22",
-   "source_node": "PORTAL_roofline_20_22",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_23",
-   "source_node": "PORTAL_roofline_20_23",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_24",
-   "source_node": "PORTAL_roofline_20_24",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_25",
-   "source_node": "PORTAL_roofline_20_25",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_26",
-   "source_node": "PORTAL_roofline_20_26",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_27",
-   "source_node": "PORTAL_roofline_20_27",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_28",
-   "source_node": "PORTAL_roofline_20_28",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_29",
-   "source_node": "PORTAL_roofline_20_29",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_30",
-   "source_node": "PORTAL_roofline_20_30",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_31",
-   "source_node": "PORTAL_roofline_20_31",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_32",
-   "source_node": "PORTAL_roofline_20_32",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_33",
-   "source_node": "PORTAL_roofline_20_33",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_34",
-   "source_node": "PORTAL_roofline_20_34",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_35",
-   "source_node": "PORTAL_roofline_20_35",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_36",
-   "source_node": "PORTAL_roofline_20_36",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_37",
-   "source_node": "PORTAL_roofline_20_37",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_38",
-   "source_node": "PORTAL_roofline_20_38",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_39",
-   "source_node": "PORTAL_roofline_20_39",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_40",
-   "source_node": "PORTAL_roofline_20_40",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_41",
-   "source_node": "PORTAL_roofline_20_41",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_42",
-   "source_node": "PORTAL_roofline_20_42",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_43",
-   "source_node": "PORTAL_roofline_20_43",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_44",
-   "source_node": "PORTAL_roofline_20_44",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_45",
-   "source_node": "PORTAL_roofline_20_45",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_46",
-   "source_node": "PORTAL_roofline_20_46",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_47",
-   "source_node": "PORTAL_roofline_20_47",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_48",
-   "source_node": "PORTAL_roofline_20_48",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_49",
-   "source_node": "PORTAL_roofline_20_49",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_50",
-   "source_node": "PORTAL_roofline_20_50",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_51",
-   "source_node": "PORTAL_roofline_20_51",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_52",
-   "source_node": "PORTAL_roofline_20_52",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_53",
-   "source_node": "PORTAL_roofline_20_53",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_54",
-   "source_node": "PORTAL_roofline_20_54",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_55",
-   "source_node": "PORTAL_roofline_20_55",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_56",
-   "source_node": "PORTAL_roofline_20_56",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_57",
-   "source_node": "PORTAL_roofline_20_57",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_58",
-   "source_node": "PORTAL_roofline_20_58",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_59",
-   "source_node": "PORTAL_roofline_20_59",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_60",
-   "source_node": "PORTAL_roofline_20_60",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_61",
-   "source_node": "PORTAL_roofline_20_61",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_62",
-   "source_node": "PORTAL_roofline_20_62",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_63",
-   "source_node": "PORTAL_roofline_20_63",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_64",
-   "source_node": "PORTAL_roofline_20_64",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_65",
-   "source_node": "PORTAL_roofline_20_65",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_66",
-   "source_node": "PORTAL_roofline_20_66",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_67",
-   "source_node": "PORTAL_roofline_20_67",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_68",
-   "source_node": "PORTAL_roofline_20_68",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_69",
-   "source_node": "PORTAL_roofline_20_69",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_70",
-   "source_node": "PORTAL_roofline_20_70",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_71",
-   "source_node": "PORTAL_roofline_20_71",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_72",
-   "source_node": "PORTAL_roofline_20_72",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_73",
-   "source_node": "PORTAL_roofline_20_73",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_74",
-   "source_node": "PORTAL_roofline_20_74",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_75",
-   "source_node": "PORTAL_roofline_20_75",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_76",
-   "source_node": "PORTAL_roofline_20_76",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_77",
-   "source_node": "PORTAL_roofline_20_77",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_20_78",
-   "source_node": "PORTAL_roofline_20_78",
-   "front_room": "room_r22",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "roofline_21_1",
-   "source_node": "PORTAL_roofline_21_1",
-   "front_room": "room_r22",
-   "back_room": "room_r21"
-  },
-  {
-   "id": "roofline_28_1",
-   "source_node": "PORTAL_roofline_28_1",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_2",
-   "source_node": "PORTAL_roofline_28_2",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_3",
-   "source_node": "PORTAL_roofline_28_3",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_4",
-   "source_node": "PORTAL_roofline_28_4",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_5",
-   "source_node": "PORTAL_roofline_28_5",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_6",
-   "source_node": "PORTAL_roofline_28_6",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_7",
-   "source_node": "PORTAL_roofline_28_7",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_8",
-   "source_node": "PORTAL_roofline_28_8",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_9",
-   "source_node": "PORTAL_roofline_28_9",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_10",
-   "source_node": "PORTAL_roofline_28_10",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_11",
-   "source_node": "PORTAL_roofline_28_11",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_12",
-   "source_node": "PORTAL_roofline_28_12",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_13",
-   "source_node": "PORTAL_roofline_28_13",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_14",
-   "source_node": "PORTAL_roofline_28_14",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_15",
-   "source_node": "PORTAL_roofline_28_15",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_16",
-   "source_node": "PORTAL_roofline_28_16",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_17",
-   "source_node": "PORTAL_roofline_28_17",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_18",
-   "source_node": "PORTAL_roofline_28_18",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_19",
-   "source_node": "PORTAL_roofline_28_19",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_20",
-   "source_node": "PORTAL_roofline_28_20",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_21",
-   "source_node": "PORTAL_roofline_28_21",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_22",
-   "source_node": "PORTAL_roofline_28_22",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_23",
-   "source_node": "PORTAL_roofline_28_23",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_24",
-   "source_node": "PORTAL_roofline_28_24",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_25",
-   "source_node": "PORTAL_roofline_28_25",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_26",
-   "source_node": "PORTAL_roofline_28_26",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_27",
-   "source_node": "PORTAL_roofline_28_27",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_28",
-   "source_node": "PORTAL_roofline_28_28",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_29",
-   "source_node": "PORTAL_roofline_28_29",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_30",
-   "source_node": "PORTAL_roofline_28_30",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_31",
-   "source_node": "PORTAL_roofline_28_31",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_32",
-   "source_node": "PORTAL_roofline_28_32",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_33",
-   "source_node": "PORTAL_roofline_28_33",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_34",
-   "source_node": "PORTAL_roofline_28_34",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_35",
-   "source_node": "PORTAL_roofline_28_35",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_36",
-   "source_node": "PORTAL_roofline_28_36",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_37",
-   "source_node": "PORTAL_roofline_28_37",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_38",
-   "source_node": "PORTAL_roofline_28_38",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_39",
-   "source_node": "PORTAL_roofline_28_39",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_40",
-   "source_node": "PORTAL_roofline_28_40",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_28_41",
-   "source_node": "PORTAL_roofline_28_41",
-   "front_room": "room_r22",
-   "back_room": "room_r28"
-  },
-  {
-   "id": "roofline_30_1",
-   "source_node": "PORTAL_roofline_30_1",
-   "front_room": "room_r22",
-   "back_room": "room_r33"
-  },
-  {
-   "id": "roofline_31_1",
-   "source_node": "PORTAL_roofline_31_1",
-   "front_room": "room_r22",
-   "back_room": "room_r34"
-  },
-  {
-   "id": "roofline_32_1",
-   "source_node": "PORTAL_roofline_32_1",
-   "front_room": "room_r22",
-   "back_room": "room_r35"
-  },
-  {
-   "id": "roofline_33_1",
-   "source_node": "PORTAL_roofline_33_1",
-   "front_room": "room_r22",
-   "back_room": "room_r36"
-  },
-  {
-   "id": "roofline_33_2",
-   "source_node": "PORTAL_roofline_33_2",
-   "front_room": "room_r22",
-   "back_room": "room_r36"
-  },
-  {
-   "id": "roofline_34_1",
-   "source_node": "PORTAL_roofline_34_1",
-   "front_room": "room_r22",
-   "back_room": "room_r37"
-  },
-  {
-   "id": "roofline_34_2",
-   "source_node": "PORTAL_roofline_34_2",
-   "front_room": "room_r22",
-   "back_room": "room_r37"
-  },
-  {
-   "id": "roofline_34_3",
-   "source_node": "PORTAL_roofline_34_3",
-   "front_room": "room_r22",
-   "back_room": "room_r37"
-  },
-  {
-   "id": "roofline_34_4",
-   "source_node": "PORTAL_roofline_34_4",
-   "front_room": "room_r22",
-   "back_room": "room_r37"
   },
   {
    "id": "roofline_35_1",
    "source_node": "PORTAL_roofline_35_1",
-   "front_room": "room_r22",
+   "front_room": "room_r01",
    "back_room": "room_r38"
   },
   {
    "id": "glass_Transparent Window Grate10_1",
    "source_node": "PORTAL_glass_Transparent Window Grate10_1",
-   "front_room": "room_r22",
+   "front_room": "room_r01",
    "back_room": "room_r09"
-  },
-  {
-   "id": "glass_Transparent Window Grate4_2",
-   "source_node": "PORTAL_glass_Transparent Window Grate4_2",
-   "front_room": "room_r22",
-   "back_room": "room_r18"
-  },
-  {
-   "id": "glass_Transparent Window Grate2_3",
-   "source_node": "PORTAL_glass_Transparent Window Grate2_3",
-   "front_room": "room_r22",
-   "back_room": "room_r18"
   },
   {
    "id": "glass_Transparent Window Grate8_4",
    "source_node": "PORTAL_glass_Transparent Window Grate8_4",
-   "front_room": "room_r22",
+   "front_room": "room_r01",
    "back_room": "room_r08"
   },
   {
    "id": "glass_Transparent Window Grate13_5",
    "source_node": "PORTAL_glass_Transparent Window Grate13_5",
-   "front_room": "room_r22",
+   "front_room": "room_r01",
    "back_room": "room_r07"
-  },
-  {
-   "id": "glass_Tavernwindow_6",
-   "source_node": "PORTAL_glass_Tavernwindow_6",
-   "front_room": "room_r20",
-   "back_room": "room_r24"
-  },
-  {
-   "id": "glass_PhysicsBSP_7",
-   "source_node": "PORTAL_glass_PhysicsBSP_7",
-   "front_room": "room_r31",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "glass_PhysicsBSP_8",
-   "source_node": "PORTAL_glass_PhysicsBSP_8",
-   "front_room": "room_r20",
-   "back_room": "room_r31"
-  },
-  {
-   "id": "glass_PhysicsBSP_9",
-   "source_node": "PORTAL_glass_PhysicsBSP_9",
-   "front_room": "room_r31",
-   "back_room": "room_r20"
-  },
-  {
-   "id": "glass_PhysicsBSP_10",
-   "source_node": "PORTAL_glass_PhysicsBSP_10",
-   "front_room": "room_r20",
-   "back_room": "room_r31"
-  },
-  {
-   "id": "glass_PhysicsBSP_11",
-   "source_node": "PORTAL_glass_PhysicsBSP_11",
-   "front_room": "room_r20",
-   "back_room": "room_r24"
   }
  ],
  "surfaces": [
   {
-   "id": "shared_r20_r06",
-   "source_node": "TRIGGER_shared_r20_r06",
+   "id": "invisible_r01",
+   "source_node": "TRIGGER_invisible_r01",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "shared_r15_r01",
+   "source_node": "TRIGGER_shared_r15_r01",
    "flags": [],
-   "back_room": "room_r20"
+   "back_room": "room_r15"
+  },
+  {
+   "id": "shared_r08_r01",
+   "source_node": "TRIGGER_shared_r08_r01",
+   "flags": [],
+   "back_room": "room_r08"
+  },
+  {
+   "id": "nonsolid_r01",
+   "source_node": "TRIGGER_nonsolid_r01",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
+   "id": "shared_r09_r01",
+   "source_node": "TRIGGER_shared_r09_r01",
+   "flags": [],
+   "back_room": "room_r09"
+  },
+  {
+   "id": "opaque_r01",
+   "source_node": "TRIGGER_opaque_r01",
+   "flags": []
+  },
+  {
+   "id": "shared_r16_r01",
+   "source_node": "TRIGGER_shared_r16_r01",
+   "flags": [],
+   "back_room": "room_r16"
+  },
+  {
+   "id": "shared_r12_r01",
+   "source_node": "TRIGGER_shared_r12_r01",
+   "flags": [],
+   "back_room": "room_r12"
+  },
+  {
+   "id": "shared_r13_r01",
+   "source_node": "TRIGGER_shared_r13_r01",
+   "flags": [],
+   "back_room": "room_r13"
+  },
+  {
+   "id": "shared_r07_r01",
+   "source_node": "TRIGGER_shared_r07_r01",
+   "flags": [],
+   "back_room": "room_r07"
+  },
+  {
+   "id": "barrier_r01",
+   "source_node": "TRIGGER_barrier_r01",
+   "flags": [
+    "invisible",
+    "untouchable"
+   ]
   },
   {
    "id": "invisible_r07",
@@ -2816,11 +1607,23 @@
    ]
   },
   {
+   "id": "shared_r01_r07",
+   "source_node": "TRIGGER_shared_r01_r07",
+   "flags": [],
+   "back_room": "room_r01"
+  },
+  {
    "id": "invisible_r08",
    "source_node": "TRIGGER_invisible_r08",
    "flags": [
     "invisible"
    ]
+  },
+  {
+   "id": "shared_r01_r08",
+   "source_node": "TRIGGER_shared_r01_r08",
+   "flags": [],
+   "back_room": "room_r01"
   },
   {
    "id": "invisible_r09",
@@ -2830,34 +1633,10 @@
    ]
   },
   {
-   "id": "invisible_r11",
-   "source_node": "TRIGGER_invisible_r11",
-   "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "shared_r14_r11",
-   "source_node": "TRIGGER_shared_r14_r11",
+   "id": "shared_r01_r09",
+   "source_node": "TRIGGER_shared_r01_r09",
    "flags": [],
-   "back_room": "room_r14"
-  },
-  {
-   "id": "shared_r20_r11",
-   "source_node": "TRIGGER_shared_r20_r11",
-   "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "opaque_r11",
-   "source_node": "TRIGGER_opaque_r11",
-   "flags": []
-  },
-  {
-   "id": "shared_r19_r11",
-   "source_node": "TRIGGER_shared_r19_r11",
-   "flags": [],
-   "back_room": "room_r19"
+   "back_room": "room_r01"
   },
   {
    "id": "invisible_r12",
@@ -2867,6 +1646,12 @@
    ]
   },
   {
+   "id": "shared_r01_r12",
+   "source_node": "TRIGGER_shared_r01_r12",
+   "flags": [],
+   "back_room": "room_r01"
+  },
+  {
    "id": "nonsolid_r13",
    "source_node": "TRIGGER_nonsolid_r13",
    "flags": [
@@ -2874,53 +1659,10 @@
    ]
   },
   {
-   "id": "shared_r19_r13",
-   "source_node": "TRIGGER_shared_r19_r13",
+   "id": "shared_r01_r13",
+   "source_node": "TRIGGER_shared_r01_r13",
    "flags": [],
-   "back_room": "room_r19"
-  },
-  {
-   "id": "invisible_r14",
-   "source_node": "TRIGGER_invisible_r14",
-   "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "nonsolid_r14",
-   "source_node": "TRIGGER_nonsolid_r14",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
-   "id": "shared_r20_r14",
-   "source_node": "TRIGGER_shared_r20_r14",
-   "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "shared_r11_r14",
-   "source_node": "TRIGGER_shared_r11_r14",
-   "flags": [],
-   "back_room": "room_r11"
-  },
-  {
-   "id": "opaque_r14",
-   "source_node": "TRIGGER_opaque_r14",
-   "flags": []
-  },
-  {
-   "id": "opaque_r11_r14",
-   "source_node": "TRIGGER_opaque_r11_r14",
-   "flags": [],
-   "back_room": "room_r11"
-  },
-  {
-   "id": "opaque_r20_r14",
-   "source_node": "TRIGGER_opaque_r20_r14",
-   "flags": [],
-   "back_room": "room_r20"
+   "back_room": "room_r01"
   },
   {
    "id": "invisible_r15",
@@ -2930,464 +1672,22 @@
    ]
   },
   {
-   "id": "shared_r17_r15",
-   "source_node": "TRIGGER_shared_r17_r15",
+   "id": "shared_r01_r15",
+   "source_node": "TRIGGER_shared_r01_r15",
    "flags": [],
-   "back_room": "room_r17"
+   "back_room": "room_r01"
   },
   {
-   "id": "shared_r18_r16",
-   "source_node": "TRIGGER_shared_r18_r16",
+   "id": "shared_r01_r16",
+   "source_node": "TRIGGER_shared_r01_r16",
    "flags": [],
-   "back_room": "room_r18"
+   "back_room": "room_r01"
   },
   {
-   "id": "nonsolid_r17",
-   "source_node": "TRIGGER_nonsolid_r17",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
-   "id": "shared_r20_r17",
-   "source_node": "TRIGGER_shared_r20_r17",
+   "id": "shared_r01_r38",
+   "source_node": "TRIGGER_shared_r01_r38",
    "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "shared_r15_r17",
-   "source_node": "TRIGGER_shared_r15_r17",
-   "flags": [],
-   "back_room": "room_r15"
-  },
-  {
-   "id": "shared_r18_r17",
-   "source_node": "TRIGGER_shared_r18_r17",
-   "flags": [],
-   "back_room": "room_r18"
-  },
-  {
-   "id": "invisible_r18",
-   "source_node": "TRIGGER_invisible_r18",
-   "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "shared_r17_r18",
-   "source_node": "TRIGGER_shared_r17_r18",
-   "flags": [],
-   "back_room": "room_r17"
-  },
-  {
-   "id": "shared_r16_r18",
-   "source_node": "TRIGGER_shared_r16_r18",
-   "flags": [],
-   "back_room": "room_r16"
-  },
-  {
-   "id": "shared_r20_r19",
-   "source_node": "TRIGGER_shared_r20_r19",
-   "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "shared_r13_r19",
-   "source_node": "TRIGGER_shared_r13_r19",
-   "flags": [],
-   "back_room": "room_r13"
-  },
-  {
-   "id": "shared_r23_r19",
-   "source_node": "TRIGGER_shared_r23_r19",
-   "flags": [],
-   "back_room": "room_r23"
-  },
-  {
-   "id": "shared_r11_r19",
-   "source_node": "TRIGGER_shared_r11_r19",
-   "flags": [],
-   "back_room": "room_r11"
-  },
-  {
-   "id": "invisible_r20",
-   "source_node": "TRIGGER_invisible_r20",
-   "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "shared_r19_r20",
-   "source_node": "TRIGGER_shared_r19_r20",
-   "flags": [],
-   "back_room": "room_r19"
-  },
-  {
-   "id": "shared_r28_r20",
-   "source_node": "TRIGGER_shared_r28_r20",
-   "flags": [],
-   "back_room": "room_r28"
-  },
-  {
-   "id": "shared_r27_r20",
-   "source_node": "TRIGGER_shared_r27_r20",
-   "flags": [],
-   "back_room": "room_r27"
-  },
-  {
-   "id": "shared_r14_r20",
-   "source_node": "TRIGGER_shared_r14_r20",
-   "flags": [],
-   "back_room": "room_r14"
-  },
-  {
-   "id": "shared_r11_r20",
-   "source_node": "TRIGGER_shared_r11_r20",
-   "flags": [],
-   "back_room": "room_r11"
-  },
-  {
-   "id": "opaque_r20",
-   "source_node": "TRIGGER_opaque_r20",
-   "flags": []
-  },
-  {
-   "id": "opaque_r14_r20",
-   "source_node": "TRIGGER_opaque_r14_r20",
-   "flags": [],
-   "back_room": "room_r14"
-  },
-  {
-   "id": "shared_r17_r20",
-   "source_node": "TRIGGER_shared_r17_r20",
-   "flags": [],
-   "back_room": "room_r17"
-  },
-  {
-   "id": "shared_r15_r20",
-   "source_node": "TRIGGER_shared_r15_r20",
-   "flags": [],
-   "back_room": "room_r15"
-  },
-  {
-   "id": "shared_r31_r20",
-   "source_node": "TRIGGER_shared_r31_r20",
-   "flags": [],
-   "back_room": "room_r31"
-  },
-  {
-   "id": "shared_r24_r20",
-   "source_node": "TRIGGER_shared_r24_r20",
-   "flags": [],
-   "back_room": "room_r24"
-  },
-  {
-   "id": "shared_r26_r20",
-   "source_node": "TRIGGER_shared_r26_r20",
-   "flags": [],
-   "back_room": "room_r26"
-  },
-  {
-   "id": "shared_r25_r20",
-   "source_node": "TRIGGER_shared_r25_r20",
-   "flags": [],
-   "back_room": "room_r25"
-  },
-  {
-   "id": "shared_r06_r20",
-   "source_node": "TRIGGER_shared_r06_r20",
-   "flags": [],
-   "back_room": "room_r06"
-  },
-  {
-   "id": "shared_r28_r21",
-   "source_node": "TRIGGER_shared_r28_r21",
-   "flags": [],
-   "back_room": "room_r28"
-  },
-  {
-   "id": "invisible_r22",
-   "source_node": "TRIGGER_invisible_r22",
-   "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "shared_r15_r22",
-   "source_node": "TRIGGER_shared_r15_r22",
-   "flags": [],
-   "back_room": "room_r15"
-  },
-  {
-   "id": "shared_r08_r22",
-   "source_node": "TRIGGER_shared_r08_r22",
-   "flags": [],
-   "back_room": "room_r08"
-  },
-  {
-   "id": "shared_r19_r22",
-   "source_node": "TRIGGER_shared_r19_r22",
-   "flags": [],
-   "back_room": "room_r19"
-  },
-  {
-   "id": "shared_r20_r22",
-   "source_node": "TRIGGER_shared_r20_r22",
-   "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "shared_r28_r22",
-   "source_node": "TRIGGER_shared_r28_r22",
-   "flags": [],
-   "back_room": "room_r28"
-  },
-  {
-   "id": "shared_r35_r22",
-   "source_node": "TRIGGER_shared_r35_r22",
-   "flags": [],
-   "back_room": "room_r35"
-  },
-  {
-   "id": "shared_r34_r22",
-   "source_node": "TRIGGER_shared_r34_r22",
-   "flags": [],
-   "back_room": "room_r34"
-  },
-  {
-   "id": "shared_r36_r22",
-   "source_node": "TRIGGER_shared_r36_r22",
-   "flags": [],
-   "back_room": "room_r36"
-  },
-  {
-   "id": "shared_r37_r22",
-   "source_node": "TRIGGER_shared_r37_r22",
-   "flags": [],
-   "back_room": "room_r37"
-  },
-  {
-   "id": "shared_r27_r22",
-   "source_node": "TRIGGER_shared_r27_r22",
-   "flags": [],
-   "back_room": "room_r27"
-  },
-  {
-   "id": "shared_r09_r22",
-   "source_node": "TRIGGER_shared_r09_r22",
-   "flags": [],
-   "back_room": "room_r09"
-  },
-  {
-   "id": "shared_r14_r22",
-   "source_node": "TRIGGER_shared_r14_r22",
-   "flags": [],
-   "back_room": "room_r14"
-  },
-  {
-   "id": "shared_r11_r22",
-   "source_node": "TRIGGER_shared_r11_r22",
-   "flags": [],
-   "back_room": "room_r11"
-  },
-  {
-   "id": "opaque_r11_r22",
-   "source_node": "TRIGGER_opaque_r11_r22",
-   "flags": [],
-   "back_room": "room_r11"
-  },
-  {
-   "id": "opaque_r20_r22",
-   "source_node": "TRIGGER_opaque_r20_r22",
-   "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "opaque_r14_r22",
-   "source_node": "TRIGGER_opaque_r14_r22",
-   "flags": [],
-   "back_room": "room_r14"
-  },
-  {
-   "id": "shared_r17_r22",
-   "source_node": "TRIGGER_shared_r17_r22",
-   "flags": [],
-   "back_room": "room_r17"
-  },
-  {
-   "id": "shared_r18_r22",
-   "source_node": "TRIGGER_shared_r18_r22",
-   "flags": [],
-   "back_room": "room_r18"
-  },
-  {
-   "id": "shared_r16_r22",
-   "source_node": "TRIGGER_shared_r16_r22",
-   "flags": [],
-   "back_room": "room_r16"
-  },
-  {
-   "id": "shared_r12_r22",
-   "source_node": "TRIGGER_shared_r12_r22",
-   "flags": [],
-   "back_room": "room_r12"
-  },
-  {
-   "id": "shared_r13_r22",
-   "source_node": "TRIGGER_shared_r13_r22",
-   "flags": [],
-   "back_room": "room_r13"
-  },
-  {
-   "id": "shared_r31_r22",
-   "source_node": "TRIGGER_shared_r31_r22",
-   "flags": [],
-   "back_room": "room_r31"
-  },
-  {
-   "id": "shared_r24_r22",
-   "source_node": "TRIGGER_shared_r24_r22",
-   "flags": [],
-   "back_room": "room_r24"
-  },
-  {
-   "id": "shared_r23_r22",
-   "source_node": "TRIGGER_shared_r23_r22",
-   "flags": [],
-   "back_room": "room_r23"
-  },
-  {
-   "id": "opaque_r23_r22",
-   "source_node": "TRIGGER_opaque_r23_r22",
-   "flags": [],
-   "back_room": "room_r23"
-  },
-  {
-   "id": "shared_r07_r22",
-   "source_node": "TRIGGER_shared_r07_r22",
-   "flags": [],
-   "back_room": "room_r07"
-  },
-  {
-   "id": "shared_r21_r22",
-   "source_node": "TRIGGER_shared_r21_r22",
-   "flags": [],
-   "back_room": "room_r21"
-  },
-  {
-   "id": "barrier_r22",
-   "source_node": "TRIGGER_barrier_r22",
-   "flags": [
-    "invisible",
-    "untouchable"
-   ]
-  },
-  {
-   "id": "nonsolid_r23",
-   "source_node": "TRIGGER_nonsolid_r23",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
-   "id": "shared_r19_r23",
-   "source_node": "TRIGGER_shared_r19_r23",
-   "flags": [],
-   "back_room": "room_r19"
-  },
-  {
-   "id": "opaque_r23",
-   "source_node": "TRIGGER_opaque_r23",
-   "flags": []
-  },
-  {
-   "id": "invisible_r24",
-   "source_node": "TRIGGER_invisible_r24",
-   "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "shared_r20_r24",
-   "source_node": "TRIGGER_shared_r20_r24",
-   "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "shared_r26_r25",
-   "source_node": "TRIGGER_shared_r26_r25",
-   "flags": [],
-   "back_room": "room_r26"
-  },
-  {
-   "id": "shared_r20_r25",
-   "source_node": "TRIGGER_shared_r20_r25",
-   "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "shared_r20_r26",
-   "source_node": "TRIGGER_shared_r20_r26",
-   "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "shared_r25_r26",
-   "source_node": "TRIGGER_shared_r25_r26",
-   "flags": [],
-   "back_room": "room_r25"
-  },
-  {
-   "id": "nonsolid_r27",
-   "source_node": "TRIGGER_nonsolid_r27",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
-   "id": "shared_r20_r27",
-   "source_node": "TRIGGER_shared_r20_r27",
-   "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "invisible_r27",
-   "source_node": "TRIGGER_invisible_r27",
-   "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "invisible_r28",
-   "source_node": "TRIGGER_invisible_r28",
-   "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "shared_r20_r28",
-   "source_node": "TRIGGER_shared_r20_r28",
-   "flags": [],
-   "back_room": "room_r20"
-  },
-  {
-   "id": "shared_r21_r28",
-   "source_node": "TRIGGER_shared_r21_r28",
-   "flags": [],
-   "back_room": "room_r21"
-  },
-  {
-   "id": "nonsolid_r31",
-   "source_node": "TRIGGER_nonsolid_r31",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
-   "id": "shared_r20_r31",
-   "source_node": "TRIGGER_shared_r20_r31",
-   "flags": [],
-   "back_room": "room_r20"
+   "back_room": "room_r01"
   },
   {
    "id": "AlchemistDoorRight",
@@ -4365,6 +2665,41 @@
     "untouchable"
    ],
    "cog_number": 23650
+  },
+  {
+   "id": "propbox_r07",
+   "source_node": "TRIGGER_propbox_r07",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r09",
+   "source_node": "TRIGGER_propbox_r09",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r08",
+   "source_node": "TRIGGER_propbox_r08",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r16",
+   "source_node": "TRIGGER_propbox_r16",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [
@@ -4426,10 +2761,7 @@
     "move_length": 900,
     "open_speed": 500,
     "close_speed": 500
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "BlacksmithDoor1",
@@ -4449,10 +2781,7 @@
     "move_length": 900,
     "open_speed": 500,
     "close_speed": 500
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "HouseDoor1",
@@ -4512,10 +2841,7 @@
     "move_length": 800,
     "open_speed": 400,
     "close_speed": 400
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "InnDoorLeft",
@@ -4535,10 +2861,7 @@
     "move_length": 800,
     "open_speed": 400,
     "close_speed": 400
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "MayorHouseDoor",
@@ -4558,10 +2881,7 @@
     "move_length": 900,
     "open_speed": 400,
     "close_speed": 400
-   },
-   "extra_rooms": [
-    "room_r18"
-   ]
+   }
   },
   {
    "id": "MayorHouseDoor2",
@@ -4581,10 +2901,7 @@
     "move_length": 900,
     "open_speed": 400,
     "close_speed": 400
-   },
-   "extra_rooms": [
-    "room_r22"
-   ]
+   }
   },
   {
    "id": "MayorHouseDoor3",
@@ -4627,10 +2944,7 @@
     "move_length": 900,
     "open_speed": 500,
     "close_speed": 500
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "NewHouseDoor0",
@@ -4650,10 +2964,7 @@
     "move_length": 900,
     "open_speed": 500,
     "close_speed": 500
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "RotatingDoor0",
@@ -4741,7 +3052,7 @@
     "close_speed": 500
    },
    "extra_rooms": [
-    "room_r22"
+    "room_r01"
    ]
   },
   {
@@ -4762,10 +3073,7 @@
     "move_length": 800,
     "open_speed": 400,
     "close_speed": 400
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "SettlersDoor0",
@@ -4785,10 +3093,7 @@
     "move_length": 800,
     "open_speed": 400,
     "close_speed": 400
-   },
-   "extra_rooms": [
-    "room_r22"
-   ]
+   }
   },
   {
    "id": "SmalHouse1Door",
@@ -4810,7 +3115,7 @@
     "close_speed": 400
    },
    "extra_rooms": [
-    "room_r22"
+    "room_r01"
    ]
   },
   {
@@ -4833,7 +3138,7 @@
     "close_speed": 400
    },
    "extra_rooms": [
-    "room_r22"
+    "room_r01"
    ]
   },
   {
@@ -4854,10 +3159,7 @@
     "move_length": 900,
     "open_speed": 350,
     "close_speed": 350
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "StairDoor",
@@ -4899,7 +3201,7 @@
     "close_speed": 400
    },
    "extra_rooms": [
-    "room_r22"
+    "room_r01"
    ]
   },
   {
@@ -4922,7 +3224,7 @@
     "close_speed": 400
    },
    "extra_rooms": [
-    "room_r22"
+    "room_r01"
    ]
   },
   {
@@ -4943,10 +3245,7 @@
     "move_length": 800,
     "open_speed": 400,
     "close_speed": 400
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "TempleDoorLeft",
@@ -4966,10 +3265,7 @@
     "move_length": 800,
     "open_speed": 400,
     "close_speed": 400
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "TempleUpperDoor",
@@ -4989,10 +3285,7 @@
     "move_length": 900,
     "open_speed": 400,
     "close_speed": 400
-   },
-   "extra_rooms": [
-    "room_r22"
-   ]
+   }
   },
   {
    "id": "TowerDoor",
@@ -5014,7 +3307,7 @@
     "close_speed": 400
    },
    "extra_rooms": [
-    "room_r17"
+    "room_r01"
    ]
   },
   {
@@ -5035,10 +3328,7 @@
     "move_length": 750,
     "open_speed": 300,
     "close_speed": 300
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "TownHallDoorLeft",
@@ -5058,10 +3348,7 @@
     "move_length": 750,
     "open_speed": 300,
     "close_speed": 300
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "TrainingDoor1",
@@ -5081,10 +3368,7 @@
     "move_length": 900,
     "open_speed": 500,
     "close_speed": 500
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   },
   {
    "id": "TrainingDoor0",
@@ -5104,10 +3388,7 @@
     "move_length": 900,
     "open_speed": 500,
     "close_speed": 500
-   },
-   "extra_rooms": [
-    "room_r20"
-   ]
+   }
   }
  ],
  "entities": [

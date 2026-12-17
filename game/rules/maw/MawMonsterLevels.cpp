@@ -208,6 +208,16 @@ bool MawMapLevels::loadWorldBalance(const std::string &text, std::string &errorM
         {
             const std::string mapFileName = lowerCopy(entry.first.as<std::string>());
             const YAML::Node map = entry.second;
+
+            // A scenario's entry for a map another file levels (no band of its own) names only monsters its clear
+            // does not count: a camp's sparring pit (Mandate of the Hive's Ashfall).
+            if (!map["band"] && m_bands.contains(mapFileName))
+            {
+                auto &[excludedIds, excludedNames] = m_completionExclusions[mapFileName];
+                readExclusions(map["completion_exclude"], excludedIds, excludedNames);
+                continue;
+            }
+
             DensityFactors &density = m_density[mapFileName];
             density = fileDensity;
             density.map = map["density"].as<double>(1.0);

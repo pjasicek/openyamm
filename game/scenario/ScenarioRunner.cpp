@@ -2431,6 +2431,7 @@ bool ensureGameDataLoaded(
         &context.gameDataLoader.getSpecialItemEnchantTable());
     context.party.setTrainerDirectory(&context.gameDataLoader.getTrainerDirectory());
     context.party.setSummonerPetTable(context.gameDataLoader.getSummonerPetTable());
+    context.party.setHiveMindTable(context.gameDataLoader.getHiveMindTable());
     context.gameDataLoaded = true;
     return true;
 }
@@ -5767,7 +5768,9 @@ bool runPartyCharge(
 // instead). Projectiles fly on with advance_runtime. The member is left without recovery unless `keep_recovery` keeps
 // the cast's, and casts with no spell cooldown unless `keep_cooldown` keeps the earlier casts' ones. `ui: true` casts
 // as the player does (the view's aim, a target selection, the cast's sound: assert sound_played); `quick_cast:
-// true` as a quick spell (a missile spell with no monster flies at target_point).
+// true` as a quick spell (a missile spell with no monster flies at target_point). town_portal: "<label>" picks that
+// destination on Town Portal's window (refused when the window does not offer it); beacon: {action: set|recall, slot}
+// uses Lloyd's Beacon's window. Both also serve the spells cast as them (spells.txt Casts As).
 // expect_status names the outcome when "refused" is not precise enough: succeeded, failed (the spell failed) or
 // needs_window (Town Portal and Lloyd's Beacon before their window is used); expect_status_text a text the cast's
 // status line holds (a no-spell map's "Spells do not work here").
@@ -5792,6 +5795,25 @@ bool runCastSpell(
     request.keepCooldown = step.payload["keep_cooldown"].as<bool>(false);
     request.ui = step.payload["ui"].as<bool>(false);
     request.quickCast = step.payload["quick_cast"].as<bool>(false);
+
+    if (step.payload["town_portal"])
+    {
+        request.townPortalLabel = step.payload["town_portal"].as<std::string>();
+    }
+
+    if (const YAML::Node beaconNode = step.payload["beacon"])
+    {
+        const std::string action = beaconNode.IsMap() ? beaconNode["action"].as<std::string>("") : std::string();
+
+        if (action != "set" && action != "recall")
+        {
+            failures.push_back(stepLocation(step) + ": cast_spell beacon must be {action: set|recall, slot}");
+            return false;
+        }
+
+        request.beaconSet = action == "set";
+        request.beaconSlot = uint8_t(beaconNode["slot"].as<int>(0));
+    }
 
     if (step.payload["actor_index"])
     {
@@ -6528,6 +6550,7 @@ bool assertCharges(
 // the live projectiles fired by actors (of that monster when given), or by the party with `source: party`. homing:
 // every one of them homes (true) or none does (false); toward_party_within_degrees: each one flies within that angle of
 // the party; max_source_rise with source_actor_index: each one was launched at most that high above that actor's feet.
+// object_name: only those of that object (object_list.txt; a Kreegan missile's own, Casts As).
 bool assertProjectiles(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -6558,6 +6581,8 @@ bool assertProjectiles(
     const std::optional<int> monsterId = node["source_monster_id"]
         ? std::optional<int>(node["source_monster_id"].as<int>()) : std::nullopt;
     const std::string source = node["source"].as<std::string>("actor");
+    const std::optional<std::string> objectName =
+        node["object_name"] ? std::optional<std::string>(node["object_name"].as<std::string>()) : std::nullopt;
 
     if (source != "actor" && source != "party")
     {
@@ -6595,7 +6620,8 @@ bool assertProjectiles(
     for (const ProjectileState &projectile : pProjectiles->projectiles())
     {
         if (!projectile.isExpired && projectile.sourceKind == sourceKind
-            && (!monsterId || projectile.sourceMonsterId == *monsterId))
+            && (!monsterId || projectile.sourceMonsterId == *monsterId)
+            && (!objectName || projectile.objectName == *objectName))
         {
             matching.push_back(&projectile);
         }
@@ -6627,6 +6653,7 @@ bool assertProjectiles(
         {
             std::ostringstream message;
             message << "PROJECTILE id=" << pProjectile->projectileId << " monster=" << pProjectile->sourceMonsterId
+                    << " object=" << pProjectile->objectName << " spell=" << pProjectile->spellId
                     << " position=" << pProjectile->x << ',' << pProjectile->y << ',' << pProjectile->z
                     << " source_z=" << pProjectile->sourceZ
                     << " speed=" << speed << " homing=" << (homing ? "true" : "false")
@@ -6744,7 +6771,8 @@ bool assertHomingEnds(
     return success;
 }
 
-// assert dimension_door: {pending, without_quest}: an event asked for the Dimension Door destinations, and whether
+// assert dimension_door: {pending, without_quest, town_portal_pending}: an event asked for the Dimension Door
+// destinations (town_portal_pending: evt.OpenTownPortal asked for the Town Portal window), and whether
 // before the Cross Continents quest (evt.OpenDimensionDoor(true)).
 bool assertDimensionDoor(
     ScenarioExecutionContext &context,
@@ -6769,7 +6797,8 @@ bool assertDimensionDoor(
 
     bool success = true;
 
-    for (const auto &[pKey, actual] : {std::pair("pending", pState->pendingDimensionDoorOverlay)})
+    for (const auto &[pKey, actual] : {std::pair("pending", pState->pendingDimensionDoorOverlay),
+             std::pair("town_portal_pending", pState->pendingTownPortalOverlay)})
     {
         if (node[pKey] && node[pKey].as<bool>() != actual)
         {
@@ -7493,6 +7522,81 @@ bool assertAutonote(
     }
 
     return true;
+}
+
+// assert creation_offers: {race_id, classes: [...]} and/or {continent, continent_offered: bool}: what the loaded
+// tables let character creation offer: the classes the race may start as, in order (an empty list: the race is not
+// offered), and whether the active adventure scenario plays on the new-game continent of that key (true by default).
+bool assertCreationOffers(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["creation_offers"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    if (!node.IsMap() || (!node["race_id"] && !node["continent"]))
+    {
+        failures.push_back(stepLocation(step) + ": creation_offers assertion requires race_id or continent");
+        return false;
+    }
+
+    const MergedCharacterSelectionTable &selection = context.gameDataLoader.getMergedCharacterSelectionTable();
+    bool success = true;
+
+    if (node["race_id"])
+    {
+        const uint32_t raceId = node["race_id"].as<uint32_t>();
+        const std::vector<std::string> expected = node["classes"].as<std::vector<std::string>>(
+            std::vector<std::string>());
+        const std::vector<std::string> *pClasses = selection.allowedClassesForRaceId(raceId);
+        const std::vector<std::string> actual = pClasses != nullptr ? *pClasses : std::vector<std::string>();
+        const auto join = [](const std::vector<std::string> &names)
+        {
+            std::string text;
+
+            for (const std::string &name : names)
+            {
+                text += (text.empty() ? "" : ", ") + name;
+            }
+
+            return text.empty() ? std::string("none") : text;
+        };
+        scenarioLogAssert(context, step, "creation_offers", "race " + std::to_string(raceId) + ": " + join(expected),
+            join(actual), actual == expected);
+
+        if (actual != expected)
+        {
+            failures.push_back(stepLocation(step) + ": race " + std::to_string(raceId) + " offers " + join(actual)
+                + ", expected " + join(expected));
+            success = false;
+        }
+    }
+
+    if (node["continent"])
+    {
+        const std::string continent = node["continent"].as<std::string>();
+        const bool expected = node["continent_offered"].as<bool>(true);
+        const std::string_view only = adventureScenarioContinent(context.gameDataLoader.activeScenario());
+        const bool known = std::any_of(selection.continents().begin(), selection.continents().end(),
+            [&continent](const MergedCharacterSelectionContinent &entry) { return entry.key == continent; });
+        const bool actual = known && (only.empty() || only == continent);
+        scenarioLogAssert(context, step, "creation_offers", continent + (expected ? " offered" : " not offered"),
+            actual ? "offered" : "not offered", actual == expected);
+
+        if (actual != expected)
+        {
+            failures.push_back(stepLocation(step) + ": continent " + continent
+                + (actual ? " is offered" : " is not offered"));
+            success = false;
+        }
+    }
+
+    return success;
 }
 
 // assert teacher_ledger: {continent, bought: bool}: the party has the continent's Ledger of Teachers (bought by
@@ -9225,6 +9329,29 @@ bool runPressAction(
         }
         std::string failure;
         if (!context.runtimeDriver->selectPartyMember(step.payload["member_index"].as<size_t>(), failure))
+        {
+            failures.push_back(stepLocation(step) + ": " + failure);
+            return false;
+        }
+        syncContextFromRuntime(context);
+        return true;
+    }
+
+    // click: a left click at `pointer` of the 640x480 view (a fullscreen screen's buttons).
+    if (action == "click")
+    {
+        const YAML::Node pointerNode = step.payload.IsMap() ? step.payload["pointer"] : YAML::Node();
+        if (!pointerNode.IsSequence() || pointerNode.size() != 2)
+        {
+            failures.push_back(stepLocation(step) + ": press_action click requires pointer: [x, y]");
+            return false;
+        }
+        if (!ensureRuntimeDriver(context, failures))
+        {
+            return false;
+        }
+        std::string failure;
+        if (!context.runtimeDriver->clickPointer(pointerNode[0].as<float>(), pointerNode[1].as<float>(), failure))
         {
             failures.push_back(stepLocation(step) + ": " + failure);
             return false;
@@ -12434,6 +12561,8 @@ bool assertActorCount(
     const std::optional<bool> hurt = optionalFlag("hurt");
     // Hostile to the party.
     const std::optional<bool> hostile = optionalFlag("hostile");
+    // Shown, not hidden by the Invisible monster bit (a script's hidden actors).
+    const std::optional<bool> visible = optionalFlag("visible");
     const YAML::Node nearNode = countNode["near"];
 
     if (nearNode && (!nearNode.IsSequence() || nearNode.size() != 3))
@@ -12463,6 +12592,7 @@ bool assertActorCount(
             && (!shrunk || (inspectState.shrinkRemainingSeconds > 0.0f) == *shrunk)
             && (!hurt || (inspectState.currentHp < inspectState.maxHp) == *hurt)
             && (!hostile || (hasRuntimeState && runtimeState.hostileToParty == *hostile))
+            && (!visible || (hasRuntimeState && runtimeState.isInvisible != *visible))
             && (!nearNode || (hasRuntimeState
                 && std::hypot(runtimeState.preciseX - nearNode[0].as<float>(),
                     runtimeState.preciseY - nearNode[1].as<float>()) <= nearNode[2].as<float>())))
@@ -14164,6 +14294,7 @@ bool runAssert(
     success = assertJournalMapNote(context, step, failures) && success;
     success = assertAutonote(context, step, failures) && success;
     success = assertTeacherLedger(context, step, failures) && success;
+    success = assertCreationOffers(context, step, failures) && success;
     success = assertQuickItemRing(context, step, failures) && success;
     success = assertQuickItemPopup(context, step, failures) && success;
     success = assertImplantsShown(context, step, failures) && success;

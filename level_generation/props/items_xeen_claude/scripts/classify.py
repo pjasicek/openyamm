@@ -202,6 +202,25 @@ ARMOUR = {
         'boots': ('Celestial Aegis Boots', 'a pair of tall boots of faceted glowing sapphire-blue crystal framed in '
                   'ivory and gold, sapphire diamond gems at the knee and ankle, gold star emblems, gold soles and '
                   'heels')}),
+    # Sets 21-22 (DECISIONS U-24, D-255, 2026-12-17): the ladder's end.
+    21: ('Adamantine Paragon', {
+        'armor': ('Adamantine Paragon Plate', 'a full plate armour of faceted clear white diamond plates framed in '
+                  'polished silver steel, large cut diamonds set on the chest, shoulders and belt, layered pointed '
+                  'pauldrons, plated gauntlets and a pointed skirt of diamond plates'),
+        'helm': ('Adamantine Paragon Helmet', 'a closed helm of faceted clear white diamond plates framed in '
+                 'polished silver steel, a calm sculpted diamond face with glowing pale blue eyes, a crown of tall '
+                 'diamond crystals on top, a pointed diamond gorget'),
+        'boots': ('Adamantine Paragon Boots', 'a pair of tall boots of interlocking faceted clear white diamond '
+                  'plates framed in polished silver steel, a cut diamond on each shin, dark steel soles')}),
+    22: ('Volcanin', {
+        'armor': ('Volcanin Plate', 'a plate armour of black glossy volcanic-glass plates in sweeping curved spiky '
+                  'shapes, thin glowing orange energy channels running along them, a glowing orange core on the '
+                  'chest, clawed black gauntlets'),
+        'helm': ('Volcanin Helmet', 'a closed helm of black glossy volcanic-glass plates in sweeping curved horn-like '
+                 'shapes, a seamless black faceplate without eye openings, thin glowing orange energy channels, a '
+                 'glowing orange core on the brow'),
+        'boots': ('Volcanin Boots', 'a pair of tall boots of black glossy volcanic-glass plates in sweeping curved '
+                  'shapes, thin glowing orange energy channels and glowing orange rings, dark ridged soles')}),
 }
 # The second delivery's accessories (armour_art.yml `accessories`, DECISIONS U-21, D-247 Q8): kind -> (family,
 # route, builder). Shields, belts and amulets are the icon relief, gauntlets and cloaks Meshy Smart Topology, rings,
@@ -217,6 +236,10 @@ ACCESSORY_KINDS = {
     'glaive': ('spear', 'blender', 'auto_weapon'), 'naginata': ('spear', 'blender', 'auto_weapon'),
     'katana': ('sword', 'blender', 'auto_weapon'), 'staff': ('staff', 'blender', 'auto_weapon'),
     'slayer_sword': ('sword2h', 'blender', 'auto_weapon'),
+    # The fourth delivery (U-24, D-255): the two-handed maces on auto_weapon (the user prefers Blender-made props);
+    # the artifact armour as the ladder's: body armour the icon relief, helms and boots Meshy.
+    'great_mace': ('mace', 'blender', 'auto_weapon'),
+    'armor': ('armor', 'relief', 'relief'), 'helm': ('helm', 'meshy', ''), 'boots': ('boots', 'meshy', ''),
 }
 # Single items on another Blender builder than their kind's (D-249 Q8): the Three-Section Staff is three rods in a line
 # on the nunchakas builder.
@@ -228,7 +251,10 @@ ACCESSORY_BUILDERS = {12881: 'nunchakas'}
 MESHY_ACCESSORIES = {12811, 12812, 12813, 12740, 12741, 12742, 12743, 12801,
                      # D-249 Q8: the sculpted heads (Tidebreaker's wave and sea dragon, Silverbough's leaves and vine,
                      # Amberbark's branch cage, Astral Conduit's star ring, Cataclysm's horns) as whole Meshy models.
-                     12818, 12819, 12882, 12883, 12823}
+                     12818, 12819, 12882, 12883, 12823,
+                     # D-255: the artifact maces' sculpted heads (Dawnbringer's winged temple with an angel, the
+                     # Many-Jawed King's three hydra skulls on a spine shaft).
+                     12550, 12551}
 # What each accessory's original shows (the paint brief's object and materials); titles come from items.txt.
 ACCESSORIES = {
     12700: 'a single brown leather glove, padded knuckles, stitched seams, a buckled strap at the wrist, a flared '
@@ -390,6 +416,51 @@ ACCESSORIES = {
     12500: 'a long two-handed sword lying flat: a translucent pale blue crystal blade with glowing blue-white veins '
            'and a gold fuller, an ornate gold cross guard with blue gems and a crescent moon, a dark blue grip wound '
            'with gold, a gold pommel with a blue gem',
+    # The fourth delivery (U-24, D-255).
+    12790: 'a two-handed mace lying flat: a heavy flanged head of dark riveted iron with six thick flanges, a long '
+           'reddish-brown wooden shaft with iron bands and a criss-cross leather wrap, an iron spike at the butt',
+    12791: 'a two-handed morningstar lying flat: a round dark iron ball covered in long sharp spikes, a long dark red '
+           'leather-wrapped shaft with riveted iron bands, an iron spike at the butt',
+    12792: 'a two-handed hammer-mace lying flat: a massive square dark iron and bronze block head with gold knotwork '
+           'panels and riveted bronze corners, a dark shaft with bronze and gold bands, a small golden anvil on the '
+           'handle, a bronze butt cap',
+    12793: 'a two-handed mace lying flat: a flanged head of polished silver steel with gold trim and blue sapphires '
+           'in every flange, a gold crown point on top, a slim shaft wound with sapphire-blue and gold, gold collars '
+           'with sapphires, a gold butt spike',
+    12550: 'a two-handed artifact mace lying flat: its head a small white-gold temple with arched windows, a tiny '
+           'glowing golden angel inside and a blue gem on top, two large white feathered wings spread from its sides, '
+           'a gold collar of twisted wing feathers below it, a long shaft wrapped in dark blue and gold lattice, a '
+           'winged gold butt with a glowing amber gem',
+    12551: 'a two-handed relic mace lying flat: its head three snarling bone-white hydra skulls side by side with '
+           'glowing green eyes and teeth, a long shaft of bone vertebrae and dark leather wrap with small bone '
+           'spikes and green gems, a bone claw butt',
+    12552: 'a samurai kabuto helmet of cream-white and gold lacquered plates with dark blue lacing, a white and gold '
+           'crane crest in a golden crescent, two golden horn-like wings, a white snarling demon face mask, layered '
+           'neck guards, dark blue cords with tassels below the chin',
+    12521: 'a gold crown with tall ornate gold leaf points set with pearls and small diamonds, a gold sun and moon '
+           'emblem with a star on top, a big oval blue sapphire on the front, a dark blue velvet cap inside, a band '
+           'of gold fleurs-de-lis',
+    12553: 'a closed helm of dark blue and violet star-speckled plates with ornate gold edging, two long curved gold '
+           'horns, a dark T-shaped eye slit, green emeralds on the brow and cheeks, a violet inner hood, a pointed '
+           'gold-edged gorget',
+    12554: 'a samurai armour of cream-white and gold lacquered plates with dark blue lacing, a gold crane emblem on '
+           'the chest, layered shoulder guards, a dark blue sash with a gold medallion, a long laced skirt of gold '
+           'and cream plates',
+    12555: 'a plate armour of violet star-speckled plates with ornate gold scrollwork, pointed winged gold-edged '
+           'pauldrons, a high violet collar, green emeralds set on the chest and arms, layered sleeves',
+    12556: 'a dark navy ninja robe with black lacquered shoulder and arm plates, a crossed navy wrap at the neck, gold '
+           'lotus embroidery, a wide red sash knotted at the waist with hanging red ribbons, a layered dark skirt',
+    12557: 'an Egyptian pharaoh robe of black cloth with gold and turquoise bands, a broad gold collar with turquoise '
+           'gems, gold arm plates, gold ankh symbols, a cream shoulder drape, a long pleated turquoise and gold apron',
+    12558: 'a barbarian chain-mail coat with bone-white carved plates, long curved horns on the shoulders, grey fur '
+           'trim, a necklace of fangs, a bone belt with a bull skull buckle, red leather straps and tassels',
+    12559: 'a long-sleeved armour of green-teal plates edged in bronze over dark blue chain mail, a glowing blue '
+           'crystal set on the chest on copper rods, blue crystal shards on one shoulder, a brown leather belt with '
+           'a pouch',
+    12560: 'a pair of tall white boots with sweeping gold scrollwork, swirling pale blue wind patterns, a blue gem '
+           'on each shin, dark blue cuffs, gold soles and heels',
+    12561: 'a pair of heavy silver steel boots covered in jagged pale blue ice crystals and icicles, white fur cuffs, '
+           'blue gems set in silver plates on the shins, thick ridged soles',
 }
 WEAPON_FAMILIES = {'sword', 'sword2h', 'dagger', 'axe', 'axe2h', 'mace', 'hammer', 'flail', 'spear', 'halberd',
                    'staff', 'bow'}
@@ -481,9 +552,13 @@ def accessory_designs():
         if item not in ACCESSORIES:
             raise SystemExit(f'accessory {item}: no description in classify.py ACCESSORIES')
         icon = f'{ARMOUR_ICONS}/xeen_item_{item}.png'
+        # Worn armour pieces (D-255's artifacts) take the ladder's lengths: body armour 1.3x the icon rule, helms and
+        # boots stand at the icon's width.
+        side = length(REPO / icon, upright=family in ('helm', 'boots'))
+        side = round(side * 1.3, 1) if family == 'armor' else side
         designs[f'x{item}'] = {
             'icon': f'xeen_item_{item}', 'name': names[item], 'family': family, 'kind': accessory['kind'],
-            'route': route, 'builder': builder, 'items': [item], 'length': length(REPO / icon),
+            'route': route, 'builder': builder, 'items': [item], 'length': side,
             'source': 'accessories_contrib',
             'master': f"{art['accessories_root']}/{accessory['folder']}/{accessory['icon']}",
             'icon_file': icon, 'description': f"{names[item]}: {ACCESSORIES[item]}"}

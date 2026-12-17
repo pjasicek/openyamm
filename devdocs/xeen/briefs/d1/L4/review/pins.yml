@@ -1,5 +1,5 @@
 format: 1
-counter: 29
+counter: 31
 pins:
   - id: pin:p1
     text: z-fighting
@@ -213,3 +213,25 @@ pins:
         revision: c95193adefb447cd0b524f8c7a033302
         status: resolved
         pictures: [.oymap/pins/pictures/p9-r1.png]
+  - id: pin:p10
+    text: almost every roof has this missing texture on both sides
+    source: game
+    world: xeen
+    map: xeen_d1.odm
+    pose:
+      position: [-1248.673, 7214.385, 1153]
+      yaw_radians: 3.226
+      pitch_degrees: 31.782
+      heading_yaw_units: 1051
+    picture: .oymap/pins/pictures/p10.png
+    author: user
+    created: 2026-11-29T16:20:16
+    status: resolved
+    from: 20261129-162016-xeen_d1.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F97: the gable apex is closed (studio verges closed at the eaves line, ridge beam undersides; check_faces roofs.open_soffit); map rebuilt 2026-12-17"
+        created: 2026-12-17T15:13:13
+        revision: 895f67ce7e2755054bd8e19cf0f7419e
+        status: resolved
+        pictures: [.oymap/pins/pictures/p10-r1.png]

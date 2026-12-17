@@ -447,7 +447,8 @@
     "TRIGGER_hint_Weakwallperc_3",
     "TRIGGER_hint_Weakwallperc_4",
     "TRIGGER_hint_Portchainperc_0",
-    "TRIGGER_hint_Drawchainperc_0"
+    "TRIGGER_hint_Drawchainperc_0",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 20
   }
@@ -893,6 +894,13 @@
     "untouchable"
    ],
    "cog_number": 23202
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [

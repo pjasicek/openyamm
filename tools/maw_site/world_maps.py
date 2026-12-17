@@ -34,6 +34,7 @@ CONTINENTS = {
     1: {'id': 'jadame', 'name': 'Jadame', 'world': 'mm8'},
 }
 WORLD_IDS = ('mm6', 'mm7', 'mm8')
+PROMOTERS = {q['npc'] for q in yaml.safe_load(Path(__file__).with_name('promotions.yml').read_text())['quests']}
 
 # An outdoor map image spans -32768..32768 in x and y with north at the top (MapPresentation defaults).
 OUTDOOR_HALF = 32768
@@ -184,6 +185,10 @@ def load_events(world, stem):
             if name and not entry['name']:
                 entry['name'] = name.strip()
             entry['houses'].update(int(h) for h in re.findall(r'evt\.EnterHouse\((\d+)\)', body))
+            # Thomas Grey and Cauri Blackthorne speak directly at a map event, without a house door.
+            for npc in map(int, re.findall(r'evt\.SpeakNPC\((\d+)\)', body)):
+                if npc in PROMOTERS:
+                    entry['promoter'] = npc
             for move in MOVE.finditer(body):
                 target = move.group(2).lower()
                 entry['targets'].add(target)
@@ -317,6 +322,8 @@ def build_pois(record, maps, houses, npcs_by_house, travels, plan_events=None):
                     poi['map'] = maps[target]['id']
                     seen_targets.add(target)
             break
+        if poi is None and 'promoter' in data:
+            poi = {'id': f"npc{data['promoter']}", 't': 'promoter', 'n': data['name']}
         if poi is None and data['targets']:
             target = next((t for t in sorted(data['targets']) if t in maps and t != record['file']), None)
             if target and target not in seen_targets:

@@ -92,6 +92,8 @@ struct ItemContentEffect
     int gunRecoveryReductionTicks = 0;
     int meleeRecoveryReductionTicks = 0;
     std::vector<ItemElementalDamage> elementalDamage;
+    // Per-cent physical damage taken from monsters (item_effects physical_damage_taken_pct; -25 takes a quarter less).
+    int physicalDamageTakenPercent = 0;
 };
 
 // Hesper's implants (DECISIONS H-91): what one part of an implant does, as a share (per cent) of its wearer's totals.

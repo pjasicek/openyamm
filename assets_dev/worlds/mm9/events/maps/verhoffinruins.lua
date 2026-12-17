@@ -182,18 +182,23 @@ local function puzzleStep(k)
     evt.PlaySoundName("door/doorlatch01.wav", 0, 0, 0)
     if k == 5 then                                   -- UnlockDoor
         set("PuzzleSolved", 1)
-        open("TortureChamberDoor1"); set("Leaf1Open", 1)
+        open("TortureChamberDoor1"); set("ShootersOn", 0)   -- its OpenTrigger: the shooters off
     end
 end
--- The leaves' OpenTriggers: TortureChamberDoor0 turns DoorShooter0/1 on, TortureChamberDoor1 turns them off.
+-- The leaves' OpenTriggers: TortureChamberDoor0 turns DoorShooter0/1 on, TortureChamberDoor1 turns them off,
+-- in that order. A leaf counts as opened when the click starts it opening, read from the doors themselves
+-- (evt.GetDoorState): the leaves close by themselves after 8 s (CloseWaitTime), which no script sees.
+local function startsOpening(name, before)
+    return before ~= MechanismState.Open and before ~= MechanismState.Opening
+        and evt.GetDoorState(DOORS[name]) == MechanismState.Opening
+end
 handlers[204] = function()
     if var("PuzzleSolved") == 0 then locked() return end
-    local opening0 = var("Leaf0Open") == 0
-    local opening1 = var("Leaf1Open") == 0
+    local before0 = evt.GetDoorState(DOORS.TortureChamberDoor0)
+    local before1 = evt.GetDoorState(DOORS.TortureChamberDoor1)
     toggleGroup("TortureDoor")
-    set("Leaf0Open", opening0 and 1 or 0); set("Leaf1Open", opening1 and 1 or 0)
-    if opening0 then set("ShootersOn", 1) end
-    if opening1 then set("ShootersOn", 0) end
+    if startsOpening("TortureChamberDoor0", before0) then set("ShootersOn", 1) end
+    if startsOpening("TortureChamberDoor1", before1) then set("ShootersOn", 0) end
 end
 
 -- The water trap (DrainWater.scr on WaterTrap): opening any of the four nozzles fills the room (its fill: the
@@ -311,23 +316,19 @@ handlers[227] = function()   -- BreakOut0 broken: the BustTrigger1 pocket's mons
     evt.SpawnWorldEffect("mm9:smoke", -3215, -5366, -225, 1)   -- BreakOutDust0
 end
 
--- The door's shooters (DoorShooter0/1: FireBolt, DamageAmt 20, every 4 s while on) at the far wall of the
--- torture chamber, aimed at a party inside it; a bolt strikes the party in its path (strikesParty).
-local function shoot(sx, sy, sz, damage)
-    local x, y, z = evt.GetPartyPosition()
-    z = z + 100
-    local dx, dy, dz = x - sx, y - sy, z - sz
-    local length = math.max(1, math.sqrt(dx * dx + dy * dy + dz * dz))
-    local k = math.max(64 / length, 0.1)
-    local shot = evt.FireMissile("Fire", sx + dx * k, sy + dy * k, sz + dz * k, x, y, z, damage, "Fire", 0, 0, true)
-    if shot then MM9.launchSound("FireBolt", sx, sy, sz) end
+-- The door's shooters (DoorShooter0/1: FireBolt, DamageAmt 20, every 4 s while on) at the chamber's west end,
+-- low over the floor: MM9 fires them along the objects' rotation (+x, east across the room to the door), not
+-- at the party, and wherever the party is (a Shooter ticks while on: its bolts fly out through the open door);
+-- a bolt strikes the party in its path (strikesParty).
+local SHOOTERS = {{at = {-6797, -3666, -256}, to = {-3021, -3666, -256}}, {at = {-6797, -3809, -256}, to = {-3021, -3809, -256}}}   -- DoorShooter0, DoorShooter1
+local function shoot(s, damage)
+    local shot = evt.FireMissile("Fire", s.at[1], s.at[2], s.at[3], s.to[1], s.to[2], s.to[3], damage, "Fire", 0, 0, true)
+    if shot then MM9.launchSound("FireBolt", s.at[1], s.at[2], s.at[3]) end
     set("ShotsFired", var("ShotsFired") + (shot and 1 or 0)); if shot then set("Shot", 1) end
 end
 handlers[156] = function()
     if var("ShootersOn") ~= 1 then return end
-    local x, y, z = evt.GetPartyPosition()
-    if not inBox(BOX.TortureChamber, x, y, z) then return end
-    shoot(-6861, -3666, -256, 20); shoot(-6861, -3809, -256, 20)
+    for _, s in ipairs(SHOOTERS) do shoot(s, 20) end
 end
 
 -- MM9's Trigger volumes, polled four times a second: each fires once on entry (Trigger0, the saw's and the
@@ -374,6 +375,14 @@ handlers[1] = function()   -- map load: the scripts' Init (Capstone.scr :placed,
     evt.SetSprite(303, MM9.hasKey(99) == 1)
     for k = 0, 4 do evt.SetSprite(310 + k, var("PuzzleStarted") == 1) end
     if var("BoltHintOff") == 1 then evt.SetFacetBit(320, FacetBits.Invisible, true) end
+    -- Save fix-up (pin 018, 2026-12-17): the script once kept its own record of the torture door's leaves
+    -- (Leaf0Open/Leaf1Open), blind to their auto-close, and could save ShootersOn = 1 with the door shut
+    -- for good. With both leaves really shut the shooters are off; the old record is cleared.
+    if evt.GetDoorState(DOORS.TortureChamberDoor0) == MechanismState.Closed
+        and evt.GetDoorState(DOORS.TortureChamberDoor1) == MechanismState.Closed then
+        set("ShootersOn", 0)
+    end
+    for _, name in ipairs({"Leaf0Open", "Leaf1Open"}) do if var(name) ~= 0 then set(name, 0) end end
     updateHints()
     evt.StartTimer(150, seconds(0.25))
 end

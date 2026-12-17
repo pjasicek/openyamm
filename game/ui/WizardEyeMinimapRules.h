@@ -16,4 +16,12 @@ inline bool wizardEyeShowsActorMarker(bool isDead, bool corpseIsEmpty, bool know
 
     return known;
 }
+
+// An actor wholly under an opaque liquid (a water volume with no see-through liquid face on its top) is not marked
+// while the party is not in that water: nobody on land sees it (pins 008/109/110, the Isle of Ashes' Jellyspores). It
+// shows again once any part of it rises above the surface or the party enters the water.
+inline bool wizardEyeHidesSubmergedActor(bool liquidOpaque, float actorTopZ, float surfaceZ, bool partyInSameWater)
+{
+    return liquidOpaque && actorTopZ <= surfaceZ && !partyInSameWater;
+}
 }

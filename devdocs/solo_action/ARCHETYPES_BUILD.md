@@ -179,6 +179,38 @@ first build shipped stand-ins.
   context `rules section` (`trc`), which keeps its translations, and the talent is "Вызов". Chinese names Arc "弹射":
   the first draft used a character the Chinese fonts lack.
 
+## The fourth path: Command (2026-12-10, Summoner phase 4)
+
+The Summoner layer's path ([CLASSES.md "Solo: the Command path"](../hotn/CLASSES.md),
+[phase 4 brief](../plans/summoner_implementation/PHASE4_COMMAND.md)). `paths: [arms, archery, arcana, command]`;
+`TalentTree::Command` takes the Summoning skill's mastery (`talentTreeMastery`, `talentSkillShare`) and is offered only
+to a hero with Summoning (`talentPathOffered`; the refusal "Only a hero with the Summoning skill can take the Command
+path"; the skill exists only with the layer). Nine talents appended (places 32-40, stand-in icons of other talents):
+
+| Place | Id | Effect | Code |
+| --- | --- | --- | --- |
+| 32 | pack_leader | pet HP and damage +5 / 10 / 15 % | `computeSummonedPetNumbers` (taken at the summon) |
+| 33 | mark_prey | the hero's hit marks the monster for 5 s: the pets get the Attack order on it, +10 / 20 / 30 % to it; the Attack ends with the mark | `MawCombatRules::applyPartyHitEffects`, `summonerPetHitDamage` |
+| 34 | feeding_frenzy | active (Expert), a full bond meter: the hero's pets are hasted (+50 % attack speed) 6 / 8 / 10 s | `GameplayInteractionController::useSoloTalent`, `SummonerPetRuntime` body effects |
+| 35 | bloodied_pact | (Master) Sacrifice Ally's cooldown is not started when its blast kills | `SummoningSpellCasts` `cooldownReset` |
+| 36 | swift_return | a fallen pet's summon cooldown −20 / 35 / 50 % | `startPetCooldown`, the pet HUD's sweep |
+| 37 | kinship | (Master) Spirit Link +10 / 15 / 20 points of share | Spirit Link cast |
+| 38 | iron_hide | (Master) Bulwark +1 / 2 / 3 s; the Beast takes 10 / 20 / 30 % less while its Bulwark runs | `tauntAround`, `SummonedPet::bulwarkSeconds` |
+| 39 | twin_bond | (Master) two pets from Master | `memberPetCap` |
+| 40 | last_stand | (Expert) a killing blow on the hero kills its weakest living pet instead, once every 5 / 4 / 3 min | `MawCombatRules::absorbCharacterDamage` after Cheat Death |
+
+**The bond meter** (`bond:` beside `rage:`: maximum 100, 8 a hit the pets deal, 5 a hit they take, at most 20 a second,
+drains 5 a second while calm and no pet of the hero fights). Drawn as an arc in the rage arc's look round the first
+living pet's face on the solo pet frame. Not saved (as rage is not); Last Stand's cooldown rides in the saved talent
+cooldowns, so no SaveVersion. Scope: MAW solo (`MawSoloTalents::commandTalentsApply`); a co-op guest's pets are the
+host's records and get no Command numbers.
+
+**The Talents page, for every path** (`GameplaySoloTalentsPage.cpp`): before the first rank, tabs over the path column
+for the paths the hero may take (opening on the suiting one: Command with Summoning, Archery for a bow above melee and
+magic, Arcana for magic above both, else Arms); the shown path's nine talents in rows of 31 units with their effect
+line, the Any tree at the right, the keystones above. After the lock the chosen path alone, headed "your path".
+Forgetting the talents reopens the tabs. Captures: `level_generation/ui/summoner_command_20261210/captures/`.
+
 ## Not done
 
 - Overload on the spells that strike everything in view: left as it is by the user's decision (2026-11-18).

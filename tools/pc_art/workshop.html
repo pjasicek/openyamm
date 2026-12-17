@@ -78,7 +78,14 @@
           <option value="shield">Shield</option><option value="grip">Weapon grip</option></select></label>
         <label>Backdrop <select id="backdrop"><option value="">Transparent</option></select></label>
       </div>
-      <div class="inline" id="outfit"><span class="rowlabel">Try on</span></div>
+      <div class="card">
+        <div><h2>Try on game items</h2>
+          <p class="small">Every armor, helm, belt, boot and cloak the game has for this body type, placed as in
+          the game. Check that sleeves end at your wrists and that the fingers close over the cuffs.</p></div>
+        <div id="outfit"></div>
+        <div class="inline"><label>Compare every <select id="compareSlot"></select></label>
+          <button class="btn" id="compare">Show all on my doll</button></div>
+      </div>
       <div class="card">
         <div class="inline"><label>Inspect <select id="inspect"><option>Assembly</option>
           <option>Mask</option><option>Differences</option><option>Joins</option></select></label>
@@ -107,6 +114,12 @@
       </details>
     </div>
   </div>
+  <section id="gallery" hidden>
+    <div class="inline"><h2 id="galleryTitle"></h2><button class="btn" id="closeGallery">Close</button></div>
+    <p class="small">Your doll in the current hand poses, wearing the other items you chose. Select a tile to wear
+    that item above.</p>
+    <div id="galleryGrid"></div>
+  </section>
   <footer>Files stay in this tab. Export before reloading or leaving. Your ZIP includes only your art
     and a checklist. The game still needs a character table entry.</footer>
 </main>

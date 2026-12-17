@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -46,4 +47,18 @@ struct MasteryKnownSpell
 };
 
 std::optional<MasteryKnownSpell> masteryKnownSpell(uint32_t spellId);
+
+// Casts As (spells.txt; devdocs/kreegan/CLASSES_AND_MAGIC.md "Casts as"): a spell whose row names another spell's id
+// works by that spell's mechanic, damage, duration and mastery bonuses, under its own name, school, rank, cost,
+// recovery, sound and look. The rules resolve a spell through castsAsSpellId where they decide what it does; the
+// caster's skill, knowledge, cost and everything shown keep the spell's own id. Each data load registers the map
+// (GameDataLoader::loadSpellTable): a spell that casts as nothing maps to itself.
+void registerCastsAsSpells(std::unordered_map<uint32_t, uint32_t> castsAs);
+uint32_t castsAsSpellId(uint32_t spellId);
+bool castsAsAnotherSpell(uint32_t spellId);
+// The spells that cast as this one, in id order (none for most).
+std::vector<uint32_t> spellsCastingAs(uint32_t baseSpellId);
+// The spell whose look a world effect of mechanicSpellId wears (its impact, its mark on a creature, a buff's name):
+// lookSpellId when that casts as mechanicSpellId (the spell the caster cast), else mechanicSpellId.
+uint32_t spellLookFor(uint32_t mechanicSpellId, uint32_t lookSpellId);
 }

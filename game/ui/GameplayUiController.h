@@ -72,7 +72,12 @@ public:
         // The advanced_classes layer's class ability pages (spells 155-157 and 158-160): the Barbarian's and the
         // Jarl's.
         Fury,
-        Runes
+        Runes,
+        // The Kreegan schools of the Mandate of the Hive scenario layer (spells 171-214).
+        Hellfire,
+        Void,
+        Brood,
+        Dominion
     };
 
     enum class ItemInspectSourceType
@@ -562,6 +567,8 @@ public:
         Party,
         // The playthrough statistics (game/ui/GameplayStatisticsScreen.h).
         Statistics,
+        // The Kreegan scenario's hive mind (game/ui/GameplayHiveMind.h).
+        HiveMind,
     };
 
     struct QuickReferenceScreenState
@@ -570,6 +577,16 @@ public:
         QuickReferencePage page = QuickReferencePage::Party;
         // The Statistics page shows the Party tab instead of the Overview.
         bool statisticsPartyTab = false;
+        // The hive mind: its Directives page instead of Links, the clicked mind (an index into the table's minds),
+        // the selected directive, the rail's scroll, the target a press started on, and the last answer.
+        bool hiveMindDirectives = false;
+        size_t hiveMindMind = 0;
+        size_t hiveMindDirective = 0;
+        size_t hiveMindScroll = 0;
+        int hiveMindPressed = -1;
+        // The stud's count of directives to report, kept until the party's state, its quest bits or the hour change.
+        uint64_t hiveMindReportKey = UINT64_MAX;
+        size_t hiveMindReportCount = 0;
     };
 
     enum class AlchemyIngredientFilter : uint8_t

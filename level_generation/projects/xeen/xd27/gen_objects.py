@@ -132,7 +132,7 @@ decos = [
     # the rough wall's face lies within 20 of the outline: the rough faces bulge in or out mid-edge).
     deco('deco:mouth_torch_w', 'room:mouth', 'torskul0', None, wall=9, along=0.386, height=160),
     deco('deco:mouth_torch_e', 'room:mouth', 'torskul0', None, wall=4, along=0.6, height=160),
-    deco('deco:mouth_skulls_w', 'room:mouth', 'sklplrev', [-415, 392]),
+    deco('deco:mouth_skulls_w', 'room:mouth', 'sklplrev', [-469, 396]),
     deco('deco:mouth_skulls_e', 'room:mouth', 'sklplrev', [352, 860]),
     deco('deco:mouth_bones_1', 'room:mouth', '7dec18', [-260, 380]),
     deco('deco:mouth_bones_2', 'room:mouth', 'dec19', [288, 576]),
@@ -148,9 +148,12 @@ decos = [
     deco('deco:midden_bones_1', 'room:midden', 'dec29', [-1495, 555]),
     deco('deco:midden_bones_2', 'room:midden', '7dec18', [-1721, 1239]),
     deco('deco:midden_skull', 'room:midden', '7dec20', [-1964, 1624]),  # D-7 (2026-11-20): 49 -> about 230 off the walking line, by the west wall, clear of the bone den's opening
+    # F104 (2026-12-17, tools/xeen/check_prop_slots.py): these props, each with a slot to a neighbour narrower than an
+    # Ogre's body (120) moved to close it (touching) or open it (mouth_skulls_w, den_bed_1, yard_cask, kennel_bowl,
+    # larder_sack_2, larder_sack_3, quarry_heap_6)
     # bone den
     deco('deco:den_fire', 'room:bone_den', '7dec02', [-2176, 2560]),
-    deco('deco:den_bed_1', 'room:bone_den', '7dec01', [-2560, 2176]),
+    deco('deco:den_bed_1', 'room:bone_den', '7dec01', [-2629, 2187]),
     deco('deco:den_bed_2', 'room:bone_den', 'trasheap', [-2816, 2528]),
     deco('deco:den_bed_3', 'room:bone_den', '7dec01', [-2432, 3072]),
     deco('deco:den_bed_4', 'room:bone_den', 'trasheap', [-1856, 3008]),
@@ -181,7 +184,7 @@ decos = [
     # gate yard
     deco('deco:yard_fire', 'room:gate_yard', '7dec02', [320, 1700]),
     deco('deco:yard_keg', 'room:gate_yard', 'smlbarel', [608, 1376]),
-    deco('deco:yard_cask', 'room:gate_yard', '7dec21', [640, 1504]),
+    deco('deco:yard_cask', 'room:gate_yard', '7dec21', [653, 1557]),
     deco('deco:yard_bones', 'room:gate_yard', 'dec29', [-384, 1536]),
     deco('deco:yard_rock', 'room:gate_yard', '6rock06', [-544, 1888]),
     # kennel
@@ -190,7 +193,7 @@ decos = [
     deco('deco:kennel_bones_1', 'room:kennel', 'dec29', [1408, 3008]),
     deco('deco:kennel_bones_2', 'room:kennel', '7dec18', [1856, 3200]),
     deco('deco:kennel_bucket', 'room:kennel', 'Bucket', [1408, 3558]),
-    deco('deco:kennel_bowl', 'room:kennel', 'foodbowl', [1543, 3565]),
+    deco('deco:kennel_bowl', 'room:kennel', 'foodbowl', [1597, 3516]),
     # chieftain's den
     deco('deco:chief_fire', 'room:chief_den', '7dec02', [-2272, 3840]),
     # the seat's two torches on the north wall behind it, either side of it (x -2880 and -2534)
@@ -209,8 +212,8 @@ decos = [
     deco('deco:larder_barrel_3', 'room:larder', '7dec32', [-3420, 4120]),
     deco('deco:larder_cask', 'room:larder', '7dec21', [-3712, 4224]),
     deco('deco:larder_sack_1', 'room:larder', 'floursac', [-4080, 3800]),
-    deco('deco:larder_sack_2', 'room:larder', 'bag01', [-3456, 4224]),
-    deco('deco:larder_sack_3', 'room:larder', 'bag_A', [-3584, 4256]),
+    deco('deco:larder_sack_2', 'room:larder', 'bag01', [-3454, 4217]),
+    deco('deco:larder_sack_3', 'room:larder', 'bag_A', [-3250, 3700]),
     deco('deco:larder_carcass', 'room:larder', 'Corpse02', [-3960, 3990], facing=90),
     deco('deco:larder_bones', 'room:larder', '7dec18', [-3904, 4256]),
     # quarry ramp, quarry
@@ -224,10 +227,13 @@ decos = [
     deco('deco:quarry_heap_3', 'room:quarry', '6rock09', [-320, 5760]),
     deco('deco:quarry_heap_4', 'room:quarry', '6rock12', [512, 6304]),
     deco('deco:quarry_heap_5', 'room:quarry', '6rock13', [384, 6368]),
-    deco('deco:quarry_heap_6', 'room:quarry', 'rock10', [608, 5536]),
+    deco('deco:quarry_heap_6', 'room:quarry', 'rock10', [564, 5526]),
     deco('deco:quarry_heap_7', 'room:quarry', 'rock03', [720, 5560]),
-    deco('deco:quarry_rubble_1', 'room:quarry', '7dec11', [-704, 6176]),
-    deco('deco:quarry_rubble_2', 'room:quarry', '6rock06', [-832, 5888]),
+    # F98 (XD-27 p093 "flying dirt", 2026-12-17): the dirt heap off the ore ledge (its top at 542-547 only about 250
+    # deep at [-704, 6176]: the heap's foot hung over the lip), on the quarry floor before it; the rock rubble 0.25
+    # cell back from the ledge's foot ([-832, 5888])
+    deco('deco:quarry_rubble_1', 'room:quarry', '7dec11', [-560, 5980]),
+    deco('deco:quarry_rubble_2', 'room:quarry', '6rock06', [-800, 5760]),
     # ledge
     deco('deco:ledge_torch_w', 'room:river_ledge', 'torskul0', None, wall=0, along=0.5, height=160),
     deco('deco:ledge_torch_e', 'room:river_ledge', 'torskul0', None, wall=4, along=0.571, height=160),

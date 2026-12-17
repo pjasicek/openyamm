@@ -21,6 +21,7 @@
 #include "game/tables/ItemTable.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/ui/GameplayDialogueRenderer.h"
+#include "game/ui/GameplayHiveMind.h"
 #include "game/ui/GameplayHudOverlaySupport.h"
 #include "game/ui/GameplayJournalAuras.h"
 #include "game/ui/GameplayJournalProgress.h"
@@ -5665,6 +5666,11 @@ bool GameplayOverlayInputController::handleQuickReferenceOverlayInput(
     if (input.screenWidth <= 0 || input.screenHeight <= 0)
     {
         return false;
+    }
+
+    if (view.quickReferenceScreenStateReadOnly().page == GameplayUiController::QuickReferencePage::HiveMind)
+    {
+        return GameplayHiveMind::handleInput(view, input);
     }
 
     // The Party page has Exit; the Statistics page its two tabs and Exit (statistics.yml).

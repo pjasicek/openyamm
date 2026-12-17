@@ -232,6 +232,9 @@ struct MapCompanionLoadOptions
     bool allowLegacyCompanion = true;
     // The active ruleset's package directory: its maps/<map>_*.scene.yml overlays apply after the world's.
     std::string rulesetRoot;
+    // The active adventure scenario's layer package directory (empty for Original): its maps/<map>_*.scene.yml overlays
+    // apply after the ruleset's.
+    std::string scenarioRoot;
     uint8_t doomfallDensity = 0;
     // Whether face textures load their surface material maps (video.surface_materials); off, nothing of them is read
     // or kept.

@@ -1319,11 +1319,6 @@ msgid "Brood Heart"
 msgstr "Corazón de la Progenie"
 
 # imported from hesper.po
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
-msgid "Cerberus"
-msgstr "Cerbero"
-
-# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr "Tres Mandíbulas"
@@ -1523,11 +1518,6 @@ msgstr "Hueste progenitora sombría"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
 msgid "Kreegan Drudge"
 msgstr "Siervo Kreegan"
-
-# imported from hesper.po
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
-msgid "Pit Lord"
-msgstr "Señor del Foso"
 
 # imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
@@ -2617,11 +2607,6 @@ msgstr ""
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr ""
 "El Hinchado ha reventado. La mayor parte de sus entrañas os cubre ahora."
-
-# imported from hesper.po
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
-msgid "Directives"
-msgstr "Directrices"
 
 # imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:60

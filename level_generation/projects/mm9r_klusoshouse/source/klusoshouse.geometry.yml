@@ -212,7 +212,8 @@
     "DECOR_Prop35",
     "DECOR_Prop40",
     "DECOR_WallTorch67",
-    "DECOR_Cabinet4"
+    "DECOR_Cabinet4",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 31
   },
@@ -231,7 +232,8 @@
     "DECOR_Prop42",
     "DECOR_Chair103",
     "DECOR_Chair104",
-    "DECOR_Table24"
+    "DECOR_Table24",
+    "TRIGGER_propbox_r02"
    ],
    "min_ambient_light_level": 31
   },
@@ -257,7 +259,8 @@
     "DECOR_Logs",
     "DECOR_CandleProp14",
     "DECOR_CandleProp15",
-    "DECOR_TreasureChest1"
+    "DECOR_TreasureChest1",
+    "TRIGGER_propbox_r03"
    ],
    "min_ambient_light_level": 31
   },
@@ -273,7 +276,8 @@
     "LIGHT_Light147",
     "DECOR_WallTorch68",
     "DECOR_Cabinet40",
-    "DECOR_Cabinet3"
+    "DECOR_Cabinet3",
+    "TRIGGER_propbox_r04"
    ],
    "min_ambient_light_level": 31
   },
@@ -291,7 +295,8 @@
     "DECOR_Prop36",
     "DECOR_Prop38",
     "DECOR_WallTorch70",
-    "DECOR_Cabinet6"
+    "DECOR_Cabinet6",
+    "TRIGGER_propbox_r05"
    ],
    "min_ambient_light_level": 31
   },
@@ -310,7 +315,8 @@
     "DECOR_Prop43",
     "DECOR_Cabinet7",
     "DECOR_Prop44",
-    "DECOR_Cabinet15"
+    "DECOR_Cabinet15",
+    "TRIGGER_propbox_r06"
    ],
    "min_ambient_light_level": 31
   },
@@ -342,7 +348,8 @@
     "DECOR_Platestack2",
     "DECOR_Platestack0",
     "DECOR_Platestack1",
-    "DECOR_Cans0"
+    "DECOR_Cans0",
+    "TRIGGER_propbox_r07"
    ],
    "min_ambient_light_level": 31
   },
@@ -361,7 +368,8 @@
     "DECOR_Prop37",
     "DECOR_Prop39",
     "DECOR_WallTorch69",
-    "DECOR_Cabinet13"
+    "DECOR_Cabinet13",
+    "TRIGGER_propbox_r08"
    ],
    "min_ambient_light_level": 31
   },
@@ -387,7 +395,8 @@
     "DECOR_Chair38",
     "DECOR_Table9",
     "DECOR_Cabinet37",
-    "DECOR_Cabinet38"
+    "DECOR_Cabinet38",
+    "TRIGGER_propbox_r09"
    ],
    "min_ambient_light_level": 31
   },
@@ -469,7 +478,8 @@
     "DECOR_Cabinet41",
     "DECOR_Bookcase57",
     "DECOR_Bookcase59",
-    "DECOR_Cabinet36"
+    "DECOR_Cabinet36",
+    "TRIGGER_propbox_r10"
    ],
    "min_ambient_light_level": 31
   }
@@ -969,6 +979,76 @@
     "event_id": 112,
     "type": "click"
    }
+  },
+  {
+   "id": "propbox_r03",
+   "source_node": "TRIGGER_propbox_r03",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r10",
+   "source_node": "TRIGGER_propbox_r10",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r05",
+   "source_node": "TRIGGER_propbox_r05",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r08",
+   "source_node": "TRIGGER_propbox_r08",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r09",
+   "source_node": "TRIGGER_propbox_r09",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r07",
+   "source_node": "TRIGGER_propbox_r07",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r04",
+   "source_node": "TRIGGER_propbox_r04",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r02",
+   "source_node": "TRIGGER_propbox_r02",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r06",
+   "source_node": "TRIGGER_propbox_r06",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [

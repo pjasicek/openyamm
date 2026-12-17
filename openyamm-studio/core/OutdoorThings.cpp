@@ -4740,7 +4740,11 @@ private:
         }
 
         const double width = numberOr(node, "width", 256.0);
-        const double rise = numberOr(node, "rise", 256.0);
+        // `top` (F100, 2026-12-17): the top tread's height on the map, the rise taken from the land under the foot
+        // (a rise named alone assumed the foot's land and left the flight short of a terrace)
+        const bool topped = childOf(node, "top").IsDefined();
+        const double rise = topped ? numberOr(node, "top", 0.0) - (groundAt(line.front()) + numberOr(node, "raise", 0.0))
+            : numberOr(node, "rise", 256.0);
         const double tread = numberOr(node, "tread", 32.0);
         const double length = lengthOf(line.front(), line.back());
         const int steps = std::max(1, static_cast<int>(std::lround(rise / tread)));
@@ -4749,7 +4753,8 @@ private:
             || steps > 128)
         {
             add(m_path, "stairs have a `line` of two points (the foot, then the top), a `width` of at least 32, a "
-                "`rise` of 8 to 4096 and steps (`tread`) 8 to 64 high, at most 128 of them");
+                "`rise` of 8 to 4096 (or a `top` 8 to 4096 over the land under the foot) and steps (`tread`) 8 to 64 "
+                "high, at most 128 of them");
             return;
         }
 

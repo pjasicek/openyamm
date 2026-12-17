@@ -19,6 +19,11 @@ const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--use-
   { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const finish = code => { chrome.kill('SIGKILL'); try { rmSync(profile, { recursive: true, force: true }); } catch {} process.exit(code); };
+// Never leave Chrome behind: a crash, a signal (timeout, tool time limit) or a hang must still kill it.
+for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(sig, () => finish(3));
+process.on('uncaughtException', e => { console.error(e); finish(4); });
+process.on('unhandledRejection', e => { console.error(e); finish(4); });
+setTimeout(() => { console.error('check_viewer: overall time limit reached'); finish(5); }, 30 * 60 * 1000).unref();
 
 let target;
 for (let i = 0; i < 50 && !target; i++) {

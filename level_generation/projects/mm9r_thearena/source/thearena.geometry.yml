@@ -170,6 +170,7 @@
    "id": "room_r01",
    "source_nodes": [
     "ROOM_r01",
+    "TRIGGER_shared_r03_r01",
     "TRIGGER_nonsolid_r01",
     "MECH_RotatingDoor0",
     "MECH_RotatingDoor1",
@@ -245,7 +246,8 @@
     "DECOR_Spectator8",
     "DECOR_Spectator9",
     "DECOR_Spectator10",
-    "DECOR_Chair0"
+    "DECOR_Chair0",
+    "TRIGGER_propbox_r03"
    ],
    "min_ambient_light_level": 20
   },
@@ -286,6 +288,12 @@
   }
  ],
  "surfaces": [
+  {
+   "id": "shared_r03_r01",
+   "source_node": "TRIGGER_shared_r03_r01",
+   "flags": [],
+   "back_room": "room_r03"
+  },
   {
    "id": "nonsolid_r01",
    "source_node": "TRIGGER_nonsolid_r01",
@@ -371,6 +379,13 @@
     "event_id": 101,
     "type": "click"
    }
+  },
+  {
+   "id": "propbox_r03",
+   "source_node": "TRIGGER_propbox_r03",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [
@@ -438,7 +453,10 @@
     "move_length": 195,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r03"
+   ]
   },
   {
    "id": "RotatingDoor5",
@@ -458,7 +476,10 @@
     "move_length": 195,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r03"
+   ]
   },
   {
    "id": "RotatingDoor2",
@@ -478,7 +499,10 @@
     "move_length": 195,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r03"
+   ]
   },
   {
    "id": "RotatingDoor3",
@@ -498,7 +522,10 @@
     "move_length": 195,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r03"
+   ]
   }
  ],
  "entities": [

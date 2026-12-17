@@ -30,10 +30,9 @@ In the Frozen Highlands only MAW uses the third slot for elves, since its watcht
 These use the existing placed-boss calculation. The Oracle replaces the peaceful [1, 1, 1] band with
 [39, 39, 50] and has fixed level 307 in Beyond Madness. A band override needs an existing map.
 
-In Beyond Madness an extra family with no ordinary spawn slot can lose twice the entire map mean in the
-level calculation. The 34 B rows in `madness_map_level_families` cover fighting posts and reinforcements.
-They start at the local mean before tier adjustments. A real spawn slot still takes precedence.
-Infected civilians and their delayed zombies retain ordinary MAW scaling. Dimension runs keep their own levels.
+Beyond Madness centres extra families, including fighting posts and reinforcements, on the fixed map level
+before tier adjustments. The B rows in `madness_map_level_exclusions` keep infected civilians and their delayed
+zombies at the lower upstream levels. A real spawn slot still takes precedence. Dimension runs keep their own levels.
 
 ## Measurements
 

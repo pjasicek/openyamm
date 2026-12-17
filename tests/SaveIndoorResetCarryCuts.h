@@ -96,6 +96,47 @@ inline std::vector<size_t> offsets(const OpenYAMM::Game::GameSaveData &save)
 // kind and Greater Summoning, and every actor's Bulwark taunt.
 inline constexpr uint32_t SummoningSpellMarker = 0x5a5a5a5au;
 
+// Version 231 added every buff's display spell (PartyBuffState::displaySpellId; zero in a test's save): the party's
+// buffs, the members' and the MM9 hirelings'.
+inline std::vector<size_t> buffDisplaySpellOffsets(const OpenYAMM::Game::GameSaveData &save)
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData marked = save;
+    for (PartyBuffState &buff : marked.party.partyBuffs)
+    {
+        buff.displaySpellId = SummoningSpellMarker;
+    }
+    for (auto &memberBuffs : marked.party.characterBuffs)
+    {
+        for (CharacterBuffState &buff : memberBuffs)
+        {
+            buff.displaySpellId = SummoningSpellMarker;
+        }
+    }
+    for (Mm9PartyHireling &hireling : marked.party.mm9Hirelings)
+    {
+        for (CharacterBuffState &buff : hireling.buffs)
+        {
+            buff.displaySpellId = SummoningSpellMarker;
+        }
+    }
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> changed = serialize(marked);
+    REQUIRE_EQ(plain.size(), changed.size());
+    std::vector<size_t> cuts;
+    for (size_t i = 0; i < plain.size(); ++i)
+    {
+        if (plain[i] != changed[i])
+        {
+            REQUIRE_EQ(plain[i], 0);
+            cuts.push_back(i);
+        }
+    }
+    const size_t buffCount = PartyBuffCount + (5 + save.party.mm9Hirelings.size()) * CharacterBuffCount;
+    REQUIRE_EQ(cuts.size(), sizeof(uint32_t) * buffCount);
+    return cuts;
+}
+
 // Version 229 added four bytes per saved map. Flip all four to locate them even for non-default settings.
 inline std::vector<size_t> mapDoomfallOffsets(const OpenYAMM::Game::GameSaveData &save)
 {
@@ -130,6 +171,10 @@ inline std::vector<size_t> mapDoomfallOffsets(const OpenYAMM::Game::GameSaveData
         }
     }
     REQUIRE_EQ(cuts.size(), 4 * (2 + save.outdoorWorldStates.size() + save.indoorSceneStates.size()));
+    // Version 231's bytes come after: a save older than 229 lacks them too.
+    const std::vector<size_t> buffCuts = buffDisplaySpellOffsets(save);
+    cuts.insert(cuts.end(), buffCuts.begin(), buffCuts.end());
+    std::sort(cuts.begin(), cuts.end());
     return cuts;
 }
 

@@ -117,7 +117,7 @@ python3 level_generation/projects/mm9r_verhoffinruins/work/brightness.py review/
 | MM9 | Native |
 | --- | --- |
 | **Pentagram** `PentagramPuzzle.scr` ("TortureChamberDoor0 TortureChamberDoor1"), `PentaCenter`, `TriggerPentagram1-5`, `TriggerPuzzleOn/Off` | the torture chamber's door is locked; the centre lights the five flames; each point latches once with `doorlatch01.wav`; a wrong one resets (OnFailure); the fifth unlocks both leaves and opens TortureChamberDoor1 only (UnlockDoor's "Trigger NULL, open"). The flames' colours (red, yellow, blue, green, orange) are the order, as letter 485 says |
-| **Door shooters** `DoorShooter0/1`, the leaves' OpenTriggers | opening TortureChamberDoor0 turns them on, TortureChamberDoor1 off; on, they fire a FireBolt (20) every 4 s at a party in the chamber |
+| **Door shooters** `DoorShooter0/1`, the leaves' OpenTriggers | opening TortureChamberDoor0 turns them on, TortureChamberDoor1 off (read from the leaves' real states, `evt.GetDoorState`, so an auto-closed leaf counts as shut; a load with both leaves shut clears a stuck `ShootersOn`, pin 018); on, they fire a FireBolt (20) every 4 s along their fixed line (+x, east across the chamber to the door), not at the party (`scenario_p018_trap.yml`) |
 | **Capstone** `Capstone.scr`, `placeCapstone.scr` (HeadsmanBlock1) | with key 98 and item 396 a click on the block places it: key 99, 154 000 experience, the capstone shows, the writ appears, the item is taken |
 | **Writ** `Writ.scr` | a world item (`dungeon/pickups.py`, item 392) shown with key 99 until key 100; its pickup gives 162 000 experience and key 100 |
 | **Fake book** `fakebook.scr` | keys 281 and 290, item 242; gone (also on later loads with 281 or 282) |

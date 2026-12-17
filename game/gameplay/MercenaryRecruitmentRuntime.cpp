@@ -1089,6 +1089,12 @@ EventRuntimeState::GeneratedMercenaryRecruit generateMercenary(
     character.role = character.className;
     character.sexId = pDoll != nullptr ? pDoll->defaultSex : 0;
     character.raceId = pDoll != nullptr && pDoll->raceId >= 0 ? static_cast<uint32_t>(pDoll->raceId) : 0;
+
+    if (tables.pCharacterSelectionTable != nullptr)
+    {
+        tables.pCharacterSelectionTable->applyRaceBaseResistances(character.raceId, character.baseResistances);
+    }
+
     character.voiceId = pDoll != nullptr ? static_cast<int32_t>(pDoll->defaultVoiceId) : -1;
     character.portraitPictureId = pDoll != nullptr && pDoll->id > 0 ? pDoll->id - 1 : 0;
     character.portraitTextureName = portraitTextureNameForDoll(pDoll);

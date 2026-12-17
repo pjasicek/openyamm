@@ -2065,6 +2065,20 @@ IndoorMoveState IndoorMovementController::resolveMove(
         return state;
     }
 
+    struct FlyingMoveScope
+    {
+        bool &flag;
+        const bool previous;
+        FlyingMoveScope(bool &target, bool flying) : flag(target), previous(target)
+        {
+            flag = flying;
+        }
+        ~FlyingMoveScope()
+        {
+            flag = previous;
+        }
+    };
+    const FlyingMoveScope flyingMoveScope(m_resolvingFlyingMove, flyingActive && !jumpRequested);
     const bool mayHoldFootprintSupport = state.grounded && !jumpRequested && !flyingActive && !lockVerticalPosition;
     const auto finishMove = [&](const IndoorMoveState &resolved) -> IndoorMoveState
     {
@@ -5489,7 +5503,7 @@ bool IndoorMovementController::collidesWithActors(
 const std::vector<uint8_t> *IndoorMovementController::actorBarrierFaceMask() const
 {
     const std::vector<uint8_t> &mask = m_runtimeGeometryCache.actorBarrierFaceMask;
-    return mask.empty() ? nullptr : &mask;
+    return mask.empty() || m_resolvingFlyingMove ? nullptr : &mask;
 }
 
 std::vector<uint8_t> IndoorMovementController::buildCollisionFaceMask() const

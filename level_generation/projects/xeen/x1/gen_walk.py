@@ -358,7 +358,7 @@ else:
 # D-89 (A5 s29): the Witch Tower is open; Valia gives no Crystal Key any more (12031 retired)
 walk(*W(80, 76.5), 'Back to the tower with the key', timeout=60)
 walk(*W(86, 79), timeout=90)
-enter((88, 82.4), 'xeen_xd04.blv', 'XD-04 Witch Tower: the Crystal Key opens it', stand=TOWER_STAND, yaw=-math.pi / 2,
+enter((88, 82.62), 'xeen_xd04.blv', 'XD-04 Witch Tower: the Crystal Key opens it', stand=TOWER_STAND, yaw=-math.pi / 2,
       thing='thing:witch_tower_door')
 house('building:myra_hut', 1125)
 # West: the west road's travel prompt (X3; Erathia as the stand-in), declined

@@ -613,6 +613,61 @@ bool parseOutdoorTerrainVoid(const YAML::Node &voidNode, std::vector<std::array<
     return true;
 }
 
+// A scene overlay's terrain.tiles: a sequence of [x0, y0, x1, y1, tile] cell rectangles, inclusive, inside the tile
+// grid (the map's side is checked when the scene is applied), each painted with a raw tile_map id (0-255).
+bool parseOutdoorTerrainTiles(const YAML::Node &tilesNode, std::vector<std::array<int, 5>> &rects,
+    std::string &errorMessage)
+{
+    if (!tilesNode.IsSequence())
+    {
+        errorMessage = "terrain.tiles must be a sequence of [x0, y0, x1, y1, tile] cell rectangles";
+        return false;
+    }
+
+    rects.reserve(rects.size() + tilesNode.size());
+
+    for (const YAML::Node &rectNode : tilesNode)
+    {
+        std::array<int, 5> rect = {};
+
+        if (!rectNode.IsSequence() || rectNode.size() != rect.size())
+        {
+            errorMessage = "terrain.tiles entry must be [x0, y0, x1, y1, tile]";
+            return false;
+        }
+
+        try
+        {
+            for (size_t index = 0; index < rect.size(); ++index)
+            {
+                rect[index] = rectNode[index].as<int>();
+            }
+        }
+        catch (const std::exception &)
+        {
+            errorMessage = "terrain.tiles values must be integers";
+            return false;
+        }
+
+        if (rect[0] < 0 || rect[1] < 0 || rect[2] >= OutdoorMapData::MaxTerrainSide
+            || rect[3] >= OutdoorMapData::MaxTerrainSide || rect[0] > rect[2] || rect[1] > rect[3])
+        {
+            errorMessage = "terrain.tiles rectangle is outside the grid or reversed";
+            return false;
+        }
+
+        if (rect[4] < 0 || rect[4] > 255)
+        {
+            errorMessage = "terrain.tiles tile must be a tile_map id from 0 to 255";
+            return false;
+        }
+
+        rects.push_back(rect);
+    }
+
+    return true;
+}
+
 bool applyOptionalActorCoordinateOverride(
     const YAML::Node &positionNode,
     const char *key,
@@ -3081,6 +3136,36 @@ bool OutdoorSceneYmlLoader::applyOverlayFromText(
                 mergeOutdoorTerrainFootstepSoundOverride(sceneData, overrideEntry);
             }
         }
+
+        if (const YAML::Node tilesNode = terrainNode["tiles"]; tilesNode)
+        {
+            if (!parseOutdoorTerrainTiles(tilesNode, sceneData.terrainTileRects, errorMessage))
+            {
+                return false;
+            }
+        }
+
+        if (const YAML::Node materialsNode = terrainNode["materials"]; materialsNode)
+        {
+            if (!materialsNode.IsScalar() || materialsNode.Scalar().empty())
+            {
+                errorMessage = "terrain.materials must be the asset path of a terrain material file";
+                return false;
+            }
+
+            sceneData.terrainMaterialsPath = materialsNode.Scalar();
+        }
+    }
+
+    if (const YAML::Node minimapNode = rootNode["minimap_texture"]; minimapNode)
+    {
+        if (!minimapNode.IsScalar() || minimapNode.Scalar().empty())
+        {
+            errorMessage = "minimap_texture must be a texture name";
+            return false;
+        }
+
+        sceneData.minimapTextureName = minimapNode.Scalar();
     }
 
     const YAML::Node bmodelFacesNode = rootNode["bmodel_faces"];
@@ -3569,6 +3654,28 @@ bool buildOutdoorMapStateFromScene(
                 {
                     outdoorMapData.voidCells[size_t(y) * size_t(outdoorMapData.terrainSide) + size_t(x)] = 1;
                 }
+            }
+        }
+    }
+
+    outdoorMapData.terrainMaterialsPath = sceneData.terrainMaterialsPath;
+    outdoorMapData.minimapTextureName = sceneData.minimapTextureName;
+
+    for (const std::array<int, 5> &rect : sceneData.terrainTileRects)
+    {
+        if (rect[2] >= outdoorMapData.terrainSide || rect[3] >= outdoorMapData.terrainSide
+            || outdoorMapData.tileMap.size() != outdoorMapData.terrainSampleCount())
+        {
+            errorMessage = "terrain.tiles rectangle is outside 0-" + std::to_string(outdoorMapData.terrainSide - 1);
+            return false;
+        }
+
+        for (int y = rect[1]; y <= rect[3]; ++y)
+        {
+            for (int x = rect[0]; x <= rect[2]; ++x)
+            {
+                outdoorMapData.tileMap[size_t(y) * size_t(outdoorMapData.terrainSide) + size_t(x)] =
+                    uint8_t(rect[4]);
             }
         }
     }

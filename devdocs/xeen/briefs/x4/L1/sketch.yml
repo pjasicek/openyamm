@@ -194,7 +194,7 @@ roads:
     width: road
     surface: soil
   - link: link:eyrie_path
-    line: [[36, 62], [38, 57], [40, 55], [43, 49], [46, 42]]
+    line: [[36, 62], [38, 57], [40, 55], [43, 49], [46, 44]]
     width: lane
   - link: link:druid_path
     line: [[30, 61], [27, 66], [26, 69]]

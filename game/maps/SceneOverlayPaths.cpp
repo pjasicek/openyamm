@@ -11,11 +11,13 @@ namespace OpenYAMM::Game
 namespace
 {
 // The overlay files the rule picks: the world's (the merged maps folder) in name order, then the active ruleset's
-// (`rulesetRoot`, empty for Standard) in name order.
+// (`rulesetRoot`, empty for Standard) in name order, then the active scenario layer's (`scenarioRoot`, empty for
+// Original) in name order.
 std::vector<std::string> collectOverlayPaths(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::function<bool(const std::string &)> &isOverlay,
-    const std::string &rulesetRoot)
+    const std::string &rulesetRoot,
+    const std::string &scenarioRoot)
 {
     std::vector<std::string> candidates;
     const auto collect = [&](const std::string &directory)
@@ -42,6 +44,11 @@ std::vector<std::string> collectOverlayPaths(
     if (!rulesetRoot.empty())
     {
         collect(rulesetRoot + "maps");
+    }
+
+    if (!scenarioRoot.empty())
+    {
+        collect(scenarioRoot + "maps");
     }
 
     return candidates;
@@ -76,12 +83,14 @@ bool isSceneOverlayFileName(const std::string &entryName, const std::string &sce
 std::vector<std::string> buildSceneOverlayPathCandidates(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &sceneFileName,
-    const std::string &rulesetRoot)
+    const std::string &rulesetRoot,
+    const std::string &scenarioRoot)
 {
     return collectOverlayPaths(
         assetFileSystem,
         [&sceneFileName](const std::string &entryName) { return isSceneOverlayFileName(entryName, sceneFileName); },
-        rulesetRoot);
+        rulesetRoot,
+        scenarioRoot);
 }
 
 bool isCinematicsOverlayFileName(const std::string &entryName, const std::string &cinematicsFileName)
@@ -102,7 +111,8 @@ bool isCinematicsOverlayFileName(const std::string &entryName, const std::string
 std::vector<std::string> buildCinematicsOverlayPathCandidates(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &cinematicsFileName,
-    const std::string &rulesetRoot)
+    const std::string &rulesetRoot,
+    const std::string &scenarioRoot)
 {
     return collectOverlayPaths(
         assetFileSystem,
@@ -110,6 +120,7 @@ std::vector<std::string> buildCinematicsOverlayPathCandidates(
         {
             return isCinematicsOverlayFileName(entryName, cinematicsFileName);
         },
-        rulesetRoot);
+        rulesetRoot,
+        scenarioRoot);
 }
 }

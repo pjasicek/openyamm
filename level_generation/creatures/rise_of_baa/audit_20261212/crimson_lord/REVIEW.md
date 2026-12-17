@@ -1,0 +1,18 @@
+# crimson_lord close-up review
+
+Sheets judged: all 6 sheets of rob_crimson_lord_a_installed (no prop, so no grip sheet), raw panels opened for the
+head, hands, Death and Dead. Reference Maestro xm1218 (`rob_crimson_lord_claude/review/vs_maestro_a.png`): bare
+pale-grey hands, gaunt grey face, black hair. Accepted departures not reported: long buttoned coat with cape and belt
+(the base Vampire's shape), black boots, the pale belt/buttons grade.
+
+| # | Severity | Tier(s) | Sheet, panel | What | Likely cause | Fix |
+|---|---|---|---|---|---|---|
+| 1 | blocker | A | hands, every panel; body front/quarter/back | Both hands are a black/white cow-hide pattern: blocky, pixel-stepped pale patches on black, with white hairline seams along the fingers and across the back of the hand. Maestro has plain pale-grey bare hands. Readable at body distance as white blotches | paint (region mask / ramp: hand texels split between the coat ramp and the skin/linen ramp at low mask resolution), UV gutters | Put every hand face in the head/skin region of `scripts/tier_regions.json` (select by Hand/finger bone weights, not by colour), give it one grey skin ramp, then rerun `gutter_fill.py` so the seams take the skin colour **fixed (F5, 5b955f1a): hands plain pale grey from bone-weight skin selection; wrists end in the dark sleeve (fix_F5/*_hands.jpg)** |
+| 2 | visible | A | head, front/quarter/right (`raw/head_quarter.jpg`) | Face split in two values by a straight hard line from the ears through the upper lip: forehead/eyes light grey, mouth/jaw darker grey; the neck below is warm white with a jagged edge against the jaw; pale speckles on the chin | paint (the `boots_face.py` face grade covers only part of the face, or two UV charts got different grades) | Grade the whole head region as one: one mask for face+ears+neck, same value and hue; blur the chin speckles **fixed (F5, 5b955f1a): the whole face and neck one skin value by bone weight (B_Head, B_Neck), no lip line** |
+| 3 | visible | A | head, front/quarter/right | White crack-like hairlines across the forehead, temple and cheek | UV (gutter colour showing at chart seams on the head) | Rerun `gutter_fill.py` (nearest-texel) on the composed map after the head grade, and check head chart padding **fixed (F5, 5b955f1a): border texels re-padded after the face/hand edit (they kept compose's raw paint), region mask padded too** |
+| 4 | visible | A | motion_misc, Death 4.600s and Dead (`raw/dead_right.jpg`, `raw/death_end_quarter.jpg`) | Lying on the back, both legs float above the floor (boots 20-40 cm up) and come out of the top of the coat skirt, which lies flat on the floor as a separate sheet under them | clip and skirt weights (base Vampire Death) | Lower the legs onto the floor in the last Death keys and Dead (hip/knee pitch), and weight the coat skirt front panels partly to the thighs so it follows the legs **fixed (F5 and F2, aa1f1c1a). Both legs settle 0.24 cm above the floor inside the coat. The final poses match.** |
+| 5 | minor | A | head, front/quarter | Dark ring under the left nostril (reads as a nose stud) and pink smear under the left eye | paint | Paint both out with face skin |
+| 6 | minor | A | head, back/right | Hair texture is the feather mantle's herringbone pattern (looks like feathers, not hair, from behind) | paint (Meshy carried the mantle pattern to the hair) | Re-texture the hair region with a slicked-hair strand pattern, or flatten it to a dark sheen |
+
+Attack strip (claw swipe with the cape flaring), Walking and the cloth shots are clean: no limb through the body, feet
+on the floor.

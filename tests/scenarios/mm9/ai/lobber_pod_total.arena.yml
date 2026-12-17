@@ -1,0 +1,14 @@
+# AI arena: an MM9 Lobber (9086) facing a party 700 units away, within its hearing (ruling Q1 of pin archive p11,
+# lobber_pod_total.yml and lobber_turn_based.yml).
+name: mm9_lobber_pod_total
+world: mm9
+map: thearena.blv
+party:
+  position: [0, 200, 1]
+  yaw_degrees: 90
+  invulnerable: true
+trace: true
+monsters:
+  - monster_id: 9086
+    position: [0, 900, 1]
+    yaw_degrees: 270

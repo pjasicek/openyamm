@@ -18,6 +18,7 @@ source: "QUESTS M39; dark/aaze0052:3-14; research MM5 4 steps 5-6"
 
 qbits:
   darkstone_key: {id: 111780, pending: "phase 6: FD-01's key chest (the map) calls the darkstone_key hook"}
+  shogun_given: {id: 111782, note: "King Burlock gave Shogun (D-255), once"}
   done: {id: 111781, journal: "Prince Roland is free and home with his brother. He gave you the Amulet of the Southern Sphinx: the key to the cloud above Darkstone Tower lies in the Southern Sphinx.",
             until: [m40.done]}
   # FD-01's map qbits (D-69: block 117840-117879; 117847-117879 spare), registered so nothing else takes the numbers
@@ -39,6 +40,7 @@ awards:
 items:
   southern_sphinx_amulet: "Roland's coffin (roland hook); opens FD-02 (m40.sphinx_door)"
   destiny: "Destiny, the Blade of Prince Roland (D-249): Roland gives it from his coffin."
+  shogun: "Shogun, Armor of the Eastern Warlord (D-255): King Burlock gives it in his topic My brother, once."
 
 npcs:
   4401:              # King Burlock (XD-07)
@@ -46,7 +48,11 @@ npcs:
       - n: 1
         label: My brother
         show: {qbit: done}
-        text: "My brother is home. The real one, this time; he eats. He tells me there is to be a wedding on a cloud, to a queen I have never met. Go and make sure it happens, Crusaders. I am too old to be surprised twice."
+        states:
+          - when: {qbit: shogun_given}
+            text: "My brother is home. The real one, this time; he eats. He tells me there is to be a wedding on a cloud, to a queen I have never met. Go and make sure it happens, Crusaders. I am too old to be surprised twice."
+          - text: "My brother is home. The real one, this time; he eats. He tells me there is to be a wedding on a cloud, to a queen I have never met. Go and make sure it happens, Crusaders, and go in this: Shogun, an eastern warlord's armour that has stood in my hall since my grandfather's day. Nobody in the court could stand up in it. I am too old to be surprised twice."
+            do: [{give: shogun}, {set: shogun_given}]
 
 hooks:
   depths_door:

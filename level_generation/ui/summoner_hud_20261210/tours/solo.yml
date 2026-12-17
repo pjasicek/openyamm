@@ -1,0 +1,14 @@
+# Solo backdrop: a one-member new game with the solo HUD (unit frame, left action column, minimap cluster) and the
+# same two friendly stand-in pets in front of the hero.
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/summoner_hud_20261210/bg/raw
+exit: true
+steps:
+  - wait: 3
+  - console: actor spawn 85 1 -9840 -11705 161 friendly
+  - console: actor spawn 499 1 -9524 -11830 260 friendly
+  - wait: 2.5
+  - pointer_move: [10, 10]
+  - capture: solo
+  - console: render hud off
+  - wait: 0.6
+  - capture: solo_hudoff

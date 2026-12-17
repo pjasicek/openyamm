@@ -1,6 +1,7 @@
 #pragma once
 
 #include "engine/AssetFileSystem.h"
+#include "game/outdoor/OutdoorGeometryUtils.h"
 #include "game/outdoor/OutdoorMapData.h"
 
 #include <array>
@@ -293,10 +294,11 @@ std::optional<TerrainDecorationConfig> loadTerrainDecorationConfig(
 // The same from a file by its virtual path (an open-air BLV's `terrain: {grass}`, devdocs/INDOOR_OPEN_SKY.md).
 std::optional<TerrainDecorationConfig> loadTerrainDecorationConfigFile(
     const Engine::AssetFileSystem &assets, const std::string &path, std::string &error);
-// terrainSmoothing: the materials terrain's smoothing (0 = native triangles), so plants stand on the drawn ground.
+// terrainSmoothing: the materials terrain's smoothing (0 = native triangles) and propYield where it yields to the
+// props (OutdoorTerrainMaterials::propYield), so plants stand on the drawn ground.
 TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
     const std::array<std::string, 256> &textures, const TerrainDecorationConfig &config,
-    float terrainSmoothing = 0.0f);
+    float terrainSmoothing = 0.0f, const OutdoorTerrainPropYield &propYield = {});
 
 // One triangle of a terrain surface that is not a heightmap (an open-air BLV's terrain faces), with the ground's
 // smooth normal there (the slope test and the tufts' lean).

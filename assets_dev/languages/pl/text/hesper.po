@@ -1307,11 +1307,6 @@ msgid "Brood Heart"
 msgstr "Serce roju"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
-msgid "Cerberus"
-msgstr "Cerber"
-
-# machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr "Trójpaszcza"
@@ -1511,11 +1506,6 @@ msgstr "Mrocznik nosiciel roju"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
 msgid "Kreegan Drudge"
 msgstr "Kreegański wyrobnik"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
-msgid "Pit Lord"
-msgstr "Władca otchłani"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
@@ -2583,11 +2573,6 @@ msgstr "Psiarczyk Vharg nie żyje. Ogary chyba za nim nie tęsknią."
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:583
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr "Nabrzmiały pękł. Większość z niego jest teraz na was."
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
-msgid "Directives"
-msgstr "Rozkazy"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:60

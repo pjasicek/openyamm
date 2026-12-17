@@ -1336,6 +1336,7 @@ public:
     ) override;
     bool castPartySpell(const SpellCastRequest &request);
     bool castPartySpellProjectile(const GameplayPartySpellProjectileRequest &request) override;
+    void setCastLookSpellId(uint32_t lookSpellId) override;
     bool spawnPartyProjectile(const PartyProjectileRequest &request);
     bool summonMonsters(
         uint32_t typeIndexInMapStats,
@@ -1499,6 +1500,8 @@ public:
         bool fromSummonedMonster = false;
         MonsterAttackAbility ability = MonsterAttackAbility::Spell1;
         uint32_t spellId = 0;
+        // The party spell whose row gives the missile its look (GameplayPartySpellProjectileRequest::lookSpellId).
+        uint32_t lookSpellId = 0;
         uint32_t skillLevel = 0;
         uint32_t skillMastery = 0;
         uint32_t sourcePartyMemberIndex = 0;
@@ -1523,6 +1526,9 @@ public:
         float chainRadius = 0.0f;
         // A party spell's blast on a party (ProjectileState::partyBlast).
         std::optional<PartyBlastFacts> partyBlast;
+        // Its shards (ProjectileState::falloutDamages and falloutCriticalMask).
+        std::vector<int> falloutDamages;
+        uint32_t falloutCriticalMask = 0;
     };
 
     struct PartyProjectileRequest
@@ -1770,11 +1776,9 @@ private:
         const SpellCastRequest &request,
         const ResolvedProjectileDefinition &definition
     );
-    bool spawnDeathBlossomFalloutProjectiles(
+    bool spawnFalloutProjectiles(
         const ProjectileState &projectile,
-        float x,
-        float y,
-        float z);
+        const GameplayProjectileService::ProjectileFallout &fallout);
     bool castMeteorShower(
         const SpellCastRequest &request,
         const ResolvedProjectileDefinition &definition
@@ -1935,6 +1939,8 @@ private:
         float z,
         bool centerVertically = false,
         size_t targetActorIndex = static_cast<size_t>(-1));
+    // lookSpellId: the spell cast when it casts as spellId (a buff's displaySpellId); 0 for the running cast's look
+    // (setCastLookSpellId).
     bool spawnImmediateSpellVisual(
         uint32_t spellId,
         float x,
@@ -1942,7 +1948,8 @@ private:
         float z,
         bool centerVertically = false,
         bool preferImpactObject = true,
-        size_t targetActorIndex = static_cast<size_t>(-1));
+        size_t targetActorIndex = static_cast<size_t>(-1),
+        uint32_t lookSpellId = 0);
     bool spawnWaterSplashImpact(float x, float y, float z);
     void addBloodSplat(uint32_t sourceActorId, float x, float y, float z, float radius);
     void bakeBloodSplatGeometry(BloodSplatState &splat) const;
@@ -2158,6 +2165,8 @@ private:
     float m_gameSpeed = 1.0f;
     float m_immolationTickAccumulatorGameMinutes = 0.0f;
     uint32_t m_immolationTickSequence = 0;
+    // The running cast's look (setCastLookSpellId), 0 between casts.
+    uint32_t m_castLookSpellId = 0;
     bool m_actorAiUpdateQueued = false;
     ActorTurnBasedFrameFacts m_turnBasedActorFacts = {};
     float m_queuedActorAiDeltaSeconds = 0.0f;

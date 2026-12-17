@@ -1448,12 +1448,13 @@ InventoryItemUseResult InventoryItemUseRuntime::useItemOnMember(
 
             if (dayOfMonth == 6 || dayOfMonth == 20)
             {
-                party.applyMemberCondition(targetMemberIndex, CharacterCondition::Eradicated, context.gameMinutes);
+                party.applyUnblockableMemberCondition(
+                    targetMemberIndex, CharacterCondition::Eradicated, context.gameMinutes);
                 result.soundId = SoundId::Gong;
             }
             else if (dayOfMonth == 12 || dayOfMonth == 26)
             {
-                party.applyMemberCondition(targetMemberIndex, CharacterCondition::Dead, context.gameMinutes);
+                party.applyUnblockableMemberCondition(targetMemberIndex, CharacterCondition::Dead, context.gameMinutes);
                 result.soundId = SoundId::Gong;
             }
             else if (dayOfMonth == 4 || dayOfMonth == 25)

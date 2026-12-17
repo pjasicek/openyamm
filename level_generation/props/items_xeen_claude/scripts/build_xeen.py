@@ -751,6 +751,22 @@ def auto_weapon(design):
             blade_rows(sil, head_rows, 'steel', step=2, thickness=0.2, tip=b0 <= top + 3)
             used |= dilate(row_mask(sil, head_rows), 1)
             continue
+        if entry.get('head_flanges'):
+            # A flanged mace head (D-255's great maces): the head's outline as `head_flanges` thin slabs turned
+            # about the shaft (three slabs, six flanges) round a lathed core at 60 % of the outline's width.
+            flanges(sil, band_mask(sil, b0, b1 + 1), entry['head_flanges'], shaft_world)
+            core = {y: ((full[y][0] + full[y][1]) / 2 - (full[y][1] - full[y][0]) * 0.3,
+                        (full[y][0] + full[y][1]) / 2 + (full[y][1] - full[y][0]) * 0.3)
+                    for y in range(b0, b1 + 1) if y in full}
+            lathe_rows(sil, core, 'steel', step=2, sides=12)
+            used |= dilate(band_mask(sil, b0, b1 + 1), 1)
+            continue
+        if entry.get('head_ball'):
+            # A morningstar (D-255): a ball where the head's spikes are eroded away, spikes on 26 directions out to
+            # the outline's reach.
+            spiked_ball(sil, band_mask(sil, b0, b1 + 1), b1 - b0)
+            used |= dilate(band_mask(sil, b0, b1 + 1), 1)
+            continue
         if entry.get('head_lathe'):
             # A round head (a flanged mace seen from the side): revolved, the flanges painted (Xeen).
             band_rows = {y: full[y] for y in range(b0, b1 + 1) if y in full}
@@ -811,6 +827,56 @@ def auto_weapon(design):
             if len(outline) >= 3:
                 prism(outline, depth, 'steel', loc=(0, 0, -depth / 2))
     return finish_hybrid(sil, design, region)
+
+
+def flanges(sil, mask, count, shaft_world):
+    """The largest component of `mask` (a mace head's outline) as `count` slabs centred on the shaft's axis (x = 0,
+    z = 0), turned 180 / count degrees apart about it; each slab about a third of the shaft's width thick."""
+    parts_of = components(mask, 24)
+    if not parts_of:
+        return
+    outline = sil.mask_outline(parts_of[0], 1.2)
+    depth = max(shaft_world * 0.35, 0.6)
+    for index in range(count):
+        bm = bmesh.new()
+        bottom = [bm.verts.new((x, y, -depth / 2)) for x, y in outline]
+        top = [bm.verts.new((x, y, depth / 2)) for x, y in outline]
+        bm.faces.new(bottom[::-1])
+        bm.faces.new(top)
+        for j in range(len(outline)):
+            k = (j + 1) % len(outline)
+            bm.faces.new((bottom[j], bottom[k], top[k], top[j]))
+        finish(bm, 'steel', rot=(0, 180 / count * index, 0), bevel=min(depth * 0.2, 0.3))
+
+
+def spiked_ball(sil, mask, height):
+    """A morningstar's head from its outline: the spikes eroded away leave the ball (its widest row's width, at that
+    row), then cones on the 6 axis, 8 corner and 12 edge directions reaching the outline's farthest pixel."""
+    steps = max(2, int(height * 0.12))
+    core = components(dilate(erode(mask, steps), steps) & mask, 24)
+    if not core:
+        return
+    ys, xs = np.nonzero(core[0])
+    spans = core[0].sum(axis=1)
+    row = int(np.argmax(spans))
+    radius = spans[row] / 2 * sil.scale
+    lefts = np.nonzero(core[0][row])[0]
+    centre = Vector((sil.X((lefts.min() + lefts.max() + 1) / 2), sil.Y(row), 0))
+    mys, mxs = np.nonzero(mask)
+    reach = max(float(np.hypot(sil.X(x + 0.5) - centre.x, sil.Y(y + 0.5) - centre.y)) for y, x in zip(mys, mxs))
+    spike = max(reach - radius * 0.9, radius * 0.3)
+    sphere(radius, 'steel', centre, segments=18, rings=10)
+    directions = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
+    directions += [(a, b, c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
+    directions += [(a, b, 0) for a in (-1, 1) for b in (-1, 1)] + [(a, 0, c) for a in (-1, 1) for c in (-1, 1)]
+    directions += [(0, b, c) for b in (-1, 1) for c in (-1, 1)]
+    for direction in directions:
+        d = Vector(direction).normalized()
+        if d.y < -0.9:
+            continue   # the shaft
+        rotation = d.to_track_quat('Z', 'Y').to_euler()
+        cyl(radius * 0.2, spike, 'steel', centre + d * (radius * 0.9 + spike / 2),
+            tuple(math.degrees(a) for a in rotation), sides=6, radius2=0.02)
 
 
 def finish_hybrid(sil, design, region):
@@ -1281,6 +1347,29 @@ def generic(design):
 
 
 # --- Build -----------------------------------------------------------------------------------------------------
+def settle_long(obj):
+    """A long weapon with a head thicker than its shaft (D-255's great maces) lies on its head and its butt, as a
+    dropped one would, instead of floating at the butt: turned about X so that the lower convex hull's edge under the
+    vertices' mean (along +Y) is level."""
+    points = sorted((v.co.y, v.co.z) for v in obj.data.vertices)
+    lower = []
+    for point in points:
+        while len(lower) >= 2 and ((lower[-1][0] - lower[-2][0]) * (point[1] - lower[-2][1])
+                                   - (lower[-1][1] - lower[-2][1]) * (point[0] - lower[-2][0])) <= 0:
+            lower.pop()
+        lower.append(point)
+    centre = sum(p[0] for p in points) / len(points)
+    edge = next(((a, b) for a, b in zip(lower, lower[1:]) if a[0] <= centre <= b[0]), None)
+    if edge is None:
+        return
+    angle = math.atan2(edge[1][1] - edge[0][1], edge[1][0] - edge[0][0])
+    cos, sin = math.cos(angle), math.sin(angle)
+    for v in obj.data.vertices:
+        y, z = v.co.y, v.co.z
+        v.co.y, v.co.z = y * cos + z * sin, -y * sin + z * cos
+    print('SETTLED', obj.name, round(math.degrees(angle), 1), 'degrees')
+
+
 def build(design):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     parts.clear()
@@ -1295,6 +1384,8 @@ def build(design):
         bpy.ops.object.join()
     obj = parts[0]
     obj.name = obj.data.name = design
+    if DESIGNS[design].get('settle_long'):
+        settle_long(obj)
     points = [v.co for v in obj.data.vertices]
     lo = Vector([min(p[i] for p in points) for i in range(3)])
     hi = Vector([max(p[i] for p in points) for i in range(3)])

@@ -605,6 +605,7 @@ public:
         CombatDamageType damageType,
         uint32_t sourcePartyMemberIndex) override;
     bool castPartySpellProjectile(const GameplayPartySpellProjectileRequest &request) override;
+    void setCastLookSpellId(uint32_t lookSpellId) override;
     bool applyPartySpellToActor(
         size_t actorIndex,
         uint32_t spellId,
@@ -1250,9 +1251,9 @@ private:
         GameplayProjectileService::ProjectileState &projectile,
         const GameplayProjectileService::ProjectileFrameFacts &facts,
         const GameplayProjectileService::ProjectileFrameResult &frameResult);
-    void spawnIndoorDeathBlossomFallout(
+    void spawnIndoorFallout(
         const GameplayProjectileService::ProjectileState &projectile,
-        const GameplayWorldPoint &point);
+        const GameplayProjectileService::ProjectileFallout &fallout);
     void updateIndoorProjectiles(float deltaSeconds);
     void updateFireSpikeTraps(float deltaSeconds);
     // Armageddon on a map open to the sky (game/gameplay/ArmageddonSpell.h): the quake, its meteors and strikes, then
@@ -1387,13 +1388,16 @@ private:
         bool centerVertically,
         size_t targetActorIndex = static_cast<size_t>(-1));
     bool spawnIndoorWaterSplashImpactVisual(const GameplayWorldPoint &point);
+    // lookSpellId: the spell cast when it casts as spellId (a buff's displaySpellId); 0 for the running cast's look
+    // (setCastLookSpellId).
     bool spawnImmediateSpellImpactVisualAt(
         const GameplayWorldPoint &point,
         uint32_t spellId,
         bool centerVertically = false,
         bool preferImpactObject = true,
-        size_t targetActorIndex = static_cast<size_t>(-1));
-    void spawnImmediateSpellImpactVisual(size_t actorIndex, uint32_t spellId);
+        size_t targetActorIndex = static_cast<size_t>(-1),
+        uint32_t lookSpellId = 0);
+    void spawnImmediateSpellImpactVisual(size_t actorIndex, uint32_t spellId, uint32_t lookSpellId = 0);
     void updateIndoorJournalRevealIfNeeded();
     void setMapActorHostilityFromEvent(size_t actorIndex, bool hostileToParty);
     void alertMapActorToParty(size_t actorIndex);
@@ -1631,6 +1635,8 @@ private:
     uint64_t m_placedWorldItemRevision = 0;
     float m_immolationTickAccumulatorGameMinutes = 0.0f;
     uint32_t m_immolationTickSequence = 0;
+    // The running cast's look (setCastLookSpellId), 0 between casts.
+    uint32_t m_castLookSpellId = 0;
     bool m_scenarioPartyActorCollisionEnabled = true;
     bool m_indoorJournalRevealStateValid = false;
     int16_t m_lastIndoorJournalRevealSectorId = -1;

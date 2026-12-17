@@ -10,10 +10,12 @@ recovery/60 x 1.05 s with its own mix: spell 1 at its chance, spell 2, attack 2,
 type, missile flag and MAW damage (attack 1 = the map's row; attack 2 = its base for its class x dice ratio;
 player-school spells = base for magic x MAW's spell multiplier). Damage taken per type and the Speed hit chance come
 from the character sheet against an attacker of that level. The solo's hits are cut by the monster's resistance to
-their type (MAW: / 2^(res/100), resistance capped at 200).
+their type (MAW: / 2^(res/100), resistance capped at 200). A bow shot or a cast is its power-report rate x its recovery
+ticks / the report's unit (power_unit.py; the run stops when the rows' unit disagrees with the attack resolver).
 """
 import json, math, sys, os, collections, statistics
 
+import power_unit
 from simdir import S as _S
 S = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] not in ('', '-') else _S
 OUT = sys.argv[2]
@@ -103,7 +105,8 @@ def player_attacks(group):
     build = m0['build']
     attacks = []
     if build == 'archer':
-        attacks.append(dict(kind='bow', dmg=d0['ranged_dps']*d0['bow_delay_s'], rec=d0['bow_delay_s'], cost=0,
+        attacks.append(dict(kind='bow', dmg=power_unit.per_attack(d0['ranged_dps'], d0['bow_delay_ticks'], d0),
+                            rec=d0['bow_delay_s'], cost=0,
                             aoe=False, leech=d0['leech_ranged'], type='Phys'))
     if build == 'dragon' and d0['breath_recovery'] > 0:
         # A dragon's breath takes the monster's lowest resistance (DM:657-664).
@@ -111,7 +114,8 @@ def player_attacks(group):
                             leech=0, type='lowest'))
     for spell, (d, m) in group.items():
         if spell in SPELL_TYPE and d.get('spell_recovery_s', 0) > 0 and d.get('spell_dps', 0) > 0:
-            attacks.append(dict(kind=spell, dmg=d['spell_dps']*d['spell_recovery_s'], rec=d['spell_recovery_s'],
+            attacks.append(dict(kind=spell, dmg=power_unit.per_attack(d['spell_dps'], d['spell_recovery_ticks'], d),
+                                rec=d['spell_recovery_s'],
                                 cost=d['spell_cost'], aoe=spell == 'Fireball', leech=d['leech_spell'],
                                 type=SPELL_TYPE[spell]))
     attacks.append(dict(kind='melee', dmg=d0['emp_melee_per_attack'], rec=d0['emp_melee_recovery'], cost=0,
@@ -341,6 +345,7 @@ if __name__ == '__main__':
     rows = {}
     for line in open(S + '/' + OUT):
         d = json.loads(line); rows[d['id']] = d
+    power_unit.check(rows.values(), OUT)
     groups = collections.defaultdict(dict)
     for cid, d in rows.items():
         m = meta[cid]

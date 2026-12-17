@@ -33,6 +33,7 @@
 #include "game/party/SpellSchool.h"
 #include "game/StringUtils.h"
 #include "game/tables/MergedBaseTables.h"
+#include "game/tables/SpellTable.h"
 #include "game/ui/CombatFloatingText.h"
 #include "game/ui/EnemyHealthBarRenderer.h"
 #include "game/ui/GameplayJournalMapUi.h"
@@ -1574,8 +1575,12 @@ bool GameplayScreenRuntime::activeMemberHasSpellbookSchool(GameplayUiController:
 {
     const SpellbookSchoolUiDefinition *pDefinition = findSpellbookSchoolUiDefinition(school);
     const Character *pMember = partyReadOnly() != nullptr ? partyReadOnly()->activeMember() : nullptr;
+    const SpellTable *pSpells = spellTable();
 
-    if (pDefinition == nullptr || pMember == nullptr)
+    // A school whose spells this game does not load (a scenario layer's, outside it) has no page, whatever the
+    // member's skills (the test party's every school).
+    if (pDefinition == nullptr || pMember == nullptr
+        || (pSpells != nullptr && pSpells->findById(int(pDefinition->firstSpellId)) == nullptr))
     {
         return false;
     }
@@ -1588,7 +1593,20 @@ bool GameplayScreenRuntime::activeMemberHasSpellbookSchool(GameplayUiController:
     }
 
     const CharacterSkill *pSkill = pMember->findSkill(*skillName);
-    return pSkill != nullptr && pSkill->level > 0 && pSkill->mastery != SkillMastery::None;
+
+    if (pSkill == nullptr || pSkill->level == 0 || pSkill->mastery == SkillMastery::None)
+    {
+        return false;
+    }
+
+    // A layer may limit the book to the schools the member's class can learn, at any promotion.
+    if (gameData().spellbookShowsClassSchoolsOnly() && classSkillTable() != nullptr)
+    {
+        return classSkillTable()->getHighestPromotionEffectiveCap(pMember->className, pMember->raceId, *skillName)
+            != SkillMastery::None;
+    }
+
+    return true;
 }
 
 void GameplayScreenRuntime::setStatusBarEvent(
@@ -3218,7 +3236,9 @@ void GameplayScreenRuntime::closeUtilitySpellOverlayAfterSpellResolution(uint32_
         characterScreen().adventurersInnRosterOverlayOpen = false;
     }
 
-    if (isSpellId(spellId, SpellId::LloydsBeacon) || isSpellId(spellId, SpellId::TownPortal))
+    const uint32_t mechanicSpellId = castsAsSpellId(spellId);
+
+    if (isSpellId(mechanicSpellId, SpellId::LloydsBeacon) || isSpellId(mechanicSpellId, SpellId::TownPortal))
     {
         resetUtilitySpellOverlayInteractionState();
     }

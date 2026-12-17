@@ -1863,6 +1863,102 @@
   "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12659.png",
   "description": "Celestial Aegis Boots: a pair of tall boots of faceted glowing sapphire-blue crystal framed in ivory and gold, sapphire diamond gems at the knee and ankle, gold star emblems, gold soles and heels"
  },
+ "x12660": {
+  "icon": "xeen_item_12660",
+  "name": "Adamantine Paragon Plate",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12660
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 21,
+  "master": "assets_source/worlds/xeen/armour_contrib/21_diamond/item761.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12660.png",
+  "description": "Adamantine Paragon Plate: a full plate armour of faceted clear white diamond plates framed in polished silver steel, large cut diamonds set on the chest, shoulders and belt, layered pointed pauldrons, plated gauntlets and a pointed skirt of diamond plates"
+ },
+ "x12661": {
+  "icon": "xeen_item_12661",
+  "name": "Adamantine Paragon Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12661
+  ],
+  "length": 45.0,
+  "source": "armour_contrib",
+  "set": 21,
+  "master": "assets_source/worlds/xeen/armour_contrib/21_diamond/item762.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12661.png",
+  "description": "Adamantine Paragon Helmet: a closed helm of faceted clear white diamond plates framed in polished silver steel, a calm sculpted diamond face with glowing pale blue eyes, a crown of tall diamond crystals on top, a pointed diamond gorget"
+ },
+ "x12662": {
+  "icon": "xeen_item_12662",
+  "name": "Adamantine Paragon Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12662
+  ],
+  "length": 56.7,
+  "source": "armour_contrib",
+  "set": 21,
+  "master": "assets_source/worlds/xeen/armour_contrib/21_diamond/item763.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12662.png",
+  "description": "Adamantine Paragon Boots: a pair of tall boots of interlocking faceted clear white diamond plates framed in polished silver steel, a cut diamond on each shin, dark steel soles"
+ },
+ "x12663": {
+  "icon": "xeen_item_12663",
+  "name": "Volcanin Plate",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12663
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 22,
+  "master": "assets_source/worlds/xeen/armour_contrib/22_volcanin/item764.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12663.png",
+  "description": "Volcanin Plate: a plate armour of black glossy volcanic-glass plates in sweeping curved spiky shapes, thin glowing orange energy channels running along them, a glowing orange core on the chest, clawed black gauntlets"
+ },
+ "x12664": {
+  "icon": "xeen_item_12664",
+  "name": "Volcanin Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12664
+  ],
+  "length": 50.9,
+  "source": "armour_contrib",
+  "set": 22,
+  "master": "assets_source/worlds/xeen/armour_contrib/22_volcanin/item765.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12664.png",
+  "description": "Volcanin Helmet: a closed helm of black glossy volcanic-glass plates in sweeping curved horn-like shapes, a seamless black faceplate without eye openings, thin glowing orange energy channels, a glowing orange core on the brow"
+ },
+ "x12665": {
+  "icon": "xeen_item_12665",
+  "name": "Volcanin Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12665
+  ],
+  "length": 62.6,
+  "source": "armour_contrib",
+  "set": 22,
+  "master": "assets_source/worlds/xeen/armour_contrib/22_volcanin/item766.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12665.png",
+  "description": "Volcanin Boots: a pair of tall boots of black glossy volcanic-glass plates in sweeping curved shapes, thin glowing orange energy channels and glowing orange rings, dark ridged soles"
+ },
  "x12700": {
   "icon": "xeen_item_12700",
   "name": "Leatherbound Gloves",
@@ -3302,5 +3398,277 @@
   "master": "assets_source/worlds/xeen/accessories_contrib/xeen_slayer_sword/xeenartifact_xeenslayersword.png",
   "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12500.png",
   "description": "Xeen Slayer Sword: a long two-handed sword lying flat: a translucent pale blue crystal blade with glowing blue-white veins and a gold fuller, an ornate gold cross guard with blue gems and a crescent moon, a dark blue grip wound with gold, a gold pommel with a blue gem"
+ },
+ "x12790": {
+  "icon": "xeen_item_12790",
+  "name": "Great Mace",
+  "family": "mace",
+  "kind": "great_mace",
+  "route": "blender",
+  "builder": "auto_weapon",
+  "items": [
+   12790
+  ],
+  "length": 221.4,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/great_maces/xeengreatmace.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12790.png",
+  "description": "Great Mace: a two-handed mace lying flat: a heavy flanged head of dark riveted iron with six thick flanges, a long reddish-brown wooden shaft with iron bands and a criss-cross leather wrap, an iron spike at the butt"
+ },
+ "x12791": {
+  "icon": "xeen_item_12791",
+  "name": "Heavy Morningstar",
+  "family": "mace",
+  "kind": "great_mace",
+  "route": "blender",
+  "builder": "auto_weapon",
+  "items": [
+   12791
+  ],
+  "length": 212.0,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/great_maces/xeenheavymorningstar.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12791.png",
+  "description": "Heavy Morningstar: a two-handed morningstar lying flat: a round dark iron ball covered in long sharp spikes, a long dark red leather-wrapped shaft with riveted iron bands, an iron spike at the butt"
+ },
+ "x12792": {
+  "icon": "xeen_item_12792",
+  "name": "Dwarven Pulverizer",
+  "family": "mace",
+  "kind": "great_mace",
+  "route": "blender",
+  "builder": "auto_weapon",
+  "items": [
+   12792
+  ],
+  "length": 191.7,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/great_maces/xeendwarvenpulverizer.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12792.png",
+  "description": "Dwarven Pulverizer: a two-handed hammer-mace lying flat: a massive square dark iron and bronze block head with gold knotwork panels and riveted bronze corners, a dark shaft with bronze and gold bands, a small golden anvil on the handle, a bronze butt cap"
+ },
+ "x12793": {
+  "icon": "xeen_item_12793",
+  "name": "Sovereign Greatmace",
+  "family": "mace",
+  "kind": "great_mace",
+  "route": "blender",
+  "builder": "auto_weapon",
+  "items": [
+   12793
+  ],
+  "length": 234.0,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/great_maces/xeensovereigngreatmace.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12793.png",
+  "description": "Sovereign Greatmace: a two-handed mace lying flat: a flanged head of polished silver steel with gold trim and blue sapphires in every flange, a gold crown point on top, a slim shaft wound with sapphire-blue and gold, gold collars with sapphires, a gold butt spike"
+ },
+ "x12550": {
+  "icon": "xeen_item_12550",
+  "name": "Dawnbringer",
+  "family": "mace",
+  "kind": "great_mace",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12550
+  ],
+  "length": 177.8,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/great_maces/xeenartifact_dawnbringer.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12550.png",
+  "description": "Dawnbringer: a two-handed artifact mace lying flat: its head a small white-gold temple with arched windows, a tiny glowing golden angel inside and a blue gem on top, two large white feathered wings spread from its sides, a gold collar of twisted wing feathers below it, a long shaft wrapped in dark blue and gold lattice, a winged gold butt with a glowing amber gem"
+ },
+ "x12551": {
+  "icon": "xeen_item_12551",
+  "name": "The Many-Jawed King",
+  "family": "mace",
+  "kind": "great_mace",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12551
+  ],
+  "length": 182.7,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/great_maces/xeenrelic_themanyjawedking.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12551.png",
+  "description": "The Many-Jawed King: a two-handed relic mace lying flat: its head three snarling bone-white hydra skulls side by side with glowing green eyes and teeth, a long shaft of bone vertebrae and dark leather wrap with small bone spikes and green gems, a bone claw butt"
+ },
+ "x12552": {
+  "icon": "xeen_item_12552",
+  "name": "Kabuto",
+  "family": "helm",
+  "kind": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12552
+  ],
+  "length": 59.0,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/kabuto/xeenartifact_kabuto.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12552.png",
+  "description": "Kabuto: a samurai kabuto helmet of cream-white and gold lacquered plates with dark blue lacing, a white and gold crane crest in a golden crescent, two golden horn-like wings, a white snarling demon face mask, layered neck guards, dark blue cords with tassels below the chin"
+ },
+ "x12521": {
+  "icon": "xeen_item_12521",
+  "name": "Concordia",
+  "family": "helm",
+  "kind": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12521
+  ],
+  "length": 64.8,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/concordia/xeenartifact_concordia.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12521.png",
+  "description": "Concordia: a gold crown with tall ornate gold leaf points set with pearls and small diamonds, a gold sun and moon emblem with a star on top, a big oval blue sapphire on the front, a dark blue velvet cap inside, a band of gold fleurs-de-lis"
+ },
+ "x12553": {
+  "icon": "xeen_item_12553",
+  "name": "Paradox",
+  "family": "helm",
+  "kind": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12553
+  ],
+  "length": 54.9,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/paradox/xeenrelic_paradox.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12553.png",
+  "description": "Paradox: a closed helm of dark blue and violet star-speckled plates with ornate gold edging, two long curved gold horns, a dark T-shaped eye slit, green emeralds on the brow and cheeks, a violet inner hood, a pointed gold-edged gorget"
+ },
+ "x12554": {
+  "icon": "xeen_item_12554",
+  "name": "Shogun",
+  "family": "armor",
+  "kind": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12554
+  ],
+  "length": 120.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/shogun/xeenartifact_shogun.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12554.png",
+  "description": "Shogun: a samurai armour of cream-white and gold lacquered plates with dark blue lacing, a gold crane emblem on the chest, layered shoulder guards, a dark blue sash with a gold medallion, a long laced skirt of gold and cream plates"
+ },
+ "x12555": {
+  "icon": "xeen_item_12555",
+  "name": "Dominion",
+  "family": "armor",
+  "kind": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12555
+  ],
+  "length": 120.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/dominion/xeenrelic_dominion.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12555.png",
+  "description": "Dominion: a plate armour of violet star-speckled plates with ornate gold scrollwork, pointed winged gold-edged pauldrons, a high violet collar, green emeralds set on the chest and arms, layered sleeves"
+ },
+ "x12556": {
+  "icon": "xeen_item_12556",
+  "name": "Silent Lotus Garb",
+  "family": "armor",
+  "kind": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12556
+  ],
+  "length": 120.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/silent_lotus_garb/xeenartifact_silentlotusgarb.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12556.png",
+  "description": "Silent Lotus Garb: a dark navy ninja robe with black lacquered shoulder and arm plates, a crossed navy wrap at the neck, gold lotus embroidery, a wide red sash knotted at the waist with hanging red ribbons, a layered dark skirt"
+ },
+ "x12557": {
+  "icon": "xeen_item_12557",
+  "name": "Midnight",
+  "family": "armor",
+  "kind": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12557
+  ],
+  "length": 120.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/midnight_pharaoh/xeenrelic_midnightpharaoh.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12557.png",
+  "description": "Midnight: an Egyptian pharaoh robe of black cloth with gold and turquoise bands, a broad gold collar with turquoise gems, gold arm plates, gold ankh symbols, a cream shoulder drape, a long pleated turquoise and gold apron"
+ },
+ "x12558": {
+  "icon": "xeen_item_12558",
+  "name": "Warbound",
+  "family": "armor",
+  "kind": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12558
+  ],
+  "length": 120.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/warbound/xeenrelic_warbound.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12558.png",
+  "description": "Warbound: a barbarian chain-mail coat with bone-white carved plates, long curved horns on the shoulders, grey fur trim, a necklace of fangs, a bone belt with a bull skull buckle, red leather straps and tassels"
+ },
+ "x12559": {
+  "icon": "xeen_item_12559",
+  "name": "Galvanus",
+  "family": "armor",
+  "kind": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12559
+  ],
+  "length": 120.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/galvanus/xeenartifact_galvanus.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12559.png",
+  "description": "Galvanus: a long-sleeved armour of green-teal plates edged in bronze over dark blue chain mail, a glowing blue crystal set on the chest on copper rods, blue crystal shards on one shoulder, a brown leather belt with a pouch"
+ },
+ "x12560": {
+  "icon": "xeen_item_12560",
+  "name": "Zephyr",
+  "family": "boots",
+  "kind": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12560
+  ],
+  "length": 57.1,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/zephyr/xeenartifact_zephyr.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12560.png",
+  "description": "Zephyr: a pair of tall white boots with sweeping gold scrollwork, swirling pale blue wind patterns, a blue gem on each shin, dark blue cuffs, gold soles and heels"
+ },
+ "x12561": {
+  "icon": "xeen_item_12561",
+  "name": "Permafrost",
+  "family": "boots",
+  "kind": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12561
+  ],
+  "length": 61.6,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/artifact_armour/permafrost/xeenrelic_permafrost.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12561.png",
+  "description": "Permafrost: a pair of heavy silver steel boots covered in jagged pale blue ice crystals and icicles, white fur cuffs, blue gems set in silver plates on the shins, thick ridged soles"
  }
 }

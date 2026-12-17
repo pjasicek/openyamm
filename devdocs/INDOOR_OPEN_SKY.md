@@ -375,7 +375,9 @@ Three movement fixes for terrain converted to floors (MM9 open-air maps), shared
 `actor_barriers: {faces: [face ids]}` (opt-in, 2026-11-02; MM9 open-air maps): walls for the monsters only. The listed
 faces are invisible and untouchable, so the party, projectiles, line of sight, floor and ceiling queries, picking and
 the path map ignore them as they ignore every untouchable face; the monsters' movement controller
-(`IndoorWorldRuntime::actorMovementController`, `setBlockedByActorBarriers`) collides with them as walls. A scene
+(`IndoorWorldRuntime::actorMovementController`, `setBlockedByActorBarriers`) collides with them as walls for walking
+monsters only: a flying move passes them and never rests on a barrier's top (MM9's flyers do not check AIBarriers;
+Beethoven's Ickies and Lich Lab's Eyes were held on barrier slabs, pin 140). A scene
 without the key (every MM6-MM8 BLV) builds no mask, and untouchable faces stay inert to everything.
 
 The monsters' path map (`IndoorPathfindingBuilder`) takes the listed faces as solid walls too, so a monster plans

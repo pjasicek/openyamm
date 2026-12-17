@@ -89,7 +89,7 @@ constexpr std::array<DebugEquipmentItem, 11> DebugGodLichEquipment = {{
     {&CharacterEquipment::ring2, &CharacterEquipmentRuntimeState::ring2, 535},         // Ring of Fusion
 }};
 
-constexpr std::array<const char *, 44> OrderedSkillNames = {{
+constexpr std::array<const char *, 48> OrderedSkillNames = {{
     "Staff",
     "Sword",
     "Dagger",
@@ -119,6 +119,10 @@ constexpr std::array<const char *, 44> OrderedSkillNames = {{
     "DragonAbility",
     "Fury",
     "Runes",
+    "Hellfire",
+    "Void",
+    "Brood",
+    "Dominion",
     "IdentifyItem",
     "Merchant",
     "RepairItem",
@@ -1715,6 +1719,12 @@ Character NewGameScreen::buildCharacterFromState(const CreationState &state) con
         character.raceId = pEntry->raceId >= 0 ? static_cast<uint32_t>(pEntry->raceId) : 0;
     }
 
+    if (m_pGameData != nullptr)
+    {
+        m_pGameData->mergedCharacterSelectionTable().applyRaceBaseResistances(
+            character.raceId, character.baseResistances);
+    }
+
     for (const std::string &skillName : state.defaultSkills)
     {
         character.skills[skillName] = {skillName, 1, SkillMastery::Normal};
@@ -2125,45 +2135,77 @@ float NewGameScreen::drawRulesSetting(const std::string &id, const std::string &
     return bottom + RulesPixel;
 }
 
+namespace
+{
+std::string adventureScenarioDescription(AdventureScenario scenario)
+{
+    switch (scenario)
+    {
+    case AdventureScenario::Original:
+        return Engine::tr("Explore the original campaigns of Enroth, Antagarich and Jadame. Towns and dungeons keep "
+                          "the encounters of your chosen ruleset.");
+    case AdventureScenario::RiseOfBaa:
+        return Engine::tr("The Cult of Baa offers a cure for the plague in exchange for obedience. In MM6, MM7 and "
+                          "MM8, its soldiers occupy towns and corrupted creatures roam the countryside.\n\n"
+                          "Defeat the garrisons and contain each outbreak. Some of the infected rise again after "
+                          "death.");
+    case AdventureScenario::Kreegan:
+        return Engine::tr("Play Enroth as the Kreegans. A party of Brutes, Stalkers, Tenders and Invokers wakes at "
+                          "Ashfall before the Hive and answers to the Queen's hive mind.\n\n"
+                          "Break the fortified human cities and take their keys. Enroth only.");
+    }
+    return {};
+}
+} // namespace
+
 void NewGameScreen::drawAdventureScenarios()
 {
     const float unit = designScale();
     Rect row = rulesRect("RulesetRulesScrollViewport", 8);
     row.width -= 18 * unit; // Leave the scrollbar clear.
     row.height = 32 * unit;
-    const std::vector<std::string> names = {
-        Engine::tr(adventureScenarioName(AdventureScenario::Original)),
-        Engine::tr(adventureScenarioName(AdventureScenario::RiseOfBaa))};
-    const std::optional<size_t> clicked =
-        drawSegmentedSwitch("scenario", row, names, size_t(m_rulesDraft.scenario), true);
+    // Mandate of the Hive (AdventureScenario::Kreegan) is not offered yet: only two of its six cities are built.
+    // Test scenarios and --scenario still select it; adding it here offers it again.
+    constexpr std::array<AdventureScenario, 2> Scenarios = {AdventureScenario::Original, AdventureScenario::RiseOfBaa};
+    std::vector<std::string> names;
+    std::vector<std::string> descriptions;
+    size_t current = 0;
+    for (size_t index = 0; index < Scenarios.size(); ++index)
+    {
+        names.push_back(Engine::tr(adventureScenarioName(Scenarios[index])));
+        descriptions.push_back(adventureScenarioDescription(Scenarios[index]));
+        if (Scenarios[index] == m_rulesDraft.scenario)
+        {
+            current = index;
+        }
+    }
+    const std::optional<size_t> clicked = drawSegmentedSwitch("scenario", row, names, current, true);
     if (clicked)
     {
-        m_rulesDraft.scenario = AdventureScenario(*clicked);
+        m_rulesDraft.scenario = Scenarios[*clicked];
+        current = *clicked;
     }
 
-    const std::array<std::string, 2> descriptions = {
-        Engine::tr("Explore the original campaigns of Enroth, Antagarich and Jadame. Towns and dungeons keep "
-                   "the encounters of your chosen ruleset."),
-        Engine::tr("The Cult of Baa offers a cure for the plague in exchange for obedience. In MM6, MM7 and MM8, "
-                   "its soldiers occupy towns and corrupted creatures roam the countryside.\n\n"
-                   "Defeat the garrisons and contain each outbreak. Some of the infected rise again after death.")};
     const float padding = 12 * unit;
-    const float width = row.width / 2 - 2 * padding;
+    const float cardWidth = row.width / float(Scenarios.size());
+    const float width = cardWidth - 2 * padding;
     constexpr float FontSize = 12;
-    const std::array<float, 2> heights = {textBlockHeight(descriptions[0], "menu_lucida", FontSize, width),
-                                         textBlockHeight(descriptions[1], "menu_lucida", FontSize, width)};
-    const float height = std::max(heights[0], heights[1]);
+    float height = 0;
+    for (const std::string &description : descriptions)
+    {
+        height = std::max(height, textBlockHeight(description, "menu_lucida", FontSize, width));
+    }
     row.y += row.height + 4 * unit;
     for (size_t index = 0; index < descriptions.size(); ++index)
     {
-        const bool selected = index == size_t(m_rulesDraft.scenario);
-        const Rect card{row.x + float(index) * row.width / 2, row.y, row.width / 2, height + 2 * padding};
+        const bool selected = index == current;
+        const Rect card{row.x + float(index) * cardWidth, row.y, cardWidth, height + 2 * padding};
         if (selected)
         {
             drawSolidRect(card, RulesDetailFill);
             drawSolidRect({card.x, card.y, 2 * RulesPixel * unit, card.height}, RulesDetailEdge);
         }
-        textInRect({card.x + padding, card.y + padding, width, heights[index]}, descriptions[index], "menu_lucida",
+        textInRect({card.x + padding, card.y + padding, width, height}, descriptions[index], "menu_lucida",
                    FontSize, selected ? RulesSelectedText : 0xffb2c1bfu, false);
     }
     row.y += height + 2 * padding;
@@ -2579,6 +2621,30 @@ void NewGameScreen::drawRulesPanel()
     drawConfirmation();
 }
 
+std::string NewGameScreen::continentCardCaption(const MergedCharacterSelectionContinent &continent)
+{
+    if (m_cardCaptionsScenario != m_ruleset.options.scenario)
+    {
+        m_cardCaptionsScenario = m_ruleset.options.scenario;
+        m_scenarioCardCaptions.clear();
+
+        if (m_ruleset.options.scenario != AdventureScenario::Original)
+        {
+            std::string error;
+            const std::optional<LayerDefinition> layer = loadLayerDefinition(
+                assetFileSystem(), std::string(adventureScenarioId(m_ruleset.options.scenario)), error);
+
+            if (layer)
+            {
+                m_scenarioCardCaptions = layer->cardCaptions;
+            }
+        }
+    }
+
+    const auto caption = m_scenarioCardCaptions.find(continent.key);
+    return caption != m_scenarioCardCaptions.end() ? caption->second : continent.cardCaption;
+}
+
 bool NewGameScreen::continentOffered(const std::string &continentKey) const
 {
     if (m_pGameData == nullptr)
@@ -2592,6 +2658,13 @@ bool NewGameScreen::continentOffered(const std::string &continentKey) const
         pContinent != nullptr ? m_pGameData->mergedContinentSettingTable().findById(pContinent->id) : nullptr;
 
     if (pSetting == nullptr || trimCopy(pSetting->deathMap1).empty())
+    {
+        return false;
+    }
+
+    // A scenario played on one continent (Mandate of the Hive: Enroth) leaves the other cards greyed out.
+    const std::string_view scenarioContinent = adventureScenarioContinent(m_ruleset.options.scenario);
+    if (!scenarioContinent.empty() && scenarioContinent != continentKey)
     {
         return false;
     }
@@ -2682,7 +2755,7 @@ void NewGameScreen::drawContinentSelection(float deltaSeconds)
         labelIn("ContinentSelectionCardGame", placed("ContinentSelectionCardGame"),
                 Engine::localize(continent.cardSubtitle), textColor, cardScale);
         labelIn("ContinentSelectionCardStart", placed("ContinentSelectionCardStart"),
-                Engine::localize(continent.cardCaption), textColor, cardScale);
+                Engine::localize(continentCardCaption(continent)), textColor, cardScale);
     }
     if (action("ContinentSelectionCancelButton") || m_escapePressed)
     {

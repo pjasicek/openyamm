@@ -1,0 +1,3 @@
+Saved all five [tier C views](level_generation/creatures/rob_corrupted_elf_claude/references_hd/heads/masters_hf/c/), ten raw returns, the [contact sheet](level_generation/creatures/rob_corrupted_elf_claude/references_hd/heads/masters_hf/c/selected_views_review.png), and [generation log with prompts](level_generation/creatures/rob_corrupted_elf_claude/references_hd/heads/masters_hf/c/generation_runs.json).
+
+**Alignment remains imperfect.** Built-in imagegen returned 1254×1254 images with residual feature offsets. Generated alpha remains untouched for Claude’s conformity pass, as specified. Stopped at the requested scope.

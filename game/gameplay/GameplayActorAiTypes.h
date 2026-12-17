@@ -466,6 +466,9 @@ struct ActorMm9State
     bool scanTurning = false;
     float scanYawRadians = 0.0f;
     bool podLaunchPending = false;
+    // The wait left before its next pod (Mm9AiProfile pod_cooldown, drawn at each launch): real time in its loop, the
+    // world time of completed turns in turn-based combat (advanceTurnBasedWorldTime).
+    float podCooldownSeconds = 0.0f;
 
     // The layers (MM9_MONSTER_AI_PLAN.md phase 4a). MM9's g_nRandom: the last random number its script drew, which
     // AlertTick waits (alertSeconds until the next alert; negative: none armed).
@@ -686,8 +689,10 @@ struct ActorMm9WorldFacts
     bool waterKnown = false;
     bool inWater = false;
     bool targetInWater = false;
-    // A turret's pods alive (MM9's CanLob allows five), and for a pod the actor that launched it.
+    // A turret's pods alive (MM9's CanLob allows five), the pods it launched in all (saved), and for a pod the actor
+    // that launched it (saved).
     int livePods = 0;
+    int launchedPods = 0;
     size_t podOwnerActorIndex = static_cast<size_t>(-1);
 
     // The layers (MM9_MONSTER_AI_PLAN.md phase 4a), set by the world. Bit i: its hiding place i is out of its target's

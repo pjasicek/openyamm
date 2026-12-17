@@ -1,0 +1,13 @@
+A huge brown bear dying: a long pained deep groaning roar that weakens and breaks into a last heavy wheezing breath, then the dull thud of a massive body collapsing on the ground. One isolated close game sound, dry, no music, no human voice.
+
+kind: sfx
+duration: 2.4
+loop: false
+variants: 5
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 35
+low_shelf:
+  hz: 120
+  db: 3
+loudness_db: -9

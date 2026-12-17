@@ -13,6 +13,7 @@
 #include <array>
 #include <charconv>
 #include <cmath>
+#include <limits>
 #include <map>
 
 // How a plot becomes a building, as the buildings of the shipped maps are made (measured on Ravenshore, Harmondale,
@@ -690,6 +691,7 @@ public:
             return false;
         }
 
+        closeSteppedTops(building);
         readClimbs(building);
         readDoors(building);
 
@@ -1563,6 +1565,57 @@ private:
         }
 
         return true;
+    }
+
+    // F99 (2026-12-17, X1 p058 the witch tower's drums): a walled part with `roof: none` under a narrower part
+    // standing on its top (a tower's drums stepping in) showed the ring between them open, the party seeing into the
+    // lower drum from above. Such a part takes a flat top: closed under the part on it, a ledge round it.
+    void closeSteppedTops(OutdoorBuildingPlan &building)
+    {
+        const auto boundsOf = [](const OutdoorPartPlan &part)
+        {
+            std::array<double, 4> bounds = {std::numeric_limits<double>::max(), std::numeric_limits<double>::max(),
+                std::numeric_limits<double>::lowest(), std::numeric_limits<double>::lowest()};
+
+            for (const std::array<double, 2> &point : part.outline)
+            {
+                bounds = {std::min(bounds[0], point[0]), std::min(bounds[1], point[1]),
+                    std::max(bounds[2], point[0]), std::max(bounds[3], point[1])};
+            }
+
+            return bounds;
+        };
+
+        for (OutdoorPartPlan &part : building.parts)
+        {
+            if (part.roof.form != "none" || part.posts > 0.0 || part.ruin.given || !part.court.empty()
+                || part.outline.size() < 3)
+            {
+                continue;
+            }
+
+            const double top = part.bottom + part.wallHeight;
+            const std::array<double, 4> own = boundsOf(part);
+
+            for (const OutdoorPartPlan &other : building.parts)
+            {
+                if (&other == &part || std::abs(other.bottom - top) > 1.0 || other.outline.size() < 3)
+                {
+                    continue;
+                }
+
+                const std::array<double, 4> on = boundsOf(other);
+                const bool overlaps = on[0] < own[2] && own[0] < on[2] && on[1] < own[3] && own[1] < on[3];
+                const bool covers = on[0] <= own[0] + 1.0 && on[1] <= own[1] + 1.0 && on[2] >= own[2] - 1.0
+                    && on[3] >= own[3] - 1.0;
+
+                if (overlaps && !covers)
+                {
+                    part.roof.form = "flat";
+                    break;
+                }
+            }
+        }
     }
 
     // Which walls of the parts that are climbed stand over a lower floor, and how far: the floor in front of a wall
@@ -7264,6 +7317,81 @@ private:
                             at(apex, tip - roof.barge), at(wallApex, tip - roof.barge)}, {0.0, 0.0, -1.0}), trim,
                             event);
                     }
+
+                    // F97 (2026-12-17): the overhang's box closed where it meets the eaves. Its end at the eaves
+                    // line, from the soffit up to the fascia's foot (or the slope's foot without a fascia), and in
+                    // the gable wall's plane the step between this soffit and the eaves' flat soffit at the walls'
+                    // top: open, both showed the slope's underside and the gable from below.
+                    const Point2 out = far ? ridgeWay : Point2{-ridgeWay[0], -ridgeWay[1]};
+                    const std::array<Point2, 2> inners = far
+                        ? std::array<Point2, 2>{m_topOutline[(start + 1) % 4], m_topOutline[(start + 2) % 4]}
+                        : std::array<Point2, 2>{m_topOutline[start], m_topOutline[(start + 3) % 4]};
+                    const std::array<size_t, 2> eavesWallsOf = {start, (start + 2) % 4};
+                    const double fasciaFoot = m_foot - std::min(std::max(roof.fascia, 0.0), roof.barge);
+
+                    for (size_t index = 0; index < 2; ++index)
+                    {
+                        const std::array<Point2, 2> &side = sides[index];
+                        const Point2 &inner = inners[index];
+                        const double eaves = eavesOf(eavesWallsOf[index]);
+                        const Point2 across = index == 0 ? Point2{(a[0] - d[0]) / span, (a[1] - d[1]) / span}
+                                                         : Point2{(d[0] - a[0]) / span, (d[1] - a[1]) / span};
+
+                        if (fasciaFoot - (m_foot - roof.barge) > 0.5)
+                        {
+                            surface(facing({at(side[0], m_foot - roof.barge), at(side[1], m_foot - roof.barge),
+                                at(side[1], fasciaFoot), at(side[0], fasciaFoot)}, {across[0], across[1], 0.0}),
+                                trim, event);
+                        }
+
+                        if (roof.eaves <= 0.0 || eaves <= 0.0)
+                        {
+                            continue;
+                        }
+
+                        // The verge's soffit over the eaves line and over the wall's corner, against the flat
+                        // soffit at the walls' top.
+                        const double outerRise = m_foot - roof.barge - m_top;
+                        const double innerRise = outerRise + roof.rise * eaves / (span * 0.5);
+                        const auto step = [&](const Point2 &from, double fromRise, const Point2 &to, double toRise)
+                        {
+                            const double sign = std::abs(fromRise) > std::abs(toRise) ? fromRise : toRise;
+                            std::vector<OutdoorModelPoint> points = {at(from, m_top), at(to, m_top)};
+
+                            if (std::abs(toRise) > 0.5)
+                            {
+                                points.push_back(at(to, m_top + toRise));
+                            }
+
+                            if (std::abs(fromRise) > 0.5)
+                            {
+                                points.push_back(at(from, m_top + fromRise));
+                            }
+
+                            if (points.size() < 3)
+                            {
+                                return;
+                            }
+
+                            // Above the flat soffit it faces out under the verge; below it, in under the eaves.
+                            const double way = sign > 0.0 ? 1.0 : -1.0;
+                            surface(facing(points, {out[0] * way, out[1] * way, 0.0}), trim, event);
+                        };
+
+                        if ((outerRise > 0.0) == (innerRise > 0.0) || std::abs(outerRise) < 0.5
+                            || std::abs(innerRise) < 0.5)
+                        {
+                            step(side[0], outerRise, inner, innerRise);
+                        }
+                        else
+                        {
+                            const double share = outerRise / (outerRise - innerRise);
+                            const Point2 cross = {side[0][0] + (inner[0] - side[0][0]) * share,
+                                side[0][1] + (inner[1] - side[0][1]) * share};
+                            step(side[0], outerRise, cross, 0.0);
+                            step(cross, 0.0, inner, innerRise);
+                        }
+                    }
                 }
             }
         }
@@ -7305,6 +7433,23 @@ private:
             texelFace({beam(beamFrom, 1.0, low), beam(beamFrom, -1.0, low), beam(beamFrom, -1.0, high),
                 beam(beamFrom, 1.0, high)}, ridgeTexture, {{0.0, roof.ridge}, {roof.ridge, roof.ridge},
                 {roof.ridge, 0.0}, {0.0, 0.0}}, event);
+
+            // F97: where the beam runs on past the roof's end its underside shows from below: close it there.
+            if (roof.form == "gable")
+            {
+                const Point2 edgeFrom = onward(ridgeFrom, -vergeNear);
+                const Point2 edgeTo = onward(ridgeTo, vergeFar);
+
+                for (const std::array<Point2, 2> &stub : {std::array<Point2, 2>{beamFrom, edgeFrom},
+                         std::array<Point2, 2>{edgeTo, beamTo}})
+                {
+                    if (lengthOf(stub[0], stub[1]) > 0.5)
+                    {
+                        surface(facing({beam(stub[0], -1.0, low), beam(stub[1], -1.0, low), beam(stub[1], 1.0, low),
+                            beam(stub[0], 1.0, low)}, {0.0, 0.0, -1.0}), ridgeTexture, event);
+                    }
+                }
+            }
         }
     }
 

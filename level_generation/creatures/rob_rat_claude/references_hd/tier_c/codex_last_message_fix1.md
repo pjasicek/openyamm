@@ -1,0 +1,3 @@
+Saved all five edits and their unchanged raw PNGs in [raw/fix_edit](level_generation/creatures/rob_rat_claude/references_hd/tier_c/raw/fix_edit/). Appended input hashes, prompts and outputs to [generation_runs.json](level_generation/creatures/rob_rat_claude/references_hd/tier_c/generation_runs.json).
+
+All five retain their generated alpha and 1536 × 1024 canvas. The requested corrections are visible, with minor texture and outline variations elsewhere. Exact pixel preservation was not achieved.

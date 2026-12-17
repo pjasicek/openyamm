@@ -63,11 +63,6 @@ msgid "+{amount} {stat} permanent"
 msgstr "+{amount} {stat} dauerhaft"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:464
-msgid "Shrine of {name}"
-msgstr "Schrein: {name}"
-
-# machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:156 assets_dev/worlds/mm6/events/maps/6d01.lua:164
 msgid "B"
 msgstr "B"
@@ -3222,11 +3217,15 @@ msgid "Desk"
 msgstr "Pult"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/world.yml:25
+#: assets_dev/worlds/mm6/world.yml:28
 msgid ""
 "The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
 msgstr ""
 "Der Hort der Kreeganer liegt in Trümmern, und die Dämonen, die Enroth heimgesucht haben, sind gebrochen. Das Königreich der Ironfists kann endlich heilen, und sein Volk wird sich noch lange an die Helden erinnern, die ins Herz des Hortes vordrangen und zurückkehrten."
+
+# machine translation (Claude), review
+#~ msgid "Shrine of {name}"
+#~ msgstr "Schrein: {name}"
 
 # machine translation (Claude), review
 #~ msgid ""

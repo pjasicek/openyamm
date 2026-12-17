@@ -1,0 +1,10 @@
+A glowing fire rune burned into a steel war hammer: a sharp hammer strike on an anvil, a hot sizzle, flames whooshing to life along the metal and a deep crackling ember roar. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -9

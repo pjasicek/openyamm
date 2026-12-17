@@ -1,6 +1,7 @@
 #include "game/rules/maw/MawAuras.h"
 
 #include "game/rules/maw/MawCombatFormulas.h"
+#include "game/party/Party.h"
 #include "game/party/SpellSchool.h"
 
 #include <algorithm>
@@ -37,6 +38,28 @@ std::string mawSpellSchoolSkill(uint32_t spellId)
     // The ten magic schools ("FireMagic" .. "DarkMagic", "ArcaneMagic"); the racial abilities name no school.
     const std::optional<std::string> skill = resolveMagicSkillName(spellId);
     return skill && skill->ends_with("Magic") ? *skill : std::string();
+}
+
+const CharacterSkill *mawAuraHolderSkill(const Character &holder, uint32_t spellId)
+{
+    if (const CharacterSkill *pSkill = holder.findSkill(mawSpellSchoolSkill(spellId)))
+    {
+        return pSkill;
+    }
+
+    for (uint32_t ownSpellId : spellsCastingAs(spellId))
+    {
+        const std::optional<std::string> school = resolveMagicSkillName(ownSpellId);
+        const CharacterSkill *pSkill = school && holder.knownSpellIds.contains(ownSpellId)
+            ? holder.findSkill(*school) : nullptr;
+
+        if (pSkill != nullptr)
+        {
+            return pSkill;
+        }
+    }
+
+    return nullptr;
 }
 
 double mawAuraReservedPercent(double cost, double classSpellFactor, int enlightenmentMastery)

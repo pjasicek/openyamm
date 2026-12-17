@@ -98,6 +98,7 @@ TEST_CASE("indoor face draw group keys separate every draw state")
     CHECK_FALSE(keys.contains(IndoorFaceDrawGroupKey{"wall01", -1, 0xff804020u, -1}));
     CHECK_FALSE(keys.contains(IndoorFaceDrawGroupKey{"wall01", -1, 0, 12}));
     CHECK(IndoorFaceDrawGroupKey{"glass", -1, 0, 12} != IndoorFaceDrawGroupKey{"glass", -1, 0, 13});
+    CHECK_FALSE(keys.contains(IndoorFaceDrawGroupKey{"wall01", -1, 0, -1, false, true}));
 }
 
 TEST_CASE("indoor face draw groups keep the batch order of touching batches")

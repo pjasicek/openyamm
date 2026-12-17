@@ -304,8 +304,8 @@
    "source_nodes": [
     "ROOM_r01",
     "TRIGGER_nonsolid_r01",
-    "TRIGGER_shared_r05_r01",
     "TRIGGER_shared_r03_r01",
+    "TRIGGER_shared_r05_r01",
     "TRIGGER_shared_r07_r01",
     "LIGHT_Light80",
     "LIGHT_Light81",
@@ -521,7 +521,8 @@
     "TRIGGER_shared_r16_r12",
     "LIGHT_Light16",
     "DECOR_Bench14",
-    "DECOR_Bench15"
+    "DECOR_Bench15",
+    "TRIGGER_propbox_r12"
    ],
    "min_ambient_light_level": 20
   },
@@ -575,7 +576,8 @@
     "TRIGGER_shared_r12_r16",
     "LIGHT_Light14",
     "DECOR_Bench10",
-    "DECOR_Bench11"
+    "DECOR_Bench11",
+    "TRIGGER_propbox_r16"
    ],
    "min_ambient_light_level": 20
   },
@@ -620,7 +622,8 @@
     "DECOR_Urn6",
     "DECOR_Towelrack8",
     "DECOR_Towelrack9",
-    "TRIGGER_StepTrigger1"
+    "TRIGGER_StepTrigger1",
+    "TRIGGER_propbox_r18"
    ],
    "min_ambient_light_level": 20
   },
@@ -646,7 +649,8 @@
     "DECOR_Towelrack1",
     "DECOR_Towelrack2",
     "DECOR_Towelrack3",
-    "TRIGGER_StepTrigger2"
+    "TRIGGER_StepTrigger2",
+    "TRIGGER_propbox_r19"
    ],
    "min_ambient_light_level": 20
   },
@@ -669,7 +673,8 @@
     "DECOR_Towelrack5",
     "DECOR_Towelrack6",
     "DECOR_Towelrack7",
-    "TRIGGER_StepTrigger0"
+    "TRIGGER_StepTrigger0",
+    "TRIGGER_propbox_r20"
    ],
    "min_ambient_light_level": 20
   }
@@ -829,16 +834,16 @@
    ]
   },
   {
-   "id": "shared_r05_r01",
-   "source_node": "TRIGGER_shared_r05_r01",
-   "flags": [],
-   "back_room": "room_r05"
-  },
-  {
    "id": "shared_r03_r01",
    "source_node": "TRIGGER_shared_r03_r01",
    "flags": [],
    "back_room": "room_r03"
+  },
+  {
+   "id": "shared_r05_r01",
+   "source_node": "TRIGGER_shared_r05_r01",
+   "flags": [],
+   "back_room": "room_r05"
   },
   {
    "id": "shared_r07_r01",
@@ -1443,6 +1448,41 @@
    "flags": [
     "untouchable"
    ]
+  },
+  {
+   "id": "propbox_r19",
+   "source_node": "TRIGGER_propbox_r19",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r20",
+   "source_node": "TRIGGER_propbox_r20",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r16",
+   "source_node": "TRIGGER_propbox_r16",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r12",
+   "source_node": "TRIGGER_propbox_r12",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r18",
+   "source_node": "TRIGGER_propbox_r18",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [
@@ -1464,7 +1504,10 @@
     "move_length": 379,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r11"
+   ]
   },
   {
    "id": "Door1",
@@ -1484,7 +1527,10 @@
     "move_length": 328,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r11"
+   ]
   },
   {
    "id": "Door2",
@@ -1504,7 +1550,10 @@
     "move_length": 243,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r11"
+   ]
   },
   {
    "id": "Door3",
@@ -1524,7 +1573,10 @@
     "move_length": 297,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r11"
+   ]
   },
   {
    "id": "Door4",
@@ -1544,7 +1596,10 @@
     "move_length": 297,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r19"
+   ]
   },
   {
    "id": "Door5",
@@ -1564,7 +1619,10 @@
     "move_length": 328,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r07"
+   ]
   },
   {
    "id": "Door6",
@@ -1584,7 +1642,10 @@
     "move_length": 266,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r15"
+   ]
   },
   {
    "id": "Door7",
@@ -1604,7 +1665,10 @@
     "move_length": 266,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r15"
+   ]
   },
   {
    "id": "Door8",
@@ -1624,7 +1688,10 @@
     "move_length": 266,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r17"
+   ]
   },
   {
    "id": "Door9",
@@ -1644,7 +1711,10 @@
     "move_length": 266,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r17"
+   ]
   },
   {
    "id": "GasRelease0",

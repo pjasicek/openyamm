@@ -124,6 +124,8 @@ add_executable(openyamm_unit_tests
     IndoorActorActivationTests.cpp
     IndoorActorPlacementTests.cpp
     IndoorBakedLightingTests.cpp
+    BackFaceCullingTests.cpp
+    OutdoorTerrainFloorCoverTests.cpp
     IndoorFaceDrawGroupsTests.cpp
     IndoorFogTests.cpp
     MistTests.cpp
@@ -355,6 +357,7 @@ add_executable(openyamm_unit_tests
     ../game/gameplay/JournalArcomageRuntime.cpp
     ../game/gameplay/JournalQuestRuntime.cpp
     ../game/gameplay/MasteryTeacherDialog.cpp
+    ../game/gameplay/HiveMindServices.cpp
     ../game/gameplay/TrainerDirectory.cpp
     ../game/gameplay/HouseDoors.cpp
     ../game/gameplay/QuestHandInMarkers.cpp
@@ -371,6 +374,8 @@ add_executable(openyamm_unit_tests
     ../game/gameplay/ArcaneWorldEffects.cpp
     ../game/gameplay/MonsterDeathExplosion.cpp
     ../game/gameplay/SavePreviewImage.cpp
+    ../game/maps/BackFaceCulling.cpp
+    ../game/maps/MapBackFaceCulling.cpp
     ../game/maps/MapAssetLoader.cpp
     ../game/maps/DecorationModelPlacement.cpp
     ../game/maps/ActorModelManifest.cpp
@@ -448,6 +453,7 @@ add_executable(openyamm_unit_tests
     ../game/tables/MonsterProjectileTable.cpp
     ../game/tables/MergedBaseTables.cpp
     ../game/tables/WebOfWorldsTable.cpp
+    ../game/tables/HiveMindTable.cpp
     ../game/tables/MapEntranceTable.cpp
     ../game/tables/PotionEffectTable.cpp
     ../game/rules/BossAffixes.cpp
@@ -547,6 +553,7 @@ add_executable(openyamm_unit_tests
     ../game/ui/GameplayHudCommon.cpp
     ../game/ui/GameplayClassInfoHeader.cpp
     ../game/ui/GameplayMm9TalkBarScroll.cpp
+    ../game/outdoor/OutdoorTerrainFloorCover.cpp
     ../game/outdoor/OutdoorMeadow.cpp
     ../game/outdoor/OutdoorLightingRuntime.cpp
     ../game/outdoor/OutdoorLightingData.cpp

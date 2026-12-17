@@ -170,7 +170,7 @@ the existing enchant tables without engine work (research §3.2). Use it as:
 | Elemental prefixes | `of Fire / Flame / Infernos`, `of Sparks / Lightning / Thunderbolts`, `of Cold / Frost / Ice`, `of Poison / Venom / Acid` by tier; armour resistances |
 | Attribute prefixes | the standard `of Might`, `of Thought` … enchants |
 | Slayers (Dragon Slayer, Undead Eater) | `Dragon Slaying`, `Undead Slaying`. Golem Smasher, Bug Zapper and Beast Bopper need a new monster-type tag (optional engine work) |
-| Gemsmith gear (Q-D7) | Ruby Broadsword, Emerald Leather, Sapphire Staff, Diamond Plate (12540–12543) at T4–T6, crafted from rocks and gems; skins of MM8 artifacts (below), common items here |
+| Gemsmith gear (Q-D7) | since D-255 (U-24) a random piece of the smith's armour set (Linus 18 Crimson 12651–12653, Simon 19 Verdant Sovereign 12654–12656, Toby 20 Celestial Aegis 12657–12659, Hector 21 Adamantine Paragon 12660–12662), identified, with the loot enchantment at treasure level 5; the old gear 12540–12543 stays as rows for saves |
 
 **Artifacts and relics** (MM6–MM8 artifact caps; `World: xeen` flag like MM9's). "Skin" is the engine item each row
 copies (`source/items.yml` `like`): its picture, paper-doll art and ground model. Effects are unchanged by the skins
@@ -183,7 +183,7 @@ their armour bonus back to 0.
 | **Elder weapons** 12501–12506 (Long Sword, Dagger, Mace, Spear, Staff, Long Bow) | set | each at the artifact cap; set bonus +10 all resistances. Hidden one per late dungeon | Puck 1302 `7item217`, Mordred 2020 `6ldagger4`, Mace of the Sun 538 `item340`, Gibbet 1310 `7item225`, Ethric's Staff 1317 `7item233`, Percival 2025 `6bow6` | WoX tables |
 | **Seasons set** 12510–12513 (Flower, Leaf, Snowflake, Raindrop) | ring, amulet, belt, cloak | +10 one resistance each; set +10 all stats | Faerie Ring 1348 `7item303`, Morgan 2034 `6amulet6`, Titan's Belt 1326 `7item324`, Moon Cloak 1350 `7item348` | Q-C1 |
 | Princess Roxanne's Tiara 12520 | helm (the copy) | the stolen tiara is a quest item, not worn; the copy given back as thanks is a unique helm: +10 Personality, +10 Intellect, +30 Mind resistance (DECISIONS D-2.6) | Noble Crown 900 `7item098`, the stolen tiara's own picture (it is its copy) | Q-C3 |
-| Queen Kalindra's Crown 12521 | helm | +20 Personality, +10 all resistances | Phynaxian Crown 1325 `7item241` | M27 (gift after the wedding) |
+| Concordia, Kalindra's Crown of Unity 12521 (was Queen Kalindra's Crown; D-255) | helm | +35 Personality, +30 SP, Spirit Magic x1.5, +30 Spirit resistance, immunity to curse | own art (U-24) | M27 (the Queen, at the end) |
 | Ector's Ring 12522 | ring | +10 Might and Endurance, regeneration | Ruler's Ring 1315 `7item246` | Q-D21 |
 | Holy Book of Elvenkind 12524 | relic | +5 Learning, +10 Spirit | MM7 spell book picture `7item190` (row 1202; Misc, not a spell book) | Q-C18 |
 | Chalice of Protection 12525 | relic | +10 all resistances, party-wide while carried (DECISIONS D-2.5) | Sacred Chalice 2054 `chalice` | Q-D17 |
@@ -192,7 +192,14 @@ their armour bonus back to 0.
 | Vespar's Staff (rehilted) 12528 | staff | artifact staff, `of Lightning` | Merlin 2024 `6staff4` | Q-D8 |
 | A dead paladin's armour 12529 | plate | artifact plate | Pellinore 2027 `6plate4` | Q-D24 |
 | Megadragon's hoard piece (Wyrmfang) 12530 | weapon | top artifact | Elfbane 1333 `7item242` | Q-D26 |
-| Gemsmith gear 12540–12543 | sword, leather, staff, plate | as Q-D7 | Terminus 502 `item236`, Serendine's Preservation 513 `item251`, Staff of Elements 530 `item335`, Supreme Plate 515 `item253` | Q-D7 |
+| Gemsmith gear 12540–12543 | sword, leather, staff, plate | as Q-D7 | Terminus 502 `item236`, Serendine's Preservation 513 `item251`, Staff of Elements 530 `item335`, Supreme Plate 515 `item253` | none since D-255 (rows kept for saves) |
+
+**The contributor's deliveries** (own art, `tools/xeen/armour_art.yml`; rows in `source/items.yml`): the armour ladder
+sets 1-22 12600–12665 (U-20, U-21, U-22, U-24); accessories 12700–12783 and the two-handed maces 12790–12793 (U-21,
+U-24); weapons 12830–12883 (U-22; 12890–12899 kept for the slings); artifacts and relics 12800–12823 (U-21, U-22;
+12824 kept for the relic Plunder) and 12550–12561 with Concordia 12521 (U-24, D-255), the Xeen Slayer Sword's picture
+12500. Sources: the handoffs `HANDOFF_U21_ITEMS.md`, `HANDOFF_U22_ITEMS.md`, `HANDOFF_U24_ITEMS.md`; the held chests
+`CHANGES_FOR_BUILT_MAPS.md` ART-1..13.
 
 Artifacts come only from fixed sources and level-6 chest slots (set `chestArtifactsOnly` if the world adopts MM9's
 black-chest rule; the user decides).

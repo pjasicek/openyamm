@@ -414,3 +414,123 @@ def bed_holes(build, objects: list[dict], spacing_lt: float = 24.0) -> list[dict
                 for native in build.project.native(where).round().astype(int).tolist():
                     holes.append({"volume": o["name"], "piece": k, "native": native})
     return holes
+
+
+# --- Coplanar liquid faces ------------------------------------------------------------------------------------------
+
+COPLANAR_LIQUID_PLANE_LT = 0.5      # liquid polygons this close to one plane (facing the same way) are in one plane
+COPLANAR_LIQUID_MIN_LT2 = 1.0       # the least overlap that is separated
+
+
+def _ring2(polygon, u: np.ndarray, v: np.ndarray) -> np.ndarray:
+    return np.stack([polygon.points @ u, polygon.points @ v], 1)
+
+
+def _inside2(point: np.ndarray, ring: np.ndarray, slack: float = 1e-6) -> bool:
+    """A 2D point inside a convex ring (either winding), its boundary included."""
+    edges = np.roll(ring, -1, axis=0) - ring
+    cross = edges[:, 0] * (point[1] - ring[:, 1]) - edges[:, 1] * (point[0] - ring[:, 0])
+    return bool((cross >= -slack).all() or (cross <= slack).all())
+
+
+def _crossings(ring_a: np.ndarray, ring_b: np.ndarray) -> list:
+    """The points where two convex 2D rings' boundaries meet: proper edge crossings and corners of one on the other's
+    boundary."""
+    points = []
+    for i in range(len(ring_a)):
+        p, r = ring_a[i], ring_a[(i + 1) % len(ring_a)] - ring_a[i]
+        for j in range(len(ring_b)):
+            q, s = ring_b[j], ring_b[(j + 1) % len(ring_b)] - ring_b[j]
+            denominator = r[0] * s[1] - r[1] * s[0]
+            if abs(denominator) < 1e-12:
+                continue
+            t = ((q - p)[0] * s[1] - (q - p)[1] * s[0]) / denominator
+            w = ((q - p)[0] * r[1] - (q - p)[1] * r[0]) / denominator
+            if -1e-9 <= t <= 1 + 1e-9 and -1e-9 <= w <= 1 + 1e-9:
+                points.append(p + r * t)
+    return points
+
+
+def separate_coplanar_liquids(polygons: list, stats, is_liquid=liquid_texture) -> list:
+    """Liquid polygons (`liquid_texture`, not invisible) in one plane that overlap are made disjoint: the liquid shader
+    draws every one, and two in one plane flicker against each other (Beethoven's slime channels, each bed polygon's
+    surface grown past its bed on all sides into its neighbours' (pins 021-024, 133, 135, 137, 146, 147); MM9's own
+    overlapping slime and ocean brushes in the Wizard's Lab and Lindisfarne Monastery; 2026-12-17). For each
+    overlapping pair: the smaller goes when the other covers it, else both are cut at the chord through the two points
+    where their outlines cross (each keeps its side, the side of its corners outside the other), which splits the
+    overlap between them and takes nothing else from either. Every other polygon passes unchanged."""
+    from .geometry import clip
+    liquid = [p for p in polygons if p.role != "invisible" and is_liquid(p.texture) and p.area > 1.0]
+    if len(liquid) < 2:
+        return polygons
+    normals = np.array([p.normal for p in liquid])
+    planes = np.array([float(p.normal @ p.points[0]) for p in liquid])
+    lows = np.array([p.points.min(0) for p in liquid])
+    highs = np.array([p.points.max(0) for p in liquid])
+    alive = list(liquid)
+    for i in range(len(alive)):
+        for j in range(i + 1, len(alive)):
+            a, b = alive[i], alive[j]
+            if a is None or b is None:
+                continue
+            if normals[i] @ normals[j] < 0.999:
+                continue
+            # one plane, or two sheets a few tenths of a degree apart that come within the tolerance of each other
+            # (Wizard's Lab's energy shells: MM9's own layers cross at 0.7 degrees)
+            if abs(planes[i] - planes[j]) > COPLANAR_LIQUID_PLANE_LT and \
+                    np.abs(a.points @ normals[j] - planes[j]).min() > COPLANAR_LIQUID_PLANE_LT and \
+                    np.abs(b.points @ normals[i] - planes[i]).min() > COPLANAR_LIQUID_PLANE_LT:
+                continue
+            if (highs[i] < lows[j] - 0.1).any() or (highs[j] < lows[i] - 0.1).any():
+                continue
+            normal = normals[i]
+            helper = np.array([1.0, 0.0, 0.0]) if abs(normal[0]) < 0.9 else np.array([0.0, 1.0, 0.0])
+            u = np.cross(normal, helper)
+            u /= np.linalg.norm(u)
+            v = np.cross(normal, u)
+            ring_a, ring_b = _ring2(a, u, v), _ring2(b, u, v)
+            from .blv_checks import convex_overlap_area
+            overlap = convex_overlap_area(ring_a, ring_b)
+            if overlap < COPLANAR_LIQUID_MIN_LT2:
+                continue
+            if overlap >= 0.98 * min(a.area, b.area):
+                if a.area < b.area:
+                    alive[i] = None
+                else:
+                    alive[j] = None
+                stats["coplanar_liquid_polygons_dropped"] += 1
+                continue
+            crossings = _crossings(ring_a, ring_b)
+            if len(crossings) < 2:
+                stats["coplanar_liquid_overlaps_left"] += 1
+                continue
+            crossings = np.array(crossings)
+            far = np.linalg.norm(crossings[:, None] - crossings[None], axis=2)
+            k, m = np.unravel_index(int(np.argmax(far)), far.shape)
+            p, q = crossings[k], crossings[m]
+            if far[k, m] < 1e-3:
+                stats["coplanar_liquid_overlaps_left"] += 1
+                continue
+            chord = q - p
+            across2 = np.array([-chord[1], chord[0]]) / np.linalg.norm(chord)
+            across = u * across2[0] + v * across2[1]                      # in-plane, perpendicular to the chord
+            offset = float(across2 @ p)
+
+            def own_side(ring, other) -> float:
+                outside = [point for point in ring if not _inside2(point, other)]
+                values = [float(across2 @ point) - offset for point in (outside or [ring.mean(0)])]
+                return 1.0 if np.mean(values) >= 0 else -1.0
+
+            side_a, side_b = own_side(ring_a, ring_b), own_side(ring_b, ring_a)
+            if side_a == side_b:
+                stats["coplanar_liquid_overlaps_left"] += 1
+                continue
+            for index, side in ((i, side_a), (j, side_b)):
+                front, back = clip(alive[index], across * side, offset * side, f"lqsep{i}_{j}")
+                alive[index] = front
+            stats["coplanar_liquid_overlaps_split"] += 1
+            for index in (i, j):
+                if alive[index] is not None:
+                    lows[index], highs[index] = alive[index].points.min(0), alive[index].points.max(0)
+    replaced = {id(old): new for old, new in zip(liquid, alive)}
+    return [replaced.get(id(p), p) for p in polygons if replaced.get(id(p), p) is not None]

@@ -86,3 +86,8 @@ terrain:
 treasure:
   bonus_near: [LichSummoner]
   themed_near: [Cookpot0]
+# The ash ramp west of the landing (x -14090 to -12452, rising west from -962) starts 23 over the floor (-985): the
+# monsters' walk check traces into its lip, so no walker got onto it, and MM9's rail AITrk43>AITrk42 up it broke
+# (rail_check 2026-12-17). An invisible wedge at the ramp's slope from the floor to the lip (floors.walk_ramps)
+walk_ramps:
+  ash_ramp_foot: [[-12390, -4854, -985], [-12390, -4485, -985], [-12452, -4485, -962], [-12452, -4854, -962]]

@@ -60,6 +60,7 @@ uniformly so its +Z extent equals `length`.
 | serpent | 7030 Harm (the painted spell is a golden serpent) | 372 | `build_solids.py` | |
 | toxic_cloud | 9010 Toxic Cloud (a skull of green poison; the effect rolls the cloud round it) | 583 | `build_toxic.py` | |
 | dagger, axe, egg | 307, 309 (thrown: party, MM9), 384 (MM9) | 152, 300, 192 | `build_traced.py` | side 720 / 540 / 360 |
+| hammer | 13010 Thunder Bolt (the Jarl's thrown war hammer; the Holy Hammer ground item `item_hammer3`, 125 long, origin at its balance point, maps baked to 512 / 256 / 256 px) | 800 | `build_hammer.py` | side 720 |
 
 Cooked sizes 5-19 KB (fist 68 KB). No LODs (all far under the budgets; projectiles are small and short-lived).
 
@@ -105,6 +106,7 @@ blender --background --python scripts/build_solids.py -- rock blades ...  # cann
 blender --background --python scripts/build_traced.py -- dagger axe egg
 blender --background --factory-startup --python scripts/build_fist.py
 blender --background --python scripts/build_toxic.py
+blender --background --python scripts/build_hammer.py                     # Cycles bake from item_hammer3
 blender --background --python scripts/review.py -- rock work/rock_export.glb   # review/rock/*.png
 python3 -I scripts/sheet.py <out> rock:sp41b10_p5 ...                     # review/<out>.png with the sprites
 python3 ../../decorations/mm8_3d/animated/scripts/check_winding.py work/rock_export.glb   # 0 inverted

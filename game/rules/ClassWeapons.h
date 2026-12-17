@@ -56,11 +56,27 @@ struct ClassShotPassives
 // Under MAW only (CLASSES.md "Blasters under MAW"): the line's blasters train on `skill` (Bow) and shoot as a bow of
 // the same item power: the bow's ranged rows and skill damage, its delay at the blaster's item level, divided by
 // masterDelayDivisor from Master of the skill (the measured worth of the second arrow), with the blaster's own
-// enchantment and Fire Aura. The shot stays energy, as every blaster's (user, 2026-12-11).
+// enchantment and Fire Aura. The shot stays energy, as every blaster's (user, 2026-12-11). `shootsAs` names the bow
+// skill whose pace and speed row the blaster takes when it trains on another skill (the Kreegan lines: trained on
+// Blaster, paced as a Bow; devdocs/kreegan/CLASSES_AND_MAGIC.md "Blasters"); empty: the skill itself.
 struct ClassMawBlaster
 {
     std::string skill;
+    std::string shootsAs;
     float masterDelayDivisor = 1.0f;
+
+    const std::string &paceSkill() const
+    {
+        return shootsAs.empty() ? skill : shootsAs;
+    }
+};
+
+// Under Standard only: the line's blasters recover as a weapon of `shootsAs` (the Kreegan lines: a Bow), with that
+// weapon's base recovery, its skill's speed from Expert (paid with the blaster's own skill level) and the missile
+// floor, in place of Standard's flat blaster recovery and its setting's floor, which may be 0.
+struct ClassStandardBlaster
+{
+    std::string shootsAs;
 };
 
 // Under MAW only: the line's weapons of `skill` speed up by perPoint[mastery] per cent a point of the skill, in place
@@ -108,6 +124,7 @@ struct ClassWeaponRule
     std::optional<ClassMawBlaster> mawBlaster;
     std::optional<ClassMawSkillSpeed> mawSkillSpeed;
     std::optional<ClassStandardPair> standardPair;
+    std::optional<ClassStandardBlaster> standardBlaster;
     // Every damage the character takes, from any source, is this many per cent more (the Barbarian: 15; the user,
     // 2026-12-12), after resistances and armour, before shields take their share (Party::applyDamageToMember).
     float damageTakenPercent = 0.0f;
@@ -181,6 +198,9 @@ std::string infusionElementName(CombatDamageType type);
 // The class's MAW blaster rule (the Marksman's: blasters on the Bow skill); null for a class without one. Only MAW's
 // rules read it.
 const ClassMawBlaster *mawBlaster(const Character &character);
+// The class's Standard blaster rule (the Kreegan lines': blasters recover as bows); null for a class without one. Only
+// Standard's rules read it.
+const ClassStandardBlaster *standardBlaster(const Character &character);
 // The class's MAW speed row for weapons of `skill` (the Jarl's maces); null when the class has none for it. Only MAW's
 // rules read it.
 const ClassMawSkillSpeed *mawSkillSpeed(const Character &character, const std::string &skill);

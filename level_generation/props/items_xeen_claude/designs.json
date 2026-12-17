@@ -2630,6 +2630,166 @@
   "smooth_angle": 40,
   "settle": true
  },
+ "x12660": {
+  "title": "Adamantine Paragon Plate",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12660
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12660.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/21_diamond/item761.png",
+  "icon": "xeen_item_12660",
+  "builder": "relief",
+  "identity": "Adamantine Paragon Plate: a full plate armour of faceted clear white diamond plates framed in polished silver steel, large cut diamonds set on the chest, shoulders and belt, layered pointed pauldrons, plated gauntlets and a pointed skirt of diamond plates",
+  "materials": "Adamantine Paragon Plate: a full plate armour of faceted clear white diamond plates framed in polished silver steel, large cut diamonds set on the chest, shoulders and belt, layered pointed pauldrons, plated gauntlets and a pointed skirt of diamond plates",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief",
+  "relief_template": "armour"
+ },
+ "x12661": {
+  "title": "Adamantine Paragon Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12661
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12661.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/21_diamond/item762.png",
+  "icon": "xeen_item_12661",
+  "builder": "stand_meshy",
+  "identity": "Adamantine Paragon Helmet: a closed helm of faceted clear white diamond plates framed in polished silver steel, a calm sculpted diamond face with glowing pale blue eyes, a crown of tall diamond crystals on top, a pointed diamond gorget",
+  "materials": "Adamantine Paragon Helmet: a closed helm of faceted clear white diamond plates framed in polished silver steel, a calm sculpted diamond face with glowing pale blue eyes, a crown of tall diamond crystals on top, a pointed diamond gorget",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 45.0,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12662": {
+  "title": "Adamantine Paragon Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12662
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12662.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/21_diamond/item763.png",
+  "icon": "xeen_item_12662",
+  "builder": "stand_meshy",
+  "identity": "Adamantine Paragon Boots: a pair of tall boots of interlocking faceted clear white diamond plates framed in polished silver steel, a cut diamond on each shin, dark steel soles",
+  "materials": "Adamantine Paragon Boots: a pair of tall boots of interlocking faceted clear white diamond plates framed in polished silver steel, a cut diamond on each shin, dark steel soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 56.7,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12663": {
+  "title": "Volcanin Plate",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12663
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12663.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/22_volcanin/item764.png",
+  "icon": "xeen_item_12663",
+  "builder": "relief",
+  "identity": "Volcanin Plate: a plate armour of black glossy volcanic-glass plates in sweeping curved spiky shapes, thin glowing orange energy channels running along them, a glowing orange core on the chest, clawed black gauntlets",
+  "materials": "Volcanin Plate: a plate armour of black glossy volcanic-glass plates in sweeping curved spiky shapes, thin glowing orange energy channels running along them, a glowing orange core on the chest, clawed black gauntlets",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief",
+  "relief_template": "armour"
+ },
+ "x12664": {
+  "title": "Volcanin Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12664
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12664.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/22_volcanin/item765.png",
+  "icon": "xeen_item_12664",
+  "builder": "stand_meshy",
+  "identity": "Volcanin Helmet: a closed helm of black glossy volcanic-glass plates in sweeping curved horn-like shapes, a seamless black faceplate without eye openings, thin glowing orange energy channels, a glowing orange core on the brow",
+  "materials": "Volcanin Helmet: a closed helm of black glossy volcanic-glass plates in sweeping curved horn-like shapes, a seamless black faceplate without eye openings, thin glowing orange energy channels, a glowing orange core on the brow",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 50.9,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12665": {
+  "title": "Volcanin Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12665
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12665.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/22_volcanin/item766.png",
+  "icon": "xeen_item_12665",
+  "builder": "stand_meshy",
+  "identity": "Volcanin Boots: a pair of tall boots of black glossy volcanic-glass plates in sweeping curved shapes, thin glowing orange energy channels and glowing orange rings, dark ridged soles",
+  "materials": "Volcanin Boots: a pair of tall boots of black glossy volcanic-glass plates in sweeping curved shapes, thin glowing orange energy channels and glowing orange rings, dark ridged soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 62.6,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
  "x12700": {
   "title": "Leatherbound Gloves",
   "family": "gauntlets",
@@ -5009,5 +5169,464 @@
    258,
    277
   ]
+ },
+ "x12790": {
+  "title": "Great Mace",
+  "family": "mace",
+  "route": "blender",
+  "items": [
+   12790
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12790.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/great_maces/xeengreatmace.png",
+  "icon": "xeen_item_12790",
+  "builder": "auto_weapon",
+  "identity": "Great Mace: a two-handed mace lying flat: a heavy flanged head of dark riveted iron with six thick flanges, a long reddish-brown wooden shaft with iron bands and a criss-cross leather wrap, an iron spike at the butt",
+  "materials": "Great Mace: a two-handed mace lying flat: a heavy flanged head of dark riveted iron with six thick flanges, a long reddish-brown wooden shaft with iron bands and a criss-cross leather wrap, an iron spike at the butt",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "normal": 1.0,
+  "length": 221.4,
+  "geometry": "procedural",
+  "smooth_angle": 35,
+  "head_flanges": 3,
+  "settle_long": true
+ },
+ "x12791": {
+  "title": "Heavy Morningstar",
+  "family": "mace",
+  "route": "blender",
+  "items": [
+   12791
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12791.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/great_maces/xeenheavymorningstar.png",
+  "icon": "xeen_item_12791",
+  "builder": "auto_weapon",
+  "identity": "Heavy Morningstar: a two-handed morningstar lying flat: a round dark iron ball covered in long sharp spikes, a long dark red leather-wrapped shaft with riveted iron bands, an iron spike at the butt",
+  "materials": "Heavy Morningstar: a two-handed morningstar lying flat: a round dark iron ball covered in long sharp spikes, a long dark red leather-wrapped shaft with riveted iron bands, an iron spike at the butt",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "normal": 1.0,
+  "length": 212.0,
+  "geometry": "procedural",
+  "smooth_angle": 35,
+  "head_ball": true,
+  "settle_long": true
+ },
+ "x12792": {
+  "title": "Dwarven Pulverizer",
+  "family": "hammer2h",
+  "route": "blender",
+  "items": [
+   12792
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12792.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/great_maces/xeendwarvenpulverizer.png",
+  "icon": "xeen_item_12792",
+  "builder": "auto_weapon",
+  "identity": "Dwarven Pulverizer: a two-handed hammer-mace lying flat: a massive square dark iron and bronze block head with gold knotwork panels and riveted bronze corners, a dark shaft with bronze and gold bands, a small golden anvil on the handle, a bronze butt cap",
+  "materials": "Dwarven Pulverizer: a two-handed hammer-mace lying flat: a massive square dark iron and bronze block head with gold knotwork panels and riveted bronze corners, a dark shaft with bronze and gold bands, a small golden anvil on the handle, a bronze butt cap",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "normal": 1.0,
+  "length": 191.7,
+  "geometry": "procedural",
+  "smooth_angle": 35,
+  "settle_long": true
+ },
+ "x12793": {
+  "title": "Sovereign Greatmace",
+  "family": "mace",
+  "route": "blender",
+  "items": [
+   12793
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12793.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/great_maces/xeensovereigngreatmace.png",
+  "icon": "xeen_item_12793",
+  "builder": "auto_weapon",
+  "identity": "Sovereign Greatmace: a two-handed mace lying flat: a flanged head of polished silver steel with gold trim and blue sapphires in every flange, a gold crown point on top, a slim shaft wound with sapphire-blue and gold, gold collars with sapphires, a gold butt spike",
+  "materials": "Sovereign Greatmace: a two-handed mace lying flat: a flanged head of polished silver steel with gold trim and blue sapphires in every flange, a gold crown point on top, a slim shaft wound with sapphire-blue and gold, gold collars with sapphires, a gold butt spike",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "normal": 1.0,
+  "length": 234.0,
+  "geometry": "procedural",
+  "smooth_angle": 35,
+  "head_flanges": 3,
+  "settle_long": true
+ },
+ "x12550": {
+  "title": "Dawnbringer",
+  "family": "mace",
+  "route": "meshy",
+  "items": [
+   12550
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12550.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/great_maces/xeenartifact_dawnbringer.png",
+  "icon": "xeen_item_12550",
+  "builder": "stand_meshy",
+  "identity": "Dawnbringer: a two-handed artifact mace lying flat: its head a small white-gold temple with arched windows, a tiny glowing golden angel inside and a blue gem on top, two large white feathered wings spread from its sides, a gold collar of twisted wing feathers below it, a long shaft wrapped in dark blue and gold lattice, a winged gold butt with a glowing amber gem",
+  "materials": "Dawnbringer: a two-handed artifact mace lying flat: its head a small white-gold temple with arched windows, a tiny glowing golden angel inside and a blue gem on top, two large white feathered wings spread from its sides, a gold collar of twisted wing feathers below it, a long shaft wrapped in dark blue and gold lattice, a winged gold butt with a glowing amber gem",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "normal": 1.0,
+  "length": 177.8,
+  "geometry": "meshy_st",
+  "tris": 2400,
+  "smooth_angle": 40,
+  "settle": true,
+  "lay": "long",
+  "settle_limit": 60
+ },
+ "x12551": {
+  "title": "The Many-Jawed King",
+  "family": "mace",
+  "route": "meshy",
+  "items": [
+   12551
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12551.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/great_maces/xeenrelic_themanyjawedking.png",
+  "icon": "xeen_item_12551",
+  "builder": "stand_meshy",
+  "identity": "The Many-Jawed King: a two-handed relic mace lying flat: its head three snarling bone-white hydra skulls side by side with glowing green eyes and teeth, a long shaft of bone vertebrae and dark leather wrap with small bone spikes and green gems, a bone claw butt",
+  "materials": "The Many-Jawed King: a two-handed relic mace lying flat: its head three snarling bone-white hydra skulls side by side with glowing green eyes and teeth, a long shaft of bone vertebrae and dark leather wrap with small bone spikes and green gems, a bone claw butt",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "normal": 1.0,
+  "length": 182.7,
+  "geometry": "meshy_st",
+  "tris": 2400,
+  "smooth_angle": 40,
+  "settle": true,
+  "lay": "long",
+  "settle_limit": 60
+ },
+ "x12552": {
+  "title": "Kabuto",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12552
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12552.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/kabuto/xeenartifact_kabuto.png",
+  "icon": "xeen_item_12552",
+  "builder": "stand_meshy",
+  "identity": "Kabuto: a samurai kabuto helmet of cream-white and gold lacquered plates with dark blue lacing, a white and gold crane crest in a golden crescent, two golden horn-like wings, a white snarling demon face mask, layered neck guards, dark blue cords with tassels below the chin",
+  "materials": "Kabuto: a samurai kabuto helmet of cream-white and gold lacquered plates with dark blue lacing, a white and gold crane crest in a golden crescent, two golden horn-like wings, a white snarling demon face mask, layered neck guards, dark blue cords with tassels below the chin",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 59.0,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12521": {
+  "title": "Concordia",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12521
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12521.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/concordia/xeenartifact_concordia.png",
+  "icon": "xeen_item_12521",
+  "builder": "stand_meshy",
+  "identity": "Concordia: a gold crown with tall ornate gold leaf points set with pearls and small diamonds, a gold sun and moon emblem with a star on top, a big oval blue sapphire on the front, a dark blue velvet cap inside, a band of gold fleurs-de-lis",
+  "materials": "Concordia: a gold crown with tall ornate gold leaf points set with pearls and small diamonds, a gold sun and moon emblem with a star on top, a big oval blue sapphire on the front, a dark blue velvet cap inside, a band of gold fleurs-de-lis",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 64.8,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12553": {
+  "title": "Paradox",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12553
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12553.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/paradox/xeenrelic_paradox.png",
+  "icon": "xeen_item_12553",
+  "builder": "stand_meshy",
+  "identity": "Paradox: a closed helm of dark blue and violet star-speckled plates with ornate gold edging, two long curved gold horns, a dark T-shaped eye slit, green emeralds on the brow and cheeks, a violet inner hood, a pointed gold-edged gorget",
+  "materials": "Paradox: a closed helm of dark blue and violet star-speckled plates with ornate gold edging, two long curved gold horns, a dark T-shaped eye slit, green emeralds on the brow and cheeks, a violet inner hood, a pointed gold-edged gorget",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 54.9,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12554": {
+  "title": "Shogun",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12554
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12554.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/shogun/xeenartifact_shogun.png",
+  "icon": "xeen_item_12554",
+  "builder": "relief",
+  "identity": "Shogun: a samurai armour of cream-white and gold lacquered plates with dark blue lacing, a gold crane emblem on the chest, layered shoulder guards, a dark blue sash with a gold medallion, a long laced skirt of gold and cream plates",
+  "materials": "Shogun: a samurai armour of cream-white and gold lacquered plates with dark blue lacing, a gold crane emblem on the chest, layered shoulder guards, a dark blue sash with a gold medallion, a long laced skirt of gold and cream plates",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief",
+  "relief_template": "armour"
+ },
+ "x12555": {
+  "title": "Dominion",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12555
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12555.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/dominion/xeenrelic_dominion.png",
+  "icon": "xeen_item_12555",
+  "builder": "relief",
+  "identity": "Dominion: a plate armour of violet star-speckled plates with ornate gold scrollwork, pointed winged gold-edged pauldrons, a high violet collar, green emeralds set on the chest and arms, layered sleeves",
+  "materials": "Dominion: a plate armour of violet star-speckled plates with ornate gold scrollwork, pointed winged gold-edged pauldrons, a high violet collar, green emeralds set on the chest and arms, layered sleeves",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief",
+  "relief_template": "armour"
+ },
+ "x12556": {
+  "title": "Silent Lotus Garb",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12556
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12556.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/silent_lotus_garb/xeenartifact_silentlotusgarb.png",
+  "icon": "xeen_item_12556",
+  "builder": "relief",
+  "identity": "Silent Lotus Garb: a dark navy ninja robe with black lacquered shoulder and arm plates, a crossed navy wrap at the neck, gold lotus embroidery, a wide red sash knotted at the waist with hanging red ribbons, a layered dark skirt",
+  "materials": "Silent Lotus Garb: a dark navy ninja robe with black lacquered shoulder and arm plates, a crossed navy wrap at the neck, gold lotus embroidery, a wide red sash knotted at the waist with hanging red ribbons, a layered dark skirt",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief",
+  "relief_template": "armour"
+ },
+ "x12557": {
+  "title": "Midnight",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12557
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12557.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/midnight_pharaoh/xeenrelic_midnightpharaoh.png",
+  "icon": "xeen_item_12557",
+  "builder": "relief",
+  "identity": "Midnight: an Egyptian pharaoh robe of black cloth with gold and turquoise bands, a broad gold collar with turquoise gems, gold arm plates, gold ankh symbols, a cream shoulder drape, a long pleated turquoise and gold apron",
+  "materials": "Midnight: an Egyptian pharaoh robe of black cloth with gold and turquoise bands, a broad gold collar with turquoise gems, gold arm plates, gold ankh symbols, a cream shoulder drape, a long pleated turquoise and gold apron",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief",
+  "relief_template": "armour"
+ },
+ "x12558": {
+  "title": "Warbound",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12558
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12558.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/warbound/xeenrelic_warbound.png",
+  "icon": "xeen_item_12558",
+  "builder": "relief",
+  "identity": "Warbound: a barbarian chain-mail coat with bone-white carved plates, long curved horns on the shoulders, grey fur trim, a necklace of fangs, a bone belt with a bull skull buckle, red leather straps and tassels",
+  "materials": "Warbound: a barbarian chain-mail coat with bone-white carved plates, long curved horns on the shoulders, grey fur trim, a necklace of fangs, a bone belt with a bull skull buckle, red leather straps and tassels",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief",
+  "relief_template": "armour"
+ },
+ "x12559": {
+  "title": "Galvanus",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12559
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12559.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/galvanus/xeenartifact_galvanus.png",
+  "icon": "xeen_item_12559",
+  "builder": "relief",
+  "identity": "Galvanus: a long-sleeved armour of green-teal plates edged in bronze over dark blue chain mail, a glowing blue crystal set on the chest on copper rods, blue crystal shards on one shoulder, a brown leather belt with a pouch",
+  "materials": "Galvanus: a long-sleeved armour of green-teal plates edged in bronze over dark blue chain mail, a glowing blue crystal set on the chest on copper rods, blue crystal shards on one shoulder, a brown leather belt with a pouch",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief",
+  "relief_template": "armour"
+ },
+ "x12560": {
+  "title": "Zephyr",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12560
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12560.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/zephyr/xeenartifact_zephyr.png",
+  "icon": "xeen_item_12560",
+  "builder": "stand_meshy",
+  "identity": "Zephyr: a pair of tall white boots with sweeping gold scrollwork, swirling pale blue wind patterns, a blue gem on each shin, dark blue cuffs, gold soles and heels",
+  "materials": "Zephyr: a pair of tall white boots with sweeping gold scrollwork, swirling pale blue wind patterns, a blue gem on each shin, dark blue cuffs, gold soles and heels",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 57.1,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12561": {
+  "title": "Permafrost",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12561
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12561.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/accessories_contrib/artifact_armour/permafrost/xeenrelic_permafrost.png",
+  "icon": "xeen_item_12561",
+  "builder": "stand_meshy",
+  "identity": "Permafrost: a pair of heavy silver steel boots covered in jagged pale blue ice crystals and icicles, white fur cuffs, blue gems set in silver plates on the shins, thick ridged soles",
+  "materials": "Permafrost: a pair of heavy silver steel boots covered in jagged pale blue ice crystals and icicles, white fur cuffs, blue gems set in silver plates on the shins, thick ridged soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 61.6,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
  }
 }

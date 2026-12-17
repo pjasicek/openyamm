@@ -1,0 +1,11 @@
+A heavy body shoved back by a blow: a deep short muffled thump and a quick scuff of feet skidding on dirt. Short and dry. One isolated close game sound, no music, no voice.
+
+kind: sfx
+duration: 0.5
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -14
+score_bias: power

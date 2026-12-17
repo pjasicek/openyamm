@@ -631,6 +631,8 @@ float secondsFromMinutes(float minutes)
 // With a party, the spell as its world casts it (MM9's Fleet Foot in Fly's slot); without, as the engine's.
 std::optional<BackendSpellRule> resolveBackendSpellRule(const Party *pParty, uint32_t spellId, SkillMastery mastery)
 {
+    // A spell that casts as another has that spell's rule.
+    spellId = castsAsSpellId(spellId);
 
     switch (spellIdFromValue(spellId))
     {
@@ -749,10 +751,9 @@ std::optional<BackendSpellRule> resolveBackendSpellRule(const Party *pParty, uin
             return makeBackendSpellRule(PartySpellCastTargetKind::UtilityUi, PartySpellCastEffectKind::UtilityUi);
         case SpellId::LloydsBeacon:
             return makeBackendSpellRule(PartySpellCastTargetKind::UtilityUi, PartySpellCastEffectKind::UtilityUi);
+        // One ball that shatters where it strikes into its projectileCount shards (pin 016 of archive p11, OY-302).
         case SpellId::IceBlast:
-            return makeBackendSpellRule(
-                PartySpellCastTargetKind::GroundPoint,
-                PartySpellCastEffectKind::MultiProjectile);
+            return makeBackendSpellRule(PartySpellCastTargetKind::GroundPoint, PartySpellCastEffectKind::Projectile);
         case SpellId::Stun:
             return makeBackendSpellRule(PartySpellCastTargetKind::Actor, PartySpellCastEffectKind::ActorEffect);
         case SpellId::Slow:
@@ -1589,8 +1590,35 @@ PartySpellCastResult PartySpellSystem::castSpell(
     const SpellTable &spellTable,
     const PartySpellCastRequest &request)
 {
+    // A spell that casts as another (Casts As, SpellSchool.h): the base spell's cast, from the caster's skill in the
+    // spell's own school, at its own cost and recovery, wearing its own name and look (request.ownSpellId).
+    if (request.ownSpellId == 0 && castsAsAnotherSpell(request.spellId))
+    {
+        PartySpellCastRequest baseRequest = request;
+        baseRequest.ownSpellId = request.spellId;
+        baseRequest.spellId = castsAsSpellId(request.spellId);
+        // The buffs and world effects of the cast wear the spell's own name and look; the mechanics keep the base id.
+        party.setCastDisplaySpell(baseRequest.spellId, request.spellId);
+        if (request.pTargetParty != nullptr)
+        {
+            request.pTargetParty->setCastDisplaySpell(baseRequest.spellId, request.spellId);
+        }
+        worldRuntime.setCastLookSpellId(request.spellId);
+        PartySpellCastResult ownResult = castSpell(party, worldRuntime, spellTable, baseRequest);
+        worldRuntime.setCastLookSpellId(0);
+        party.setCastDisplaySpell(0, 0);
+        if (request.pTargetParty != nullptr)
+        {
+            request.pTargetParty->setCastDisplaySpell(0, 0);
+        }
+        ownResult.spellId = request.spellId;
+        return ownResult;
+    }
+
     PartySpellCastResult result = {};
     result.spellId = request.spellId;
+    // The spell the caster cast: its own id when it casts as request.spellId.
+    const uint32_t ownSpellId = request.ownSpellId != 0 ? request.ownSpellId : request.spellId;
     // The party the spell's one target character is in: the caster's, or another player's in a co-op session.
     Party &targetParty = request.pTargetParty != nullptr ? *request.pTargetParty : party;
 
@@ -1632,8 +1660,10 @@ PartySpellCastResult PartySpellSystem::castSpell(
     }
 
     const SpellEntry *pSpellEntry = spellTable.findById(static_cast<int>(request.spellId));
+    // The cast's own row (name, rank, cost, recovery); the base spell's row (pSpellEntry) gives the rest.
+    const SpellEntry *pOwnEntry = spellTable.findById(static_cast<int>(ownSpellId));
 
-    if (pSpellEntry == nullptr)
+    if (pSpellEntry == nullptr || pOwnEntry == nullptr)
     {
         return makeFailure(
             request.spellId,
@@ -1670,7 +1700,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
             PartySpellCastTargetKind::None,
             PartySpellCastEffectKind::AreaEffect,
             Engine::tr("The talents take the place of {spell} in a solo run",
-                {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")}}));
+                {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pOwnEntry), "spell")}}));
     }
 
     // A null field (the world's Hum at 0 here): no spell is cast without a Null Damper II.
@@ -1742,11 +1772,11 @@ PartySpellCastResult PartySpellSystem::castSpell(
     // A class spell the rules mark known at their own mastery step needs that step, not the table's; one needing none
     // casts without the school skill, at skill 0 and Novice, as the original engine casts any known spell.
     const std::optional<SkillMastery> classMastery = request.skillLevelOverride == 0
-        ? party.rules().spells.classSpellMastery(*pCaster, request.spellId)
+        ? party.rules().spells.classSpellMastery(*pCaster, ownSpellId)
         : std::nullopt;
-    const bool unskilledClassSpell = classMastery == SkillMastery::None && pCaster->knowsSpell(request.spellId);
+    const bool unskilledClassSpell = classMastery == SkillMastery::None && pCaster->knowsSpell(ownSpellId);
 
-    const bool skilled = resolveSpellSkill(*pCaster, request.spellId, request, skillLevel, skillMastery);
+    const bool skilled = resolveSpellSkill(*pCaster, ownSpellId, request, skillLevel, skillMastery);
 
     if (!skilled && unskilledClassSpell)
     {
@@ -1780,7 +1810,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
     result.skillLevel = skillLevel;
     result.skillMastery = skillMastery;
 
-    if (!request.bypassRequiredMastery && skillMastery < classMastery.value_or(pSpellEntry->requiredMastery))
+    if (!request.bypassRequiredMastery && skillMastery < classMastery.value_or(pOwnEntry->requiredMastery))
     {
         return makeFailure(
             request.spellId,
@@ -1802,11 +1832,13 @@ PartySpellCastResult PartySpellSystem::castSpell(
     spellCast.fromScroll = request.fromScroll;
     const SpellRules &spellRules = party.rules().spells;
     const SpellMasteryNumbers spellNumbers = spellNumbersAtMastery(*pSpellEntry, skillMastery);
+    // Cost and recovery are the cast's own row's.
+    const SpellMasteryNumbers ownNumbers = spellNumbersAtMastery(*pOwnEntry, skillMastery);
     // A class ability is paid from the class bar, never from SP (ClassAbilities.h).
     result.manaCost = isClassAbilitySpell(request.spellId)
         ? 0u
-        : static_cast<uint32_t>(spellRules.manaCost(spellCast, spellNumbers.manaCost));
-    const int tableRecoveryTicks = spellNumbers.recoveryTicks;
+        : static_cast<uint32_t>(spellRules.manaCost(spellCast, ownNumbers.manaCost));
+    const int tableRecoveryTicks = ownNumbers.recoveryTicks;
     const int baseSpellRecoveryTicks = spellRules.recoveryTicks(spellCast, tableRecoveryTicks);
     // Arcane Missiles: the table's cost is a missile's. A party pays the volley at the cast; a solo hero channels it
     // in real time, paying each missile as it leaves (PartyMissileVolley). One action fires every missile in
@@ -1940,7 +1972,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     rule->targetKind,
                     rule->effectKind,
                     Engine::tr("Not enough mana to hold {spell}",
-                        {{"spell", Engine::localize(spellRules.spellName(*pCaster, *pSpellEntry), "spell")}}));
+                        {{"spell", Engine::localize(spellRules.spellName(*pCaster, *pOwnEntry), "spell")}}));
             }
 
             spellRules.updateAuras(party, 0.0f);
@@ -1948,10 +1980,10 @@ PartySpellCastResult PartySpellSystem::castSpell(
             result.status = PartySpellCastStatus::Succeeded;
             result.statusText = *aura == AuraCastResult::Held
                 ? Engine::tr("{spell} held by {name}",
-                    {{"spell", Engine::localize(spellRules.spellName(*pCaster, *pSpellEntry), "spell")},
+                    {{"spell", Engine::localize(spellRules.spellName(*pCaster, *pOwnEntry), "spell")},
                       {"name", pCaster->name}})
                 : Engine::tr("{spell} released",
-                      {{"spell", Engine::localize(spellRules.spellName(*pCaster, *pSpellEntry), "spell")}});
+                      {{"spell", Engine::localize(spellRules.spellName(*pCaster, *pOwnEntry), "spell")}});
 
             // Letting an aura go takes no time (SP:2851-2858 sets no recovery).
             if (*aura == AuraCastResult::Released)
@@ -1978,7 +2010,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
             rule->targetKind,
             rule->effectKind,
             Engine::tr("{spell} is ready again in {seconds} s",
-                {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")},
+                {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pOwnEntry), "spell")},
                     {"seconds", int(std::ceil(cooldownLeft))}}));
     }
 
@@ -1986,7 +2018,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
     if (request.spendMana && isClassAbilitySpell(request.spellId))
     {
         if (const std::optional<std::string> refusal = ClassAbilities::castRefusal(*pCaster, request.spellId,
-                Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")))
+                Engine::localize(partySpellName(&party, *pCaster, *pOwnEntry), "spell")))
         {
             return makeFailure(
                 request.spellId,
@@ -2087,7 +2119,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
                 rule->targetKind,
                 rule->effectKind,
                 Engine::tr("No monster within reach of {spell}",
-                    {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")}}));
+                    {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pOwnEntry), "spell")}}));
         }
     }
 
@@ -2104,7 +2136,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
             rule->targetKind,
             rule->effectKind,
             Engine::tr("No monster within reach of {spell}",
-                {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")}}));
+                {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pOwnEntry), "spell")}}));
     }
 
     std::optional<FingerOfDeathOdds> finger;
@@ -3201,6 +3233,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
         GameplayPartySpellProjectileRequest worldRequest = {};
         worldRequest.casterMemberIndex = static_cast<uint32_t>(request.casterMemberIndex);
         worldRequest.spellId = request.spellId;
+        worldRequest.lookSpellId = ownSpellId;
         worldRequest.skillLevel = skillLevel;
         worldRequest.skillMastery = skillMastery;
         worldRequest.damage = rollSpellDamage(*pSpellEntry, skillMastery, skillLevel, worldRequest.critical);
@@ -3217,6 +3250,24 @@ PartySpellCastResult PartySpellSystem::castSpell(
         worldRequest.targetZ = targetPoint.z;
         worldRequest.targetActorIndex = request.targetActorIndex;
         std::optional<ThunderBoltThrow> thunderBolt;
+
+        // Ice Blast: the ball strikes nothing itself; it shatters into its projectileCount shards, each with its own
+        // roll under the caster's rules (GameplayProjectileService::buildFalloutSpawnRequests).
+        if (spellId == SpellId::IceBlast)
+        {
+            const uint32_t shardCount = std::min<uint32_t>(32, spellNumbers.projectileCount);
+
+            for (uint32_t shardIndex = 0; shardIndex < shardCount; ++shardIndex)
+            {
+                bool critical = false;
+                worldRequest.falloutDamages.push_back(
+                    rollSpellDamage(*pSpellEntry, skillMastery, skillLevel, critical));
+                worldRequest.falloutCriticalMask |= critical ? 1u << shardIndex : 0u;
+            }
+
+            worldRequest.damage = 0;
+            worldRequest.critical = false;
+        }
 
         // Thunder Bolt: the hammer strikes with the share of the caster's blow at its monster, physical (it is the
         // hammer), flies straight and costs a share of the blow's recovery (a third; ClassAbilityCasts.h).
@@ -3274,7 +3325,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
             {
                 const float spent = request.spendMana ? ClassAbilities::spend(*pCaster, request.spellId) : 0.0f;
                 result.statusText = ClassAbilities::statusText(*pCaster, request.spellId,
-                    Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell"), spent, 0);
+                    Engine::localize(partySpellName(&party, *pCaster, *pOwnEntry), "spell"), spent, 0);
             }
         }
         else
@@ -3395,6 +3446,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
             GameplayPartySpellProjectileRequest worldRequest = {};
             worldRequest.casterMemberIndex = static_cast<uint32_t>(request.casterMemberIndex);
             worldRequest.spellId = request.spellId;
+            worldRequest.lookSpellId = ownSpellId;
             worldRequest.skillLevel = skillLevel;
             worldRequest.skillMastery = skillMastery;
             worldRequest.damage = rollSpellDamage(*pSpellEntry, skillMastery, skillLevel, worldRequest.critical);
@@ -3716,7 +3768,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     .casterZ = footZ,
                     .viewYawRadians =
                         request.hasViewTransform ? request.viewYawRadians : worldRuntime.gameplayCameraYawRadians()},
-                Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell"));
+                Engine::localize(partySpellName(&party, *pCaster, *pOwnEntry), "spell"));
             castSucceeded = ability.succeeded;
             healedTotal += ability.healed;
 
@@ -4242,7 +4294,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
         pStatistics != nullptr && !party.isHirelingCombatant(request.casterMemberIndex))
     {
         const StatMemberRef caster = party.statsMember(request.casterMemberIndex);
-        pStatistics->recordSpellCast(caster, partySpellName(&party, *pCaster, *pSpellEntry),
+        pStatistics->recordSpellCast(caster, partySpellName(&party, *pCaster, *pOwnEntry),
             request.spendMana ? result.manaCost : 0, request.fromScroll);
         pStatistics->recordHealing(caster, uint64_t(std::max(0, healedTotal)));
 
@@ -4276,8 +4328,10 @@ std::optional<std::string> PartySpellSystem::readinessRefusal(
     }
 
     const std::string name = Engine::localize(partySpellName(&party, *pCaster, spell), "spell");
+    // A spell that casts as another keeps that spell's cooldown and rules (castSpell).
+    const uint32_t baseSpellId = castsAsSpellId(spellId);
 
-    if (const float cooldownLeft = spellCooldownRemaining(*pCaster, spellId); cooldownLeft > 0.0f)
+    if (const float cooldownLeft = spellCooldownRemaining(*pCaster, baseSpellId); cooldownLeft > 0.0f)
     {
         return Engine::tr("{spell} is ready again in {seconds} s",
             {{"spell", name}, {"seconds", int(std::ceil(cooldownLeft))}});
@@ -4303,7 +4357,7 @@ std::optional<std::string> PartySpellSystem::readinessRefusal(
         return spinning;
     }
 
-    return party.rules().spells.castRefusal(party, casterIndex, spellId);
+    return party.rules().spells.castRefusal(party, casterIndex, baseSpellId);
 }
 
 bool PartySpellSystem::classAbilityRefusedNow(
@@ -4366,11 +4420,14 @@ std::optional<uint32_t> PartySpellSystem::manaCost(
     const SpellTable &spellTable,
     uint32_t spellId)
 {
-    const SpellEntry *pSpellEntry = spellTable.findById(static_cast<int>(spellId));
+    const SpellEntry *pOwnEntry = spellTable.findById(static_cast<int>(spellId));
+    // The base spell of one that casts as another (castSpell): the rules cost it; its own row gives the points.
+    const SpellEntry *pSpellEntry = spellTable.findById(static_cast<int>(castsAsSpellId(spellId)));
     uint32_t skillLevel = 0;
     SkillMastery skillMastery = SkillMastery::None;
 
-    if (pSpellEntry == nullptr || !resolveSpellSkill(caster, spellId, {}, skillLevel, skillMastery))
+    if (pOwnEntry == nullptr || pSpellEntry == nullptr
+        || !resolveSpellSkill(caster, spellId, {}, skillLevel, skillMastery))
     {
         return std::nullopt;
     }
@@ -4397,7 +4454,7 @@ std::optional<uint32_t> PartySpellSystem::manaCost(
     }
 
     return static_cast<uint32_t>(
-        party.rules().spells.manaCost(cast, spellNumbersAtMastery(*pSpellEntry, skillMastery).manaCost));
+        party.rules().spells.manaCost(cast, spellNumbersAtMastery(*pOwnEntry, skillMastery).manaCost));
 }
 
 std::optional<PartySpellSystem::DamagePreview> PartySpellSystem::damagePreview(
@@ -4407,7 +4464,8 @@ std::optional<PartySpellSystem::DamagePreview> PartySpellSystem::damagePreview(
     uint32_t spellId,
     int mapSpellDamagePercent)
 {
-    const SpellEntry *pSpellEntry = spellTable.findById(static_cast<int>(spellId));
+    // The base spell's row for a spell that casts as another; the skill is its own school's.
+    const SpellEntry *pSpellEntry = spellTable.findById(static_cast<int>(castsAsSpellId(spellId)));
     uint32_t skillLevel = 0;
     SkillMastery skillMastery = SkillMastery::None;
 
@@ -4444,7 +4502,9 @@ std::optional<PartySpellSystem::DamagePreview> PartySpellSystem::damagePreview(
     preview.hit.minimum = casterSpellDamage(party, caster, hit->minimum, mapSpellDamagePercent);
     preview.hit.average = casterSpellDamage(party, caster, hit->average, mapSpellDamagePercent);
     preview.hit.maximum = casterSpellDamage(party, caster, hit->maximum, mapSpellDamagePercent);
+    // Ice Blast's ball strikes as its shards.
     preview.hits = rule->effectKind == PartySpellCastEffectKind::MultiProjectile
+            || isSpellId(castsAsSpellId(spellId), SpellId::IceBlast)
         ? spellNumbersAtMastery(*pSpellEntry, skillMastery).projectileCount
         : 1;
     return preview;
@@ -4456,7 +4516,8 @@ std::optional<int> PartySpellSystem::healAmount(
     const SpellTable &spellTable,
     uint32_t spellId)
 {
-    const SpellEntry *pSpellEntry = spellTable.findById(static_cast<int>(spellId));
+    // The base spell's row for a spell that casts as another; the skill is its own school's.
+    const SpellEntry *pSpellEntry = spellTable.findById(static_cast<int>(castsAsSpellId(spellId)));
     uint32_t skillLevel = 0;
     SkillMastery skillMastery = SkillMastery::None;
 
@@ -4480,7 +4541,8 @@ std::optional<int> PartySpellSystem::healAmount(
         return rulesetHeal;
     }
 
-    return spellIdFromValue(spellId) == SpellId::Heal ? std::optional<int>(standardHealAmount(skillMastery, skillLevel))
+    return spellIdFromValue(castsAsSpellId(spellId)) == SpellId::Heal
+        ? std::optional<int>(standardHealAmount(skillMastery, skillLevel))
                                                       : std::nullopt;
 }
 
@@ -4492,6 +4554,8 @@ bx::Vec3 PartySpellSystem::resolveFallingSpellTargetPoint(
     uint32_t spellId,
     const bx::Vec3 &targetPoint)
 {
+    spellId = castsAsSpellId(spellId);
+
     if (!isSpellId(spellId, SpellId::MeteorShower) && !isSpellId(spellId, SpellId::Starburst))
     {
         return targetPoint;
@@ -4552,6 +4616,8 @@ std::optional<size_t> PartySpellSystem::quickCastActorTarget(
     const SpellRules &spellRules,
     uint32_t spellId)
 {
+    // A spell that casts as another picks as that spell does.
+    spellId = castsAsSpellId(spellId);
     std::vector<size_t> visible = worldRuntime.spellActionVisibleHostileActorIndices();
     std::erase_if(visible, [&worldRuntime](size_t actorIndex)
         {
@@ -4646,7 +4712,7 @@ std::optional<size_t> PartySpellSystem::quickCastActorTarget(
 
 bool PartySpellSystem::hasQuickCastCharacterTarget(uint32_t spellId)
 {
-    switch (spellIdFromValue(spellId))
+    switch (spellIdFromValue(castsAsSpellId(spellId)))
     {
         case SpellId::Heal:
         case SpellId::CureDisease:
@@ -4709,7 +4775,7 @@ std::optional<size_t> PartySpellSystem::quickCastCharacterTarget(
         return target;
     };
 
-    switch (spellIdFromValue(spellId))
+    switch (spellIdFromValue(castsAsSpellId(spellId)))
     {
         case SpellId::RaiseDead:
             return withCondition({Dead});
@@ -4797,7 +4863,7 @@ std::optional<size_t> PartySpellSystem::quickCastCharacterTarget(
         // Nobody wounded: a heal that also cures (MAW's Greater Heal, Remove Curse) goes to the condition below.
     }
 
-    switch (spellIdFromValue(spellId))
+    switch (spellIdFromValue(castsAsSpellId(spellId)))
     {
         case SpellId::RemoveCurse:
             return withCondition({Cursed}, true);
@@ -4870,7 +4936,7 @@ std::vector<PartyBuffId> upkeepPartyBuffs(const Party &party, uint32_t spellId)
 {
     using enum PartyBuffId;
 
-    switch (spellIdFromValue(spellId))
+    switch (spellIdFromValue(castsAsSpellId(spellId)))
     {
         case SpellId::DayOfProtection:
             return {BodyResistance, MindResistance, FireResistance, WaterResistance, AirResistance, EarthResistance,
@@ -4910,9 +4976,12 @@ std::optional<float> castBuffSeconds(const Party &party, const Character &caster
 
     const std::optional<BackendSpellRule> rule = resolveBackendSpellRule(&party, spellId, mastery);
 
+    // A spell that casts as another lasts as that spell does.
+    const uint32_t baseSpellId = castsAsSpellId(spellId);
+
     if (rule && rule->effectKind == PartySpellCastEffectKind::CharacterBuff)
     {
-        return resolveCharacterBuffDurationSeconds(spellId, skillLevel, mastery);
+        return resolveCharacterBuffDurationSeconds(baseSpellId, skillLevel, mastery);
     }
 
     if (!rule || rule->effectKind != PartySpellCastEffectKind::PartyBuff)
@@ -4922,8 +4991,8 @@ std::optional<float> castBuffSeconds(const Party &party, const Character &caster
 
     return rule->partyBuffId == PartyBuffId::FleetFoot
         ? fleetFootDurationSeconds(skillLevel, mastery)
-        : party.rules().spells.partyBuffSeconds(party, spellId, skillLevel, mastery, false)
-              .value_or(resolvePartyBuffDurationSeconds(spellId, skillLevel, mastery));
+        : party.rules().spells.partyBuffSeconds(party, baseSpellId, skillLevel, mastery, false)
+              .value_or(resolvePartyBuffDurationSeconds(baseSpellId, skillLevel, mastery));
 }
 
 bool beyondHealing(const Character &member)
@@ -4936,7 +5005,7 @@ bool beyondHealing(const Character &member)
 
 bool PartySpellSystem::isUpkeepSpell(uint32_t spellId)
 {
-    const SpellId spell = spellIdFromValue(spellId);
+    const SpellId spell = spellIdFromValue(castsAsSpellId(spellId));
 
     if (spell == SpellId::SummonMendAlly || spell == SpellId::SummonWardAlly || spell == SpellId::SummonEmpowerAlly)
     {
@@ -4960,7 +5029,7 @@ bool PartySpellSystem::isUpkeepSpell(uint32_t spellId)
 
 bool PartySpellSystem::isUpkeepBuffSpell(uint32_t spellId)
 {
-    const SpellId spell = spellIdFromValue(spellId);
+    const SpellId spell = spellIdFromValue(castsAsSpellId(spellId));
     return isUpkeepSpell(spellId) && !isSummoningSpell(spellId) && !hasQuickCastCharacterTarget(spellId)
         && spell != SpellId::PowerCure
         && spell != SpellId::Awaken;
@@ -4976,7 +5045,7 @@ std::optional<PartySpellSystem::UpkeepNeed> PartySpellSystem::upkeepNeed(
     const Character *pCaster = party.member(casterIndex);
 
     if (pCaster == nullptr || !isUpkeepSpell(spellId)
-        || party.rules().spells.castsAsAura(party, casterIndex, spellId))
+        || party.rules().spells.castsAsAura(party, casterIndex, castsAsSpellId(spellId)))
     {
         return std::nullopt;
     }
@@ -4988,7 +5057,7 @@ std::optional<PartySpellSystem::UpkeepNeed> PartySpellSystem::upkeepNeed(
             ? std::optional<UpkeepNeed>(UpkeepNeed{}) : std::nullopt;
     }
 
-    const SpellId spell = spellIdFromValue(spellId);
+    const SpellId spell = spellIdFromValue(castsAsSpellId(spellId));
 
     if (hasQuickCastCharacterTarget(spellId))
     {
@@ -5116,7 +5185,7 @@ std::optional<std::string> PartySpellSystem::townPortalRefusal(
 
 bool PartySpellSystem::worldAllowsSpell(const Party &party, const IGameplayWorldRuntime &worldRuntime, uint32_t spellId)
 {
-    const SpellId spell = spellIdFromValue(spellId);
+    const SpellId spell = spellIdFromValue(castsAsSpellId(spellId));
     const bool sunrayIndoors =
         spell == SpellId::Sunray && spellsIndoors(worldRuntime) && party.rules().spells.sunrayWorksIndoors();
 

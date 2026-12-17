@@ -1011,11 +1011,6 @@ msgstr "Entrar al Fuerte Riverstride"
 msgid "Enter Castle Gryphonheart"
 msgstr "Entrar al Castillo Gryphonheart"
 
-# machine translation (Claude), review
-#: assets_dev/worlds/mm7/events/maps/7out03_mmmerge.lua:6
-msgid "Bracada Desert"
-msgstr "Desierto de Bracada"
-
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm7/events/maps/7out04.lua:108 assets_dev/worlds/mm7/events/maps/7out04.lua:427
 msgid "+50 Earth Resistance (Temporary)"
@@ -1521,18 +1516,22 @@ msgid "Enter the Pit"
 msgstr "Entrar en el Averno"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:25
+#: assets_dev/worlds/mm7/world.yml:28
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "Con el Amplificador de Oscilaciones recuperado, la Puerta de los Antiguos está abierta. La guerra por el legado de los Antiguos ha terminado, Harmondale se alza orgullosa entre los reinos y Antagarich mira hacia una era más luminosa."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:30
+#: assets_dev/worlds/mm7/world.yml:33
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""
 "Con el Amplificador de Oscilaciones recuperado, la Forja Celestial vuelve a arder en las profundidades del Averno, y sus armas antiguas responden ante la Oscuridad y ante los señores de Harmondale que la sirvieron. Antagarich no olvidará el nuevo poder que se alza en su seno."
+
+# machine translation (Claude), review
+#~ msgid "Bracada Desert"
+#~ msgstr "Desierto de Bracada"
 
 # machine translation (Claude), review
 #~ msgid "MMMerge Harmondale scavenger advertisement"

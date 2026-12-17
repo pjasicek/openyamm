@@ -2821,7 +2821,8 @@ bool indoorSegmentBlockedByCombatFace(
             || hasFaceAttribute(effectiveAttributes, FaceAttribute::IsPortal)
             || (face.decorationCollision && hasFaceAttribute(effectiveAttributes, FaceAttribute::Untouchable))
             || (!face.decorationCollision && (hasFaceAttribute(effectiveAttributes, FaceAttribute::Invisible)
-                || indoorFaceHasInvisibleOverride(faceIndex, pEventRuntimeState))))
+                || indoorFaceHasInvisibleOverride(faceIndex, pEventRuntimeState)))
+            || indoorFacePassesPicks(indoorMapData, faceIndex, face.cogTriggered, effectiveAttributes))
         {
             continue;
         }
@@ -7992,7 +7993,7 @@ void IndoorWorldRuntime::answerRepositionQuery(size_t actorIndex, const ActorRep
 void IndoorWorldRuntime::applyActorSpawnRequests(const std::vector<ActorSpawnRequest> &spawnRequests)
 {
     // A Lobber's pods (MM9_MONSTER_AI_PLAN.md phase 3): placed as script spawns are, each remembering its launcher
-    // (ActorMm9WorldFacts::podOwnerActorIndex, runtime only).
+    // (ActorMm9WorldFacts::podOwnerActorIndex), the launcher counting them (launchedPods); both saved.
     for (const ActorSpawnRequest &spawnRequest : spawnRequests)
     {
         if (spawnRequest.sourceActorIndex >= m_mapActorAiStates.size())
@@ -8027,6 +8028,7 @@ void IndoorWorldRuntime::applyActorSpawnRequests(const std::vector<ActorSpawnReq
             if (!spawnRequest.mm9Spawned)
             {
                 m_mapActorAiStates[podIndex].mm9World.podOwnerActorIndex = spawnRequest.sourceActorIndex;
+                ++m_mapActorAiStates[spawnRequest.sourceActorIndex].mm9World.launchedPods;
             }
         }
     }
@@ -10205,8 +10207,8 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
     }
 
     // A copy: spawning the children below may move the projectile list.
-    const std::optional<GameplayProjectileService::ProjectileState> deathBlossom =
-        frameResult.deathBlossomFalloutPoint
+    const std::optional<GameplayProjectileService::ProjectileState> burst =
+        frameResult.fallout
             ? std::optional<GameplayProjectileService::ProjectileState>(projectile)
             : std::nullopt;
 
@@ -10227,25 +10229,28 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
         m_pGameplayProjectileService->spawnProjectile(*chainRequest);
     }
 
-    if (deathBlossom)
+    if (burst)
     {
-        spawnIndoorDeathBlossomFallout(*deathBlossom, *frameResult.deathBlossomFalloutPoint);
+        spawnIndoorFallout(*burst, *frameResult.fallout);
     }
 }
 
-// Death Blossom bursts where it strikes into shards that fall around the point, as outdoors
-// (OutdoorWorldRuntime::spawnDeathBlossomFalloutProjectiles; the party casts it only on a map open to the sky).
-void IndoorWorldRuntime::spawnIndoorDeathBlossomFallout(
+// A missile that bursts where it ends (GameplayProjectileService::falloutObjects), as outdoors
+// (OutdoorWorldRuntime::spawnFalloutProjectiles): Death Blossom's shards fall around the point (the party casts it
+// only on a map open to the sky), Ice Blast's ricochet away from what its ball struck.
+void IndoorWorldRuntime::spawnIndoorFallout(
     const GameplayProjectileService::ProjectileState &projectile,
-    const GameplayWorldPoint &point)
+    const GameplayProjectileService::ProjectileFallout &fallout)
 {
-    constexpr int ShardObjectId = 4092;
-    constexpr int ShardImpactObjectId = 4091;
+    const std::optional<GameplayProjectileService::ProjectileFalloutObjects> objects =
+        GameplayProjectileService::falloutObjects(projectile);
     IndoorResolvedProjectileDefinition definition = {};
 
     if (m_pGameplayProjectileService == nullptr
         || m_pObjectTable == nullptr
-        || !fillIndoorProjectileDefinitionFromObject(ShardObjectId, ShardImpactObjectId, *m_pObjectTable, definition))
+        || !objects
+        || !fillIndoorProjectileDefinitionFromObject(
+            objects->objectId, objects->impactObjectId, *m_pObjectTable, definition))
     {
         return;
     }
@@ -10255,12 +10260,10 @@ void IndoorWorldRuntime::spawnIndoorDeathBlossomFallout(
         definition.objectSpriteId,
         definition.objectSpriteName);
     const std::vector<GameplayProjectileService::ProjectileSpawnResult> shards =
-        m_pGameplayProjectileService->spawnDeathBlossomFalloutProjectiles(
+        m_pGameplayProjectileService->spawnFalloutProjectiles(
             projectile,
             buildIndoorGameplayProjectileDefinition(definition, objectSpriteFrameIndex),
-            point.x,
-            point.y,
-            point.z);
+            fallout);
 
     for (const GameplayProjectileService::ProjectileSpawnResult &shard : shards)
     {
@@ -14560,6 +14563,12 @@ void IndoorWorldRuntime::advanceTurnBasedWorldTime(float seconds)
         {
             m_pGameplayActorService->updateSpellEffectTimers(aiState.spellEffects, seconds, aiState.hostileToParty);
         }
+
+        // A Lobber's wait between pods runs by the turns' world time (its loop runs it in real time).
+        if (!actorTimeStopped(actorIndex))
+        {
+            aiState.mm9.podCooldownSeconds = std::max(0.0f, aiState.mm9.podCooldownSeconds - seconds);
+        }
     }
 
     // A Time Stop counts the turns: its free rounds end with them.
@@ -14810,7 +14819,7 @@ void IndoorWorldRuntime::burnWithImmolation(PlayerId player, const Party &party,
         }
 
         ++affectedActors;
-        spawnImmediateSpellImpactVisual(actorIndex, spellId);
+        spawnImmediateSpellImpactVisual(actorIndex, spellId, pBuff->displaySpellId);
 
         const uint32_t seed =
             aiState.actorId * 2654435761u
@@ -18798,16 +18807,18 @@ bool IndoorWorldRuntime::castPartySpellProjectile(const GameplayPartySpellProjec
         return false;
     }
 
-    const SpellEntry *pSpellEntry = m_pSpellTable->findById(static_cast<int>(request.spellId));
+    // The spell's row, wearing its own look when it casts as request.spellId (spellEntryWearingLook).
+    const std::optional<SpellEntry> spellEntry =
+        spellEntryWearingLook(*m_pSpellTable, request.spellId, request.lookSpellId);
 
-    if (pSpellEntry == nullptr)
+    if (!spellEntry)
     {
         return false;
     }
 
     IndoorResolvedProjectileDefinition definition = {};
 
-    if (!fillIndoorProjectileDefinitionFromSpell(*pSpellEntry, *m_pObjectTable, definition))
+    if (!fillIndoorProjectileDefinitionFromSpell(*spellEntry, *m_pObjectTable, definition))
     {
         return false;
     }
@@ -18837,6 +18848,8 @@ bool IndoorWorldRuntime::castPartySpellProjectile(const GameplayPartySpellProjec
     spawnRequest.chainShare = request.chainShare;
     spawnRequest.chainRadius = request.chainRadius;
     spawnRequest.partyBlast = request.partyBlast;
+    spawnRequest.falloutDamages = request.falloutDamages;
+    spawnRequest.falloutCriticalMask = request.falloutCriticalMask;
     spawnRequest.attackBonus = 0;
     spawnRequest.useActorHitChance = false;
     spawnRequest.damageType = request.damageType;
@@ -19216,7 +19229,7 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
                     ^ spellId * 3266489917u
                     ^ sequence;
                 m_pRenderer->worldFxSystem().spawnPartyActorDebuffFx(
-                    spellId,
+                    spellLookFor(spellId, m_castLookSpellId),
                     seed,
                     actorIndex,
                     aiState.preciseX,
@@ -25228,9 +25241,22 @@ void IndoorWorldRuntime::collectGameplayMinimapMarkers(std::vector<GameplayMinim
 
     const MapDeltaData *pMapDeltaData = mapDeltaData();
 
-    if (pMapDeltaData == nullptr)
+    if (pMapDeltaData == nullptr || m_pIndoorMapData == nullptr)
     {
         return;
+    }
+
+    // The water volume the party is in, if any: an actor wholly under an opaque one is not marked unless the party is
+    // in that water too (pins 008/109/110: the sea's Jellyspores on the Isle of Ashes, seen from the land).
+    const std::vector<IndoorWaterVolume> &waterVolumes = m_pIndoorMapData->waterVolumes;
+    std::optional<size_t> partyWaterVolume;
+
+    if (minimapState.wizardEyeActive && !waterVolumes.empty() && m_pPartyRuntime != nullptr)
+    {
+        const IndoorMoveState &partyState = m_pPartyRuntime->movementState();
+        const std::optional<IndoorWaterSample> partyWater = indoorBodyWaterSample(waterVolumes, m_waterTopOffsets,
+            partyState.x, partyState.y, partyState.footZ, IndoorBodyDimensions{}.height);
+        partyWaterVolume = partyWater ? std::optional<size_t>(partyWater->volumeIndex) : std::nullopt;
     }
 
     for (size_t actorIndex = 0; actorIndex < pMapDeltaData->actors.size(); ++actorIndex)
@@ -25284,6 +25310,22 @@ void IndoorWorldRuntime::collectGameplayMinimapMarkers(std::vector<GameplayMinim
                 nearby || inMappedSector))
         {
             continue;
+        }
+
+        if (!waterVolumes.empty())
+        {
+            const float actorHeight = float(actorState.bodyHeight > 0 ? actorState.bodyHeight : actorState.height);
+            const std::optional<IndoorWaterSample> water = indoorBodyWaterSample(waterVolumes, m_waterTopOffsets,
+                actorState.preciseX, actorState.preciseY, actorState.preciseZ, actorHeight);
+            const bool seeThrough = water && water->volumeIndex < m_pIndoorMapData->waterVolumeSeeThrough.size()
+                && m_pIndoorMapData->waterVolumeSeeThrough[water->volumeIndex] != 0;
+
+            if (water
+                && wizardEyeHidesSubmergedActor(!seeThrough, actorState.preciseZ + actorHeight, water->surfaceZ,
+                    partyWaterVolume == water->volumeIndex))
+            {
+                continue;
+            }
         }
 
         GameplayMinimapMarkerState marker = {};
@@ -28959,12 +29001,18 @@ bool IndoorWorldRuntime::spawnIndoorWaterSplashImpactVisual(const GameplayWorldP
     return result.spawned;
 }
 
+void IndoorWorldRuntime::setCastLookSpellId(uint32_t lookSpellId)
+{
+    m_castLookSpellId = lookSpellId;
+}
+
 bool IndoorWorldRuntime::spawnImmediateSpellImpactVisualAt(
     const GameplayWorldPoint &point,
     uint32_t spellId,
     bool centerVertically,
     bool preferImpactObject,
-    size_t targetActorIndex)
+    size_t targetActorIndex,
+    uint32_t lookSpellId)
 {
     if (spellId == 0
         || m_pGameplayProjectileService == nullptr
@@ -28974,16 +29022,18 @@ bool IndoorWorldRuntime::spawnImmediateSpellImpactVisualAt(
         return false;
     }
 
-    const SpellEntry *pSpellEntry = m_pSpellTable->findById(static_cast<int>(spellId));
+    // The spell's row wearing the objects of the spell cast, when that casts as it (Casts As).
+    const std::optional<SpellEntry> spellEntry = spellEntryWearingLook(*m_pSpellTable, spellId,
+        spellLookFor(spellId, lookSpellId != 0 ? lookSpellId : m_castLookSpellId));
 
-    if (pSpellEntry == nullptr)
+    if (!spellEntry)
     {
         return false;
     }
 
     IndoorResolvedProjectileDefinition sourceDefinition = {};
 
-    if (!fillIndoorProjectileDefinitionFromSpell(*pSpellEntry, *m_pObjectTable, sourceDefinition))
+    if (!fillIndoorProjectileDefinitionFromSpell(*spellEntry, *m_pObjectTable, sourceDefinition))
     {
         return false;
     }
@@ -29025,7 +29075,7 @@ bool IndoorWorldRuntime::spawnImmediateSpellImpactVisualAt(
     return result.spawned;
 }
 
-void IndoorWorldRuntime::spawnImmediateSpellImpactVisual(size_t actorIndex, uint32_t spellId)
+void IndoorWorldRuntime::spawnImmediateSpellImpactVisual(size_t actorIndex, uint32_t spellId, uint32_t lookSpellId)
 {
     const std::optional<GameplayWorldPoint> impactPoint = actorImpactPoint(actorIndex);
 
@@ -29034,7 +29084,7 @@ void IndoorWorldRuntime::spawnImmediateSpellImpactVisual(size_t actorIndex, uint
         return;
     }
 
-    spawnImmediateSpellImpactVisualAt(*impactPoint, spellId, false, true, actorIndex);
+    spawnImmediateSpellImpactVisualAt(*impactPoint, spellId, false, true, actorIndex, lookSpellId);
 }
 
 const MapEncounterInfo *IndoorWorldRuntime::encounterInfo(uint32_t typeIndexInMapStats) const

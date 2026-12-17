@@ -78,7 +78,7 @@
     if (!loading[id]) {
       loading[id] = new Promise((resolveData, reject) => {
         const s = document.createElement("script");
-        s.src = `${id}/data/guide.js`;
+        s.src = `${id}/data/guide.js?v=${bookById[id].version}`;
         s.onload = () => (window.GUIDES[id] ? resolveData(window.GUIDES[id]) : reject(new Error("no data")));
         s.onerror = () => { delete loading[id]; reject(new Error("load failed")); };
         document.head.appendChild(s);

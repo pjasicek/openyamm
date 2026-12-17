@@ -3,6 +3,14 @@
 # (2026-11-24, P3 studio round: Nystor's ship on X2 no longer kept: `drop_overlaps: true` on its `kind: model` drops
 # the taken model's overlapping faces; the installed X2 shows its 4 findings until its next rebuild.)
 kept:
+# F97 (agent xeen-p11 lane, 2026-12-17): roofs.open_soffit, new that day, also reads a wall gate's round arch: a few of
+# its intrados segments end short of their jamb at the springing (D1's Queen's Gate on a diagonal run, X4's east gate).
+# Not a roof; the studio's arch builder (A1) to end each segment on its jamb.
+- {map: xeen_d1, rule: roofs.open_soffit, model: thing:wall_ne, reason: "the Queen's Gate's round arch on the wall's diagonal run: 3 intrados segments end up to 82 off their jamb at the springing (on the installed map before F97 too); A1's arch builder to end them on the jamb"}
+- {map: xeen_x4, rule: roofs.open_soffit, model: thing:village_wall, reason: "Burlock's village wall: one intrados segment of a round gate arch ends 16 off its jamb (on the installed map before F97 too); A1's arch builder to end it on the jamb"}
+# F97 (agent xeen-p11 lane, 2026-12-17): roofs.open_soffit, new that day, finds the taken hull's sloped underside open at
+# its keel; the keel lies 16 under the river (560 against 576), so no one sees it from below.
+- {map: xeen_x2, rule: roofs.open_soffit, model: thing:nystor_ship, reason: "MM7's Lady Catherine (kind: model, taken from 7out03): its hull's sloped underside ends open at the keel, 16 under the river's water; ends if the ship is raised out of the water"}
 # D1, found before D-170 and outside it (agent xeen-fb4-outdoor5, 2026-11-25): listed so D-170's rebuild can gate on
 # the rest; each ends at A6's next D1 round, which fixes the piece.
 - {map: xeen_d1, rule: faces.back_to_back, model: thing:kalindra_1_ghost, reason: "D-30's out-of-phase stage pieces of Castle Kalindra are all shown at load and share wall planes (stages 1/3/4); A6 to give each stage's shared walls to one piece"}
@@ -12,6 +20,11 @@ kept:
 # those six maps' re-bakes; none is kept.
 - {map: xeen_d1, rule: faces.back_to_back, model: thing:kalindra_1, reason: "after evt:kalindra_1 the restored stage 1 stands in the wall planes of the ghost stages 3 and 4 still out of phase: the same shared planes as kalindra_1_ghost's line above; A6 to give each stage's shared walls to one piece"}
 - {map: xeen_x3, rule: faces.coplanar, model: thing:newcastle_wall_1, reason: "after evt:newcastle_walls two shown wall pieces (newcastle_wall_1, newcastle_wall_4) share 1,824 sq units of one plane at [7270, 15668, 2400]: a flicker at their joint; A5 at X3's next rebuild (end one piece short of the other)"}
+# F99 (agent xeen-p11 lane, 2026-12-17): the studio now closes the top of a part another narrower part stands on
+# (closeSteppedTops); stage 2's observatory, under its lantern, closes at 1,152, the height of stage 4's keep roof that
+# stands over it while the stages are out of phase.
+- {map: xeen_d1, rule: faces.coplanar, model: thing:kalindra_2_ghost, reason: "stage 2's observatory top (closed under its lantern, F99) in the plane of stage 4's keep roof over it; the out-of-phase stages share planes (as kalindra_1_ghost's line); A6 to give each stage's shared walls and tops to one piece"}
+- {map: xeen_d1, rule: faces.coplanar, model: thing:kalindra_2, reason: "after evt:kalindra_2 the restored observatory's top (F99) in the plane of the ghost stage 4's keep roof, as kalindra_2_ghost's line above"}
 - {map: xeen_d1, rule: faces.back_to_back, model: thing:kalindra_gate, reason: "the shimmer face (xkshimmer) in the gate's own stone plane; A6, with the stage pieces"}
 - {map: xeen_d1, rule: faces.back_to_back, model: thing:wall_ne, reason: "the jetty bastion (768 thick) along the west wall's line shares its faces; A6 to end wall_ne at the bastion"}
 - {map: xeen_d1, rule: shell.open_edge, model: thing:mill_burnt, reason: "the burnt mill ruin's walls end as single sheets (20 open edges); A6 to close its shell (ruin: thick walls)"}

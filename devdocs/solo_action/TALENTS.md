@@ -51,8 +51,8 @@ presentation; 6 captures and tests. Each stage updates this note.
   hover. Respec: "Forget talents (free)" in every training hall while the member has talents
   (`HouseActionId::TrainingResetTalents`).
 - **Stage 5 (built).** `FirstPersonViewModel` plays a talent's clip when `ViewModelLink::talentSerial` changes: Cleave a
-  sideways power attack, Whirlwind two sweeps queued at 2.4×, Charge the forward lunge, Volley the bow shot, the rest a
-  cast; Shield Wall holds the block pose. Presentation only.
+  sideways power attack, Whirlwind its set's spin clip once per spin (WEAPONS.md "Whirlwind spin"), Charge the forward
+  lunge, Volley the bow shot, the rest a cast; Shield Wall holds the block pose. Presentation only.
 - **Debug console.** `talent <id> <rank>`, `talent reset`, `talent list`, `talent page`, `talent use <id>`,
   `talent clearbar`.
 

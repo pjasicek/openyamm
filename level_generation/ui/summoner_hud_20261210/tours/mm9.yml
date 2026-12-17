@@ -1,0 +1,13 @@
+# MM9 backdrop: the five-member fixture in Sturmford City with two hirelings on the rail (as the hireling study's
+# native captures), so the pet proposals can be checked against the rail.
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/summoner_hud_20261210/bg/raw
+exit: true
+steps:
+  - wait: 4
+  - console: hireling add 42
+  - console: hireling add 44
+  - console: hireling hp 42 82
+  - console: hireling hp 44 46
+  - wait: 3
+  - pointer_move: [10, 10]
+  - capture: mm9

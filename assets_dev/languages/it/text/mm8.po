@@ -984,7 +984,7 @@ msgstr "Entra nella Prigione del Signore della Terra"
 msgid "A giant's sword"
 msgstr "La spada di un gigante"
 
-#: assets_dev/worlds/mm8/world.yml:26
+#: assets_dev/worlds/mm8/world.yml:29
 msgid ""
 "Excellent work! By thwarting the Destroyer of Worlds, you have pulled your world from the brink of unending oblivion. Not only may life continue, but a new peace reigns over Jadame. The mighty alliance you forged will see to the land's restoration and eventual prosperity."
 msgstr ""

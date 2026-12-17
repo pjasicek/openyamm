@@ -1011,11 +1011,6 @@ msgid "Enter Castle Gryphonheart"
 msgstr "Schloß Greifenherz betreten"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/events/maps/7out03_mmmerge.lua:6
-msgid "Bracada Desert"
-msgstr "Bracadawüste"
-
-# machine translation (Claude), review
 #: assets_dev/worlds/mm7/events/maps/7out04.lua:108 assets_dev/worlds/mm7/events/maps/7out04.lua:427
 msgid "+50 Earth Resistance (Temporary)"
 msgstr "+50 Erdresistenz (vorübergehend)"
@@ -1521,18 +1516,22 @@ msgid "Enter the Pit"
 msgstr "Grube betreten"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:25
+#: assets_dev/worlds/mm7/world.yml:28
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "Mit der Wiederbeschaffung des Oszillations - Regulators steht das Tor zum Altertum offen. Der Krieg um das Erbe des Altertums ist vorüber, Harmondale steht stolz unter den Königreichen, und Antagarich blickt einem helleren Zeitalter entgegen."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:30
+#: assets_dev/worlds/mm7/world.yml:33
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""
 "Mit der Wiederbeschaffung des Oszillations - Regulators lodert die Himmlische Schmiede in den Tiefen der Grube erneut, und ihre uralten Waffen gehorchen der Dunkelheit und den Herren von Harmondale, die ihr gedient haben. Antagarich wird die neue Macht, die sich in seiner Mitte erhebt, nicht vergessen."
+
+# machine translation (Claude), review
+#~ msgid "Bracada Desert"
+#~ msgstr "Bracadawüste"
 
 # machine translation (Claude), review
 #~ msgid "MMMerge Harmondale scavenger advertisement"

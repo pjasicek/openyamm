@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Lane L6: fill a wave-1 family's pending composite row (work/row.json, l6_rows.py) with its numbers (review/
+facts.json), a summary, the open look notes and the vs-Maestro pictures. Usage: l6_row_fill.py <family> [...]"""
+import json
+import os
+import sys
+from pathlib import Path
+
+C = Path(__file__).resolve().parents[2]
+MAESTRO = {'servant': {'a': 'xm1094'}, 'devotee': {'a': 'xm1019'}, 'prophet': {'a': 'xm1021'},
+           'recruit': {'a': 'xm1059', 'b': 'xm1058', 'c': 'xm1060'},
+           'crossbowman': {'a': 'xm1004', 'b': 'xm1005', 'c': 'xm1006'}}
+LOOK = {
+    'servant': ['The base staff sits beside the open left hand in every clip (the installed Mage\'s prop and clips).'],
+    'devotee': ['The face is a little blotchy (light nose spot, darker cheek in profile).'],
+    'prophet': ['Maestro\'s prophet wears no gold mask: the face paint lies on the base\'s face.',
+                'Hair painted on the smooth skull; the halo is a flat disc on B_Head, no glow.'],
+    'recruit': ['C keeps the base\'s open helmet (Maestro: closed face plate).'],
+    'crossbowman': ['A bow and its draw clip, not Maestro\'s crossbow; A\'s helmet keeps the base\'s horns.',
+                    'The bow grip\'s upper edge rises up to 12 mm over the back of the hand (the base\'s).'],
+}
+
+
+def main():
+    for f in sys.argv[1:]:
+        P = C / f'rob_{f}_claude'
+        facts = json.loads((P / 'review' / 'facts.json').read_text())
+        row = json.loads((P / 'work' / 'row.json').read_text())
+        tris = facts['triangles']
+        names = list(tris)
+        vals = ', '.join(f'{t} {v:.2f}' for t, v in facts['value_ratio_maestro_over_ours'].items())
+        row['numbers'] = (f'LOD0 {tris[names[0]]:,} triangles (LODs ' + ' / '.join(f'{tris[n]:,}' for n in names[1:])
+                          + f'); atlas {facts["atlas_pct"]} %, stretch p90 {facts["stretch_p90"]}, fragments '
+                          f'{facts["fragments_pct"]} %; '
+                          + (f'head set {facts["head_px"]} px: atlas {facts["head_atlas_pct"]} %, stretch p90 '
+                             f'{facts["head_stretch_p90"]}, fragments {facts["head_fragments_pct"]} %; '
+                             if 'head_px' in facts else '')
+                          + f'winding 0 inverted; shared gates: '
+                          f'{facts.get("vs_base", "pending")}; value vs Maestro {vals}. Meshy {facts["credits"]} '
+                          f'credits ({len(facts["meshy_jobs"])} body retexture(s)'
+                          + (f', {len(facts["meshy_head_jobs"])} head retexture(s)' if 'head_px' in facts else '')
+                          + ').')
+        if 'head_px' in facts:
+            row['summary'] = (f'Candidate 2026-12-11 (lane L6, R route): the installed base retextured, one 4K Meshy '
+                              f'paint per tier on one new body layout ({facts["body_px"]} px after one downsample) and '
+                              f'a separate head set per head paint (head-only 4K Meshy retexture on its own layout, '
+                              f'{facts["head_px"]} px, skin matched to the body in Lab), region masks and ramps from '
+                              f'the masters, graded to Maestro\'s values; far LODs repaired. Not installed.')
+        else:
+            row['summary'] = (f'Candidate 2026-12-11 (lane L6, R route): the installed base retextured, one 4K Meshy '
+                              f'paint per tier on one new body layout (2K after one downsample), region masks and '
+                              f'ramps from the masters, graded to Maestro\'s values; far LODs repaired. Not installed.')
+        row['look'] = LOOK[f]
+        row['pics'] = [[f'review/vs_maestro_{t}.png', f'Tier {t.upper()} against Maestro\'s {m}']
+                       for t, m in MAESTRO[f].items()]
+        tmp = P / 'work' / '.row.json.tmp'
+        tmp.write_text(json.dumps(row, indent=1, ensure_ascii=False) + '\n')
+        os.replace(tmp, P / 'work' / 'row.json')
+        print('ROW', f, row['numbers'][:100])
+
+
+main()

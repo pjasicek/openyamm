@@ -3,6 +3,7 @@ SetMapMetadata({onLoad = {216, 212, 243, 256, 257, 258, 259, 265, 214, 215, 217}
     { eventId = 213, sourceEventId = 213, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 2 },
     { eventId = 266, sourceEventId = 266, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 1 },
     { eventId = 269, sourceEventId = 269, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 1 },
+    { eventId = 270, sourceEventId = 270, triggerStep = 0, origin = "legacy", triggerKind = "timer", scheduleKind = "interval", intervalHalfMinutes = 2 },
 }})
 
 -- evt:door:building:cv_tavern
@@ -1188,4 +1189,13 @@ end, "The prayer shrine")
 -- evt:rim_fall
 RegisterEvent(269, nil, function()
     Xeen.rimFall({{{-32768, 32768}, {-20992, 32768}, {-20992, -20992}, {32768, -20992}, {32768, -32768}, {-32768, -32768}}}, {{-18944, 21504, 1088, 0}, {-18944, 12288, 1088, 0}, {-18944, 6144, 1152, 0}, {-18944, 2560, 1120, 0}, {-18944, -512, 1088, 0}, {-18944, -3584, 1120, 0}, {-18944, -9728, 1120, 0}, {-18944, -13312, 1088, 0}, {-18944, -16384, 1088, 0}, {-18944, -19456, 1056, 0}, {-16384, -18944, 832, 512}, {-13312, -18944, 1120, 512}, {-9728, -18944, 1184, 512}, {-6656, -18944, 1088, 512}, {-3584, -18944, 1088, 512}, {-512, -18944, 1088, 512}, {2560, -18944, 1088, 512}, {6144, -18944, 992, 512}, {9216, -18944, 992, 512}, {12288, -18944, 1024, 512}, {15360, -18944, 1024, 512}, {18432, -18944, 992, 512}, {21504, -18944, 1088, 512}})
+end)
+
+-- evt:yog_death
+RegisterEvent(270, nil, function()
+    if not (((not (IsAtLeast(MapVar(9), 1))) and ((evt.CheckMonstersKilled(ActorKillCheck.MonsterId, 11102, 0, false))))) then
+        return
+    end
+    SetValue(MapVar(9), 1)
+    XeenQuests.hook("q-d12.yog")
 end)

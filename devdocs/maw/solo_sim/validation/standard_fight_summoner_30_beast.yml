@@ -1,0 +1,285 @@
+# Standard fight summoner_30_beast (make_standard_fights.py).
+id: standard_fight_summoner_30_beast
+title: "Standard fight summoner_30_beast"
+world: mm6
+mode: faithful
+tags: [measurement]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 50
+        members:
+          - name: Vela
+            class: Conjurer
+            level: 30
+            might: 15
+            intellect: 40
+            personality: 35
+            endurance: 30
+            accuracy: 15
+            speed: 20
+            luck: 15
+            quick_spell: "Fire Bolt"
+            skills:
+              - {name: Summoning, level: 10, mastery: 3}
+              - {name: FireMagic, level: 8, mastery: 2}
+              - {name: Staff, level: 7, mastery: 2}
+              - {name: LeatherArmor, level: 7, mastery: 2}
+              - {name: Meditation, level: 6, mastery: 3}
+            spells: [2]
+            equipment: {}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 500}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {report: true}
+  - spawn_actor: {monster_id: 59, x: -8828, y: -11409, z: 200}
+  - spawn_actor: {monster_id: 59, x: -8768, y: -11319, z: 200}
+  - spawn_actor: {monster_id: 59, x: -8708, y: -11229, z: 200}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {report: true}
+  - console: {line: "actor remaining"}

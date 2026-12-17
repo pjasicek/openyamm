@@ -247,7 +247,10 @@ TEST_CASE("projectile bindings by object name win over the recipe and its monste
 
     ProjectileEffectBindings rejected;
     CHECK_FALSE(parse("  hes_bolt: {flight: openyamm:fx/projectile/air_bolt}\n", rejected));
-    CHECK(error.find("names a flight and an impact") != std::string::npos);
+    CHECK(error.find("names an impact effect") != std::string::npos);
+    // An object that never flies (a spell's strike on a creature) names its impact alone.
+    ProjectileEffectBindings strike;
+    CHECK(parse("  hes_strike: {impact: openyamm:fx/impact/air_small}\n", strike));
     CHECK_FALSE(parse("  hes_bolt: {flight: openyamm:fx/projectile/air_bolt, impact: openyamm:fx/impact/air_small, "
         "variants: []}\n", rejected));
     CHECK(error.find("unknown key variants") != std::string::npos);

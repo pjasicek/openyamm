@@ -186,6 +186,11 @@ bytes, and the opt-in vertex stores one extra float.
 
 [MM6–MM8 tilesets](TILESETS.md) lists every native ground tile the outdoor maps use and the material each needs.
 
+**A scenario repainting a map's ground** (a layer's scene overlay): `terrain.tiles` ([x0, y0, x1, y1, tile] raw
+`tile_map` ids) repaints the cells, and `terrain.materials` names the material file drawn instead of the world's;
+write it with `tools/terrain_materials.py weights --world <w> --map <m> --overlay <overlay> --output-dir <dir>`
+(the world's own weights and plants stay). Example: Ashfall, `level_generation/projects/kreegan_ashfall/`.
+
 ## Pilot measurements (New Sorpigal, desktop NVIDIA, OpenGL)
 
 Subdivision 4: 516k triangles in 64 chunks; smoothing deviation from the native triangles mean 7.4, max 32 units;

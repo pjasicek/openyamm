@@ -21,6 +21,8 @@ namespace OpenYAMM::Game
 // baked outdoor maps) and decoration_overlays.yml. A world extends them with a manifest of the same name in
 // worlds/<world>/models/: its entry for a name replaces every engine entry of that name, and an entry whose model (or
 // overlay states) is null keeps that decoration a sprite in the world.
+// A scenario layer binds its own decoration rows in engine/layers/<id>/models/decorations.yml (and
+// indoor_decorations.yml), read between the engine's manifest and the world's; it must not name other decorations.
 // The manifest paths a map reads, engine first: the outdoor or dungeon manifest, or the overlay manifest.
 std::vector<std::string> decorationModelManifestPaths(const std::string &worldId, const std::string &mapFile);
 std::vector<std::string> decorationOverlayManifestPaths(const std::string &worldId);

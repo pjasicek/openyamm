@@ -30,17 +30,18 @@ recovery, which counts from the press, so the rate of attacks is unchanged. Rule
   saved, and gates the arms, the solo HUD and the action bar; see [HUD.md](HUD.md) "What is built". The talents read
   `GameplayScreenRuntime::soloRun()` and fill `ActionBarSlotKind::Talent` slots.
 - **The party stays one (user, 2026-11-14).** `Party::setSoloRun` (set by the session from the options, not saved)
-  makes the party full at one member: a companion's join is refused and stays where it is, and the Adventurer's Inn
-  has no Hire. MM9 hirelings can still be hired for their services and passives but take no combat actions: they are
-  outside the attack rotation and the turn queue (`Party::actingCombatantCount`). Monsters still pick them as targets.
+  makes the party full at one member. Accepted companions wait at the Adventurer's Inn. Double-click their
+  portrait and click a pack item or worn piece to move it to the hero. MM9 hirelings still offer their services
+  and passives but take no combat actions. They are outside the attack rotation and the turn queue
+  (`Party::actingCombatantCount`). Monsters still pick them as targets.
 - **The bow at any range (user, 2026-11-14).** With the bow in the arms (swapped in, or an archer's), Attack shoots
   even at melee range (WEAPONS.md, "Bow swap"). With the melee weapon in the arms it never shoots: out of reach the
   blow swings at the air, where a party member would fire the bow (`PartyAttackConfig::preferMelee`; talent shots
   excepted).
-- **Scrolls, potions and shops (user, 2026-11-16).** In a solo run every buff a scroll gives lasts 24 game hours
-  (`soloScrollBuffSeconds` in `PartySpellSystem.cpp`); under MAW a scroll's aura keeps that day on any map instead of
-  ending on another outdoor map (`MawGameState::fixedAuraEndMinutes`, saved from version 188), while pedestals and
-  temples keep MAW's map rule. Timed potion effects last at least `solo_hours` (24) of `potion_effects.yml`'s
+- **Scrolls, potions and shops (updated 2026-12-14).** Timed scroll buffs last 24 game hours in Solo
+  (`soloScrollBuffSeconds` in `PartySpellSystem.cpp`). MAW scroll auras follow the same rule as in party play.
+  They last through dungeon visits and end on entering a different outdoor map. Scroll auras already timed in
+  older saves keep their deadline until replaced. Timed potion effects last at least `solo_hours` (24) of `potion_effects.yml`'s
   `duration`, plus MAW's Grandmaster alchemist minutes. The alchemists of Ravenshore (111) and Erathia (118) and Free
   Haven's "Alchemy and Incantations" (107) always stock 3–5 Invisibility scrolls in a solo run
   (`engine/data_tables/solo_shop_stock.yml`). MAW's potion notes still say "6 hours".

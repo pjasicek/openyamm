@@ -30,7 +30,11 @@ This file is the hand-off: each phase lists what is done, where, and what is lef
      sheet after Dark). Added to every nine-school list: `Party.cpp` seeded spell skills, `SoloTalents.cpp`,
      `NewGameScreen.cpp`, `PartyCreationSheet.cpp`, `GameApplication.cpp` starter magic, `NpcFollowerRuntime.cpp`,
      `ItemEnchantRuntime.cpp`, `GameplayQuickItems.cpp` scroll colour, the views' `MagicSkillNames`. Teachers price it
-     like Light/Dark (`MasteryTeacherDialog.cpp`). No starting skill, no race rule.
+     like Light/Dark (`MasteryTeacherDialog.cpp`). No race rule. Starting skill (user, 2026-12-12): a class whose own
+     Arcane cap is Expert or higher may pick it at creation (`class_starting_skills.txt` column `ArcaneMagic`, last so
+     the layers' and MAW's positional rows keep their cells: `C` for Sorcerer, Necromancer, Druid, GreatDruid, DarkElf,
+     WarriorMage, Master Wizard; the Summoner layer's own row, its line capped E, E, M). Basic-only classes (Archer,
+     Cleric, Vampire) learn it from a teacher. Checked under Standard and MAW in `SummonerLayerTests.cpp`.
    - **Spells** 133-143 (`SpellIds.h`, `SpellSchool.cpp` both directions) in `spells.txt` and `english/spells.txt`
      (a section row, then the rows with the brief's Standard numbers; Res `Arcane`, Time Stop `none`; Magic Arrow and
      Arcane Missiles borrow Mind Blast's objects 6030/6031, Power Draw Psychic Shock's 6090/6091 until phase 2/4).
@@ -54,7 +58,11 @@ This file is the hand-off: each phase lists what is done, where, and what is lef
      (`SpellbookFixedTabCount`), the racial pages (Dark Elf, Vampire, Dragon) and any later school stack from the 11th
      place in order, only those the member has; a column that would pass the book's bottom closes up evenly. The
      school buttons in `spellbook.yml` give only the art and size. Drawing, clicks and the gamepad use the same rects;
-     unit test "spellbook tabs: ..." in `ArcaneSchoolTests.cpp`. The 25 runtime PNGs are copied
+     unit test "spellbook tabs: ..." in `ArcaneSchoolTests.cpp`. **Since 2026-12-11** (the user's request) Arcane
+     and Summoning stand in a left tab column on the left page's edge strip, 40 x 35 left-facing tabs
+     (`stard_l/staru_l`), and the definitions list Arcane after the racial pages; the right column keeps nine fixed
+     places (`SpellbookFixedTabCount` 9): SPELLBOOK_EXPANSION_STUDY.md section 8, "Tab place". The 25 runtime PNGs
+     are copied
      (0644) from that folder's `runtime_x2/` into `assets_dev/engine/icons_x2/` (spellbook
      pages are PNG there, no cook step).
    - **Books and scrolls** (`items.txt`, rows after 2201, copies of the same-place Dark book of each world with
@@ -459,3 +467,10 @@ This file is the hand-off: each phase lists what is done, where, and what is lef
      and MAW ruleset scenarios 87/91 (`maw_dragon_release` and `maw_solo_multishot_carnage_no_flinch` as before;
      `maw_solo_chaining_arrows` and `maw_solo_talent_targets_indoor` failed under four parallel runs and pass alone);
      `tests/scenarios/coop/run.sh` 105/105 with and without `COOP_LINE="40 10 0"`.
+8. **School enchantment** (2026-12-11; brief `summoner_implementation/FOLLOWUP_SCHOOL_ENCHANTS.md`, the full entry in
+   SUMMONER_IMPLEMENTATION.md "School enchantments"). Rings and amulets "of Arcane Magic": Standard's special 74 (half
+   the trained Arcane Magic, `SpecialItemEnchantKind::ArcaneMagic`), MAW's 81 (item power / 4 + 5, at most the trained
+   skill; inspect line "Arcane Magic Skill +N"), rolled as "of Fire Magic" is in both rulesets. Every Arcane spell
+   already reads the skill with its item bonus (`resolveSpellSkill`): Arcane Mark's length, the damage and the other
+   numbers rise with the ring. Tests: `SchoolEnchantTests` (Magic Arrow's damage), `arcane/standard_school_enchant`
+   and `maw_school_enchant` (Arcane Mark 600 s, 900 s with the Standard ring, 1200 s with MAW's at power 20).

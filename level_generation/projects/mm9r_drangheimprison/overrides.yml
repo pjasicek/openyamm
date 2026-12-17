@@ -214,3 +214,7 @@ treasure:
   avoid_near:
     - {name: Interrogator, radius: 600}
     - {name: CookMarker, radius: 800}
+# MM9 monster routes our walkers cannot join, accepted (dungeon/audit.py rail_breaks; rail_check.py 2026-12-17)
+rail_breaks_explained:
+  AITrk363>AITrk362: a crawl duct (ceiling -3482 to -3461 over the floor -3584, 102-123 high) MM9's rails thread; a man-sized walker (128) and the party do not fit
+  AITrk363>AITrk364: a crawl duct (ceiling -3482 to -3461 over the floor -3584, 102-123 high) MM9's rails thread; a man-sized walker (128) and the party do not fit

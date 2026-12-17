@@ -1,0 +1,25 @@
+# Findings of tools/xeen/check_part_gaps.py that a decision keeps: {map, rule, building (a glob), parts, reason}.
+# Printed as `kept`, never failed. Say what would end each.
+- map: d1
+  rule: parts.open_top
+  building: thing:kalindra_*
+  parts: [keep_1, keep_2]
+  reason: "Castle Kalindra's storeys are the phase things kalindra_1..3 (D-30), stacked: the next storey's thing stands
+    on each storey's top (keep_3's roof is flat), so the top is closed in the game though no part of the same thing
+    stands on it"
+- map: d4
+  rule: parts.open_top
+  building: thing:isle_tower
+  parts: [base]
+  reason: "'The ruined tower' (DD-12's gate) is roofless on purpose, a shell of grey stone over the dungeon's door; a
+    roof or the studio's `ruin` walls would end it"
+- map: x3
+  rule: parts.gap
+  building: thing:newcastle_ruin
+  parts: [north_range, west_wall]
+  reason: "Newcastle's ruin: the broken range and its curtain walls stand apart on purpose (the ruin's gaps)"
+- map: x3
+  rule: parts.gap
+  building: thing:newcastle_ruin
+  parts: [north_range, east_wall]
+  reason: "Newcastle's ruin: the broken range and its curtain walls stand apart on purpose (the ruin's gaps)"

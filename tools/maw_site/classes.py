@@ -25,6 +25,7 @@ The hand-kept notes are in class_notes.yml.
 import re
 import sys
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -38,7 +39,7 @@ import teachers  # noqa: E402
 MASTERY_LETTERS = {'B': 'N', 'E': 'E', 'M': 'M', 'G': 'G', '-': '', '': ''}
 WORLD_OF = {'Enroth': 'mm6', 'Antagarich': 'mm7', 'Jadame': 'mm8'}
 CONTINENT_ORDER = ['Enroth', 'Antagarich', 'Jadame', 'Chedian', 'Xeen']
-GROUP_ORDER = {'classic': 0, 'new': 1, 'racial': 2, 'other': 3}
+GROUP_ORDER = {'classic': 0, 'new': 1, 'openyamm': 2, 'racial': 3, 'other': 4}
 RACES = {0: 'Human', 1: 'Vampire', 2: 'Dark Elf', 3: 'Minotaur', 4: 'Troll', 5: 'Dragon', 6: 'Undead', 7: 'Elf',
          8: 'Goblin', 9: 'Dwarf', 10: 'Zombie', 11: 'Lizardfolk'}
 RACE_ENUM = {'Human': 0, 'Vampire': 1, 'DarkElf': 2, 'Minotaur': 3, 'Troll': 4, 'Dragon': 5, 'Undead': 6, 'Elf': 7,
@@ -67,6 +68,30 @@ def class_rows() -> list[dict]:
         if row[3] and row[3] != 'n/u':
             rows.append({'id': int(row[0]), 'kind': T.as_int(row[1]), 'step': T.as_int(row[2]), 'name': row[3]})
     return rows
+
+
+def promotion_lines():
+    return {kind: base for layer in T.class_layers().values() for kind, base in layer['promotion_lines'].items()}
+
+
+@lru_cache(maxsize=1)
+def promotion_pairs():
+    """ClassSkillTable::promotionTargetClassName follows steps within one kind. Wizard to Lich changes kind."""
+    rows = class_rows()
+    names = {(r['kind'], r['step']): r['name'] for r in rows}
+    pairs = defaultdict(list)
+    for kind, base in promotion_lines().items():
+        line = [r for r in rows if r['kind'] == base]
+        for source in line:
+            for target in line:
+                if source['step'] < target['step']:
+                    pairs[key(source['name']), key(target['name'])].append(
+                        [names[kind, source['step']], names[kind, target['step']]])
+    return pairs
+
+
+def layer_promotions(pairs):
+    return [extra for a, b in pairs for extra in promotion_pairs().get((key(a), key(b)), [])]
 
 
 def multipliers() -> dict[int, dict]:
@@ -304,11 +329,16 @@ def build(xeen: dict | None = None) -> dict:
     starting = starting_skills()
     notes = yaml.safe_load((HERE / 'class_notes.yml').read_text())
     maw_kinds = yaml.safe_load((T.MAW / 'data' / 'promotions.yml').read_text())['kinds']
+    # MAW also counts the parent line's final quests even when a quest grants only an honorary award.
+    for kind, base in promotion_lines().items():
+        maw_kinds[kind] = maw_kinds[base]
     quests = promotion_quests(by_name)
     world_promotions = chedian_promotions(by_name)
     if xeen:
         counted = {bit for rule in maw_kinds.values() for bit in (rule.get('xeen') or []) + (rule.get('mid') or [])}
         world_promotions += xeen_promotions(by_name, xeen, counted)
+    for quest in quests + world_promotions:
+        quest['promotes'].update(layer_promotions(quest['promotes'].items()))
 
     classes = []
     for kind, info in notes['kinds'].items():

@@ -131,6 +131,7 @@ def sketch():
     s['heights'] = LD.heights()
     s['heights'].setdefault('nodes', []).append(P.XD25_CUT.nodes())   # D-95: the undercroft stair's cut
     s['heights']['nodes'].append(P.EYRIE_NODES)   # D-219: the eyrie's throat at its floor
+    s['heights']['nodes'].append(LD.FALLS_CHANNEL)   # D-251: the falls' channel through the shelf
     s['water'] = LD.water()
     s['roads'] = LD.roads()
     s['ground'] = LD.ground()

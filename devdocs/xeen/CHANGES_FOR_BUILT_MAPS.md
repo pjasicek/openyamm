@@ -101,3 +101,14 @@ puts it in.
 | ART-6 | XD-17 Shangri-La | Tranquility (12822, naginata; D-249) | the map's chest |
 | ART-7 | P1 | Inferno (12817, flamberge; D-249) | the Fire test's chest |
 | ART-8 | FD-04 | Wyrmcleaver (12815, bardiche; D-249) | the top chest |
+| ART-9 | XD-19 Castle Xeen | Paradox (12553, relic helm; D-255) | Lord Xeen's hoard |
+| ART-10 | DD-15 Great Pyramid | Midnight (12557, relic leather; D-255) | a side chamber's chest |
+| ART-11 | X7 | The Many-Jawed King (12551, relic two-handed mace; D-255) | the hydra ground's chest, among the bones |
+| ART-12 | P2 | Zephyr (12560, artifact boots; D-255) | the Air test's chest |
+| ART-13 | P4 | Permafrost (12561, relic boots; D-255) | the Water test's chest |
+
+The fourth delivery (U-24, D-255) adds ART-9 to ART-13 on the same terms. D1's next pass also wires Yog's death (the
+Sardaj chief, talking actor 4953) to `XeenQuests.hook("q-d12.yog")`: Warbound (12558) is given once on Q-D12's violent
+route, by that death or by burning the camp (`q-d12.camp`, already wired), whichever comes first. Done in D1's pass of
+2026-12-17 (lane `xeen-p11`): `evt:yog_death` in `d1/gen.py` polls his row's death (the event's legacy monster id, a
+row less than 11103); `tests/scenarios/xeen/d1_yog_death_warbound.yml` checks nothing fires while he lives.

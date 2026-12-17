@@ -5,6 +5,7 @@
 #include "engine/Utf8Text.h"
 #include "game/ui/CalendarText.h"
 #include "game/items/InventoryBags.h"
+#include "game/ui/GameplayHiveMind.h"
 #include "game/ui/GameplayStatisticsScreen.h"
 #include "game/ui/InventoryBagOverview.h"
 #include "game/ui/CharacterDollLayout.h"
@@ -3401,6 +3402,12 @@ void GameplayPartyOverlayRenderer::renderQuickReferenceOverlay(GameplayScreenRun
     if (context.quickReferenceScreenStateReadOnly().page == GameplayUiController::QuickReferencePage::Statistics)
     {
         GameplayStatisticsScreen::render(context, width, height);
+        return;
+    }
+
+    if (context.quickReferenceScreenStateReadOnly().page == GameplayUiController::QuickReferencePage::HiveMind)
+    {
+        GameplayHiveMind::render(context, width, height);
         return;
     }
 
@@ -9827,6 +9834,8 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
     const bool implantsOverlayShown =
         characterScreen.dollImplantsOverlayOpen && pCharacter != nullptr && pCharacter->showsImplantSockets();
     const bool hideHelmets = context.settingsSnapshot().hideHelmets;
+    // Either overlay switches the doll from the cached composite to its layers. The jewelry panel is translucent, so
+    // the hands still draw under it as in vanilla; only the implants picture keeps the bare torso.
     const bool dollOverlayOpen = characterScreen.dollJewelryOverlayOpen || implantsOverlayShown;
     const bool useNativePaperdollComposite =
         !isAdventurersInnRoster
@@ -10820,7 +10829,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
         }
 
         if (normalizedLayoutId == "characterdollrighthand"
-            && !dollOverlayOpen
+            && !implantsOverlayShown
             && pCharacterDollEntry != nullptr
             && pCharacterDollType != nullptr)
         {
@@ -10839,7 +10848,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
         }
 
         if (normalizedLayoutId == "characterdolllefthand"
-            && !dollOverlayOpen
+            && !implantsOverlayShown
             && pCharacterDollEntry != nullptr
             && pCharacterDollType != nullptr)
         {
@@ -10878,7 +10887,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
         }
 
         if (normalizedLayoutId == "characterdollrighthandfingers"
-            && !dollOverlayOpen
+            && !implantsOverlayShown
             && pCharacterDollEntry != nullptr
             && pCharacterDollType != nullptr
             && (pMainHandItem != nullptr || offHandWeaponGripAbove))

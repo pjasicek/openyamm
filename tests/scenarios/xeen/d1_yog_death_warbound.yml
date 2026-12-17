@@ -1,0 +1,37 @@
+# D-255 on D1 (CHANGES_FOR_BUILT_MAPS "Held artifact chests", wired 2026-12-17): Yog's death runs Q-D12's yog hook
+# (hostile, done) and through it the warbound hook (Warbound once). The poll (evt:yog_death) names Yog by the event's
+# legacy monster id, a row less than his stats row 11103: the first wiring passed 11103, matched no actor and fired on
+# arrival, so Yog was hostile before anyone spoke to him. Yog is the one actor of his row.
+#   build/game/openyamm --headless-run-scenario tests/scenarios/xeen/d1_yog_death_warbound.yml --scenario-no-color
+id: xeen.d255.d1_yog_death_warbound
+title: "D-255: Yog's death on D1 runs q-d12.yog and gives Warbound once, not before"
+world: xeen
+mode: faithful
+tags: [xeen, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_d1.odm
+      party:
+        gold: 200
+        food: 20
+        members:
+          - {name: Brokk, class: Crusader, level: 37, skills: [], equipment: {}}
+          - {name: Hild, class: Priest, level: 37, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 4, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  # Several polls with Yog alive (every game minute): nothing fires.
+  - advance_runtime: {seconds: 30, present_dialogs: true}
+  - assert: {qbit_clear: [113242, 113243, 113246]}
+  # Before Yog in the Sardaj camp (D1's walk talks to him from here), he is struck down (by: monster: the party may not hit a peaceful actor).
+  - set_pose: {map: xeen_d1.odm, x: 12800, y: 19866, z: 1536, yaw: 0.0, pitch: 0.0}
+  - advance_runtime: {seconds: 0.5}
+  - damage_actor: {all: true, monster_ids: [11103], amount: 100000000, by: monster}
+  - assert:
+      actor_count: {monster_id: 11103, max: 0}
+  - advance_runtime: {seconds: 30, present_dialogs: true}
+  - play_lua:
+      source: |
+        for _, bit in ipairs({113242, 113243, 113246}) do
+          if not qbit(bit) then error("q-d12 bit " .. bit .. " not set after Yog's death") end
+        end

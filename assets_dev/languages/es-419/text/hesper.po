@@ -1318,11 +1318,6 @@ msgid "Brood Heart"
 msgstr "Corazón de la Prole"
 
 # imported from hesper.po
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
-msgid "Cerberus"
-msgstr "Cerbero"
-
-# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr "Tres Mandíbulas"
@@ -1522,11 +1517,6 @@ msgstr "Lóbrego Portador de Prole"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
 msgid "Kreegan Drudge"
 msgstr "Peón Kreegan"
-
-# machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
-msgid "Pit Lord"
-msgstr "Señor del Abismo"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
@@ -2607,11 +2597,6 @@ msgstr ""
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:583
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr "El Hinchado reventó. La mayor parte quedó encima de ustedes."
-
-# machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
-msgid "Directives"
-msgstr "Directivas"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:60

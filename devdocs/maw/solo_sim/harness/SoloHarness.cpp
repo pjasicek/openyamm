@@ -25,6 +25,10 @@
 #include "game/rules/GameRules.h"
 #include "game/rules/CraftingRules.h"
 #include "game/rules/maw/MawCharacterSheet.h"
+#include "game/gameplay/SummonerPetRuntime.h"
+#include "game/party/SummonerPets.h"
+#include "game/rules/MonsterRules.h"
+#include "game/rules/SummoningSpellRules.h"
 
 #include <yaml-cpp/yaml.h>
 
@@ -43,6 +47,13 @@ using namespace OpenYAMM::Game;
 
 namespace
 {
+// The recovery ticks mawPowerReport's melee, bow and spell rates are per (calcPowerVitality's DPS1: per 100 ticks
+// since the MAW sync of 2026-12-06, 630c7712a7; per 60 before). Each row says it as `power_unit_ticks` beside the raw
+// delays (`*_ticks`), and the fight scripts turn a rate into a blow with them (scripts/power_unit.py), whose check
+// measures the unit again through the attack resolver (the report's melee rate against the resolver's mean blow) and
+// stops the run when the two disagree.
+constexpr int MawPowerUnitTicks = 100;
+
 std::vector<const ItemDefinition *> baseItems(const ItemTable &items, const MawItemData &itemData,
     std::initializer_list<const char *> equipStats, const std::string &skill)
 {
@@ -456,6 +467,15 @@ TEST_CASE("solo harness")
                 else if (merit == "spell")
                 {
                     dps = rep.spell * std::sqrt(std::max(1, Party::effectiveMaximumSpellPoints(h)));
+                }
+                else if (merit == "summoner")
+                {
+                    // A Summoner: its own spells count, but most of its damage and its armour are the pets, which
+                    // grow with Intellect (damage) and Personality (HP) by pets.yml's MAW factor.
+                    const CharacterSheetSummary s =
+                        GameMechanics::buildCharacterSheetSummary(h, &items, pStdTable, pSpecialTable);
+                    dps = std::sqrt(std::max(1e-6, rep.spell * std::sqrt(std::max(1, Party::effectiveMaximumSpellPoints(h)))))
+                        * (1 + s.intellect.actual / 1000.0) * (1 + s.personality.actual / 1000.0);
                 }
                 else if (merit == "breath")
                 {
@@ -938,6 +958,7 @@ TEST_CASE("solo harness")
 
         // The quick spell's cost and recovery as the rules charge them; Meditation's SP a second (no auras held).
         int spellCost = 0;
+        int spellRecoveryTicks = 0;
         double spellRecovery = 0;
         if (!hero.quickSpellName.empty())
         {
@@ -956,7 +977,8 @@ TEST_CASE("solo harness")
                 cast.partyCount = partyCount;
                 const SpellMasteryNumbers numbers = spellNumbersAtMastery(*pSpell, cast.mastery);
                 spellCost = rules.gameRules().spells.manaCost(cast, numbers.manaCost);
-                spellRecovery = rules.gameRules().spells.recoveryTicks(cast, numbers.recoveryTicks) / 60.0;
+                spellRecoveryTicks = rules.gameRules().spells.recoveryTicks(cast, numbers.recoveryTicks);
+                spellRecovery = spellRecoveryTicks / 60.0;
             }
         }
         // The healing spells the character knows (the party reference's healer): [amount, SP, recovery in seconds].
@@ -1008,6 +1030,198 @@ TEST_CASE("solo harness")
                                                                                        : SkillMastery::None,
             model.mana(std::pow(meditationSkill, 1.4) / 2), Party::effectiveMaximumSpellPoints(hero));
 
+        // The Marksman calibration (case field `marksman_probe`, proposals/MARKSMAN_BLASTER_RESULTS.md): the bow's arrow
+        // (`mk_bow`) and the shot of each listed blaster held in the main hand (`mk_<item id>`, the bow kept in its
+        // slot as today's rules allow), each through MAW's attack resolver against the B-tier target as
+        // [mean damage of a landed projectile, the part from enchantments, auras and artifacts (the resolver with a
+        // zero roll), recovery in seconds, projectiles a shot, hit chance, roll minimum, roll maximum, weapon skill].
+        // The character is restored afterwards.
+        std::ostringstream probeOut;
+        if (c["marksman_probe"])
+        {
+            const Character savedHero = hero;
+            const auto probe = [&](const std::string &name, CharacterAttackMode mode)
+            {
+                party.refreshDerivedState();
+                Character &shooter = *party.member(0);
+                const CharacterAttackProfile shot =
+                    GameMechanics::buildCharacterAttackProfile(shooter, &items, &dataLoader.getSpellTable());
+                const auto mean = [&](int minimum, int maximum, double &recovery)
+                {
+                    std::mt19937 probeRng(12345);
+                    double total = 0;
+                    recovery = 0;
+                    const int count = 4000;
+                    for (int i = 0; i < count; ++i)
+                    {
+                        CharacterAttackResult attack;
+                        attack.mode = mode;
+                        attack.canAttack = true;
+                        attack.hit = true;
+                        attack.attackBonus = shot.rangedAttackBonus.value_or(0);
+                        CharacterAttackOnMonster context;
+                        context.pCharacter = &shooter;
+                        context.pItemTable = &items;
+                        context.pStandardItemEnchantTable = pStd;
+                        context.pSpecialItemEnchantTable = pSpecial;
+                        context.minimumDamage = minimum;
+                        context.maximumDamage = maximum;
+                        context.pTargetFacts = &target;
+                        context.targetCurrentHp = target.maxHp;
+                        context.monstersNearTarget = 1;
+                        context.partyCount = partyCount;
+                        context.pRng = &probeRng;
+                        rules.gameRules().combat.resolveCharacterAttack(attack, context);
+                        total += attack.damage + attack.rulesElementalDamage.total();
+                        recovery += attack.recoverySeconds;
+                    }
+                    recovery /= count;
+                    return total / count;
+                };
+                double recovery = 0;
+                double unused = 0;
+                const double perHit = mean(shot.rangedMinDamage, shot.rangedMaxDamage, recovery);
+                const double addOn = mean(0, 0, unused);
+                const std::string skill = mode == CharacterAttackMode::Blaster ? "Blaster" : "Bow";
+                const CharacterSkill *pSkill = shooter.findSkill(skill);
+                probeOut << ",\"mk_" << name << "\":[" << perHit << "," << addOn << "," << recovery << ","
+                         << int(shot.rangedProjectileCount) << ","
+                         << mawPartyHitChance(shot.rangedAttackBonus.value_or(0), monsterLevel,
+                                rules.blessHitSkill(shooter), model)
+                         << "," << shot.rangedMinDamage << "," << shot.rangedMaxDamage << ","
+                         << (pSkill != nullptr ? int(pSkill->level) : 0) << "]";
+            };
+            if (party.equippedItem(0, EquipmentSlot::Bow))
+            {
+                probe("bow", CharacterAttackMode::Bow);
+            }
+            for (const YAML::Node &blasterNode : c["marksman_probe"])
+            {
+                const uint32_t blasterId = blasterNode.as<uint32_t>();
+                InventoryItem blaster = ItemGenerator::makeInventoryItem(blasterId, items, ItemGenerationMode::Generic);
+                blaster.identified = true;
+                std::optional<InventoryItem> displaced;
+                if (party.tryEquipItemOnMember(0, EquipmentSlot::MainHand, blaster, std::nullopt, false, displaced))
+                {
+                    probe(std::to_string(blasterId), CharacterAttackMode::Blaster);
+                }
+                else
+                {
+                    warnings << "blaster " << blasterId << " refused (" << party.lastStatus() << "); ";
+                }
+                *party.member(0) = savedHero;
+            }
+            *party.member(0) = savedHero;
+            party.refreshDerivedState();
+            *party.member(0) = savedHero;
+        }
+
+        // A Summoner (case field `summoner`): its pets' numbers by the real rules (pets.yml through computePetNumbers,
+        // MAW's anchor at the case's party size, as SummonerPetRuntime computes them), the Summoning spells' amounts
+        // (SummoningSpellRules) and every Summoning spell's cost and recovery as MAW charges them. Each pet entry is
+        // [monster row, HP, damage of a blow, armour class]; 0 HP where the mastery has no such pet. A party case's
+        // `party_summoners` (its Summoners, gen_pool.py) goes to the ruleset's extra_summoner_share.
+        std::ostringstream summonerOut;
+        if (c["summoner"].as<bool>(false) && dataLoader.getSummonerPetTable() != nullptr)
+        {
+            const SummonerPetTable &petTable = *dataLoader.getSummonerPetTable();
+            const CharacterSkill *pSummoning = hero.findSkill("Summoning");
+            const SkillMastery mastery = pSummoning != nullptr ? pSummoning->mastery : SkillMastery::None;
+            const int summoningSkill =
+                pSummoning != nullptr ? std::max(0, int(pSummoning->level) + hero.skillBonus("Summoning")) : 0;
+            const int summonerLevel = std::max(1, int(hero.level));
+            const SummonedPetAnchor petAnchor =
+                rules.gameRules().monsters.petAnchor(summonerLevel, partyCount).value_or(SummonedPetAnchor{});
+            const SummoningSpell::Numbers &spellNumbers = SummoningSpell::numbers(true);
+            const auto petEntry = [&](const char *pName, SummonedPetKind role, int16_t monsterId, SkillMastery petMastery,
+                                      bool pair, double share)
+            {
+                PetScalingInput input;
+                input.maw = true;
+                input.summonerLevel = summonerLevel;
+                input.skillLevel = summoningSkill;
+                input.mastery = petMastery;
+                input.intellect = sheet.intellect.actual;
+                input.personality = sheet.personality.actual;
+                input.kind = role;
+                input.pair = pair;
+                input.timed = share != 1.0;
+                input.anchor = petAnchor;
+                input.recoveryScale = 1.0;
+                input.summoners = std::max(1, c["party_summoners"].as<int>(1));
+                const PetNumbers numbers = computePetNumbers(petTable, input);
+                const bool exists = monsterId != 0 && mastery != SkillMastery::None;
+                summonerOut << ",\"" << pName << "_protection\":" << numbers.protectionPercent
+                            << ",\"" << pName << "_regen\":" << numbers.regenPerSecond * share;
+                summonerOut << ",\"" << pName << "\":[" << monsterId << "," << (exists ? std::max(1, int(std::lround(numbers.maxHp * share))) : 0)
+                            << "," << (exists ? std::max(1, int(std::lround(numbers.damage * share))) : 0) << ","
+                            << numbers.armorClass << "]";
+            };
+            for (const SummonedPetKind role : {SummonedPetKind::Beast, SummonedPetKind::Fiend})
+            {
+                const std::string name = role == SummonedPetKind::Beast ? "beast" : "fiend";
+                petEntry(name.c_str(), role, petTable.poolMonster(role, mastery), mastery, false, 1.0);
+                petEntry((name + "_pair").c_str(), role, petTable.poolMonster(role, mastery), mastery, true, 1.0);
+                petEntry(("swarm_" + name).c_str(), role,
+                    mastery >= SkillMastery::Master ? petTable.lowestPoolMonster(role) : int16_t(0),
+                    SkillMastery::Normal, false, spellNumbers.swarmShare);
+                petEntry(("champion_" + name).c_str(), role,
+                    mastery >= SkillMastery::Grandmaster ? petTable.championMonster(role) : int16_t(0),
+                    SkillMastery::Grandmaster, false, spellNumbers.championShare);
+            }
+            const double statFactor = petStatFactor(petTable, true, sheet.intellect.actual, sheet.personality.actual);
+            // Ward and Mend as the cast gives them: the anchor HP at the MAW row's level scale, its skill percent and
+            // the mastery's step (pets.yml mastery_step, since 2026-12-12).
+            const double spellAnchorHp = petAnchor.hp * petTable.maw.levelFactor(summonerLevel);
+            const double spellStep = petTable.masteryStep[SummoningSpell::masteryIndex(mastery)];
+            const double spellSkillPercent = petTable.maw.skillPercent.value_or(petTable.skillPercent);
+            summonerOut << ",\"mastery\":" << int(mastery) << ",\"skill\":" << summoningSkill
+                        << ",\"anchor_hp\":" << petAnchor.hp << ",\"anchor_dmg\":" << petAnchor.damage
+                        << ",\"anchor_ac\":" << petAnchor.armorClass
+                        << ",\"ward\":" << SummoningSpell::anchoredAmount(spellNumbers.wardShare * spellStep, spellAnchorHp,
+                               summoningSkill, spellSkillPercent, statFactor)
+                        << ",\"ward_s\":" << spellNumbers.wardSeconds
+                        << ",\"mend\":" << SummoningSpell::anchoredAmount(spellNumbers.mendShare * spellStep, spellAnchorHp,
+                               summoningSkill, spellSkillPercent, statFactor)
+                        << ",\"empower_s\":" << SummoningSpell::empowerSeconds(spellNumbers, summoningSkill)
+                        << ",\"empower_pct\":" << SummoningSpell::empowerDamagePercent(spellNumbers, mastery)
+                        << ",\"link_pct\":" << SummoningSpell::spiritLinkPercent(spellNumbers, mastery)
+                        << ",\"link_s\":" << spellNumbers.spiritLinkSeconds
+                        << ",\"swarm_s\":" << spellNumbers.swarmSeconds << ",\"swarm_n\":" << spellNumbers.swarmCount
+                        << ",\"champion_s\":" << spellNumbers.championSeconds
+                        << ",\"reserve_pct\":" << petTable.maw.reservePercent
+                        << ",\"pet_cooldown_s\":" << petTable.maw.cooldownSeconds
+                        << ",\"pet_res_bonus\":"
+                        << petTable.resistanceBonus(rules.gameRules().monsters.petRulesetRow(), mastery)
+                        << ",\"party_summoners\":" << std::max(1, c["party_summoners"].as<int>(1))
+                        << ",\"pair_share\":" << petTable.grandmasterPairShare << ",\"spells\":{";
+            bool firstSpell = true;
+            for (uint32_t spellId = 144; spellId <= 154; ++spellId)
+            {
+                const SpellEntry *pSpell = dataLoader.getSpellTable().findById(int(spellId));
+                if (pSpell == nullptr)
+                {
+                    continue;
+                }
+                CharacterSpellCast cast;
+                cast.pCaster = &hero;
+                cast.pItemTable = &items;
+                cast.pStandardItemEnchantTable = pStd;
+                cast.pSpecialItemEnchantTable = pSpecial;
+                cast.pSpell = pSpell;
+                cast.mastery = mastery == SkillMastery::None ? SkillMastery::Normal : mastery;
+                cast.skillLevel = summoningSkill;
+                cast.partyCount = partyCount;
+                const SpellMasteryNumbers numbers = spellNumbersAtMastery(*pSpell, cast.mastery);
+                summonerOut << (firstSpell ? "" : ",") << "\"" << spellId << "\":["
+                            << rules.gameRules().spells.manaCost(cast, numbers.manaCost) << ","
+                            << rules.gameRules().spells.recoveryTicks(cast, numbers.recoveryTicks) / 60.0 << ","
+                            << (hero.knowsSpell(spellId) ? 1 : 0) << "]";
+                firstSpell = false;
+            }
+            summonerOut << "}";
+        }
+
         std::ostringstream line;
         line.precision(6);
         line << "{\"id\":\"" << c["id"].as<std::string>() << "\",\"class\":\"" << hero.className << "\",\"race\":"
@@ -1022,6 +1236,8 @@ TEST_CASE("solo harness")
              << ",\"spell_dps\":" << report.spell << ",\"vitality\":" << report.vitality
              << ",\"melee_delay_s\":" << meleeDelay.delay / 60.0 << ",\"melee_mult\":" << meleeDelay.damageMultiplier
              << ",\"bow_delay_s\":" << bowDelay.delay / 60.0
+             << ",\"power_unit_ticks\":" << MawPowerUnitTicks << ",\"melee_delay_ticks\":" << meleeDelay.delay
+             << ",\"bow_delay_ticks\":" << bowDelay.delay << ",\"spell_recovery_ticks\":" << spellRecoveryTicks
              << ",\"emp_melee_per_attack\":" << meleePerAttack << ",\"emp_melee_recovery\":" << meleeRecovery
              << ",\"breath_per_attack\":" << breathPerAttack << ",\"breath_recovery\":" << breathRecovery
              << ",\"prof_min\":" << profile.meleeMinDamage << ",\"prof_max\":" << profile.meleeMaxDamage
@@ -1047,7 +1263,7 @@ TEST_CASE("solo harness")
                     * model.legendaryDamageTaken(std::max(1.0, rules.state().totalLevel()) + 1)
              << ",\"craft\":\"" << craftLog.str() << "\""
              << ",\"seraph_heal\":" << mawSeraphBodyHeal(rules, hero, party)
-             << ",\"shaman_heal\":" << mawShamanBodyHeal(hero)
+             << ",\"shaman_heal\":" << mawShamanBodyHeal(rules, hero)
              << ",\"mon_hp_b\":" << model.monsterHealth(monsterLevel)
              << ",\"mon_dmg_b\":" << model.monsterDamage(monsterLevel)
              << ",\"mon_dmg_b_phys\":" << model.monsterDamage(monsterLevel, MawDamageClass::Physical)
@@ -1094,6 +1310,8 @@ TEST_CASE("solo harness")
         }
         std::string warningText = warnings.str();
         std::replace(warningText.begin(), warningText.end(), '"', '\'');
+        line << summonerOut.str();
+        line << probeOut.str();
         line << ",\"warnings\":\"" << warningText << "\"}";
         out << line.str() << "\n";
         bindGameRules(nullptr);
@@ -1136,5 +1354,255 @@ TEST_CASE("solo caps")
             std::cout << "HPSP " << cls << " hpBase " << pEntry->baseHealth << " hpPerLevel " << int(pEntry->healthPerLevel)
                       << " spBase " << pEntry->baseMana << " spPerLevel " << int(pEntry->manaPerLevel) << "\n";
         }
+    }
+}
+
+// The Standard table (SUMMONER_RESULTS.md, "Standard"): a character of each spec case under Standard's rules (no
+// ruleset; every layer loads, the Summoner's included) against the median monster of its level (the pets' own
+// Standard anchor: the monster table's median HP, first attack per 100 recovery ticks and armour at that level). One
+// JSON row per case: HP, armour, the chance such a monster lands a hit (GameMechanics::monsterAttackHitsArmorClass)
+// and the effective HP (HP over it); the melee and bow damage a second (the attack profile's average blow, its hit
+// chance against the monster's armour, its recovery), the best known spell's (spellDamagePreview's average over its
+// recovery; spell points a second); for a Summoner its pets as SummonerPetRuntime makes them under Standard (beast,
+// fiend, the Grandmaster pair: [row, HP, blow, armour, damage a second, effective HP]).
+TEST_CASE("standard table")
+{
+    const char *pSpec = std::getenv("SOLO_SPEC");
+    const char *pOut = std::getenv("SOLO_OUT");
+    REQUIRE(pSpec != nullptr);
+    REQUIRE(pOut != nullptr);
+    const YAML::Node spec = YAML::LoadFile(pSpec);
+    Engine::AssetFileSystem assetFileSystem;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", Engine::AssetScaleTier::X1, "mm8"));
+    GameDataLoader dataLoader = {};
+    REQUIRE(dataLoader.loadCommonForGameplay(assetFileSystem));
+    const ItemTable &items = dataLoader.getItemTable();
+    const StandardItemEnchantTable *pStd = &dataLoader.getStandardItemEnchantTable();
+    const SpecialItemEnchantTable *pSpecial = &dataLoader.getSpecialItemEnchantTable();
+    const GameRules &standard = standardGameRules();
+    bindGameRules(&standard);
+    const SummonerPetTable *pPets = dataLoader.getSummonerPetTable();
+    std::ofstream out(pOut);
+    // Expected chances of the game's two armour rolls.
+    const auto monsterHits = [](int armorClass, int level)
+    {
+        const double bound = std::max(1, std::max(0, armorClass) + 2 * std::max(0, level) + 10);
+        return std::max(0.0, bound - (std::max(0, armorClass) + 5)) / bound;
+    };
+    const auto characterHits = [](int armorClass, int attackBonus)
+    {
+        const double bound = std::max(1, std::max(0, armorClass) + 2 * attackBonus + 30);
+        return std::clamp((bound - (std::max(0, armorClass) + 15)) / bound, 0.0, 1.0);
+    };
+    // The share of a blow a monster's resistance leaves under Standard (GameMechanics::resolveMonsterIncomingDamage:
+    // up to four halvings, each at resistance / (resistance + 30); 200 is immune).
+    const auto resistedShare = [](int resistance)
+    {
+        if (resistance >= 200)
+        {
+            return 0.0;
+        }
+        const double halve = std::max(0, resistance) / double(std::max(0, resistance) + 30);
+        double share = 0.0;
+        double reach = 1.0;
+        for (int roll = 0; roll < 4; ++roll)
+        {
+            share += reach * (1.0 - halve) / double(1 << roll);
+            reach *= halve;
+        }
+        return share + reach / 16.0;
+    };
+
+    for (const YAML::Node &c : spec["cases"])
+    {
+        Party party;
+        party.setItemTable(&items);
+        party.setCharacterDollTable(&dataLoader.getCharacterDollTable());
+        party.setClassSkillTable(&dataLoader.getClassSkillTable());
+        party.setClassMultiplierTable(&dataLoader.getClassMultiplierTable());
+        party.setItemEnchantTables(pStd, pSpecial);
+        party.setRules(&standard);
+        std::ostringstream warnings;
+        Character member = {};
+        member.name = c["id"].as<std::string>();
+        member.className = c["class"].as<std::string>();
+        member.raceId = c["race"].as<uint32_t>(0);
+        member.level = c["level"].as<uint32_t>();
+        member.experience = member.level > 1 ? standard.experience.experienceForNextLevel(member.level - 1) : 0;
+        const YAML::Node stats = c["stats"];
+        member.might = stats["might"].as<uint32_t>(15);
+        member.intellect = stats["intellect"].as<uint32_t>(15);
+        member.personality = stats["personality"].as<uint32_t>(15);
+        member.endurance = stats["endurance"].as<uint32_t>(15);
+        member.accuracy = stats["accuracy"].as<uint32_t>(15);
+        member.speed = stats["speed"].as<uint32_t>(15);
+        member.luck = stats["luck"].as<uint32_t>(15);
+        for (const auto &entry : c["skills"])
+        {
+            const std::string name = canonicalSkillName(entry.first.as<std::string>());
+            const uint32_t cap =
+                uint32_t(dataLoader.getClassSkillTable().getEffectiveCap(member.className, member.raceId, name));
+            uint32_t mastery = entry.second[1].as<uint32_t>();
+            if (cap == 0)
+            {
+                warnings << name << " not learnable; ";
+                continue;
+            }
+            if (mastery > cap)
+            {
+                warnings << name << " mastery " << mastery << ">cap " << cap << "; ";
+                mastery = cap;
+            }
+            member.skills[name] = {name, entry.second[0].as<uint32_t>(), SkillMastery(mastery)};
+        }
+        for (const SpellEntry &spell : dataLoader.getSpellTable().entries())
+        {
+            const std::optional<std::string> school =
+                spell.id > 0 ? resolveMagicSkillName(uint32_t(spell.id)) : std::nullopt;
+            const CharacterSkill *pSkill = school ? member.findSkill(*school) : nullptr;
+            if (pSkill != nullptr && pSkill->mastery >= spell.requiredMastery)
+            {
+                member.learnSpell(uint32_t(spell.id));
+            }
+        }
+        GameMechanics::refreshCharacterBaseResources(member, true, &dataLoader.getClassMultiplierTable());
+        Party::Snapshot snapshot = party.snapshot();
+        snapshot.members = {member};
+        snapshot.activeMemberIndex = 0;
+        snapshot.characterBuffs = {};
+        party.restoreSnapshot(snapshot);
+        static const std::vector<std::pair<std::string, EquipmentSlot>> Slots = {{"main_hand", EquipmentSlot::MainHand},
+            {"off_hand", EquipmentSlot::OffHand}, {"bow", EquipmentSlot::Bow}, {"armor", EquipmentSlot::Armor},
+            {"helm", EquipmentSlot::Helm}, {"boots", EquipmentSlot::Boots}};
+        for (const auto &entry : (c["items"] ? c["items"] : YAML::Node(YAML::NodeType::Map)))
+        {
+            const std::string slotName = entry.first.as<std::string>();
+            InventoryItem item =
+                ItemGenerator::makeInventoryItem(entry.second.as<uint32_t>(), items, ItemGenerationMode::Generic);
+            item.identified = true;
+            bool placed = false;
+            for (const auto &[name, slot] : Slots)
+            {
+                std::optional<InventoryItem> displaced;
+                if (name == slotName && party.tryEquipItemOnMember(0, slot, item, std::nullopt, true, displaced))
+                {
+                    placed = true;
+                }
+            }
+            if (!placed)
+            {
+                warnings << "equip refused " << slotName << "; ";
+            }
+        }
+        party.refreshDerivedState();
+        Character &hero = *party.member(0);
+        const int level = int(hero.level);
+        const MonsterTable &monsters = dataLoader.getMonsterTable();
+        const SummonedPetAnchor anchor = pPets != nullptr ? pPets->standardAnchor(monsters, level) : SummonedPetAnchor{};
+        const CharacterSheetSummary sheet = GameMechanics::buildCharacterSheetSummary(hero, &items, pStd, pSpecial);
+        const CharacterAttackProfile profile =
+            GameMechanics::buildCharacterAttackProfile(hero, &items, &dataLoader.getSpellTable());
+        const int hp = Party::effectiveMaximumHealth(hero);
+        const int sp = Party::effectiveMaximumSpellPoints(hero);
+        const int armor = sheet.armorClass.actual;
+        const double hitOnMe = monsterHits(armor, level);
+        // The monster's damage a second on the character: its blow per 100 recovery ticks, ticks at 60 a second.
+        const double monsterDps = anchor.damage * 60.0 / 100.0 * hitOnMe;
+        const auto attackDps = [&](bool can, int minimum, int maximum, int bonus, double recovery)
+        {
+            return can ? (minimum + maximum) / 2.0 * characterHits(int(anchor.armorClass), bonus)
+                    / std::max(0.1, recovery)
+                       : 0.0;
+        };
+        const double meleeDps = attackDps(profile.canMelee, profile.meleeMinDamage, profile.meleeMaxDamage,
+            profile.meleeAttackBonus, profile.meleeRecoverySeconds);
+        const double bowDps = attackDps(profile.hasBow, profile.rangedMinDamage, profile.rangedMaxDamage,
+            profile.rangedAttackBonus.value_or(0), profile.rangedRecoverySeconds);
+        std::string bestSpell;
+        double spellDps = 0, spellSpPerSecond = 0;
+        for (const YAML::Node &name : (c["spells"] ? c["spells"] : YAML::Node(YAML::NodeType::Sequence)))
+        {
+            const SpellEntry *pSpell = dataLoader.getSpellTable().findByName(name.as<std::string>());
+            if (pSpell == nullptr || !hero.knowsSpell(uint32_t(pSpell->id)))
+            {
+                continue;
+            }
+            const std::optional<std::string> school = resolveMagicSkillName(uint32_t(pSpell->id));
+            const CharacterSkill *pSchool = school ? hero.findSkill(*school) : nullptr;
+            CharacterSpellCast cast;
+            cast.pCaster = &hero;
+            cast.pItemTable = &items;
+            cast.pStandardItemEnchantTable = pStd;
+            cast.pSpecialItemEnchantTable = pSpecial;
+            cast.pSpell = pSpell;
+            cast.mastery = pSchool != nullptr ? pSchool->mastery : SkillMastery::Normal;
+            cast.skillLevel = pSchool != nullptr ? pSchool->level + hero.skillBonus(*school) : 0;
+            cast.partyCount = 1;
+            const SpellMasteryNumbers numbers = spellNumbersAtMastery(*pSpell, cast.mastery);
+            const std::optional<SpellDamagePreview> preview = standard.combat.spellDamagePreview(cast);
+            const double recovery = standard.spells.recoveryTicks(cast, numbers.recoveryTicks) / 60.0;
+            const double dps = preview ? preview->average / std::max(0.1, recovery) : 0.0;
+            if (dps > spellDps)
+            {
+                spellDps = dps;
+                bestSpell = pSpell->name;
+                spellSpPerSecond = standard.spells.manaCost(cast, numbers.manaCost) / std::max(0.1, recovery);
+            }
+        }
+        std::ostringstream line;
+        line << "{\"id\":\"" << c["id"].as<std::string>() << "\",\"class\":\"" << hero.className << "\",\"level\":"
+             << level << ",\"hp\":" << hp << ",\"sp\":" << sp << ",\"ac\":" << armor << ",\"hit_on_me\":" << hitOnMe
+             << ",\"ehp\":" << hp / std::max(1e-6, hitOnMe) << ",\"monster_dps\":" << monsterDps
+             << ",\"melee_dps\":" << meleeDps << ",\"bow_dps\":" << bowDps << ",\"spell\":\"" << bestSpell
+             << "\",\"spell_dps\":" << spellDps << ",\"spell_sp_s\":" << spellSpPerSecond
+             << ",\"anchor\":[" << anchor.hp << "," << anchor.damage << "," << anchor.armorClass << "]";
+        const CharacterSkill *pSummoning = hero.findSkill("Summoning");
+        if (pPets != nullptr && pSummoning != nullptr)
+        {
+            const int skill = int(pSummoning->level) + hero.skillBonus("Summoning");
+            const auto pet = [&](const char *pName, SummonedPetKind role, bool pair)
+            {
+                const int16_t monsterId = pPets->poolMonster(role, pSummoning->mastery);
+                const MonsterTable::MonsterStatsEntry *pRow = monsterId != 0 ? monsters.findStatsById(monsterId) : nullptr;
+                if (pRow == nullptr)
+                {
+                    line << ",\"" << pName << "\":null";
+                    return;
+                }
+                PetScalingInput input;
+                input.maw = false;
+                input.summonerLevel = level;
+                input.skillLevel = skill;
+                input.mastery = pSummoning->mastery;
+                input.intellect = sheet.intellect.actual;
+                input.personality = sheet.personality.actual;
+                input.kind = role;
+                input.pair = pair;
+                input.anchor = anchor;
+                input.recoveryScale = std::max(30, pRow->recovery) / 100.0;
+                const PetNumbers numbers = computePetNumbers(*pPets, input);
+                const double interval = std::max(30, pRow->recovery) / 60.0;
+                // Beast melee skips the armour roll. Attacks against pets still use their summoner's level.
+                const double hit = role == SummonedPetKind::Beast
+                    ? 1.0 : monsterHits(int(anchor.armorClass), pRow->level);
+                const double dps = numbers.damage * hit / interval;
+                const int resistance = petBodyResistance(
+                    pRow->physicalResistance, pPets->resistanceBonus(standard.monsters.petRulesetRow(),
+                    pSummoning->mastery));
+                const double ehp = numbers.maxHp
+                    / std::max(1e-6, monsterHits(numbers.armorClass, level) * resistedShare(resistance));
+                line << ",\"" << pName << "\":[" << monsterId << "," << numbers.maxHp << "," << numbers.damage << ","
+                     << numbers.armorClass << "," << dps << "," << ehp << "]";
+            };
+            line << ",\"mastery\":" << int(pSummoning->mastery) << ",\"skill\":" << skill << ",\"pet_res_bonus\":"
+                 << pPets->resistanceBonus(standard.monsters.petRulesetRow(), pSummoning->mastery);
+            pet("beast", SummonedPetKind::Beast, false);
+            pet("fiend", SummonedPetKind::Fiend, false);
+            pet("beast_pair", SummonedPetKind::Beast, true);
+            pet("fiend_pair", SummonedPetKind::Fiend, true);
+        }
+        line << ",\"warnings\":\"" << warnings.str() << "\"}";
+        out << line.str() << "\n";
     }
 }

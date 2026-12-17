@@ -9,6 +9,15 @@ installed (or built) maps as the game reads them:
   support.edge       error    a drop of more than 64 within 48 of a container's or other prop's footprint (it stands
                               at an edge: a cliff, a terrace, a platform or a bridge side); a warning for set pieces
   support.floating   error    nothing within 24 under the prop's middle
+  support.on_hidden  error    (D-253, 2026-12-17, XD-03 p096) a prop stands on a face an event hides (a heap of gold
+                              looted, a panel that opens): once hidden the prop hangs in the air; set it beside
+  support.slope      error    (D-253, X2 p080) outdoors, the land under a container's or a chest's footprint spans more
+                              than SLOPE_SPAN (32): one side buried, the other over the air; level it or move it
+  support.drawn_gap  error    (D-253, X2 p080) outdoors, the drawn (smoothed) land under part of a chest's footprint
+                              lies more than STEP (24) under its base: a gap shows under it (chests get no yield)
+  support.over_fall  error    (D-253, XD-27 p093) indoors, a rock, a boulder or a plant whose footprint (0.6 of its
+                              radius) lies over a fall or under a step up of more than OVER_FALL (32): it hangs over
+                              a ledge's lip or stands inside the ledge's face
   support.sunk       error    outdoors, a structure's top 8 to 160 over the prop's base covers its middle: the studio
                               stood it on the land under a slab, a paving or a deck (P5 F72, X2 p13's keg in the quay)
   chest.look         error    a chest that is not one of the shipped chests: MM7's or MM8's 19 faces (7gt002 or gt002
@@ -21,8 +30,19 @@ Usage:
   tools/xeen/check_props_support.py [--assets ROOT] [--maps xeen_x1,xeen_dd01 | --all] [--cache DIR] [--json FILE]
   tools/xeen/check_props_support.py --file path/to/xeen_x1.odm [--scene path/to/xeen_x1.scene.yml]
 
+Sites listed in tools/xeen/check_props_pending.yml (a rule's finds on maps not rebuilt when it was added) print as
+`pending` until their map's rebuild fixes them.
+
 Reads `oymap export` and `oymap things` of each map (the studio binary openyamm-studio/build-xeen/oymap). Exits 1
 when any error is found.
+
+The land is judged on the native terrain triangles, which are also what the game draws under the props (D-253): the
+materials terrain smooths the land up to 32 off the native triangles, but under the footprint of every decoration it
+judges here (radius over 0, not MoveThrough, DontDraw or Marker, its base no more than 24 over the highest and 64
+under the lowest native ground under its footprint) the drawn land yields to the native one, the rendered triangles
+touching the footprint keep native corners and the smoothing comes back over one mesh step
+(OutdoorTerrainPropYield in game/outdoor/OutdoorGeometryUtils.cpp; the terrain mesh and the grass read it). A prop
+more than 24 over the native ground gets no yield, and it is a support.floating error here anyway.
 """
 
 from __future__ import annotations
@@ -38,6 +58,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import deco_footprint  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OYMAP = ROOT / 'openyamm-studio' / 'build-xeen' / 'oymap'
 
@@ -48,6 +71,9 @@ EDGE_DROP = 64.0     # a drop this deep there is an edge (a 45 degree slope over
 FLOOR_NORMAL_Z = 0.6
 FURNITURE = 128.0
 SLOPE_OVERHANG = 48.0  # outdoors what a prop other than a container may hang over a hillside
+OVER_FALL = 32.0     # D-253: a natural prop's footprint over a fall deeper than this hangs over a lip
+OVER_FALL_RING = 0.6 # of its radius: the part that shows as hanging over the lip
+SLOPE_SPAN = 32.0    # D-253: the land under a container's or chest's footprint spans at most this
 SUNK = 8.0           # a structure's top this far over a prop's base covers it (the prop is sunk in it)
 SUNK_REACH = 160.0   # higher than this over the base it is a roof over the prop
 SLOPE_EDGE_DROP = 96.0  # and the drop beside it that still reads as a steep hillside, not an edge    # indoors a table or a shelf is no deeper than this
@@ -55,7 +81,7 @@ SLOPE_EDGE_DROP = 96.0  # and the drop beside it that still reads as a steep hil
 CONTAINER_WORDS = re.compile(r'barrel|barel|cask|keg|sack|\bbag|crate|\bbox|bucket|firewood|woodpile|log pile')
 # Plants grow on slopes; natural rocks lie where the land puts them, half sunk or at a cliff's lip: not judged.
 NATURAL_WORDS = re.compile(r'\brock|boulder|basalt|stalagmite|crag|plant|bush|flower|fern|shrub|grass|reed|mushroom'
-                           r'|weed|cactus|vine|lily|stump|log\b')
+                           r'|weed|cactus|vine|lily|stump|log\b|dirt|rubble|gravel')
 SET_PIECE_WORDS = re.compile(r'\btree|statue|pillar|column|altar|hearth|fire(?!wood)|brazier|flambeaux|cauldron|\bvat'
                              r'|fountain|pedestal|shrine|obelisk|\bstall|\brock|boulder')
 # Not 'flambeaux': flamb00 is a torch on a pole standing on the floor (F91, XD-19's brazier in a doorway).
@@ -276,6 +302,27 @@ class Terrain:
         south = self.vertex(x0, y0 + 1) * (1 - fx) + self.vertex(x0 + 1, y0 + 1) * fx
         return north * (1 - fy) + south * fy
 
+    def drawn(self, x, y):
+        """What the game draws where no prop yields (outdoorSmoothedTerrainHeight, game/outdoor/
+        OutdoorGeometryUtils.cpp): a Catmull-Rom surface through the native vertices, clamped to the cell's range
+        +-16 and softly capped to 32 off the native triangles. Chests and other BModels get no yield (D-253 covers
+        decorations), so a chest's gap is judged on this."""
+        native = self.height(x, y)
+        grid_x = x / self.tile + self.width / 2
+        grid_y = self.width / 2 - y / self.tile
+        x0 = max(0, min(self.width - 2, int(math.floor(grid_x))))
+        y0 = max(0, min(self.width - 2, int(math.floor(grid_y))))
+        fx = max(0.0, min(1.0, grid_x - x0))
+        fy = max(0.0, min(1.0, grid_y - y0))
+
+        def spline(p0, p1, p2, p3, t):
+            return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                          + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3)
+        rows = [spline(*(self.vertex(x0 + i, y) for i in (-1, 0, 1, 2)), fx) for y in range(y0 - 1, y0 + 3)]
+        corners = [self.vertex(x0, y0), self.vertex(x0 + 1, y0), self.vertex(x0, y0 + 1), self.vertex(x0 + 1, y0 + 1)]
+        cubic = max(min(corners) - 16.0, min(max(corners) + 16.0, spline(*rows, fy)))
+        return native + 32.0 * math.tanh((cubic - native) / 32.0)
+
     def height(self, x, y):
         grid_x = x / self.tile + self.width / 2
         grid_y = self.width / 2 - y / self.tile
@@ -354,6 +401,49 @@ def judge_footprint(world, base, footprint, margin, centre, skip_group=None):
     return overhang, drop
 
 
+HIDE = re.compile(r'SetFacetBit\(\s*(\d+)\s*,\s*(?:FaceAttribute|FacetBits)\.Invisible\s*,\s*(?:1|true)\s*\)')
+
+
+def hidden_floors(path: Path, assets: Path, data: dict, outdoor: bool) -> list:
+    """D-253: the floor faces (turned up) whose cog an event of the map's script hides: (points, normal)."""
+    lua = path.with_suffix('.lua')
+    if not lua.exists():
+        lua = assets / 'worlds' / 'xeen' / 'events' / 'maps' / (path.stem + '.lua')
+    if not lua.exists():
+        return []
+    # Per handler: the cogs it hides, unless it hides sprites with them (evt.SetSprite(n, 0): the props on the face
+    # go with it, X8's and X9's harpy nests)
+    cogs = set()
+    for block in re.split(r'\nRegisterEvent\(', lua.read_text(errors='replace')):
+        if not re.search(r'SetSprite\(\s*\d+\s*,\s*(?:0|false)\b', block):
+            cogs |= {int(c) for c in HIDE.findall(block)}
+    if not cogs:
+        return []
+    m = data['map']
+    found = []
+    pools = [(b['vertices'], b['faces']) for b in m['bmodels']] if outdoor else [(m['vertices'], m['faces'])]
+    for vertices, faces in pools:
+        for face in faces:
+            if (face.get('cog_number') or 0) not in cogs:
+                continue
+            normal = face['plane_normal']
+            length = math.sqrt(sum(c * c for c in normal)) or 1.0
+            normal = [c / length for c in normal]
+            if normal[2] < FLOOR_NORMAL_Z:
+                continue
+            found.append(([tuple(vertices[i]) for i in face['vertices'] if i < len(vertices)], normal))
+    return found
+
+
+def hidden_heights(hidden: list, x: float, y: float) -> list:
+    heights = []
+    for points, n in hidden:
+        if len(points) >= 3 and inside(points, x, y):
+            p0 = points[0]
+            heights.append(p0[2] - (n[0] * (x - p0[0]) + n[1] * (y - p0[1])) / n[2])
+    return heights
+
+
 def check_map(path: Path, scene: Path | None, assets: Path, cache: Path, kinds, regrounded=False) -> list[dict]:
     by_id, by_name = kinds
     outdoor = path.suffix == '.odm'
@@ -363,6 +453,7 @@ def check_map(path: Path, scene: Path | None, assets: Path, cache: Path, kinds, 
     things = things_of(path, assets, cache)
     findings = []
     stem = path.stem
+    hidden = hidden_floors(path, assets, data, outdoor)
 
     def add(level, check, where, text, **extra):
         findings.append({'map': stem, 'level': level, 'check': check, 'at': [round(v) for v in where],
@@ -403,8 +494,29 @@ def check_map(path: Path, scene: Path | None, assets: Path, cache: Path, kinds, 
             continue
         if any(word in entity['name'].lower() for word in HANG_WORDS):
             continue
-        if kind['name'].lower().startswith(('7tree', 'tree')) or 'tree' in kind['hint'].lower() \
-                or NATURAL_WORDS.search((kind['name'] + ' ' + kind['hint']).lower()):
+        tree = kind['name'].lower().startswith(('7tree', 'tree')) or 'tree' in kind['hint'].lower()
+        if not tree and NATURAL_WORDS.search((kind['name'] + ' ' + kind['hint']).lower()):
+            # D-253 (XD-27 p093 "flying dirt"): a rock or a plant may lie on a slope, but not over a ledge's lip
+            x, y, z = entity['at']
+            middle = world.support(x, y, z)
+            # the model's own half length (tools/xeen/deco_footprint.py), wider than the row's radius for rocks
+            half = max(kind['radius'], deco_footprint.footprint(kind['name'])[0])
+            if not outdoor and middle is not None and abs(z - middle) <= STEP and half >= 24:
+                foot = ring(x, y, half * OVER_FALL_RING)
+                fall, _ = judge_footprint(world, max(z, middle), foot, [], (x, y))
+                # a step's own face stands no higher than its top; a wall over it is a room's wall (a floor beyond)
+                rise = max([h - max(z, middle) for px, py in ring(x, y, half) for h in world.faces.floor_heights(px, py)
+                            if OVER_FALL < h - max(z, middle) <= SUNK_REACH
+                            and not world.faces.wall_between((x, y), (px, py), h + 16)] or [0.0])
+                if rise:
+                    add('error', 'support.over_fall', entity['at'], f"{entity['name']} ({kind['name']}, radius "
+                        f"{kind['radius']:g}) lies against a step up of {rise:.0f}: part of it is inside a ledge or a "
+                        "step; set it back from the edge", prop=entity['name'])
+                elif fall > OVER_FALL:
+                    add('error', 'support.over_fall', entity['at'], f"{entity['name']} ({kind['name']}, radius "
+                        f"{kind['radius']:g}) hangs over a fall of {min(fall, 9999):.0f}: part of it is over a "
+                        "ledge's or a step's lip; set it back from the edge", prop=entity['name'])
+        if tree or NATURAL_WORDS.search((kind['name'] + ' ' + kind['hint']).lower()):
             continue
         x, y, z = entity['at']
         radius = kind['radius']
@@ -421,6 +533,18 @@ def check_map(path: Path, scene: Path | None, assets: Path, cache: Path, kinds, 
             continue
         base = max(z, middle)
         set_piece = kind['set_piece'] or entity['event'] != 0
+        on_hidden = [h for h in hidden_heights(hidden, x, y) if abs(h - base) <= STEP]
+        if on_hidden:
+            add('error', 'support.on_hidden', entity['at'], f'{label} stands on a face an event of the map hides: '
+                'once it is hidden the prop hangs in the air; set it beside, on the floor', prop=entity['name'])
+            continue
+        if outdoor and kind['container']:
+            lands = [world.terrain.height(px, py) for px, py in ring(x, y, radius * 0.85) + [(x, y)]]
+            # one sunk to its rim's lowest land (common/level_pads.py `auto`) has no side over the air
+            if max(lands) - min(lands) > SLOPE_SPAN and min(lands) < z - 8:
+                add('error', 'support.slope', entity['at'], f'{label}: the land under it spans '
+                    f'{max(lands) - min(lands):.0f} (one side buried, the other over the air)', prop=entity['name'])
+                continue
         # Sunk under a structure's top (P5 F72, X2 p13): the studio stands a decoration on the land, so one sketched
         # inside a quay slab, a paving or a deck stands under its top; a top up to SUNK_REACH over the base covering
         # the middle is no roof over the prop but the floor round it.
@@ -547,6 +671,22 @@ def check_map(path: Path, scene: Path | None, assets: Path, cache: Path, kinds, 
             # R2: a chest or crate on the land stands at the lowest ground under its corners.
             base = min(world.terrain.height(px, py) for px, py in
                        [(lo[0], lo[1]), (hi[0], lo[1]), (lo[0], hi[1]), (hi[0], hi[1])])
+        if outdoor:
+            grid = [(lo[0] + 4 + (hi[0] - lo[0] - 8) * i / 4, lo[1] + 4 + (hi[1] - lo[1] - 8) * j / 4)
+                    for i in range(5) for j in range(5)]
+            lands = [world.terrain.height(px, py) for px, py in grid]
+            drawn = min(world.terrain.drawn(px, py) for px, py in grid)
+            if abs(base - world.terrain.bilinear(*middle[:2])) <= 64 and base - drawn > STEP \
+                    and not any(h >= base - STEP for px, py in grid for h in world.faces.floor_heights(px, py, group)):
+                add('error', 'support.drawn_gap', middle, f'{label}: the drawn land under part of it lies '
+                    f'{base - drawn:.0f} under its base (a gap shows; chests get no yield, D-253): level it or move '
+                    'it', event=thing['event'], title=title, prop='chest')
+                continue
+            if max(lands) - min(lands) > SLOPE_SPAN:
+                add('error', 'support.slope', middle, f'{label}: the land under it spans {max(lands) - min(lands):.0f} '
+                    '(one side buried, the other over the air): level it or move it', event=thing['event'],
+                    title=title, prop='chest')
+                continue
         overhang, drop = judge_footprint(world, base, box_points(lo, hi, -4), box_points(lo, hi, EDGE_REACH),
                                          middle[:2], skip_group=group)
         if overhang > OVERHANG:
@@ -594,6 +734,23 @@ def main() -> int:
         scene = Path(args.scene) if args.scene else None
         findings.extend(check_map(path, scene, assets, cache, kinds, args.regrounded))
 
+    # Sites found when a rule was added on maps not rebuilt in that round (check_props_pending.yml): warnings until
+    # their map's next rebuild; a listed site that passes now is an error (drop it).
+    pending_path = ROOT / 'tools' / 'xeen' / 'check_props_pending.yml'
+    pending = yaml.safe_load(pending_path.read_text()) if pending_path.exists() else {}
+    checked = {path.stem for path in paths}
+    seen = set()
+    for finding in findings:
+        name = finding.get('title') or finding.get('prop') or ''
+        key = f"{finding['check']} {name}"
+        if finding['level'] == 'error' and key in (pending or {}).get(finding['map'], []):
+            finding['level'] = 'pending'
+            seen.add((finding['map'], key))
+    for stem, keys in sorted((pending or {}).items()):
+        for key in keys:
+            if stem in checked and (stem, key) not in seen:
+                findings.append({'map': stem, 'level': 'error', 'check': 'pending.fixed', 'at': [0, 0, 0],
+                                 'text': f'{key}: fixed, drop it from tools/xeen/check_props_pending.yml'})
     errors = 0
     for finding in findings:
         if finding['level'] == 'error':

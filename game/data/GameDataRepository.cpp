@@ -21,6 +21,7 @@ void GameDataRepository::clear()
 {
     m_rulesetGuideUrl.clear();
     m_rulesetWorlds.clear();
+    m_spellbookClassSchoolsOnly = false;
     m_pMapStats = nullptr;
     m_pMonsterTable = nullptr;
     m_pMonsterProjectileTable = nullptr;
@@ -44,6 +45,7 @@ void GameDataRepository::clear()
     m_pMm9SkillTrainerTable = nullptr;
     m_pMm9HirelingTable = nullptr;
     m_pSummonerPetTable = nullptr;
+    m_pHiveMindTable = nullptr;
     m_pMm9TransportRouteTable = nullptr;
     m_pMm9QuestInteractionTable = nullptr;
     m_pRosterTable = nullptr;
@@ -110,6 +112,7 @@ void GameDataRepository::bind(const GameDataLoader &loader)
     m_pMm9SkillTrainerTable = &loader.getMm9SkillTrainerTable();
     m_pMm9HirelingTable = &loader.getMm9HirelingTable();
     m_pSummonerPetTable = loader.getSummonerPetTable();
+    m_pHiveMindTable = loader.getHiveMindTable();
     m_pMm9TransportRouteTable = &loader.getMm9TransportRouteTable();
     m_pMm9QuestInteractionTable = &loader.getMm9QuestInteractionTable();
     m_pRosterTable = &loader.getRosterTable();
@@ -151,6 +154,7 @@ void GameDataRepository::bind(const GameDataLoader &loader)
     m_pMawTextData = loader.mawTextData();
     m_rulesetGuideUrl = loader.activeRuleset().guideUrl;
     m_rulesetWorlds = loader.activeRuleset().worlds;
+    m_spellbookClassSchoolsOnly = loader.layersShowClassSchoolsOnly();
     m_pMergedReagentSettingTable = &loader.getMergedReagentSettingTable();
     m_pMergedComplexItemPictureTable = &loader.getMergedComplexItemPictureTable();
     m_pMergedTeacherTopicTable = &loader.getMergedTeacherTopicTable();
@@ -282,6 +286,11 @@ const Mm9HirelingTable &GameDataRepository::mm9HirelingTable() const
 const SummonerPetTable *GameDataRepository::summonerPetTable() const
 {
     return m_pSummonerPetTable;
+}
+
+const HiveMindTable *GameDataRepository::hiveMindTable() const
+{
+    return m_pHiveMindTable;
 }
 
 const Mm9TransportRouteTable &GameDataRepository::mm9TransportRouteTable() const
@@ -478,6 +487,11 @@ bool GameDataRepository::rulesetSupportsWorld(const std::string &worldId) const
 {
     return m_rulesetWorlds.empty() || std::find(m_rulesetWorlds.begin(), m_rulesetWorlds.end(), worldId)
         != m_rulesetWorlds.end();
+}
+
+bool GameDataRepository::spellbookShowsClassSchoolsOnly() const
+{
+    return m_spellbookClassSchoolsOnly;
 }
 
 const MawTextData *GameDataRepository::mawTextData() const

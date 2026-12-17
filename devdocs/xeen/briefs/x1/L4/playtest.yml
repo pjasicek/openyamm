@@ -1148,7 +1148,7 @@ steps:
 - walk_to:
     x: -1024
     y: 17683
-    z: 1457
+    z: 1408
     z_tolerance: 600
     radius: 160
     timeout_seconds: 180
@@ -1158,7 +1158,7 @@ steps:
     map: xeen_x1.odm
     x: -1024
     y: 17683
-    z: 1457
+    z: 1408
     yaw: 1.5708
     pitch: 0.0
 - advance_runtime:
@@ -1178,7 +1178,7 @@ steps:
 - walk_to:
     x: -1024
     y: 17683
-    z: 1457
+    z: 1408
     z_tolerance: 600
     radius: 160
     timeout_seconds: 180
@@ -1187,7 +1187,7 @@ steps:
     map: xeen_x1.odm
     x: -1024
     y: 17683
-    z: 1472
+    z: 1408
     yaw: 1.5708
     pitch: 0.0
 - advance_runtime:
@@ -1218,7 +1218,7 @@ steps:
     map: xeen_x1.odm
     x: -1024
     y: 17683
-    z: 1457
+    z: 1408
     yaw: 4.7124
     pitch: 0.0
 - advance_runtime:
@@ -1227,7 +1227,7 @@ steps:
 - walk_to:
     x: 9216
     y: 16761
-    z: 1351
+    z: 1376
     z_tolerance: 600
     radius: 160
     timeout_seconds: 180
@@ -1273,8 +1273,8 @@ steps:
       x: 9216
       y: 16384
       radius: 128
-      z_min: 1200
-      z_max: 1360
+      z_min: 1296
+      z_max: 1456
 - note: Off from the door on foot
 - walk_to:
     x: 9216

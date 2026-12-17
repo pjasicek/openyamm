@@ -287,8 +287,9 @@ steps:
         if gold() ~= recall("gold") then error("Falagar paid gold: " .. (gold() - recall("gold"))) end
         local n = 0
         for _ in string.gmatch(pack_items(), "(%d+)x%d+") do n = n + 1 end
-        -- the crystals out, one item of treasure level 3 in
+        -- the crystals out, Galvanus in (D-255: in place of the treasure-level-3 item)
         if n ~= recall("items") then error("pack entries " .. recall("items") .. " -> " .. n .. ": " .. pack_items()) end
+        if item_count(12559) ~= 1 then error("no Galvanus (12559) from Falagar: " .. pack_items()) end
         log("Falagar's packs: " .. pack_items())
   - assert: {qbit_set: [112221, 112222]}
   - assert: {qbit_clear: [112220]}

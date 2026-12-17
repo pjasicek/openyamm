@@ -1016,6 +1016,25 @@ std::optional<SpriteFrameTable> parseCommonSpriteFrameTable(const Engine::AssetF
         return std::nullopt;
     }
 
+    // The sprites of scenario layers' own decoration rows (a modelled decoration's model is found through its
+    // sprite). Unused while the scenario is not chosen, as the world items' sprites of other worlds are.
+    std::vector<std::string> layerPackages = assetFileSystem.enumerate(LayersRoot);
+    std::sort(layerPackages.begin(), layerPackages.end());
+
+    for (const std::string &layerPackage : layerPackages)
+    {
+        const std::string contributionPath =
+            layerPackageRoot(layerPackage) + "rendering/sprite_frame_data_layer_decorations.yml";
+        const std::optional<std::string> contribution = assetFileSystem.readTextFile(contributionPath);
+
+        if (contribution && !spriteFrameTable.loadFromYaml(*contribution, errorMessage, true))
+        {
+            std::cerr << "Failed to load layer decoration sprite frame data from " << contributionPath << ": "
+                      << errorMessage << '\n';
+            return std::nullopt;
+        }
+    }
+
     // Contact frames and attack sound delays of monster attack sprites; an attack sprite without a contact frame
     // applies its attack at the animation's end, and without a delay plays its sound as the attack starts.
     const std::string attackTimingPath = "Data/rendering/sprite_attack_timing.yml";
@@ -4495,8 +4514,8 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                 assetInfo.sceneSize = sceneText->size();
                 logStageComplete("scene yml loaded");
 
-                for (const std::string &overlayPath : buildSceneOverlayPathCandidates(
-                         assetFileSystem, *sceneFileName, companionLoadOptions.rulesetRoot))
+                for (const std::string &overlayPath : buildSceneOverlayPathCandidates(assetFileSystem,
+                         *sceneFileName, companionLoadOptions.rulesetRoot, companionLoadOptions.scenarioRoot))
                 {
                     const std::optional<std::string> overlayText = assetFileSystem.readTextFile(overlayPath);
 
@@ -5118,10 +5137,12 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                 }
             }
 
-            // Shallow liquid floors slow the party wading through them (liquids.yml wade_speed).
+            // Shallow liquid floors slow the party wading through them (liquids.yml wade_speed); see-through ones
+            // (opacity below 1) pass clicks, the use key and sight (indoorFacePassesPicks).
             if (liquidTable)
             {
-                const std::vector<IndoorFace> &faces = assetInfo.indoorMapData->faces;
+                IndoorMapData &indoorMapData = *assetInfo.indoorMapData;
+                const std::vector<IndoorFace> &faces = indoorMapData.faces;
 
                 for (size_t faceIndex = 0; faceIndex < faces.size(); ++faceIndex)
                 {
@@ -5133,6 +5154,64 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                     {
                         assetInfo.indoorFaceWadeSpeeds.resize(faces.size(), 1.0f);
                         assetInfo.indoorFaceWadeSpeeds[faceIndex] = pLiquid->wadeSpeed;
+                    }
+
+                    if (pLiquid != nullptr && pLiquid->opacity < 1.0f)
+                    {
+                        indoorMapData.seeThroughLiquidFaceMask.resize(faces.size(), 0);
+                        indoorMapData.seeThroughLiquidFaceMask[faceIndex] = 1;
+                    }
+                }
+
+                // A water volume is see-through when a see-through liquid face lies on a piece's top; the others hide
+                // what is wholly under them from Wizard Eye (IndoorWorldRuntime::collectGameplayMinimapMarkers).
+                const std::vector<uint8_t> &seeThroughFaces = indoorMapData.seeThroughLiquidFaceMask;
+                indoorMapData.waterVolumeSeeThrough.assign(indoorMapData.waterVolumes.size(), 0);
+
+                for (size_t faceIndex = 0; faceIndex < seeThroughFaces.size(); ++faceIndex)
+                {
+                    const IndoorFace &face = faces[faceIndex];
+
+                    if (seeThroughFaces[faceIndex] == 0 || face.vertexIndices.empty())
+                    {
+                        continue;
+                    }
+
+                    float centreX = 0.0f;
+                    float centreY = 0.0f;
+                    float centreZ = 0.0f;
+                    size_t vertexCount = 0;
+
+                    for (uint16_t vertexIndex : face.vertexIndices)
+                    {
+                        if (vertexIndex < indoorMapData.vertices.size())
+                        {
+                            centreX += float(indoorMapData.vertices[vertexIndex].x);
+                            centreY += float(indoorMapData.vertices[vertexIndex].y);
+                            centreZ += float(indoorMapData.vertices[vertexIndex].z);
+                            ++vertexCount;
+                        }
+                    }
+
+                    if (vertexCount == 0)
+                    {
+                        continue;
+                    }
+
+                    centreX /= float(vertexCount);
+                    centreY /= float(vertexCount);
+                    centreZ /= float(vertexCount);
+
+                    for (size_t volumeIndex = 0; volumeIndex < indoorMapData.waterVolumes.size(); ++volumeIndex)
+                    {
+                        for (const IndoorWaterPiece &piece : indoorMapData.waterVolumes[volumeIndex].pieces)
+                        {
+                            if (std::abs(centreZ - piece.top) <= 2.0f
+                                && indoorWaterPieceContains(piece, centreX, centreY))
+                            {
+                                indoorMapData.waterVolumeSeeThrough[volumeIndex] = 1;
+                            }
+                        }
                     }
                 }
             }

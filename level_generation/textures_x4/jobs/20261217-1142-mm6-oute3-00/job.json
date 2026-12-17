@@ -1,0 +1,39 @@
+{
+ "id": "20261217-1142-mm6-oute3-00",
+ "world": "mm6",
+ "maps": [
+  "oute3.odm"
+ ],
+ "created": "2026-12-17T10:42:11+00:00",
+ "textures": [
+  "mm6/tavldyre"
+ ],
+ "requests": {
+  "mm6/tavldyre": {
+   "name": "tavldyre",
+   "versions": [
+    1
+   ],
+   "material": "carved tan sandstone relief of a horned satyr-like grotesque kneeling and drinking from a mug held up to its mouth, facing left, seen over its bare muscular shoulder and back, long pointed ear, curled horn and heavy brow, big nose, set in rough stone; not a robed man, no robe or clothing; the same carved sandstone relief style, scale and lighting as its mirror partner (a kneeling figure drinking from a cup, facing right); copy the composition exactly",
+   "notes": {},
+   "pad": {
+    "1": [
+     32,
+     16
+    ]
+   },
+   "prefill": {
+    "1": {
+     "sources": [],
+     "fraction": 0.0
+    }
+   },
+   "context": {
+    "1": {
+     "left": "mm6/tav128wl",
+     "right": "mm6/tavwctr"
+    }
+   }
+  }
+ }
+}

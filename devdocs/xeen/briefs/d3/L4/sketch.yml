@@ -2179,7 +2179,8 @@ structures:
     textures: {base: cwb1, roof: hhp2rf, wall: hhp1b}
     parts:
       - {id: hut, shape: round, at: [358, 358], radius: 288, sides: 10, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, roof: xvthat, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, windows: none, roof: cone, roof_pitch: 40}
-    door: none
+    door:
+      part: hut
     title: The pear hut
   - id: thing:pear_basket
     kind: decoration
@@ -2210,7 +2211,14 @@ structures:
     textures: {roof: hhp2rf, wall: xdbark}
     parts:
       - {id: hut, at: [64, 64], size: [672, 480], wall_height: 256, windows: none, roof: gable, roof_pitch: 34, ridge_along: ew}
-    door: none
+    door:
+      part: hut
+      step:
+        depth: 96
+        height: 0
+        front: -48
+        overhang: 16
+      wall: s
     title: The fig hut
   - id: thing:fig_basket
     kind: decoration

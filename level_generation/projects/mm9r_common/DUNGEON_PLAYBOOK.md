@@ -88,7 +88,9 @@ model_patterns:  # name prefix -> rule
 portals:         # archway cuts: {name, axis: x|z, point or points (LT), span}: a voxel slice sealing that opening
 exits:           # DAT exit name -> {bottom_lt: y}: reach an exit volume down to a floor
 skip_lights:     # Light names left out (documented why)
-seeds:           # extra air seeds (LT points) for air no object reaches but the party can
+seeds:           # extra air seeds (LT points) for air no object reaches but the party can (or sees: Beethoven's
+                 # outlet pipe behind its grate, pin 143: unseeded air's walls get no room and its end cap is dropped)
+walk_ramps:      # name -> four native [x, y, z] corners: an invisible walking quad MM9 left out (floors.walk_ramps)
 plan_levels:     # name -> [low, high] LT y: one plan image per storey (rooms_<name>.png)
 seed_exclude:    # objects of a seed class standing outside the map (relay triggers, script holders)
 glass:           # tuning of MM9's translucent faces per texture: {texture: {opacity, tint, two_sided}} (or a list); which
@@ -169,6 +171,16 @@ textures:        # MM9 source texture -> {alias, width, height}: textures the ol
    neighbouring maps on the floor.
 9. **Compiler unit tests** pass (`build/tests/openyamm_unit_tests --test-suite=indoor_source_compiler`).
 10. **Lights**: no floor point under more than 4 lights (`content.json` `light_coverage`); bake current (not stale).
+11. **Props**: no prop within 1 unit of a drawn face it lies on (`work/prop_clearance.json`) and every long solid
+    prop inside its box colliders (`work/prop_colliders.json`); the build stops otherwise (below, "props off their
+    faces and box colliders").
+12. **BLV gates** (`Build.blv_gates`, `work/blv_gates.json`; the build stops on any): no overlapping coplanar liquid
+    faces, no needle face folded out of its neighbours' plane, no one-sided glass with reachable air behind it, and no
+    face seen from a sector without a portal (the visibility check, in sector pairs of 24 rays or more); sectors with
+    no portal are reported. `overrides.yml` `map: {gate_exceptions: {<key>: {count: N, reason: ...}}}` accepts a
+    counted few. **Monster routes**: `dungeon/audit.py` lists every MM9 rail link `rail_check.py` finds broken for a
+    climb or a level as a `rail_break` finding and fails on any not explained in `overrides.yml`
+    `rail_breaks_explained` (below, "BLV gates and broken monster routes").
 
 ## Reference runs: always lift the view limit
 
@@ -1320,3 +1332,100 @@ portal is a dead end) and every sender. Its first run (2026-11-09, 38 and 35 ent
 found no other room the party can be shut into: the rest are doors kept locked for good, keys that stay unlocked once
 used, buttons or levers on both sides, a script's own timers, or MM9's designed trap rooms with their way out. Run it
 after a rebuild that touches doors or their wiring.
+
+## Package change: props off their faces and box colliders (2026-12-17, the player's pins F4 and F5)
+
+Rulings Q18 and Q15 of `output/pins_fb/p11_20261217/decider_*.md`; evidence in `mm9_geometry_findings.md` F4 and F5.
+
+- **Clearance (F4).** A prop flush with its floor, another prop's top or a wall flickered against it (bookcases on
+  Sturmford City's walls, braziers' foot rings, stacked sacks). `prop_pose.move_to_floor` now stands every prop
+  `prop_pose.CLEARANCE` (1 unit) over its support: a MoveToFloor prop 1 over what it drops onto, a standing prop whose
+  base lies within 1 of a floor or of a standing prop's top under it lifted to 1 over it, lowest first so stacks add
+  up; the seated townsfolk (a negative binding `z_offset`) keep their seat. `prop_clearance.settle` (content.props,
+  after the drop) then moves each prop whose mesh has a face parallel to a drawn face, within 1 of its plane and
+  over it, out along that face's normal to 1 (walls, wall lanterns, ceilings; at most 2 per face direction), on the
+  whole-unit positions and whole-degree facings the BLV stores, aiming half a unit further (`SETTLE_MARGIN`: the
+  BLV rounds the faces' corners; Yorwick's pickaxe under a lintel). Trees only rise (the regions' mm9v_6tree18 root
+  discs); the maps' own entities (`content.entity`, Lich Lab's cage fires in the cage walls' plane) settle the same
+  way, and an entity whose base lies within 1 of the floor under it stands 1 over it (seated ones excepted: The
+  Arena's spectators). The 19 `z_offset: 1` flicker patches of
+  `worlds/mm9/models/indoor_decorations.yml` (and `mm9_well`'s in `decorations.yml`) are gone; the negative seat
+  offsets stay. Gate `prop_clearance.gate`: over the compiled BLV, no decoration within 1 of a drawn face (no portals,
+  no Invisible faces, no Perception hint glows) over more than 4 units²; `overrides.yml` `prop_clearance_gate:
+  {<anchor>: <reason>}` accepts one. `python3 dungeon/prop_clearance.py [stem ...]` measures installed maps (before
+  the change: 1 278 props on 44 maps, Sturmford City 108; its scratch build after it: 0).
+- **Box colliders (F5).** The engine collides with a decoration as one cylinder of its row's radius, half the
+  smaller side of an MM9 prop: the party walked into the ends of bookcases, beds, benches and cabinets.
+  `prop_colliders.add` (Build.run, after the population) gives every solid `mm9_` prop (row radius and height, not
+  MoveThrough or DontDraw) whose footprint (the plan extent of the lowest 96 units of its GLB as drawn) reaches more
+  than 1.2 times its radius from its position the four sides of that box, inset 2, from its base up to 256 over it,
+  as Invisible (not Untouchable) faces in its room (`TRIGGER_propbox_<room>`). The cylinder stays: a per-placement
+  radius needs an engine change (the radius is the row's). Props with an event or a SetSprite key (hidden, moved,
+  turned or broken by a script) keep their cylinder alone. Gate `prop_colliders.gate`: each such prop of the
+  compiled BLV has collidable invisible faces along all four sides (`overrides.yml` `prop_collider_gate` excuses an
+  anchor). `python3 dungeon/prop_colliders.py [stem ...]` measures installed maps (before: 1 734 uncovered).
+
+## Package change: BLV gates and broken monster routes (2026-12-17, the player's pins F1, F2, F3, F6 and 015)
+
+Evidence in `output/pins_fb/p11_20261217/mm9_geometry_findings.md` and `mm9_gameplay_findings.md`.
+
+- **Rooms seen without a portal (F1).** Two rooms joined only through slits under a voxel got no portal, so the
+  engine (which draws a face only when its sector, or the room behind it, is in the portal walk) left a hole where
+  one room saw the other (Beethoven pin 144, Bootcamp pins 005 and 107, the Drangheim City cage 041).
+  `visibility.visibility_pass` (Build.geometry, after the barriers) casts rays from the floors the party reaches
+  (`work/air_voxels.npz`; 48 origins a sector at 160-unit spacing, eye 160, a 24 x 24 grid a cube side, in Blender:
+  `visibility_blender.py`) and walks them through the portals as the renderer does (`IndoorPortalVisibility`: a
+  portal of any sector the ray walked opens the sector across). A face hit outside the view's sectors takes the
+  viewer's room as its room behind (a shared face); a room with no portal, one whose faces another sees more than 40
+  of, or a room-behind conflict is merged into the viewer's room. Three rounds, then `stats` `faces_seen_without_
+  portal_rays_after` (0 on every map built so far). The movers' polygons occlude as MM9 placed them; a liquid's
+  surface is seen through (its bed is a floor); open-sky faces are not checked. A sector's eyes are capped at 48
+  (the pass: 96) chosen by a hash of their grid cells, so the converter's rooms and the compiled sectors are seen
+  from mostly the same eyes, and the gate counts sector pairs of 24 rays or more (fewer: a ray grazing a shared edge
+  or a leaf's rim). Both also look from every point of an uncapped 320-unit grid over the floors (`DENSE_SPACING`,
+  `gate_origins`): the capped eyes left most of a big room unwatched, and Beethoven's two canal halls (11 by 12
+  thousand units each) saw each other from pin 144's walkway, 6 443 rays a 160 grid found and the capped eyes did
+  not (a 320 grid over the installed maps found such holes on 8 of the first 18, 2026-12-17). The engine's eye
+  sector was right; the converter's rooms were wrong. `visibility.py --dense 0` sweeps without the grid; a sweep at
+  another spacing (`--spacing 224 --per-sector 100000`) is an independent look. When the gate still finds a hole it keeps the eyes it saw it from in
+  `work/visibility_gate_eyes.json` and the pass looks from them on every later build: build the map again (Chasm of
+  the Dead, Drangheim Prison, Training Hall). A door whose middle lies in a third room belongs to the rooms on its
+  two sides (`movers.side_rooms`, Drangheim Prison's door 5). The pass checks the movers' faces in the rooms
+  movers.py gives them (a mover face seen without a portal merges the two rooms), and a shared face that carries a
+  cog keeps its room behind (`TRIGGER_cog<cog>_<back>_<room>`, Training Hall's west hall).
+  **Doors seen from the room across them**: every linear mover takes the room on the far side of its thinnest
+  side (`movers.room_across`) as its mechanism's extra room, which the compiler now honours for linear mechanisms
+  too (the faces' room behind, and the face in that sector's lists); Bathhouse's doors were holes from the
+  corridors they face. `python3 dungeon/visibility.py
+  [stem ...]` sweeps installed maps (about a minute a map, no game run).
+- **Coplanar liquids (F2).** Beethoven grew each slime bed by its shore once per channel level, and the grown
+  polygons overlapped in one plane: they flickered. `water.separate_coplanar_liquids` (after the swim surfaces)
+  drops a liquid polygon another in its plane covers (98 %) and cuts two that overlap at the chord between their
+  crossings; every map's liquids pass through it (Wizard's Lab and Lindisfarne Monastery had vertical ones), twice:
+  after the swim surfaces and again after the floor passes (Lindisfarne Monastery's fountain rims, a dropped rim
+  restored over its kept twin). A liquid is what the gate reads as one: a liquid's name or an alias in the MM9
+  liquids table (`Build.liquid_surface`: Wizard's Lab's energy bolts are slime shells).
+- **Glass (F3).** A pane with reachable air behind it (`rooms.glass_portals`: air on both sides; every mover pane)
+  is two-sided; `Build.two_sided_where_air_behind` makes any translucent face of the compiled map with air within 48
+  behind it two-sided as well (Bootcamp's church window showed the sky from outside).
+- **Needles (F6).** A fan over nearly collinear vertices made triangles under a unit wide that stood out of their
+  surface (Sturmford pins 114 and 115: the party bumped into nothing). `package.triangles_over_ring` fans from a
+  corner only when every triangle is 2 units wide (else from the middle), `folded_needle` drops a sliver whose
+  rounded plane is 20 degrees off its polygon's, and `folded_among_neighbours` (after the T-junction repair) drops
+  any face under a unit wide over 50 long that no neighbour sharing two corners lies in the plane of (in every
+  node that collides: drawn, invisible, movers and a map's own nodes such as Thousand Terrors' detail faces). The
+  liquid gate ignores an overlap under a unit wide (the rounded chord of two cut pieces).
+- **Broken monster routes (015).** Verhoffin's skeletons stayed in their room: MM9's rail crossed an 82-unit crack in
+  the corridor floor that our monsters (40-unit step) could not. `dungeon/audit.py` now turns `rail_check.py`'s
+  `climb` and `level` links into `rail_break` findings and fails on unexplained ones; Verhoffin bridges its three
+  cracks with invisible floors at the corridor's height (`crack_bridges`, its `CRACK_BOXES`).
+  **Stair and ramp rails** (2026-12-17): a rail box taller than 96 (`rail_check.SLOPE_RAIL`) is drawn over a whole
+  slope, so its point is the highest floor under its top, the slope, not the floor under the stair's open underside
+  its bottom rests on (15 of the 27 breaks on the ten maps were this). **Walking surfaces MM9 left out**
+  (`overrides.yml walk_ramps`, `floors.walk_ramps`: four native corners each, one Invisible collidable quad): Lich
+  Lab's open-riser stairs (21-unit gaps between treads 41 apart), Chasm of the Dead's plank bridge and its sunken
+  hall's single 41-unit steps (monsters step 40). The rest are explained: a rail under a solid prop (Thjorgard City's
+  dining table, Chasm of the Dead's corpse chute), a crawl duct no walker fits (Drangheim Prison), a 102-high kerb
+  (Frosgard City). A link whose walk stops at a destructible's face (the scene's `destructibles` cogs) is
+  `breakable`, like a door: it stands until the party breaks it (Training Hall, Connecting Tunnels).
+

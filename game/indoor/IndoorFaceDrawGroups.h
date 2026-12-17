@@ -30,6 +30,8 @@ struct IndoorFaceDrawGroupKey
     int32_t translucentFace = -1;
     // Terrain faces whose pixels read one ground layer only, drawn with the single-material programs.
     bool singleMaterialTerrain = false;
+    // Faces drawn from their front only (world.yml backFaceCulling, IndoorFace::backCulled).
+    bool backCulled = false;
 
     bool operator==(const IndoorFaceDrawGroupKey &other) const = default;
 };

@@ -186,6 +186,57 @@ enum class SpellId : uint32_t
     CreateFood = 167,
     FingerOfDeath = 169,
     MoonRay = 170,
+    // The Kreegan schools of the Mandate of the Hive scenario (devdocs/kreegan/CLASSES_AND_MAGIC.md): eleven spells
+    // each, Hellfire 171-181, Void 182-192, Brood 193-203, Dominion 204-214. Each row casts as an existing spell
+    // (spells.txt column Casts As, castsAsSpellId) under its own name, school, rank, cost, sound and look.
+    // Hellfire
+    KreeganEmberLight = 171,
+    KreeganHellBolt = 172,
+    KreeganAshWard = 173,
+    KreeganBurningClaws = 174,
+    KreeganBloodrage = 175,
+    KreeganHellfireOrb = 176,
+    KreeganBrimstoneSpikes = 177,
+    KreeganPyre = 178,
+    KreeganRainOfRuin = 179,
+    KreeganHellTide = 180,
+    KreeganAnnihilate = 181,
+    // Void
+    KreeganHiveEye = 182,
+    KreeganDrift = 183,
+    KreeganVoidSparks = 184,
+    KreeganFrostShard = 185,
+    KreeganVoidWard = 186,
+    KreeganVoidLash = 187,
+    KreeganAcidSpit = 188,
+    KreeganSoar = 189,
+    KreeganHiveGate = 190,
+    KreeganVoidAnchor = 191,
+    KreeganStarfall = 192,
+    // Brood
+    KreeganMend = 193,
+    KreeganPurgeVenom = 194,
+    KreeganBroodBlessing = 195,
+    KreeganRot = 196,
+    KreeganRegrow = 197,
+    KreeganCleanse = 198,
+    KreeganHardenShell = 199,
+    KreeganRebirth = 200,
+    KreeganSharedBlood = 201,
+    KreeganMassMend = 202,
+    KreeganRehatch = 203,
+    // Dominion
+    KreeganMindLash = 204,
+    KreeganSteelTheMind = 205,
+    KreeganUnbind = 206,
+    KreeganHiveFury = 207,
+    KreeganHold = 208,
+    KreeganClearMind = 209,
+    KreeganDread = 210,
+    KreeganDayOfTheHive = 211,
+    KreeganQueensGlare = 212,
+    KreeganHourOfDominion = 213,
+    KreeganQueensMercy = 214,
 };
 
 constexpr uint32_t spellIdValue(SpellId spellId)

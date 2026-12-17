@@ -153,11 +153,13 @@
    "name": "tavldyre",
    "versions": [
     1,
-    2
+    2,
+    3
    ],
-   "material": "carved tan sandstone relief of a kneeling figure drinking from a cup, facing left, set in rough stone; copy the composition exactly",
+   "material": "carved tan sandstone relief of a horned satyr-like grotesque kneeling and drinking from a mug held up to its mouth, facing left, seen over its bare muscular shoulder and back, long pointed ear, curled horn and heavy brow, big nose, set in rough stone; copy the composition exactly",
    "notes": {
-    "2": "Carved sandstone relief; the figure wears a long draped robe, fully clothed; no bare skin. Otherwise copy the composition exactly."
+    "2": "Carved sandstone relief; the figure wears a long draped robe, fully clothed; no bare skin. Otherwise copy the composition exactly.",
+    "3": "Horned satyr-like figure drinking from a mug, as the native; not a robed man, no robe or clothing. Consistent in style, scale and lighting with its mirror partner tavldyle (the same carved sandstone relief style). Otherwise copy the composition exactly."
    },
    "prefill": {
     "1": {
@@ -167,6 +169,22 @@
     "2": {
      "sources": [],
      "fraction": 0.0
+    },
+    "3": {
+     "sources": [],
+     "fraction": 0.0
+    }
+   },
+   "pad": {
+    "3": [
+     32,
+     16
+    ]
+   },
+   "context": {
+    "3": {
+     "left": "mm6/tav128wl",
+     "right": "mm6/tavwctr"
     }
    }
   },

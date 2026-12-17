@@ -1566,8 +1566,7 @@ std::unordered_map<uint32_t, MawAuraSource> MawSpellRules::ownAuraSources(const 
         // An unconscious holder's aura is off but keeps its reservation.
         if (pHolder != nullptr && pAura != nullptr && memberConscious(*pHolder))
         {
-            const std::string school = mawSpellSchoolSkill(spellId);
-            const CharacterSkill *pSkill = pHolder->findSkill(school);
+            const CharacterSkill *pSkill = mawAuraHolderSkill(*pHolder, spellId);
             MawAuraSource source;
             source.skill = std::min(pSkill != nullptr ? double(pSkill->level) : 0.0, pAura->skillCap);
             source.mastery = pSkill != nullptr ? int(pSkill->mastery) : 0;

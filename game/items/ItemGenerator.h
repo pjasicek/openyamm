@@ -58,6 +58,18 @@ public:
         Party *pParty,
         std::mt19937 &rng,
         const std::function<bool(const ItemDefinition &)> &filter = {});
+    // What random loot of the request's treasure level does to the item once it is chosen: a wand's charges, a
+    // potion's power, and the ruleset's enchantment roll (rollEnchantments, or rollPlainItem for an item that takes
+    // none) within the world's curated pool. Artifacts and relics stay as they are. evt.GiveItem's {enchant = true}
+    // gives a fixed item this roll.
+    static void rollLootEnchantments(
+        InventoryItem &item,
+        const ItemTable &itemTable,
+        const StandardItemEnchantTable &standardItemEnchantTable,
+        const SpecialItemEnchantTable &specialItemEnchantTable,
+        const ItemGenerationRequest &request,
+        Party *pParty,
+        std::mt19937 &rng);
     // MM8 potion power by where the potion comes from: random treasure 2d4 x treasure level, placed on a map or in
     // a chest 5-19, carried by a monster 2-8. Each leaves anything but a potion without power untouched.
     static void assignTreasurePotionPower(

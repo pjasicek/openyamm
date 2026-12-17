@@ -1,6 +1,7 @@
 #include "game/tables/MergedBaseTables.h"
 #include "engine/Localization.h"
 
+#include "game/party/CharacterState.h"
 #include "game/party/SkillData.h"
 
 #include <yaml-cpp/yaml.h>
@@ -1884,6 +1885,125 @@ void MergedCharacterSelectionTable::addClassLike(
             classIds.push_back(classId);
         }
     }
+}
+
+bool MergedCharacterSelectionTable::addRace(
+    uint32_t raceId,
+    const std::string &name,
+    const std::vector<std::pair<std::string, int>> &resistances)
+{
+    if (m_characterSelectionRaceNamesById.contains(raceId))
+    {
+        return false;
+    }
+
+    m_characterSelectionRaceNamesById[raceId] = name;
+    m_characterSelectionAllowedClassesByRaceId[raceId] = {};
+
+    if (!resistances.empty())
+    {
+        m_raceBaseResistances[raceId] = resistances;
+    }
+
+    return true;
+}
+
+namespace
+{
+int *resistanceForElement(CharacterResistanceSet &resistances, std::string_view element)
+{
+    static constexpr std::array<std::pair<std::string_view, int CharacterResistanceSet::*>, 9> Elements = {{
+        {"fire", &CharacterResistanceSet::fire},
+        {"air", &CharacterResistanceSet::air},
+        {"water", &CharacterResistanceSet::water},
+        {"earth", &CharacterResistanceSet::earth},
+        {"mind", &CharacterResistanceSet::mind},
+        {"body", &CharacterResistanceSet::body},
+        {"spirit", &CharacterResistanceSet::spirit},
+        {"light", &CharacterResistanceSet::light},
+        {"dark", &CharacterResistanceSet::dark},
+    }};
+
+    for (const auto &[name, field] : Elements)
+    {
+        if (name == element)
+        {
+            return &(resistances.*field);
+        }
+    }
+
+    return nullptr;
+}
+}
+
+bool MergedCharacterSelectionTable::isResistanceElement(std::string_view element)
+{
+    CharacterResistanceSet resistances;
+    return resistanceForElement(resistances, element) != nullptr;
+}
+
+void MergedCharacterSelectionTable::applyRaceBaseResistances(
+    uint32_t raceId,
+    CharacterResistanceSet &baseResistances) const
+{
+    const auto race = m_raceBaseResistances.find(raceId);
+
+    if (race == m_raceBaseResistances.end())
+    {
+        return;
+    }
+
+    for (const auto &[element, value] : race->second)
+    {
+        if (int *pResistance = resistanceForElement(baseResistances, element))
+        {
+            *pResistance = value;
+        }
+    }
+}
+
+bool MergedCharacterSelectionTable::addClassForRaces(
+    const std::string &className,
+    uint32_t classId,
+    const std::vector<std::string> &raceNames)
+{
+    for (const std::string &raceName : raceNames)
+    {
+        const auto race = std::find_if(m_characterSelectionRaceNamesById.begin(),
+            m_characterSelectionRaceNamesById.end(), [&raceName](const auto &entry) { return entry.second == raceName; });
+
+        if (race == m_characterSelectionRaceNamesById.end())
+        {
+            return false;
+        }
+
+        std::vector<std::string> &classNames = m_characterSelectionAllowedClassesByRaceId[race->first];
+
+        if (std::find(classNames.begin(), classNames.end(), className) == classNames.end())
+        {
+            classNames.push_back(className);
+        }
+    }
+
+    for (MergedCharacterSelectionContinent &continent : m_characterSelectionContinents)
+    {
+        std::vector<uint32_t> &classIds = continent.availableClassIds;
+
+        if (std::find(classIds.begin(), classIds.end(), classId) == classIds.end())
+        {
+            classIds.push_back(classId);
+        }
+    }
+
+    return true;
+}
+
+void MergedCharacterSelectionTable::offerOnlyRaces(const std::vector<uint32_t> &raceIds)
+{
+    std::erase_if(m_characterSelectionAllowedClassesByRaceId, [&raceIds](const auto &entry)
+    {
+        return std::find(raceIds.begin(), raceIds.end(), entry.first) == raceIds.end();
+    });
 }
 
 const std::vector<MergedCharacterSelectionContinent> &

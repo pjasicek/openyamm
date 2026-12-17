@@ -718,13 +718,15 @@ private:
         const TexturedBatch *pTranslucentBatch, uint16_t viewId, const IndoorDrawLightSet &lights,
         const Engine::LightGridTextures *pLightGrid, const bx::Vec3 &eye, float yaw, float pitch, int width,
         int height, bool secretFacesDetected, const std::array<float, 4> &clipPlane, bool terrainDepthWritten,
-        float projectionScale = 1.0f);
+        float projectionScale = 1.0f, bool mirrored = false);
     // The animation frame a draw of the group shows, or nothing when the group cannot be drawn.
     std::optional<size_t> drawableFaceFrame(const TexturedDrawGroup &group, const IndoorFaceGroupDraw &draw) const;
-    // One batch's own draw (water reflections, translucent faces).
+    // One batch's own draw (water reflections, translucent faces). mirrored: a reflection's view, whose winding is
+    // turned over (the faces drawn from their front only cull the other side).
     bool submitTexturedBatch(size_t batchIndex, uint16_t viewId, const IndoorDrawLightSet &lights,
         const Engine::LightGridTextures *pLightGrid, const bx::Vec3 &eye, float yaw, float pitch, int width,
-        int height, bool secretFacesDetected, const std::array<float, 4> &clipPlane, float projectionScale = 1.0f);
+        int height, bool secretFacesDetected, const std::array<float, 4> &clipPlane, float projectionScale = 1.0f,
+        bool mirrored = false);
     // The main view's opaque face draws: the drawn batches merged per group (m_faceDrawPlan); returns the draws.
     // The terrain's depth goes first (colour masked), so its expensive shading runs once per pixel instead of for
     // every hill behind a hill, the seabed under the shore and the back faces.

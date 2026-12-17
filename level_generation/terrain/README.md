@@ -2,9 +2,8 @@
 
 Terrain catalogues, source references, masks, and preparation for image generation live here.
 
-For **static BLV and outdoor BModel surface textures**, use the
-[2×/4× texture restoration playbook](TEXTURE_RESTORATION_PLAYBOOK.md). It records the Abandoned Temple quality
-feedback and the shared-background/true-alpha-overlay workflow; terrain transition work below remains separate.
+For **MM6–MM8 static BLV and outdoor BModel surface textures**, use the
+[4× surface texture playbook](../textures_x4/PLAYBOOK.md). Terrain transitions have their own workflow below.
 
 ## Materials terrain style
 

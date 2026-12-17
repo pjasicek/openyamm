@@ -888,10 +888,6 @@ msgstr "리버스트라이드 요새에 들어갑니다."
 msgid "Enter Castle Gryphonheart"
 msgstr "그리폰하트 성에 들어갑니다."
 
-#: assets_dev/worlds/mm7/events/maps/7out03_mmmerge.lua:6
-msgid "Bracada Desert"
-msgstr "브라카다 사막"
-
 #: assets_dev/worlds/mm7/events/maps/7out04.lua:108 assets_dev/worlds/mm7/events/maps/7out04.lua:427
 msgid "+50 Earth Resistance (Temporary)"
 msgstr "대지 저항 +50 (일시적)"
@@ -1301,14 +1297,17 @@ msgstr "구덩이의 회관에서 나갑니다."
 msgid "Enter the Pit"
 msgstr "구덩이에 들어갑니다."
 
-#: assets_dev/worlds/mm7/world.yml:25
+#: assets_dev/worlds/mm7/world.yml:28
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "진동 과추진기가 회수되면서 고대인의 관문이 열렸습니다. 고대인의 유산을 둘러싼 전쟁은 막을 내렸고, 하몬데일은 여러 왕국 사이에서 당당히 우뚝 섰으며, 안타개릭은 더욱 밝은 시대를 맞이하게 됩니다."
 
-#: assets_dev/worlds/mm7/world.yml:30
+#: assets_dev/worlds/mm7/world.yml:33
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""
 "진동 과추진기가 회수되면서 더 피트 깊은 곳의 천상의 대장간이 다시 불타오르고, 그 고대 무기들은 어둠과 어둠을 섬긴 하몬데일의 영주들에게 응답합니다. 안타개릭은 그 한가운데서 떠오른 새로운 힘을 결코 잊지 못할 것입니다."
+
+#~ msgid "Bracada Desert"
+#~ msgstr "브라카다 사막"

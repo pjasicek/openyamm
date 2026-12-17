@@ -5,6 +5,9 @@
 
 namespace OpenYAMM::Game
 {
+struct Character;
+struct CharacterSkill;
+
 // MAW's buff rework (devdocs/maw/CLASSES_SPELLS_SPEC.md §3, data/buff_auras.yml): buff spells are party-wide auras
 // toggled by their caster, who reserves part of the mana pool while holding them. Pure.
 
@@ -24,6 +27,9 @@ const MawAura *mawAura(uint32_t spellId);
 
 // The school skill an aura reads: "FireMagic" .. "DarkMagic" by the spell's school.
 std::string mawSpellSchoolSkill(uint32_t spellId);
+// The holder's skill an aura reads: its school's, or for a holder who has it from a spell cast as it (spells.txt Casts
+// As: Mandate of the Hive's Ash Ward holds Fire Resistance) that spell's school; null when the holder has neither.
+const CharacterSkill *mawAuraHolderSkill(const Character &holder, uint32_t spellId);
 
 // The percent of the maximum mana an aura reserves: cost / (class SP factor + Enlightenment mastery / 2).
 double mawAuraReservedPercent(double cost, double classSpellFactor, int enlightenmentMastery);

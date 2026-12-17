@@ -45,6 +45,11 @@ bool applySceneActorOverrides(const YAML::Node &node, std::vector<MapDeltaActor>
                 actor.uniqueNameIndex = entry["unique_name_index"].as<int32_t>();
             }
 
+            if (entry["npc_id"])
+            {
+                actor.npcId = entry["npc_id"].as<int16_t>();
+            }
+
             if (entry["hp"])
             {
                 actor.hp = entry["hp"].as<int32_t>();
@@ -68,6 +73,11 @@ bool applySceneActorOverrides(const YAML::Node &node, std::vector<MapDeltaActor>
             if (entry["clear_attributes"])
             {
                 actor.attributes &= ~entry["clear_attributes"].as<uint32_t>();
+            }
+
+            if (entry["set_attributes"])
+            {
+                actor.attributes |= entry["set_attributes"].as<uint32_t>();
             }
 
             if (entry["position"])

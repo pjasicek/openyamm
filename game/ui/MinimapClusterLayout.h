@@ -108,6 +108,13 @@ inline Rect commandStud(size_t index)
     return onRim(-50.0f + 15.2f * float(index), 66.0f, StudDiameter);
 }
 
+// The hive mind's stud (game/ui/GameplayHiveMind.h), only in a game that has one: under the five, a little larger,
+// clear of the "+" zoom button.
+inline Rect hiveMindStud()
+{
+    return onRim(27.0f, 68.0f, 18.0f);
+}
+
 inline Rect commandIcon(size_t index)
 {
     const Rect stud = commandStud(index);

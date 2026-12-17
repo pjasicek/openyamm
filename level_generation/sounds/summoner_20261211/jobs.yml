@@ -1,0 +1,252 @@
+schema: openyamm.elevenlabs.jobs.v1
+# The Summoner's sounds (devdocs/plans/summoner_implementation/PHASE6_PRESENTATION.md item 3): the eleven Summoning
+# casts, a pet appearing in its circle and fading away, a pet's death, Recall, the bond meter filling and Feeding
+# Frenzy. The pet orders' acknowledgement reuses the engine's ClickIn and, for Attack, the pet monster's own attack
+# sound (no generation). Prompts describe sounds only (no games, films or artists).
+# Estimate: about 24 s of audio x 3 takes x 40 credits per second (docs rate) = about 2,900 credits; the phase's cap
+# is 5,000 (the tool counts the docs rate against it). 2026-12-11: the Bear's four monster sounds (the Beast's Expert
+# pet, rob_bear; its row's attack, death, wince and aware sounds), five takes each; the user lifted the cap for them
+# ("unlimited budget").
+title: Summoner sounds
+budget: 20000
+defaults:
+  kind: sfx
+  model: eleven_text_to_sound_v2
+  prompt_influence: 0.45
+  variants: 3
+  channels: 1
+  formats: [wav_48000, mp3_44100_192]
+jobs:
+- id: summon_beast_cast
+  group: Summoning casts
+  title: Summon Beast
+  use: Summon Beast (144), the cast
+  prompt: 'A druid calling a wild beast with magic: a deep warm resonant horn-like magical tone swelling up, rustling
+    wind through leaves, a distant wolf howl blended into a shimmering amber glow, ending in a soft low thump. One
+    isolated close game sound, dry, no music, no human voice.'
+  duration: 1.8
+  highpass_hz: 40
+  loudness_db: -9
+  max_boost_db: 8
+- id: summon_ward_cast
+  group: Summoning casts
+  title: Ward Ally
+  use: Ward Ally (145), a ward wrapping each pet
+  prompt: 'A protective magical barrier wrapping around a creature: a soft airy whoomp, a warm glassy shimmer closing
+    like a bubble, a calm steady low hum that settles. One isolated close game sound, dry, no music, no voice.'
+  duration: 1.2
+  highpass_hz: 50
+  loudness_db: -10
+  max_boost_db: 8
+- id: summon_mend_cast
+  group: Summoning casts
+  title: Mend Ally
+  use: Mend Ally (146), healing the pets
+  prompt: 'A gentle magical healing spell on an animal: a warm soft rising chime, a soothing breathy swell, a contented
+    low animal purr underneath, sparkling fade. One isolated close game sound, dry, no music, no human voice.'
+  duration: 1.3
+  highpass_hz: 50
+  loudness_db: -10
+  max_boost_db: 8
+- id: summon_fiend_cast
+  group: Summoning casts
+  title: Summon Fiend
+  use: Summon Fiend (147), the cast
+  prompt: 'An infernal summoning: a crackle of hot embers igniting, a dark whoosh of fire rising from the ground, a low
+    menacing demonic growl rumbling underneath, ending in a sharp sizzle. One isolated close game sound, dry, no music,
+    no human voice.'
+  duration: 1.8
+  highpass_hz: 40
+  loudness_db: -9
+  max_boost_db: 8
+- id: summon_empower_cast
+  group: Summoning casts
+  title: Empower Ally
+  use: Empower Ally (148), the pets strike harder and faster
+  prompt: 'A surge of feral power: a fast rising pulse of energy, two strong heartbeat thumps, a fierce rushing swell
+    ending in a short punchy flare. One isolated close game sound, dry, no music, no voice.'
+  duration: 1.2
+  highpass_hz: 40
+  loudness_db: -9
+  max_boost_db: 8
+  score_bias: power
+- id: summon_swap_cast
+  group: Summoning casts
+  title: Swap
+  use: Swap (149), the summoner and a pet trade places
+  prompt: 'A magical place swap: two quick whooshes crossing each other in opposite directions, a soft hollow
+    teleport pop with a short shimmering tail. One isolated close game sound, dry, no music, no voice.'
+  duration: 1.0
+  highpass_hz: 60
+  loudness_db: -9
+  max_boost_db: 8
+- id: summon_spirit_link_cast
+  group: Summoning casts
+  title: Spirit Link
+  use: Spirit Link (150), the summoner's wounds shared with a pet
+  # Second prompt (2026-12-11): the first takes were a short noise burst and bare low thumps, no tone.
+  prompt: 'A magical soul bond forming: two clear glassy singing tones, one high and one low, gliding toward each other
+    and merging into one warm shimmering chord, with a single soft heartbeat thump underneath, then a gentle fading
+    sparkle. Tonal and ethereal. One isolated close game sound, dry, no music, no voice.'
+  duration: 1.4
+  highpass_hz: 40
+  loudness_db: -10
+  max_boost_db: 8
+- id: summon_bulwark_cast
+  group: Summoning casts
+  title: Bulwark
+  use: Bulwark (151), the beasts taunt the monsters around them
+  prompt: 'A big beast bellowing a defiant challenge: a short deep animal roar, a heavy magical shield slam with a
+    stony resonant thud and a reverberating shockwave. One isolated close game sound, dry, no music, no human voice.'
+  duration: 1.4
+  highpass_hz: 30
+  low_shelf: {hz: 110, db: 3}
+  loudness_db: -8
+  max_boost_db: 8
+  score_bias: power
+- id: summon_sacrifice_cast
+  group: Summoning casts
+  title: Sacrifice Ally
+  use: Sacrifice Ally (152), a pet bursts and harms the monsters around it
+  prompt: 'A dark magical self-destruct: a sharp inward sucking implosion, then a violent wet blood-red magical burst
+    with a deep boom and crackling embers scattering. One isolated close game sound, dry, no music, no voice.'
+  duration: 1.4
+  highpass_hz: 30
+  low_shelf: {hz: 110, db: 3}
+  loudness_db: -8
+  max_boost_db: 8
+  score_bias: power
+- id: summon_swarm_cast
+  group: Summoning casts
+  title: Conjure Swarm
+  use: Conjure Swarm (153), three lesser creatures for 20 seconds
+  prompt: 'A swarm of small creatures pouring out of a magic portal: a quick bright magical crackle, many small claws
+    skittering and little creatures chittering and yipping, rapid and busy, fading. One isolated close game sound,
+    dry, no music, no human voice.'
+  duration: 1.5
+  highpass_hz: 60
+  loudness_db: -9
+  max_boost_db: 8
+- id: summon_greater_cast
+  group: Summoning casts
+  title: Greater Summoning
+  use: Greater Summoning (154), a champion arrives once between rests
+  prompt: 'A grand powerful summoning: a deep rising magical drone building fast, the ground rumbling, a huge heavy
+    arrival boom with a massive creature roar and a bright shimmering tail. One isolated close game sound, dry, no
+    music, no human voice.'
+  duration: 2.5
+  highpass_hz: 30
+  low_shelf: {hz: 100, db: 4}
+  loudness_db: -7.5
+  max_boost_db: 8
+  score_bias: power
+- id: summon_appear
+  group: Pets
+  title: Pet appears
+  use: a pet stepping out of its summoning circle (a summon, a catch-up, Recall, a map change)
+  prompt: 'A magic circle igniting on the ground: a quick shimmering ring of light swirling up, a soft rising whoosh
+    and a gentle bright pop as something appears. Short. One isolated close game sound, dry, no music, no voice.'
+  duration: 1.0
+  highpass_hz: 60
+  loudness_db: -11
+  max_boost_db: 8
+- id: summon_dismiss
+  group: Pets
+  title: Pet dismissed
+  use: a pet fading away (dismissed, its time up, sacrificed)
+  prompt: 'A magical creature dissolving into light: a soft descending shimmer, a gentle sigh of air, sparkles fading
+    out into silence. One isolated close game sound, dry, no music, no voice.'
+  duration: 1.0
+  highpass_hz: 60
+  loudness_db: -12
+  max_boost_db: 8
+- id: pet_death
+  group: Pets
+  title: Pet dies
+  use: a pet's death (under the monster's own death cry)
+  prompt: 'A magical bond snapping: a taut crystalline thread breaking with a sharp twang, a hollow sad falling tone and
+    a fading shimmer. One isolated close game sound, dry, no music, no voice.'
+  duration: 1.2
+  highpass_hz: 50
+  loudness_db: -10
+  max_boost_db: 8
+- id: pet_recall
+  group: Pets
+  title: Recall
+  use: Recall, every pet called back beside its summoner
+  prompt: 'A short magical recall: a clear two-note whistle-like chime, then a quick rushing whoosh pulling inward and a
+    soft landing pop. One isolated close game sound, dry, no music, no voice.'
+  duration: 0.9
+  highpass_hz: 60
+  loudness_db: -10
+  max_boost_db: 8
+- id: bond_full
+  group: Command path
+  title: Bond meter full
+  use: the solo bond meter filling up (Feeding Frenzy ready)
+  prompt: 'A power meter filling up to full: a quick rising shimmering tone ending in a bright clear ping, a low feral
+    heartbeat thump under it. Short. One isolated close game sound, dry, no music, no voice.'
+  duration: 0.9
+  highpass_hz: 60
+  loudness_db: -11
+  max_boost_db: 8
+- id: feeding_frenzy
+  group: Command path
+  title: Feeding Frenzy
+  use: Feeding Frenzy, the bond meter spent on the pets
+  prompt: 'A primal blood frenzy: wild animals snarling and snapping together, a fast pounding heartbeat, a rushing
+    red-hot surge of energy rising, aggressive and urgent. One isolated close game sound, dry, no music, no human
+    voice.'
+  duration: 1.6
+  highpass_hz: 40
+  loudness_db: -8.5
+  max_boost_db: 8
+  score_bias: power
+- id: bear_attack
+  group: Pet bodies
+  title: Bear, attack
+  use: The Bear (row 949, the Beast's Expert pet), its attack sound (descriptor AttackSoundId)
+  prompt: 'A huge brown bear attacking: a short explosive deep throaty roar with a heavy paw swipe whoosh and a meaty
+    claw impact, chest-rattling and close. One isolated close game sound, dry, no music, no human voice.'
+  duration: 1.1
+  variants: 5
+  highpass_hz: 35
+  low_shelf: {hz: 120, db: 3}
+  loudness_db: -8
+  max_boost_db: 8
+  score_bias: power
+- id: bear_death
+  group: Pet bodies
+  title: Bear, death
+  use: The Bear, its death sound (DeathSoundId)
+  prompt: 'A huge brown bear dying: a long pained deep groaning roar that weakens and breaks into a last heavy
+    wheezing breath, then the dull thud of a massive body collapsing on the ground. One isolated close game sound,
+    dry, no music, no human voice.'
+  duration: 2.4
+  variants: 5
+  highpass_hz: 35
+  low_shelf: {hz: 120, db: 3}
+  loudness_db: -9
+  max_boost_db: 8
+- id: bear_hit
+  group: Pet bodies
+  title: Bear, hurt
+  use: The Bear, struck (WinceSoundId)
+  prompt: 'A huge brown bear struck by a blow: a short sharp angry pained grunt and growl, deep and guttural, very
+    brief. One isolated close game sound, dry, no music, no human voice.'
+  duration: 0.6
+  variants: 5
+  highpass_hz: 40
+  loudness_db: -9
+  max_boost_db: 8
+- id: bear_aware
+  group: Pet bodies
+  title: Bear, aware
+  use: The Bear's idle and notice sound (AwareSoundId)
+  prompt: 'A huge brown bear sniffing the air and huffing: two deep snorting huffs through the nose followed by a low
+    rumbling warning growl, calm but powerful. One isolated close game sound, dry, no music, no human voice.'
+  duration: 1.5
+  variants: 5
+  highpass_hz: 35
+  loudness_db: -10
+  max_boost_db: 8

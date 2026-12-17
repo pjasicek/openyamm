@@ -47,3 +47,15 @@ TEST_CASE("Wizard Eye actor markers include corpses with loot and Nearby actors"
     CHECK(wizardEyeShowsActorMarker(false, false, true));
     CHECK_FALSE(wizardEyeShowsActorMarker(false, false, false));
 }
+
+TEST_CASE("Wizard Eye leaves out actors wholly under an opaque liquid while the party is out of it")
+{
+    using OpenYAMM::Game::wizardEyeHidesSubmergedActor;
+
+    // A Jellyspore whose top is at -36 under the sea's surface at 0, the party on land.
+    CHECK(wizardEyeHidesSubmergedActor(true, -36.0f, 0.0f, false));
+    // Any part above the surface, the party in the same water, or a see-through liquid: marked.
+    CHECK_FALSE(wizardEyeHidesSubmergedActor(true, 12.0f, 0.0f, false));
+    CHECK_FALSE(wizardEyeHidesSubmergedActor(true, -36.0f, 0.0f, true));
+    CHECK_FALSE(wizardEyeHidesSubmergedActor(false, -36.0f, 0.0f, false));
+}

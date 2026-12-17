@@ -283,7 +283,8 @@
     "DECOR_BrazierBowl21",
     "DECOR_Barrel2",
     "TRIGGER_BustOutTrigger1",
-    "TRIGGER_perception_PerceptionBrush7_0"
+    "TRIGGER_perception_PerceptionBrush7_0",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 31
   },
@@ -291,14 +292,30 @@
    "id": "room_r02",
    "source_nodes": [
     "ROOM_r02",
+    "TRIGGER_shared_r08_r02",
     "TRIGGER_shared_r01_r02",
-    "TRIGGER_shared_r04_r02",
+    "TRIGGER_invisible_r02",
+    "MECH_DoubleDoorL4",
+    "MECH_DoubleDoorR4",
     "MECH_DoubleDoorL5",
     "MECH_DoubleDoorR5",
     "MECH_LadderDoor",
+    "MECH_SecretPanel0",
+    "MECH_SecretSwitch0",
+    "LIGHT_Light24",
+    "LIGHT_Light44",
+    "LIGHT_Light118",
     "LIGHT_Light119",
+    "DECOR_WallTorch24",
+    "DECOR_WallTorch36",
+    "DECOR_TreasureBag0",
+    "DECOR_BrazierBowl17",
     "DECOR_BrazierBowl18",
-    "DECOR_BrazierBowl19"
+    "DECOR_BrazierBowl19",
+    "TRIGGER_perception_PerceptionBrush5_0",
+    "TRIGGER_perception_PerceptionBrush5_1",
+    "TRIGGER_perception_PerceptionBrush5_2",
+    "TRIGGER_perception_PerceptionBrush9_0"
    ],
    "min_ambient_light_level": 31
   },
@@ -312,31 +329,6 @@
     "LIGHT_Light258",
     "DECOR_WallTorch152",
     "DECOR_WallTorch118"
-   ],
-   "min_ambient_light_level": 31
-  },
-  {
-   "id": "room_r04",
-   "source_nodes": [
-    "ROOM_r04",
-    "TRIGGER_shared_r08_r04",
-    "TRIGGER_shared_r02_r04",
-    "TRIGGER_invisible_r04",
-    "MECH_DoubleDoorL4",
-    "MECH_DoubleDoorR4",
-    "MECH_SecretPanel0",
-    "MECH_SecretSwitch0",
-    "LIGHT_Light24",
-    "LIGHT_Light44",
-    "LIGHT_Light118",
-    "DECOR_WallTorch24",
-    "DECOR_WallTorch36",
-    "DECOR_TreasureBag0",
-    "DECOR_BrazierBowl17",
-    "TRIGGER_perception_PerceptionBrush5_0",
-    "TRIGGER_perception_PerceptionBrush5_1",
-    "TRIGGER_perception_PerceptionBrush5_2",
-    "TRIGGER_perception_PerceptionBrush9_0"
    ],
    "min_ambient_light_level": 31
   },
@@ -396,7 +388,8 @@
     "DECOR_Benchtable4",
     "DECOR_Benchtable3",
     "DECOR_Barrel1",
-    "TRIGGER_ScurryTrigger1"
+    "TRIGGER_ScurryTrigger1",
+    "TRIGGER_propbox_r07"
    ],
    "min_ambient_light_level": 31
   },
@@ -405,7 +398,7 @@
    "source_nodes": [
     "ROOM_r08",
     "TRIGGER_shared_r14_r08",
-    "TRIGGER_shared_r04_r08",
+    "TRIGGER_shared_r02_r08",
     "TRIGGER_shared_r09_r08",
     "DECOR_BrazierBowl16"
    ],
@@ -507,7 +500,8 @@
     "LIGHT_Light277",
     "DECOR_WallTorch161",
     "DECOR_WallTorch126",
-    "DECOR_Benchtable2"
+    "DECOR_Benchtable2",
+    "TRIGGER_propbox_r11"
    ],
    "min_ambient_light_level": 31
   },
@@ -601,7 +595,8 @@
     "DECOR_WallTorch162",
     "DECOR_WallTorch127",
     "DECOR_Benchtable1",
-    "DECOR_Barrel0"
+    "DECOR_Barrel0",
+    "TRIGGER_propbox_r15"
    ],
    "min_ambient_light_level": 31
   },
@@ -700,7 +695,8 @@
     "TRIGGER_perception_PerceptionBrush1_10",
     "TRIGGER_perception_PerceptionBrush1_12",
     "TRIGGER_perception_PerceptionBrush1_14",
-    "TRIGGER_perception_PerceptionBrush1_16"
+    "TRIGGER_perception_PerceptionBrush1_16",
+    "TRIGGER_propbox_r18"
    ],
    "min_ambient_light_level": 31
   },
@@ -722,7 +718,8 @@
     "DECOR_WallTorch128",
     "DECOR_Benchtable0",
     "TRIGGER_BustOutTrigger0",
-    "TRIGGER_ScurryTrigger0"
+    "TRIGGER_ScurryTrigger0",
+    "TRIGGER_propbox_r19"
    ],
    "min_ambient_light_level": 31
   },
@@ -900,7 +897,7 @@
    "id": "DoubleDoorPortal4",
    "source_node": "PORTAL_DoubleDoorPortal4",
    "front_room": "room_r08",
-   "back_room": "room_r04"
+   "back_room": "room_r02"
   },
   {
    "id": "DoubleDoorPortal3",
@@ -1033,12 +1030,6 @@
    "source_node": "PORTAL_lower5_leg",
    "front_room": "room_r14",
    "back_room": "room_r08"
-  },
-  {
-   "id": "LadderHole",
-   "source_node": "PORTAL_LadderHole",
-   "front_room": "room_r02",
-   "back_room": "room_r04"
   }
  ],
  "surfaces": [
@@ -1055,16 +1046,23 @@
    "back_room": "room_r02"
   },
   {
+   "id": "shared_r08_r02",
+   "source_node": "TRIGGER_shared_r08_r02",
+   "flags": [],
+   "back_room": "room_r08"
+  },
+  {
    "id": "shared_r01_r02",
    "source_node": "TRIGGER_shared_r01_r02",
    "flags": [],
    "back_room": "room_r01"
   },
   {
-   "id": "shared_r04_r02",
-   "source_node": "TRIGGER_shared_r04_r02",
-   "flags": [],
-   "back_room": "room_r04"
+   "id": "invisible_r02",
+   "source_node": "TRIGGER_invisible_r02",
+   "flags": [
+    "invisible"
+   ]
   },
   {
    "id": "shared_r06_r03",
@@ -1077,25 +1075,6 @@
    "source_node": "TRIGGER_shared_r01_r03",
    "flags": [],
    "back_room": "room_r01"
-  },
-  {
-   "id": "shared_r08_r04",
-   "source_node": "TRIGGER_shared_r08_r04",
-   "flags": [],
-   "back_room": "room_r08"
-  },
-  {
-   "id": "shared_r02_r04",
-   "source_node": "TRIGGER_shared_r02_r04",
-   "flags": [],
-   "back_room": "room_r02"
-  },
-  {
-   "id": "invisible_r04",
-   "source_node": "TRIGGER_invisible_r04",
-   "flags": [
-    "invisible"
-   ]
   },
   {
    "id": "shared_r07_r05",
@@ -1146,10 +1125,10 @@
    "back_room": "room_r14"
   },
   {
-   "id": "shared_r04_r08",
-   "source_node": "TRIGGER_shared_r04_r08",
+   "id": "shared_r02_r08",
+   "source_node": "TRIGGER_shared_r02_r08",
    "flags": [],
-   "back_room": "room_r04"
+   "back_room": "room_r02"
   },
   {
    "id": "shared_r09_r08",
@@ -3216,6 +3195,48 @@
     "event_id": 156,
     "type": "click"
    }
+  },
+  {
+   "id": "propbox_r18",
+   "source_node": "TRIGGER_propbox_r18",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r07",
+   "source_node": "TRIGGER_propbox_r07",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r11",
+   "source_node": "TRIGGER_propbox_r11",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r15",
+   "source_node": "TRIGGER_propbox_r15",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r19",
+   "source_node": "TRIGGER_propbox_r19",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [

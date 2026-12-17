@@ -22,6 +22,10 @@ qbits:
   done: {id: 113243, note: "friends or enemies, Yog has his answer"}
   camp_burned: {id: 113244, note: "D1's Sardaj camp (A6)"}
   fed: {id: 113245, note: "Yog filled the party's packs"}
+  warbound_found: {id: 113246, note: "Warbound given on the violent route (D-255), once"}
+
+items:
+  warbound: "Warbound, Yog's Chainmail of Fury (D-255): once on the violent route, Yog's death or the burned camp (the warbound hook)"
 
 npcs:
   4953:              # Yog
@@ -61,11 +65,30 @@ hooks:
     where: "the Sardaj tents (the map's question 'You have found a Barbarian camp. Destroy?')"
     sets: [camp_burned, hostile, done]
     once: true
-    do: [{gold: 800}]
+    do: [{gold: 800}, {lua: "XeenQuests.hook(\"q-d12.warbound\")"}]
     text: "Smoke rises into the sky as you put the camp to the torch. Among the ashes, the tribe's small hoard of gold."
     else_text: "Ash and blackened tent poles."
+  yog:
+    map: D1
+    status: true   # D-90: experience, a find's answer or a death on the status line
+    where: "Yog's death (the Sardaj chief, talking actor 4953, on the camp's ground; D1's next pass wires it, CHANGES_FOR_BUILT_MAPS)"
+    sets: [hostile, done]
+    once: true
+    do: [{lua: "XeenQuests.hook(\"q-d12.warbound\")"}]
+    text: "Yog falls with a roar that the whole vale hears."
+  warbound:
+    map: D1
+    gate: beat
+    status: true
+    where: "Q-D12's violent route (D-255): the yog and camp hooks call this; it gives Warbound once, whichever comes first"
+    requires: {qbit: hostile}
+    reads: [hostile]
+    sets: [warbound_found]
+    gives: [warbound]
+    once: true
+    text: "Yog's chainmail, Warbound, lies where he left it. It is very heavy, and somehow still angry."
 
-rewards: {xp: 1000, gold: 0, items: "food (peace) or the camp's gold (war)"}
+rewards: {xp: 1000, gold: 0, items: "food (peace) or the camp's gold and Warbound (war, D-255)"}
 notes:
   - "relations.yml (A2): friends: the Sardaj barbarians (D1) and Gurodel's giants (D5, Q-D16) friendly; hostile or camp_burned: both hostile."
 playthrough: "D1: Yog (We come in peace; Help against Alamar)."

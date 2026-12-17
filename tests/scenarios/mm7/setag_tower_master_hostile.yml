@@ -9,4 +9,5 @@ steps:
   - load_map: {map: mdt10.blv}
   - advance_runtime: {seconds: 0.5}
   - assert:
+      party_position: {x: 442, y: -1112, radius: 4, z_min: 0, z_max: 2, eye_sector_current: true}
       actor_count: {monster_id: 261, hostile: true, min: 1}

@@ -30,6 +30,10 @@ arrival's facing) also that it faces within `facing_within` (default 64) of it; 
 (indoors) also that the view is drawn from the sector the party's eye stands in (a lift ridden into another room in
 turn-based mode: `xeen/fd01_lift_turn_based.yml`, `mm6/tsantsa_pit_floor_turn_based.yml`).
 
+`assert: {creation_offers: {race_id, classes: [...]}}` checks the classes character creation offers a race in the
+loaded tables, in order (`[]`: the race is not offered); `{continent, continent_offered}` whether the active adventure
+scenario plays on that new-game continent (`kreegan/new_game_hive.yml`).
+
 `interact_actor: {actor_index, activated: false}` checks that the actor refuses the use (no dialogue, no event).
 Use `last` or `last-N` for newly spawned actors (`mm6/wisp_no_dialogue.yml`).
 
@@ -102,7 +106,8 @@ without an index; `mm7/emerald_island_cast_off_rest.yml`).
 `party_charge: {actor_index, status, advance_seconds, min_moved}` runs the Knight Charge action at the actor: `status`
 is the line the rules must give ("none" without a charge), then the run advances and the party must have moved at
 least `min_moved` units (`maw_knight_charge.yml`). `assert: {actor_count: {..., hostile: bool}}` also filters by
-hostility to the party, and `near: [x, y, radius]` by where the actors stand
+hostility to the party, `visible: bool` by the Invisible monster bit a script sets, and `near: [x, y, radius]` by
+where the actors stand
 (`mm8/mad_necromancers_lab_entry_aggro.yml`); `assert: {ruleset: {map_cleared: bool, map_slain_min: N}}` checks the
 current map's MAW clear state and slain count since its last refill; `assert: {dimension_door: {pending}}` checks a
 pending Dimension Door (the towns' dimensional travel pedestals, `dimensional_travel_pedestals.yml`). Event scripts can test
@@ -121,7 +126,10 @@ binding by its settings name (`attack`, `cast_ready`, `follower_1`, ...), held f
 the map that a step asks for while it is held (a plate's teleport) happens in that frame, as in the game, and the held
 key walks on from there (a move to another map waits for a step that follows map moves); with `pointer: [x, y]` the
 Classic controls hold it (no mouse look), the pointer resting at that point of the 640x480 view
-(`mm6/leave_dungeon_trigger_pointer_away.yml`); `gamepad: {buttons: [back, rb],
+(`mm6/leave_dungeon_trigger_pointer_away.yml`); `press_action: {action: click, pointer: [x, y]}` is a left click
+there (button down one frame, up the next), for a fullscreen screen's buttons (`kreegan/hive_mind_learn.yml`) and
+the Town Portal window an event opened (a gate stone, `kreegan/slice_end_to_end.yml`: it opens before the click);
+`gamepad: {buttons: [back, rb],
 left_stick: [x, y], right_stick, left_trigger, right_trigger, seconds}` holds a pad's state through the game's own
 mapping (`game/app/GamepadMapper.cpp`, the default bindings; stick y is down positive, one frame by default), the D-pad
 moving among the buttons the screen listed the frame before, so give a screen one idle `gamepad` frame first

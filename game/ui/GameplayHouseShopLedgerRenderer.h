@@ -34,6 +34,9 @@ std::optional<GameplayHouseShopLedgerView> resolve(GameplayScreenRuntime &contex
 std::optional<size_t> stockIndexAt(const GameplayHouseShopLedgerView &view, float x, float y);
 // Draws the list; returns whether the pointer is over a row.
 bool render(GameplayScreenRuntime &context, const GameplayHouseShopLedgerView &view, float mouseX, float mouseY);
+// "New stock in N days" for the house's generated stock (none before its first generation), shown by the Ledger's
+// footer and, with no item under the pointer, by the classic shelves' side panel.
+std::optional<std::string> restockText(GameplayScreenRuntime &context, const HouseEntry &house);
 // The merchant's line about the item under the pointer, as on the shelves, or what a column heading does.
 std::optional<std::string> hoverText(
     GameplayScreenRuntime &context,

@@ -1,4 +1,5 @@
 #include "game/gameplay/GameplayInputController.h"
+#include "game/ui/GameplayHiveMind.h"
 #include "game/ui/GameplaySoloTalentsPage.h"
 #include "engine/Localization.h"
 #include "game/ui/GameplayBattleOrders.h"
@@ -8,6 +9,7 @@
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplayLootSummaryRenderer.h"
 #include "game/ui/GameplayModalOverlays.h"
+#include "game/ui/GameplayMm9TalkBar.h"
 
 #include "game/audio/SoundIds.h"
 #include "game/gameplay/GameplayActionController.h"
@@ -321,6 +323,15 @@ void GameplayInputController::handleStandardUiHotkeys(
             && !GameplaySoloTalentsPage::pageShown(context))
         {
             context.closeCharacterScreen();
+            context.interactionState().menuToggleLatch = true;
+            return;
+        }
+
+        // An MM9 talk's Escape is its exit row's, as a click on it (the dialogue overlay's input takes it): closing the
+        // talk here skipped that row's keys, so a promotion's "Thank you." paid nothing and promoted no one.
+        if (activeEventDialog && context.activeEventDialog().presentation == EventDialogPresentation::Mm9Rude
+            && GameplayMm9TalkBar::exitAction(context.activeEventDialog()))
+        {
             context.interactionState().menuToggleLatch = true;
             return;
         }
@@ -656,6 +667,14 @@ void GameplayInputController::handleStandardUiHotkeys(
         {
             context.openQuickReferenceOverlay(page);
         }
+    }
+
+    // The hive mind is a page of the same overlay, in a game that has one; it says why it stays shut in danger.
+    if (GameplayHiveMind::available(context)
+        && isActionNewlyPressed(context, KeyboardAction::HiveMind, config.pInputFrame, config.pKeyboardState)
+        && (quickReferenceActive || canToggleQuickReference))
+    {
+        GameplayHiveMind::toggle(context);
     }
 
     if (!canCyclePartyMember

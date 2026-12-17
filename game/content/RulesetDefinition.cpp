@@ -761,9 +761,14 @@ std::optional<LayerDefinition> parseLayerDefinition(
                 offered.className = canonicalClassName(scalarString(classNode, "class"));
                 offered.racesLike = canonicalClassName(scalarString(classNode, "races_like"));
 
-                if (offered.className.empty() || offered.racesLike.empty())
+                if (const YAML::Node racesNode = classNode["races"])
                 {
-                    errorMessage = "layer classes entries need a class and races_like";
+                    offered.races = racesNode.as<std::vector<std::string>>();
+                }
+
+                if (offered.className.empty() || offered.racesLike.empty() == offered.races.empty())
+                {
+                    errorMessage = "layer classes entries need a class and either races_like or races";
                     return std::nullopt;
                 }
 
@@ -774,6 +779,91 @@ std::optional<LayerDefinition> parseLayerDefinition(
                 }
 
                 definition.classes.push_back(std::move(offered));
+            }
+        }
+
+        if (const YAML::Node racesNode = root["races"])
+        {
+            if (!racesNode.IsSequence())
+            {
+                errorMessage = "layer races must be a list";
+                return std::nullopt;
+            }
+
+            for (const YAML::Node &raceNode : racesNode)
+            {
+                LayerDefinition::OfferedRace race = {};
+                race.name = scalarString(raceNode, "race");
+
+                if (race.name.empty() || !raceNode["race_id"])
+                {
+                    errorMessage = "layer races entries need a race and a race_id";
+                    return std::nullopt;
+                }
+
+                race.raceId = raceNode["race_id"].as<uint32_t>();
+
+                if (const YAML::Node resistancesNode = raceNode["resistances"])
+                {
+                    if (!resistancesNode.IsMap())
+                    {
+                        errorMessage = "layer race " + race.name + ": resistances must map elements to values";
+                        return std::nullopt;
+                    }
+
+                    for (const auto &entry : resistancesNode)
+                    {
+                        race.resistances.emplace_back(entry.first.as<std::string>(), entry.second.as<int>());
+                    }
+                }
+
+                definition.races.push_back(std::move(race));
+            }
+        }
+
+        definition.exclusiveCreation = root["exclusive_creation"] && root["exclusive_creation"].as<bool>();
+
+        if (const YAML::Node spellbookNode = root["spellbook"])
+        {
+            definition.spellbookClassSchoolsOnly =
+                spellbookNode["class_schools_only"] && spellbookNode["class_schools_only"].as<bool>();
+        }
+
+        if (const YAML::Node deathNode = root["party_death"])
+        {
+            definition.keepGoldOnDefeat = deathNode["keep_gold"] && deathNode["keep_gold"].as<bool>();
+        }
+
+        if (const YAML::Node cardsNode = root["cards"])
+        {
+            if (!cardsNode.IsMap())
+            {
+                errorMessage = "layer '" + definition.id + "': cards must map continent keys to {caption}";
+                return std::nullopt;
+            }
+
+            for (const auto &entry : cardsNode)
+            {
+                const std::string caption = scalarString(entry.second, "caption");
+
+                if (!caption.empty())
+                {
+                    definition.cardCaptions[entry.first.as<std::string>()] = caption;
+                }
+            }
+        }
+
+        if (const YAML::Node objectivesNode = root["objectives"])
+        {
+            if (!objectivesNode.IsSequence())
+            {
+                errorMessage = "layer '" + definition.id + "': objectives must be a list of QBits";
+                return std::nullopt;
+            }
+
+            for (const YAML::Node &qbit : objectivesNode)
+            {
+                definition.objectiveQBits.push_back(qbit.as<uint32_t>());
             }
         }
 

@@ -13,6 +13,10 @@ a pit or unreachable finding in the set is marked `water` (the party swims out; 
 walking monsters, as in MM9). walkability.json gets a `water` record per volume: its regions, whether the party gets
 out, and its rims out of the surface jump's reach.
 
+MM9's monster routes (rail_check.py's work/rail_reachability.json, when present) that the path map breaks for `climb`
+or `level` are `rail_break` findings, walker breaks: the audit fails (exit 1) while any is not explained in
+overrides.yml `rail_breaks_explained` (rail_breaks).
+
     python3 level_generation/projects/mm9r_common/dungeon/audit.py level_generation/projects/mm9r_<map>
 """
 
@@ -154,7 +158,45 @@ def water_audit(walk, blv: Path, json_path: Path) -> dict | None:
     return records
 
 
-def run(project, workers: int = 1) -> None:
+def rail_breaks(project, json_path: Path) -> int:
+    """MM9's monster routes our path map cannot join (rail_check.py, work/rail_reachability.json: links unreached for
+    `climb` or `level`) are walker breaks like the audit's own: each becomes a `rail_break` finding (pin 015,
+    2026-12-17: Verhoffin's skeletons could not leave their room across an 82-unit crack MM9's rail crossed). One that
+    the map accepts is listed in overrides.yml `rail_breaks_explained` ({link id: reason}) and marked so; the rest are
+    the audit's failures (the return value). A rail report older than the map's BLV is stale: rerun rail_check.py."""
+    rails_path = project.work / "rail_reachability.json"
+    if not rails_path.exists():
+        print("rail breaks: no work/rail_reachability.json (run rail_check.py after installing the map)")
+        return 0
+    blv = project.work / "runtime" / project.map
+    if blv.exists() and rails_path.stat().st_mtime < blv.stat().st_mtime:
+        print("WARNING: work/rail_reachability.json is older than the built map: rerun rail_check.py")
+    rails = json.loads(rails_path.read_text())
+    explained = project.overrides.get("rail_breaks_explained") or {}
+    report = json.loads(json_path.read_text())
+    failures = 0
+    for entry in report.values():
+        entry["findings"] = [f for f in entry["findings"] if f["kind"] != "rail_break"]
+        for link in rails.get("unreached", []):
+            if link.get("cause") not in ("climb", "level"):
+                continue
+            finding = {"kind": "rail_break", "at": [round(v) for v in link.get("walk_at") or link["from"]],
+                       "link": link["id"], "cause": link["cause"], "from": link["from"], "to": link["to"],
+                       "text": f"MM9 rail {link['id']} ({link['cause']}): a walking monster cannot go from "
+                               f"{[round(v) for v in link['from']]} to {[round(v) for v in link['to']]}"}
+            if link["id"] in explained:
+                finding["explained"] = explained[link["id"]]
+            else:
+                failures += 1
+            entry["findings"].append(finding)
+        entry["rail_breaks_unexplained"] = failures
+    json_path.write_text(json.dumps(report, indent=1) + "\n")
+    print(f"rail breaks: {failures} unexplained MM9 monster routes broken (`rail_break` findings; explain each in "
+          f"overrides.yml rail_breaks_explained or fix the map)" if failures else "rail breaks: none unexplained")
+    return failures
+
+
+def run(project, workers: int = 1) -> int:
     sys.path.insert(0, str(ROOT / "level_generation/projects/hesper_stage"))
     import check_walkability as walk
     walk.MONSTER_TABLES = [ROOT / "assets_dev/worlds/mm9/data_tables/monster_data.txt"] + list(walk.MONSTER_TABLES)
@@ -162,7 +204,8 @@ def run(project, workers: int = 1) -> None:
     json_path = project.work / "walkability.json"
     walk.audit([blv], {"__none__"}, json_path, workers=workers)
     water_audit(walk, blv, json_path)
+    return rail_breaks(project, json_path)
 
 
 if __name__ == "__main__":
-    run(Project.load(Path(sys.argv[1])))
+    sys.exit(1 if run(Project.load(Path(sys.argv[1]))) else 0)

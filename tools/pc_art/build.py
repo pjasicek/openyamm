@@ -16,7 +16,9 @@ TABLES = ROOT / "assets_dev/engine/data_tables"
 ICONS = TABLES.parent / "icons_x2"
 PORTRAITS = ROOT / "level_generation/ui/hud_inventory/mm9_pc_portraits"
 sys.path.insert(0, str(PORTRAITS))
+sys.path.insert(0, str(ROOT / "tools/mm9_import_discovery"))
 from portraits import slot_usage  # noqa: E402
+import render_paperdoll_equipment_preview as preview  # noqa: E402
 
 
 def rows(name):
@@ -52,11 +54,48 @@ def portrait_data():
                                                 for k in ("Face", "Rim", "Health", "Mana", "Selection")})
 
 
+def gear_catalog(out, types):
+    """Every engine and MM9 item with fitted art, per slot and doll type, as the game places it."""
+    items = preview.read_items(preview.ENGINE_TABLE_ROOT / "items.txt", "engine")
+    items.update(preview.read_items(preview.MM9_TABLE_ROOT / "items.txt", "mm9"))
+    offsets = preview.read_complex_picture_offsets(preview.ENGINE_TABLE_ROOT / "complex_item_pictures.txt")
+    offsets.update(preview.read_complex_picture_offsets(preview.MM9_TABLE_ROOT / "complex_item_pictures.txt"))
+    assets = preview.AssetIndex(preview.declared_icon_roots())
+    folder = out / "gear"
+    folder.mkdir(exist_ok=True)
+    gear = {slot: [] for slot in ("Armor", "Helm", "Belt", "Boots", "Cloak")}
+    for item in sorted(items.values(), key=lambda i: (i.source, i.name.casefold(), i.id)):
+        if item.equip_stat not in gear or item.id not in offsets:
+            continue
+        dolls = {}
+        for t in range(5):
+            if not types[t].can_equip[item.equip_stat]:
+                continue
+            files = []
+            for holding in (True, False):
+                name, path, suffix = preview.resolve_item_asset(item, t, holding, "runtime", assets)
+                if path is None or not suffix:
+                    break
+                target = folder / (name.lower() + ".png")
+                if not target.exists():
+                    layer = preview.load_layer(path, color_key=True, tier=assets.tier(path))
+                    if assets.tier(path) == preview.PHYSICAL_SCALE and path.suffix == ".png":
+                        shutil.copyfile(path, target)
+                    else:
+                        layer.save(target)
+                files.append(target.stem)
+            if len(files) == 2:
+                dolls[t] = [*offsets[item.id][t], *files]
+        if dolls:
+            gear[item.equip_stat].append(dict(id=item.id, name=item.name, world="MM9" if item.source == "mm9" else "",
+                                              dolls=dolls))
+    return gear
+
+
 def build(site):
     equipment = json.loads((site / "bench.js").read_text().splitlines()[1].removeprefix("const D = ").removesuffix(";"))
     assert equipment["canvas"] == [350, 756] and equipment["scale"] == 2
     data = portrait_data()
-    data["refs"] = equipment["refs"]
     data["bodies"] = []
     out = site / "pc"
     out.mkdir(exist_ok=True)
@@ -65,6 +104,7 @@ def build(site):
     diamond = data["hud"]["Selection"]["asset"]["default"]
     shutil.copyfile(ROOT / "assets_source/engine/icons_x2" / f"{diamond}.png", out / "diamond.png")
     chars, types = rows("character_data"), rows("doll_types")
+    data["gear"] = gear_catalog(out, preview.read_doll_types(TABLES / "doll_types.txt"))
     with ZipFile(site / "openyamm_paperdolls.zip") as pack:
         for doll in equipment["dolls"]:
             t = doll["t"]

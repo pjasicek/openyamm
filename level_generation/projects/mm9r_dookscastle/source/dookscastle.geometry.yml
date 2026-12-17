@@ -322,7 +322,8 @@
     "DECOR_Dresser0",
     "DECOR_Table1",
     "DECOR_Chair4",
-    "DECOR_TreasureChest4"
+    "DECOR_TreasureChest4",
+    "TRIGGER_propbox_r03"
    ],
    "min_ambient_light_level": 20
   },
@@ -346,7 +347,8 @@
     "DECOR_Deskchair0",
     "DECOR_Bookcase0",
     "DECOR_Bookcase1",
-    "DECOR_TreasureChest3"
+    "DECOR_TreasureChest3",
+    "TRIGGER_propbox_r04"
    ],
    "min_ambient_light_level": 20
   },
@@ -372,7 +374,8 @@
     "DECOR_Cabinet2",
     "DECOR_Cabinet3",
     "DECOR_TreasureChest2",
-    "DECOR_Barrel1"
+    "DECOR_Barrel1",
+    "TRIGGER_propbox_r05"
    ],
    "min_ambient_light_level": 20
   },
@@ -408,7 +411,8 @@
     "DECOR_Cot13",
     "DECOR_Cot14",
     "DECOR_Cot15",
-    "DECOR_Barrel2"
+    "DECOR_Barrel2",
+    "TRIGGER_propbox_r06"
    ],
    "min_ambient_light_level": 20
   },
@@ -444,7 +448,8 @@
     "DECOR_WallTorch158",
     "DECOR_WallTorch159",
     "DECOR_Armor6",
-    "DECOR_Armor7"
+    "DECOR_Armor7",
+    "TRIGGER_propbox_r07"
    ],
    "min_ambient_light_level": 20
   },
@@ -496,7 +501,8 @@
     "DECOR_Sheild2",
     "DECOR_Sheild3",
     "DECOR_Barrel0",
-    "DECOR_Prop5"
+    "DECOR_Prop5",
+    "TRIGGER_propbox_r08"
    ],
    "min_ambient_light_level": 20
   },
@@ -594,7 +600,8 @@
     "DECOR_Armor3",
     "DECOR_Armor0",
     "DECOR_Armor1",
-    "DECOR_Prop6"
+    "DECOR_Prop6",
+    "TRIGGER_propbox_r10"
    ],
    "min_ambient_light_level": 20
   },
@@ -999,6 +1006,55 @@
     "event_id": 107,
     "type": "click"
    }
+  },
+  {
+   "id": "propbox_r03",
+   "source_node": "TRIGGER_propbox_r03",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r04",
+   "source_node": "TRIGGER_propbox_r04",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r08",
+   "source_node": "TRIGGER_propbox_r08",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r05",
+   "source_node": "TRIGGER_propbox_r05",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r06",
+   "source_node": "TRIGGER_propbox_r06",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r07",
+   "source_node": "TRIGGER_propbox_r07",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r10",
+   "source_node": "TRIGGER_propbox_r10",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [
@@ -1362,7 +1418,10 @@
     "move_length": 451,
     "open_speed": 115,
     "close_speed": 115
-   }
+   },
+   "extra_rooms": [
+    "room_r11"
+   ]
   }
  ],
  "entities": [

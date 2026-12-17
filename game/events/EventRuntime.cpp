@@ -8,6 +8,7 @@
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayMonsterSpawn.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
+#include "game/gameplay/HiveMindServices.h"
 #include "game/gameplay/HouseInteraction.h"
 #include "game/gameplay/ReputationRuntime.h"
 #include "game/items/ItemGenerator.h"
@@ -352,8 +353,14 @@ bool matchesRandomGiveItemType(const ItemDefinition &itemDefinition, uint32_t tr
                 || equipStat == "Boots"
                 || equipStat == "Amulet";
 
-        case 22: // const.ItemType.Misc
+        case 22: // const.ItemType.Misc: vanilla's skill-Misc pool (MM8 GenerateItem 0x4552ca) less the armour pieces
+                 // Armor_ already gives: rings, wands, scrolls, recipes and books too (an ore smith's "Make Item").
             return equipStat == "Misc"
+                || equipStat == "Ring"
+                || equipStat == "WeaponW"
+                || equipStat == "Sscroll"
+                || equipStat == "Mscroll"
+                || equipStat == "Book"
                 || equipStat == "Bottle"
                 || equipStat == "Reagent"
                 || equipStat == "Gold"
@@ -410,12 +417,15 @@ std::optional<InventoryItem> generateRandomEventItem(
         filter);
 }
 
+// A fixed id ignores the treasure level unless `enchant` asks for the loot enchantment of that level
+// (evt.GiveItem's {enchant = true}): the ruleset's roll a random item of the level takes.
 std::optional<InventoryItem> createGrantedEventItem(
     EventRuntimeState &runtimeState,
     Party *pParty,
     uint32_t treasureLevel,
     uint32_t treasureType,
-    uint32_t itemId)
+    uint32_t itemId,
+    bool enchant = false)
 {
     const ItemTable *pItemTable = pParty != nullptr ? pParty->itemTable() : nullptr;
 
@@ -423,7 +433,23 @@ std::optional<InventoryItem> createGrantedEventItem(
     {
         if (pItemTable != nullptr)
         {
-            return ItemGenerator::makeInventoryItem(itemId, *pItemTable, ItemGenerationMode::Generic);
+            InventoryItem item = ItemGenerator::makeInventoryItem(itemId, *pItemTable, ItemGenerationMode::Generic);
+
+            if (enchant && pParty->standardItemEnchantTable() != nullptr
+                && pParty->specialItemEnchantTable() != nullptr)
+            {
+                // The given item stays itself: no ruleset turns it into an artifact (MAW's 0.5 %).
+                ItemGenerationRequest request = {};
+                request.treasureLevel = std::clamp(static_cast<int>(treasureLevel), 1, 6);
+                request.mode = ItemGenerationMode::Generic;
+                request.allowRareItems = false;
+                request.worldId = runtimeState.mapWorldId;
+                std::mt19937 rng(nextEventRandom(runtimeState));
+                ItemGenerator::rollLootEnchantments(item, *pItemTable, *pParty->standardItemEnchantTable(),
+                    *pParty->specialItemEnchantTable(), request, pParty, rng);
+            }
+
+            return item;
         }
 
         InventoryItem item = {};
@@ -7523,6 +7549,15 @@ int luaOpenDimensionDoor(lua_State *pLuaState)
     return 0;
 }
 
+// evt.OpenTownPortal(): opens the Town Portal window as a Gate Master casts it (free, Grandmaster, the map's
+// continent first): the town_portal_switch.txt pages the game has (Mandate of the Hive's gate stone, its own page).
+int luaOpenTownPortal(lua_State *pLuaState)
+{
+    EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
+    pRuntimeState->pendingTownPortalOverlay = true;
+    return 0;
+}
+
 void ensureMapEventDialogueContext(lua_State *pLuaState, EventRuntimeState &runtimeState)
 {
     const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
@@ -9078,6 +9113,156 @@ int luaSetPlayerClass(lua_State *pLuaState)
     return 1;
 }
 
+// The hive mind's directives (devdocs/kreegan/HIVE_MIND.md, the party's HiveMindTable): nothing without one.
+const HiveMindDirective *luaDirectiveArgument(lua_State *pLuaState, int argumentIndex)
+{
+    const Party *pParty = readableParty(pLuaState);
+    const HiveMindTable *pTable = pParty != nullptr ? pParty->hiveMindTable() : nullptr;
+    const char *pId = luaL_checkstring(pLuaState, argumentIndex);
+    return pTable != nullptr && pId != nullptr ? pTable->findDirective(pId) : nullptr;
+}
+
+void pushStringList(lua_State *pLuaState, const std::vector<std::string> &values)
+{
+    lua_createtable(pLuaState, int(values.size()), 0);
+
+    for (size_t index = 0; index < values.size(); ++index)
+    {
+        lua_pushstring(pLuaState, values[index].c_str());
+        lua_rawseti(pLuaState, -2, lua_Integer(index + 1));
+    }
+}
+
+void pushIdList(lua_State *pLuaState, const std::vector<uint32_t> &values)
+{
+    lua_createtable(pLuaState, int(values.size()), 0);
+
+    for (size_t index = 0; index < values.size(); ++index)
+    {
+        lua_pushinteger(pLuaState, lua_Integer(values[index]));
+        lua_rawseti(pLuaState, -2, lua_Integer(index + 1));
+    }
+}
+
+// evt.ReportDirective(id): closes a ready directive (HiveMindServices::reportDirective): returns whether it did, the
+// Queen's or the refusal's line, and the NPC followers handed in, which the caller sends off (evt.RemoveFollowerNpc).
+int luaReportDirective(lua_State *pLuaState)
+{
+    Party *pParty = writableParty(pLuaState);
+    const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
+    const HiveMindDirective *pDirective = luaDirectiveArgument(pLuaState, 1);
+
+    if (pParty == nullptr || pDirective == nullptr)
+    {
+        lua_pushboolean(pLuaState, 0);
+        lua_pushstring(pLuaState, "");
+        lua_newtable(pLuaState);
+        return 3;
+    }
+
+    const HiveMindServices::DirectiveResult result = HiveMindServices::reportDirective(*pParty,
+        *pParty->hiveMindTable(), *pDirective, pRuntimeState != nullptr ? pRuntimeState->activeHistoryContinentId : 1);
+    lua_pushboolean(pLuaState, result.succeeded ? 1 : 0);
+    lua_pushstring(pLuaState, result.message.c_str());
+    pushIdList(pLuaState, result.followersTaken);
+    return 3;
+}
+
+// evt.DirectiveState(id): "hidden", "open", "ready" or "done" ("hidden" for an unknown id).
+int luaDirectiveState(lua_State *pLuaState)
+{
+    const Party *pParty = readableParty(pLuaState);
+    const HiveMindDirective *pDirective = luaDirectiveArgument(pLuaState, 1);
+    const HiveMindServices::DirectiveState state = pParty != nullptr && pDirective != nullptr
+        ? HiveMindServices::directiveState(*pParty, *pDirective)
+        : HiveMindServices::DirectiveState::Hidden;
+    static constexpr const char *Names[] = {"hidden", "open", "ready", "done"};
+    lua_pushstring(pLuaState, Names[size_t(state)]);
+    return 1;
+}
+
+// evt.ReadyDirectives(): the ids of the Secretary's directives the party can hand in now, in table order.
+int luaReadyDirectives(lua_State *pLuaState)
+{
+    const Party *pParty = readableParty(pLuaState);
+    const HiveMindTable *pTable = pParty != nullptr ? pParty->hiveMindTable() : nullptr;
+    std::vector<std::string> ids;
+
+    if (pTable == nullptr)
+    {
+        pushStringList(pLuaState, ids);
+        return 1;
+    }
+
+    for (const HiveMindDirective &directive : pTable->directives())
+    {
+        if (directive.handIn == HiveMindHandIn::Secretary
+            && HiveMindServices::directiveState(*pParty, directive) == HiveMindServices::DirectiveState::Ready)
+        {
+            ids.push_back(directive.id);
+        }
+    }
+
+    pushStringList(pLuaState, ids);
+    return 1;
+}
+
+// evt.UpdateDirectives(): gives the directives due on this map (HiveMindServices::updateDirectives); returns the
+// Voice's lines.
+int luaUpdateDirectives(lua_State *pLuaState)
+{
+    Party *pParty = writableParty(pLuaState);
+    const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
+    std::vector<std::string> lines;
+
+    if (pParty != nullptr && pParty->hiveMindTable() != nullptr)
+    {
+        lines = HiveMindServices::updateDirectives(*pParty, *pParty->hiveMindTable(),
+            pRuntimeState != nullptr ? pRuntimeState->mapFileName : std::string());
+    }
+
+    pushStringList(pLuaState, lines);
+    return 1;
+}
+
+// evt.TakeDirectiveMail(mapStem): on the map of that stem (the mailbox's, "outa1"), the reported directives' items
+// now due in the mailbox, marked mailed (the script puts them into the chest with evt.EnsureChestItem); elsewhere
+// none.
+int luaTakeDirectiveMail(lua_State *pLuaState)
+{
+    Party *pParty = writableParty(pLuaState);
+    const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
+    std::string mapStem = luaL_checkstring(pLuaState, 1);
+    std::string map = pRuntimeState != nullptr ? pRuntimeState->mapFileName : std::string();
+    const auto lower = [](std::string &text)
+    {
+        std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return char(std::tolower(c)); });
+    };
+    lower(mapStem);
+    lower(map);
+    std::vector<uint32_t> items;
+
+    if (pParty != nullptr && pParty->hiveMindTable() != nullptr && map.substr(0, map.rfind('.')) == mapStem)
+    {
+        items = HiveMindServices::takeDueMail(*pParty, *pParty->hiveMindTable());
+    }
+
+    pushIdList(pLuaState, items);
+    return 1;
+}
+
+// evt.ReplaceItem(from, to): the first carried or worn item `from` becomes `to`, keeping its enchantment, charges and
+// identification (a Forge's upgrade).
+int luaReplaceItem(lua_State *pLuaState)
+{
+    Party *pParty = writableParty(pLuaState);
+    const uint32_t fromItemId = static_cast<uint32_t>(luaL_checkinteger(pLuaState, 1));
+    const uint32_t toItemId = static_cast<uint32_t>(luaL_checkinteger(pLuaState, 2));
+    lua_pushboolean(pLuaState,
+        pParty != nullptr && HiveMindServices::replaceItem(*pParty, fromItemId, toItemId) ? 1 : 0);
+    return 1;
+}
+
 int luaGetClassSkillCap(lua_State *pLuaState)
 {
     const Party *pParty = readableParty(pLuaState);
@@ -10460,8 +10645,10 @@ int luaGiveItem(lua_State *pLuaState)
     }
 
     int argumentCount = lua_gettop(pLuaState);
-    // A trailing options table: {identified = true} grants the item identified.
+    // A trailing options table: {identified = true} grants the item identified; {enchant = true} with a level and an
+    // id rolls the fixed item's loot enchantment at that treasure level, as a random item of the level is enchanted.
     std::optional<bool> identified;
+    bool enchant = false;
 
     if (argumentCount > 0 && lua_istable(pLuaState, argumentCount))
     {
@@ -10472,6 +10659,9 @@ int luaGiveItem(lua_State *pLuaState)
             identified = luaEventBoolean(pLuaState, -1);
         }
 
+        lua_pop(pLuaState, 1);
+        lua_getfield(pLuaState, argumentCount, "enchant");
+        enchant = !lua_isnil(pLuaState, -1) && luaEventBoolean(pLuaState, -1);
         lua_pop(pLuaState, 1);
         --argumentCount;
     }
@@ -10494,7 +10684,7 @@ int luaGiveItem(lua_State *pLuaState)
         const uint32_t treasureType = static_cast<uint32_t>(luaL_checkinteger(pLuaState, 2));
         const uint32_t itemId =
             argumentCount >= 3 ? static_cast<uint32_t>(luaL_checkinteger(pLuaState, 3)) : 0;
-        item = createGrantedEventItem(*pRuntimeState, pParty, treasureLevel, treasureType, itemId);
+        item = createGrantedEventItem(*pRuntimeState, pParty, treasureLevel, treasureType, itemId, enchant);
     }
 
     if (item)
@@ -10588,6 +10778,41 @@ int luaSetDoorState(lua_State *pLuaState)
         + " close_speed=" + std::to_string(pDoor != nullptr ? pDoor->closeSpeed : 0));
     pRuntimeState->lastAffectedMechanismIds.push_back(mechanismId);
     return 0;
+}
+
+// evt.GetDoorState(door): the door's current state as the world runs it (indoors and outdoors alike), one of
+// MechanismState's Open 0, Closing 1, Closed 2, Opening 3; nil for an id that is no door of the map. It sees what
+// the scripts do not do themselves, such as a door's auto-close (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
+int luaGetDoorState(lua_State *pLuaState)
+{
+    const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
+    const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
+    const uint32_t mechanismId = static_cast<uint32_t>(luaL_checkinteger(pLuaState, 1));
+
+    if (pRuntimeState != nullptr)
+    {
+        const auto iterator = pRuntimeState->mechanisms.find(mechanismId);
+
+        if (iterator != pRuntimeState->mechanisms.end())
+        {
+            lua_pushinteger(pLuaState, iterator->second.state);
+            return 1;
+        }
+    }
+
+    // Not touched since the map was entered: the state the map delta holds.
+    const ISceneEventContext *pSceneEventContext = readonlySceneEventContext(pExecutionContext);
+    const MapDeltaData *pMapDeltaData = pSceneEventContext != nullptr ? pSceneEventContext->mapDeltaData() : nullptr;
+    const MapDeltaDoor *pDoor = findMechanismDoorById(pMapDeltaData, mechanismId);
+
+    if (pDoor == nullptr)
+    {
+        lua_pushnil(pLuaState);
+        return 1;
+    }
+
+    lua_pushinteger(pLuaState, pDoor->state);
+    return 1;
 }
 
 // evt.SpinMover(door, "on" | "off" | "toggle" | "reverse"): MM9's On/Off/Toggle/Reverse to a RotatingBrush, a door
@@ -11292,6 +11517,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "SetOutdoorSky", luaSetOutdoorSky);
     registerLuaFunction(pLuaState, "SetOutdoorFog", luaSetOutdoorFog);
     registerLuaFunction(pLuaState, "OpenDimensionDoor", luaOpenDimensionDoor);
+    registerLuaFunction(pLuaState, "OpenTownPortal", luaOpenTownPortal);
     registerLuaFunction(pLuaState, "SetTexture", luaSetTexture);
     registerLuaFunction(pLuaState, "SetTextureOutdoors", luaSetTexture);
     registerLuaFunction(pLuaState, "SetOutdoorModelFacetTexture", luaSetOutdoorModelFacetTexture);
@@ -11312,6 +11538,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "SetDestructibleDamage", luaSetDestructibleDamage);
     registerLuaFunction(pLuaState, "IsDestructibleDestroyed", luaIsDestructibleDestroyed);
     registerLuaFunction(pLuaState, "SetDoorState", luaSetDoorState);
+    registerLuaFunction(pLuaState, "GetDoorState", luaGetDoorState);
     registerLuaFunction(pLuaState, "SpinMover", luaSpinMover);
     registerLuaFunction(pLuaState, "SetFog", luaSetFog);
     registerLuaFunction(pLuaState, "ClearFog", luaClearFog);
@@ -11398,6 +11625,12 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "GetPlayerClass", luaGetPlayerClass);
     registerLuaFunction(pLuaState, "GetPlayerClassName", luaGetPlayerClassName);
     registerLuaFunction(pLuaState, "SetPlayerClass", luaSetPlayerClass);
+    registerLuaFunction(pLuaState, "ReportDirective", luaReportDirective);
+    registerLuaFunction(pLuaState, "DirectiveState", luaDirectiveState);
+    registerLuaFunction(pLuaState, "ReadyDirectives", luaReadyDirectives);
+    registerLuaFunction(pLuaState, "UpdateDirectives", luaUpdateDirectives);
+    registerLuaFunction(pLuaState, "TakeDirectiveMail", luaTakeDirectiveMail);
+    registerLuaFunction(pLuaState, "ReplaceItem", luaReplaceItem);
     registerLuaFunction(pLuaState, "GetClassSkillCap", luaGetClassSkillCap);
     registerLuaFunction(pLuaState, "CanClassLearnSkill", luaCanClassLearnSkill);
     registerLuaFunction(pLuaState, "CanPlayerLearnSkill", luaCanPlayerLearnSkill);

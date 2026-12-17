@@ -39,8 +39,11 @@
 // `spread` wider), its texels in its own plane; it moves down (FlowDown) and the party passes through it. The foot
 // water lies 2 over the pool from the sheet's foot out `pool`. The rock sides: one crag at each edge of the sheet,
 // leaning with it, rings of corners moved by a seed and narrowing upward to a peaked top, every face a triangle: rock
-// that hides the cut's sides. The banks: a low bank of the dirt tile along each side of the top water, as Emerald's
-// and Alvar's, over the water's sides and the stream's shallows.
+// that hides the cut's sides. The sheet is clamped to the gap between them (D-251, X4's falls p088-p090): at every
+// height its edge lies at most 32 inside its crag (on the sheet's plane, or the crag's nearest point where the crag
+// stands wholly before or behind it), so no sheet shows beside a rock as a pale pane; one plane still, its top and
+// foot narrowed on each side as little as that allows. The banks: a low bank of the dirt tile along each side of the
+// top water, as Emerald's and Alvar's, over the water's sides and the stream's shallows.
 
 namespace OpenYAMM::Studio
 {
@@ -80,6 +83,12 @@ constexpr double DeckNose = 220.0;
 constexpr double DeckUnder = 1600.0;
 // The plating's band: one repeat across a spillway face's short way.
 constexpr double DeckBand = 255.0;
+// D-251 (X4's falls, p088-p090): the sheet's edge lies at most this far inside its rock at any height, and the sheet's
+// heights are judged every `SheetSample` from the foot to the top (tools/xeen/check_falls.py falls.sheet_past_rocks).
+constexpr double RockCover = 32.0;
+constexpr double SheetSample = 16.0;
+// The narrowest a sheet's half is clamped to.
+constexpr double LeastHalf = 32.0;
 const char *SketchFile = "sketch.yml";
 
 using Point2 = std::array<double, 2>;
@@ -304,6 +313,263 @@ int addLevelFace(OutdoorModelBuilder &builder, std::vector<OutdoorModelPoint> po
     std::vector<std::array<double, 2>> texels, const std::string &texture, uint16_t event)
 {
     return addTriangle(builder, std::move(points), std::move(texels), {0.0, 0.0, 1.0}, texture, event);
+}
+
+using Triangles = std::vector<std::vector<OutdoorModelPoint>>;
+
+// The rock sides: a crag at each edge (left, then right as the water falls), its rings following the sheet's edge as
+// it leans and fans, standing mostly beside the fall (not in the stream), each ring moved, turned and tilted by the
+// seed. Every face a triangle, turned outward.
+std::array<Triangles, 2> cragTriangles(const OutdoorFallPlan &fall)
+{
+    std::array<Triangles, 2> crags;
+    const int corners = 9;
+    const double radius = fall.rockSize;
+    // Off the world's edge the crags stand on the land beside the lip, their feet in it, nothing hanging in space.
+    const double low = fall.edge ? fall.top - 2.0 * radius : fall.foot - 32.0;
+    const double high = fall.top + (fall.edge ? std::max(fall.rise, radius * 0.8) : fall.rise);
+    const int rings = std::clamp(static_cast<int>(std::ceil((high - low) / 320.0)), 3, 20);
+    const double pi = 3.14159265358979323846;
+
+    for (int side = 0; side < 2; ++side)
+    {
+        const double sign = side == 0 ? -1.0 : 1.0;
+        std::vector<std::vector<OutdoorModelPoint>> ring(static_cast<size_t>(rings) + 1);
+        std::vector<Point3> middles;
+        // Each crag's own lumps: a reach per corner that holds through the rings, varied ring by ring.
+        std::vector<double> lumps;
+
+        for (int corner = 0; corner < corners; ++corner)
+        {
+            lumps.push_back(0.7 + 0.5 * noise(fall.seed, side, 200, static_cast<uint32_t>(corner)));
+        }
+
+        for (int level = 0; level <= rings; ++level)
+        {
+            const double z = low + (high - low) * level / rings;
+            const double share = std::clamp((fall.top - z) / (fall.top - fall.foot), 0.0, 1.0);
+            // Narrowing to the top, with ledges: a ring now and then steps in.
+            const double narrow = (1.0 - 0.45 * level / rings) * (0.85 + 0.25 * noise(fall.seed, side, level, 96));
+            const double out = fall.edge ? -radius * 0.6 : outAt(fall, share) + radius * 0.55;
+            const double across = sign * (halfWidthAt(fall, fall.edge ? 0.0 : share) + radius * 0.8);
+            const Point3 middle = placeOf(fall, out + (noise(fall.seed, side, level, 99) - 0.5) * radius * 0.35,
+                across + (noise(fall.seed, side, level, 98) - 0.5) * radius * 0.3, z);
+            middles.push_back(middle);
+            const double turn = (noise(fall.seed, side, level, 97) - 0.5) * 0.6;
+
+            for (int corner = 0; corner < corners; ++corner)
+            {
+                const double angle = turn + 2.0 * pi * (corner
+                    + (noise(fall.seed, side, level, static_cast<uint32_t>(corner)) - 0.5) * 0.45) / corners;
+                const double reach = radius * narrow * lumps[static_cast<size_t>(corner)] * (0.85 + 0.3
+                    * noise(fall.seed, side, level, static_cast<uint32_t>(corner) + 50));
+                const double lift = level == 0 ? 0.0
+                    : (noise(fall.seed, side, level, static_cast<uint32_t>(corner) + 100) - 0.5) * 160.0;
+                ring[static_cast<size_t>(level)].push_back({middle[0] + oy::cos(angle) * reach,
+                    middle[1] + oy::sin(angle) * reach, z + lift});
+            }
+        }
+
+        Triangles &own = crags[static_cast<size_t>(side)];
+
+        for (int level = 0; level < rings; ++level)
+        {
+            const std::vector<OutdoorModelPoint> &lower = ring[static_cast<size_t>(level)];
+            const std::vector<OutdoorModelPoint> &upper = ring[static_cast<size_t>(level) + 1];
+            const Point3 &middle = middles[static_cast<size_t>(level)];
+
+            for (int corner = 0; corner < corners; ++corner)
+            {
+                const size_t a = static_cast<size_t>(corner);
+                const size_t b = static_cast<size_t>((corner + 1) % corners);
+                const Point3 outward = {(lower[a][0] + lower[b][0]) * 0.5 - middle[0],
+                    (lower[a][1] + lower[b][1]) * 0.5 - middle[1], 0.0};
+
+                for (std::vector<OutdoorModelPoint> triangle : Triangles{{lower[a], lower[b], upper[b]},
+                         {lower[a], upper[b], upper[a]}})
+                {
+                    const Point3 normal = normalOf(triangle);
+
+                    if (normal[0] * outward[0] + normal[1] * outward[1] + normal[2] * outward[2] < 0.0)
+                    {
+                        std::reverse(triangle.begin(), triangle.end());
+                    }
+
+                    own.push_back(std::move(triangle));
+                }
+            }
+        }
+
+        // The foot: the lowest ring closed from below (in the land or the pool), so no overhanging face of the
+        // crag's first band ends open (tools/xeen/check_faces.py roofs.open_soffit).
+        const std::vector<OutdoorModelPoint> &first = ring[0];
+        const Point3 &base = middles[0];
+
+        for (int corner = 0; corner < corners; ++corner)
+        {
+            std::vector<OutdoorModelPoint> triangle = {first[static_cast<size_t>(corner)],
+                first[static_cast<size_t>((corner + 1) % corners)], {base[0], base[1], base[2]}};
+
+            if (normalOf(triangle)[2] > 0.0)
+            {
+                std::reverse(triangle.begin(), triangle.end());
+            }
+
+            own.push_back(std::move(triangle));
+        }
+
+        // The top: a low peak over the last ring.
+        const std::vector<OutdoorModelPoint> &last = ring[static_cast<size_t>(rings)];
+        const Point3 &middle = middles[static_cast<size_t>(rings)];
+        const OutdoorModelPoint peak = {middle[0], middle[1], middle[2] + radius * 0.25};
+
+        for (int corner = 0; corner < corners; ++corner)
+        {
+            std::vector<OutdoorModelPoint> triangle = {last[static_cast<size_t>(corner)],
+                last[static_cast<size_t>((corner + 1) % corners)], peak};
+
+            if (normalOf(triangle)[2] < 0.0)
+            {
+                std::reverse(triangle.begin(), triangle.end());
+            }
+
+            own.push_back(std::move(triangle));
+        }
+    }
+
+    return crags;
+}
+
+// How far from the fall's middle line a crag's inner face lies at height `z`: where the crag crosses the sheet's plane
+// (`out` from the lip at that height), else, the crag standing wholly before or behind the sheet there, its nearest
+// point. False where the crag does not reach that height.
+bool cragInner(const OutdoorFallPlan &fall, const Triangles &crag, double z, double out, double &inner)
+{
+    const Point2 right = {fall.along[1], -fall.along[0]};
+    double crossing = std::numeric_limits<double>::infinity();
+    double nearest = std::numeric_limits<double>::infinity();
+
+    for (const std::vector<OutdoorModelPoint> &triangle : crag)
+    {
+        std::vector<Point2> cut;
+
+        for (size_t index = 0; index < triangle.size(); ++index)
+        {
+            const OutdoorModelPoint &p = triangle[index];
+            const OutdoorModelPoint &q = triangle[(index + 1) % triangle.size()];
+
+            if ((p[2] - z) * (q[2] - z) < 0.0 || (p[2] == z && q[2] != z))
+            {
+                const double t = (z - p[2]) / (q[2] - p[2]);
+                const double dx = p[0] + (q[0] - p[0]) * t - fall.lip[0];
+                const double dy = p[1] + (q[1] - p[1]) * t - fall.lip[1];
+                cut.push_back({dx * fall.along[0] + dy * fall.along[1], dx * right[0] + dy * right[1]});
+            }
+        }
+
+        if (cut.size() < 2)
+        {
+            continue;
+        }
+
+        nearest = std::min({nearest, std::fabs(cut[0][1]), std::fabs(cut[1][1])});
+
+        if ((cut[0][0] - out) * (cut[1][0] - out) <= 0.0 && cut[0][0] != cut[1][0])
+        {
+            const double t = (out - cut[0][0]) / (cut[1][0] - cut[0][0]);
+            crossing = std::min(crossing, std::fabs(cut[0][1] + (cut[1][1] - cut[0][1]) * t));
+        }
+    }
+
+    inner = std::isfinite(crossing) ? crossing : nearest;
+    return std::isfinite(inner);
+}
+
+// The sheet's half widths at its top and foot on one side, clamped to the gap between its rocks (D-251): at every
+// height its edge lies no more than `RockCover` past the crag's inner face, so no sheet shows beside or behind a rock
+// as a pale pane. The widest such sheet (top plus foot) that is no wider than the sketch's at either end; unchanged
+// where the rocks stand clear of it.
+std::array<double, 2> clampedSheetHalves(const OutdoorFallPlan &fall, const Triangles &crag, double topLevel,
+    double topOut, double footOut)
+{
+    const double topHalf = fall.width * 0.5;
+    const double footHalf = halfWidthAt(fall, 1.0);
+    // Each sample: the share of the drop and the most the edge may stand out there.
+    std::vector<std::array<double, 2>> limits;
+    const int steps = std::max(1, static_cast<int>(std::ceil((topLevel - fall.foot) / SheetSample)));
+
+    for (int step = 0; step <= steps; ++step)
+    {
+        const double share = static_cast<double>(step) / steps;
+        const double z = topLevel - (topLevel - fall.foot) * share;
+        double inner = 0.0;
+
+        if (cragInner(fall, crag, z, topOut + (footOut - topOut) * share, inner))
+        {
+            limits.push_back({share, inner + RockCover});
+        }
+    }
+
+    const auto fits = [&](double top, double foot)
+    {
+        return std::all_of(limits.begin(), limits.end(), [&](const std::array<double, 2> &limit)
+        {
+            return top * (1.0 - limit[0]) + foot * limit[0] <= limit[1] + 1.0e-6;
+        });
+    };
+
+    if (fits(topHalf, footHalf))
+    {
+        return {topHalf, footHalf};
+    }
+
+    // The best corner of the allowed (top, foot) region: every pair of its edges, kept when it fits.
+    std::vector<std::array<double, 3>> lines = {{1.0, 0.0, topHalf}, {0.0, 1.0, footHalf}, {1.0, 0.0, LeastHalf},
+        {0.0, 1.0, LeastHalf}};
+
+    for (const std::array<double, 2> &limit : limits)
+    {
+        lines.push_back({1.0 - limit[0], limit[0], limit[1]});
+    }
+
+    std::array<double, 2> best = {-1.0, -1.0};
+
+    for (size_t first = 0; first < lines.size(); ++first)
+    {
+        for (size_t second = first + 1; second < lines.size(); ++second)
+        {
+            const std::array<double, 3> &a = lines[first];
+            const std::array<double, 3> &b = lines[second];
+            const double determinant = a[0] * b[1] - a[1] * b[0];
+
+            if (std::fabs(determinant) < 1.0e-9)
+            {
+                continue;
+            }
+
+            const double top = (a[2] * b[1] - a[1] * b[2]) / determinant;
+            const double foot = (a[0] * b[2] - a[2] * b[0]) / determinant;
+
+            if (top < LeastHalf - 1.0e-6 || foot < LeastHalf - 1.0e-6 || top > topHalf + 1.0e-6
+                || foot > footHalf + 1.0e-6 || !fits(top - 1.0e-7, foot - 1.0e-7))
+            {
+                continue;
+            }
+
+            if (top + foot > best[0] + best[1])
+            {
+                best = {top, foot};
+            }
+        }
+    }
+
+    if (best[0] < 0.0)
+    {
+        // The rocks close the gap: the narrowest sheet.
+        return {LeastHalf, LeastHalf};
+    }
+
+    return {std::floor(best[0]), std::floor(best[1])};
 }
 }
 
@@ -677,14 +943,28 @@ void raiseOutdoorFall(
     // lip's; the sheet then falls from the chute's end (the seam lies on the deck's lip).
     const double chuteLevel = lipLevel - fall.chuteDrop;
     const double chuteSlant = oy::hypot(fall.chuteOut, fall.chuteDrop);
+    // The rock sides first (they are added last): the sheet is clamped to the gap between them, its half widths at
+    // the top and the foot on the left and on the right (D-251).
+    const std::array<Triangles, 2> crags = fall.rocks ? cragTriangles(fall) : std::array<Triangles, 2>{};
+    std::array<std::array<double, 2>, 2> halves = {{{halfTop, halfFoot}, {halfTop, halfFoot}}};
+
+    for (size_t side = 0; fall.rocks && side < 2; ++side)
+    {
+        halves[side] = clampedSheetHalves(fall, crags[side], chuteLevel, fall.chuteOut, footOut);
+    }
+
+    const double leftTop = halves[0][0];
+    const double rightTop = halves[1][0];
+    const double leftFoot = halves[0][1];
+    const double rightFoot = halves[1][1];
 
     if (fall.chuteOut > 0.0)
     {
-        const std::vector<OutdoorModelPoint> face = {placeOf(fall, 0.0, -halfTop, lipLevel),
-            placeOf(fall, fall.chuteOut, -halfTop, chuteLevel), placeOf(fall, fall.chuteOut, halfTop, chuteLevel),
-            placeOf(fall, 0.0, halfTop, lipLevel)};
-        const std::vector<std::array<double, 2>> near = {{0.0, 0.0}, {0.0, chuteSlant}, {fall.width, chuteSlant},
-            {fall.width, 0.0}};
+        const std::vector<OutdoorModelPoint> face = {placeOf(fall, 0.0, -leftTop, lipLevel),
+            placeOf(fall, fall.chuteOut, -leftTop, chuteLevel), placeOf(fall, fall.chuteOut, rightTop, chuteLevel),
+            placeOf(fall, 0.0, rightTop, lipLevel)};
+        const std::vector<std::array<double, 2>> near = {{halfTop - leftTop, 0.0}, {halfTop - leftTop, chuteSlant},
+            {halfTop + rightTop, chuteSlant}, {halfTop + rightTop, 0.0}};
         sheetFaces.push_back(addTriangle(builder, face, planarTexels(face, near), down, fall.waterTexture, event));
     }
 
@@ -733,11 +1013,12 @@ void raiseOutdoorFall(
     // The sheet: one face from the lip's (or the chute's end's) edge down to the foot's, facing out along the fall.
     {
         const double sheetSlant = oy::hypot(footOut - fall.chuteOut, chuteLevel - fall.foot);
-        const std::vector<OutdoorModelPoint> face = {placeOf(fall, fall.chuteOut, -halfTop, chuteLevel),
-            placeOf(fall, footOut, -halfFoot, fall.foot), placeOf(fall, footOut, halfFoot, fall.foot),
-            placeOf(fall, fall.chuteOut, halfTop, chuteLevel)};
-        const std::vector<std::array<double, 2>> near = {{0.0, chuteSlant}, {halfTop - halfFoot, chuteSlant
-            + sheetSlant}, {halfTop + halfFoot, chuteSlant + sheetSlant}, {fall.width, chuteSlant}};
+        const std::vector<OutdoorModelPoint> face = {placeOf(fall, fall.chuteOut, -leftTop, chuteLevel),
+            placeOf(fall, footOut, -leftFoot, fall.foot), placeOf(fall, footOut, rightFoot, fall.foot),
+            placeOf(fall, fall.chuteOut, rightTop, chuteLevel)};
+        const std::vector<std::array<double, 2>> near = {{halfTop - leftTop, chuteSlant}, {halfTop - leftFoot,
+            chuteSlant + sheetSlant}, {halfTop + rightFoot, chuteSlant + sheetSlant}, {halfTop + rightTop,
+            chuteSlant}};
         sheetFaces.push_back(addTriangle(builder, face, planarTexels(face, near), down, fall.waterTexture, event));
     }
 
@@ -806,105 +1087,11 @@ void raiseOutdoorFall(
         }
     }
 
-    if (!fall.rocks)
+    // The rock sides (cragTriangles).
+    for (const Triangles &crag : crags)
     {
-        return;
-    }
-
-    // The rock sides: a crag at each edge, its rings following the sheet's edge as it leans and fans, standing
-    // mostly beside the fall (not in the stream), each ring moved, turned and tilted by the seed.
-    const int corners = 9;
-    const double radius = fall.rockSize;
-    // Off the world's edge the crags stand on the land beside the lip, their feet in it, nothing hanging in space.
-    const double low = fall.edge ? fall.top - 2.0 * radius : fall.foot - 32.0;
-    const double high = fall.top + (fall.edge ? std::max(fall.rise, radius * 0.8) : fall.rise);
-    const int rings = std::clamp(static_cast<int>(std::ceil((high - low) / 320.0)), 3, 20);
-    const double pi = 3.14159265358979323846;
-
-    for (int side = 0; side < 2; ++side)
-    {
-        const double sign = side == 0 ? -1.0 : 1.0;
-        std::vector<std::vector<OutdoorModelPoint>> ring(static_cast<size_t>(rings) + 1);
-        std::vector<Point3> middles;
-        // Each crag's own lumps: a reach per corner that holds through the rings, varied ring by ring.
-        std::vector<double> lumps;
-
-        for (int corner = 0; corner < corners; ++corner)
+        for (const std::vector<OutdoorModelPoint> &triangle : crag)
         {
-            lumps.push_back(0.7 + 0.5 * noise(fall.seed, side, 200, static_cast<uint32_t>(corner)));
-        }
-
-        for (int level = 0; level <= rings; ++level)
-        {
-            const double z = low + (high - low) * level / rings;
-            const double share = std::clamp((fall.top - z) / (fall.top - fall.foot), 0.0, 1.0);
-            // Narrowing to the top, with ledges: a ring now and then steps in.
-            const double narrow = (1.0 - 0.45 * level / rings) * (0.85 + 0.25 * noise(fall.seed, side, level, 96));
-            const double out = fall.edge ? -radius * 0.6 : outAt(fall, share) + radius * 0.55;
-            const double across = sign * (halfWidthAt(fall, fall.edge ? 0.0 : share) + radius * 0.8);
-            const Point3 middle = placeOf(fall, out + (noise(fall.seed, side, level, 99) - 0.5) * radius * 0.35,
-                across + (noise(fall.seed, side, level, 98) - 0.5) * radius * 0.3, z);
-            middles.push_back(middle);
-            const double turn = (noise(fall.seed, side, level, 97) - 0.5) * 0.6;
-
-            for (int corner = 0; corner < corners; ++corner)
-            {
-                const double angle = turn + 2.0 * pi * (corner
-                    + (noise(fall.seed, side, level, static_cast<uint32_t>(corner)) - 0.5) * 0.45) / corners;
-                const double reach = radius * narrow * lumps[static_cast<size_t>(corner)] * (0.85 + 0.3
-                    * noise(fall.seed, side, level, static_cast<uint32_t>(corner) + 50));
-                const double lift = level == 0 ? 0.0
-                    : (noise(fall.seed, side, level, static_cast<uint32_t>(corner) + 100) - 0.5) * 160.0;
-                ring[static_cast<size_t>(level)].push_back({middle[0] + oy::cos(angle) * reach,
-                    middle[1] + oy::sin(angle) * reach, z + lift});
-            }
-        }
-
-        for (int level = 0; level < rings; ++level)
-        {
-            const std::vector<OutdoorModelPoint> &lower = ring[static_cast<size_t>(level)];
-            const std::vector<OutdoorModelPoint> &upper = ring[static_cast<size_t>(level) + 1];
-            const Point3 &middle = middles[static_cast<size_t>(level)];
-
-            for (int corner = 0; corner < corners; ++corner)
-            {
-                const size_t a = static_cast<size_t>(corner);
-                const size_t b = static_cast<size_t>((corner + 1) % corners);
-                const Point3 outward = {(lower[a][0] + lower[b][0]) * 0.5 - middle[0],
-                    (lower[a][1] + lower[b][1]) * 0.5 - middle[1], 0.0};
-                const std::vector<std::vector<OutdoorModelPoint>> triangles = {{lower[a], lower[b], upper[b]},
-                    {lower[a], upper[b], upper[a]}};
-
-                for (const std::vector<OutdoorModelPoint> &triangle : triangles)
-                {
-                    std::vector<OutdoorModelPoint> turned = triangle;
-                    const Point3 normal = normalOf(turned);
-
-                    if (normal[0] * outward[0] + normal[1] * outward[1] + normal[2] * outward[2] < 0.0)
-                    {
-                        std::reverse(turned.begin(), turned.end());
-                    }
-
-                    builder.addSurface(turned, fall.rockTexture, event);
-                }
-            }
-        }
-
-        // The top: a low peak over the last ring.
-        const std::vector<OutdoorModelPoint> &last = ring[static_cast<size_t>(rings)];
-        const Point3 &middle = middles[static_cast<size_t>(rings)];
-        const OutdoorModelPoint peak = {middle[0], middle[1], middle[2] + radius * 0.25};
-
-        for (int corner = 0; corner < corners; ++corner)
-        {
-            std::vector<OutdoorModelPoint> triangle = {last[static_cast<size_t>(corner)],
-                last[static_cast<size_t>((corner + 1) % corners)], peak};
-
-            if (normalOf(triangle)[2] < 0.0)
-            {
-                std::reverse(triangle.begin(), triangle.end());
-            }
-
             builder.addSurface(triangle, fall.rockTexture, event);
         }
     }

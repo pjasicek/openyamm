@@ -1,5 +1,5 @@
 format: 1
-counter: 2
+counter: 9
 pins:
   - id: pin:p1
     text: clipping
@@ -31,3 +31,74 @@ pins:
     created: 2026-11-23T19:38:38
     status: open
     from: 20261123-193838-xeen_xd27.yml
+  - id: pin:p3
+    text: they are stuck. The props get them stuck.
+    source: game
+    world: xeen
+    map: xeen_xd27.blv
+    pose:
+      position: [-1701.143, 1818.359, 188.463]
+      yaw_radians: 2.728
+      pitch_degrees: -6.721
+      heading_yaw_units: 889
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-12-15T17:10:41
+    status: resolved
+    from: 20261215-171041-xeen_xd27.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F104: the prop slots there are closed or wider than the widest walker (check_prop_slots); scenario tests/scenarios/xeen/xd27_p091_ogres_den_doorway.yml passes"
+        created: 2026-12-17T15:13:17
+        revision: eab78cded4b02d1f14d95751c93e7cdc
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png]
+  - id: pin:p4
+    text: they are stuck. The props get them stuck.
+    source: game
+    world: xeen
+    map: xeen_xd27.blv
+    pose:
+      position: [-401.337, 2210.716, 0]
+      yaw_radians: 1.527
+      pitch_degrees: -1.539
+      heading_yaw_units: 498
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-12-15T17:24:49
+    status: resolved
+    from: 20261215-172449-xeen_xd27.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F104: the prop slots there are closed or wider than the widest walker (check_prop_slots); scenario tests/scenarios/xeen/xd27_p092_ogres_feast.yml passes"
+        created: 2026-12-17T15:13:17
+        revision: eab78cded4b02d1f14d95751c93e7cdc
+        status: resolved
+        pictures: [.oymap/pins/pictures/p4-r1.png]
+  - id: pin:p5
+    text: flying dirt
+    source: game
+    world: xeen
+    map: xeen_xd27.blv
+    pose:
+      position: [-755.59, 5829.493, 384]
+      yaw_radians: 1.441
+      pitch_degrees: -1.616
+      heading_yaw_units: 470
+    picture: .oymap/pins/pictures/p5.png
+    author: user
+    created: 2026-12-15T17:27:07
+    status: resolved
+    from: 20261215-172707-xeen_xd27.yml
+    replies:
+      - author: agent:xeen-p11
+        text: "F98: placed on its support (D-253 props stand on the drawn land; the lying cask 7dec21 closed; prop moved where it overhung; check_props_support)"
+        created: 2026-12-17T15:13:17
+        revision: eab78cded4b02d1f14d95751c93e7cdc
+        status: resolved
+        pictures: [.oymap/pins/pictures/p5-r1.png]
+      - author: agent:xeen-p11
+        text: "Checked on the installed map: the dirt heap (7dec11) is now at [-560, 5980] on the quarry floor (z 384), in front of the ledge and no longer on its lip."
+        created: 2026-12-17T15:16:28
+        revision: eab78cded4b02d1f14d95751c93e7cdc
+        pictures: [.oymap/pins/pictures/p5-r2.png]

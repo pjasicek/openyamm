@@ -3,6 +3,7 @@
 #include "engine/AssetFileSystem.h"
 #include "game/StringUtils.h"
 #include "game/content/ContentManifest.h"
+#include "game/content/RulesetDefinition.h"
 
 #include <yaml-cpp/yaml.h>
 
@@ -110,8 +111,17 @@ bool decorationModelBindsOnMap(const YAML::Node &entry, const std::string &mapFi
 bool decorationModelEntries(const Engine::AssetFileSystem &assets, const std::string &worldId,
     const std::string &mapFile, std::vector<YAML::Node> &entries, std::string &error)
 {
-    if (!mergedManifestEntries(assets, decorationModelManifestPaths(worldId, mapFile), "decorations", "model",
-            entries, error))
+    // Scenario layers bind the decorations of their own rows (engine/layers/<id>/models/), after the engine and
+    // before the world. A layer's rows exist only while its scenario is chosen, so its entries bind nothing otherwise.
+    std::vector<std::string> paths = decorationModelManifestPaths(worldId, mapFile);
+    const std::string fileName = std::filesystem::path(paths.front()).filename().string();
+    std::vector<std::string> layers = assets.enumerate(LayersRoot);
+    std::sort(layers.begin(), layers.end());
+    for (const std::string &layer : layers)
+    {
+        paths.insert(paths.end() - 1, layerPackageRoot(layer) + "models/" + fileName);
+    }
+    if (!mergedManifestEntries(assets, paths, "decorations", "model", entries, error))
     {
         return false;
     }

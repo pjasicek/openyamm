@@ -18,6 +18,13 @@
  },
  "materials": [
   {
+   "id": "ASHC08T3G2",
+   "source_material": "ASHC08T3G2",
+   "texture": "ASHC08T3G2",
+   "texture_width": 256,
+   "texture_height": 256
+  },
+  {
    "id": "INVIZVJN7N",
    "source_material": "INVIZVJN7N",
    "texture": "INVIZVJN7N",
@@ -140,13 +147,6 @@
    "id": "NWROB199J1",
    "source_material": "NWROB199J1",
    "texture": "NWROB199J1",
-   "texture_width": 256,
-   "texture_height": 256
-  },
-  {
-   "id": "ASHC08T3G2",
-   "source_material": "ASHC08T3G2",
-   "texture": "ASHC08T3G2",
    "texture_width": 256,
    "texture_height": 256
   },
@@ -350,7 +350,8 @@
     "TRIGGER_hint_PerceptionBrush1_12",
     "TRIGGER_hint_PerceptionBrush2_0",
     "TRIGGER_hint_PerceptionBrush2_1",
-    "TRIGGER_hint_PerceptionBrush2_2"
+    "TRIGGER_hint_PerceptionBrush2_2",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 20
   }
@@ -569,6 +570,13 @@
     "untouchable"
    ],
    "cog_number": 23553
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [

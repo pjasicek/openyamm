@@ -1,0 +1,10 @@
+A storm rune charged into a steel war hammer: a rising electric hum, crackling static arcs dancing over metal, a sharp bright lightning zap and a short distant thunder rumble. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -9

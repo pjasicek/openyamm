@@ -58,6 +58,9 @@ LOBBER_ROWS = frozenset({86, 106})
 # family's own pod row: Lobber -> Lobber Pod, Ice Lobber -> Ice Lobbercicle).
 LOBBER_PODS = {86: 84, 106: 105}
 LOBBER_POD_COOLDOWN = (5.0, 10.0)
+# Pods a Lobber launches in all (ruling Q1 of pin archive p11: MM9's script never waited, so its Lobbers lobbed without
+# end; the engine now runs the 5-10 s wait above and stops a Lobber after this many).
+LOBBER_POD_TOTAL = 10
 # Scripts whose rows are a boss (devdocs/mm9_rework/MM9_MONSTER_AI.md "What is genuinely per-monster").
 BOSS_SCRIPTS = frozenset({'dragon.scr', 'yanmirbase.scr'})
 # Scripts with no base loop that never move (the Magic Mine's script is missing from SCRIPTS.REZ; its velocities are 0).
@@ -475,6 +478,7 @@ def mm9_ai_profile(row: list[str], header: dict[str, int], chain: frozenset, bod
     if row_number in LOBBER_PODS:
         profile['pod_launch'] = RUNTIME_ID_BASE + LOBBER_PODS[row_number]
         profile['pod_cooldown_min'], profile['pod_cooldown_max'] = LOBBER_POD_COOLDOWN
+        profile['pod_total'] = LOBBER_POD_TOTAL
     if traits['melee_window_seconds']:
         profile['melee_window_seconds'] = traits['melee_window_seconds']
     if traits['spawn_in']:

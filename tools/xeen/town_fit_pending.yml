@@ -18,3 +18,9 @@
 # dug at) a wall's foot within a cell of level street inside a town, found when the rule was added: each needs the
 # terrace's step put behind its wall (D3's quarter: land.py QUARTER_TOP, places.py quarter_walk_*) at its map's next
 # rebuild.
+# 2026-12-17 (D-250, agent xeen-p11 lane): `buildings.no_door`, closed roofed buildings with `door: none`, found when
+# the rule was added on maps not rebuilt in that round; each gets its kit's door (a plot `door` that opens nothing,
+# D-189) on its street side at its map's next rebuild.
+xeen_d2:
+  - buildings.no_door thing:west_blockhouse
+  - buildings.no_door thing:east_blockhouse

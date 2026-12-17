@@ -1,0 +1,62 @@
+# Deliberate slots between props that tools/xeen/check_prop_slots.py keeps (prints "[kept: <reason>]", not an error).
+# One entry per pair: the map stem, the two props as the check names them (indoors the L4 decoration id without
+# "deco:", outdoors "<decoration>@<x>,<y>"; a slot.wall entry names one prop) and why the slot stays.
+#   - {map: xeen_xd03, things: [geode_glow_2, stalagmite_3], reason: "..."}
+allow: []
+# F104 (2026-12-17, agent xeen-p11 lane): the slots of the dungeons this round did not rebuild, reported as
+# `pending` (not failing) until each map's next rebuild moves the props (open one gap to 0 or past the body); a pending
+# line whose slot is gone fails as `pending.fixed` until it is removed. XD-03 and XD-27 (pins 091-095) were fixed.
+pending:
+- {map: xeen_dd09, things: ["barrel_1", "barrel_2"], until: "its map's next rebuild (100 clear, a 120 body)"}
+- {map: xeen_dd09, things: ["guard_sack_1", "guard_sack_2"], until: "its map's next rebuild (94 clear, a 120 body)"}
+- {map: xeen_dd11a, things: ["midden_bones", "midden_skulls"], until: "its map's next rebuild (92 clear, a 120 body)"}
+- {map: xeen_dd13, things: ["plunder_sack_1", "plunder_sack_3"], until: "its map's next rebuild (28 clear, a 120 body)"}
+- {map: xeen_dd14, things: ["barrel_4", "cask_find"], until: "its map's next rebuild (84 clear, a 120 body)"}
+- {map: xeen_dd14, things: ["cask_1", "cask_2"], until: "its map's next rebuild (70 clear, a 120 body)"}
+- {map: xeen_dd14, things: ["cask_1", "keg_1"], until: "its map's next rebuild (69 clear, a 120 body)"}
+- {map: xeen_dd14, things: ["cask_2", "cask_3"], until: "its map's next rebuild (70 clear, a 120 body)"}
+- {map: xeen_dd14, things: ["cask_find", "keg_1"], until: "its map's next rebuild (69 clear, a 120 body)"}
+- {map: xeen_dd17, things: ["barracks_1", "barracks_2"], until: "its map's next rebuild (100 clear, a 120 body)"}
+- {map: xeen_dd17, things: ["store_1", "store_2"], until: "its map's next rebuild (100 clear, a 120 body)"}
+- {map: xeen_dd17, things: ["store_1", "store_3"], until: "its map's next rebuild (100 clear, a 120 body)"}
+- {map: xeen_dd17, things: ["store_3", "store_8"], until: "its map's next rebuild (100 clear, a 120 body)"}
+- {map: xeen_dd17, things: ["store_4", "store_5"], until: "its map's next rebuild (100 clear, a 120 body)"}
+- {map: xeen_dd17, things: ["store_4", "store_6"], until: "its map's next rebuild (100 clear, a 120 body)"}
+- {map: xeen_dd17, things: ["store_5", "store_7"], until: "its map's next rebuild (100 clear, a 120 body)"}
+- {map: xeen_dd20, things: ["store_barrel_1", "store_barrel_2"], until: "its map's next rebuild (68 clear, a 120 body)"}
+- {map: xeen_xd01, things: ["bay_pallet_sacks_1", "bay_pallet_sacks_2"], until: "its map's next rebuild (10 clear, a 120 body)"}
+- {map: xeen_xd01, things: ["feed_sacks_1", "feed_sacks_2"], until: "its map's next rebuild (28 clear, a 120 body)"}
+- {map: xeen_xd01, things: ["feed_sacks_2", "feed_sacks_3"], until: "its map's next rebuild (62 clear, a 120 body)"}
+- {map: xeen_xd01, things: ["feed_sacks_3", "feed_sacks_5"], until: "its map's next rebuild (91 clear, a 120 body)"}
+- {map: xeen_xd01, things: ["feed_sacks_4", "feed_sacks_7"], until: "its map's next rebuild (65 clear, a 120 body)"}
+- {map: xeen_xd01, things: ["hall_chaff", "hall_sacks_4"], until: "its map's next rebuild (58 clear, a 120 body)"}
+- {map: xeen_xd01, things: ["hall_sacks_1", "hall_sacks_2"], until: "its map's next rebuild (10 clear, a 120 body)"}
+- {map: xeen_xd01, things: ["loft_sacks_5", "loft_sacks_6"], until: "its map's next rebuild (29 clear, a 120 body)"}
+- {map: xeen_xd02, things: ["deep_station_118", "deep_station_119"], until: "its map's next rebuild (40 clear, a 120 body)"}
+- {map: xeen_xd02, things: ["mess_hall_61", "mess_hall_63"], until: "its map's next rebuild (108 clear, a 120 body)"}
+- {map: xeen_xd02, things: ["top_station_14", "top_station_16"], until: "its map's next rebuild (32 clear, a 96 body)"}
+- {map: xeen_xd05, things: ["hollows_fire", "hollows_plate"], until: "its map's next rebuild (73 clear, a 120 body)"}
+- {map: xeen_xd05, things: ["pool_mushroom", "pool_stalagmite_1"], until: "its map's next rebuild (76 clear, a 120 body)"}
+- {map: xeen_xd05, things: ["pool_stalagmite_1", "pool_stalagmite_3"], until: "its map's next rebuild (54 clear, a 120 body)"}
+- {map: xeen_xd06, things: ["cask_1", "cask_2"], until: "its map's next rebuild (102 clear, a 120 body)"}
+- {map: xeen_xd06, things: ["rim_bones_1", "rim_bones_2"], until: "its map's next rebuild (79 clear, a 120 body)"}
+- {map: xeen_xd07, things: ["cellar_barrel_1", "cellar_barrel_2"], until: "its map's next rebuild (24 clear, a 120 body)"}
+- {map: xeen_xd07, things: ["cellar_barrel_1", "cellar_cask_3"], until: "its map's next rebuild (100 clear, a 120 body)"}
+- {map: xeen_xd07, things: ["cellar_barrel_2", "cellar_barrel_3"], until: "its map's next rebuild (24 clear, a 120 body)"}
+- {map: xeen_xd07, things: ["cellar_barrel_4", "cellar_barrel_5"], until: "its map's next rebuild (24 clear, a 120 body)"}
+- {map: xeen_xd07, things: ["cellar_cask_1", "cellar_cask_2"], until: "its map's next rebuild (70 clear, a 120 body)"}
+- {map: xeen_xd07, things: ["cellar_cask_3", "cellar_cask_4"], until: "its map's next rebuild (70 clear, a 120 body)"}
+- {map: xeen_xd07, things: ["cellar_keg_1", "cellar_keg_2"], until: "its map's next rebuild (68 clear, a 120 body)"}
+- {map: xeen_xd07, things: ["sack_1", "sack_2"], until: "its map's next rebuild (45 clear, a 120 body)"}
+- {map: xeen_xd08, things: ["ossuary_pile_3", "ossuary_skull_1"], until: "its map's next rebuild (78 clear, a 120 body)"}
+- {map: xeen_xd08, things: ["ossuary_pile_4", "ossuary_skull_2"], until: "its map's next rebuild (78 clear, a 120 body)"}
+- {map: xeen_xd08, things: ["sack_1", "sack_2"], until: "its map's next rebuild (94 clear, a 120 body)"}
+- {map: xeen_xd10, things: ["wreck_1", "wreck_2"], until: "its map's next rebuild (92 clear, a 120 body)"}
+- {map: xeen_xd12, things: ["gate_barrel1", "gate_barrel2"], until: "its map's next rebuild (53 clear, a 100 body)"}
+- {map: xeen_xd12, things: ["parts_barrel", "parts_barrel2"], until: "its map's next rebuild (68 clear, a 100 body)"}
+- {map: xeen_xd13, things: ["cellar_barrel_1", "cellar_barrel_2"], until: "its map's next rebuild (24 clear, a 120 body)"}
+- {map: xeen_xd14, things: ["gate_barrel_1", "gate_barrel_2"], until: "its map's next rebuild (60 clear, a 112 body)"}
+- {map: xeen_xd14, things: ["stores_barrel_4", "stores_barrel_5"], until: "its map's next rebuild (40 clear, a 112 body)"}
+- {map: xeen_xd19, things: ["bones_4", "bones_5"], until: "its map's next rebuild (96 clear, a 120 body)"}
+- {map: xeen_xd21, things: ["under_bag", "under_sacks"], until: "its map's next rebuild (32 clear, a 110 body)"}
+- {map: xeen_xd21, things: ["under_barrels_1", "under_barrels_2"], until: "its map's next rebuild (41 clear, a 110 body)"}

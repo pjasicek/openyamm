@@ -1,0 +1,38 @@
+# Escape on an MM9 talk takes its exit row, as a click on it would (GameplayMm9TalkBar::exitAction). A Discord report
+# (2026-12-17, the MM9 Paladin quest "finished but can't claim"): on Grehgknak the Right's reward page (RUDE 282, "We
+# have completed our Crusades.") the only row, "Thank you.", carries the Esc badge and gives key 236, which the talk's
+# close (lindisfarnemonastery.lua 50409) pays out on: 5 000 gold, the experience, the promotion and key 237. Escape
+# closed the talk without the row (GameplayInputController::handleStandardUiHotkeys), so nothing was paid, every time.
+# The pad's B is Escape on a screen and goes through the same input frame as the key.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/promotion_reward_page_escape.yml --scenario-no-color
+id: mm9.promotion_reward_page_escape
+title: "MM9 promotion reward page: Escape takes \"Thank you.\", and Grehgknak pays and promotes"
+world: mm9
+mode: faithful
+tags: [mm9, promotions, dialogue, input]
+steps:
+  - new_game_flow:
+      start_map: lindisfarnemonastery.blv
+      party:
+        gold: 0
+        members:
+          - {name: Cru, class: Crusader, level: 40, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+          - {name: Kni, class: Knight, level: 40, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  # The three crusades done (the Oords' 157, Sven's reward 235) and the letter given (228, 229).
+  - lua_event: {source: "for _, k in ipairs({90153, 90155, 90157, 90228, 90229, 90235}) do evt.SetQuestBit(k) end"}
+  - set_pose: {map: lindisfarnemonastery.blv, x: 3700, y: 5200, z: -40, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - interact_actor: {actor_index: 1}
+  - select_topic: {match_label: "We have completed our Crusades."}
+  - assert:
+      dialog: {active: true, source_id: 282, action_label_present: "Thank you."}
+  # A frame for the pad to be seen at rest, then B (Escape).
+  - gamepad: {seconds: 0.1}
+  - gamepad: {buttons: [b]}
+  - gamepad: {seconds: 0.3}
+  - assert:
+      dialog: {active: false}
+      gold: 5000
+      qbit_set: [90236, 90237]
+  - lua_event: {source: "if GetPlayerClassName(0) ~= 'Hero' or GetPlayerClassName(1) ~= 'Knight' then error(GetPlayerClassName(0) .. ' / ' .. GetPlayerClassName(1)) end"}

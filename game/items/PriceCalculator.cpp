@@ -282,6 +282,13 @@ int PriceCalculator::tavernFoodPrice(
 
 int PriceCalculator::templeHealPrice(const Character *pCharacter, const HouseEntry &houseEntry)
 {
+    // A temple whose row prices it at 0 heals for nothing (no MM6-MM8 temple does; the Kreegans' Brood Pool until the
+    // first city falls, house_data's price switch then sets its price).
+    if (!(houseEntry.priceMultiplier > 0.0f))
+    {
+        return 0;
+    }
+
     const Character dummy = {};
     const Character &member = pCharacter != nullptr ? *pCharacter : dummy;
     int conditionTimeMultiplier = 1;

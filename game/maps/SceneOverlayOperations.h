@@ -12,8 +12,8 @@ namespace OpenYAMM::Game
 {
 // Scene overlay operations shared by outdoor and indoor overlays (rulesets that edit a map without copying it).
 
-// initial_state.actor_overrides: per actor index, any of unique_name_index, hp, move_speed, radius, carried_item_id,
-// position {x, y, z} and clear_attributes (bits removed).
+// initial_state.actor_overrides: per actor index, any of npc_id (the NPC it talks as), unique_name_index, hp,
+// move_speed, radius, carried_item_id, position {x, y, z}, clear_attributes (bits removed) and set_attributes (bits added, after the removed ones).
 bool applySceneActorOverrides(const YAML::Node &node, std::vector<MapDeltaActor> &actors, std::string &errorMessage);
 
 // The position [x, y, z] of a removal entry.

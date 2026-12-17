@@ -16,9 +16,10 @@ struct OptionNames
     std::string_view name;
 };
 
-constexpr std::array<OptionNames, 2> ScenarioNames = {{
+constexpr std::array<OptionNames, 3> ScenarioNames = {{
     {"original", Engine::trNoop("Original")},
     {"rise_of_baa", Engine::trNoop("Rise of Baa")},
+    {"kreegan", Engine::trNoop("Mandate of the Hive")},
 }};
 
 constexpr std::array<OptionNames, 6> DifficultyNames = {{
@@ -206,6 +207,11 @@ std::optional<AdventureScenario> parseAdventureScenario(std::string_view id)
     return parseOption<AdventureScenario>(ScenarioNames, id);
 }
 
+std::string_view adventureScenarioContinent(AdventureScenario scenario)
+{
+    return scenario == AdventureScenario::Kreegan ? "enroth" : "";
+}
+
 std::string_view rulesetDifficultyId(RulesetDifficulty difficulty)
 {
     return optionNames(DifficultyNames, difficulty).id;
@@ -364,6 +370,21 @@ const std::vector<std::string_view> &rulesetLayers()
 {
     static const std::vector<std::string_view> Layers = {AdvancedClassesLayerId, SummonerLayerId};
     return Layers;
+}
+
+std::vector<std::string_view> adventureScenarioLayers()
+{
+    std::vector<std::string_view> layers;
+
+    for (const OptionNames &scenario : ScenarioNames)
+    {
+        if (scenario.id != adventureScenarioId(AdventureScenario::Original))
+        {
+            layers.push_back(scenario.id);
+        }
+    }
+
+    return layers;
 }
 
 bool isRulesetLayer(std::string_view id)

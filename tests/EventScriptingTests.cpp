@@ -446,6 +446,56 @@ TEST_CASE("evt.SetSectorAmbient overrides a sector's ambient level until a negat
     CHECK_EQ(IndoorLightingRuntime::sectorAmbientLevel(map, &runtimeState, 2), 16);
 }
 
+TEST_CASE("evt.GetDoorState reads a door's state as the world runs it, the map delta's until the door is touched")
+{
+    // A scene whose map delta has door 7 shut.
+    class DoorScene : public MissileScene
+    {
+    public:
+        MapDeltaData delta = {};
+
+        const MapDeltaData *mapDeltaData() const override
+        {
+            return &delta;
+        }
+        MapDeltaData *mapDeltaData() override
+        {
+            return &delta;
+        }
+    };
+
+    const std::string source = eventSupportText() + "\n"
+        "RegisterGlobalEvent(9030, \"Click\", function()\n"
+        "    assert(evt.GetDoorState(7) == MechanismState.Closed)\n"
+        "    assert(evt.GetDoorState(99) == nil)\n"
+        "    evt.SetDoorState(7, DoorAction.Trigger)\n"
+        "    assert(evt.GetDoorState(7) == MechanismState.Opening)\n"
+        "end)\n"
+        "RegisterGlobalEvent(9031, \"Shut?\", function()\n"
+        "    assert(evt.GetDoorState(7) == MechanismState.Closed)\n"
+        "end)\n";
+    std::string error;
+    const std::optional<ScriptedEventProgram> program =
+        ScriptedEventProgram::loadFromLuaText(source, "@door_state_test.lua", ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    DoorScene scene;
+    MapDeltaDoor door = {};
+    door.doorId = 7;
+    door.moveLength = 100;
+    door.openSpeed = 50;
+    door.closeSpeed = 50;
+    door.state = static_cast<uint16_t>(EvtMechanismState::Closed);
+    scene.delta.doors.push_back(door);
+    EventRuntime eventRuntime = {};
+    EventRuntimeState runtimeState = {};
+
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9030, runtimeState, nullptr, &scene));
+    CHECK_EQ(runtimeState.mechanisms.at(7).state, static_cast<uint16_t>(EvtMechanismState::Opening));
+    // The world shuts the door by itself (an auto-close): the script sees it shut.
+    runtimeState.mechanisms.at(7).state = static_cast<uint16_t>(EvtMechanismState::Closed);
+    CHECK(eventRuntime.executeEventById(std::nullopt, program, 9031, runtimeState, nullptr, &scene));
+}
+
 TEST_CASE("evt.FireMissile hands the scene its missile; evt.AimDecoration and evt.RecoilDecoration pose a decoration")
 {
     const std::string source = eventSupportText() + "\n"

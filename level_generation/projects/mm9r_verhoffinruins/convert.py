@@ -47,6 +47,7 @@ ORIGINAL_SEPARATING_PLANE = rooms_module.separating_plane
 import dungeon.build as build_module  # noqa: E402
 ORIGINAL_ASSIGN_FACES = build_module.assign_faces
 from dungeon.source import ROOT, SCALE, yaw_degrees  # noqa: E402
+from dungeon.lighting import lt_forward  # noqa: E402
 from quest_xp import experience_lua  # noqa: E402
 
 PROPS = PROJECT / "props.json"
@@ -60,6 +61,22 @@ CREVASSE_VOLUMES = ("BlueWater0", "BlueWater1")    # the crevasse's water volume
 CREVASSE_SURFACE_MODEL = "WorldObject0"            # MM9's one Ocean3 quad over the whole map: its texture and mapping
 PIT_SURFACE_MODEL = "WaterSurface"                 # the electrified pit's surface (water125_0000)
 PIT_STEP = {"x": (-2368.0, -2336.0), "z": (-1536.0, -1376.0), "y": -145.0}   # an invisible ledge out of the pit (LT)
+# The crevasse's cracks across the corridors (40-80 wide, their floors 82 or more under the corridor floors): MM9's
+# monster rails cross them (AITrk230 > AITrk173 out of the torture wing, AITrk88, AITrk139), but our monsters step 40
+# and the party 50, so a monster in or beyond a crack never got out or across (pin 015, 2026-12-17: the torture wing's
+# skeletons stood in their room). Each box (native x, y) is bridged at the corridor's height by invisible floors over
+# the crack's open cells (crack_bridges): cells with no corridor floor over them between corridor floors on both
+# sides (within CRACK_SPAN along x or y).
+CRACK_BOXES = {"torture_wing": ((2560, 2860), (-4240, -4100)),       # pin 015; AITrk230 > AITrk173
+               "west_corridor": ((-4680, -4480), (-2035, -1980)),    # AITrk88 > AITrk58, AITrk77
+               "east_corridor": ((1570, 1750), (-4140, -3400)),      # AITrk139 > AITrk138, AITrk140
+               "west_landing": ((-4750, -4440), (-1400, -1250))}     # AITrk78 > AITrk77
+# The ramp up out of the west pit tops out at -369 against the corridor at -328 (41: over our monsters' 40), where
+# MM9's rail AITrk228 > AITrk77 climbs: an invisible half step (native x, y, z) along its top edge.
+RAMP_STEP = {"x": (-4383.0, -4362.0), "y": (-1802.0, -1393.0), "z": -349.0}
+CRACK_BRIDGE_Z = -330.0                            # native: the bridge (corridor floors -328 and -338 either side)
+CRACK_CELL = 8.0                                   # native raster of the boxes
+CRACK_SPAN = 12                                    # cells: the widest crack bridged (96 units)
 TRAP_MODEL = "WaterTrap"                           # the trap room's water volume (DrainWater.scr moves it)
 TRAP_TEXTURE = "water:pool"                        # overrides.yml textures: MM9's Water115.spr, first frame
 TRAP_FULL_LT = -30.0                               # the surface when full (MM9 floods the room to its ceiling at 0)
@@ -99,6 +116,7 @@ PENTA_FIRES = {"PentaFire1": "red", "PentaFire2": "yellow", "PentaFire3": "blue"
 TOUCH_TRIGGERS = ["Trigger0", "PaddleTrigger", "SawBladeTrigger1", "PentaCenter", *PENTA_ORDER, *GROUP_BUSTS]
 PARTY_REACH = 32                                   # native: MM9's touch fires on any part of the party (radius ~15 LT)
 DOOR_SHOOTERS = ("DoorShooter0", "DoorShooter1")   # FireBolt, DamageAmt 20, every 4 s while on
+SHOOTER_MUZZLE_LT, SHOOTER_REACH_LT = 25, 1500     # a bolt starts this far along the shooter's line, aims this far
 HINTS = ["PerceptionBrush0", "PerceptionBrush2", "PerceptionBrush3", "PerceptionLightWaterTrap"]
 PERCEPTION_SKILL = 29                              # evt.CheckSkill's id: the party's best Perception value
 # boxes round the bolt (its shared click: CLICK_EVENT_BASE + its DAT index, set where the hints are placed), the button
@@ -154,6 +172,95 @@ def flat(points_xz, y: float, template: Polygon, texture: str, alias: dict, mode
         polygon = Polygon(ring[::-1], [tuple(np.round(p, 1)) for p in ring[::-1]], texture, mapping, 0x1081, model, role)
     polygon.notes.update(width=alias["width"], height=alias["height"])
     return polygon
+
+
+def crack_bridges(build, polygons: list, alias: dict) -> list:
+    """Invisible floors at CRACK_BRIDGE_Z over the open cells of each CRACK_BOXES box (module note), as rectangles of
+    whole cell rows merged across rows."""
+    project = build.project
+    floors = []
+    for polygon in polygons:
+        if polygon.role != "static" or polygon.normal[1] < 0.99:
+            continue
+        native = project.native(polygon.points)
+        floors.append((native[:, :2], float(native[:, 2].mean())))
+    bridges = []
+    for name, ((x0, x1), (y0, y1)) in CRACK_BOXES.items():
+        xs = np.arange(x0 + CRACK_CELL / 2, x1, CRACK_CELL)
+        ys = np.arange(y0 + CRACK_CELL / 2, y1, CRACK_CELL)
+        gx, gy = np.meshgrid(xs, ys)
+        covered = np.zeros(gx.shape, bool)
+        for ring, z in floors:
+            low, high = ring.min(0), ring.max(0)
+            if high[0] < x0 or low[0] > x1 or high[1] < y0 or low[1] > y1:
+                continue
+            if not CRACK_BRIDGE_Z - 20.0 <= z <= CRACK_BRIDGE_Z + 12.0:
+                continue
+            inside = np.zeros(gx.shape, bool)
+            for (ax, ay), (bx, by) in zip(ring, np.roll(ring, -1, axis=0)):
+                if ay == by:
+                    continue
+                inside ^= ((ay > gy) != (by > gy)) & (gx < (bx - ax) * (gy - ay) / (by - ay) + ax)
+            covered |= inside
+
+        def between(axis: int) -> np.ndarray:
+            """Cells with a covered cell within CRACK_SPAN before and after them along the axis."""
+            before = np.zeros(covered.shape, bool)
+            after = np.zeros(covered.shape, bool)
+            for k in range(1, CRACK_SPAN + 1):
+                shifted = np.roll(covered, k, axis=axis)
+                if axis == 0:
+                    shifted[:k] = False
+                else:
+                    shifted[:, :k] = False
+                before |= shifted
+                shifted = np.roll(covered, -k, axis=axis)
+                if axis == 0:
+                    shifted[-k:] = False
+                else:
+                    shifted[:, -k:] = False
+                after |= shifted
+            return before & after
+
+        gap = ~covered & (between(0) | between(1))
+        # one cell more over the corridor floors around (2 under them), so no sliver of the diagonal crack stays open
+        grown = gap.copy()
+        grown[1:] |= gap[:-1]
+        grown[:-1] |= gap[1:]
+        grown[:, 1:] |= gap[:, :-1]
+        grown[:, :-1] |= gap[:, 1:]
+        open_cells = grown & (gap | covered)
+        rows = {}
+        for j in range(open_cells.shape[0]):
+            runs, i = [], 0
+            while i < open_cells.shape[1]:
+                if open_cells[j, i]:
+                    k = i
+                    while k < open_cells.shape[1] and open_cells[j, k]:
+                        k += 1
+                    runs.append((i, k))
+                    i = k
+                else:
+                    i += 1
+            rows[j] = runs
+        active = {}
+        rectangles = []
+        for j in range(open_cells.shape[0] + 1):
+            runs = set(rows.get(j, []))
+            for run in list(active):
+                if run not in runs:
+                    rectangles.append((run, active.pop(run), j))
+            for run in runs:
+                active.setdefault(run, j)
+        for (i0, i1), j0, j1 in rectangles:
+            corners = [(x0 + i0 * CRACK_CELL, y0 + j0 * CRACK_CELL), (x0 + i1 * CRACK_CELL, y0 + j0 * CRACK_CELL),
+                       (x0 + i1 * CRACK_CELL, y0 + j1 * CRACK_CELL), (x0 + i0 * CRACK_CELL, y0 + j1 * CRACK_CELL)]
+            lt = [project.lt_from_native((x, y, CRACK_BRIDGE_Z)) for x, y in corners]
+            bridges.append(flat([(p[0], p[2]) for p in lt], float(lt[0][1]), None, alias["source_texture"], alias,
+                                f"CrackBridge_{name}", "invisible"))
+        build.stats[f"crack_bridge_{name}_cells"] = int(open_cells.sum())
+    build.stats["crack_bridges"] = len(bridges)
+    return bridges
 
 
 def covers_lt(polygon: Polygon, point: tuple) -> bool:
@@ -350,6 +457,12 @@ class VerhoffinRuins(dungeon.Hooks):
         (x0, x1), (z0, z1) = PIT_STEP["x"], PIT_STEP["z"]
         out.append(flat([(x0, z0), (x0, z1), (x1, z1), (x1, z0)], PIT_STEP["y"], None, step_alias["source_texture"],
                         step_alias, "PitStep", "invisible"))
+        out += crack_bridges(build, out, step_alias)
+        (x0, x1), (y0, y1) = RAMP_STEP["x"], RAMP_STEP["y"]
+        corners = [build.project.lt_from_native((x, y, RAMP_STEP["z"]))
+                   for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+        out.append(flat([(c[0], c[2]) for c in corners], float(corners[0][1]), None, step_alias["source_texture"],
+                        step_alias, "RampStep", "invisible"))
         # The hall's floor runs on under the water-trap room's walls into the room (one 16-gon, x -256..700,
         # z -1328..-832 LT), and the two rooms share no portal for split_minor_rooms to cut at: a party in the trap
         # room south of its own floor stood on the hall's floor, was put in the hall's sector and saw the room black
@@ -571,6 +684,14 @@ class VerhoffinRuins(dungeon.Hooks):
                   "handlers[1] = function()   -- map load: the scripts' Init (Capstone.scr :placed, Writ.scr :Init, fakebook.scr",
                   "                           -- :deletecheck, givetake.scr :Init, PentagramPuzzle.scr :InitPentagramPuzzle)",
                   *hide_quest,
+                  "    -- Save fix-up (pin 018, 2026-12-17): the script once kept its own record of the torture door's leaves",
+                  "    -- (Leaf0Open/Leaf1Open), blind to their auto-close, and could save ShootersOn = 1 with the door shut",
+                  "    -- for good. With both leaves really shut the shooters are off; the old record is cleared.",
+                  "    if evt.GetDoorState(DOORS.TortureChamberDoor0) == MechanismState.Closed",
+                  "        and evt.GetDoorState(DOORS.TortureChamberDoor1) == MechanismState.Closed then",
+                  "        set(\"ShootersOn\", 0)",
+                  "    end",
+                  "    for _, name in ipairs({\"Leaf0Open\", \"Leaf1Open\"}) do if var(name) ~= 0 then set(name, 0) end end",
                   "    updateHints()",
                   f"    evt.StartTimer({T_POLL}, seconds(0.25))",
                   "end"]
@@ -666,18 +787,23 @@ class VerhoffinRuins(dungeon.Hooks):
             "    evt.PlaySoundName(\"door/doorlatch01.wav\", 0, 0, 0)",
             "    if k == 5 then                                   -- UnlockDoor",
             "        set(\"PuzzleSolved\", 1)",
-            "        open(\"TortureChamberDoor1\"); set(\"Leaf1Open\", 1)",
+            "        open(\"TortureChamberDoor1\"); set(\"ShootersOn\", 0)   -- its OpenTrigger: the shooters off",
             "    end",
             "end",
-            "-- The leaves' OpenTriggers: TortureChamberDoor0 turns DoorShooter0/1 on, TortureChamberDoor1 turns them off.",
+            "-- The leaves' OpenTriggers: TortureChamberDoor0 turns DoorShooter0/1 on, TortureChamberDoor1 turns them off,",
+            "-- in that order. A leaf counts as opened when the click starts it opening, read from the doors themselves",
+            "-- (evt.GetDoorState): the leaves close by themselves after 8 s (CloseWaitTime), which no script sees.",
+            "local function startsOpening(name, before)",
+            "    return before ~= MechanismState.Open and before ~= MechanismState.Opening",
+            "        and evt.GetDoorState(DOORS[name]) == MechanismState.Opening",
+            "end",
             f"handlers[{EV_TORTURE}] = function()",
             "    if var(\"PuzzleSolved\") == 0 then locked() return end",
-            "    local opening0 = var(\"Leaf0Open\") == 0",
-            "    local opening1 = var(\"Leaf1Open\") == 0",
+            "    local before0 = evt.GetDoorState(DOORS.TortureChamberDoor0)",
+            "    local before1 = evt.GetDoorState(DOORS.TortureChamberDoor1)",
             "    toggleGroup(\"TortureDoor\")",
-            "    set(\"Leaf0Open\", opening0 and 1 or 0); set(\"Leaf1Open\", opening1 and 1 or 0)",
-            "    if opening0 then set(\"ShootersOn\", 1) end",
-            "    if opening1 then set(\"ShootersOn\", 0) end",
+            "    if startsOpening(\"TortureChamberDoor0\", before0) then set(\"ShootersOn\", 1) end",
+            "    if startsOpening(\"TortureChamberDoor1\", before1) then set(\"ShootersOn\", 0) end",
             "end",
         ]
 
@@ -758,7 +884,7 @@ class VerhoffinRuins(dungeon.Hooks):
         """The touch triggers (polled), the saw blade, the paddle, the electrified pit, the door's shooters, the
         busts."""
         bust_groups = ", ".join(f"{name} = {group}" for name, group in GROUP_BUSTS.items())
-        s0, s1 = self.points[DOOR_SHOOTERS[0]], self.points[DOOR_SHOOTERS[1]]
+        shooters = [self.shooter_line(build, name) for name in DOOR_SHOOTERS]
         return [
             "",
             "-- The saw blade (SawBladeTrigger1: SawBlade1 on, SawBladeArm1 use, its damage brush on 0.5 s later and off at",
@@ -818,24 +944,21 @@ class VerhoffinRuins(dungeon.Hooks):
                 f"    evt.SpawnWorldEffect(\"mm9:smoke\", {', '.join(map(str, self.points[dust]))}, 1)   -- {dust}",
                 "end")],
             "",
-            "-- The door's shooters (DoorShooter0/1: FireBolt, DamageAmt 20, every 4 s while on) at the far wall of the",
-            "-- torture chamber, aimed at a party inside it; a bolt strikes the party in its path (strikesParty).",
-            "local function shoot(sx, sy, sz, damage)",
-            "    local x, y, z = evt.GetPartyPosition()",
-            "    z = z + 100",
-            "    local dx, dy, dz = x - sx, y - sy, z - sz",
-            "    local length = math.max(1, math.sqrt(dx * dx + dy * dy + dz * dz))",
-            "    local k = math.max(64 / length, 0.1)",
-            "    local shot = evt.FireMissile(\"Fire\", sx + dx * k, sy + dy * k, sz + dz * k, x, y, z, damage, \"Fire\", 0, 0, "
-            "true)",
-            "    if shot then MM9.launchSound(\"FireBolt\", sx, sy, sz) end",
+            "-- The door's shooters (DoorShooter0/1: FireBolt, DamageAmt 20, every 4 s while on) at the chamber's west end,",
+            "-- low over the floor: MM9 fires them along the objects' rotation (+x, east across the room to the door), not",
+            "-- at the party, and wherever the party is (a Shooter ticks while on: its bolts fly out through the open door);",
+            "-- a bolt strikes the party in its path (strikesParty).",
+            "local SHOOTERS = {" + ", ".join(f"{{at = {lua.point(at)}, to = {lua.point(to)}}}" for at, to in shooters)
+            + "}   -- " + ", ".join(DOOR_SHOOTERS),
+            "local function shoot(s, damage)",
+            "    local shot = evt.FireMissile(\"Fire\", s.at[1], s.at[2], s.at[3], s.to[1], s.to[2], s.to[3], damage, \"Fire\", "
+            "0, 0, true)",
+            "    if shot then MM9.launchSound(\"FireBolt\", s.at[1], s.at[2], s.at[3]) end",
             "    set(\"ShotsFired\", var(\"ShotsFired\") + (shot and 1 or 0)); if shot then set(\"Shot\", 1) end",
             "end",
             f"handlers[{T_SHOOT}] = function()",
             "    if var(\"ShootersOn\") ~= 1 then return end",
-            "    local x, y, z = evt.GetPartyPosition()",
-            "    if not inBox(BOX.TortureChamber, x, y, z) then return end",
-            f"    shoot({s0[0]}, {s0[1]}, {s0[2]}, {BOLT_DAMAGE}); shoot({s1[0]}, {s1[1]}, {s1[2]}, {BOLT_DAMAGE})",
+            f"    for _, s in ipairs(SHOOTERS) do shoot(s, {BOLT_DAMAGE}) end",
             "end",
             "",
             "-- MM9's Trigger volumes, polled four times a second: each fires once on entry (Trigger0, the saw's and the",
@@ -872,6 +995,14 @@ class VerhoffinRuins(dungeon.Hooks):
             "    end",
             "end",
         ]
+
+    def shooter_line(self, build, name) -> tuple[list, list]:
+        """A Shooter's bolt line in native units: from just in front of the object along its rotation (the shared
+        LithTech forward, dungeon/lighting.lt_forward), to a point far down that line."""
+        p = build.source.properties(name)
+        pos, forward = np.asarray(p["Pos"], float), np.asarray(lt_forward(p["Rotation"]), float)
+        return (self.native_point(build, pos + forward * SHOOTER_MUZZLE_LT),
+                self.native_point(build, pos + forward * SHOOTER_REACH_LT))
 
     def script_hints(self) -> list[str]:
         hints = ", ".join(str(cog) for name, cog in self.hints.items() if name != "PerceptionLightWaterTrap")

@@ -37,6 +37,7 @@
 #include "game/tables/PotionNoteTable.h"
 #include "game/tables/RaceStartingStatsTable.h"
 #include "game/tables/ReadableScrollTable.h"
+#include "game/tables/HiveMindTable.h"
 #include "game/tables/RosterTable.h"
 #include "game/tables/SpellTable.h"
 #include "game/tables/SpellFxTable.h"
@@ -88,6 +89,7 @@ public:
     const Mm9HirelingTable &mm9HirelingTable() const;
     // The Summoner layer's pets.yml; null unless the layer is active.
     const SummonerPetTable *summonerPetTable() const;
+    const HiveMindTable *hiveMindTable() const;
     const Mm9TransportRouteTable &mm9TransportRouteTable() const;
     const Mm9QuestInteractionTable &mm9QuestInteractionTable() const;
     const RosterTable &rosterTable() const;
@@ -125,6 +127,8 @@ public:
     const std::string &rulesetGuideUrl() const;
     // Whether the active ruleset plays in a world (its `worlds`; every world when it names none).
     bool rulesetSupportsWorld(const std::string &worldId) const;
+    // Whether each member's spellbook shows only its class's schools (a layer's `spellbook.class_schools_only`).
+    bool spellbookShowsClassSchoolsOnly() const;
     // Null unless the MAW ruleset is active.
     const MawMapLevels *mawMapLevels() const;
     const MawItemData *mawItemData() const;
@@ -163,6 +167,7 @@ private:
     const Mm9SkillTrainerTable *m_pMm9SkillTrainerTable = nullptr;
     const Mm9HirelingTable *m_pMm9HirelingTable = nullptr;
     const SummonerPetTable *m_pSummonerPetTable = nullptr;
+    const HiveMindTable *m_pHiveMindTable = nullptr;
     const Mm9TransportRouteTable *m_pMm9TransportRouteTable = nullptr;
     const Mm9QuestInteractionTable *m_pMm9QuestInteractionTable = nullptr;
     const RosterTable *m_pRosterTable = nullptr;
@@ -204,6 +209,7 @@ private:
     const MawTextData *m_pMawTextData = nullptr;
     std::string m_rulesetGuideUrl;
     std::vector<std::string> m_rulesetWorlds;
+    bool m_spellbookClassSchoolsOnly = false;
     const MergedReagentSettingTable *m_pMergedReagentSettingTable = nullptr;
     const MergedComplexItemPictureTable *m_pMergedComplexItemPictureTable = nullptr;
     const MergedTeacherTopicTable *m_pMergedTeacherTopicTable = nullptr;

@@ -3476,7 +3476,8 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
             size_t executionPreviousMessageCount = result.previousMessageCount;
             executeNpcTopicEvent(context, prompt.eventId, executionPreviousMessageCount, step);
 
-            if (context.eventRuntimeState.pendingDimensionDoorOverlay)
+            if (context.eventRuntimeState.pendingDimensionDoorOverlay
+                || context.eventRuntimeState.pendingTownPortalOverlay)
             {
                 result.shouldCloseActiveDialog = true;
                 return result;
@@ -4837,7 +4838,8 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
             context.eventRuntimeState.messages.push_back(Engine::tr("That topic does not have an event yet."));
         }
 
-        if (context.eventRuntimeState.pendingDimensionDoorOverlay)
+        if (context.eventRuntimeState.pendingDimensionDoorOverlay
+            || context.eventRuntimeState.pendingTownPortalOverlay)
         {
             result.shouldCloseActiveDialog = true;
             return result;

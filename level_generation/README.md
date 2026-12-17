@@ -1,8 +1,7 @@
 # Generating MM6–MM8 levels with Codex and Blender
 
-For restoring static dungeon and outdoor building textures at 2×/4×, start with the
-[texture restoration playbook](terrain/TEXTURE_RESTORATION_PLAYBOOK.md): fresh-art quality checks, shared base
-materials, true-alpha foreground layers, connected trims and native scale/continuity validation.
+For static dungeon and outdoor building textures, follow the [4× surface texture playbook](textures_x4/PLAYBOOK.md).
+The same masters supply the 2× tier.
 
 For outdoor minimap replacements, use [registered capture with light terrain noise](minimaps/README.md):
 the user-selected New Sorpigal treatment, exact map bounds, retained masters/layers, and icons ledger/deployment workflow.

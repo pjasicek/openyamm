@@ -55,6 +55,7 @@ class SpecialItemEnchantTable;
 class TrainerDirectory;
 struct Mm9Hireling;
 struct Mm9HirelingPassives;
+class HiveMindTable;
 class Mm9HirelingTable;
 enum class Mm9HirelingKind : uint8_t;
 
@@ -469,6 +470,9 @@ struct PartyBuffState
     SkillMastery skillMastery = SkillMastery::None;
     int power = 0;
     uint32_t casterMemberIndex = 0;
+    // The spell the caster cast when it casts as spellId (a Kreegan spell's own id): the buff's name and look; 0 for
+    // spellId itself. The mechanics read spellId.
+    uint32_t displaySpellId = 0;
 
     bool active() const
     {
@@ -488,6 +492,8 @@ struct CharacterBuffState
     SkillMastery skillMastery = SkillMastery::None;
     int power = 0;
     uint32_t casterMemberIndex = 0;
+    // As PartyBuffState::displaySpellId.
+    uint32_t displaySpellId = 0;
 
     bool active() const
     {
@@ -826,6 +832,7 @@ public:
     void removeHiredNpcFollower(uint32_t npcId);
     // The NPCs following the party, whether or not followers count in the active world.
     size_t hiredNpcFollowerCount() const;
+    bool hasHiredNpcFollower(uint32_t npcId) const;
     void setHiredNpcFollowerAbilityUsedDay(uint32_t npcId, uint32_t day);
     // Whether the MM6-MM8 hired NPC followers count in the active world (world.yml npcFollowers; off in MM9, whose
     // hirelings replace them). Off, the party keeps its followers but they are not shown, take no share of found gold
@@ -856,6 +863,10 @@ public:
     // The Summoner layer's pet numbers (GameDataRepository::summonerPetTable); null until the tables are bound.
     void setSummonerPetTable(const SummonerPetTable *pTable);
     const SummonerPetTable *summonerPetTable() const;
+    // The Kreegan scenario's hive mind (GameDataRepository::hiveMindTable): minds, directives, the training limit;
+    // null in every other game.
+    void setHiveMindTable(const HiveMindTable *pTable);
+    const HiveMindTable *hiveMindTable() const;
     // The Summoners' pets, oldest first (SummonerPets.h; the world's bodies follow them: SummonerPetRuntime). Saved.
     const std::vector<SummonedPet> &summonedPets() const;
     std::vector<SummonedPet> &summonedPets();
@@ -1252,6 +1263,9 @@ public:
         uint32_t skillLevel,
         SkillMastery skillMastery,
         uint32_t casterMemberIndex);
+    // While a spell that casts as another is cast (PartySpellSystem::castSpell): the buffs the cast applies with the
+    // base spell's id (mechanicSpellId) remember the spell cast (displaySpellId); 0, 0 after the cast.
+    void setCastDisplaySpell(uint32_t mechanicSpellId, uint32_t displaySpellId);
     void applyTemporaryPrimaryStatBonus(uint32_t statIndex, int power, float durationSeconds);
     void clearPartyBuff(PartyBuffId buffId);
     void clearCharacterBuff(size_t memberIndex, CharacterBuffId buffId);
@@ -1273,6 +1287,10 @@ public:
     // spends a charge to stop one the member does not have yet. Applied as applyMemberCondition otherwise.
     bool applyBlockableMemberCondition(
         size_t memberIndex, CharacterCondition condition, float gameMinutes, float expireGameMinutes = 0.0f);
+    // A condition no immunity stops, as the originals' unblockable SetCondition: death from going without rest, a
+    // potion's explosion, a genie lamp, MAW's deep-hit death. Item immunities (DeathImmunity, ...) stop only inflicted
+    // conditions. Applied as applyMemberCondition otherwise.
+    bool applyUnblockableMemberCondition(size_t memberIndex, CharacterCondition condition, float gameMinutes);
     bool clearMemberCondition(size_t memberIndex, CharacterCondition condition);
     bool hasMemberConditionImmunity(size_t memberIndex, CharacterCondition condition) const;
     // regeneration: a periodic tick rather than a heal, which the solo HUD's self combat text sums over time.
@@ -1419,6 +1437,9 @@ private:
         CampaignState *pBound = nullptr;
     };
     void recordConditionStatistics(size_t memberIndex, CharacterCondition condition);
+    // applyMemberCondition after its immunity check.
+    bool setMemberCondition(
+        size_t memberIndex, CharacterCondition condition, float gameMinutes, float expireGameMinutes);
     ExperienceReason m_experienceReasonScope = ExperienceReason::Other;
     std::optional<std::pair<StatDamageTakenKind, std::string>> m_incomingDamageSource;
     // The last thing that hurt each member (by statistics identity), named in the death log.
@@ -1487,6 +1508,7 @@ private:
     uint32_t m_petAttackActorId = 0;
     float m_petRecallCooldownSeconds = 0.0f;
     const SummonerPetTable *m_pSummonerPetTable = nullptr;
+    const HiveMindTable *m_pHiveMindTable = nullptr;
     // The hirelings while they wait behind (setMm9HirelingsAlong(false)); m_mm9Hirelings is then empty. World
     // configuration like m_npcFollowersActive: the flag is not saved and not reset.
     std::vector<Mm9PartyHireling> m_mm9HirelingsBehind;
@@ -1506,6 +1528,9 @@ private:
     bool m_partyPouches = false;
     bool m_lootPouch = false;
     PartyBuffState m_cartographerWizardEye = {};
+    // Party::setCastDisplaySpell's pair while a cast runs.
+    uint32_t m_castMechanicSpellId = 0;
+    uint32_t m_castDisplaySpellId = 0;
     uint32_t m_heldItemIdForQueries = 0;
     std::vector<uint32_t> m_humQBits;
     std::vector<int> m_humPercents;

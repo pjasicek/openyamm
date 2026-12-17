@@ -515,8 +515,8 @@
    "id": "room_r22",
    "source_nodes": [
     "ROOM_r22",
-    "TRIGGER_shared_r14_r22",
     "TRIGGER_shared_r24_r22",
+    "TRIGGER_shared_r14_r22",
     "LIGHT_Light1",
     "DECOR_TreasureChest0"
    ],
@@ -577,7 +577,8 @@
     "DECOR_Prop29",
     "DECOR_Prop30",
     "DECOR_Prop31",
-    "DECOR_Barrel2"
+    "DECOR_Barrel2",
+    "TRIGGER_propbox_r26"
    ],
    "min_ambient_light_level": 17
   },
@@ -604,7 +605,8 @@
     "DECOR_Prop25",
     "DECOR_Prop28",
     "DECOR_Barrel0",
-    "DECOR_Barrel1"
+    "DECOR_Barrel1",
+    "TRIGGER_propbox_r27"
    ],
    "min_ambient_light_level": 17
   },
@@ -1134,16 +1136,16 @@
    "back_room": "room_r24"
   },
   {
-   "id": "shared_r14_r22",
-   "source_node": "TRIGGER_shared_r14_r22",
-   "flags": [],
-   "back_room": "room_r14"
-  },
-  {
    "id": "shared_r24_r22",
    "source_node": "TRIGGER_shared_r24_r22",
    "flags": [],
    "back_room": "room_r24"
+  },
+  {
+   "id": "shared_r14_r22",
+   "source_node": "TRIGGER_shared_r14_r22",
+   "flags": [],
+   "back_room": "room_r14"
   },
   {
    "id": "shared_r27_r23",
@@ -1284,6 +1286,20 @@
     "event_id": 38127,
     "type": "click"
    }
+  },
+  {
+   "id": "propbox_r27",
+   "source_node": "TRIGGER_propbox_r27",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r26",
+   "source_node": "TRIGGER_propbox_r26",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [

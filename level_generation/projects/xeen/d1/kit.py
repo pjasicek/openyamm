@@ -116,12 +116,13 @@ def shape(kind, facing, fp, kit, sign=None, roof_tex=None):
         b.update(signs(bw))
         ch = box('chimney', facing, fp, 48 + bw - 112, D - 240, 96, 96, wall_height=512, roof='flat',
                  windows='none')
-        u0, v0 = 48 + bw + 16, 160
+        # F99 (2026-12-17): the workshop and its bench stand against the house wall, not 16 and 40 off it
+        u0, v0 = 48 + bw, 160
         du, dv = F - 24 - u0, D - 320
         away = {'s': 'e', 'n': 'e', 'e': 's', 'w': 's'}[facing]       # +u in the map: the side away from the house
         sh = box('shed', facing, fp, u0, v0, du, dv, roof='lean_to', roof_low=away, roof_height=64,
                  wall_height=176, posts=16, windows='none')
-        bench = box('bench', facing, fp, u0 + 24, v0 + 64, 96, min(256, dv - 176), wall_height=96, roof='flat',
+        bench = box('bench', facing, fp, u0, v0 + 64, 96, min(256, dv - 176), wall_height=96, roof='flat',
                     windows='none', textures={'wall': 't06a10', 'roof': '7trimda'})
         crate = box('crate', facing, fp, u0 + du - 136, v0 + dv - 136, 96, 96, wall_height=96, roof='flat',
                     windows='none', textures={'wall': '7trimda', 'roof': '7trimda'})

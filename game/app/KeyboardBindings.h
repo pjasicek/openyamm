@@ -177,6 +177,9 @@ enum class KeyboardAction : uint8_t
     // The pets' Aggressive stance at once (pet_defend toggles to it; no key by default).
     PetAggressive,
     PetMove,
+    // The hive mind (game/ui/GameplayHiveMind.h): only in a game whose layer has one, where H opens it in place of
+    // History.
+    HiveMind,
     Count
 };
 

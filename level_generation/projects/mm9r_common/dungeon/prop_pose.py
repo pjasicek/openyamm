@@ -42,6 +42,9 @@ RIGID_SHARE = 0.6               # ... for at least this share of its vertices (K
                                 # the cabinet a quarter with its doors ajar: 73 % of it is the bind mesh turned)
 GLB_FIT_TOLERANCE = 3.0         # native units: median distance of a bind-mesh GLB from the bind mesh
 LT_UNITS = 2.56                 # native units per LithTech unit
+# native units: every prop stands this far over its support (move_to_floor) and off the drawn BLV faces it backs on
+# (prop_clearance.py): a prop flush with a floor, a wall or another prop's top flickered (F4, ruling Q18, 2026-12-17)
+CLEARANCE = 1.0
 
 _abc_cache: dict = {}
 _glb_cache: dict = {}
@@ -528,35 +531,56 @@ def footprint(points: np.ndarray) -> np.ndarray:
     return np.vstack([centre + (low - centre) * 0.8, centre])
 
 
+def _support(samples: np.ndarray, surfaces: list, floor_at, z_max: float) -> np.ndarray:
+    """Per plan sample the highest support at or below z_max: the map's floors (floor_at) and the given decoration
+    surfaces (up_triangles), nan where none."""
+    lo, hi = samples.min(0) - 1.0, samples.max(0) + 1.0
+    near = [t for t in surfaces if len(t) and np.all(t.max((0, 1))[:2] >= lo) and np.all(t.min((0, 1))[:2] <= hi)]
+    heights = surface_heights(np.concatenate(near), samples, z_max) if near else np.full(len(samples), np.nan)
+    for k, (sx, sy) in enumerate(samples):
+        floor = floor_at(float(sx), float(sy), z_max)
+        if floor is not None and not (heights[k] >= floor):
+            heights[k] = floor
+    return heights
+
+
 def move_to_floor(items: list[dict], floor_at) -> dict:
     """LithTech's MoveToFloor for the decorations of a map: each MoveToFloor item drops from its DAT height until its
     base rests on the first surface under its footprint, the map's floors (floor_at(x, y, z_max) -> native height or
     None) or the top of a decoration placed before it. Items: {key, points (native, placed at the origin), triangles,
-    position (native x, y, z), move_to_floor, dat_z}. The other decorations stay where they are and are supports from
-    the start; the dropped ones drop lowest dat_z first (then by key) and are supports for the ones above. Sets each
-    dropped item's `stood` (it found a surface). Returns key -> the new position z of each dropped item that found a
-    surface."""
+    position (native x, y, z), move_to_floor, dat_z, settle (optional, default true)}. The other decorations stay
+    where they are and are supports from the start; the dropped ones drop lowest dat_z first (then by key) and are
+    supports for the ones above. Sets each dropped item's `stood` (it found a surface).
+
+    Every item stands CLEARANCE over its support (F4, ruling Q18 of the pins of 2026-12-17: a base flush with a floor
+    or a prop's top flickered): a dropped one comes to rest CLEARANCE over the surface it found; a standing one whose
+    base lies within CLEARANCE of a floor or of a standing item's top under it (lowest base first, so stacks add up)
+    rises to CLEARANCE over it. Items with `settle` false (the seated townsfolk, whose binding z_offset seats them on
+    their bench) keep their height. Returns key -> the new position z of each item that moved (dropped or lifted)."""
     surfaces = []
-    for item in items:
-        if not item["move_to_floor"]:
-            placed = item["points"] + np.asarray(item["position"], float)
-            surfaces.append(up_triangles(placed, item["triangles"]))
     dropped = {}
+    standing = sorted((i for i in items if not i["move_to_floor"]),
+                      key=lambda i: (float(i["position"][2]) + float(i["points"][:, 2].min()), i["key"]))
+    for item in standing:
+        x, y, z = (float(v) for v in item["position"])
+        base = z + float(item["points"][:, 2].min())
+        if item.get("settle", True):
+            heights = _support(footprint(item["points"]) + np.array([x, y]), surfaces, floor_at, base + CLEARANCE)
+            if np.isfinite(heights).any():
+                support = float(np.nanmax(heights))
+                if base - support < CLEARANCE - 1e-3:
+                    z += support + CLEARANCE - base
+                    dropped[item["key"]] = z
+                    item["position"] = (x, y, z)
+        surfaces.append(up_triangles(item["points"] + np.asarray(item["position"], float), item["triangles"]))
     for item in sorted((i for i in items if i["move_to_floor"]), key=lambda i: (i["dat_z"], i["key"])):
         x, y = float(item["position"][0]), float(item["position"][1])
         local = item["points"]
         samples = footprint(local) + np.array([x, y])
-        top = float(item["dat_z"]) + 1.0
-        lo, hi = samples.min(0) - 1.0, samples.max(0) + 1.0
-        near = [t for t in surfaces if len(t) and np.all(t.max((0, 1))[:2] >= lo) and np.all(t.min((0, 1))[:2] <= hi)]
-        heights = surface_heights(np.concatenate(near), samples, top) if near else np.full(len(samples), np.nan)
-        for k, (sx, sy) in enumerate(samples):
-            floor = floor_at(float(sx), float(sy), top)
-            if floor is not None and not (heights[k] >= floor):
-                heights[k] = floor
+        heights = _support(samples, surfaces, floor_at, float(item["dat_z"]) + 1.0)
         item["stood"] = bool(np.isfinite(heights).any())
         if item["stood"]:
-            z = float(np.nanmax(heights)) - float(local[:, 2].min())
+            z = float(np.nanmax(heights)) + CLEARANCE - float(local[:, 2].min())
             dropped[item["key"]] = z
             item["position"] = (x, y, z)
         surfaces.append(up_triangles(local + np.asarray(item["position"], float), item["triangles"]))

@@ -45,14 +45,14 @@ bool sameBuff(const PartyBuffState &left, const PartyBuffState &right)
 {
     return left.active() == right.active() && left.spellId == right.spellId && left.skillLevel == right.skillLevel
         && left.skillMastery == right.skillMastery && left.power == right.power
-        && left.casterMemberIndex == right.casterMemberIndex;
+        && left.casterMemberIndex == right.casterMemberIndex && left.displaySpellId == right.displaySpellId;
 }
 
 bool sameBuff(const CharacterBuffState &left, const CharacterBuffState &right)
 {
     return left.active() == right.active() && left.spellId == right.spellId && left.skillLevel == right.skillLevel
         && left.skillMastery == right.skillMastery && left.power == right.power
-        && left.casterMemberIndex == right.casterMemberIndex;
+        && left.casterMemberIndex == right.casterMemberIndex && left.displaySpellId == right.displaySpellId;
 }
 
 // What a character carries and wears.

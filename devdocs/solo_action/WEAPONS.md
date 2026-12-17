@@ -473,14 +473,34 @@ skins' heads were never seen.
   swing is fitted to the recovery by the same span and the blow lands at the Hit as before: the same cadence, the Hit
   at the contact frame (the point on the crosshair, or the head crossing it). The combo plays jab, jab, sweep, chop and
   a power attack by the movement (the lunge standing or moving forward, the big chop moving back, the big sweeps moving
-  sideways); Cleave and Whirlwind play the big sweeps and Charge the forward lunge. Checked live: ten presses gave two
-  full rounds, each blow within a frame of its Hit.
+  sideways); Cleave plays a big sweep and Charge the forward lunge (Whirlwind has its own spin, below). Checked live:
+  ten presses gave two full rounds, each blow within a frame of its Hit.
 - **Console:** `viewmodel kit pole w_halberd.glb 0` forces the set; `viewmodel equip 42 0` (Steel Spear), `1643`
   (Titanic Trident), `1630` (Light Poleaxe) or `1638` (Common Halberd) puts a real item in the hand.
 - **Arms without the clips** (a `[debug] view_model_path` arms file without them) play the two-handed clips for a Pole
   kit (`setClip`'s fallback), as before the set existed.
 - **Open:** the spear's narrow head is the smallest at idle; the chop's Hit shows the halberd's blade edge on; the
   right hand is never on screen at idle; one set for every pole kind (a spear also chops, a halberd also jabs).
+
+## Whirlwind spin (2026-12-11)
+
+The Barbarian's Whirlwind spins once every 0.5 s; gameplay notes each spin (`noteViewModelTalent("whirlwind")`) and
+`startTalent` plays the set's `<set>whirlwind` clip once per spin, at its own pace. Bake, previews and gates:
+[whirlwind_20261211](../../level_generation/props/items_claude/whirlwind_20261211/README.md).
+
+- **Motion:** the eye cannot turn with the body, so each held weapon goes once round a horizontal circle about the
+  chest per clip: through the front it sweeps the view from the right edge to the left at arm's length, edge leading,
+  the blade trailing about 60 degrees behind the radius (seen broadside, not end on) and turned so the flat shows;
+  behind, it passes low and out of view, twice as fast. A blade is on screen about a third of each spin with one weapon,
+  half with two. The clip ends in the pose it starts in.
+- **Clips** (0.5 s, 60 frames a second, `Blend: 3`, Hit where the leading weapon crosses the crosshair, 0.187 s):
+  `dualwhirlwind` (the left blade half a turn behind the right: two sweeps a spin), `onehandwhirlwind` (the same, the
+  left fist empty), `handtohandwhirlwind` (both fists; also the bow, crossbow and staff sets' fallback),
+  `twohandwhirlwind` (both hands on the hilt where `twohandidle` holds it), `polewhirlwind` (both fists near the butt,
+  the halberd's axe blade leading).
+- **Playback:** a spin noted while the previous one still turns is queued behind it (no blend; at most one waits); the
+  first blends in from the idle and the last back to it. Arms without the clips (or a dragon's forelegs) keep the old
+  look: two power sweeps queued at 2.4x.
 
 ## Blaster sets (2026-12-12)
 
@@ -516,8 +536,7 @@ A held weapon fills a third of the screen, so the ground models need a **held pa
 5. **Checks**: grip sheet (idle and Hit, every kind), no back faces visible, blade tip correct, a capture in the
    game at 1080p with the HUD off.
 
-Wands, blasters, throwing weapons and crossbows reuse their ground models the same way; crossbows have their own set
-since 2026-11-14 (Oblivion's base game has none).
+The debug command `viewmodel weapons ours` still shows the ground models. The default blasters use close-up templates.
 
 ## Work order
 

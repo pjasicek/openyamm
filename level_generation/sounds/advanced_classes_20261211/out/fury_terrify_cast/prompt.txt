@@ -1,0 +1,14 @@
+A savage beastly roar: a huge wild animal snarling and roaring at close range, raspy, wet and guttural, a deep throaty growl that bursts into a ragged furious bellow, over one short heavy ground-shaking thud and a brief low rumble. No words. One isolated close game sound, dry, no echo, no music.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 35
+low_shelf:
+  hz: 110
+  db: 2
+loudness_db: -8.5
+score_bias: power

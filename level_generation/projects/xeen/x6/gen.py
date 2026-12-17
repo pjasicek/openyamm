@@ -382,6 +382,10 @@ def main():
         if level != 'L2':
             dump(out, 'sketch.yml', sk)
             dump(out, 'atmosphere.yml', atmos)
+        if level == 'L3':
+            # the L3 sketch names the Air Reflector's models beside it too (D-214; vw.sh validates L3: 2026-12-17)
+            import kit_pieces as KP
+            KP.reflector_files(out)
     print('plots', sum(len(v) for v in P.plots_by_space.values()), 'structures', len(sk['structures']),
           'actors', len(sk['actors']), 'scatter', len(sk['scatter']), 'markers',
           sum(1 for a in sk['areas'] if 'slot' in a), 'sand-falls', 'placed' if P.SANDFALL_LIVE else 'off (S)')

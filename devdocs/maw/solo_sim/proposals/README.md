@@ -14,6 +14,7 @@ Four independent proposals, written from the [solo simulation](../README.md) and
 | [ENDGAME_LOOP.md](ENDGAME_LOOP.md) | A repeatable farm (Rift Atlas), its currency, loot past the caps, pinnacles | formulas; hours estimated |
 | [DISCORD_DISTILL.md](DISCORD_DISTILL.md) | What the MAW Discord and its developer say about solo, the top difficulty and endgame (2023–2026) | quotes with dates |
 | [TALENT_TREE_V2.md](TALENT_TREE_V2.md), [TALENT_TREE_V2_RESULTS.md](TALENT_TREE_V2_RESULTS.md) | The solo rules as a talent tree v2 (innate Bodybuilding, keystones, caster and ranged rows, Legend lines), simulated with range and actives; mockups in `level_generation/ui/solo_talents_v2_20261114/` | measured |
+| [MARKSMAN_BLASTER_RESULTS.md](MARKSMAN_BLASTER_RESULTS.md) | The proposed Marksman (HotN pack) and its MAW blaster against the bow and today's classes (2026-12-11) | measured |
 | [SOLO_RULES.md](SOLO_RULES.md) | Port checks against MAW, the leech floor explained, seven concrete solo rules and five grind layers ([solo_rules_check.py](solo_rules_check.py)) | measured |
 
 This page merges them. Nothing here is built.

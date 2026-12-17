@@ -148,3 +148,6 @@ city:
 # The cinematics' camera gate (mm9r_common/camera_gate.py): cameras checked by eye that it cannot pass.
 cinematics_gate:
   "break_ice shot 4": "Camera2 hangs high over the harbour at the map's edge (two level rays leave the map); its view looks inward over the floes (captures_break_ice/05-camera2-waves.png)"
+# MM9 monster routes our walkers cannot join, accepted (dungeon/audit.py rail_breaks; rail_check.py 2026-12-17)
+rail_breaks_explained:
+  AITrk176>AITrk179: a stone kerb 102 high and 122 deep across the hall (x 8028-9462, y -2662 to -2540); MM9's rail box runs onto it, but no walker (step 40) or party (step 50) steps up it

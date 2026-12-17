@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
-const {frames, clips, bodies, hud, refs} = pcData;
+const {frames, clips, bodies, hud, gear: catalog} = pcData;
 const equipment = document.querySelector(".wrap");
 const roles = {body:"Body", open:"R · Open", hold:"R · Holding", fingers:"R · Fingers",
   left:"L · Open", shield:"L · Shield", grip:"L · Grip"};
@@ -77,13 +77,48 @@ for (const [i,b] of bodies.entries()) {
   $("example").add(new Option(b.name + " · " + b.prefix.slice(0,-1), i));
   $("backdrop").add(new Option(b.name, b.bg));
 }
-for (const slot of ["Cloak","Armor","Helm","Boots","Belt"]) {
-  const label = document.createElement("label"), box = document.createElement("input");
-  box.type = "checkbox"; box.value = slot;
-  label.append(box, slot);
+const slots = ["Armor","Helm","Belt","Boots","Cloak"];
+const worn = {};
+for (const slot of slots) {
+  const label = document.createElement("label"), pick = document.createElement("select");
+  pick.dataset.slot = slot;
+  label.append(slot, pick);
   $("outfit").append(label);
+  $("compareSlot").add(new Option(slot, slot));
 }
-const gear = [...$("outfit").querySelectorAll("input")];
+const picker = slot => $("outfit").querySelector(`select[data-slot=${slot}]`);
+const fitted = slot => catalog[slot].filter(item => item.dolls[type]);
+// Placement of one game item on the current body type, in canvas pixels, for one right-hand pose.
+function placement(slot, id, holding) {
+  const item = catalog[slot].find(i => i.id === id), d = item?.dolls[type];
+  return d && {file:"pc/gear/" + d[holding ? 2 : 3] + ".png", x:d[0]*2, y:d[1]*2};
+}
+const holdingNow = () => $("right").value === "weapon";
+const wornFiles = holding => slots.filter(s => worn[s]).map(s => placement(s, worn[s], holding)?.file).filter(Boolean);
+async function fetchImages(paths) {
+  await Promise.all([...new Set(paths)].map(async path => {
+    if (images.has(path)) return;
+    const image = new Image();
+    image.src = path;
+    await image.decode();
+    images.set(path, image);
+  }));
+}
+function fillPickers() {
+  for (const slot of slots) {
+    const pick = picker(slot), items = fitted(slot);
+    pick.replaceChildren(new Option(items.length ? "None" : "Cannot wear", ""));
+    for (const world of ["", "MM9"]) {
+      const group = document.createElement("optgroup");
+      group.label = world || "MM6–MM8";
+      for (const item of items.filter(i => i.world === world)) group.append(new Option(item.name + " · " + item.id, item.id));
+      if (group.children.length) pick.append(group);
+    }
+    pick.disabled = !items.length;
+    if (!items.some(i => i.id === worn[slot])) delete worn[slot];
+    pick.value = worn[slot] || "";
+  }
+}
 const maskName = pose => "pc/v" + (type+1) + "_" + pose + ".png";
 let generation = 0;
 async function load() {
@@ -94,19 +129,12 @@ async function load() {
   const files = face ? ["pc/diamond.png", ...faces.map(id => "pc/" + body().prefix + id + ".png")]
     : [...bodies.map(b => "pc/" + b.bg), ...Object.values(body().parts).map(p => "pc/" + p.file),
        maskName("weapon"), maskName("empty_hand")];
-  for (const box of gear) {
-    const poses = refs[box.value].dolls[type];
-    box.disabled = !poses;
-    if (!face && poses) files.push(poses.weapon.file, poses.empty.file);
+  if (!face) {
+    fillPickers();
+    files.push(...wornFiles(true), ...wornFiles(false));
   }
   try {
-    await Promise.all([...new Set(files)].map(async path => {
-      if (images.has(path)) return;
-      const image = new Image();
-      image.src = path;
-      await image.decode();
-      images.set(path, image);
-    }));
+    await fetchImages(files);
     if (token !== generation) return;
     if (!face) $("backdrop").value = body().bg;
     ready = true;
@@ -126,6 +154,7 @@ function route() {
   face = tab === "#portraits";
   $("portraitPanel").hidden = !face;
   $("dollPanel").hidden = face;
+  $("gallery").hidden = true;
   $("heading").textContent = face ? "PC portrait maker" : "Paperdoll maker";
   document.title = "OpenYAMM · " + ($("workshop").hidden ? "Equipment fitting" : $("heading").textContent);
   $("intro").textContent = face
@@ -224,36 +253,46 @@ function sheet() {
 }
 $("sheet").onclick = async () => download("example-sheet.png",await png(sheet()));
 
-function drawDoll() {
-  const right = $("right").value, left = $("left").value, holding = right === "weapon";
+function hands() {
+  const left = $("left").value, holding = holdingNow();
   const active = ["body",holding ? "hold":"open"];
   if (left !== "grip") active.push(left);
   const front = [];
   if (holding) front.push("fingers");
   if (left === "grip") front.push("grip");
+  return {left, holding, active, front};
+}
+// The game's order: cloak, body and hands, then armor, helm, boots and belt, then the fingers and grip in front.
+function assemble(x, wear, pose) {
+  const parts = body().parts;
+  const equip = slot => {
+    const r = wear(slot), image = r && images.get(r.file);
+    if (image) x.drawImage(image,r.x,r.y);
+  };
+  const layer = key => {
+    const p = parts[key], image = art(suffix(key));
+    if (image) x.drawImage(image,p.x,p.y);
+  };
+  equip("Cloak");
+  pose.active.forEach(layer);
+  ["Armor","Helm","Boots","Belt"].forEach(equip);
+  pose.front.forEach(layer);
+}
+function drawDoll() {
+  const pose = hands(), {left, active, front} = pose, right = $("right").value;
   const parts = body().parts, mode = $("inspect").value;
   const base = canvas(350,756), actual = canvas(350,756), target = canvas(350,756);
   const x = ctx($("doll"));
   paint($("doll"),images.get("pc/" + $("backdrop").value));
-  const equip = slot => {
-    const box = gear.find(b => b.value === slot);
-    if (!box.checked || box.disabled || mode !== "Assembly") return;
-    const r = refs[slot].dolls[type][holding ? "weapon" : "empty"];
-    x.drawImage(images.get(r.file),r.x*2,r.y*2);
-  };
-  equip("Cloak");
-  function layer(key) {
+  if (mode === "Assembly") assemble(x, slot => worn[slot] && placement(slot, worn[slot], pose.holding), pose);
+  for (const key of [...active,...front]) {
     const p = parts[key], image = art(suffix(key));
     ctx(target).drawImage(reference(suffix(key)),p.x,p.y);
     if (image) {
       ctx(actual).drawImage(image,p.x,p.y);
       if (key === "body") ctx(base).drawImage(image,p.x,p.y);
-      if (mode === "Assembly") x.drawImage(image,p.x,p.y);
     }
   }
-  active.forEach(layer);
-  ["Armor","Helm","Boots","Belt"].forEach(equip);
-  front.forEach(layer);
   const joins = canvas(350,756);
   for (const key of [...active,...front].slice(1)) {
     const p = parts[key], image = art(suffix(key));
@@ -309,10 +348,59 @@ function drawDoll() {
   const arm = part === "body" ? parts[active[1]] : p;
   const cx = arm.x + (arm.x < 175 ? reference(suffix(part === "body" ? active[1] : part)).width : 0);
   j.drawImage($("doll"),cx-85,arm.y-46,170,154,0,0,170,154);
+  if (!$("gallery").hidden) requestGallery();
 }
-$("dollPanel").addEventListener("change", e => {
-  if (e.target.closest("#editPart")) return;
-  if (e.target.id === "magnify") {
+let galleryFrame = 0, galleryToken = 0;
+function requestGallery() {
+  if (!galleryFrame) galleryFrame = requestAnimationFrame(() => { galleryFrame = 0; drawGallery(); });
+}
+// Every item of one slot on the doll in the current poses; the other worn items stay on.
+async function drawGallery() {
+  const slot = $("compareSlot").value, items = fitted(slot), pose = hands(), token = ++galleryToken;
+  $("galleryTitle").textContent = "Every " + slot.toLowerCase() + " on " + body().name + " · " + items.length;
+  try {
+    await fetchImages([...items.map(i => placement(slot, i.id, pose.holding).file), ...wornFiles(pose.holding)]);
+  } catch (e) { report("Could not load the items. Reload the page. " + e.message); return; }
+  if (token !== galleryToken || $("gallery").hidden) return;
+  const grid = $("galleryGrid");
+  while (grid.children.length > items.length) grid.lastChild.remove();
+  while (grid.children.length < items.length) {
+    const tile = document.createElement("button");
+    tile.append(canvas(175,378), document.createElement("span"));
+    grid.append(tile);
+  }
+  const backdrop = images.get("pc/" + $("backdrop").value);
+  items.forEach((item, i) => {
+    const tile = grid.children[i], c = tile.firstChild, x = ctx(c);
+    tile.lastChild.textContent = item.name + " · " + item.id;
+    tile.setAttribute("aria-pressed", worn[slot] === item.id);
+    tile.onclick = () => {
+      picker(slot).value = item.id; picker(slot).dispatchEvent(new Event("change", {bubbles:true}));
+      $("dollPanel").scrollIntoView();
+    };
+    x.save(); x.clearRect(0,0,175,378); x.scale(.5,.5); x.imageSmoothingEnabled = true;
+    if (backdrop) x.drawImage(backdrop,0,0);
+    assemble(x, s => s === slot ? placement(slot, item.id, pose.holding)
+      : worn[s] && placement(s, worn[s], pose.holding), pose);
+    x.restore();
+  });
+}
+$("compare").onclick = () => { $("gallery").hidden = false; requestGallery(); $("gallery").scrollIntoView(); };
+$("closeGallery").onclick = () => { $("gallery").hidden = true; ++galleryToken; };
+$("compareSlot").onchange = () => { if (!$("gallery").hidden) requestGallery(); };
+$("dollPanel").addEventListener("change", async e => {
+  if (e.target.closest("#editPart") || e.target.id === "compareSlot") return;
+  if (e.target.dataset.slot) {
+    const slot = e.target.dataset.slot;
+    if (e.target.value) worn[slot] = +e.target.value; else delete worn[slot];
+  }
+  if (e.target.dataset.slot || e.target.id === "right") {
+    const token = generation;
+    try { await fetchImages(wornFiles(holdingNow())); }
+    catch (err) { report("Could not load the item. Reload the page. " + err.message); return; }
+    if (token !== generation) return;
+    draw();
+  } else if (e.target.id === "magnify") {
     $("doll").classList.toggle("fit", !$("magnify").selectedIndex);
     $("doll").style.width = $("magnify").selectedIndex ? 350 * +$("magnify").value + "px" : "";
   } else draw();

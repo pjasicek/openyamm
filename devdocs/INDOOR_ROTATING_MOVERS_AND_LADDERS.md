@@ -175,7 +175,10 @@ initial_state:
   `sine` (user's choice, 2026-10-30).
 - **Auto-close** (`auto_close_seconds`): a door that reaches open starts closing after that many seconds
   (`IndoorSceneRuntime::advanceMoverAutoClose`, the time kept in the door's existing `timeSinceTriggeredMs`, so it is
-  saved); a click or `SetDoorState` in the meantime behaves as today.
+  saved); a click or `SetDoorState` in the meantime behaves as today. A script that must know whether a door is open
+  reads it with `evt.GetDoorState(door)` (`MechanismState.Open` 0, `Closing` 1, `Closed` 2, `Opening` 3; nil for no
+  such door) rather than keeping its own record, which an auto-close leaves stale (Verhoffin Ruins' torture door,
+  pin 018, 2026-12-17).
 - **One function** computes a door's pose for both kinds: `applyIndoorMechanismDoorToVertices(door, pMover,
   distance, rotationDirection, vertices)` (mover null: today's linear formula, unchanged), used by every caller,
   including the renderer, whose private copy is removed. The pure logic is `game/indoor/IndoorMovers.{h,cpp}`. The rigid transform of the current pose
@@ -375,6 +378,8 @@ ladder leans takes its bottom and top from the rung faces, as Drangheim's `conve
   the sector list of its stored pose (floor faces in the floor list, walls in the wall list, so floor sampling, doors'
   mechanism hover and every list-based query see it as they see any face in the closed pose), takes facet type 0 so
   its kind follows its normal, and with an extra room gets it as `roomBehindNumber` and joins that room's lists.
+  Since 2026-12-17 a linear mechanism's `extra_rooms` (at most one) does the same, keeping its facet types: the MM9
+  converter gives each door the room across it (`movers.room_across`), so a door is drawn from both rooms.
 - **`rotation.py`** (used by `movers.py` and Anskram's `convert.py`): `rotating_mover`, `swing_room` (the other room,
   from poses sampled every 15°), `ladder_records`, `grabs_at_top`, `rectangle_portals`. The `mover` block goes on the
   compiled door record in the scene (`build.py`). MM9's ladders are taken at the top, as in MM9 (2026-11-09):

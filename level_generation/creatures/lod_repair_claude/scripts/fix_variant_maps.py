@@ -17,7 +17,7 @@ transfer; the nearest-point maps were grainy on pleats, mail and scales) and dro
 transfer uses its UV correspondence first (transfer_textures.transfer param_uv).
 Use --levels 2,3 to retain an authored LOD1 that has its own material instance and follows LOD0's UVs.
 The same transfer applies to a held item's static mesh when it declares its own LOD chain.
-Usage: fix_variant_maps.py <in.glb> <out.glb> [--all] [--param <built.glb>] [--levels 2,3]"""
+Usage: fix_variant_maps.py <in.glb> <out.glb> [--all] [--param <built.glb>] [--levels 2,3] [--node <name>]"""
 import argparse
 import io
 import sys
@@ -119,6 +119,7 @@ def main():
     parser.add_argument('--all', dest='everything', action='store_true')
     parser.add_argument('--param', type=Path)
     parser.add_argument('--levels', help='Only refill the listed LOD levels, for example 2,3')
+    parser.add_argument('--node', help='Only refill the mesh node rebuilt in this pass of a multi-mesh model')
     args = parser.parse_args()
     source, out = args.source, args.output
     wanted = {int(level) for level in args.levels.split(',')} if args.levels else None
@@ -127,9 +128,12 @@ def main():
     binary = bytearray(binary)
     names = {m['name']: i for i, m in enumerate(doc['materials'])}
     changes = []
-    for node in doc['nodes']:
-        if 'mesh' not in node:
-            continue
+    nodes = [n for n in doc['nodes'] if 'mesh' in n]
+    if args.node is not None:
+        nodes = [n for n in nodes if n.get('name') == args.node]
+        if len(nodes) != 1:
+            parser.error(f'Expected one mesh node named {args.node!r}, found {len(nodes)}')
+    for node in nodes:
         lod0 = doc['meshes'][node['mesh']]
         for level, mesh_index in enumerate((lod0.get('extras') or {}).get('openyamm_lods', []), start=1):
             if wanted is not None and level not in wanted:

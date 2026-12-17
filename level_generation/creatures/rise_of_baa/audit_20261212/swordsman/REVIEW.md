@@ -1,0 +1,19 @@
+# swordsman close-up review
+
+Reviewed every panel of head, hands, grip, feet, body, attack_strip and motion_misc for tiers A
+(`rob_swordsman_a_installed`) and B (`rob_swordsman_b_installed`), with raw panels where the sheet was unclear.
+Accepted departures in README.md (no plume, skullcap helm with face plate, bare arms on A, no shield on B, base sword
+on both) are not reported.
+
+| # | Severity | Tier(s) | Sheet, panel | What | Likely cause | Fix |
+|---|---|---|---|---|---|---|
+| 1 | blocker | A, B | grip, Attack 0.750 s contact sideB / distal / axial; attack_strip 5/8-6/8 | Capture lane note confirmed on both tiers. At the Attack contact the right hand opens flat: palm above the handle, fingers spread, only the fingertips touch the grip from above, and the sword hangs under the palm. Around contact the blade also swings round the open hand: at 0.703 s it points back over the shoulder with the fist forward, by 0.75 s it lies across the body. At Standing, Walking and Hit the fist closes on the grip. | clip | Key the Standing finger curl (the closed grip) on the right-hand finger bones over the whole Attack clip, or at least 0.55-0.95 s, then rerun the grip gate at the contact frame. **fixed (F1 and F5, 6aabfd7c). The original sword fits the extended fingers. All 517 held frames now pass, including the thumb at LOD1.** |
+| 2 | visible | A, B | body right; hands "both forearms right"; motion_misc Walking right | The right side of the tabard skirt below the belt (side slit) is smeared. On A it is a grey, mail-coloured panel with ragged blue specks. On B it is ragged magenta blotches on the white half, with magenta flecks along the hem. Both show in every right-side walking frame. | paint | Texel-fill the tabard's side panel from the matching half (blue on A, white on B), using the same box and nearest-texel fill as `texel_fill.py`, then rebuild the masks. **fixed (F1 and F5, 6aabfd7c). Matched both side panels and hem to their tabards. Some small flecks remain on the inside.** |
+| 3 | visible | B | head front/quarter/right/back; body | Green trim paint has spread off the visor slits. It covers the rim under the helmet brim all round the head, a ring along the top of the tabard collar under the mail (right and back views), and a band down the chin. It reads as a green stain on the neck. | paint | Restrict the green to the visor T and the eye slits: refill the collar ring and the brim underside from the steel/mail next to them. **fixed (F1 and F5, 6aabfd7c). Cleaned the visor and collar.** |
+| 4 | visible | B | head quarter/right; body right; hands R hand top | Magenta smudges on the white shoulder halves of the tabard, front and back, near the armholes. | paint | Texel-fill the white tabard over the shoulders. Clamp the magenta region to the tabard halves in `tier_regions.json`. **fixed (F1 and F5, 6aabfd7c). Removed the magenta patches on the white shoulders.** |
+| 5 | visible | A | head front/quarter/right | The ears poke out through the mail coif on both sides, painted rusty orange-brown, so they show as orange lumps on the grey coif. | mesh, paint | Paint the ear islands mail-grey like the coif, or pull the ear vertices inside the coif. **fixed (F1 and F5, 6aabfd7c). Matched the ear to the coif. A darker relief remains.** |
+| 6 | minor | B | head front/quarter | On the closed face plate, a pale grey smear remains over the sculpted lips (left by the lips texel fill), and the sculpted nose and lips read as a steel face. | paint | Fill the mouth area again with the darker plate steel around it. |
+| 7 | minor | B | head right | A round embossed ear sits on the side of the face plate like a disc. | mesh | Accept, or flatten it by painting it the plate's steel without the highlight. |
+
+No other faults. Feet stand on the floor at Standing and Walking. Death and Dead keep the mesh whole, and the sword
+lies by the hand. The left gauntlet has five fingers on both tiers.

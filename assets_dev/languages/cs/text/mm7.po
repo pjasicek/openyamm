@@ -1016,11 +1016,6 @@ msgstr "Vstup do pevnosti Riverstride"
 msgid "Enter Castle Gryphonheart"
 msgstr "Vstup do hradu Gryphonheart"
 
-# machine translation (Claude), review
-#: assets_dev/worlds/mm7/events/maps/7out03_mmmerge.lua:6
-msgid "Bracada Desert"
-msgstr "Brakadská poušť"
-
 # imported from CZfix (MMMerge localization)
 #: assets_dev/worlds/mm7/events/maps/7out04.lua:108 assets_dev/worlds/mm7/events/maps/7out04.lua:427
 msgid "+50 Earth Resistance (Temporary)"
@@ -1528,18 +1523,22 @@ msgid "Enter the Pit"
 msgstr "Vstup do Jámy"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:25
+#: assets_dev/worlds/mm7/world.yml:28
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "Oscilační přetlakovač je získán a Brána Prastarých stojí otevřená. Válka o odkaz Prastarých skončila, Harmondale hrdě stojí mezi královstvími a Antagarich hledí vstříc jasnějšímu věku."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:30
+#: assets_dev/worlds/mm7/world.yml:33
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""
 "Oscilační přetlakovač je získán a v hlubinách Jámy opět plane Nebeská výheň. Její prastaré zbraně poslouchají Temnotu a pány Harmondale, kteří jí sloužili. Antagarich nezapomene na novou moc, jež v jeho středu povstává."
+
+# machine translation (Claude), review
+#~ msgid "Bracada Desert"
+#~ msgstr "Brakadská poušť"
 
 # machine translation (Claude), review
 #~ msgid "MMMerge Harmondale scavenger advertisement"

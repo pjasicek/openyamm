@@ -141,10 +141,23 @@ def range_height(x, y):
 
 
 RIVER_LINE = [list(p) for p in L1.RIVER['line']]
-TARN = [[77, 36], [84, 36], [84, 40], [77, 40]]
-# F67 p4 (2026-11-25): the pool reaches the falls' foot (node row 41; from row 42 before, the sheet's foot stood on the
-# cut land at 640 with the foot water lying on it)
-POOL = [[78, 41], [84, 41], [84, 47], [78, 47]]
+# D-251 (2026-12-17, X4 p088-p090 "here something missing"): the tarn ends three rows short of the falls' cliff (y 38;
+# it reached y 40 before, its water drawn down the one-cell 896 step beside the sheet as pale panes); the shelf between
+# is land at FALLS_SHELF, two node rows deep so that the game's water levels (spread two nodes from each water) slope
+# from the tarn's to the pool's on the shelf's top, under its land, never down the cliff's face; the water reaches the
+# lip only through the falls' channel (FALLS_CHANNEL, under the falls' top water), a notch in the cliff top.
+TARN = [[77, 35], [84, 35], [84, 38], [77, 38]]
+FALLS_SHELF = TARN_H + 64
+FALLS_CLIFF_Y = 41                    # the cliff's edge: node row 41 high, row 42 the pool's
+FALLS_CHANNEL = {'at': [80, FALLS_CLIFF_Y - 1], 'unit': 32, 'rows': [[(TARN_H - 32) // 32] * 2],
+                 'notes': "D-251: the falls' channel through the shelf, under its top water (the lip's notch)."}
+# D-254 (2026-12-17, X4 p085 "is this intended?"): the barge's sandbar, a spit of the west bank where the river bends
+# east round it (water.rivers' extra points [82, 90], [82, 92]): land and shore at the river's level (x 78 to 80,
+# y 89 to 93; the studio lays a water's shore ring at its level), the barge aground on it
+RIVER_BEND = ([80, 88], [[82, 90], [82, 92]])    # the river's line passes these after [80, 88]
+# F67 p4 (2026-11-25): the pool reaches the falls' foot (the node row under the cliff, FALLS_CLIFF_Y + 1; a row further
+# before, the sheet's foot stood on the cut land at 640 with the foot water lying on it)
+POOL = [[78, FALLS_CLIFF_Y + 1], [84, FALLS_CLIFF_Y + 1], [84, 47], [78, 47]]
 
 
 def raw_height(x, y):
@@ -194,6 +207,10 @@ def terraces():
         out.append({'polygon': [list(p) for p in poly], 'height': h, 'slope': 0})
     out[-2]['notes'] = 'The walled village, level before the castle gate.'
     out[-1]['notes'] = "Castle Burlock's rise (D-11.2: 1,900): a step of 576 over the village, the range behind."
+    out.append({'polygon': [[76, 39.5], [85, 39.5], [85, FALLS_CLIFF_Y + 0.2], [76, FALLS_CLIFF_Y + 0.2]],
+                'height': FALLS_SHELF, 'slope': 0,
+                'notes': "D-251: the shelf between the tarn and the falls' cliff, 64 over the tarn (the lip's notch "
+                         "is FALLS_CHANNEL)."})
     return out
 
 
@@ -204,6 +221,12 @@ def cliffs():
                   'above the stars.'},
         {'line': [[56, 50], [68, 50]], 'drop': CASTLE_H - VILLAGE_H, 'down': 'right',
          'notes': "The castle rise's south face over the village (the gate's ramp climbs it)."},
+        # D-251: the falls' cliff (the shelf over the pool), each side of the sheet; under the sheet the falls cut
+        # their own notch, and a cliff there would dry the pool's first row under the sheet's foot
+        {'line': [[76, FALLS_CLIFF_Y], [78, FALLS_CLIFF_Y]], 'drop': FALLS_SHELF - RIVER_LVL, 'down': 'right',
+         'notes': "D-251: the falls' cliff west of the sheet, rock from the shelf down to the pool."},
+        {'line': [[83, FALLS_CLIFF_Y], [86, FALLS_CLIFF_Y]], 'drop': FALLS_SHELF - RIVER_LVL, 'down': 'right',
+         'notes': "D-251: the falls' cliff east of the sheet."},
     ]
 
 
@@ -213,9 +236,15 @@ def heights():
             'terraces': terraces(), 'cliffs': cliffs()}
 
 
+def river_line():
+    line = [[round(a), round(b)] for a, b in RIVER_LINE[1:]]
+    at = line.index(list(RIVER_BEND[0]))
+    return line[:at + 1] + [list(q) for q in RIVER_BEND[1]] + line[at + 1:]
+
+
 def water():
     return {
-        'rivers': [{'id': 'water:river', 'line': [[round(a), round(b)] for a, b in RIVER_LINE[1:]], 'width_cells': 3, 'level': RIVER_LVL,
+        'rivers': [{'id': 'water:river', 'line': river_line(), 'width_cells': 3, 'level': RIVER_LVL,
                     'notes': "The Great River's upper reach: from the falls pool south past the castle and the lists, "
                              "under the King's Bridge, past Nystor's landing, out at x 79 to X2."}],
         'bodies': [
@@ -265,5 +294,6 @@ def ground():
         {'material': 'soil', 'polygon': [[25, 50], [31, 50], [31, 56], [25, 56]], 'notes': 'the barbarian camp'},
         {'material': 'soil', 'polygon': [[54, 101], [59, 101], [59, 105], [54, 105]], 'notes': "the knights' camp"},
         {'material': 'soil', 'polygon': [[104, 84], [108, 84], [108, 88], [104, 88]], 'notes': "the ogres' hollow"},
+        {'material': 'soil', 'polygon': [[77, 89], [80, 89], [80, 93], [77, 93]], 'notes': "D-254: the barge's sandbar (bare dirt; the shore's beach sand round it)"},
     ]
     return g

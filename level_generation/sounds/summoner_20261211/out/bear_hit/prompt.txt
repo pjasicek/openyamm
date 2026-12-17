@@ -1,0 +1,10 @@
+A huge brown bear struck by a blow: a short sharp angry pained grunt and growl, deep and guttural, very brief. One isolated close game sound, dry, no music, no human voice.
+
+kind: sfx
+duration: 0.6
+loop: false
+variants: 5
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -9

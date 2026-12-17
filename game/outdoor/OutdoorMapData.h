@@ -58,6 +58,8 @@ struct OutdoorBModelFace
     // The scene's `bmodel_faces.translucent_faces`: drawn blended by the texture's alpha, sorted back to front, after
     // the opaque world (OutdoorRenderer); still solid.
     bool translucent = false;
+    // The world's backFaceCulling (game/maps/BackFaceCulling.h) culls this face's back, decided when the map loads.
+    bool backCulled = false;
     std::string textureName;
 };
 
@@ -308,6 +310,11 @@ struct OutdoorMapData
     std::string worldId;
     std::string name;
     std::string fileName;
+    // The terrain material file drawn instead of worlds/<world>/terrain_materials/<map>.yml (a scene overlay's
+    // terrain.materials); empty for the world's own.
+    std::string terrainMaterialsPath;
+    // The minimap picture drawn instead of the one named after the map (a scene overlay's minimap_texture).
+    std::string minimapTextureName;
     std::string description;
     OutdoorSceneProfile sceneProfile = OutdoorSceneProfile::ClassicOdm;
     OutdoorLocationType locationType = OutdoorLocationType::Exterior;

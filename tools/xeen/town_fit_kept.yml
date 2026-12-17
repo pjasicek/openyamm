@@ -26,3 +26,28 @@
     corner. Kept: a corner tower built down the cliff face; since F80 (2026-11-27, D6 p5 \"tower is floating\") its
     walls reach the land all round (`foundation` 512 from common/wild.py building_feet; houses.foot_gap 0: the open
     air seen under its corner from the cliff's foot is gone, output/xeen_fb/p7_outdoor/after/d6/)"
+- map: xeen_x1
+  rule: buildings.no_door
+  thing: thing:joes_warehouse
+  reason: "D-250 (2026-12-17): the warehouse's door is XD-01's loading door, the doorway thing set in its wall (D-189),
+    not a plot door"
+- map: xeen_d6
+  rule: doors.high_sill
+  thing: thing:sheltem_pod
+  reason: "F100 (2026-12-17): the pod's hatch over its skirt (92), a level step up the party climbs (doors.no_ground's
+    note); no foundation course shows"
+- map: xeen_d1
+  rule: doors.high_sill
+  thing: thing:kalindra_gate*
+  reason: "F100 (2026-12-17): Castle Kalindra's portcullis over its gate's threshold (61), the gatehouse's wall down to
+    the land either side; a castle threshold the party steps over, not a house's bare foundation"
+- map: xeen_x4
+  rule: doors.high_sill
+  thing: thing:castle_gate
+  reason: "F100 (2026-12-17): Castle Burlock's gate over its threshold (37) at the castle's floor, a castle threshold
+    the party steps over, not a house's bare foundation"
+- map: xeen_x4
+  rule: pieces.overlap
+  thing: thing:sunken_barge
+  reason: "D-254 (2026-12-17, X4 p085): the barge's cargo box stands aboard, inside the roofless wreck of its hull
+    (thing:barge_hull, walls 64 to 192) on the sandbar, on purpose; ends if the box is moved off the hull"

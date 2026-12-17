@@ -102,8 +102,12 @@ std::optional<OutdoorTerrainMaterialConfig> loadOutdoorTerrainMaterialConfig(
     const Engine::AssetFileSystem &assets, const OutdoorMapData &map, std::string &error)
 {
     error.clear();
-    const std::string directory = "worlds/" + map.worldId + "/terrain_materials/";
-    const std::string path = directory + std::filesystem::path(map.fileName).stem().string() + ".yml";
+    const std::string directory = map.terrainMaterialsPath.empty()
+        ? "worlds/" + map.worldId + "/terrain_materials/"
+        : std::filesystem::path(map.terrainMaterialsPath).parent_path().generic_string() + "/";
+    const std::string path = map.terrainMaterialsPath.empty()
+        ? directory + std::filesystem::path(map.fileName).stem().string() + ".yml"
+        : map.terrainMaterialsPath;
     const std::optional<std::string> text = assets.readTextFile(path);
     if (!text)
     {
@@ -210,7 +214,8 @@ OutdoorTerrainMaterials::SourceImages OutdoorTerrainMaterials::loadSourceImages(
 
 bool OutdoorTerrainMaterials::initialize(const Engine::AssetFileSystem &assets, const OutdoorMapData &map,
     const OutdoorTerrainMaterialConfig &config, const std::array<OutdoorTerrainTile, 256> &tiles,
-    uint32_t subdivision, const OutdoorLightingData *pBakedLighting, bool renderedWater,
+    uint32_t subdivision, const std::vector<OutdoorTerrainPropFootprint> &propFootprints,
+    const OutdoorLightingData *pBakedLighting, bool renderedWater,
     bgfx::ProgramHandle program, bgfx::ProgramHandle shadowProgram, bgfx::ProgramHandle singleProgram,
     bgfx::ProgramHandle singleShadowProgram, bgfx::ProgramHandle depthProgram, std::string &error)
 {
@@ -241,6 +246,7 @@ bool OutdoorTerrainMaterials::initialize(const Engine::AssetFileSystem &assets, 
         return false;
     }
     m_stats = {};
+    m_propYield = OutdoorTerrainPropYield(map, propFootprints, int(std::clamp(subdivision, 1u, 8u)));
     const SourceImages images = loadSourceImages(assets, config, renderedWater, m_mapCells);
     error = images.error;
     if (!error.empty() || !m_materials.create(images.materials, config, error)
@@ -299,6 +305,8 @@ void OutdoorTerrainMaterials::shutdown(bool destroyResources)
         release(chunk.indices);
     }
     m_chunks.clear();
+    m_floors.clear();
+    m_coveredRevision = std::numeric_limits<uint64_t>::max();
     m_materials.destroy(destroyResources);
     release(m_cells);
     release(m_bakedNormals);
@@ -329,10 +337,48 @@ void OutdoorTerrainMaterials::shutdown(bool destroyResources)
     m_stats = {};
     m_mapCells = OutdoorMapData::TerrainWidth;
     m_smoothing = 0.0f;
+    m_propYield = {};
     m_renderedHeights.clear();
     m_renderedHeights.shrink_to_fit();
     m_renderedSide = 0;
     m_renderedSpacing = 0.0f;
+}
+
+void OutdoorTerrainMaterials::updateCoveredTerrain(uint64_t revision,
+    const std::function<bool(const OutdoorTerrainFloor &)> &hidden)
+{
+    if (revision == m_coveredRevision)
+    {
+        return;
+    }
+    m_coveredRevision = revision;
+    std::vector<uint8_t> floorHidden(m_floors.size(), 2);
+    for (Chunk &chunk : m_chunks)
+    {
+        chunk.drawnCovered.clear();
+        for (const Chunk::CoveredRange &range : chunk.coveredRanges)
+        {
+            uint8_t &state = floorHidden[range.floor];
+            if (state == 2)
+            {
+                state = hidden(m_floors[range.floor]) ? 1 : 0;
+            }
+            if (state == 0)
+            {
+                continue;
+            }
+            // Ranges of one chunk lie one after another: neighbours merge into one draw.
+            if (!chunk.drawnCovered.empty()
+                && chunk.drawnCovered.back().first + chunk.drawnCovered.back().second == range.firstIndex)
+            {
+                chunk.drawnCovered.back().second += range.indexCount;
+            }
+            else
+            {
+                chunk.drawnCovered.push_back({range.firstIndex, range.indexCount});
+            }
+        }
+    }
 }
 
 float OutdoorTerrainMaterials::renderedHeight(float x, float y) const
@@ -477,7 +523,7 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
         for (int i = 0; i < side; ++i)
         {
             heights[size_t(j) * side + i] =
-                outdoorSmoothedTerrainHeight(map, float(i) / steps, float(j) / steps, config.smoothing);
+                outdoorDrawnTerrainHeight(map, m_propYield, float(i) / steps, float(j) / steps, config.smoothing);
         }
     }
     const auto cellTile = [&](int cellX, int cellY) -> const OutdoorTerrainTile &
@@ -614,8 +660,11 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
                         float blend = distance / shore->beachBlend;
                         blend = blend * blend * (3.0f - 2.0f * blend);
                         // Sea cliffs stay cliffs: the beach lowers the ground by a little at most.
-                        height = std::max(std::lerp(level + distance * shore->beachSlope, height, blend),
+                        const float beach = std::max(std::lerp(level + distance * shore->beachSlope, height, blend),
                             height - 48.0f);
+                        // Under a prop the beach yields as the smoothing does.
+                        height += (beach - height)
+                            * m_propYield.smoothingWeight(float(i) / float(steps), float(j) / float(steps));
                     }
                     // Land never dips under its water (the bicubic surface undershoots at cliff feet).
                     height = std::max(height, level + std::min(distance * shore->beachSlope, 4.0f));
@@ -755,6 +804,27 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
     };
     double deviationSum = 0.0;
     size_t deviationCount = 0;
+    // The floors laid on the terrain in their plane (pin 099): what they cover is left out of the land and kept in
+    // ranges of its own, drawn while the floor is hidden. Each native cell lists the floors over it.
+    m_floors = collectOutdoorTerrainFloors(map);
+    m_coveredRevision = std::numeric_limits<uint64_t>::max();
+    std::vector<std::vector<uint32_t>> floorsByCell(size_t(gridCells()) * size_t(gridCells()));
+    const float cellSize = float(OutdoorMapData::TerrainTileSize);
+    for (uint32_t floorIndex = 0; floorIndex < m_floors.size(); ++floorIndex)
+    {
+        const OutdoorTerrainFloor &floor = m_floors[floorIndex];
+        const int firstX = std::max(int(std::floor((floor.boundsMin[0] + halfExtent()) / cellSize)), 0);
+        const int lastX = std::min(int(std::floor((floor.boundsMax[0] + halfExtent()) / cellSize)), gridCells() - 1);
+        const int firstY = std::max(int(std::floor((halfExtent() - floor.boundsMax[1]) / cellSize)), 0);
+        const int lastY = std::min(int(std::floor((halfExtent() - floor.boundsMin[1]) / cellSize)), gridCells() - 1);
+        for (int cellY = firstY; cellY <= lastY; ++cellY)
+        {
+            for (int cellX = firstX; cellX <= lastX; ++cellX)
+            {
+                floorsByCell[size_t(cellY) * gridCells() + cellX].push_back(floorIndex);
+            }
+        }
+    }
     for (int cellY0 = 0; cellY0 < gridCells(); cellY0 += ChunkCells)
     {
         for (int cellX0 = 0; cellX0 < gridCells(); cellX0 += ChunkCells)
@@ -802,6 +872,92 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
             std::vector<uint16_t> land;
             std::vector<uint16_t> seabed;
             std::vector<uint16_t> water;
+            // The covered pieces by floor, in floor order.
+            std::map<uint32_t, std::vector<uint16_t>> covered;
+            const size_t floatsPerVertex = stride / sizeof(float);
+            // A vertex at barycentric weights of three: every attribute (position, normal, layers) is linear over the
+            // flat triangle, so the pieces shade exactly as the whole triangle did.
+            const auto addVertex = [&](const std::array<uint16_t, 3> &corners, const std::array<double, 3> &weights)
+            {
+                const size_t index = vertices.size() / stride;
+                vertices.resize(vertices.size() + stride);
+                std::vector<float> mixed(floatsPerVertex, 0.0f);
+                for (size_t corner = 0; corner < 3; ++corner)
+                {
+                    const uint8_t *pSource = vertices.data() + size_t(corners[corner]) * stride;
+                    for (size_t value = 0; value < floatsPerVertex; ++value)
+                    {
+                        float source = 0.0f;
+                        std::memcpy(&source, pSource + value * sizeof(float), sizeof(float));
+                        mixed[value] += float(weights[corner] * double(source));
+                    }
+                }
+                std::memcpy(vertices.data() + index * stride, mixed.data(), stride);
+                return uint16_t(index);
+            };
+            // Adds a rendered triangle to its range, or the parts of it no floor covers, the covered parts going to
+            // their floors' ranges.
+            const auto addTriangle = [&](std::vector<uint16_t> &target, int cellX, int cellY, uint16_t a, uint16_t b,
+                                         uint16_t c)
+            {
+                const std::vector<uint32_t> &cellFloors = floorsByCell[size_t(cellY) * gridCells() + cellX];
+                if (cellFloors.empty())
+                {
+                    target.insert(target.end(), {a, b, c});
+                    return;
+                }
+                const std::array<uint16_t, 3> corners = {a, b, c};
+                std::array<std::array<double, 2>, 3> triangle = {};
+                std::array<float, 3> cornerHeights = {};
+                for (size_t corner = 0; corner < 3; ++corner)
+                {
+                    TerrainMaterialVertex vertex = {};
+                    std::memcpy(&vertex, vertices.data() + size_t(corners[corner]) * stride, sizeof(vertex));
+                    triangle[corner] = {double(vertex.x), double(vertex.y)};
+                    cornerHeights[corner] = vertex.z;
+                }
+                std::vector<uint32_t> candidates;
+                for (uint32_t floorIndex : cellFloors)
+                {
+                    const OutdoorTerrainFloor &floor = m_floors[floorIndex];
+                    const bool inPlane = std::all_of(cornerHeights.begin(), cornerHeights.end(),
+                        [&floor](float z) { return std::abs(z - floor.z) <= TerrainFloorPlaneSlack; });
+                    const bool overlaps =
+                        std::max({triangle[0][0], triangle[1][0], triangle[2][0]}) > floor.boundsMin[0]
+                        && std::min({triangle[0][0], triangle[1][0], triangle[2][0]}) < floor.boundsMax[0]
+                        && std::max({triangle[0][1], triangle[1][1], triangle[2][1]}) > floor.boundsMin[1]
+                        && std::min({triangle[0][1], triangle[1][1], triangle[2][1]}) < floor.boundsMax[1];
+                    if (inPlane && overlaps)
+                    {
+                        candidates.push_back(floorIndex);
+                    }
+                }
+                const std::vector<OutdoorTerrainPiece> pieces = candidates.empty()
+                    ? std::vector<OutdoorTerrainPiece>()
+                    : splitOutdoorTerrainTriangle(triangle, m_floors, candidates);
+                if (pieces.empty())
+                {
+                    target.insert(target.end(), {a, b, c});
+                    return;
+                }
+                bool clipped = false;
+                for (const OutdoorTerrainPiece &piece : pieces)
+                {
+                    clipped = clipped || piece.floor < 0;
+                    std::vector<uint16_t> &pieceTarget = piece.floor < 0 ? target : covered[uint32_t(piece.floor)];
+                    std::vector<uint16_t> pieceVertices;
+                    for (const std::array<double, 3> &weights : piece.corners)
+                    {
+                        pieceVertices.push_back(addVertex(corners, weights));
+                    }
+                    for (size_t corner = 1; corner + 1 < pieceVertices.size(); ++corner)
+                    {
+                        pieceTarget.insert(pieceTarget.end(),
+                            {pieceVertices[0], pieceVertices[corner], pieceVertices[corner + 1]});
+                    }
+                }
+                ++(clipped ? m_stats.clippedTriangles : m_stats.coveredTriangles);
+            };
             for (int cellY = cellY0; cellY < cellY0 + cellsY; ++cellY)
             {
                 for (int cellX = cellX0; cellX < cellX0 + cellsX; ++cellX)
@@ -849,8 +1005,8 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
                             std::vector<uint16_t> &target =
                                 !tile.water && singleMaterial(cellX * steps + subX, cellY * steps + subY)
                                 ? single : cellTarget;
-                            target.insert(target.end(),
-                                {topLeft, bottomRight, topRight, topLeft, bottomLeft, bottomRight});
+                            addTriangle(target, cellX, cellY, topLeft, bottomRight, topRight);
+                            addTriangle(target, cellX, cellY, topLeft, bottomLeft, bottomRight);
                             if (!tile.water)
                             {
                                 const int i = cellX * steps + subX;
@@ -865,7 +1021,7 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
                     }
                 }
             }
-            if (single.empty() && land.empty() && seabed.empty() && water.empty())
+            if (single.empty() && land.empty() && seabed.empty() && water.empty() && covered.empty())
             {
                 continue;
             }
@@ -876,6 +1032,16 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
             land.insert(land.begin(), single.begin(), single.end());
             land.insert(land.end(), seabed.begin(), seabed.end());
             land.insert(land.end(), water.begin(), water.end());
+            const uint32_t drawnIndexCount = uint32_t(land.size());
+            for (const auto &[floorIndex, indices] : covered)
+            {
+                chunk.coveredRanges.push_back({floorIndex, uint32_t(land.size()), uint32_t(indices.size())});
+                land.insert(land.end(), indices.begin(), indices.end());
+            }
+            if (vertices.size() / stride > std::numeric_limits<uint16_t>::max())
+            {
+                return false;
+            }
             chunk.vertices = bgfx::createVertexBuffer(bgfx::copy(vertices.data(), uint32_t(vertices.size())), layout);
             chunk.indices = bgfx::createIndexBuffer(bgfx::copy(land.data(), uint32_t(land.size() * sizeof(uint16_t))));
             if (!bgfx::isValid(chunk.vertices) || !bgfx::isValid(chunk.indices))
@@ -890,7 +1056,7 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
                 }
                 return false;
             }
-            m_stats.triangles += uint32_t(land.size() / 3);
+            m_stats.triangles += drawnIndexCount / 3;
             m_stats.singleTriangles += chunk.singleIndexCount / 3;
             m_stats.gpuBytes += vertices.size() + land.size() * sizeof(uint16_t);
             m_chunks.push_back(chunk);

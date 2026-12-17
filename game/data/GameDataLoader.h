@@ -20,6 +20,7 @@
 #include "game/items/ItemEnchantTables.h"
 #include "game/tables/ItemTable.h"
 #include "game/maps/MapAssetLoader.h"
+#include "game/maps/BackFaceCulling.h"
 #include "game/maps/MapRegistry.h"
 #include "game/mm9/Mm9MapTransition.h"
 #include "game/mm9/Mm9TeacherSchedule.h"
@@ -27,6 +28,7 @@
 #include "game/mm9/Mm9RudeDialogue.h"
 #include "game/mm9/Mm9HirelingTable.h"
 #include "game/party/SummonerPets.h"
+#include "game/tables/HiveMindTable.h"
 #include "game/mm9/Mm9SkillTrainer.h"
 #include "game/mm9/Mm9TransportRoute.h"
 #include "game/outdoor/WeatherModel.h"
@@ -95,6 +97,12 @@ public:
         const RulesetDefinition &ruleset, AdventureScenario scenario = AdventureScenario::Original);
     AdventureScenario activeScenario() const;
     std::string activeScenarioRoot() const;
+    // Whether a loaded layer keeps a defeated party's gold (layer.yml party_death keep_gold; Mandate of the Hive).
+    bool layersKeepGoldOnDefeat() const;
+    // Whether an active layer limits each member's spellbook to its class's schools (`spellbook.class_schools_only`).
+    bool layersShowClassSchoolsOnly() const;
+    // The loaded layers' objective QBits (layer.yml objectives), counted with the world's.
+    std::vector<uint32_t> layerObjectiveQBits() const;
     const RulesetDefinition &activeRuleset() const;
     // The named mods that are on, in their order (mountNamedMods): their table rows apply after the ruleset's on
     // every load (devdocs/NAMED_MODS.md). None until set.
@@ -111,6 +119,8 @@ public:
     void setActorModels(bool enabled, const std::string &overrideManifestPath);
     // Whether map loads read the surface material maps of face textures (video.surface_materials).
     void setSurfaceMaterials(bool enabled) { m_surfaceMaterials = enabled; }
+    // Every map's back-face culling instead of its world's ([debug] back_face_culling); none: the world's.
+    void setBackFaceCullingOverride(std::optional<BackFaceCulling> mode) { m_backFaceCullingOverride = mode; }
     // Loads the actor model manifest (every mounted world's actors.yml) when actor models are on; a map load does it.
     bool ensureActorModelManifest(const Engine::AssetFileSystem &assetFileSystem);
     // Null while actor models are off or before the first map load.
@@ -173,6 +183,8 @@ public:
     const Mm9HirelingTable &getMm9HirelingTable() const;
     // An active layer's pets.yml (the Summoner's pets); null without one.
     const SummonerPetTable *getSummonerPetTable() const;
+    // A layer's hive_mind.yml (the Kreegan scenario); null without one.
+    const HiveMindTable *getHiveMindTable() const;
     const Mm9TransportRouteTable &getMm9TransportRouteTable() const;
     const Mm9QuestInteractionTable &getMm9QuestInteractionTable() const;
     const RosterTable &getRosterTable() const;
@@ -293,6 +305,7 @@ private:
         const Mm9RudeDialogueTable &dialogue);
     bool loadMm9HirelingTable(const Engine::AssetFileSystem &assetFileSystem, const WorldManifest &manifest);
     bool loadSummonerPetTable(const Engine::AssetFileSystem &assetFileSystem);
+    bool loadHiveMindTable(const Engine::AssetFileSystem &assetFileSystem);
     // The layers' class bars (class_resources.yml), bound for the rules and the HUD (ClassResources.h).
     bool loadClassResourceTable(const Engine::AssetFileSystem &assetFileSystem);
     // Their class ability pages (class_abilities.yml, ClassAbilities.h), bound the same way.
@@ -387,6 +400,7 @@ private:
     mutable std::set<std::string> m_appliedRulesetContributions;
     bool m_actorModelsEnabled = false;
     bool m_surfaceMaterials = false;
+    std::optional<BackFaceCulling> m_backFaceCullingOverride;
     std::string m_actorModelManifestOverride;
     std::shared_ptr<const ActorModelManifest> m_pActorModelManifest;
     // The world and asset content m_pActorModelManifest was read for.
@@ -425,6 +439,7 @@ private:
     std::shared_ptr<Mm9SkillTrainerTable> m_pMm9SkillTrainerTable;
     std::shared_ptr<Mm9HirelingTable> m_pMm9HirelingTable;
     std::optional<SummonerPetTable> m_summonerPetTable;
+    std::optional<HiveMindTable> m_hiveMindTable;
     ClassResourceTable m_classResourceTable;
     ClassAbilityTable m_classAbilityTable;
     ClassWeaponTable m_classWeaponTable;

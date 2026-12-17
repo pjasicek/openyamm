@@ -1303,11 +1303,6 @@ msgid "Brood Heart"
 msgstr "Сердце выводка"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
-msgid "Cerberus"
-msgstr "Цербер"
-
-# machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr "Трёхпастый"
@@ -1507,11 +1502,6 @@ msgstr "Сумеречник-носитель выводка"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
 msgid "Kreegan Drudge"
 msgstr "Криган-чернорабочий"
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
-msgid "Pit Lord"
-msgstr "Владыка бездны"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
@@ -2575,11 +2565,6 @@ msgstr "Псарь Вхарг мёртв. Гончие, похоже, по не�
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:583
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr "Раздувшийся лопнул. Большая его часть теперь на вас."
-
-# machine translation (Codex), review
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
-msgid "Directives"
-msgstr "Приказы"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:60

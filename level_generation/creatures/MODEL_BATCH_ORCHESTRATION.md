@@ -13,7 +13,8 @@ The per-model procedure lives in the playbooks below; this page does not repeat 
 
 Pick from the existing audits and plans. Do not invent a target list from scratch. **The current job is
 [rework_20261202/ORCHESTRATOR.md](rework_20261202/ORCHESTRATOR.md)**: the MM6–MM8 rework on MM9 and LoMM donor rigs,
-a second reduction pass, clip fixes, and the Xeen leftovers, laid out for an orchestrator. Its evidence is
+a second reduction pass, clip fixes, and the Xeen leftovers, laid out for an orchestrator. The Rise of Baa layer's
+monsters have their own brief, [rise_of_baa/ORCHESTRATOR.md](rise_of_baa/ORCHESTRATOR.md). Its evidence is
 [the 2026-12-02 re-audit](audit_mm678_20261111/now_20261202/QUEUE.md). The sources these came from:
 
 | World | Where the list is |

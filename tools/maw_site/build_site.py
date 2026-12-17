@@ -266,10 +266,13 @@ def mark_people(maps, teacher_data, class_data):
                 break
     for cls in class_data['classes']:
         for step in cls.get('promotions', []):
-            if not step.get('house_id') or not step.get('map'):
+            if not step.get('npc_id') or not step.get('map'):
                 continue
-            poi = by_map.get(Path(step['map']).stem, {}).get(f'h{step["house_id"]}')
+            points = by_map.get(Path(step['map']).stem, {})
+            poi = points.get(f'h{step["house_id"]}') or points.get(f'npc{step["npc_id"]}')
             if poi is not None:
+                if poi['id'].startswith('npc'):
+                    poi['n'] = step['giver']
                 if poi['t'] in ('house', 'castle', 'teacher'):
                     poi['t'] = 'promoter'
                 promo = f'{cls["name"]}: {step["tier"]}'

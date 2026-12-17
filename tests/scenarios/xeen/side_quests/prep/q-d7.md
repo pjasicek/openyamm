@@ -2,7 +2,9 @@
 
 Quest file `source/quests/q-d7.yml` (repeatable, no experience); bits 113140 started, 113141-113143 refill_a/b/c, 113144
 dug, 117160/117200 the pockets' arrived_once; autonote 4470. Rocks 12357 ruby, 12358 emerald, 12359 sapphire (diamond
-DD-10C, Act V); gear 12540 Ruby Broadsword, 12541 emerald leather, 12542 sapphire staff, 12543 diamond plate. Gems:
+DD-10C, Act V); since D-255 each smith gives one random piece of his armour set, identified and enchanted as loot at
+treasure level 5: Linus 12651-12653 (Crimson), Simon 12654-12656 (Verdant Sovereign), Toby 12657-12659 (Celestial
+Aegis), Hector 12660-12662 (Adamantine Paragon); the old gear 12540-12543 is no longer made. Gems:
 `Xeen.GemItems` (177-186, 988-998, 2056-2065); `Xeen.payGems` takes the cheapest first.
 
 - **The smiths' row** on D1 (`briefs/d1/L4/playtest.yml:1901-1990`): each a residence of one, its talk opens on the

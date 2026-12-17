@@ -334,7 +334,8 @@
     "DECOR_Opening27",
     "DECOR_WorldObject37",
     "DECOR_WorldObject38",
-    "TRIGGER_detail_r01"
+    "TRIGGER_detail_r01",
+    "TRIGGER_propbox_r01"
    ],
    "min_ambient_light_level": 31
   },
@@ -351,7 +352,8 @@
     "DECOR_Chute9",
     "DECOR_WorldObject90",
     "DECOR_WorldObject91",
-    "TRIGGER_detail_r02"
+    "TRIGGER_detail_r02",
+    "TRIGGER_propbox_r02"
    ],
    "min_ambient_light_level": 31
   },
@@ -588,7 +590,8 @@
     "TRIGGER_hint_PerceptionBrush1_3",
     "TRIGGER_hint_PerceptionBrush1_4",
     "TRIGGER_hint_PerceptionBrush2_0",
-    "TRIGGER_hint_PerceptionBrush2_1"
+    "TRIGGER_hint_PerceptionBrush2_1",
+    "TRIGGER_propbox_r04"
    ],
    "min_ambient_light_level": 31
   },
@@ -609,7 +612,8 @@
     "DECOR_Coffin14",
     "DECOR_Urn4",
     "DECOR_Urn5",
-    "TRIGGER_detail_r05"
+    "TRIGGER_detail_r05",
+    "TRIGGER_propbox_r05"
    ],
    "min_ambient_light_level": 31
   },
@@ -706,7 +710,8 @@
     "DECOR_WorldObject204",
     "TRIGGER_detail_r06",
     "TRIGGER_hint_PerceptionBrush5_0",
-    "TRIGGER_hint_PerceptionBrush6_0"
+    "TRIGGER_hint_PerceptionBrush6_0",
+    "TRIGGER_propbox_r06"
    ],
    "min_ambient_light_level": 31
   },
@@ -811,7 +816,8 @@
     "DECOR_WorldObject205",
     "DECOR_WorldObject206",
     "TRIGGER_detail_r08",
-    "TRIGGER_hint_PerceptionBrush4_0"
+    "TRIGGER_hint_PerceptionBrush4_0",
+    "TRIGGER_propbox_r08"
    ],
    "min_ambient_light_level": 31
   },
@@ -1108,7 +1114,8 @@
     "TRIGGER_hint_PerceptionBrush3_2",
     "TRIGGER_hint_PerceptionBrush3_3",
     "TRIGGER_hint_PerceptionBrush3_4",
-    "TRIGGER_hint_PerceptionBrush3_5"
+    "TRIGGER_hint_PerceptionBrush3_5",
+    "TRIGGER_propbox_r11"
    ],
    "min_ambient_light_level": 31
   },
@@ -1125,7 +1132,8 @@
     "DECOR_Coffin18",
     "DECOR_Coffin17",
     "DECOR_Urn2_prop",
-    "DECOR_Urn3"
+    "DECOR_Urn3",
+    "TRIGGER_propbox_r12"
    ],
    "min_ambient_light_level": 31
   },
@@ -1155,7 +1163,8 @@
     "DECOR_WorldObject44",
     "DECOR_WorldObject45",
     "DECOR_WorldObject46",
-    "TRIGGER_detail_r13"
+    "TRIGGER_detail_r13",
+    "TRIGGER_propbox_r13"
    ],
    "min_ambient_light_level": 31
   },
@@ -1180,7 +1189,8 @@
     "DECOR_Dragonpharoh2",
     "DECOR_WorldObject94",
     "DECOR_WorldObject95",
-    "TRIGGER_detail_r14"
+    "TRIGGER_detail_r14",
+    "TRIGGER_propbox_r14"
    ],
    "min_ambient_light_level": 31
   },
@@ -1211,7 +1221,8 @@
     "DECOR_WorldObject40",
     "DECOR_WorldObject41",
     "DECOR_WorldObject42",
-    "TRIGGER_detail_r15"
+    "TRIGGER_detail_r15",
+    "TRIGGER_propbox_r15"
    ],
    "min_ambient_light_level": 31
   },
@@ -1228,7 +1239,8 @@
     "DECOR_Urn18",
     "DECOR_Urn19",
     "DECOR_Coffin19",
-    "DECOR_Coffin20"
+    "DECOR_Coffin20",
+    "TRIGGER_propbox_r16"
    ],
    "min_ambient_light_level": 31
   },
@@ -1254,7 +1266,8 @@
     "DECOR_Urn21",
     "DECOR_Urn22",
     "DECOR_Urn23",
-    "TRIGGER_detail_r17"
+    "TRIGGER_detail_r17",
+    "TRIGGER_propbox_r17"
    ],
    "min_ambient_light_level": 31
   },
@@ -3070,6 +3083,97 @@
     "untouchable"
    ],
    "cog_number": 23441
+  },
+  {
+   "id": "propbox_r04",
+   "source_node": "TRIGGER_propbox_r04",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r08",
+   "source_node": "TRIGGER_propbox_r08",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r11",
+   "source_node": "TRIGGER_propbox_r11",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r02",
+   "source_node": "TRIGGER_propbox_r02",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r12",
+   "source_node": "TRIGGER_propbox_r12",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r05",
+   "source_node": "TRIGGER_propbox_r05",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r15",
+   "source_node": "TRIGGER_propbox_r15",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r13",
+   "source_node": "TRIGGER_propbox_r13",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r16",
+   "source_node": "TRIGGER_propbox_r16",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r17",
+   "source_node": "TRIGGER_propbox_r17",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r14",
+   "source_node": "TRIGGER_propbox_r14",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r06",
+   "source_node": "TRIGGER_propbox_r06",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r01",
+   "source_node": "TRIGGER_propbox_r01",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [
@@ -3091,7 +3195,10 @@
     "move_length": 307,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r07"
+   ]
   },
   {
    "id": "CoffinGate2",
@@ -3111,7 +3218,10 @@
     "move_length": 307,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r07"
+   ]
   },
   {
    "id": "Door0",
@@ -4951,7 +5061,10 @@
     "move_length": 154,
     "open_speed": 102,
     "close_speed": 102
-   }
+   },
+   "extra_rooms": [
+    "room_r01"
+   ]
   },
   {
    "id": "SBrick1",
@@ -4971,7 +5084,10 @@
     "move_length": 148,
     "open_speed": 102,
     "close_speed": 102
-   }
+   },
+   "extra_rooms": [
+    "room_r01"
+   ]
   },
   {
    "id": "SecretDoor2",
@@ -5271,7 +5387,10 @@
     "move_length": 435,
     "open_speed": 8,
     "close_speed": 256
-   }
+   },
+   "extra_rooms": [
+    "room_r07"
+   ]
   },
   {
    "id": "StairGate0",
@@ -5291,7 +5410,10 @@
     "move_length": 328,
     "open_speed": 26,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r07"
+   ]
   },
   {
    "id": "ToLowerTombGate",
@@ -5311,7 +5433,10 @@
     "move_length": 328,
     "open_speed": 38,
     "close_speed": 256
-   }
+   },
+   "extra_rooms": [
+    "room_r11"
+   ]
   },
   {
    "id": "ToWindMazeGate",
@@ -5331,7 +5456,10 @@
     "move_length": 328,
     "open_speed": 128,
     "close_speed": 256
-   }
+   },
+   "extra_rooms": [
+    "room_r06"
+   ]
   },
   {
    "id": "TrapDoor2",
@@ -5551,7 +5679,10 @@
     "move_length": 307,
     "open_speed": 26,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r07"
+   ]
   },
   {
    "id": "WaterGate1",
@@ -5571,7 +5702,10 @@
     "move_length": 307,
     "open_speed": 26,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r04"
+   ]
   },
   {
    "id": "WaterGate2",

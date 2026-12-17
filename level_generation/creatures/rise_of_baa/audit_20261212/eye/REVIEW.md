@@ -1,0 +1,16 @@
+# eye close-up review
+
+Reviewed every panel of the head, feet, body, attack_strip and motion_misc sheets of eye_a/b/c_installed, against
+xm1013/xm1015 and `rob_eye_claude/README.md` (accepted: shorter floating tentacles, A's tips hooking down, B's six
+stalks). Crops in `review_work/`.
+
+| # | Severity | Tier(s) | Sheet, panel | What | Likely cause | Fix |
+|---|---|---|---|---|---|---|
+| 1 | visible | A | head quarter, right, back; body right; motion_misc Death 2.5 s right, AttackMelee contact rear | Capture note confirmed, with a correction: the flat pink panels are not on the hood. They sit on the upper sides and back of the brain dome, where the two eyestalks were removed. Each one is a flat fan with a sawtooth, star-shaped outline. It has a single plain colour, with no brain folds and no skin grain, and it shows clearly when the eye lies dead or pitches into its bite. The README lists it as open ("plain skin patches"), not accepted. | mesh, UV | Rebuild each cap as a domed grid fill that matches the skull's curvature. Give it its own UV island and paint it from the surrounding brain texture: bake from C's paint with the stalk roots masked out, or clone the neighbouring texels. **fixed (F4, 44ba680f/cd913e2e). The A sockets have curved caps and matching folds.** |
+| 2 | visible | A, B, C | head front, quarter, right (all tiers) | The tentacle roots are low-sided prisms. Their flat-cut tops stand out of the underside of the head with hard square corners, and they read as boards. On the front, one root crosses the corner of the mouth and the teeth (`review_work/b_front_bottom.png`). | mesh | Sink each root ring inside the skull surface, or blend it in with a flared collar. Add sides or smooth normals over the top 10-15 cm, and keep the roots clear of the jaw. **fixed (F4, 44ba680f/cd913e2e). All 80 rim points stayed at least 4.89 mm inside the head over 879 poses per body.** |
+| 3 | minor | A, B, C | head right (all tiers) | Horizontal smeared, stretched texels on the hood rim beside the main eye. | UV | Relax the UVs of the hood-rim strip and re-project the paint there. **fixed (F4, 44ba680f/cd913e2e). Restored the tissue detail beside the right eye.** |
+| 4 | minor | A, B, C | motion_misc AttackMelee 0.471 s contact rear | A pale, almost white band along the top of the dome when the head pitches forward. On A it meets the cap's jagged edge (`review_work/a_top.png`). It may be partly the viewer's top light, but it has no grain. | paint | Check the crown texels in the atlas (likely unseen by the Meshy views) and fill them from the neighbouring brain paint. **accepted (lighting). No sampled crown face was white in the underlying paint.** |
+| 5 | minor | B, C | head front, quarter, right | The top stalk enters the dome through a dark slot. The squared end of the upper-right stalk sticks out past its eyeball. | mesh | Weld or sink the stalk root into the dome. Trim the stalk tube so that it ends inside the eyeball. **fixed (F4, 44ba680f/cd913e2e). The top stalk extends into the dome. The five open ends sit 17.45–36.46 mm inside the eyes.** |
+
+No arm, hand or prop shots (no such joints). Motion: no tentacle through the head, and Death/Dead rest on the floor
+without breaking the mesh.

@@ -1,5 +1,6 @@
 #include "game/gameplay/GameplayScreenController.h"
 #include "engine/Localization.h"
+#include "game/ui/GameplayHiveMind.h"
 #include "game/ui/GameplayBuffHud.h"
 #include "game/ui/GameplayFormationBuilder.h"
 #include "game/ui/GameplayMenuRing.h"
@@ -1284,7 +1285,8 @@ GameplayUiOverlayInputResult GameplayScreenController::handleStandardUiInput(
             && GameplayPartyOverlayInputController::skillSwitchForAction(context, KeyboardAction::SkillManaShield));
     const bool storyShortcutPressed = !journalTyping && input.action(KeyboardAction::History).held
         && !(input.action(KeyboardAction::HoldBackMasteries).held
-            && GameplayPartyOverlayInputController::masteryHoldBackActive(context));
+            && GameplayPartyOverlayInputController::masteryHoldBackActive(context))
+        && !(input.action(KeyboardAction::HiveMind).held && GameplayHiveMind::available(context));
     const bool questsShortcutPressed = !journalTyping && input.action(KeyboardAction::QuestBook).held;
     const bool progressShortcutPressed =
         !journalTyping && input.action(KeyboardAction::OpenProgress).held && journalHasProgressTab(context);

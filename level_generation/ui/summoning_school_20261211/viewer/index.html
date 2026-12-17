@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summoning page review</title>
+<meta name="claude:search" content="A review page for the Summoning school's spellbook page in a fantasy role-playing game: an interactive parchment page whose eleven hand-drawn spell pictures light up on hover, in-game captures at 16:9 and 4:3, and each spell's picture in its normal and lit states. Dark oxblood styling with amber-gold accents, like a grimoire or a game art review sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a summoner's working notes, calm and exact; everything here is for judging by eye.
+   IDEA: an open grimoire on a dark oxblood desk, lit by the school's amber circle.
+   PICTURE: the live spellbook page first, hover to light a spell, then the game's own captures.
+   COLOUR and TYPE: deep oxblood night, parchment only where the book is, amber-gold accent; Cinzel + Alegreya Sans.
+   LAYOUT: book with a detail panel, captures with a ratio switch, spell leaves in a grid, masters, notes. */
+:root{color-scheme:dark;--bg:#1a0d0c;--panel:#2a1513;--line:#4d2722;--ink:#f6ebe0;--soft:#cdb4a0;--amber:#ffbe55;--ember:#e9783a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px)}h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}h3{font-size:20px}
+p{margin:.4em 0}.soft{color:var(--soft)}.small{font-size:14px}
+a{color:var(--amber)}code{overflow-wrap:anywhere;color:#ffd99a}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--amber)}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.book .sp .a{transition:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+.book{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;box-shadow:0 20px 60px #000a}
+.book>img{position:absolute}
+.book>img.pg{inset:0;width:100%;height:100%}
+.book .sp{position:absolute;cursor:pointer;background:none;border:0;padding:0}
+.book .sp img{width:100%;height:100%;display:block}
+.book .sp .a{position:absolute;inset:0;opacity:0;transition:opacity .12s}
+.book .sp:hover .a,.book .sp:focus-visible .a,.book .sp.on .a{opacity:1}
+.book .sp:focus-visible{outline:2px solid var(--amber)}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.detail .lv{color:var(--amber);font-weight:700}
+.detail .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.detail .pair figure{margin:0;background:#e9dcc0;border-radius:6px;padding:6px}.detail .pair img{width:100%;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:500 15px "Alegreya Sans",sans-serif;min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid var(--line);
+  background:#3a1c18;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ember)}.chip.pick{border-color:var(--amber);background:#5a2a1c}
+.chip:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shots figure{margin:0}.shots img{width:100%;border-radius:4px;display:block;cursor:zoom-in;background:#000}
+figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+.pair figcaption{color:#4a2e1a;text-align:center;margin:2px 0 0}
+.leaves{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.leaf{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.leaf .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.leaf .pair figure{margin:0;background:#e9dcc0;border-radius:6px;padding:6px}.leaf .pair img{width:100%;display:block}
+.leaf .lv{color:var(--amber);font-size:14px;font-weight:700}
+.art{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.art figure{margin:0;background:#0f0706;border:1px solid var(--line);border-radius:6px;padding:10px}
+.art img{width:100%;aspect-ratio:1;object-fit:contain;display:block;cursor:zoom-in}
+dialog{border:0;padding:0;background:#000;max-width:96vw}dialog img{display:block;max-width:96vw;max-height:88vh}
+dialog::backdrop{background:#000c}
+.close{position:absolute;top:8px;right:8px}
+ul.notes li{margin:.35em 0}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.leaves{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="scroll"><a href="#book">Spellbook</a><a href="#captures">In the game</a><a href="#spells">Spells</a><a href="#art">Masters</a><a href="#notes">Notes</a></nav>
+<main>
+<section class="band" id="book"><div class="wrap">
+  <h1>The Summoning page, painted</h1>
+  <p class="soft">The Summoner's spellbook page as a Summoner sees it: Fire to Earth on the right edge, Summoning alone at
+  the top of the left strip. Hover a picture for its lit state; click it for the spell.</p>
+  <div class="hero">
+    <div class="book" id="bookPage"></div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="band" id="captures" style="background:#130908"><div class="wrap">
+  <h2>In the game</h2>
+  <p class="soft">Native captures from the game with the installed files: Vela, a Grandmaster Summoner, on her Summoning
+  page, then the pointer on Summon Beast and on Greater Summoning (their lit state), then Nim, a Novice Summoner who knows
+  the first three spells. Click a capture to enlarge it.</p>
+  <div class="chips" id="ratio" role="group" aria-label="Window shape"></div>
+  <div class="shots" id="shots"></div>
+</div></section>
+
+<section class="band" id="spells"><div class="wrap">
+  <h2>The eleven spells</h2>
+  <p class="soft">Each picture in its normal (sepia, derived from the painting on the original pages' tone ramp) and lit
+  (painted) state, at the size it has on the page.</p>
+  <div class="leaves" id="leaves"></div>
+</div></section>
+
+<section class="band" id="art" style="background:#130908"><div class="wrap">
+  <h2>Masters</h2>
+  <p class="soft">Codex image generation with the original spellbook vignettes and medallions as references. The
+  medallion scene is toned to the original discs; its ring, banner and the word on it come from the original page.</p>
+  <div class="art" id="artGrid"></div>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+  <h2>Where things are</h2>
+  <ul class="notes" id="notesList"></ul>
+</div></section>
+</main>
+<dialog id="box"><img id="boxImg" alt=""><button class="chip close" id="boxClose">Close</button></dialog>
+<script>
+{
+const DATA = {"page":{"page":"page_summoning.webp","tabs":[{"school":"Fire","x":592,"y":2,"w":48,"h":39,"file":"tab_fire_d.png"},{"school":"Air","x":592,"y":41,"w":48,"h":39,"file":"tab_air_d.png"},{"school":"Water","x":592,"y":80,"w":48,"h":39,"file":"tab_water_d.png"},{"school":"Earth","x":592,"y":119,"w":48,"h":39,"file":"tab_earth_d.png"},{"school":"Summoning","x":0,"y":2,"w":40,"h":35,"file":"tab_summoning_u_l.png"}],"spells":[{"id":1,"spell_id":144,"stem":"sm_01_summon_beast","name":"Summon Beast","mastery":"Novice","note":"Calls a beast to fight beside the summoner: a creature that holds monsters at bay and draws their attacks. It grows with the summoner's level, skill in Summoning, Intellect and Personality.","x":229.1,"y":120.4,"w":136.5,"h":103.0,"b":"spell_1_b.webp","a":"spell_1_a.webp","subject":"a snarling dire wolf bounding diagonally up and out of a glowing summoning circle seen at a steep angle on the ground, its hind legs still dissolving into amber-gold sparks and light, the circle made of plain concentric rings with short tick marks and small invented glyphs (no star shape)"},{"id":2,"spell_id":145,"stem":"sm_02_ward_ally","name":"Ward Ally","mastery":"Novice","note":"Wraps each of the summoner's creatures in a ward that takes damage for it for 30 seconds. Its strength grows with the summoner's level, skill in Summoning and Personality; a new ward replaces a weaker one.","x":110.3,"y":234.2,"w":112.0,"h":102.5,"b":"spell_2_b.webp","a":"spell_2_a.webp","subject":"a wolf standing alert in three-quarter view, wrapped in a shimmering egg-shaped shield of translucent amber-gold light with faint concentric ripples on its surface, a few small sparks glancing off the shield"},{"id":3,"spell_id":146,"stem":"sm_03_mend_ally","name":"Mend Ally","mastery":"Novice","note":"Heals each of the summoner's creatures. The healing grows with the summoner's level, skill in Summoning and Personality.","x":232.2,"y":245.6,"w":117.0,"h":97.0,"b":"spell_3_b.webp","a":"spell_3_a.webp","subject":"a summoner's open hand glowing with soft golden-white light laid gently on the wounded flank of a lying wolf, the wound's claw marks closing as warm amber light threads into them"},{"id":4,"spell_id":147,"stem":"sm_04_summon_fiend","name":"Summon Fiend","mastery":"Expert","note":"Calls a fiend that strikes monsters from afar beside the summoner. It grows with the summoner's level, skill in Summoning, Intellect and Personality.","x":112.2,"y":370.6,"w":119.0,"h":107.5,"b":"spell_4_b.webp","a":"spell_4_a.webp","subject":"a small horned imp with bat wings and a barbed tail rising out of a fiery summoning circle seen at a steep angle on the ground, red-orange flames and embers swirling up around it, the circle made of plain concentric rings with short tick marks and small invented glyphs (no star shape)"},{"id":5,"spell_id":148,"stem":"sm_05_empower_ally","name":"Empower Ally","mastery":"Expert","note":"For 30 seconds and one more per skill point the summoner's creatures strike harder and attack faster.","x":225.2,"y":378.7,"w":115.0,"h":100.5,"b":"spell_5_b.webp","a":"spell_5_a.webp","subject":"a great beast's forepaw raking diagonally, its curved claws glowing amber-gold and trailing streaks of light, a single round invented glyph of strength (a thick ring with three short inward bars, not a letter) burning above the paw"},{"id":6,"spell_id":149,"stem":"sm_06_swap","name":"Swap","mastery":"Expert","note":"The summoner's party and a summoned creature trade places: the creature under the crosshair, else the nearest. Where the party would not fit, nothing happens.","x":398.3,"y":87.8,"w":128.5,"h":97.0,"b":"spell_6_b.webp","a":"spell_6_a.webp","subject":"a robed summoner and a wolf at opposite ends of a twisting figure-eight ribbon of amber-gold light, each figure half dissolving into sparks as it streaks along the ribbon toward the other's place, faint ghostly afterimages where they stood"},{"id":7,"spell_id":150,"stem":"sm_07_spirit_link","name":"Spirit Link","mastery":"Master","note":"For a minute a share of the damage the summoner takes goes to its healthiest creature instead (its ward first); the link never kills the creature.","x":508.9,"y":125.1,"w":133.5,"h":91.0,"b":"spell_7_b.webp","a":"spell_7_a.webp","subject":"a cloaked hero in profile on one side and a large wolf on the other, a glowing spirit thread of golden-white light running from the hero's chest to the wolf's chest, small motes of light flowing along it from the hero to the beast"},{"id":8,"spell_id":151,"stem":"sm_08_bulwark","name":"Bulwark","mastery":"Master","note":"The summoner's beasts taunt every hostile monster around them into attacking them for a few seconds; a boss for half as long. Needs a beast.","x":398.3,"y":232.9,"w":114.0,"h":99.5,"b":"spell_8_b.webp","a":"spell_8_a.webp","subject":"a stone-skinned bear-like beast rearing up and roaring with an amber-gold glow in its mouth and eyes, several arrows in mid-flight curving around toward it and snapping against its rocky hide"},{"id":9,"spell_id":152,"stem":"sm_09_sacrifice_ally","name":"Sacrifice Ally","mastery":"Master","note":"A summoned creature (the one under the crosshair, else the nearest) bursts, damaging the monsters around it by a share of its remaining health and ward. The summoner may call its kind again at once.","x":520.3,"y":245.9,"w":123.5,"h":104.5,"b":"spell_9_b.webp","a":"spell_9_a.webp","subject":"a translucent spirit wolf leaping forward and bursting apart into a blinding round blast of golden-white light with soft radiating rays, its outline breaking into shards and sparks, small debris flung outward"},{"id":10,"spell_id":153,"stem":"sm_10_conjure_swarm","name":"Conjure Swarm","mastery":"Master","note":"Calls three lesser creatures of the kind the summoner last called for 20 seconds: bait for a pull, or extra blows. They follow the pets' orders and do not count against the summoner's creatures.","x":402.7,"y":366.7,"w":122.0,"h":99.0,"b":"spell_10_b.webp","a":"spell_10_a.webp","subject":"a swirling cloud of five or six small translucent spirit wolves and tiny horned imps of amber-gold light streaming diagonally in a pack, trailing sparks, the smaller ones fading into glowing mist at the back"},{"id":11,"spell_id":154,"stem":"sm_11_greater_summoning","name":"Greater Summoning","mastery":"Grandmaster","note":"Calls a champion of the kind the summoner last called to fight for 30 seconds, once between rests: a beast summoner's elemental lord, a fiend summoner's devil lord.","x":522.7,"y":383.2,"w":111.5,"h":102.5,"b":"spell_11_b.webp","a":"spell_11_a.webp","subject":"a towering horned archdevil lord with great bat wings and a burning crown of horns rising waist-deep out of a huge blazing summoning circle seen at a steep angle, a tiny robed summoner at its edge for scale, red-orange and amber-gold fire pouring up, the circle made of plain concentric rings with short tick marks and small invented glyphs (no star shape)"}]},"captures":{"16:9 (1920 x 1080)":[{"file":"shots/1920x1080_1_summoner_page.jpg","caption":"Vela (Grandmaster): the Summoning page"},{"file":"shots/1920x1080_2_hover_summon_beast.jpg","caption":"Pointer on Summon Beast (lit)"},{"file":"shots/1920x1080_3_hover_greater_summoning.jpg","caption":"Pointer on Greater Summoning (lit)"},{"file":"shots/1920x1080_4_novice_page.jpg","caption":"Nim (Novice): the first three spells"}],"4:3 (1440 x 1080)":[{"file":"shots/1440x1080_1_summoner_page.jpg","caption":"Vela (Grandmaster): the Summoning page"},{"file":"shots/1440x1080_2_hover_summon_beast.jpg","caption":"Pointer on Summon Beast (lit)"},{"file":"shots/1440x1080_3_hover_greater_summoning.jpg","caption":"Pointer on Greater Summoning (lit)"},{"file":"shots/1440x1080_4_novice_page.jpg","caption":"Nim (Novice): the first three spells"}]},"art":[{"file":"art/med_summoning.png","caption":"Medallion scene master (768 px)"},{"file":"art/tab_summoning_u.png","caption":"Summoning tab emblem (kept)"},{"file":"art/page_lit.jpg","caption":"The page with every picture lit"},{"file":"art/layout_check.jpg","caption":"Layout check: page ink in red, each picture's clearance"}],"notes":["Installed: page sbsm000 and pictures sbsm01a/b to sbsm11a/b in assets_dev/engine/icons_x2 (the Arcane art went only there too), and the SpellbookPageSummoningSpell* rects in assets_dev/engine/ui/gameplay/spellbook.yml from layout.json.","The tab is the Summoning tab made earlier today (level_generation/ui/spellbook_left_tabs_20261211), unchanged.","Study folder: level_generation/ui/summoning_school_20261211 (README.md has the rebuild order: Codex batches, layout_page.py, build_page.py, install_runtime.py, the captures, this viewer).","Every picture was checked for real-world symbols (no pentagram, hexagram or real letters); the summoning circles are plain rings with ticks and invented glyphs."]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const page = DATA.page, spells = page.spells;
+const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+
+const book = document.getElementById('bookPage');
+book.innerHTML = `<img class="pg" src="book/${esc(page.page)}" alt="Summoning spellbook page">` +
+  page.tabs.map(t => `<img src="book/${esc(t.file)}" alt="${esc(t.school)} tab" style="left:${pct(t.x, 640)};
+    top:${pct(t.y, 480)};width:${pct(t.w, 640)};height:${pct(t.h, 480)}">`).join('') +
+  spells.map(s => `<button class="sp" data-id="${s.id}" aria-label="${esc(s.name)}" style="left:${pct(s.x - s.w / 2, 640)};
+    top:${pct(s.y - s.h / 2, 480)};width:${pct(s.w, 640)};height:${pct(s.h, 480)}">
+    <img src="book/${esc(s.b)}" alt=""><img class="a" src="book/${esc(s.a)}" alt=""></button>`).join('');
+
+const detail = document.getElementById('detail');
+function showSpell(id) {
+  const s = spells.find(x => x.id === id);
+  book.querySelectorAll('.sp').forEach(b => b.classList.toggle('on', +b.dataset.id === id));
+  detail.innerHTML = `<div class="lv">Spell ${s.id} of 11 · ${esc(s.mastery)} · id ${s.spell_id}</div><h2>${esc(s.name)}</h2>
+    <p>${esc(s.note)}</p><div class="pair"><figure><img src="book/${esc(s.b)}" alt="${esc(s.name)}, normal">
+    <figcaption>normal</figcaption></figure><figure><img src="book/${esc(s.a)}" alt="${esc(s.name)}, lit">
+    <figcaption>lit</figcaption></figure></div>`;
+}
+book.addEventListener('click', e => { const b = e.target.closest('.sp'); if (b) showSpell(+b.dataset.id); });
+showSpell(11);
+
+const ratios = Object.keys(DATA.captures);
+const ratioBox = document.getElementById('ratio'), shotBox = document.getElementById('shots');
+function showRatio(key) {
+  ratioBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('pick', c.dataset.k === key));
+  shotBox.innerHTML = DATA.captures[key].map(c => `<figure><img src="${esc(c.file)}" data-big="${esc(c.file)}"
+    alt="${esc(c.caption)}" loading="lazy"><figcaption>${esc(c.caption)}</figcaption></figure>`).join('');
+}
+ratioBox.innerHTML = ratios.map(k => `<button class="chip" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+ratioBox.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) showRatio(c.dataset.k); });
+if (ratios.length) showRatio(ratios[0]);
+
+document.getElementById('leaves').innerHTML = spells.map(s => `<article class="leaf">
+  <div class="lv">${s.id} · ${esc(s.mastery)}</div><h3>${esc(s.name)}</h3>
+  <div class="pair"><figure><img src="book/${esc(s.b)}" alt="${esc(s.name)}, normal" loading="lazy"></figure>
+  <figure><img src="book/${esc(s.a)}" alt="${esc(s.name)}, lit" loading="lazy"></figure></div>
+  <p class="small">${esc(s.note)}</p><p class="small soft">Asked for: ${esc(s.subject)}</p></article>`).join('');
+
+document.getElementById('artGrid').innerHTML = DATA.art.map(a => `<figure><img src="${esc(a.file)}" data-big="${esc(a.file)}"
+  alt="${esc(a.caption)}" loading="lazy"><figcaption>${esc(a.caption)}</figcaption></figure>`).join('');
+document.getElementById('notesList').innerHTML = DATA.notes.map(n => `<li>${esc(n)}</li>`).join('');
+
+const box = document.getElementById('box'), boxImg = document.getElementById('boxImg');
+document.addEventListener('click', e => {
+  const img = e.target.closest('img[data-big]');
+  if (img) { boxImg.src = img.dataset.big; boxImg.alt = img.alt; box.showModal(); }
+});
+document.getElementById('boxClose').addEventListener('click', () => box.close());
+box.addEventListener('click', e => { if (e.target === box) box.close(); });
+}
+</script>
+</body>
+</html>

@@ -5,7 +5,11 @@
 # Minerals refills the veins for gold (the source's 250,000, scaled to 10,000), but only once something has been dug
 # (D-27: five veins per gem, each a map variable; each pocket's entry refills its veins when its refill bit is set and
 # clears it). DD-10C (diamonds) is Act V, on D6 (D-27). No experience: repeatable.
-# Output: A2's named gem gear (items.yml `crafted`, 12540-12543: MM6-MM8 bases with Xeen names, U-1), one per payment.
+# Output (D-255, the contributor's request with U-24): one random piece (1/3 each) of the smith's armour set, identified
+# and rolled with the normal loot enchantment at treasure level 5 (evt.GiveItem(5, 0, id, {enchant = true})): Linus set
+# 18 Crimson 12651-12653, Simon 19 Verdant Sovereign 12654-12656, Toby 20 Celestial Aegis 12657-12659, Hector 21
+# Adamantine Paragon 12660-12662. The ids are written in the `lua:` effects (the generator's `give` has no roll).
+# The old gem gear (items.yml `crafted`, 12540-12543) stays as rows for saves and is no longer made.
 id: Q-D7
 title: The Gemsmiths
 act: III
@@ -38,10 +42,10 @@ items:
   emerald_rock: "DD-10A's emerald veins; Simon takes 5"
   sapphire_rock: "DD-10B's sapphire veins; Toby takes 5"
   diamond_rock: "DD-10C's diamond veins; Hector takes 5"
-  ruby_gear: "A2's crafted ruby broadsword (12540-12543); the smith gives one per five rocks and 2 gems"
-  emerald_gear: "A2's crafted emerald leather (12540-12543); the smith gives one per five rocks and 4 gems"
-  sapphire_gear: "A2's crafted sapphire staff (12540-12543); the smith gives one per five rocks and 6 gems"
-  diamond_gear: "A2's crafted diamond plate (12540-12543); the smith gives one per five rocks and 10 gems"
+  crimson_warplate: "set 18 (12651-12653): Linus gives one random piece per five ruby rocks and 2 gems (D-255)"
+  verdant_sovereign_plate: "set 19 (12654-12656): Simon gives one random piece per five emerald rocks and 4 gems"
+  celestial_aegis_plate: "set 20 (12657-12659): Toby gives one random piece per five sapphire rocks and 6 gems"
+  adamantine_paragon_plate: "set 21 (12660-12662): Hector gives one random piece per five diamond rocks and 10 gems"
 
 npcs:
   4945:              # Linus
@@ -51,11 +55,11 @@ npcs:
         repeatable: true
         states:
           - when: {all: [{items: [ruby_rock, 5]}, {lua: "Xeen.gemCount() >= 2"}]}
-            text: "Five ruby rocks and two gems. Give me an hour. There. Ruby. Mind the edge."
-            do: [{take: ruby_rock, count: 5}, {lua: "Xeen.payGems(2)"}, {give: ruby_gear}]
+            text: "Five ruby rocks and two gems. Give me an hour. There: a piece of Crimson armour, ruby in every plate. Which piece? Whichever the ruby wanted to be."
+            do: [{take: ruby_rock, count: 5}, {lua: "Xeen.payGems(2)"}, {lua: "evt.GiveItem(5, 0, 12650 + evt.RandomBetween(1, 3), {enchant = true, identified = true})"}]
           - when: {items: [ruby_rock, 5]}
             text: "The rocks are fine. The fee is two gems, and you have the rocks."
-          - text: "With 5 Ruby rocks I will make a weapon or piece of armor for you. The cost is 2 gems. The rocks are in the Gemstone Mines; I'm sorry, but you don't have enough Ruby rocks."
+          - text: "With 5 Ruby rocks I will make a piece of armor for you. The cost is 2 gems. The rocks are in the Gemstone Mines; I'm sorry, but you don't have enough Ruby rocks."
             do: [{set: started}, {autonote: smiths}]
   4946:              # Simon
     topics:
@@ -64,11 +68,11 @@ npcs:
         repeatable: true
         states:
           - when: {all: [{items: [emerald_rock, 5]}, {lua: "Xeen.gemCount() >= 4"}]}
-            text: "Five emerald rocks and four gems. Emerald steel never dulls. Neither does my invoice."
-            do: [{take: emerald_rock, count: 5}, {lua: "Xeen.payGems(4)"}, {give: emerald_gear}]
+            text: "Five emerald rocks and four gems. A piece of the Verdant Sovereign, then. Emerald steel never dulls. Neither does my invoice."
+            do: [{take: emerald_rock, count: 5}, {lua: "Xeen.payGems(4)"}, {lua: "evt.GiveItem(5, 0, 12653 + evt.RandomBetween(1, 3), {enchant = true, identified = true})"}]
           - when: {items: [emerald_rock, 5]}
             text: "Rocks, yes. Gems, no. Four gems."
-          - text: "With 5 Emerald rocks I will make a weapon or piece of armor for you. The cost is 4 gems. I'm sorry, but you don't have enough Emerald rocks. Come back when you do!"
+          - text: "With 5 Emerald rocks I will make a piece of armor for you. The cost is 4 gems. I'm sorry, but you don't have enough Emerald rocks. Come back when you do!"
             do: [{set: started}, {autonote: smiths}]
   4947:              # Toby
     topics:
@@ -77,11 +81,11 @@ npcs:
         repeatable: true
         states:
           - when: {all: [{items: [sapphire_rock, 5]}, {lua: "Xeen.gemCount() >= 6"}]}
-            text: "Five sapphire rocks, six gems. Sapphire keeps you cool under fire. Literally. Don't test it on me."
-            do: [{take: sapphire_rock, count: 5}, {lua: "Xeen.payGems(6)"}, {give: sapphire_gear}]
+            text: "Five sapphire rocks, six gems. One piece of the Celestial Aegis. Sapphire keeps you cool under fire. Literally. Don't test it on me."
+            do: [{take: sapphire_rock, count: 5}, {lua: "Xeen.payGems(6)"}, {lua: "evt.GiveItem(5, 0, 12656 + evt.RandomBetween(1, 3), {enchant = true, identified = true})"}]
           - when: {items: [sapphire_rock, 5]}
             text: "Six gems. Then we talk sapphire."
-          - text: "With 5 Sapphire rocks I will make a weapon or piece of armor for you. The cost is 6 gems. I'm sorry, but you don't have enough Sapphire rocks. Come back when you do!"
+          - text: "With 5 Sapphire rocks I will make a piece of armor for you. The cost is 6 gems. I'm sorry, but you don't have enough Sapphire rocks. Come back when you do!"
             do: [{set: started}, {autonote: smiths}]
   4948:              # Hector
     topics:
@@ -90,11 +94,11 @@ npcs:
         repeatable: true
         states:
           - when: {all: [{items: [diamond_rock, 5]}, {lua: "Xeen.gemCount() >= 10"}]}
-            text: "Five diamonds, ten gems. Diamonds are forever. So was the wait. Here."
-            do: [{take: diamond_rock, count: 5}, {lua: "Xeen.payGems(10)"}, {give: diamond_gear}]
+            text: "Five diamonds, ten gems. A piece of the Adamantine Paragon. Diamonds are forever. So was the wait. Here."
+            do: [{take: diamond_rock, count: 5}, {lua: "Xeen.payGems(10)"}, {lua: "evt.GiveItem(5, 0, 12659 + evt.RandomBetween(1, 3), {enchant = true, identified = true})"}]
           - when: {items: [diamond_rock, 5]}
             text: "Ten gems. Diamonds don't cut themselves."
-          - text: "With 5 diamonds I can make a weapon or piece of armor for you. The cost is 10 gems. I'm sorry, but you don't have enough diamonds. Come back when you do!"
+          - text: "With 5 diamonds I can make a piece of armor for you. The cost is 10 gems. I'm sorry, but you don't have enough diamonds. Come back when you do!"
             do: [{set: started}, {autonote: smiths}]
 
 hooks:
@@ -138,5 +142,5 @@ hooks:
       - text: "The God of Minerals takes your gold, which is, after all, a mineral. Somewhere in the rock, veins knit shut and fill again."
         do: [{pay: 10000}, {set: refill_a}, {set: refill_b}, {set: refill_c}, {clear: dug}]
 
-rewards: {xp: 0, gold: 0, items: "gem gear T4-T6 per five rocks (repeatable)"}
+rewards: {xp: 0, gold: 0, items: "a random piece of the smith's armour set (sets 18-21, enchanted as loot at level 5) per five rocks (repeatable)"}
 playthrough: "DD-10A/B/C: the veins (five rocks of a kind). D1: the matching smith (Ruby/Emerald/Sapphire/Diamond work)."

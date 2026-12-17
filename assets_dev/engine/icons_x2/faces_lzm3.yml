@@ -1,0 +1,9 @@
+schema_version: 1
+frame_width: 118
+frame_height: 158
+columns: 8
+frames: [lzm3-01, lzm3-02, lzm3-03, lzm3-04, lzm3-05, lzm3-06, lzm3-07, lzm3-08, lzm3-09, lzm3-10, lzm3-11, lzm3-12, lzm3-13,
+  lzm3-14, lzm3-15, lzm3-16, lzm3-17, lzm3-18, lzm3-19, lzm3-20, lzm3-21, lzm3-22, lzm3-23, lzm3-24, lzm3-25, lzm3-26, lzm3-27,
+  lzm3-28, lzm3-29, lzm3-30, lzm3-31, lzm3-32, lzm3-33, lzm3-34, lzm3-35, lzm3-36, lzm3-37, lzm3-38, lzm3-39, lzm3-40, lzm3-41,
+  lzm3-42, lzm3-43, lzm3-44, lzm3-45, lzm3-46, lzm3-47, lzm3-48, lzm3-49, lzm3-50, lzm3-51, lzm3-52, lzm3-53, lzm3-54, lzm3-55,
+  lzm3-56]

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost spells · OpenYAMM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1440px,96%);color:#e4ded1;background:#101419;font:16px/1.5 system-ui,sans-serif}
+header,nav,.line,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin:3vh 0 2vh;justify-content:space-between}
+h1,h2{font:normal clamp(26px,3vw,40px)/1.2 Georgia,serif;margin:0;color:#ffe4ae}
+h2{font-size:30px}
+small,.eyebrow{font:600 11px/1.6 system-ui;letter-spacing:1.9px;text-transform:uppercase;color:#bfa16b}
+button{color:#dadadd;background:#20262c;border:1px solid #373f46;border-radius:4px;padding:.54em .94em;font:inherit;cursor:pointer}
+button:hover,button:focus-visible{border-color:#e7c68c;color:white}
+button[aria-pressed=true],#play{background:#e8c68b;border-color:#e8c68b;color:#1c1711}
+main{display:grid;grid-template-columns:1.72fr 1fr;gap:clamp(16px,2.4vw,36px)}
+#book{position:relative;width:100%;aspect-ratio:4/3;background-size:100% 100%;box-shadow:0 16px 30px #0006}
+#book>*{position:absolute;background:transparent;border:0;padding:0;border-radius:0}
+#book img{height:100%;width:100%;display:block}
+#book button:focus-visible{outline:2px solid #754d23}
+#book .fresh img{filter:url(#ink)}
+#book .fresh:is(:hover,:focus-visible,[aria-pressed=true]) img,.color #book .fresh img{filter:none}
+#book .spell img+img,#book .spell:is(:hover,:focus-visible,[aria-pressed=true]) img:first-child,.color #book .spell img:first-child{display:none}
+#book .spell:is(:hover,:focus-visible,[aria-pressed=true]) img+img,.color #book .spell img+img{display:block}
+.line{justify-content:space-between;font-size:14px;color:#b5bcc3;margin-top:12px}
+#caption{color:#efd69f}
+#choices{display:flex;gap:8px;font-size:14px;margin:10px 0 22px}
+aside{min-width:0}
+p{margin:8px 0 16px}
+canvas{display:block;width:100%;background:#111720;border:1px solid #36404b;border-radius:6px;margin:15px 0 10px}
+#sound{font:13px/1.5 monospace;color:#c5ced4}
+#dragon input{width:100%;margin:6px 0}
+output{color:#ffe4ae}
+#rules{font:18px/1.5 Georgia,serif;color:#f2e8d5}
+#visual,footer{font-size:14px;color:#aab5bf}
+footer{padding:14px 0;border-top:1px solid #333a42;margin-top:20px}
+a{color:#f3cd8c}
+label{cursor:pointer} input{accent-color:#e7c68c}
+[hidden]{display:none}
+@media(max-width:950px){main{grid-template-columns:1fr}aside{max-width:640px;margin:auto}header{gap:16px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="ink" color-interpolation-filters="sRGB">
+<feColorMatrix type="saturate" values="0"/>
+<feComponentTransfer result="sepia">
+<feFuncR type="table" tableValues=".10 .34 .59 .85 1"/>
+<feFuncG type="table" tableValues=".035 .17 .36 .65 .93"/>
+<feFuncB type="table" tableValues=".005 .05 .16 .41 .77"/>
+</feComponentTransfer>
+<feColorMatrix in="SourceGraphic" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -6 10 -4 1 -1.65" result="runes"/>
+<feComposite in="runes" in2="sepia" operator="atop"/>
+</filter>
+</svg>
+<header>
+<div><small>OpenYAMM &nbsp; / &nbsp; MM6 restoration study</small><h1>Lost spells</h1></div>
+<nav id="schools" aria-label="School"></nav>
+<nav aria-label="Layout"><button id="now">Current</button><button id="after">Proposed</button></nav>
+</header>
+<main>
+<section>
+<div id="book" aria-label="Spellbook"></div>
+<div class="line"><span id="caption"></span>
+<label id="lunar" hidden><input type="checkbox" checked id="moon"> Include Moon Ray</label>
+<label><input type="checkbox" id="color"> Full colour</label></div>
+</section>
+<aside>
+<small>Restored spells</small>
+<div id="choices"></div>
+<small id="cost"></small>
+<h2 id="spell"></h2>
+<p id="rules"></p>
+<div id="dragon" hidden>
+<div class="line"><label for="hp">Red Dragon · HP</label><output id="result" for="hp"></output></div>
+<input type="range" min="1" max="1300" value="400" id="hp">
+</div>
+<canvas id="stage" width="840" height="360" aria-label="Motion study"></canvas>
+<div class="line"><button id="play">▶ Play cast</button><span id="sound"></span><label><input id="mute" type="checkbox"> Mute</label></div>
+<p id="visual"></p>
+</aside>
+</main>
+<footer>Hover or focus a picture to see its name. Select a restored spell to inspect its effect. Current shows the existing book for comparison.
+ &nbsp; <a href="README.md">Design notes</a> &nbsp; <a href="cues.json">Sound sources</a></footer>
+<script src="layout.js"></script>
+<script src="effects.js"></script>
+<script>
+const spells = {
+ "Ring of Fire": ["Expert · 10 SP",[42733],
+ "Burn nearby enemies once for 6 + Fire rank. Walls block the wave. Party members, pets and bystanders are safe.",
+ "A low seam of fire races out to the damage radius. A broken crown of flame curls away from the party and collapses."],
+ "Fire Blast": ["Expert · 15 SP",[42734,42735],
+ "Aim a fan of 3, 5 or 7 bolts. Each deals 4 + 1d3 per Fire rank to the first enemy in its path. Step closer to land several hits.",
+ "White-hot tips leave ragged orange trails. A short forward spray marks contact. The fan shares one release sound."],
+ "Spirit Arrow": ["Novice · 1 SP · Free at Master",[42791,42792],
+ "Shoot an ectoplasmic arrow for 1d6 Spirit damage. A moving target can dodge it. Higher mastery shortens recovery.",
+ "Two silver-blue strands cross behind a hollow arrowhead. On contact they turn inward and unravel."],
+ "Guardian Angel": ["Expert · 8 SP",[42797],
+ "For one hour per Spirit rank, protect 50%, 65% or 80% of carried gold against the next party defeat. The world still decides where you wake.",
+ "Ivory wings fold over the party. On defeat, the wings close around the portraits and reopen as the party wakes."],
+ "Create Food": ["Novice · 20 SP",[42831],
+ "Fill the party’s food supply to a target set by Light rank and mastery. Casting again at the limit costs nothing and adds nothing.",
+ "A golden ear of wheat grows beside the food count. The grains fall into it as the number rises."],
+ "Golden Touch": ["Expert · 25 SP",[42832],
+ "Choose an item in the Enchant Item picker. Confirm the quoted 40%, 60% or 80% payout. Each Light rank gives 10% success, up to 100%. Failure breaks the item.",
+ "A gold sweep crosses the item. On success, coins spin toward the purse. On failure, the line cracks and the item stays."],
+ "Finger of Death": ["Master · 40 SP",[42852],
+ "Finish a weakened foe or deal 10 + 1d6 per Dark rank. Bosses resist execution. Try GM Dark 10 against an equal-level Red Dragon in Standard. The fatal threshold is 400 HP.",
+ "The violet thread snaps taut. On a kill a pale soul tears upward. On a wound the thread recoils. Immunity deflects it."],
+ "Moon Ray": ["Optional · Master · 45 SP",[42853],
+ "Outdoors at night, strike visible enemies for 1d4 per Dark rank. If any take damage, heal each living party member for 1d4 per rank once, however many enemies you hit.",
+ "Parallel shafts of silver light strike together. A separate crescent passes over healed portraits. There is no drain from the targets."]
+};
+const $=id=>document.getElementById(id);
+const art='../../../assets_dev/engine/icons_x2/';
+const keys={Fire:'f',Spirit:'s',Light:'l',Dark:'dk'};
+const slug=name=>name.toLowerCase().replaceAll(' ','-');
+let school='Fire', selected='', proposed=true, frame, timer, tracks=[];
+function pose(t){
+ drawEffect($('stage'),slug(selected),t,Number($('hp').value)<=400);
+}
+$('hp').oninput=()=>{
+ stop();
+ const hp=Number($('hp').value);
+ $('result').textContent=hp+' / 1,300  ·  '+(hp<=400?'Fatal':'Wounds');
+ pose(.32);
+};
+function stop(){
+ cancelAnimationFrame(frame); clearTimeout(timer);
+ tracks.forEach(a=>a.pause()); tracks=[];
+}
+function choose(name){
+ stop(); selected=name;
+ const [cost,ids,rules,visual]=spells[name];
+ $('cost').textContent=cost; $('spell').textContent=name;
+ $('rules').textContent=rules; $('visual').textContent=visual;
+ $('sound').textContent='MM6  '+ids.join(' → ');
+ $('stage').ariaLabel=name+' effect study';
+ $('dragon').hidden=name!=='Finger of Death';
+ $('hp').oninput();
+ document.querySelectorAll('[data-name]').forEach(b=>b.ariaPressed=String(b.dataset.name===name));
+ caption();
+}
+$('play').onclick=()=>{
+ stop();
+ const t0=performance.now();
+ const play=id=>{
+  const a=new Audio('audio/'+id+'.wav'); tracks.push(a); a.volume=.52;
+  a.play().catch(e=>{if(e.name!=='AbortError') $('sound').textContent='Audio unavailable'});
+ };
+ if(!$('mute').checked){
+  const [,ids]=spells[selected]; play(ids[0]);
+  if(ids.length===2) timer=setTimeout(()=>play(ids[1]),480);
+ }
+ function tick(t){
+  const age=Math.max(0,(t-t0)/1000);
+  pose(age<1.5?age:.32);
+  if(age<1.5) frame=requestAnimationFrame(tick);
+ }
+ frame=requestAnimationFrame(tick);
+};
+$('mute').onchange=()=>{clearTimeout(timer);tracks.forEach(a=>a.muted=$('mute').checked)};
+function button(parent,name,action){
+ const b=document.createElement('button'); b.textContent=name; b.onclick=action; parent.append(b);return b;
+}
+function caption(){
+ $('caption').textContent=school+'  /  '+$('book').querySelectorAll('[data-name]').length+' spells'+(proposed?'  ·  '+selected:'  ·  Current layout');
+}
+function render(){
+ const book=$('book'); book.replaceChildren(); $('choices').replaceChildren();
+ book.style.backgroundImage='url('+art+'sb'+keys[school]+'000.png)';
+ $('now').ariaPressed=String(!proposed); $('after').ariaPressed=String(proposed);
+ $('lunar').hidden=school!=='Dark'||!proposed;
+ for(const b of $('schools').children)b.ariaPressed=String(b.textContent===school);
+ function place(el,x,y,w,h){
+  Object.assign(el.style,{left:x/6.4+'%',top:y/4.8+'%',width:w/6.4+'%',height:h/4.8+'%'});
+  book.append(el);
+ }
+ function img(src){const i=new Image();i.alt='';i.src=src+'.png';return i}
+ function trim(asset,x,y,w,h){place(img(art+asset),x,y,w,h)}
+ for(const [s,n] of Object.entries({Fire:0,Spirit:4,Light:7,Dark:8})){
+  const b=button(book,'',()=>openSchool(s));b.ariaLabel=s;
+  b.append(img(art+'st'+keys[s][0]+(school===s?'u':'d')));place(b,592,2+39*n,48,39)
+ }
+ trim('stard_l',0,2,40,35);trim('stsmd_l',0,37,40,35);
+ trim('stxtu',0,434,36,44);trim('gf-aspell',0,386,36,46);
+ trim('stssu',0,340,36,44);trim('battle_orders_button',0,294,36,44);
+ for(const [name,asset,old,pos] of pages[school]){
+  if(name==='Moon Ray'&&!$('moon').checked)continue;
+  if(!asset){
+   const b=button($('choices'),name,()=>{if(proposed)choose(name);else{proposed=true;selected=name;render()}});
+   b.dataset.name=name; if(!proposed)continue;
+  }
+  const narrowDark=school==='Dark'&&!$('moon').checked;
+  const [x,y,w,h]=proposed?(narrowDark && darkTwelve[name] || pos):old;
+  const b=document.createElement(asset?'span':'button');
+  b.tabIndex=0; b.ariaLabel=name; b.dataset.name=name; b.className=asset?'spell':'fresh';
+  if(asset)b.append(img(art+asset+'b'),img(art+asset+'a'));
+  else{b.append(img('icons/'+slug(name)));b.onclick=()=>choose(name)}
+  b.onmouseenter=b.onfocus=()=>$('caption').textContent=name;
+  b.onmouseleave=b.onblur=caption;
+  place(b,x-w/2,y-h/2,w,h);
+ }
+ choose(selected);
+}
+function openSchool(s){school=s;selected=pages[s][11][0];render()}
+for(const s of Object.keys(keys))button($('schools'),s,()=>openSchool(s));
+$('now').onclick=()=>{proposed=false;render()};
+$('after').onclick=()=>{proposed=true;render()};
+$('moon').onchange=()=>openSchool('Dark');
+$('color').onchange=()=>document.body.classList.toggle('color',$('color').checked);
+openSchool('Fire');
+</script>
+</html>

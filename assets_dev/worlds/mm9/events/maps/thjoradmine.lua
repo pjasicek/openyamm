@@ -557,7 +557,7 @@ end
 -- The cart glides along the track (evt.MoveDecoration; MM9 plays none of its clips), its Gears02.wav loop the
 -- scene's AmbientSound608 (on for the ride); at the marker its twin, standing there hidden, takes its
 -- place: a moved decoration's collision stays where it was placed, the twin's blocks the track's end.
-local CART_GLIDE, CART_SECONDS = {2524, -274, -169}, 9.94   -- 100 LT/s
+local CART_GLIDE, CART_SECONDS = {2524, -274, -168}, 9.94   -- 100 LT/s
 handlers[110] = function()
     if var("Cart") ~= 0 then return end
     set("Cart", 1)

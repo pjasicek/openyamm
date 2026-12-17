@@ -179,6 +179,7 @@ XeenQuests.qbits = {
     ["m38.water_test"] = 111767,
     ["m39.darkstone_key"] = 111780,
     ["m39.done"] = 111781,
+    ["m39.shogun_given"] = 111782,
     ["m40.name_said"] = 111800,
     ["m40.done"] = 111801,
     ["m41.seal_broken"] = 111820,
@@ -356,6 +357,7 @@ XeenQuests.qbits = {
     ["q-d12.done"] = 113243,
     ["q-d12.camp_burned"] = 113244,
     ["q-d12.fed"] = 113245,
+    ["q-d12.warbound_found"] = 113246,
     ["q-d13.started"] = 113260,
     ["q-d13.tribute"] = 113261,
     ["q-d13.trial"] = 113262,
@@ -1437,9 +1439,10 @@ end)
 
 RegisterGlobalEvent(41351, "Quest", function()
     if HasItem(12374) then
-        evt.SetMessage(NPCText(41351, "My crown. Put it on my head, quickly, before the hunger comes back. ... There. I am myself. Ambrose will fly me home after dark; the sun and I are not friends yet. Take this: the key to the Great Pyramid. Alamar wanted it so badly he took a castle to hide it."))
+        evt.SetMessage(NPCText(41351, "My crown. Put it on my head, quickly, before the hunger comes back. ... There. I am myself. Ambrose will fly me home after dark; the sun and I are not friends yet. Take this: the key to the Great Pyramid. Alamar wanted it so badly he took a castle to hide it. And this crown, Concordia. It was made for the day our two worlds are one. I have one crown on my head already, and it nearly ate me."))
         RemoveItem(12374)
         AddValue(InventoryItem(12348), 12348)
+        AddValue(InventoryItem(12521), 12521)
         SetQBit(QBit(111542))
         evt.ForPlayer(Players.All)
         SetAward(Award(408))
@@ -1629,7 +1632,13 @@ RegisterCanShowTopic(41802, function()
 end)
 
 RegisterGlobalEvent(41951, "My brother", function()
-    evt.SetMessage(NPCText(41950, "My brother is home. The real one, this time; he eats. He tells me there is to be a wedding on a cloud, to a queen I have never met. Go and make sure it happens, Crusaders. I am too old to be surprised twice."))
+    if IsQBitSet(QBit(111782)) then
+        evt.SetMessage(NPCText(41950, "My brother is home. The real one, this time; he eats. He tells me there is to be a wedding on a cloud, to a queen I have never met. Go and make sure it happens, Crusaders. I am too old to be surprised twice."))
+        return
+    end
+    evt.SetMessage(NPCText(41951, "My brother is home. The real one, this time; he eats. He tells me there is to be a wedding on a cloud, to a queen I have never met. Go and make sure it happens, Crusaders, and go in this: Shogun, an eastern warlord's armour that has stood in my hall since my grandfather's day. Nobody in the court could stand up in it. I am too old to be surprised twice."))
+    AddValue(InventoryItem(12554), 12554)
+    SetQBit(QBit(111782))
 end)
 RegisterCanShowTopic(41951, function()
     return IsQBitSet(QBit(111781))
@@ -2057,13 +2066,13 @@ end)
 
 RegisterGlobalEvent(43051, "Quest", function()
     if HasItem(12313) then
-        evt.SetMessage(NPCText(43051, "Thank the Gods! You've recovered the crystals. You are truly great adventurers. As a reward, take this. A wizard's house is full of things a wizard has stopped using."))
+        evt.SetMessage(NPCText(43051, "Thank the Gods! You've recovered the crystals. You are truly great adventurers. As a reward, take this: Galvanus, my experiment. The crystals in it turn a blow into spell points. My assistant tested it, until he resigned. Wear it; I have plenty of hammers."))
         RemoveItem(12313)
         SetQBit(QBit(112221))
         ClearQBit(QBit(112220))
         evt.ForPlayer(Players.All)
         AddValue(Experience, 3000)
-        evt.GiveItem(3, 0)
+        AddValue(InventoryItem(12559), 12559)
         return
     end
     if IsQBitSet(QBit(112220)) then
@@ -2821,8 +2830,9 @@ end)
 
 RegisterGlobalEvent(44155, "Quest", function()
     if (IsQBitSet(QBit(113065)) and IsQBitSet(QBit(111400))) then
-        evt.SetMessage(NPCText(44162, "Correct. You are truly a Drawkcab! Those of you who walk the inner way walk it now as Masters. Backwards, naturally."))
+        evt.SetMessage(NPCText(44162, "Correct. You are truly a Drawkcab! Those of you who walk the inner way walk it now as Masters. Backwards, naturally. Kai Wu's monastery sent this garb for whoever earned it: the Silent Lotus. Wear it the right way round; I did not, for a year."))
         SetQBit(QBit(113066))
+        AddValue(InventoryItem(12556), 12556)
         evt.ForPlayer(Players.All)
         AddValue(Experience, 9000)
         Xeen.promote("drawkcab")
@@ -2972,84 +2982,84 @@ end)
 
 RegisterGlobalEvent(44351, "Quest", function()
     if (Xeen.itemCount(12357) >= 5 and (Xeen.gemCount() >= 2)) then
-        evt.SetMessage(NPCText(44350, "Five ruby rocks and two gems. Give me an hour. There. Ruby. Mind the edge."))
+        evt.SetMessage(NPCText(44350, "Five ruby rocks and two gems. Give me an hour. There: a piece of Crimson armour, ruby in every plate. Which piece? Whichever the ruby wanted to be."))
         RemoveItem(12357)
         RemoveItem(12357)
         RemoveItem(12357)
         RemoveItem(12357)
         RemoveItem(12357)
         Xeen.payGems(2)
-        AddValue(InventoryItem(12540), 12540)
+        evt.GiveItem(5, 0, 12650 + evt.RandomBetween(1, 3), {enchant = true, identified = true})
         return
     end
     if Xeen.itemCount(12357) >= 5 then
         evt.SetMessage(NPCText(44351, "The rocks are fine. The fee is two gems, and you have the rocks."))
         return
     end
-    evt.SetMessage(NPCText(44352, "With 5 Ruby rocks I will make a weapon or piece of armor for you. The cost is 2 gems. The rocks are in the Gemstone Mines; I'm sorry, but you don't have enough Ruby rocks."))
+    evt.SetMessage(NPCText(44352, "With 5 Ruby rocks I will make a piece of armor for you. The cost is 2 gems. The rocks are in the Gemstone Mines; I'm sorry, but you don't have enough Ruby rocks."))
     SetQBit(QBit(113140))
     SetAutonote(4470)
 end)
 
 RegisterGlobalEvent(44352, "Quest", function()
     if (Xeen.itemCount(12358) >= 5 and (Xeen.gemCount() >= 4)) then
-        evt.SetMessage(NPCText(44353, "Five emerald rocks and four gems. Emerald steel never dulls. Neither does my invoice."))
+        evt.SetMessage(NPCText(44353, "Five emerald rocks and four gems. A piece of the Verdant Sovereign, then. Emerald steel never dulls. Neither does my invoice."))
         RemoveItem(12358)
         RemoveItem(12358)
         RemoveItem(12358)
         RemoveItem(12358)
         RemoveItem(12358)
         Xeen.payGems(4)
-        AddValue(InventoryItem(12541), 12541)
+        evt.GiveItem(5, 0, 12653 + evt.RandomBetween(1, 3), {enchant = true, identified = true})
         return
     end
     if Xeen.itemCount(12358) >= 5 then
         evt.SetMessage(NPCText(44354, "Rocks, yes. Gems, no. Four gems."))
         return
     end
-    evt.SetMessage(NPCText(44355, "With 5 Emerald rocks I will make a weapon or piece of armor for you. The cost is 4 gems. I'm sorry, but you don't have enough Emerald rocks. Come back when you do!"))
+    evt.SetMessage(NPCText(44355, "With 5 Emerald rocks I will make a piece of armor for you. The cost is 4 gems. I'm sorry, but you don't have enough Emerald rocks. Come back when you do!"))
     SetQBit(QBit(113140))
     SetAutonote(4470)
 end)
 
 RegisterGlobalEvent(44353, "Quest", function()
     if (Xeen.itemCount(12359) >= 5 and (Xeen.gemCount() >= 6)) then
-        evt.SetMessage(NPCText(44356, "Five sapphire rocks, six gems. Sapphire keeps you cool under fire. Literally. Don't test it on me."))
+        evt.SetMessage(NPCText(44356, "Five sapphire rocks, six gems. One piece of the Celestial Aegis. Sapphire keeps you cool under fire. Literally. Don't test it on me."))
         RemoveItem(12359)
         RemoveItem(12359)
         RemoveItem(12359)
         RemoveItem(12359)
         RemoveItem(12359)
         Xeen.payGems(6)
-        AddValue(InventoryItem(12542), 12542)
+        evt.GiveItem(5, 0, 12656 + evt.RandomBetween(1, 3), {enchant = true, identified = true})
         return
     end
     if Xeen.itemCount(12359) >= 5 then
         evt.SetMessage(NPCText(44357, "Six gems. Then we talk sapphire."))
         return
     end
-    evt.SetMessage(NPCText(44358, "With 5 Sapphire rocks I will make a weapon or piece of armor for you. The cost is 6 gems. I'm sorry, but you don't have enough Sapphire rocks. Come back when you do!"))
+    evt.SetMessage(NPCText(44358, "With 5 Sapphire rocks I will make a piece of armor for you. The cost is 6 gems. I'm sorry, but you don't have enough Sapphire rocks. Come back when you do!"))
     SetQBit(QBit(113140))
     SetAutonote(4470)
 end)
 
 RegisterGlobalEvent(44354, "Quest", function()
     if (Xeen.itemCount(12360) >= 5 and (Xeen.gemCount() >= 10)) then
-        evt.SetMessage(NPCText(44359, "Five diamonds, ten gems. Diamonds are forever. So was the wait. Here."))
+        evt.SetMessage(NPCText(44359, "Five diamonds, ten gems. A piece of the Adamantine Paragon. Diamonds are forever. So was the wait. Here."))
         RemoveItem(12360)
         RemoveItem(12360)
         RemoveItem(12360)
         RemoveItem(12360)
         RemoveItem(12360)
         Xeen.payGems(10)
-        AddValue(InventoryItem(12543), 12543)
+        evt.GiveItem(5, 0, 12659 + evt.RandomBetween(1, 3), {enchant = true, identified = true})
         return
     end
     if Xeen.itemCount(12360) >= 5 then
         evt.SetMessage(NPCText(44360, "Ten gems. Diamonds don't cut themselves."))
         return
     end
-    evt.SetMessage(NPCText(44361, "With 5 diamonds I can make a weapon or piece of armor for you. The cost is 10 gems. I'm sorry, but you don't have enough diamonds. Come back when you do!"))
+    evt.SetMessage(NPCText(44361, "With 5 diamonds I can make a piece of armor for you. The cost is 10 gems. I'm sorry, but you don't have enough diamonds. Come back when you do!"))
     SetQBit(QBit(113140))
     SetAutonote(4470)
 end)
@@ -3969,8 +3979,9 @@ RegisterGlobalEvent(46003, "Quest", function()
         return
     end
     if IsQBitSet(QBit(114521)) then
-        evt.SetMessage(NPCText(46002, "Quiet down there. Truly quiet. Those of you who ride and fight as knights: kneel. ... Rise, Champions of the Darkside. The rest of you: the Queen's thanks, and mine."))
+        evt.SetMessage(NPCText(46002, "Quiet down there. Truly quiet. Those of you who ride and fight as knights: kneel. ... Rise, Champions of the Darkside. The rest of you: the Queen's thanks, and mine. And take Dawnbringer from the armoury. The monks who made it meant it for the undead; the guard only ever used it to hold the cell door shut."))
         SetQBit(QBit(114522))
+        AddValue(InventoryItem(12550), 12550)
         evt.ForPlayer(Players.All)
         AddValue(Experience, 6000)
         Xeen.promote("dimitri")
@@ -7003,8 +7014,9 @@ XeenQuests.hooks["m35.lord_xeen"] = {
     once = 111706,
     run = function()
         SetQBit(QBit(111706))
+        AddValue(InventoryItem(12555), 12555)
         evt.PlaySoundName("xeen_vo_lord_xeen_death")
-        evt.SimpleMessage(NPCText(41769, "\"You have no idea what you have broken.\" Lord Xeen falls, and the face he wore at court, Prince Roland's, slides off him like wet paper."))
+        evt.SimpleMessage(NPCText(41769, "\"You have no idea what you have broken.\" Lord Xeen falls, and the face he wore at court, Prince Roland's, slides off him like wet paper. His plate, Dominion, stays standing a moment longer than he did."))
     end,
 }
 
@@ -7380,18 +7392,18 @@ XeenQuests.hooks["m38.way_up_water"] = {
 
 XeenQuests.hooks["m39.darkstone_key"] = {
     once = 111780,
-    elseText = function() return NPCText(41967, "An empty velvet cushion.") end,
+    elseText = function() return NPCText(41968, "An empty velvet cushion.") end,
     run = function()
         SetQBit(QBit(111780))
-        evt.SimpleMessage(NPCText(41966, "In the chest, on a velvet cushion: a key of black stone, cold as the bottom of a well. Darkstone Tower's."))
+        evt.SimpleMessage(NPCText(41967, "In the chest, on a velvet cushion: a key of black stone, cold as the bottom of a well. Darkstone Tower's."))
     end,
 }
 
 XeenQuests.hooks["m39.depths_door"] = {
     requires = function() return HasItem(12365) end,
-    failText = function() return NPCText(41952, "A stair leads down under the ruin, sealed with Sheltem's mark. Nothing you carry means anything to it.") end,
+    failText = function() return NPCText(41953, "A stair leads down under the ruin, sealed with Sheltem's mark. Nothing you carry means anything to it.") end,
     run = function()
-        evt.SimpleMessage(NPCText(41951, "The stair under the ruin is sealed with Sheltem's mark. The Cube of Power hums, and the mark goes out."))
+        evt.SimpleMessage(NPCText(41952, "The stair under the ruin is sealed with Sheltem's mark. The Cube of Power hums, and the mark goes out."))
     end,
 }
 
@@ -7399,51 +7411,51 @@ XeenQuests.hooks["m39.grate_bolt"] = {
     once = 117843,
     run = function()
         SetQBit(QBit(117843))
-        evt.StatusText(NPCText(41962, "You draw the bolt."))
+        evt.StatusText(NPCText(41963, "You draw the bolt."))
     end,
 }
 
 XeenQuests.hooks["m39.grate_bolted"] = {
     run = function()
-        evt.StatusText(NPCText(41963, "Bolted from the other side."))
+        evt.StatusText(NPCText(41964, "Bolted from the other side."))
     end,
 }
 
 XeenQuests.hooks["m39.lever_east"] = {
     once = 117842,
-    elseText = function() return NPCText(41961, "The lever won't budge.") end,
+    elseText = function() return NPCText(41962, "The lever won't budge.") end,
     elseStatus = true,
     run = function()
         SetQBit(QBit(117842))
-        evt.StatusText(NPCText(41960, "Far to the east, a wall grinds down into the floor."), 5)
+        evt.StatusText(NPCText(41961, "Far to the east, a wall grinds down into the floor."), 5)
     end,
 }
 
 XeenQuests.hooks["m39.lever_west"] = {
     once = 117841,
-    elseText = function() return NPCText(41959, "The lever won't budge.") end,
+    elseText = function() return NPCText(41960, "The lever won't budge.") end,
     elseStatus = true,
     run = function()
         SetQBit(QBit(117841))
-        evt.StatusText(NPCText(41958, "Far to the west, a wall grinds down into the floor."), 5)
+        evt.StatusText(NPCText(41959, "Far to the west, a wall grinds down into the floor."), 5)
     end,
 }
 
 XeenQuests.hooks["m39.plaque_nine"] = {
     run = function()
-        evt.SimpleMessage(NPCText(41955, "The message on the plaque reads: Nine is the time."))
+        evt.SimpleMessage(NPCText(41956, "The message on the plaque reads: Nine is the time."))
     end,
 }
 
 XeenQuests.hooks["m39.pyramid"] = {
     run = function()
-        evt.SimpleMessage(NPCText(41964, "Its light is out. Its twin stands outside the gate."))
+        evt.SimpleMessage(NPCText(41965, "Its light is out. Its twin stands outside the gate."))
     end,
 }
 
 XeenQuests.hooks["m39.roland"] = {
     once = 111781,
-    elseText = function() return NPCText(41969, "An empty stasis coffin, still faintly cold.") end,
+    elseText = function() return NPCText(41970, "An empty stasis coffin, still faintly cold.") end,
     run = function()
         SetQBit(QBit(111781))
         AddValue(InventoryItem(12372), 12372)
@@ -7454,7 +7466,7 @@ XeenQuests.hooks["m39.roland"] = {
         evt.ForPlayer(Players.All)
         AddValue(Experience, 40000)
         evt.MoveNPC(4405, 4201)
-        evt.SimpleMessage(NPCText(41968, "The coffin's lid slides back and a man sits up, blinking. \"Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding. And take Destiny, my blade. I shall carry flowers from now on.\""))
+        evt.SimpleMessage(NPCText(41969, "The coffin's lid slides back and a man sits up, blinking. \"Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding. And take Destiny, my blade. I shall carry flowers from now on.\""))
     end,
 }
 
@@ -7462,26 +7474,26 @@ XeenQuests.hooks["m39.shaft_arrival"] = {
     once = 117846,
     run = function()
         SetQBit(QBit(117846))
-        evt.StatusText(NPCText(41965, "You climb down through smoke and rubble to the floor of what was Castle Alamar."), 6)
+        evt.StatusText(NPCText(41966, "You climb down through smoke and rubble to the floor of what was Castle Alamar."), 6)
     end,
 }
 
 XeenQuests.hooks["m39.skull_door"] = {
     requires = function() return HasItem(12365) end,
-    failText = function() return NPCText(41957, "The skull says, \"Access denied! You do not have the proper I.D.\"") end,
+    failText = function() return NPCText(41958, "The skull says, \"Access denied! You do not have the proper I.D.\"") end,
     run = function()
         SetQBit(QBit(117845))
-        evt.SimpleMessage(NPCText(41956, "The skull sees the Cube of Power and says, \"Access granted.\""))
+        evt.SimpleMessage(NPCText(41957, "The skull sees the Cube of Power and says, \"Access granted.\""))
     end,
 }
 
 XeenQuests.hooks["m39.statue"] = {
     once = 117840,
-    elseText = function() return NPCText(41954, "The statue says nothing more. Alamar has had his say.") end,
+    elseText = function() return NPCText(41955, "The statue says nothing more. Alamar has had his say.") end,
     elseStatus = true,
     run = function()
         SetQBit(QBit(117840))
-        evt.SimpleMessage(NPCText(41953, "The statue speaks as you approach: Not only is Alamar a wise and just ruler, Alamar is sporting, as well. Alamar graciously grants clever opponents a chance to defeat him by leaving hints and clues. But know this: Alamar takes pleasure in the failure of his opponents, especially when they come close to success. And you WILL fail."))
+        evt.SimpleMessage(NPCText(41954, "The statue speaks as you approach: Not only is Alamar a wise and just ruler, Alamar is sporting, as well. Alamar graciously grants clever opponents a chance to defeat him by leaving hints and clues. But know this: Alamar takes pleasure in the failure of his opponents, especially when they come close to success. And you WILL fail."))
     end,
 }
 
@@ -8689,9 +8701,12 @@ XeenQuests.hooks["q-c3.vault_door"] = {
 
 XeenQuests.hooks["q-c4.clan_master"] = {
     once = 112081,
+    failStatus = true,
+    elseStatus = true,
     run = function()
         SetQBit(QBit(112081))
-        evt.StatusText(NPCText(42705, "The clan master falls. You have dishonored the Ninjas by entering the Pagoda. They surely will not return to reclaim it."), 6)
+        AddValue(InventoryItem(12552), 12552)
+        evt.StatusText(NPCText(42705, "The clan master falls. You have dishonored the Ninjas by entering the Pagoda. They surely will not return to reclaim it. His helm, Kabuto, rolls to a stop at your feet, still scowling."), 6)
     end,
 }
 
@@ -9325,12 +9340,35 @@ XeenQuests.hooks["q-d12.camp"] = {
         SetQBit(QBit(113242))
         SetQBit(QBit(113243))
         AddValue(Gold, 800)
+        XeenQuests.hook("q-d12.warbound")
         evt.SimpleMessage(NPCText(44605, "Smoke rises into the sky as you put the camp to the torch. Among the ashes, the tribe's small hoard of gold."))
     end,
 }
 
 XeenQuests.hooks["q-d12.sardaj"] = {
     run = function()
+    end,
+}
+
+XeenQuests.hooks["q-d12.warbound"] = {
+    once = 113246,
+    requires = function() return IsQBitSet(QBit(113242)) end,
+    failStatus = true,
+    elseStatus = true,
+    run = function()
+        SetQBit(QBit(113246))
+        AddValue(InventoryItem(12558), 12558)
+        evt.StatusText(NPCText(44608, "Yog's chainmail, Warbound, lies where he left it. It is very heavy, and somehow still angry."), 6)
+    end,
+}
+
+XeenQuests.hooks["q-d12.yog"] = {
+    once = 113242,
+    run = function()
+        SetQBit(QBit(113242))
+        SetQBit(QBit(113243))
+        XeenQuests.hook("q-d12.warbound")
+        evt.StatusText(NPCText(44607, "Yog falls with a roar that the whole vale hears."), 5)
     end,
 }
 

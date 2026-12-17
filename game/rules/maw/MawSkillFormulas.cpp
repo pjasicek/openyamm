@@ -171,9 +171,10 @@ bool mawIsSharedCostSkill(const std::string &canonicalSkill, bool hybridClass)
     static const std::array<const char *, 8> Weapons = {
         "Staff", "Sword", "Dagger", "Axe", "Spear", "Bow", "Mace", "Blaster",
     };
-    static const std::array<const char *, 12> Magic = {
+    static const std::array<const char *, 16> Magic = {
         "FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic",
-        "LightMagic", "DarkMagic", "ArcaneMagic", "DarkElfAbility", "VampireAbility",
+        "LightMagic", "DarkMagic", "ArcaneMagic", "DarkElfAbility", "VampireAbility", "Hellfire", "Void", "Brood",
+        "Dominion",
     };
 
     if (std::find(Magic.begin(), Magic.end(), canonicalSkill) != Magic.end())

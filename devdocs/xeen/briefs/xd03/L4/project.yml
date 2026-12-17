@@ -32,11 +32,11 @@ neighbours:
   - id: exit:x1_shaft
     to: xeen_x1.odm
     kind: door
-    arrival: [-1024, 17565, 1500]
+    arrival: [-1024, 17565, 1436]
     arrival_hint: "On the hilltop north of Vertigo, in front of the Clan King's shaft head (X1 thing:shaft_head, face at y 17965), facing away from it."
     direction: 270
     condition: {qbit: escape_shaft_open}
-    notes: "X1 (Vertigo Meadows): the Clan King's escape shaft, a counterweight cage up to the hills; arrival 400 south of the shaft head's face (ground about 1469 on a slope). It runs only after the party has thrown its lever in the King's hoard (set:escape_shaft); from then on the shaft head on X1 is a direct way down to the hall."
+    notes: "X1 (Vertigo Meadows): the Clan King's escape shaft, a counterweight cage up to the hills; arrival 400 south of the shaft head's face, 28 over its apron (F101, 2026-12-17: the ground before the shaft is level at 1408). It runs only after the party has thrown its lever in the King's hoard (set:escape_shaft); from then on the shaft head on X1 is a direct way down to the hall."
 qbits:
   clan_king_slain: 110030
   escape_shaft_open: 110031

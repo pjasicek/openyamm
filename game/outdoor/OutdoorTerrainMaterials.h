@@ -2,7 +2,9 @@
 
 #include "engine/AssetFileSystem.h"
 #include "game/maps/OutdoorTerrainTiles.h"
+#include "game/outdoor/OutdoorGeometryUtils.h"
 #include "game/outdoor/OutdoorMapData.h"
+#include "game/outdoor/OutdoorTerrainFloorCover.h"
 #include "game/render/LiquidKind.h"
 #include "game/render/TerrainMaterialConfig.h"
 #include "game/render/TerrainMaterialSet.h"
@@ -14,6 +16,7 @@
 #include <array>
 #include <limits>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <string>
 #include <vector>
@@ -43,6 +46,16 @@ public:
         uint32_t landIndexCount = 0;
         uint32_t seabedIndexCount = 0;
         uint32_t waterIndexCount = 0;
+        // After those, the terrain a floor covers in its plane (OutdoorTerrainFloorCover.h), one range per floor:
+        // drawn only while that floor is hidden (drawnCovered, updateCoveredTerrain).
+        struct CoveredRange
+        {
+            uint32_t floor = 0;
+            uint32_t firstIndex = 0;
+            uint32_t indexCount = 0;
+        };
+        std::vector<CoveredRange> coveredRanges;
+        std::vector<std::pair<uint32_t, uint32_t>> drawnCovered;
         float seabedTop = -std::numeric_limits<float>::max();
         bx::Vec3 boundsMin = {0.0f, 0.0f, 0.0f};
         bx::Vec3 boundsMax = {0.0f, 0.0f, 0.0f};
@@ -57,15 +70,20 @@ public:
         float maximumDeviation = 0.0f;
         float meanLandDeviation = 0.0f;
         size_t gpuBytes = 0;
+        // Rendered triangles a floor covers in its plane: wholly (left out) and in part (clipped).
+        uint32_t coveredTriangles = 0;
+        uint32_t clippedTriangles = 0;
     };
 
     // Takes ownership of all programs, including on initialization failure: blended and single-material
     // (SINGLE_MATERIAL), each without and with mesh sun shadows, and the optional depth pre-pass (TERRAIN_DEPTH_ONLY;
     // invalid: none). renderedWater: the water renderer draws the terrain water, so a map with a shore gets a seabed
-    // and depth-faded water planes.
+    // and depth-faded water planes. propFootprints: the decorations standing on the terrain, under which the drawn
+    // land yields to the native triangles (propYield).
     bool initialize(const Engine::AssetFileSystem &assets, const OutdoorMapData &map,
         const OutdoorTerrainMaterialConfig &config, const std::array<OutdoorTerrainTile, 256> &tiles,
-        uint32_t subdivision, const OutdoorLightingData *pBakedLighting, bool renderedWater,
+        uint32_t subdivision, const std::vector<OutdoorTerrainPropFootprint> &propFootprints,
+        const OutdoorLightingData *pBakedLighting, bool renderedWater,
         bgfx::ProgramHandle program, bgfx::ProgramHandle shadowProgram, bgfx::ProgramHandle singleProgram,
         bgfx::ProgramHandle singleShadowProgram, bgfx::ProgramHandle depthProgram, std::string &error);
     void shutdown(bool destroyResources = true);
@@ -84,6 +102,11 @@ public:
     float smoothing() const
     {
         return m_smoothing;
+    }
+    // Where the smoothing yields to the props (D-253); the grass reads it to stand on the same drawn land.
+    const OutdoorTerrainPropYield &propYield() const
+    {
+        return m_propYield;
     }
     // The drawn terrain's height at a world position (the smoothed surface with its beach and seabed), interpolated
     // between mesh vertices; for things resting on the visible ground.
@@ -128,6 +151,9 @@ public:
     // specularStrength: the restrained sun and point-light highlight on smooth and wet ground (0: none).
     void bind(const OutdoorLightingData *pBakedLighting, bool directSun, bool antiTiling,
         bgfx::TextureHandle foliage, const std::array<float, 8> &foliageParams, float specularStrength) const;
+    // The terrain the floors cover comes back while a floor is hidden (an event, a moving or breakable BModel): the
+    // ranges drawn are decided again only when the revision changes (outdoorSurfaceVisualRevision), never per frame.
+    void updateCoveredTerrain(uint64_t revision, const std::function<bool(const OutdoorTerrainFloor &)> &hidden);
     // Binds what the depth pre-pass reads to leave out the cut pixels: the cells and the shore with its uniform (the
     // liquid edge coverage at stage 4 is the water renderer's).
     void bindDepth() const;
@@ -161,9 +187,13 @@ private:
     }
 
     std::vector<Chunk> m_chunks;
+    // The floors that cover terrain (the chunks' coveredRanges index them) and the revision the drawn ranges are for.
+    std::vector<OutdoorTerrainFloor> m_floors;
+    uint64_t m_coveredRevision = std::numeric_limits<uint64_t>::max();
     Stats m_stats;
     int m_mapCells = OutdoorMapData::TerrainWidth;
     float m_smoothing = 0.0f;
+    OutdoorTerrainPropYield m_propYield;
     // The mesh vertices' heights, side x side rows from the map's north-west corner, spacing apart.
     std::vector<float> m_renderedHeights;
     int m_renderedSide = 0;

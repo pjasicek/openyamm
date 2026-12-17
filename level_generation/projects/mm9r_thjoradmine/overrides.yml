@@ -191,3 +191,11 @@ textures:
 treasure:
   avoid_near:
     - {name: Ebora, radius: 1200}
+# MM9 monster routes our walkers cannot join, accepted (dungeon/audit.py rail_breaks; rail_check.py 2026-12-17)
+rail_breaks_explained:
+  AITrk47>AITrk53: AITrk53 is the strip along the cave's east wall where the mine bins Bin5 and Bin10 stand (solid, box colliders since F5); its centre lies inside Bin10
+# Walking surfaces MM9 left out, where its rails crossed (rail_check 2026-12-17; floors.walk_ramps, native corners):
+# the dirt slope up from the lower cave (x 7537-7946) starts 21 over the 20-high step at its foot, and the
+# monsters' walk check traced into that lip (AITrk569>AITrk568); a wedge at the slope's grade, its foot buried 5
+walk_ramps:
+  cave_slope_foot: [[7537, 5449, -2852], [7946, 5449, -2852], [7946, 5489, -2826], [7537, 5489, -2826]]

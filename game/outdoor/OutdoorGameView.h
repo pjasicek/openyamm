@@ -343,6 +343,8 @@ private:
         bx::Vec3 boundsMax = {0.0f, 0.0f, 0.0f};
         bool hasBounds = false;
         bool translucent = false;
+        // The face's back is culled unless its texture is see-through (OutdoorBModelFace::backCulled).
+        bool backCulled = false;
         uint16_t lightmapPageIndex = 0xffff;
     };
 
@@ -366,6 +368,9 @@ private:
         uint16_t height = 0;
         std::vector<uint32_t> frameLengthTicks;
         std::vector<bool> frameHasPartialAlphaPixels;
+        // A frame has see-through texels (a fence, a grate): its faces are drawn from both sides whatever the world's
+        // backFaceCulling.
+        bool seeThrough = false;
         uint32_t animationLengthTicks = 0;
     };
 
@@ -395,6 +400,8 @@ private:
         uint16_t lightmapPageIndex = 0xffff;
         bool usesStaticLighting = false;
         bool waterSurface = false;
+        // Its faces' backs are culled (world.yml backFaceCulling).
+        bool backCulled = false;
     };
 
     struct BModelWorldRenderFace

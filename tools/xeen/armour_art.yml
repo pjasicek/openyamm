@@ -92,6 +92,15 @@ sets:
      armor: {icon: item758.png, doll: xeensapphirearmor},
      helm: {icon: item759.png, doll: xeensapphirehelmet},
      boots: {icon: item760.png, doll: xeensapphireboots}}
+  # Sets 21-22 (delivered 2026-12-17, U-24): Diamond (Adamantine Paragon) and Volcanin, the ladder's end.
+  - {n: 21, folder: 21_diamond,
+     armor: {icon: item761.png, doll: xeendiamondarmor},
+     helm: {icon: item762.png, doll: xeendiamondhelmet},
+     boots: {icon: item763.png, doll: xeendiamondboots}}
+  - {n: 22, folder: 22_volcanin,
+     armor: {icon: item764.png, doll: xeenvolcaninarmor_},
+     helm: {icon: item765.png, doll: xeenvolcaninhelmet_},
+     boots: {icon: item766.png, doll: xeenvolcaninboots_}}
 # The second delivery (DECISIONS U-21; boxes and cloak placement D-247): one inventory icon per item, fitted into its
 # kind's box (armour_art.py ICON_BOX); cloaks and belts also their doll layers v1-v5 (`doll`: the file prefix). Ids:
 # gauntlets 12700, small shields 12710, large shields 12720, cloaks 12730, belts 12740, rings 12750, amulets 12760,
@@ -192,3 +201,25 @@ accessories:
   - {id: 12822, kind: naginata, folder: naginatas, icon: xeenrelic_tranquility.png}
   - {id: 12823, kind: staff, folder: staves, icon: xeenrelic_cataclysm.png}
   - {id: 12500, kind: slayer_sword, folder: xeen_slayer_sword, icon: xeenartifact_xeenslayersword.png}
+# The fourth delivery (DECISIONS U-24, D-255): the two-handed maces 12790-12793 and their artifact and relic
+# (Dawnbringer 12550, The Many-Jawed King 12551); the artifact armour, helms and boots 12552-12561 and Concordia over
+# 12521 are worn pieces with doll layers like the ladder's (`doll`: the file prefix before v1 ... v5[a]).
+  - {id: 12790, kind: great_mace, folder: great_maces, icon: xeengreatmace.png}
+  - {id: 12791, kind: great_mace, folder: great_maces, icon: xeenheavymorningstar.png}
+  - {id: 12792, kind: great_mace, folder: great_maces, icon: xeendwarvenpulverizer.png}
+  - {id: 12793, kind: great_mace, folder: great_maces, icon: xeensovereigngreatmace.png}
+  - {id: 12550, kind: great_mace, folder: great_maces, icon: xeenartifact_dawnbringer.png}
+  - {id: 12551, kind: great_mace, folder: great_maces, icon: xeenrelic_themanyjawedking.png}
+  - {id: 12552, kind: helm, folder: artifact_armour/kabuto, icon: xeenartifact_kabuto.png, doll: xeenkabuto_}
+  - {id: 12521, kind: helm, folder: artifact_armour/concordia, icon: xeenartifact_concordia.png, doll: xeenconcordia_}
+  - {id: 12553, kind: helm, folder: artifact_armour/paradox, icon: xeenrelic_paradox.png, doll: xeenparadox_}
+  - {id: 12554, kind: armor, folder: artifact_armour/shogun, icon: xeenartifact_shogun.png, doll: xeenshogun_}
+  - {id: 12555, kind: armor, folder: artifact_armour/dominion, icon: xeenrelic_dominion.png, doll: xeendominion_}
+  - {id: 12556, kind: armor, folder: artifact_armour/silent_lotus_garb, icon: xeenartifact_silentlotusgarb.png,
+     doll: xeensilentlotusgarb_}
+  - {id: 12557, kind: armor, folder: artifact_armour/midnight_pharaoh, icon: xeenrelic_midnightpharaoh.png,
+     doll: xeenmidnightpharaoh_}
+  - {id: 12558, kind: armor, folder: artifact_armour/warbound, icon: xeenrelic_warbound.png, doll: xeenwarbound_}
+  - {id: 12559, kind: armor, folder: artifact_armour/galvanus, icon: xeenartifact_galvanus.png, doll: xeengalvanus_}
+  - {id: 12560, kind: boots, folder: artifact_armour/zephyr, icon: xeenartifact_zephyr.png, doll: xeenzephyr_}
+  - {id: 12561, kind: boots, folder: artifact_armour/permafrost, icon: xeenrelic_permafrost.png, doll: xeenpermafrost_}

@@ -1,0 +1,10 @@
+A huge brown bear sniffing the air and huffing: two deep snorting huffs through the nose followed by a low rumbling warning growl, calm but powerful. One isolated close game sound, dry, no music, no human voice.
+
+kind: sfx
+duration: 1.5
+loop: false
+variants: 5
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 35
+loudness_db: -10

@@ -82,6 +82,10 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 82	1	16	100	1	x	58	-63	backdoll	lzf2bod	none	lzf2lhd	lzf2lhu	lzf2lho	lzf2rhb	none	lzf2lhu	lzf2rhd	lzf2rhu	lzf2-	0	0	8046	11	Lizardfolk female 2	mm8
 83	2	20	7	1	x	48	-54	backdol3	mnf1bod	none	mnf1lhd	mnf1lhu	mnf1lho	mnf1rhb	none	mnf1lhu	mnf1rhd	mnf1rhu	mnf1-	0	0	8047	3	Minotaur female	mm8
 84	2	20	5	1	x	48	-54	backdol3	mnf2bod	none	mnf2lhd	mnf2lhu	mnf2lho	mnf2rhb	none	mnf2lhu	mnf2rhd	mnf2rhu	mnf2-	0	0	8048	3	Minotaur elder female	mm8
+85	0	16	97	0	x	26	-32	backdolm	lzm3bod	none	lzm3lhd	lzm3lhu	lzm3lho	lzm3rhb	none	lzm3lhu	lzm3rhd	lzm3rhu	lzm3-	0	0	8049	11	Lizardfolk male 3	mm8
+86	1	16	99	1	x	58	-47	backdolm	lzf3bod	none	lzf3lhd	lzf3lhu	lzf3lho	lzf3rhb	none	lzf3lhu	lzf3rhd	lzf3rhu	lzf3-	0	0	8051	11	Lizardfolk female 3	mm8
+87	0	16	98	0	x	25	-36	backdoll	lzm4bod	none	lzm4lhd	lzm4lhu	lzm4lho	lzm4rhb	none	lzm4lhu	lzm4rhd	lzm4rhu	lzm4-	0	0	8050	11	Lizardfolk male 4	mm8
+88	1	16	100	1	x	58	-52	backdoll	lzf4bod	none	lzf4lhd	lzf4lhu	lzf4lho	lzf4rhb	none	lzf4lhu	lzf4rhd	lzf4rhu	lzf4-	0	0	8052	11	Lizardfolk female 4	mm8
 9001	0	4	90	0	x	29	-34	backdolm	9pc01bod	none	pc05LHo	pc05LHu	pc05LHu	pc05RHb	pc07lwp1	pc05lhu	pc05RHd	pc05RHu	9pc01-	0	0	9101	0	MM9 PC01 human male (body pc05bod)	mm9
 9002	1	16	81	1	x	60	-47	backdoll	9pc02bod	none	pc02LHd	pc02LHu	pc02LHo	pc02RHb	pc18la2b	pc02lhu	pc02RHd	pc02RHu	9pc02-	0	0	9102	0	MM9 PC02 human female (body pc02bod)	mm9
 9003	0	4	89	0	x	29	-34	backdolm	9pc03bod	none	pc07LHo	pc07LHu	pc07LHu	pc07RHb	pc07lwp1	pc07lhu	pc07RHd	pc07RHu	9pc03-	0	0	9103	0	MM9 PC03 human male (body pc07bod)	mm9

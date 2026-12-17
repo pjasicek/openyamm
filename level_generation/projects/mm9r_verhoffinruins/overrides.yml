@@ -14,6 +14,13 @@ map:
                                       # hall's floor 148 times for 500 LT² less floor under other rooms (2026-11-08)
   swim: true                          # MM9's water volumes, swum and dived in (scene water_volumes, dungeon/water.py):
                                       # the crevasse and the pit non-solid over their beds, the trap water a volume
+# MM9 monster routes our path map breaks that the map accepts (dungeon/audit.py rail_breaks): the flooded pit's bed
+# (OUTSKPWIUT at -655, the water's top at -453) is crossed by MM9's rails between rocks 41-61 high; our monsters do not
+# walk a pit bed under 200 of water, and its rocks are over their 40-unit step (2026-12-17, pin 015's rail sweep).
+rail_breaks_explained:
+  AITrk228>AITrk77: flooded pit bed (-655, water to -453) up the rocks to the west ramp's foot; underwater route
+  AITrk244>AITrk243: flooded pit bed (-655) between two rocks 41 high under the torture wing; underwater route
+  AITrk259>AITrk228: flooded pit bed (-614 to -655 rocks, steps 41 and 61) under the west ramp; underwater route
 models:
   # --- MM9 rotating double doors with a UserPortal: one rotating mover per leaf, a click toggles the pair
   DoubleDoorL1: {group: DD1, motion: rotate, doorway: true, portal: DoubleDoorPortal1}

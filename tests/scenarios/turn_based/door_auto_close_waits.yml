@@ -1,0 +1,32 @@
+# Pins 012/138 (p11), ruling Q2: an open door's auto-close countdown (a scene mover's auto_close_seconds, MM9's
+# CloseWaitTime) runs on game time, so it waits while turn-based combat stops the clock and the door does not shut while
+# a turn is planned. Beethoven's door 1 (Door10's first leaf) closes 3 s after it opens; in turn-based mode it stays open
+# 8 s, and closes once real time runs again.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/turn_based/door_auto_close_waits.yml --scenario-no-color
+id: turn_based.door_auto_close_waits
+title: "Turn-based: a door's auto-close countdown waits while the clock is stopped"
+world: mm9
+mode: faithful
+tags: [turn_based, doors, mm9, regression]
+steps:
+  - new_game_flow: {start_map: beethoven.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 0.5}
+  - spawn_actor: {monster_id: 9131, near_party: true}
+  - console: {line: "actor immobile last on"}
+  - press_action: combat
+  - advance_runtime: {seconds: 1}
+  - assert: {turn_based: {active: true}}
+  - lua_event: {source: 'evt.SetDoorState(1, 0)'}
+  - advance_runtime: {seconds: 3}
+  - play_lua: {source: 'if door_state(1) ~= "open" then error("door 1 did not open: " .. door_state(1)) end'}
+  # Twice its 3 s with the clock stopped: still open.
+  - advance_runtime: {seconds: 6}
+  - assert: {turn_based: {active: true}}
+  - play_lua: {source: 'if door_state(1) ~= "open" then error("door 1 shut in turn-based mode: " .. door_state(1)) end'}
+  # Real time again: the countdown runs on and the door shuts.
+  - press_action: combat
+  - advance_runtime: {seconds: 1}
+  - assert: {turn_based: {active: false}}
+  - advance_runtime: {seconds: 5}
+  - play_lua: {source: 'if door_state(1) == "open" then error("door 1 stayed open in real time") end'}

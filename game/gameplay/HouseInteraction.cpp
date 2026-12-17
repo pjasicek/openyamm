@@ -1524,9 +1524,10 @@ std::vector<HouseActionOption> buildHouseActionOptions(
         if (houseEntry.templeCanHeal
             && (pParty == nullptr || activeMemberNeedsTempleHealing(*pParty, houseEntry)))
         {
+            const int healPrice = templeHealCost(houseEntry, pMember);
             options.push_back(makeOption(
                 HouseActionId::TempleHeal,
-                Engine::tr("Heal {price} gold", {{"price", templeHealCost(houseEntry, pMember)}}),
+                healPrice > 0 ? Engine::tr("Heal {price} gold", {{"price", healPrice}}) : Engine::tr("Heal (free)"),
                 isHouseOpenNow,
                 closedReason
             ));
@@ -1541,7 +1542,7 @@ std::vector<HouseActionOption> buildHouseActionOptions(
                 closedReason
             ));
         }
-        if (houseEntry.serviceCanLearnSkills)
+        if (houseEntry.serviceCanLearnSkills && !houseEntry.teachesNothing)
         {
             options.push_back(makeOption(
                 HouseActionId::OpenLearnSkillsMenu,
@@ -1697,7 +1698,7 @@ std::vector<HouseActionOption> buildHouseActionOptions(
                 HouseActionId::TrainingResetTalents, Engine::tr("Forget talents (free)"), isHouseOpenNow,
                 closedReason));
         }
-        if (houseEntry.serviceCanLearnSkills)
+        if (houseEntry.serviceCanLearnSkills && !houseEntry.teachesNothing)
         {
             options.push_back(makeOption(
                 HouseActionId::OpenLearnSkillsMenu,
@@ -1746,8 +1747,10 @@ std::vector<HouseActionOption> buildHouseActionOptions(
             isHouseOpenNow,
             closedReason
         ));
-        // MM6-MM8 shops always teach; a world vendor (MM9's) teaches when its table lists skills.
-        if (houseEntry.vendorStockProfile == VendorStockProfile::None || !houseEntry.offeredSkills.empty())
+        // MM6-MM8 shops teach unless their skill cell says none; a world vendor (MM9's) teaches when its table lists
+        // skills.
+        if (!houseEntry.teachesNothing
+            && (houseEntry.vendorStockProfile == VendorStockProfile::None || !houseEntry.offeredSkills.empty()))
         {
             options.push_back(makeOption(
                 HouseActionId::OpenLearnSkillsMenu,

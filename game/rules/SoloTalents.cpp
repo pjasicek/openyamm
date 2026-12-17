@@ -23,8 +23,9 @@ const SoloTalentTable *g_pSoloTalentTable = nullptr;
 constexpr std::array<const char *, 8> MeleeSkills = {
     "Sword", "Axe", "Mace", "Dagger", "Spear", "Staff", "Unarmed", "Armsmaster"};
 constexpr std::array<const char *, 1> RangedSkills = {"Bow"};
-constexpr std::array<const char *, 11> CasterSkills = {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic",
-    "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic", "Summoning"};
+constexpr std::array<const char *, 15> CasterSkills = {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic",
+    "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic", "Summoning", "Hellfire", "Void",
+    "Brood", "Dominion"};
 constexpr std::array<const char *, 1> CommandSkills = {"Summoning"};
 
 template <size_t N>

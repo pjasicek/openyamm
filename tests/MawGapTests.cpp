@@ -2150,6 +2150,52 @@ TEST_CASE("MAW Legendary 17 on missiles and spells, 18 and 22 against hits (L4.1
     CHECK(taken(crowd) == doctest::Approx(base * std::pow(0.97, 5)).epsilon(0.03));
 }
 
+TEST_CASE("MAW honours item_effects physical_damage_taken_pct and the immunity flags (Xeen's Dominion, D-255)")
+{
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData());
+    const CombatRules &combat = rules.gameRules().combat;
+    Character member;
+    member.level = 20;
+    member.maxHealth = 500;
+    member.health = 500;
+    const auto taken = [&](const Character &target, CombatDamageType type)
+    {
+        CharacterDamageHit hit;
+        hit.amount = 100;
+        hit.type = type;
+        hit.pCharacter = &target;
+        hit.monsterAttack = true;
+        hit.attackerLevel = 20;
+        hit.attackerFacts.level = 20;
+        hit.attackerFacts.familyLevel = 20;
+        hit.attackerFacts.tier = 2;
+        hit.attackerFacts.attack1Damage = 100;
+        std::mt19937 rng(9);
+        hit.pRng = &rng;
+        return combat.damageToCharacter(hit);
+    };
+    const int base = taken(member, CombatDamageType::Physical);
+    REQUIRE(base > 20);
+
+    ItemContentEffect dominion;
+    dominion.physicalDamageTakenPercent = -25;
+    dominion.flags = {"CurseImmunity", "DeathImmunity", "EradicationImmunity"};
+    Character warded = member;
+    ItemEnchantRuntime::applyContentEffect(dominion, warded, WeaponDamageScope::AllAttacks);
+    CHECK(taken(warded, CombatDamageType::Physical) == doctest::Approx(base * 0.75).epsilon(0.03));
+    CHECK_EQ(taken(warded, CombatDamageType::Fire), taken(member, CombatDamageType::Fire));
+    CHECK(warded.magicalConditionImmunities.test(size_t(CharacterCondition::Cursed)));
+    CHECK(warded.magicalConditionImmunities.test(size_t(CharacterCondition::Dead)));
+    CHECK(warded.magicalConditionImmunities.test(size_t(CharacterCondition::Eradicated)));
+
+    // MM9's PhysicalDamageReduction3Percent goes through the same multiplier, so it now acts under MAW too.
+    ItemContentEffect mm9;
+    mm9.flags = {"PhysicalDamageReduction3Percent"};
+    Character mm9Wearer = member;
+    ItemEnchantRuntime::applyContentEffect(mm9, mm9Wearer, WeaponDamageScope::AllAttacks);
+    CHECK(taken(mm9Wearer, CombatDamageType::Physical) == doctest::Approx(base * 0.97).epsilon(0.02));
+}
+
 TEST_CASE("Carnage bows shoot exploding fire arrows; MAW's share their damage where they strike (D.5)")
 {
     REQUIRE_MESSAGE(OpenYAMM::Tests::regressionGameDataLoaded(), OpenYAMM::Tests::regressionGameDataFailure().c_str());

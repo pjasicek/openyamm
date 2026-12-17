@@ -1,7 +1,8 @@
 import unittest
 
-from bake_geometry import (face_basis, group_coplanar_faces, newell_normal, pack_lightmap_charts,
-                           plane_chart_basis, rle_bgra, terrain_triangles_on_floors)
+from bake_geometry import (chart_basis, chart_size, convex_hull_2d, covering_faces, face_basis, group_coplanar_faces, newell_normal,
+                           pack_lightmap_charts, plane_chart_basis, rle_bgra, strictly_inside,
+                           terrain_triangles_on_floors)
 
 
 class FaceBasisTests(unittest.TestCase):
@@ -27,6 +28,82 @@ class FaceBasisTests(unittest.TestCase):
         self.assertGreater(axis_u[0] * axis_v[1] - axis_u[1] * axis_v[0], 0)
         axis_u, axis_v = face_basis([(0, 0, 0), (0, 2, 0), (2, 0, 0)])
         self.assertLess(axis_u[0] * axis_v[1] - axis_u[1] * axis_v[0], 0)
+
+
+class ThinFaceChartTests(unittest.TestCase):
+    # Pin 100, MM8 out06 (06n_magic_N face 1): the 45-degree plinth top, 16 units deep along y between the wall and the
+    # plinth edge, 11.3 units across.
+    STRIP = [(7424, -10688, 112), (7424, -10704, 112), (7696, -10432, 112), (7680, -10432, 112),
+             (7616, -10496, 112), (7488, -10624, 112)]
+
+    @staticmethod
+    def coords(points, basis):
+        return [tuple(sum(p[k] * axis[k] for k in range(3)) for axis in basis) for p in points]
+
+    def test_convex_hull_drops_collinear_corners(self):
+        hull = convex_hull_2d([(0, 0), (1, 0), (2, 0), (2, 2), (0, 2), (1, 1)])
+        self.assertEqual(hull, [(0.0, 0.0), (2.0, 0.0), (2.0, 2.0), (0.0, 2.0)])
+
+    def test_thin_diagonal_strip_lies_along_its_chart(self):
+        axis_u, axis_v = chart_basis(self.STRIP)
+        coords = self.coords(self.STRIP, (axis_u, axis_v))
+        spans = sorted(max(c[k] for c in coords) - min(c[k] for c in coords) for k in range(2))
+        self.assertAlmostEqual(spans[0], 16 / 2 ** 0.5, places=3)
+        self.assertAlmostEqual(spans[1], 272 * 2 ** 0.5, places=3)
+        # A texel centre lies inside it at the producer's 32 units per texel.
+        self.assertEqual(chart_size(coords, 32), (14, 4))
+
+    def test_chart_basis_keeps_plane_and_winding(self):
+        for points in (self.STRIP, list(reversed(self.STRIP))):
+            face_u, face_v = face_basis(points)
+            axis_u, axis_v = chart_basis(points)
+            cross = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+            for value, expected in zip(cross(axis_u, axis_v), cross(face_u, face_v)):
+                self.assertAlmostEqual(value, expected)
+
+    def test_rectangle_keeps_an_edge_aligned_chart(self):
+        rectangle = [(0, 0, 0), (100, 0, 0), (100, 0, 40), (0, 0, 40)]
+        coords = self.coords(rectangle, chart_basis(rectangle))
+        spans = sorted(round(max(c[k] for c in coords) - min(c[k] for c in coords), 6) for k in range(2))
+        self.assertEqual(spans, [40, 100])
+
+    def test_chart_without_an_inside_texel_centre_grows(self):
+        # The strip in the old axis-aligned chart: every texel centre fell on its edge.
+        coords = self.coords(self.STRIP, face_basis(self.STRIP))
+        self.assertEqual(chart_size(coords, 32, limit=10), (10, 10))
+        width, height = chart_size(coords, 32)
+        local = [((u - min(c[0] for c in coords)) / 272 * (width - 1), (v - min(c[1] for c in coords)) / 272
+                  * (height - 1)) for u, v in coords]
+        self.assertTrue(any(strictly_inside(local, x, y) for x in range(width) for y in range(height)))
+
+    def test_ordinary_face_keeps_its_size(self):
+        self.assertEqual(chart_size([(0, 0), (512, 0), (512, 256), (0, 256)], 32), (17, 9))
+
+
+class CoveredFaceTests(unittest.TestCase):
+    # MM8 out06, Boat3RTex_Etr_1: face 62, a sliver of trim, lies inside face 63 of the hull side, facing +x.
+    HULL = [(-16000, -16938, 1376), (-16000, -16944, 1376), (-16000, -16948, 1376), (-16000, -16954, 1376),
+            (-16000, -16954, 192), (-16000, -16938, 192)]
+    SLIVER = [(-16000, -16938, 1376), (-16000, -16946, 1024), (-16000, -16938, 192)]
+
+    def test_sliver_inside_the_hull_side_is_covered(self):
+        self.assertEqual(covering_faces([self.SLIVER, self.HULL]), {0: 1})
+
+    def test_back_to_back_or_offset_faces_are_not_covered(self):
+        self.assertEqual(covering_faces([list(reversed(self.SLIVER)), self.HULL]), {})
+        shifted = [(x + 2, y, z) for x, y, z in self.SLIVER]
+        self.assertEqual(covering_faces([shifted, self.HULL]), {})
+
+    def test_overlapping_faces_cover_neither(self):
+        # MM7 7out04 Dock4c_E faces 57 and 58: two floors at z 1344 that overlap in part.
+        first = [(-13568, -6272, 1344), (-14080, -5888, 1344), (-14592, -6400, 1344), (-13568, -7168, 1344),
+                 (-13568, -6912, 1344)]
+        second = [(-14080, -5888, 1344), (-14592, -6400, 1344), (-14336, -7040, 1344), (-14080, -7296, 1344),
+                  (-13568, -7168, 1344)]
+        self.assertEqual(covering_faces([first, second]), {})
+
+    def test_identical_faces_keep_the_first_and_skip_left_out_faces(self):
+        self.assertEqual(covering_faces([None, self.HULL, list(self.HULL), self.SLIVER]), {2: 1, 3: 1})
 
 
 class LightmapChartPackingTests(unittest.TestCase):

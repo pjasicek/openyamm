@@ -99,7 +99,8 @@ private:
     // (water reflections) and surfaces without it bind none and take their uniform list.
     static void bindLightGrid(OutdoorGameView &view, bool mainCamera);
     static void submitResolvedBModelDrawGroup(OutdoorGameView &view,
-        const OutdoorGameView::ResolvedBModelDrawGroup &group, uint16_t viewId, size_t frameIndex, uint32_t transform);
+        const OutdoorGameView::ResolvedBModelDrawGroup &group, uint16_t viewId, size_t frameIndex, uint32_t transform,
+        bool mirrored);
     // Binds a lightmapped group's (or a runtime batch's) surface material maps and their uniforms; false when it
     // draws without them (none, animated, or the setting is off). `arrayIndex` >= 0: the faces' size array (layers
     // per vertex); else the animation's own maps.

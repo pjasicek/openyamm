@@ -1,0 +1,10 @@
+A swarm of small creatures pouring out of a magic portal: a quick bright magical crackle, many small claws skittering and little creatures chittering and yipping, rapid and busy, fading. One isolated close game sound, dry, no music, no human voice.
+
+kind: sfx
+duration: 1.5
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 60
+loudness_db: -9

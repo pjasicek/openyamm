@@ -22,8 +22,9 @@ from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bake_geometry import (TERRAIN_CELL_TRIANGLES, face_basis, fnv, pack_lightmap_charts, point_in_polygon, rgbm,
-                           rle_bgra, terrain_triangles_on_floors)
+from bake_geometry import (TERRAIN_CELL_TRIANGLES, chart_basis, chart_size, covering_faces, fnv,
+                           pack_lightmap_charts, point_in_polygon, rgbm, rle_bgra, terrain_triangles_on_floors)
+import black_faces
 from bake_assets import (bake_texture_paths, dependency_file, dependency_name, liquid_face_colours,
                          texture_logical_scale)
 import land_shade
@@ -246,6 +247,8 @@ def main():
     toward_sun = Vector((math.cos(e)*math.cos(a), math.cos(e)*math.sin(a), math.sin(e)))
     sun.rotation_euler = (-toward_sun).to_track_quat('-Z', 'Y').to_euler()
     materials = {}
+    # Face texture name -> mean colour of its opaque texels: black_faces leaves out faces too dark to show light.
+    texture_darkness = {}
     texture_paths, terrain_paths = bake_texture_paths(assets, world, extra_sources)
     # A face liquid with no picture of its own (engine/liquids/liquids.yml, e.g. Xeen's mirror xmirror) bakes as its
     # liquids.yml colour, as in bake_indoor.py.
@@ -282,6 +285,8 @@ def main():
             pixels[transparent,3] = 0
         image.pixels.foreach_set(pixels.ravel())
         image.update()
+        if not terrain:
+            texture_darkness[name.lower()] = black_faces.texture_darkness(pixels)
         tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
         tex.image = image
         tex.interpolation = 'Closest'
@@ -308,6 +313,17 @@ def main():
     # towers, OY-231) is charted once: both copies would shade each other black. The copy shares the chart.
     charted_faces = {}
     duplicate_faces = []
+    # A face wholly inside a larger face of its plane and facing (MM8's boat trims) would bake black under it: it is
+    # left out of the bake and reads the larger face's chart (covering_faces).
+    candidates = [(bi, fi) for bi, model in enumerate(native['bmodels']) for fi, face in enumerate(model['faces'])
+                  if len(face['vertex_indices']) >= 3 and not face['attributes'] & 0x2000 and face['texture_name']
+                  and (bi, fi) not in thin_faces]
+    covers = covering_faces([[tuple(native['bmodels'][bi]['vertices'][i][k] for k in 'xyz')
+                              for i in native['bmodels'][bi]['faces'][fi]['vertex_indices']]
+                             for bi, fi in candidates])
+    covered_faces = {candidates[index]: candidates[other] for index, other in covers.items()}
+    covered_records = []
+    chart_of_face = {}
     for bi, model in enumerate(native['bmodels']):
         for fi, face in enumerate(model['faces']):
             points = [Vector(tuple(model['vertices'][i][k] for k in 'xyz'))
@@ -316,13 +332,17 @@ def main():
             records.append(record)
             if len(points) < 3 or face['attributes'] & 0x2000 or not face['texture_name']:
                 continue
+            if (bi, fi) in covered_faces:
+                covered_records.append((record, points, covered_faces[(bi, fi)]))
+                continue
             corners = tuple(tuple(round(p[k]) for k in range(3)) for p in points)
             face_key = (face['texture_name'].lower(), tuple(sorted(corners)))
             if face_key in charted_faces:
                 duplicate_faces.append((record, corners, charted_faces[face_key]))
                 continue
             charted_faces[face_key] = (record, corners)
-            basis = face_basis(points)
+            # The chart lies along the face's smallest bounding rectangle (chart_basis): a thin strip lies along it.
+            basis = chart_basis(points)
             if basis is None:
                 continue
             axis_u, axis_v = (Vector(axis) for axis in basis)
@@ -333,15 +353,17 @@ def main():
             # UV bounds lie on texel centers, leaving size-1 raster intervals. Tiny
             # oblique faces need interior samples: a 2x2 chart can miss every sample
             # and bake completely black even when the face is exposed to the sky.
+            # chart_size grows a chart until a texel centre lies inside the face (pin 100).
             # A profile may give named models a finer texel spacing (detail geometry with small reliefs).
             spacing = profile.get('model_units_per_texel', {}).get(model['name'], profile['units_per_texel'])
-            w, h = [max(4, math.ceil(v/spacing) + 1) for v in span]
+            w, h = chart_size(coords, spacing)
             mat, (tw, th) = material(face['texture_name'])
             tex_uv = [((u+face['texture_delta_u'])/tw, 1-(v+face['texture_delta_v'])/th)
                       for u,v in zip(face['texture_us'],face['texture_vs'])]
             charts.append({'record': record, 'points': points, 'coords': coords, 'lo': lo, 'span': span,
                            'size': (w, h), 'material_uvs': tex_uv, 'material': mat, 'cog': face['cog_number'],
-                           'thin': (bi, fi) in thin_faces})
+                           'thin': (bi, fi) in thin_faces, 'texture': face['texture_name'], 'axes': (axis_u, axis_v)})
+            chart_of_face[(bi, fi)] = charts[-1]
 
     placements, building_dimensions = pack_lightmap_charts(
         [chart['size'] for chart in charts], page_size)
@@ -351,6 +373,7 @@ def main():
                      (y+.5+(v-chart['lo'][1])/chart['span'][1]*(h-1))/page_height)
                     for u,v in chart['coords']]
         chart['record'].update(page=2+pi*2, uvs=light_uv)
+        chart['placement'] = (x, y, w, h, page_width, page_height)
         entry = (chart['points'], chart['material_uvs'], light_uv, chart['material'])
         if chart['thin']:
             thin_groups.setdefault(pi, []).append(entry)
@@ -363,6 +386,19 @@ def main():
         record.update(page=charted['page'], uvs=[uv_at[corner] for corner in corners])
     if duplicate_faces:
         print('DUPLICATE FACES SHARING A CHART', len(duplicate_faces), flush=True)
+    for record, points, cover in covered_records:
+        # The covering face's chart, read at the covered face's corners (they lie inside it, in its plane).
+        chart = chart_of_face.get(cover)
+        if chart is None:
+            print('WARNING COVERED FACE WITHOUT A CHART', record['model'], record['face'], 'under', cover, flush=True)
+            continue
+        x, y, w, h, page_width, page_height = chart['placement']
+        axis_u, axis_v = chart['axes']
+        record.update(page=chart['record']['page'], uvs=[
+            ((x+.5+(p.dot(axis_u)-chart['lo'][0])/chart['span'][0]*(w-1))/page_width,
+             (y+.5+(p.dot(axis_v)-chart['lo'][1])/chart['span'][1]*(h-1))/page_height) for p in points])
+    if covered_records:
+        print('COVERED FACES READING THEIR COVER\'S CHART', len(covered_records), flush=True)
 
     # Each page is a mesh with split face vertices, retaining native triangle fans.
     def make_mesh(name, entries, dimensions):
@@ -808,6 +844,23 @@ def main():
         black = [entry for entry in checked if entry['black_fraction'] > 0.05]
         stats['floors_on_terrain'] = {'checked': len(checked), 'over_5_percent_black': black}
         print('FLOORS ON FLAT TERRAIN', len(checked), 'checked,', len(black), 'over 5% black', black, flush=True)
+    # Faces open to the sky must not bake mostly black (pin 100: a thin plinth strip whose chart no texel centre fell
+    # inside). black_faces.py checks installed bakes with the same rule.
+    if building_light:
+        lights = {2 + 2 * int(name.split('_')[1]): light for name, light in building_light.items()}
+        checked_faces = [(chart['record']['model'], chart['record']['face'], [tuple(p) for p in chart['points']],
+                          chart['record']['uvs'], chart['record']['page'], chart['texture'])
+                         for chart in charts if not chart['thin']]
+        dark = {name for name, value in texture_darkness.items() if value < black_faces.DARK_TEXTURE}
+        occluders = black_faces.Occluders(black_faces.standing_triangles(native['bmodels'], thin_faces), heights)
+        black_open = black_faces.black_open_faces(checked_faces, lights, occluders, dark)
+        for entry in black_open:
+            entry['name'] = native['bmodels'][entry['model']]['name']
+        stats['black_open_faces'] = black_open
+        if black_open:
+            print('WARNING BLACK OPEN FACES', len(black_open), black_open[:20], flush=True)
+        else:
+            print('BLACK OPEN FACES 0', flush=True)
     if retained is not None:
         page_count = struct.unpack_from('<I', retained, 32)[0]
         page_offset = struct.unpack_from('<I', retained, 48)[0]

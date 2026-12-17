@@ -54,6 +54,12 @@ constexpr uint32_t SummoningSkillId = 50;
 // (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md). Only that layer's class tables give them a cap.
 constexpr uint32_t FurySkillId = 51;
 constexpr uint32_t RunesSkillId = 52;
+// The four Kreegan schools of the Mandate of the Hive scenario (devdocs/kreegan/CLASSES_AND_MAGIC.md; spells
+// 171-214). Only the scenario layer's class tables give them a cap, so no other class is offered them.
+constexpr uint32_t HellfireSkillId = 53;
+constexpr uint32_t VoidSkillId = 54;
+constexpr uint32_t BroodSkillId = 55;
+constexpr uint32_t DominionSkillId = 56;
 
 struct CharacterSkill
 {

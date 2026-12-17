@@ -261,10 +261,13 @@ float mm9FlyPassSpeedShare(bool targetMoving, float flySpeed);
 float mm9TurretScanSeconds(float unit);
 float mm9TurretScanTurnRadians(float angleUnit, float sideUnit);
 
-// lobber.scr's AttackCheck: a pod when it can lob (CanLob: its attack ready and fewer than five pods alive; the
-// script's own 5-10 s wait never runs, MM9 quirk reproduced), else a shot within its range attack range, taken without
-// a clear shot only when GetRandomInt 0, 100 is not below 75 (26 in 101).
-bool mm9TurretCanLob(bool attackReady, int livePods);
+// lobber.scr's AttackCheck: a pod when it can lob (CanLob: its attack ready and fewer than five pods alive; ruling
+// Q1 of pin archive p11 adds the script's own 5-10 s wait between launches, which MM9 never ran, and a lifetime total,
+// 0: no limit), else a shot within its range attack range, taken without a clear shot only when GetRandomInt 0, 100
+// is not below 75 (26 in 101).
+bool mm9TurretCanLob(bool attackReady, int livePods, int launchedPods, int podTotal, float cooldownSeconds);
+// The wait after a launch: from minSeconds to maxSeconds by unit (0-1).
+float mm9TurretPodCooldownSeconds(float minSeconds, float maxSeconds, float unit);
 float mm9TurretShotChance(bool clearShot);
 
 // BaseSwim.inc: a swimmer runs from any target that is not in water (whether it is in water itself); AISwimFly targets

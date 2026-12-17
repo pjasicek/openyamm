@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>World of Xeen · Scene gallery</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e6bf7d;--ink:#f6ecda;--muted:#bbb1ac;--line:#393339;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;color:var(--ink);font:15px/1.4 system-ui,sans-serif;background:
+ radial-gradient(ellipse at 29% 15%,#30233170,transparent 58%),#100f14;min-height:100vh}
+button,a{color:inherit;font:inherit;cursor:pointer;background:none;padding:0;border:0;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:hover,a:hover{color:var(--gold)}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,main{width:min(94%,1320px,calc(125vh + 118px));margin:auto}
+header,.row,.btn,nav,footer,.tab,#controls{display:flex;align-items:center}
+header{height:clamp(74px,10vh,108px);justify-content:space-between;border-bottom:1px solid var(--line)}
+#seal{width:53px;height:53px;color:var(--gold);margin-right:15px;stroke-width:1.35}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.12}
+h1{font-size:clamp(24px,2.1vw,36px);letter-spacing:.015em}
+h1 i{font-size:.77em}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);font-weight:600}
+header .label{margin-top:4px;letter-spacing:.24em;font-size:10px}
+.btn{justify-content:center;gap:9px;font-size:13px;font-weight:550;min-height:40px;padding:0 15px;
+ border:1px solid #665139;border-radius:6px;color:var(--gold);background:#d5993208}
+.btn:hover,.btn[aria-pressed=true]{background:#e5bd7920;color:#ffe1a6;border-color:var(--gold)}
+main{display:grid;grid-template-columns: minmax(0,1fr) clamp(315px,26vw,375px);gap:clamp(22px,3vw,46px);
+ padding:clamp(18px,3vh,39px) 0}
+#stage{min-width:0}
+#screen{position:relative;box-shadow:0 16px 50px #0005;background:#07060a;border:1px solid #806342;
+ border-radius:5px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+#screen:fullscreen{border:0;aspect-ratio:auto}
+#screen video,#still{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;cursor:pointer}
+#still{pointer-events:none}
+#screen:before,#screen:after{position:absolute;content:"";z-index:2;inset:8px;pointer-events:none;
+ background:linear-gradient(var(--gold),var(--gold)) top left/22px 1px no-repeat,
+ linear-gradient(var(--gold),var(--gold)) top left/1px 22px no-repeat,
+ linear-gradient(var(--gold),var(--gold)) top right/22px 1px no-repeat,
+ linear-gradient(var(--gold),var(--gold)) top right/1px 22px no-repeat;opacity:.75}
+#screen:after{transform:rotate(180deg)}
+#controls{position:absolute;bottom:0;left:0;right:0;gap:12px;padding:38px 21px 14px;
+ background:linear-gradient(transparent,#07050ad1);transition:opacity .25s}
+#controls button,nav button{display:grid;place-items:center;width:34px;height:36px}
+#controls svg{width:22px;height:22px}
+#screen.clear #controls:not(:focus-within){opacity:0;pointer-events:none}
+#play svg{fill:currentColor;stroke:none}
+#time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+input{width:100%;margin:0;accent-color:var(--gold);cursor:pointer;height:4px}
+#compare{background:#1210189c;color:#fff4df;position:absolute;right:20px;top:20px;min-height:35px;
+ font-size:12px;border-color:#fff4df66;backdrop-filter:blur(8px)}
+#screen.clear #compare:not(:focus){opacity:0;pointer-events:none}
+#compare[aria-pressed=true]{color:#241b12;background:var(--gold);opacity:1!important}
+footer{padding:21px 0 0;gap:15px}
+footer .label{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+footer .label svg,.sub svg{width:15px;height:15px}
+h2{font-size:clamp(28px,2.5vw,39px)}
+#download{margin-left:auto}
+#arrows{gap:4px;border-left:1px solid var(--line);padding-left:12px}
+#arrows button{border:1px solid var(--line);border-radius:50%;width:36px}
+#arrows button:hover{border-color:var(--gold)}
+aside{position:relative}
+#shelf{position:absolute;inset:0;display:flex;flex-direction:column;gap:15px}
+h3{font-size:27px}
+#count{margin-left:auto;color:var(--muted);font-size:13px;letter-spacing:.07em;font-variant-numeric:tabular-nums}
+#filters{gap:6px;background:#0b0a0f;border:1px solid var(--line);border-radius:8px;padding:4px}
+#filters button{flex:1;font-size:13px;height:34px;min-width:0;font-weight:500;color:var(--muted)}
+#filters button:hover{color:white}
+#filters button[aria-pressed=true]{background:#392e25;color:#ffda9d;border-radius:5px;box-shadow:inset 0 0 0 1px #79604080}
+#list{overflow-y:auto;scrollbar-color:#514649 transparent;scrollbar-width:thin;padding-right:6px}
+.tab{width:100%;text-align:left;gap:15px;padding:9px;border-radius:6px;border:1px solid transparent;
+ margin-bottom:5px;position:relative}
+.tab:focus-visible{outline-offset:-3px}
+.tab[aria-current=true]{border-color:#ae8854;background:linear-gradient(105deg,#47352688,#32252a78)}
+.tab:hover{background-color:#ffffff09}
+.tab img{width:29%;aspect-ratio:1.45;object-fit:cover;border-radius:3px}
+.tab strong{font:normal clamp(17px,1.35vw,22px) var(--serif);display:block}
+.sub{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:6px}
+[data-side=Cloudside] svg{color:#e4b46a}
+[data-side=Darkside] svg{color:#b4a1f2}
+[data-side=Darkside].label{color:#c3b4ff}
+.tab:not([aria-current=true])>svg{display:none}
+.tab>svg{margin-left:auto;color:var(--gold);fill:currentColor;stroke:none;width:15px}
+@media(min-width:901px) and (max-height:750px){main{padding-top:15px}header{height:68px}footer{padding-top:14px}}
+@media(max-width:900px){
+ header,main{width:min(94%,720px)}main{grid-template-columns:1fr;padding:18px 0;gap:28px}
+ #shelf{position:static}#list{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0;overflow:visible}
+ .tab{margin:0}footer{padding-top:16px}
+}
+@media(max-width:620px){
+ #seal{width:38px;height:38px;margin-right:8px}header .label{font-size:8px}h1{font-size:21px}
+ .btn{font-size:12px;padding:0 10px;gap:6px}header .btn{min-height:36px}
+ .long,.tab>svg{display:none}footer{gap:6px}#arrows{border:0;padding:0}
+ h2{font-size:24px}.label{font-size:10px}#arrows button{width:32px;height:32px}
+ #compare{right:13px;top:13px;min-height:29px;font-size:11px}
+ #controls{padding:20px 11px 6px;gap:6px}#time{font-size:10px}
+ #list{gap:8px}.tab{align-items:flex-start;flex-direction:column;padding:7px;gap:7px}
+ .tab img{width:100%;aspect-ratio:1.56}.sub{margin-top:4px;font-size:11px}
+}
+@media(max-width:365px){#seal{display:none}.btn{padding:0 6px}h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2L20 4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 15A9.6 9.6 0 1 1 9 3a9 9 0 0 0 12 12Z"/><path d="M17 3v6m-3-3h6"/></symbol>
+<symbol id="both" viewBox="0 0 24 24"><path d="m12 1 2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8Z"/></symbol>
+<symbol id="get" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="start" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+</svg>
+<header>
+<div class="row">
+<svg id="seal" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="21" stroke-dasharray="1 3"/>
+<path d="M32 1l4 24 17-13-14 17 24 3-24 4 14 17-17-14-4 24-4-24-17 14 14-17-24-4 24-3-14-17 17 13Z" fill="#261d22"/>
+<path d="m32 16 3 13 13 3-13 3-3 13-3-13-13-3 13-3Z" fill="currentColor"/>
+</svg>
+<div><h1>World <i>of</i> Xeen</h1><div class="label">Scene gallery</div></div>
+</div>
+<a class="btn" href="xeen-scenes.zip" download><svg><use href="#get"/></svg><span>Download all<span class="long"> OGVs</span></span></a>
+</header>
+<main>
+<section id="stage" aria-label="Scene viewer">
+<div id="screen">
+<video id="film" playsinline muted loop></video>
+<img id="still" alt="" hidden>
+<button class="btn" id="compare" aria-pressed="false">
+<svg viewBox="0 0 24 24"><path d="M12 2v20M8 5H3v14h5m8-14h5v14h-5"/></svg><span>Original</span>
+</button>
+<div id="controls">
+<button id="play" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+<input id="seek" aria-label="Playback position" type="range" min="0" max="8" value="0" step="0.01">
+<span id="time">0:00 / 0:08</span>
+<button id="full" aria-label="Fullscreen">
+<svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg>
+</button>
+</div>
+</div>
+<footer>
+<div aria-live="polite"><div id="side" class="label"></div><h2 id="title"></h2></div>
+<a class="btn" id="download" download><svg><use href="#get"/></svg><span><span class="long">Download </span>OGV</span></a>
+<nav id="arrows" aria-label="Change scene">
+<button id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<button id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</nav>
+</footer>
+</section>
+<aside>
+<div id="shelf">
+<div class="row"><h3>Scenes</h3><span id="count"></span></div>
+<nav id="filters" aria-label="Filter scenes">
+<button aria-pressed="true">All</button><button aria-pressed="false">Cloudside</button><button aria-pressed="false">Darkside</button>
+</nav>
+<div id="list"></div>
+</div>
+</aside>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const film=el('film'), screenBox=el('screen'), list=el('list'), still=el('still');
+const scenes=[];
+for(const [stem,title] of [['mageguild','Mage Guild'],['blacksmith','Blacksmith'],['bank','Bank'],
+                          ['tavern','Tavern'],['traininghall','Training Hall']]){
+  for(const side of ['Cloudside','Darkside']) scenes.push({id:stem+'_'+side.toLowerCase(),side,title});
+}
+scenes.push({id:'temple',side:'Both sides',title:'Temple'});
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const sideLabel=side=>icon(side==='Cloudside'?'sun':side==='Darkside'?'moon':'both')+side;
+let items=scenes, current=scenes.find(s=>s.id===location.hash.slice(1))||scenes[0];
+let timer, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function controls(){
+  screenBox.classList.remove('clear');
+  clearTimeout(timer);
+  if(!film.paused && still.hidden) timer=setTimeout(()=>screenBox.classList.add('clear'),2500);
+}
+function playback(){
+  el('play').innerHTML=icon(film.paused?'start':'pause');
+  el('play').setAttribute('aria-label',film.paused?'Play':'Pause');
+  controls();
+}
+function showStill(visible){
+  still.hidden=!visible;
+  el('compare').setAttribute('aria-pressed',String(visible));
+  el('compare').querySelector('span').textContent=visible?'Animation':'Original';
+  if(visible || !playing) film.pause();
+  else film.play().catch(e=>{if(e.name!=='AbortError') playback()});
+  controls();
+}
+function select(scene){
+  current=scene;
+  const {title,side,id}=scene;
+  el('title').textContent=title;
+  el('side').dataset.side=side;
+  el('side').innerHTML=sideLabel(side);
+  el('download').href=id+'.ogv';
+  film.poster=still.src=id+'.webp';
+  film.setAttribute('aria-label',title+' · '+side);
+  film.src=id+'.mp4';
+  showStill(false);
+  for(const [index,button] of [...list.children].entries()){
+    button.setAttribute('aria-current',String(items[index]===scene));
+    if(items[index]===scene && list.scrollHeight>list.clientHeight){
+      const offset=button.getBoundingClientRect().top-list.getBoundingClientRect().top;
+      if(offset<0 || offset+button.offsetHeight>list.clientHeight) list.scrollTop+=offset-25;
+    }
+  }
+  el('count').textContent=String(items.indexOf(scene)+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
+  history.replaceState(null,'','#'+id);
+}
+function populate(){
+  list.replaceChildren();
+  for(const scene of items){
+    const button=document.createElement('button');
+    button.className='tab';
+    button.dataset.side=scene.side;
+    button.innerHTML='<img alt="" src="'+scene.id+'-small.webp"><span><strong>'+scene.title+
+      '</strong><span class="sub">'+sideLabel(scene.side)+'</span></span>'+icon('start');
+    button.onclick=()=>{
+      select(scene);
+      if(innerWidth<=900) el('stage').scrollIntoView({block:'start'});
+    };
+    list.append(button);
+  }
+  select(items.includes(current)?current:items.find(s=>s.title===current.title)||items[0]);
+}
+for(const button of el('filters').children) button.onclick=()=>{
+  for(const b of el('filters').children) b.setAttribute('aria-pressed',String(b===button));
+  items=scenes.filter(s=>button.textContent==='All'||s.side===button.textContent||s.id==='temple');
+  populate();
+};
+function step(n){select(items[(items.indexOf(current)+n+items.length)%items.length])}
+el('prev').onclick=()=>step(-1);
+el('next').onclick=()=>step(1);
+el('compare').onclick=()=>showStill(still.hidden);
+el('play').onclick=()=>{playing=film.paused;showStill(false)};
+film.onclick=e=>{
+  if(screenBox.classList.contains('clear') && e.pointerType==='touch') controls();
+  else el('play').click();
+};
+film.onplay=film.onpause=playback;
+film.ontimeupdate=()=>{
+  el('seek').value=film.currentTime;
+  el('time').textContent='0:0'+Math.floor(film.currentTime)+' / 0:08';
+};
+el('seek').oninput=e=>{if(!still.hidden)showStill(false);film.currentTime=+e.target.value;controls()};
+el('full').onclick=()=>{
+  if(document.fullscreenElement) document.exitFullscreen();
+  else if(screenBox.requestFullscreen) screenBox.requestFullscreen();
+  else film.webkitEnterFullscreen?.();
+};
+screenBox.onpointermove=e=>{if(e.pointerType!=='touch') controls()};
+document.onkeydown=e=>{
+  if(e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey) return;
+  if(e.key==='ArrowRight') step(1);
+  if(e.key==='ArrowLeft') step(-1);
+  if(e.code==='Space' && e.target===document.body){e.preventDefault();el('play').click()}
+};
+populate();
+</script>
+</body>
+</html>

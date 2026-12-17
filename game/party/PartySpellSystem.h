@@ -79,6 +79,9 @@ struct PartySpellCastRequest
 {
     size_t casterMemberIndex = 0;
     uint32_t spellId = 0;
+    // Set by castSpell alone: the spell the caster cast when spellId is the spell it casts as (castsAsSpellId). Its
+    // school gives the skill, its row the rank, cost, recovery, name and look. 0: spellId itself.
+    uint32_t ownSpellId = 0;
     bool quickCast = false;
     std::optional<size_t> targetActorIndex;
     std::optional<size_t> targetCharacterIndex;

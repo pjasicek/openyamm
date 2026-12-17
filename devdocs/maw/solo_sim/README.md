@@ -211,6 +211,60 @@ Psychic Shock 1.25 …); buffs and curses cost the turn. Boss damage × 1.3. The
 first. Reported per group: whole group at once, and pulled four at a time resting to full between pulls, each with
 and without potions.
 
+The power unit (fixed 2026-12-11). The harness's bow and spell damage are `mawPowerReport` rates; the fights turn a
+rate into a blow by the recovery ticks the rate is per. `mawPowerReport` reports per 100 ticks since the MAW sync
+`630c7712a7` (2026-12-06; per 60 before), but `realfight.py` and `sim.py` kept scaling by ticks/60, so every December
+run read bows and spells 1.67× too strong (the November `RESULTS.md` and `CURVE_RESULTS.md` came before the sync and
+are unaffected; the first `SUMMONER_RESULTS.md` tables were). Now each harness row says its unit
+(`power_unit_ticks`, `SoloHarness.cpp` `MawPowerUnitTicks`) beside the raw delays (`melee_delay_ticks`,
+`bow_delay_ticks`, `spell_recovery_ticks`); `scripts/power_unit.py` turns rates into blows with them, and its
+`check` (called by `realfight.py`, `sim.py` and `summonerfight.py` before they fight) measures the unit again through
+the attack resolver, the report's melee rate against the resolver's mean blow at its recovery, and stops the run when
+the two differ by more than 15 % or a row has no unit (a harness from before the fix: rerun it).
+
+## The Summoner calibration (phase 7 and v2, 2026-12-11)
+
+The Summoner layer's class (devdocs/hotn/CLASSES.md) against today's classes, solo and in the party; tables and
+reading in [SUMMONER_RESULTS.md](SUMMONER_RESULTS.md). Work directory `output/maw_solo_sim_summoner/` (the routes
+copied from `output/maw_solo_sim_v2/`).
+
+- `scripts/summoner_builds.py`: three solo builds (`summoner_beast`, `summoner_fiend`, `summoner_mixed`: Summoner,
+  Conjurer, Archsummoner; Summoning first, Fire and Air for its own spells, Bodybuilding, Regeneration) and the party
+  variants `sorc_beast`, `sorc_fiend`, `sorc_mixed` (a Beast and a Fiend from Expert), `cleric_beast` (the
+  reference party with its Sorcerer or Cleric swapped for a Summoner), `two` and `three` (two and three Summoners, the
+  stress case).
+- `gen_pool.py` with `SUMMONER=1` loads them; `PARTY_VARIANTS=base,sorc_beast,...` writes every variant's party
+  cases (ids `party:<variant>:<slot>:`); `SOLO_BUILDS` and `SOLO_STAGES` restrict a partial run.
+- `solo harness` loads every layer (the Summoner's included, as every game does since 2026-12-11); a case with `summoner: true` adds its pets' numbers
+  by the real rules (pets.yml through `computePetNumbers`, MAW's anchor at the case's party size; `beast`, `fiend`,
+  their `_pair`, `swarm_*` and `champion_*` as [row, HP, blow, armour], plus
+  each form's `_protection` percentage and `_regen` HP per second), Ward and Mend, Empower, Spirit Link, the
+  reserve and cooldown, the pets' resistance bonus (`pet_res_bonus`, pets.yml `mastery_resistance`) and every
+  Summoning spell's cost and recovery. A party case's `party_summoners` (written by `gen_pool.py`: the Summoner
+  builds in its party) is the game's count of members who know Summoning, for MAW's stacking rule (pets.yml
+  `extra_summoner_share`: each Summoner's pets keep (1 + (n − 1) × share) / n of their HP and damage).
+- `scripts/summonerfight.py`: `realfight.py`'s real groups with the pets as extra attackers and extra targets (the
+  game's taunt and target rules, monster-versus-monster blows and armour roll, the upkeep a player keeps, the Command
+  talents a solo player takes; its docstring has the rules). Every party goes through it, the reference too.
+  `TUNE=<file.json>` works the pets' numbers out again from other pets.yml and SummoningSpellRules knobs without a
+  harness run (the knobs listed above `tuned_numbers`); after a change the harness must give the same numbers.
+- `scripts/summoner_tables.py solo|party|json <file>`: the Summoner builds against the class spread (median, range,
+  Dragon, Seraph) and the party variants against the reference.
+- Standard: `scripts/standard_table.py spec|table` with the harness case `standard table` (Standard rules, no
+  ruleset): Knight, Sorcerer, Archer, Cleric and Summoner at 10/30/60 with tier gear; damage per second against the
+  median monster of the level (melee, bow, best spell; the Summoner's pets by the monster hit roll), HP, armour and
+  effective HP. `validation/make_standard_fights.py` writes headless pet fights against three monsters of the level;
+  `scripts/standard_fights.py` compares their logs with the table.
+- Validation against the game: `validation/make_summoner_validation.py` (an Archsummoner's Beast pair, Fiend pair, a
+  Conjurer's Beast, against four goblins or Goblin Kings; `mapmonsters` writes the run's monster table) and
+  `scripts/summoner_validate.py` (per-second monster and pet HP from the run's `hp show` lines against the model).
+
+Run (scripts in the calibration's scratch folder did the same; no `SOLO_LAYERS`, so the harness loads every layer as
+the game does): build `openyamm`, `openyamm_unit_tests` and the harness (`harness/build.sh`), then `gen_pool.py` as
+above, the harness over every `pool_*_s<seed>.yml`, the per-difficulty concatenation, `summonerfight.py` on every
+`pool_out_<dk>.jsonl` and `pool_out_<dk>_party.jsonl` (and again with `TALENTS=0 ONLY_PETS=1 RESULT_TAG=_notal`),
+`agg_curve.py`, `summoner_tables.py`.
+
 ## Validation
 
 - Harness against the running game (`validation/*.yml`, headless with `party_attack` and timed `hp show`): a level-100

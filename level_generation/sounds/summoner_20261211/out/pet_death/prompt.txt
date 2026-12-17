@@ -1,0 +1,10 @@
+A magical bond snapping: a taut crystalline thread breaking with a sharp twang, a hollow sad falling tone and a fading shimmer. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 50
+loudness_db: -10

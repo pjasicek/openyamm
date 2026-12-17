@@ -111,6 +111,7 @@ bool readShotPassives(const YAML::Node &node, ClassShotPassives &passives, std::
 bool readMawBlaster(const YAML::Node &node, ClassMawBlaster &blaster, std::string &error)
 {
     blaster.skill = canonicalSkillName(node["skill"].as<std::string>(""));
+    blaster.shootsAs = canonicalSkillName(node["shoots_as"].as<std::string>(""));
 
     if (!readFloat(node, "master_delay_divisor", blaster.masterDelayDivisor, error))
     {
@@ -265,6 +266,20 @@ bool readRule(const YAML::Node &node, ClassWeaponRule &rule, std::string &error)
         }
 
         rule.standardPair = std::move(pair);
+    }
+
+    if (const YAML::Node blasterNode = node["standard_blaster"])
+    {
+        ClassStandardBlaster blaster;
+        blaster.shootsAs = canonicalSkillName(blasterNode["shoots_as"].as<std::string>(""));
+
+        if (blaster.shootsAs.empty())
+        {
+            error = "class_weapons.yml: standard_blaster needs the weapon skill it shoots as (shoots_as)";
+            return false;
+        }
+
+        rule.standardBlaster = std::move(blaster);
     }
 
     if (const YAML::Node starters = node["starter_weapons"])
@@ -651,6 +666,12 @@ const ClassMawBlaster *mawBlaster(const Character &character)
 {
     const ClassWeaponRule *pRule = classWeaponRuleOf(character);
     return pRule != nullptr && pRule->mawBlaster ? &*pRule->mawBlaster : nullptr;
+}
+
+const ClassStandardBlaster *standardBlaster(const Character &character)
+{
+    const ClassWeaponRule *pRule = classWeaponRuleOf(character);
+    return pRule != nullptr && pRule->standardBlaster ? &*pRule->standardBlaster : nullptr;
 }
 
 const ClassMawSkillSpeed *mawSkillSpeed(const Character &character, const std::string &skill)

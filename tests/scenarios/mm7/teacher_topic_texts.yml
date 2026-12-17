@@ -1,0 +1,49 @@
+# Pin 068 (p11): MMerge's teacher topics 408-410 (Stealing) pointed at NPC texts 408-410, MM8's roster lines ("Join
+# you? I must decline the offer..."), where MMerge had moved MM7's teacher speeches to 1364-1381 and repointed only
+# 396-401. teacher_topics.txt now names 1376-1378. Each teacher speaks its own skill's speech, and Unarmed (400/401,
+# repointed by MMerge) stays right.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm7/teacher_topic_texts.yml --scenario-no-color
+id: mm7.teacher_topic_texts
+title: "MM7 teachers of Stealing and Unarmed speak their skill's speech, not MM8 roster lines"
+world: mm7
+mode: faithful
+tags: [mm7, dialogue, regression]
+steps:
+  - new_game_flow: {start_map: 7out05.odm}
+  - advance_runtime: {seconds: 0.5}
+  - speak_npc: {source_id: 542} # Peryn Lightfingers, Expert Stealing
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {match_label: "Expert Stealing"}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      dialog: {active: true, text_contains: "five finger discount"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - speak_npc: {source_id: 543} # Leane Shadowrunner, Master Stealing
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {match_label: "Master Stealing"}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      dialog: {active: true, text_contains: "Just a little short on gold?"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - speak_npc: {source_id: 544} # Everil Nightwalker, Grand Master Stealing
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {match_label: "Grand Master Stealing"}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      dialog: {active: true, text_contains: "Want to keep all that hard earned gold"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - speak_npc: {source_id: 534} # Ulbrecht the Brawler, Master Unarmed
+  - advance_runtime: {seconds: 0.2}
+  - select_topic: {match_label: "Master Unarmed"}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      dialog: {active: true, text_contains: "path of Mastery of Unarmed"}

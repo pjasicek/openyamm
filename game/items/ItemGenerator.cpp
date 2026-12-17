@@ -376,7 +376,21 @@ std::optional<InventoryItem> ItemGenerator::generateRandomInventoryItem(
     }
 
     InventoryItem item = makeInventoryItem(*itemId, itemTable, request.mode);
-    const ItemDefinition *pItemDefinition = itemTable.get(*itemId);
+    rollLootEnchantments(item, itemTable, standardItemEnchantTable, specialItemEnchantTable, request, pParty, rng);
+    return item;
+}
+
+void ItemGenerator::rollLootEnchantments(
+    InventoryItem &item,
+    const ItemTable &itemTable,
+    const StandardItemEnchantTable &standardItemEnchantTable,
+    const SpecialItemEnchantTable &specialItemEnchantTable,
+    const ItemGenerationRequest &request,
+    Party *pParty,
+    std::mt19937 &rng)
+{
+    const WorldLootTable *pWorldLoot = itemTable.worldLoot(request.worldId);
+    const ItemDefinition *pItemDefinition = itemTable.get(item.objectDescriptionId);
 
     if (pItemDefinition != nullptr && pItemDefinition->equipStat == "WeaponW")
     {
@@ -387,13 +401,13 @@ std::optional<InventoryItem> ItemGenerator::generateRandomInventoryItem(
 
     if (pItemDefinition == nullptr || ItemRuntime::isRareItem(*pItemDefinition))
     {
-        return item;
+        return;
     }
 
     if (!ItemEnchantRuntime::isEnchantable(*pItemDefinition))
     {
         gameRulesFor(pParty).items.rollPlainItem(item, *pItemDefinition, request);
-        return item;
+        return;
     }
 
     // A world with a curated enchantment pool (loot.yml enchantments) re-rolls an enchantment outside it a few times,
@@ -430,7 +444,7 @@ std::optional<InventoryItem> ItemGenerator::generateRandomInventoryItem(
 
         if (pWorldLoot == nullptr || !pWorldLoot->curatesEnchantments || (standardAllowed(item) && specialAllowed(item)))
         {
-            return item;
+            return;
         }
     }
 
@@ -444,8 +458,6 @@ std::optional<InventoryItem> ItemGenerator::generateRandomInventoryItem(
     {
         item.specialEnchantId = 0;
     }
-
-    return item;
 }
 
 void ItemGenerator::assignTreasurePotionPower(

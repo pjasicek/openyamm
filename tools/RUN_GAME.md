@@ -150,7 +150,8 @@ scripts (`output/trailer_2_0/`, git-ignored) are a worked example.
 ## Rulesets
 
 `--ruleset <id>[:<option>...]` starts the isolated new game under a ruleset package from `assets_dev/engine/rulesets/`,
-for example `--ruleset maw` (MAW's defaults) or `--ruleset maw:hell:horizontal`. Options are difficulty, progression
+for example `--ruleset maw` (MAW's defaults) or `--ruleset maw:hell:horizontal`. For the Rise of Baa adventure use
+`--ruleset mmerge:rise_of_baa` or `--ruleset maw:rise_of_baa`. Options are scenario, difficulty, progression
 and challenge-mode ids in any order, plus `randomizer`, `friendlyfire` (hits on non-hostile monsters count), `nobow` (MAW's Bow preference off) and `solo`
 (the augmented solo run: a party of one with the solo HUD and, with `[debug] view_model_path`, the first-person arms;
 devdocs/solo_action/HUD.md);

@@ -1,0 +1,15 @@
+# Party backdrop: the five-member fixture at New Sorpigal's gate road, a friendly Dire Wolf and a flying demon (the
+# Beast and Fiend stand-ins) in front of the party. HUD as installed (split-arc basebar, minimap cluster).
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/summoner_hud_20261210/bg/raw
+exit: true
+steps:
+  - wait: 3
+  - console: loc
+  - console: actor spawn 85 1 -9840 -11705 161 friendly
+  - console: actor spawn 499 1 -9524 -11830 260 friendly
+  - wait: 2.5
+  - pointer_move: [10, 10]
+  - capture: party
+  - console: render hud off
+  - wait: 0.6
+  - capture: party_hudoff

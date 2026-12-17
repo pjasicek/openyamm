@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rise of Baa monsters: 3D review</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#181b20;color:#edf0f4;--line:#3b424d;--muted:#aab4c0;--card:#21262d;--accent:#80b5ed;--ok:#7fcf98;--warn:#e8c26a;--bad:#ef8a80}
+*{box-sizing:border-box}body{margin:0;background:#181b20}
+header{padding:12px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:19px;margin:0}h2{font-size:17px;margin:0 0 8px}h3{font-size:14px;margin:14px 0 6px;color:#d7dee7}
+p{margin:6px 0;line-height:1.45;color:#cfd6df}small,.muted{color:var(--muted);font-size:12.5px}
+a{color:#a6cfff}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 50px)}
+nav{border-right:1px solid var(--line);padding:10px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+nav .group{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 6px 4px}
+nav button{display:flex;justify-content:space-between;gap:6px;align-items:center;width:100%;text-align:left;font:inherit;font-size:14px;color:inherit;background:none;border:1px solid transparent;border-radius:6px;padding:6px 8px;cursor:pointer}
+nav button:hover{background:#262c35}nav button.active{background:#2b3f57;border-color:#4e7aa6}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#5b6573}
+.dot.ok{background:var(--ok)}.dot.work{background:var(--bad)}.dot.open{background:var(--warn)}.dot.blocked{background:#5b6573;outline:1px dashed #8b95a3}
+main{padding:16px 20px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 14px}
+.status{display:inline-block;font-size:12px;border-radius:10px;padding:2px 9px;margin-left:8px;vertical-align:2px;border:1px solid}
+.status.ok{color:var(--ok);border-color:#3f7a52}.status.open{color:var(--warn);border-color:#7d6a37}.status.blocked{color:var(--muted);border-color:#56606d}
+iframe{width:100%;height:calc(100vh - 66px);min-height:520px;border:1px solid var(--line);border-radius:8px;background:#181b20;display:block;margin:0 0 14px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pics figure{margin:0;background:#2a2f37;border-radius:6px;overflow:hidden}
+.pics img{width:100%;height:190px;object-fit:contain;background:#45484b;display:block;cursor:zoom-in}
+.pics figcaption{font-size:12px;padding:5px 8px;color:var(--muted)}
+ul{margin:4px 0;padding-left:20px}li{margin:4px 0;line-height:1.4}
+.verdict{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.verdict button,.opts label,.tools button{font:inherit;font-size:14px;color:inherit;background:#292e36;border:1px solid #566170;border-radius:6px;padding:6px 12px;cursor:pointer}
+.verdict button:hover,.tools button:hover{background:#3d4755}
+.verdict button.on.ok{background:#25492f;border-color:var(--ok)}.verdict button.on.work{background:#55302c;border-color:var(--bad)}
+textarea{width:100%;font:inherit;font-size:14px;color:inherit;background:#1c2026;border:1px solid #566170;border-radius:6px;padding:7px;resize:vertical}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #91c8ff;outline-offset:1px}
+.q{border-top:1px solid var(--line);padding:12px 0}.q:first-of-type{border-top:0}
+.q .title{font-weight:600}.q .who{font-size:12px;color:var(--muted);margin-left:6px}
+.opts{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.opts label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;padding:7px 10px;line-height:1.35}
+.opts input{margin-top:3px}.opts label:has(input:checked){background:#2b3f57;border-color:#6d9fd0}
+.rec{color:var(--ok);font-size:12px;margin-left:4px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#answers{font:12px ui-monospace,monospace;min-height:120px}
+.summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.summary div{background:#1c2026;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.summary b{display:block;font-size:20px}
+.overlay{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+.overlay img{max-width:96vw;max-height:94vh;object-fit:contain}
+.viewerpick{display:flex;gap:8px;margin:0 0 8px}
+.viewerpick button{font:inherit;font-size:13px;color:inherit;background:#292e36;border:1px solid #566170;border-radius:6px;padding:4px 10px;cursor:pointer}
+.viewerpick button.active{background:#315f8c;border-color:#a6d3ff}
+@media(max-width:820px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}iframe{height:85vh}main{padding:12px 16px}}
+</style>
+<style>
+.tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px}
+.tiers figure{margin:0;background:#2a2f37;border-radius:6px;overflow:hidden}
+.tiers img{width:100%;height:150px;object-fit:contain;background:#45484b;display:block;cursor:zoom-in}
+.tiers figcaption{font-size:12.5px;padding:6px 8px;color:var(--muted)}.tiers b{color:#edf0f4}
+.status.candidate{color:var(--warn);border-color:#7d6a37}.status.superseded,.status.r_in_progress{color:var(--muted);border-color:#56606d}.status.installed,.status.approved,.status.reuse{color:var(--ok);border-color:#3f7a52}
+table.facts{border-collapse:collapse;font-size:13px;margin:6px 0}table.facts td{padding:2px 12px 2px 0;vertical-align:top}table.facts td:first-child{color:var(--muted)}
+#error{color:var(--bad)}#error[hidden]{display:none}
+</style>
+<header><h1>Rise of Baa monsters: 3D review</h1><span class="muted" id="headcount"></span></header>
+<div class="layout">
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<div id="error" role="status" hidden></div>
+<div class="overlay" id="overlay"><img alt=""></div>
+<script>
+// Data-driven from families.json (lane L8 adds one row per rob_* family). Built from claude_shared/mm9_overview's page.
+// Paths: a family's project is ../../<dir>/ from here; Maestro's frames are ../native/<set>/.
+const P = d => `../../${d}/`;
+let FAMILIES = [], DECISIONS = [];
+const KEY = 'rob_creature_review_v1';
+let state = {verdicts:{}, notes:{}, decisions:{}, dnotes:{}};
+try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) state = Object.assign(state, saved); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const reviewable = f => f.status === 'candidate' || f.status === 'installed';
+const listed = f => f.status !== 'superseded' || state.showSuperseded || location.hash.slice(1) === f.id;
+
+function dotClass(f)
+{
+  if (f.status === 'blocked' || f.status === 'r_in_progress') return 'blocked';
+  if (f.status === 'approved' || f.status === 'reuse' || state.verdicts[f.id] === 'ok') return 'ok';
+  if (state.verdicts[f.id] === 'work') return 'work';
+  return 'open';
+}
+
+function openCount()
+{
+  const reviews = FAMILIES.filter(f => reviewable(f) && !state.verdicts[f.id]).length;
+  const decisions = DECISIONS.filter(d => !d.answered && !state.decisions[d.id]).length;
+  return {reviews, decisions};
+}
+
+function renderNav(active)
+{
+  const n = openCount();
+  let html = `<button data-id="decisions" class="${active === 'decisions' ? 'active' : ''}"><span>Your decisions</span><small>${n.decisions} open</small></button>`;
+  html += `<button data-id="answers" class="${active === 'answers' ? 'active' : ''}"><span>Copy all answers</span></button>`;
+  let group = '';
+  for (const f of FAMILIES.filter(listed))
+  {
+    if (f.group !== group) { group = f.group; html += `<div class="group">${esc(group)}</div>`; }
+    html += `<button data-id="${f.id}" class="${active === f.id ? 'active' : ''}"><span>${esc(f.name)}${f.status === 'superseded' ? ' <small>(superseded)</small>' : ''}</span><span class="dot ${dotClass(f)}"></span></button>`;
+  }
+  const hidden = FAMILIES.filter(f => f.status === 'superseded').length;
+  if (hidden) html += `<label class="muted" style="display:block;margin:12px 8px"><input type="checkbox" id="showSuperseded" ${state.showSuperseded ? 'checked' : ''}> Show superseded (${hidden})</label>`;
+  $('nav').innerHTML = html;
+  const box = $('showSuperseded');
+  if (box) box.onchange = () => { state.showSuperseded = box.checked; save(); renderNav(active); bindNav(); };
+  const live = FAMILIES.filter(f => f.status !== 'superseded');
+  const installed = live.filter(f => f.installed).length;
+  $('headcount').textContent = `${live.length} families · ${installed} installed, ${live.length - installed} candidates · ${n.reviews} to review · ${n.decisions} decisions open`;
+}
+
+function bindNav()
+{
+  for (const b of $('nav').querySelectorAll('button')) b.onclick = () => { show(b.dataset.id); window.scrollTo(0, 0); };
+}
+
+function picsHtml(f)
+{
+  return `<div class="pics">${f.pics.map(([src, cap]) => `<figure><img loading="lazy" src="${P(f.dir)}${src}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`;
+}
+
+function tiersHtml(f)
+{
+  return `<div class="tiers">${f.tiers.map(t => `<figure><img loading="lazy" src="../native/${t.maestro}/standing_views.png" alt="Maestro ${esc(t.maestro)}"><figcaption><b>${esc(t.label)}</b> · skin <code>${esc(t.skin)}</code> · Maestro ${esc(t.maestro)}, standing frame, views front to back${t.colours ? ' · ' + esc(t.colours) : ''}</figcaption></figure>`).join('')}</div>`;
+}
+
+// The embedded viewers are same-origin pages: hide their own header and let the 3D stage fill the frame.
+function fitViewer(frame)
+{
+  try
+  {
+    const doc = frame.contentDocument;
+    const style = doc.createElement('style');
+    style.textContent = 'header{display:none}main{padding:8px 10px}#stage{height:calc(100vh - 170px);min-height:320px}';
+    doc.head.appendChild(style);
+  }
+  catch (e) {}
+}
+
+// Free the shown family viewer's WebGL context before the iframe is replaced: old contexts otherwise live on until
+// garbage collection, and after a few switches the browser loses one and blocks WebGL for the whole page.
+function releaseViewer()
+{
+  const frame = $('viewer');
+  if (!frame) return;
+  try
+  {
+    for (const c of frame.contentDocument.querySelectorAll('canvas'))
+    {
+      const gl = c.getContext('webgl2') || c.getContext('webgl');
+      const ext = gl && gl.getExtension('WEBGL_lose_context');
+      if (ext) ext.loseContext();
+    }
+  }
+  catch (e) {}
+  frame.src = 'about:blank';
+  frame.remove();
+}
+
+function renderFamily(f)
+{
+  const source = f.viewer_source ? `the base model ${f.viewer_source} with its own skins (not tiered)` : f.installed ? `installed: engine copy assets_source/engine/models/${f.stem}.glb` : `candidate: project export ${f.dir}/export/${f.stem}.glb (not installed)`;
+  const statusText = {candidate:'Candidate, waiting for your review', approved:'Approved, not installed yet', installed:'Installed', blocked:'Blocked', superseded:'Superseded, kept for reference', r_in_progress:'R in progress (another lane); this T candidate is kept for reference', reuse:'Reuses an installed model (no new model)'}[f.status];
+  let html = `<iframe id="viewer" title="${esc(f.name)} viewer" src="${P(f.dir)}review/viewer/index.html"></iframe>`;
+  html += `<div class="card"><h2>${esc(f.name)}<span class="status ${f.status}">${statusText}</span></h2>`;
+  html += `<p>${esc(f.summary)}</p>`;
+  html += `<table class="facts"><tr><td>Shown</td><td>${esc(source)}</td></tr><tr><td>Kind</td><td>${esc(f.kind)} (lane ${esc(f.lane)})</td></tr><tr><td>Base</td><td>${esc(f.base)}</td></tr>${f.numbers ? `<tr><td>Numbers</td><td>${esc(f.numbers)}</td></tr>` : ''}</table>`;
+  if (f.approved) html += `<p class="muted">Your verdict: ${esc(f.approved)}</p>`;
+  html += `<p class="muted">Project: <a href="${P(f.dir)}README.md" target="_blank">${esc(f.dir)}/README.md</a> · <a href="${P(f.dir)}review/viewer/index.html" target="_blank">open the viewer in its own tab</a></p>`;
+  if (f.look.length) html += `<h3>Worth a look</h3><ul>${f.look.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
+  if (reviewable(f))
+  {
+    const v = state.verdicts[f.id];
+    html += `<h3>Your verdict</h3><div class="verdict"><button data-v="ok" class="${v === 'ok' ? 'on ok' : ''}">Approve</button><button data-v="work" class="${v === 'work' ? 'on work' : ''}">Needs work</button>${v ? '<button data-v="">Clear</button>' : ''}</div>`;
+    html += `<textarea id="note" rows="2" placeholder="Optional note, e.g. wings too bright, tier C should be darker">${esc(state.notes[f.id] || '')}</textarea>`;
+    html += `<p class="muted">For a note on one exact frame, use "Frame feedback" in the viewer above and paste its text here.</p>`;
+  }
+  html += `</div>`;
+  if (f.tiers.some(x => x.maestro))
+    html += `<div class="card"><h3 style="margin-top:0">Maestro's tiers (the colour authority)</h3>${tiersHtml(f)}</div>`;
+  if (f.pics.length) html += `<div class="card"><h3 style="margin-top:0">Pictures</h3>${picsHtml(f)}<p class="muted">Click a picture to enlarge it.</p></div>`;
+  releaseViewer();
+  $('main').innerHTML = html;
+  const frame = $('viewer');
+  frame.onload = () => fitViewer(frame);
+  for (const b of $('main').querySelectorAll('.verdict button'))
+    b.onclick = () => { if (b.dataset.v) state.verdicts[f.id] = b.dataset.v; else delete state.verdicts[f.id]; save(); show(f.id); };
+  const note = $('note');
+  if (note) note.oninput = () => { state.notes[f.id] = note.value; save(); };
+}
+
+function renderDecisions()
+{
+  const n = openCount();
+  let html = `<div class="card"><h2>What needs your input</h2>`;
+  html += `<div class="summary"><div><b>${n.reviews}</b>families waiting for your verdict</div><div><b>${n.decisions}</b>decisions open</div></div>`;
+  html += `<p>Pick an answer for each question and give each family a verdict in the list on the left. Your choices stay in this browser. When you are done, open <a href="#" data-go="answers">Copy all answers</a> and paste the text to me. Recommended options are marked.</p></div>`;
+  let area = '';
+  for (const d of DECISIONS)
+  {
+    if (d.area !== area) { if (area) html += `</div>`; area = d.area; html += `<div class="card"><h2>${esc(area)}</h2>`; }
+    if (d.answered)
+    {
+      html += `<div class="q"><span class="title">${esc(d.title)}</span><span class="who">${esc(d.who)}</span><p style="color:var(--ok)">Decided: ${esc(d.answered)}</p></div>`;
+      continue;
+    }
+    html += `<div class="q"><span class="title">${esc(d.title)}</span><span class="who">${esc(d.who)}</span><p>${esc(d.text)}</p><div class="opts">`;
+    for (const [key, label, rec] of d.opts)
+      html += `<label><input type="radio" name="${d.id}" value="${key}" ${state.decisions[d.id] === key ? 'checked' : ''}><span>${esc(label)}${rec ? '<span class="rec">recommended</span>' : ''}</span></label>`;
+    html += `</div><textarea data-d="${d.id}" rows="1" placeholder="Optional note">${esc(state.dnotes[d.id] || '')}</textarea></div>`;
+  }
+  if (area) html += `</div>`;
+  releaseViewer();
+  $('main').innerHTML = html;
+  for (const r of $('main').querySelectorAll('input[type=radio]'))
+    r.onchange = () => { state.decisions[r.name] = r.value; save(); renderNav('decisions'); };
+  for (const t of $('main').querySelectorAll('textarea[data-d]'))
+    t.oninput = () => { state.dnotes[t.dataset.d] = t.value; save(); };
+  for (const a of $('main').querySelectorAll('[data-go]'))
+    a.onclick = e => { e.preventDefault(); show(a.dataset.go); };
+}
+
+function answersText()
+{
+  const lines = ['Rise of Baa monster review answers'];
+  lines.push('', 'Decisions:');
+  for (const d of DECISIONS)
+  {
+    const pick = d.opts.find(o => o[0] === state.decisions[d.id]);
+    lines.push(`- ${d.title} ${pick ? pick[1] : '(no answer)'}${state.dnotes[d.id] ? ' | note: ' + state.dnotes[d.id] : ''}`);
+  }
+  lines.push('', 'Families:');
+  for (const f of FAMILIES.filter(reviewable))
+  {
+    const v = {ok:'approve', work:'needs work'}[state.verdicts[f.id]] || '(no verdict)';
+    lines.push(`- ${f.name} (${f.dir}, ${f.installed ? 'installed' : 'candidate'}): ${v}${state.notes[f.id] ? ' | note: ' + state.notes[f.id] : ''}`);
+  }
+  return lines.join('\n');
+}
+
+function renderAnswers()
+{
+  let html = `<div class="card"><h2>Copy all answers</h2><p>Paste this text to me in the terminal.</p>`;
+  html += `<div class="tools"><button id="copy">Copy to clipboard</button><button id="reset">Clear all answers</button><span id="copied" class="muted"></span></div>`;
+  html += `<p></p><textarea id="answers" rows="24" readonly></textarea></div>`;
+  releaseViewer();
+  $('main').innerHTML = html;
+  $('answers').value = answersText();
+  $('copy').onclick = async () =>
+  {
+    try { await navigator.clipboard.writeText($('answers').value); $('copied').textContent = 'Copied.'; }
+    catch (e) { $('answers').select(); $('copied').textContent = 'Clipboard blocked: the text is selected, press Ctrl+C.'; }
+  };
+  $('reset').onclick = () =>
+  {
+    if (!confirm('Clear every verdict, note and answer on this page?')) return;
+    state = {verdicts:{}, notes:{}, decisions:{}, dnotes:{}}; save(); show('answers');
+  };
+}
+
+// check_viewer.mjs waits for body.dataset.ready: true once the manifest is in and the shown family's own viewer is
+// ready (its body carries the same flag), false with #error on a failure.
+async function markReady()
+{
+  document.body.dataset.ready = 'false';
+  const frame = $('viewer');
+  if (frame)
+  {
+    for (let i = 0; i < 240; i++)
+    {
+      await new Promise(r => setTimeout(r, 250));
+      let inner;
+      try { inner = frame.contentDocument && frame.contentDocument.body && frame.contentDocument.body.dataset.ready; } catch (e) { inner = 'true'; }
+      if (inner === 'true') break;
+      if (i === 239) { $('error').hidden = false; $('error').textContent = 'The family viewer could not load.'; return; }
+    }
+  }
+  document.body.dataset.ready = 'true';
+}
+
+function show(id)
+{
+  renderNav(id);
+  if (id === 'decisions') renderDecisions();
+  else if (id === 'answers') renderAnswers();
+  else renderFamily(FAMILIES.find(f => f.id === id));
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  bindNav();
+  markReady();
+}
+
+document.addEventListener('click', e =>
+{
+  const img = e.target.closest('.pics img, .tiers img');
+  if (!img) return;
+  $('overlay').querySelector('img').src = img.src;
+  $('overlay').style.display = 'flex';
+});
+$('overlay').onclick = () => { $('overlay').style.display = 'none'; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('overlay').style.display = 'none'; });
+
+(async () =>
+{
+  try
+  {
+    const response = await fetch('families.json', {cache: 'no-cache'});
+    if (!response.ok) throw new Error('Cannot load families.json: ' + response.status);
+    const data = await response.json();
+    FAMILIES = data.families;
+    DECISIONS = data.decisions || [];
+    const start = decodeURIComponent(location.hash.slice(1));
+    show(start === 'answers' || start === 'decisions' || FAMILIES.some(f => f.id === start) ? start : (FAMILIES.find(listed) ? FAMILIES.find(listed).id : 'decisions'));
+  }
+  catch (error)
+  {
+    $('error').hidden = false; $('error').textContent = 'Viewer could not load. ' + error.message;
+    document.body.dataset.ready = 'false'; console.error(error);
+  }
+})();
+</script>
+</html>

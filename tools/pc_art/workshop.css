@@ -52,6 +52,16 @@
 #doll { margin:auto; height:auto; image-rendering:pixelated }
 #doll.fit { width:min(100%, calc((100vh - 100px) * .463)) }
 #workshop .adjust { display:grid; gap:8px }
+#outfit { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px 12px }
+#outfit label { display:grid; grid-template-columns:4.2em minmax(0,1fr); align-items:center; gap:6px }
+#gallery { display:grid; gap:10px; margin-top:28px; border-top:1px solid var(--line); padding-top:18px }
+#gallery[hidden] { display:none }
+#gallery h2 { margin-right:auto }
+#galleryGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:8px }
+#galleryGrid button { display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 3px; cursor:pointer;
+  border:1px solid var(--line); background:var(--panel); color:var(--fg); font: .78rem/1.25 var(--body) }
+#galleryGrid canvas { width:100%; max-width:175px; height:auto; image-rendering:pixelated;
+  background:repeating-conic-gradient(#8882 0 25%,#8884 0 50%) 0 0/14px 14px }
 #workshop .adjust input { width:5em }
 #workshop .inline { gap:8px 12px }
 #workshop .inline label { max-width:100% }

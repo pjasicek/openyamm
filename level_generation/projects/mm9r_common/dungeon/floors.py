@@ -606,3 +606,29 @@ def cut_floors_under_overlays(polygons: list, stats, log: dict) -> list:
             result.append(skirt)
             stats["overlay_skirt_faces"] += 1
     return result
+
+
+
+def walk_ramps(project, source, specs: dict, stats) -> list:
+    """Invisible walking surfaces MM9 left out (overrides.yml `walk_ramps`: {name: four native corners [x, y, z]}):
+    MM9 lays an invisible wedge over its stairs (invisible_bottoms), but not over every open-riser stair, slatted
+    bridge or single 41-unit step, and our monsters step 40 at most: MM9's rails across them broke (rail_check,
+    2026-12-17: Lich Lab's two open-riser stairs, Chasm of the Dead's plank bridge and sunken hall). Each is one
+    Invisible (collidable) quad, front up. Returns them (role invisible)."""
+    alias = next(iter(source.aliases.values()))
+    mapping = (np.zeros(3), np.array([1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]))
+    ramps = []
+    for name, corners in (specs or {}).items():
+        ring = np.array([project.lt_from_native(corner) for corner in corners], float)
+        ramp = Polygon(ring, [tuple(np.round(p, 1)) for p in ring], alias["source_texture"], mapping, 0x1081,
+                       f"WalkRamp_{name}", "invisible")
+        if ramp.normal[1] < 0:
+            ring = ring[::-1].copy()
+            ramp = Polygon(ring, [tuple(np.round(p, 1)) for p in ring], alias["source_texture"], mapping, 0x1081,
+                           f"WalkRamp_{name}", "invisible")
+        if ramp.normal[1] < UP:
+            raise SystemExit(f"walk_ramps {name}: not a walkable slope (normal {ramp.normal.round(2)})")
+        ramp.notes.update(width=alias["width"], height=alias["height"])
+        ramps.append(ramp)
+    stats["walk_ramps"] = len(ramps)
+    return ramps

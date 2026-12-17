@@ -4,14 +4,14 @@
 # west pocket (DD-10A): the adit's door, the timbered gallery, the ruby stope's five veins (dug 113144), the cobweb
 # drift, the sump's door, the emerald gallery's five veins; back by the bone pocket and out by the adit. Linus with
 # five ruby rocks and no gems: "The fee is two gems" and nothing taken; the fee (a new game carries no gems: two,
-# logged CONVENTION); Ruby work: the rocks and gems taken, the Ruby Broadsword (12540). Simon the same with four gems:
-# the emerald gear (12541). Linus again with no rocks left: the offer line once more (repeatable). The God of
+# logged CONVENTION); Ruby work: the rocks and gems taken, a random Crimson piece (12651-12653, D-255). Simon the same
+# with four gems: a Verdant Sovereign piece (12654-12656). Linus again with no rocks left: the offer line once more (repeatable). The God of
 # Minerals' refill is q-d7_god_of_minerals.yml. Outdoors the party is placed (PLAYBOOK §2); the mine is walked.
 # Routes: tests/playthrough/xeen/53_gemstone_mines.yml, devdocs/xeen/briefs/dd10a/L4/playtest.yml, d1/L4/playtest.yml.
 # Quest logic: source/quests/q-d7.yml. Prep: prep/q-d7.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d7_gem
 id: xeen.side_quests.q-d7.gemsmiths
-title: "Xeen Q-D7: the Gemsmiths, ruby and emerald rocks from DD-10A made into Linus's and Simon's gear"
+title: "Xeen Q-D7: the Gemsmiths, ruby and emerald rocks from DD-10A made into Linus's and Simon's armour pieces"
 world: xeen
 mode: faithful
 tags: [xeen, side_quest]
@@ -43,7 +43,7 @@ steps:
   - press_interact: {expect: {kind: event_target}}
   - assert: {dialog: {active: true, source_id: 4945}}
   - select_topic: {action_id: 44351, match_label: "Quest"}
-  - assert: {dialog: {text_contains: "With 5 Ruby rocks I will make a weapon or piece of armor for you. The cost is 2 gems. The rocks are in the Gemstone Mines; I'm sorry, but you don't have enough Ruby rocks."}}
+  - assert: {dialog: {text_contains: "With 5 Ruby rocks I will make a piece of armor for you. The cost is 2 gems. The rocks are in the Gemstone Mines; I'm sorry, but you don't have enough Ruby rocks."}}
   - press_action: {action: cancel_dialog}
   - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
   - assert: {qbit_set: [113140]}
@@ -139,11 +139,11 @@ steps:
   - play_lua: {source: "log('CONVENTION loot q-d7 gems: 0 -> 2 (Linus fee; a new game carries no gems)')"}
   - grant_item: {item_id: 177, count: 2, member_index: 1}
   - play_lua: {source: "if held() ~= 0 then stow() end; if item_count(177) ~= 2 then error('gems granted: ' .. item_count(177)) end"}
-  # Ruby work: the rocks and the gems taken, the Ruby Broadsword given.
+  # Ruby work: the rocks and the gems taken, a random Crimson piece given (identified).
   - press_interact: {expect: {kind: event_target}}
   - assert: {dialog: {active: true, source_id: 4945}}
   - select_topic: {action_id: 44351, match_label: "Quest"}
-  - assert: {dialog: {text_contains: "Five ruby rocks and two gems. Give me an hour. There. Ruby. Mind the edge."}}
+  - assert: {dialog: {text_contains: "Five ruby rocks and two gems. Give me an hour. There: a piece of Crimson armour"}}
   - press_action: {action: cancel_dialog}
   - play_lua:
       source: |
@@ -151,8 +151,11 @@ steps:
         for _ = 1, 3 do if held() ~= 0 then stow() end end
         if item_count(12357) ~= 0 then error("Linus left " .. item_count(12357) .. " ruby rocks") end
         if item_count(177) ~= 0 then error("Linus left " .. item_count(177) .. " gems") end
-        if item_count(12540) ~= 1 then error("no Ruby Broadsword (12540): " .. item_count(12540)) end
-  # Simon with five emerald rocks and no gems: refused; the fee (four, CONVENTION); Emerald work: the emerald gear.
+        local pieces = 0
+        for id = 12651, 12653 do pieces = pieces + item_count(id) end
+        if pieces ~= 1 then error("Crimson pieces (12651-12653): " .. pieces) end
+        if item_count(12540) ~= 0 then error("Linus made the old Ruby Broadsword (12540)") end
+  # Simon with five emerald rocks and no gems: refused; the fee (four, CONVENTION); Emerald work: a Verdant piece.
   - set_pose: {map: xeen_d1.odm, x: -14739, y: 19764, z: 1600, yaw: 1.5708, pitch: 0.0}
   - advance_runtime: {seconds: 0.5}
   - press_interact: {expect: {kind: event_target}}
@@ -167,7 +170,7 @@ steps:
   - press_interact: {expect: {kind: event_target}}
   - assert: {dialog: {active: true, source_id: 4946}}
   - select_topic: {action_id: 44352, match_label: "Quest"}
-  - assert: {dialog: {text_contains: "Five emerald rocks and four gems. Emerald steel never dulls. Neither does my invoice."}}
+  - assert: {dialog: {text_contains: "Five emerald rocks and four gems. A piece of the Verdant Sovereign, then. Emerald steel never dulls."}}
   - press_action: {action: cancel_dialog}
   - play_lua:
       source: |
@@ -175,7 +178,9 @@ steps:
         for _ = 1, 3 do if held() ~= 0 then stow() end end
         if item_count(12358) ~= 0 then error("Simon left " .. item_count(12358) .. " emerald rocks") end
         if item_count(178) ~= 0 then error("Simon left " .. item_count(178) .. " gems") end
-        if item_count(12541) ~= 1 then error("no emerald gear (12541): " .. item_count(12541)) end
+        local pieces = 0
+        for id = 12654, 12656 do pieces = pieces + item_count(id) end
+        if pieces ~= 1 then error("Verdant Sovereign pieces (12654-12656): " .. pieces) end
   # Linus again, the rocks spent: the offer once more (repeatable), nothing given.
   - set_pose: {map: xeen_d1.odm, x: -16275, y: 19764, z: 1600, yaw: 1.5708, pitch: 0.0}
   - advance_runtime: {seconds: 0.5}
@@ -187,8 +192,11 @@ steps:
   - play_lua:
       source: |
         for _ = 1, 3 do if not close() then break end end
-        if item_count(12540) ~= 1 then error("a second broadsword without rocks") end
-        log("Q-D7 done: Ruby Broadsword " .. item_count(12540) .. ", emerald gear " .. item_count(12541) .. ", gold " .. gold())
+        local crimson, verdant = 0, 0
+        for id = 12651, 12653 do crimson = crimson + item_count(id) end
+        for id = 12654, 12656 do verdant = verdant + item_count(id) end
+        if crimson ~= 1 then error("a second Crimson piece without rocks") end
+        log("Q-D7 done: Crimson pieces " .. crimson .. ", Verdant pieces " .. verdant .. ", gold " .. gold())
   - assert: {qbit_set: [113140, 113144, 117160]}
   - assert: {qbit_clear: [113141, 113142, 113143]}
   - assert: {autonote: {id: 4470}}

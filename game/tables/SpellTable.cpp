@@ -129,6 +129,10 @@ bool SpellTable::loadFromRows(const std::vector<std::vector<std::string>> &rows)
     m_entryIndexById.clear();
     m_entryIndexByNormalizedName.clear();
     m_shadowedEntryIndicesByName.clear();
+    // Rows that cast as another spell and leave their cost or recovery cells empty: they take the base spell's
+    // numbers under the active ruleset (resolved once every row is read).
+    std::vector<size_t> inheritedMana;
+    std::vector<size_t> inheritedRecovery;
 
     for (const std::vector<std::string> &row : rows)
     {
@@ -174,6 +178,29 @@ bool SpellTable::loadFromRows(const std::vector<std::vector<std::string>> &rows)
         }
 
         entry.cooldownSeconds = float(std::max(0, intCell(row, 34, 0)));
+        entry.castsAsSpellId = std::max(0, intCell(row, 35, 0));
+        const auto emptyCells = [&row](size_t first)
+        {
+            for (size_t column = first; column < first + 4; ++column)
+            {
+                if (row.size() > column && !row[column].empty())
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        };
+
+        if (entry.castsAsSpellId != 0 && emptyCells(11))
+        {
+            inheritedMana.push_back(m_entries.size());
+        }
+
+        if (entry.castsAsSpellId != 0 && emptyCells(15))
+        {
+            inheritedRecovery.push_back(m_entries.size());
+        }
 
         m_entryIndexById[entry.id] = m_entries.size();
 
@@ -189,6 +216,32 @@ bool SpellTable::loadFromRows(const std::vector<std::vector<std::string>> &rows)
         }
 
         m_entries.push_back(std::move(entry));
+    }
+
+    for (const size_t index : inheritedMana)
+    {
+        SpellEntry &entry = m_entries[index];
+
+        if (const SpellEntry *pBase = findById(entry.castsAsSpellId))
+        {
+            entry.normalManaCost = pBase->normalManaCost;
+            entry.expertManaCost = pBase->expertManaCost;
+            entry.masterManaCost = pBase->masterManaCost;
+            entry.grandmasterManaCost = pBase->grandmasterManaCost;
+        }
+    }
+
+    for (const size_t index : inheritedRecovery)
+    {
+        SpellEntry &entry = m_entries[index];
+
+        if (const SpellEntry *pBase = findById(entry.castsAsSpellId))
+        {
+            entry.normalRecoveryTicks = pBase->normalRecoveryTicks;
+            entry.expertRecoveryTicks = pBase->expertRecoveryTicks;
+            entry.masterRecoveryTicks = pBase->masterRecoveryTicks;
+            entry.grandmasterRecoveryTicks = pBase->grandmasterRecoveryTicks;
+        }
     }
 
     return !m_entries.empty();
@@ -256,8 +309,58 @@ const SpellEntry *SpellTable::findByName(
     return pEntry;
 }
 
+std::optional<SpellEntry> spellEntryWearingLook(const SpellTable &table, uint32_t mechanicSpellId, uint32_t lookSpellId)
+{
+    const SpellEntry *pBase = table.findById(int(mechanicSpellId));
+
+    if (pBase == nullptr)
+    {
+        return std::nullopt;
+    }
+
+    SpellEntry entry = *pBase;
+    const SpellEntry *pLook = lookSpellId != 0 && lookSpellId != mechanicSpellId ? table.findById(int(lookSpellId))
+                                                                                  : nullptr;
+
+    if (pLook != nullptr && pLook->displayObjectId > 0)
+    {
+        entry.displayObjectId = pLook->displayObjectId;
+        entry.impactDisplayObjectId = pLook->impactDisplayObjectId;
+        entry.effectSoundId = pLook->effectSoundId;
+    }
+
+    return entry;
+}
+
 const std::vector<SpellEntry> &SpellTable::entries() const
 {
     return m_entries;
+}
+
+std::unordered_map<uint32_t, uint32_t> SpellTable::castsAsSpells(std::string &error) const
+{
+    std::unordered_map<uint32_t, uint32_t> result;
+    error.clear();
+
+    for (const SpellEntry &entry : m_entries)
+    {
+        if (entry.castsAsSpellId == 0)
+        {
+            continue;
+        }
+
+        const SpellEntry *pBase = findById(entry.castsAsSpellId);
+
+        if (pBase == nullptr || pBase->castsAsSpellId != 0 || pBase->id == entry.id)
+        {
+            error = "spell " + std::to_string(entry.id) + " casts as " + std::to_string(entry.castsAsSpellId)
+                + ", which is missing or casts as another spell";
+            return {};
+        }
+
+        result[uint32_t(entry.id)] = uint32_t(entry.castsAsSpellId);
+    }
+
+    return result;
 }
 }

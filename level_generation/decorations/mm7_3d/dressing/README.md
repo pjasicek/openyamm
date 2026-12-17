@@ -25,7 +25,7 @@ Every model is installed as `assets_source/engine/models/mm7_deco_<sprite>.glb` 
 | GLB | Sprite (placements) | LOD triangles | File | Binding height |
 |---|---|---|---|---|
 | `mm7_deco_7dec32.glb` | 7dec32, barrel with a fishing net (208, dungeons) | 1498 / 760 / 220 / 168 | 2.9 MB | 121 |
-| `mm7_deco_7dec21.glb` | 7dec21, cask on its side with a tap (1, 7d29) | 1008 / 620 / 130 / 42 | 2.1 MB | 91 |
+| `mm7_deco_7dec21.glb` | 7dec21, cask on its side with a tap (1, 7d29) | 1112 / 688 / 132 / 44 | 2.1 MB | 91 |
 | `mm7_deco_dec19.glb` | dec19, skeleton lying on its back (33 outdoor in out09, 3 in dungeons) | 3800 / 1590 / 586 / 226 | 3.9 MB | 31 |
 | `mm7_deco_7dec20.glb` | 7dec20, large skull (1, 7d28) | 5329 / 2183 / 799 / 256 | 6.0 MB | 71 |
 | `mm7_deco_7dec18.glb` | 7dec18, skull on a pile of bones (13, dungeons) | 3879 / 1816 / 662 / 232 | 5.5 MB | 58 |
@@ -58,6 +58,10 @@ over the barrel's front right, a rope wound round its left side, and two ropes h
 - 104 long, 75 across the heads and 90 at the bulge.
 - 16 wide staves. Riveted iron hoops: two at the head, one a third of the way along, one at the far end.
 - A tap with a spout and a T handle. Both heads are closed.
+- **Far head (2026-12-17):** it mirrors the tap end: a chime from the bottom hoop's outer ring and a head disc
+  recessed by `lid_depth` (LOD2/3: the disc on the base ring), with the wall's segments, so every LOD is one
+  closed part. Before, the disc was a 16-gon of radius 37.5 inside the 24-gon hoop ring of 38.9. The open ring
+  showed the staves' back faces (Xeen X2 pin p067; `tools/xeen/check_open_interiors.py` 3.9 %, now 0.08 %).
 - Laid on its side with the head turned 44° right of the view, as the sprite shows it.
 
 **Textures** (`barrel_textures.py`, 1024 atlas):

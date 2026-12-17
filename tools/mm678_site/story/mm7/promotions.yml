@@ -463,7 +463,7 @@ quests:
         caption: "Avlee's stone circle is in the middle of the map."
 
   - quest: q566
-    requires: "Great Druid promotion done in Antagarich. Green gives this task on either path: to a Dark party he speaks bitterly, but the task is set all the same."
+    requires: "Complete the Great Druid promotion in Antagarich and choose either Light or Dark."
     steps:
       - "Ask Anthony Green in the Tularean Forest about 'Arch Druid'."
       - "Enter Stone City in the middle of the Barrow Downs and leave it by its north-west exit into the Nighon Tunnels."
@@ -482,7 +482,7 @@ quests:
         caption: "The skull is in the north-east corner; Stone City's way in is in the south."
 
   - quest: q567
-    requires: "Great Druid promotion done in Antagarich. Tor Anwyn gives this task on either path: to a Light party he says he cannot help, but the task is set all the same."
+    requires: "Complete the Great Druid promotion in Antagarich and choose either Light or Dark."
     steps:
       - "Tor Anwyn lives in the south of Mount Nighon. Ask him about 'Warlock': you need a dragon's egg."
       - "The Dragon Caves are in the north-west of the Land of the Giants. To get there, go through Thunderfist Mountain into the Tunnels to Eeofol; once you have been to the Land of the Giants, the altar in Harmondale also takes you there."

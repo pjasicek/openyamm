@@ -1,0 +1,38 @@
+# F104 (2026-12-17 player review, XD-27 p091 [-1701, 1818, 188] "they are stuck. The props get them stuck."): the
+# party in the passage south of the ogres' den doorway (portal y 1888, x -2016..-1696, 320 x 320), turn-based, solo,
+# as the player. The den's Ogres (11060, radius 63) come to the doorway's west side and stop there, about 360 from the
+# party, and swing: that is MM6-MM8's melee reach (GameplayActorAiSystem.cpp ActorMeleeRange 307.2 from the body's
+# edge, 3D, OE Actor.cpp meleeRange), not a prop. No prop stands on their way (the nearest, den_skeleton and
+# midden_skull, are 340 away). On the 2026-12-17 game every ogre stands within 400 after 12 turns and the party is
+# hit from there (the real-time probe: 303 -> 298 HP).
+#   build/game/openyamm --headless-run-scenario tests/scenarios/xeen/xd27_p091_ogres_den_doorway.yml --scenario-no-color
+id: xeen.f104.xd27_p091_ogres_den_doorway
+title: "F104: XD-27 ogres come out of the den to the doorway and swing from their reach (xeen_xd27.blv)"
+world: xeen
+mode: faithful
+tags: [xeen, ai, movement, turn_based, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_xd27.blv
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Gryz, class: Knight, level: 65, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "wait(1); for _ = 1, 3 do if not close() then break end end"}
+  - set_pose: {map: xeen_xd27.blv, x: -1701.1, y: 1818.4, z: 188.5, yaw: 2.728, pitch: 0}
+  - clear_hostiles: {radius: 40000}
+  - advance_runtime: {seconds: 0.2}
+  - spawn_actor: {monster_id: 11060, x: -2496, y: 2304, z: 192}
+  - spawn_actor: {monster_id: 11060, x: -2560, y: 2304, z: 192}
+  - spawn_actor: {monster_id: 11060, x: -2560, y: 2368, z: 192}
+  - advance_runtime: {seconds: 0.2}
+  - press_action: combat
+  - assert: {turn_based: {active: true}}
+  - turn_based_turns: {count: 12}
+  - assert: {actor_visible: {actor_index: last-2, near: {x: -1701.1, y: 1818.4, max_distance: 385}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: -1701.1, y: 1818.4, max_distance: 385}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last, near: {x: -1701.1, y: 1818.4, max_distance: 385}, report_state: true}}

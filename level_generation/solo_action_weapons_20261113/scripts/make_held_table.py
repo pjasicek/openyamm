@@ -42,7 +42,20 @@ SHAFT_DIAMETER = 3.2
 OVERRIDES = {
     '7item003': {'flip': True},   # Gladius-like blade: its guard reads narrower than the pommel ring
     'item242': {'flip': True},    # Spiritslayer: the skull pommel outweighs the point
+    '7item065': {'kind': 'blaster_rifle'},
+    'raygun2': {'kind': 'blaster_rifle'},
+    'blastsg': {'kind': 'blaster_shotgun'},
+    'hh_kl_blaster_shotgun': {'kind': 'blaster_shotgun'},
+    'hh_kl_blaster_cannon': {'kind': 'blaster_cannon'},
+    'kreegan_blaster_t1': {'kind': 'blaster'},
+    'kreegan_blaster_t2': {'kind': 'blaster_rifle'},
+    'kreegan_blaster_t3': {'kind': 'blaster_shotgun', 'flip': True},  # muzzle (the hex cells) at -Z
+    'kreegan_blaster_t4': {'kind': 'blaster_rifle', 'flip': True},  # muzzle (the white-fire spiral) at -Z
+    'kreegan_blaster_t5': {'kind': 'blaster_cannon', 'flip': True},  # muzzle (the fangs) at -Z, as Hesper's cannon
+    'kreegan_blaster_t6': {'kind': 'blaster_cannon', 'flip': True},  # muzzle (the spike crown) at -Z
 }
+# Item rows of engine layers that are not in items.txt (the Kreegan scenario's blasters and starting kit).
+LAYER_ITEMS = [ROOT / 'assets_dev/engine/layers/kreegan/items_blasters.append.txt']
 # Contact sheets checked (Blender, the engine's placement): reference/oblivion_poc/preview/held/.
 
 
@@ -215,8 +228,12 @@ def main():
     check = '--check' in sys.argv
     rows = list(csv.reader(ITEMS.open(encoding='latin-1'), delimiter='\t'))
     header = {h: i for i, h in enumerate(rows[1])}
+    item_rows = rows[2:]
+    for layer in LAYER_ITEMS:
+        if layer.exists():
+            item_rows += list(csv.reader(layer.open(encoding='latin-1'), delimiter='\t'))
     kinds, names = {}, {}
-    for row in rows[2:]:
+    for row in item_rows:
         if len(row) <= header['Skill Group']:
             continue
         kind = classify(row[header['Equip Stat']], row[header['Skill Group']], row[header['Name']])
@@ -225,13 +242,15 @@ def main():
             continue
         kinds.setdefault(icon, kind)
         names.setdefault(icon, row[header['Name']])
-    bound = set()
+    bound = {}
     for line in BINDINGS.read_text().splitlines():
         if '{icon:' in line:
-            bound.add(line.split('{icon:')[1].split(',')[0].strip())
+            icon = line.split('{icon:')[1].split(',')[0].strip()
+            model = line.split('model:')[1].split(',')[0].strip() if 'model:' in line else ''
+            bound[icon] = ROOT / 'assets_source' / model if model else MODELS / f'item_{icon}.glb'
     entries, raw_lengths = {}, {}
     for icon, kind in sorted(kinds.items()):
-        source = MODELS / f'item_{icon}.glb'
+        source = bound.get(icon, MODELS / f'item_{icon}.glb')
         if icon not in bound or not source.exists():
             print(f'skip {icon}: no ground model')
             continue
@@ -239,6 +258,15 @@ def main():
         entry, ground_length = measure(positions(source), kind, override.pop('flip', False))
         entries[icon] = (kind, entry)
         raw_lengths[icon] = ground_length
+    # Hesper's blasters have their own icons and ground models.
+    for icon, name in [('hh_kl_blaster_shotgun', 'Blaster Shotgun'), ('hh_kl_blaster_cannon', 'Blaster Cannon')]:
+        source = ROOT / f'assets_source/worlds/hesper/world_items/models/{icon}.glb'
+        if not source.exists():
+            print(f'skip {icon}: no ground model')
+            continue
+        entry, raw_lengths[icon] = measure(positions(source), 'blaster', False)
+        entries[icon] = ('blaster', entry)
+        names[icon] = name
     # Within a kind, a model longer on the ground than the kind's median is held a little longer (±15 %).
     by_kind = {}
     for icon, (kind, _) in entries.items():
@@ -258,7 +286,8 @@ def main():
         held_length = KINDS[kind][0]
         variation = min(max(raw_lengths[icon] / medians[kind], 0.85), 1.15) if medians[kind] > 0 else 1.0
         entry['length'] = round(held_length * variation, 1)
-        entry.update({k: v for k, v in OVERRIDES.get(icon, {}).items() if k != 'flip'})
+        entry.update({k: v for k, v in OVERRIDES.get(icon, {}).items() if k not in ('flip', 'kind')})
+        kind = OVERRIDES.get(icon, {}).get('kind', kind)
         fields = ', '.join(f'{k}: {v}' for k, v in [('icon', icon), ('kind', kind)] + list(entry.items()))
         lines.append(f'  - {{{fields}}}   # {names[icon]}')
     text = '\n'.join(lines) + '\n'

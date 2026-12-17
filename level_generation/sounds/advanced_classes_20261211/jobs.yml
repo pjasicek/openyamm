@@ -1,0 +1,147 @@
+schema: openyamm.elevenlabs.jobs.v1
+# The Barbarian's and the Jarl's sounds (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b): the six class
+# abilities' casts (spell rows 155-160, in that order), the runes' hits (Fire Rune's flame on a mace blow, Thunder
+# Rune's lightning jumping to the next monster) and the Jarl's knockback thump. CLASSES.md asks for no cue when a bar
+# fills (the bar only glows), so none is made. Prompts describe sounds only (no games, films or artists).
+# Estimate: about 10.7 s of audio x 3 takes x 40 credits per second (docs rate) = about 1,300 credits; the user's cap
+# for this work is 10,000 (the tool counts the docs rate against it).
+title: Advanced classes sounds
+budget: 10000
+defaults:
+  kind: sfx
+  model: eleven_text_to_sound_v2
+  prompt_influence: 0.45
+  variants: 3
+  channels: 1
+  formats: [wav_48000, mp3_44100_192]
+jobs:
+- id: fury_cleave_cast
+  group: Fury (the Barbarian)
+  title: Cleave
+  use: Cleave (155), the next three blows also strike the monsters beside the target
+  prompt: 'A warrior readying a mighty sweeping strike: a heavy steel blade whirled through the air in one wide deep
+    whoosh, a gritty ringing scrape of metal and an aggressive low rumble. One isolated close game sound, dry, no
+    music, no human voice.'
+  duration: 1.2
+  highpass_hz: 40
+  loudness_db: -9
+  max_boost_db: 8
+  score_bias: power
+- id: fury_second_wind_cast
+  group: Fury (the Barbarian)
+  title: Second Wind
+  use: Second Wind (156), rage spent on an instant heal
+  prompt: 'A battle-worn fighter getting a second wind: one deep strong heartbeat thump, a warm rushing swell of
+    energy rising up through the body, ending in a powerful gust and a low resonant glowing hum. One isolated close
+    game sound, dry, no music, no human voice.'
+  duration: 1.4
+  highpass_hz: 40
+  loudness_db: -9
+  max_boost_db: 8
+- id: fury_frenzy_cast
+  group: Fury (the Barbarian)
+  title: Frenzy
+  use: Frenzy (157), the whole rage bar spent on harder, faster blows
+  prompt: 'A berserker rage unleashed: a fast pounding double heartbeat, a savage distorted roaring surge of red-hot
+    energy, crackling and rising, aggressive and urgent, ending in a heavy punch. One isolated close game sound, dry,
+    no music, no human voice.'
+  duration: 1.6
+  highpass_hz: 35
+  low_shelf: {hz: 110, db: 3}
+  loudness_db: -8.5
+  max_boost_db: 8
+  score_bias: power
+- id: runes_fire_rune_cast
+  group: Runes (the Jarl)
+  title: Fire Rune
+  use: Fire Rune (158), both maces burn for ten seconds
+  prompt: 'A glowing fire rune burned into a steel war hammer: a sharp hammer strike on an anvil, a hot sizzle, flames
+    whooshing to life along the metal and a deep crackling ember roar. One isolated close game sound, dry, no music,
+    no voice.'
+  duration: 1.4
+  highpass_hz: 40
+  loudness_db: -9
+  max_boost_db: 8
+- id: runes_thunderclap_cast
+  group: Runes (the Jarl)
+  title: Thunderclap
+  use: Thunderclap (159), a cone that knocks back and stuns
+  prompt: 'Two heavy war hammers smashed together: a huge thunderclap boom, a cracking lightning snap, a powerful
+    shockwave rushing outward through the air and a deep rolling rumble of thunder fading. One isolated close game
+    sound, dry, no music, no voice.'
+  duration: 2.0
+  highpass_hz: 30
+  low_shelf: {hz: 100, db: 4}
+  loudness_db: -7.5
+  max_boost_db: 8
+  score_bias: power
+- id: runes_thunder_rune_cast
+  group: Runes (the Jarl)
+  title: Thunder Rune
+  use: Thunder Rune (160), each blow's lightning jumps to one more monster for ten seconds
+  prompt: 'A storm rune charged into a steel war hammer: a rising electric hum, crackling static arcs dancing over
+    metal, a sharp bright lightning zap and a short distant thunder rumble. One isolated close game sound, dry, no
+    music, no voice.'
+  duration: 1.4
+  highpass_hz: 40
+  loudness_db: -9
+  max_boost_db: 8
+- id: rune_fire_hit
+  group: Blows
+  title: Fire Rune on a blow
+  use: a mace blow while Fire Rune burns, at the struck monster (over its own impact sound)
+  prompt: 'A short burst of flame on a hit: a quick fiery whoomph and a crackle of embers, a brief hot sizzle tail.
+    No metal, no thud. One isolated close game sound, dry, no music, no voice.'
+  duration: 0.6
+  highpass_hz: 80
+  loudness_db: -12
+  max_boost_db: 8
+- id: rune_thunder_hit
+  group: Blows
+  title: Thunder Rune's jump
+  use: Thunder Rune's lightning jumping from the struck monster to the next, at the second
+  prompt: 'A quick lightning arc leaping between two targets: a sharp electric zap and crackle, a tiny bright thunder
+    snap. Very short. One isolated close game sound, dry, no music, no voice.'
+  duration: 0.6
+  highpass_hz: 80
+  loudness_db: -12
+  max_boost_db: 8
+- id: jarl_knockback
+  group: Blows
+  title: Knockback
+  use: a mace blow shoving a monster back, at the monster (each blow; quiet under the impact sound)
+  prompt: 'A heavy body shoved back by a blow: a deep short muffled thump and a quick scuff of feet skidding on dirt.
+    Short and dry. One isolated close game sound, no music, no voice.'
+  duration: 0.5
+  highpass_hz: 40
+  loudness_db: -14
+  max_boost_db: 8
+  score_bias: power
+# The Barbarian's solo page (MAW solo run, spell rows 161 and 162; the plan's "The Barbarian's solo page: Terrify and
+# Whirlwind"). Terrify's roar must not sound like the Demoralizing Shout (solo_archetypes_20261118, a long human
+# war cry with a rolling sub-bass wave and echo): this one is a shorter beast's snarl-roar over one ground thud.
+- id: fury_terrify_cast
+  group: Fury (the Barbarian, solo)
+  title: Terrify
+  use: Terrify (161), every hostile monster around flees for a few seconds
+  prompt: 'A savage beastly roar: a huge wild animal snarling and roaring at close range, raspy, wet and guttural,
+    a deep throaty growl that bursts into a ragged furious bellow, over one short heavy ground-shaking thud and a
+    brief low rumble. No words. One isolated close game sound, dry, no echo, no music.'
+  duration: 1.4
+  highpass_hz: 35
+  low_shelf: {hz: 110, db: 2}
+  loudness_db: -8.5
+  max_boost_db: 8
+  score_bias: power
+- id: fury_whirlwind_spin
+  group: Fury (the Barbarian, solo)
+  title: Whirlwind spin
+  use: Whirlwind (162), one spin, played every 0.5 s for 3-4 s while the Barbarian spins with a great weapon in each
+    hand (the hit sounds play per monster)
+  prompt: 'Two heavy steel greatswords swung around in one fast full circle: a single quick double whoosh, gritty and
+    airy, the two blades cutting the air one right after the other. Very short, no impact, no ringing, no tail. One
+    isolated close game sound, dry, no music, no voice.'
+  duration: 0.5
+  highpass_hz: 60
+  loudness_db: -12
+  max_boost_db: 8

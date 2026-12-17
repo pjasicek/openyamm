@@ -17,6 +17,7 @@ size_t IndoorFaceDrawGroupKeyHash::operator()(const IndoorFaceDrawGroupKey &key)
     combine(std::hash<uint32_t>{}(key.waterColorAbgr));
     combine(std::hash<int32_t>{}(key.translucentFace));
     combine(std::hash<bool>{}(key.singleMaterialTerrain));
+    combine(std::hash<bool>{}(key.backCulled));
     return hash;
 }
 

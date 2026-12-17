@@ -1087,6 +1087,60 @@ TEST_CASE("terrain.void rectangles parse into the map's void cells, and bad ones
     CHECK_FALSE(buildOutdoorMapStateFromScene(*outside, *classicMap, classicState, error));
 }
 
+TEST_CASE("a scene overlay's terrain.tiles repaint tile ids (bad ones stop the load), minimap_texture names the map")
+{
+    const auto read = [](const char *pPath)
+    {
+        std::ifstream file(std::filesystem::path(OPENYAMM_SOURCE_DIR) / pPath, std::ios::binary);
+        return std::string((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+    };
+    const std::string text = read("assets_dev/worlds/mm8/maps/out04.scene.yml");
+    const std::string geometry = read("assets_dev/worlds/mm8/maps/out04.odm");
+    REQUIRE_FALSE(text.empty());
+    const auto overlay = [](const std::string &tiles)
+    {
+        return "format_version: 1\nkind: outdoor_scene_overlay\nsource:\n  geometry_file: \"out04.odm\"\n"
+               "terrain:\n  tiles: " + tiles + "\n";
+    };
+    const OutdoorSceneYmlLoader loader = {};
+    std::string error;
+    std::optional<OutdoorSceneData> scene = loader.loadFromText(text, error);
+    REQUIRE_MESSAGE(scene.has_value(), error);
+    CHECK(scene->terrainTileRects.empty());
+    REQUIRE_MESSAGE(loader.applyOverlayFromText(*scene, overlay("[[10, 20, 12, 20, 91], [11, 20, 11, 21, 7]]"),
+        error), error);
+    REQUIRE(scene->terrainTileRects.size() == 2);
+    REQUIRE_MESSAGE(loader.applyOverlayFromText(*scene, "format_version: 1\nkind: outdoor_scene_overlay\n"
+        "source:\n  geometry_file: \"out04.odm\"\nminimap_texture: painted_map\n", error), error);
+    CHECK(scene->minimapTextureName == "painted_map");
+
+    std::optional<OutdoorSceneData> refused = loader.loadFromText(text, error);
+    REQUIRE(refused.has_value());
+    CHECK_FALSE(loader.applyOverlayFromText(*refused, overlay("[[3, 0, 2, 0, 90]]"), error));
+    CHECK_FALSE(loader.applyOverlayFromText(*refused, overlay("[[0, 0, 1, 1, 256]]"), error));
+    CHECK_FALSE(loader.applyOverlayFromText(*refused, overlay("[[0, 0, 1, 1]]"), error));
+
+    const std::vector<uint8_t> bytes(geometry.begin(), geometry.end());
+    std::optional<OutdoorMapData> map = OutdoorMapDataLoader{}.loadFromBytes(bytes);
+    std::optional<OutdoorMapData> original = OutdoorMapDataLoader{}.loadFromBytes(bytes);
+    REQUIRE(map);
+    REQUIRE(original);
+    MapDeltaData state;
+    REQUIRE_MESSAGE(buildOutdoorMapStateFromScene(*scene, *map, state, error), error);
+    const auto tile = [](const OutdoorMapData &data, int x, int y)
+    {
+        return data.tileMap[size_t(y) * size_t(data.terrainSide) + size_t(x)];
+    };
+    CHECK(tile(*map, 10, 20) == 91);
+    CHECK(tile(*map, 12, 20) == 91);
+    CHECK(tile(*map, 11, 20) == 7);
+    CHECK(tile(*map, 11, 21) == 7);
+    CHECK(tile(*map, 13, 20) == tile(*original, 13, 20));
+    CHECK(tile(*map, 10, 21) == tile(*original, 10, 21));
+    CHECK(map->minimapTextureName == "painted_map");
+    CHECK(original->minimapTextureName.empty());
+}
+
 TEST_CASE("a sky preset's and a theme's void block set the space below the horizon over the void")
 {
     const std::string text = withPreset(R"(  spacey:

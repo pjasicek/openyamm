@@ -1967,6 +1967,17 @@ float resolveAttackRecoverySeconds(
         }
     }
 
+    // A class whose blasters recover as bows (the Kreegan lines' standard_blaster, ClassWeapons.h): the bow's base
+    // recovery, its skill's speed paid with the Blaster level and the missile floor; never an energy gun's own pace.
+    const ClassStandardBlaster *pStandardBlaster = usesBlaster && pWeapon != nullptr && !isEnergyGunItem(*pWeapon)
+        ? ClassWeapons::standardBlaster(character)
+        : nullptr;
+
+    if (pStandardBlaster != nullptr)
+    {
+        weaponRecoveryTicks = baseRecoveryTicksForSkillName(pStandardBlaster->shootsAs);
+    }
+
     if (usesBlaster && pWeapon != nullptr && pWeapon->hasContentFlag(ScatterBlasterContentFlag))
     {
         weaponRecoveryTicks += ScatterBlasterExtraRecoveryTicks;
@@ -2030,8 +2041,9 @@ float resolveAttackRecoverySeconds(
     {
         const std::string weaponSkillName = canonicalSkillName(pWeapon->skillGroup);
         const SkillMastery weaponMastery = skillMastery(character, weaponSkillName);
+        const std::string &paceSkillName = pStandardBlaster != nullptr ? pStandardBlaster->shootsAs : weaponSkillName;
 
-        if ((weaponSkillName == "Sword" || weaponSkillName == "Axe" || weaponSkillName == "Bow")
+        if ((paceSkillName == "Sword" || paceSkillName == "Axe" || paceSkillName == "Bow")
             && weaponMastery >= SkillMastery::Expert)
         {
             weaponSkillRecoveryReduction = skillLevel(character, weaponSkillName);
@@ -2086,11 +2098,11 @@ float resolveAttackRecoverySeconds(
         recoveryTicks -= character.gunRecoveryReductionTicks;
         minimumRecoveryTicks = EnergyGunMinimumRecoveryTicks;
     }
-    else if (mode == CharacterAttackMode::Blaster)
+    else if (mode == CharacterAttackMode::Blaster && pStandardBlaster == nullptr)
     {
         minimumRecoveryTicks = std::clamp(attackTuning.blasterMinimumRecoveryTicks, 0, 300);
     }
-    else if (mode == CharacterAttackMode::Bow
+    else if (pStandardBlaster != nullptr || mode == CharacterAttackMode::Bow
         || mode == CharacterAttackMode::Wand
         || mode == CharacterAttackMode::DragonBreath)
     {

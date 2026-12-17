@@ -47,7 +47,19 @@ for f in maps/$stem.odm maps/$stem.scene.yml maps/$stem.studio.yml events/maps/$
          maps/$stem.bake.json; do
     mv -f "$D/$f.new" "$D/$f"
 done
+# D-241 (2026-12-01): the bake's land-shade states go with it; an old file goes when the new bake has none
+# (2026-12-17: this script had left the old .landshade over the new lighting, stale_bakes.py listed it)
+python3 - "$work/$stem.landshade" "$D/maps/$stem.landshade" <<'PY'
+import os, shutil, sys
+new, old = sys.argv[1], sys.argv[2]
+if os.path.exists(new):
+    shutil.copyfile(new, old + '.new'); os.chmod(old + '.new', 0o644); os.replace(old + '.new', old)
+elif os.path.exists(old):
+    os.unlink(old)
+PY
 echo "installed with its bake at $(date +%T): $stem"
 bash level_generation/projects/xeen/common/install/terrain_swap.sh $stem
-python3 tools/lighting/stale_bakes.py | tail -1
+# stale_bakes exits non-zero when any map is stale (another lane's change, a dungeon not yet baked): report it, never
+# stop here (2026-12-17: under pipefail it ended the script before this line, rc 1 after a good install)
+{ python3 tools/lighting/stale_bakes.py || true; } | tail -1
 echo "stage left for a literal-path removal: $stage"

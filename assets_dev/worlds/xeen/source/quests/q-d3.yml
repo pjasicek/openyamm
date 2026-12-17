@@ -31,6 +31,9 @@ autonotes:
   lessons: {id: 4430, text: "Drawkcab lessons, in order: Brother Otto, Sister Hannah, Brother Bob, Sister Ada (their cells in Castleview).", category: Misc}
   reger: {id: 4431, text: "Brother Reger's cell, outside Castleview's walls: say the word the monks study at his door.", category: Misc}
 
+items:
+  silent_lotus_garb: "Silent Lotus Garb, Kai Wu's Silent Armor (D-255): Brother Reger gives it at the end."
+
 awards:
   drawkcab: {id: 443, text: "A member of the Drawkcab", sort: 2}
 
@@ -89,8 +92,8 @@ npcs:
             afterword: true
             text: "Pleased to see you, fellow Drawkcabs."
           - when: {all: [{qbit: word_said}, {qbit: m20.started}]}
-            text: "Correct. You are truly a Drawkcab! Those of you who walk the inner way walk it now as Masters. Backwards, naturally."
-            do: [{set: done}, {xp: 9000}, {promote: drawkcab}]
+            text: "Correct. You are truly a Drawkcab! Those of you who walk the inner way walk it now as Masters. Backwards, naturally. Kai Wu's monastery sent this garb for whoever earned it: the Silent Lotus. Wear it the right way round; I did not, for a year."
+            do: [{set: done}, {give: silent_lotus_garb}, {xp: 9000}, {promote: drawkcab}]
           - when: {qbit: word_said}
             text: "Correct. A Drawkcab truly are you. Masters, though, ready not yet are you. Return when the Queen's castle stands higher."
           - when: {qbit: member}

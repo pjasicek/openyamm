@@ -785,6 +785,26 @@ TEST_CASE("the scene's monster-only walls stop monsters and nothing else")
     CHECK_LT(walkEast(map, true), 300.0f);
 }
 
+TEST_CASE("flying monsters pass the scene's monster-only walls (pin 140)")
+{
+    // MM9's flyers do not check AIBarriers: Beethoven's Ickies stood on a barrier slab's top, out of reach.
+    IndoorMapData map = floorWithBarrier();
+    map.actorBarrierFaceIds = {1};
+    std::optional<MapDeltaData> delta = MapDeltaData{};
+    std::optional<EventRuntimeState> events = EventRuntimeState{};
+    IndoorMovementController controller(map, &delta, &events);
+    controller.setBlockedByActorBarriers(true);
+    const IndoorBodyDimensions body = {};
+    IndoorMoveState state = controller.initializeStateFromEyePosition(0.0f, 0.0f, 100.0f + body.height, body);
+    for (int step = 0; step < 90; ++step)
+    {
+        state = controller.resolveFlyingActorMove(state, body, 720.0f, 0.0f, 1.0f / 60.0f);
+    }
+    CHECK_GT(state.x, 400.0f);
+    // A walker on the same controller is still stopped.
+    CHECK_LT(walkEast(map, true), 300.0f);
+}
+
 namespace
 {
 // MM9 terrain running on under a buried bridge deck (Ravensford's moat bridge, 2026-11-07): the terrain falls 1 in 4

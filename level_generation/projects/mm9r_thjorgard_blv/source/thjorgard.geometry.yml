@@ -60,6 +60,13 @@
    "texture_height": 128
   },
   {
+   "id": "ABND5UR5FJ",
+   "source_material": "ABND5UR5FJ",
+   "texture": "ABND5UR5FJ",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "INVIZVJN7N",
    "source_material": "INVIZVJN7N",
    "texture": "INVIZVJN7N",
@@ -70,13 +77,6 @@
    "id": "SAND3YUXAI",
    "source_material": "SAND3YUXAI",
    "texture": "SAND3YUXAI",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "ABND5UR5FJ",
-   "source_material": "ABND5UR5FJ",
-   "texture": "ABND5UR5FJ",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -372,7 +372,8 @@
   {
    "id": "room_r01",
    "source_nodes": [
-    "ROOM_r01"
+    "ROOM_r01",
+    "TRIGGER_shared_r02_r01"
    ],
    "min_ambient_light_level": 20
   },
@@ -392,13 +393,13 @@
     "MECH_cottage door",
     "MECH_mine cart door left",
     "MECH_mine cart door right",
-    "TRIGGER_cog20479_r02",
-    "TRIGGER_cog20480_r02",
-    "TRIGGER_cog20481_r02",
-    "TRIGGER_cog20482_r02",
-    "TRIGGER_cog20483_r02",
-    "TRIGGER_cog20484_r02",
-    "TRIGGER_cog20485_r02",
+    "TRIGGER_cog20479_r01_r02",
+    "TRIGGER_cog20480_r01_r02",
+    "TRIGGER_cog20481_r01_r02",
+    "TRIGGER_cog20482_r01_r02",
+    "TRIGGER_cog20483_r01_r02",
+    "TRIGGER_cog20484_r01_r02",
+    "TRIGGER_cog20485_r01_r02",
     "LIGHT_Light20",
     "LIGHT_Light72",
     "LIGHT_Light73",
@@ -648,7 +649,8 @@
     "TRIGGER_hint_PerceptionBrush11_0",
     "LIGHT_fire_Fire0",
     "LIGHT_fire_Fire1",
-    "LIGHT_fire_Fire3"
+    "LIGHT_fire_Fire3",
+    "TRIGGER_propbox_r02"
    ],
    "min_ambient_light_level": 20
   }
@@ -662,6 +664,12 @@
   }
  ],
  "surfaces": [
+  {
+   "id": "shared_r02_r01",
+   "source_node": "TRIGGER_shared_r02_r01",
+   "flags": [],
+   "back_room": "room_r02"
+  },
   {
    "id": "invisible_r02",
    "source_node": "TRIGGER_invisible_r02",
@@ -759,46 +767,53 @@
    }
   },
   {
-   "id": "cog20479_r02",
-   "source_node": "TRIGGER_cog20479_r02",
+   "id": "cog20479_r01_r02",
+   "source_node": "TRIGGER_cog20479_r01_r02",
    "flags": [],
-   "cog_number": 20479
+   "cog_number": 20479,
+   "back_room": "room_r01"
   },
   {
-   "id": "cog20480_r02",
-   "source_node": "TRIGGER_cog20480_r02",
+   "id": "cog20480_r01_r02",
+   "source_node": "TRIGGER_cog20480_r01_r02",
    "flags": [],
-   "cog_number": 20480
+   "cog_number": 20480,
+   "back_room": "room_r01"
   },
   {
-   "id": "cog20481_r02",
-   "source_node": "TRIGGER_cog20481_r02",
+   "id": "cog20481_r01_r02",
+   "source_node": "TRIGGER_cog20481_r01_r02",
    "flags": [],
-   "cog_number": 20481
+   "cog_number": 20481,
+   "back_room": "room_r01"
   },
   {
-   "id": "cog20482_r02",
-   "source_node": "TRIGGER_cog20482_r02",
+   "id": "cog20482_r01_r02",
+   "source_node": "TRIGGER_cog20482_r01_r02",
    "flags": [],
-   "cog_number": 20482
+   "cog_number": 20482,
+   "back_room": "room_r01"
   },
   {
-   "id": "cog20483_r02",
-   "source_node": "TRIGGER_cog20483_r02",
+   "id": "cog20483_r01_r02",
+   "source_node": "TRIGGER_cog20483_r01_r02",
    "flags": [],
-   "cog_number": 20483
+   "cog_number": 20483,
+   "back_room": "room_r01"
   },
   {
-   "id": "cog20484_r02",
-   "source_node": "TRIGGER_cog20484_r02",
+   "id": "cog20484_r01_r02",
+   "source_node": "TRIGGER_cog20484_r01_r02",
    "flags": [],
-   "cog_number": 20484
+   "cog_number": 20484,
+   "back_room": "room_r01"
   },
   {
-   "id": "cog20485_r02",
-   "source_node": "TRIGGER_cog20485_r02",
+   "id": "cog20485_r01_r02",
+   "source_node": "TRIGGER_cog20485_r01_r02",
    "flags": [],
-   "cog_number": 20485
+   "cog_number": 20485,
+   "back_room": "room_r01"
   },
   {
    "id": "hint_PerceptionBrush1_0",
@@ -1087,6 +1102,13 @@
     "untouchable"
    ],
    "cog_number": 23061
+  },
+  {
+   "id": "propbox_r02",
+   "source_node": "TRIGGER_propbox_r02",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [
@@ -2552,7 +2574,7 @@
    "kind": "decoration",
    "source_node": "DECOR_obj_RacingBoat0",
    "decoration_list_id": 2715,
-   "event_id_primary": 0,
+   "event_id_primary": 444,
    "event_id_secondary": 645,
    "facing": 90
   },
@@ -2561,7 +2583,7 @@
    "kind": "decoration",
    "source_node": "DECOR_obj_RacingBoat1",
    "decoration_list_id": 2716,
-   "event_id_primary": 0,
+   "event_id_primary": 445,
    "event_id_secondary": 0,
    "facing": 90
   },
@@ -2570,7 +2592,7 @@
    "kind": "decoration",
    "source_node": "DECOR_obj_RacingBoat2",
    "decoration_list_id": 2717,
-   "event_id_primary": 0,
+   "event_id_primary": 446,
    "event_id_secondary": 0,
    "facing": 90
   },
@@ -2579,7 +2601,7 @@
    "kind": "decoration",
    "source_node": "DECOR_obj_RacingBoat3",
    "decoration_list_id": 2716,
-   "event_id_primary": 0,
+   "event_id_primary": 447,
    "event_id_secondary": 0,
    "facing": 90
   },

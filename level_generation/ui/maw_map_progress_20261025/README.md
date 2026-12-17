@@ -198,3 +198,18 @@ Differences from the study: the tab's corners are square (no rounded path); the 
 SMALLNUM text ("Label: value") instead of the study's coloured right-aligned columns, and the reward line is
 shortened ("experience, gold, materials") to fit its width. Not captured natively: a dimension run (covered by the
 unit tests).
+
+## The last monsters on the journal map (2026-12-11)
+
+A Discord request: a way to find the last monsters a map's completion needs instead of running around the map. Once
+fewer than 5 % of the counted monsters are alive (and always for the last two, since a small map's 5 % is under one
+monster), the journal's Map view marks each living counted monster as a red dot with a dark rim, over the unexplored
+black too; the bar's popup adds "The journal map marks them in red". Hidden (invisible) monsters are never marked.
+The rule is `GameplayMapProgressBar::showsRemainingMonsters` (unit test in `MawMapProgressTests.cpp`); the dots are
+`renderJournalRemainingMonsters` in `GameplayPartyOverlayRenderer.cpp`, on the outdoor and the indoor (vector) map,
+read through a `HudReading` (`remainingMonsterMarks`, 100 ms) like the bar's numbers. Only where the rules give a map
+progress (MAW), never in the Arena.
+
+Capture (MAW new game on oute3, console `actor kill 200000`, then three goblins spawned; 268 of 271 slain):
+
+![last monsters](native/journal_last_monsters.jpg)

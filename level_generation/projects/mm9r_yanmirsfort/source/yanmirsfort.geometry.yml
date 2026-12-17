@@ -234,7 +234,8 @@
     "DECOR_Bed28",
     "DECOR_Bonepile5",
     "DECOR_Trashpile2",
-    "DECOR_Trashpile3"
+    "DECOR_Trashpile3",
+    "TRIGGER_propbox_r03"
    ],
    "min_ambient_light_level": 31
   },
@@ -258,7 +259,8 @@
     "DECOR_Bench0_170",
     "DECOR_Lamp10",
     "DECOR_Bench29",
-    "DECOR_Bench2"
+    "DECOR_Bench2",
+    "TRIGGER_propbox_r04"
    ],
    "min_ambient_light_level": 31
   },
@@ -280,7 +282,8 @@
     "DECOR_Bucket4",
     "DECOR_Lamp4",
     "DECOR_Cabinet100",
-    "TRIGGER_perception_PerceptionBrush0_0"
+    "TRIGGER_perception_PerceptionBrush0_0",
+    "TRIGGER_propbox_r05"
    ],
    "min_ambient_light_level": 31
   },
@@ -364,7 +367,8 @@
     "DECOR_Trashpile6",
     "DECOR_Bonepile6",
     "DECOR_Bonepile7",
-    "DECOR_Bonepile8"
+    "DECOR_Bonepile8",
+    "TRIGGER_propbox_r08"
    ],
    "min_ambient_light_level": 31
   },
@@ -537,7 +541,8 @@
     "DECOR_Stool2",
     "DECOR_Crate12",
     "DECOR_Stove0",
-    "DECOR_Torch12"
+    "DECOR_Torch12",
+    "TRIGGER_propbox_r14"
    ],
    "min_ambient_light_level": 31
   },
@@ -637,7 +642,8 @@
     "DECOR_Torch2",
     "DECOR_Torch0",
     "DECOR_Torch5",
-    "DECOR_Torch6"
+    "DECOR_Torch6",
+    "TRIGGER_propbox_r17"
    ],
    "min_ambient_light_level": 31
   },
@@ -707,7 +713,8 @@
     "DECOR_Trashpile1",
     "DECOR_Bonepile4",
     "DECOR_Bonepile3",
-    "DECOR_Bonepile2"
+    "DECOR_Bonepile2",
+    "TRIGGER_propbox_r20"
    ],
    "min_ambient_light_level": 31
   },
@@ -763,7 +770,8 @@
     "DECOR_Dresser0",
     "DECOR_Table20",
     "DECOR_Torch8",
-    "DECOR_TChestWNote4"
+    "DECOR_TChestWNote4",
+    "TRIGGER_propbox_r23"
    ],
    "min_ambient_light_level": 31
   },
@@ -828,7 +836,8 @@
     "DECOR_TreasureChest0",
     "DECOR_Trashpile0",
     "DECOR_Bonepile1",
-    "DECOR_Bonepile0"
+    "DECOR_Bonepile0",
+    "TRIGGER_propbox_r26"
    ],
    "min_ambient_light_level": 31
   },
@@ -848,7 +857,8 @@
     "DECOR_Dresser1",
     "DECOR_Cabinet0",
     "DECOR_Lamp3",
-    "DECOR_TreasureChest12"
+    "DECOR_TreasureChest12",
+    "TRIGGER_propbox_r27"
    ],
    "min_ambient_light_level": 31
   }
@@ -2799,6 +2809,76 @@
     "event_id": 205,
     "type": "click"
    }
+  },
+  {
+   "id": "propbox_r26",
+   "source_node": "TRIGGER_propbox_r26",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r20",
+   "source_node": "TRIGGER_propbox_r20",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r23",
+   "source_node": "TRIGGER_propbox_r23",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r27",
+   "source_node": "TRIGGER_propbox_r27",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r17",
+   "source_node": "TRIGGER_propbox_r17",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r14",
+   "source_node": "TRIGGER_propbox_r14",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r08",
+   "source_node": "TRIGGER_propbox_r08",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r04",
+   "source_node": "TRIGGER_propbox_r04",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r03",
+   "source_node": "TRIGGER_propbox_r03",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r05",
+   "source_node": "TRIGGER_propbox_r05",
+   "flags": [
+    "invisible"
+   ]
   }
  ],
  "mechanisms": [

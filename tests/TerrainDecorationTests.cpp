@@ -1073,6 +1073,112 @@ TEST_CASE("Rendered terrain stays under a pool cut into a hillside terrace")
     CHECK(heights[size_t(70 * Steps) * Side + 64 * Steps + 2] == smoothed[size_t(70 * Steps) * Side + 64 * Steps + 2]);
 }
 
+TEST_CASE("Drawn terrain yields to the native triangles under a prop and blends back over one mesh step")
+{
+    // D-253: a rolling hill the smoothed surface departs from; a barrel (radius 30) stands on it.
+    OutdoorMapData map = flatMap();
+    for (int y = 0; y < 128; ++y)
+    {
+        for (int x = 0; x < 128; ++x)
+        {
+            map.heightMap[size_t(y * 128 + x)] =
+                uint8_t(20.0f + 18.0f * std::sin(float(x) * 0.4f) * std::cos(float(y) * 0.3f));
+        }
+    }
+    constexpr int Steps = 4;
+    constexpr int Side = 127 * Steps + 1;
+    constexpr float Radius = 30.0f;
+    const float propGridX = 40.4f;
+    const float propGridY = 50.6f;
+    const float propX = outdoorGridCornerWorldX(map, 40) + 0.4f * 512.0f;
+    const float propY = outdoorGridCornerWorldY(map, 50) - 0.6f * 512.0f;
+    const OutdoorTerrainPropYield yield(map, {{propX, propY, Radius}}, Steps);
+    REQUIRE(yield.footprintCount() == 1);
+    std::vector<float> drawn(size_t(Side) * Side);
+    for (int j = 0; j < Side; ++j)
+    {
+        for (int i = 0; i < Side; ++i)
+        {
+            drawn[size_t(j) * Side + i] =
+                outdoorDrawnTerrainHeight(map, yield, float(i) / Steps, float(j) / Steps, 1.0f);
+        }
+    }
+    // The rendered mesh (northwest-southeast diagonals) at a grid point.
+    const auto mesh = [&](float gridX, float gridY)
+    {
+        const int i = int(std::floor(gridX * Steps));
+        const int j = int(std::floor(gridY * Steps));
+        const float fx = gridX * Steps - float(i);
+        const float fy = gridY * Steps - float(j);
+        const auto at = [&](int column, int row)
+        {
+            return drawn[size_t(row) * Side + size_t(column)];
+        };
+        return fx >= fy ? at(i, j) + fx * (at(i + 1, j) - at(i, j)) + fy * (at(i + 1, j + 1) - at(i + 1, j))
+                        : at(i, j) + fy * (at(i, j + 1) - at(i, j)) + fx * (at(i + 1, j + 1) - at(i, j + 1));
+    };
+    // Under the footprint the drawn land is the native land, though the smoothed land departs from it there.
+    const float radiusGrid = Radius / 512.0f;
+    float smoothedDeparture = 0.0f;
+    for (int ring = 0; ring <= 4; ++ring)
+    {
+        for (int direction = 0; direction < 16; ++direction)
+        {
+            const float angle = float(direction) * 0.39269908f;
+            const float gridX = propGridX + radiusGrid * float(ring) / 4.0f * std::cos(angle);
+            const float gridY = propGridY + radiusGrid * float(ring) / 4.0f * std::sin(angle);
+            const float native = outdoorNativeTerrainHeight(map, gridX, gridY);
+            smoothedDeparture =
+                std::max(smoothedDeparture, std::abs(outdoorSmoothedTerrainHeight(map, gridX, gridY, 1.0f) - native));
+            CHECK(mesh(gridX, gridY) == doctest::Approx(native).epsilon(0.0001));
+            CHECK(outdoorDrawnTerrainHeight(map, yield, gridX, gridY, 1.0f) == doctest::Approx(native).epsilon(0.0001));
+        }
+    }
+    CHECK(smoothedDeparture > 2.0f);
+    // The blend: within one mesh step past the native corners the vertices lie between native and smoothed, and two
+    // steps out (and far away) they are the smoothed surface.
+    bool blended = false;
+    for (int j = 0; j < Side; ++j)
+    {
+        for (int i = 0; i < Side; ++i)
+        {
+            const float gridX = float(i) / Steps;
+            const float gridY = float(j) / Steps;
+            const float outX = std::max(std::abs(gridX - propGridX) - 1.0f / Steps, 0.0f);
+            const float outY = std::max(std::abs(gridY - propGridY) - 1.0f / Steps, 0.0f);
+            const float beyond = std::sqrt(outX * outX + outY * outY) - radiusGrid;
+            const float native = outdoorNativeTerrainHeight(map, gridX, gridY);
+            const float smoothed = outdoorSmoothedTerrainHeight(map, gridX, gridY, 1.0f);
+            const float height = drawn[size_t(j) * Side + i];
+            if (beyond >= 1.0f / Steps)
+            {
+                CHECK(height == smoothed);
+            }
+            else if (beyond > 0.0f)
+            {
+                CHECK(height >= std::min(native, smoothed) - 0.001f);
+                CHECK(height <= std::max(native, smoothed) + 0.001f);
+                blended = blended || (std::abs(height - native) > 0.5f && std::abs(height - smoothed) > 0.5f);
+            }
+            else
+            {
+                CHECK(height == doctest::Approx(native).epsilon(0.0001));
+            }
+        }
+    }
+    CHECK(blended);
+    CHECK(yield.smoothingWeight(90.0f, 20.0f) == 1.0f);
+    CHECK(OutdoorTerrainPropYield().smoothingWeight(propGridX, propGridY) == 1.0f);
+    CHECK(OutdoorTerrainPropYield(map, {{propX, propY, 0.0f}}, Steps).footprintCount() == 0);
+
+    // Standing on the terrain: on the native ground or a step over it, not on a roof or deep under the ground.
+    const float ground = outdoorNativeTerrainHeight(map, propGridX, propGridY);
+    CHECK(outdoorDecorationStandsOnTerrain(map, propX, propY, ground, Radius));
+    CHECK(outdoorDecorationStandsOnTerrain(map, propX, propY, ground + 16.0f, Radius));
+    CHECK_FALSE(outdoorDecorationStandsOnTerrain(map, propX, propY, ground + 200.0f, Radius));
+    CHECK_FALSE(outdoorDecorationStandsOnTerrain(map, propX, propY, ground - 300.0f, Radius));
+}
+
 namespace
 {
 TerrainDecorationPlacement scatterSurface(const std::vector<TerrainDecorationSurfaceTriangle> &ground,
