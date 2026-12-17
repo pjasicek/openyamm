@@ -86,6 +86,7 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 86	1	16	99	1	x	58	-47	backdolm	lzf3bod	none	lzf3lhd	lzf3lhu	lzf3lho	lzf3rhb	none	lzf3lhu	lzf3rhd	lzf3rhu	lzf3-	0	0	8051	11	Lizardfolk female 3	mm8
 87	0	16	98	0	x	25	-36	backdoll	lzm4bod	none	lzm4lhd	lzm4lhu	lzm4lho	lzm4rhb	none	lzm4lhu	lzm4rhd	lzm4rhu	lzm4-	0	0	8050	11	Lizardfolk male 4	mm8
 88	1	16	100	1	x	58	-52	backdoll	lzf4bod	none	lzf4lhd	lzf4lhu	lzf4lho	lzf4rhb	none	lzf4lhu	lzf4rhd	lzf4rhu	lzf4-	0	0	8052	11	Lizardfolk female 4	mm8
+89	1	4	38	1	x	60	-47	6backdol	grlebod	none	grlelhd	grlelhu	grlelho	grlerhb	none	grlelhu	grlerhd	grlerhu	girle	0	0	1587	0	MM6 girl 5 (NPC 157 Heather Mitchell)	mm6
 9001	0	4	90	0	x	29	-34	backdolm	9pc01bod	none	pc05LHo	pc05LHu	pc05LHu	pc05RHb	pc07lwp1	pc05lhu	pc05RHd	pc05RHu	9pc01-	0	0	9101	0	MM9 PC01 human male (body pc05bod)	mm9
 9002	1	16	81	1	x	60	-47	backdoll	9pc02bod	none	pc02LHd	pc02LHu	pc02LHo	pc02RHb	pc18la2b	pc02lhu	pc02RHd	pc02RHu	9pc02-	0	0	9102	0	MM9 PC02 human female (body pc02bod)	mm9
 9003	0	4	89	0	x	29	-34	backdolm	9pc03bod	none	pc07LHo	pc07LHu	pc07LHu	pc07RHb	pc07lwp1	pc07lhu	pc07RHd	pc07RHu	9pc03-	0	0	9103	0	MM9 PC03 human male (body pc07bod)	mm9

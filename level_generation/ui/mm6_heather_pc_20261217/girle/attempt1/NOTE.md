@@ -1,0 +1,1 @@
+First attempt: identity from the soft 126x146 npc0157 bitmap (refs/npc0157_identity.png). Superseded 2026-12-17 by the user's HD restoration (refs/npc0157_hd.png); the master drifted younger and glossier than her.
