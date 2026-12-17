@@ -826,14 +826,14 @@ settings:
   - [bag, Open bag]
   desc: 'Number keys on the inventory page and in shops and chests; Shift with a number does the other. A party of one opens bags.'
   game_ruleset: maw
-# The gamepad ([gamepad] in settings.ini; devdocs/GAMEPAD.md). Its buttons are on the Keyboard tab's Gamepad list.
+# The gamepad ([gamepad] in settings.ini; devdocs/GAMEPAD.md), on desktop and Android. Its buttons are on the Keyboard
+# tab's Gamepad list.
 - id: gamepad
   section: controls
   group: Gamepad
   name: Gamepad
   type: toggle
   desc: Play with an Xbox, PlayStation or Switch pad. Assign its buttons on the Keyboard tab.
-  desktop_only: true
 - id: gamepad_prompts
   section: controls
   group: Gamepad
@@ -846,7 +846,6 @@ settings:
   - [nintendo, Nintendo Switch]
   depends: gamepad
   desc: 'Which pad''s button names the menus show: the connected pad''s, or a family of your choice.'
-  desktop_only: true
 - id: gamepad_look_speed
   section: controls
   group: Gamepad
@@ -857,7 +856,6 @@ settings:
   unit: '%'
   depends: gamepad
   desc: How fast the right stick turns the view.
-  desktop_only: true
 - id: gamepad_pointer_speed
   section: controls
   group: Gamepad
@@ -868,7 +866,6 @@ settings:
   unit: '%'
   depends: gamepad
   desc: How fast the right stick moves the pointer on screens.
-  desktop_only: true
 - id: gamepad_invert_look_y
   section: controls
   group: Gamepad
@@ -876,7 +873,6 @@ settings:
   type: toggle
   depends: gamepad
   desc: Push the right stick up to look down, and down to look up.
-  desktop_only: true
 - id: gamepad_dead_zone
   section: controls
   group: Gamepad
@@ -887,7 +883,6 @@ settings:
   unit: '%'
   depends: gamepad
   desc: How far a stick moves before it counts. Raise it for a worn stick that drifts.
-  desktop_only: true
 - id: gamepad_swap_ab
   section: controls
   group: Gamepad
@@ -895,7 +890,6 @@ settings:
   type: toggle
   depends: gamepad
   desc: Trades the A and B buttons, for a pad that prints them the other way round. The button names follow.
-  desktop_only: true
 - id: gamepad_rumble
   section: controls
   group: Gamepad
@@ -903,7 +897,6 @@ settings:
   type: toggle
   depends: gamepad
   desc: The pad shakes when the party takes a blow, harder the bigger the blow.
-  desktop_only: true
 - id: ruleset_name
   section: game
   group: Ruleset

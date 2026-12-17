@@ -15210,7 +15210,6 @@ void GameApplication::updateQuickSaveInput()
 // The pad shakes when the party takes a blow: harder the bigger the share of the party's health it took.
 void GameApplication::updateGamepadRumble()
 {
-#if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
     const Party *pParty = m_settings.gamepad.rumble && m_gameInputSystem.gamepadConnected()
         ? m_gameSession.gameplayScreenRuntime().partyReadOnly()
         : nullptr;
@@ -15242,7 +15241,6 @@ void GameApplication::updateGamepadRumble()
     }
 
     m_rumbleLastFelt = felt;
-#endif
 }
 
 void GameApplication::updateDoubleSpeedInput()

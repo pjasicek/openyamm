@@ -1,6 +1,8 @@
 # Gamepad
 
-Desktop gamepad support through SDL3's gamepad API (Xbox, PlayStation, Switch and anything SDL maps). Adapted in 3.11
+Gamepad support through SDL3's gamepad API (Xbox, PlayStation, Switch and anything SDL maps), on desktop and on
+Android (handhelds with a built-in pad, such as the Odin and Retroid, since issue #192; a touch takes the pointer back
+from the pad there, as the mouse does on the desktop; the touch controls stay on screen). Adapted in 3.11
 from jimmyownd-hash's pull request #87: its button layout, Back tap/hold layer and thresholds are kept; it was rebuilt
 so the pad sets actions directly, as the mobile touch controls do, instead of faking keyboard and mouse events.
 
