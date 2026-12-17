@@ -1426,7 +1426,7 @@ TEST_CASE("heal reports the selected character for portrait spell FX")
     CHECK_GT(pTarget->health, 1);
 }
 
-TEST_CASE("Fly prevents fall damage until the buff expires even when walking")
+TEST_CASE("Fly prevents outdoor fall damage until the buff expires even when walking")
 {
     using namespace OpenYAMM::Game;
     Party party = OpenYAMM::Tests::makeSpellRegressionParty(requireRegressionGameData());
@@ -1438,10 +1438,17 @@ TEST_CASE("Fly prevents fall damage until the buff expires even when walking")
     CHECK_EQ(party.member(0)->health, health);
     CHECK_EQ(party.lastFallDamageDistance(), 0.0f);
 
+    OutdoorMovementEffects indoorLanding = landing;
+    indoorLanding.indoor = true;
+    party.applyMovementEffects(indoorLanding);
+    CHECK_LT(party.member(0)->health, health);
+    CHECK_EQ(party.lastFallDamageDistance(), landing.maxFallDamageDistance);
+
     party.advanceTimedStates(60.0f);
     REQUIRE_FALSE(party.hasPartyBuff(PartyBuffId::Fly));
+    const int healthBeforeExpiredLanding = party.member(0)->health;
     party.applyMovementEffects(landing);
-    CHECK_LT(party.member(0)->health, health);
+    CHECK_LT(party.member(0)->health, healthBeforeExpiredLanding);
     CHECK_EQ(party.lastFallDamageDistance(), landing.maxFallDamageDistance);
 }
 
