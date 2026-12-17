@@ -14198,7 +14198,7 @@ msgstr ""
 msgid ""
 "The focal point of all Baa worship in Enroth, the Superior Temple only allows followers of Baa inside."
 msgstr ""
-"Der Höhere Tempel, Mittelpunkt aller Verehrung Baas in Enroth, läßt nur Anhänger Baas ein."
+"Der Oberste Tempel, Mittelpunkt aller Verehrung Baas in Enroth, läßt nur Anhänger Baas ein."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/trans.txt:140
@@ -17523,7 +17523,7 @@ msgstr "Silberhelm - Vorposten"
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:436 assets_dev/engine/data_tables/house_data.txt:437 assets_dev/engine/data_tables/map_stats.txt:181
 msgid "Superior Temple of Baa"
-msgstr "Silberhelm - Vorposten"
+msgstr "Oberster Tempel von Baa"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:437 assets_dev/engine/data_tables/house_data.txt:438 assets_dev/engine/data_tables/map_stats.txt:162
@@ -22121,7 +22121,7 @@ msgstr "Kashue"
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/house_data.txt:50 assets_dev/engine/data_tables/map_stats.txt:113
 msgid "Tunnels to Eeofol"
-msgstr "Schloß Navan"
+msgstr "Tunnel nach Eeofol"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/house_data.txt:501 assets_dev/engine/data_tables/npc_names.txt:332
@@ -37331,7 +37331,7 @@ msgstr "Rote Zwergenminen"
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/map_stats.txt:112
 msgid "Nighon Tunnels"
-msgstr "Schloß Greifenherz"
+msgstr "Nighon - Tunnel"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/map_stats.txt:114
@@ -38005,7 +38005,7 @@ msgstr "Zokarrs Gruft"
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/map_stats.txt:91
 msgid "The School of Sorcery"
-msgstr "Rote Zwergenminen"
+msgstr "Schule der Zauberei"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/map_stats.txt:93
