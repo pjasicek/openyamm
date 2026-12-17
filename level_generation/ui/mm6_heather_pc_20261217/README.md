@@ -70,3 +70,15 @@ left-hand poses: the filled elbow notch). Images: `review/joins_magenta.png`, `r
 
 Not ours: with a two-hander the plate armour (94) is drawn between the upper arm and the forearm, and its own dark
 outline shows across the elbow. Native girla shows it stronger (`review/ingame/plate_girla_vs_girle.png`).
+
+## Repaired 03, 07, 10 (2026-12-17, user review)
+
+The user found tired 03 and paralyzed 10 looking like her neutral 01: her heavy-lidded identity passed the per-slot
+`verify` as "tired", and the stare lost its wide eyes. `delta_gate.py` now compares each slot's change from 01
+with girla's (MediaPipe blendshapes; rises and eye opening count). It flagged 03 and 10, and 07 (insane) staring
+only half as wide. Repairs with sharper meanings in `girle/mapping.json` (how far from 01 the lids go) and
+families that show the look clearly: 03 pc04, pc02, pc06, 7pc08; 10 pc01, pc05, 7pc08, 7pc07; 07 pc06, pc02,
+pc12, pc04 (`girle/repair_03`, `repair_07`, `repair_10`). After: their eye features pass the delta gate (only
+"brows raised" remains, which reads 0 for her strong brows in every frame); verify 21 pass, 29 check, 4 template,
+2 mismatch (41, 55 as before; 03, 07, 10 check on extras: wide eyes read as gaze up). Installed and the face atlas
+cooked again (desktop and Android). Comparison: `review/repair_03_07_10.png`.
