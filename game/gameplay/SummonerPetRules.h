@@ -212,6 +212,44 @@ struct PetStepDecision
 // summoner's view), running when farther than twice the distance.
 std::vector<PetStepDecision> applySummonerPets(ActorAiFrameFacts &facts, PetThreatMemory &memory);
 
+// The background actors (outside the active set) the pets' step reads by id. Such an actor has no target (outdoors,
+// only one fleeing from the party targets it; the world keeps those out itself), so the pets take one only by id
+// (choosePetTarget): the actor the party ordered them onto, the one a pet assists, the one that stopped a pet's trip,
+// a pet's current target, or one they still remember fighting. Each world keeps these out of the held stand
+// (BackgroundIdleSteps); every other idle background actor is held while pets are out, as without them. `Actor` is a
+// world's actor state (petKind, petOrders, petTargetActorId).
+template<class Actor>
+std::vector<uint32_t> petWatchedActorIds(const std::vector<Actor> &actors, const PetThreatMemory &memory)
+{
+    std::vector<uint32_t> actorIds;
+
+    for (const auto &[actorId, trace] : memory)
+    {
+        actorIds.push_back(actorId);
+    }
+
+    for (const Actor &actor : actors)
+    {
+        if (actor.petKind == SummonedPetKind::None)
+        {
+            continue;
+        }
+
+        const PetActorOrders &orders = actor.petOrders;
+
+        for (const uint32_t actorId :
+            {orders.attackActorId, orders.assistActorId, orders.interceptedBy, actor.petTargetActorId})
+        {
+            if (actorId != 0)
+            {
+                actorIds.push_back(actorId);
+            }
+        }
+    }
+
+    return actorIds;
+}
+
 // The world's target filter for a pet: only the actor its last step chose.
 bool petMayTarget(uint32_t chosenTargetId, uint32_t candidateActorId);
 

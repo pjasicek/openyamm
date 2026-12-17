@@ -6465,12 +6465,11 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
             ? pMapDeltaData->actors.size() - activeActorCount
             : 0);
 
-    // Pet threat selection and script targets can read actors outside the active set.
+    // Script targets can read actors outside the active set; the pets read only a few of them, by id.
     const EventRuntimeState *pEvents = eventRuntimeState();
     const bool allowIdle = m_pActorAiTrace == nullptr && !logIndoorPathfindingEnabled()
-        && (!pEvents || (pEvents->scriptedActorMoves.empty() && pEvents->scriptedActorTargets.empty()))
-        && std::none_of(pMapDeltaData->actors.begin(), pMapDeltaData->actors.end(),
-            [](const MapDeltaActor &actor) { return actor.petKind != SummonedPetKind::None; });
+        && (!pEvents || (pEvents->scriptedActorMoves.empty() && pEvents->scriptedActorTargets.empty()));
+    const std::vector<uint32_t> petWatchedIds = petWatchedActorIds(m_mapActorAiStates, m_petThreatMemory);
     ActorTargetGroups targetGroups;
     std::vector<uint8_t> spellEffectOverrideMask(m_mapActorAiStates.size(), 0);
 
@@ -6510,6 +6509,7 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
         const bool active = actorIndex < activeActorMask.size() && activeActorMask[actorIndex];
         const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
         if (allowIdle && !active && pAiState->motionState == ActorAiMotionState::Standing
+            && actor.petKind == SummonedPetKind::None
             && actor.hp > 0 && !spellEffectOverrideMask[actorIndex] && !actor.dormant && !actor.mm9Civilian
             && (actor.attributes & uint32_t(EvtActorAttribute::Invisible)) == 0
             && actor.leashRadius == 0 && actor.patrolPoints.empty() && pAiState->bolster
@@ -6517,6 +6517,8 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
             && m_pMonsterTable && m_pMonsterTable->findStatsById(pAiState->monsterId)
             && !m_pMonsterTable->findModifiers(pAiState->monsterId)
             && !m_actorBehaviors.needsBackgroundFacts(pAiState->monsterId)
+            && std::find(petWatchedIds.begin(), petWatchedIds.end(), pAiState->actorId)
+                == petWatchedIds.end()
             && idle.hold(actorIndex, facts, pAiState->animationState,
                 pAiState->actionSeconds, pAiState->animationTimeTicks))
         {

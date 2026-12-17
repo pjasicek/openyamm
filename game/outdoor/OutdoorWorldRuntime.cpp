@@ -11397,9 +11397,11 @@ ActorAiFrameFacts OutdoorWorldRuntime::collectOutdoorActorAiFrameFacts(
     std::unordered_map<int16_t, AttackTimings> timings;
     const bool allowIdle = m_pActorAiTrace == nullptr && !environmentFlagEnabled("OPENYAMM_OUTDOOR_ACTOR_AI_TRACE")
         && (!m_eventRuntimeState || (m_eventRuntimeState->scriptedActorMoves.empty()
-            && m_eventRuntimeState->scriptedActorTargets.empty()))
-        && std::none_of(m_mapActors.begin(), m_mapActors.end(),
-            [](const MapActorState &actor) { return actor.petKind != SummonedPetKind::None; });
+            && m_eventRuntimeState->scriptedActorTargets.empty()));
+    // The pets read only a few background actors, by id; one fleeing from the party targets it, so it stays too.
+    const std::vector<uint32_t> petWatchedIds = petWatchedActorIds(m_mapActors, m_petThreatMemory);
+    const bool petsOut = std::any_of(m_mapActors.begin(), m_mapActors.end(),
+        [](const MapActorState &actor) { return actor.petKind != SummonedPetKind::None; });
     for (size_t actorIndex = 0; actorIndex < m_mapActors.size(); ++actorIndex)
     {
         // A monster Time Stop holds does not think, move or act.
@@ -11413,7 +11415,8 @@ ActorAiFrameFacts OutdoorWorldRuntime::collectOutdoorActorAiFrameFacts(
         const MapDeltaActor *pPlacement = !actor.spawnedAtRuntime && m_pOutdoorMapDeltaData
             && actorIndex < m_pOutdoorMapDeltaData->actors.size()
             ? &m_pOutdoorMapDeltaData->actors[actorIndex] : nullptr;
-        if (allowIdle && !active && actor.aiState == ActorAiState::Standing && !actor.isInvisible
+        if (allowIdle && !active && actor.aiState == ActorAiState::Standing
+            && actor.petKind == SummonedPetKind::None && !actor.isInvisible
             && !actor.isDead && actor.currentHp > 0 && !actor.dormant && actor.patrolPoints.empty()
             && (!pPlacement || (pPlacement->leashRadius == 0 && pPlacement->patrolPoints.empty()))
             && actor.stunRemainingSeconds <= 0 && actor.paralyzeRemainingSeconds <= 0
@@ -11421,6 +11424,9 @@ ActorAiFrameFacts OutdoorWorldRuntime::collectOutdoorActorAiFrameFacts(
             && actor.velocityX == 0 && actor.velocityY == 0 && actor.velocityZ == 0
             && m_pMonsterTable->findStatsById(actor.monsterId) && !m_pMonsterTable->findModifiers(actor.monsterId)
             && !m_actorBehaviors.needsBackgroundFacts(actor.monsterId)
+            && (!petsOut || (!actor.mm9FleeingFromParty && actor.yellFleeRemainingSeconds <= 0.0f
+                && std::find(petWatchedIds.begin(), petWatchedIds.end(), actor.actorId)
+                    == petWatchedIds.end()))
             && idle.hold(actorIndex, facts, actorAiAnimationStateFromOutdoor(actor.animation),
                 actor.actionSeconds, actor.animationTimeTicks))
         {
