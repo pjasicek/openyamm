@@ -19,6 +19,11 @@ constexpr double WaypointBlockedSeconds = 2.0;
 constexpr float WaypointProgressEpsilon = 2.0f;
 constexpr float RecoverySourceReachDistance = 4.0f;
 constexpr float RecoveryBestReachDistance = 16.0f;
+// ShortSearch: how near its start or best point an actor, and how near its target the target, must stay for the same
+// search to be skipped, and the waits between repeats.
+constexpr float ShortSearchReuseDistance = 256.0f;
+constexpr double ShortSearchFirstBackoffSeconds = 2.0;
+constexpr double ShortSearchMaxBackoffSeconds = 8.0;
 
 // The planner's request for a resolve request: one builder for the calling thread and the workers, so both plan
 // alike (the workers once missed goalDistance: a script's walk ended short of its point only in headless runs).
@@ -216,6 +221,7 @@ void ActorPathRuntime::clear()
     }
 
     m_actorStates.clear();
+    m_shortSearches.clear();
     m_pendingReachabilityActors.clear();
     m_reachabilityQueued.clear();
     m_reachabilityGranted.clear();
@@ -378,6 +384,11 @@ ActorPathResolveResult ActorPathRuntime::resolveWaypointInternal(
             if (directReachable)
             {
                 state = {};
+
+                if (request.actorIndex < m_shortSearches.size())
+                {
+                    m_shortSearches[request.actorIndex] = {};
+                }
             }
             recordDirectCheck(state, request, directReachable);
         }
@@ -421,6 +432,14 @@ ActorPathResolveResult ActorPathRuntime::resolveWaypointInternal(
             result.deferred = true;
             return result;
         }
+        else if (shortSearchHolds(request))
+        {
+            if (!activePathBeforePlan)
+            {
+                result.cooldown = true;
+                return result;
+            }
+        }
         else if (!request.allowPlan || !actorPlanReady)
         {
             if (!activePathBeforePlan)
@@ -457,7 +476,8 @@ ActorPathResolveResult ActorPathRuntime::resolveWaypointInternal(
         {
             state.replanHeldRoute = false;
 
-            if (request.allowPlan && !state.inProgress && state.failedUntilSeconds <= request.nowSeconds)
+            if (request.allowPlan && !state.inProgress && state.failedUntilSeconds <= request.nowSeconds
+                && !shortSearchHolds(request))
             {
                 queuePlan(pathMap, pathMapSnapshot, state, request, result);
             }
@@ -549,6 +569,7 @@ bool ActorPathRuntime::installPlanResult(
     ActorPathResolveResult &result
 )
 {
+    recordSearchResult(request, planResult);
     result.planned = true;
     result.planStatus = planResult.status;
     result.planDebug = planResult.debug;
@@ -694,6 +715,56 @@ void ActorPathRuntime::discardPlans(size_t actorIndex)
     {
         return job.request.actorIndex == actorIndex;
     });
+}
+
+bool ActorPathRuntime::shortSearchMatches(const ShortSearch &search, const ActorPathResolveRequest &request) const
+{
+    constexpr float ReuseSquared = ShortSearchReuseDistance * ShortSearchReuseDistance;
+    return search.valid
+        && search.mapRevision == static_cast<uint32_t>(request.mapRevision)
+        && distanceSquared3d(search.target, request.target) <= ReuseSquared
+        && (distanceSquared2d(search.source, request.source) <= ReuseSquared
+            || distanceSquared2d(search.bestPoint, request.source) <= ReuseSquared);
+}
+
+bool ActorPathRuntime::shortSearchHolds(const ActorPathResolveRequest &request) const
+{
+    return request.actorIndex < m_shortSearches.size()
+        && request.nowSeconds < m_shortSearches[request.actorIndex].retrySeconds
+        && shortSearchMatches(m_shortSearches[request.actorIndex], request);
+}
+
+void ActorPathRuntime::recordSearchResult(const ActorPathResolveRequest &request, const PathPlanResult &planResult)
+{
+    if (planResult.status == PathPlanStatus::NotRequested || planResult.status == PathPlanStatus::StaleRevision)
+    {
+        return;
+    }
+
+    if (request.actorIndex >= m_shortSearches.size())
+    {
+        m_shortSearches.resize(request.actorIndex + 1);
+    }
+
+    ShortSearch &search = m_shortSearches[request.actorIndex];
+
+    if (planResult.status == PathPlanStatus::Success)
+    {
+        search = {};
+        return;
+    }
+
+    // A repeat of the last short search waits twice as long, up to the maximum; any other starts over.
+    const double backoffSeconds = shortSearchMatches(search, request)
+        ? std::min(search.backoffSeconds * 2.0, ShortSearchMaxBackoffSeconds)
+        : ShortSearchFirstBackoffSeconds;
+    search.valid = true;
+    search.mapRevision = static_cast<uint32_t>(request.mapRevision);
+    search.source = planResult.debug.requestSource;
+    search.bestPoint = planResult.debug.bestPoint;
+    search.target = request.target;
+    search.backoffSeconds = backoffSeconds;
+    search.retrySeconds = request.nowSeconds + backoffSeconds;
 }
 
 ActorPathState &ActorPathRuntime::stateForActor(size_t actorIndex)
