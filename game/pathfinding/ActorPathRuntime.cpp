@@ -20,6 +20,25 @@ constexpr float WaypointProgressEpsilon = 2.0f;
 constexpr float RecoverySourceReachDistance = 4.0f;
 constexpr float RecoveryBestReachDistance = 16.0f;
 
+// The planner's request for a resolve request: one builder for the calling thread and the workers, so both plan
+// alike (the workers once missed goalDistance: a script's walk ended short of its point only in headless runs).
+PathPlanRequest planRequestFor(const ActorPathResolveRequest &request)
+{
+    PathPlanRequest planRequest = {};
+    planRequest.actorIndex = request.actorIndex;
+    planRequest.source = request.source;
+    planRequest.target = request.target;
+    planRequest.object = request.object;
+    planRequest.preferredSourceFacetSourceId = request.preferredSourceFacetSourceId;
+    planRequest.nodeLimit = request.nodeLimit;
+    planRequest.mapRevision = static_cast<uint32_t>(request.mapRevision);
+    planRequest.sourceSnapDistance = request.sourceSnapDistance;
+    planRequest.goalDistance = request.goalDistance;
+    planRequest.allowDirect = request.allowDirect;
+    planRequest.allowPartialPath = request.allowPartialPath;
+    return planRequest;
+}
+
 float distanceSquared2d(const PathPoint &from, const PathPoint &to)
 {
     const float dx = to.x - from.x;
@@ -258,6 +277,7 @@ void ActorPathRuntime::resetActor(size_t actorIndex)
     {
         m_actorStates[actorIndex] = {};
     }
+    discardPlans(actorIndex);
     if (actorIndex < m_reachabilityQueued.size())
     {
         m_reachabilityQueued[actorIndex] = false;
@@ -310,7 +330,7 @@ ActorPathResolveResult ActorPathRuntime::resolveWaypointInternal(
 
     if (!state.inProgress)
     {
-        discardCompletedPlans(request.actorIndex);
+        discardPlans(request.actorIndex);
     }
 
     if (distanceSquared3d(request.source, request.target) > planningRangeSquared)
@@ -630,23 +650,11 @@ bool ActorPathRuntime::queuePlan(
     ActorPathResolveResult &result
 )
 {
-    PathPlanRequest planRequest = {};
-    planRequest.actorIndex = request.actorIndex;
-    planRequest.source = request.source;
-    planRequest.target = request.target;
-    planRequest.object = request.object;
-    planRequest.preferredSourceFacetSourceId = request.preferredSourceFacetSourceId;
-    planRequest.nodeLimit = request.nodeLimit;
-    planRequest.mapRevision = static_cast<uint32_t>(request.mapRevision);
-    planRequest.sourceSnapDistance = request.sourceSnapDistance;
-    planRequest.goalDistance = request.goalDistance;
-    planRequest.allowDirect = request.allowDirect;
-    planRequest.allowPartialPath = request.allowPartialPath;
     result.requested = true;
 
     if (m_workers.empty())
     {
-        const PathPlanResult planResult = m_planner.plan(pathMap, planRequest);
+        const PathPlanResult planResult = m_planner.plan(pathMap, planRequestFor(request));
         return installPlanResult(state, request, planResult, result);
     }
 
@@ -673,21 +681,19 @@ bool ActorPathRuntime::queuePlan(
     return true;
 }
 
-void ActorPathRuntime::discardCompletedPlans(size_t actorIndex)
+void ActorPathRuntime::discardPlans(size_t actorIndex)
 {
     std::lock_guard<std::mutex> lock(m_jobMutex);
-
-    for (auto it = m_completedPlanJobs.begin(); it != m_completedPlanJobs.end();)
+    // A plan still queued for an actor that no longer waits for it would only keep a worker busy (a crowd's 8000-node
+    // searches took a quarter of a second each), and the actor could queue another meanwhile.
+    std::erase_if(m_pendingPlanJobs, [actorIndex](const PendingPlanJob &job)
     {
-        if (it->request.actorIndex == actorIndex)
-        {
-            it = m_completedPlanJobs.erase(it);
-        }
-        else
-        {
-            ++it;
-        }
-    }
+        return job.request.actorIndex == actorIndex;
+    });
+    std::erase_if(m_completedPlanJobs, [actorIndex](const CompletedPlanJob &job)
+    {
+        return job.request.actorIndex == actorIndex;
+    });
 }
 
 ActorPathState &ActorPathRuntime::stateForActor(size_t actorIndex)
@@ -978,23 +984,11 @@ void ActorPathRuntime::workerLoop()
             m_pendingPlanJobs.pop_front();
         }
 
-        PathPlanRequest planRequest = {};
-        planRequest.actorIndex = job.request.actorIndex;
-        planRequest.source = job.request.source;
-        planRequest.target = job.request.target;
-        planRequest.object = job.request.object;
-        planRequest.preferredSourceFacetSourceId = job.request.preferredSourceFacetSourceId;
-        planRequest.nodeLimit = job.request.nodeLimit;
-        planRequest.mapRevision = static_cast<uint32_t>(job.request.mapRevision);
-        planRequest.sourceSnapDistance = job.request.sourceSnapDistance;
-        planRequest.allowDirect = job.request.allowDirect;
-        planRequest.allowPartialPath = job.request.allowPartialPath;
-
         CompletedPlanJob completedJob = {};
         completedJob.jobId = job.jobId;
         completedJob.generation = job.generation;
         completedJob.request = job.request;
-        completedJob.result = planner.plan(*job.pathMap, planRequest);
+        completedJob.result = planner.plan(*job.pathMap, planRequestFor(job.request));
 
         {
             std::lock_guard<std::mutex> lock(m_jobMutex);

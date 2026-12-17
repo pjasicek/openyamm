@@ -622,6 +622,48 @@ TEST_CASE("actor path runtime can finish blocked route planning on a worker thre
     CHECK(completed.pathActive);
 }
 
+TEST_CASE("actor path runtime plans alike on a worker thread and on the calling thread")
+{
+    PathMap map;
+    map.setFacets({
+        makeRuntimeFloor(-48.0f, 192.0f, -120.0f, 120.0f, 0.0f),
+        makeRuntimeWall(72.0f, -60.0f, 60.0f, 0.0f, 120.0f)
+    });
+
+    ActorPathResolveRequest request = makeRuntimeRequest();
+    request.source = {0.0f, 0.0f, 0.0f};
+    request.target = {144.0f, 0.0f, 0.0f};
+    request.mapRevision = map.revision();
+    request.nowSeconds = 10.0;
+    request.goalDistance = 100.0f;
+
+    ActorPathRuntime withoutGoalRuntime;
+    ActorPathResolveRequest withoutGoal = request;
+    withoutGoal.goalDistance = 0.0f;
+    const ActorPathResolveResult fullRoute = withoutGoalRuntime.resolveWaypoint(map, withoutGoal);
+
+    ActorPathRuntime foregroundRuntime;
+    const ActorPathResolveResult foreground = foregroundRuntime.resolveWaypoint(map, request);
+    REQUIRE(foreground.planned);
+    // The goal distance ends this route short of the target, so the comparison below sees it.
+    REQUIRE(foreground.analyzedNodeCount != fullRoute.analyzedNodeCount);
+
+    ActorPathRuntime workerRuntime;
+    workerRuntime.setWorkerCount(1);
+    ActorPathResolveResult worker = workerRuntime.resolveWaypoint(map, request);
+
+    for (size_t attempt = 0; attempt < 200 && !worker.planned; ++attempt)
+    {
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        worker = workerRuntime.resolveWaypoint(map, request);
+    }
+
+    REQUIRE(worker.planned);
+    CHECK(worker.planStatus == foreground.planStatus);
+    CHECK(worker.analyzedNodeCount == foreground.analyzedNodeCount);
+    CHECK(worker.waypointCount == foreground.waypointCount);
+}
+
 TEST_CASE("actor path runtime shares immutable snapshots across workers and foreground queries")
 {
     PathMap map;

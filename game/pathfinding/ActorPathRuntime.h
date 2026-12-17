@@ -154,7 +154,7 @@ private:
         const ActorPathResolveRequest &request,
         ActorPathResolveResult &result
     );
-    void discardCompletedPlans(size_t actorIndex);
+    void discardPlans(size_t actorIndex);
     void stopWorkers();
     void workerLoop();
 
