@@ -1,0 +1,31 @@
+# An MM6 quest reward improves the party's reputation. MM6's events change reputation through its own variable 0xEB,
+# where a higher value is a better reputation; the exporter writes it as ReputationInCurrentLocation with the sign
+# inverted (lower is better there). Before that the reward went into an unused variable and reputation never moved.
+# Janice in New Sorpigal's Town Hall (house 208) pays 2000 gold and 2 reputation for the Goblinwatch combination
+# (global event 1317).
+id: mm6.quest_reward_reputation
+title: "MM6 quest rewards change reputation: Janice's Goblinwatch reward makes it 2 better"
+world: mm6
+mode: faithful
+tags: [mm6, events, reputation, regression]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - advance_runtime: {seconds: 1}
+  - lua_event: {source: "SetValue(ReputationInCurrentLocation, 0); SetValue(Gold, 0)"}
+  # The Town Hall is open from 10 to 14; a new game starts before 10.
+  - advance_game_time: {hours: 2}
+  - execute_event: {id: 28}
+  - assert: {dialog: {active: true}}
+  - select_topic: {kind: house_resident, source_id: 208, action_id: 1076, secondary_id: 0, selection_index: 0,
+                   house_dialog: true}
+  - select_topic: {kind: npc_topic, source_id: 1076, action_id: 1316, secondary_id: 1316, selection_index: 0,
+                   house_dialog: false}
+  - console: {line: "item give 2163"}
+  - play_lua: {source: "stow(); if item_count(2163) ~= 1 then error('the Goblinwatch Code is not in the packs') end"}
+  - select_topic: {kind: npc_topic, source_id: 1076, action_id: 1317, secondary_id: 1317, selection_index: 0,
+                   house_dialog: false}
+  - lua_event:
+      source: |
+        assert(IsAtLeast(Gold, 2000), "the reward gold was not paid")
+        assert(IsAtLeast(ReputationInCurrentLocation, -2), "reputation improved by more than 2")
+        assert(not IsAtLeast(ReputationInCurrentLocation, -1), "reputation did not improve")

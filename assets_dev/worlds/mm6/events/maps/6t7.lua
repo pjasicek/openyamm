@@ -439,7 +439,7 @@ RegisterEvent(75, "Almighty Head of Baa.", function()
     if not IsPlayerBitSet(PlayerBit(69)) then
         evt.StatusText("\"Follow Baa!  +50,000 Experience.\"")
         AddValue(Experience, 50000)
-        SubtractValue(1638635, 25)
+        AddValue(ReputationInCurrentLocation, 25)
         SetPlayerBit(PlayerBit(69))
         return
     end

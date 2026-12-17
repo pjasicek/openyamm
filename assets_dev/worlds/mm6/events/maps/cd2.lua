@@ -537,7 +537,7 @@ RegisterEvent(61, "Sarcophagus", function(continueStep)
     if continueStep == 4 then
         SetValue(MapVar(11), 1)
         evt.GiveItem(6, 35)
-        SubtractValue(655595, 10)
+        AddValue(ReputationInCurrentLocation, 10)
     end
     if continueStep ~= nil then return end
     if IsAtLeast(MapVar(11), 1) then return end
@@ -553,7 +553,7 @@ RegisterEvent(62, "Sarcophagus", function(continueStep)
     if continueStep == 4 then
         SetValue(MapVar(12), 1)
         evt.GiveItem(6, 39)
-        SubtractValue(655595, 10)
+        AddValue(ReputationInCurrentLocation, 10)
     end
     if continueStep ~= nil then return end
     if IsAtLeast(MapVar(12), 1) then return end
@@ -569,7 +569,7 @@ RegisterEvent(63, "Sarcophagus", function(continueStep)
     if continueStep == 4 then
         SetValue(MapVar(13), 1)
         evt.GiveItem(6, 36)
-        SubtractValue(655595, 10)
+        AddValue(ReputationInCurrentLocation, 10)
     end
     if continueStep ~= nil then return end
     if IsAtLeast(MapVar(13), 1) then return end
