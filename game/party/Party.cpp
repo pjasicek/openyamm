@@ -3579,7 +3579,11 @@ void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
         m_lastStatus = Engine::trNoop("burning damage");
     }
 
-    if (effects.maxFallDamageDistance > 0.0f)
+    // Outdoors, Fly protects the party on landing even if they walked off a ledge without taking flight. Fly
+    // cast outdoors keeps running in a dungeon, where it cannot be used, so it does not protect indoor falls.
+    const bool flyProtects = !effects.indoor && hasPartyBuff(PartyBuffId::Fly);
+
+    if (effects.maxFallDamageDistance > 0.0f && !flyProtects)
     {
         m_lastFallDamageDistance = std::max(m_lastFallDamageDistance, effects.maxFallDamageDistance);
 
