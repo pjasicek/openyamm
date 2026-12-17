@@ -906,7 +906,8 @@ std::string formatNpcProfessionText(
     // The table's text and the values put in its codes, in the interface language; a caller that joined texts has
     // translated them already.
     text = localizeProfessionText(text);
-    const std::string memberName = pActiveMember != nullptr ? pActiveMember->name : Engine::tr("traveler");
+    const std::string memberName = pActiveMember != nullptr ? Engine::localize(pActiveMember->name)
+                                                            : Engine::tr("traveler");
     const std::string className = pActiveMember != nullptr ? Engine::localize(pActiveMember->className, "class")
                                                            : Engine::tr("traveler");
     const uint32_t hour = static_cast<uint32_t>(std::max(0.0f, currentGameMinutes) / 60.0f) % 24u;

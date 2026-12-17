@@ -290,7 +290,7 @@ std::vector<Segment> hitSegments(const CombatLogEntry &entry)
     // "Brom covers Ariel": the blow he takes for her follows as a hit.
     if (entry.kind == CombatLogKind::Cover)
     {
-        const SegmentArgument coverer{"name", entry.attacker, PartyColor};
+        const SegmentArgument coverer{"name", Engine::localize(entry.attacker), PartyColor};
 
         if (entry.target.empty())
         {
@@ -298,13 +298,13 @@ std::vector<Segment> hitSegments(const CombatLogEntry &entry)
         }
 
         return templateSegments(Engine::tr("{name} covers {covered}"),
-            {coverer, {"covered", entry.target, PartyColor}}, BodyColor);
+            {coverer, {"covered", Engine::localize(entry.target), PartyColor}}, BodyColor);
     }
 
     // "Lys Heal on Brom +45", "Lys Heal +45" on herself, "Brom drinks Cure Wounds +30": the gain in green.
     if (entry.kind == CombatLogKind::Heal)
     {
-        const SegmentArgument healed{"target", entry.target, PartyColor};
+        const SegmentArgument healed{"target", Engine::localize(entry.target), PartyColor};
         const SegmentArgument source{"spell", entry.spell, SpellColor};
         const SegmentArgument gain{"amount", "+" + std::to_string(entry.amount), UpColor};
 
@@ -314,7 +314,7 @@ std::vector<Segment> hitSegments(const CombatLogEntry &entry)
                 BodyColor);
         }
 
-        const SegmentArgument healer{"attacker", entry.attacker, PartyColor};
+        const SegmentArgument healer{"attacker", Engine::localize(entry.attacker), PartyColor};
 
         if (entry.attacker == entry.target)
         {
@@ -326,8 +326,8 @@ std::vector<Segment> hitSegments(const CombatLogEntry &entry)
     }
 
     const bool dealt = entry.kind == CombatLogKind::Dealt;
-    const SegmentArgument attacker{"attacker", entry.attacker, dealt ? PartyColor : MonsterColor};
-    const SegmentArgument target{"target", entry.target, dealt ? MonsterColor : PartyColor};
+    const SegmentArgument attacker{"attacker", Engine::localize(entry.attacker), dealt ? PartyColor : MonsterColor};
+    const SegmentArgument target{"target", Engine::localize(entry.target), dealt ? MonsterColor : PartyColor};
     const SegmentArgument amount{"amount", std::to_string(entry.amount), AmountColor};
     std::vector<Segment> segments;
 
