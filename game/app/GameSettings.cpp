@@ -899,6 +899,18 @@ std::string fastModeSpeedValue(float speed)
     return speedStepValue(FastModeSpeeds, speed);
 }
 
+float frameLimitedGameSpeed(float speed, float frameSeconds)
+{
+    constexpr float MaxFullSpeedFrameSeconds = 1.0f / 30.0f;
+
+    if (speed <= 1.0f || frameSeconds <= MaxFullSpeedFrameSeconds)
+    {
+        return speed;
+    }
+
+    return std::max(1.0f, MaxFullSpeedFrameSeconds * speed / frameSeconds);
+}
+
 float nextFastModeSpeed(float speed)
 {
     for (const auto &[text, factor] : FastModeSpeeds)

@@ -141,6 +141,11 @@ bool parseFastModeSpeedValue(const std::string &value, float &speed);
 std::string fastModeSpeedValue(float speed);
 // The speed after the given one in 1x and the fast mode speeds; 1x after the fastest.
 float nextFastModeSpeed(float speed);
+// The game speed a frame of `frameSeconds` runs at: `speed` (fast mode times the turn-based speeds) for a frame up to
+// 1/30 s long; a longer frame advances the game by at most 1/30 s times `speed`, and never by less than the frame
+// itself. On a slow PC a sped-up game slows toward 1x as a whole, instead of each long frame asking the world for more
+// AI steps and the next frame growing longer still (x4 fell to single-digit frame rates in a Doomfall crowd).
+float frameLimitedGameSpeed(float speed, float frameSeconds);
 
 // The repeated voice line interval in milliseconds: one of "0", "500", "1000", "2000", "3000", "5000" or "10000".
 bool parseRepeatedVoiceLineIntervalValue(const std::string &value, int &intervalMs);

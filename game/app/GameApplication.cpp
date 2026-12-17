@@ -18394,7 +18394,7 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
     }
 
     recordFrameDiagnostics(m_framePerformanceDiagnostics.pendingStateNanoseconds, pendingStateBeginTickCount);
-    const float gameSpeed = gameplaySpeed();
+    const float gameSpeed = frameLimitedGameSpeed(gameplaySpeed(), deltaSeconds);
     const float scaledGameplayDeltaSeconds = deltaSeconds * gameSpeed;
     m_gameSession.setGameSpeed(gameSpeed);
 

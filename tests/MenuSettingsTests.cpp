@@ -461,6 +461,18 @@ TEST_CASE("fast mode speed defaults to 2x, validates its steps and persists")
     std::filesystem::remove(path);
 }
 
+TEST_CASE("a sped-up game slows toward 1x as a whole on frames longer than 1/30 s")
+{
+    // Up to 1/30 s a frame runs at the full speed, turn-based 16x too.
+    CHECK(frameLimitedGameSpeed(4.0f, 1.0f / 60.0f) == 4.0f);
+    CHECK(frameLimitedGameSpeed(16.0f, 1.0f / 30.0f) == 16.0f);
+    // A 1/10 s frame at x4 advances 4/30 s of game time, not 0.4 s.
+    CHECK(frameLimitedGameSpeed(4.0f, 0.1f) * 0.1f == doctest::Approx(4.0f / 30.0f));
+    // Never slower than real time, and 1x is never touched.
+    CHECK(frameLimitedGameSpeed(4.0f, 0.5f) == 1.0f);
+    CHECK(frameLimitedGameSpeed(1.0f, 0.5f) == 1.0f);
+}
+
 TEST_CASE("the cycle speed key steps up through 1x and the fast mode speeds and wraps to 1x")
 {
     CHECK(nextFastModeSpeed(1.0f) == 1.5f);
