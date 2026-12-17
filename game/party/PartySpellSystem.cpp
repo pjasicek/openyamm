@@ -1056,6 +1056,11 @@ int standardHealAmount(SkillMastery mastery, uint32_t skillLevel)
     return 5 + perPoint * static_cast<int>(skillLevel);
 }
 
+int standardPowerCureAmount(uint32_t skillLevel)
+{
+    return 10 + 5 * int(skillLevel);
+}
+
 // A rolled damage spell's damage after the caster's own share: Hesper's item effects (item_effects spell_damage_pct),
 // its Berserker's Seed while a hostile is in melee reach (DECISIONS H-91), the world's Hum
 // (Party::spellDamagePercentFor, 100 without one) and the map's (IGameplayWorldRuntime::spellDamagePercent: a solo
@@ -2776,7 +2781,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
         }
         else if (spellId == SpellId::PowerCure)
         {
-            const int healAmount = rulesetHeal.value_or(10 + static_cast<int>(5 * skillLevel));
+            const int healAmount = rulesetHeal.value_or(standardPowerCureAmount(skillLevel));
 
             for (size_t memberIndex = 0; memberIndex < party.combatantCount(); ++memberIndex)
             {
@@ -4480,8 +4485,15 @@ std::optional<int> PartySpellSystem::healAmount(
         return rulesetHeal;
     }
 
-    return spellIdFromValue(spellId) == SpellId::Heal ? std::optional<int>(standardHealAmount(skillMastery, skillLevel))
-                                                      : std::nullopt;
+    switch (spellIdFromValue(spellId))
+    {
+        case SpellId::Heal:
+            return standardHealAmount(skillMastery, skillLevel);
+        case SpellId::PowerCure:
+            return standardPowerCureAmount(skillLevel);
+        default:
+            return std::nullopt;
+    }
 }
 
 // Meteor Shower and Starburst rain down on the point itself rather than flying towards it. The far point's height is
