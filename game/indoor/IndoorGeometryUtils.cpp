@@ -2436,8 +2436,10 @@ std::optional<int16_t> findIndoorSectorForPoint(
     // Every floor (and floor portal) under or over the point, of every sector whose bounds hold it. MM8 kept the first
     // five only; a tall open sector (a city's street air over a palace staircase) can take those five and hide the
     // floor the point stands on, so the list is not capped (MM6-MM8 BLVs give the same sectors either way).
-    std::vector<SectorFaceCandidate> candidates;
-    candidates.reserve(8);
+    // Reused between calls: the AI asks this for hundreds of points each step, and a fresh list was a heap allocation
+    // each time. Nothing below calls back in here.
+    thread_local std::vector<SectorFaceCandidate> candidates;
+    candidates.clear();
     // The cache's sector face grid narrows each list to the faces whose bounds may hold the point, in list order, so
     // the lookup gives the same sector. A non-finite point has no place in the grid.
     const IndoorSectorFaceGrid *pFaceGrid = pGeometryCache != nullptr ? pGeometryCache->sectorFaceGrid() : nullptr;

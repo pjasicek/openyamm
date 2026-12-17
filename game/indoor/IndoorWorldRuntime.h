@@ -1147,6 +1147,7 @@ private:
     // Records each first-fill actor's place for MAW's Nightmare revival (MapDeltaActor::fillPosition).
     void recordFillPositions();
     RuntimeGeometryCache &runtimeGeometryCache() const;
+    int16_t resolveLineOfSightTargetSector(const GameplayWorldPoint &point, int16_t fallbackSectorId) const;
     struct LootGatherSpot
     {
         float x = 0.0f;
@@ -1658,6 +1659,17 @@ private:
     // whose sounds this game holds back (its loop must sound here).
     std::vector<ReplicaWorldLook> m_guestWorldLooks;
     mutable RuntimeGeometryCache m_runtimeGeometryCache;
+    // The sectors of the points monsters look at (the party, a pet, the actor one has chosen), each resolved once in
+    // an AI step's fact collection: every monster looked the same point up again, hundreds of lookups a step in a
+    // Doomfall crowd. Kept only while that collection runs (m_aiStepTargetSectorsActive), when no geometry moves.
+    struct AiStepTargetSector
+    {
+        GameplayWorldPoint point;
+        int16_t fallbackSectorId = -1;
+        int16_t sectorId = -1;
+    };
+    mutable std::vector<AiStepTargetSector> m_aiStepTargetSectors;
+    bool m_aiStepTargetSectorsActive = false;
     // The monsters' path map rebuilt off the main thread after a door settles or a wall breaks (indoorPathMap): until it
     // lands the monsters keep the previous map. Region-sized maps took 50-250 ms on the main thread (2026-11-05).
     struct PendingPathMap

@@ -5375,6 +5375,41 @@ IndoorMovementController &IndoorWorldRuntime::actorMovementController()
     return *m_actorMovementController;
 }
 
+int16_t IndoorWorldRuntime::resolveLineOfSightTargetSector(
+    const GameplayWorldPoint &point,
+    int16_t fallbackSectorId) const
+{
+    if (m_aiStepTargetSectorsActive)
+    {
+        for (const AiStepTargetSector &entry : m_aiStepTargetSectors)
+        {
+            if (entry.point.x == point.x && entry.point.y == point.y && entry.point.z == point.z
+                && entry.fallbackSectorId == fallbackSectorId)
+            {
+                return entry.sectorId;
+            }
+        }
+    }
+
+    RuntimeGeometryCache &runtimeGeometry = runtimeGeometryCache();
+    const int16_t sectorId = resolveIndoorPointSector(
+        m_pIndoorMapData,
+        runtimeGeometry.vertices,
+        &runtimeGeometry.geometryCache,
+        {point.x, point.y, point.z},
+        fallbackSectorId);
+
+    // A few points serve every monster; the list stays short to stay cheaper than the lookup.
+    constexpr size_t MaxAiStepTargetSectors = 16;
+
+    if (m_aiStepTargetSectorsActive && m_aiStepTargetSectors.size() < MaxAiStepTargetSectors)
+    {
+        m_aiStepTargetSectors.push_back({point, fallbackSectorId, sectorId});
+    }
+
+    return sectorId;
+}
+
 bool IndoorWorldRuntime::hasIndoorCombatLineOfSight(
     const GameplayWorldPoint &from,
     int16_t fromSectorId,
@@ -5408,13 +5443,7 @@ bool IndoorWorldRuntime::hasIndoorCombatLineOfSight(
             &runtimeGeometry.geometryCache,
             {from.x, from.y, from.z},
             fromSectorId);
-    const int16_t resolvedToSector =
-        resolveIndoorPointSector(
-            m_pIndoorMapData,
-            runtimeGeometry.vertices,
-            &runtimeGeometry.geometryCache,
-            {to.x, to.y, to.z},
-            toSectorId);
+    const int16_t resolvedToSector = resolveLineOfSightTargetSector(to, toSectorId);
 
     return indoorCombatLineOfSightInSectors(
         *m_pIndoorMapData,
@@ -5759,14 +5788,16 @@ std::vector<bool> IndoorWorldRuntime::selectIndoorActiveActors(
     std::vector<const Mm9AiProfile *> mm9Rows(pMapDeltaData->actors.size(), nullptr);
     std::vector<float> mm9Distances(pMapDeltaData->actors.size(), 0.0f);
     std::vector<size_t> pickedMm9ActorIndices;
+    // Each actor is listed once, where it was first picked. Searching the lists instead cost a crowd sharing the
+    // party's sector (hundreds of monsters) a quadratic scan each step.
+    std::vector<bool> actorPicked(pMapDeltaData->actors.size(), false);
 
     const auto pickActor = [&](size_t actorIndex)
     {
-        std::vector<size_t> &picked = mm9Rows[actorIndex] != nullptr ? pickedMm9ActorIndices : pickedActorIndices;
-
-        if (std::find(picked.begin(), picked.end(), actorIndex) == picked.end())
+        if (!actorPicked[actorIndex])
         {
-            picked.push_back(actorIndex);
+            actorPicked[actorIndex] = true;
+            (mm9Rows[actorIndex] != nullptr ? pickedMm9ActorIndices : pickedActorIndices).push_back(actorIndex);
         }
     };
 
@@ -6383,6 +6414,26 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
     BackgroundIdleSteps &idle,
     IndoorActorAiPerformanceDiagnostics *pDiagnostics)
 {
+    // m_aiStepTargetSectors serves this collection alone.
+    struct TargetSectorScope
+    {
+        IndoorWorldRuntime &runtime;
+
+        explicit TargetSectorScope(IndoorWorldRuntime &owner)
+            : runtime(owner)
+        {
+            runtime.m_aiStepTargetSectors.clear();
+            runtime.m_aiStepTargetSectorsActive = true;
+        }
+
+        ~TargetSectorScope()
+        {
+            runtime.m_aiStepTargetSectorsActive = false;
+            runtime.m_aiStepTargetSectors.clear();
+        }
+    };
+
+    const TargetSectorScope targetSectorScope(*this);
     refreshActorWaterVolumes();
     ActorAiFrameFacts facts = {};
     facts.meleeVerticalReach =
