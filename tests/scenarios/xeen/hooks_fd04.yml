@@ -602,7 +602,7 @@ steps:
   - set_pose: {map: xeen_fd04.blv, x: 1500, y: 7000, z: -1792, yaw: 0.0, pitch: 0.0}
   - advance_runtime: {seconds: 0.5}
   - play_lua: {source: "log('cleared ' .. clear_hostiles(6000)); click(84); wait(0.5)"}
-  - assert: {dialog: {active: true, text_contains: "Shrine of Ultimate Evil. The walls seem to lean on it, and dust runs from the ceiling. Destroy?"}}
+  - assert: {dialog: {active: true, text_contains: "Shrine of Ultimate Evil. The walls seem to lean on it, and dust runs from the ceiling. Whoever breaks it will be thrown out of the dungeon. Destroy?"}}
   - answer_input: {text: "No"}
   - advance_runtime: {seconds: 1.0}
   - play_lua: {source: "close(); wait(0.5); if qbit(118148) then error('No broke the Ultimate shrine') end"}

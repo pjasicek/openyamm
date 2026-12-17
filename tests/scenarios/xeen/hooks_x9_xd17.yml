@@ -1,6 +1,6 @@
 # Xeen hooks on X9 (the Clouds of Xeen) and XD-17 (Shangri-La): the amounts D-50 and D-53 set, in the installed maps
 # (A5's playtests check the texts). X9 from a new game at the cloud stair's head with a level-46 party (as A5's
-# x9/L4/playtest.yml, whose walk points this uses): the five roc nests (Yes: 2,000 experience to every member, once);
+# x9/L4/playtest.yml, whose walk points this uses): the five roc nests (a click burns one, D-159: 2,000 experience to every member, once);
 # the first offering statue strikes a party that is not Crusaders (80 Air to everyone: the party is hurt with the
 # Immortal cheat off) and gives a Crusader party one item, once (map variable), then "empty"; Slick's high-striker
 # (100 gold a swing: a member under 60 Might loses the gold, a member at 60 or more wins the doll and rings the bell,
@@ -43,7 +43,6 @@ steps:
   - walk_to: {x: -13312, y: -15616, z: 512, z_tolerance: 200, radius: 128, timeout_seconds: 90, clear_hostiles: 2500, close_dialogs: true}
   - walk_to: {x: -13696, y: -15752, z: 512, z_tolerance: 200, radius: 160, timeout_seconds: 90, clear_hostiles: 2500, close_dialogs: true}
   - play_lua: {source: "remember('xp0', experience(0)); remember('xp3', experience(3)); click(26); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 1, present_dialogs: true}
   - play_lua:
       source: |
@@ -164,7 +163,6 @@ steps:
   - clear_hostiles: {radius: 5000}
   - walk_to: {x: 12544, y: 13688, z: 1024, z_tolerance: 200, radius: 160, timeout_seconds: 90, clear_hostiles: 2500, close_dialogs: true}
   - play_lua: {source: "remember('xp0', experience(0)); remember('xp3', experience(3)); click(18); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 1, present_dialogs: true}
   - play_lua:
       source: |
@@ -175,7 +173,6 @@ steps:
         log("NEST nest a1: 2000 each")
   - walk_to: {x: 15232, y: 13432, z: 1024, z_tolerance: 200, radius: 160, timeout_seconds: 90, clear_hostiles: 2500, close_dialogs: true}
   - play_lua: {source: "remember('xp0', experience(0)); remember('xp3', experience(3)); click(20); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 1, present_dialogs: true}
   - play_lua:
       source: |
@@ -186,7 +183,6 @@ steps:
         log("NEST nest a2: 2000 each")
   - walk_to: {x: 14208, y: 11512, z: 1024, z_tolerance: 200, radius: 160, timeout_seconds: 90, clear_hostiles: 2500, close_dialogs: true}
   - play_lua: {source: "remember('xp0', experience(0)); remember('xp3', experience(3)); click(22); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 1, present_dialogs: true}
   - play_lua:
       source: |
@@ -213,7 +209,6 @@ steps:
   - walk_to: {x: 13312, y: -15616, z: 512, z_tolerance: 200, radius: 128, timeout_seconds: 90, clear_hostiles: 2500, close_dialogs: true}
   - walk_to: {x: 13696, y: -15752, z: 512, z_tolerance: 200, radius: 160, timeout_seconds: 90, clear_hostiles: 2500, close_dialogs: true}
   - play_lua: {source: "remember('xp0', experience(0)); remember('xp3', experience(3)); click(24); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 1, present_dialogs: true}
   - play_lua:
       source: |

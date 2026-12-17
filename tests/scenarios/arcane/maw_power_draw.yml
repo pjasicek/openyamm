@@ -2,6 +2,8 @@
 # (a spellcaster) returns half the damage as spell points to the caster, who just paid for it, and marks the
 # necromancer drained; a second cast on it returns nothing, nor does one on a Mercenary Captain (no spells).
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/maw_power_draw.yml --scenario-no-color
+# Bram, a second member who never casts, keeps the party out of MAW's one-hero challenge (double base spell
+# points, faster recovery), whose numbers these thresholds are not.
 id: arcane.maw_power_draw
 title: "Arcane MAW: Power Draw refunds spell points once per spellcasting monster"
 world: mm6
@@ -20,6 +22,12 @@ steps:
             level: 30
             skills:
               - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+          - name: Bram
+            class: Knight
+            level: 30
+            skills: []
             spells: []
             equipment: {}
   - setup_shortcut: {kind: immortal, value: true}

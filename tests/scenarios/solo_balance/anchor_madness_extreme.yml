@@ -18,7 +18,7 @@ steps:
   - console: {line: "actor kill 200000"}
   - console: {line: "player sheet"}
   - console: {line: "hp show"}
-  - spawn_actor: {monster_id: 192, near_party: true}
+  - spawn_actor: {monster_id: 192, near_party: true, boss_affix: 14}
   - party_attack: {actor_index: last, count: 60, report: true}
   - console: {line: "actor kill 200000"}
   - spawn_actor: {monster_id: 191, near_party: true, count: 4}
@@ -42,12 +42,13 @@ steps:
   - console: {line: "hp show"}
   - console: {line: "actor kill 200000"}
   - console: {line: "hp full"}
+  - advance_runtime: {seconds: 11}
   # Plane of Fire: Greater Fire Elemental / Fire Elementals
   - load_map: {map: elemf.odm}
   - console: {line: "actor kill 200000"}
   - console: {line: "player sheet"}
   - console: {line: "hp show"}
-  - spawn_actor: {monster_id: 75, near_party: true}
+  - spawn_actor: {monster_id: 75, near_party: true, boss_affix: 14}
   - party_attack: {actor_index: last, count: 60, report: true}
   - console: {line: "actor kill 200000"}
   - spawn_actor: {monster_id: 74, near_party: true, count: 4}
@@ -71,12 +72,13 @@ steps:
   - console: {line: "hp show"}
   - console: {line: "actor kill 200000"}
   - console: {line: "hp full"}
+  - advance_runtime: {seconds: 11}
   # Plane Between Planes: Ether Lord / Ether Champions
   - load_map: {map: pbp.odm}
   - console: {line: "actor kill 200000"}
   - console: {line: "player sheet"}
   - console: {line: "hp show"}
-  - spawn_actor: {monster_id: 156, near_party: true}
+  - spawn_actor: {monster_id: 156, near_party: true, boss_affix: 14}
   - party_attack: {actor_index: last, count: 60, report: true}
   - console: {line: "actor kill 200000"}
   - spawn_actor: {monster_id: 155, near_party: true, count: 4}
@@ -100,3 +102,4 @@ steps:
   - console: {line: "hp show"}
   - console: {line: "actor kill 200000"}
   - console: {line: "hp full"}
+  - advance_runtime: {seconds: 11}

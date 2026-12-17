@@ -218,7 +218,7 @@ steps:
         click(8); wait(1)
   - assert: {dialog: {active: true, source_id: 5401}}
   - select_topic: {action_id: 44851, match_label: "Quest"}
-  - assert: {dialog: {active: true, text_contains: "For saving my life, I dub thee royal taste testers and give you this treasure."}}
+  - assert: {dialog: {active: true, text_contains: "For saving my life, I dub thee royal taste testers and give you this treasure, and Sundering"}}
   - select_topic: {match_label: Chalice}
   - assert: {dialog: {active: true, text_contains: "I drink from it every morning."}}
   - press_action: {action: cancel_dialog}

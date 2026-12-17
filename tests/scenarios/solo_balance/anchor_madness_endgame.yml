@@ -42,6 +42,7 @@ steps:
   - console: {line: "hp show"}
   - console: {line: "actor kill 200000"}
   - console: {line: "hp full"}
+  - advance_runtime: {seconds: 11}
   # Garrote Gorge: Young Dragon / Dragonettes
   - load_map: {map: out05.odm}
   - console: {line: "actor kill 200000"}
@@ -71,6 +72,7 @@ steps:
   - console: {line: "hp show"}
   - console: {line: "actor kill 200000"}
   - console: {line: "hp full"}
+  - advance_runtime: {seconds: 11}
   # Plane of Fire: Greater Fire Elemental / Fire Elementals
   - load_map: {map: elemf.odm}
   - console: {line: "actor kill 200000"}
@@ -100,3 +102,4 @@ steps:
   - console: {line: "hp show"}
   - console: {line: "actor kill 200000"}
   - console: {line: "hp full"}
+  - advance_runtime: {seconds: 11}

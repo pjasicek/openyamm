@@ -3,6 +3,8 @@
 # and recovers its flight (3 x 0.4 s) plus the table's 60 ticks (1 s): still recovering after 2 s, ready after 2.6 s.
 # Then a volley at a second Captain that dies at once: the missiles turn on the Minotaur Battleleader beside it.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/maw_missiles.yml --scenario-no-color
+# Bram, a second member who never casts, keeps the party out of MAW's one-hero challenge (double base spell
+# points, faster recovery), whose numbers these thresholds are not.
 id: arcane.maw_missiles
 title: "Arcane MAW: Arcane Missiles fire a volley that homes in, turns on another monster and costs its recovery"
 world: mm6
@@ -21,6 +23,12 @@ steps:
             level: 30
             skills:
               - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+          - name: Bram
+            class: Knight
+            level: 30
+            skills: []
             spells: []
             equipment: {}
   - setup_shortcut: {kind: immortal, value: true}

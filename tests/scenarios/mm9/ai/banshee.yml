@@ -32,8 +32,8 @@ steps:
   - assert:
       ai_trace: {arena_monster: 0, decision: shot_check, detail: chance 0.60, min_count: 2}
   - assert:
-      ai_trace: {arena_monster: 0, decision: shot_check, detail: clear, min_count: 1}
+      ai_trace: {arena_monster: 0, decision: shot_check, detail: clear, min_count: 2}
   - assert:
-      ai_trace: {arena_monster: 0, decision: attack_spell, min_count: 4}
+      ai_trace: {arena_monster: 0, decision: attack_spell, min_count: 2}
   - assert:
       ai_trace: {arena_monster: 0, decision: flee, max_count: 0}

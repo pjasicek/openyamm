@@ -35,13 +35,13 @@ steps:
 
   # A friendly NPC (Alfrigg Hafnarssen, actor 0, standing still) struck with friendly fire off takes nothing.
   - assert:
-      actor_visible: {actor_index: 0, hostile_to_party: false, hp: 32, report_state: true}
+      actor_visible: {actor_index: 0, hostile_to_party: false, hp: 47, report_state: true}
   - set_pose: {map: drangheimcity.blv, x: 16366, y: -3830, z: 431, yaw: 0, pitch: 0}
   - advance_runtime: {seconds: 0.5}
   - press_action: {action: attack, seconds: 4}
   - advance_runtime: {seconds: 1}
   - assert:
-      actor_visible: {actor_index: 0, hostile_to_party: false, hp: 32, report_state: true}
+      actor_visible: {actor_index: 0, hostile_to_party: false, hp: 47, report_state: true}
 
   # Guaire A'Velsi, held where he stands so the blows meet him: asked, then attacked like any player does.
   - lua_event: {source: 'evt.SetMapActorPosition(38, 17695, -2867, 348); evt.SetActorImmobile(38, true)'}
@@ -56,4 +56,4 @@ steps:
   - advance_runtime: {seconds: 1}
   - assert: {qbit_set: [90225]}
   - assert:
-      actor_visible: {actor_index: 0, hostile_to_party: false, hp: 32}
+      actor_visible: {actor_index: 0, hostile_to_party: false, hp: 47}

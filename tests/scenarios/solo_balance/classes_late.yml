@@ -120,6 +120,8 @@ steps:
   - advance_runtime: {seconds: 2}
   - console: {line: "actor remaining"}
   - console: {line: "hp full"}
+  - console: {line: "actor kill 200000"}
+  - spawn_actor: {monster_id: 192, near_party: true, boss_affix: 14}
   - console: {line: "actor remaining"}
   - cast_spell: {member_index: 4, spell_id: 2, actor_index: last}
   - cast_spell: {member_index: 4, spell_id: 2, actor_index: last}
@@ -129,6 +131,8 @@ steps:
   - advance_runtime: {seconds: 2}
   - console: {line: "actor remaining"}
   - console: {line: "hp full"}
+  - console: {line: "actor kill 200000"}
+  - spawn_actor: {monster_id: 192, near_party: true, boss_affix: 14}
   - console: {line: "actor remaining"}
   - cast_spell: {member_index: 4, spell_id: 6, actor_index: last}
   - cast_spell: {member_index: 4, spell_id: 6, actor_index: last}
@@ -138,6 +142,8 @@ steps:
   - advance_runtime: {seconds: 2}
   - console: {line: "actor remaining"}
   - console: {line: "hp full"}
+  - console: {line: "actor kill 200000"}
+  - spawn_actor: {monster_id: 192, near_party: true, boss_affix: 14}
   - console: {line: "actor remaining"}
   - cast_spell: {member_index: 4, spell_id: 18, actor_index: last}
   - cast_spell: {member_index: 4, spell_id: 18, actor_index: last}
@@ -147,6 +153,8 @@ steps:
   - advance_runtime: {seconds: 2}
   - console: {line: "actor remaining"}
   - console: {line: "hp full"}
+  - console: {line: "actor kill 200000"}
+  - spawn_actor: {monster_id: 192, near_party: true, boss_affix: 14}
   - console: {line: "actor remaining"}
   - cast_spell: {member_index: 3, spell_id: 78, actor_index: last}
   - cast_spell: {member_index: 3, spell_id: 78, actor_index: last}

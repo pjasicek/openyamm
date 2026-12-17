@@ -2198,6 +2198,18 @@ std::optional<float> parseFloatArgument(const std::string &value)
     return parsed;
 }
 
+// The folder of a table a console command writes, made if it is missing (a fresh user-data folder has no output/).
+void createOutputFolder(const std::string &filePath)
+{
+    const std::filesystem::path folder = std::filesystem::path(filePath).parent_path();
+
+    if (!folder.empty())
+    {
+        std::error_code error;
+        std::filesystem::create_directories(folder, error);
+    }
+}
+
 std::string boolString(bool value)
 {
     return value ? "true" : "false";
@@ -4831,6 +4843,7 @@ void GameApplication::registerDebugConsoleCommands()
                 // the balance review (tools/maw/mm9_balance.py --levels).
                 const std::optional<float> banked =
                     context.args.size() == 3 ? parseFloatArgument(context.args[2]) : std::optional<float>(50.0f);
+                createOutputFolder(context.args[1]);
                 std::ofstream output(context.args[1]);
                 if (!banked || !output)
                 {
@@ -4853,6 +4866,7 @@ void GameApplication::registerDebugConsoleCommands()
             {
                 // Every listed map's native families as this game makes them (its options and banks), for the
                 // balance review's comparisons (tools/maw/mm9_balance.py --levels).
+                createOutputFolder(context.args[1]);
                 std::ofstream output(context.args[1]);
                 if (!output)
                 {

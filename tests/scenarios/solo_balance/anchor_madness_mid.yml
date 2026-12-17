@@ -42,6 +42,7 @@ steps:
   - console: {line: "hp show"}
   - console: {line: "actor kill 200000"}
   - console: {line: "hp full"}
+  - advance_runtime: {seconds: 11}
   # Ironsand Desert: Cyclops Warrior / Cyclops Hunters
   - load_map: {map: out04.odm}
   - console: {line: "actor kill 200000"}
@@ -71,6 +72,7 @@ steps:
   - console: {line: "hp show"}
   - console: {line: "actor kill 200000"}
   - console: {line: "hp full"}
+  - advance_runtime: {seconds: 11}
   # Murmurwoods: Unicorn Herd Leader / Unicorns
   - load_map: {map: out07.odm}
   - console: {line: "actor kill 200000"}
@@ -100,3 +102,4 @@ steps:
   - console: {line: "hp show"}
   - console: {line: "actor kill 200000"}
   - console: {line: "hp full"}
+  - advance_runtime: {seconds: 11}

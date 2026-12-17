@@ -13,15 +13,15 @@ steps:
       member_count: 1
       ruleset: {id: maw, difficulty: nightmare, progression: horizontal}
   - console: {line: "testparty apply extreme solo", expect_contains: "items worn"}
-  # Plane of Fire: Greater Fire Elemental / Fire Elementals
-  - load_map: {map: elemf.odm}
+  # Plane Between Planes: Ether Lord / Ether Champions
+  - load_map: {map: pbp.odm}
   - console: {line: "actor kill 200000"}
   - console: {line: "player sheet"}
   - console: {line: "hp show"}
-  - spawn_actor: {monster_id: 75, near_party: true}
+  - spawn_actor: {monster_id: 156, near_party: true, boss_affix: 14}
   - party_attack: {actor_index: last, count: 60, report: true}
   - console: {line: "actor kill 200000"}
-  - spawn_actor: {monster_id: 74, near_party: true, count: 3}
+  - spawn_actor: {monster_id: 155, near_party: true, count: 3}
   - setup_shortcut: {kind: immortal, value: true}
   - advance_runtime: {seconds: 2}
   - setup_shortcut: {kind: immortal, value: false}
@@ -42,3 +42,4 @@ steps:
   - console: {line: "hp show"}
   - console: {line: "actor kill 200000"}
   - console: {line: "hp full"}
+  - advance_runtime: {seconds: 11}

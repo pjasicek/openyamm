@@ -28,5 +28,5 @@ steps:
   - console: {line: skill set sword 4 M, expect_contains: "Sword 4 Master"}
   - console: {line: learn arcane, expect_contains: "learned 11 new spells, knows 11"}
   - console: {line: learn arcane body, expect_contains: "learned 11 new spells, knows 22"}
-  - console: {line: learn all, expect_contains: "learned 88 new spells, knows 110"}
+  - console: {line: learn all, expect_contains: "learned 95 new spells, knows 117"}
   - console: {line: learn summoning, expect_refusal: "skill summoning"}

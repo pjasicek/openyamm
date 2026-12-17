@@ -94,10 +94,8 @@ steps:
   - play_lua: {source: "click(2); wait(0.5)"}
   - advance_runtime: {seconds: 0.5, present_dialogs: true}
   - assert: {dialog: {active: true, text_contains: "Under the straw tick"}}
-  - play_lua: {source: "close(); for _ = 1, 3 do if held() ~= 0 then stow() end end; if not qbit(117806) then error('bed 117806 not set') end; click(2); wait(0.5)"}
-  - advance_runtime: {seconds: 0.5, present_dialogs: true}
-  - assert: {dialog: {active: true, text_contains: "Nothing here."}}
-  - play_lua: {source: "close()"}
+  - play_lua: {source: "close(); for _ = 1, 3 do if held() ~= 0 then stow() end end; if not qbit(117806) then error('bed 117806 not set') end; status(); click(2); wait(0.5); local seen = status(); if not string.find(seen, 'Nothing here.', 1, true) then error('the emptied bed said: ' .. seen) end"}
+  - assert: {dialog: {active: false}}
   # A save and load: Companions stays.
   - save_game: {name: hooks_dd26_sold}
   - load_game: {name: hooks_dd26_sold}

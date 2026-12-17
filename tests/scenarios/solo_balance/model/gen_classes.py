@@ -70,11 +70,12 @@ for stage, (mapfile, target, power) in STAGES.items():
         L += [f'  - grant_item: {{item_id: {scroll}, member_index: 0}}', f'  - use_item: {{item_id: {scroll}, member_index: 0}}',
               '  - console: {line: "player sheet"}',
               '  - party_attack: {actor_index: last, member_index: 0, count: 40, report: true}']
-    # spells, cast directly at a boss-strong target and read from its hit points (projectiles land later)
-    L += ['  - console: {line: "actor kill 200000"}',
-          f'  - spawn_actor: {{monster_id: {target}, near_party: true, boss_affix: 14}}']
+    # spells, cast directly at a boss-strong target and read from its hit points (projectiles land later); a fresh
+    # boss for each spell, since a boss's level (and so its hit points) is drawn at random and one may not outlast all
     for member, spell in ((4, 11), (4, 2), (4, 6), (4, 18), (3, 78)):  # ArchMage Incinerate, Fire Bolt, Fireball,
-        L += ['  - console: {line: "actor remaining"}']                   # Lightning Bolt; Priest of Light Light Bolt
+        L += ['  - console: {line: "actor kill 200000"}',                 # Lightning Bolt; Priest of Light Light Bolt
+              f'  - spawn_actor: {{monster_id: {target}, near_party: true, boss_affix: 14}}',
+              '  - console: {line: "actor remaining"}']
         L += [f'  - cast_spell: {{member_index: {member}, spell_id: {spell}, actor_index: last}}'] * 5
         L += ['  - advance_runtime: {seconds: 2}', '  - console: {line: "actor remaining"}', '  - console: {line: "hp full"}']
     open(OUT + f'classes_{stage}.yml', 'w').write('\n'.join(L) + '\n')

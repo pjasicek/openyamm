@@ -34,7 +34,7 @@ steps:
   - assert: {actor_count: {name: Minotaur Battleleader, hurt: true, min: 1, max: 1}}
   - damage_actor: {actor_index: last, amount: 1000000}
   # The rune 300 ahead; a Battleleader set down beside it.
-  - cast_spell: {member_index: 0, spell_id: 139, skill: 4, mastery: 2, target_point: [672, 6612, 192]}
+  - cast_spell: {member_index: 0, spell_id: 139, skill: 10, mastery: 2, target_point: [672, 6612, 192]}
   - advance_runtime: {seconds: 1.5}
   - spawn_actor: {monster_id: 66, x: 672, y: 6552, z: 192}
   - console: {line: "actor immobile last on"}

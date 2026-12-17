@@ -12,7 +12,7 @@ tags: [debug, console, map_studio]
 steps:
   - new_game_flow:
       start_map: 6d01.blv
-  - debug_launch: {startup_console_file: tests/scenarios/debug/play_here_start.console, expect_contains: "Ran 1 commands"}
+  - debug_launch: {startup_console_file: play_here_start.console, expect_contains: "Ran 1 commands"}
   - console: {line: loc, expect_contains: "position=(640.000, 6976.000, 192.000) heading_yaw_units=512"}
   - console: {line: loc, expect_contains: "pitch_degrees=-12.500"}
   - debug_launch:

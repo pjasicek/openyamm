@@ -4331,7 +4331,15 @@ bool runDebugLaunch(
 
     if (const YAML::Node fileNode = step.payload["startup_console_file"])
     {
-        if (!context.runtimeDriver->runStartupConsoleFile(fileNode.as<std::string>(""), output, failure))
+        // A relative file is the scenario's neighbour, wherever the run's working directory is.
+        std::filesystem::path consoleFile = fileNode.as<std::string>("");
+
+        if (consoleFile.is_relative() && std::filesystem::exists(step.sourcePath.parent_path() / consoleFile))
+        {
+            consoleFile = step.sourcePath.parent_path() / consoleFile;
+        }
+
+        if (!context.runtimeDriver->runStartupConsoleFile(consoleFile.string(), output, failure))
         {
             failures.push_back(stepLocation(step) + ": " + failure);
             return false;

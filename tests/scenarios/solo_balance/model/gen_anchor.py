@@ -21,7 +21,7 @@ MAPS = {  # map: (C-tier target for the attack report, B-tier pack monster, name
 PLAN = {
     'nightmare': {'early': ['out02.odm', 'out03.odm'], 'mid': ['out02.odm', 'out03.odm', 'out08.odm', 'out05.odm'],
                   'late': ['out03.odm', 'out08.odm', 'out05.odm', 'elemf.odm'],
-                  'endgame': ['out05.odm', 'elemf.odm', 'pbp.odm'], 'extreme': ['elemf.odm']},
+                  'endgame': ['out05.odm', 'elemf.odm', 'pbp.odm'], 'extreme': ['pbp.odm']},
     'madness': {'early': ['out02.odm', 'out04.odm'], 'mid': ['out02.odm', 'out04.odm', 'out07.odm'],
                 'late': ['out04.odm', 'out07.odm', 'out05.odm'], 'endgame': ['out07.odm', 'out05.odm', 'elemf.odm'],
                 'extreme': ['out05.odm', 'elemf.odm', 'pbp.odm']},
@@ -29,6 +29,9 @@ PLAN = {
 RULESET = {'nightmare': '{id: maw, difficulty: nightmare, progression: horizontal}',
            'madness': '{id: maw, difficulty: nightmare, challenge_mode: beyond_madness}'}
 PACK = {'nightmare': 3, 'madness': 4}
+# At the extreme stage a level-500 Champion's critical blow fells any native C-tier target outright (2026-12), which
+# party_attack refuses: there the target is a boss (MAW's boss level and hit points), as in gen_classes.py.
+BOSS = {'extreme': ', boss_affix: 14'}
 for difficulty, stages in PLAN.items():
     for stage, maps in stages.items():
         lines = [f'id: solo_balance.anchor_{difficulty}_{stage}',
@@ -46,7 +49,7 @@ for difficulty, stages in PLAN.items():
             lines += [f'  # {name}', f'  - load_map: {{map: {m}}}',
                       '  - console: {line: "actor kill 200000"}',
                       '  - console: {line: "player sheet"}', '  - console: {line: "hp show"}',
-                      f'  - spawn_actor: {{monster_id: {c}, near_party: true}}',
+                      f'  - spawn_actor: {{monster_id: {c}, near_party: true{BOSS.get(stage, "")}}}',
                       '  - party_attack: {actor_index: last, count: 60, report: true}',
                       '  - console: {line: "actor kill 200000"}',
                       f'  - spawn_actor: {{monster_id: {b}, near_party: true, count: {PACK[difficulty]}}}']
@@ -56,6 +59,8 @@ for difficulty, stages in PLAN.items():
             for seconds in (1, 1, 1, 3, 3):
                 lines += ['  - console: {line: "hp full"}', f'  - advance_runtime: {{seconds: {seconds}}}',
                           '  - console: {line: "hp show"}']
-            lines += ['  - console: {line: "actor kill 200000"}', '  - console: {line: "hp full"}']
+            # Let the pack fight's Retaliation stacks (10 s) run out before the next map's first measured blow.
+            lines += ['  - console: {line: "actor kill 200000"}', '  - console: {line: "hp full"}',
+                      '  - advance_runtime: {seconds: 11}']
         open(OUT + f'anchor_{difficulty}_{stage}.yml', 'w').write('\n'.join(lines) + '\n')
 print('ok')
