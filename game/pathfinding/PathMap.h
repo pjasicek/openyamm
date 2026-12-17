@@ -125,7 +125,8 @@ private:
         bool checkBody,
         TraceCandidateCache *pCache,
         float riserHeight = 0.0f,
-        bool probeVerticalMoves = false) const;
+        bool probeVerticalMoves = false,
+        const std::vector<size_t> *pNearbyFacets = nullptr) const;
     bool traceWalkSegmentInternal(
         const PathPoint &from,
         const PathPoint &to,

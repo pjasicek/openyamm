@@ -1081,7 +1081,8 @@ PathTraceResult PathMap::traceLineInternal(
     bool checkBody,
     TraceCandidateCache *pCache,
     float riserHeight,
-    bool probeVerticalMoves) const
+    bool probeVerticalMoves,
+    const std::vector<size_t> *pNearbyFacets) const
 {
     if (!pointIsFinite(from) || !pointIsFinite(to) || !std::isfinite(radius))
     {
@@ -1139,9 +1140,15 @@ PathTraceResult PathMap::traceLineInternal(
     {
         const std::pair<PathPoint, PathPoint> &trace = traces[traceIndex];
         const PathBounds bounds = segmentBounds(trace.first, trace.second, radius);
-        candidateFacetsForBounds(bounds, candidates, pCache);
 
-        for (size_t facetIndex : candidates)
+        // Faces the caller fetched for bounds enclosing every probe; each probe still takes only those overlapping its
+        // own bounds (below), so whether it is blocked does not change.
+        if (pNearbyFacets == nullptr)
+        {
+            candidateFacetsForBounds(bounds, candidates, pCache);
+        }
+
+        for (size_t facetIndex : pNearbyFacets != nullptr ? *pNearbyFacets : candidates)
         {
             if (facetIndex >= m_facets.size() || facetIndex >= m_geometry.size())
             {
@@ -1376,23 +1383,38 @@ PathTraceResult PathMap::traceWalkBody(
         object.riserHeight = std::max(object.riserHeight, object.radius + std::max(0.0f, object.stepHeight));
     }
 
+    // The faces near the whole body, fetched once for its probes and its upper-body checks: they asked the grid
+    // again for each of up to 20 probes on every 2-unit sample, which took over a third of a Doomfall crowd's route
+    // planning (2026-12-17). The fetch is padded past the bounds that enclose them, so a probe whose own bounds lie
+    // on their edge (float rounding) still sees every face it did.
+    std::vector<size_t> nearbyFacets;
+    bool nearbyFetched = false;
+
     if (object.radius > PathEpsilon)
     {
         // Most floor samples are in open space. Enclose all radius probes and the
         // upper-body checks before generating their individual collision queries.
+        constexpr float NearbyFetchPadding = 1.0f;
         PathBounds bodyBounds = segmentBounds(from, to, object.radius * 2.0f);
         bodyBounds.minZ = std::min(from.z, to.z);
         bodyBounds.maxZ = std::max(from.z, to.z) + std::max(object.height, object.radius * 2.0f);
-        if (boundsAreFinite(bodyBounds))
+        PathBounds fetchBounds = bodyBounds;
+        fetchBounds.minX -= NearbyFetchPadding;
+        fetchBounds.minY -= NearbyFetchPadding;
+        fetchBounds.minZ -= NearbyFetchPadding;
+        fetchBounds.maxX += NearbyFetchPadding;
+        fetchBounds.maxY += NearbyFetchPadding;
+        fetchBounds.maxZ += NearbyFetchPadding;
+        if (boundsAreFinite(fetchBounds))
         {
-            std::vector<size_t> nearbyFacets;
-            candidateFacetsForBounds(bodyBounds, nearbyFacets, &cache);
+            candidateFacetsForBounds(fetchBounds, nearbyFacets, &cache);
+            nearbyFetched = true;
             const float lowestProbeZ = std::min(from.z, to.z) + object.radius;
             const bool hasObstacle = std::any_of(nearbyFacets.begin(), nearbyFacets.end(),
-                [this, lowestProbeZ](size_t facetIndex)
+                [this, lowestProbeZ, &bodyBounds](size_t facetIndex)
                 {
                     const FacetGeometry &geometry = m_geometry[facetIndex];
-                    return geometry.valid && !geometry.nonBlocking
+                    return geometry.valid && !geometry.nonBlocking && boundsOverlap(bodyBounds, geometry.bounds)
                         && (!m_facets[facetIndex].walkableFloor
                             || geometry.bounds.maxZ >= lowestProbeZ - PathEpsilon);
                 });
@@ -1403,9 +1425,12 @@ PathTraceResult PathMap::traceWalkBody(
         }
     }
 
+    const std::vector<size_t> *pNearbyFacets = nearbyFetched ? &nearbyFacets : nullptr;
+
     const PathPoint lowFrom = {from.x, from.y, from.z + object.radius};
     const PathPoint lowTo = {to.x, to.y, to.z + object.radius};
-    PathTraceResult result = traceLineInternal(lowFrom, lowTo, object.radius, true, &cache, object.riserHeight);
+    PathTraceResult result =
+        traceLineInternal(lowFrom, lowTo, object.radius, true, &cache, object.riserHeight, false, pNearbyFacets);
     if (result.blocked || object.height <= 0.0f)
     {
         return result;
@@ -1424,7 +1449,7 @@ PathTraceResult PathMap::traceWalkBody(
         // riserHeight of them) reaches into it two or three treads ahead. Its allowance is measured from the feet, as
         // the low probes' is (2026-11-27: D07's Gloamers, h 140 r 50, stopped at the Pelvis Lake's 32-unit flights).
         result = traceLineInternal(highFrom, highTo, object.radius, true, &cache,
-            std::max(0.0f, object.riserHeight - (highOffset - object.radius)));
+            std::max(0.0f, object.riserHeight - (highOffset - object.radius)), false, pNearbyFacets);
         if (result.blocked)
         {
             return result;
@@ -1437,8 +1462,11 @@ PathTraceResult PathMap::traceWalkBody(
     bounds.minZ = std::min({bounds.minZ, from.z, to.z});
     bounds.maxZ = std::max(bounds.maxZ, to.z + object.height);
     std::vector<size_t> candidates;
-    candidateFacetsForBounds(bounds, candidates, &cache);
-    for (size_t facetIndex : candidates)
+    if (pNearbyFacets == nullptr)
+    {
+        candidateFacetsForBounds(bounds, candidates, &cache);
+    }
+    for (size_t facetIndex : pNearbyFacets != nullptr ? *pNearbyFacets : candidates)
     {
         const PathFacet &facet = m_facets[facetIndex];
         const FacetGeometry &geometry = m_geometry[facetIndex];
