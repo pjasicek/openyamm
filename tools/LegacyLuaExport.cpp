@@ -180,6 +180,10 @@ enum class SelectorSemantic
     DecorVar,
     Counter,
     History,
+    // MM8's ReputationIs (variable 0xEB; MM6's party reputation, used by the MM6 events MMMerge carries): a higher
+    // value is a better reputation, the opposite of ReputationInCurrentLocation, so every use is written with the sign
+    // inverted, as MMMerge's ExtEvt.lua does.
+    ReputationIs,
 };
 
 struct LegacyLuaInstruction
@@ -1159,12 +1163,25 @@ EvtVariable canonicalMm8Variable(uint32_t rawVariableId, uint32_t index)
     }
 }
 
+constexpr uint32_t ReputationIsVariableId = 0x00EBu;
+
+std::string negatedValueText(uint32_t value)
+{
+    return std::to_string(-static_cast<int64_t>(static_cast<int32_t>(value)));
+}
+
 FormattedSelector formatSelector(
     uint32_t rawValue,
     const std::unordered_map<uint32_t, uint32_t> &qbitRemaps)
 {
     const uint32_t rawVariableId = rawValue & 0xFFFFu;
     const uint32_t index = rawValue >> 16;
+
+    if (rawVariableId == ReputationIsVariableId)
+    {
+        return {"ReputationInCurrentLocation", SelectorSemantic::ReputationIs, 0, 0};
+    }
+
     const EvtVariable variableId = canonicalMm8Variable(rawVariableId, index);
 
     if (variableId == EvtVariable::QBits)
@@ -1494,6 +1511,13 @@ std::string formatCompareExpression(
         return "HasPlayer(" + std::to_string(selector.index) + ")";
     }
 
+    if (selector.semantic == SelectorSemantic::ReputationIs)
+    {
+        // MM6 reputation >= value is the engine's reputation <= -value.
+        return "not IsAtLeast(" + selector.expression + ", "
+            + std::to_string(1 - static_cast<int64_t>(static_cast<int32_t>(value))) + ")";
+    }
+
     return "IsAtLeast(" + selector.expression + ", " + std::to_string(static_cast<int32_t>(value)) + ")";
 }
 
@@ -1511,6 +1535,11 @@ std::string formatAddExpression(
             case SelectorSemantic::PlayerBit: return "SetPlayerBit(" + selector.expression + ")";
             default: break;
         }
+    }
+
+    if (selector.semantic == SelectorSemantic::ReputationIs)
+    {
+        return "SubtractValue(" + selector.expression + ", " + std::to_string(static_cast<int32_t>(value)) + ")";
     }
 
     return "AddValue(" + selector.expression + ", " + std::to_string(static_cast<int32_t>(value)) + ")";
@@ -1537,6 +1566,11 @@ std::string formatSubtractExpression(
         return "RemoveItem(" + std::to_string(selector.index) + ")";
     }
 
+    if (selector.semantic == SelectorSemantic::ReputationIs)
+    {
+        return "AddValue(" + selector.expression + ", " + std::to_string(static_cast<int32_t>(value)) + ")";
+    }
+
     return "SubtractValue(" + selector.expression + ", " + std::to_string(static_cast<int32_t>(value)) + ")";
 }
 
@@ -1560,6 +1594,11 @@ std::string formatSetExpression(
             case SelectorSemantic::PlayerBit: return "SetPlayerBit(" + selector.expression + ")";
             default: break;
         }
+    }
+
+    if (selector.semantic == SelectorSemantic::ReputationIs)
+    {
+        return "SetValue(" + selector.expression + ", " + negatedValueText(value) + ")";
     }
 
     return "SetValue(" + selector.expression + ", " + std::to_string(static_cast<int32_t>(value)) + ")";

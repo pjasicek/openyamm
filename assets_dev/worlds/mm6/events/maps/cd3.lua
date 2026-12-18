@@ -242,7 +242,7 @@ RegisterEvent(27, "Curator of Kriegspire", function(continueStep)
         SetValue(MapVar(1), 0)
         AddValue(MaxHealth, 0)
         AddValue(MaxSpellPoints, 0)
-        SubtractValue(1638635, 25)
+        AddValue(ReputationInCurrentLocation, 25)
     end
     if continueStep ~= nil then return end
     evt.SetMessage("\"The Curator of Kriegspire proclaims, 'For 10,000 gold you shall be healed.'\"")
