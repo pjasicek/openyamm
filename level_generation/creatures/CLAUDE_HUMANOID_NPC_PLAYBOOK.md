@@ -4,6 +4,9 @@ The accepted process for MM6–MM8 humanoids (two-armed characters, armed or not
 Reference projects, newest first: `mm6_natm_claude/` (spear and shield; authored weapon attack over mocap, feet and
 motion probes; best current template), `mm6_bar1_claude/` (sword, rig-first gates, `TEST_DRIVE.md`),
 `mm6_gob2_claude/` (non-human proportions, curved blade, skirt strips). Older special cases are listed at the end.
+Second route, for bodies Meshy models badly (faces, hands, layered garments, hair): a hand-modelled Blender body
+built by Astra from scripts, under Claude as lead, with Meshy painting frozen UVs only:
+[Astra Blender route](CLAUDE_ASTRA_BLENDER_ROUTE.md) (`mm6_pfem_astra/`, user verdict "very good", 2026-12-18).
 
 ## Default route: source-frame rig with gates
 

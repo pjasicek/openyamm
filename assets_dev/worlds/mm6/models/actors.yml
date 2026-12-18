@@ -191,28 +191,29 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: demon_c
-# MM6 female peasant (pfem), rebuilt 2026-11-11 (level_generation/creatures/mm6_pfem_rebuild_claude): the v3 body on MM9's PeasantFemale
-# skeleton and clips, MPFB five-finger arms, 4K head/body paints; palettes 786/787/788. Attack = a restrained MM9 talk gesture.
+# MM6 female peasant (pfem), rebuilt 2026-12-18 by Astra (level_generation/creatures/mm6_pfem_astra): Blender-modelled
+# body, own rig with MM9 PeasantFemale clips fitted (Standing clasp, Walking, Running, Fidget, Hit, Death/Dead), an
+# authored shoo for Attack; Meshy-7 paint on frozen PartUV atlases, palettes 786/787/788.
 - descriptor: PeasantF1 A
   model: worlds/mm6/models/mm6_pfem.glb
-  scale: 103.46
+  scale: 106.6034
   yaw_offset: -1.570796327
   animation:
     cast: Attack
     run: Running
-    stride_length: 1.24
-    run_stride_length: 1.554
-    upper_body_root: FHP Spine1
+    stride_length: 1.2003
+    run_stride_length: 1.5961
+    upper_body_root: Ribs
     look:
-      nodes: [FHP Neck, FHP Head]
+      nodes: [Neck, Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.48}
-      attack_ranged: {impact: 0.48}
+      attack_melee: {impact: 0.5}
+      attack_ranged: {impact: 0.5}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -222,25 +223,25 @@ actors:
   skin: pfem_a
 - descriptor: PeasantF1 B
   model: worlds/mm6/models/mm6_pfem.glb
-  scale: 103.46
+  scale: 106.6034
   scale_reference: PeasantF1 A
   yaw_offset: -1.570796327
   animation:
     cast: Attack
     run: Running
-    stride_length: 1.24
-    run_stride_length: 1.554
-    upper_body_root: FHP Spine1
+    stride_length: 1.2003
+    run_stride_length: 1.5961
+    upper_body_root: Ribs
     look:
-      nodes: [FHP Neck, FHP Head]
+      nodes: [Neck, Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.48}
-      attack_ranged: {impact: 0.48}
+      attack_melee: {impact: 0.5}
+      attack_ranged: {impact: 0.5}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
@@ -250,25 +251,25 @@ actors:
   skin: pfem_b
 - descriptor: Peasantf1 C
   model: worlds/mm6/models/mm6_pfem.glb
-  scale: 103.46
+  scale: 106.6034
   scale_reference: PeasantF1 A
   yaw_offset: -1.570796327
   animation:
     cast: Attack
     run: Running
-    stride_length: 1.24
-    run_stride_length: 1.554
-    upper_body_root: FHP Spine1
+    stride_length: 1.2003
+    run_stride_length: 1.5961
+    upper_body_root: Ribs
     look:
-      nodes: [FHP Neck, FHP Head]
+      nodes: [Neck, Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.48}
-      attack_ranged: {impact: 0.48}
+      attack_melee: {impact: 0.5}
+      attack_ranged: {impact: 0.5}
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
