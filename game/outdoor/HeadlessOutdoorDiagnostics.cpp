@@ -16752,9 +16752,9 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             failure = "PeasantF2 must have its LOD chain and omit the unused attack";
             return false;
         }
-        const std::array<std::pair<const char *, float>, 7> clips = {{{"Standing", 2.0f},
-            {"Walking", 0.8f}, {"Run", 0.8f}, {"Hit", 0.75f}, {"Fidget", 0.75f},
-            {"Death", 2.0f}, {"Dead", 1.0f}}};
+        const std::array<std::pair<const char *, float>, 7> clips = {{{"Standing", 3.1f},
+            {"Walking", 0.9f}, {"Jog", 0.666667f}, {"Hit", 0.733333f}, {"Fidget", 0.766667f},
+            {"Death", 2.0f}, {"Dead", 0.033333f}}};
         for (const auto &[name, duration] : clips)
         {
             const std::optional<uint32_t> clip = pPeasant->findClip(name);
