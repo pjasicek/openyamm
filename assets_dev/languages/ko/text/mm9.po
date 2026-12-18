@@ -14184,7 +14184,7 @@ msgstr "사제를 찾고 있습니다."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC188.rude:7
 msgid ""
 "Well I'd say you found one.  An old one, but I've still got enough rocks in this braincase to do."
-msgstr "그럼 제대로 찾아오셨소. 늙긴 했어도 그 정도는 할 만큼 정신이 멀쩡하오."
+msgstr "그럼 제대로 찾아오셨습니다. 늙긴 했어도 그 정도는 할 만큼 정신이 멀쩡합니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC188.rude:8
 msgid ""
@@ -14921,11 +14921,11 @@ msgstr ""
 #: assets_dev/worlds/mm9/dialogue/rude/NPC2.rude:32
 msgid ""
 "This is the Isle of Ashes.  This is where Verhoffin's Tower stood.  Now it is all a mess of ruins, and a dangerous place to boot."
-msgstr "여기가 재의 섬이오. 베르호핀의 탑이 서 있던 곳이지. 지금은 사방이 폐허인 데다 위험하기도 하오."
+msgstr "여기가 재의 섬입니다. 베르호핀의 탑이 서 있던 곳이지요. 지금은 사방이 폐허인 데다 위험하기도 합니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC2.rude:33
 msgid "I don't know anything.  I've never been here before."
-msgstr "아무것도 모르오. 여기는 처음이오."
+msgstr "아무것도 모릅니다. 여기는 처음입니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC2.rude:36
 msgid "Welcome aboard."
@@ -15703,7 +15703,8 @@ msgstr "저희가 어떻게 도와드릴까요?"
 #: assets_dev/worlds/mm9/dialogue/rude/NPC221.rude:7
 msgid ""
 "There are three things that must be done.  Firstly, the maypole in the center of town is in a sad state of repair.  If I am to return, the maypole needs to be repaired."
-msgstr "해야 할 일이 세 가지요. 먼저 마을 한가운데에 있는 축제 기둥이 몹시 낡았소. 내가 돌아가려면 그 기둥부터 고쳐야 하오."
+msgstr ""
+"해야 할 일이 세 가지입니다. 먼저 마을 한가운데에 있는 축제 기둥이 몹시 낡았습니다. 제가 돌아가려면 그 기둥부터 고쳐야 합니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC221.rude:8
 msgid ""
@@ -16953,7 +16954,7 @@ msgstr "그걸 어떻게 손에 넣었지?"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC245.rude:7
 msgid "This letter."
-msgstr "이 편지 때문이오."
+msgstr "이 편지 때문입니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC245.rude:8 assets_dev/worlds/mm9/dialogue/rude/NPC95.rude:1
 msgid "Then leave me alone."
@@ -18829,7 +18830,7 @@ msgstr "어떻게 말입니까?"
 msgid ""
 "I will send my stand-in to the arena in my place.  I will arrange to have you as the competitors.  During your bout, keep an eye out for someone with a bow.  Do what you can to stop them, but do not kill them.  We need to find out who's behind this."
 msgstr ""
-"나 대신 대역을 투기장에 보내겠소. 그대들이 경기에 출전하도록 주선하지. 경기를 하는 동안 활을 든 자가 있는지 살피시오. 무슨 수를 써서라도 저지하되, 죽이지는 마시오. 누가 배후에 있는지 알아야 하오."
+"저 대신 대역을 투기장에 보내겠습니다. 여러분이 경기에 출전하도록 주선하지요. 경기를 하는 동안 활을 든 자가 있는지 살피십시오. 무슨 수를 써서라도 저지하되, 죽이지는 마십시오. 누가 배후에 있는지 알아야 합니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC3.rude:18
 msgid ""
@@ -18907,7 +18908,7 @@ msgstr "돌아올 때까지 제안은 유효하오. 안녕히 가시오."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC3.rude:28
 msgid "The offer will remain open until you return."
-msgstr "돌아올 때까지 제안은 유효하오."
+msgstr "돌아올 때까지 제안은 유효합니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC3.rude:29
 msgid "That is great news!  Here is a small token of my appreciation!"
@@ -19373,7 +19374,7 @@ msgstr "요건을 갖추셨다면 도와드릴 수 있습니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC311.rude:2 assets_dev/worlds/mm9/dialogue/rude/NPC399.rude:2
 msgid "We'd like to become Experts in Identify Item."
-msgstr "아이템 감정 전문가가 되고 싶습니다."
+msgstr "아이템 식별 전문가가 되고 싶습니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC311.rude:3 assets_dev/worlds/mm9/dialogue/rude/NPC399.rude:6
 msgid ""
@@ -19382,12 +19383,12 @@ msgstr "요르윅에 레이나 윌란이라는 엘프가 있습니다. 그분이
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC311.rude:3 assets_dev/worlds/mm9/dialogue/rude/NPC399.rude:6
 msgid "Where can we become Grandmasters in Identify Item?"
-msgstr "어디서 아이템 감정 그랜드마스터가 될 수 있습니까?"
+msgstr "어디서 아이템 식별 그랜드마스터가 될 수 있습니까?"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC311.rude:4 assets_dev/worlds/mm9/dialogue/rude/NPC399.rude:4
 msgctxt "said by the party"
 msgid "We'd like to become Masters in Identify Item."
-msgstr "아이템 감정 마스터가 되고 싶습니다."
+msgstr "아이템 식별 마스터가 되고 싶습니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC312.rude:1
 msgid "No, we haven't seen him yet."
@@ -22211,7 +22212,7 @@ msgstr "하늘 요새에는 한때 거인들로 가득한 도시가 있었다고
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC399.rude:2
 msgid "We'd like to become Masters in Identify Item."
-msgstr "아이템 감정 마스터가 되고 싶습니다."
+msgstr "아이템 식별 마스터가 되고 싶습니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC399.rude:3
 msgid "They're very tough.  Too tough for most people to kill."
@@ -22701,7 +22702,7 @@ msgstr "저는 오래된 책을 정말 좋아해요. 멘도수스 어딘가에�
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC409.rude:2
 msgid "We'd like to become Grandmasters in Identify Item."
-msgstr "아이템 감정 그랜드마스터가 되고 싶습니다."
+msgstr "아이템 식별 그랜드마스터가 되고 싶습니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC409.rude:3
 msgid ""
@@ -23017,7 +23018,7 @@ msgstr "무슨 말이냐? 내가 너희 왕이다! 이제 날 내버려 둬. 악
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC414.rude:8
 msgid "The Kr..  Never mind.  You don't seem to understand anyway."
-msgstr "크ㄹ… 됐어. 어차피 이해하지 못하는 것 같군."
+msgstr "크… 됐어. 어차피 이해하지 못하는 것 같군."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC414.rude:8
 msgid "What devils?  What are you talking about?"
@@ -23030,7 +23031,7 @@ msgstr "몇 가지 여쭤봐도 될까요?"
 #: assets_dev/worlds/mm9/dialogue/rude/NPC415.rude:11
 msgid ""
 "Not yet!  I'm hurrying as fast as I can.  I assure you I will be out of here soon."
-msgstr "아직이오! 할 수 있는 한 서두르고 있소. 곧 여기를 떠날 것이오."
+msgstr "아직입니다! 할 수 있는 한 서두르고 있습니다. 곧 여기를 떠날 겁니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC415.rude:11
 msgid "You finished yet?"
@@ -23051,7 +23052,7 @@ msgstr "빨리 말하시오."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC415.rude:3
 msgid "Okay, I will!  I promise!"
-msgstr "알겠소, 그러겠소! 약속하오!"
+msgstr "알겠습니다, 그렇게 하지요! 약속합니다!"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC415.rude:4
 msgid ""
@@ -23086,7 +23087,7 @@ msgstr "난 안 가오! 이곳을 다스리는 건 나고, 그가 무슨 짓을 
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC415.rude:8
 msgid "Him?  What does he want?"
-msgstr "그 인간이오? 무슨 볼일이오?"
+msgstr "그 인간 말입니까? 무슨 볼일이시죠?"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC415.rude:8
 msgid "We've been sent by Markel the Great."
@@ -24276,7 +24277,7 @@ msgstr "조약문을 받아 오겠습니다!"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:12
 msgid "And you expect me to help Clan Thronheim?"
-msgstr "그러니까 나더러 스론하임 씨족을 도우라는 말이오?"
+msgstr "그러니까 저더러 스론하임 씨족을 도우라는 말씀입니까?"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:12
 msgid "As we speak, an army from Beldonia is marching on Thronheim."
@@ -24319,7 +24320,7 @@ msgstr ""
 msgid ""
 "There is a place called Anskram Keep in southern Sturmford that we used to use for the defense of our island.  If we are to defeat these invaders, you will need to clear the imps out."
 msgstr ""
-"스투름포드 남쪽에 안스크람 성채가 있소. 예전에는 그곳에서 우리 섬을 방어했지. 침략군을 물리치려면 거기 둥지를 튼 임프들을 몰아내야 하오."
+"스투름포드 남쪽에 안스크람 성채가 있습니다. 예전에는 그곳에서 우리 섬을 방어했지요. 침략군을 물리치려면 거기 둥지를 튼 임프들을 몰아내야 합니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:17
 msgid "What is the first thing you need?"
@@ -24328,7 +24329,7 @@ msgstr "첫 번째 부탁은 무엇입니까?"
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:18
 msgid ""
 "I appreciate you being straight with me.  I shall give you aid.  But in order to do so, I will need you to do two things."
-msgstr "솔직하게 말해 줘서 고맙소. 돕겠소. 그러려면 먼저 내 부탁 두 가지를 들어줘야 하오."
+msgstr "솔직하게 말해 주셔서 고맙습니다. 돕겠습니다. 그러려면 먼저 제 부탁 두 가지를 들어주셔야 합니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:18
 msgid "They come from Beldonia.  We must unite the clans against them."
@@ -24340,7 +24341,7 @@ msgstr "곧 우리를 휩쓸 대군의 수장입니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:19
 msgid "What are these Hordes?"
-msgstr "그 대군이 뭐란 말이오?"
+msgstr "그 대군이 뭐란 말씀입니까?"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:2
 msgid ""
@@ -24479,7 +24480,7 @@ msgstr "오늘 들은 소식 중 최고로군요! 당장 모든 씨족에 전령
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:36 assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:40
 msgid "And you wish my help?"
-msgstr "내 도움이 필요하단 말이오?"
+msgstr "제 도움이 필요하단 말씀입니까?"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:36
 msgid "If we do not unite the clans, they will conquer all the clans."
@@ -24505,7 +24506,7 @@ msgstr "그들이 한 게 아닙니다. 저희가 했습니다!"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:39
 msgid "You have?  Wonderful!  Here is a reward!"
-msgstr "정말이오? 훌륭하군! 여기 보상이오!"
+msgstr "정말입니까? 훌륭하군요! 여기 보상입니다!"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:4
 msgid "See!  I told you!  Those filthy Drangheim liars!"
@@ -24538,7 +24539,7 @@ msgstr "저희는 중매를 설 시간이 없습니다."
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:43
 msgid ""
 "She did?  Of course she did!  I sent her my best love sonnet!  Ha Ha!  Thank you all!  Here's your reward!!"
-msgstr "그녀가요? 당연히 그랬겠지! 내가 최고의 사랑 시를 보냈으니! 하하! 모두 고맙소! 여기 보상이오!!"
+msgstr "그녀가요? 당연히 그랬겠지요! 제가 최고의 사랑 시를 보냈으니! 하하! 모두 고맙습니다! 여기 보상입니다!!"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:43
 msgid "She, uhh, she..smiled."
@@ -24627,7 +24628,7 @@ msgstr "비아르니, 용서해 주십시오. 저희 때문에 돌아가셨습�
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:56
 msgid "Go, friends.  You must succeed in this.  Then all will be forgiven."
-msgstr "가시오, 벗들이여. 반드시 해내야 하오. 그러면 모두 용서될 것이오."
+msgstr "가십시오, 벗들이여. 반드시 해내셔야 합니다. 그러면 모두 용서될 것입니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:6
 msgid "Kira has told us you have gone to war with Drangheim!!"
@@ -26560,7 +26561,7 @@ msgstr "기계는 고쳐졌습니까?"
 #: assets_dev/worlds/mm9/dialogue/rude/NPC7.rude:11
 msgid ""
 "Settle down!  I haven't even looked at it yet!  But you'll have to come with me when I do!!"
-msgstr "좀 진정하시오! 아직 살펴보지도 않았소! 내가 보러 갈 때는 같이 가야 하오!!"
+msgstr "좀 진정하십시오! 아직 살펴보지도 않았습니다! 제가 보러 갈 때는 같이 가셔야 합니다!!"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC7.rude:12
 msgid "Hm..er..ahh..I guess..not.  That just isn't worth my time."
@@ -26641,7 +26642,7 @@ msgstr "제련소의 기계 하나가 고장 났습니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC7.rude:4
 msgid "What should I care about that?"
-msgstr "그게 내가 신경 쓸 일이오?"
+msgstr "그게 제가 신경 쓸 일입니까?"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC7.rude:6
 msgid "OK.  Thanks."
@@ -29338,15 +29339,15 @@ msgstr "요르윅의 할바르 다빈센은 아이템 수리 그랜드마스터�
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:67
 msgid "Darby Davinssen of Thjorgard teaches Identify Item."
-msgstr "쇼르가르드의 다비 다빈센은 아이템 감정을 가르칩니다."
+msgstr "쇼르가르드의 다비 다빈센은 아이템 식별을 가르칩니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:68
 msgid "Frode Herjolfssen of Frosgard teaches Identify Item."
-msgstr "프로스가르드의 프로데 헤르욜프센은 아이템 감정을 가르칩니다."
+msgstr "프로스가르드의 프로데 헤르욜프센은 아이템 식별을 가르칩니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:69
 msgid "Laina Wilan of Yorwick is the Identify Item Grandmaster."
-msgstr "요르윅의 레이나 윌란은 아이템 감정 그랜드마스터입니다."
+msgstr "요르윅의 레이나 윌란은 아이템 식별 그랜드마스터입니다."
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:7
 msgid "White Barrels increase Luck."

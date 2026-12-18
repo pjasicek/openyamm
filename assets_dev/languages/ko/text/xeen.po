@@ -12833,7 +12833,7 @@ msgstr "명금"
 msgid ""
 "Ambrose is at Griffin Pass, on the south edge of the Forbidden Zone. He asks everyone who sent them. Tell him Dimitri did, and he'll listen."
 msgstr ""
-"앰브로즈는 금단 구역 남쪽 끝의 그리핀 고개에 있소. 누구에게나 누가 보냈는지 묻지. 디미트리가 보냈다고 하면 말을 들어 줄 것이오."
+"앰브로즈는 금단 구역 남쪽 끝의 그리핀 고개에 있습니다. 누구에게나 누가 보냈는지 묻지요. 디미트리가 보냈다고 하면 말을 들어 줄 겁니다."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:172 assets_dev/worlds/xeen/data_tables/npc_topic.txt:173 assets_dev/worlds/xeen/data_tables/npc_topic.txt:174
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:175 assets_dev/worlds/xeen/data_tables/npc_topic.txt:45 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1306
@@ -16621,7 +16621,7 @@ msgstr "제 최고의 표본이 지난봄에 도망쳤어요. 나무늘보였죠
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1728 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4842
 msgid ""
 "Hear ye! The King still seeks the Sixth Mirror. Hear ye! Still. That is the news."
-msgstr "들으시오! 왕께서는 아직도 여섯 번째 거울을 찾고 계시오. 들으시오! 아직도 찾으시오. 이상이 오늘의 소식이오."
+msgstr "들으십시오! 왕께서는 아직도 여섯 번째 거울을 찾고 계십니다. 들으십시오! 아직도 찾고 계십니다. 이상이 오늘의 소식입니다."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:405 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4845
 msgid "The fountain"

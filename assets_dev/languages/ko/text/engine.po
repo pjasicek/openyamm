@@ -39179,11 +39179,11 @@ msgstr ""
 msgid ""
 "And so I have made haste to Ravenshore. Already I grow weary of life among the prey animals. You had best be quick about the business of this alliance!"
 msgstr ""
-"그래서 서둘러 레이븐쇼어로 왔소. 벌써 사냥감이나 다름없는 짐승들 틈에서 지내는 게 지겨워지는군. 이 동맹의 일을 서두르는 편이 좋을 것이오!"
+"그래서 서둘러 레이븐쇼어로 왔습니다. 벌써 사냥감이나 다름없는 짐승들 틈에서 지내는 게 지겨워지는군요. 이 동맹의 일을 서두르는 편이 좋을 겁니다!"
 
 #: assets_dev/engine/data_tables/npc_greet.txt:44
 msgid "Well, what is it?"
-msgstr "그래, 무슨 용건이오?"
+msgstr "그래, 무슨 용건이신가요?"
 
 #: assets_dev/engine/data_tables/npc_greet.txt:444
 msgid ""
@@ -39382,7 +39382,7 @@ msgstr ""
 msgid ""
 "Hail to you. I am Sandro. Thant and I are the high guildmasters of the Necromancers' Guild. With our fortunes diminished in Erathia and Enroth, it could be argued that we speak for the guild worldwide.We have heard that you are envoys from Bastian Loudrin. What is his need of us?"
 msgstr ""
-"반갑소. 나는 산드로요. 탄트와 내가 강령술사 길드의 수석 길드장을 맡고 있소. 에라시아와 엔로스에서 세력이 기울었으니, 우리가 전 세계 길드를 대표한다 해도 과언은 아니지. 바스티안 라우드린이 보낸 사절이라 들었소. 그가 우리에게 바라는 것이 무엇이오?"
+"반갑군요. 나는 산드로입니다. 탄트와 내가 강령술사 길드의 수석 길드장을 맡고 있지요. 에라시아와 엔로스에서 세력이 기울었으니, 우리가 전 세계 길드를 대표한다 해도 과언은 아닙니다. 바스티안 라우드린이 보낸 사절이라 들었습니다. 그가 우리에게 바라는 것이 무엇인가요?"
 
 #: assets_dev/engine/data_tables/npc_greet.txt:50
 msgid "What is it? Be quick! We are very busy."
@@ -39392,7 +39392,7 @@ msgstr "무슨 용건이오? 서두르시오! 우린 아주 바쁘오."
 msgid ""
 "Hah! The only advantage that the Sun Temple had against us is no more. With the Nightshade Brazier back in our possession, we no longer need worry about the daytime defense of Shadowspire. We can march our undead to their very doors. We will destroy their temple and wipe them from the face of Jadame! Now that the tide of battle has turned in our favor, we of the Necromancers' Guild can more generously consider the request made by our friend, Bastian Loudrin. Thant can take over here while I am away sitting on your alliance council."
 msgstr ""
-"하! 태양의 신전이 우리에게 쥐고 있던 유일한 우위도 이제 끝났군. 나이트셰이드 화로를 되찾았으니 더는 낮 동안 섀도우스파이어를 방어할 걱정이 없소. 언데드 군단을 놈들의 문 앞까지 진군시킬 수 있소. 저 신전을 박살 내고 제이덤 땅에서 흔적조차 지워 버릴 것이오! 이제 전세가 우리 쪽으로 기울었으니, 강령술사 길드도 벗 바스티안 라우드린의 요청을 너그럽게 검토할 수 있겠군. 내가 동맹 의회에 참석하는 동안 이곳은 탄트가 맡아 줄 것이오."
+"하! 태양의 신전이 우리에게 쥐고 있던 유일한 우위도 이제 끝났군. 나이트셰이드 화로를 되찾았으니 더는 낮 동안 섀도우스파이어를 방어할 걱정이 없습니다. 언데드 군단을 놈들의 문 앞까지 진군시킬 수 있지요. 저 신전을 박살 내고 제이덤 땅에서 흔적조차 지워 버릴 것입니다! 이제 전세가 우리 쪽으로 기울었으니, 강령술사 길드도 벗 바스티안 라우드린의 요청을 너그럽게 검토할 수 있겠군요. 내가 동맹 의회에 참석하는 동안 이곳은 탄트가 맡아 줄 것입니다."
 
 #: assets_dev/engine/data_tables/npc_greet.txt:512
 msgid ""
@@ -39411,7 +39411,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/npc_greet.txt:52
 msgid ""
 "Who are you? I don't recognize you, but I'm sure that whatever your business, it will add to my troubles."
-msgstr "누구시오? 낯선 얼굴들이군. 무슨 용건인지는 몰라도 내 골칫거리만 더 늘릴 게 뻔하오."
+msgstr "누구십니까? 낯선 얼굴들이군요. 무슨 용건인지는 몰라도 내 골칫거리만 더 늘릴 게 뻔합니다."
 
 #: assets_dev/engine/data_tables/npc_greet.txt:521
 msgid ""
@@ -39449,7 +39449,7 @@ msgstr ""
 msgid ""
 "So, Sandro has asked you to strike a blow against the Sun Temple! Though I hate the guild. I would be willing to help you. Half a serving of revenge is better than none."
 msgstr ""
-"그렇군, 산드로가 태양의 신전에 일격을 가해 달라고 부탁한 게로군! 길드가 증오스럽기는 하지만, 기꺼이 손을 빌려주겠소. 절반짜리 복수라도 아예 못 하는 것보다는 나으니 말이오."
+"그렇군, 산드로가 태양의 신전에 일격을 가해 달라고 부탁한 모양이군요! 길드가 증오스럽기는 하지만, 기꺼이 손을 빌려드리겠습니다. 절반짜리 복수라도 아예 못 하는 것보다는 나으니 말이지요."
 
 #: assets_dev/engine/data_tables/npc_greet.txt:53
 msgid ""
@@ -39688,8 +39688,8 @@ msgid ""
 msgstr ""
 "그래.\n"
 "하몬데일의 영주들이라던가?\n"
-"나는 스톤 시티의 군주, 호스파르 9세 왕이오.\n"
-"무슨 용건이오?"
+"나는 스톤 시티의 군주, 호스파르 9세 왕이다.\n"
+"무슨 용건인가?"
 
 #: assets_dev/engine/data_tables/npc_greet.txt:58
 msgid ""
@@ -39888,9 +39888,9 @@ msgid ""
 "For now."
 msgstr ""
 "또 그대들인가?\n"
-"마침 장군들에게 리버스트라이드 요새 공격이 어째서 그토록 처참히 실패했는지 추궁하던 참이었는데, 참모 중 하나가 그대들이 건넨 지도에 함정 위치가 엉뚱하게 표시되어 있다는 걸 알아챘소!\n"
-"[왕이 미소 지으며 낄낄 웃는다] 엘프 74명이 죽은 게 무능 탓이 아니라 배신 때문이었다는 걸 깨달았을 때 장군들이 얼마나 안도했을지 상상해 보시오! 하하하하! [파슨 왕이 무릎을 치다가 갑자기 웃음을 거두고 일행을 매섭게 노려본다.] 그대들을 모조리 처형하고 싶지만 전쟁은 끝났소. 화합을 위해 목숨만은 살려 두겠소.\n"
-"당장은 말이오."
+"마침 장군들에게 리버스트라이드 요새 공격이 어째서 그토록 처참히 실패했는지 추궁하던 참이었는데, 참모 중 하나가 그대들이 건넨 지도에 함정 위치가 엉뚱하게 표시되어 있다는 걸 알아챘다!\n"
+"[왕이 미소 지으며 낄낄 웃는다] 엘프 74명이 죽은 게 무능 탓이 아니라 배신 때문이었다는 걸 깨달았을 때 장군들이 얼마나 안도했을지 상상해 보게! 하하하하! [파슨 왕이 무릎을 치다가 갑자기 웃음을 거두고 일행을 매섭게 노려본다.] 그대들을 모조리 처형하고 싶지만 전쟁은 끝났다. 화합을 위해 목숨만은 살려 두겠다.\n"
+"당장은 말이지."
 
 #: assets_dev/engine/data_tables/npc_greet.txt:627
 msgid ""
@@ -53043,7 +53043,7 @@ msgstr "아이템 식별 전문가 교관 키라 스파크먼은 알바르 도�
 #: assets_dev/engine/data_tables/npc_topic_text.txt:1191
 msgid ""
 "Menasaur, the strongest Lizardmen on the Dagger Wound Islands, is the Expert instructor of the Body Building skill."
-msgstr "대거 운드 제도에서 가장 힘센 리자드맨 메나사우르가 보디빌딩 전문가 교관입니다."
+msgstr "대거 운드 제도에서 가장 힘센 리자드맨 메나사우르가 체력 단련 전문가 교관입니다."
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:129
 msgid ""
@@ -54085,7 +54085,7 @@ msgid ""
 "You will learn to fight with the staff and your body, allowing you to utilize the Unarmed skill, if you possess it."
 msgstr ""
 "지팡이 그랜드마스터가 되시려면 저를 거치셔야 합니다! 가르침을 받으시려면 먼저 지팡이 마스터 기술 수준이 10 이상이어야 하고, 수업료 8,000골드를 내셔야 하지요.\n"
-"지팡이와 몸을 함께 써서 싸우는 법을 익히게 되어, 비무장 기술을 갖고 계시다면 그것도 함께 활용하실 수 있습니다."
+"지팡이와 몸을 함께 써서 싸우는 법을 익히게 되어, 맨손 전투 기술을 갖고 계시다면 그것도 함께 활용하실 수 있습니다."
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:3361
 msgid ""
@@ -63546,7 +63546,7 @@ msgstr ""
 msgid ""
 "Allows the Dragon to carry the party in flight.  This ability is expensive and only works outdoors, but it is very useful.  Flight will drain one spell point every five minutes it is in use (i.e. when you aren't touching the ground)."
 msgstr ""
-"드래곤이 파티를 태우고 비행할 수 있게 합니다. 이 능력은 비용이 많이 들고 야외에서만 작동하지만 매우 유용합니다. 비행 중에는 5분마다 주문 포인트가 1씩 소모됩니다(즉, 지면에 닿아 있지 않을 때)."
+"드래곤이 파티를 태우고 비행할 수 있게 합니다. 이 능력은 비용이 많이 들고 야외에서만 작동하지만 매우 유용합니다. 비행 중에는 5분마다 마나가 1씩 소모됩니다(즉, 지면에 닿아 있지 않을 때)."
 
 #: assets_dev/engine/data_tables/english/spells.txt:137 assets_dev/engine/data_tables/spells.txt:136
 msgid "Flight"
@@ -64026,12 +64026,12 @@ msgstr ""
 msgid ""
 "Grants the power of flight to your characters!  This spell is very expensive and only works outdoors, but it is very useful.  Fly will drain one spell point every five minutes it is in use (i.e. when you aren't touching the ground)."
 msgstr ""
-"캐릭터에게 비행 능력을 부여합니다! 이 주문은 비용이 매우 많이 들고 야외에서만 작동하지만 매우 유용합니다. 비행 주문은 사용 중(지면에 닿지 않은 상태) 5분마다 주문 포인트 1을 소모합니다."
+"캐릭터에게 비행 능력을 부여합니다! 이 주문은 비용이 매우 많이 들고 야외에서만 작동하지만 매우 유용합니다. 비행 주문은 사용 중(지면에 닿지 않은 상태) 5분마다 마나 1을 소모합니다."
 
 #: assets_dev/engine/data_tables/english/spells.txt:137 assets_dev/engine/data_tables/english/spells.txt:24 assets_dev/engine/data_tables/english/spells.txt:31
 #: assets_dev/engine/data_tables/spells.txt:136 assets_dev/engine/data_tables/spells.txt:23 assets_dev/engine/data_tables/spells.txt:30
 msgid "No spell point drain"
-msgstr "주문 포인트 소모 없음"
+msgstr "마나 소모 없음"
 
 #: assets_dev/engine/data_tables/english/spells.txt:25 assets_dev/engine/data_tables/spells.txt:24
 msgid ""
@@ -64574,15 +64574,15 @@ msgstr ""
 
 #: assets_dev/engine/data_tables/english/spells.txt:7 assets_dev/engine/data_tables/spells.txt:6
 msgid "Duration 1 hour + 1 minute per skill point"
-msgstr "지속 시간 1시간 + 스킬 포인트당 1분"
+msgstr "지속 시간 1시간 + 기술 수치당 1분"
 
 #: assets_dev/engine/data_tables/english/spells.txt:7 assets_dev/engine/data_tables/spells.txt:6
 msgid "Duration 1 hour + 3 minutes per skill point"
-msgstr "지속 시간 1시간 + 스킬 포인트당 3분"
+msgstr "지속 시간 1시간 + 기술 수치당 3분"
 
 #: assets_dev/engine/data_tables/english/spells.txt:7 assets_dev/engine/data_tables/spells.txt:6
 msgid "Duration 1 hour + 4 minutes per skill point"
-msgstr "지속 시간 1시간 + 스킬 포인트당 4분"
+msgstr "지속 시간 1시간 + 기술 수치당 4분"
 
 #: assets_dev/engine/data_tables/english/spells.txt:7 assets_dev/engine/data_tables/spells.txt:6
 msgid ""
@@ -64858,7 +64858,7 @@ msgstr "망치손"
 msgid ""
 "Hammerhands magically enhances the skill of an unarmed combatant, allowing his strikes to land more precisely against an opponent's weak spots.  Hammerhands-aided attacks inflict extra Body damage equal to the physical damage caused by the unarmed attack."
 msgstr ""
-"망치손은 맨손 전투원의 기술을 마법적으로 강화하여 상대의 약점을 더 정확하게 타격할 수 있게 합니다. 망치손의 보조를 받는 공격은 비무장 공격으로 입히는 물리 피해와 동일한 양의 신체 속성 추가 피해를 입힙니다."
+"망치손은 맨손 전투원의 기술을 마법적으로 강화하여 상대의 약점을 더 정확하게 타격할 수 있게 합니다. 망치손의 보조를 받는 공격은 맨손 전투 공격으로 입히는 물리 피해와 동일한 양의 육체 속성 추가 피해를 입힙니다."
 
 #: assets_dev/engine/data_tables/spells.txt:81
 msgid ""
@@ -65038,7 +65038,7 @@ msgstr "신성한 개입"
 msgid ""
 "Three times per day you may call upon the heavens to heal your characters of all damage, restore your spell points and remove all adverse conditions.  The gods exact a price, however, aging the caster 10 years for each Divine Intervention.  Recovery from this spell is shortened with skill in Light Magic."
 msgstr ""
-"하루에 세 번 하늘의 힘을 빌려 캐릭터의 모든 피해를 치유하고, 주문 포인트를 회복하며, 모든 부정적인 상태를 제거합니다. 하지만 신들은 그 대가로 시전자의 나이를 10살씩 먹게 합니다. 빛 마법 기술이 높을수록 이 주문의 회복 시간이 단축됩니다."
+"하루에 세 번 하늘의 힘을 빌려 캐릭터의 모든 피해를 치유하고, 마나를 회복하며, 모든 부정적인 상태를 제거합니다. 하지만 신들은 그 대가로 시전자의 나이를 10살씩 먹게 합니다. 빛 마법 기술이 높을수록 이 주문의 회복 시간이 단축됩니다."
 
 #: assets_dev/engine/data_tables/english/spells.txt:98 assets_dev/engine/data_tables/spells.txt:97
 msgid "Dark Spells"
@@ -74380,8 +74380,8 @@ msgid ""
 "Yes, this is indeed the Dragonbane Flower.\n"
 "Once the petals are ingested we will be protected from the poison that the Dragon Hunter's would use against us.\n"
 msgstr ""
-"그래, 이것이 틀림없는 드래곤베인 꽃이오.\n"
-"꽃잎을 먹으면 드래곤 사냥꾼들이 우리에게 쓰려는 독으로부터 보호받을 수 있을 것이오.\n"
+"그래, 이것이 틀림없는 드래곤베인 꽃입니다.\n"
+"꽃잎을 먹으면 드래곤 사냥꾼들이 우리에게 쓰려는 독으로부터 보호받을 수 있을 것입니다.\n"
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:1736 assets_dev/engine/events/Global.lua:3096
 msgid ""
@@ -74971,7 +74971,7 @@ msgstr "토버스크 과육 판매"
 #: assets_dev/engine/events/Global.lua:3645
 msgid ""
 "Tobersk pulp is combined with the waters of the Alvar River and is distilled over time until the brew masters declare it ready for consumption. "
-msgstr "토버스크 펄프는 알바르 강의 물과 섞은 뒤, 양조 장인들이 마실 수 있다고 선언할 때까지 오랜 시간 증류하오. "
+msgstr "토버스크 펄프는 알바르 강의 물과 섞은 뒤, 양조 장인들이 마실 수 있다고 선언할 때까지 오랜 시간 증류합니다."
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:68 assets_dev/engine/events/Global.lua:367
 msgid ""
@@ -76379,7 +76379,7 @@ msgstr "메나사우르"
 #: assets_dev/engine/events/Global.lua:4998
 msgid ""
 "Menasaur, the strongest Lizardmen on the Dagger Wound Islands, is the Expert instructor of the Body Building skill. "
-msgstr "대거 운드 제도에서 가장 강한 리자드맨 메나사우르는 보디빌딩 전문가 교관입니다. "
+msgstr "대거 운드 제도에서 가장 강한 리자드맨 메나사우르는 체력 단련 전문가 교관입니다."
 
 #: assets_dev/engine/data_tables/npc.txt:199 assets_dev/engine/data_tables/npc_topic.txt:491 assets_dev/engine/events/Global.lua:5002
 msgid "Kenneth Otterton"
@@ -83073,7 +83073,7 @@ msgstr "제자와 의식술사가 결계를 유지하고 있습니다. 둘을 �
 # machine translation (Codex), review
 #: assets_dev/engine/layers/rise_of_baa/behaviors/warded.lua:41
 msgid "The Herald’s ward shatters. His voice shakes the vault."
-msgstr "전령의 결계가 산산이 부서집니다. 그의 목소리가 둥근 천장을 뒤흔듭니다."
+msgstr "전령의 결계가 산산이 부서집니다. 그의 목소리가 석실을 뒤흔듭니다."
 
 # machine translation (Codex), review
 #: assets_dev/engine/layers/rise_of_baa/behaviors/warded.lua:44
@@ -83206,7 +83206,7 @@ msgstr ""
 # machine translation (Codex), review
 #: assets_dev/engine/layers/rise_of_baa/events/common.lua:143
 msgid "The occupation force has fallen. You collect the garrison’s gold."
-msgstr "점령군을 쓰러뜨리고 수비대의 금화를 손에 넣었습니다."
+msgstr "점령군을 쓰러뜨리고 수비대의 골드를 손에 넣었습니다."
 
 #: assets_dev/engine/layers/rise_of_baa/events/common.lua:152
 msgid ""
@@ -83263,7 +83263,7 @@ msgstr "포로들이 투사로 변했습니다!"
 # machine translation (Codex), review
 #: assets_dev/engine/layers/rise_of_baa/events/maps/6d01_baa.lua:7
 msgid "The goblin pens are empty. You take the cult’s strongbox."
-msgstr "고블린 우리에 아무도 없습니다. 교단의 금고를 손에 넣었습니다."
+msgstr "고블린 우리가 텅 비어 있습니다. 교단의 금고를 손에 넣었습니다."
 
 # machine translation (Codex), review
 #: assets_dev/engine/layers/rise_of_baa/events/maps/6t1_baa.lua:5
@@ -84538,7 +84538,7 @@ msgstr "마물 소환, 동료 강화, 맞바꾸기. 야수와 마물을 한 마�
 msgid ""
 "Summoning calls creatures to fight for the summoner: a beast that holds monsters at bay and a fiend that strikes from afar, both growing stronger with Summoning and the sum of Intellect and Personality. The first 50 combined points give the largest gains, then gains slow through 150. No books teach its spells: a summoner knows every Summoning spell of the rank reached."
 msgstr ""
-"소환 마법으로 소환사를 위해 싸우는 야수와 마물을 불러냅니다. 야수는 괴물의 접근을 막고 마물은 멀리서 공격합니다. 둘 다 소환 마법과 지능 및 인격의 합계에 따라 강해집니다. 합계 50점까지 효과가 가장 크며 그 뒤로는 150점까지 증가폭이 줄어듭니다. 주문서로 배우지 않아도 소환사는 도달한 단계의 모든 소환 주문을 압니다."
+"소환 마법으로 소환사를 위해 싸우는 야수와 마물을 불러냅니다. 야수는 몬스터의 접근을 막고 마물은 멀리서 공격합니다. 둘 다 소환 마법과 지능 및 인격의 합계에 따라 강해집니다. 합계 50점까지 효과가 가장 크며 그 뒤로는 150점까지 증가폭이 줄어듭니다. 마법서로 배우지 않아도 소환사는 도달한 단계의 모든 소환 주문을 압니다."
 
 # machine translation (Codex), review
 #: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
@@ -84563,7 +84563,7 @@ msgstr "힘이 120%인 대지의 정령. 두 마리는 종류와 관계없이 �
 msgid ""
 "Calls a beast to fight beside the summoner: a creature that holds monsters at bay and draws their attacks. Intellect and Personality together strengthen its attacks, health, armour, protection and regeneration. A fallen creature takes 30 seconds to summon again."
 msgstr ""
-"소환사 곁에서 싸우며 괴물의 접근을 막고 공격을 유도하는 야수를 부릅니다. 지능과 인격의 합에 따라 공격력, 생명력, 방어력, 보호 능력과 재생력이 증가합니다. 쓰러진 소환수는 30초 후에 다시 소환할 수 있습니다."
+"소환사 곁에서 싸우며 몬스터의 접근을 막고 공격을 유도하는 야수를 부릅니다. 지능과 인격의 합에 따라 공격력, 생명력, 방어도, 보호 능력과 재생력이 증가합니다. 쓰러진 소환수는 30초 후에 다시 소환할 수 있습니다."
 
 #: assets_dev/engine/layers/summoner/english/spells.append.txt:1 assets_dev/engine/layers/summoner/spells.append.txt:2
 msgid "Summon Beast"
@@ -84677,7 +84677,7 @@ msgstr "힘이 80%인 임프. 야수도 함께 부릴 수 있습니다."
 msgid ""
 "Calls a fiend that strikes monsters from afar beside the summoner. Intellect and Personality together strengthen its attacks, health, armour, protection and regeneration. A fallen creature takes 30 seconds to summon again."
 msgstr ""
-"소환사 곁에서 멀리 있는 괴물을 공격하는 마물을 부릅니다. 지능과 인격의 합에 따라 공격력, 생명력, 방어력, 보호 능력과 재생력이 증가합니다. 쓰러진 소환수는 30초 후에 다시 소환할 수 있습니다."
+"소환사 곁에서 멀리 있는 몬스터를 공격하는 마물을 부릅니다. 지능과 인격의 합에 따라 공격력, 생명력, 방어도, 보호 능력과 재생력이 증가합니다. 쓰러진 소환수는 30초 후에 다시 소환할 수 있습니다."
 
 #: assets_dev/engine/layers/summoner/english/spells.append.txt:4 assets_dev/engine/layers/summoner/spells.append.txt:5
 msgid "Summon Fiend"
@@ -86686,7 +86686,7 @@ msgstr ""
 msgid ""
 "Levels banked: <value>{levels_total:1}</> in all; <value>{levels_mm6:1}</> in Enroth, <value>{levels_mm7:1}</> in Antagarich, <value>{levels_mm8:1}</> in Jadame, <value>{levels_mm9:1}</> in Chedian, <value>{levels_xeen:1}</> in Xeen. Monsters grow with the levels banked in the other worlds: bolster level <value>{bolster_mm6}</> in Enroth, <value>{bolster_mm7}</> in Antagarich, <value>{bolster_mm8}</> in Jadame, <value>{bolster_mm9}</> in Chedian, <value>{bolster_xeen}</> in Xeen."
 msgstr ""
-"누적 레벨: 총 <value>{levels_total:1}</>; 엔로스 <value>{levels_mm6:1}</>, 안타가리치 <value>{levels_mm7:1}</>, 자다메 <value>{levels_mm8:1}</>, 체디안 <value>{levels_mm9:1}</>, 진 <value>{levels_xeen:1}</>. 몬스터는 다른 세계에 누적된 레벨에 따라 강해집니다: 보정 레벨 엔로스 <value>{bolster_mm6}</>, 안타가리치 <value>{bolster_mm7}</>, 자다메 <value>{bolster_mm8}</>, 체디안 <value>{bolster_mm9}</>, 진 <value>{bolster_xeen}</>."
+"누적 레벨: 총 <value>{levels_total:1}</>; 엔로스 <value>{levels_mm6:1}</>, 안타개릭 <value>{levels_mm7:1}</>, 제이덤 <value>{levels_mm8:1}</>, 체디안 <value>{levels_mm9:1}</>, 진 <value>{levels_xeen:1}</>. 몬스터는 다른 세계에 누적된 레벨에 따라 강해집니다: 보정 레벨 엔로스 <value>{bolster_mm6}</>, 안타개릭 <value>{bolster_mm7}</>, 제이덤 <value>{bolster_mm8}</>, 체디안 <value>{bolster_mm9}</>, 진 <value>{bolster_xeen}</>."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1257
 msgid ""
@@ -87956,7 +87956,7 @@ msgstr "기술 1포인트당 1-<good>{mastery_dice}</>의 피해, 가시 최대 
 msgid ""
 "Each point raises the damage of the staff by 4 % (never less than 1 per point). At Grandmaster, Unarmed adds half its skill to a staff's damage. From Expert, a staff in hand also adds Armor Class, and as much to the whole party's resistances: the percent below of the staff's guard (it grows with the staff's power) for each point of skill, counted as if you had 10 more points. {stun_line}{guard_line}"
 msgstr ""
-"포인트당 지팡이 피해가 4 %(최소 포인트당 1) 증가합니다. 그랜드마스터에서는 맨손 전투 기술의 절반이 지팡이 피해에 더해집니다. 전문가부터 지팡이를 들고 있으면 방어도와 파티 전체의 저항이 증가합니다. 지팡이의 방어력(지팡이 위력에 비례)에 아래 비율을 곱한 값이 기술 포인트 + 10 기준으로 적용됩니다. {stun_line}{guard_line}"
+"포인트당 지팡이 피해가 4 %(최소 포인트당 1) 증가합니다. 그랜드마스터에서는 맨손 전투 기술의 절반이 지팡이 피해에 더해집니다. 전문가부터 지팡이를 들고 있으면 방어도와 파티 전체의 저항이 증가합니다. 지팡이의 방어도(지팡이 위력에 비례)에 아래 비율을 곱한 값이 기술 점수 + 10 기준으로 적용됩니다. {stun_line}{guard_line}"
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:753 assets_dev/engine/rulesets/maw/data/texts.yml:764 assets_dev/engine/rulesets/maw/data/texts.yml:772
 #: assets_dev/engine/rulesets/maw/data/texts.yml:781 assets_dev/engine/rulesets/maw/data/texts.yml:798 assets_dev/engine/rulesets/maw/data/texts.yml:806
@@ -87983,7 +87983,7 @@ msgstr "포인트당 공격력 +4, 방어도 및 파티 저항에 방어 수치�
 msgid ""
 "Each point raises the damage of the sword, Armsmaster and special abilities by 4 % (never less than 1 per point). From Master, a sword in hand also adds Armor Class: the percent below of the sword's guard (it grows with the sword's power) for each point of skill, counted as if you had 10 more points.{guard_line}"
 msgstr ""
-"포인트당 검, 무기술, 특수 능력의 피해가 4 %(최소 포인트당 1) 증가합니다. 마스터부터 검을 들고 있으면 방어도가 증가합니다. 검의 방어력(검 위력에 비례)에 아래 비율을 곱한 값이 기술 포인트 + 10 기준으로 적용됩니다.{guard_line}"
+"포인트당 검, 무기술, 특수 능력의 피해가 4 %(최소 포인트당 1) 증가합니다. 마스터부터 검을 들고 있으면 방어도가 증가합니다. 검의 방어도(검 위력에 비례)에 아래 비율을 곱한 값이 기술 점수 + 10 기준으로 적용됩니다.{guard_line}"
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:765 assets_dev/engine/rulesets/maw/data/texts.yml:782 assets_dev/engine/rulesets/maw/data/texts.yml:799
 #: assets_dev/engine/rulesets/maw/data/texts.yml:821
@@ -88042,7 +88042,7 @@ msgstr "포인트당 공격력 +4, 속도 +1%, 치명타 피해 +1%"
 msgid ""
 "Each point raises the damage of the spear, Armsmaster and special abilities by 4 % (never less than 1 per point). From Expert, a spear in hand also adds Armor Class: the percent below of the spear's guard (it grows with the spear's power) for each point of skill, counted as if you had 10 more points.{guard_line}"
 msgstr ""
-"포인트당 창, 무기술, 특수 능력의 피해가 4 %(최소 포인트당 1) 증가합니다. 전문가부터 창을 들고 있으면 방어도가 증가합니다. 창의 방어력(창 위력에 비례)에 아래 비율을 곱한 값이 기술 포인트 + 10 기준으로 적용됩니다.{guard_line}"
+"포인트당 창, 무기술, 특수 능력의 피해가 4 %(최소 포인트당 1) 증가합니다. 전문가부터 창을 들고 있으면 방어도가 증가합니다. 창의 방어도(창 위력에 비례)에 아래 비율을 곱한 값이 기술 점수 + 10 기준으로 적용됩니다.{guard_line}"
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:790 assets_dev/engine/rulesets/maw/data/texts.yml:807 assets_dev/engine/rulesets/maw/data/texts.yml:814
 #: assets_dev/engine/rulesets/maw/data/texts.yml:820
@@ -88891,7 +88891,7 @@ msgstr ""
 msgid ""
 "(Armsmaster skill +7, Air Resistance +100) As a child, before he carved his barbarian kingdom in Vori, Lars Eilief found this sword deep in an ice cave. When he died, it was set adrift with him on his funeral barge. How it ended up in Jadame is a mystery."
 msgstr ""
-"(무기술 +7, 대기 저항 +100) 라르스 아일리프는 보리에 야만족 왕국을 세우기 전 어린 시절, 깊은 얼음 동굴에서 이 검을 발견했습니다. 그가 죽었을 때 이 검은 장례선에 함께 실려 바다로 띄워졌습니다. 어떻게 자담에 흘러들어왔는지는 수수께끼입니다."
+"(무기술 +7, 대기 저항 +100) 라르스 아일리프는 보리에 야만족 왕국을 세우기 전 어린 시절, 깊은 얼음 동굴에서 이 검을 발견했습니다. 그가 죽었을 때 이 검은 장례선에 함께 실려 바다로 띄워졌습니다. 어떻게 제이덤에 흘러들어왔는지는 수수께끼입니다."
 
 #: assets_dev/engine/rulesets/maw/patches/items.txt:103
 msgid ""
@@ -89846,7 +89846,7 @@ msgstr "그 물건은 애초에 갖고 계시지 않았잖습니까!"
 msgid ""
 "Enroth, Antagarich and Jadame each stood at the edge of ruin, and each was saved by the same hands. Few heroes have walked so far or carried so much; this certificate honours a journey across all three worlds."
 msgstr ""
-"엔로스, 안타가리치, 자담은 모두 파멸의 문턱에 서 있었으나, 같은 이들의 손에 구원받았습니다. 이토록 먼 길을 걸어 이토록 무거운 짐을 진 영웅은 극히 드뭅니다. 이 증서는 세 세계를 가로지른 여정을 기립니다."
+"엔로스, 안타개릭, 제이덤은 모두 파멸의 문턱에 서 있었으나, 같은 이들의 손에 구원받았습니다. 이토록 먼 길을 걸어 이토록 무거운 짐을 진 영웅은 극히 드뭅니다. 이 증서는 세 세계를 가로지른 여정을 기립니다."
 
 #: assets_dev/engine/ui/certificates.yml:9
 msgid "The Three Worlds Are Saved"
@@ -95869,7 +95869,7 @@ msgstr "보통 이런 {item}은(는) {listed}골드에 팝니다만, 흥정이 �
 # machine translation (Codex), review
 #: game/gameplay/HouseServiceRuntime.cpp:1796 game/gameplay/HouseServiceRuntime.cpp:2398
 msgid "I won't buy contraband."
-msgstr "밀수품은 사지 않겠소."
+msgstr "장물은 사지 않겠습니다."
 
 #: game/gameplay/HouseServiceRuntime.cpp:1835
 msgid "Sorry, I can't identify a {item} because I'm a {profession}."
@@ -96084,7 +96084,7 @@ msgstr "{creature}: {stats}."
 #: game/gameplay/SummoningSpellCasts.cpp:633
 msgid ""
 "Monster damage reduced by {percent} %. Regenerates {hp} HP every 10 s."
-msgstr "괴물에게 받는 피해가 {percent} % 감소합니다. 10초마다 생명력을 {hp} 회복합니다."
+msgstr "몬스터에게 받는 피해가 {percent} % 감소합니다. 10초마다 생명력을 {hp} 회복합니다."
 
 # machine translation (Codex), review
 #: game/gameplay/SummoningSpellCasts.cpp:641
@@ -103181,7 +103181,7 @@ msgstr "물약 기록"
 # machine translation (Codex), review
 #: game/ui/GameplayPartyOverlayRenderer.cpp:12136
 msgid "Monster damage reduced by {percent} %."
-msgstr "괴물에게 받는 피해가 {percent} % 감소합니다."
+msgstr "몬스터에게 받는 피해가 {percent} % 감소합니다."
 
 # machine translation (Codex), review
 #: game/ui/GameplayPartyOverlayRenderer.cpp:12138
@@ -105773,7 +105773,7 @@ msgstr "보스 수를 조절합니다. 끄면 MAW의 기본 보스 규칙을 따
 # machine translation (Codex), review
 #: game/ui/screens/MainMenuScreen.cpp:1393 game/ui/screens/NewGameScreen.cpp:2269
 msgid "Scale XP and gold with density"
-msgstr "밀도에 따라 경험치와 금화 조정"
+msgstr "밀도에 따라 경험치와 골드 조정"
 
 #: game/ui/screens/MainMenuScreen.cpp:1399 game/ui/screens/MainMenuScreen.cpp:1598 game/ui/screens/NewGameScreen.cpp:2125
 #: game/ui/screens/NewGameScreen.cpp:2275
@@ -105783,14 +105783,14 @@ msgstr "켜짐"
 # machine translation (Codex), review
 #: game/ui/screens/MainMenuScreen.cpp:1401 game/ui/screens/NewGameScreen.cpp:2277
 msgid "With these settings, kills grant {xp}% XP and {gold}% gold."
-msgstr "현재 설정에서 적을 처치하면 경험치 {xp}%와 금화 {gold}%를 얻습니다."
+msgstr "현재 설정에서 적을 처치하면 경험치 {xp}%와 골드 {gold}%를 얻습니다."
 
 # machine translation (Codex), review
 #: game/ui/screens/MainMenuScreen.cpp:1406
 msgid ""
 "This map · {difficulty} · Density {density} · Bosses {bosses} · XP {xp}% · Gold {gold}%"
 msgstr ""
-"현재 지도 · {difficulty} · 밀도 {density} · 보스 {bosses} · 경험치 {xp}% · 금화 {gold}%"
+"현재 지도 · {difficulty} · 밀도 {density} · 보스 {bosses} · 경험치 {xp}% · 골드 {gold}%"
 
 # machine translation (Codex), review
 #: game/ui/screens/MainMenuScreen.cpp:1413
@@ -106245,7 +106245,7 @@ msgstr ""
 #: game/ui/screens/NewGameScreen.cpp:2214
 msgid ""
 "Both scenarios keep the main quests, teachers, shops and travel routes. Other worlds are unchanged."
-msgstr "두 시나리오 모두 주요 퀘스트, 교사, 상점, 이동 경로는 그대로 유지됩니다. 다른 세계에는 변화가 없습니다."
+msgstr "두 시나리오 모두 주요 퀘스트, 교관, 상점, 이동 경로는 그대로 유지됩니다. 다른 세계에는 변화가 없습니다."
 
 # machine translation (Codex), review
 #: game/ui/screens/NewGameScreen.cpp:2249
