@@ -98948,9 +98948,11 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1002
 msgid ""
 "Dragons are powerful creatures with innate abilities. Like the racial abilities of Dark Elves and Vampires, Dragon abilities are cast like spells but acquired like skills: Fear from the start, then Breath Weapon, Flight and Wing Buffet at Expert, Master and Grandmaster.\n"
+"\n"
 "Breath damage is 5 + 1 per level (up to level {dragon_level_cap}), raised by 2, 4, 6 or 8 % per point of Dragon Ability at Novice, Expert, Master or Grandmaster. Master multiplies damage by 1.5 and Grandmaster by 2. While Dragon Ability is at least as high as Fangs, bites throw monsters back."
 msgstr ""
 "Les dragons sont des créatures puissantes aux aptitudes innées. Comme les aptitudes raciales des elfes de l’Ombre et des vampires, les aptitudes des dragons s’utilisent comme des sorts mais s’acquièrent comme des compétences : Peur dès le départ, puis Souffle destructeur, Envol et Coup d’aile aux rangs Expert, Maître et Grand maître.\n"
+"\n"
 "Le souffle inflige 5 + 1 points de dégâts par niveau (jusqu’au niveau {dragon_level_cap}). Chaque point en Aptitude des dragons augmente ces dégâts de 2, 4, 6 ou 8 % au rang Novice, Expert, Maître ou Grand maître. Les dégâts sont multipliés par 1.5 au rang Maître et par 2 au rang Grand maître. Tant que l’Aptitude des dragons est au moins aussi élevée que Crocs, les morsures repoussent les monstres."
 
 # machine translation (Codex), review
@@ -99001,63 +99003,77 @@ msgstr "Classe d’armure +4 %, protections +3 % par point"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1031
 msgid ""
 "Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Chaman : vos coups au corps à corps infligent aussi des dégâts de feu égaux à <good>{school_share:1}</> % des points de santé actuels du monstre (0.1 % par point, au moins 1 point de dégâts par point).\n"
+"\n"
 "Chaque point investi dans l’une des sept écoles ajoute aussi 0.5 % aux dégâts des sorts du Chaman et 0.25 % à ses soins. Votre niveau d’Ascension au rang Grand maître (<value>{asc_skill:2}</>) est la moyenne des niveaux de vos sept écoles entraînées. Il augmente les dégâts des sorts, les soins, les coûts en mana et le temps de récupération."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1039
 msgid ""
 "Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Chaman : tous les dégâts que vous subissez sont réduits de <good>{school_cut:1}</> %.\n"
+"\n"
 "Chaque point investi dans l’une des sept écoles ajoute aussi 0.5 % aux dégâts des sorts du Chaman et 0.25 % à ses soins. Votre niveau d’Ascension au rang Grand maître (<value>{asc_skill:2}</>) est la moyenne des niveaux de vos sept écoles entraînées. Il augmente les dégâts des sorts, les soins, les coûts en mana et le temps de récupération."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1046
 msgid ""
 "Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Chaman : après application des résistances, chaque coup reçu inflige encore <good>{school_flat_cut}</> points de dégâts de moins.\n"
+"\n"
 "Chaque point investi dans l’une des sept écoles ajoute aussi 0.5 % aux dégâts des sorts du Chaman et 0.25 % à ses soins. Votre niveau d’Ascension au rang Grand maître (<value>{asc_skill:2}</>) est la moyenne des niveaux de vos sept écoles entraînées. Il augmente les dégâts des sorts, les soins, les coûts en mana et le temps de récupération."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1054
 msgid ""
 "Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Chaman : vos coups au corps à corps infligent 2, 3, 4 ou 5 points de dégâts supplémentaires par point selon votre rang (Novice, Expert, Maître ou Grand maître).\n"
+"\n"
 "Chaque point investi dans l’une des sept écoles ajoute aussi 0.5 % aux dégâts des sorts du Chaman et 0.25 % à ses soins. Votre niveau d’Ascension au rang Grand maître (<value>{asc_skill:2}</>) est la moyenne des niveaux de vos sept écoles entraînées. Il augmente les dégâts des sorts, les soins, les coûts en mana et le temps de récupération."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1062
 msgid ""
 "Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Chaman : vos dégâts au corps à corps augmentent de <good>{school_percent:1}</> % (1 % par point).\n"
+"\n"
 "Chaque point investi dans l’une des sept écoles ajoute aussi 0.5 % aux dégâts des sorts du Chaman et 0.25 % à ses soins. Votre niveau d’Ascension au rang Grand maître (<value>{asc_skill:2}</>) est la moyenne des niveaux de vos sept écoles entraînées. Il augmente les dégâts des sorts, les soins, les coûts en mana et le temps de récupération."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1069
 msgid ""
 "Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Chaman : chaque coup que vous portez au corps à corps vous rend <mana>{mind_sp}</> points de sort.\n"
+"\n"
 "Chaque point investi dans l’une des sept écoles ajoute aussi 0.5 % aux dégâts des sorts du Chaman et 0.25 % à ses soins. Votre niveau d’Ascension au rang Grand maître (<value>{asc_skill:2}</>) est la moyenne des niveaux de vos sept écoles entraînées. Il augmente les dégâts des sorts, les soins, les coûts en mana et le temps de récupération."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1076
 msgid ""
 "Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Chaman : chaque coup que vous portez au corps à corps vous rend <good>{body_hp}</> points de santé.\n"
+"\n"
 "Chaque point investi dans l’une des sept écoles ajoute aussi 0.5 % aux dégâts des sorts du Chaman et 0.25 % à ses soins. Votre niveau d’Ascension au rang Grand maître (<value>{asc_skill:2}</>) est la moyenne des niveaux de vos sept écoles entraînées. Il augmente les dégâts des sorts, les soins, les coûts en mana et le temps de récupération."
 
 # machine translation (Claude), review
@@ -99071,63 +99087,77 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1084
 msgid ""
 "Shaman. Your blows burn the target for fire damage equal to Fire skill to the power 1.25 times the target's current hit points to the power 0.75, divided by 150.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Chaman. Vos coups brûlent la cible. Les dégâts de feu sont égaux au produit de votre compétence en Feu à la puissance 1.25 et des points de santé actuels de la cible à la puissance 0.75, divisé par 150.\n"
+"\n"
 "L’Ascension au rang Novice renforce les sorts de dégâts. Vos sept écoles augmentent les dégâts des sorts et la puissance des soins. Elles augmentent aussi le coût en mana des sorts de dégâts et de tous les soins sauf Soin puissant."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1091
 msgid ""
 "Shaman. You take <good>{school_cut:1}</> % less damage.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Chaman. Vous subissez <good>{school_cut:1}</> % de dégâts en moins.\n"
+"\n"
 "L’Ascension au rang Novice renforce les sorts de dégâts. Vos sept écoles augmentent les dégâts des sorts et la puissance des soins. Elles augmentent aussi le coût en mana des sorts de dégâts et de tous les soins sauf Soin puissant."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1097
 msgid ""
 "Shaman. Water removes <good>{school_flat_cut}</> damage after resistances, up to 80 % of the hit. At rank {shaman_reference} it removes 40 % of an average hit at your level.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Chaman. Après application des protections, l’Eau absorbe <good>{school_flat_cut}</> points de dégâts, dans la limite de 80 % des dégâts du coup. Au rang {shaman_reference}, cela représente 40 % des dégâts d’un coup moyen à votre niveau.\n"
+"\n"
 "L’Ascension au rang Novice renforce les sorts de dégâts. Vos sept écoles augmentent les dégâts des sorts et la puissance des soins. Elles augmentent aussi le coût en mana des sorts de dégâts et de tous les soins sauf Soin puissant."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1104
 msgid ""
 "Shaman. Earth adds <good>{school_damage:1}</> melee damage, equal to the square of your skill divided by 7.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Chaman. La Terre ajoute <good>{school_damage:1}</> points de dégâts au corps à corps, soit le carré de votre compétence divisé par 7.\n"
+"\n"
 "L’Ascension au rang Novice renforce les sorts de dégâts. Vos sept écoles augmentent les dégâts des sorts et la puissance des soins. Elles augmentent aussi le coût en mana des sorts de dégâts et de tous les soins sauf Soin puissant."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1110
 msgid ""
 "Shaman. Spirit raises melee damage by <good>{school_percent:1}</> %.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Chaman. Le Spiritisme augmente les dégâts au corps à corps de <good>{school_percent:1}</> %.\n"
+"\n"
 "L’Ascension au rang Novice renforce les sorts de dégâts. Vos sept écoles augmentent les dégâts des sorts et la puissance des soins. Elles augmentent aussi le coût en mana des sorts de dégâts et de tous les soins sauf Soin puissant."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1116
 msgid ""
 "Shaman. Each melee blow restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Chaman. Chaque coup au corps à corps rend <mana>{mind_sp}</> points de sort.\n"
+"\n"
 "L’Ascension au rang Novice renforce les sorts de dégâts. Vos sept écoles augmentent les dégâts des sorts et la puissance des soins. Elles augmentent aussi le coût en mana des sorts de dégâts et de tous les soins sauf Soin puissant."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1122
 msgid ""
 "Shaman. Each melee blow restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Chaman. Chaque coup au corps à corps rend <good>{body_hp}</> points de santé.\n"
+"\n"
 "L’Ascension au rang Novice renforce les sorts de dégâts. Vos sept écoles augmentent les dégâts des sorts et la puissance des soins. Elles augmentent aussi le coût en mana des sorts de dégâts et de tous les soins sauf Soin puissant."
 
 # machine translation (Claude), review
@@ -99217,11 +99247,19 @@ msgstr "Vitesse d’attaque +2 % par point"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1158 assets_dev/engine/rulesets/maw/data/texts.yml:1167 assets_dev/engine/rulesets/maw/data/texts.yml:1176
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1185
 msgid ""
-"Offensive spells cast from the quick or attack spell build Elemental stacks, and each cast turns that spell into another known one of the same kind: single target, shotgun or area. Each stack adds 10 % spell damage and 5 % casting speed, and raises the mana cost by 7.5 % (Elementalists cast half again as slowly without stacks). A weapon hit spends them all, a cast from the spellbook starts again at one, and they halve once you stop casting. The Rotation gem on the skills page's Magic heading (or R) turns the rotation and stacks on or off: {rotation}.\n"
-"Elementalists learn spells by casting them at monsters instead of from books. {elemental_progress_line}"
+"Elementalists learn a school's spells by hitting hostile monsters with them, not from books.\n"
+"{elemental_progress_line}\n"
+"\n"
+"Elemental stacks build as you cast offensive spells from the quick or attack spell. Each adds 10 % spell damage, 5 % casting speed and 7.5 % mana cost; without any, you cast half again as slowly. A weapon hit spends them all, a spellbook cast starts again at one, and they halve once you stop casting.\n"
+"\n"
+"Rotation turns each such cast into another known spell of its kind: single target, shotgun or area. R or the Rotation gem on the skills page switches rotation and stacks on or off: {rotation}."
 msgstr ""
-"Les sorts offensifs jetés comme Sort Rapide ou sort d’attaque accumulent des charges élémentaires, et chaque sort jeté se change en un autre sort connu du même type : cible unique, dispersion ou zone. Chaque charge ajoute 10 % de dégâts des sorts et 5 % de vitesse d’incantation, et augmente le coût en mana de 7.5 % (sans charges, les Elémentalistes lancent leurs sorts moitié plus lentement). Un coup d’arme les dépense toutes, un sort jeté depuis le livre de sorts repart à une, et elles diminuent de moitié dès que vous cessez de jeter des sorts. La gemme Rotation de l’en-tête Magie de la page des compétences (ou R) active ou désactive la rotation et les charges : {rotation}.\n"
-"Les Elémentalistes apprennent les sorts en les lançant sur des monstres plutôt que dans des livres. {elemental_progress_line}"
+"Un Elémentaliste apprend ses sorts en touchant avec eux des monstres hostiles, non en lisant.\n"
+"{elemental_progress_line}\n"
+"\n"
+"Les sorts offensifs jetés comme Sort Rapide ou sort d’attaque créent des charges élémentaires. Chacune : +10 % de dégâts des sorts, +5 % de vitesse d’incantation, +7.5 % de coût en mana ; sans charge, vous lancez vos sorts moitié plus lentement. Un coup d’arme les dépense toutes, un sort du livre repart à une, et à l’arrêt elles diminuent de moitié.\n"
+"\n"
+"La rotation change chacun de ces sorts en un autre sort connu du même type : cible unique, dispersion ou zone. R ou la gemme Rotation de la page des compétences active ou désactive les deux : {rotation}."
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:116
@@ -101258,9 +101296,11 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:883
 msgid ""
 "Meditation regains spell points over time; it adds none to your maximum (Enlightenment counts it in its base). The rate grows with the skill and with your spell point pool, less what your auras hold back.\n"
+"\n"
 "Current meditation: <mana>{med_now:1}</> spell points per second (<mana>{med_next:1}</> with one more point); twice that 20 seconds after spell points last dropped, four times more again with no enemy near."
 msgstr ""
 "La Méditation régénère des points de sort au fil du temps ; elle n’augmente pas votre maximum (l’Illumination la compte dans sa base). Le rythme augmente avec la compétence et avec votre réserve de points de sort, moins ce que retiennent vos auras.\n"
+"\n"
 "Méditation actuelle : <mana>{med_now:1}</> points de sort par seconde (<mana>{med_next:1}</> avec un point de plus) ; le double 20 secondes après la dernière baisse des points de sort, et encore quatre fois plus sans ennemi à proximité."
 
 # machine translation (Claude), review
@@ -115412,6 +115452,16 @@ msgstr ""
 #: game/rules/maw/MawSkillRules.cpp:831
 msgid "Progress toward learning {spell}: <good>{percent} %</>"
 msgstr "Progression vers l’apprentissage de {spell} : <good>{percent} %</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawSkillRules.cpp:823
+msgid "Practised enough, needs {mastery}: <value>{spells}</>"
+msgstr "Assez de pratique, requiert {mastery} : <value>{spells}</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawClassRules.cpp:525
+msgid "{name} learns {spells}"
+msgstr "{name} apprend {spells}"
 
 # machine translation (Claude), review
 #: game/rules/maw/MawSkillRules.cpp:860

@@ -135,4 +135,7 @@ private:
 
     MawRules &m_rules;
 };
+
+// The spells' names as the member's class calls them, in the player's language, joined by commas.
+std::string mawSpellNames(const MawRules &rules, const Character &member, const std::vector<uint32_t> &spellIds);
 }

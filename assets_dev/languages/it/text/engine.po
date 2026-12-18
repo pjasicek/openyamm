@@ -84882,9 +84882,11 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1002
 msgid ""
 "Dragons are powerful creatures with innate abilities. Like the racial abilities of Dark Elves and Vampires, Dragon abilities are cast like spells but acquired like skills: Fear from the start, then Breath Weapon, Flight and Wing Buffet at Expert, Master and Grandmaster.\n"
+"\n"
 "Breath damage is 5 + 1 per level (up to level {dragon_level_cap}), raised by 2, 4, 6 or 8 % per point of Dragon Ability at Novice, Expert, Master or Grandmaster. Master multiplies damage by 1.5 and Grandmaster by 2. While Dragon Ability is at least as high as Fangs, bites throw monsters back."
 msgstr ""
 "I Draghi sono creature potenti dotate di capacità innate. Come le capacità razziali degli Elfi Oscuri e dei Vampiri, quelle dei Draghi si lanciano come incantesimi ma si acquisiscono come abilità: Paura dall’inizio, poi Soffio, Volo e Colpo d’Ala ai gradi Esperto, Maestro e Gran Maestro.\n"
+"\n"
 "Il soffio infligge 5 + 1 danni per livello (fino al livello {dragon_level_cap}), aumentati del 2, 4, 6 o 8% per punto di Abilità del drago ai gradi Novizio, Esperto, Maestro o Gran Maestro. Maestro moltiplica i danni per 1.5 e Gran Maestro per 2. Finché Abilità del drago è almeno pari a Zanne, i morsi respingono i mostri."
 
 # Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
@@ -84928,57 +84930,71 @@ msgstr "Classe Armatura +4 %, resistenze +3 % per punto"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1031
 msgid ""
 "Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Sciamano: i colpi in mischia infliggono anche danni da Fuoco pari a <good>{school_share:1}</> % dei punti ferita attuali del mostro (0.1 % per punto, minimo 1 danno per punto).\n"
+"\n"
 "Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Il tuo grado di Ascensione da Gran Maestro (<value>{asc_skill:2}</>) è la media dei livelli di addestramento nelle sette scuole. Aumenta i danni magici, le cure, i costi in mana e il tempo di recupero."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1039
 msgid ""
 "Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Sciamano: tutti i danni subiti si riducono del <good>{school_cut:1}</> %.\n"
+"\n"
 "Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Il tuo grado di Ascensione da Gran Maestro (<value>{asc_skill:2}</>) è la media dei livelli di addestramento nelle sette scuole. Aumenta i danni magici, le cure, i costi in mana e il tempo di recupero."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1046
 msgid ""
 "Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Sciamano: dopo le resistenze, ogni colpo subito perde altri <good>{school_flat_cut}</> danni.\n"
+"\n"
 "Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Il tuo grado di Ascensione da Gran Maestro (<value>{asc_skill:2}</>) è la media dei livelli di addestramento nelle sette scuole. Aumenta i danni magici, le cure, i costi in mana e il tempo di recupero."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1054
 msgid ""
 "Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Sciamano: i colpi in mischia infliggono 2, 3, 4 o 5 danni aggiuntivi per punto ai gradi Novizio, Esperto, Maestro o Gran Maestro.\n"
+"\n"
 "Ogni punto in una delle sette scuole aumenta inoltre dello 0.5% i danni magici dello Sciamano e dello 0.25% le cure. Il tuo grado di Ascensione da Gran Maestro (<value>{asc_skill:2}</>) è la media dei livelli di addestramento nelle sette scuole. Aumenta i danni magici, le cure, i costi in mana e il tempo di recupero."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1062
 msgid ""
 "Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Sciamano: i danni in mischia aumentano del <good>{school_percent:1}</> % (1 % per punto).\n"
+"\n"
 "Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Il tuo grado di Ascensione da Gran Maestro (<value>{asc_skill:2}</>) è la media dei livelli di addestramento nelle sette scuole. Aumenta i danni magici, le cure, i costi in mana e il tempo di recupero."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1069
 msgid ""
 "Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Sciamano: ogni colpo in mischia ripristina <mana>{mind_sp}</> punti magia.\n"
+"\n"
 "Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Il tuo grado di Ascensione da Gran Maestro (<value>{asc_skill:2}</>) è la media dei livelli di addestramento nelle sette scuole. Aumenta i danni magici, le cure, i costi in mana e il tempo di recupero."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1076
 msgid ""
 "Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Sciamano: ogni colpo in mischia ripristina <good>{body_hp}</> punti ferita.\n"
+"\n"
 "Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Il tuo grado di Ascensione da Gran Maestro (<value>{asc_skill:2}</>) è la media dei livelli di addestramento nelle sette scuole. Aumenta i danni magici, le cure, i costi in mana e il tempo di recupero."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:108
@@ -84992,63 +85008,77 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1084
 msgid ""
 "Shaman. Your blows burn the target for fire damage equal to Fire skill to the power 1.25 times the target's current hit points to the power 0.75, divided by 150.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Sciamano. I colpi bruciano il bersaglio infliggendo danni da Fuoco pari all'abilità Fuoco elevata a 1.25, moltiplicata per i PF attuali del bersaglio elevati a 0.75, il tutto diviso per 150.\n"
+"\n"
 "Ascensione al grado Novizio potenzia gli incantesimi offensivi. Le sette scuole aumentano danni magici e cure, nonché il costo in PM degli incantesimi offensivi e curativi, eccetto Cura Suprema."
 
 # Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1091
 msgid ""
 "Shaman. You take <good>{school_cut:1}</> % less damage.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Sciamano. Subisci il <good>{school_cut:1}</>% di danni in meno.\n"
+"\n"
 "Ascensione al grado Novizio potenzia gli incantesimi offensivi. Le sette scuole aumentano danni magici e cure, nonché il costo in PM degli incantesimi offensivi e curativi, eccetto Cura Suprema."
 
 # Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1097
 msgid ""
 "Shaman. Water removes <good>{school_flat_cut}</> damage after resistances, up to 80 % of the hit. At rank {shaman_reference} it removes 40 % of an average hit at your level.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Sciamano. Acqua sottrae <good>{school_flat_cut}</> danni dopo le resistenze, fino all’80% del colpo. Al livello di abilità {shaman_reference} sottrae il 40% dei danni di un colpo medio al tuo livello.\n"
+"\n"
 "Ascensione al grado Novizio potenzia gli incantesimi offensivi. Le sette scuole aumentano danni magici e cure, nonché il costo in PM degli incantesimi offensivi e curativi, eccetto Cura Suprema."
 
 # Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1104
 msgid ""
 "Shaman. Earth adds <good>{school_damage:1}</> melee damage, equal to the square of your skill divided by 7.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Sciamano. Terra aggiunge <good>{school_damage:1}</> danni in mischia, pari al quadrato del livello dell’abilità diviso per 7.\n"
+"\n"
 "Ascensione al grado Novizio potenzia gli incantesimi offensivi. Le sette scuole aumentano danni magici e cure, nonché il costo in PM degli incantesimi offensivi e curativi, eccetto Cura Suprema."
 
 # Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1110
 msgid ""
 "Shaman. Spirit raises melee damage by <good>{school_percent:1}</> %.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Sciamano. Spirito aumenta i danni in mischia del <good>{school_percent:1}</>%.\n"
+"\n"
 "Ascensione al grado Novizio potenzia gli incantesimi offensivi. Le sette scuole aumentano danni magici e cure, nonché il costo in PM degli incantesimi offensivi e curativi, eccetto Cura Suprema."
 
 # Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1116
 msgid ""
 "Shaman. Each melee blow restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Sciamano. Ogni colpo in mischia ripristina <mana>{mind_sp}</> PM.\n"
+"\n"
 "Ascensione al grado Novizio potenzia gli incantesimi offensivi. Le sette scuole aumentano danni magici e cure, nonché il costo in PM degli incantesimi offensivi e curativi, eccetto Cura Suprema."
 
 # Catalogo ufficiale engine.pot, v3.18; aggiunta Engine 85
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1122
 msgid ""
 "Shaman. Each melee blow restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Sciamano. Ogni colpo in mischia ripristina <good>{body_hp}</> PF.\n"
+"\n"
 "Ascensione al grado Novizio potenzia gli incantesimi offensivi. Le sette scuole aumentano danni magici e cure, nonché il costo in PM degli incantesimi offensivi e curativi, eccetto Cura Suprema."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1129
@@ -85126,15 +85156,24 @@ msgstr "Velocità d’attacco +1.5 % per punto"
 msgid "Attack speed +2 % per point"
 msgstr "Velocità d’attacco +2 % per punto"
 
+# machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1158 assets_dev/engine/rulesets/maw/data/texts.yml:1167 assets_dev/engine/rulesets/maw/data/texts.yml:1176
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1185
 #, python-brace-format, python-format
 msgid ""
-"Offensive spells cast from the quick or attack spell build Elemental stacks, and each cast turns that spell into another known one of the same kind: single target, shotgun or area. Each stack adds 10 % spell damage and 5 % casting speed, and raises the mana cost by 7.5 % (Elementalists cast half again as slowly without stacks). A weapon hit spends them all, a cast from the spellbook starts again at one, and they halve once you stop casting. The Rotation gem on the skills page's Magic heading (or R) turns the rotation and stacks on or off: {rotation}.\n"
-"Elementalists learn spells by casting them at monsters instead of from books. {elemental_progress_line}"
+"Elementalists learn a school's spells by hitting hostile monsters with them, not from books.\n"
+"{elemental_progress_line}\n"
+"\n"
+"Elemental stacks build as you cast offensive spells from the quick or attack spell. Each adds 10 % spell damage, 5 % casting speed and 7.5 % mana cost; without any, you cast half again as slowly. A weapon hit spends them all, a spellbook cast starts again at one, and they halve once you stop casting.\n"
+"\n"
+"Rotation turns each such cast into another known spell of its kind: single target, shotgun or area. R or the Rotation gem on the skills page switches rotation and stacks on or off: {rotation}."
 msgstr ""
-"Gli incantesimi offensivi lanciati con il comando rapido o d’attacco accumulano cariche elementali. A ogni lancio l’incantesimo passa a un altro conosciuto dello stesso tipo: bersaglio singolo, a raffica o ad area. Ogni carica aumenta i danni magici del 10 %, la velocità di lancio del 5 % e il costo in mana del 7.5 % (senza cariche gli Elementalisti impiegano metà tempo in più). Un colpo con un’arma le consuma tutte. Un lancio dal libro riparte da una carica. A riposo le cariche si dimezzano. La gemma Rotazione sotto Magia, nella scheda delle abilità (o R), attiva o disattiva rotazione e cariche: {rotation}.\n"
-"Gli Elementalisti imparano lanciando incantesimi contro i mostri anziché dai libri. {elemental_progress_line}"
+"Gli Elementalisti imparano gli incantesimi colpendo con essi i mostri ostili, non dai libri.\n"
+"{elemental_progress_line}\n"
+"\n"
+"Gli incantesimi offensivi lanciati con il comando rapido o d’attacco creano cariche elementali. Ognuna dà +10 % ai danni magici, +5 % alla velocità di lancio e +7.5 % al costo in mana; senza cariche il lancio richiede metà tempo in più. Un colpo con un’arma le consuma tutte, il libro riparte da una e a riposo si dimezzano.\n"
+"\n"
+"La rotazione cambia ognuno di questi in un altro incantesimo noto dello stesso tipo: bersaglio singolo, a raffica o ad area. R o la gemma Rotazione nella scheda delle abilità attiva o disattiva entrambe: {rotation}."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:116
 #, python-brace-format
@@ -87025,9 +87064,11 @@ msgstr "Il doppio, e aumenta con i punti ferita persi"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:883
 msgid ""
 "Meditation regains spell points over time; it adds none to your maximum (Enlightenment counts it in its base). The rate grows with the skill and with your spell point pool, less what your auras hold back.\n"
+"\n"
 "Current meditation: <mana>{med_now:1}</> spell points per second (<mana>{med_next:1}</> with one more point); twice that 20 seconds after spell points last dropped, four times more again with no enemy near."
 msgstr ""
 "Meditazione rigenera punti magia nel tempo; non aumenta il massimo (Illuminazione la include nella propria base). La velocità cresce con l’abilità e con la riserva di punti magia, al netto di quelli impegnati dalle aure.\n"
+"\n"
 "Meditazione attuale: <mana>{med_now:1}</> punti magia al secondo (<mana>{med_next:1}</> con un punto in più); il doppio dopo 20 secondi dall’ultima diminuzione dei punti magia, altre quattro volte tanto se non ci sono nemici vicini."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:889
@@ -99331,6 +99372,16 @@ msgstr ""
 #, python-brace-format
 msgid "Progress toward learning {spell}: <good>{percent} %</>"
 msgstr "Apprendimento di {spell}: <good>{percent} %</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawSkillRules.cpp:823
+msgid "Practised enough, needs {mastery}: <value>{spells}</>"
+msgstr "Pratica sufficiente, richiede {mastery}: <value>{spells}</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawClassRules.cpp:525
+msgid "{name} learns {spells}"
+msgstr "{name} impara {spells}"
 
 #: game/rules/maw/MawSkillRules.cpp:860
 #, python-brace-format

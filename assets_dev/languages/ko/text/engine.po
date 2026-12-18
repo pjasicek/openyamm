@@ -86354,9 +86354,11 @@ msgstr "오라: 미니맵에 몬스터와 주요 지점의 위치를 표시하�
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1002
 msgid ""
 "Dragons are powerful creatures with innate abilities. Like the racial abilities of Dark Elves and Vampires, Dragon abilities are cast like spells but acquired like skills: Fear from the start, then Breath Weapon, Flight and Wing Buffet at Expert, Master and Grandmaster.\n"
+"\n"
 "Breath damage is 5 + 1 per level (up to level {dragon_level_cap}), raised by 2, 4, 6 or 8 % per point of Dragon Ability at Novice, Expert, Master or Grandmaster. Master multiplies damage by 1.5 and Grandmaster by 2. While Dragon Ability is at least as high as Fangs, bites throw monsters back."
 msgstr ""
 "드래곤은 타고난 능력을 지닌 강력한 존재입니다. 다크 엘프나 뱀파이어의 종족 능력처럼 드래곤 능력은 주문처럼 시전하지만 기술처럼 습득합니다. 기본으로 공포를 얻고 전문가, 마스터, 그랜드마스터에서 각각 브레스 공격, 비행, 날개 강타를 얻습니다.\n"
+"\n"
 "브레스 피해는 5 + 레벨당 1(최대 레벨 {dragon_level_cap})이며, 일반, 전문가, 마스터, 그랜드마스터에서 드래곤 능력 포인트당 2, 4, 6, 8 % 증가합니다. 마스터는 피해를 1.5배, 그랜드마스터는 2배로 늘립니다. 드래곤 능력이 송곳니 이상이면 물기 공격이 몬스터를 뒤로 밀쳐냅니다."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1012
@@ -86399,63 +86401,77 @@ msgstr "점수당 방어도 +4 %, 저항 +3 %"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1031
 msgid ""
 "Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "주술사: 근접 공격이 몬스터 현재 생명력의 <good>{school_share:1}</> %(점수당 0.1 %, 최소 점수당 피해 1)만큼 화염 피해를 추가로 입힙니다.\n"
+"\n"
 "일곱 학파 중 어느 학파에든 1점을 투자할 때마다 주술사의 주문 피해가 0.5 %, 치유량이 0.25 % 증가합니다. 그랜드마스터 등급의 승천 기술 수치(<value>{asc_skill:2}</>)는 일곱 학파의 수련 점수를 평균한 값입니다. 이 수치가 높을수록 주문 피해와 치유량이 증가하고 마나 소모량과 회복 시간도 늘어납니다."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1039
 msgid ""
 "Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "주술사: 받는 모든 피해가 <good>{school_cut:1}</> % 감소합니다.\n"
+"\n"
 "일곱 학파 중 어느 학파에든 1점을 투자할 때마다 주술사의 주문 피해가 0.5 %, 치유량이 0.25 % 증가합니다. 그랜드마스터 등급의 승천 기술 수치(<value>{asc_skill:2}</>)는 일곱 학파의 수련 점수를 평균한 값입니다. 이 수치가 높을수록 주문 피해와 치유량이 증가하고 마나 소모량과 회복 시간도 늘어납니다."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1046
 msgid ""
 "Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "주술사: 저항 적용 후 받는 모든 피해가 <good>{school_flat_cut}</>만큼 추가로 감소합니다.\n"
+"\n"
 "일곱 학파 중 어느 학파에든 1점을 투자할 때마다 주술사의 주문 피해가 0.5 %, 치유량이 0.25 % 증가합니다. 그랜드마스터 등급의 승천 기술 수치(<value>{asc_skill:2}</>)는 일곱 학파의 수련 점수를 평균한 값입니다. 이 수치가 높을수록 주문 피해와 치유량이 증가하고 마나 소모량과 회복 시간도 늘어납니다."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1054
 msgid ""
 "Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "주술사: 근접 공격이 일반, 전문가, 마스터, 그랜드마스터 단계에서 포인트당 각각 2, 3, 4, 5의 추가 피해를 줍니다.\n"
+"\n"
 "일곱 학파 중 어느 학파에든 1점을 투자할 때마다 주술사의 주문 피해가 0.5 %, 치유량이 0.25 % 증가합니다. 그랜드마스터 등급의 승천 기술 수치(<value>{asc_skill:2}</>)는 일곱 학파의 수련 점수를 평균한 값입니다. 이 수치가 높을수록 주문 피해와 치유량이 증가하고 마나 소모량과 회복 시간도 늘어납니다."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1062
 msgid ""
 "Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "주술사: 근접 피해가 <good>{school_percent:1}</> %(점수당 1 %) 증가합니다.\n"
+"\n"
 "일곱 학파 중 어느 학파에든 1점을 투자할 때마다 주술사의 주문 피해가 0.5 %, 치유량이 0.25 % 증가합니다. 그랜드마스터 등급의 승천 기술 수치(<value>{asc_skill:2}</>)는 일곱 학파의 수련 점수를 평균한 값입니다. 이 수치가 높을수록 주문 피해와 치유량이 증가하고 마나 소모량과 회복 시간도 늘어납니다."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1069
 msgid ""
 "Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "주술사: 근접 공격마다 마나를 <mana>{mind_sp}</> 회복합니다.\n"
+"\n"
 "일곱 학파 중 어느 학파에든 1점을 투자할 때마다 주술사의 주문 피해가 0.5 %, 치유량이 0.25 % 증가합니다. 그랜드마스터 등급의 승천 기술 수치(<value>{asc_skill:2}</>)는 일곱 학파의 수련 점수를 평균한 값입니다. 이 수치가 높을수록 주문 피해와 치유량이 증가하고 마나 소모량과 회복 시간도 늘어납니다."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1076
 msgid ""
 "Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "주술사: 근접 공격마다 생명력을 <good>{body_hp}</> 회복합니다.\n"
+"\n"
 "일곱 학파 중 어느 학파에든 1점을 투자할 때마다 주술사의 주문 피해가 0.5 %, 치유량이 0.25 % 증가합니다. 그랜드마스터 등급의 승천 기술 수치(<value>{asc_skill:2}</>)는 일곱 학파의 수련 점수를 평균한 값입니다. 이 수치가 높을수록 주문 피해와 치유량이 증가하고 마나 소모량과 회복 시간도 늘어납니다."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:108
@@ -86467,57 +86483,71 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1084
 msgid ""
 "Shaman. Your blows burn the target for fire damage equal to Fire skill to the power 1.25 times the target's current hit points to the power 0.75, divided by 150.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "주술사. 공격 시 대상을 불태워 (화염 기술의 1.25제곱 x 대상 현재 생명력의 0.75제곱) / 150 만큼의 화염 피해를 줍니다.\n"
+"\n"
 "일반 승천이 공격 주문을 강화합니다. 7개 학파는 주문 피해와 치유량을 높이며, 대치유를 제외한 공격 및 치유 주문의 마나 소모량을 증가시킵니다."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1091
 msgid ""
 "Shaman. You take <good>{school_cut:1}</> % less damage.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "주술사. 받는 피해가 <good>{school_cut:1}</> % 감소합니다.\n"
+"\n"
 "일반 승천이 공격 주문을 강화합니다. 7개 학파는 주문 피해와 치유량을 높이며, 대치유를 제외한 공격 및 치유 주문의 마나 소모량을 증가시킵니다."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1097
 msgid ""
 "Shaman. Water removes <good>{school_flat_cut}</> damage after resistances, up to 80 % of the hit. At rank {shaman_reference} it removes 40 % of an average hit at your level.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "주술사. 물 마법이 저항 적용 후 피해를 <good>{school_flat_cut}</>만큼(최대 피격 피해의 80 %) 감소시킵니다. 등급 {shaman_reference}에서는 현재 레벨 평균 피격 피해의 40 %를 감소시킵니다.\n"
+"\n"
 "일반 승천이 공격 주문을 강화합니다. 7개 학파는 주문 피해와 치유량을 높이며, 대치유를 제외한 공격 및 치유 주문의 마나 소모량을 증가시킵니다."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1104
 msgid ""
 "Shaman. Earth adds <good>{school_damage:1}</> melee damage, equal to the square of your skill divided by 7.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "주술사. 대지 마법이 기술의 제곱을 7로 나눈 값만큼 근접 피해를 <good>{school_damage:1}</> 추가합니다.\n"
+"\n"
 "일반 승천이 공격 주문을 강화합니다. 7개 학파는 주문 피해와 치유량을 높이며, 대치유를 제외한 공격 및 치유 주문의 마나 소모량을 증가시킵니다."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1110
 msgid ""
 "Shaman. Spirit raises melee damage by <good>{school_percent:1}</> %.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "주술사. 영혼 마법이 근접 피해를 <good>{school_percent:1}</> % 증가시킵니다.\n"
+"\n"
 "일반 승천이 공격 주문을 강화합니다. 7개 학파는 주문 피해와 치유량을 높이며, 대치유를 제외한 공격 및 치유 주문의 마나 소모량을 증가시킵니다."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1116
 msgid ""
 "Shaman. Each melee blow restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "주술사. 근접 공격마다 마나를 <mana>{mind_sp}</> 회복합니다.\n"
+"\n"
 "일반 승천이 공격 주문을 강화합니다. 7개 학파는 주문 피해와 치유량을 높이며, 대치유를 제외한 공격 및 치유 주문의 마나 소모량을 증가시킵니다."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1122
 msgid ""
 "Shaman. Each melee blow restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "주술사. 근접 공격마다 생명력을 <good>{body_hp}</> 회복합니다.\n"
+"\n"
 "일반 승천이 공격 주문을 강화합니다. 7개 학파는 주문 피해와 치유량을 높이며, 대치유를 제외한 공격 및 치유 주문의 마나 소모량을 증가시킵니다."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1129
@@ -86588,14 +86618,23 @@ msgstr "점수당 공격 속도 +1.5 %"
 msgid "Attack speed +2 % per point"
 msgstr "점수당 공격 속도 +2 %"
 
+# machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1158 assets_dev/engine/rulesets/maw/data/texts.yml:1167 assets_dev/engine/rulesets/maw/data/texts.yml:1176
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1185
 msgid ""
-"Offensive spells cast from the quick or attack spell build Elemental stacks, and each cast turns that spell into another known one of the same kind: single target, shotgun or area. Each stack adds 10 % spell damage and 5 % casting speed, and raises the mana cost by 7.5 % (Elementalists cast half again as slowly without stacks). A weapon hit spends them all, a cast from the spellbook starts again at one, and they halve once you stop casting. The Rotation gem on the skills page's Magic heading (or R) turns the rotation and stacks on or off: {rotation}.\n"
-"Elementalists learn spells by casting them at monsters instead of from books. {elemental_progress_line}"
+"Elementalists learn a school's spells by hitting hostile monsters with them, not from books.\n"
+"{elemental_progress_line}\n"
+"\n"
+"Elemental stacks build as you cast offensive spells from the quick or attack spell. Each adds 10 % spell damage, 5 % casting speed and 7.5 % mana cost; without any, you cast half again as slowly. A weapon hit spends them all, a spellbook cast starts again at one, and they halve once you stop casting.\n"
+"\n"
+"Rotation turns each such cast into another known spell of its kind: single target, shotgun or area. R or the Rotation gem on the skills page switches rotation and stacks on or off: {rotation}."
 msgstr ""
-"빠른 주문이나 공격 주문으로 공격 마법을 시전하면 원소 중첩이 쌓이며, 시전할 때마다 해당 주문이 알고 있는 같은 유형(단일 대상, 산탄, 광역)의 다른 주문으로 바뀝니다. 중첩당 주문 피해가 10 %, 시전 속도가 5 % 증가하고 마나 소모량이 7.5 % 늘어납니다(원소술사는 중첩이 없으면 시전 속도가 1.5배 느립니다). 무기 공격을 적중시키면 모든 중첩이 소모되고, 주문서에서 직접 시전하면 1중첩부터 다시 시작하며, 시전을 멈추면 중첩이 절반으로 줄어듭니다. 기술 화면의 마법 제목에 있는 순환 보석(또는 R 키)으로 순환과 중첩을 켜고 끌 수 있습니다: {rotation}.\n"
-"원소술사는 책이 아니라 몬스터에게 직접 시전하여 주문을 배웁니다. {elemental_progress_line}"
+"원소술사는 책이 아니라 적대적인 몬스터에게 해당 학파의 주문을 적중시켜 주문을 배웁니다.\n"
+"{elemental_progress_line}\n"
+"\n"
+"빠른 주문이나 공격 주문으로 공격 마법을 시전하면 원소 중첩이 쌓입니다. 중첩당 주문 피해가 10 %, 시전 속도가 5 %, 마나 소모량이 7.5 % 늘어나며, 중첩이 없으면 시전 속도가 1.5배 느립니다. 무기 공격을 적중시키면 모든 중첩이 소모되고, 주문서에서 직접 시전하면 1중첩부터 다시 시작하며, 시전을 멈추면 중첩이 절반으로 줄어듭니다.\n"
+"\n"
+"순환은 이렇게 시전할 때마다 주문을 알고 있는 같은 유형(단일 대상, 산탄, 광역)의 다른 주문으로 바꿉니다. R 키 또는 기술 화면의 순환 보석으로 순환과 중첩을 켜고 끌 수 있습니다: {rotation}."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:116
 msgid ""
@@ -88272,9 +88311,11 @@ msgstr "2배 증가, 잃은 생명력이 많을수록 추가 증가"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:883
 msgid ""
 "Meditation regains spell points over time; it adds none to your maximum (Enlightenment counts it in its base). The rate grows with the skill and with your spell point pool, less what your auras hold back.\n"
+"\n"
 "Current meditation: <mana>{med_now:1}</> spell points per second (<mana>{med_next:1}</> with one more point); twice that 20 seconds after spell points last dropped, four times more again with no enemy near."
 msgstr ""
 "명상은 시간이 지남에 따라 마나를 회복하며 최대 마나는 늘리지 않습니다 (깨달음은 기본치에 명상을 포함합니다). 회복 속도는 명상 기술과 최대 마나에서 오라가 예약한 양을 뺀 값에 비례해 증가합니다.\n"
+"\n"
 "현재 명상: 초당 마나 <mana>{med_now:1}</> 회복 (1점 추가 시 <mana>{med_next:1}</>); 마지막으로 마나가 줄어든 뒤 20초가 지나면 2배, 주변에 적이 없으면 추가로 4배 더 빨라집니다."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:889
@@ -99725,6 +99766,16 @@ msgstr "시전을 통해 이 학파의 모든 주문을 깨우쳤습니다. 각 
 #: game/rules/maw/MawSkillRules.cpp:831
 msgid "Progress toward learning {spell}: <good>{percent} %</>"
 msgstr "{spell} 습득 진행도: <good>{percent} %</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawSkillRules.cpp:823
+msgid "Practised enough, needs {mastery}: <value>{spells}</>"
+msgstr "연습 완료, {mastery} 필요: <value>{spells}</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawClassRules.cpp:525
+msgid "{name} learns {spells}"
+msgstr "{name} 주문 습득: {spells}"
 
 #: game/rules/maw/MawSkillRules.cpp:860
 msgid "Chance to paralyse vs level {level}: {percent} %"

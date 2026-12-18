@@ -3613,6 +3613,74 @@ TEST_CASE("Dragon Ability and an Elementalist's schools have MAW's own popups")
     member.skills["EarthMagic"] = {"EarthMagic", 5, SkillMastery::Normal};
     CHECK(skills.skillTooltip(party, member, "EarthMagic", {}).description.find("taught every spell")
         != std::string::npos);
+
+    // Learning and its progress come first, the stacks and the rotation each in a paragraph of their own.
+    const size_t progressAt = fire.find("Progress toward learning");
+    const size_t stacksAt = fire.find("\n\nElemental stacks build");
+    const size_t rotationAt = fire.find("\n\nRotation turns");
+    REQUIRE(stacksAt != std::string::npos);
+    REQUIRE(rotationAt != std::string::npos);
+    CHECK_LT(progressAt, stacksAt);
+    CHECK_LT(stacksAt, rotationAt);
+    CHECK(fire.find("Practised enough") == std::string::npos);
+
+    // Practice past the mastery: the popup names the spells the next missing mastery would open.
+    member.rulesetState.elementalProgress = {12000, 100000, 0, 0};
+    const std::string waiting = skills.skillTooltip(party, member, "FireMagic", {}).description;
+    CHECK(waiting.find("Practised enough, needs Expert: ") != std::string::npos);
+    CHECK(waiting.find(gameData.spellTable.findById(5)->name) != std::string::npos);
+    CHECK(waiting.find(gameData.spellTable.findById(6)->name) != std::string::npos);
+    member.skills["AirMagic"].mastery = SkillMastery::Expert;
+    CHECK(skills.skillTooltip(party, member, "AirMagic", {}).description.find("Practised enough, needs Master: ")
+        != std::string::npos);
+    member.skills["FireMagic"].mastery = SkillMastery::Grandmaster;
+    CHECK(skills.skillTooltip(party, member, "FireMagic", {}).description.find("Practised enough")
+        == std::string::npos);
+}
+
+TEST_CASE("A spell an Elementalist learns by practice is announced once, the starting spells are not")
+{
+    REQUIRE_MESSAGE(OpenYAMM::Tests::regressionGameDataLoaded(), OpenYAMM::Tests::regressionGameDataFailure().c_str());
+    const OpenYAMM::Tests::RegressionGameData &gameData = OpenYAMM::Tests::regressionGameData();
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    rules.setSpellTable(&gameData.spellTable);
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(gameData);
+    party.setRules(&rules.gameRules());
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    Character &member = *party.member(0);
+    member.className = "Elementalist";
+    member.raceId = 0;
+    member.knownSpellIds.clear();
+    member.skills["FireMagic"] = {"FireMagic", 5, SkillMastery::Normal};
+    member.rulesetState.elementalProgress = {};
+    const auto announced = [&]()
+    {
+        const std::vector<std::string> &messages = world.eventRuntimeState()->statusMessages;
+        return std::count_if(messages.begin(), messages.end(),
+            [](const std::string &message) { return message.find(" learns ") != std::string::npos; });
+    };
+
+    rules.gameRules().classes.update(party, world, 0.5f);
+    CHECK(member.knownSpellIds.contains(2));
+    CHECK_EQ(announced(), 0);
+
+    member.rulesetState.elementalProgress[0] = 500;
+    rules.gameRules().classes.update(party, world, 0.5f);
+    CHECK(member.knownSpellIds.contains(3));
+    REQUIRE_EQ(announced(), 1);
+    CHECK(world.eventRuntimeState()->statusMessages.back().find(gameData.spellTable.findById(3)->name)
+        != std::string::npos);
+    rules.gameRules().classes.update(party, world, 0.5f);
+    CHECK_EQ(announced(), 1);
+
+    // Practice without the mastery teaches nothing yet; the mastery then brings the spell.
+    member.rulesetState.elementalProgress[0] = 5000;
+    rules.gameRules().classes.update(party, world, 0.5f);
+    CHECK_FALSE(member.knownSpellIds.contains(5));
+    member.skills["FireMagic"].mastery = SkillMastery::Expert;
+    rules.gameRules().classes.update(party, world, 0.5f);
+    CHECK(member.knownSpellIds.contains(5));
 }
 
 TEST_CASE("The armour skills' popups show the worn armour's numbers (L5.4)")

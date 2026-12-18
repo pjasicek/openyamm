@@ -99861,9 +99861,11 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1002
 msgid ""
 "Dragons are powerful creatures with innate abilities. Like the racial abilities of Dark Elves and Vampires, Dragon abilities are cast like spells but acquired like skills: Fear from the start, then Breath Weapon, Flight and Wing Buffet at Expert, Master and Grandmaster.\n"
+"\n"
 "Breath damage is 5 + 1 per level (up to level {dragon_level_cap}), raised by 2, 4, 6 or 8 % per point of Dragon Ability at Novice, Expert, Master or Grandmaster. Master multiplies damage by 1.5 and Grandmaster by 2. While Dragon Ability is at least as high as Fangs, bites throw monsters back."
 msgstr ""
 "Драконы — могущественные существа с врожденными способностями. Как и расовые способности Темных Эльфов и Вампиров, способности дракона применяются как заклинания, но приобретаются как умения: Ужас — с самого начала, затем Дыхание Дракона, Полет и Удар Крыльев на уровнях Эксперта, Магистра и Великого Мастера.\n"
+"\n"
 "Урон дыхания равен 5 + 1 за уровень (до уровня {dragon_level_cap}) и увеличивается на 2, 4, 6 или 8 % за пункт Способностей дракона на уровне Новичка, Эксперта, Магистра или Великого Мастера. На уровне Магистра урон умножается на 1.5, а на уровне Великого Мастера — на 2. Пока Способности дракона не ниже Клыков, укусы отбрасывают монстров."
 
 # machine translation (Codex), review
@@ -99914,63 +99916,77 @@ msgstr "Класс защиты +4 %, устойчивость +3 % за пун�
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1031
 msgid ""
 "Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Шаман: ваши удары в ближнем бою также наносят урон Огнем, равный <good>{school_share:1}</> % текущего здоровья монстра (0.1 % за пункт, не менее 1 ед. урона за пункт).\n"
+"\n"
 "Каждый пункт в любой из семи школ также повышает урон заклинаний шамана на 0.5 %, а исцеление на 0.25 %. Ваше Вознесение на уровне Великого Мастера (<value>{asc_skill:2}</>) равно среднему значению семи изученных школ. Оно увеличивает урон заклинаний, исцеление, расход маны и время восстановления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1039
 msgid ""
 "Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Шаман: весь получаемый вами урон снижается на <good>{school_cut:1}</> %.\n"
+"\n"
 "Каждый пункт в любой из семи школ также повышает урон заклинаний шамана на 0.5 %, а исцеление на 0.25 %. Ваше Вознесение на уровне Великого Мастера (<value>{asc_skill:2}</>) равно среднему значению семи изученных школ. Оно увеличивает урон заклинаний, исцеление, расход маны и время восстановления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1046
 msgid ""
 "Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Шаман: каждый полученный вами удар дополнительно ослабляется на <good>{school_flat_cut}</> урона после устойчивостей.\n"
+"\n"
 "Каждый пункт в любой из семи школ также повышает урон заклинаний шамана на 0.5 %, а исцеление на 0.25 %. Ваше Вознесение на уровне Великого Мастера (<value>{asc_skill:2}</>) равно среднему значению семи изученных школ. Оно увеличивает урон заклинаний, исцеление, расход маны и время восстановления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1054
 msgid ""
 "Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Шаман: ваши удары в ближнем бою наносят 2, 3, 4 или 5 ед. дополнительного урона за пункт на уровне Новичка, Эксперта, Магистра или Великого Мастера соответственно.\n"
+"\n"
 "Каждый пункт в любой из семи школ также повышает урон заклинаний шамана на 0.5 %, а исцеление на 0.25 %. Ваше Вознесение на уровне Великого Мастера (<value>{asc_skill:2}</>) равно среднему значению семи изученных школ. Оно увеличивает урон заклинаний, исцеление, расход маны и время восстановления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1062
 msgid ""
 "Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Шаман: ваш урон в ближнем бою увеличен на <good>{school_percent:1}</> % (1 % за пункт).\n"
+"\n"
 "Каждый пункт в любой из семи школ также повышает урон заклинаний шамана на 0.5 %, а исцеление на 0.25 %. Ваше Вознесение на уровне Великого Мастера (<value>{asc_skill:2}</>) равно среднему значению семи изученных школ. Оно увеличивает урон заклинаний, исцеление, расход маны и время восстановления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1069
 msgid ""
 "Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Шаман: каждый ваш удар в ближнем бою восстанавливает <mana>{mind_sp}</> ед. маны.\n"
+"\n"
 "Каждый пункт в любой из семи школ также повышает урон заклинаний шамана на 0.5 %, а исцеление на 0.25 %. Ваше Вознесение на уровне Великого Мастера (<value>{asc_skill:2}</>) равно среднему значению семи изученных школ. Оно увеличивает урон заклинаний, исцеление, расход маны и время восстановления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1076
 msgid ""
 "Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Шаман: каждый ваш удар в ближнем бою восстанавливает <good>{body_hp}</> единиц здоровья.\n"
+"\n"
 "Каждый пункт в любой из семи школ также повышает урон заклинаний шамана на 0.5 %, а исцеление на 0.25 %. Ваше Вознесение на уровне Великого Мастера (<value>{asc_skill:2}</>) равно среднему значению семи изученных школ. Оно увеличивает урон заклинаний, исцеление, расход маны и время восстановления."
 
 # machine translation (Claude), review
@@ -99984,63 +100000,77 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1084
 msgid ""
 "Shaman. Your blows burn the target for fire damage equal to Fire skill to the power 1.25 times the target's current hit points to the power 0.75, divided by 150.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Шаман. Ваши удары обжигают цель. Урон Огнем равен произведению уровня Магии Огня в степени 1.25 и текущего здоровья цели в степени 0.75, деленному на 150.\n"
+"\n"
 "Вознесение на уровне Новичка усиливает атакующие заклинания. Все семь школ увеличивают урон и исцеление от заклинаний, а также расход маны на атакующие и лечебные заклинания, кроме Могущественного Исцеления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1091
 msgid ""
 "Shaman. You take <good>{school_cut:1}</> % less damage.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Шаман. Вы получаете на <good>{school_cut:1}</> % меньше урона.\n"
+"\n"
 "Вознесение на уровне Новичка усиливает атакующие заклинания. Все семь школ увеличивают урон и исцеление от заклинаний, а также расход маны на атакующие и лечебные заклинания, кроме Могущественного Исцеления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1097
 msgid ""
 "Shaman. Water removes <good>{school_flat_cut}</> damage after resistances, up to 80 % of the hit. At rank {shaman_reference} it removes 40 % of an average hit at your level.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Шаман. После учета сопротивлений Вода поглощает <good>{school_flat_cut}</> ед. урона, но не более 80 % урона от удара. На уровне умения {shaman_reference} она поглощает 40 % урона от среднего удара на вашем уровне.\n"
+"\n"
 "Вознесение на уровне Новичка усиливает атакующие заклинания. Все семь школ увеличивают урон и исцеление от заклинаний, а также расход маны на атакующие и лечебные заклинания, кроме Могущественного Исцеления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1104
 msgid ""
 "Shaman. Earth adds <good>{school_damage:1}</> melee damage, equal to the square of your skill divided by 7.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Шаман. Земля добавляет <good>{school_damage:1}</> ед. урона в ближнем бою. Прибавка равна квадрату уровня умения, деленному на 7.\n"
+"\n"
 "Вознесение на уровне Новичка усиливает атакующие заклинания. Все семь школ увеличивают урон и исцеление от заклинаний, а также расход маны на атакующие и лечебные заклинания, кроме Могущественного Исцеления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1110
 msgid ""
 "Shaman. Spirit raises melee damage by <good>{school_percent:1}</> %.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Шаман. Дух повышает урон в ближнем бою на <good>{school_percent:1}</> %.\n"
+"\n"
 "Вознесение на уровне Новичка усиливает атакующие заклинания. Все семь школ увеличивают урон и исцеление от заклинаний, а также расход маны на атакующие и лечебные заклинания, кроме Могущественного Исцеления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1116
 msgid ""
 "Shaman. Each melee blow restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Шаман. Каждый удар в ближнем бою восстанавливает <mana>{mind_sp}</> ед. маны.\n"
+"\n"
 "Вознесение на уровне Новичка усиливает атакующие заклинания. Все семь школ увеличивают урон и исцеление от заклинаний, а также расход маны на атакующие и лечебные заклинания, кроме Могущественного Исцеления."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1122
 msgid ""
 "Shaman. Each melee blow restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Шаман. Каждый удар в ближнем бою восстанавливает <good>{body_hp}</> ед. здоровья.\n"
+"\n"
 "Вознесение на уровне Новичка усиливает атакующие заклинания. Все семь школ увеличивают урон и исцеление от заклинаний, а также расход маны на атакующие и лечебные заклинания, кроме Могущественного Исцеления."
 
 # machine translation (Claude), review
@@ -100130,11 +100160,19 @@ msgstr "Скорость атаки +2 % за пункт"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1158 assets_dev/engine/rulesets/maw/data/texts.yml:1167 assets_dev/engine/rulesets/maw/data/texts.yml:1176
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1185
 msgid ""
-"Offensive spells cast from the quick or attack spell build Elemental stacks, and each cast turns that spell into another known one of the same kind: single target, shotgun or area. Each stack adds 10 % spell damage and 5 % casting speed, and raises the mana cost by 7.5 % (Elementalists cast half again as slowly without stacks). A weapon hit spends them all, a cast from the spellbook starts again at one, and they halve once you stop casting. The Rotation gem on the skills page's Magic heading (or R) turns the rotation and stacks on or off: {rotation}.\n"
-"Elementalists learn spells by casting them at monsters instead of from books. {elemental_progress_line}"
+"Elementalists learn a school's spells by hitting hostile monsters with them, not from books.\n"
+"{elemental_progress_line}\n"
+"\n"
+"Elemental stacks build as you cast offensive spells from the quick or attack spell. Each adds 10 % spell damage, 5 % casting speed and 7.5 % mana cost; without any, you cast half again as slowly. A weapon hit spends them all, a spellbook cast starts again at one, and they halve once you stop casting.\n"
+"\n"
+"Rotation turns each such cast into another known spell of its kind: single target, shotgun or area. R or the Rotation gem on the skills page switches rotation and stacks on or off: {rotation}."
 msgstr ""
-"Атакующие заклинания, произнесенные как быстрое заклинание или заклинание атаки, накапливают стихийные заряды, и каждое произнесение превращает это заклинание в другое известное заклинание того же вида: по одной цели, веером или по площади. Каждый заряд добавляет 10 % урона заклинаний и 5 % скорости произнесения и повышает стоимость маны на 7.5 % (без зарядов Элементалисты колдуют в полтора раза медленнее). Попадание оружием тратит все заряды, заклинание из книги начинает счет заново с одного, а когда вы перестаете колдовать, зарядов становится вдвое меньше. Камень «Чередование» у заголовка «Магия» на странице умений (или R) включает и выключает чередование и заряды: {rotation}.\n"
-"Элементалисты учат заклинания, применяя их против монстров, а не по книгам. {elemental_progress_line}"
+"Элементалисты учат заклинания, поражая ими враждебных монстров, а не по книгам.\n"
+"{elemental_progress_line}\n"
+"\n"
+"Атакующие заклинания, произнесенные как быстрое или как заклинание атаки, копят стихийные заряды. Каждый дает +10 % урона заклинаний, +5 % скорости произнесения и +7.5 % стоимости маны; без зарядов вы колдуете в полтора раза медленнее. Попадание оружием тратит все, заклинание из книги начинает счет с одного, а без колдовства их становится вдвое меньше.\n"
+"\n"
+"Чередование меняет каждое из них на другое известное заклинание того же вида: по одной цели, веером или по площади. R или камень «Чередование» на странице умений включает и выключает и то, и другое: {rotation}."
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:116
@@ -102158,9 +102196,11 @@ msgstr "Вдвое больше и тем больше, чем больше по
 #: assets_dev/engine/rulesets/maw/data/texts.yml:883
 msgid ""
 "Meditation regains spell points over time; it adds none to your maximum (Enlightenment counts it in its base). The rate grows with the skill and with your spell point pool, less what your auras hold back.\n"
+"\n"
 "Current meditation: <mana>{med_now:1}</> spell points per second (<mana>{med_next:1}</> with one more point); twice that 20 seconds after spell points last dropped, four times more again with no enemy near."
 msgstr ""
 "Медитация со временем восстанавливает ману, но не увеличивает ее максимум (Просветление учитывает ее в своей основе). Скорость растет вместе с умением и запасом маны за вычетом того, что удерживают ваши ауры.\n"
+"\n"
 "Текущая медитация: <mana>{med_now:1}</> ед. маны в секунду (<mana>{med_next:1}</> с еще одним пунктом); вдвое больше через 20 секунд после последнего расхода маны и еще вчетверо больше, если рядом нет врагов."
 
 # machine translation (Claude), review
@@ -116291,6 +116331,16 @@ msgstr ""
 #: game/rules/maw/MawSkillRules.cpp:831
 msgid "Progress toward learning {spell}: <good>{percent} %</>"
 msgstr "Прогресс изучения заклинания «{spell}»: <good>{percent} %</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawSkillRules.cpp:823
+msgid "Practised enough, needs {mastery}: <value>{spells}</>"
+msgstr "Практики достаточно, нужно {mastery}: <value>{spells}</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawClassRules.cpp:525
+msgid "{name} learns {spells}"
+msgstr "{name} изучает: {spells}"
 
 # machine translation (Claude), review
 #: game/rules/maw/MawSkillRules.cpp:860

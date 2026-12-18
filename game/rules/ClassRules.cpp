@@ -64,7 +64,7 @@ std::string ClassRules::displayName(const Party &, const Character &member) cons
     return Engine::localize(displayClassName(!member.className.empty() ? member.className : member.role), "class");
 }
 
-void ClassRules::update(Party &, const IGameplayWorldRuntime &, float) const
+void ClassRules::update(Party &, IGameplayWorldRuntime &, float) const
 {
 }
 

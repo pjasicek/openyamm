@@ -419,7 +419,7 @@ PortraitCounter MawClassRules::portraitCounter(const Character &member) const
     return counter;
 }
 
-void MawClassRules::update(Party &party, const IGameplayWorldRuntime &world, float frameSeconds) const
+void MawClassRules::update(Party &party, IGameplayWorldRuntime &world, float frameSeconds) const
 {
     // Four times a second is often enough for promotions, known spells and pools.
     m_pendingSeconds += frameSeconds;
@@ -515,6 +515,16 @@ void MawClassRules::update(Party &party, const IGameplayWorldRuntime &world, flo
 
             const std::vector<uint32_t> known = mawElementalistKnownSpells(member, insanity);
             spells.insert(known.begin(), known.end());
+
+            // MAW's "Learned ..." message (zzClasses.lua CalcDamageToMonster).
+            const std::string learned = mawSpellNames(m_rules, member, mawElementalistNewSpells(member, known));
+            EventRuntimeState *pRuntimeState = learned.empty() ? nullptr : world.eventRuntimeState();
+
+            if (pRuntimeState != nullptr)
+            {
+                pRuntimeState->statusMessages.push_back(Engine::tr("{name} learns {spells}",
+                    {{"name", member.displayName()}, {"spells", learned}}));
+            }
 
             if (spells != member.knownSpellIds)
             {

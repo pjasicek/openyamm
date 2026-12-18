@@ -68,7 +68,7 @@ public:
     // Each frame of play: promotions the rules grant from the party's quest state and the classes' and races' own
     // timed effects (MAW's cross-world promotions, the vampires' night). Standard: none; promotions come from the
     // events.
-    virtual void update(Party &party, const IGameplayWorldRuntime &world, float deltaSeconds) const;
+    virtual void update(Party &party, IGameplayWorldRuntime &world, float deltaSeconds) const;
     // Whether the inns offer generated mercenaries at all. Standard: yes.
     virtual bool offersMercenaries() const;
     // The skill points a generated mercenary of this level spends. Standard: 5 a level after the first.

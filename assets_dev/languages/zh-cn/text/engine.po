@@ -96611,9 +96611,11 @@ msgstr "光环：小地图显示怪物和其他兴趣点的位置，空气魔法
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1002
 msgid ""
 "Dragons are powerful creatures with innate abilities. Like the racial abilities of Dark Elves and Vampires, Dragon abilities are cast like spells but acquired like skills: Fear from the start, then Breath Weapon, Flight and Wing Buffet at Expert, Master and Grandmaster.\n"
+"\n"
 "Breath damage is 5 + 1 per level (up to level {dragon_level_cap}), raised by 2, 4, 6 or 8 % per point of Dragon Ability at Novice, Expert, Master or Grandmaster. Master multiplies damage by 1.5 and Grandmaster by 2. While Dragon Ability is at least as high as Fangs, bites throw monsters back."
 msgstr ""
 "龙是拥有天生异能的强大生物。与黑暗精灵和吸血鬼的种族异能一样，飞龙能力像法术一样施放，却像技能一样习得：一开始即可施放龙威，专家、大师、宗师级时依次获得焰爆、飞行与翼击。\n"
+"\n"
 "吐息伤害为 5 + 每级 1（最高 {dragon_level_cap} 级），在新手、专家、大师、宗师级时，每点飞龙能力分别使其提高 2%、4%、6%、8%。大师级伤害乘以 1.5，宗师级乘以 2。当飞龙能力不低于獠牙时，撕咬会击退怪物。"
 
 # machine translation (Codex), review
@@ -96664,63 +96666,77 @@ msgstr "每点 +4% 护甲等级、+3% 抗性"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1031
 msgid ""
 "Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "萨满：你的近战攻击还会附加火焰伤害，数值为怪物当前生命值的 <good>{school_share:1}</>%（每点 0.1%，每点至少 1 点伤害）。\n"
+"\n"
 "七大魔法流派中任意一系的每点技能还会使萨满的法术伤害提高 0.5%、治疗量提高 0.25%。你的宗师级飞升等级（<value>{asc_skill:2}</>）取七系训练等级的平均值，会提高法术伤害和治疗量，同时增加法力消耗和恢复时间。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1039
 msgid ""
 "Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "萨满：你受到的所有伤害降低 <good>{school_cut:1}</>%。\n"
+"\n"
 "七大魔法流派中任意一系的每点技能还会使萨满的法术伤害提高 0.5%、治疗量提高 0.25%。你的宗师级飞升等级（<value>{asc_skill:2}</>）取七系训练等级的平均值，会提高法术伤害和治疗量，同时增加法力消耗和恢复时间。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1046
 msgid ""
 "Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "萨满：计算抗性后，你每次受到的伤害再减少 <good>{school_flat_cut}</> 点。\n"
+"\n"
 "七大魔法流派中任意一系的每点技能还会使萨满的法术伤害提高 0.5%、治疗量提高 0.25%。你的宗师级飞升等级（<value>{asc_skill:2}</>）取七系训练等级的平均值，会提高法术伤害和治疗量，同时增加法力消耗和恢复时间。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1054
 msgid ""
 "Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "萨满：在新手、专家、大师、宗师级时，每点技能分别使你的近战攻击额外造成 2、3、4、5 点伤害。\n"
+"\n"
 "七大魔法流派中任意一系的每点技能还会使萨满的法术伤害提高 0.5%、治疗量提高 0.25%。你的宗师级飞升等级（<value>{asc_skill:2}</>）取七系训练等级的平均值，会提高法术伤害和治疗量，同时增加法力消耗和恢复时间。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1062
 msgid ""
 "Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "萨满：你的近战伤害提高 <good>{school_percent:1}</>%（每点提高 1%）。\n"
+"\n"
 "七大魔法流派中任意一系的每点技能还会使萨满的法术伤害提高 0.5%、治疗量提高 0.25%。你的宗师级飞升等级（<value>{asc_skill:2}</>）取七系训练等级的平均值，会提高法术伤害和治疗量，同时增加法力消耗和恢复时间。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1069
 msgid ""
 "Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "萨满：你的每次近战攻击恢复 <mana>{mind_sp}</> 点魔法值。\n"
+"\n"
 "七大魔法流派中任意一系的每点技能还会使萨满的法术伤害提高 0.5%、治疗量提高 0.25%。你的宗师级飞升等级（<value>{asc_skill:2}</>）取七系训练等级的平均值，会提高法术伤害和治疗量，同时增加法力消耗和恢复时间。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1076
 msgid ""
 "Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "萨满：你的每次近战攻击恢复 <good>{body_hp}</> 点生命值。\n"
+"\n"
 "七大魔法流派中任意一系的每点技能还会使萨满的法术伤害提高 0.5%、治疗量提高 0.25%。你的宗师级飞升等级（<value>{asc_skill:2}</>）取七系训练等级的平均值，会提高法术伤害和治疗量，同时增加法力消耗和恢复时间。"
 
 # imported from packs (base v1.21)
@@ -96734,63 +96750,77 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1084
 msgid ""
 "Shaman. Your blows burn the target for fire damage equal to Fire skill to the power 1.25 times the target's current hit points to the power 0.75, divided by 150.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "萨满：近战攻击会灼烧目标，造成的火焰伤害等于火系魔法技能等级的 1.25 次方乘以目标当前生命值的 0.75 次方，再除以 150。\n"
+"\n"
 "新手级飞升可强化伤害法术。七系魔法能提高法术伤害和治疗量，同时增加伤害法术及治疗法术（疗伤圣法除外）的魔法值消耗。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1091
 msgid ""
 "Shaman. You take <good>{school_cut:1}</> % less damage.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "萨满：受到的伤害降低 <good>{school_cut:1}</>%。\n"
+"\n"
 "新手级飞升可强化伤害法术。七系魔法能提高法术伤害和治疗量，同时增加伤害法术及治疗法术（疗伤圣法除外）的魔法值消耗。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1097
 msgid ""
 "Shaman. Water removes <good>{school_flat_cut}</> damage after resistances, up to 80 % of the hit. At rank {shaman_reference} it removes 40 % of an average hit at your level.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "萨满：计算抗性后，水系魔法可再抵消 <good>{school_flat_cut}</> 点伤害，最多抵消本次伤害的 80%。技能达到 {shaman_reference} 级时，可抵消角色当前等级下平均单次伤害的 40%。\n"
+"\n"
 "新手级飞升可强化伤害法术。七系魔法能提高法术伤害和治疗量，同时增加伤害法术及治疗法术（疗伤圣法除外）的魔法值消耗。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1104
 msgid ""
 "Shaman. Earth adds <good>{school_damage:1}</> melee damage, equal to the square of your skill divided by 7.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "萨满：土系魔法使近战伤害增加 <good>{school_damage:1}</> 点，数值等于技能等级的平方除以 7。\n"
+"\n"
 "新手级飞升可强化伤害法术。七系魔法能提高法术伤害和治疗量，同时增加伤害法术及治疗法术（疗伤圣法除外）的魔法值消耗。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1110
 msgid ""
 "Shaman. Spirit raises melee damage by <good>{school_percent:1}</> %.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "萨满：灵魂魔法使近战伤害提高 <good>{school_percent:1}</>%。\n"
+"\n"
 "新手级飞升可强化伤害法术。七系魔法能提高法术伤害和治疗量，同时增加伤害法术及治疗法术（疗伤圣法除外）的魔法值消耗。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1116
 msgid ""
 "Shaman. Each melee blow restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "萨满：每次近战命中恢复 <mana>{mind_sp}</> 点魔法值。\n"
+"\n"
 "新手级飞升可强化伤害法术。七系魔法能提高法术伤害和治疗量，同时增加伤害法术及治疗法术（疗伤圣法除外）的魔法值消耗。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1122
 msgid ""
 "Shaman. Each melee blow restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "萨满：每次近战命中恢复 <good>{body_hp}</> 点生命值。\n"
+"\n"
 "新手级飞升可强化伤害法术。七系魔法能提高法术伤害和治疗量，同时增加伤害法术及治疗法术（疗伤圣法除外）的魔法值消耗。"
 
 # imported from zh-cn-todo.po
@@ -96873,15 +96903,23 @@ msgstr "每点 +1.5% 攻击速度"
 msgid "Attack speed +2 % per point"
 msgstr "每点 +2% 攻击速度"
 
-# reviewed by the zh-cn translators (2.0 review)
+# machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1158 assets_dev/engine/rulesets/maw/data/texts.yml:1167 assets_dev/engine/rulesets/maw/data/texts.yml:1176
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1185
 msgid ""
-"Offensive spells cast from the quick or attack spell build Elemental stacks, and each cast turns that spell into another known one of the same kind: single target, shotgun or area. Each stack adds 10 % spell damage and 5 % casting speed, and raises the mana cost by 7.5 % (Elementalists cast half again as slowly without stacks). A weapon hit spends them all, a cast from the spellbook starts again at one, and they halve once you stop casting. The Rotation gem on the skills page's Magic heading (or R) turns the rotation and stacks on or off: {rotation}.\n"
-"Elementalists learn spells by casting them at monsters instead of from books. {elemental_progress_line}"
+"Elementalists learn a school's spells by hitting hostile monsters with them, not from books.\n"
+"{elemental_progress_line}\n"
+"\n"
+"Elemental stacks build as you cast offensive spells from the quick or attack spell. Each adds 10 % spell damage, 5 % casting speed and 7.5 % mana cost; without any, you cast half again as slowly. A weapon hit spends them all, a spellbook cast starts again at one, and they halve once you stop casting.\n"
+"\n"
+"Rotation turns each such cast into another known spell of its kind: single target, shotgun or area. R or the Rotation gem on the skills page switches rotation and stacks on or off: {rotation}."
 msgstr ""
-"从快速施法或攻击法术施放的攻击性法术会积累元素叠层，且每次施放都会把该法术换成同类的另一个已知法术：单体、散射或范围。每层使法术伤害提高 10%、施法速度提高 5%，并使法力消耗提高 7.5%（没有叠层时，元素使的施法时间延长一半）。武器命中会耗尽所有叠层，从法术书施法会从一层重新开始，停止施法后叠层会减半。技能页魔法标题上的轮转宝石（或 R 键）可开关轮转与叠层：{rotation}。\n"
-"元素使通过对怪物施放法术来学会法术，而不是从书中学习。{elemental_progress_line}"
+"元素使通过用该系法术命中敌对怪物来学会法术，而不是从书中学习。\n"
+"{elemental_progress_line}\n"
+"\n"
+"从快速施法或攻击法术施放攻击性法术会积累元素叠层。每层使法术伤害提高 10%、施法速度提高 5%、法力消耗提高 7.5%；没有叠层时，施法时间延长一半。武器命中会耗尽所有叠层，从法术书施法会从一层重新开始，停止施法后叠层会减半。\n"
+"\n"
+"轮转会把每次这样的施放换成同类的另一个已知法术：单体、散射或范围。R 键或技能页上的轮转宝石可开关轮转与叠层：{rotation}。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/data/texts.yml:116
@@ -98783,9 +98821,11 @@ msgstr "恢复量翻倍，生命损失越多恢复越多"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:883
 msgid ""
 "Meditation regains spell points over time; it adds none to your maximum (Enlightenment counts it in its base). The rate grows with the skill and with your spell point pool, less what your auras hold back.\n"
+"\n"
 "Current meditation: <mana>{med_now:1}</> spell points per second (<mana>{med_next:1}</> with one more point); twice that 20 seconds after spell points last dropped, four times more again with no enemy near."
 msgstr ""
 "冥想术会随时间恢复法力，但不增加法力上限（启蒙会把它算进基础值）。恢复速度随技能等级和法力上限提高，但要扣除光环占用的部分。\n"
+"\n"
 "当前冥想：每秒 <mana>{med_now:1}</> 点法力（技能再加一点为 <mana>{med_next:1}</>）；法力最后一次减少 20 秒后翻倍，附近没有敌人时再乘以四。"
 
 # imported from packs (base v1.21)
@@ -112523,6 +112563,16 @@ msgstr "施法已学会该系的所有法术；每个法术仍需达到相应的
 #: game/rules/maw/MawSkillRules.cpp:831
 msgid "Progress toward learning {spell}: <good>{percent} %</>"
 msgstr "学会{spell}的进度：<good>{percent}%</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawSkillRules.cpp:823
+msgid "Practised enough, needs {mastery}: <value>{spells}</>"
+msgstr "练习已足够，需要{mastery}：<value>{spells}</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawClassRules.cpp:525
+msgid "{name} learns {spells}"
+msgstr "{name}学会了{spells}"
 
 # imported from packs (base v1.21)
 #: game/rules/maw/MawSkillRules.cpp:860

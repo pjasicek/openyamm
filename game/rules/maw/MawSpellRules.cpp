@@ -374,6 +374,24 @@ MawSpellRules::MawSpellRules(MawRules &rules)
 {
 }
 
+std::string mawSpellNames(const MawRules &rules, const Character &member, const std::vector<uint32_t> &spellIds)
+{
+    std::string names;
+
+    for (const uint32_t spellId : spellIds)
+    {
+        const SpellEntry *pSpell = rules.spellTable() != nullptr ? rules.spellTable()->findById(int(spellId)) : nullptr;
+
+        if (pSpell != nullptr)
+        {
+            names += (names.empty() ? "" : ", ")
+                + Engine::localize(rules.gameRules().spells.spellName(member, *pSpell), "spell");
+        }
+    }
+
+    return names;
+}
+
 std::string MawSpellRules::spellName(const Character &caster, const SpellEntry &spell) const
 {
     // English, as Standard's: callers compare it with the table's name and translate it where they show it.

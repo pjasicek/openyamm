@@ -56,7 +56,7 @@ public:
     // refills by 2 SP a second (5 for a Great Wyrm), doubled 20 seconds after it last fell and four times over with
     // no enemy near (S:1438-1477). Austerity gives every member Identify Monster 10 Grandmaster on each map, none after
     // a respec until the next (AL:40-46).
-    void update(Party &party, const IGameplayWorldRuntime &world, float deltaSeconds) const override;
+    void update(Party &party, IGameplayWorldRuntime &world, float deltaSeconds) const override;
     // None in Beyond Madness (NPCMercenaries.lua:562-768).
     bool offersMercenaries() const override;
     // 4 + floor(i / 10 + 1) for each level i from 2 (NPCMercenaries.lua:196-199).

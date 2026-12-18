@@ -99273,9 +99273,11 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1002
 msgid ""
 "Dragons are powerful creatures with innate abilities. Like the racial abilities of Dark Elves and Vampires, Dragon abilities are cast like spells but acquired like skills: Fear from the start, then Breath Weapon, Flight and Wing Buffet at Expert, Master and Grandmaster.\n"
+"\n"
 "Breath damage is 5 + 1 per level (up to level {dragon_level_cap}), raised by 2, 4, 6 or 8 % per point of Dragon Ability at Novice, Expert, Master or Grandmaster. Master multiplies damage by 1.5 and Grandmaster by 2. While Dragon Ability is at least as high as Fangs, bites throw monsters back."
 msgstr ""
 "Smoki są potężnymi stworzeniami o wrodzonych zdolnościach. Podobnie jak zdolności rasowe mrocznych elfów i wampirów, zdolności smoków rzuca się jak zaklęcia, ale zdobywa jak biegłości: Strach od początku, a potem Zionięcie, Lot i Trzepot skrzydeł na stopniach Ekspert, Mistrz i Arcymistrz.\n"
+"\n"
 "Obrażenia zionięcia wynoszą 5 + 1 za poziom (do poziomu {dragon_level_cap}) i rosną o 2, 4, 6 lub 8 % za każdy punkt Biegłości smoków na stopniu Nowicjusza, Eksperta, Mistrza lub Arcymistrza. Na stopniu Mistrza obrażenia mnoży się przez 1.5, a na stopniu Arcymistrza przez 2. Dopóki Biegłości smoków są co najmniej tak wysokie jak Kły, ugryzienia odrzucają potwory."
 
 # machine translation (Codex), review
@@ -99326,63 +99328,77 @@ msgstr "Klasa pancerza +4 %, odporności +3 % za punkt"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1031
 msgid ""
 "Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Szaman: wasze ciosy wręcz zadają też obrażenia od ognia równe <good>{school_share:1}</> % obecnych punktów życia potwora (0.1 % za punkt, co najmniej 1 pkt. obrażeń za punkt).\n"
+"\n"
 "Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1039
 msgid ""
 "Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Szaman: wszystkie otrzymywane obrażenia są mniejsze o <good>{school_cut:1}</> %.\n"
+"\n"
 "Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1046
 msgid ""
 "Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Szaman: po uwzględnieniu odporności obrażenia od każdego otrzymanego ciosu maleją o kolejne <good>{school_flat_cut}</> pkt.\n"
+"\n"
 "Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1054
 msgid ""
 "Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Szaman: wasze ciosy wręcz zadają 2, 3, 4 lub 5 pkt. dodatkowych obrażeń za punkt na stopniu nowicjusza, eksperta, mistrza lub arcymistrza.\n"
+"\n"
 "Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1062
 msgid ""
 "Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Szaman: wasze obrażenia wręcz rosną o <good>{school_percent:1}</> % (1 % za punkt).\n"
+"\n"
 "Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1069
 msgid ""
 "Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Szaman: każdy wasz cios wręcz przywraca <mana>{mind_sp}</> punktów magii.\n"
+"\n"
 "Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1076
 msgid ""
 "Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
 "Szaman: każdy wasz cios wręcz przywraca <good>{body_hp}</> punktów życia.\n"
+"\n"
 "Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
 
 # machine translation (Claude), review
@@ -99396,63 +99412,77 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1084
 msgid ""
 "Shaman. Your blows burn the target for fire damage equal to Fire skill to the power 1.25 times the target's current hit points to the power 0.75, divided by 150.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Szaman. Wasze ciosy parzą cel. Aby obliczyć obrażenia od ognia, należy pomnożyć biegłość w Magii ognia podniesioną do potęgi 1.25 przez obecną liczbę punktów życia celu podniesioną do potęgi 0.75 i podzielić wynik przez 150.\n"
+"\n"
 "Wzniesienie na stopniu Nowicjusza wzmacnia zaklęcia ofensywne. Waszych siedem szkół zwiększa obrażenia zaklęć i skuteczność leczenia, a także koszt many zaklęć ofensywnych i leczniczych z wyjątkiem Zbiorowego uzdrowienia."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1091
 msgid ""
 "Shaman. You take <good>{school_cut:1}</> % less damage.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Szaman. Otrzymujecie o <good>{school_cut:1}</> % mniej obrażeń.\n"
+"\n"
 "Wzniesienie na stopniu Nowicjusza wzmacnia zaklęcia ofensywne. Waszych siedem szkół zwiększa obrażenia zaklęć i skuteczność leczenia, a także koszt many zaklęć ofensywnych i leczniczych z wyjątkiem Zbiorowego uzdrowienia."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1097
 msgid ""
 "Shaman. Water removes <good>{school_flat_cut}</> damage after resistances, up to 80 % of the hit. At rank {shaman_reference} it removes 40 % of an average hit at your level.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Szaman. Po uwzględnieniu odporności Woda zmniejsza obrażenia o <good>{school_flat_cut}</> pkt., maksymalnie o 80 % obrażeń od ciosu. Przy biegłości {shaman_reference} pochłania 40 % obrażeń od przeciętnego ciosu na waszym poziomie.\n"
+"\n"
 "Wzniesienie na stopniu Nowicjusza wzmacnia zaklęcia ofensywne. Waszych siedem szkół zwiększa obrażenia zaklęć i skuteczność leczenia, a także koszt many zaklęć ofensywnych i leczniczych z wyjątkiem Zbiorowego uzdrowienia."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1104
 msgid ""
 "Shaman. Earth adds <good>{school_damage:1}</> melee damage, equal to the square of your skill divided by 7.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Szaman. Ziemia dodaje <good>{school_damage:1}</> pkt. obrażeń wręcz. Wartość ta jest równa kwadratowi waszej biegłości podzielonemu przez 7.\n"
+"\n"
 "Wzniesienie na stopniu Nowicjusza wzmacnia zaklęcia ofensywne. Waszych siedem szkół zwiększa obrażenia zaklęć i skuteczność leczenia, a także koszt many zaklęć ofensywnych i leczniczych z wyjątkiem Zbiorowego uzdrowienia."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1110
 msgid ""
 "Shaman. Spirit raises melee damage by <good>{school_percent:1}</> %.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Szaman. Duch zwiększa obrażenia wręcz o <good>{school_percent:1}</> %.\n"
+"\n"
 "Wzniesienie na stopniu Nowicjusza wzmacnia zaklęcia ofensywne. Waszych siedem szkół zwiększa obrażenia zaklęć i skuteczność leczenia, a także koszt many zaklęć ofensywnych i leczniczych z wyjątkiem Zbiorowego uzdrowienia."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1116
 msgid ""
 "Shaman. Each melee blow restores <mana>{mind_sp}</> spell points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Szaman. Każdy cios wręcz przywraca <mana>{mind_sp}</> pkt. magii.\n"
+"\n"
 "Wzniesienie na stopniu Nowicjusza wzmacnia zaklęcia ofensywne. Waszych siedem szkół zwiększa obrażenia zaklęć i skuteczność leczenia, a także koszt many zaklęć ofensywnych i leczniczych z wyjątkiem Zbiorowego uzdrowienia."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1122
 msgid ""
 "Shaman. Each melee blow restores <good>{body_hp}</> hit points.\n"
+"\n"
 "Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing, and raise mana costs for damage spells and heals other than Power Cure."
 msgstr ""
 "Szaman. Każdy cios wręcz przywraca <good>{body_hp}</> pkt. życia.\n"
+"\n"
 "Wzniesienie na stopniu Nowicjusza wzmacnia zaklęcia ofensywne. Waszych siedem szkół zwiększa obrażenia zaklęć i skuteczność leczenia, a także koszt many zaklęć ofensywnych i leczniczych z wyjątkiem Zbiorowego uzdrowienia."
 
 # machine translation (Claude), review
@@ -99542,11 +99572,19 @@ msgstr "Szybkość ataku +2 % za punkt"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1158 assets_dev/engine/rulesets/maw/data/texts.yml:1167 assets_dev/engine/rulesets/maw/data/texts.yml:1176
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1185
 msgid ""
-"Offensive spells cast from the quick or attack spell build Elemental stacks, and each cast turns that spell into another known one of the same kind: single target, shotgun or area. Each stack adds 10 % spell damage and 5 % casting speed, and raises the mana cost by 7.5 % (Elementalists cast half again as slowly without stacks). A weapon hit spends them all, a cast from the spellbook starts again at one, and they halve once you stop casting. The Rotation gem on the skills page's Magic heading (or R) turns the rotation and stacks on or off: {rotation}.\n"
-"Elementalists learn spells by casting them at monsters instead of from books. {elemental_progress_line}"
+"Elementalists learn a school's spells by hitting hostile monsters with them, not from books.\n"
+"{elemental_progress_line}\n"
+"\n"
+"Elemental stacks build as you cast offensive spells from the quick or attack spell. Each adds 10 % spell damage, 5 % casting speed and 7.5 % mana cost; without any, you cast half again as slowly. A weapon hit spends them all, a spellbook cast starts again at one, and they halve once you stop casting.\n"
+"\n"
+"Rotation turns each such cast into another known spell of its kind: single target, shotgun or area. R or the Rotation gem on the skills page switches rotation and stacks on or off: {rotation}."
 msgstr ""
-"Zaklęcia ofensywne rzucane jako szybkie zaklęcie lub zaklęcie ataku budują ładunki żywiołów, a każde rzucenie zamienia to zaklęcie w inne znane zaklęcie tego samego rodzaju: na pojedynczy cel, wachlarzowe lub obszarowe. Każdy ładunek dodaje 10 % obrażeń zaklęć i 5 % szybkości rzucania oraz podnosi koszt many o 7.5 % (bez ładunków Elementaliści rzucają czary o połowę wolniej). Trafienie bronią zużywa je wszystkie, zaklęcie rzucone z księgi zaczyna znów od jednego, a gdy przestajecie rzucać czary, ich liczba spada o połowę. Klejnot Rotacji przy nagłówku Magia na stronie biegłości (lub R) włącza i wyłącza rotację oraz ładunki: {rotation}.\n"
-"Elementaliści uczą się zaklęć, rzucając je na potwory, a nie z ksiąg. {elemental_progress_line}"
+"Elementaliści uczą się zaklęć szkoły, trafiając nimi wrogie potwory, a nie z ksiąg.\n"
+"{elemental_progress_line}\n"
+"\n"
+"Ładunki żywiołów przybywają, gdy rzucacie zaklęcia ofensywne jako szybkie zaklęcie lub zaklęcie ataku. Każdy dodaje 10 % obrażeń zaklęć, 5 % szybkości rzucania i 7.5 % kosztu many; bez ładunków rzucacie czary o połowę wolniej. Trafienie bronią zużywa je wszystkie, zaklęcie rzucone z księgi zaczyna znów od jednego, a gdy przestajecie rzucać czary, ich liczba spada o połowę.\n"
+"\n"
+"Rotacja zamienia każde takie rzucenie w inne znane zaklęcie tego samego rodzaju: na pojedynczy cel, wachlarzowe lub obszarowe. R lub klejnot Rotacji na stronie biegłości włącza i wyłącza rotację oraz ładunki: {rotation}."
 
 # machine translation (Claude), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:116
@@ -101571,9 +101609,11 @@ msgstr "Dwa razy więcej, a tym więcej, im więcej punktów życia utracono"
 #: assets_dev/engine/rulesets/maw/data/texts.yml:883
 msgid ""
 "Meditation regains spell points over time; it adds none to your maximum (Enlightenment counts it in its base). The rate grows with the skill and with your spell point pool, less what your auras hold back.\n"
+"\n"
 "Current meditation: <mana>{med_now:1}</> spell points per second (<mana>{med_next:1}</> with one more point); twice that 20 seconds after spell points last dropped, four times more again with no enemy near."
 msgstr ""
 "Medytacja odnawia punkty magii z czasem; nie dodaje nic do ich maksimum (Oświecenie wlicza ją do swojej podstawy). Tempo rośnie wraz z biegłością i pulą punktów magii, pomniejszoną o to, co rezerwują aury.\n"
+"\n"
 "Obecna medytacja: <mana>{med_now:1}</> punktów magii na sekundę (<mana>{med_next:1}</> z jednym punktem więcej); dwa razy tyle 20 sekund po ostatnim spadku punktów magii i jeszcze cztery razy więcej, gdy w pobliżu nie ma wroga."
 
 # machine translation (Claude), review
@@ -115726,6 +115766,16 @@ msgstr ""
 #: game/rules/maw/MawSkillRules.cpp:831
 msgid "Progress toward learning {spell}: <good>{percent} %</>"
 msgstr "Postęp w nauce zaklęcia {spell}: <good>{percent} %</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawSkillRules.cpp:823
+msgid "Practised enough, needs {mastery}: <value>{spells}</>"
+msgstr "Dość praktyki, wymaga: {mastery}: <value>{spells}</>"
+
+# machine translation (Claude), review
+#: game/rules/maw/MawClassRules.cpp:525
+msgid "{name} learns {spells}"
+msgstr "{name} uczy się: {spells}"
 
 # machine translation (Claude), review
 #: game/rules/maw/MawSkillRules.cpp:860

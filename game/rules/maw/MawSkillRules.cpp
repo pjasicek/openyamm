@@ -814,6 +814,14 @@ SkillTooltipText MawSkillRules::skillTooltip(
         }
 
         const double progress = character.rulesetState.elementalProgress[school];
+        const bool insanity = m_rules.options().challengeMode == RulesetChallengeMode::RoadToInsanity
+            || m_rules.options().challengeMode == RulesetChallengeMode::BeyondMadness;
+        const MawElementalistWaitingSpells waiting = mawElementalistWaitingSpells(character, school, insanity);
+        const std::string waitingNames = mawSpellNames(m_rules, character, waiting.spells);
+        const std::string waitingLine = waitingNames.empty()
+            ? std::string()
+            : "\n" + Engine::tr("Practised enough, needs {mastery}: <value>{spells}</>",
+                  {{"mastery", Engine::tr(masteryDisplayName(waiting.mastery))}, {"spells", waitingNames}});
         const std::optional<uint32_t> nextSpell = mawElementalistNextSpell(school, progress);
         const SpellEntry *pNext = nextSpell && m_rules.spellTable() != nullptr
             ? m_rules.spellTable()->findById(int(*nextSpell))
@@ -822,7 +830,8 @@ SkillTooltipText MawSkillRules::skillTooltip(
         if (pNext == nullptr)
         {
             elementalProgress =
-                Engine::tr("Casting has taught every spell of this school; each still needs its mastery.");
+                Engine::tr("Casting has taught every spell of this school; each still needs its mastery.")
+                + waitingLine;
             break;
         }
 
@@ -830,7 +839,8 @@ SkillTooltipText MawSkillRules::skillTooltip(
         percent << mawRound(mawElementalistNextSpellPercent(progress) * 10) / 10;
         elementalProgress = Engine::tr("Progress toward learning {spell}: <good>{percent} %</>",
             {{"spell", Engine::localize(m_rules.gameRules().spells.spellName(character, *pNext), "spell")},
-                {"percent", percent.str()}});
+                {"percent", percent.str()}})
+            + waitingLine;
     }
 
     // A Mace's or Staff's paralyse chance at the party's level, Retaliation's coefficients, Supreme's level
