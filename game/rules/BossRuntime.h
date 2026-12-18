@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game/rules/BossAffixes.h"
+
 #include <cstdint>
 #include <cstddef>
 #include <unordered_map>
@@ -14,7 +16,9 @@ class IGameplayWorldRuntime;
 class BossRuntime
 {
 public:
-    void updateHatching(IGameplayWorldRuntime &world, uint64_t seed);
+    // allowed, when given, holds the rolled affixes the map permits: an Omnipotent boss spawns no offspring of others.
+    void updateHatching(
+        IGameplayWorldRuntime &world, uint64_t seed, const std::vector<MawBossAffix> *allowed = nullptr);
     void updateAuras(IGameplayWorldRuntime &world, float deltaSeconds);
     bool shadowNearby() const { return m_shadowNearby; }
     // Appends are picked up automatically. Rebuild after replacing existing actors or changing their affixes.
@@ -31,7 +35,8 @@ private:
         float z = 0;
     };
 
-    void hatchBoss(IGameplayWorldRuntime &world, uint64_t seed, uint32_t actorId, const HatchingBoss &boss);
+    void hatchBoss(IGameplayWorldRuntime &world, uint64_t seed, uint32_t actorId, const HatchingBoss &boss,
+        const std::vector<MawBossAffix> *allowed);
     void indexBosses(const IGameplayWorldRuntime &world);
 
     size_t m_indexedActors = 0;

@@ -66,8 +66,14 @@ double mawBerserkerDamageMultiplier(int currentHp, int maxHp)
 }
 
 void rollBossAffix(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix, int baseLevel, bool austerity,
-    double chances, RandomStream &affix)
+    double chances, RandomStream &affix, const std::vector<MawBossAffix> *allowed)
 {
+    const auto permitted = [allowed](MawBossAffix candidate)
+    {
+        return allowed == nullptr || std::find(allowed->begin(), allowed->end(), candidate) != allowed->end();
+    };
+    const auto &pool = allowed != nullptr ? *allowed
+                                          : std::vector<MawBossAffix>(RolledBossAffixes.begin(), RolledBossAffixes.end());
     constexpr int BossLevelCap = 255;
     const auto unitDraw = [](RandomStream &stream)
     {
@@ -80,9 +86,13 @@ void rollBossAffix(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix,
     // The health multiplier reads the base level, before the band draw (generateBoss, MON:2999-3008).
     const double cappedLevel = std::min(baseLevel, BossLevelCap);
     const double flatten = austerity ? 4 : 1;
-    facts.bossAffix = forcedAffix != 0
-        ? forcedAffix
-        : uint8_t(RolledBossAffixes[affix.uniform(0, uint32_t(RolledBossAffixes.size() - 1))]);
+    // A forced affix the map excludes is rolled instead; a forced special one (Broodlord, Broodling, Omnipotent) is
+    // never in the rolled list and stays.
+    const bool forcedKept = forcedAffix != 0
+        && (permitted(MawBossAffix(forcedAffix))
+            || std::find(RolledBossAffixes.begin(), RolledBossAffixes.end(), MawBossAffix(forcedAffix))
+                == RolledBossAffixes.end());
+    facts.bossAffix = forcedKept ? forcedAffix : uint8_t(pool[affix.uniform(0, uint32_t(pool.size() - 1))]);
     // A script's health scale stays on top of the boss's.
     facts.bossHealthMultiplier *=
         float(2.5 * (1 + cappedLevel / BossLevelCap / flatten) * (1 + 0.5 * healthDraw / flatten));
@@ -112,18 +122,22 @@ void rollBossAffix(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix,
 
     if (facts.bossAffix == uint8_t(MawBossAffix::Cryptic))
     {
-        std::vector<MawBossAffix> pool;
+        std::vector<MawBossAffix> hiddenPool;
 
         for (const MawBossAffix candidate : RolledBossAffixes)
         {
-            if (candidate != MawBossAffix::Cryptic)
+            if (candidate != MawBossAffix::Cryptic && permitted(candidate))
             {
-                pool.push_back(candidate);
+                hiddenPool.push_back(candidate);
             }
         }
 
         RandomStream hidden(randomStreamKey(seed, RandomDomain::BossAffix, uint64_t(MawBossAffix::Cryptic)));
-        facts.crypticAffix = uint8_t(pool[hidden.uniform(0, uint32_t(pool.size() - 1))]);
+
+        if (!hiddenPool.empty())
+        {
+            facts.crypticAffix = uint8_t(hiddenPool[hidden.uniform(0, uint32_t(hiddenPool.size() - 1))]);
+        }
     }
 }
 

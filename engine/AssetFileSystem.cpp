@@ -723,6 +723,48 @@ bool AssetFileSystem::initialize(
         }
     }
 
+    m_packlessActiveWorldMount.clear();
+
+    if (packagedAssetRoot && !androidApkAssetRoot)
+    {
+        const std::string activeMount = packageMountFolder(m_activeWorldId);
+        const bool activeWorldPacked = std::any_of(m_searchMounts.begin(), m_searchMounts.end(),
+            [&activeMount](const SearchMount &mount)
+            { return mount.archive && !mount.languagePack && mount.packageMountPoint == activeMount; });
+
+        if (!activeWorldPacked)
+        {
+            m_packlessActiveWorldMount = activeMount;
+        }
+    }
+
+    m_packlessWorldMounts.clear();
+
+    if (packagedAssetRoot && !androidApkAssetRoot)
+    {
+        for (const SearchMount &mount : m_searchMounts)
+        {
+            const std::string &package = mount.packageMountPoint;
+
+            if (mount.archive || !package.starts_with("worlds/") || package.find('/', 7) != std::string::npos
+                || package == m_packlessActiveWorldMount
+                || std::find(m_packlessWorldMounts.begin(), m_packlessWorldMounts.end(), package)
+                    != m_packlessWorldMounts.end())
+            {
+                continue;
+            }
+
+            const bool packed = std::any_of(m_searchMounts.begin(), m_searchMounts.end(),
+                [&package](const SearchMount &other)
+                { return other.archive && !other.languagePack && other.packageMountPoint == package; });
+
+            if (!packed)
+            {
+                m_packlessWorldMounts.push_back(package);
+            }
+        }
+    }
+
     if (!loadIconPackagePolicy())
     {
         shutdown();
@@ -2291,7 +2333,7 @@ bool AssetFileSystem::loadIconPackagePolicy()
     }
     std::istringstream stream(*text);
     std::string line;
-    std::unordered_set<std::string> packages;
+    bool hasEngine = false;
     while (std::getline(stream, line))
     {
         std::istringstream fields(line);
@@ -2307,19 +2349,21 @@ bool AssetFileSystem::loadIconPackagePolicy()
         const bool validWorld = package.starts_with("worlds/") && package.size() > 7
             && package.find('/', 7) == std::string::npos && package.find("..") == std::string::npos;
         if ((!validWorld && package != "engine") || !tier || (fields >> extra)
-            || !packages.insert(package).second)
+            || std::find(m_iconPackages.begin(), m_iconPackages.end(), std::pair(package, *tier))
+                != m_iconPackages.end())
         {
             std::cerr << "Invalid icon package policy: " << line << '\n';
             return false;
         }
         m_iconPackages.emplace_back(package, *tier);
+        hasEngine = hasEngine || package == "engine";
     }
-    if (!packages.contains("engine"))
+    if (!hasEngine)
     {
         std::cerr << "Icon package policy must declare the engine root\n";
         return false;
     }
-    // Match ordinary package precedence: active world, base, then the other declared worlds.
+    // Match ordinary package precedence. Multiple declared tiers within one package retain their file order.
     std::stable_sort(m_iconPackages.begin(), m_iconPackages.end(), [this](const auto &left, const auto &right)
     {
         const auto priority = [this](const std::string &package)
@@ -2399,6 +2443,11 @@ std::vector<std::string> AssetFileSystem::resolveVirtualPathCandidates(const std
     {
         if (!packageQualified)
         {
+            if (!m_packlessActiveWorldMount.empty())
+            {
+                appendCandidate(m_packlessActiveWorldMount + "/" + candidate);
+            }
+
             // Once per package, in mount precedence; a package's content packs share its root. A language's packs,
             // mounted in front of all others, would put their package first (an MM7 game read MM8's world.yml).
             for (const SearchMount &mount : m_searchMounts)
@@ -2408,6 +2457,11 @@ std::vector<std::string> AssetFileSystem::resolveVirtualPathCandidates(const std
                     appendCandidate(
                         mount.packageMountPoint.empty() ? candidate : mount.packageMountPoint + "/" + candidate);
                 }
+            }
+
+            for (const std::string &packlessMount : m_packlessWorldMounts)
+            {
+                appendCandidate(packlessMount + "/" + candidate);
             }
         }
         appendCandidate(candidate);

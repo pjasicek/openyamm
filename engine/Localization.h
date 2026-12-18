@@ -61,6 +61,10 @@ std::string tr(std::string_view english);
 std::string tr(std::string_view english, std::initializer_list<TextArgument> arguments);
 // With an explicit context, for English that needs different translations in different places.
 std::string trc(std::string_view context, std::string_view english, std::initializer_list<TextArgument> arguments = {});
+// The form of English the number takes in the interface language: its plural entry's form for count, else singular
+// or plural as English chooses. The context is tried first, as localize() tries it.
+std::string localizePlural(std::string_view context, std::string_view singular, std::string_view plural,
+                           uint64_t count);
 // The form the number takes: trn("{count} day", "{count} days", days, {{"count", days}}).
 std::string trn(std::string_view singular, std::string_view plural, uint64_t count,
                 std::initializer_list<TextArgument> arguments = {});

@@ -92,8 +92,10 @@ constexpr bool omnipotentCovers(MawBossAffix affix)
 }
 
 // Standard and MAW use the same draws. Beyond Madness rolls special bosses itself with bad-luck protection.
+// allowed, when given, holds the rolled affixes the map permits (MAW's boss_affix_exclusions, map_levels.yml): the
+// roll, a forced affix and a Cryptic boss's hidden one keep to it.
 void rollBossAffix(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix, int baseLevel, bool austerity,
-    double chances, RandomStream &affix);
+    double chances, RandomStream &affix, const std::vector<MawBossAffix> *allowed = nullptr);
 bool skilledTargetDodges(const ActorRulesetFacts &target, std::mt19937 &rng);
 void applyAdamantite(MonsterDamageHit &hit);
 

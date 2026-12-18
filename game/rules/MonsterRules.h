@@ -35,6 +35,9 @@ struct MapMonsterPlacement
     bool scripted = false;
     // Keep Doomfall off corpses, props and actors that guard a specific item.
     bool protectedActor = false;
+    // place_mon marks the unique monster a boss (MonsterTable::isUniqueNameBoss).
+    bool forcedBoss = false;
+    uint32_t group = 0;
 };
 
 // A slain monster whose carried loot the rules size.

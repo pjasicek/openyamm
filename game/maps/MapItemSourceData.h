@@ -88,6 +88,7 @@ struct MapLootContainerSource
     // opened, like an MM6-MM8 chest slot (MM9 chests at MM7's average, BALANCE_PLAN.md 3.7).
     uint32_t randomRecords = 1;
     bool removeWhenEmpty = false;
+    bool rollEquipment = false;
 };
 
 // A chest that says `refill: false` keeps its entry through a map refill: saved[id] over fresh[id] for each of ids
@@ -184,6 +185,8 @@ struct MapMm9BarrelSource
 
 struct MapItemSourceData
 {
+    bool rollPlacedWeaponLoot = false;
+    std::vector<uint32_t> placedEquipmentLootIndices;
     std::vector<MapWorldItemSource> worldItems;
     std::vector<MapLootContainerSource> lootContainers;
 
