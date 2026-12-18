@@ -2004,6 +2004,23 @@ std::string GameplayHudCommon::clampHudTextToWidth(
     return clampedText;
 }
 
+GameplayHudCommon::PopupFit GameplayHudCommon::widenPopupToFit(
+    float availableHeight,
+    float maxExtraWidth,
+    const std::function<float(float)> &heightAt)
+{
+    static constexpr float WidthStep = 20.0f;
+    PopupFit fit = {0.0f, heightAt(0.0f)};
+
+    while (fit.height > availableHeight && fit.extraWidth < maxExtraWidth)
+    {
+        fit.extraWidth = std::min(fit.extraWidth + WidthStep, maxExtraWidth);
+        fit.height = heightAt(fit.extraWidth);
+    }
+
+    return fit;
+}
+
 std::vector<std::string> GameplayHudCommon::wrapHudTextToWidth(
     const GameplayHudFontData &font,
     const std::string &text,

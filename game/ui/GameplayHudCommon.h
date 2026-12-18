@@ -361,6 +361,18 @@ public:
         const GameplayHudFontData &font,
         const std::string &text,
         float maxWidth);
+    struct PopupFit
+    {
+        float extraWidth = 0.0f;
+        float height = 0.0f;
+    };
+    // The least width to add to a popup, in steps, so that its wrapped text is no taller than `availableHeight`; all
+    // of `maxExtraWidth` when even that is too tall. `heightAt` wraps the text at an added width, and its last call is
+    // for the returned one.
+    static PopupFit widenPopupToFit(
+        float availableHeight,
+        float maxExtraWidth,
+        const std::function<float(float)> &heightAt);
     static void renderHudFontLayer(
         const GameplayHudFontData &font,
         const GameplayHudFontLayer &layer,

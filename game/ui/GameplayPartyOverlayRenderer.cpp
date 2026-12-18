@@ -7539,29 +7539,23 @@ void GameplayPartyOverlayRenderer::renderCharacterInspectOverlay(GameplayScreenR
     const float bodyWidthScaled =
         std::max(0.0f, bodyRectForSizing.width - std::abs(pBodyLayout->textPadX * popupScale) * 2.0f);
     const float bodyWidth = std::max(0.0f, bodyWidthScaled / std::max(1.0f, popupScale));
-    const std::vector<std::string> bodyLines =
-        pBodyFont != nullptr
-            ? context.wrapHudTextToWidth(*pBodyFont, overlay.body, bodyWidth)
-            : std::vector<std::string>{overlay.body};
-    const float bodyHeight = bodyLines.empty() ? bodyLineHeight : bodyLineHeight * static_cast<float>(bodyLines.size());
     const bool showNormal = overlay.normal.visible && !overlay.normal.text.empty();
     const bool showExpert = overlay.expert.visible && !overlay.expert.text.empty();
     const bool showMaster = overlay.master.visible && !overlay.master.text.empty();
     const bool showGrandmaster = overlay.grandmaster.visible && !overlay.grandmaster.text.empty();
     const bool showSkillBonus = overlay.skillBonus > 0;
     // The rules' footer (MAW's trainer hint) closes the popup in the body's font, colour codes and all.
-    const std::vector<std::string> footerLines = overlay.footer.empty()
-        ? std::vector<std::string>{}
-        : pBodyFont != nullptr ? context.wrapHudTextToWidth(*pBodyFont, overlay.footer, bodyWidth)
-                               : std::vector<std::string>{overlay.footer};
-    const float footerHeight = bodyLineHeight * static_cast<float>(footerLines.size());
+    std::vector<std::string> footerLines;
     static constexpr float CharacterInspectBodyToRowsGap = 10.0f;
     static constexpr float CharacterInspectRowGap = 2.0f;
     static constexpr float CharacterInspectSkillBonusGap = 10.0f;
     static constexpr float CharacterInspectBottomPadding = 15.0f;
 
     const auto resolveWrappedMasteryLines =
-        [&context, popupScale](const GameplayScreenRuntime::HudLayoutElement &layout, const std::string &text) -> std::vector<std::string>
+        [&context, popupScale](
+            const GameplayScreenRuntime::HudLayoutElement &layout,
+            const std::string &text,
+            float extraWidth) -> std::vector<std::string>
         {
             const std::optional<GameplayScreenRuntime::HudFontHandle> font = context.findHudFont(layout.fontName);
             const GameplayScreenRuntime::HudFontHandle *pFont = font ? &*font : nullptr;
@@ -7572,7 +7566,7 @@ void GameplayPartyOverlayRenderer::renderCharacterInspectOverlay(GameplayScreenR
             }
 
             const float maxWidthScaled =
-                std::max(0.0f, layout.width * popupScale - std::abs(layout.textPadX * popupScale) * 2.0f);
+                std::max(0.0f, (layout.width + extraWidth - std::abs(layout.textPadX) * 2.0f) * popupScale);
             const float maxWidth = std::max(0.0f, maxWidthScaled / std::max(1.0f, popupScale));
             return context.wrapHudTextToWidth(*pFont, text, maxWidth);
         };
@@ -7587,61 +7581,86 @@ void GameplayPartyOverlayRenderer::renderCharacterInspectOverlay(GameplayScreenR
             return std::max(lineHeight, lineHeight * static_cast<float>(std::max<size_t>(1, lines.size())));
         };
 
-    const std::vector<std::string> normalLines =
-        showNormal ? resolveWrappedMasteryLines(*pNormalLayout, overlay.normal.text) : std::vector<std::string>{};
-    const std::vector<std::string> expertLines =
-        showExpert ? resolveWrappedMasteryLines(*pExpertLayout, overlay.expert.text) : std::vector<std::string>{};
-    const std::vector<std::string> masterLines =
-        showMaster ? resolveWrappedMasteryLines(*pMasterLayout, overlay.master.text) : std::vector<std::string>{};
-    const std::vector<std::string> grandmasterLines =
-        showGrandmaster
-            ? resolveWrappedMasteryLines(*pGrandmasterLayout, overlay.grandmaster.text)
-            : std::vector<std::string>{};
     const std::string skillBonusText =
         showSkillBonus ? Engine::tr("Skill bonus: +{bonus}", {{"bonus", overlay.skillBonus}}) : "";
-    const std::vector<std::string> skillBonusLines =
-        showSkillBonus ? resolveWrappedMasteryLines(*pSkillBonusLayout, skillBonusText) : std::vector<std::string>{};
-    float masteryHeight = 0.0f;
+    std::vector<std::string> bodyLines;
+    std::vector<std::string> normalLines;
+    std::vector<std::string> expertLines;
+    std::vector<std::string> masterLines;
+    std::vector<std::string> grandmasterLines;
+    std::vector<std::string> skillBonusLines;
+    float bodyHeight = 0.0f;
     bool hasAnyMasteryRows = false;
 
-    for (const auto &[showRow, pLayout, pLines] : {
-             std::tuple<bool, const GameplayScreenRuntime::HudLayoutElement *, const std::vector<std::string> *>{
-                 showNormal, pNormalLayout, &normalLines},
-             std::tuple<bool, const GameplayScreenRuntime::HudLayoutElement *, const std::vector<std::string> *>{
-                 showExpert, pExpertLayout, &expertLines},
-             std::tuple<bool, const GameplayScreenRuntime::HudLayoutElement *, const std::vector<std::string> *>{
-                 showMaster, pMasterLayout, &masterLines},
-             std::tuple<bool, const GameplayScreenRuntime::HudLayoutElement *, const std::vector<std::string> *>{
-                 showGrandmaster, pGrandmasterLayout, &grandmasterLines},
-             std::tuple<bool, const GameplayScreenRuntime::HudLayoutElement *, const std::vector<std::string> *>{
-                 showSkillBonus, pSkillBonusLayout, &skillBonusLines}})
+    struct Row
     {
-        if (!showRow)
+        bool shown = false;
+        const GameplayScreenRuntime::HudLayoutElement *pLayout = nullptr;
+        const std::string &text;
+        std::vector<std::string> &lines;
+    };
+
+    const std::array<Row, 5> rows = {{
+        {showNormal, pNormalLayout, overlay.normal.text, normalLines},
+        {showExpert, pExpertLayout, overlay.expert.text, expertLines},
+        {showMaster, pMasterLayout, overlay.master.text, masterLines},
+        {showGrandmaster, pGrandmasterLayout, overlay.grandmaster.text, grandmasterLines},
+        {showSkillBonus, pSkillBonusLayout, skillBonusText, skillBonusLines}}};
+
+    const auto wrapBodyText =
+        [&context, pBodyFont](const std::string &text, float textWidth) -> std::vector<std::string>
         {
-            continue;
-        }
+            return pBodyFont != nullptr
+                ? context.wrapHudTextToWidth(*pBodyFont, text, textWidth)
+                : std::vector<std::string>{text};
+        };
 
-        if (hasAnyMasteryRows)
+    // Wraps every text for a popup this much wider than its layout and returns the popup's height.
+    const auto heightAt =
+        [&](float extraWidth) -> float
         {
-            masteryHeight += (pLayout == pSkillBonusLayout
-                ? CharacterInspectSkillBonusGap
-                : CharacterInspectRowGap) * popupScale;
-        }
+            bodyLines = wrapBodyText(overlay.body, bodyWidth + extraWidth);
+            bodyHeight = bodyLineHeight * static_cast<float>(std::max<size_t>(1, bodyLines.size()));
+            footerLines = overlay.footer.empty()
+                ? std::vector<std::string>{}
+                : wrapBodyText(overlay.footer, bodyWidth + extraWidth);
+            float masteryHeight = 0.0f;
+            hasAnyMasteryRows = false;
 
-        masteryHeight += masteryRowHeight(*pLayout, *pLines);
-        hasAnyMasteryRows = true;
-    }
+            for (const Row &row : rows)
+            {
+                if (!row.shown)
+                {
+                    continue;
+                }
 
-    const float rootWidth = provisionalRoot.width;
-    const float rootHeight =
-        bodyRectForSizing.y
-        + bodyHeight
-        + (hasAnyMasteryRows ? CharacterInspectBodyToRowsGap * popupScale + masteryHeight : 0.0f)
-        + (footerLines.empty() ? 0.0f
-                               : (hasAnyMasteryRows ? CharacterInspectSkillBonusGap : CharacterInspectBodyToRowsGap)
-                    * popupScale
-                + footerHeight)
-        + CharacterInspectBottomPadding * popupScale;
+                if (hasAnyMasteryRows)
+                {
+                    masteryHeight += (row.pLayout == pSkillBonusLayout
+                        ? CharacterInspectSkillBonusGap
+                        : CharacterInspectRowGap) * popupScale;
+                }
+
+                row.lines = resolveWrappedMasteryLines(*row.pLayout, row.text, extraWidth);
+                masteryHeight += masteryRowHeight(*row.pLayout, row.lines);
+                hasAnyMasteryRows = true;
+            }
+
+            return bodyRectForSizing.y
+                + bodyHeight
+                + (hasAnyMasteryRows ? CharacterInspectBodyToRowsGap * popupScale + masteryHeight : 0.0f)
+                + (footerLines.empty() ? 0.0f
+                                       : (hasAnyMasteryRows ? CharacterInspectSkillBonusGap
+                                                            : CharacterInspectBodyToRowsGap)
+                            * popupScale
+                        + bodyLineHeight * static_cast<float>(footerLines.size()))
+                + CharacterInspectBottomPadding * popupScale;
+        };
+
+    const GameplayHudCommon::PopupFit fit = GameplayHudCommon::widenPopupToFit(
+        uiViewport.height, uiViewport.width / popupScale - pRootLayout->width, heightAt);
+    const float rootWidth = provisionalRoot.width + fit.extraWidth * popupScale;
+    const float rootHeight = fit.height;
     const float popupGap = 12.0f * popupScale;
     float rootX = overlay.sourceX + overlay.sourceWidth + popupGap;
 
@@ -7650,9 +7669,10 @@ void GameplayPartyOverlayRenderer::renderCharacterInspectOverlay(GameplayScreenR
         rootX = overlay.sourceX - rootWidth - popupGap;
     }
 
-    rootX = std::clamp(rootX, uiViewport.x, uiViewport.x + uiViewport.width - rootWidth);
+    rootX = std::max(uiViewport.x, std::min(rootX, uiViewport.x + uiViewport.width - rootWidth));
     float rootY = overlay.sourceY + (overlay.sourceHeight - rootHeight) * 0.5f;
-    rootY = std::clamp(rootY, uiViewport.y, uiViewport.y + uiViewport.height - rootHeight);
+    // A text too tall even at the full width keeps its title on the screen.
+    rootY = std::max(uiViewport.y, std::min(rootY, uiViewport.y + uiViewport.height - rootHeight));
     const GameplayScreenRuntime::ResolvedHudLayoutElement rootRect = {
         std::round(rootX),
         std::round(rootY),
@@ -8050,18 +8070,16 @@ void GameplayPartyOverlayRenderer::renderSpellInspectOverlay(GameplayScreenRunti
     const float bodyWidthScaled =
         std::max(0.0f, bodyRectForSizing.width - std::abs(pBodyLayout->textPadX * popupScale) * 2.0f);
     const float bodyWidth = std::max(0.0f, bodyWidthScaled / std::max(1.0f, popupScale));
-    const std::vector<std::string> bodyLines =
-        pBodyFont != nullptr
-            ? context.wrapHudTextToWidth(*pBodyFont, overlay.body, bodyWidth)
-            : std::vector<std::string>{overlay.body};
-    const float bodyHeight = bodyLines.empty() ? bodyLineHeight : bodyLineHeight * static_cast<float>(bodyLines.size());
     static constexpr float SpellInspectBodyToRowsGap = 10.0f;
     static constexpr float SpellInspectRowGap = 2.0f;
     static constexpr float SpellInspectDamageToRowsGap = 8.0f;
     static constexpr float SpellInspectBottomPadding = 15.0f;
 
     const auto resolveWrappedLines =
-        [&context, popupScale](const GameplayScreenRuntime::HudLayoutElement &layout, const std::string &text) -> std::vector<std::string>
+        [&context, popupScale](
+            const GameplayScreenRuntime::HudLayoutElement &layout,
+            const std::string &text,
+            float extraWidth) -> std::vector<std::string>
         {
             const std::optional<GameplayScreenRuntime::HudFontHandle> font = context.findHudFont(layout.fontName);
             const GameplayScreenRuntime::HudFontHandle *pFont = font ? &*font : nullptr;
@@ -8072,7 +8090,7 @@ void GameplayPartyOverlayRenderer::renderSpellInspectOverlay(GameplayScreenRunti
             }
 
             const float maxWidthScaled =
-                std::max(0.0f, layout.width * popupScale - std::abs(layout.textPadX * popupScale) * 2.0f);
+                std::max(0.0f, (layout.width + extraWidth - std::abs(layout.textPadX) * 2.0f) * popupScale);
             const float maxWidth = std::max(0.0f, maxWidthScaled / std::max(1.0f, popupScale));
             return context.wrapHudTextToWidth(*pFont, text, maxWidth);
         };
@@ -8091,14 +8109,6 @@ void GameplayPartyOverlayRenderer::renderSpellInspectOverlay(GameplayScreenRunti
     const bool showExpert = !overlay.expert.empty();
     const bool showMaster = !overlay.master.empty();
     const bool showGrandmaster = !overlay.grandmaster.empty();
-    const std::vector<std::string> normalLines =
-        showNormal ? resolveWrappedLines(*pNormalLayout, overlay.normal) : std::vector<std::string>{};
-    const std::vector<std::string> expertLines =
-        showExpert ? resolveWrappedLines(*pExpertLayout, overlay.expert) : std::vector<std::string>{};
-    const std::vector<std::string> masterLines =
-        showMaster ? resolveWrappedLines(*pMasterLayout, overlay.master) : std::vector<std::string>{};
-    const std::vector<std::string> grandmasterLines =
-        showGrandmaster ? resolveWrappedLines(*pGrandmasterLayout, overlay.grandmaster) : std::vector<std::string>{};
     // A spell with its own cooldown (spells.txt, SpellCooldowns.h) names it under the damage, and while it runs the
     // active member's seconds left, read each frame so they count down with the popup open.
     std::string cooldownText;
@@ -8118,52 +8128,79 @@ void GameplayPartyOverlayRenderer::renderSpellInspectOverlay(GameplayScreenRunti
     }
 
     const bool showDamage = pDamageLayout != nullptr && (!overlay.damage.empty() || !cooldownText.empty());
-    std::vector<std::string> damageLines = showDamage && !overlay.damage.empty()
-        ? resolveWrappedLines(*pDamageLayout, overlay.damage) : std::vector<std::string>{};
+    std::vector<std::string> bodyLines;
+    std::vector<std::string> damageLines;
+    std::vector<std::string> normalLines;
+    std::vector<std::string> expertLines;
+    std::vector<std::string> masterLines;
+    std::vector<std::string> grandmasterLines;
+    float bodyHeight = 0.0f;
 
-    if (showDamage && !cooldownText.empty())
+    struct Row
     {
-        for (const std::string &line : resolveWrappedLines(*pDamageLayout, cooldownText))
+        const GameplayScreenRuntime::HudLayoutElement *pLayout = nullptr;
+        const std::string &text;
+        std::vector<std::string> &lines;
+    };
+
+    const std::array<Row, 4> rows = {{
+        {pNormalLayout, overlay.normal, normalLines},
+        {pExpertLayout, overlay.expert, expertLines},
+        {pMasterLayout, overlay.master, masterLines},
+        {pGrandmasterLayout, overlay.grandmaster, grandmasterLines}}};
+
+    // Wraps every text for a popup this much wider than its layout and returns the popup's height.
+    const auto heightAt =
+        [&](float extraWidth) -> float
         {
-            damageLines.push_back(line);
-        }
-    }
-    float rowsHeight = showDamage ? rowHeight(*pDamageLayout, damageLines) : 0.0f;
-    bool hasRows = showDamage;
-    bool hasMasteryRows = false;
+            bodyLines = pBodyFont != nullptr
+                ? context.wrapHudTextToWidth(*pBodyFont, overlay.body, bodyWidth + extraWidth)
+                : std::vector<std::string>{overlay.body};
+            bodyHeight = bodyLineHeight * static_cast<float>(std::max<size_t>(1, bodyLines.size()));
+            damageLines.clear();
 
-    for (const auto &[showRow, pLayout, pLines] : {
-             std::tuple<bool, const GameplayScreenRuntime::HudLayoutElement *, const std::vector<std::string> *>{
-                 showNormal, pNormalLayout, &normalLines},
-             std::tuple<bool, const GameplayScreenRuntime::HudLayoutElement *, const std::vector<std::string> *>{
-                 showExpert, pExpertLayout, &expertLines},
-             std::tuple<bool, const GameplayScreenRuntime::HudLayoutElement *, const std::vector<std::string> *>{
-                 showMaster, pMasterLayout, &masterLines},
-             std::tuple<bool, const GameplayScreenRuntime::HudLayoutElement *, const std::vector<std::string> *>{
-                 showGrandmaster, pGrandmasterLayout, &grandmasterLines}})
-    {
-        if (!showRow)
-        {
-            continue;
-        }
+            for (const std::string *pText : std::initializer_list<const std::string *>{&overlay.damage, &cooldownText})
+            {
+                if (showDamage && !pText->empty())
+                {
+                    const std::vector<std::string> lines = resolveWrappedLines(*pDamageLayout, *pText, extraWidth);
+                    damageLines.insert(damageLines.end(), lines.begin(), lines.end());
+                }
+            }
 
-        if (hasRows)
-        {
-            rowsHeight += (showDamage && !hasMasteryRows ? SpellInspectDamageToRowsGap : SpellInspectRowGap)
-                * popupScale;
-        }
+            float rowsHeight = showDamage ? rowHeight(*pDamageLayout, damageLines) : 0.0f;
+            bool hasRows = showDamage;
+            bool hasMasteryRows = false;
 
-        rowsHeight += rowHeight(*pLayout, *pLines);
-        hasRows = true;
-        hasMasteryRows = true;
-    }
+            for (const Row &row : rows)
+            {
+                if (row.text.empty())
+                {
+                    continue;
+                }
 
-    const float rootWidth = provisionalRoot.width;
-    const float rootHeight =
-        bodyRectForSizing.y
-        + bodyHeight
-        + (hasRows ? SpellInspectBodyToRowsGap * popupScale + rowsHeight : 0.0f)
-        + SpellInspectBottomPadding * popupScale;
+                if (hasRows)
+                {
+                    rowsHeight += (showDamage && !hasMasteryRows ? SpellInspectDamageToRowsGap : SpellInspectRowGap)
+                        * popupScale;
+                }
+
+                row.lines = resolveWrappedLines(*row.pLayout, row.text, extraWidth);
+                rowsHeight += rowHeight(*row.pLayout, row.lines);
+                hasRows = true;
+                hasMasteryRows = true;
+            }
+
+            return bodyRectForSizing.y
+                + bodyHeight
+                + (hasRows ? SpellInspectBodyToRowsGap * popupScale + rowsHeight : 0.0f)
+                + SpellInspectBottomPadding * popupScale;
+        };
+
+    const GameplayHudCommon::PopupFit fit = GameplayHudCommon::widenPopupToFit(
+        uiViewport.height, uiViewport.width / popupScale - pRootLayout->width, heightAt);
+    const float rootWidth = provisionalRoot.width + fit.extraWidth * popupScale;
+    const float rootHeight = fit.height;
     const float popupGap = 12.0f * popupScale;
     float rootX = overlay.sourceX + overlay.sourceWidth + popupGap;
 
@@ -8172,9 +8209,10 @@ void GameplayPartyOverlayRenderer::renderSpellInspectOverlay(GameplayScreenRunti
         rootX = overlay.sourceX - rootWidth - popupGap;
     }
 
-    rootX = std::clamp(rootX, uiViewport.x, uiViewport.x + uiViewport.width - rootWidth);
+    rootX = std::max(uiViewport.x, std::min(rootX, uiViewport.x + uiViewport.width - rootWidth));
     float rootY = overlay.sourceY + (overlay.sourceHeight - rootHeight) * 0.5f;
-    rootY = std::clamp(rootY, uiViewport.y, uiViewport.y + uiViewport.height - rootHeight);
+    // A text too tall even at the full width keeps its title on the screen.
+    rootY = std::max(uiViewport.y, std::min(rootY, uiViewport.y + uiViewport.height - rootHeight));
     const GameplayScreenRuntime::ResolvedHudLayoutElement rootRect = {
         std::round(rootX),
         std::round(rootY),
@@ -9822,6 +9860,9 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             || (canonicalSkillName(pMainHandItem->skillGroup) == "Spear" && spearMastery < SkillMastery::Master));
     const bool offHandWeaponGripAbove =
         pOffHandItem != nullptr && pOffHandItem->equipStat != "Shield";
+    // An empty left hand hangs at the side as the arm behind a shield does (MM8's picture for it). The table's "open"
+    // arm reaches for a two-handed weapon and would leave the hand behind a skirt.
+    const bool leftHandHangs = pOffHandItem != nullptr ? !offHandWeaponGripAbove : !leftHandDisabled;
     std::optional<NativePaperdollComposite> nativePaperdollComposite;
     std::optional<GameplayResolvedHudLayoutElement> nativePaperdollResolved;
     std::optional<GameplayHudTextureHandle> cachedPaperdollTexture;
@@ -9872,7 +9913,6 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             appendSignatureText(pCharacterDollEntry->bodyAsset);
             appendSignatureText(pCharacterDollEntry->leftHandClosedAsset);
             appendSignatureText(pCharacterDollEntry->leftHandHoldAsset);
-            appendSignatureText(pCharacterDollEntry->leftHandOpenAsset);
             appendSignatureText(pCharacterDollEntry->rightHandFingersAsset);
             appendSignatureText(pCharacterDollEntry->rightHandOpenAsset);
             appendSignatureText(pCharacterDollEntry->rightHandHoldAsset);
@@ -10038,22 +10078,12 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
 
                     if (normalizedLayoutId == "characterdolllefthand")
                     {
-                        if (pOffHandItem != nullptr)
-                        {
-                            if (pOffHandItem->equipStat == "Shield")
-                            {
-                                compositeHudLayer(
-                                    pCharacterDollEntry->leftHandClosedAsset,
-                                    pCharacterDollType->leftHandClosedX,
-                                    pCharacterDollType->leftHandClosedY);
-                            }
-                        }
-                        else if (!leftHandDisabled)
+                        if (leftHandHangs)
                         {
                             compositeHudLayer(
-                                pCharacterDollEntry->leftHandOpenAsset,
-                                pCharacterDollType->leftHandFingersX,
-                                pCharacterDollType->leftHandFingersY);
+                                pCharacterDollEntry->leftHandClosedAsset,
+                                pCharacterDollType->leftHandClosedX,
+                                pCharacterDollType->leftHandClosedY);
                         }
 
                         continue;
@@ -10855,30 +10885,14 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                 continue;
             }
 
-            if (pOffHandItem != nullptr)
-            {
-                if (pOffHandItem->equipStat == "Shield")
-                {
-                    submitCharacterDollLayer(
-                        *pLayout,
-                        *resolved,
-                        pCharacterDollEntry->leftHandClosedAsset,
-                        pCharacterDollType->leftHandClosedX,
-                        pCharacterDollType->leftHandClosedY);
-                }
-            }
-            else if (leftHandDisabled)
-            {
-                continue;
-            }
-            else
+            if (leftHandHangs)
             {
                 submitCharacterDollLayer(
                     *pLayout,
                     *resolved,
-                    pCharacterDollEntry->leftHandOpenAsset,
-                    pCharacterDollType->leftHandFingersX,
-                    pCharacterDollType->leftHandFingersY);
+                    pCharacterDollEntry->leftHandClosedAsset,
+                    pCharacterDollType->leftHandClosedX,
+                    pCharacterDollType->leftHandClosedY);
             }
 
             continue;

@@ -1678,7 +1678,7 @@ std::optional<MenuScreenBase::TexturePixelsBgra> NewGameScreen::buildCreationPre
 
     if (pDollType != nullptr)
     {
-        compositeLayer(entry.leftHandOpenAsset, pDollType->leftHandFingersX, pDollType->leftHandFingersY);
+        compositeLayer(entry.leftHandClosedAsset, pDollType->leftHandClosedX, pDollType->leftHandClosedY);
         compositeLayer(entry.rightHandOpenAsset, pDollType->rightHandOpenX, pDollType->rightHandOpenY);
     }
 

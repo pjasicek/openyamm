@@ -870,3 +870,33 @@ TEST_CASE("a texture's opaque bounds are measured once, in logical pixels, and k
         CHECK(maxY == 1);
     }
 }
+
+TEST_CASE("a popup too tall for the screen widens only as far as its text needs")
+{
+    std::vector<float> asked;
+    // 12000 square units of text: the wider the popup, the shorter.
+    const auto heightAt = [&asked](float extraWidth)
+    {
+        asked.push_back(extraWidth);
+        return 12000.0f / (100.0f + extraWidth);
+    };
+
+    GameplayHudCommon::PopupFit fit = GameplayHudCommon::widenPopupToFit(120.0f, 90.0f, heightAt);
+    CHECK_EQ(fit.extraWidth, 0.0f);
+    CHECK_EQ(fit.height, 120.0f);
+    CHECK_EQ(asked.size(), 1);
+
+    fit = GameplayHudCommon::widenPopupToFit(90.0f, 90.0f, heightAt);
+    CHECK_EQ(fit.extraWidth, 40.0f);
+    CHECK(fit.height <= 90.0f);
+    CHECK_EQ(asked.back(), fit.extraWidth);
+
+    // Too tall at any width: the whole width, and no search past it.
+    fit = GameplayHudCommon::widenPopupToFit(10.0f, 90.0f, heightAt);
+    CHECK_EQ(fit.extraWidth, 90.0f);
+    CHECK_EQ(asked.back(), 90.0f);
+
+    // A popup already wider than the screen stays as it is.
+    fit = GameplayHudCommon::widenPopupToFit(10.0f, -5.0f, heightAt);
+    CHECK_EQ(fit.extraWidth, 0.0f);
+}
