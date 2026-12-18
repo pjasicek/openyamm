@@ -48,12 +48,12 @@ questions:
     q: What does my castle do for me?
     answer:
       - "Once the Dwarf King's engineer has rebuilt [Castle Harmondale](#map-7d29), resting there costs no food, and the throne room is where each chapter's ambassadors wait for you. After you pass your path's test (the Walls of Mist or the Breeding Zone), your new allies extend the castle: an upper floor and a cellar with gift chests, artisans' shops in the entry hall, and an old dungeon. The Butler's 'Castle Upgrade' topic tells you when it is done."
-      - "The water in the castle courtyard and the pedestal beside the castle in Harmondale open dimensional travel to the other continents (next question)."
+      - "The pedestal beside the castle in Harmondale opens dimensional travel to the other continents (next question)."
   - id: continents
     short: Other continents
     q: Can I travel to Enroth, Jadame and the other worlds?
     answer:
-      - "Yes, OpenYAMM plays the merged game. The dimensional travel pedestal just north-east of Castle Harmondale's door, and the water in the castle's courtyard, open a screen with one portal per continent. Enroth lands you in New Sorpigal and Jadame in Ravenshore (Dagger Wound Island before you have reached Ravenshore). The other continents' pedestals bring you back to Harmondale, or to Emerald Island before the hunt is won."
+      - "Yes, OpenYAMM plays the merged game. The dimensional travel pedestal just north-east of Castle Harmondale's door opens a screen with one portal per continent. Enroth lands you in New Sorpigal and Jadame in Ravenshore (Dagger Wound Island before you have reached Ravenshore). The other continents' pedestals bring you back to Harmondale, or to Emerald Island before the hunt is won."
       - "Quests, teachers and shops stay with their own continent; your party, skills, items and gold travel with you. The MM6 Enroth and MM8 Jadame books cover the other continents."
   - id: merged
     short: What is different

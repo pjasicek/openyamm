@@ -4390,38 +4390,56 @@ TEST_CASE("mm7 global mmmerge arcomage requires deck")
     CHECK_FALSE(allowedContext.statusText.has_value());
 }
 
-TEST_CASE("dimensional travel fountains keep their own effects and need no quest")
+TEST_CASE("town fountains keep their own effects and only the pedestals open dimensional travel")
 {
-    // MMerge's travel fountains, without its Verdant quest gate (Verdant removed, the fountains kept: the user,
-    // 2026-11-09).
-    const OpenYAMM::Tests::RegressionMapLoader &mapLoader = requireRegressionMapLoader();
+    // MMerge's travel on the fountains was removed on 2026-12-18 (the user): the towns' pedestals (1777) have it.
     std::string error;
+    OpenYAMM::Game::EventRuntime eventRuntime = {};
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> ravenshoreProgram =
         loadMm8MapOverlayProgram(OPENYAMM_SOURCE_DIR, "out02", "out02_mmmerge", error);
     REQUIRE_MESSAGE(ravenshoreProgram.has_value(), error.c_str());
     CHECK_EQ(ravenshoreProgram->getHint(104).value_or(""), "Drink from the fountain");
-    OpenYAMM::Game::EventRuntime eventRuntime = {};
 
-    // Ravenshore's fountain keeps MM8's Town Portal and 200 gold twice to a poor party, and opens the travel.
+    // Ravenshore's fountain: MM8's Town Portal, and 200 gold twice to a poor party.
     OpenYAMM::Game::Party poorParty = makeScriptedRegressionParty();
-    OpenYAMM::Game::EventRuntimeState fountainState = {};
+    OpenYAMM::Game::EventRuntimeState ravenshoreState = {};
     for (int expectedGold : {200, 200, 0})
     {
         poorParty.addGold(-poorParty.gold());
-        fountainState.pendingDimensionDoorOverlay = false;
-        REQUIRE(eventRuntime.executeEventById(ravenshoreProgram, std::nullopt, 104, fountainState, &poorParty));
+        REQUIRE(eventRuntime.executeEventById(ravenshoreProgram, std::nullopt, 104, ravenshoreState, &poorParty));
         CHECK(poorParty.campaign().hasQuestBit(302));
-        CHECK(fountainState.pendingDimensionDoorOverlay);
+        CHECK_FALSE(ravenshoreState.pendingDimensionDoorOverlay);
         CHECK_EQ(poorParty.gold(), expectedGold);
     }
-    CHECK_EQ(fountainState.mapVars[29], 2);
+    REQUIRE(eventRuntime.executeEventById(ravenshoreProgram, std::nullopt, 1777, ravenshoreState, &poorParty));
+    CHECK(ravenshoreState.pendingDimensionDoorOverlay);
 
-    // Its pedestal (1777, worlds/mm8/maps/out02_dimensional_travel.scene.yml) travels too.
-    OpenYAMM::Game::Party pedestalParty = makeScriptedRegressionParty();
-    OpenYAMM::Game::EventRuntimeState pedestalState = {};
-    REQUIRE(eventRuntime.executeEventById(ravenshoreProgram, std::nullopt, 1777, pedestalState, &pedestalParty));
-    CHECK(pedestalState.pendingDimensionDoorOverlay);
+    // New Sorpigal's northwest fountain: MM6's 5 spell points while its charges last.
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> sorpigalProgram =
+        loadMm6MapOverlayProgram(OPENYAMM_SOURCE_DIR, "oute3", "oute3_mmmerge", error);
+    REQUIRE_MESSAGE(sorpigalProgram.has_value(), error.c_str());
+    OpenYAMM::Game::Party sorpigalParty = makeScriptedRegressionParty();
+    REQUIRE(sorpigalParty.member(0) != nullptr);
+    sorpigalParty.member(0)->maxSpellPoints = 50;
+    sorpigalParty.member(0)->spellPoints = 0;
+    OpenYAMM::Game::EventRuntimeState sorpigalState = {};
+    sorpigalState.mapVars[52] = 1;
+    for (int drink = 0; drink < 2; ++drink)
+    {
+        REQUIRE(eventRuntime.executeEventById(sorpigalProgram, std::nullopt, 140, sorpigalState, &sorpigalParty));
+        CHECK_EQ(sorpigalParty.member(0)->spellPoints, 5);
+        CHECK_EQ(sorpigalState.mapVars[52], 0);
+        CHECK_FALSE(sorpigalState.pendingDimensionDoorOverlay);
+    }
+    REQUIRE(eventRuntime.executeEventById(sorpigalProgram, std::nullopt, 1777, sorpigalState, &sorpigalParty));
+    CHECK(sorpigalState.pendingDimensionDoorOverlay);
 
+    // Castle Harmondale's courtyard water is plain water again; the pedestal outside the castle travels.
+    const std::optional<OpenYAMM::Game::ScriptedEventProgram> castleProgram =
+        loadMm7MapOverlayProgram(OPENYAMM_SOURCE_DIR, "7d29", "7d29_mmmerge", error);
+    REQUIRE_MESSAGE(castleProgram.has_value(), error.c_str());
+    CHECK_FALSE(castleProgram->hasEvent(65031));
+    const OpenYAMM::Tests::RegressionMapLoader &mapLoader = requireRegressionMapLoader();
     const OpenYAMM::Game::MapAssetInfo *pCastle = loadCachedIndoorMapWithCompanionOptions(
         mapLoader.assetFileSystem,
         mapLoader.gameDataLoader,
@@ -4430,40 +4448,13 @@ TEST_CASE("dimensional travel fountains keep their own effects and need no quest
         OpenYAMM::Game::MapCompanionLoadOptions{.allowSceneYml = true, .allowLegacyCompanion = true});
     REQUIRE(pCastle != nullptr);
     REQUIRE(pCastle->indoorMapData.has_value());
-    REQUIRE(pCastle->indoorMapDeltaData.has_value());
-    const std::optional<OpenYAMM::Game::ScriptedEventProgram> castleProgram =
-        loadMm7MapOverlayProgram(OPENYAMM_SOURCE_DIR, "7d29", "7d29_mmmerge", error);
-    REQUIRE_MESSAGE(castleProgram.has_value(), error.c_str());
-
     for (size_t faceIndex : {1668, 1669, 1689, 1697, 4669, 4670})
     {
         const OpenYAMM::Game::IndoorFace &face = pCastle->indoorMapData->faces.at(faceIndex);
-        CHECK_EQ(face.cogNumber, 65031u);
-        CHECK_EQ(face.cogTriggered, 65031u);
         CHECK_EQ(face.textureName, "7wtrtyl");
+        CHECK_EQ(face.cogTriggered, 0u);
         CHECK(OpenYAMM::Game::hasFaceAttribute(face.attributes, OpenYAMM::Game::FaceAttribute::Fluid));
-        CHECK(OpenYAMM::Game::hasFaceAttribute(face.attributes, OpenYAMM::Game::FaceAttribute::Clickable));
-        CHECK_FALSE(OpenYAMM::Game::hasFaceAttribute(face.attributes, OpenYAMM::Game::FaceAttribute::HasHint));
-    }
-    CHECK_EQ(pCastle->indoorMapData->faces.at(4229).cogTriggered, 0u);
-    CHECK_EQ(pCastle->indoorMapData->faces.at(4234).cogTriggered, 0u);
-
-    // Castle Harmondale's courtyard water travels whether the castle is restored or not, with no quest.
-    for (bool restored : {false, true})
-    {
-        OpenYAMM::Game::Party castleParty = makeScriptedRegressionParty();
-        castleParty.campaign().setQuestBit(610, restored);
-        OpenYAMM::Game::EventRuntimeState castleState = {};
-        REQUIRE(eventRuntime.buildOnLoadState(
-            castleProgram, std::nullopt, pCastle->indoorMapDeltaData, castleState, &castleParty));
-        CHECK(castleParty.campaign().hasQuestBit(718));
-        CHECK(OpenYAMM::Game::hasFaceAttribute(
-            castleState.facetSetMasks.at(65031), OpenYAMM::Game::FaceAttribute::Clickable));
-        CHECK_FALSE(castleState.textureOverrides.contains(65031));
-        REQUIRE(eventRuntime.executeEventById(
-            castleProgram, std::nullopt, 65031, castleState, &castleParty));
-        CHECK(castleState.pendingDimensionDoorOverlay);
-        CHECK(castleParty.campaign().hasQuestBit(718));
+        CHECK_FALSE(OpenYAMM::Game::hasFaceAttribute(face.attributes, OpenYAMM::Game::FaceAttribute::Clickable));
     }
 }
 
@@ -7460,7 +7451,7 @@ TEST_CASE("mm6 outc2 overlay ports council and temple local fixes")
     CHECK_EQ(restoredTempleState.pendingDialogueContext->sourceId, 326u);
 }
 
-TEST_CASE("mm6 oute3 overlay: the fountain and the pedestal travel, the volcano erupts")
+TEST_CASE("mm6 oute3 overlay: the pedestal travels, the fountain does not, the volcano erupts")
 {
     const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
     const std::optional<std::string> supportLua =
@@ -7489,8 +7480,8 @@ TEST_CASE("mm6 oute3 overlay: the fountain and the pedestal travel, the volcano 
 
     OpenYAMM::Game::EventRuntime eventRuntime = {};
     OpenYAMM::Game::Party party = makeScriptedRegressionParty();
-    // The northwest fountain (event 140) and the pedestal (1777, worlds/mm6/maps/oute3_dimensional_travel.scene.yml)
-    // both open the dimensional travel, with no quest.
+    // The pedestal (1777, worlds/mm6/maps/oute3_dimensional_travel.scene.yml) opens the dimensional travel, with no
+    // quest; the northwest fountain (event 140) does not.
     OpenYAMM::Game::EventRuntimeState fountainState = {};
     REQUIRE(eventRuntime.executeEventById(
         localEventProgram,
@@ -7499,7 +7490,7 @@ TEST_CASE("mm6 oute3 overlay: the fountain and the pedestal travel, the volcano 
         fountainState,
         &party,
         nullptr));
-    CHECK(fountainState.pendingDimensionDoorOverlay);
+    CHECK_FALSE(fountainState.pendingDimensionDoorOverlay);
 
     OpenYAMM::Game::EventRuntimeState pedestalState = {};
     REQUIRE(eventRuntime.executeEventById(

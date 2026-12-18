@@ -33,7 +33,7 @@ questions:
     short: Other continents
     q: Can I travel to Enroth, Antagarich or Chedian?
     answer:
-      - "Yes. Drink from the fountain in [Ravenshore](#map-out02)'s town square: it also opens the dimensional travel screen, with a portal to each continent. A dimensional travel pedestal with a glowing orb stands in the north-east of Ravenshore's town and opens the same portals at any time."
+      - "Yes. A dimensional travel pedestal with a glowing orb stands in the north-east of [Ravenshore](#map-out02)'s town and opens a screen with a portal to each continent at any time."
       - "Jadame's own portal brings you back to Ravenshore once Dadeross' letter is delivered (to Blood Drop before that)."
   - id: training
     short: Training

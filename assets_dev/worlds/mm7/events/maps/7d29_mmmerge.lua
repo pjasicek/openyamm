@@ -1,17 +1,5 @@
 -- MMMerge supplement: Castle Harmondale local quest state.
 
--- The courtyard water (../../maps/7d29_dimension_travel.scene.yml) opens the dimensional travel, as in MMerge (without
--- its Verdant quest gate; the user, 2026-11-09).
-RegisterEvent(65031, "Dimensional travel", function()
-    evt.OpenDimensionDoor()
-end, "Dimensional travel")
-evt.meta.map.contextActions[65031] = {kind = "teleport", targetName = "Dimensional travel"}
-
-RegisterMapOnLoadEvent(65032, "Castle Harmondale dimensional travel water", function()
-    -- Saved face attributes also need the courtyard water's new click binding.
-    evt.SetFacetBit(65031, FaceAttribute.Clickable, true)
-end)
-
 AppendMapEvent(376, function()
     MM7.RemoveGolemFollowerIfConstructed()
 end)

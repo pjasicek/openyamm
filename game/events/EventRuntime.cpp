@@ -7540,7 +7540,7 @@ int luaSetMist(lua_State *pLuaState)
     return 0;
 }
 
-// evt.OpenDimensionDoor(): opens the four continents' portals (the towns' dimensional travel pedestals and fountains).
+// evt.OpenDimensionDoor(): opens the four continents' portals (the towns' dimensional travel pedestals).
 int luaOpenDimensionDoor(lua_State *pLuaState)
 {
     EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);

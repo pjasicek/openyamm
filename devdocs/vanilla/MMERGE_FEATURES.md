@@ -15,7 +15,7 @@ Ease: **D** data-driven (swap or empty a table), **H** hard-coded (needs a code 
 | Continents (tracking, change events) | `MapStats.cpp:679` sets `mergedContinentId`; fallback map-id ranges 0-61 / 62-136 / 137-203 in `GameplayDialogController.cpp:769-781` | `bolster_maps.txt` + hard-coded ranges | D/H |
 | Continent settings (reputation, followers, news, death map and movie, skies, loading screens) | `ReputationRuntime.cpp:57`, `EventDialogContent.cpp:263-295`, `GameApplication.cpp:1747, 11922`, `GameplayDialogController.cpp:1990` | `continent_settings.txt` (row 4 "Between time" is MMerge-only) | D |
 | Town Portal switch | `GameplayUiRuntime.cpp:133-146` picks the group by **map-id range**; loader `:680-715` | `town_portal_switch.txt` (`townport`, `Antagrich`, `TPEnroth`, `TPGlobal`) | D table, H selection |
-| Dimensional travel (Verdant, the connector stones, the Dimension Door scroll and MMerge's travel spots were removed on 2026-11-09) | `GameplayUiRuntime.cpp` (`TPGlobal`), opened by the towns' pedestals (`evt.OpenDimensionDoor`, event 1777 in New Sorpigal, Ravenshore and Harmondale; Sturmford City's 250) and MMerge's town fountains (oute3 140, out02 104, 7d29 65031), with no quest; the Town Portal continent buttons | world scene overlays `<map>_dimensional_travel.scene.yml`, `7d29_dimension_travel.scene.yml` | D, easy to gate |
+| Dimensional travel (Verdant, the connector stones, the Dimension Door scroll and MMerge's travel spots were removed on 2026-11-09, its town fountains on 2026-12-18) | `GameplayUiRuntime.cpp` (`TPGlobal`), opened by the towns' pedestals (`evt.OpenDimensionDoor`, event 1777 in New Sorpigal, Ravenshore and Harmondale; Sturmford City's 250), with no quest; the Town Portal continent buttons | world scene overlays `<map>_dimensional_travel.scene.yml` | D, easy to gate |
 | Outdoor travels (map-edge links) | `MapStats::applyMergedOutdoorTravels` (`MapStats.cpp:813`) | `outdoor_travels.txt`, including cross-world edges (`7out02` to `out11`, `out14`, `7out15`) | D |
 | Boats and stables | `HouseTable.cpp:1340-1390` | `house_rules.txt`, `transport_locations.txt` (QBit-gated cross-world rows, e.g. QBits 1192, 223, 610) | D |
 | Adaptive monster stats (bolster) | `game/gameplay/GameplayBolsterRuntime.cpp` (new spells, summons, replication at `:755-790`); setting `[features] bolster_monsters` | `bolster_maps.txt`, `bolster_monsters.txt`; `bolster_formulas.txt` is loaded but unused | D toggle, H formulas |
@@ -77,7 +77,7 @@ Ease: **D** data-driven (swap or empty a table), **H** hard-coded (needs a code 
 
 1. **Data swap** (a ruleset table override): continent settings, character selection, race skills, outdoor travels,
    house rules and transport, news topics, teacher autonotes, bolster off.
-2. **Small code gates:** skip `_mmmerge` overlays and the dimensional travel pedestals and fountains; hide the Town Portal
+2. **Small code gates:** skip `_mmmerge` overlays and the dimensional travel pedestals; hide the Town Portal
    continent buttons; choose Town Portal groups and continent ids by `worldId` instead of map-id ranges
    (`GameplayUiRuntime.cpp:133`, `GameplayDialogController.cpp:769`); filter bounty hunts by world; make monster
    stealing a ruleset rule.

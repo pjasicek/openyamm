@@ -550,7 +550,7 @@ def cluster_hits(hits: list[tuple], reach: float = 2048) -> list[list[tuple]]:
 def overlay_event_points(world: str, stem: str, file_name: str, outdoor: bool,
                          scene: dict) -> dict[int, list[tuple[float, float, float]]]:
     """Event positions the map's scene overlays add (`<stem>_<name>.scene.yml`: MMMerge's dimensional travel
-    pedestals, the courtyard water of Castle Harmondale): outdoor overlays place entities, indoor scenes and their
+    pedestals): outdoor overlays place entities, indoor scenes and their
     overlays give faces an event (`face_attribute_overrides` with `cog_triggered`)."""
     result: dict[int, list[tuple[float, float, float]]] = defaultdict(list)
     scenes = [scene] + [yaml.load(p.read_text(), Loader=yaml.CSafeLoader)

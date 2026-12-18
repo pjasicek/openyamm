@@ -195,7 +195,7 @@ TEST_CASE("inventory item use spell scroll prepares a master cast")
 
 TEST_CASE("inventory item use: the Dimension Door scroll and Verdant's connector stones do nothing")
 {
-    // Dimensional travel is the towns' pedestals and fountains and the Town Portal continent buttons (Verdant removed,
+    // Dimensional travel is the towns' pedestals and the Town Portal continent buttons (Verdant removed,
     // 2026-11-09): the scroll (a Gem item) and the stones are not usable: a use is refused and spends nothing.
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
     OpenYAMM::Game::Party party = makeRegressionParty(gameData);

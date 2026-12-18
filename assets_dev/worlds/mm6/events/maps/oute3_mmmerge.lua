@@ -20,12 +20,6 @@ ReplaceMapEvent(16, "New Sorpigal Coach Company", function()
     evt.EnterHouse(470)
 end, "New Sorpigal Coach Company")
 
--- The northwest fountain also opens the dimensional travel, as in MMerge (without its Verdant quest gate; the user,
--- 2026-11-09), besides the town's pedestal (event 1777).
-AppendMapEvent(140, function()
-    evt.OpenDimensionDoor()
-end)
-
 ReplaceMapEvent(220, "Volcano", function()
     MM6.RunNewSorpigalVolcanoSequence()
 end, "Volcano")
