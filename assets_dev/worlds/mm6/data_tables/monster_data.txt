@@ -1,0 +1,8 @@
+# MM6 world monsters (ids 12000-12999, worlds/mm6/world.yml idRanges.monsters): guard units for Enroth's towns.
+Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 2			    Spell Attack		    Spell Attack 2		Resistances										Misc
+#	Name	Picture	LVL	 HP 	AC	 EXP 	Treasure	Blood	Fly	Move	AI Type	Hst	Spd	Rec	Pref	Bonus	Type	Damage	Miss	Att%	Type	Damage	Miss	Use%	Spl,Mas,Skil	Use%	Spl,Mas,Skil	Fire	Air	Water	Earth	Mind	Spirit	Body	Light	Dark	Phys	Special
+																																						
+	A		0																																			
+12000	Arch Druid	Arch Druid	36	240	24	1800	20%60D10+L4Misc	1	N	Short	Aggress	4	200	80	2	0	Water	2D6+14	Water	0	0	0	0	35	"Incinerate,M,10"	25	"Power Cure,M,10"	30	30	30	30	30	30	30	30	30	10	0
+12001	Master Archer	Guard Archer B	19	93	16	551	5%6D20+L2Bow	1	N	Short	Aggress	4	150	90	0	0	Phys	2D6+2	Arrow	20	Fire	3D6	ArrowF	0	0	0	0	20	20	20	20	0	0	0	0	0	0	0
+12002	Fire Archer	Guard Archer C	29	171	22	1131	10%10D20+L3Bow	1	N	Short	Aggress	4	160	80	0	0	Phys	3D6+3	Arrow	30	Fire	4D6	ArrowF	40	"Fireball,N,5"	0	0	30	30	30	30	10	10	10	10	10	0	0

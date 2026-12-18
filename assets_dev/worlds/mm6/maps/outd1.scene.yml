@@ -36073,18 +36073,18 @@ initial_state:
       name: ""
       npc_id: 0
       attributes: 0
-      hp: 227
+      hp: 240
       hostility_type: 0
-      monster_info_id: 632
-      monster_id: 1575
-      radius: 50
-      height: 174
-      move_speed: 220
+      monster_info_id: 12000
+      monster_id: 12000
+      radius: 43
+      height: 165
+      move_speed: 200
       position:
         x: 13832
         y: -15019
         z: 481
-      sprite_ids: [3050, 3051, 3052, 3053]
+      sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
       carried_item_id: 0
@@ -36095,18 +36095,18 @@ initial_state:
       name: ""
       npc_id: 0
       attributes: 0
-      hp: 227
+      hp: 240
       hostility_type: 0
-      monster_info_id: 632
-      monster_id: 1575
-      radius: 50
-      height: 174
-      move_speed: 220
+      monster_info_id: 12000
+      monster_id: 12000
+      radius: 43
+      height: 165
+      move_speed: 200
       position:
         x: 12526
         y: -11960
         z: 160
-      sprite_ids: [3050, 3051, 3052, 3053]
+      sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
       carried_item_id: 0
@@ -36117,18 +36117,18 @@ initial_state:
       name: ""
       npc_id: 0
       attributes: 0
-      hp: 227
+      hp: 240
       hostility_type: 0
-      monster_info_id: 632
-      monster_id: 1575
-      radius: 50
-      height: 174
-      move_speed: 220
+      monster_info_id: 12000
+      monster_id: 12000
+      radius: 43
+      height: 165
+      move_speed: 200
       position:
         x: 12490
         y: -4515
         z: 160
-      sprite_ids: [3050, 3051, 3052, 3053]
+      sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
       carried_item_id: 0
@@ -36139,18 +36139,18 @@ initial_state:
       name: ""
       npc_id: 0
       attributes: 0
-      hp: 227
+      hp: 240
       hostility_type: 0
-      monster_info_id: 632
-      monster_id: 1575
-      radius: 50
-      height: 174
-      move_speed: 220
+      monster_info_id: 12000
+      monster_id: 12000
+      radius: 43
+      height: 165
+      move_speed: 200
       position:
         x: 15517
         y: -11127
         z: 64
-      sprite_ids: [3050, 3051, 3052, 3053]
+      sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
       carried_item_id: 0
@@ -36161,18 +36161,18 @@ initial_state:
       name: ""
       npc_id: 0
       attributes: 0
-      hp: 227
+      hp: 240
       hostility_type: 0
-      monster_info_id: 632
-      monster_id: 1575
-      radius: 50
-      height: 174
-      move_speed: 220
+      monster_info_id: 12000
+      monster_id: 12000
+      radius: 43
+      height: 165
+      move_speed: 200
       position:
         x: 14599
         y: -8164
         z: 51
-      sprite_ids: [3050, 3051, 3052, 3053]
+      sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
       carried_item_id: 0
@@ -36183,18 +36183,18 @@ initial_state:
       name: ""
       npc_id: 0
       attributes: 0
-      hp: 227
+      hp: 240
       hostility_type: 0
-      monster_info_id: 632
-      monster_id: 1575
-      radius: 50
-      height: 174
-      move_speed: 220
+      monster_info_id: 12000
+      monster_id: 12000
+      radius: 43
+      height: 165
+      move_speed: 200
       position:
         x: 8971
         y: -12988
         z: 160
-      sprite_ids: [3050, 3051, 3052, 3053]
+      sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
       carried_item_id: 0
@@ -36205,18 +36205,18 @@ initial_state:
       name: ""
       npc_id: 0
       attributes: 0
-      hp: 227
+      hp: 240
       hostility_type: 0
-      monster_info_id: 632
-      monster_id: 1575
-      radius: 50
-      height: 174
-      move_speed: 220
+      monster_info_id: 12000
+      monster_id: 12000
+      radius: 43
+      height: 165
+      move_speed: 200
       position:
         x: 8894
         y: -6013
         z: 160
-      sprite_ids: [3050, 3051, 3052, 3053]
+      sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
       carried_item_id: 0

@@ -1,0 +1,896 @@
+# Town guards of the Frozen Highlands (group 55, named Guard, as Enroth's other towns): White Cap's archers, for Erik
+# Von Stromgard's archer promotions (MM6's archers as monsters 12001/12002 of worlds/mm6/data_tables, faction 4001: the
+# BArchers themselves, 159, are the Frozen Highlands' wild archers) with MM6 swordsmen among them, and
+# MM6 swordsmen (Nobleman, 196) in the village by Castle Stone, standing where the townsfolk stand. The map's four
+# towers each held three spawns of its third encounter (BArcher tier C, hostile Fire Archers); they are removed and
+# five guard Fire Archers keep each tower instead. Group 55 turns on a party of ill repute (ReputationRuntime.cpp);
+# outc1_guards.lua sets their factions' relations.
+format_version: 1
+kind: "outdoor_scene_overlay"
+source:
+  geometry_file: "outc1.odm"
+removals:
+  spawns:
+    - {position: [21304, -3934, 904], index: 12}
+    - {position: [21224, -3838, 904], index: 12}
+    - {position: [21352, -3966, 904], index: 12}
+    - {position: [-13953, 15983, 776], index: 12}
+    - {position: [-14129, 16127, 776], index: 12}
+    - {position: [-14025, 16039, 776], index: 12}
+    - {position: [10264, 15919, 825], index: 12}
+    - {position: [10312, 16007, 825], index: 12}
+    - {position: [10360, 15855, 825], index: 12}
+    - {position: [1676, 13643, 1298], index: 12}
+    - {position: [1596, 13739, 1298], index: 12}
+    - {position: [1500, 13819, 1298], index: 12}
+authored_content:
+  actors:
+    # White Cap: Fire Archers and Master Archers.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -5408
+        y: 17552
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -8176
+        y: 15712
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -10592
+        y: 18048
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -11312
+        y: 13488
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -5280
+        y: 12768
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -8816
+        y: 12448
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 93
+      hostility_type: 0
+      monster_info_id: 12001
+      monster_id: 12001
+      radius: 40
+      height: 161
+      move_speed: 150
+      position:
+        x: -7088
+        y: 16624
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 93
+      hostility_type: 0
+      monster_info_id: 12001
+      monster_id: 12001
+      radius: 40
+      height: 161
+      move_speed: 150
+      position:
+        x: -12560
+        y: 14048
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    # White Cap: Master and Expert Swordsmen.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: -11888
+        y: 17392
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: -6896
+        y: 13872
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 79
+      hostility_type: 0
+      monster_info_id: 587
+      monster_id: 587
+      radius: 62
+      height: 154
+      move_speed: 250
+      position:
+        x: -8816
+        y: 17152
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 79
+      hostility_type: 0
+      monster_info_id: 587
+      monster_id: 587
+      radius: 62
+      height: 154
+      move_speed: 250
+      position:
+        x: -5344
+        y: 16000
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    # The village by Castle Stone: Master and Expert Swordsmen.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 13008
+        y: -1888
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 14640
+        y: -1568
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 16256
+        y: -4048
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 17584
+        y: -3152
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 79
+      hostility_type: 0
+      monster_info_id: 587
+      monster_id: 587
+      radius: 62
+      height: 154
+      move_speed: 250
+      position:
+        x: 14816
+        y: 224
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 79
+      hostility_type: 0
+      monster_info_id: 587
+      monster_id: 587
+      radius: 62
+      height: 154
+      move_speed: 250
+      position:
+        x: 16752
+        y: 192
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    # The tower by Castle Stone, on its removed spawns: Fire Archers.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 21304
+        y: -3934
+        z: 904
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 21224
+        y: -3838
+        z: 904
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 21352
+        y: -3966
+        z: 904
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 21264
+        y: -3886
+        z: 904
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 21288
+        y: -3902
+        z: 904
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    # The tower by White Cap, on its removed spawns: Fire Archers.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -13953
+        y: 15983
+        z: 776
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -14129
+        y: 16127
+        z: 776
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -14025
+        y: 16039
+        z: 776
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -14041
+        y: 16055
+        z: 776
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -14077
+        y: 16083
+        z: 776
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    # The tower by Castle Stromgard, on its removed spawns: Fire Archers.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 10264
+        y: 15919
+        z: 825
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 10312
+        y: 16007
+        z: 825
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 10360
+        y: 15855
+        z: 825
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 10288
+        y: 15963
+        z: 825
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 10336
+        y: 15931
+        z: 825
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    # The tower between White Cap and Castle Stromgard, on its removed spawns: Fire Archers.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 1676
+        y: 13643
+        z: 1298
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 1596
+        y: 13739
+        z: 1298
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 1500
+        y: 13819
+        z: 1298
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 1636
+        y: 13691
+        z: 1298
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: 1548
+        y: 13779
+        z: 1298
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    # Castle Stromgard's houses, below the castle of Erik Von Stromgard: Master and Expert Swordsmen.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 10976
+        y: 15872
+        z: 160
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 12256
+        y: 17136
+        z: 160
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 79
+      hostility_type: 0
+      monster_info_id: 587
+      monster_id: 587
+      radius: 62
+      height: 154
+      move_speed: 250
+      position:
+        x: 10880
+        y: 17968
+        z: 160
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10

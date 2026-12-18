@@ -2758,6 +2758,38 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: dru1_c
+# Silver Cove's Arch Druid (monster 12000, worlds/mm6/data_tables): the Grand Druid's model and skin.
+- descriptor: Arch Druid
+  model: worlds/mm6/models/mm6_dru1.glb
+  scale: 110.4
+  yaw_offset: -1.570796327
+  animation:
+    cast: Cast
+    run: Jog
+    stride_length: 1.42
+    run_stride_length: 2.2475
+    upper_body_root: B_Spine
+    look:
+      nodes: [B_Neck, B_Head]
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
+    sockets:
+      palm_left: Socket_Palm_Left
+      palm_right: Socket_Palm_Right
+    events:
+      attack_melee: {impact: 0.847}
+      attack_ranged: {impact: 0.847, glow: [palm_right, palm_left]}
+      cast: {impact: 0.845, glow: [palm_left, palm_right]}
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: dru1_c
 
 # MM6 Ogre: native 248-pixel silhouette x 0.799988 / 1.721017 m library standing pose.
 # All tiers share geometry; palettes 783/784/785 recolour only the spikes.
@@ -3670,6 +3702,78 @@ actors:
     node: Arrow
 
 - descriptor: BArcher C
+  model: worlds/mm6/models/mm6_arc1.glb
+  scale: 106.382287
+  yaw_offset: -1.570796327
+  animation:
+    sockets:
+      arrow_release: Socket_Arrow_Release
+    cast: Cast
+    run: Jog
+    stride_length: 0.866
+    run_stride_length: 2.1358
+    upper_body_root: B_Spine
+    look:
+      nodes: [B_Neck, B_Head]
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
+    events:
+      attack_melee: {impact: 0.8}
+      attack_ranged: {impact: 0.8, glow: [arrow_release]}
+      cast: {impact: 0.8, glow: [arrow_release], release: arrow_release}
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: arc1_c
+  attachments:
+  - model: worlds/mm6/models/mm6_arc1_bow.glb
+    node: Bow
+  - model: worlds/mm6/models/mm6_arc1_arrow.glb
+    node: Arrow
+# The Frozen Highlands' guard archers (monsters 12001/12002, worlds/mm6/data_tables): the BArchers' model and
+# skins under their own descriptors, so the guards keep a faction of their own.
+- descriptor: Guard Archer B
+  model: worlds/mm6/models/mm6_arc1.glb
+  scale: 106.382287
+  yaw_offset: -1.570796327
+  animation:
+    sockets:
+      arrow_release: Socket_Arrow_Release
+    cast: Cast
+    run: Jog
+    stride_length: 0.866
+    run_stride_length: 2.1358
+    upper_body_root: B_Spine
+    look:
+      nodes: [B_Neck, B_Head]
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
+    events:
+      attack_melee: {impact: 0.8}
+      attack_ranged: {impact: 0.8, glow: [arrow_release]}
+      cast: {impact: 0.8, glow: [arrow_release], release: arrow_release}
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: arc1_b
+  attachments:
+  - model: worlds/mm6/models/mm6_arc1_bow.glb
+    node: Bow
+  - model: worlds/mm6/models/mm6_arc1_arrow.glb
+    node: Arrow
+- descriptor: Guard Archer C
   model: worlds/mm6/models/mm6_arc1.glb
   scale: 106.382287
   yaw_offset: -1.570796327
