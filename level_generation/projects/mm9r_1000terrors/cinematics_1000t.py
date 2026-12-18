@@ -459,7 +459,7 @@ def sound_files(scene_list: list[Scene]) -> list[tuple[str, Path]]:
 def install(scene_list: list[Scene]) -> None:
     """A conversion's install: the cinematics file and the cues' sounds the world lacks, into the review root."""
     import review_root
-    cutscenes.install(STEM, scene_list)
+    cutscenes.install(STEM, scene_list, gate=False)
     for relative, source in sound_files(scene_list):
         if not review_root.mirror_path(relative).is_file():
             review_root.install(relative, source.read_bytes())

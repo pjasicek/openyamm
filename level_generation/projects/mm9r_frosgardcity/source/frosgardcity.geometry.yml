@@ -635,13 +635,14 @@
    "source_nodes": [
     "ROOM_r05",
     "TRIGGER_invisible_r05",
+    "TRIGGER_nonsolid_r05",
     "TRIGGER_shared_r01_r05",
     "TRIGGER_shared_r11_r05",
     "TRIGGER_opaque_r05",
     "TRIGGER_shared_r02_r05",
+    "TRIGGER_shared_r10_r05",
     "TRIGGER_shared_r04_r05",
     "TRIGGER_shared_r03_r05",
-    "TRIGGER_nonsolid_r05",
     "STATIC_glass0_c20008_r05",
     "STATIC_glass0_c20007_r05",
     "TRIGGER_barrier_r05",
@@ -665,7 +666,6 @@
     "MECH_Door23",
     "MECH_Door4",
     "MECH_Door6",
-    "MECH_Door7",
     "MECH_Door8",
     "MECH_Door9",
     "MECH_DestructableBrush14",
@@ -727,7 +727,6 @@
     "LIGHT_Light134",
     "LIGHT_Light136",
     "LIGHT_Light138",
-    "LIGHT_Light16",
     "LIGHT_Light92",
     "LIGHT_Light93",
     "LIGHT_Light14",
@@ -783,20 +782,6 @@
     "DECOR_Cabinet1",
     "DECOR_Weaponrack1",
     "DECOR_Chair15",
-    "DECOR_Bed3",
-    "DECOR_Dresser3",
-    "DECOR_Bed2",
-    "DECOR_Cabinet5",
-    "DECOR_Bed5",
-    "DECOR_Dresser4",
-    "DECOR_Bed4",
-    "DECOR_Table5",
-    "DECOR_Chair22",
-    "DECOR_Chair23",
-    "DECOR_Chair24",
-    "DECOR_Chair25",
-    "DECOR_Stove0",
-    "DECOR_Coatrack1",
     "DECOR_Herbwallrack5",
     "DECOR_Herbwallrack6",
     "DECOR_Herbwallrack7",
@@ -819,7 +804,6 @@
     "DECOR_Brazier45",
     "DECOR_Brazier44",
     "DECOR_Brazier43",
-    "DECOR_CandleProp14",
     "DECOR_CandleProp13",
     "DECOR_CandleProp12",
     "DECOR_BrazierBowl23",
@@ -881,6 +865,34 @@
    "min_ambient_light_level": 20
   },
   {
+   "id": "room_r10",
+   "source_nodes": [
+    "ROOM_r10",
+    "TRIGGER_shared_r05_r10",
+    "TRIGGER_invisible_r10",
+    "TRIGGER_nonsolid_r10",
+    "MECH_Door7",
+    "LIGHT_Light16",
+    "DECOR_Bed3",
+    "DECOR_Dresser3",
+    "DECOR_Bed2",
+    "DECOR_Cabinet5",
+    "DECOR_Bed5",
+    "DECOR_Dresser4",
+    "DECOR_Bed4",
+    "DECOR_Table5",
+    "DECOR_Chair22",
+    "DECOR_Chair23",
+    "DECOR_Chair24",
+    "DECOR_Chair25",
+    "DECOR_Stove0",
+    "DECOR_Coatrack1",
+    "DECOR_CandleProp14",
+    "TRIGGER_propbox_r10"
+   ],
+   "min_ambient_light_level": 20
+  },
+  {
    "id": "room_r11",
    "source_nodes": [
     "ROOM_r11",
@@ -925,6 +937,12 @@
    "id": "RDoor0portal",
    "source_node": "PORTAL_RDoor0portal",
    "front_room": "room_r01",
+   "back_room": "room_r05"
+  },
+  {
+   "id": "Door7portal",
+   "source_node": "PORTAL_Door7portal",
+   "front_room": "room_r10",
    "back_room": "room_r05"
   },
   {
@@ -992,6 +1010,13 @@
    ]
   },
   {
+   "id": "nonsolid_r05",
+   "source_node": "TRIGGER_nonsolid_r05",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r01_r05",
    "source_node": "TRIGGER_shared_r01_r05",
    "flags": [],
@@ -1015,6 +1040,12 @@
    "back_room": "room_r02"
   },
   {
+   "id": "shared_r10_r05",
+   "source_node": "TRIGGER_shared_r10_r05",
+   "flags": [],
+   "back_room": "room_r10"
+  },
+  {
    "id": "shared_r04_r05",
    "source_node": "TRIGGER_shared_r04_r05",
    "flags": [],
@@ -1027,17 +1058,30 @@
    "back_room": "room_r03"
   },
   {
-   "id": "nonsolid_r05",
-   "source_node": "TRIGGER_nonsolid_r05",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
    "id": "barrier_r05",
    "source_node": "TRIGGER_barrier_r05",
    "flags": [
     "invisible",
+    "untouchable"
+   ]
+  },
+  {
+   "id": "shared_r05_r10",
+   "source_node": "TRIGGER_shared_r05_r10",
+   "flags": [],
+   "back_room": "room_r05"
+  },
+  {
+   "id": "invisible_r10",
+   "source_node": "TRIGGER_invisible_r10",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "nonsolid_r10",
+   "source_node": "TRIGGER_nonsolid_r10",
+   "flags": [
     "untouchable"
    ]
   },
@@ -1685,6 +1729,13 @@
    ]
   },
   {
+   "id": "propbox_r10",
+   "source_node": "TRIGGER_propbox_r10",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
    "id": "propbox_r01",
    "source_node": "TRIGGER_propbox_r01",
    "flags": [
@@ -2154,7 +2205,10 @@
     "move_length": 900,
     "open_speed": 500,
     "close_speed": 500
-   }
+   },
+   "extra_rooms": [
+    "room_r05"
+   ]
   },
   {
    "id": "Door8",

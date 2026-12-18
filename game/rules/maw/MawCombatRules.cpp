@@ -3375,13 +3375,6 @@ int MawCombatRules::absorbCharacterDamage(Party &party, size_t memberIndex, int 
         damage = left;
     }
 
-    // A solo run's rage: the share of the member's bar the hit took.
-    if (m_rules.options().soloRun && damage > 0)
-    {
-        const int fullHealth = std::max(1, Party::effectiveMaximumHealth(*pMember));
-        MawSoloTalents::gainRageFromHit(*pMember, double(damage) / fullHealth);
-    }
-
     return damage;
 }
 
@@ -4844,6 +4837,20 @@ void MawCombatRules::characterDamaged(Party &party, size_t memberIndex) const
     {
         party.applyUnblockableMemberCondition(memberIndex, CharacterCondition::Eradicated, party.gameMinutes());
     }
+}
+
+void MawCombatRules::monsterHitTaken(Party &party, size_t memberIndex, int damage) const
+{
+    Character *pMember = party.member(memberIndex);
+
+    if (pMember == nullptr || damage <= 0 || !m_rules.options().soloRun)
+    {
+        return;
+    }
+
+    // A solo run's rage: the share of the member's bar the hit took. A fall, a trap or burning gives none.
+    const int fullHealth = std::max(1, Party::effectiveMaximumHealth(*pMember));
+    MawSoloTalents::gainRageFromHit(*pMember, double(damage) / fullHealth);
 }
 
 bool MawCombatRules::characterMissileHits(const CharacterMissileOnMonster &missile) const

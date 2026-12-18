@@ -10,7 +10,13 @@ drangheimcityglass speckled all over, 2026-11-07), although the x4 master's RGB 
 takes a variant of its texture with the alpha set to 255 in every tier: the native BMP, the x2 PNG and the cooked x4
 from the master's RGB. Variant names keep the native's 10 characters: the first seven, then `OPQ`.
 
-    python3 level_generation/projects/mm9r_common/opaque_textures.py ALIAS...   # into both review roots
+    python3 level_generation/projects/mm9r_common/opaque_textures.py [--painted-holes] ALIAS...   # into both review roots
+
+`--painted-holes`: for a texture whose alpha cuts real holes over a painted ground (the dark cracks between a door's
+boards). The master's colour under such a hole is noise (grey specks in Guberland City's broken door, 2026-12-18), so
+there it is laid over the native's own colour, enlarged. Only where the plain variant shows such noise: it smears a
+picture that lies under low alpha (glass, shop signs) and coarsens cracks the master already paints well. Used for
+BROK8S5HOU alone.
 
 The x4 and x2 sources also go to assets_source/worlds/mm9/textures_x4 and textures_x2, whose x4 tier the build cooks
 into assets_dev (tools/cook_surface_textures.py); tex.py install keeps these `*opq` files. The native variant goes to
@@ -29,7 +35,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 COMMON = Path(__file__).resolve().parent
 ROOT = COMMON.parents[2]
@@ -56,14 +62,23 @@ def native_bmp(alias: str) -> bytes:
     return buffer.getvalue()
 
 
-def master_tiers(alias: str) -> tuple[bytes, bytes, bytes] | None:
+def over_native(alias: str, master: Image.Image) -> Image.Image:
+    """The master over the native's colour where its alpha is low; the alpha is drawn in by two texels, whose colour at
+    a hole's rim is already off."""
+    native = Image.open(NATIVES / f"{alias}.bmp").convert("RGB").resize(master.size, Image.BICUBIC)
+    alpha = master.convert("RGBA").getchannel("A").point(lambda value: 0 if value < 248 else 255)
+    alpha = alpha.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.0))
+    return Image.composite(master.convert("RGB"), native, alpha)
+
+
+def master_tiers(alias: str, painted_holes: bool = False) -> tuple[bytes, bytes, bytes] | None:
     """The x4 tier cooked from the master's RGB (BC7, the desktop surface job), the x2 PNG and the x4 source PNG (the
     master's RGB, the bytes the cook hashed), or None without a master."""
     import cook_surface_textures as cook
     master = MASTERS / f"{alias.lower()}.png"
     if not master.exists():
         return None
-    rgb = Image.open(master).convert("RGB")
+    rgb = over_native(alias, Image.open(master)) if painted_holes else Image.open(master).convert("RGB")
     with tempfile.TemporaryDirectory() as work:
         source, target = Path(work) / f"{variant_name(alias).lower()}.png", Path(work) / "cooked.oytex"
         rgb.save(source)
@@ -79,13 +94,15 @@ def master_tiers(alias: str) -> tuple[bytes, bytes, bytes] | None:
     return x4, buffer.getvalue(), x4_source
 
 
-def main(aliases: list[str]) -> int:
+def main(arguments: list[str]) -> int:
+    painted_holes = "--painted-holes" in arguments
+    aliases = [argument for argument in arguments if not argument.startswith("--")]
     if not COOKER.is_file():
         sys.exit(f"missing {COOKER}: cmake --build build --target openyamm_model_texture_cook")
     for alias in aliases:
         name = variant_name(alias)
         files = {Path("worlds/mm9/textures") / f"{name}.bmp": native_bmp(alias)}
-        tiers = master_tiers(alias)
+        tiers = master_tiers(alias, painted_holes)
         if tiers:
             files[Path("worlds/mm9/textures_x4") / f"{name.lower()}.oytex"] = tiers[0]
             files[Path("worlds/mm9/textures_x2") / f"{name.lower()}.png"] = tiers[1]

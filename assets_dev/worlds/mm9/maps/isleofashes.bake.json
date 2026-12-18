@@ -2,8 +2,8 @@
   "base": {
     "bake": "output/mm9_rework/bakes/isleofashes",
     "carried_over": false,
-    "geometry_hash": "4d01acfaadaa6a6e",
-    "lighting_sha256": "42a202b91ffd165b284207ee7c98b39d90cfe9baaa998abf6a4eaee3a66597ef",
+    "geometry_hash": "6319f62d7b2bf932",
+    "lighting_sha256": "283616a3a888f7bc339c5c1090c2a5c7795851794e3a74d03079521394af09a0",
     "recipe": {
       "backend": "5.3.1",
       "extra_lights": [],
@@ -88,5 +88,5 @@
     "plane_tolerance_lt": 1.5
   },
   "producer": "mm9r_common/lightmap_transfer.py",
-  "producer_sha256": "04ee0c2223a812928fa2f99d81b9bb3fe859beba8137a28859fc8a6e3dada5d3"
+  "producer_sha256": "3f0c54691d790535af43af9e05062752dee7a926c9dc2b11e0f3723ec0d617a8"
 }

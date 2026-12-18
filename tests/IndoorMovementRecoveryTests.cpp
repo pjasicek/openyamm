@@ -4,6 +4,7 @@
 #include "game/indoor/IndoorGeometryUtils.h"
 #include "game/indoor/IndoorMapData.h"
 #include "game/indoor/IndoorMovementController.h"
+#include "game/indoor/IndoorPartyRuntime.h"
 #include "game/maps/IndoorSceneYml.h"
 #include "game/maps/MapDeltaData.h"
 #include "tests/RegressionMapLoader.h"
@@ -56,6 +57,77 @@ IndoorMoveState pressIntoWall(IndoorMovementController &controller, const Indoor
     return controller.resolveMove(state, {56.0f, 145.0f}, -255.0f, 0.0f, false, 1.0f / 128.0f,
         nullptr, 0, false, nullptr, false, false, 420.0f, 1.0f, false, true, false, true, true);
 }
+}
+
+TEST_CASE("a party that leaves an open-air map is put back where it last stood")
+{
+    // Solid ground west of x 0; east of it a sky face 300 lower, and nothing at all beyond x 512.
+    IndoorMapData map;
+    map.vertices = {
+        {-512, -512, 0}, {0, -512, 0}, {0, 512, 0}, {-512, 512, 0},
+        {0, -512, -300}, {512, -512, -300}, {512, 512, -300}, {0, 512, -300}
+    };
+    IndoorFace ground;
+    ground.vertexIndices = {0, 1, 2, 3};
+    ground.facetType = 3;
+    ground.roomNumber = 1;
+    IndoorFace sky = ground;
+    sky.vertexIndices = {4, 5, 6, 7};
+    sky.attributes = static_cast<uint32_t>(FaceAttribute::IndoorSky);
+    map.faces = {ground, sky};
+    map.sectors.resize(2);
+    IndoorSector &sector = map.sectors[1];
+    sector.minX = sector.minY = -2048;
+    sector.maxX = sector.maxY = 2048;
+    sector.minZ = -8192;
+    sector.maxZ = 1024;
+    sector.floorFaceIds = sector.faceIds = sector.nonBspFaceIds = {0, 1};
+    sector.floorCount = sector.faceCount = sector.nonBspFaceCount = 2;
+    IndoorPartyStartPoint start = {};
+    start.x = -400;
+    start.y = 100;
+    map.partyStartPoint = start;
+
+    std::optional<MapDeltaData> delta = MapDeltaData{};
+    std::optional<EventRuntimeState> events = EventRuntimeState{};
+    ItemTable items = {};
+    const auto run = [&](bool openAir, float x, float footZ, float speed, int frames)
+    {
+        IndoorPartyRuntime party(IndoorMovementController(map, &delta, &events), items);
+        party.setOpenAir(openAir);
+        party.initializePartyPosition(x, 0.0f, footZ, true);
+        bool told = false;
+
+        for (int frame = 0; frame < frames; ++frame)
+        {
+            party.update(party.partyX() < 200.0f ? speed : 0.0f, 0.0f, false, false, 1.0f / 60.0f);
+            told = told || party.movementStatusText() == "You find your way back.";
+        }
+
+        return std::tuple(party.partyX(), party.partyY(), party.partyFootZ(), told);
+    };
+
+    // Walks off the ground onto the sky face; stopped on its way back, it stays on the ground.
+    const auto [walkedX, walkedY, walkedZ, walkedTold] = run(true, -300.0f, 0.0f, 400.0f, 150);
+    CHECK(walkedTold);
+    CHECK(walkedZ > -300.0f);
+    // Any other map leaves it there.
+    const auto [keptX, keptY, keptZ, keptTold] = run(false, -300.0f, 0.0f, 400.0f, 300);
+    CHECK_FALSE(keptTold);
+    CHECK(keptZ == doctest::Approx(-300.0f).epsilon(0.02));
+    // Outside from the first moment (a save made there), on the sky face or with nothing below: the map's start.
+    for (const float x : {300.0f, 1200.0f})
+    {
+        const auto [backX, backY, backZ, backTold] = run(true, x, -299.0f, 0.0f, 240);
+        CHECK(backTold);
+        CHECK(backX == doctest::Approx(-400.0f));
+        CHECK(backY == doctest::Approx(100.0f));
+        CHECK(std::fabs(backZ) < 4.0f);
+    }
+    // Standing on the ground it stays.
+    const auto [stoodX, stoodY, stoodZ, stoodTold] = run(true, -300.0f, 0.0f, 0.0f, 240);
+    CHECK_FALSE(stoodTold);
+    CHECK(stoodX == doctest::Approx(-300.0f));
 }
 
 TEST_CASE("indoor wall recovery cannot push a crowded actor through the blocking wall")

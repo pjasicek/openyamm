@@ -272,6 +272,28 @@ bool rowIsReachable(uint32_t rudeId, size_t targetRowIndex, const Party &party, 
         && rowIsShownOnSomePath(rudeId, targetRowIndex, party, table);
 }
 
+// Whether choosing an offer row would still start something: it grants a quest key the party lacks (or none at all).
+// MM9 keeps a row open after its quest was taken (Sigmund's gossip, key 52, until the quest ends), while the journal
+// entry it opened gives way to the quest's next stage; such a quest is under way, not on offer.
+bool offerRowStartsSomething(const Mm9RudeRow &row, const Party &party)
+{
+    bool grantsKey = false;
+    for (int32_t rawKeyId : row.grantedRawKeys)
+    {
+        const std::optional<uint32_t> qbitId = mm9QBitForRawQuestKey(rawKeyId);
+        if (!qbitId)
+        {
+            continue;
+        }
+        if (!party.campaign().hasQuestBit(*qbitId))
+        {
+            return true;
+        }
+        grantsKey = true;
+    }
+    return !grantsKey;
+}
+
 // A trainer row the talk can show, with a lesson a party member can take. Gold is left out: the marker shows where the
 // party can train, also before it has the money.
 bool actorHasTrainerLesson(const Mm9QuestActorIdentity &actor, const Party &party,
@@ -482,7 +504,9 @@ Mm9QuestMarkerState Mm9QuestMarkerResolver::markerFor(const Mm9QuestActorIdentit
             candidate = reachable ? Mm9QuestMarkerState::Ready : Mm9QuestMarkerState::InProgress;
         }
         if (interaction.offer && reachable &&
-            !allJournalEntriesAreActive(interaction.activatedJournalEntries, journalQuestTable, party))
+            !allJournalEntriesAreActive(interaction.activatedJournalEntries, journalQuestTable, party) &&
+            (interaction.scrPredicate ||
+             offerRowStartsSomething(rudeDialogueTable.rows(actor.rudeId)[interaction.rudeRowIndex], party)))
         {
             candidate = std::max(candidate, Mm9QuestMarkerState::Available);
         }

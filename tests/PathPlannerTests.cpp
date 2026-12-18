@@ -87,6 +87,59 @@ TEST_CASE("path planner routes ground movement around a wall")
     CHECK(std::fabs(result.waypoints.back().y - request.target.y) < 0.001f);
 }
 
+TEST_CASE("path planner keeps a walk off the walls where there is room and still takes it through a doorway")
+{
+    // A street 400 wide whose start and end lie 20 from its left wall; then the same with a 60-wide gap half way.
+    for (const bool doorway : {false, true})
+    {
+        std::vector<PathFacet> facets = {
+            makePlannerFloor(0.0f, 400.0f, -600.0f, 600.0f, 0.0f),
+            makePlannerWall(0.0f, -600.0f, 600.0f, 0.0f, 200.0f),
+            makePlannerWall(400.0f, -600.0f, 600.0f, 0.0f, 200.0f)
+        };
+
+        if (doorway)
+        {
+            for (const std::pair<float, float> &side : {std::pair(0.0f, 170.0f), std::pair(230.0f, 400.0f)})
+            {
+                PathFacet wall = makePlannerWall(0.0f, 0.0f, 0.0f, 0.0f, 200.0f);
+                wall.vertices = {{side.first, 0.0f, 0.0f}, {side.second, 0.0f, 0.0f},
+                    {side.second, 0.0f, 200.0f}, {side.first, 0.0f, 200.0f}};
+                facets.push_back(wall);
+            }
+        }
+
+        PathMap map;
+        map.setFacets(std::move(facets));
+        CHECK(map.wallDistance({50.0f, -300.0f, 0.0f}, 40.0f, 160.0f, 96.0f) == doctest::Approx(50.0f));
+        CHECK(map.wallDistance({200.0f, -300.0f, 0.0f}, 40.0f, 160.0f, 96.0f) == doctest::Approx(96.0f));
+
+        PathPlanRequest request = makeRequest();
+        request.source = {20.0f, -500.0f, 0.0f};
+        request.target = {20.0f, 500.0f, 0.0f};
+        PathPlanner planner;
+        const PathPlanResult shortest = planner.plan(map, request);
+        REQUIRE(shortest.status == PathPlanStatus::Success);
+
+        request.preferredWallClearance = 96.0f;
+        const PathPlanResult walk = planner.plan(map, request);
+        REQUIRE(walk.status == PathPlanStatus::Success);
+        CHECK(walk.waypoints.back().y == doctest::Approx(500.0f));
+        size_t middle = 0;
+
+        for (const PathPoint &point : walk.waypoints)
+        {
+            if (std::fabs(point.y) > 100.0f && std::fabs(point.y) < 350.0f)
+            {
+                ++middle;
+                CHECK(point.x >= 60.0f);
+            }
+        }
+
+        CHECK(middle > 5u);
+    }
+}
+
 TEST_CASE("path planner ends a route within the goal distance of a point the body cannot reach")
 {
     // A corridor's end wall at x 200; the point lies 10 from it, inside the body's 42 (Thjorad Mine's MMarker2 for

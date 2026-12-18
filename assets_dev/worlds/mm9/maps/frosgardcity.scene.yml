@@ -37,48 +37,12 @@
   },
   "face_attribute_overrides": [
    {
-    "face_index": 13911,
+    "face_index": 13830,
     "cog_number": 20008
    },
    {
-    "face_index": 13912,
+    "face_index": 13831,
     "cog_number": 20007
-   },
-   {
-    "face_index": 781,
-    "legacy_attributes": 4194304
-   },
-   {
-    "face_index": 782,
-    "legacy_attributes": 4194304
-   },
-   {
-    "face_index": 783,
-    "legacy_attributes": 4194304
-   },
-   {
-    "face_index": 784,
-    "legacy_attributes": 4194304
-   },
-   {
-    "face_index": 785,
-    "legacy_attributes": 4194304
-   },
-   {
-    "face_index": 786,
-    "legacy_attributes": 4194304
-   },
-   {
-    "face_index": 787,
-    "legacy_attributes": 4194304
-   },
-   {
-    "face_index": 788,
-    "legacy_attributes": 4194304
-   },
-   {
-    "face_index": 789,
-    "legacy_attributes": 4194304
    },
    {
     "face_index": 790,
@@ -101,1271 +65,1307 @@
     "legacy_attributes": 4194304
    },
    {
-    "face_index": 12698,
+    "face_index": 795,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 796,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 797,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 798,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 799,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 800,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 801,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 802,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 803,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 12433,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12699,
+    "face_index": 12434,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12700,
+    "face_index": 12435,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12701,
+    "face_index": 12436,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12702,
+    "face_index": 12437,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12703,
+    "face_index": 12438,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12704,
+    "face_index": 12439,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12705,
+    "face_index": 12440,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12706,
+    "face_index": 12441,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12707,
+    "face_index": 12442,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12708,
+    "face_index": 12443,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12709,
+    "face_index": 12444,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12710,
+    "face_index": 12445,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12711,
+    "face_index": 12446,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12712,
+    "face_index": 12447,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12713,
+    "face_index": 12448,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12714,
+    "face_index": 12449,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12715,
+    "face_index": 12450,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12716,
+    "face_index": 12451,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12717,
+    "face_index": 12452,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12718,
+    "face_index": 12453,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12719,
+    "face_index": 12454,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12720,
+    "face_index": 12455,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12721,
+    "face_index": 12456,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12722,
+    "face_index": 12457,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12723,
+    "face_index": 12458,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12724,
+    "face_index": 12459,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12725,
+    "face_index": 12460,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12726,
+    "face_index": 12461,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12727,
+    "face_index": 12462,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12728,
+    "face_index": 12463,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12729,
+    "face_index": 12464,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12730,
+    "face_index": 12465,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12731,
+    "face_index": 12466,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12732,
+    "face_index": 12467,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12733,
+    "face_index": 12468,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12734,
+    "face_index": 12469,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12735,
+    "face_index": 12470,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12736,
+    "face_index": 12471,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12737,
+    "face_index": 12472,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12738,
+    "face_index": 12473,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12739,
+    "face_index": 12474,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12740,
+    "face_index": 12475,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12741,
+    "face_index": 12476,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12742,
+    "face_index": 12477,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12743,
+    "face_index": 12478,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12744,
+    "face_index": 12479,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12745,
+    "face_index": 12480,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12746,
+    "face_index": 12481,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12747,
+    "face_index": 12482,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12748,
+    "face_index": 12483,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12749,
+    "face_index": 12484,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12750,
+    "face_index": 12485,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12751,
+    "face_index": 12486,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12752,
+    "face_index": 12487,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12753,
+    "face_index": 12488,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12754,
+    "face_index": 12489,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12755,
+    "face_index": 12490,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12756,
+    "face_index": 12491,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12757,
+    "face_index": 12492,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12758,
+    "face_index": 12493,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12759,
+    "face_index": 12494,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12760,
+    "face_index": 12495,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12761,
+    "face_index": 12496,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12762,
+    "face_index": 12497,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12763,
+    "face_index": 12498,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12764,
+    "face_index": 12499,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12765,
+    "face_index": 12500,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12766,
+    "face_index": 12501,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12767,
+    "face_index": 12502,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12768,
+    "face_index": 12503,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12769,
+    "face_index": 12504,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12770,
+    "face_index": 12505,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12771,
+    "face_index": 12506,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12772,
+    "face_index": 12507,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12773,
+    "face_index": 12508,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12774,
+    "face_index": 12509,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12775,
+    "face_index": 12510,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12776,
+    "face_index": 12511,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12777,
+    "face_index": 12512,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12778,
+    "face_index": 12513,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12779,
+    "face_index": 12514,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12780,
+    "face_index": 12515,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12781,
+    "face_index": 12516,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12782,
+    "face_index": 12517,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12783,
+    "face_index": 12518,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12784,
+    "face_index": 12519,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12785,
+    "face_index": 12520,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12786,
+    "face_index": 12521,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12787,
+    "face_index": 12522,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12788,
+    "face_index": 12523,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12789,
+    "face_index": 12524,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12790,
+    "face_index": 12525,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12791,
+    "face_index": 12526,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12792,
+    "face_index": 12527,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12793,
+    "face_index": 12528,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12794,
+    "face_index": 12529,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12795,
+    "face_index": 12530,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12796,
+    "face_index": 12531,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12797,
+    "face_index": 12532,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12798,
+    "face_index": 12533,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12799,
+    "face_index": 12534,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12800,
+    "face_index": 12535,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12801,
+    "face_index": 12536,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12802,
+    "face_index": 12537,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12803,
+    "face_index": 12538,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12804,
+    "face_index": 12539,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12805,
+    "face_index": 12540,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12806,
+    "face_index": 12541,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12807,
+    "face_index": 12542,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12808,
+    "face_index": 12543,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12809,
+    "face_index": 12544,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12810,
+    "face_index": 12545,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12811,
+    "face_index": 12546,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12812,
+    "face_index": 12547,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12813,
+    "face_index": 12548,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12814,
+    "face_index": 12549,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12815,
+    "face_index": 12550,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12816,
+    "face_index": 12551,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12817,
+    "face_index": 12552,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12818,
+    "face_index": 12553,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12819,
+    "face_index": 12554,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12820,
+    "face_index": 12555,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12821,
+    "face_index": 12556,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12822,
+    "face_index": 12557,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12823,
+    "face_index": 12558,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12824,
+    "face_index": 12559,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12825,
+    "face_index": 12560,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12826,
+    "face_index": 12561,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12827,
+    "face_index": 12562,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12828,
+    "face_index": 12563,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12829,
+    "face_index": 12564,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12830,
+    "face_index": 12565,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12831,
+    "face_index": 12566,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12832,
+    "face_index": 12567,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12833,
+    "face_index": 12568,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12834,
+    "face_index": 12569,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12835,
+    "face_index": 12570,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12836,
+    "face_index": 12571,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12837,
+    "face_index": 12572,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12838,
+    "face_index": 12573,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12839,
+    "face_index": 12574,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12840,
+    "face_index": 12575,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12841,
+    "face_index": 12576,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12842,
+    "face_index": 12577,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12843,
+    "face_index": 12578,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12844,
+    "face_index": 12579,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12845,
+    "face_index": 12580,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12846,
+    "face_index": 12581,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12847,
+    "face_index": 12582,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12848,
+    "face_index": 12583,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12849,
+    "face_index": 12584,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12850,
+    "face_index": 12585,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12851,
+    "face_index": 12586,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12852,
+    "face_index": 12587,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12853,
+    "face_index": 12588,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12854,
+    "face_index": 12589,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12855,
+    "face_index": 12590,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12856,
+    "face_index": 12591,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12857,
+    "face_index": 12592,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12858,
+    "face_index": 12593,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12859,
+    "face_index": 12594,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12860,
+    "face_index": 12595,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12861,
+    "face_index": 12596,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12862,
+    "face_index": 12597,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12863,
+    "face_index": 12598,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12864,
+    "face_index": 12599,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12865,
+    "face_index": 12600,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12866,
+    "face_index": 12601,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12867,
+    "face_index": 12602,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12868,
+    "face_index": 12603,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12869,
+    "face_index": 12604,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12870,
+    "face_index": 12605,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12871,
+    "face_index": 12606,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12872,
+    "face_index": 12607,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12873,
+    "face_index": 12608,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12874,
+    "face_index": 12609,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12875,
+    "face_index": 12610,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12876,
+    "face_index": 12611,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12877,
+    "face_index": 12612,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12878,
+    "face_index": 12613,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12879,
+    "face_index": 12614,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12880,
+    "face_index": 12615,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12881,
+    "face_index": 12616,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12882,
+    "face_index": 12617,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12883,
+    "face_index": 12618,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12884,
+    "face_index": 12619,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12885,
+    "face_index": 12620,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12886,
+    "face_index": 12621,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12887,
+    "face_index": 12622,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12888,
+    "face_index": 12623,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12889,
+    "face_index": 12624,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12890,
+    "face_index": 12625,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 12891,
+    "face_index": 12626,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14307,
+    "face_index": 14117,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14308,
+    "face_index": 14118,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14309,
+    "face_index": 14119,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14310,
+    "face_index": 14120,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14311,
+    "face_index": 14121,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14312,
+    "face_index": 14122,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14313,
+    "face_index": 14123,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14314,
+    "face_index": 14124,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14315,
+    "face_index": 14125,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14316,
+    "face_index": 14126,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14317,
+    "face_index": 14127,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14318,
+    "face_index": 14128,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14319,
+    "face_index": 14129,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14320,
+    "face_index": 14130,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14321,
+    "face_index": 14131,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14322,
+    "face_index": 14132,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14323,
+    "face_index": 14133,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14324,
+    "face_index": 14134,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14325,
+    "face_index": 14135,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14326,
+    "face_index": 14136,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14327,
+    "face_index": 14137,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14328,
+    "face_index": 14138,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14329,
+    "face_index": 14139,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14330,
+    "face_index": 14140,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14331,
+    "face_index": 14141,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14332,
+    "face_index": 14142,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14333,
+    "face_index": 14143,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14334,
+    "face_index": 14144,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14335,
+    "face_index": 14145,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14336,
+    "face_index": 14146,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14337,
+    "face_index": 14147,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14338,
+    "face_index": 14148,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14339,
+    "face_index": 14149,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14340,
+    "face_index": 14150,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14341,
+    "face_index": 14151,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14342,
+    "face_index": 14152,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14343,
+    "face_index": 14153,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14344,
+    "face_index": 14154,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14345,
+    "face_index": 14155,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14346,
+    "face_index": 14156,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14347,
+    "face_index": 14157,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14348,
+    "face_index": 14158,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14349,
+    "face_index": 14159,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14350,
+    "face_index": 14160,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14351,
+    "face_index": 14161,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14352,
+    "face_index": 14162,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14353,
+    "face_index": 14163,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14354,
+    "face_index": 14164,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14355,
+    "face_index": 14165,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14356,
+    "face_index": 14166,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14357,
+    "face_index": 14167,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14358,
+    "face_index": 14168,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14359,
+    "face_index": 14169,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14360,
+    "face_index": 14170,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14361,
+    "face_index": 14171,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14362,
+    "face_index": 14172,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14363,
+    "face_index": 14173,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14364,
+    "face_index": 14174,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14365,
+    "face_index": 14175,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14366,
+    "face_index": 14176,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14367,
+    "face_index": 14177,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14368,
+    "face_index": 14178,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14369,
+    "face_index": 14179,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14370,
+    "face_index": 14180,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14371,
+    "face_index": 14181,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14372,
+    "face_index": 14182,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14373,
+    "face_index": 14183,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14374,
+    "face_index": 14184,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14375,
+    "face_index": 14185,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14376,
+    "face_index": 14186,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14377,
+    "face_index": 14187,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14378,
+    "face_index": 14188,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14379,
+    "face_index": 14189,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14380,
+    "face_index": 14190,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14381,
+    "face_index": 14191,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14382,
+    "face_index": 14192,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14383,
+    "face_index": 14193,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14384,
+    "face_index": 14194,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14385,
+    "face_index": 14195,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14386,
+    "face_index": 14196,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14387,
+    "face_index": 14197,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14388,
+    "face_index": 14198,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14389,
+    "face_index": 14199,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14390,
+    "face_index": 14200,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14391,
+    "face_index": 14201,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14392,
+    "face_index": 14202,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14393,
+    "face_index": 14203,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14394,
+    "face_index": 14204,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14395,
+    "face_index": 14205,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14396,
+    "face_index": 14206,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14397,
+    "face_index": 14207,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14398,
+    "face_index": 14208,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14399,
+    "face_index": 14209,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14400,
+    "face_index": 14210,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14401,
+    "face_index": 14211,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14402,
+    "face_index": 14212,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14403,
+    "face_index": 14213,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14404,
+    "face_index": 14214,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14405,
+    "face_index": 14215,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14406,
+    "face_index": 14216,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14407,
+    "face_index": 14217,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14408,
+    "face_index": 14218,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14409,
+    "face_index": 14219,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14410,
+    "face_index": 14220,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14411,
+    "face_index": 14221,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14412,
+    "face_index": 14222,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14413,
+    "face_index": 14223,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14414,
+    "face_index": 14224,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14415,
+    "face_index": 14225,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14416,
+    "face_index": 14226,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14417,
+    "face_index": 14227,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14418,
+    "face_index": 14228,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14419,
+    "face_index": 14229,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14420,
+    "face_index": 14230,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14421,
+    "face_index": 14231,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14422,
+    "face_index": 14232,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14423,
+    "face_index": 14233,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14424,
+    "face_index": 14234,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14425,
+    "face_index": 14235,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14426,
+    "face_index": 14236,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14427,
+    "face_index": 14237,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14428,
+    "face_index": 14238,
     "texture_name": "lqoc4o80"
    },
    {
-    "face_index": 14429,
+    "face_index": 14242,
     "texture_name": "lqoc4o80"
    }
   ],
@@ -1675,7 +1675,7 @@
      0,
      0
     ],
-    "sector_id": 6,
+    "sector_id": 7,
     "current_action_animation": 0,
     "carried_item_id": 0,
     "group": 1,
@@ -5536,22 +5536,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16189,
-     16190,
-     16191,
-     16192,
-     16193,
-     16194,
-     16195,
-     16196
+     16209,
+     16210,
+     16211,
+     16212,
+     16213,
+     16214,
+     16215,
+     16216
     ],
     "face_ids": [
-     14918,
-     14919,
-     14920,
-     14921,
-     14922,
-     14923
+     15097,
+     15098,
+     15099,
+     15100,
+     15101,
+     15102
     ],
     "sector_ids": [
      5
@@ -5646,36 +5646,36 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16197,
-     16198,
-     16199,
-     16200,
-     16201,
-     16202,
-     16203,
-     16204,
-     16205,
-     16206,
-     16207,
-     16208,
-     16209,
-     16210,
-     16211,
-     16212
+     16217,
+     16218,
+     16219,
+     16220,
+     16221,
+     16222,
+     16223,
+     16224,
+     16225,
+     16226,
+     16227,
+     16228,
+     16229,
+     16230,
+     16231,
+     16232
     ],
     "face_ids": [
-     14924,
-     14925,
-     14926,
-     14927,
-     14928,
-     14929,
-     14930,
-     14931,
-     14932,
-     14933,
-     14934,
-     14935
+     15103,
+     15104,
+     15105,
+     15106,
+     15107,
+     15108,
+     15109,
+     15110,
+     15111,
+     15112,
+     15113,
+     15114
     ],
     "sector_ids": [
      5
@@ -5779,22 +5779,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16213,
-     16214,
-     16215,
-     16216,
-     16217,
-     16218,
-     16219,
-     16220
+     16233,
+     16234,
+     16235,
+     16236,
+     16237,
+     16238,
+     16239,
+     16240
     ],
     "face_ids": [
-     14936,
-     14937,
-     14938,
-     14939,
-     14940,
-     14941
+     15115,
+     15116,
+     15117,
+     15118,
+     15119,
+     15120
     ],
     "sector_ids": [
      5
@@ -5864,22 +5864,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16221,
-     16222,
-     16223,
-     16224,
-     16225,
-     16226,
-     16227,
-     16228
+     16241,
+     16242,
+     16243,
+     16244,
+     16245,
+     16246,
+     16247,
+     16248
     ],
     "face_ids": [
-     14942,
-     14943,
-     14944,
-     14945,
-     14946,
-     14947
+     15121,
+     15122,
+     15123,
+     15124,
+     15125,
+     15126
     ],
     "sector_ids": [
      5
@@ -5949,22 +5949,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16229,
-     16230,
-     16231,
-     16232,
-     16233,
-     16234,
-     16235,
-     16236
+     16249,
+     16250,
+     16251,
+     16252,
+     16253,
+     16254,
+     16255,
+     16256
     ],
     "face_ids": [
-     14948,
-     14949,
-     14950,
-     14951,
-     14952,
-     14953
+     15127,
+     15128,
+     15129,
+     15130,
+     15131,
+     15132
     ],
     "sector_ids": [
      5
@@ -6034,22 +6034,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16237,
-     16238,
-     16239,
-     16240,
-     16241,
-     16242,
-     16243,
-     16244
+     16257,
+     16258,
+     16259,
+     16260,
+     16261,
+     16262,
+     16263,
+     16264
     ],
     "face_ids": [
-     14954,
-     14955,
-     14956,
-     14957,
-     14958,
-     14959
+     15133,
+     15134,
+     15135,
+     15136,
+     15137,
+     15138
     ],
     "sector_ids": [
      5
@@ -6119,22 +6119,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16245,
-     16246,
-     16247,
-     16248,
-     16249,
-     16250,
-     16251,
-     16252
+     16265,
+     16266,
+     16267,
+     16268,
+     16269,
+     16270,
+     16271,
+     16272
     ],
     "face_ids": [
-     14960,
-     14961,
-     14962,
-     14963,
-     14964,
-     14965
+     15139,
+     15140,
+     15141,
+     15142,
+     15143,
+     15144
     ],
     "sector_ids": [
      5
@@ -6204,22 +6204,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16253,
-     16254,
-     16255,
-     16256,
-     16257,
-     16258,
-     16259,
-     16260
+     16273,
+     16274,
+     16275,
+     16276,
+     16277,
+     16278,
+     16279,
+     16280
     ],
     "face_ids": [
-     14966,
-     14967,
-     14968,
-     14969,
-     14970,
-     14971
+     15145,
+     15146,
+     15147,
+     15148,
+     15149,
+     15150
     ],
     "sector_ids": [
      2,
@@ -6313,22 +6313,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16261,
-     16262,
-     16263,
-     16264,
-     16265,
-     16266,
-     16267,
-     16268
+     16281,
+     16282,
+     16283,
+     16284,
+     16285,
+     16286,
+     16287,
+     16288
     ],
     "face_ids": [
-     14972,
-     14973,
-     14974,
-     14975,
-     14976,
-     14977
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156
     ],
     "sector_ids": [
      5
@@ -6398,22 +6398,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16269,
-     16270,
-     16271,
-     16272,
-     16273,
-     16274,
-     16275,
-     16276
+     16289,
+     16290,
+     16291,
+     16292,
+     16293,
+     16294,
+     16295,
+     16296
     ],
     "face_ids": [
-     14978,
-     14979,
-     14980,
-     14981,
-     14982,
-     14983
+     15157,
+     15158,
+     15159,
+     15160,
+     15161,
+     15162
     ],
     "sector_ids": [
      5
@@ -6483,22 +6483,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16277,
-     16278,
-     16279,
-     16280,
-     16281,
-     16282,
-     16283,
-     16284
+     16297,
+     16298,
+     16299,
+     16300,
+     16301,
+     16302,
+     16303,
+     16304
     ],
     "face_ids": [
-     14984,
-     14985,
-     14986,
-     14987,
-     14988,
-     14989
+     15163,
+     15164,
+     15165,
+     15166,
+     15167,
+     15168
     ],
     "sector_ids": [
      5
@@ -6568,30 +6568,30 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16285,
-     16286,
-     16287,
-     16288,
-     16289,
-     16290,
-     16291,
-     16292,
-     16293,
-     16294,
-     16295,
-     16296
+     16305,
+     16306,
+     16307,
+     16308,
+     16309,
+     16310,
+     16311,
+     16312,
+     16313,
+     16314,
+     16315,
+     16316
     ],
     "face_ids": [
-     14990,
-     14991,
-     14992,
-     14993,
-     14994,
-     14995,
-     14996,
-     14997,
-     14998,
-     14999
+     15169,
+     15170,
+     15171,
+     15172,
+     15173,
+     15174,
+     15175,
+     15176,
+     15177,
+     15178
     ],
     "sector_ids": [
      5
@@ -6681,30 +6681,30 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16297,
-     16298,
-     16299,
-     16300,
-     16301,
-     16302,
-     16303,
-     16304,
-     16305,
-     16306,
-     16307,
-     16308
+     16317,
+     16318,
+     16319,
+     16320,
+     16321,
+     16322,
+     16323,
+     16324,
+     16325,
+     16326,
+     16327,
+     16328
     ],
     "face_ids": [
-     15000,
-     15001,
-     15002,
-     15003,
-     15004,
-     15005,
-     15006,
-     15007,
-     15008,
-     15009
+     15179,
+     15180,
+     15181,
+     15182,
+     15183,
+     15184,
+     15185,
+     15186,
+     15187,
+     15188
     ],
     "sector_ids": [
      5
@@ -6794,22 +6794,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16309,
-     16310,
-     16311,
-     16312,
-     16313,
-     16314,
-     16315,
-     16316
+     16329,
+     16330,
+     16331,
+     16332,
+     16333,
+     16334,
+     16335,
+     16336
     ],
     "face_ids": [
-     15010,
-     15011,
-     15012,
-     15013,
-     15014,
-     15015
+     15189,
+     15190,
+     15191,
+     15192,
+     15193,
+     15194
     ],
     "sector_ids": [
      5
@@ -6879,22 +6879,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16317,
-     16318,
-     16319,
-     16320,
-     16321,
-     16322,
-     16323,
-     16324
+     16337,
+     16338,
+     16339,
+     16340,
+     16341,
+     16342,
+     16343,
+     16344
     ],
     "face_ids": [
-     15016,
-     15017,
-     15018,
-     15019,
-     15020,
-     15021
+     15195,
+     15196,
+     15197,
+     15198,
+     15199,
+     15200
     ],
     "sector_ids": [
      5
@@ -6964,22 +6964,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16325,
-     16326,
-     16327,
-     16328,
-     16329,
-     16330,
-     16331,
-     16332
+     16345,
+     16346,
+     16347,
+     16348,
+     16349,
+     16350,
+     16351,
+     16352
     ],
     "face_ids": [
-     15022,
-     15023,
-     15024,
-     15025,
-     15026,
-     15027
+     15201,
+     15202,
+     15203,
+     15204,
+     15205,
+     15206
     ],
     "sector_ids": [
      5
@@ -7049,22 +7049,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16333,
-     16334,
-     16335,
-     16336,
-     16337,
-     16338,
-     16339,
-     16340
+     16353,
+     16354,
+     16355,
+     16356,
+     16357,
+     16358,
+     16359,
+     16360
     ],
     "face_ids": [
-     15028,
-     15029,
-     15030,
-     15031,
-     15032,
-     15033
+     15207,
+     15208,
+     15209,
+     15210,
+     15211,
+     15212
     ],
     "sector_ids": [
      5
@@ -7134,22 +7134,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16341,
-     16342,
-     16343,
-     16344,
-     16345,
-     16346,
-     16347,
-     16348
+     16361,
+     16362,
+     16363,
+     16364,
+     16365,
+     16366,
+     16367,
+     16368
     ],
     "face_ids": [
-     15034,
-     15035,
-     15036,
-     15037,
-     15038,
-     15039
+     15213,
+     15214,
+     15215,
+     15216,
+     15217,
+     15218
     ],
     "sector_ids": [
      5
@@ -7219,22 +7219,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16349,
-     16350,
-     16351,
-     16352,
-     16353,
-     16354,
-     16355,
-     16356
+     16369,
+     16370,
+     16371,
+     16372,
+     16373,
+     16374,
+     16375,
+     16376
     ],
     "face_ids": [
-     15040,
-     15041,
-     15042,
-     15043,
-     15044,
-     15045
+     15219,
+     15220,
+     15221,
+     15222,
+     15223,
+     15224
     ],
     "sector_ids": [
      5
@@ -7304,22 +7304,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16357,
-     16358,
-     16359,
-     16360,
-     16361,
-     16362,
-     16363,
-     16364
+     16377,
+     16378,
+     16379,
+     16380,
+     16381,
+     16382,
+     16383,
+     16384
     ],
     "face_ids": [
-     15046,
-     15047,
-     15048,
-     15049,
-     15050,
-     15051
+     15225,
+     15226,
+     15227,
+     15228,
+     15229,
+     15230
     ],
     "sector_ids": [
      5
@@ -7389,25 +7389,25 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16365,
-     16366,
-     16367,
-     16368,
-     16369,
-     16370,
-     16371,
-     16372
+     16385,
+     16386,
+     16387,
+     16388,
+     16389,
+     16390,
+     16391,
+     16392
     ],
     "face_ids": [
-     15052,
-     15053,
-     15054,
-     15055,
-     15056,
-     15057
+     15231,
+     15232,
+     15233,
+     15234,
+     15235,
+     15236
     ],
     "sector_ids": [
-     6
+     7
     ],
     "delta_us": [
      0,
@@ -7474,22 +7474,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16373,
-     16374,
-     16375,
-     16376,
-     16377,
-     16378,
-     16379,
-     16380
+     16393,
+     16394,
+     16395,
+     16396,
+     16397,
+     16398,
+     16399,
+     16400
     ],
     "face_ids": [
-     15058,
-     15059,
-     15060,
-     15061,
-     15062,
-     15063
+     15237,
+     15238,
+     15239,
+     15240,
+     15241,
+     15242
     ],
     "sector_ids": [
      5
@@ -7559,24 +7559,25 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16381,
-     16382,
-     16383,
-     16384,
-     16385,
-     16386,
-     16387,
-     16388
+     16401,
+     16402,
+     16403,
+     16404,
+     16405,
+     16406,
+     16407,
+     16408
     ],
     "face_ids": [
-     15064,
-     15065,
-     15066,
-     15067,
-     15068,
-     15069
+     15243,
+     15244,
+     15245,
+     15246,
+     15247,
+     15248
     ],
     "sector_ids": [
+     6,
      5
     ],
     "delta_us": [
@@ -7667,22 +7668,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16389,
-     16390,
-     16391,
-     16392,
-     16393,
-     16394,
-     16395,
-     16396
+     16409,
+     16410,
+     16411,
+     16412,
+     16413,
+     16414,
+     16415,
+     16416
     ],
     "face_ids": [
-     15070,
-     15071,
-     15072,
-     15073,
-     15074,
-     15075
+     15249,
+     15250,
+     15251,
+     15252,
+     15253,
+     15254
     ],
     "sector_ids": [
      5
@@ -7752,22 +7753,22 @@
     "close_speed": 128,
     "state": 2,
     "vertex_ids": [
-     16397,
-     16398,
-     16399,
-     16400,
-     16401,
-     16402,
-     16403,
-     16404
+     16417,
+     16418,
+     16419,
+     16420,
+     16421,
+     16422,
+     16423,
+     16424
     ],
     "face_ids": [
-     15076,
-     15077,
-     15078,
-     15079,
-     15080,
-     15081
+     15255,
+     15256,
+     15257,
+     15258,
+     15259,
+     15260
     ],
     "sector_ids": [
      5
@@ -7837,25 +7838,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16405,
-     16406,
-     16407,
-     16408,
-     16409,
-     16410,
-     16411,
-     16412,
-     16413,
-     16414
+     16425,
+     16426,
+     16427,
+     16428,
+     16429,
+     16430,
+     16431,
+     16432,
+     16433,
+     16434
     ],
     "face_ids": [
-     15082,
-     15083,
-     15084,
-     15085,
-     15086,
-     15087,
-     15088
+     15261,
+     15262,
+     15263,
+     15264,
+     15265,
+     15266,
+     15267
     ],
     "sector_ids": [
      5
@@ -7931,25 +7932,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16415,
-     16416,
-     16417,
-     16418,
-     16419,
-     16420,
-     16421,
-     16422,
-     16423,
-     16424
+     16435,
+     16436,
+     16437,
+     16438,
+     16439,
+     16440,
+     16441,
+     16442,
+     16443,
+     16444
     ],
     "face_ids": [
-     15089,
-     15090,
-     15091,
-     15092,
-     15093,
-     15094,
-     15095
+     15268,
+     15269,
+     15270,
+     15271,
+     15272,
+     15273,
+     15274
     ],
     "sector_ids": [
      5
@@ -8025,25 +8026,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16425,
-     16426,
-     16427,
-     16428,
-     16429,
-     16430,
-     16431,
-     16432,
-     16433,
-     16434
+     16445,
+     16446,
+     16447,
+     16448,
+     16449,
+     16450,
+     16451,
+     16452,
+     16453,
+     16454
     ],
     "face_ids": [
-     15096,
-     15097,
-     15098,
-     15099,
-     15100,
-     15101,
-     15102
+     15275,
+     15276,
+     15277,
+     15278,
+     15279,
+     15280,
+     15281
     ],
     "sector_ids": [
      5
@@ -8119,25 +8120,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16435,
-     16436,
-     16437,
-     16438,
-     16439,
-     16440,
-     16441,
-     16442,
-     16443,
-     16444
+     16455,
+     16456,
+     16457,
+     16458,
+     16459,
+     16460,
+     16461,
+     16462,
+     16463,
+     16464
     ],
     "face_ids": [
-     15103,
-     15104,
-     15105,
-     15106,
-     15107,
-     15108,
-     15109
+     15282,
+     15283,
+     15284,
+     15285,
+     15286,
+     15287,
+     15288
     ],
     "sector_ids": [
      5
@@ -8213,25 +8214,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16445,
-     16446,
-     16447,
-     16448,
-     16449,
-     16450,
-     16451,
-     16452,
-     16453,
-     16454
+     16465,
+     16466,
+     16467,
+     16468,
+     16469,
+     16470,
+     16471,
+     16472,
+     16473,
+     16474
     ],
     "face_ids": [
-     15110,
-     15111,
-     15112,
-     15113,
-     15114,
-     15115,
-     15116
+     15289,
+     15290,
+     15291,
+     15292,
+     15293,
+     15294,
+     15295
     ],
     "sector_ids": [
      5
@@ -8307,22 +8308,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16455,
-     16456,
-     16457,
-     16458,
-     16459,
-     16460,
-     16461,
-     16462
+     16475,
+     16476,
+     16477,
+     16478,
+     16479,
+     16480,
+     16481,
+     16482
     ],
     "face_ids": [
-     15117,
-     15118,
-     15119,
-     15120,
-     15121,
-     15122
+     15296,
+     15297,
+     15298,
+     15299,
+     15300,
+     15301
     ],
     "sector_ids": [
      5
@@ -8390,25 +8391,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16463,
-     16464,
-     16465,
-     16466,
-     16467,
-     16468,
-     16469,
-     16470,
-     16471,
-     16472
+     16483,
+     16484,
+     16485,
+     16486,
+     16487,
+     16488,
+     16489,
+     16490,
+     16491,
+     16492
     ],
     "face_ids": [
-     15123,
-     15124,
-     15125,
-     15126,
-     15127,
-     15128,
-     15129
+     15302,
+     15303,
+     15304,
+     15305,
+     15306,
+     15307,
+     15308
     ],
     "sector_ids": [
      5
@@ -8484,25 +8485,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16473,
-     16474,
-     16475,
-     16476,
-     16477,
-     16478,
-     16479,
-     16480,
-     16481,
-     16482
+     16493,
+     16494,
+     16495,
+     16496,
+     16497,
+     16498,
+     16499,
+     16500,
+     16501,
+     16502
     ],
     "face_ids": [
-     15130,
-     15131,
-     15132,
-     15133,
-     15134,
-     15135,
-     15136
+     15309,
+     15310,
+     15311,
+     15312,
+     15313,
+     15314,
+     15315
     ],
     "sector_ids": [
      5
@@ -8578,25 +8579,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16483,
-     16484,
-     16485,
-     16486,
-     16487,
-     16488,
-     16489,
-     16490,
-     16491,
-     16492
+     16503,
+     16504,
+     16505,
+     16506,
+     16507,
+     16508,
+     16509,
+     16510,
+     16511,
+     16512
     ],
     "face_ids": [
-     15137,
-     15138,
-     15139,
-     15140,
-     15141,
-     15142,
-     15143
+     15316,
+     15317,
+     15318,
+     15319,
+     15320,
+     15321,
+     15322
     ],
     "sector_ids": [
      5
@@ -8672,28 +8673,28 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16493,
-     16494,
-     16495,
-     16496,
-     16497,
-     16498,
-     16499,
-     16500,
-     16501,
-     16502,
-     16503,
-     16504
+     16513,
+     16514,
+     16515,
+     16516,
+     16517,
+     16518,
+     16519,
+     16520,
+     16521,
+     16522,
+     16523,
+     16524
     ],
     "face_ids": [
-     15144,
-     15145,
-     15146,
-     15147,
-     15148,
-     15149,
-     15150,
-     15151
+     15323,
+     15324,
+     15325,
+     15326,
+     15327,
+     15328,
+     15329,
+     15330
     ],
     "sector_ids": [
      5
@@ -8777,22 +8778,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16505,
-     16506,
-     16507,
-     16508,
-     16509,
-     16510,
-     16511,
-     16512
+     16525,
+     16526,
+     16527,
+     16528,
+     16529,
+     16530,
+     16531,
+     16532
     ],
     "face_ids": [
-     15152,
-     15153,
-     15154,
-     15155,
-     15156,
-     15157
+     15331,
+     15332,
+     15333,
+     15334,
+     15335,
+     15336
     ],
     "sector_ids": [
      5
@@ -8860,25 +8861,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16513,
-     16514,
-     16515,
-     16516,
-     16517,
-     16518,
-     16519,
-     16520,
-     16521,
-     16522
+     16533,
+     16534,
+     16535,
+     16536,
+     16537,
+     16538,
+     16539,
+     16540,
+     16541,
+     16542
     ],
     "face_ids": [
-     15158,
-     15159,
-     15160,
-     15161,
-     15162,
-     15163,
-     15164
+     15337,
+     15338,
+     15339,
+     15340,
+     15341,
+     15342,
+     15343
     ],
     "sector_ids": [
      5
@@ -8954,25 +8955,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16523,
-     16524,
-     16525,
-     16526,
-     16527,
-     16528,
-     16529,
-     16530,
-     16531,
-     16532
+     16543,
+     16544,
+     16545,
+     16546,
+     16547,
+     16548,
+     16549,
+     16550,
+     16551,
+     16552
     ],
     "face_ids": [
-     15165,
-     15166,
-     15167,
-     15168,
-     15169,
-     15170,
-     15171
+     15344,
+     15345,
+     15346,
+     15347,
+     15348,
+     15349,
+     15350
     ],
     "sector_ids": [
      5
@@ -9048,25 +9049,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16533,
-     16534,
-     16535,
-     16536,
-     16537,
-     16538,
-     16539,
-     16540,
-     16541,
-     16542
+     16553,
+     16554,
+     16555,
+     16556,
+     16557,
+     16558,
+     16559,
+     16560,
+     16561,
+     16562
     ],
     "face_ids": [
-     15172,
-     15173,
-     15174,
-     15175,
-     15176,
-     15177,
-     15178
+     15351,
+     15352,
+     15353,
+     15354,
+     15355,
+     15356,
+     15357
     ],
     "sector_ids": [
      5
@@ -9142,22 +9143,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16543,
-     16544,
-     16545,
-     16546,
-     16547,
-     16548,
-     16549,
-     16550
+     16563,
+     16564,
+     16565,
+     16566,
+     16567,
+     16568,
+     16569,
+     16570
     ],
     "face_ids": [
-     15179,
-     15180,
-     15181,
-     15182,
-     15183,
-     15184
+     15358,
+     15359,
+     15360,
+     15361,
+     15362,
+     15363
     ],
     "sector_ids": [
      5
@@ -9225,25 +9226,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16551,
-     16552,
-     16553,
-     16554,
-     16555,
-     16556,
-     16557,
-     16558,
-     16559,
-     16560
+     16571,
+     16572,
+     16573,
+     16574,
+     16575,
+     16576,
+     16577,
+     16578,
+     16579,
+     16580
     ],
     "face_ids": [
-     15185,
-     15186,
-     15187,
-     15188,
-     15189,
-     15190,
-     15191
+     15364,
+     15365,
+     15366,
+     15367,
+     15368,
+     15369,
+     15370
     ],
     "sector_ids": [
      5
@@ -9319,25 +9320,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16561,
-     16562,
-     16563,
-     16564,
-     16565,
-     16566,
-     16567,
-     16568,
-     16569,
-     16570
+     16581,
+     16582,
+     16583,
+     16584,
+     16585,
+     16586,
+     16587,
+     16588,
+     16589,
+     16590
     ],
     "face_ids": [
-     15192,
-     15193,
-     15194,
-     15195,
-     15196,
-     15197,
-     15198
+     15371,
+     15372,
+     15373,
+     15374,
+     15375,
+     15376,
+     15377
     ],
     "sector_ids": [
      5
@@ -9413,24 +9414,24 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16571,
-     16572,
-     16573,
-     16574,
-     16575,
-     16576,
-     16577,
-     16578
+     16591,
+     16592,
+     16593,
+     16594,
+     16595,
+     16596,
+     16597,
+     16598
     ],
     "face_ids": [
-     15199,
-     15200,
-     15201,
-     15202,
-     15203,
-     15204,
-     15205,
-     15206
+     15378,
+     15379,
+     15380,
+     15381,
+     15382,
+     15383,
+     15384,
+     15385
     ],
     "sector_ids": [
      5
@@ -9502,25 +9503,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16579,
-     16580,
-     16581,
-     16582,
-     16583,
-     16584,
-     16585,
-     16586,
-     16587,
-     16588
+     16599,
+     16600,
+     16601,
+     16602,
+     16603,
+     16604,
+     16605,
+     16606,
+     16607,
+     16608
     ],
     "face_ids": [
-     15207,
-     15208,
-     15209,
-     15210,
-     15211,
-     15212,
-     15213
+     15386,
+     15387,
+     15388,
+     15389,
+     15390,
+     15391,
+     15392
     ],
     "sector_ids": [
      5
@@ -9596,19 +9597,19 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16589,
-     16590,
-     16591,
-     16592,
-     16593,
-     16594
+     16609,
+     16610,
+     16611,
+     16612,
+     16613,
+     16614
     ],
     "face_ids": [
-     15214,
-     15215,
-     15216,
-     15217,
-     15218
+     15393,
+     15394,
+     15395,
+     15396,
+     15397
     ],
     "sector_ids": [
      5
@@ -9668,25 +9669,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16595,
-     16596,
-     16597,
-     16598,
-     16599,
-     16600,
-     16601,
-     16602,
-     16603,
-     16604
+     16615,
+     16616,
+     16617,
+     16618,
+     16619,
+     16620,
+     16621,
+     16622,
+     16623,
+     16624
     ],
     "face_ids": [
-     15219,
-     15220,
-     15221,
-     15222,
-     15223,
-     15224,
-     15225
+     15398,
+     15399,
+     15400,
+     15401,
+     15402,
+     15403,
+     15404
     ],
     "sector_ids": [
      5
@@ -9762,25 +9763,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16605,
-     16606,
-     16607,
-     16608,
-     16609,
-     16610,
-     16611,
-     16612,
-     16613,
-     16614
+     16625,
+     16626,
+     16627,
+     16628,
+     16629,
+     16630,
+     16631,
+     16632,
+     16633,
+     16634
     ],
     "face_ids": [
-     15226,
-     15227,
-     15228,
-     15229,
-     15230,
-     15231,
-     15232
+     15405,
+     15406,
+     15407,
+     15408,
+     15409,
+     15410,
+     15411
     ],
     "sector_ids": [
      5
@@ -9856,22 +9857,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16615,
-     16616,
-     16617,
-     16618,
-     16619,
-     16620,
-     16621,
-     16622
+     16635,
+     16636,
+     16637,
+     16638,
+     16639,
+     16640,
+     16641,
+     16642
     ],
     "face_ids": [
-     15233,
-     15234,
-     15235,
-     15236,
-     15237,
-     15238
+     15412,
+     15413,
+     15414,
+     15415,
+     15416,
+     15417
     ],
     "sector_ids": [
      5
@@ -9939,25 +9940,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16623,
-     16624,
-     16625,
-     16626,
-     16627,
-     16628,
-     16629,
-     16630,
-     16631,
-     16632
+     16643,
+     16644,
+     16645,
+     16646,
+     16647,
+     16648,
+     16649,
+     16650,
+     16651,
+     16652
     ],
     "face_ids": [
-     15239,
-     15240,
-     15241,
-     15242,
-     15243,
-     15244,
-     15245
+     15418,
+     15419,
+     15420,
+     15421,
+     15422,
+     15423,
+     15424
     ],
     "sector_ids": [
      5
@@ -10033,19 +10034,19 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16633,
-     16634,
-     16635,
-     16636,
-     16637,
-     16638
+     16653,
+     16654,
+     16655,
+     16656,
+     16657,
+     16658
     ],
     "face_ids": [
-     15246,
-     15247,
-     15248,
-     15249,
-     15250
+     15425,
+     15426,
+     15427,
+     15428,
+     15429
     ],
     "sector_ids": [
      5
@@ -10105,22 +10106,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16639,
-     16640,
-     16641,
-     16642,
-     16643,
-     16644,
-     16645,
-     16646
+     16659,
+     16660,
+     16661,
+     16662,
+     16663,
+     16664,
+     16665,
+     16666
     ],
     "face_ids": [
-     15251,
-     15252,
-     15253,
-     15254,
-     15255,
-     15256
+     15430,
+     15431,
+     15432,
+     15433,
+     15434,
+     15435
     ],
     "sector_ids": [
      5
@@ -10188,25 +10189,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16647,
-     16648,
-     16649,
-     16650,
-     16651,
-     16652,
-     16653,
-     16654,
-     16655,
-     16656
+     16667,
+     16668,
+     16669,
+     16670,
+     16671,
+     16672,
+     16673,
+     16674,
+     16675,
+     16676
     ],
     "face_ids": [
-     15257,
-     15258,
-     15259,
-     15260,
-     15261,
-     15262,
-     15263
+     15436,
+     15437,
+     15438,
+     15439,
+     15440,
+     15441,
+     15442
     ],
     "sector_ids": [
      5
@@ -10282,22 +10283,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16657,
-     16658,
-     16659,
-     16660,
-     16661,
-     16662,
-     16663,
-     16664
+     16677,
+     16678,
+     16679,
+     16680,
+     16681,
+     16682,
+     16683,
+     16684
     ],
     "face_ids": [
-     15264,
-     15265,
-     15266,
-     15267,
-     15268,
-     15269
+     15443,
+     15444,
+     15445,
+     15446,
+     15447,
+     15448
     ],
     "sector_ids": [
      5
@@ -10365,22 +10366,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16665,
-     16666,
-     16667,
-     16668,
-     16669,
-     16670,
-     16671,
-     16672
+     16685,
+     16686,
+     16687,
+     16688,
+     16689,
+     16690,
+     16691,
+     16692
     ],
     "face_ids": [
-     15270,
-     15271,
-     15272,
-     15273,
-     15274,
-     15275
+     15449,
+     15450,
+     15451,
+     15452,
+     15453,
+     15454
     ],
     "sector_ids": [
      5
@@ -10448,22 +10449,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16673,
-     16674,
-     16675,
-     16676,
-     16677,
-     16678,
-     16679,
-     16680
+     16693,
+     16694,
+     16695,
+     16696,
+     16697,
+     16698,
+     16699,
+     16700
     ],
     "face_ids": [
-     15276,
-     15277,
-     15278,
-     15279,
-     15280,
-     15281
+     15455,
+     15456,
+     15457,
+     15458,
+     15459,
+     15460
     ],
     "sector_ids": [
      5
@@ -10531,19 +10532,19 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16681,
-     16682,
-     16683,
-     16684,
-     16685,
-     16686
+     16701,
+     16702,
+     16703,
+     16704,
+     16705,
+     16706
     ],
     "face_ids": [
-     15282,
-     15283,
-     15284,
-     15285,
-     15286
+     15461,
+     15462,
+     15463,
+     15464,
+     15465
     ],
     "sector_ids": [
      5
@@ -10603,22 +10604,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16687,
-     16688,
-     16689,
-     16690,
-     16691,
-     16692,
-     16693,
-     16694
+     16707,
+     16708,
+     16709,
+     16710,
+     16711,
+     16712,
+     16713,
+     16714
     ],
     "face_ids": [
-     15287,
-     15288,
-     15289,
-     15290,
-     15291,
-     15292
+     15466,
+     15467,
+     15468,
+     15469,
+     15470,
+     15471
     ],
     "sector_ids": [
      5
@@ -10686,22 +10687,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16695,
-     16696,
-     16697,
-     16698,
-     16699,
-     16700,
-     16701,
-     16702
+     16715,
+     16716,
+     16717,
+     16718,
+     16719,
+     16720,
+     16721,
+     16722
     ],
     "face_ids": [
-     15293,
-     15294,
-     15295,
-     15296,
-     15297,
-     15298
+     15472,
+     15473,
+     15474,
+     15475,
+     15476,
+     15477
     ],
     "sector_ids": [
      5
@@ -10769,22 +10770,22 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16703,
-     16704,
-     16705,
-     16706,
-     16707,
-     16708,
-     16709,
-     16710
+     16723,
+     16724,
+     16725,
+     16726,
+     16727,
+     16728,
+     16729,
+     16730
     ],
     "face_ids": [
-     15299,
-     15300,
-     15301,
-     15302,
-     15303,
-     15304
+     15478,
+     15479,
+     15480,
+     15481,
+     15482,
+     15483
     ],
     "sector_ids": [
      5
@@ -10852,19 +10853,19 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16711,
-     16712,
-     16713,
-     16714,
-     16715,
-     16716
+     16731,
+     16732,
+     16733,
+     16734,
+     16735,
+     16736
     ],
     "face_ids": [
-     15305,
-     15306,
-     15307,
-     15308,
-     15309
+     15484,
+     15485,
+     15486,
+     15487,
+     15488
     ],
     "sector_ids": [
      5
@@ -10924,25 +10925,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16717,
-     16718,
-     16719,
-     16720,
-     16721,
-     16722,
-     16723,
-     16724,
-     16725,
-     16726
+     16737,
+     16738,
+     16739,
+     16740,
+     16741,
+     16742,
+     16743,
+     16744,
+     16745,
+     16746
     ],
     "face_ids": [
-     15310,
-     15311,
-     15312,
-     15313,
-     15314,
-     15315,
-     15316
+     15489,
+     15490,
+     15491,
+     15492,
+     15493,
+     15494,
+     15495
     ],
     "sector_ids": [
      5
@@ -11018,25 +11019,25 @@
     "close_speed": 256,
     "state": 2,
     "vertex_ids": [
-     16727,
-     16728,
-     16729,
-     16730,
-     16731,
-     16732,
-     16733,
-     16734,
-     16735,
-     16736
+     16747,
+     16748,
+     16749,
+     16750,
+     16751,
+     16752,
+     16753,
+     16754,
+     16755,
+     16756
     ],
     "face_ids": [
-     15317,
-     15318,
-     15319,
-     15320,
-     15321,
-     15322,
-     15323
+     15496,
+     15497,
+     15498,
+     15499,
+     15500,
+     15501,
+     15502
     ],
     "sector_ids": [
      5
@@ -11112,25 +11113,25 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16737,
-     16738,
-     16739,
-     16740,
-     16741,
-     16742,
-     16743,
-     16744
+     16757,
+     16758,
+     16759,
+     16760,
+     16761,
+     16762,
+     16763,
+     16764
     ],
     "face_ids": [
-     15324,
-     15325,
-     15326,
-     15327,
-     15328,
-     15329
+     15503,
+     15504,
+     15505,
+     15506,
+     15507,
+     15508
     ],
     "sector_ids": [
-     6,
+     7,
      5
     ],
     "delta_us": [
@@ -11223,22 +11224,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16745,
-     16746,
-     16747,
-     16748,
-     16749,
-     16750,
-     16751,
-     16752
+     16765,
+     16766,
+     16767,
+     16768,
+     16769,
+     16770,
+     16771,
+     16772
     ],
     "face_ids": [
-     15330,
-     15331,
-     15332,
-     15333,
-     15334,
-     15335
+     15509,
+     15510,
+     15511,
+     15512,
+     15513,
+     15514
     ],
     "sector_ids": [
      1,
@@ -11334,22 +11335,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16753,
-     16754,
-     16755,
-     16756,
-     16757,
-     16758,
-     16759,
-     16760
+     16773,
+     16774,
+     16775,
+     16776,
+     16777,
+     16778,
+     16779,
+     16780
     ],
     "face_ids": [
-     15336,
-     15337,
-     15338,
-     15339,
-     15340,
-     15341
+     15515,
+     15516,
+     15517,
+     15518,
+     15519,
+     15520
     ],
     "sector_ids": [
      3,
@@ -11445,22 +11446,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16761,
-     16762,
-     16763,
-     16764,
-     16765,
-     16766,
-     16767,
-     16768
+     16781,
+     16782,
+     16783,
+     16784,
+     16785,
+     16786,
+     16787,
+     16788
     ],
     "face_ids": [
-     15342,
-     15343,
-     15344,
-     15345,
-     15346,
-     15347
+     15521,
+     15522,
+     15523,
+     15524,
+     15525,
+     15526
     ],
     "sector_ids": [
      5
@@ -11556,22 +11557,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16769,
-     16770,
-     16771,
-     16772,
-     16773,
-     16774,
-     16775,
-     16776
+     16789,
+     16790,
+     16791,
+     16792,
+     16793,
+     16794,
+     16795,
+     16796
     ],
     "face_ids": [
-     15348,
-     15349,
-     15350,
-     15351,
-     15352,
-     15353
+     15527,
+     15528,
+     15529,
+     15530,
+     15531,
+     15532
     ],
     "sector_ids": [
      5
@@ -11667,22 +11668,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16777,
-     16778,
-     16779,
-     16780,
-     16781,
-     16782,
-     16783,
-     16784
+     16797,
+     16798,
+     16799,
+     16800,
+     16801,
+     16802,
+     16803,
+     16804
     ],
     "face_ids": [
-     15354,
-     15355,
-     15356,
-     15357,
-     15358,
-     15359
+     15533,
+     15534,
+     15535,
+     15536,
+     15537,
+     15538
     ],
     "sector_ids": [
      5
@@ -11778,22 +11779,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16785,
-     16786,
-     16787,
-     16788,
-     16789,
-     16790,
-     16791,
-     16792
+     16805,
+     16806,
+     16807,
+     16808,
+     16809,
+     16810,
+     16811,
+     16812
     ],
     "face_ids": [
-     15360,
-     15361,
-     15362,
-     15363,
-     15364,
-     15365
+     15539,
+     15540,
+     15541,
+     15542,
+     15543,
+     15544
     ],
     "sector_ids": [
      5
@@ -11889,22 +11890,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16793,
-     16794,
-     16795,
-     16796,
-     16797,
-     16798,
-     16799,
-     16800
+     16813,
+     16814,
+     16815,
+     16816,
+     16817,
+     16818,
+     16819,
+     16820
     ],
     "face_ids": [
-     15366,
-     15367,
-     15368,
-     15369,
-     15370,
-     15371
+     15545,
+     15546,
+     15547,
+     15548,
+     15549,
+     15550
     ],
     "sector_ids": [
      5
@@ -11999,22 +12000,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16801,
-     16802,
-     16803,
-     16804,
-     16805,
-     16806,
-     16807,
-     16808
+     16821,
+     16822,
+     16823,
+     16824,
+     16825,
+     16826,
+     16827,
+     16828
     ],
     "face_ids": [
-     15372,
-     15373,
-     15374,
-     15375,
-     15376,
-     15377
+     15551,
+     15552,
+     15553,
+     15554,
+     15555,
+     15556
     ],
     "sector_ids": [
      4,
@@ -12111,22 +12112,22 @@
     "close_speed": 500,
     "state": 2,
     "vertex_ids": [
-     16809,
-     16810,
-     16811,
-     16812,
-     16813,
-     16814,
-     16815,
-     16816
+     16829,
+     16830,
+     16831,
+     16832,
+     16833,
+     16834,
+     16835,
+     16836
     ],
     "face_ids": [
-     15378,
-     15379,
-     15380,
-     15381,
-     15382,
-     15383
+     15557,
+     15558,
+     15559,
+     15560,
+     15561,
+     15562
     ],
     "sector_ids": [
      4,
@@ -12463,71 +12464,71 @@
   "sides": "front"
  },
  "opaque_faces": [
-  14155,
-  14156,
-  14157,
-  14158,
-  14159,
-  14160,
-  14161,
-  14162,
-  14163,
-  14164,
-  14165,
-  14166,
-  14167,
-  14168,
-  14169,
-  14170,
-  14171,
-  14172,
-  14173,
-  14174,
-  14175,
-  14176,
-  14177,
-  14178,
-  14179,
-  14180,
-  14181,
-  14182,
-  14183,
-  14184,
-  14185,
-  14186,
-  14187,
-  14188,
-  14189,
-  14190,
-  14191,
-  14192,
-  14193,
-  14194,
-  14195,
-  14196,
-  14197,
-  14198,
-  14199,
-  14200,
-  14201,
-  14202,
-  14203,
-  14204,
-  14205,
-  14206,
-  14207,
-  14208,
-  14209,
-  14210,
-  14211,
-  14212,
-  14213
+  14317,
+  14318,
+  14319,
+  14320,
+  14321,
+  14322,
+  14323,
+  14324,
+  14325,
+  14326,
+  14327,
+  14328,
+  14329,
+  14330,
+  14331,
+  14332,
+  14333,
+  14334,
+  14335,
+  14336,
+  14337,
+  14338,
+  14339,
+  14340,
+  14341,
+  14342,
+  14343,
+  14344,
+  14345,
+  14346,
+  14347,
+  14348,
+  14349,
+  14350,
+  14351,
+  14352,
+  14353,
+  14354,
+  14355,
+  14356,
+  14357,
+  14358,
+  14359,
+  14360,
+  14361,
+  14362,
+  14363,
+  14364,
+  14365,
+  14366,
+  14367,
+  14368,
+  14369,
+  14370,
+  14371,
+  14372,
+  14373,
+  14374,
+  14375
  ],
  "translucent_faces": [
   {
    "faces": [
-    13911,
-    13912
+    13830,
+    13831
    ],
    "opacity": 1.0,
    "tint": [
@@ -12539,39 +12540,39 @@
   },
   {
    "faces": [
-    14625,
-    14626,
-    14627,
-    14628,
-    14629,
-    14630,
-    14631,
-    14632,
-    14633,
-    14634,
-    14635,
-    14636,
-    14637,
-    14638,
-    14639,
-    14640,
-    14641,
-    14642,
-    14643,
-    14644,
-    14645,
-    14646,
-    14647,
-    14648,
-    14649,
-    14650,
-    14651,
-    14652,
-    14653,
-    14654,
-    14655,
-    14656,
-    14657
+    14804,
+    14805,
+    14806,
+    14807,
+    14808,
+    14809,
+    14810,
+    14811,
+    14812,
+    14813,
+    14814,
+    14815,
+    14816,
+    14817,
+    14818,
+    14819,
+    14820,
+    14821,
+    14822,
+    14823,
+    14824,
+    14825,
+    14826,
+    14827,
+    14828,
+    14829,
+    14830,
+    14831,
+    14832,
+    14833,
+    14834,
+    14835,
+    14836
    ],
    "opacity": 0.5,
    "tint": [
@@ -12584,142 +12585,6 @@
  ],
  "actor_barriers": {
   "faces": [
-   14430,
-   14431,
-   14432,
-   14433,
-   14434,
-   14435,
-   14436,
-   14437,
-   14438,
-   14439,
-   14440,
-   14441,
-   14442,
-   14443,
-   14444,
-   14445,
-   14446,
-   14447,
-   14448,
-   14449,
-   14450,
-   14451,
-   14452,
-   14453,
-   14454,
-   14455,
-   14456,
-   14457,
-   14458,
-   14459,
-   14460,
-   14461,
-   14462,
-   14463,
-   14464,
-   14465,
-   14466,
-   14467,
-   14468,
-   14469,
-   14470,
-   14471,
-   14472,
-   14473,
-   14474,
-   14475,
-   14476,
-   14477,
-   14478,
-   14479,
-   14480,
-   14481,
-   14482,
-   14483,
-   14484,
-   14485,
-   14486,
-   14487,
-   14488,
-   14489,
-   14490,
-   14491,
-   14492,
-   14493,
-   14494,
-   14495,
-   14496,
-   14497,
-   14498,
-   14499,
-   14500,
-   14501,
-   14502,
-   14503,
-   14504,
-   14505,
-   14506,
-   14507,
-   14508,
-   14509,
-   14510,
-   14511,
-   14512,
-   14513,
-   14514,
-   14515,
-   14516,
-   14517,
-   14518,
-   14519,
-   14520,
-   14521,
-   14522,
-   14523,
-   14524,
-   14525,
-   14526,
-   14527,
-   14528,
-   14529,
-   14530,
-   14531,
-   14532,
-   14533,
-   14534,
-   14535,
-   14536,
-   14537,
-   14538,
-   14539,
-   14540,
-   14541,
-   14542,
-   14543,
-   14544,
-   14545,
-   14546,
-   14547,
-   14548,
-   14549,
-   14550,
-   14551,
-   14552,
-   14553,
-   14554,
-   14555,
-   14556,
-   14557,
-   14558,
-   14559,
-   14560,
-   14561,
-   14562,
-   14563,
-   14564,
-   14565,
    14566,
    14567,
    14568,
@@ -12775,7 +12640,143 @@
    14618,
    14619,
    14620,
-   14621
+   14621,
+   14622,
+   14623,
+   14624,
+   14625,
+   14626,
+   14627,
+   14628,
+   14629,
+   14630,
+   14631,
+   14632,
+   14633,
+   14634,
+   14635,
+   14636,
+   14637,
+   14638,
+   14639,
+   14640,
+   14641,
+   14642,
+   14643,
+   14644,
+   14645,
+   14646,
+   14647,
+   14648,
+   14649,
+   14650,
+   14651,
+   14652,
+   14653,
+   14654,
+   14655,
+   14656,
+   14657,
+   14658,
+   14659,
+   14660,
+   14661,
+   14662,
+   14663,
+   14664,
+   14665,
+   14666,
+   14667,
+   14668,
+   14669,
+   14670,
+   14671,
+   14672,
+   14673,
+   14674,
+   14675,
+   14676,
+   14677,
+   14678,
+   14679,
+   14680,
+   14681,
+   14682,
+   14683,
+   14684,
+   14685,
+   14686,
+   14687,
+   14688,
+   14689,
+   14690,
+   14691,
+   14692,
+   14693,
+   14694,
+   14695,
+   14696,
+   14697,
+   14698,
+   14699,
+   14700,
+   14701,
+   14702,
+   14703,
+   14704,
+   14705,
+   14706,
+   14707,
+   14708,
+   14709,
+   14710,
+   14711,
+   14712,
+   14713,
+   14714,
+   14715,
+   14716,
+   14717,
+   14718,
+   14719,
+   14720,
+   14721,
+   14722,
+   14723,
+   14724,
+   14725,
+   14726,
+   14727,
+   14728,
+   14729,
+   14730,
+   14731,
+   14732,
+   14733,
+   14734,
+   14735,
+   14736,
+   14737,
+   14738,
+   14739,
+   14740,
+   14741,
+   14742,
+   14743,
+   14744,
+   14745,
+   14746,
+   14747,
+   14748,
+   14749,
+   14750,
+   14751,
+   14752,
+   14753,
+   14754,
+   14755,
+   14756,
+   14757
   ]
  },
  "actor_movement": {

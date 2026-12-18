@@ -350,7 +350,8 @@
     "DECOR_BrazierBowl80",
     "DECOR_TreasureChest4",
     "DECOR_TreasureChest5",
-    "DECOR_TreasureChest6"
+    "DECOR_TreasureChest6",
+    "TRIGGER_outline_r01"
    ],
    "min_ambient_light_level": 20
   },
@@ -392,7 +393,8 @@
     "DECOR_BrazierBowl51",
     "DECOR_Trashpile5",
     "DECOR_Trashpile6",
-    "DECOR_Trashpile7"
+    "DECOR_Trashpile7",
+    "TRIGGER_outline_r03"
    ],
    "min_ambient_light_level": 20
   },
@@ -495,7 +497,8 @@
     "DECOR_Trashpile8",
     "DECOR_Trashpile9",
     "DECOR_Trashpile10",
-    "TRIGGER_propbox_r11"
+    "TRIGGER_propbox_r11",
+    "TRIGGER_outline_r11"
    ],
    "min_ambient_light_level": 20
   },
@@ -565,7 +568,8 @@
     "DECOR_BrazierBowl44",
     "DECOR_Prop41",
     "TRIGGER_TriggerBeatings1",
-    "TRIGGER_propbox_r13"
+    "TRIGGER_propbox_r13",
+    "TRIGGER_outline_r13"
    ],
    "min_ambient_light_level": 20
   },
@@ -629,7 +633,8 @@
     "LIGHT_Light220",
     "LIGHT_Light221",
     "DECOR_BrazierBowl49",
-    "DECOR_BrazierBowl48"
+    "DECOR_BrazierBowl48",
+    "TRIGGER_outline_r17"
    ],
    "min_ambient_light_level": 20
   },
@@ -653,13 +658,15 @@
     "TRIGGER_shared_r14_r20",
     "TRIGGER_shared_r36_r20",
     "TRIGGER_shared_r17_r20",
+    "TRIGGER_nonsolid_r20",
     "MECH_DDoor10a",
     "MECH_DDoor10b",
     "MECH_HallDoor1",
     "LIGHT_Light231",
     "LIGHT_Light233",
     "DECOR_BrazierBowl59",
-    "DECOR_BrazierBowl58"
+    "DECOR_BrazierBowl58",
+    "TRIGGER_outline_r20"
    ],
    "min_ambient_light_level": 20
   },
@@ -674,7 +681,8 @@
     "LIGHT_Light88",
     "LIGHT_Light90",
     "DECOR_BrazierBowl24",
-    "DECOR_BrazierBowl25"
+    "DECOR_BrazierBowl25",
+    "TRIGGER_outline_r21"
    ],
    "min_ambient_light_level": 20
   },
@@ -688,7 +696,8 @@
     "MECH_DDoor7b",
     "LIGHT_Light91",
     "DECOR_BrazierBowl26",
-    "TRIGGER_TriggerBeatings0"
+    "TRIGGER_TriggerBeatings0",
+    "TRIGGER_outline_r22"
    ],
    "min_ambient_light_level": 20
   },
@@ -778,7 +787,8 @@
     "LIGHT_Light82",
     "LIGHT_Light84",
     "DECOR_BrazierBowl21",
-    "DECOR_BrazierBowl22"
+    "DECOR_BrazierBowl22",
+    "TRIGGER_outline_r28"
    ],
    "min_ambient_light_level": 20
   },
@@ -811,7 +821,8 @@
     "TRIGGER_shared_r33_r32",
     "MECH_Celldoor34",
     "DECOR_Prop39",
-    "TRIGGER_propbox_r32"
+    "TRIGGER_propbox_r32",
+    "TRIGGER_outline_r32"
    ],
    "min_ambient_light_level": 20
   },
@@ -823,7 +834,8 @@
     "TRIGGER_shared_r32_r33",
     "MECH_Celldoor35",
     "DECOR_Prop40",
-    "TRIGGER_propbox_r33"
+    "TRIGGER_propbox_r33",
+    "TRIGGER_outline_r33"
    ],
    "min_ambient_light_level": 20
   },
@@ -835,7 +847,8 @@
     "TRIGGER_shared_r11_r34",
     "LIGHT_Light247",
     "LIGHT_Light248",
-    "DECOR_BrazierBowl63"
+    "DECOR_BrazierBowl63",
+    "TRIGGER_outline_r34"
    ],
    "min_ambient_light_level": 20
   },
@@ -845,7 +858,8 @@
     "ROOM_r35",
     "TRIGGER_shared_r48_r35",
     "TRIGGER_shared_r21_r35",
-    "LIGHT_Light2"
+    "LIGHT_Light2",
+    "TRIGGER_outline_r35"
    ],
    "min_ambient_light_level": 20
   },
@@ -864,7 +878,8 @@
     "LIGHT_Light228",
     "LIGHT_Light230",
     "DECOR_BrazierBowl54",
-    "DECOR_BrazierBowl46"
+    "DECOR_BrazierBowl46",
+    "TRIGGER_outline_r36"
    ],
    "min_ambient_light_level": 20
   },
@@ -923,7 +938,8 @@
     "TRIGGER_shared_r28_r40",
     "TRIGGER_shared_r47_r40",
     "MECH_DDoor8a",
-    "MECH_DDoor8b"
+    "MECH_DDoor8b",
+    "TRIGGER_outline_r40"
    ],
    "min_ambient_light_level": 20
   },
@@ -953,7 +969,8 @@
     "DECOR_Coalbin0",
     "DECOR_WeaponRack",
     "DECOR_Prop85",
-    "TRIGGER_propbox_r41"
+    "TRIGGER_propbox_r41",
+    "TRIGGER_outline_r41"
    ],
    "min_ambient_light_level": 20
   },
@@ -973,7 +990,8 @@
     "DECOR_Barrel12",
     "DECOR_Barrel13",
     "DECOR_Barrel14",
-    "DECOR_Barrel15"
+    "DECOR_Barrel15",
+    "TRIGGER_outline_r42"
    ],
    "min_ambient_light_level": 20
   },
@@ -988,7 +1006,8 @@
     "LIGHT_Light225",
     "LIGHT_Light226",
     "DECOR_Prop36",
-    "TRIGGER_propbox_r44"
+    "TRIGGER_propbox_r44",
+    "TRIGGER_outline_r44"
    ],
    "min_ambient_light_level": 20
   },
@@ -1014,7 +1033,8 @@
     "TRIGGER_shared_r48_r47",
     "LIGHT_Light149",
     "LIGHT_Light150",
-    "DECOR_BrazierBowl55"
+    "DECOR_BrazierBowl55",
+    "TRIGGER_outline_r47"
    ],
    "min_ambient_light_level": 20
   },
@@ -1030,7 +1050,8 @@
     "LIGHT_Light152",
     "LIGHT_Light160",
     "DECOR_BrazierBowl56",
-    "DECOR_BrazierBowl60"
+    "DECOR_BrazierBowl60",
+    "TRIGGER_outline_r48"
    ],
    "min_ambient_light_level": 20
   },
@@ -1060,7 +1081,8 @@
     "DECOR_Weaponrack3",
     "DECOR_Weaponrack4",
     "TRIGGER_NagGuardTrigger0",
-    "TRIGGER_propbox_r49"
+    "TRIGGER_propbox_r49",
+    "TRIGGER_outline_r49"
    ],
    "min_ambient_light_level": 20
   },
@@ -1087,7 +1109,8 @@
     "TRIGGER_shared_r34_r51",
     "TRIGGER_shared_r54_r51",
     "LIGHT_Light246",
-    "DECOR_BrazierBowl64"
+    "DECOR_BrazierBowl64",
+    "TRIGGER_outline_r51"
    ],
    "min_ambient_light_level": 20
   },
@@ -1115,7 +1138,8 @@
     "MECH_DDoor9a",
     "MECH_DDoor9b",
     "LIGHT_Light238",
-    "DECOR_BrazierBowl42"
+    "DECOR_BrazierBowl42",
+    "TRIGGER_outline_r53"
    ],
    "min_ambient_light_level": 20
   },
@@ -1133,7 +1157,8 @@
     "LIGHT_Light249",
     "LIGHT_Light245",
     "DECOR_BrazierBowl68",
-    "DECOR_BrazierBowl47"
+    "DECOR_BrazierBowl47",
+    "TRIGGER_outline_r54"
    ],
    "min_ambient_light_level": 20
   },
@@ -1142,8 +1167,10 @@
    "source_nodes": [
     "ROOM_r55",
     "TRIGGER_shared_r42_r55",
+    "TRIGGER_nonsolid_r55",
     "LIGHT_Light0",
-    "DECOR_Prop4"
+    "DECOR_Prop4",
+    "TRIGGER_outline_r55"
    ],
    "min_ambient_light_level": 20
   },
@@ -1191,7 +1218,8 @@
     "DECOR_Prop24",
     "DECOR_Prop26",
     "TRIGGER_perception_PerceptionBrush5_0",
-    "TRIGGER_propbox_r56"
+    "TRIGGER_propbox_r56",
+    "TRIGGER_outline_r56"
    ],
    "min_ambient_light_level": 20
   },
@@ -1205,7 +1233,8 @@
     "MECH_Celldoor8",
     "DECOR_Prop48",
     "DECOR_Bucket8",
-    "TRIGGER_propbox_r57"
+    "TRIGGER_propbox_r57",
+    "TRIGGER_outline_r57"
    ],
    "min_ambient_light_level": 20
   },
@@ -1254,7 +1283,8 @@
     "DECOR_Prop72",
     "DECOR_Weaponrack2",
     "DECOR_Trashpile3",
-    "TRIGGER_propbox_r60"
+    "TRIGGER_propbox_r60",
+    "TRIGGER_outline_r60"
    ],
    "min_ambient_light_level": 20
   },
@@ -1290,8 +1320,8 @@
    "id": "room_r64",
    "source_nodes": [
     "ROOM_r64",
-    "TRIGGER_shared_r67_r64",
     "TRIGGER_shared_r52_r64",
+    "TRIGGER_nonsolid_r64",
     "TRIGGER_shared_r74_r64",
     "TRIGGER_shared_r71_r64",
     "TRIGGER_shared_r73_r64",
@@ -1299,7 +1329,6 @@
     "TRIGGER_shared_r85_r64",
     "TRIGGER_shared_r78_r64",
     "TRIGGER_invisible_r64",
-    "TRIGGER_nonsolid_r64",
     "MECH_Celldoor29",
     "MECH_RotatingDoor10",
     "MECH_RotatingDoor8",
@@ -1373,25 +1402,6 @@
    "min_ambient_light_level": 20
   },
   {
-   "id": "room_r67",
-   "source_nodes": [
-    "ROOM_r67",
-    "TRIGGER_shared_r64_r67",
-    "TRIGGER_invisible_r67"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
-   "id": "room_r68",
-   "source_nodes": [
-    "ROOM_r68",
-    "TRIGGER_shared_r67_r68",
-    "TRIGGER_shared_r64_r68",
-    "TRIGGER_invisible_r68"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
    "id": "room_r71",
    "source_nodes": [
     "ROOM_r71",
@@ -1460,7 +1470,8 @@
     "LIGHT_Light240",
     "LIGHT_Light241",
     "DECOR_BrazierBowl39",
-    "TRIGGER_perception_PerceptionBrush4_0"
+    "TRIGGER_perception_PerceptionBrush4_0",
+    "TRIGGER_outline_r78"
    ],
    "min_ambient_light_level": 20
   },
@@ -1474,7 +1485,8 @@
     "MECH_SingleDoor9",
     "MECH_RotatingDoor1",
     "LIGHT_Light239",
-    "DECOR_BrazierBowl41"
+    "DECOR_BrazierBowl41",
+    "TRIGGER_outline_r79"
    ],
    "min_ambient_light_level": 20
   },
@@ -1496,7 +1508,8 @@
     "LIGHT_Light64",
     "DECOR_BrazierBowl14",
     "DECOR_BrazierBowl13",
-    "DECOR_BrazierBowl12"
+    "DECOR_BrazierBowl12",
+    "TRIGGER_outline_r80"
    ],
    "min_ambient_light_level": 20
   },
@@ -1550,7 +1563,8 @@
     "MECH_MessHallDoor0",
     "LIGHT_Light204",
     "LIGHT_Light205",
-    "DECOR_BrazierBowl82"
+    "DECOR_BrazierBowl82",
+    "TRIGGER_outline_r85"
    ],
    "min_ambient_light_level": 20
   },
@@ -1564,7 +1578,8 @@
     "LIGHT_Light61",
     "LIGHT_Light60",
     "DECOR_BrazierBowl10",
-    "DECOR_BrazierBowl11"
+    "DECOR_BrazierBowl11",
+    "TRIGGER_outline_r86"
    ],
    "min_ambient_light_level": 20
   },
@@ -2492,6 +2507,13 @@
    "back_room": "room_r17"
   },
   {
+   "id": "nonsolid_r20",
+   "source_node": "TRIGGER_nonsolid_r20",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r22_r21",
    "source_node": "TRIGGER_shared_r22_r21",
    "flags": [],
@@ -3014,6 +3036,13 @@
    "back_room": "room_r42"
   },
   {
+   "id": "nonsolid_r55",
+   "source_node": "TRIGGER_nonsolid_r55",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r65_r56",
    "source_node": "TRIGGER_shared_r65_r56",
    "flags": [],
@@ -3134,16 +3163,17 @@
    "back_room": "room_r65"
   },
   {
-   "id": "shared_r67_r64",
-   "source_node": "TRIGGER_shared_r67_r64",
-   "flags": [],
-   "back_room": "room_r67"
-  },
-  {
    "id": "shared_r52_r64",
    "source_node": "TRIGGER_shared_r52_r64",
    "flags": [],
    "back_room": "room_r52"
+  },
+  {
+   "id": "nonsolid_r64",
+   "source_node": "TRIGGER_nonsolid_r64",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "shared_r74_r64",
@@ -3189,13 +3219,6 @@
    ]
   },
   {
-   "id": "nonsolid_r64",
-   "source_node": "TRIGGER_nonsolid_r64",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
    "id": "shared_r83_r65",
    "source_node": "TRIGGER_shared_r83_r65",
    "flags": [],
@@ -3230,38 +3253,6 @@
    "source_node": "TRIGGER_shared_r65_r66",
    "flags": [],
    "back_room": "room_r65"
-  },
-  {
-   "id": "shared_r64_r67",
-   "source_node": "TRIGGER_shared_r64_r67",
-   "flags": [],
-   "back_room": "room_r64"
-  },
-  {
-   "id": "invisible_r67",
-   "source_node": "TRIGGER_invisible_r67",
-   "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "shared_r67_r68",
-   "source_node": "TRIGGER_shared_r67_r68",
-   "flags": [],
-   "back_room": "room_r67"
-  },
-  {
-   "id": "shared_r64_r68",
-   "source_node": "TRIGGER_shared_r64_r68",
-   "flags": [],
-   "back_room": "room_r64"
-  },
-  {
-   "id": "invisible_r68",
-   "source_node": "TRIGGER_invisible_r68",
-   "flags": [
-    "invisible"
-   ]
   },
   {
    "id": "shared_r64_r71",
@@ -4870,6 +4861,237 @@
   {
    "id": "propbox_r11",
    "source_node": "TRIGGER_propbox_r11",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r01",
+   "source_node": "TRIGGER_outline_r01",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r03",
+   "source_node": "TRIGGER_outline_r03",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r11",
+   "source_node": "TRIGGER_outline_r11",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r13",
+   "source_node": "TRIGGER_outline_r13",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r17",
+   "source_node": "TRIGGER_outline_r17",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r20",
+   "source_node": "TRIGGER_outline_r20",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r21",
+   "source_node": "TRIGGER_outline_r21",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r22",
+   "source_node": "TRIGGER_outline_r22",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r28",
+   "source_node": "TRIGGER_outline_r28",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r32",
+   "source_node": "TRIGGER_outline_r32",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r33",
+   "source_node": "TRIGGER_outline_r33",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r34",
+   "source_node": "TRIGGER_outline_r34",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r35",
+   "source_node": "TRIGGER_outline_r35",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r36",
+   "source_node": "TRIGGER_outline_r36",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r40",
+   "source_node": "TRIGGER_outline_r40",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r41",
+   "source_node": "TRIGGER_outline_r41",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r42",
+   "source_node": "TRIGGER_outline_r42",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r44",
+   "source_node": "TRIGGER_outline_r44",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r47",
+   "source_node": "TRIGGER_outline_r47",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r48",
+   "source_node": "TRIGGER_outline_r48",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r49",
+   "source_node": "TRIGGER_outline_r49",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r51",
+   "source_node": "TRIGGER_outline_r51",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r53",
+   "source_node": "TRIGGER_outline_r53",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r54",
+   "source_node": "TRIGGER_outline_r54",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r55",
+   "source_node": "TRIGGER_outline_r55",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r56",
+   "source_node": "TRIGGER_outline_r56",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r57",
+   "source_node": "TRIGGER_outline_r57",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r60",
+   "source_node": "TRIGGER_outline_r60",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r78",
+   "source_node": "TRIGGER_outline_r78",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r79",
+   "source_node": "TRIGGER_outline_r79",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r80",
+   "source_node": "TRIGGER_outline_r80",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r85",
+   "source_node": "TRIGGER_outline_r85",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "TRIGGER_outline_r86",
+   "source_node": "TRIGGER_outline_r86",
    "flags": [
     "invisible"
    ]

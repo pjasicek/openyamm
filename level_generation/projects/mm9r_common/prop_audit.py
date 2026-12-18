@@ -244,6 +244,7 @@ def props_entities(directory: Path, source: Source, binds: dict, ids: dict, geom
         items.append({"key": index, "points": points, "triangles": triangles, "position": tuple(position),
                       "move_to_floor": bool(obj["properties"].get("MoveToFloor", 0)) and not binding.get("z_offset"),
                       "settle": not binding.get("z_offset"),
+                      "holds": prop_pose.holds(obj["properties"], points),
                       "dat_z": float(source.project.native(np.asarray(obj["properties"]["Pos"], float))[2])})
 
     for key, z in prop_pose.move_to_floor(items, floor_at).items():

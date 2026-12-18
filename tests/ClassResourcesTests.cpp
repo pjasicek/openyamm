@@ -573,6 +573,34 @@ TEST_CASE("a MAW solo Barbarian or Jarl on the Arms path has one rage: the class
     CHECK_EQ(knight.talentState.rage, doctest::Approx(30.0f));
 }
 
+TEST_CASE("a MAW solo run's rage fills from a monster's hit, not from a fall")
+{
+    const std::unique_ptr<LoadedTables> tables = loadTables("maw");
+    const SoloTalentTable &talents = soloTalentTable();
+    RulesetOptions options = {};
+    options.soloRun = true;
+    MawRules rules(options, MawMapLevels{});
+    Character jarl = member("Jarl");
+    jarl.level = 300;
+    jarl.skills["Mace"] = {"Mace", 10, SkillMastery::Master};
+    REQUIRE(learnTalent(talents, jarl, "cleave"));
+    PartySeed seed;
+    seed.members = {jarl};
+    Party party;
+    party.seed(seed);
+    party.setRules(&rules.gameRules());
+    Character &hero = *party.member(0);
+    REQUIRE(hasRageBar(talents, hero));
+    armsRage(hero) = 0.0f;
+    const int damage = std::max(1, hero.health / 4);
+
+    party.applyDamageToMember(0, damage, "falling");
+    CHECK_EQ(armsRage(hero), doctest::Approx(0.0f));
+    party.setIncomingDamageSource(StatDamageTakenKind::Melee, "a Captain");
+    party.applyDamageToMember(0, damage, "");
+    CHECK_GT(armsRage(hero), 0.0f);
+}
+
 TEST_CASE("a class bar survives a save, and co-op puts the host's change on the guest's")
 {
     const std::unique_ptr<LoadedTables> tables = loadTables(StandardRulesetId);

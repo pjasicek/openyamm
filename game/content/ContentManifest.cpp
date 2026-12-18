@@ -811,6 +811,17 @@ bool parseManifestRoot(const YAML::Node &root, WorldManifest &manifest, std::str
         manifest.friendlyActorsBlockParty = blockNode.as<bool>();
     }
 
+    if (const YAML::Node nearInspectNode = root["nearActorInspect"])
+    {
+        if (!nearInspectNode.IsScalar())
+        {
+            errorMessage = "world.yml nearActorInspect must be true or false";
+            return false;
+        }
+
+        manifest.nearActorInspect = nearInspectNode.as<bool>();
+    }
+
     if (const YAML::Node followersNode = root["npcFollowers"])
     {
         if (!followersNode.IsScalar())

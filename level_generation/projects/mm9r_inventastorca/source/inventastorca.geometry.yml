@@ -116,6 +116,13 @@
    "texture_height": 128
   },
   {
+   "id": "BROWP291IS",
+   "source_material": "BROWP291IS",
+   "texture": "BROWP291IS",
+   "texture_width": 128,
+   "texture_height": 64
+  },
+  {
    "id": "DUNG728OGG",
    "source_material": "DUNG728OGG",
    "texture": "DUNG728OGG",
@@ -149,13 +156,6 @@
    "texture": "LADDVJD17X",
    "texture_width": 32,
    "texture_height": 16
-  },
-  {
-   "id": "BROWP291IS",
-   "source_material": "BROWP291IS",
-   "texture": "BROWP291IS",
-   "texture_width": 128,
-   "texture_height": 64
   },
   {
    "id": "DUNGRDISHK",
@@ -456,7 +456,7 @@
     "MECH_DeskDrawer",
     "MECH_DoubleDoorL11",
     "MECH_DoubleDoorR11",
-    "TRIGGER_cog20420_r10",
+    "TRIGGER_cog20420_r17_r10",
     "LIGHT_Light125",
     "LIGHT_Light126",
     "DECOR_Chest0",
@@ -636,7 +636,7 @@
     "TRIGGER_shared_r22_r17",
     "TRIGGER_shared_r10_r17",
     "TRIGGER_invisible_r17",
-    "TRIGGER_cog20423_r17",
+    "TRIGGER_cog20423_r14_r17",
     "LIGHT_Light0",
     "LIGHT_Light68",
     "LIGHT_Light69",
@@ -711,7 +711,7 @@
     "MECH_Drawer9",
     "MECH_DresserDoorR5",
     "MECH_DresserDoorL5",
-    "TRIGGER_cog20671_r19",
+    "TRIGGER_cog20671_r24_r19",
     "LIGHT_Light275",
     "LIGHT_Light279",
     "DECOR_WallTorch163",
@@ -729,7 +729,7 @@
     "ROOM_r20",
     "TRIGGER_shared_r23_r20",
     "TRIGGER_shared_r18_r20",
-    "TRIGGER_cog20421_r20",
+    "TRIGGER_cog20421_r18_r20",
     "LIGHT_Light2",
     "LIGHT_Light3",
     "TRIGGER_BirdTrigg0",
@@ -805,7 +805,7 @@
     "TRIGGER_shared_r20_r23",
     "MECH_DoubleDoorL13",
     "MECH_DoubleDoorR13",
-    "TRIGGER_cog20422_r23",
+    "TRIGGER_cog20422_r20_r23",
     "LIGHT_Light1",
     "LIGHT_Light247",
     "LIGHT_Light249",
@@ -2105,50 +2105,55 @@
    }
   },
   {
-   "id": "cog20422_r23",
-   "source_node": "TRIGGER_cog20422_r23",
+   "id": "cog20422_r20_r23",
+   "source_node": "TRIGGER_cog20422_r20_r23",
    "flags": [],
    "cog_number": 20422,
+   "back_room": "room_r20",
    "trigger": {
     "event_id": 38422,
     "type": "click"
    }
   },
   {
-   "id": "cog20421_r20",
-   "source_node": "TRIGGER_cog20421_r20",
+   "id": "cog20421_r18_r20",
+   "source_node": "TRIGGER_cog20421_r18_r20",
    "flags": [],
    "cog_number": 20421,
+   "back_room": "room_r18",
    "trigger": {
     "event_id": 38421,
     "type": "click"
    }
   },
   {
-   "id": "cog20420_r10",
-   "source_node": "TRIGGER_cog20420_r10",
+   "id": "cog20420_r17_r10",
+   "source_node": "TRIGGER_cog20420_r17_r10",
    "flags": [],
    "cog_number": 20420,
+   "back_room": "room_r17",
    "trigger": {
     "event_id": 38420,
     "type": "click"
    }
   },
   {
-   "id": "cog20423_r17",
-   "source_node": "TRIGGER_cog20423_r17",
+   "id": "cog20423_r14_r17",
+   "source_node": "TRIGGER_cog20423_r14_r17",
    "flags": [],
    "cog_number": 20423,
+   "back_room": "room_r14",
    "trigger": {
     "event_id": 38423,
     "type": "click"
    }
   },
   {
-   "id": "cog20671_r19",
-   "source_node": "TRIGGER_cog20671_r19",
+   "id": "cog20671_r24_r19",
+   "source_node": "TRIGGER_cog20671_r24_r19",
    "flags": [],
-   "cog_number": 20671
+   "cog_number": 20671,
+   "back_room": "room_r24"
   },
   {
    "id": "cog20670_r01",

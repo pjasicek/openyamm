@@ -95,16 +95,22 @@ def world_sound(name: str) -> str:
     return f"{folder.capitalize()}/{name.rsplit('/', 1)[-1]}"
 
 
-def linear_mover(properties: dict, rule: dict) -> dict | None:
+def linear_mover(properties: dict, rule: dict, closes: bool = True) -> dict | None:
     """The scene `mover` block of an MM9 linear Door (no rotation): MM9 closes it CloseWaitTime seconds after it opened,
     unless it is Sticky (the rotating doors' rule, rotation.rotating_mover); a closing leaf reverses on a body with
     ReopenOnContact, else waits for it to leave, unless the rule's `bodies` says otherwise (a trap's beam that shoves
-    the party off its perch: `bodies: push`, the Training Hall's Pushers)."""
+    the party off its perch: `bodies: push`, the Training Hall's Pushers). A door that does not close by itself
+    (closes: it starts open; no CloseWaitTime; Sticky) has a block only when its rule names `bodies`: Anskram Keep's
+    airlock leaves, which events shut, passed over the party standing between them (pin 010 of 2026-12-17)."""
     wait = float(properties.get("CloseWaitTime", 0.0) or 0.0)
-    if wait <= 0.0 or properties.get("Sticky"):
+    closes = closes and wait > 0.0 and not properties.get("Sticky")
+    if not closes and "bodies" not in rule:
         return None
     bodies = rule.get("bodies", "reverse" if properties.get("ReopenOnContact") else "hold")
-    return {"easing": "linear", "bodies": bodies, "carry": False, "auto_close_seconds": wait}
+    block = {"easing": "linear", "bodies": bodies, "carry": False}
+    if closes:
+        block["auto_close_seconds"] = wait
+    return block
 
 
 def spin_block(properties: dict, pivot_native, vector_native) -> dict | None:
@@ -361,7 +367,7 @@ def build_movers(source, plan: dict, package, rooms, stats: Counter, mover_event
             below = room_id(rooms.owner(centre))
             if flat_owner is not None and owner != below:
                 stats["flat_movers_owned_by_room_over_top"] += 1
-            spin, linear, extra_rooms = None, None, []
+            spin, linear, extra_rooms, travel = None, None, [], None
             if motion == "rise":
                 height = (points[:, 1].max() - points[:, 1].min()) * SCALE
                 open_direction = np.array([0.0, 0.0, 1.0])
@@ -399,7 +405,9 @@ def build_movers(source, plan: dict, package, rooms, stats: Counter, mover_event
                 if shut_pose:
                     open_direction = -open_direction
                 # a door that starts open (MM9 StartOpen, or authored apart) stays open until it is shut once
-                linear = linear_mover(properties, rule) if not (shut_pose or start_open(rule, properties)) else None
+                linear = linear_mover(properties, rule, not (shut_pose or start_open(rule, properties)))
+                if not shut_pose:
+                    travel = direction / np.linalg.norm(direction) * length / SCALE
             if locks_itself(source, members):
                 # it locks itself as it opens, and MM9 never closes a locked door: no auto-close (locks_itself)
                 if spin is not None:
@@ -422,6 +430,11 @@ def build_movers(source, plan: dict, package, rooms, stats: Counter, mover_event
             for p in solid:
                 p.notes["glass_two_sided"] = True
             kinds = [glass.kind(p) if glass and p.normal[1] < 0.7 else None for p in solid]
+            # A leaf MM9 draws opaque takes the variant without alpha; a mechanism's faces need no `opaque_faces` entry
+            for p, k in zip(solid, kinds):
+                if glass and k is None and glass.opaque(p):
+                    glass.take_opaque_variant(p)
+                    stats["mover_faces_opaque"] += 1
             # A door between two rooms is seen from both: its faces take the room across it as their room behind (the
             # compiler's extra room), or the engine drew a door from the other room only when its own was in the portal
             # walk (2026-12-17, the visibility gate: Bathhouse's doors were holes from the corridor they face).
@@ -435,6 +448,13 @@ def build_movers(source, plan: dict, package, rooms, stats: Counter, mover_event
                     stats["movers_owned_by_a_side_room"] += 1
                 extra = room_across(points, owner, rooms)
                 extra = extra or (below if below != owner else None)
+                if extra is None and travel is not None:
+                    # a lift that rises out of its shaft is seen from the room it opens into (Anskram Keep's ExitStairs
+                    # vanished from the hall whenever the shaft was out of view: pins 006 and 007 of 2026-12-17)
+                    opened = room_id(rooms.owner(centre + travel))
+                    if opened != owner and (present is None or opened in present):
+                        extra = opened
+                        stats["movers_seen_from_their_open_room"] += 1
                 if extra is not None and (present is None or extra in present):
                     extra_rooms = [extra]
                     stats["movers_with_a_room_behind"] += 1

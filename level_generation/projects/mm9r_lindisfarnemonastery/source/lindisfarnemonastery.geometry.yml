@@ -303,6 +303,7 @@
    "id": "room_r01",
    "source_nodes": [
     "ROOM_r01",
+    "TRIGGER_nonsolid_r01",
     "TRIGGER_invisible_r01",
     "TRIGGER_opaque_r01",
     "STATIC_glass0_r01",
@@ -587,6 +588,13 @@
  ],
  "portals": [],
  "surfaces": [
+  {
+   "id": "nonsolid_r01",
+   "source_node": "TRIGGER_nonsolid_r01",
+   "flags": [
+    "untouchable"
+   ]
+  },
   {
    "id": "invisible_r01",
    "source_node": "TRIGGER_invisible_r01",

@@ -702,6 +702,7 @@
     "ROOM_r22",
     "TRIGGER_shared_r18_r22",
     "TRIGGER_shared_r24_r22",
+    "TRIGGER_nonsolid_r22",
     "TRIGGER_invisible_r22",
     "TRIGGER_barrier_r22",
     "MECH_Door33",
@@ -738,6 +739,7 @@
     "TRIGGER_shared_r29_r24",
     "TRIGGER_shared_r31_r24",
     "TRIGGER_shared_r22_r24",
+    "TRIGGER_nonsolid_r24",
     "TRIGGER_shared_r27_r24",
     "TRIGGER_invisible_r24",
     "TRIGGER_barrier_r24",
@@ -751,6 +753,7 @@
    "id": "room_r25",
    "source_nodes": [
     "ROOM_r25",
+    "TRIGGER_nonsolid_r25",
     "TRIGGER_shared_r36_r25",
     "TRIGGER_shared_r26_r25",
     "TRIGGER_shared_r35_r25",
@@ -997,6 +1000,7 @@
     "ROOM_r38",
     "TRIGGER_shared_r40_r38",
     "TRIGGER_shared_r32_r38",
+    "TRIGGER_nonsolid_r38",
     "TRIGGER_invisible_r38",
     "LIGHT_Light6",
     "DECOR_Brazier6",
@@ -1069,6 +1073,7 @@
    "id": "room_r43",
    "source_nodes": [
     "ROOM_r43",
+    "TRIGGER_nonsolid_r43",
     "TRIGGER_shared_r48_r43",
     "TRIGGER_invisible_r43",
     "TRIGGER_barrier_r43",
@@ -1154,6 +1159,7 @@
     "ROOM_r48",
     "TRIGGER_shared_r42_r48",
     "TRIGGER_shared_r54_r48",
+    "TRIGGER_nonsolid_r48",
     "TRIGGER_shared_r56_r48",
     "TRIGGER_shared_r53_r48",
     "TRIGGER_shared_r43_r48",
@@ -2105,6 +2111,13 @@
    "back_room": "room_r24"
   },
   {
+   "id": "nonsolid_r22",
+   "source_node": "TRIGGER_nonsolid_r22",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "invisible_r22",
    "source_node": "TRIGGER_invisible_r22",
    "flags": [
@@ -2157,6 +2170,13 @@
    "back_room": "room_r22"
   },
   {
+   "id": "nonsolid_r24",
+   "source_node": "TRIGGER_nonsolid_r24",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r27_r24",
    "source_node": "TRIGGER_shared_r27_r24",
    "flags": [],
@@ -2174,6 +2194,13 @@
    "source_node": "TRIGGER_barrier_r24",
    "flags": [
     "invisible",
+    "untouchable"
+   ]
+  },
+  {
+   "id": "nonsolid_r25",
+   "source_node": "TRIGGER_nonsolid_r25",
+   "flags": [
     "untouchable"
    ]
   },
@@ -2375,6 +2402,13 @@
    "back_room": "room_r32"
   },
   {
+   "id": "nonsolid_r38",
+   "source_node": "TRIGGER_nonsolid_r38",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "invisible_r38",
    "source_node": "TRIGGER_invisible_r38",
    "flags": [
@@ -2453,6 +2487,13 @@
    "source_node": "TRIGGER_barrier_r42",
    "flags": [
     "invisible",
+    "untouchable"
+   ]
+  },
+  {
+   "id": "nonsolid_r43",
+   "source_node": "TRIGGER_nonsolid_r43",
+   "flags": [
     "untouchable"
    ]
   },
@@ -2556,6 +2597,13 @@
    "source_node": "TRIGGER_shared_r54_r48",
    "flags": [],
    "back_room": "room_r54"
+  },
+  {
+   "id": "nonsolid_r48",
+   "source_node": "TRIGGER_nonsolid_r48",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "shared_r56_r48",

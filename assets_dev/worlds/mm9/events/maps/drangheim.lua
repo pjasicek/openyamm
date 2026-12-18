@@ -71,6 +71,9 @@ handlers[50114] = ivsarExit   -- PrisonerHuman2MaleA1: RUDE exit
 handlers.regionLoad = function()
     evt.SetSprite(400, (not has(283) and not has(284)) and 1 or 0, "0")   -- Capstone0 (realbook.scr)
     ivsarShow(has(17) and not has(242))   -- Ivsar Forktooth (NPC90.scr :Init)
+    evt.SetMonsterBit(35, ActorAttribute.Invisible, has(128) and 0 or 1)   -- Hring, NPC91.scr :Init
+    evt.SetMonsterBit(34, ActorAttribute.Invisible, has(128) and 0 or 1)   -- Ragnheid, NPC92.scr :Init
+    evt.SetMonsterBit(36, ActorAttribute.Invisible, has(128) and 0 or 1)   -- Tyock, NPC93.scr :Init
 end
 
 handlers[330] = function()   -- Capstone0 (realbook.scr)

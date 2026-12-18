@@ -13,8 +13,10 @@ bookcases, cabinets, benches and beds. Converter only, no engine change:
   stop at them. The box is the prop's GLB as the engine draws it (binding height, facing), its plan extent over the
   lowest FOOTPRINT_HEIGHT of it, inset INSET; the sides run from its base up to SIDE_HEIGHT over it at most. No top face.
   The cylinder stays (a per-placement radius needs an engine change: the radius is the decoration row's). Props with
-  an event or a SetSprite key (evt.SetSprite, MoveDecoration, AimDecoration, destructibles) keep their cylinder alone:
-  the faces would stay where the prop was hidden or moved. Pickups are world items, not decorations.
+  an event or a SetSprite key (evt.SetSprite, MoveDecoration, AimDecoration) keep their cylinder alone: the faces would
+  stay where the prop was hidden or moved. A destructible prop's box faces carry its key as their cog and its scene
+  entry names them (destructibles.scene_entries), so they go when it breaks (flower boxes, pin 106 of 2026-12-17).
+  The lamp posts without a radius (POSTS) get the box of their post. Pickups are world items, not decorations.
 - `gate` (after the compile): every such prop of the compiled BLV whose footprint reaches past OVERREACH times its
   radius must have Invisible, collidable faces along all four sides of its box; the build stops on one that has not,
   unless overrides.yml `prop_collider_gate` names its anchor with a reason. work/prop_colliders.json lists the boxes,
@@ -47,6 +49,10 @@ OVERHANG = 16.0             # native units: a cylinder sticking out of its box p
 SIDE_REACH = 1.5            # native units: the gate finds a side's face within this of its plane
 MOVE_THROUGH, DONT_DRAW = 0x0001, 0x0002
 NODE = "TRIGGER_propbox_"
+# Lamp posts whose row has no radius: their origin is the middle of their footprint, under the arm, so a cylinder would
+# stop the party in the air beside the post. The box of the lowest FOOTPRINT_HEIGHT is the post itself (Thjorgard's lamp
+# posts, pin 134 of 2026-12-17).
+POSTS = ("mm9_lamppost1", "mm9_lamppost2")
 
 _box_cache: dict = {}
 
@@ -76,16 +82,27 @@ def footprint_box(binding: dict):
     return _box_cache[key]
 
 
-def solid(name: str, row, event: int, cog: int) -> str | None:
-    """Why a decoration gets no box ("not mm9", "not solid", "event"), or None when it is a candidate."""
+def post(name: str) -> bool:
+    """A lamp post of POSTS, at any scale (mm9_lamppost2_x140)."""
+    return name in POSTS or name.rsplit("_x", 1)[0] in POSTS
+
+
+def solid(name: str, row, event: int, cog: int, breakable=()) -> str | None:
+    """Why a decoration gets no box ("not mm9", "not solid", "event"), or None when it is a candidate. breakable: the
+    SetSprite keys of the destructible props, whose box faces carry the key and go with the prop."""
     if row is None or not name.startswith("mm9_"):
         return "not mm9"
     _, radius, height, flags = row
-    if radius <= 0 or height <= 0 or flags & (MOVE_THROUGH | DONT_DRAW):
+    if flags & (MOVE_THROUGH | DONT_DRAW) or not post(name) and (radius <= 0 or height <= 0):
         return "not solid"
-    if event or cog:
+    if event or cog and cog not in breakable:
         return "event"
     return None
+
+
+def breakable_keys(build) -> set[int]:
+    """The SetSprite keys of the build's destructible props (destructibles.py)."""
+    return {int(cog) for cog, _ in getattr(build.content, "destructible_props", {}).values()}
 
 
 def reach(box) -> float:
@@ -131,9 +148,10 @@ def add(build) -> None:
     package, content = build.package, build.content
     report = content.report.setdefault("prop_colliders", {"boxes": [], "skipped": [], "no_room": [],
                                                            "overhang": []})
+    breakable = breakable_keys(build)
     for entry in content.report["decorations"]:
-        name = entry["decoration"]
-        why = solid(name, rows.get(name), entry.get("event", 0), entry.get("cog", 0))
+        name, cog = entry["decoration"], int(entry.get("cog", 0) or 0)
+        why = solid(name, rows.get(name), entry.get("event", 0), cog, breakable)
         binding = content.binding(name)
         if why == "not mm9" or why == "not solid" or binding is None:
             continue
@@ -148,17 +166,20 @@ def add(build) -> None:
         if rid not in build.present:
             report["no_room"].append({"anchor": entry["anchor"], "decoration": name, "room": rid})
             continue
-        node = NODE + rid[5:]
+        node = NODE + (f"cog{cog}_" if cog else "") + rid[5:]
         if node not in package.room_nodes[rid]:
             package.room_nodes[rid].append(node)
-            package.metadata["surfaces"].append({"id": node[8:], "source_node": node, "flags": ["invisible"]})
+            package.metadata["surfaces"].append(dict({"id": node[8:], "source_node": node, "flags": ["invisible"]},
+                                                     **({"cog_number": cog} if cog else {})))
+        if cog:
+            report.setdefault("breakable", []).append(cog)
         material = package.marker_material()
         for quad in sides(box, int(entry.get("facing", 0)), entry["position"]):
             package.add_raw(node, quad, material)
         build.stats["prop_collider_faces"] += 4
         report["boxes"].append({"anchor": entry["anchor"], "decoration": name, "room": rid, "radius": radius,
                                 "reach": round(reach(box), 1)})
-        if overhang(box, radius) > OVERHANG:
+        if radius > 0 and overhang(box, radius) > OVERHANG:
             report["overhang"].append({"anchor": entry["anchor"], "decoration": name, "radius": radius,
                                        "overhang": round(overhang(box, radius), 1)})
     build.stats["prop_collider_boxes"] = len(report["boxes"])
@@ -198,7 +219,7 @@ class Colliders:
         return False
 
 
-def measure(blv: dict, rows: dict, binds: dict) -> dict:
+def measure(blv: dict, rows: dict, binds: dict, breakable=()) -> dict:
     """The gate's measurement over a parsed BLV: per candidate prop whose footprint reaches past OVERREACH times its
     radius, whether a collidable invisible face covers the middle of each box side (a quarter, half and three quarters
     along it, at a third of its height). Returns {boxes, failing, skipped, overhang}."""
@@ -207,7 +228,7 @@ def measure(blv: dict, rows: dict, binds: dict) -> dict:
     for entity in blv["entities"]:
         row = rows.get(entity["decoration_list_id"])
         name = row[0] if row else ""
-        why = solid(name, row, entity["event_id_secondary"], entity["event_id_primary"])
+        why = solid(name, row, entity["event_id_secondary"], entity["event_id_primary"], breakable)
         binding = binds.get(name)
         if why in ("not mm9", "not solid") or binding is None:
             continue
@@ -222,7 +243,7 @@ def measure(blv: dict, rows: dict, binds: dict) -> dict:
             result["skipped"].append({"anchor": entity["name"], "decoration": name, "why": why})
             continue
         result["boxes"] += 1
-        if overhang(box, row[1]) > OVERHANG:
+        if row[1] > 0 and overhang(box, row[1]) > OVERHANG:
             result["overhang"].append({"anchor": entity["name"], "decoration": name, "radius": row[1],
                                        "overhang": round(overhang(box, row[1]), 1)})
         plan = corners(box, int(entity["facing"]) % 360, position)
@@ -248,7 +269,8 @@ def gate(build) -> None:
     sys.path.insert(0, str(ROOT))
     from util.map_export import parse_blv_file
     blv = parse_blv_file(build.runtime / build.project.map)["payload"]
-    result = measure(blv, decoration_rows(review_root.mirror_path), bindings(review_root.mirror_path))
+    result = measure(blv, decoration_rows(review_root.mirror_path), bindings(review_root.mirror_path),
+                     breakable_keys(build))
     excused = build.project.overrides.get("prop_collider_gate") or {}
     failing = [f for f in result["failing"] if f["anchor"] not in excused]
     invisible = sum(1 for f in blv["faces"] if not f["is_portal"] and f["attributes"] & INVISIBLE)

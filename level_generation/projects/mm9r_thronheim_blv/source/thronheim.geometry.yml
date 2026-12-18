@@ -269,8 +269,8 @@
    "source_nodes": [
     "ROOM_r01",
     "TRIGGER_invisible_r01",
-    "STATIC_glass0_r01",
     "TRIGGER_nonsolid_r01",
+    "STATIC_glass0_r01",
     "LIGHT_Light83",
     "LIGHT_Light30",
     "LIGHT_Light31",

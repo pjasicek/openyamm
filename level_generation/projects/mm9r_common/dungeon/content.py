@@ -289,6 +289,7 @@ class Content:
         events, cogs = dict(events or {}), dict(cogs or {})
         chest_index = {record["source_object_index"]: record["container_id"] for record in self.loot_records}
         placed = []
+        prop_places = dict(self.project.overrides.get("prop_places") or {})
         for entry in json.loads(Path(props_path).read_text()):
             if entry["source_name"] in skip:
                 continue
@@ -329,6 +330,12 @@ class Content:
                         {"anchor": entry["source_name"], "decoration": decoration,
                          "from": [round(float(v), 1) for v in position], "to": [round(v, 1) for v in moved]})
                 position = moved
+            # a prop MM9 itself hung wrong, put right by name (overrides.yml `prop_places`: {name: {at: native, yaw: degrees,
+            # reason}}; Thjorgard City's candle turned back to front, pin 158 of 2026-12-17)
+            fix = prop_places.pop(entry["source_name"], None)
+            if fix is not None:
+                position, yaw = tuple(float(v) for v in fix.get("at", position)), float(fix.get("yaw", yaw))
+                self.report.setdefault("prop_places", []).append(entry["source_name"])
             # MM9's tree models as the regions' MM6-MM8 trees (trees.py), set into the ground as there
             tree = trees.swap(entry, self.project.stem)
             if tree is not None:
@@ -336,6 +343,8 @@ class Content:
                 position = (entry["x"], entry["y"], entry["z"] - tree[1]["sink"])
             placed.append({"entry": entry, "decoration": decoration, "position": position, "yaw": yaw,
                            "primary": primary, "secondary": secondary, "tree": tree is not None})
+        if prop_places:
+            raise SystemExit(f"prop_places: no prop {', '.join(sorted(prop_places))}")
         self.move_to_floor(placed)
         # off the walls and other drawn faces their backs and feet lie on (F4, prop_clearance.py)
         from . import prop_clearance
@@ -391,6 +400,7 @@ class Content:
             items.append({"key": index, "points": points, "triangles": triangles, "position": item["position"],
                           "move_to_floor": bool(properties.get("MoveToFloor", 0)) and not binding.get("z_offset"),
                           "settle": not binding.get("z_offset"),
+                          "holds": prop_pose.holds(properties, points),
                           "dat_z": float(self.project.native(np.asarray(properties["Pos"], float))[2])})
 
         # the movers' floors where MM9 authored them too (Dark Passageway's ice statues stand on its bridges)

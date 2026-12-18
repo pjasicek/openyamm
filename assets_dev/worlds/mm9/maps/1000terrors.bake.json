@@ -2,8 +2,8 @@
   "base": {
     "bake": "output/mm9_rework/bakes/1000terrors",
     "carried_over": false,
-    "geometry_hash": "30430fec0d8528ad",
-    "lighting_sha256": "8037efe0ad2aa1de82f0480ec5768e8111d495b6d4edc121671d440f40b15dba",
+    "geometry_hash": "43faaa32eeade422",
+    "lighting_sha256": "ec32dab030aa77a9c96fa184e7939073f336f0569fa5b3dd56923df76ded1f9e",
     "recipe": {
       "backend": "5.3.1",
       "extra_lights": [],
@@ -71,5 +71,5 @@
     "plane_tolerance_lt": 1.5
   },
   "producer": "mm9r_common/lightmap_transfer.py",
-  "producer_sha256": "04ee0c2223a812928fa2f99d81b9bb3fe859beba8137a28859fc8a6e3dada5d3"
+  "producer_sha256": "3f0c54691d790535af43af9e05062752dee7a926c9dc2b11e0f3723ec0d617a8"
 }

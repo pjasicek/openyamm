@@ -8,6 +8,7 @@ Mm9RudeDialogue.h).
   and Tyock's doll (370) lie in the region (Plow.scr, Herbs.scr, Dolly.scr) while the quest runs: world items
   (../mm9r_common/dungeon/pickups.py), shown with key 128, picked up as any ground item, giving keys 130/131/132. Their owners reward it on the dialogue's exit when the quest's row says so
   (keys 133/134/135): the item taken, 2 000 experience, 500 gold, keys 200/198/199.
+  The three stand there only with key 128 (their :Init clears visible and solid without it), set on every map load.
 - The great book (RealBook.scr, on Capstone0): with the fake book (item 244) a click gives items 347 and 560, keys 283
   and 290, and the book goes; it stays gone once key 283 or 284 is held.
 - RotatingDoor0 (doorlock.scr "244"): it opens only while the party carries the fake book.
@@ -35,6 +36,8 @@ EV_PROP = 330           # a scripted prop's click: EV_PROP + k
 EV_KILL = 601           # monster killed hook: YobboeMan's counter (TM_HardRock.scr :OneDown)
 HARDROCK = ("YobboeMan", 6, 129, 6000)   # TM_HardRock.scr's object and parameters: deaths, key, experience
 COG_PROP = 400          # its SetSprite key (hide or show): COG_PROP + k
+# The owners of the chieftain's lost things: there only while key 128 is held (their :Init)
+YOBBOE_OWNERS = {"RUDEProp6": "Hring, NPC91.scr", "RUDEProp7": "Ragnheid, NPC92.scr", "RUDEProp8": "Tyock, NPC93.scr"}
 # DAT name -> (script, shown while)
 PROPS = {
     "Capstone0": ("realbook.scr", "not has(283) and not has(284)"),
@@ -65,6 +68,11 @@ def extend(hooks, build, script) -> None:
     for name, (scr, shown) in PROPS.items():
         lines.append(f"    evt.SetSprite({cogs[name]}, ({shown}) and 1 or 0, \"0\")   -- {name} ({scr})")
     lines += ivsar_load
+    actors = getattr(hooks, "npc_actor", {})
+    for name, who in YOBBOE_OWNERS.items():
+        if name in actors:
+            lines.append(f"    evt.SetMonsterBit({actors[name]}, ActorAttribute.Invisible, has(128) and 0 or 1)"
+                         f"   -- {who} :Init")
     lines += ["end", ""]
     lines += [
         f"handlers[{events['Capstone0']}] = function()   -- Capstone0 (realbook.scr)",

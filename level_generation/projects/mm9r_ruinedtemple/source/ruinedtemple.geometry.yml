@@ -240,9 +240,9 @@
    "id": "room_r01",
    "source_nodes": [
     "ROOM_r01",
+    "TRIGGER_nonsolid_r01",
     "TRIGGER_shared_r04_r01",
     "TRIGGER_shared_r02_r01",
-    "TRIGGER_nonsolid_r01",
     "STATIC_glass0_r01",
     "TRIGGER_invisible_r01",
     "TRIGGER_barrier_r01",
@@ -301,6 +301,7 @@
    "source_nodes": [
     "ROOM_r03",
     "TRIGGER_shared_r05_r03",
+    "TRIGGER_shared_r04_r03",
     "TRIGGER_nonsolid_r03",
     "MECH_LeftDoor",
     "LIGHT_Light17",
@@ -407,8 +408,8 @@
    "source_nodes": [
     "ROOM_r05",
     "TRIGGER_shared_r06_r05",
-    "TRIGGER_shared_r03_r05",
     "TRIGGER_nonsolid_r05",
+    "TRIGGER_shared_r03_r05",
     "MECH_CaveInLeftB",
     "MECH_CaveInLeftB_INV",
     "MECH_CaveInRightB",
@@ -513,8 +514,8 @@
    "source_nodes": [
     "ROOM_r08",
     "TRIGGER_invisible_r08",
-    "TRIGGER_shared_r09_r08",
     "TRIGGER_nonsolid_r08",
+    "TRIGGER_shared_r09_r08",
     "TRIGGER_shared_r07_r08",
     "TRIGGER_shared_r06_r08",
     "MECH_PrisonButton2",
@@ -654,6 +655,13 @@
  ],
  "surfaces": [
   {
+   "id": "nonsolid_r01",
+   "source_node": "TRIGGER_nonsolid_r01",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r04_r01",
    "source_node": "TRIGGER_shared_r04_r01",
    "flags": [],
@@ -664,13 +672,6 @@
    "source_node": "TRIGGER_shared_r02_r01",
    "flags": [],
    "back_room": "room_r02"
-  },
-  {
-   "id": "nonsolid_r01",
-   "source_node": "TRIGGER_nonsolid_r01",
-   "flags": [
-    "untouchable"
-   ]
   },
   {
    "id": "invisible_r01",
@@ -698,6 +699,12 @@
    "source_node": "TRIGGER_shared_r05_r03",
    "flags": [],
    "back_room": "room_r05"
+  },
+  {
+   "id": "shared_r04_r03",
+   "source_node": "TRIGGER_shared_r04_r03",
+   "flags": [],
+   "back_room": "room_r04"
   },
   {
    "id": "nonsolid_r03",
@@ -753,17 +760,17 @@
    "back_room": "room_r06"
   },
   {
-   "id": "shared_r03_r05",
-   "source_node": "TRIGGER_shared_r03_r05",
-   "flags": [],
-   "back_room": "room_r03"
-  },
-  {
    "id": "nonsolid_r05",
    "source_node": "TRIGGER_nonsolid_r05",
    "flags": [
     "untouchable"
    ]
+  },
+  {
+   "id": "shared_r03_r05",
+   "source_node": "TRIGGER_shared_r03_r05",
+   "flags": [],
+   "back_room": "room_r03"
   },
   {
    "id": "shared_r05_r06",
@@ -798,17 +805,17 @@
    ]
   },
   {
-   "id": "shared_r09_r08",
-   "source_node": "TRIGGER_shared_r09_r08",
-   "flags": [],
-   "back_room": "room_r09"
-  },
-  {
    "id": "nonsolid_r08",
    "source_node": "TRIGGER_nonsolid_r08",
    "flags": [
     "untouchable"
    ]
+  },
+  {
+   "id": "shared_r09_r08",
+   "source_node": "TRIGGER_shared_r09_r08",
+   "flags": [],
+   "back_room": "room_r09"
   },
   {
    "id": "shared_r07_r08",

@@ -190,4 +190,4 @@ LOAD_LUA = [
 
 
 def install(scene_list: list[Scene]) -> None:
-    cutscenes.install(STEM, scene_list)
+    cutscenes.install(STEM, scene_list, gate=False)

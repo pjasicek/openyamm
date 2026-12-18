@@ -56,6 +56,16 @@ classes:
     max_size: {desktop: 512, android: 512}
     role_max_size: {normal: 256, metallic_roughness: 256}
     reduce: true
+  # A world's own decorations (MM9's mm9_deco_*, 2026-12-18): the creatures' settings below without their sharpened
+  # colour mips. Their 4x skins already carry wall-like or stronger fine detail, and the unsharp mask doubled it from the
+  # first mip on (median 11.8 to 22.6, walls 6.9): carved chair backs, wood grain and baskets flickered as the camera
+  # moved, which a player reported as z-fighting. Before the creature class, which would also match this path.
+  - match: "worlds/*/models/mm*_deco_*.glb"
+    quality: hero
+    max_size: {desktop: 2048, android: 2048}
+    reduce: true
+    normal_scale: {desktop: 1, android: 0.5}
+    normal_relief: {target: 0.25, max: 3}
   - match: "worlds/*/models/*.glb"
     quality: hero
     max_size: {desktop: 2048, android: 2048}

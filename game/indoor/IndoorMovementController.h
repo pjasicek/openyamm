@@ -232,6 +232,12 @@ public:
     void invalidateRuntimeGeometryCache();
     void applyMechanismGeometryUpdate(const std::vector<uint32_t> &changedDoorIds);
     bool supportFaceIsBurning(size_t faceIndex) const;
+    // One of an open-air map's sky faces: the party that stands on it has left the map.
+    bool supportFaceIsSky(size_t faceIndex) const;
+    // A face of a door, a lift or another mover.
+    bool supportFaceMoves(size_t faceIndex) const;
+    // Whether any sector has a floor under the point, however far below.
+    bool hasFloorBelow(float x, float y, float z) const;
     // The map's vertices with the doors where they stand now (water volumes bound to a mover follow them).
     const std::vector<IndoorVertex> &runtimeVertices() const
     {

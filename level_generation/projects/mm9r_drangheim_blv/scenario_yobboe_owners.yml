@@ -1,0 +1,22 @@
+# Hring, Ragnheid and Tyock (NPC91-93.scr :Init) stand in Drangheim only while the party holds key 128 (the Yobboe
+# chieftain's quest). Actor indices from the 2026-12 build. Pin 017, 2026-12-17.
+#   ./build/game/openyamm --headless-run-scenario level_generation/projects/mm9r_drangheim_blv/scenario_yobboe_owners.yml
+id: mm9r.drangheim_yobboe_owners
+title: The owners of the Yobboe chieftain's lost things appear with his quest
+world: mm9
+mode: faithful
+tags: [mm9, mm9_rework]
+steps:
+- new_game_flow: {start_map: drangheim.blv}
+- advance_runtime: {seconds: 1}
+- assert: {actor_visible: {actor_index: 34, hidden: true}}
+- assert: {actor_visible: {actor_index: 35, hidden: true}}
+- assert: {actor_visible: {actor_index: 36, hidden: true}}
+- assert: {actor_visible: {actor_index: 37, hidden: false}}
+- setup_shortcut: {kind: set_qbit, id: 90128}
+- load_map: {map: sturmford.blv}
+- load_map: {map: drangheim.blv}
+- advance_runtime: {seconds: 1}
+- assert: {actor_visible: {actor_index: 34, hidden: false}}
+- assert: {actor_visible: {actor_index: 35, hidden: false}}
+- assert: {actor_visible: {actor_index: 36, hidden: false}}

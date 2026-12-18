@@ -241,6 +241,12 @@ def install(project: Path) -> str:
     wanted = {name.lower(): material for name, material in overrides["terrain"]["materials"].items()}
     # The world's per-map shades and tint scales match MM8's reference tiles to MM9; the tints here come from MM9's
     # own textures, so only a variant's tint scale (its tone against its parent) applies.
+    # `terrain: {shade: {sand: 0.55}}` darkens a material of this map: daylight and a region's own lights add up to twice a
+    # material's colour, where MM9 stops at once (Guberland's white beach, pins 059 and 061 of 2026-12-17).
+    shades = overrides["terrain"].get("shade") or {}
+    unknown = set(shades) - set(wanted.values())
+    if unknown:
+        raise SystemExit(f"terrain shade: no material {', '.join(sorted(unknown))} in terrain.materials")
     world = yaml.safe_load((HERE / "terrain_materials_world.yml").read_text())
     if overrides["terrain"].get("slope"):
         world["slope"] = {**world["slope"], "material": overrides["terrain"]["slope"]}
@@ -337,6 +343,7 @@ def install(project: Path) -> str:
             tint = tint * np.array(entry.get("tint_scale", [1.0, 1.0, 1.0]))
         else:
             tint = np.ones(3)
+        tint = tint * float(shades.get(material, shades.get(variant_parent.get(material), 1.0)))
         extra = {}
         if slope and material in weighted:
             # Steep ground of every layer takes MM9's cliff colour (the cliff texture's own mean when it is mapped).

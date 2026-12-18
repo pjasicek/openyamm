@@ -1,0 +1,27 @@
+# The ladder under the keep's hatch lets the party off beside the hole, not in the pillar behind it (pin 001, 2026-12-17).
+#   ./build/game/openyamm --headless-run-scenario level_generation/projects/mm9r_anskramkeep/scenario_ladder5_exit.yml
+id: mm9r.anskramkeep_ladder5_exit
+title: Anskram Keep's Ladder5 lets the party off where it can walk on
+world: mm9
+mode: faithful
+tags: [mm9, ladders]
+steps:
+- new_game_flow: {start_map: anskramkeep.blv}
+- setup_shortcut: {kind: immortal, value: true}
+- set_pose: {map: anskramkeep.blv, x: -4426, y: 3160, z: -1126, yaw_degrees: 270}
+- advance_runtime: {seconds: 0.5}
+- execute_event: {id: 81}   # the hatch over it opens
+- advance_runtime: {seconds: 2}
+- climb: {ladder: Ladder5}
+- assert:
+    party_position: {x: -4426, y: 3021, radius: 24, z_min: -500}
+- movement_segment:
+    input: forward
+    seconds: 0.5
+    actor_collision: false
+    actor_ai: false
+    start: {map: anskramkeep.blv, x: -4426, y: 3021, z: -491, yaw_degrees: 270, pitch: 0}
+    expect_stop: {map: anskramkeep.blv, x: -4426, y: 2637, z: -491, yaw_degrees: 270, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 40
+    tolerance_z: 24

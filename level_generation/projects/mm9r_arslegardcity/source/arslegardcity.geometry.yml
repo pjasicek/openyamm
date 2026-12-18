@@ -942,9 +942,9 @@
    "texture_height": 128
   },
   {
-   "id": "ARSEHI74D9",
-   "source_material": "ARSEHI74D9",
-   "texture": "ARSEHI74D9",
+   "id": "ARSEHI7OPQ",
+   "source_material": "ARSEHI7OPQ",
+   "texture": "ARSEHI7OPQ",
    "texture_width": 256,
    "texture_height": 256
   },
@@ -978,10 +978,12 @@
     "TRIGGER_shared_r44_r01",
     "TRIGGER_shared_r48_r01",
     "TRIGGER_shared_r51_r01",
+    "TRIGGER_nonsolid_r01",
     "TRIGGER_shared_r23_r01",
     "TRIGGER_shared_r26_r01",
     "TRIGGER_shared_r54_r01",
     "TRIGGER_shared_r49_r01",
+    "TRIGGER_shared_r47_r01",
     "TRIGGER_shared_r52_r01",
     "TRIGGER_shared_r53_r01",
     "TRIGGER_shared_r41_r01",
@@ -1003,7 +1005,6 @@
     "TRIGGER_shared_r21_r01",
     "TRIGGER_shared_r07_r01",
     "TRIGGER_shared_r13_r01",
-    "TRIGGER_nonsolid_r01",
     "TRIGGER_barrier_r01",
     "MECH_ArmorDoor1",
     "MECH_BankDoor0",
@@ -1393,7 +1394,8 @@
    "id": "room_r07",
    "source_nodes": [
     "ROOM_r07",
-    "TRIGGER_shared_r01_r07"
+    "TRIGGER_shared_r01_r07",
+    "TRIGGER_nonsolid_r07"
    ],
    "min_ambient_light_level": 20
   },
@@ -1435,7 +1437,8 @@
     "DECOR_Streetlamp6",
     "LIGHT_lamp_Streetlamp6",
     "DECOR_Streetlamp7",
-    "LIGHT_lamp_Streetlamp7"
+    "LIGHT_lamp_Streetlamp7",
+    "TRIGGER_propbox_r15"
    ],
    "min_ambient_light_level": 20
   },
@@ -1752,6 +1755,16 @@
    "min_ambient_light_level": 20
   },
   {
+   "id": "room_r47",
+   "source_nodes": [
+    "ROOM_r47",
+    "TRIGGER_invisible_r47",
+    "TRIGGER_shared_r01_r47",
+    "TRIGGER_shared_r49_r47"
+   ],
+   "min_ambient_light_level": 20
+  },
+  {
    "id": "room_r48",
    "source_nodes": [
     "ROOM_r48",
@@ -1764,8 +1777,9 @@
    "source_nodes": [
     "ROOM_r49",
     "TRIGGER_invisible_r49",
-    "TRIGGER_shared_r01_r49",
-    "TRIGGER_shared_r52_r49"
+    "TRIGGER_shared_r47_r49",
+    "TRIGGER_shared_r52_r49",
+    "TRIGGER_shared_r01_r49"
    ],
    "min_ambient_light_level": 20
   },
@@ -1773,7 +1787,7 @@
    "id": "room_r51",
    "source_nodes": [
     "ROOM_r51",
-    "TRIGGER_shared_r64_r51"
+    "TRIGGER_shared_r48_r51"
    ],
    "min_ambient_light_level": 20
   },
@@ -1856,6 +1870,7 @@
     "TRIGGER_shared_r01_r64",
     "TRIGGER_shared_r59_r64",
     "TRIGGER_shared_r57_r64",
+    "TRIGGER_nonsolid_r64",
     "TRIGGER_shared_r63_r64",
     "TRIGGER_shared_r55_r64",
     "TRIGGER_shared_r51_r64",
@@ -1924,7 +1939,7 @@
   {
    "id": "street_8_1",
    "source_node": "PORTAL_street_8_1",
-   "front_room": "room_r01",
+   "front_room": "room_r47",
    "back_room": "room_r49"
   },
   {
@@ -1932,6 +1947,12 @@
    "source_node": "PORTAL_street_8_2",
    "front_room": "room_r53",
    "back_room": "room_r52"
+  },
+  {
+   "id": "street_8_3",
+   "source_node": "PORTAL_street_8_3",
+   "front_room": "room_r01",
+   "back_room": "room_r47"
   },
   {
    "id": "street_8_4",
@@ -2204,6 +2225,24 @@
    "back_room": "room_r44"
   },
   {
+   "id": "roofline_46_1",
+   "source_node": "PORTAL_roofline_46_1",
+   "front_room": "room_r01",
+   "back_room": "room_r47"
+  },
+  {
+   "id": "roofline_46_2",
+   "source_node": "PORTAL_roofline_46_2",
+   "front_room": "room_r01",
+   "back_room": "room_r47"
+  },
+  {
+   "id": "roofline_46_3",
+   "source_node": "PORTAL_roofline_46_3",
+   "front_room": "room_r01",
+   "back_room": "room_r47"
+  },
+  {
    "id": "roofline_47_1",
    "source_node": "PORTAL_roofline_47_1",
    "front_room": "room_r01",
@@ -2447,6 +2486,13 @@
    "back_room": "room_r51"
   },
   {
+   "id": "nonsolid_r01",
+   "source_node": "TRIGGER_nonsolid_r01",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r23_r01",
    "source_node": "TRIGGER_shared_r23_r01",
    "flags": [],
@@ -2469,6 +2515,12 @@
    "source_node": "TRIGGER_shared_r49_r01",
    "flags": [],
    "back_room": "room_r49"
+  },
+  {
+   "id": "shared_r47_r01",
+   "source_node": "TRIGGER_shared_r47_r01",
+   "flags": [],
+   "back_room": "room_r47"
   },
   {
    "id": "shared_r52_r01",
@@ -2597,13 +2649,6 @@
    "back_room": "room_r13"
   },
   {
-   "id": "nonsolid_r01",
-   "source_node": "TRIGGER_nonsolid_r01",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
    "id": "barrier_r01",
    "source_node": "TRIGGER_barrier_r01",
    "flags": [
@@ -2646,6 +2691,13 @@
    "source_node": "TRIGGER_shared_r01_r07",
    "flags": [],
    "back_room": "room_r01"
+  },
+  {
+   "id": "nonsolid_r07",
+   "source_node": "TRIGGER_nonsolid_r07",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "invisible_r12",
@@ -2895,6 +2947,25 @@
    "back_room": "room_r01"
   },
   {
+   "id": "invisible_r47",
+   "source_node": "TRIGGER_invisible_r47",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "shared_r01_r47",
+   "source_node": "TRIGGER_shared_r01_r47",
+   "flags": [],
+   "back_room": "room_r01"
+  },
+  {
+   "id": "shared_r49_r47",
+   "source_node": "TRIGGER_shared_r49_r47",
+   "flags": [],
+   "back_room": "room_r49"
+  },
+  {
    "id": "shared_r01_r48",
    "source_node": "TRIGGER_shared_r01_r48",
    "flags": [],
@@ -2908,10 +2979,10 @@
    ]
   },
   {
-   "id": "shared_r01_r49",
-   "source_node": "TRIGGER_shared_r01_r49",
+   "id": "shared_r47_r49",
+   "source_node": "TRIGGER_shared_r47_r49",
    "flags": [],
-   "back_room": "room_r01"
+   "back_room": "room_r47"
   },
   {
    "id": "shared_r52_r49",
@@ -2920,10 +2991,16 @@
    "back_room": "room_r52"
   },
   {
-   "id": "shared_r64_r51",
-   "source_node": "TRIGGER_shared_r64_r51",
+   "id": "shared_r01_r49",
+   "source_node": "TRIGGER_shared_r01_r49",
    "flags": [],
-   "back_room": "room_r64"
+   "back_room": "room_r01"
+  },
+  {
+   "id": "shared_r48_r51",
+   "source_node": "TRIGGER_shared_r48_r51",
+   "flags": [],
+   "back_room": "room_r48"
   },
   {
    "id": "shared_r53_r52",
@@ -3038,6 +3115,13 @@
    "source_node": "TRIGGER_shared_r57_r64",
    "flags": [],
    "back_room": "room_r57"
+  },
+  {
+   "id": "nonsolid_r64",
+   "source_node": "TRIGGER_nonsolid_r64",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "shared_r63_r64",
@@ -3360,6 +3444,13 @@
   {
    "id": "propbox_r21",
    "source_node": "TRIGGER_propbox_r21",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "propbox_r15",
+   "source_node": "TRIGGER_propbox_r15",
    "flags": [
     "invisible"
    ]

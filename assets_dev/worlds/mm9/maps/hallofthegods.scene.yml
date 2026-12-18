@@ -41,7 +41,7 @@
     "texture_name": "lqw115mm9"
    },
    {
-    "face_index": 2358,
+    "face_index": 2377,
     "texture_name": "lqw115mm9"
    }
   ],
@@ -729,6 +729,8 @@
  "translucent_faces": [
   {
    "faces": [
+    2277,
+    2278,
     2279,
     2280,
     2281,
@@ -741,9 +743,7 @@
     2288,
     2289,
     2290,
-    2291,
-    2292,
-    2293
+    2291
    ],
    "opacity": 1.0,
    "tint": [
@@ -755,7 +755,7 @@
   },
   {
    "faces": [
-    2357
+    2376
    ],
    "opacity": 1.0,
    "tint": [

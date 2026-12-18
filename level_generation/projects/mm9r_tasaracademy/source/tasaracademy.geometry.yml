@@ -275,21 +275,13 @@
    "id": "room_r01",
    "source_nodes": [
     "ROOM_r01",
-    "TRIGGER_shared_r04_r01",
+    "TRIGGER_nonsolid_r01",
     "TRIGGER_shared_r08_r01",
     "MECH_DoubleDoorL11",
     "MECH_DoubleDoorR11",
     "LIGHT_Light412",
     "LIGHT_DirLight440",
     "DECOR_Brazier89"
-   ],
-   "min_ambient_light_level": 31
-  },
-  {
-   "id": "room_r04",
-   "source_nodes": [
-    "ROOM_r04",
-    "TRIGGER_shared_r01_r04"
    ],
    "min_ambient_light_level": 31
   },
@@ -546,8 +538,8 @@
     "ROOM_r15",
     "TRIGGER_shared_r12_r15",
     "TRIGGER_shared_r16_r15",
-    "TRIGGER_cog20599_r15",
-    "TRIGGER_cog20600_r15",
+    "TRIGGER_cog20599_r12_r15",
+    "TRIGGER_cog20600_r12_r15",
     "DECOR_Spikes1",
     "TRIGGER_perception_PerceptionBrush2_0",
     "TRIGGER_perception_PerceptionBrush3_0"
@@ -1164,32 +1156,21 @@
    "source_node": "PORTAL_PitMouth",
    "front_room": "room_r16",
    "back_room": "room_r15"
-  },
-  {
-   "id": "PenGate4",
-   "source_node": "PORTAL_PenGate4",
-   "front_room": "room_r01",
-   "back_room": "room_r04"
   }
  ],
  "surfaces": [
   {
-   "id": "shared_r04_r01",
-   "source_node": "TRIGGER_shared_r04_r01",
-   "flags": [],
-   "back_room": "room_r04"
+   "id": "nonsolid_r01",
+   "source_node": "TRIGGER_nonsolid_r01",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "shared_r08_r01",
    "source_node": "TRIGGER_shared_r08_r01",
    "flags": [],
    "back_room": "room_r08"
-  },
-  {
-   "id": "shared_r01_r04",
-   "source_node": "TRIGGER_shared_r01_r04",
-   "flags": [],
-   "back_room": "room_r01"
   },
   {
    "id": "shared_r09_r07",
@@ -1965,20 +1946,22 @@
    }
   },
   {
-   "id": "cog20599_r15",
-   "source_node": "TRIGGER_cog20599_r15",
+   "id": "cog20599_r12_r15",
+   "source_node": "TRIGGER_cog20599_r12_r15",
    "flags": [],
    "cog_number": 20599,
+   "back_room": "room_r12",
    "trigger": {
     "event_id": 38599,
     "type": "click"
    }
   },
   {
-   "id": "cog20600_r15",
-   "source_node": "TRIGGER_cog20600_r15",
+   "id": "cog20600_r12_r15",
+   "source_node": "TRIGGER_cog20600_r12_r15",
    "flags": [],
    "cog_number": 20600,
+   "back_room": "room_r12",
    "trigger": {
     "event_id": 38599,
     "type": "click"

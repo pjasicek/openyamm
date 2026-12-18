@@ -262,6 +262,7 @@
    "source_nodes": [
     "ROOM_r01",
     "TRIGGER_invisible_r01",
+    "TRIGGER_nonsolid_r01",
     "TRIGGER_cog20317i_r01",
     "TRIGGER_cog20317_r01",
     "TRIGGER_cog20316_r01",
@@ -269,7 +270,6 @@
     "TRIGGER_cog20315_r01",
     "TRIGGER_cog20315i_r01",
     "TRIGGER_cog20199_r01",
-    "TRIGGER_nonsolid_r01",
     "MECH_DoorChain4",
     "MECH_Hatch1",
     "MECH_Hatch2",
@@ -463,6 +463,13 @@
    ]
   },
   {
+   "id": "nonsolid_r01",
+   "source_node": "TRIGGER_nonsolid_r01",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "cog20317i_r01",
    "source_node": "TRIGGER_cog20317i_r01",
    "flags": [
@@ -509,13 +516,6 @@
    "source_node": "TRIGGER_cog20199_r01",
    "flags": [],
    "cog_number": 20199
-  },
-  {
-   "id": "nonsolid_r01",
-   "source_node": "TRIGGER_nonsolid_r01",
-   "flags": [
-    "untouchable"
-   ]
   },
   {
    "id": "Hatch1",

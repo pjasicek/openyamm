@@ -227,9 +227,11 @@ TEST_CASE("only MM9's friendly actors block the party: MM6-MM8 parties walk thro
         CAPTURE(pWorldId);
         CHECK(error.empty());
         CHECK_EQ(world.friendlyActorsBlockParty, std::string(pWorldId) == "mm9");
+        CHECK_EQ(world.nearActorInspect, std::string(pWorldId) == "mm9");
     }
 
     CHECK_FALSE(OpenYAMM::Game::WorldManifest{}.friendlyActorsBlockParty);
+    CHECK_FALSE(OpenYAMM::Game::WorldManifest{}.nearActorInspect);
 
     using OpenYAMM::Game::GameplayActorControlMode;
     OpenYAMM::Game::GameplayActorService actorService;

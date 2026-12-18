@@ -2,8 +2,8 @@
   "base": {
     "bake": "output/mm9_rework/bakes/lindisfarne",
     "carried_over": false,
-    "geometry_hash": "25476f8665f776d6",
-    "lighting_sha256": "cd167225feebafcc15265906b591ab10274e97b34c033406cc5a2b62ea82207a",
+    "geometry_hash": "605f175088fb2e56",
+    "lighting_sha256": "9eb19e3f894ea65046658a460d4cf9ac8a9d444ba04cbfefc6bff411d5588f12",
     "recipe": {
       "backend": "5.3.1",
       "extra_lights": [],
@@ -65,5 +65,5 @@
     "plane_tolerance_lt": 1.5
   },
   "producer": "mm9r_common/lightmap_transfer.py",
-  "producer_sha256": "04ee0c2223a812928fa2f99d81b9bb3fe859beba8137a28859fc8a6e3dada5d3"
+  "producer_sha256": "3f0c54691d790535af43af9e05062752dee7a926c9dc2b11e0f3723ec0d617a8"
 }

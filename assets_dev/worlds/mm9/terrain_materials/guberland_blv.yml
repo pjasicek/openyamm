@@ -53,9 +53,9 @@ layers:
 - name: sand
   library: sand_ripples
   tint:
-  - 0.9157
-  - 0.9102
-  - 0.8543
+  - 0.5037
+  - 0.5006
+  - 0.4699
   repeat: 520
   height_contrast: 0.3
   normal_strength: 1.2

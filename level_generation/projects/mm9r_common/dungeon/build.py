@@ -27,18 +27,19 @@ import yaml
 
 import review_root
 
-from . import (ambient, density, destructibles, objects, people, perception, spr_surfaces, tables, treasure,
-               wall_splits, water)
+from . import (ambient, density, destructibles, facing, mapping_fixes, objects, outlines, people, perception,
+               spr_surfaces, tables, treasure, wall_splits, water)
 from .geometry import Polygon, drop_unshared_collinear, merge_coplanar, poly_ring, sample_polygon
 from .lights import MAX_LIGHTS_PER_POINT, build_lights, light_coverage, perception_lights, pulsing_lights
 from .movers import build_movers
 from .floors import (cut_floors_under_overlays, cut_floors_under_ramps, floor_holes, invisible_bottoms,
-                     walk_ramps, weld_floor_cracks)
+                     trim_overlay_skirts, walk_ramps, weld_floor_cracks)
 from .package import SourcePackage, face_rings, room_id
 from .rooms import (Glass, NearestRoom, archway_portals, assign_faces, build_voxels, door_portals, doorway_floors,
                     draw_plan, floor_mismatches, glass_backed, glass_portals, label_rooms, portal_corners,
                     portal_side_faces, portal_sides, restore_continuations, shared_rooms, split_straddling_portals,
                     uncovered_barriers)
+from .seen_dropped import restore_seen
 from .rotation import ladder_records, rectangle_portals
 from .source import ROOT, SCALE, FloorsBelow, Project, Source, classify_models, facing_degrees, floor_below
 
@@ -112,6 +113,7 @@ class Build:
         self.polygons = []
         self.portals = []
         self.package = None
+        self.detail_rings = []              # faces off the minimap's lines (outlines.py)
         self.rooms = None
         self.movers, self.lights, self.starts = [], [], []
         self.content = None
@@ -134,6 +136,7 @@ class Build:
         self.stats["collinear_vertices_removed"] = drop_unshared_collinear(polygons)
         self.stats["sky_flagged_retextured"] = self.source.sky_flagged_as_sky(polygons)
         self.stats["untextured_volume_faces_retextured"] = water.untextured_volume_faces(self.source, polygons)
+        mapping_fixes.apply(self.project, polygons, self.stats)
         polygons = self.hooks.edit_polygons(self, polygons)
         # invisible walking surfaces MM9 left out: open-riser stairs, slatted bridges, steps (overrides.yml walk_ramps)
         polygons += walk_ramps(self.project, self.source, self.project.overrides.get("walk_ramps"), self.stats)
@@ -200,6 +203,9 @@ class Build:
             self.polygons = invisible_bottoms(self.polygons, self.stats, self.log)
             (self.project.work / "invisible_bottoms.json").write_text(
                 json.dumps(self.log.get("invisible_bottoms", []), indent=0) + "\n")
+        # dropped faces that labelled air sees through a gap smaller than a voxel (seen_dropped.py)
+        self.polygons += restore_seen(self.polygons, self.dropped_polygons, self.grid, self.labels, self.stats,
+                                      self.log, self.project.work)
         if settings.get("shared_rooms", True):
             # faces in a wall's thickness that two rooms see draw in both (rooms.shared_rooms, 2026-11-07); map:
             # {shared_rooms: false} turns it off; dropped walls going on in a kept wall's plane come back first
@@ -209,6 +215,7 @@ class Build:
         # again over the faces the steps since have restored or cut (Lindisfarne Monastery's fountain rims: a dropped
         # rim restored over its kept twin)
         self.polygons = water.separate_coplanar_liquids(self.polygons, self.stats, self.liquid_surface)
+        self.polygons = trim_overlay_skirts(self.polygons, self.stats)
         if settings.get("visibility_pass", True):
             # faces seen from another room without a portal (sub-voxel slits, rooms without portals) are shared or
             # their rooms merged (visibility.py, pins of 2026-12-17); map: {visibility_pass: false} turns it off
@@ -411,7 +418,7 @@ class Build:
                     back = room_id(polygon.notes["back_label"]) if shared else None
                     kind = "opaque" if self.glass.opaque(polygon) else "shared"
                     if kind == "opaque":
-                        self.opaque_variant(polygon)
+                        self.glass.take_opaque_variant(polygon)
                     node = f"TRIGGER_{kind}_{back[5:]}_{rid[5:]}" if back else f"TRIGGER_{kind}_{rid[5:]}"
                     if node not in package.room_nodes[rid]:
                         package.room_nodes[rid].append(node)
@@ -477,6 +484,11 @@ class Build:
                                  str(self.runtime / self.project.map), str(self.runtime / f"{stem}.doors.yml"),
                                  str(self.runtime / f"{stem}.faces.yml")], capture_output=True, text=True)
         (self.project.work / "build.log").write_text(result.stdout + result.stderr)
+        refused = outlines.REFUSED.search(result.stdout + result.stderr)
+        if result.returncode != 0 and refused and not self.detail_rings:
+            outlines.reduce(self, int(refused.group(1)), int(refused.group(2)))
+            self.package.write(source_dir / f"{stem}.glb", source_dir / f"{stem}.geometry.yml")
+            return self.compile()
         if result.returncode != 0:
             raise SystemExit("compile failed:\n" + result.stdout[-3000:] + result.stderr[-3000:])
         print(result.stdout.strip().split("\n")[0])
@@ -601,18 +613,6 @@ class Build:
         self.shared["weather_triggers"] = objects.weather_triggers(self)
         return scene
 
-    def opaque_variant(self, polygon) -> None:
-        """An opaque face takes its texture's opaque variant (`<first seven>OPQ`, ../opaque_textures.py: alpha 255 in
-        every tier, so the x4 and x2 reductions keep the RGB the premultiplied filtering loses at low alpha) when the
-        review root has it."""
-        alias = self.source.aliases[polygon.texture.lower()]
-        name = alias["alias"][:7].upper() + "OPQ"
-        if not (review_root.ASSETS / "worlds/mm9/textures" / f"{name}.bmp").exists():
-            return
-        key = polygon.texture + "#opaque"
-        self.source.aliases.setdefault(key.lower(), dict(alias, alias=name, source_texture=key))
-        polygon.texture = key
-
     def merge_face_lists(self, scene: dict) -> None:
         """A map's own `translucent_faces` (its hooks' entries, appended after the shared glass: webs, chains, its
         glass found by texture) win over the shared glass's entries for the same face, and a translucent face is no
@@ -710,6 +710,8 @@ class Build:
         scene["initial_state"]["actors"] = self.hooks.actors(self, self.sector_of_room)
         # MM9's people by the names their dialogues give them, not a DAT object or row name (dungeon/people.py)
         self.content.report["people_named"] = people.name_people(scene["initial_state"]["actors"])
+        # standing townspeople MM9 placed with no facing of their own (dungeon/facing.py)
+        facing.turn_people(self, scene["initial_state"]["actors"])
         scene["loot_containers"] = self.content.loot_records
         # The balance session's chest rules (tools/mm9_import_discovery/mm9_chest_balance.py, BALANCE_PLAN.md, user
         # 2026-11-06): black chests a guaranteed artifact or relic, level-0 random chests the map's usual level, the
@@ -721,6 +723,9 @@ class Build:
         # the map's hooks and their liquids (dungeon/spr_surfaces.py)
         spr_surfaces.apply(self, scene)
         self.merge_face_lists(scene)
+        if self.detail_rings:
+            from util.map_export import parse_blv_file
+            outlines.restore(self, scene, parse_blv_file(self.runtime / project.map)["payload"])
         self.two_sided_where_air_behind(scene)
         self.water_checks(scene)
         # Pack growth (density.py, BALANCE_PLAN.md 3.6): copies of the packs' own monsters after every placed actor,

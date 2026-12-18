@@ -15,6 +15,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
+import review_root
+
 from .geometry import (SIX, Polygon, VoxelGrid, air_regions, clip, corner_ring, mark, mark_polygons,
                        rectangle_points, sample_polygon)
 
@@ -340,6 +342,12 @@ GLASS_BACKING_REACH = 1024.0
 GLASS_GRADED_SHARE = 0.2        # texels with alpha in 8-247: alpha meant as translucency, not a cut-out
 LT_TRANSLUCENT = 0x8
 OPAQUE_WORDS = ("window", "glass", "ice", "fleur", "arch", "cloud")   # Glass.opaque: MM9's glass, ice, cloud textures
+# Glass.opaque also takes these by name, whatever their alpha: a timber wall whose window panes are hard alpha-0 texels
+# over near-black colour. Cut out, they were holes into the empty house (Sturmford City, pin 012 of 2026-12-17).
+# The doors and shop signs: MM9 paints the cracks between their boards dark and draws them solid; cut out, slivers of
+# the doorway behind them flashed as the party moved, reported as z-fighting (Guberland City, pins 072-087).
+OPAQUE_TEXTURES = ("sturmhalftimber1.dtx", "storm door.dtx", "broke-door.dtx", "wood shop dr good.dtx",
+                   "arselgaard-door2.dtx", "sign_tavern.dtx", "sign_magic.dtx", "sign_weapons.dtx", "sign_armor.dtx")
 
 
 def graded_textures(source) -> dict:
@@ -452,8 +460,20 @@ class Glass:
         textures with alpha keep their cut-out: bars, grilles, blood splashes, worn trims, awnings, crowd cards."""
         texture = polygon.texture.lower()
         name = texture.replace("\\", "/").split("/")[-1]
-        return not polygon.flags & LT_TRANSLUCENT and texture in self.graded \
-            and any(word in name for word in OPAQUE_WORDS)
+        return not polygon.flags & LT_TRANSLUCENT and (
+            name in OPAQUE_TEXTURES or texture in self.graded and any(word in name for word in OPAQUE_WORDS))
+
+    def take_opaque_variant(self, polygon: Polygon) -> None:
+        """An opaque face takes its texture's opaque variant (`<first seven>OPQ`, ../opaque_textures.py: alpha 255 in
+        every tier, so the x4 and x2 reductions keep the RGB the premultiplied filtering loses at low alpha) when the
+        review root has it."""
+        alias = self.source.aliases[polygon.texture.lower()]
+        name = alias["alias"][:7].upper() + "OPQ"
+        if not (review_root.ASSETS / "worlds/mm9/textures" / f"{name}.bmp").exists():
+            return
+        key = polygon.texture + "#opaque"
+        self.source.aliases.setdefault(key.lower(), dict(alias, alias=name, source_texture=key))
+        polygon.texture = key
 
     def kind(self, polygon: Polygon) -> int | None:
         """The polygon's glass kind (index into kinds), or None."""

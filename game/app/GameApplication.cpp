@@ -13197,6 +13197,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
     m_gameSession.gameplayActorService().setFriendlyActorsBlockParty(m_activeWorldManifest.friendlyActorsBlockParty);
     m_gameSession.setTavernHirelings(m_activeWorldManifest.tavernHirelings);
     m_gameSession.setStreetNpcs(m_activeWorldManifest.streetNpcs);
+    m_gameSession.setNearActorInspect(m_activeWorldManifest.nearActorInspect);
     m_gameSession.setNpcFollowers(m_activeWorldManifest.npcFollowers);
     m_gameSession.setFormations(formationsActive());
     m_gameSession.setFleetFoot(m_activeWorldManifest.fleetFoot);

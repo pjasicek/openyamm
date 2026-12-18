@@ -116,9 +116,9 @@
    "texture_height": 32
   },
   {
-   "id": "SIGNQBD5L6",
-   "source_material": "SIGNQBD5L6",
-   "texture": "SIGNQBD5L6",
+   "id": "SIGNQBDOPQ",
+   "source_material": "SIGNQBDOPQ",
+   "texture": "SIGNQBDOPQ",
    "texture_width": 128,
    "texture_height": 64
   },
@@ -702,11 +702,11 @@
     "TRIGGER_shared_r01_r02",
     "STATIC_glass0_r02",
     "STATIC_glass1_r02",
+    "TRIGGER_nonsolid_r02",
     "STATIC_glass2_r02",
     "STATIC_glass3_r02",
     "TRIGGER_shared_r17_r02",
     "STATIC_glass4_r02",
-    "TRIGGER_nonsolid_r02",
     "STATIC_glass5_r02",
     "STATIC_glass6_r02",
     "STATIC_glass7_r02",
@@ -1038,6 +1038,7 @@
     "ROOM_r17",
     "TRIGGER_shared_r02_r17",
     "TRIGGER_invisible_r17",
+    "TRIGGER_nonsolid_r17",
     "MECH_RotatingDoor0",
     "MECH_RotatingDoor1",
     "MECH_barflap1",
@@ -1388,17 +1389,17 @@
    "back_room": "room_r01"
   },
   {
-   "id": "shared_r17_r02",
-   "source_node": "TRIGGER_shared_r17_r02",
-   "flags": [],
-   "back_room": "room_r17"
-  },
-  {
    "id": "nonsolid_r02",
    "source_node": "TRIGGER_nonsolid_r02",
    "flags": [
     "untouchable"
    ]
+  },
+  {
+   "id": "shared_r17_r02",
+   "source_node": "TRIGGER_shared_r17_r02",
+   "flags": [],
+   "back_room": "room_r17"
   },
   {
    "id": "barrier_r02",
@@ -1508,6 +1509,13 @@
    "source_node": "TRIGGER_invisible_r17",
    "flags": [
     "invisible"
+   ]
+  },
+  {
+   "id": "nonsolid_r17",
+   "source_node": "TRIGGER_nonsolid_r17",
+   "flags": [
+    "untouchable"
    ]
   },
   {

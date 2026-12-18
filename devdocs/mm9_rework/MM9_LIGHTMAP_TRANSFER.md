@@ -96,6 +96,9 @@ Values are stored as RGBM like any bake and stay at or below 1, so the shader's 
   the chart's plane, then the DAT polygons (of any world model) that face the same way, lie in the same plane and
   contain it:
   - same facing: normal dot product above 0.998;
+    A sliver of a split face tilts by up to some 10 degrees as its corners round to native units. Where fewer than half
+    of its texels find a polygon, it also takes one whose plane holds all its corners within 0.8 LT (2026-12-18; such
+    slivers had the fallback's average light and showed as lines: 165 in Thronheim City, 25 after);
   - same plane: within 1.5 LT, measured at the chart's centre;
   - containment: within 4.5 LT of the polygon (about half a texel of ours).
 

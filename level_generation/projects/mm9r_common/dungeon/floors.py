@@ -433,7 +433,8 @@ def cut_floors_under_ramps(polygons: list, stats, log: dict) -> list:
     over it. There both faces are under the party's feet at the ramp's foot, the engine keeps the flat floor (nearest
     the feet) and the party walks on under the ramp instead of onto it. A ramp is a static sloped floor (UP <= normal y
     < HORIZONTAL) of the same room whose lowest corner is at the flat floor's height; the floor's part under the ramp's
-    plan where the ramp is lower than PARTY_HEIGHT_LT over it is dropped (convex pieces by the plan's edges)."""
+    plan where the ramp is lower than PARTY_HEIGHT_LT over it is no floor any more, only drawn (`nonsolid`; convex
+    pieces by the plan's edges)."""
     ramps = [p for p in polygons if p.role == "static" and p.label > 0 and UP <= p.normal[1] < HORIZONTAL]
     if not ramps:
         return polygons
@@ -466,6 +467,9 @@ def cut_floors_under_ramps(polygons: list, stats, log: dict) -> list:
             height = float(flat_heights[k])
             kept, changed = [], False
             for piece in pieces:
+                if piece.role == "nonsolid":            # already cut under another ramp
+                    kept.append(piece)
+                    continue
                 remaining = piece
                 outside = []
                 for index in range(len(ring)):
@@ -499,6 +503,11 @@ def cut_floors_under_ramps(polygons: list, stats, log: dict) -> list:
                 for part in outside:
                     part.label = piece.label
                 kept += [part for part in outside if part.area >= 0.01]
+                # the part under the ramp is still drawn (untouchable: no floor, no collision): it is seen under a
+                # gangplank, which has no sides (Guberland's beach, pin 061 of 2026-12-17: the sea through a hole in
+                # the sand), and along a foot standing 1 LT over the floor (Thronheim City's apses, pin 130)
+                remaining.label, remaining.role = piece.label, "nonsolid"
+                kept.append(remaining)
                 stats["floor_area_cut_under_ramps_lt2"] += round(remaining.area)
             if changed:
                 replaced[id(flat)] = kept
@@ -511,6 +520,18 @@ def cut_floors_under_ramps(polygons: list, stats, log: dict) -> list:
     for polygon in polygons:
         result += replaced.get(id(polygon), [polygon])
     return result
+
+
+def _skirt(owner: Polygon, a: np.ndarray, b: np.ndarray, drop: np.ndarray, centre: np.ndarray) -> Polygon:
+    """A strip from an edge of a floor face down by `drop`, facing away from the face's middle, in its texture and
+    room; trim_overlay_skirts cuts what another face already draws."""
+    ring = np.array([a, b, b - drop, a - drop])
+    if np.cross(ring[1] - ring[0], ring[2] - ring[0]) @ ((a + b) / 2 - centre) < 0:
+        ring = ring[::-1].copy()
+    skirt = Polygon(ring, [("overlayskirt", tuple(np.round(point, 2))) for point in ring], owner.texture,
+                    owner.mapping, owner.flags, owner.model, "static", notes=dict(owner.notes, overlay_skirt=True))
+    skirt.label = owner.label
+    return skirt
 
 
 OVERLAY_LT = 4.0                # a walkable face this close over a parallel floor lies on it (a carpet, a rug)
@@ -597,14 +618,83 @@ def cut_floors_under_overlays(polygons: list, stats, log: dict) -> list:
             a, b = overlay.points[index], overlay.points[(index + 1) % len(overlay.points)]
             if np.linalg.norm(b - a) < 1.0:
                 continue
-            ring = np.array([a, b, b - normal * gap, a - normal * gap])
-            if np.cross(ring[1] - ring[0], ring[2] - ring[0]) @ ((a + b) / 2 - centre) < 0:
-                ring = ring[::-1].copy()
-            skirt = Polygon(ring, [("overlayskirt", tuple(np.round(point, 2))) for point in ring], overlay.texture,
-                            overlay.mapping, overlay.flags, overlay.model, "static", notes=dict(overlay.notes))
-            skirt.label = overlay.label
-            result.append(skirt)
+            result.append(_skirt(overlay, a, b, normal * gap, centre))
             stats["overlay_skirt_faces"] += 1
+    return result
+
+
+SKIRT_PLANE_LT = 0.25           # a face this close to a skirt's plane, facing the same way, is in its plane
+SKIRT_MIN_LT2 = 1.0             # the least part of a skirt that is kept
+
+
+def trim_overlay_skirts(polygons: list, stats) -> list:
+    """The parts of the overlay skirts (cut_floors_under_overlays) that another face already draws are cut away. MM9's
+    planks, sills and kerbs are brushes with sides of their own: a skirt beside such a side lay in its plane and the
+    two flickered (striped trim in Thronheim, Thjorgard, Sturmford and Drangheim City, pins 096, 102-104, 116, 120 and
+    123 of 2026-12-17: 143 of Thronheim's 229 overlapping pairs). Runs after the steps that restore dropped walls and
+    share faces between rooms, since both add faces a skirt may lie on. A face counts when it draws in a room the skirt
+    draws in; of two skirts in one plane the first stays."""
+    from .blv_checks import _plane_basis, convex_overlap_area
+    skirts = [p for p in polygons if p.notes.get("overlay_skirt")]
+    if not skirts:
+        return polygons
+    solid = [p for p in polygons if p.role == "static" and p.label > 0]
+    position = {id(p): index for index, p in enumerate(solid)}
+    normals = np.array([p.normal for p in solid])
+    planes = np.array([float(normal @ p.points[0]) for normal, p in zip(normals, solid)])
+    lows = np.array([p.points.min(0) for p in solid]) - SKIRT_PLANE_LT
+    highs = np.array([p.points.max(0) for p in solid]) + SKIRT_PLANE_LT
+    rooms = [{p.label, p.notes.get("back_label", p.label)} for p in solid]
+    is_skirt = np.array([bool(p.notes.get("overlay_skirt")) for p in solid])
+    replaced = {}
+    for skirt in skirts:
+        own = position.get(id(skirt))
+        if own is None:
+            continue
+        normal = normals[own]
+        near = (normals @ normal >= 0.999) & (np.abs(planes - planes[own]) <= SKIRT_PLANE_LT + 0.25) \
+            & (lows <= highs[own]).all(1) & (highs >= lows[own]).all(1)
+        pieces = [skirt]
+        u, v = _plane_basis(normal)
+        for index in np.flatnonzero(near):
+            other = solid[index]
+            if index == own or (is_skirt[index] and index > own) or not rooms[index] & rooms[own]:
+                continue
+            if np.abs(other.points @ normal - planes[own]).max() > SKIRT_PLANE_LT:
+                continue
+            ring = np.stack([other.points @ u, other.points @ v], 1)
+            centre = other.points.mean(0)
+            kept = []
+            for piece in pieces:
+                if convex_overlap_area(np.stack([piece.points @ u, piece.points @ v], 1), ring) < SKIRT_MIN_LT2:
+                    kept.append(piece)
+                    continue
+                remaining = piece
+                for k in range(len(other.points)):
+                    a, b = other.points[k], other.points[(k + 1) % len(other.points)]
+                    out = np.cross(b - a, normal)
+                    length = np.linalg.norm(out)
+                    if length < 1e-6:
+                        continue
+                    out /= length
+                    if out @ (centre - a) > 0:
+                        out = -out
+                    outside, remaining = clip(remaining, out, float(out @ a), "skirtcut")
+                    if outside is not None:
+                        outside.label = piece.label
+                        if outside.area >= SKIRT_MIN_LT2:
+                            kept.append(outside)
+                    if remaining is None:
+                        break
+            pieces = kept
+            if not pieces:
+                break
+        if len(pieces) != 1 or pieces[0] is not skirt:
+            replaced[id(skirt)] = pieces
+            stats["overlay_skirts_dropped" if not pieces else "overlay_skirts_trimmed"] += 1
+    result = []
+    for polygon in polygons:
+        result += replaced.get(id(polygon), [polygon])
     return result
 
 

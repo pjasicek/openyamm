@@ -2,8 +2,8 @@
   "base": {
     "bake": "output/mm9_rework/bakes/thronheim",
     "carried_over": false,
-    "geometry_hash": "76270d2c12a495de",
-    "lighting_sha256": "58aa290729e2e3d6bdd34cd648788da20da23630057f507764361be5e7daface",
+    "geometry_hash": "2c347f72ca4dfa0b",
+    "lighting_sha256": "1183887d022e52c9121d97788e4ec8ae4f28910786333b3483593009d32e1493",
     "recipe": {
       "backend": "5.3.1",
       "extra_lights": [],
@@ -65,5 +65,5 @@
     "plane_tolerance_lt": 1.5
   },
   "producer": "mm9r_common/lightmap_transfer.py",
-  "producer_sha256": "04ee0c2223a812928fa2f99d81b9bb3fe859beba8137a28859fc8a6e3dada5d3"
+  "producer_sha256": "3f0c54691d790535af43af9e05062752dee7a926c9dc2b11e0f3723ec0d617a8"
 }

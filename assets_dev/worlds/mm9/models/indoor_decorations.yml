@@ -2608,6 +2608,8 @@ decorations:
     yaw: facing
   - name: mm9_seamonster
     model: worlds/mm9/models/mm9_deco_seamonster.glb
+    animated: worlds/mm9/models/mm9_deco_seamonster_anim.glb
+    idle: swim
     height: 32.2
     yaw: facing
   - name: mm9_suitofarmor02aged

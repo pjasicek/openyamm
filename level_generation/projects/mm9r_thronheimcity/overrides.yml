@@ -127,6 +127,12 @@ models:
   WorldObject55: static   # WorldObject, 12 polys
   WorldObject54: static   # WorldObject, 12 polys
   WorldObject62: static   # WorldObject, 12 polys
+# MM9's own mapping faults put right (mm9r_common/dungeon/mapping_fixes.py)
+mapping_fixes:
+  - {texture: thjorwallightwindow, at: [16435, 7905, 3707], fix: flip_v, reason: "a house window upside down (pin 117, 2026-12-17)"}
+# A wall candle MM9 hung 48 from its wall, 27.5 as the others (pin 158 of 2026-12-17)
+prop_places:
+  WallTorch65: {at: [-8348.5, 16753, 4025.4]}
 textures:
   'textures\skybox\skymarker.dtx': {alias: sky04, width: 512, height: 512}   # the sky shell: IndoorSky faces (scene override)
   'textures\leveltextures\misc\soundonly.dtx': {alias: INVIZVJN7N, width: 32, height: 32}   # sound-only brushes: invisible collision

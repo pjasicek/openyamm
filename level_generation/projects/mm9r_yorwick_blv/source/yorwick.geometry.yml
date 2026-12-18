@@ -435,10 +435,10 @@
    "source_nodes": [
     "ROOM_r02",
     "TRIGGER_invisible_r02",
+    "TRIGGER_nonsolid_r02",
     "TRIGGER_shared_r01_r02",
     "TRIGGER_opaque_r02",
     "STATIC_glass0_r02",
-    "TRIGGER_nonsolid_r02",
     "TRIGGER_cog20023_r02",
     "TRIGGER_cog20022_r02",
     "TRIGGER_cog20021_r02",
@@ -822,6 +822,13 @@
    ]
   },
   {
+   "id": "nonsolid_r02",
+   "source_node": "TRIGGER_nonsolid_r02",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r01_r02",
    "source_node": "TRIGGER_shared_r01_r02",
    "flags": [],
@@ -831,13 +838,6 @@
    "id": "opaque_r02",
    "source_node": "TRIGGER_opaque_r02",
    "flags": []
-  },
-  {
-   "id": "nonsolid_r02",
-   "source_node": "TRIGGER_nonsolid_r02",
-   "flags": [
-    "untouchable"
-   ]
   },
   {
    "id": "cog20023_r02",

@@ -3909,10 +3909,12 @@ bool Party::applyDamageToMember(
         }
     }
 
-    // A monster's hit (the combat controller named its source) fills a class bar (ClassResources.h).
+    // A monster's hit (the combat controller named its source) fills a class bar (ClassResources.h) or a solo run's
+    // rage.
     if (status.empty() && incomingSource)
     {
         ClassResources::hitTaken(member, damage);
+        rules().combat.monsterHitTaken(*this, memberIndex, damage);
     }
 
     const bool crossedMajorDamageThreshold =

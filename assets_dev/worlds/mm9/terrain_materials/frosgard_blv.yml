@@ -46,9 +46,9 @@ layers:
   - 1.04
   fringe: 1.0
   cliff_tint:
-  - 1.7039
+  - 1.7038
   - 2.5718
-  - 3.6666
+  - 3.6665
 - name: grass_patches
   library: grass_patchy
   tint:

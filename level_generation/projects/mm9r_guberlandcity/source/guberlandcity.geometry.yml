@@ -543,9 +543,9 @@
    "texture_height": 128
   },
   {
-   "id": "STORW5D49W",
-   "source_material": "STORW5D49W",
-   "texture": "STORW5D49W",
+   "id": "STORW5DOPQ",
+   "source_material": "STORW5DOPQ",
+   "texture": "STORW5DOPQ",
    "texture_width": 256,
    "texture_height": 256
   },
@@ -571,9 +571,9 @@
    "texture_height": 256
   },
   {
-   "id": "BROK8S5HOU",
-   "source_material": "BROK8S5HOU",
-   "texture": "BROK8S5HOU",
+   "id": "BROK8S5OPQ",
+   "source_material": "BROK8S5OPQ",
+   "texture": "BROK8S5OPQ",
    "texture_width": 256,
    "texture_height": 256
   },
@@ -585,9 +585,9 @@
    "texture_height": 256
   },
   {
-   "id": "WOODE6RKB7",
-   "source_material": "WOODE6RKB7",
-   "texture": "WOODE6RKB7",
+   "id": "WOODE6ROPQ",
+   "source_material": "WOODE6ROPQ",
+   "texture": "WOODE6ROPQ",
    "texture_width": 256,
    "texture_height": 256
   },
@@ -895,8 +895,8 @@
    "source_nodes": [
     "ROOM_r14",
     "TRIGGER_nonsolid_r14",
-    "TRIGGER_shared_r01_r14",
     "TRIGGER_shared_r10_r14",
+    "TRIGGER_shared_r01_r14",
     "TRIGGER_invisible_r14",
     "STATIC_glass2_c20022_r14",
     "MECH_RotatingDoor11",
@@ -1072,7 +1072,6 @@
    "source_nodes": [
     "ROOM_r29",
     "TRIGGER_shared_r23_r29",
-    "TRIGGER_shared_r28_r29",
     "MECH_RotatingDoor3",
     "DECOR_Prop6",
     "DECOR_Wallbed",
@@ -2196,16 +2195,16 @@
    ]
   },
   {
-   "id": "shared_r01_r14",
-   "source_node": "TRIGGER_shared_r01_r14",
-   "flags": [],
-   "back_room": "room_r01"
-  },
-  {
    "id": "shared_r10_r14",
    "source_node": "TRIGGER_shared_r10_r14",
    "flags": [],
    "back_room": "room_r10"
+  },
+  {
+   "id": "shared_r01_r14",
+   "source_node": "TRIGGER_shared_r01_r14",
+   "flags": [],
+   "back_room": "room_r01"
   },
   {
    "id": "invisible_r14",
@@ -2476,12 +2475,6 @@
    "source_node": "TRIGGER_shared_r23_r29",
    "flags": [],
    "back_room": "room_r23"
-  },
-  {
-   "id": "shared_r28_r29",
-   "source_node": "TRIGGER_shared_r28_r29",
-   "flags": [],
-   "back_room": "room_r28"
   },
   {
    "id": "invisible_r31",
@@ -4762,7 +4755,10 @@
     "move_length": 307,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r37"
+   ]
   },
   {
    "id": "Gate6L",

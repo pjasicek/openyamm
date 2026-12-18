@@ -646,7 +646,7 @@ end
 
 -- MM9's people posed by their scripts' :Init loopanim (dungeon/lua.py init_poses): every load.
 handlers[907] = function()
-    evt.PlayActorClip(13, "sit", true); evt.FaceActorTo(13, -2722, -9175, 0)   -- Markel the Great: NPC127.scr :Init loopanim
+    evt.PlayActorClip(13, "sit", true); evt.FaceActorTo(13, -2768, -9175, 0)   -- Markel the Great: NPC127.scr :Init loopanim
 end
 
 RegisterEvent(101, "Door", handlers[101], "Door")

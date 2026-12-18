@@ -1745,6 +1745,48 @@ bool PathMap::canReachDirectly(const PathPoint &from, const PathPoint &to, const
     return traceWalkSegment(from, to, object);
 }
 
+float PathMap::wallDistance(const PathPoint &point, float bottom, float top, float limit) const
+{
+    constexpr float WallNormalZ = 0.7f;
+    const PathBounds bounds = {
+        .minX = point.x - limit, .maxX = point.x + limit,
+        .minY = point.y - limit, .maxY = point.y + limit,
+        .minZ = point.z + bottom, .maxZ = point.z + top
+    };
+    thread_local std::vector<size_t> candidates;
+    candidateFacetsForBounds(bounds, candidates);
+    float nearestSquared = limit * limit;
+
+    for (size_t index : candidates)
+    {
+        const FacetGeometry &geometry = m_geometry[index];
+
+        if (!geometry.valid || geometry.nonBlocking || std::fabs(geometry.normal.z) > WallNormalZ
+            || !boundsOverlap(bounds, geometry.bounds))
+        {
+            continue;
+        }
+
+        const std::vector<PathPoint> &vertices = m_facets[index].vertices;
+
+        for (size_t corner = 0; corner < vertices.size(); ++corner)
+        {
+            const PathPoint &from = vertices[corner];
+            const PathPoint &to = vertices[(corner + 1) % vertices.size()];
+            const float edgeX = to.x - from.x;
+            const float edgeY = to.y - from.y;
+            const float lengthSquared = edgeX * edgeX + edgeY * edgeY;
+            const float along = lengthSquared <= PathEpsilon ? 0.0f
+                : std::clamp(((point.x - from.x) * edgeX + (point.y - from.y) * edgeY) / lengthSquared, 0.0f, 1.0f);
+            const float offsetX = from.x + edgeX * along - point.x;
+            const float offsetY = from.y + edgeY * along - point.y;
+            nearestSquared = std::min(nearestSquared, offsetX * offsetX + offsetY * offsetY);
+        }
+    }
+
+    return std::sqrt(nearestSquared);
+}
+
 void PathMap::candidateFacetsForBounds(
     const PathBounds &bounds,
     std::vector<size_t> &candidates,

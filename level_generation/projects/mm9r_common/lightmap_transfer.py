@@ -103,6 +103,8 @@ import review_root  # noqa: E402
 
 PLANE_TOLERANCE = 1.5      # LT units between our face's plane and a DAT polygon's
 NORMAL_DOT = 0.998
+TILTED_DOT = 0.98          # a sliver whose corners were rounded off its plane: up to 11 degrees, all its corners within
+TILTED_TOLERANCE = 0.8     # LT (two native units) of the polygon's plane
 INSIDE_EPS = 4.5           # LT: a core texel within about half of our texel (16 native = 6.25 LT) of a polygon
 OUTSIDE_REACH = 24.0       # LT: chart texels outside our faces sample a polygon this close (clamped)
 VOXEL = 64.0               # LT: fallback neighbourhood cells
@@ -281,13 +283,15 @@ class DatLightmaps:
         self.unlit_normals = np.array([p["n"] for p in self.unlit_polys]).reshape(-1, 3)
         self.unlit_dists = np.array([p["d"] for p in self.unlit_polys])
 
-    def unlit_fraction(self, normal, points) -> float:
-        """The share of LT points (n, 3) on a coplanar polygon MM9 lit per vertex (no lightmap)."""
+    def unlit_fraction(self, normal, points, corners) -> float:
+        """The share of LT points (n, 3) on a coplanar polygon MM9 lit per vertex (no lightmap); corners: the face's
+        own, for a tilted sliver (`on_planes`)."""
         if not len(points) or not len(self.unlit_polys):
             return 0.0
         centre = points.mean(0)
         cand = np.nonzero((self.unlit_normals @ normal > NORMAL_DOT)
                           & (np.abs(self.unlit_normals @ centre - self.unlit_dists) < PLANE_TOLERANCE))[0]
+        cand = np.union1d(cand, on_planes(self.unlit_normals, self.unlit_dists, normal, corners))
         if not len(cand):
             return 0.0
         a2, b2 = plane_basis_2d(normal)
@@ -327,6 +331,13 @@ class DatLightmaps:
         top = rgb[y0, x0] * (1 - fx) + rgb[y0, x1] * fx
         bottom = rgb[y1, x0] * (1 - fx) + rgb[y1, x1] * fx
         return top * (1 - fy) + bottom * fy
+
+
+def on_planes(normals: np.ndarray, dists: np.ndarray, normal: np.ndarray, corners: np.ndarray) -> np.ndarray:
+    """The polygons a face lies on although its own normal is off: every corner (LT) in the polygon's plane."""
+    turned = np.nonzero(normals @ normal > TILTED_DOT)[0]
+    off = np.abs(normals[turned] @ corners.T - dists[turned][:, None])
+    return turned[(off < TILTED_TOLERANCE).all(1)]
 
 
 def margins(points2d: np.ndarray, ring2d: np.ndarray) -> np.ndarray:
@@ -616,13 +627,16 @@ def transfer(m: Map, encoding: str, min_light: float, cache: dict) -> dict:
         if texture in emitter_textures:
             continue                     # the sky or a lit pane: the bake's display value
         cand = dat.candidates(n_lt, lt[core].mean(0) if core.any() else lt.mean(0))
+        corners = m.native_to_lt(np.concatenate([points for _face, points in members]))
         best = np.full(len(lt), -np.inf)
         best_index = np.full(len(lt), -1)
-        if len(cand):
+
+        def match(polygons):
+            """Keeps the polygon each texel lies most inside (best, best_index); returns the texels that take one."""
             a2, b2 = plane_basis_2d(n_lt)
             p2 = np.stack([lt @ a2, lt @ b2], 1)
             lo2, hi2 = p2.min(0) - OUTSIDE_REACH, p2.max(0) + OUTSIDE_REACH
-            for index in cand:
+            for index in polygons:
                 poly = dat.polys[index]
                 ring2 = np.stack([poly["ring"] @ a2, poly["ring"] @ b2], 1)
                 if (ring2.max(0) < lo2).any() or (ring2.min(0) > hi2).any():
@@ -637,10 +651,20 @@ def transfer(m: Map, encoding: str, min_light: float, cache: dict) -> dict:
                 better = margin > best[sel]
                 best[sel[better]] = margin[better]
                 best_index[sel[better]] = index
-        take = np.where(core, best >= -INSIDE_EPS, best >= -OUTSIDE_REACH) & (best_index >= 0)
+            return np.where(core, best >= -INSIDE_EPS, best >= -OUTSIDE_REACH) & (best_index >= 0)
+
+        take = match(cand)
+        if core.any() and (core & take).sum() < 0.5 * core.sum():
+            # A thin triangle of a split face (package.repair_t_junctions) tilts by some degrees as its corners round to
+            # native units; with no polygon facing its way it took the fallback's average light and showed as a line
+            # across the surface (Thronheim City's door, pin 122 of 2026-12-17)
+            tilted = np.setdiff1d(on_planes(dat.normals, dat.dists, n_lt, corners), cand)
+            if len(tilted):
+                take = match(tilted)
+                stats["tilted_charts_matched"] = stats.get("tilted_charts_matched", 0) + int(take.any())
         # Mostly on polygons MM9 lit per vertex (a region's terrain, cliffs, sea): the face stays vertex-lit, as there
         if core.any() and (core & take).sum() < 0.5 * core.sum() \
-                and dat.unlit_fraction(n_lt, lt[core & ~take]) > 0.5:
+                and dat.unlit_fraction(n_lt, lt[core & ~take], corners) > 0.5:
             for face, _points in members:
                 faces[face["index"]] = None
             stats["vertex_lit_charts"] = stats.get("vertex_lit_charts", 0) + 1

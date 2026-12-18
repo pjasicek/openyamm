@@ -2137,7 +2137,7 @@ void IndoorGameView::updateActorInspectOverlayState(int width, int height, const
         return;
     }
 
-    const std::optional<IndoorRenderer::GameplayActorPick> pick =
+    std::optional<IndoorRenderer::GameplayActorPick> pick =
         m_pIndoorRenderer->gameplayActorPickAtCursor(width, height, input.pointerX, input.pointerY);
 
     if (!pick.has_value())
@@ -2166,9 +2166,18 @@ void IndoorGameView::updateActorInspectOverlayState(int width, int height, const
             actorInspectOverlay.sourceY = input.pointerY;
             actorInspectOverlay.sourceWidth = 1.0f;
             actorInspectOverlay.sourceHeight = 1.0f;
+            return;
         }
 
-        return;
+        if (m_gameSession.nearActorInspect())
+        {
+            pick = m_pIndoorRenderer->gameplayActorPickNearCursor(width, height, input.pointerX, input.pointerY);
+        }
+
+        if (!pick.has_value())
+        {
+            return;
+        }
     }
 
     actorInspectOverlay.active = true;

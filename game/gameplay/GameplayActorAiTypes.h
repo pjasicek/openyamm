@@ -1289,6 +1289,8 @@ struct ActorMovementIntent
     // A map script's walk (AI_ScriptedMove) ends once the actor's centre is this close to targetPosition (level): its
     // route may end anywhere that close (0: it reaches the point).
     float targetArrivalDistance = 0.0f;
+    // PathPlanRequest::preferredWallClearance: an MM9 walk to a marker or wander point keeps off the walls.
+    float preferredWallClearance = 0.0f;
     // A post's leash (ActorTacticsFacts::postLeashRadius, 0: none) and its home: the world keeps the step it finally
     // takes, after its own path and crowd steering, from going further out once at the leash (keepStepOnLeash).
     float leashRadius = 0.0f;

@@ -544,44 +544,68 @@ def _support(samples: np.ndarray, surfaces: list, floor_at, z_max: float) -> np.
     return heights
 
 
+def plan_area(points: np.ndarray) -> float:
+    """The area of a mesh's plan box."""
+    low, high = points[:, :2].min(0), points[:, :2].max(0)
+    return float(np.prod(high - low))
+
+
+def holds(properties: dict, points: np.ndarray) -> float:
+    """The plan area a prop must stay under to rest on this one: no limit on a prop MM9 made solid, this prop's own on
+    one it did not (most tables, thrones: a cup stays on them, a table does not climb the chair beside it), none on a
+    plant (a tree's top held a pile of bones)."""
+    if bool(properties.get("Solid", 1)):
+        return float("inf")
+    return 0.0 if "plantsandtrees" in str(properties.get("Filename", "")).lower() else plan_area(points)
+
+
 def move_to_floor(items: list[dict], floor_at) -> dict:
     """LithTech's MoveToFloor for the decorations of a map: each MoveToFloor item drops from its DAT height until its
     base rests on the first surface under its footprint, the map's floors (floor_at(x, y, z_max) -> native height or
     None) or the top of a decoration placed before it. Items: {key, points (native, placed at the origin), triangles,
     position (native x, y, z), move_to_floor, dat_z, settle (optional, default true)}. The other decorations stay
     where they are and are supports from the start; the dropped ones drop lowest dat_z first (then by key) and are
-    supports for the ones above. Sets each dropped item's `stood` (it found a surface).
+    supports for the ones above. Sets each dropped item's `stood` (it found a surface). `holds` (optional, default no
+    limit) is how large an item may be that rests on this one: Drangheim City's tables came to rest on the seats of the
+    chairs round them, 54 units over the floor (pins 040 and 133 of 2026-12-17).
 
     Every item stands CLEARANCE over its support (F4, ruling Q18 of the pins of 2026-12-17: a base flush with a floor
     or a prop's top flickered): a dropped one comes to rest CLEARANCE over the surface it found; a standing one whose
     base lies within CLEARANCE of a floor or of a standing item's top under it (lowest base first, so stacks add up)
     rises to CLEARANCE over it. Items with `settle` false (the seated townsfolk, whose binding z_offset seats them on
     their bench) keep their height. Returns key -> the new position z of each item that moved (dropped or lifted)."""
-    surfaces = []
+    surfaces = []           # (largest plan area it holds, its upward triangles)
     dropped = {}
+
+    def under(item: dict) -> list:
+        area = plan_area(item["points"])
+        return [triangles for limit, triangles in surfaces if area < limit]
+
     standing = sorted((i for i in items if not i["move_to_floor"]),
                       key=lambda i: (float(i["position"][2]) + float(i["points"][:, 2].min()), i["key"]))
     for item in standing:
         x, y, z = (float(v) for v in item["position"])
         base = z + float(item["points"][:, 2].min())
         if item.get("settle", True):
-            heights = _support(footprint(item["points"]) + np.array([x, y]), surfaces, floor_at, base + CLEARANCE)
+            heights = _support(footprint(item["points"]) + np.array([x, y]), under(item), floor_at, base + CLEARANCE)
             if np.isfinite(heights).any():
                 support = float(np.nanmax(heights))
                 if base - support < CLEARANCE - 1e-3:
                     z += support + CLEARANCE - base
                     dropped[item["key"]] = z
                     item["position"] = (x, y, z)
-        surfaces.append(up_triangles(item["points"] + np.asarray(item["position"], float), item["triangles"]))
+        surfaces.append((item.get("holds", float("inf")),
+                         up_triangles(item["points"] + np.asarray(item["position"], float), item["triangles"])))
     for item in sorted((i for i in items if i["move_to_floor"]), key=lambda i: (i["dat_z"], i["key"])):
         x, y = float(item["position"][0]), float(item["position"][1])
         local = item["points"]
         samples = footprint(local) + np.array([x, y])
-        heights = _support(samples, surfaces, floor_at, float(item["dat_z"]) + 1.0)
+        heights = _support(samples, under(item), floor_at, float(item["dat_z"]) + 1.0)
         item["stood"] = bool(np.isfinite(heights).any())
         if item["stood"]:
             z = float(np.nanmax(heights)) + CLEARANCE - float(local[:, 2].min())
             dropped[item["key"]] = z
             item["position"] = (x, y, z)
-        surfaces.append(up_triangles(local + np.asarray(item["position"], float), item["triangles"]))
+        surfaces.append((item.get("holds", float("inf")),
+                         up_triangles(local + np.asarray(item["position"], float), item["triangles"])))
     return dropped

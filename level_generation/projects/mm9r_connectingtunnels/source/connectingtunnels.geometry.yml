@@ -448,7 +448,7 @@
     "TRIGGER_shared_r07_r16",
     "TRIGGER_shared_r08_r16",
     "TRIGGER_shared_r19_r16",
-    "TRIGGER_cog20669_r16",
+    "TRIGGER_cog20669_r19_r16",
     "LIGHT_lantern light20",
     "LIGHT_lantern light30",
     "DECOR_mine lantern20",
@@ -1278,10 +1278,11 @@
    }
   },
   {
-   "id": "cog20669_r16",
-   "source_node": "TRIGGER_cog20669_r16",
+   "id": "cog20669_r19_r16",
+   "source_node": "TRIGGER_cog20669_r19_r16",
    "flags": [],
    "cog_number": 20669,
+   "back_room": "room_r19",
    "trigger": {
     "event_id": 38127,
     "type": "click"

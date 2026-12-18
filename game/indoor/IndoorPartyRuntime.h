@@ -112,7 +112,8 @@ public:
     void setMovementSpeedMultiplier(float multiplier);
     // Per face: the speed share while the party stands on it (shallow liquids it wades through); empty: none.
     void setFaceWadeSpeeds(std::vector<float> speeds);
-    // The map lies open to the sky (world.yml openAirMaps): its falls and other movement damage count as outdoors.
+    // The map lies open to the sky (world.yml openAirMaps): its falls and other movement damage count as outdoors, and
+    // a party that leaves it is put back where it last stood (returnIntoMap).
     void setOpenAir(bool openAir);
     void setAlwaysRunEnabled(bool enabled);
     void setCollisionTraceEnabled(bool enabled, std::string mapName);
@@ -149,6 +150,10 @@ private:
     void updateWaterBreath(float deltaSeconds);
     bool burningHere(const IndoorBodyDimensions &body) const;
     void resetWaterState(bool refillBreath);
+    // An open-air map has holes a jump or a steep roof reaches (pins 021, 054 and 110 of 2026-12-17): a party that has
+    // stood on a sky face for OnSkySeconds, or fallen with no floor anywhere below for FloorlessSeconds, goes back to
+    // the last floor it stood on safely, else to the map's start. True when it did.
+    bool returnIntoMap(float deltaSeconds);
     void keepPlacementInWater(float requestedFootZ, const IndoorBodyDimensions &body);
     bool waterActive() const;
     std::optional<IndoorWaterSample> bodyWaterSample(
@@ -177,6 +182,15 @@ private:
     float m_movementSpeedMultiplier = 1.0f;
     std::vector<float> m_faceWadeSpeeds;
     bool m_openAir = false;
+    // Runtime only: where the party last stood inside an open-air map, and how long it has now stood there or been out.
+    struct MapExitWatch
+    {
+        std::optional<std::array<float, 3>> safeFloor;
+        float safeSeconds = 0.0f;
+        float skySeconds = 0.0f;
+        float floorlessSeconds = 0.0f;
+    };
+    MapExitWatch m_mapExitWatch;
     bool m_alwaysRunEnabled = true;
     bool m_runningMovement = false;
     bool m_collisionTraceEnabled = false;

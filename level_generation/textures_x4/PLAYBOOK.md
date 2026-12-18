@@ -509,6 +509,8 @@ python3 tex.py install --world mm9                           # review root + ass
   silhouette cut away; translucent natives keep their smooth levels) and logs an `alpha` ledger event. Where the
   generated shape itself does not follow the native silhouette (Grill1's bent bars, the round light fixture, the
   spiked fence's knob), regenerate it as a cut-out instead (`redo`).
+  An image the generator returned with transparency of its own can hold junk colour under it (red, yellow), which the
+  native's alpha or an opaque variant uncovers: `tex.py repair-junk ID...` puts the native's colour there (2026-12-18).
 
 ## Known limits
 

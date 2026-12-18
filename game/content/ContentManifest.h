@@ -306,6 +306,10 @@ struct WorldManifest
     // world.yml friendlyActorsBlockParty: true makes friendly actors (townsfolk, NPCs, animals) solid to the party as
     // hostile ones are. MM9, whose NPCs block the player; default false, MM6-MM8's walk-through rule.
     bool friendlyActorsBlockParty = false;
+    // world.yml nearActorInspect: true lets the right-click popup take an actor a few pixels beside the pointer when
+    // nothing is right under it (IndoorRenderer::gameplayActorPickNearCursor). MM9, whose skeletons and bone dragons
+    // are thin; attacks, spells, talk and use stay exact. Default false.
+    bool nearActorInspect = false;
     // world.yml npcFollowers: false turns the MM6-MM8 hired NPC followers off in this world (not shown, no share of
     // found gold, no bonuses; the party keeps them for other worlds). MM9, whose own hirelings replace them.
     bool npcFollowers = true;

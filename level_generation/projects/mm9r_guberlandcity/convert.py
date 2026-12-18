@@ -46,11 +46,9 @@ from transcode_mm9_dat_to_odm import mm9_npc_rude_id, read_mm9_npc_names  # noqa
 import citylua  # noqa: E402
 
 PROPS = PROJECT / "props.json"
-# Markel on his throne (seat_markel): the throne's seat centre from its props.json x (MM9's Throne.ABC posed: x -64..79
-# about its box centre), the council chairs' seat-to-sitter distance, the throne seat's rise over a chair's (71 - 50)
+# Markel on his throne (seat_markel): the throne seat's rise over a council chair's (MM9's models: Throne.ABC 71 over its
+# base, Chair.abc 50)
 MARKEL_THRONE = "Throne0"
-THRONE_SEAT_CENTRE = 7.0
-CHAIR_TO_SITTER = 38.0
 THRONE_SEAT_RISE = 21.0
 OLD_SCENE = ROOT / "assets_editor_dev/worlds/mm9/maps/guberlandcity.scene.yml"
 NPC_NAMES = ROOT / "mm9/extracted/RUDE/RUDE/NPCNAME.rude"
@@ -355,15 +353,12 @@ class GuberlandCity(CityHooks):
     def seat_markel(self, actors: list) -> None:
         """NPC127.scr loops Sit (dungeon/lua.py init_poses plays it). MM9 places Markel 157 units in front of his
         throne's centre, and the HD Sit clip is grounded at the actor, so he sat on the floor in front of it (a player's
-        report, 2026-11-08). He sits on it as the council Jarls sit on their chairs: 38 units in front of the seat's
-        centre (Thronheim's chairs), raised by how much higher the throne's seat is than such a chair's (MM9's models:
-        Throne.ABC 71 over its base, Chair.abc 50), posed so the game neither drops nor pushes him."""
+        report, 2026-11-08). He sits on it: the clip's hips are at the actor's own place and its knees 30 units before it,
+        which is the HD throne's seat edge when he stands at its centre (the council chairs' 38 units in front left him on
+        the edge, 2026-12-17), raised by THRONE_SEAT_RISE, posed so the game neither drops nor pushes him."""
         throne = next(e for e in json.loads(PROPS.read_text()) if e["source_name"] == MARKEL_THRONE)
         actor = next(a for a in actors if a["actor_index"] == self.actor["MarkeltheGreat0"])
-        yaw = math.radians(actor["initial_yaw_units"] / 2048 * 360)
-        x = throne["x"] + THRONE_SEAT_CENTRE + CHAIR_TO_SITTER * math.cos(yaw)
-        y = throne["y"] + CHAIR_TO_SITTER * math.sin(yaw)
-        actor["position"] = {"x": int(round(x)), "y": int(round(y)),
+        actor["position"] = {"x": int(round(throne["x"])), "y": int(round(throne["y"])),
                              "z": int(round(throne["z"] + THRONE_SEAT_RISE))}
         actor["posed"] = True
 

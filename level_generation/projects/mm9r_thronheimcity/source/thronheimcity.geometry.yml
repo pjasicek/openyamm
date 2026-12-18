@@ -1472,6 +1472,7 @@
     "TRIGGER_shared_r52_r02",
     "TRIGGER_shared_r59_r02",
     "TRIGGER_shared_r60_r02",
+    "TRIGGER_nonsolid_r02",
     "TRIGGER_shared_r48_r02",
     "TRIGGER_shared_r49_r02",
     "TRIGGER_shared_r56_r02",
@@ -1489,7 +1490,6 @@
     "TRIGGER_shared_r11_r02",
     "TRIGGER_shared_r30_r02",
     "TRIGGER_shared_r41_r02",
-    "TRIGGER_nonsolid_r02",
     "TRIGGER_cog20019i_r02",
     "STATIC_glass1_c20019_r02",
     "TRIGGER_cog20018i_r02",
@@ -1730,7 +1730,20 @@
     "TRIGGER_hint_PerceptionBrush9_1",
     "TRIGGER_hint_PerceptionBrush9_2",
     "DECOR_fire_Fire5",
-    "TRIGGER_propbox_r02"
+    "TRIGGER_propbox_r02",
+    "TRIGGER_propbox_cog20442_r02",
+    "TRIGGER_propbox_cog20443_r02",
+    "TRIGGER_propbox_cog20444_r02",
+    "TRIGGER_propbox_cog20445_r02",
+    "TRIGGER_propbox_cog20446_r02",
+    "TRIGGER_propbox_cog20447_r02",
+    "TRIGGER_propbox_cog20448_r02",
+    "TRIGGER_propbox_cog20449_r02",
+    "TRIGGER_propbox_cog20450_r02",
+    "TRIGGER_propbox_cog20451_r02",
+    "TRIGGER_propbox_cog20452_r02",
+    "TRIGGER_propbox_cog20453_r02",
+    "TRIGGER_propbox_cog20454_r02"
    ],
    "min_ambient_light_level": 20
   },
@@ -1881,6 +1894,7 @@
    "source_nodes": [
     "ROOM_r30",
     "TRIGGER_shared_r02_r30",
+    "TRIGGER_nonsolid_r30",
     "TRIGGER_shared_r41_r30",
     "DECOR_Lamppost9",
     "LIGHT_lamp_Lamppost9"
@@ -1909,6 +1923,7 @@
    "source_nodes": [
     "ROOM_r41",
     "TRIGGER_shared_r02_r41",
+    "TRIGGER_nonsolid_r41",
     "TRIGGER_shared_r51_r41"
    ],
    "min_ambient_light_level": 20
@@ -1998,6 +2013,7 @@
    "source_nodes": [
     "ROOM_r51",
     "TRIGGER_shared_r02_r51",
+    "TRIGGER_nonsolid_r51",
     "TRIGGER_shared_r41_r51",
     "TRIGGER_invisible_r51",
     "TRIGGER_shared_r58_r51",
@@ -2060,6 +2076,7 @@
     "ROOM_r58",
     "TRIGGER_shared_r02_r58",
     "TRIGGER_shared_r51_r58",
+    "TRIGGER_nonsolid_r58",
     "DECOR_Lamppost13",
     "LIGHT_lamp_Lamppost13"
    ],
@@ -2127,7 +2144,8 @@
     "DECOR_WallTorch65",
     "DECOR_WallTorch66",
     "DECOR_Prop19",
-    "TRIGGER_propbox_r59"
+    "TRIGGER_propbox_r59",
+    "TRIGGER_propbox_cog20301_r59"
    ],
    "min_ambient_light_level": 20
   },
@@ -2761,6 +2779,13 @@
    "back_room": "room_r60"
   },
   {
+   "id": "nonsolid_r02",
+   "source_node": "TRIGGER_nonsolid_r02",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r48_r02",
    "source_node": "TRIGGER_shared_r48_r02",
    "flags": [],
@@ -2856,13 +2881,6 @@
    "back_room": "room_r41"
   },
   {
-   "id": "nonsolid_r02",
-   "source_node": "TRIGGER_nonsolid_r02",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
    "id": "cog20019i_r02",
    "source_node": "TRIGGER_cog20019i_r02",
    "flags": [
@@ -2950,6 +2968,13 @@
    "back_room": "room_r02"
   },
   {
+   "id": "nonsolid_r30",
+   "source_node": "TRIGGER_nonsolid_r30",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r41_r30",
    "source_node": "TRIGGER_shared_r41_r30",
    "flags": [],
@@ -2978,6 +3003,13 @@
    "source_node": "TRIGGER_shared_r02_r41",
    "flags": [],
    "back_room": "room_r02"
+  },
+  {
+   "id": "nonsolid_r41",
+   "source_node": "TRIGGER_nonsolid_r41",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "shared_r51_r41",
@@ -3036,6 +3068,13 @@
    "back_room": "room_r02"
   },
   {
+   "id": "nonsolid_r51",
+   "source_node": "TRIGGER_nonsolid_r51",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r41_r51",
    "source_node": "TRIGGER_shared_r41_r51",
    "flags": [],
@@ -3090,6 +3129,13 @@
    "source_node": "TRIGGER_shared_r51_r58",
    "flags": [],
    "back_room": "room_r51"
+  },
+  {
+   "id": "nonsolid_r58",
+   "source_node": "TRIGGER_nonsolid_r58",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "invisible_r59",
@@ -3851,6 +3897,14 @@
    ]
   },
   {
+   "id": "propbox_cog20301_r59",
+   "source_node": "TRIGGER_propbox_cog20301_r59",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20301
+  },
+  {
    "id": "propbox_r48",
    "source_node": "TRIGGER_propbox_r48",
    "flags": [
@@ -3870,6 +3924,110 @@
    "flags": [
     "invisible"
    ]
+  },
+  {
+   "id": "propbox_cog20442_r02",
+   "source_node": "TRIGGER_propbox_cog20442_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20442
+  },
+  {
+   "id": "propbox_cog20443_r02",
+   "source_node": "TRIGGER_propbox_cog20443_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20443
+  },
+  {
+   "id": "propbox_cog20444_r02",
+   "source_node": "TRIGGER_propbox_cog20444_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20444
+  },
+  {
+   "id": "propbox_cog20445_r02",
+   "source_node": "TRIGGER_propbox_cog20445_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20445
+  },
+  {
+   "id": "propbox_cog20446_r02",
+   "source_node": "TRIGGER_propbox_cog20446_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20446
+  },
+  {
+   "id": "propbox_cog20447_r02",
+   "source_node": "TRIGGER_propbox_cog20447_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20447
+  },
+  {
+   "id": "propbox_cog20448_r02",
+   "source_node": "TRIGGER_propbox_cog20448_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20448
+  },
+  {
+   "id": "propbox_cog20449_r02",
+   "source_node": "TRIGGER_propbox_cog20449_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20449
+  },
+  {
+   "id": "propbox_cog20450_r02",
+   "source_node": "TRIGGER_propbox_cog20450_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20450
+  },
+  {
+   "id": "propbox_cog20451_r02",
+   "source_node": "TRIGGER_propbox_cog20451_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20451
+  },
+  {
+   "id": "propbox_cog20452_r02",
+   "source_node": "TRIGGER_propbox_cog20452_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20452
+  },
+  {
+   "id": "propbox_cog20453_r02",
+   "source_node": "TRIGGER_propbox_cog20453_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20453
+  },
+  {
+   "id": "propbox_cog20454_r02",
+   "source_node": "TRIGGER_propbox_cog20454_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20454
   }
  ],
  "mechanisms": [

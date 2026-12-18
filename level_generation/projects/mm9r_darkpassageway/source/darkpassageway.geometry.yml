@@ -228,13 +228,6 @@
    "texture_height": 128
   },
   {
-   "id": "ICEBH2SDFC",
-   "source_material": "ICEBH2SDFC",
-   "texture": "ICEBH2SDFC",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
    "id": "SILV4B2LE4",
    "source_material": "SILV4B2LE4",
    "texture": "SILV4B2LE4",
@@ -368,6 +361,7 @@
    "source_nodes": [
     "ROOM_r05",
     "TRIGGER_invisible_r05",
+    "TRIGGER_nonsolid_r05",
     "TRIGGER_shared_r01_r05",
     "TRIGGER_shared_r12_r05",
     "MECH_CanyonDoorL0",
@@ -501,7 +495,6 @@
    "id": "room_r11",
    "source_nodes": [
     "ROOM_r11",
-    "TRIGGER_shared_r16_r11",
     "MECH_Door4",
     "DECOR_TreasureChest5"
    ],
@@ -558,6 +551,7 @@
     "TRIGGER_shared_r19_r16",
     "TRIGGER_shared_r15_r16",
     "TRIGGER_shared_r22_r16",
+    "TRIGGER_nonsolid_r16",
     "TRIGGER_invisible_r16",
     "MECH_Door1",
     "MECH_Door2",
@@ -587,7 +581,6 @@
    "id": "room_r17",
    "source_nodes": [
     "ROOM_r17",
-    "TRIGGER_shared_r16_r17",
     "MECH_Door5"
    ],
    "min_ambient_light_level": 30
@@ -616,7 +609,6 @@
    "id": "room_r20",
    "source_nodes": [
     "ROOM_r20",
-    "TRIGGER_shared_r16_r20",
     "MECH_Door6",
     "DECOR_TreasureChest6"
    ],
@@ -998,6 +990,13 @@
    ]
   },
   {
+   "id": "nonsolid_r05",
+   "source_node": "TRIGGER_nonsolid_r05",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r01_r05",
    "source_node": "TRIGGER_shared_r01_r05",
    "flags": [],
@@ -1060,12 +1059,6 @@
   {
    "id": "shared_r16_r10",
    "source_node": "TRIGGER_shared_r16_r10",
-   "flags": [],
-   "back_room": "room_r16"
-  },
-  {
-   "id": "shared_r16_r11",
-   "source_node": "TRIGGER_shared_r16_r11",
    "flags": [],
    "back_room": "room_r16"
   },
@@ -1165,17 +1158,18 @@
    "back_room": "room_r22"
   },
   {
+   "id": "nonsolid_r16",
+   "source_node": "TRIGGER_nonsolid_r16",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "invisible_r16",
    "source_node": "TRIGGER_invisible_r16",
    "flags": [
     "invisible"
    ]
-  },
-  {
-   "id": "shared_r16_r17",
-   "source_node": "TRIGGER_shared_r16_r17",
-   "flags": [],
-   "back_room": "room_r16"
   },
   {
    "id": "shared_r21_r18",
@@ -1192,12 +1186,6 @@
   {
    "id": "shared_r16_r19",
    "source_node": "TRIGGER_shared_r16_r19",
-   "flags": [],
-   "back_room": "room_r16"
-  },
-  {
-   "id": "shared_r16_r20",
-   "source_node": "TRIGGER_shared_r16_r20",
    "flags": [],
    "back_room": "room_r16"
   },

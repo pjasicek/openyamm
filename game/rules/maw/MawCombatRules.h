@@ -100,6 +100,7 @@ public:
     // A poisoning sets the poison's time to 25 seconds, or adds 5 up to 50.
     void characterConditionApplied(Party &party, size_t memberIndex, CharacterCondition condition) const override;
     void characterDamaged(Party &party, size_t memberIndex) const override;
+    void monsterHitTaken(Party &party, size_t memberIndex, int damage) const override;
     // Thorn and Reflecting bosses return the hit; leech heals the attacker (COMBAT_SPEC.md §8.1); the Seraphim's
     // Body heals the most wounded member, a Shaman's Mind and Body return SP and HP, a Death Knight's hits refill
     // their spell points (§8.2, CLASSES_SPELLS_SPEC.md §5).

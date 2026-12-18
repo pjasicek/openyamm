@@ -71,7 +71,7 @@ PEACEFUL_ALLY = (352 - 1) // 3 + 1   # monster type of row 352 (Peasant Human1 F
 # `grab_at_top` (optional) defaults to the shared `grabs_at_top`, as for the ladders of overrides.yml.
 DIAGONAL_LADDERS = {
     "TowerLadder1": {"rungs": "WorldObject2", "top_exit_lt": [6768, 922, -3258]},
-    "HouseLadder": {"rungs": "WorldObject5", "facing_lt": [-0.7071, -0.7071], "top_exit_lt": [3965, 746, -3565]},
+    "HouseLadder": {"rungs": "WorldObject5", "facing_lt": [-0.7071, -0.7071], "top_exit_lt": [4005, 746, -3528]},
 }
 
 

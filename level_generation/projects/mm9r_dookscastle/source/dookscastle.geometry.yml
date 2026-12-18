@@ -511,6 +511,7 @@
    "source_nodes": [
     "ROOM_r09",
     "TRIGGER_shared_r11_r09",
+    "TRIGGER_shared_r02_r09",
     "LIGHT_Light38",
     "LIGHT_Light60",
     "LIGHT_Light61",
@@ -844,6 +845,12 @@
    "source_node": "TRIGGER_shared_r11_r09",
    "flags": [],
    "back_room": "room_r11"
+  },
+  {
+   "id": "shared_r02_r09",
+   "source_node": "TRIGGER_shared_r02_r09",
+   "flags": [],
+   "back_room": "room_r02"
   },
   {
    "id": "shared_r07_r10",

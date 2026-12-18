@@ -2,8 +2,8 @@
   "base": {
     "bake": "output/mm9_rework/bakes/beethoven",
     "carried_over": false,
-    "geometry_hash": "459a2bbe337dcf5a",
-    "lighting_sha256": "e906a4ea5e043d15365ec062a33a333dff54063b49881283513257428c70ee2b",
+    "geometry_hash": "4221d297ea040436",
+    "lighting_sha256": "4296b60ce3b16fc93d4b32bf01734213e7f1bdacf8000a9b4ac8ff8b3e3a7fd6",
     "recipe": {
       "backend": "5.3.1",
       "extra_lights": [],
@@ -57,5 +57,5 @@
     "plane_tolerance_lt": 1.5
   },
   "producer": "mm9r_common/lightmap_transfer.py",
-  "producer_sha256": "04ee0c2223a812928fa2f99d81b9bb3fe859beba8137a28859fc8a6e3dada5d3"
+  "producer_sha256": "3f0c54691d790535af43af9e05062752dee7a926c9dc2b11e0f3723ec0d617a8"
 }

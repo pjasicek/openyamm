@@ -491,6 +491,9 @@ public:
     virtual int absorbCharacterDamage(Party &party, size_t memberIndex, int damage) const;
     // After a hit took a member's HP (MAW: a deep overkill kills or eradicates). Standard: nothing.
     virtual void characterDamaged(Party &party, size_t memberIndex) const;
+    // A monster's hit took `damage` of a member's HP, after every shield; not a fall, a trap or burning (a MAW solo
+    // run's rage). Standard: nothing.
+    virtual void monsterHitTaken(Party &party, size_t memberIndex, int damage) const;
     // Each frame of play: combat state that lapses with time (MAW's Retaliation stacks). Standard: none.
     virtual void updateCombat(Party &party, IGameplayWorldRuntime &world, float deltaSeconds) const;
     // A party whose own game runs the rules for it (another player's on a co-op host, standing at x, y): what the

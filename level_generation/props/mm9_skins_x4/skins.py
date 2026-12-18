@@ -36,6 +36,8 @@ ROOT = HERE.parents[2]
 WORK = HERE / "work"
 SCALE = 4
 MAGENTA = np.array([255, 0, 255])
+SPILL_REACH = 3.0           # native texels from a cut-out in which the chroma key may have bled into the redraw
+SPILL_EXCESS = 16           # magenta over the native's own that counts as spill
 
 WORKER_PROMPT = """You are an image-generation worker. Do exactly this and nothing else:
 1. Call the built-in image_gen tool ONCE using the attached image as the reference image and the IMAGE PROMPT below.
@@ -105,7 +107,7 @@ def opaque_skin(name: str, entry: dict) -> bool:
     names = skin_stems(entry)
     modes = set()
     for model in skin_models(entry):
-        path = ROOT / "assets_source/engine/models" / model
+        path = ROOT / "assets_source/worlds/mm9/models" / model
         data = path.read_bytes()
         gltf = json.loads(data[20:20 + int.from_bytes(data[12:16], "little")])
         for material in gltf.get("materials", []):
@@ -214,6 +216,42 @@ def cmd_gen(args) -> None:
             print(f"{name} v{args.version}: {'ok' if ok else 'FAILED'} {seconds}s", flush=True)
 
 
+def magenta_excess(rgb: np.ndarray) -> np.ndarray:
+    """How much more red and blue than green a texel has: 0 for neutral, brown and green, 255 for the chroma key."""
+    rgb = rgb.astype(int)
+    return np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1]
+
+
+def despill(rgb: np.ndarray, alpha: np.ndarray, native: Image.Image) -> np.ndarray:
+    """The redraw blends its outlines into the chroma key, and the native's alpha cuts a little outside them: the cut
+    edge kept a pink rim (herb racks, carts, chairs, trees; pins 048, 049, 098, 099, 121 of 2026-12-17). An opaque
+    texel within SPILL_REACH of a cut-out that is clearly more magenta than the native round it takes the colour of the
+    nearest clean opaque texel. Skins that are pink or purple in the native keep their colour."""
+    opaque = alpha > 0
+    if opaque.all() or not opaque.any():
+        return rgb
+    small = np.array(native)
+    solid = small[..., 3] > 127
+    if not solid.any():
+        return rgb
+    # the strongest magenta the native has within a texel, its transparent texels left out
+    excess = np.where(solid, magenta_excess(small[..., :3]), -255)
+    allowed = ndimage.maximum_filter(excess, size=3)
+    height, width = opaque.shape
+    rows = np.minimum(np.arange(height) * small.shape[0] // height, small.shape[0] - 1)
+    columns = np.minimum(np.arange(width) * small.shape[1] // width, small.shape[1] - 1)
+    allowed = np.maximum(allowed[rows][:, columns], 0)
+    near_cut = ndimage.distance_transform_edt(opaque) <= SPILL_REACH * width / small.shape[1]
+    spill = opaque & near_cut & (magenta_excess(rgb) > allowed + SPILL_EXCESS)
+    clean = opaque & ~spill
+    if not spill.any() or not clean.any():
+        return rgb
+    _, (iy, ix) = ndimage.distance_transform_edt(~clean, return_indices=True)
+    result = rgb.copy()
+    result[spill] = rgb[iy[spill], ix[spill]]
+    return result
+
+
 def finish(name: str, entry: dict, version: int, scale: int = SCALE) -> dict:
     """Crop the native's area, resize to 4x, put the native's alpha back, and measure the layout against the native."""
     native = native_rgba(name, entry)
@@ -239,6 +277,7 @@ def finish(name: str, entry: dict, version: int, scale: int = SCALE) -> dict:
         enlarged = np.array(native.convert("RGB").resize((w * scale, h * scale), Image.LANCZOS)).astype(int)
         pixels[speck] = enlarged[speck]
         raw = Image.fromarray(pixels.astype(np.uint8))
+    raw = Image.fromarray(despill(np.array(raw), np.array(alpha), native))
     out = raw.copy()
     out.putalpha(alpha)
     # Colour under transparent texels from the nearest opaque one, so filtering and mips bring no magenta fringe
@@ -361,7 +400,7 @@ def cmd_install(args) -> None:
     staging.mkdir(exist_ok=True)
     for model, replacements in sorted(per_model.items()):
         out = staging / model
-        count = replace_images(ROOT / "assets_source/engine/models" / model, replacements, out)
+        count = replace_images(ROOT / "assets_source/worlds/mm9/models" / model, replacements, out)
         if args.dry_run:
             print(f"{model}: {count} image(s)")
             continue

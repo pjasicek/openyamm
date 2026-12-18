@@ -2,8 +2,8 @@
   "base": {
     "bake": "output/mm9_rework/bakes/guberlandcity",
     "carried_over": false,
-    "geometry_hash": "cad023d44bbca276",
-    "lighting_sha256": "51d0229b7ced2aefbca269f15a84e84d90eb079a61f20b06a241e1a0caf8a993",
+    "geometry_hash": "d1a5e91f487f217d",
+    "lighting_sha256": "a1dfa9376f65e1260cf7634105263890033c6eddb0fe77096d7b12c156b59933",
     "recipe": {
       "backend": "5.3.1",
       "extra_lights": [],
@@ -56,5 +56,5 @@
     "plane_tolerance_lt": 1.5
   },
   "producer": "mm9r_common/lightmap_transfer.py",
-  "producer_sha256": "04ee0c2223a812928fa2f99d81b9bb3fe859beba8137a28859fc8a6e3dada5d3"
+  "producer_sha256": "3f0c54691d790535af43af9e05062752dee7a926c9dc2b11e0f3723ec0d617a8"
 }

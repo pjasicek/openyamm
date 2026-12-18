@@ -32,12 +32,12 @@ steps:
     expect_stop:
       map: beethoven.blv
       x: -8438
-      y: 6188
+      y: 6078
       z: -1883
       yaw_degrees: 90
       pitch: 0
     loose_tolerance: true
-    tolerance_xy: 70
+    tolerance_xy: 30
     tolerance_z: 24
 - assert:
     state_dump_named_map_var:
@@ -59,6 +59,28 @@ steps:
     state_dump_named_map_var:
       name: Coffin5
       value: 2
+- movement_segment:
+    input: forward
+    seconds: 0.5
+    actor_collision: false
+    actor_ai: false
+    start:
+      map: beethoven.blv
+      x: -8438
+      y: 5968
+      z: -1883
+      yaw_degrees: 90
+      pitch: 0
+    expect_stop:
+      map: beethoven.blv
+      x: -8438
+      y: 6210
+      z: -1883
+      yaw_degrees: 90
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 30
+    tolerance_z: 24
 - note:
     text: Lever6 (event 91) parts the great door for good (Door SDoor11/12, Lever5/6).
 - assert:

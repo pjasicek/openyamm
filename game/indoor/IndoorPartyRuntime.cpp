@@ -125,6 +125,7 @@ void IndoorPartyRuntime::initializeEyePosition(float x, float y, float z, bool r
         m_party.reset();
     }
 
+    m_mapExitWatch = {};
     const IndoorBodyDimensions body = {};
     m_movementState = m_movementController.initializeStateFromEyePosition(x, y, z, body);
     keepPlacementInWater(z - body.height, body);
@@ -150,6 +151,7 @@ void IndoorPartyRuntime::initializePartyPosition(float x, float y, float z, bool
 
 void IndoorPartyRuntime::teleportEyePosition(float x, float y, float z)
 {
+    m_mapExitWatch = {};
     const IndoorBodyDimensions body = {};
     m_movementState = m_movementController.initializeStateFromEyePosition(x, y, z, body);
     keepPlacementInWater(z - body.height, body);
@@ -169,6 +171,7 @@ void IndoorPartyRuntime::teleportEyePosition(float x, float y, float z)
 
 void IndoorPartyRuntime::teleportPartyPosition(float x, float y, float z)
 {
+    m_mapExitWatch = {};
     const IndoorBodyDimensions body = {};
     m_movementState = m_movementController.initializeStateFromEyePosition(x, y, z + body.height, body);
     keepPlacementInWater(z, body);
@@ -642,7 +645,9 @@ void IndoorPartyRuntime::update(
             false,
             PartyGravityPerSecond);
         // Landing in water does not hurt (MM9 skips its landing path in water).
+        // (Nor on a sky face: the party is out of the map and about to be put back.)
         if (m_movementState.landedThisFrame
+            && !(m_openAir && m_movementController.supportFaceIsSky(m_movementState.supportFaceIndex))
             && !(inWaterMap && bodyWaterSample(m_movementState, body).has_value()))
         {
             landingFallDistance = std::max(landingFallDistance, m_movementState.fallDistance);
@@ -759,6 +764,12 @@ void IndoorPartyRuntime::update(
         m_movementAccumulatorSeconds -= IndoorMovementStepSeconds;
     }
 
+    if (returnIntoMap(deltaSeconds))
+    {
+        landingFallDistance = 0.0f;
+        m_movementStatusText = Engine::tr("You find your way back.");
+    }
+
     if (!contactedActorIndices.empty() && m_party.hasPartyBuff(PartyBuffId::Invisibility))
     {
         m_party.clearPartyBuff(PartyBuffId::Invisibility);
@@ -815,6 +826,78 @@ void IndoorPartyRuntime::update(
     {
         updateWaterBreath(turnBasedStep ? 0.0f : deltaSeconds);
     }
+}
+
+bool IndoorPartyRuntime::returnIntoMap(float deltaSeconds)
+{
+    constexpr float SafeSeconds = 0.5f;
+    constexpr float OnSkySeconds = 1.0f;
+    constexpr float FloorlessSeconds = 1.5f;
+
+    if (!m_openAir)
+    {
+        return false;
+    }
+
+    MapExitWatch &watch = m_mapExitWatch;
+
+    if (m_ladderIndex || m_ladderGlide || m_swimState != IndoorSwimState::Dry)
+    {
+        watch.safeSeconds = watch.skySeconds = watch.floorlessSeconds = 0.0f;
+        return false;
+    }
+
+    const size_t supportFace = m_movementState.supportFaceIndex;
+
+    if (!m_movementState.grounded || supportFace == static_cast<size_t>(-1))
+    {
+        // Over nothing at all a party may hang instead of falling. A hop on the sky face does not start its time again.
+        watch.safeSeconds = 0.0f;
+        const bool floorless =
+            !m_movementController.hasFloorBelow(m_movementState.x, m_movementState.y, m_movementState.footZ);
+        watch.floorlessSeconds = floorless ? watch.floorlessSeconds + deltaSeconds : 0.0f;
+    }
+    else if (m_movementController.supportFaceIsSky(supportFace))
+    {
+        watch.safeSeconds = watch.floorlessSeconds = 0.0f;
+        watch.skySeconds += deltaSeconds;
+    }
+    else
+    {
+        const bool safe = m_movementState.sectorId > 0 && !m_movementController.supportFaceMoves(supportFace);
+        watch.skySeconds = watch.floorlessSeconds = 0.0f;
+        watch.safeSeconds = safe ? watch.safeSeconds + deltaSeconds : 0.0f;
+
+        if (watch.safeSeconds >= SafeSeconds)
+        {
+            watch.safeFloor = {m_movementState.x, m_movementState.y, m_movementState.footZ};
+        }
+    }
+
+    if (watch.skySeconds < OnSkySeconds && watch.floorlessSeconds < FloorlessSeconds)
+    {
+        return false;
+    }
+
+    std::optional<std::array<float, 3>> target = watch.safeFloor;
+    const IndoorMapData *pMap = m_movementController.indoorMapData();
+
+    if (!target && pMap != nullptr && pMap->partyStartPoint)
+    {
+        target = {float(pMap->partyStartPoint->x), float(pMap->partyStartPoint->y), float(pMap->partyStartPoint->z)};
+    }
+
+    if (!target)
+    {
+        return false;
+    }
+
+    // Forgets the safe floor as well: one that leads straight out again is not used twice.
+    teleportPartyPosition((*target)[0], (*target)[1], (*target)[2]);
+    m_jumpCarryVelocityX = 0.0f;
+    m_jumpCarryVelocityY = 0.0f;
+    m_dashSeconds = 0.0f;
+    return true;
 }
 
 bool IndoorPartyRuntime::burningHere(const IndoorBodyDimensions &body) const
@@ -1239,6 +1322,7 @@ IndoorPartyRuntime::Snapshot IndoorPartyRuntime::snapshot() const
 void IndoorPartyRuntime::restoreSnapshot(const Snapshot &snapshot)
 {
     m_movementState = snapshot.movementState;
+    m_mapExitWatch = {};
     m_steppedFloorFaces.clear();
     m_touchContacts.clear();
     m_newTouchFaces.clear();

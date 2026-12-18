@@ -2,8 +2,8 @@
   "base": {
     "bake": "output/mm9_rework/bakes/drangheim",
     "carried_over": false,
-    "geometry_hash": "e032db32b7d416e3",
-    "lighting_sha256": "6f8a9e1ad5877caa771eaf9311636ab4675e8cd04e1363731a926c8a3196aa03",
+    "geometry_hash": "8085b3f040c6e2ce",
+    "lighting_sha256": "b590e6dce9a871cb20f9cb0124768b41e89f2ba8df71e7dd2dc927f1adf3a0c9",
     "recipe": {
       "backend": "5.3.1",
       "extra_lights": [],
@@ -60,5 +60,5 @@
     "plane_tolerance_lt": 1.5
   },
   "producer": "mm9r_common/lightmap_transfer.py",
-  "producer_sha256": "04ee0c2223a812928fa2f99d81b9bb3fe859beba8137a28859fc8a6e3dada5d3"
+  "producer_sha256": "3f0c54691d790535af43af9e05062752dee7a926c9dc2b11e0f3723ec0d617a8"
 }

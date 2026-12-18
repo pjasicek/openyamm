@@ -203,6 +203,13 @@ portals:
 # The window UserPortals of MM9's PortalZones (greenscreen zones behind the shop windows): the window panes are glass
 # portals here
 skip_user_portals: [Apothpz, Apothpz0, Genpz, Genpz0, RH1p0, Magip, TP1, TP2]
+# Wall candles MM9 hung wrong (pin 158 of 2026-12-17): WallTorch65 back to front, the others off their wall or in it. At
+# 27.5 from the wall, as the map's other wall candles.
+prop_places:
+  WallTorch65: {at: [4751, 11209.5, 502.4], yaw: 0}
+  WallTorch86: {at: [-4342, 13161.5, 175.4]}
+  WallTorch87: {at: [-4342, 13257.5, 175.4]}
+  WallTorch96: {at: [-5549.2, 1865.3, 625.3]}
 textures:
   'textures\skybox\skymarker.dtx': {alias: sky04, width: 512, height: 512}   # the sky shell: IndoorSky faces (scene override)
   # greenscreen: 7 sky-flagged (0x111) polygons are the library's skylight and its upper windows' backs (sky faces);

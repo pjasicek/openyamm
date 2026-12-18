@@ -2,8 +2,8 @@
   "base": {
     "bake": "output/mm9_rework/bakes/frosgardcity",
     "carried_over": false,
-    "geometry_hash": "abc3973daa570768",
-    "lighting_sha256": "0fb6823675321d5ca20abcfac67a1c883cb1ec5ad8aa4b09e25231abd8283653",
+    "geometry_hash": "6ceb3d744a93d58c",
+    "lighting_sha256": "ef53d71e1f87cf1c33ef7f79ad793b7a944652c1a4dbd504fa375c5bf1a8cf98",
     "recipe": {
       "backend": "5.3.1",
       "extra_lights": [],
@@ -56,5 +56,5 @@
     "plane_tolerance_lt": 1.5
   },
   "producer": "mm9r_common/lightmap_transfer.py",
-  "producer_sha256": "04ee0c2223a812928fa2f99d81b9bb3fe859beba8137a28859fc8a6e3dada5d3"
+  "producer_sha256": "3f0c54691d790535af43af9e05062752dee7a926c9dc2b11e0f3723ec0d617a8"
 }

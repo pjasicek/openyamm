@@ -350,7 +350,8 @@
     "DECOR_Debris19",
     "DECOR_Debris20",
     "DECOR_Miningax12",
-    "DECOR_MineCar10"
+    "DECOR_MineCar10",
+    "TRIGGER_propbox_cog20562_r01"
    ],
    "min_ambient_light_level": 20
   },
@@ -370,7 +371,8 @@
     "DECOR_Miningax6",
     "DECOR_Miningax5",
     "DECOR_MineCar3",
-    "DECOR_MineCar4"
+    "DECOR_MineCar4",
+    "TRIGGER_propbox_cog20569_r02"
    ],
    "min_ambient_light_level": 20
   },
@@ -427,7 +429,8 @@
     "DECOR_Bin15",
     "DECOR_MineCar8",
     "DECOR_Bin16",
-    "TRIGGER_propbox_r05"
+    "TRIGGER_propbox_r05",
+    "TRIGGER_propbox_cog20571_r05"
    ],
    "min_ambient_light_level": 20
   },
@@ -529,7 +532,8 @@
     "DECOR_Miningax10",
     "DECOR_MineCar11",
     "DECOR_MineCar12",
-    "DECOR_Barrel47"
+    "DECOR_Barrel47",
+    "TRIGGER_propbox_cog20563_r09"
    ],
    "min_ambient_light_level": 20
   },
@@ -666,7 +670,8 @@
     "DECOR_Debris9",
     "DECOR_Miningax14",
     "DECOR_MineCar6",
-    "DECOR_MineCar7"
+    "DECOR_MineCar7",
+    "TRIGGER_propbox_cog20570_r14"
    ],
    "min_ambient_light_level": 20
   },
@@ -686,6 +691,7 @@
     "DECOR_Miningax3",
     "DECOR_MineCar2",
     "DECOR_MovingBin4",
+    "TRIGGER_propbox_cog20568_r15",
     "TRIGGER_propbox_r15"
    ],
    "min_ambient_light_level": 20
@@ -807,6 +813,7 @@
    "id": "room_r22",
    "source_nodes": [
     "ROOM_r22",
+    "TRIGGER_nonsolid_r22",
     "TRIGGER_shared_r18_r22",
     "TRIGGER_shared_r27_r22",
     "TRIGGER_shared_r31_r22",
@@ -1004,13 +1011,13 @@
     "ROOM_r29",
     "TRIGGER_shared_r56_r29",
     "TRIGGER_shared_r39_r29",
+    "TRIGGER_nonsolid_r29",
     "TRIGGER_shared_r27_r29",
     "TRIGGER_shared_r48_r29",
     "TRIGGER_shared_r28_r29",
     "TRIGGER_shared_r37_r29",
     "TRIGGER_shared_r40_r29",
     "TRIGGER_shared_r33_r29",
-    "TRIGGER_nonsolid_r29",
     "TRIGGER_invisible_r29",
     "MECH_BarWall0",
     "MECH_Door1",
@@ -1408,7 +1415,8 @@
     "TRIGGER_shared_r54_r49",
     "LIGHT_Light200",
     "LIGHT_Light201",
-    "DECOR_MineCar19"
+    "DECOR_MineCar19",
+    "TRIGGER_propbox_cog20567_r49"
    ],
    "min_ambient_light_level": 20
   },
@@ -1429,7 +1437,9 @@
     "DECOR_MineCar15",
     "DECOR_MineCar18",
     "DECOR_MovingBin5",
-    "DECOR_Barrel54"
+    "DECOR_Barrel54",
+    "TRIGGER_propbox_cog20564_r50",
+    "TRIGGER_propbox_cog20566_r50"
    ],
    "min_ambient_light_level": 20
   },
@@ -1437,6 +1447,7 @@
    "id": "room_r53",
    "source_nodes": [
     "ROOM_r53",
+    "TRIGGER_nonsolid_r53",
     "TRIGGER_shared_r44_r53",
     "LIGHT_Light175",
     "LIGHT_Light64",
@@ -1448,7 +1459,8 @@
     "DECOR_Miningax15",
     "DECOR_MineCar17",
     "DECOR_MineCar16",
-    "DECOR_Barrel55"
+    "DECOR_Barrel55",
+    "TRIGGER_propbox_cog20565_r53"
    ],
    "min_ambient_light_level": 20
   },
@@ -2186,6 +2198,13 @@
    "back_room": "room_r22"
   },
   {
+   "id": "nonsolid_r22",
+   "source_node": "TRIGGER_nonsolid_r22",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r18_r22",
    "source_node": "TRIGGER_shared_r18_r22",
    "flags": [],
@@ -2326,6 +2345,13 @@
    "back_room": "room_r39"
   },
   {
+   "id": "nonsolid_r29",
+   "source_node": "TRIGGER_nonsolid_r29",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r27_r29",
    "source_node": "TRIGGER_shared_r27_r29",
    "flags": [],
@@ -2360,13 +2386,6 @@
    "source_node": "TRIGGER_shared_r33_r29",
    "flags": [],
    "back_room": "room_r33"
-  },
-  {
-   "id": "nonsolid_r29",
-   "source_node": "TRIGGER_nonsolid_r29",
-   "flags": [
-    "untouchable"
-   ]
   },
   {
    "id": "invisible_r29",
@@ -2603,6 +2622,13 @@
    "source_node": "TRIGGER_shared_r44_r50",
    "flags": [],
    "back_room": "room_r44"
+  },
+  {
+   "id": "nonsolid_r53",
+   "source_node": "TRIGGER_nonsolid_r53",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "shared_r44_r53",
@@ -3507,6 +3533,86 @@
    "flags": [
     "invisible"
    ]
+  },
+  {
+   "id": "propbox_cog20562_r01",
+   "source_node": "TRIGGER_propbox_cog20562_r01",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20562
+  },
+  {
+   "id": "propbox_cog20563_r09",
+   "source_node": "TRIGGER_propbox_cog20563_r09",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20563
+  },
+  {
+   "id": "propbox_cog20564_r50",
+   "source_node": "TRIGGER_propbox_cog20564_r50",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20564
+  },
+  {
+   "id": "propbox_cog20565_r53",
+   "source_node": "TRIGGER_propbox_cog20565_r53",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20565
+  },
+  {
+   "id": "propbox_cog20566_r50",
+   "source_node": "TRIGGER_propbox_cog20566_r50",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20566
+  },
+  {
+   "id": "propbox_cog20567_r49",
+   "source_node": "TRIGGER_propbox_cog20567_r49",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20567
+  },
+  {
+   "id": "propbox_cog20568_r15",
+   "source_node": "TRIGGER_propbox_cog20568_r15",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20568
+  },
+  {
+   "id": "propbox_cog20569_r02",
+   "source_node": "TRIGGER_propbox_cog20569_r02",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20569
+  },
+  {
+   "id": "propbox_cog20570_r14",
+   "source_node": "TRIGGER_propbox_cog20570_r14",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20570
+  },
+  {
+   "id": "propbox_cog20571_r05",
+   "source_node": "TRIGGER_propbox_cog20571_r05",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20571
   },
   {
    "id": "propbox_r06",

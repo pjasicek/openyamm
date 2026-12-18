@@ -13,7 +13,7 @@ layers:
   library: rock_layered
   tint:
   - 0.7603
-  - 0.7446
+  - 0.7447
   - 0.633
   repeat: 640
   height_contrast: 0.5
@@ -27,7 +27,7 @@ layers:
   fringe: 1.0
   cliff_tint:
   - 0.8547
-  - 0.7446
+  - 0.7447
   - 0.633
 - name: grass
   library: grass_meadow
@@ -50,7 +50,7 @@ layers:
   variant_amount: 0.25
   cliff_tint:
   - 0.8547
-  - 0.7446
+  - 0.7447
   - 0.633
 - name: grass_patches
   library: grass_patchy
@@ -71,7 +71,7 @@ layers:
   meadow: 0.8
   cliff_tint:
   - 0.8547
-  - 0.7446
+  - 0.7447
   - 0.633
 meadow:
   dry:

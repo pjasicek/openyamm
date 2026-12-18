@@ -94,6 +94,7 @@ terrain:
     sandtrans: sand
     ashrock2: grass_patches
   slope: cliff_layered
+  shade: {sand: 0.55}                # lit to twice its colour, the beach was white (pins 059, 061 of 2026-12-17)
 
 # Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places

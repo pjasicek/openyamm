@@ -181,6 +181,13 @@ public:
         int viewHeight,
         float screenX,
         float screenY) const;
+    // The model actor nearest to the party within a few pixels of the pointer and not behind a wall, for the inspect
+    // popup after gameplayActorPickAtCursor found none (world.yml nearActorInspect).
+    std::optional<GameplayActorPick> gameplayActorPickNearCursor(
+        int viewWidth,
+        int viewHeight,
+        float screenX,
+        float screenY) const;
     GameplayWorldPickRequest buildGameplayWorldPickRequest(const GameplayWorldPickRequestInput &input) const;
     GameplayWorldHit pickGameplayWorldHit(const GameplayWorldPickRequest &request) const;
     GameplayWorldHit pickKeyboardGameplayWorldHit(const GameplayWorldPickRequest &request) const;

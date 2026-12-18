@@ -9,6 +9,7 @@
 #include <array>
 #include <cmath>
 #include <limits>
+#include <span>
 #include <sstream>
 #include <utility>
 
@@ -1107,6 +1108,48 @@ const IndoorMovementController::RuntimeGeometryCache &IndoorMovementController::
 {
     refreshRuntimeGeometryCache();
     return m_runtimeGeometryCache;
+}
+
+bool IndoorMovementController::supportFaceIsSky(size_t faceIndex) const
+{
+    const std::vector<uint32_t> &attributes = runtimeGeometryCache().faceAttributes;
+    return faceIndex < attributes.size() && hasFaceAttribute(attributes[faceIndex], FaceAttribute::IndoorSky);
+}
+
+bool IndoorMovementController::supportFaceMoves(size_t faceIndex) const
+{
+    const std::vector<uint16_t> &faceIds = runtimeGeometryCache().mechanismSupportFaceIds;
+    return faceIndex <= std::numeric_limits<uint16_t>::max()
+        && std::find(faceIds.begin(), faceIds.end(), static_cast<uint16_t>(faceIndex)) != faceIds.end();
+}
+
+bool IndoorMovementController::hasFloorBelow(float x, float y, float z) const
+{
+    if (m_pIndoorMapData == nullptr)
+    {
+        return false;
+    }
+
+    constexpr float AnyDrop = 1000000.0f;
+    const RuntimeGeometryCache &cache = runtimeGeometryCache();
+
+    for (size_t sector = 0; sector < m_pIndoorMapData->sectors.size(); ++sector)
+    {
+        const std::span<const uint16_t> faceIds = cache.sectorFaceGrid.empty()
+            ? std::span<const uint16_t>(m_pIndoorMapData->sectors[sector].floorFaceIds)
+            : cache.sectorFaceGrid.floorFacesAt(static_cast<int16_t>(sector), x, y);
+
+        for (uint16_t faceId : faceIds)
+        {
+            if (sampleIndoorFloorOnFace(*m_pIndoorMapData, cache.vertices, faceId, x, y, z, 0.0f, AnyDrop,
+                    &cache.nonBlockingMechanismFaceMask, &m_runtimeGeometryCache.geometryCache).hasFloor)
+            {
+                return true;
+            }
+        }
+    }
+
+    return false;
 }
 
 bool IndoorMovementController::supportFaceIsBurning(size_t faceIndex) const

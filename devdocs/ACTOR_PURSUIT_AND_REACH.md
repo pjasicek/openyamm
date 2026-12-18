@@ -74,8 +74,8 @@ actorMovement:
 - A monster wider than the limit meets the level indoors (movement and its physics step) and plans its routes at the
   limit (`GameplayActorService::levelCollisionRadius`, set from `WorldActorMovementDefinition` when a map's runtime
   starts). Its own radius still sets its melee reach, its projectile hit radius and how close other bodies come to it.
-- MM6, MM7 and MM8 declare 60 (a 128-wide passage with slack). Without the block (MM9, custom worlds) the full radius is
-  kept. Outdoors walkers already use the original's fixed radius 40.
+- MM6, MM7 and MM8 declare 60 (a 128-wide passage with slack), MM9 100 (2026-12-18: its doorways are wider, its elders
+  wider still). Without the block (custom worlds) the full radius is kept. Outdoors walkers already use the original's fixed radius 40.
 
 ## Route plans for a whole pack
 

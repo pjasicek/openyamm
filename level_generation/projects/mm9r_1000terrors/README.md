@@ -37,7 +37,7 @@ level_generation/projects/mm9r_1000terrors/work/zone_ratio.sh     # recompose + 
 ```
 
 `work/run_tour.sh` wraps `./tools/run_game.sh --isolated` (minimized, `SDL_AUDIODRIVER=dummy`, the original with
-`--set video.view_distance=unlimited`). `outlines.py` estimates the compiler's outline count (below).
+`--set video.view_distance=unlimited`). `../mm9r_common/dungeon/outlines.py` estimates the compiler's outline count (below).
 
 ## Numbers
 
@@ -61,7 +61,7 @@ level_generation/projects/mm9r_1000terrors/work/zone_ratio.sh     # recompose + 
 - **402 decorations** (props project: 265 props incl. 117 water orbs, 115 torches and TerrorLights, 7 braziers, 14 chests,
   the chess note), **14 chests**, **114 actors** (no monster omitted), 0 pads (MM9's Triggers are polled boxes).
 - **Outline budget.** The compiler keeps at most 7 000 outlines (the 875-byte seen-lines bitset). Thousand Terrors has
-  11 986 (`outlines.py`, which reproduces the compiler's count exactly on Lindisfarne Monastery and the Chasm of the
+  11 986 (`dungeon/outlines.py`, which reproduces the compiler's count exactly on Lindisfarne Monastery and the Chasm of the
   Dead): convert.py moves the fewest smallest up-facing faces (1 870 of 3 354, at most 146 units² each: pillar caps,
   trims, stair nosings, coffin lids) to `TRIGGER_detail_*` nodes compiled invisible (estimate 6 295), and the scene
   draws them again at load (`face_attribute_overrides`, 1 909 faces); they keep their collision and are only missing

@@ -37,14 +37,6 @@
   },
   "face_attribute_overrides": [
    {
-    "face_index": 2336,
-    "legacy_attributes": 4194304
-   },
-   {
-    "face_index": 2337,
-    "legacy_attributes": 4194304
-   },
-   {
     "face_index": 2338,
     "legacy_attributes": 4194304
    },
@@ -59,6 +51,46 @@
    {
     "face_index": 2341,
     "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 2342,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 2343,
+    "legacy_attributes": 4194304
+   },
+   {
+    "face_index": 20771,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 20772,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 20773,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 20774,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 20775,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 20776,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 20777,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 20778,
+    "texture_name": "lqseamm9"
    },
    {
     "face_index": 20779,
@@ -705,35 +737,759 @@
     "texture_name": "lqseamm9"
    },
    {
-    "face_index": 20940,
+    "face_index": 22560,
     "texture_name": "lqseamm9"
    },
    {
-    "face_index": 20941,
+    "face_index": 22561,
     "texture_name": "lqseamm9"
    },
    {
-    "face_index": 20942,
+    "face_index": 22562,
     "texture_name": "lqseamm9"
    },
    {
-    "face_index": 20943,
+    "face_index": 22563,
     "texture_name": "lqseamm9"
    },
    {
-    "face_index": 20944,
+    "face_index": 22564,
     "texture_name": "lqseamm9"
    },
    {
-    "face_index": 20945,
+    "face_index": 22565,
     "texture_name": "lqseamm9"
    },
    {
-    "face_index": 20946,
+    "face_index": 22566,
     "texture_name": "lqseamm9"
    },
    {
-    "face_index": 20947,
+    "face_index": 22567,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22568,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22569,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22570,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22571,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22572,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22573,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22574,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22575,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22576,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22577,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22578,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22579,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22580,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22581,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22582,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22583,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22584,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22585,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22586,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22587,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22588,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22589,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22590,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22591,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22592,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22593,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22594,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22595,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22596,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22597,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22598,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22599,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22600,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22601,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22602,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22603,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22604,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22605,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22606,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22607,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22608,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22609,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22610,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22611,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22612,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22613,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22614,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22615,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22616,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22617,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22618,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22619,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22620,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22621,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22622,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22623,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22624,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22625,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22626,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22627,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22628,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22629,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22630,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22631,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22632,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22633,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22634,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22635,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22636,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22637,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22638,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22639,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22640,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22641,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22642,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22643,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22644,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22645,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22646,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22647,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22648,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22649,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22650,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22651,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22652,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22653,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22654,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22655,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22656,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22657,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22658,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22659,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22660,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22661,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22662,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22663,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22664,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22665,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22666,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22667,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22668,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22669,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22670,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22671,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22672,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22673,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22674,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22675,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22676,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22677,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22678,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22679,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22680,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22681,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22682,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22683,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22684,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22685,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22686,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22687,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22688,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22689,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22690,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22691,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22692,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22693,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22694,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22695,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22696,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22697,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22698,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22699,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22700,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22701,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22702,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22703,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22704,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22705,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22706,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22707,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22708,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22709,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22710,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22711,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22712,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22713,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22714,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22715,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22716,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22717,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22718,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22719,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22720,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22721,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22722,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22723,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22724,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22725,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22726,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22727,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22728,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22729,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22730,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22731,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22732,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22733,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22734,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22735,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22736,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22737,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22738,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22739,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22740,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22741,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22742,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22743,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22744,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22745,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22746,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22747,
+    "texture_name": "lqseamm9"
+   },
+   {
+    "face_index": 22748,
     "texture_name": "lqseamm9"
    },
    {
@@ -986,762 +1742,6 @@
    },
    {
     "face_index": 22811,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22812,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22813,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22814,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22815,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22816,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22817,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22818,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22819,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22820,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22821,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22822,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22823,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22824,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22825,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22826,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22827,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22828,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22829,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22830,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22831,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22832,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22833,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22834,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22835,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22836,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22837,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22838,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22839,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22840,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22841,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22842,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22843,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22844,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22845,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22846,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22847,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22848,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22849,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22850,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22851,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22852,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22853,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22854,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22855,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22856,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22857,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22858,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22859,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22860,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22861,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22862,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22863,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22864,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22865,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22866,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22867,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22868,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22869,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22870,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22871,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22872,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22873,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22874,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22875,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22876,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22877,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22878,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22879,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22880,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22881,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22882,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22883,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22884,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22885,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22886,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22887,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22888,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22889,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22890,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22891,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22892,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22893,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22894,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22895,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22896,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22897,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22898,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22899,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22900,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22901,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22902,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22903,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22904,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22905,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22906,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22907,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22908,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22909,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22910,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22911,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22912,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22913,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22914,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22915,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22916,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22917,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22918,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22919,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22920,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22921,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22922,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22923,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22924,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22925,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22926,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22927,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22928,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22929,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22930,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22931,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22932,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22933,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22934,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22935,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22936,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22937,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22938,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22939,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22940,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22941,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22942,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22943,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22944,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22945,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22946,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22947,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22948,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22949,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22950,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22951,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22952,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22953,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22954,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22955,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22956,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22957,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22958,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22959,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22960,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22961,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22962,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22963,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22964,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22965,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22966,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22967,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22968,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22969,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22970,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22971,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22972,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22973,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22974,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22975,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22976,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22977,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22978,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22979,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22980,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22981,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22982,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22983,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22984,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22985,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22986,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22987,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22988,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22989,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22990,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22991,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22992,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22993,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22994,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22995,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22996,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22997,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22998,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 22999,
-    "texture_name": "lqseamm9"
-   },
-   {
-    "face_index": 23000,
     "texture_name": "lqseamm9"
    }
   ],
@@ -7211,6 +7211,19 @@
     "close_speed": 450,
     "state": 2,
     "vertex_ids": [
+     19847,
+     19848,
+     19849,
+     19850,
+     19851,
+     19852,
+     19853,
+     19854,
+     19855,
+     19856,
+     19857,
+     19858,
+     19859,
      19860,
      19861,
      19862,
@@ -7285,75 +7298,62 @@
      19931,
      19932,
      19933,
-     19934,
-     19935,
-     19936,
-     19937,
-     19938,
-     19939,
-     19940,
-     19941,
-     19942,
-     19943,
-     19944,
-     19945,
-     19946,
-     19947
+     19934
     ],
     "face_ids": [
-     23151,
-     23152,
-     23153,
-     23154,
-     23155,
-     23156,
-     23157,
-     23158,
-     23159,
-     23160,
-     23161,
-     23162,
-     23163,
-     23164,
-     23165,
-     23166,
-     23167,
-     23168,
-     23169,
-     23170,
-     23171,
-     23172,
-     23173,
-     23174,
-     23175,
-     23176,
-     23177,
-     23178,
-     23179,
-     23180,
-     23181,
-     23182,
-     23183,
-     23184,
-     23185,
-     23186,
-     23187,
-     23188,
-     23189,
-     23190,
-     23191,
-     23192,
-     23193,
-     23194,
-     23195,
-     23196,
-     23197,
-     23198,
-     23199,
-     23200,
-     23201,
-     23202,
-     23203
+     23075,
+     23076,
+     23077,
+     23078,
+     23079,
+     23080,
+     23081,
+     23082,
+     23083,
+     23084,
+     23085,
+     23086,
+     23087,
+     23088,
+     23089,
+     23090,
+     23091,
+     23092,
+     23093,
+     23094,
+     23095,
+     23096,
+     23097,
+     23098,
+     23099,
+     23100,
+     23101,
+     23102,
+     23103,
+     23104,
+     23105,
+     23106,
+     23107,
+     23108,
+     23109,
+     23110,
+     23111,
+     23112,
+     23113,
+     23114,
+     23115,
+     23116,
+     23117,
+     23118,
+     23119,
+     23120,
+     23121,
+     23122,
+     23123,
+     23124,
+     23125,
+     23126,
+     23127
     ],
     "sector_ids": [
      2
@@ -7774,22 +7774,22 @@
     "close_speed": 350,
     "state": 2,
     "vertex_ids": [
-     19948,
-     19949,
-     19950,
-     19951,
-     19952,
-     19953,
-     19954,
-     19955
+     19935,
+     19936,
+     19937,
+     19938,
+     19939,
+     19940,
+     19941,
+     19942
     ],
     "face_ids": [
-     23204,
-     23205,
-     23206,
-     23207,
-     23208,
-     23209
+     23128,
+     23129,
+     23130,
+     23131,
+     23132,
+     23133
     ],
     "sector_ids": [
      2
@@ -7884,22 +7884,22 @@
     "close_speed": 350,
     "state": 2,
     "vertex_ids": [
-     19956,
-     19957,
-     19958,
-     19959,
-     19960,
-     19961,
-     19962,
-     19963
+     19943,
+     19944,
+     19945,
+     19946,
+     19947,
+     19948,
+     19949,
+     19950
     ],
     "face_ids": [
-     23210,
-     23211,
-     23212,
-     23213,
-     23214,
-     23215
+     23134,
+     23135,
+     23136,
+     23137,
+     23138,
+     23139
     ],
     "sector_ids": [
      2
@@ -7994,22 +7994,22 @@
     "close_speed": 350,
     "state": 2,
     "vertex_ids": [
-     19964,
-     19965,
-     19966,
-     19967,
-     19968,
-     19969,
-     19970,
-     19971
+     19951,
+     19952,
+     19953,
+     19954,
+     19955,
+     19956,
+     19957,
+     19958
     ],
     "face_ids": [
-     23216,
-     23217,
-     23218,
-     23219,
-     23220,
-     23221
+     23140,
+     23141,
+     23142,
+     23143,
+     23144,
+     23145
     ],
     "sector_ids": [
      2
@@ -8103,22 +8103,22 @@
     "close_speed": 300,
     "state": 2,
     "vertex_ids": [
-     19972,
-     19973,
-     19974,
-     19975,
-     19976,
-     19977,
-     19978,
-     19979
+     19959,
+     19960,
+     19961,
+     19962,
+     19963,
+     19964,
+     19965,
+     19966
     ],
     "face_ids": [
-     23222,
-     23223,
-     23224,
-     23225,
-     23226,
-     23227
+     23146,
+     23147,
+     23148,
+     23149,
+     23150,
+     23151
     ],
     "sector_ids": [
      2
@@ -8212,22 +8212,22 @@
     "close_speed": 350,
     "state": 2,
     "vertex_ids": [
-     19980,
-     19981,
-     19982,
-     19983,
-     19984,
-     19985,
-     19986,
-     19987
+     19967,
+     19968,
+     19969,
+     19970,
+     19971,
+     19972,
+     19973,
+     19974
     ],
     "face_ids": [
-     23228,
-     23229,
-     23230,
-     23231,
-     23232,
-     23233
+     23152,
+     23153,
+     23154,
+     23155,
+     23156,
+     23157
     ],
     "sector_ids": [
      2
@@ -8321,22 +8321,22 @@
     "close_speed": 350,
     "state": 2,
     "vertex_ids": [
-     19988,
-     19989,
-     19990,
-     19991,
-     19992,
-     19993,
-     19994,
-     19995
+     19975,
+     19976,
+     19977,
+     19978,
+     19979,
+     19980,
+     19981,
+     19982
     ],
     "face_ids": [
-     23234,
-     23235,
-     23236,
-     23237,
-     23238,
-     23239
+     23158,
+     23159,
+     23160,
+     23161,
+     23162,
+     23163
     ],
     "sector_ids": [
      2
@@ -8430,22 +8430,22 @@
     "close_speed": 400,
     "state": 2,
     "vertex_ids": [
-     19996,
-     19997,
-     19998,
-     19999,
-     20000,
-     20001,
-     20002,
-     20003
+     19983,
+     19984,
+     19985,
+     19986,
+     19987,
+     19988,
+     19989,
+     19990
     ],
     "face_ids": [
-     23240,
-     23241,
-     23242,
-     23243,
-     23244,
-     23245
+     23164,
+     23165,
+     23166,
+     23167,
+     23168,
+     23169
     ],
     "sector_ids": [
      2,
@@ -8860,69 +8860,69 @@
   "sides": "both"
  },
  "opaque_faces": [
-  22688,
-  22689,
-  22690,
-  22691,
-  22692,
-  22693,
-  22694,
-  22695,
-  22696,
-  22697,
-  22698,
-  22699,
-  22700,
-  22701,
-  22702,
-  22703,
-  22704,
-  22705,
-  22706,
-  22707,
-  22708,
-  22709,
-  22710,
-  22711,
-  22712,
-  22713,
-  22714,
-  22715,
-  22716,
-  22717,
-  22718,
-  22719,
-  22720,
-  22721,
-  22722,
-  22723,
-  22724,
-  22725,
-  22726,
-  22727,
-  22728,
-  22729,
-  22730,
-  22731,
-  22732,
-  22733,
-  22734,
-  22735,
-  22736,
-  22737,
-  22738,
-  22739,
-  22740,
-  22741,
-  22742,
-  22743,
-  22744,
-  22745
+  22867,
+  22868,
+  22869,
+  22870,
+  22871,
+  22872,
+  22873,
+  22874,
+  22875,
+  22876,
+  22877,
+  22878,
+  22879,
+  22880,
+  22881,
+  22882,
+  22883,
+  22884,
+  22885,
+  22886,
+  22887,
+  22888,
+  22889,
+  22890,
+  22891,
+  22892,
+  22893,
+  22894,
+  22895,
+  22896,
+  22897,
+  22898,
+  22899,
+  22900,
+  22901,
+  22902,
+  22903,
+  22904,
+  22905,
+  22906,
+  22907,
+  22908,
+  22909,
+  22910,
+  22911,
+  22912,
+  22913,
+  22914,
+  22915,
+  22916,
+  22917,
+  22918,
+  22919,
+  22920,
+  22921,
+  22922,
+  22923,
+  22924
  ],
  "translucent_faces": [
   {
    "faces": [
-    21284
+    21191
    ],
    "opacity": 1.0,
    "tint": [
@@ -8934,8 +8934,8 @@
   },
   {
    "faces": [
-    21285,
-    21286
+    21192,
+    21193
    ],
    "opacity": 1.0,
    "tint": [
@@ -8947,36 +8947,36 @@
   },
   {
    "faces": [
-    23033,
-    23034,
-    23035,
-    23036,
-    23037,
-    23038,
-    23039,
-    23040,
-    23041,
-    23042,
-    23043,
-    23044,
-    23045,
-    23046,
-    23047,
-    23048,
-    23049,
-    23050,
-    23051,
-    23052,
-    23053,
-    23054,
-    23055,
-    23056,
-    23057,
-    23058,
-    23059,
-    23060,
-    23061,
-    23062
+    22957,
+    22958,
+    22959,
+    22960,
+    22961,
+    22962,
+    22963,
+    22964,
+    22965,
+    22966,
+    22967,
+    22968,
+    22969,
+    22970,
+    22971,
+    22972,
+    22973,
+    22974,
+    22975,
+    22976,
+    22977,
+    22978,
+    22979,
+    22980,
+    22981,
+    22982,
+    22983,
+    22984,
+    22985,
+    22986
    ],
    "opacity": 0.5,
    "tint": [
@@ -8988,7 +8988,7 @@
   },
   {
    "faces": [
-    22748
+    22559
    ],
    "opacity": 1.0,
    "tint": [
@@ -10026,7 +10026,7 @@
    "thjomkoqrr"
   ],
   "exclude_faces": [
-   1628
+   1630
   ],
   "grass": "worlds/mm9/terrain_decorations/yorwick_blv.yml"
  }

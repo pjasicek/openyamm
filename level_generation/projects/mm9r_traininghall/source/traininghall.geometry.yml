@@ -151,6 +151,34 @@
    "texture_height": 128
   },
   {
+   "id": "TRAINY5HMY",
+   "source_material": "TRAINY5HMY",
+   "texture": "TRAINY5HMY",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "WOODV944P9",
+   "source_material": "WOODV944P9",
+   "texture": "WOODV944P9",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "THJOEAU65Y",
+   "source_material": "THJOEAU65Y",
+   "texture": "THJOEAU65Y",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "WOODJ4B5CR",
+   "source_material": "WOODJ4B5CR",
+   "texture": "WOODJ4B5CR",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "OCEABYM7AI",
    "source_material": "OCEABYM7AI",
    "texture": "OCEABYM7AI",
@@ -161,13 +189,6 @@
    "id": "TRAI6V57OH",
    "source_material": "TRAI6V57OH",
    "texture": "TRAI6V57OH",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "TRAINY5HMY",
-   "source_material": "TRAINY5HMY",
-   "texture": "TRAINY5HMY",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -235,13 +256,6 @@
    "texture_height": 64
   },
   {
-   "id": "WOODV944P9",
-   "source_material": "WOODV944P9",
-   "texture": "WOODV944P9",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
    "id": "PLASD0616Z",
    "source_material": "PLASD0616Z",
    "texture": "PLASD0616Z",
@@ -273,20 +287,6 @@
    "id": "STEEKFFKSJ",
    "source_material": "STEEKFFKSJ",
    "texture": "STEEKFFKSJ",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "THJOEAU65Y",
-   "source_material": "THJOEAU65Y",
-   "texture": "THJOEAU65Y",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "WOODJ4B5CR",
-   "source_material": "WOODJ4B5CR",
-   "texture": "WOODJ4B5CR",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -362,9 +362,9 @@
    "source_nodes": [
     "ROOM_r03",
     "TRIGGER_nonsolid_r03",
-    "TRIGGER_shared_r07_r03",
     "TRIGGER_shared_r02_r03",
     "TRIGGER_shared_r01_r03",
+    "TRIGGER_shared_r09_r03",
     "MECH_dummy2door",
     "MECH_d2w4",
     "MECH_d2w3",
@@ -484,21 +484,8 @@
    "id": "room_r07",
    "source_nodes": [
     "ROOM_r07",
-    "TRIGGER_nonsolid_r07",
     "TRIGGER_shared_r10_r07",
-    "TRIGGER_shared_r03_r07",
-    "TRIGGER_shared_r11_r07",
-    "TRIGGER_shared_r13_r07",
-    "STATIC_glass1_r07",
-    "STATIC_glass2_r07",
-    "TRIGGER_invisible_r07",
-    "STATIC_glass3_r07",
-    "TRIGGER_barrier_r07",
-    "MECH_RotatingDoor3",
-    "MECH_RotatingDoor1",
-    "MECH_drop",
-    "MECH_drop_INV",
-    "MECH_drop_GLASS2",
+    "TRIGGER_nonsolid_r07",
     "TRIGGER_cog20037_r07",
     "TRIGGER_cog20038_r07",
     "TRIGGER_cog20039_r07",
@@ -506,44 +493,11 @@
     "TRIGGER_cog20041_r07",
     "TRIGGER_cog20042_r07",
     "TRIGGER_cog20043_r07",
-    "TRIGGER_cog20002_r07",
-    "LIGHT_Light12",
-    "LIGHT_Light14",
-    "LIGHT_Light15",
-    "LIGHT_Light16",
-    "LIGHT_Light24",
-    "LIGHT_Light25",
-    "LIGHT_Light35",
-    "LIGHT_Light36",
-    "LIGHT_Light37",
-    "LIGHT_Light1",
-    "LIGHT_Light29",
-    "LIGHT_Light30",
     "LIGHT_Light32",
-    "LIGHT_pond glow",
-    "LIGHT_Light3",
-    "LIGHT_Light4",
-    "LIGHT_Light6",
-    "DECOR_Brazier0",
-    "DECOR_Brazier1",
-    "DECOR_Brazier2",
-    "DECOR_Brazier3",
-    "DECOR_Brazier4",
-    "DECOR_WallTorch10",
-    "DECOR_WallTorch11",
     "DECOR_Blackbox",
-    "DECOR_TreasureChest1",
     "DECOR_Barrel0",
     "DECOR_Barrel1",
     "DECOR_Fire2",
-    "DECOR_Fire5",
-    "DECOR_Fire6",
-    "DECOR_Fire7",
-    "DECOR_Fire8",
-    "TRIGGER_perception_PerceptionBrush0_0",
-    "TRIGGER_perception_PerceptionBrush0_1",
-    "TRIGGER_perception_PerceptionBrush0_2",
-    "TRIGGER_perception_PerceptionBrush0_3",
     "TRIGGER_perception_PerceptionBrush2_0",
     "TRIGGER_perception_PerceptionBrush3_0",
     "TRIGGER_perception_PerceptionBrush4_0",
@@ -575,10 +529,36 @@
    "min_ambient_light_level": 20
   },
   {
+   "id": "room_r09",
+   "source_nodes": [
+    "ROOM_r09",
+    "TRIGGER_shared_r03_r09",
+    "TRIGGER_shared_r11_r09",
+    "TRIGGER_shared_r10_r09",
+    "LIGHT_Light24",
+    "LIGHT_Light25",
+    "LIGHT_Light35",
+    "LIGHT_Light36",
+    "LIGHT_Light37",
+    "LIGHT_Light29",
+    "LIGHT_Light30",
+    "DECOR_Brazier0",
+    "DECOR_Brazier1",
+    "DECOR_Brazier2",
+    "DECOR_Brazier3",
+    "DECOR_Brazier4",
+    "DECOR_WallTorch10",
+    "DECOR_WallTorch11"
+   ],
+   "min_ambient_light_level": 20
+  },
+  {
    "id": "room_r10",
    "source_nodes": [
     "ROOM_r10",
     "TRIGGER_shared_r07_r10",
+    "TRIGGER_shared_r09_r10",
+    "TRIGGER_shared_r12_r10",
     "TRIGGER_invisible_r10",
     "LIGHT_Light10",
     "LIGHT_Light11",
@@ -593,7 +573,8 @@
    "source_nodes": [
     "ROOM_r11",
     "TRIGGER_shared_r05_r11",
-    "TRIGGER_shared_r07_r11",
+    "TRIGGER_shared_r09_r11",
+    "TRIGGER_shared_r12_r11",
     "TRIGGER_invisible_r11",
     "MECH_RotatingDoor2",
     "MECH_RotatingDoor0",
@@ -606,11 +587,51 @@
    "min_ambient_light_level": 20
   },
   {
+   "id": "room_r12",
+   "source_nodes": [
+    "ROOM_r12",
+    "TRIGGER_nonsolid_r12",
+    "TRIGGER_shared_r10_r12",
+    "TRIGGER_shared_r11_r12",
+    "TRIGGER_shared_r13_r12",
+    "STATIC_glass1_r12",
+    "STATIC_glass2_r12",
+    "TRIGGER_invisible_r12",
+    "STATIC_glass3_r12",
+    "TRIGGER_barrier_r12",
+    "MECH_RotatingDoor3",
+    "MECH_RotatingDoor1",
+    "MECH_drop",
+    "MECH_drop_INV",
+    "MECH_drop_GLASS2",
+    "TRIGGER_cog20002_r12",
+    "LIGHT_Light12",
+    "LIGHT_Light14",
+    "LIGHT_Light15",
+    "LIGHT_Light16",
+    "LIGHT_Light1",
+    "LIGHT_pond glow",
+    "LIGHT_Light3",
+    "LIGHT_Light4",
+    "LIGHT_Light6",
+    "DECOR_TreasureChest1",
+    "DECOR_Fire5",
+    "DECOR_Fire6",
+    "DECOR_Fire7",
+    "DECOR_Fire8",
+    "TRIGGER_perception_PerceptionBrush0_0",
+    "TRIGGER_perception_PerceptionBrush0_1",
+    "TRIGGER_perception_PerceptionBrush0_2",
+    "TRIGGER_perception_PerceptionBrush0_3"
+   ],
+   "min_ambient_light_level": 20
+  },
+  {
    "id": "room_r13",
    "source_nodes": [
     "ROOM_r13",
     "TRIGGER_nonsolid_r13",
-    "TRIGGER_shared_r07_r13",
+    "TRIGGER_shared_r12_r13",
     "TRIGGER_invisible_r13",
     "MECH_Pusher0",
     "MECH_Pusher1",
@@ -635,19 +656,19 @@
    "id": "doorportal0",
    "source_node": "PORTAL_doorportal0",
    "front_room": "room_r11",
-   "back_room": "room_r07"
+   "back_room": "room_r12"
   },
   {
    "id": "doorportal1",
    "source_node": "PORTAL_doorportal1",
-   "front_room": "room_r07",
+   "front_room": "room_r12",
    "back_room": "room_r10"
   },
   {
    "id": "portal0",
    "source_node": "PORTAL_portal0",
    "front_room": "room_r13",
-   "back_room": "room_r07"
+   "back_room": "room_r12"
   },
   {
    "id": "east_leg",
@@ -665,24 +686,24 @@
    "id": "east_stair_top",
    "source_node": "PORTAL_east_stair_top",
    "front_room": "room_r11",
-   "back_room": "room_r07"
+   "back_room": "room_r09"
   },
   {
    "id": "west_stair_top",
    "source_node": "PORTAL_west_stair_top",
    "front_room": "room_r10",
-   "back_room": "room_r07"
+   "back_room": "room_r09"
   },
   {
    "id": "joust_passages_1",
    "source_node": "PORTAL_joust_passages_1",
-   "front_room": "room_r07",
+   "front_room": "room_r09",
    "back_room": "room_r03"
   },
   {
    "id": "joust_passages_2",
    "source_node": "PORTAL_joust_passages_2",
-   "front_room": "room_r07",
+   "front_room": "room_r09",
    "back_room": "room_r03"
   },
   {
@@ -749,12 +770,6 @@
    ]
   },
   {
-   "id": "shared_r07_r03",
-   "source_node": "TRIGGER_shared_r07_r03",
-   "flags": [],
-   "back_room": "room_r07"
-  },
-  {
    "id": "shared_r02_r03",
    "source_node": "TRIGGER_shared_r02_r03",
    "flags": [],
@@ -765,6 +780,12 @@
    "source_node": "TRIGGER_shared_r01_r03",
    "flags": [],
    "back_room": "room_r01"
+  },
+  {
+   "id": "shared_r09_r03",
+   "source_node": "TRIGGER_shared_r09_r03",
+   "flags": [],
+   "back_room": "room_r09"
   },
   {
    "id": "shared_r06_r05",
@@ -830,48 +851,15 @@
    "cog_number": 20044
   },
   {
-   "id": "nonsolid_r07",
-   "source_node": "TRIGGER_nonsolid_r07",
-   "flags": [
-    "untouchable"
-   ]
-  },
-  {
    "id": "shared_r10_r07",
    "source_node": "TRIGGER_shared_r10_r07",
    "flags": [],
    "back_room": "room_r10"
   },
   {
-   "id": "shared_r03_r07",
-   "source_node": "TRIGGER_shared_r03_r07",
-   "flags": [],
-   "back_room": "room_r03"
-  },
-  {
-   "id": "shared_r11_r07",
-   "source_node": "TRIGGER_shared_r11_r07",
-   "flags": [],
-   "back_room": "room_r11"
-  },
-  {
-   "id": "shared_r13_r07",
-   "source_node": "TRIGGER_shared_r13_r07",
-   "flags": [],
-   "back_room": "room_r13"
-  },
-  {
-   "id": "invisible_r07",
-   "source_node": "TRIGGER_invisible_r07",
+   "id": "nonsolid_r07",
+   "source_node": "TRIGGER_nonsolid_r07",
    "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "barrier_r07",
-   "source_node": "TRIGGER_barrier_r07",
-   "flags": [
-    "invisible",
     "untouchable"
    ]
   },
@@ -889,10 +877,40 @@
    ]
   },
   {
+   "id": "shared_r03_r09",
+   "source_node": "TRIGGER_shared_r03_r09",
+   "flags": [],
+   "back_room": "room_r03"
+  },
+  {
+   "id": "shared_r11_r09",
+   "source_node": "TRIGGER_shared_r11_r09",
+   "flags": [],
+   "back_room": "room_r11"
+  },
+  {
+   "id": "shared_r10_r09",
+   "source_node": "TRIGGER_shared_r10_r09",
+   "flags": [],
+   "back_room": "room_r10"
+  },
+  {
    "id": "shared_r07_r10",
    "source_node": "TRIGGER_shared_r07_r10",
    "flags": [],
    "back_room": "room_r07"
+  },
+  {
+   "id": "shared_r09_r10",
+   "source_node": "TRIGGER_shared_r09_r10",
+   "flags": [],
+   "back_room": "room_r09"
+  },
+  {
+   "id": "shared_r12_r10",
+   "source_node": "TRIGGER_shared_r12_r10",
+   "flags": [],
+   "back_room": "room_r12"
   },
   {
    "id": "invisible_r10",
@@ -908,16 +926,62 @@
    "back_room": "room_r05"
   },
   {
-   "id": "shared_r07_r11",
-   "source_node": "TRIGGER_shared_r07_r11",
+   "id": "shared_r09_r11",
+   "source_node": "TRIGGER_shared_r09_r11",
    "flags": [],
-   "back_room": "room_r07"
+   "back_room": "room_r09"
+  },
+  {
+   "id": "shared_r12_r11",
+   "source_node": "TRIGGER_shared_r12_r11",
+   "flags": [],
+   "back_room": "room_r12"
   },
   {
    "id": "invisible_r11",
    "source_node": "TRIGGER_invisible_r11",
    "flags": [
     "invisible"
+   ]
+  },
+  {
+   "id": "nonsolid_r12",
+   "source_node": "TRIGGER_nonsolid_r12",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
+   "id": "shared_r10_r12",
+   "source_node": "TRIGGER_shared_r10_r12",
+   "flags": [],
+   "back_room": "room_r10"
+  },
+  {
+   "id": "shared_r11_r12",
+   "source_node": "TRIGGER_shared_r11_r12",
+   "flags": [],
+   "back_room": "room_r11"
+  },
+  {
+   "id": "shared_r13_r12",
+   "source_node": "TRIGGER_shared_r13_r12",
+   "flags": [],
+   "back_room": "room_r13"
+  },
+  {
+   "id": "invisible_r12",
+   "source_node": "TRIGGER_invisible_r12",
+   "flags": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "barrier_r12",
+   "source_node": "TRIGGER_barrier_r12",
+   "flags": [
+    "invisible",
+    "untouchable"
    ]
   },
   {
@@ -928,10 +992,10 @@
    ]
   },
   {
-   "id": "shared_r07_r13",
-   "source_node": "TRIGGER_shared_r07_r13",
+   "id": "shared_r12_r13",
+   "source_node": "TRIGGER_shared_r12_r13",
    "flags": [],
-   "back_room": "room_r07"
+   "back_room": "room_r12"
   },
   {
    "id": "invisible_r13",
@@ -1379,8 +1443,8 @@
    }
   },
   {
-   "id": "cog20002_r07",
-   "source_node": "TRIGGER_cog20002_r07",
+   "id": "cog20002_r12",
+   "source_node": "TRIGGER_cog20002_r12",
    "flags": [],
    "cog_number": 20002
   },
@@ -1801,7 +1865,7 @@
     "close_speed": 400
    },
    "extra_rooms": [
-    "room_r07"
+    "room_r12"
    ]
   },
   {
@@ -1824,7 +1888,7 @@
     "close_speed": 400
    },
    "extra_rooms": [
-    "room_r07"
+    "room_r12"
    ]
   },
   {
@@ -2393,7 +2457,7 @@
     "close_speed": 400
    },
    "extra_rooms": [
-    "room_r07"
+    "room_r12"
    ]
   },
   {
@@ -2416,7 +2480,7 @@
     "close_speed": 400
    },
    "extra_rooms": [
-    "room_r07"
+    "room_r12"
    ]
   },
   {

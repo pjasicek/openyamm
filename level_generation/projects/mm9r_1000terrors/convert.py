@@ -28,7 +28,7 @@ PROJECT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT.parent / "mm9r_common"))
 sys.path.insert(0, str(PROJECT))
 import dungeon  # noqa: E402
-import outlines  # noqa: E402
+from dungeon import outlines  # noqa: E402
 from dungeon import content as dungeon_content, density as dungeon_density, lua  # noqa: E402
 from dungeon.source import ROOT, SCALE  # noqa: E402
 from quest_xp import balanced_experience, experience_note  # noqa: E402

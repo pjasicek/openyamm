@@ -88,6 +88,9 @@ override says so.
     until the map's 90th-percentile tilt reaches 0.25, never weakening an already strong map (MM8 bodies were near
     0.1, about 6 degrees). Their colour mips below the first get an unsharp mask (`colour_mip_sharpening: 0.75`;
     terrain materials use 1 with wrapped neighbours), since the game samples those levels at most viewing distances.
+    MM9's decorations (`mm*_deco_*.glb`, 2026-12-18) have their own class without that mask: on still furniture and
+    masonry it only added grain that flickered as the view moved (a player's "z-fighting" pins: 20 to 25 % less flicker
+    without it).
   - Per-class `max_size` caps the rest. Texel-density caps are a future option (§8).
 - **Mips:**
   - Always generated offline.

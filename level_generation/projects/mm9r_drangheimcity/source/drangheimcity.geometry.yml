@@ -431,6 +431,13 @@
    "texture_height": 128
   },
   {
+   "id": "TRAI6437MJ",
+   "source_material": "TRAI6437MJ",
+   "texture": "TRAI6437MJ",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "RIVEWCYVK1",
    "source_material": "RIVEWCYVK1",
    "texture": "RIVEWCYVK1",
@@ -438,9 +445,23 @@
    "texture_height": 128
   },
   {
+   "id": "RUIN9XACJ2",
+   "source_material": "RUIN9XACJ2",
+   "texture": "RUIN9XACJ2",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "FROSUFE58J",
    "source_material": "FROSUFE58J",
    "texture": "FROSUFE58J",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "id": "ASHC8RLG33",
+   "source_material": "ASHC8RLG33",
+   "texture": "ASHC8RLG33",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -802,13 +823,6 @@
    "texture_height": 512
   },
   {
-   "id": "TRAI6437MJ",
-   "source_material": "TRAI6437MJ",
-   "texture": "TRAI6437MJ",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
    "id": "DRAN7KSA90",
    "source_material": "DRAN7KSA90",
    "texture": "DRAN7KSA90",
@@ -837,6 +851,13 @@
    "texture_height": 128
   },
   {
+   "id": "DARKXPTK88",
+   "source_material": "DARKXPTK88",
+   "texture": "DARKXPTK88",
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
    "id": "DOOK9R0F95",
    "source_material": "DOOK9R0F95",
    "texture": "DOOK9R0F95",
@@ -854,20 +875,6 @@
    "id": "THJOZZ6Y06",
    "source_material": "THJOZZ6Y06",
    "texture": "THJOZZ6Y06",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "RUIN9XACJ2",
-   "source_material": "RUIN9XACJ2",
-   "texture": "RUIN9XACJ2",
-   "texture_width": 128,
-   "texture_height": 128
-  },
-  {
-   "id": "ASHC8RLG33",
-   "source_material": "ASHC8RLG33",
-   "texture": "ASHC8RLG33",
    "texture_width": 128,
    "texture_height": 128
   },
@@ -986,7 +993,6 @@
     "TRIGGER_shared_r09_r01",
     "TRIGGER_opaque_r01",
     "TRIGGER_shared_r16_r01",
-    "TRIGGER_shared_r12_r01",
     "TRIGGER_shared_r13_r01",
     "TRIGGER_shared_r07_r01",
     "TRIGGER_barrier_r01",
@@ -1006,6 +1012,7 @@
     "MECH_RotatingDoor0",
     "MECH_RotatingDoor2",
     "MECH_RotatingDoor1",
+    "MECH_RotatingDoor3",
     "MECH_SettlersDoor",
     "MECH_SettlersDoor0",
     "MECH_SmithShackDoor",
@@ -1027,6 +1034,8 @@
     "LIGHT_Light153",
     "LIGHT_Light155",
     "LIGHT_Light157",
+    "LIGHT_Light159",
+    "LIGHT_Light161",
     "LIGHT_Light4",
     "LIGHT_Light5",
     "LIGHT_Light156",
@@ -1046,6 +1055,8 @@
     "LIGHT_Light15",
     "LIGHT_Light19",
     "LIGHT_Light23",
+    "LIGHT_Light158",
+    "LIGHT_Light160",
     "LIGHT_Light0",
     "LIGHT_Light3",
     "LIGHT_Light30",
@@ -1056,6 +1067,18 @@
     "LIGHT_Light7",
     "LIGHT_Light9",
     "DECOR_Prop3",
+    "DECOR_Barrel9",
+    "DECOR_Crate5",
+    "DECOR_Crate6",
+    "DECOR_Crate7",
+    "DECOR_Crate8",
+    "DECOR_Barrel11",
+    "DECOR_Crate10",
+    "DECOR_Crate11",
+    "DECOR_Crate12",
+    "DECOR_Barrel14",
+    "DECOR_Barrel12",
+    "DECOR_Barrel8",
     "DECOR_Prop2",
     "DECOR_Bookcase60",
     "DECOR_Bookcase59",
@@ -1183,6 +1206,8 @@
     "DECOR_WallTorch71",
     "DECOR_WallTorch72",
     "DECOR_WallTorch73",
+    "DECOR_WallTorch74",
+    "DECOR_WallTorch75",
     "DECOR_Prop17",
     "DECOR_Prop16",
     "DECOR_Prop15",
@@ -1340,34 +1365,6 @@
    "min_ambient_light_level": 20
   },
   {
-   "id": "room_r12",
-   "source_nodes": [
-    "ROOM_r12",
-    "TRIGGER_invisible_r12",
-    "TRIGGER_shared_r01_r12",
-    "MECH_RotatingDoor3",
-    "LIGHT_Light159",
-    "LIGHT_Light161",
-    "LIGHT_Light158",
-    "LIGHT_Light160",
-    "DECOR_Barrel9",
-    "DECOR_Crate5",
-    "DECOR_Crate6",
-    "DECOR_Crate7",
-    "DECOR_Crate8",
-    "DECOR_Barrel11",
-    "DECOR_Crate10",
-    "DECOR_Crate11",
-    "DECOR_Crate12",
-    "DECOR_Barrel14",
-    "DECOR_Barrel12",
-    "DECOR_Barrel8",
-    "DECOR_WallTorch74",
-    "DECOR_WallTorch75"
-   ],
-   "min_ambient_light_level": 20
-  },
-  {
    "id": "room_r13",
    "source_nodes": [
     "ROOM_r13",
@@ -1455,18 +1452,6 @@
    "source_node": "PORTAL_MayorDoorPortal",
    "front_room": "room_r01",
    "back_room": "room_r16"
-  },
-  {
-   "id": "WarehousePortal",
-   "source_node": "PORTAL_WarehousePortal",
-   "front_room": "room_r12",
-   "back_room": "room_r01"
-  },
-  {
-   "id": "BDWarehouse",
-   "source_node": "PORTAL_BDWarehouse",
-   "front_room": "room_r12",
-   "back_room": "room_r01"
   },
   {
    "id": "SmalHouse1Door",
@@ -1574,12 +1559,6 @@
    "back_room": "room_r16"
   },
   {
-   "id": "shared_r12_r01",
-   "source_node": "TRIGGER_shared_r12_r01",
-   "flags": [],
-   "back_room": "room_r12"
-  },
-  {
    "id": "shared_r13_r01",
    "source_node": "TRIGGER_shared_r13_r01",
    "flags": [],
@@ -1635,19 +1614,6 @@
   {
    "id": "shared_r01_r09",
    "source_node": "TRIGGER_shared_r01_r09",
-   "flags": [],
-   "back_room": "room_r01"
-  },
-  {
-   "id": "invisible_r12",
-   "source_node": "TRIGGER_invisible_r12",
-   "flags": [
-    "invisible"
-   ]
-  },
-  {
-   "id": "shared_r01_r12",
-   "source_node": "TRIGGER_shared_r01_r12",
    "flags": [],
    "back_room": "room_r01"
   },
@@ -2984,10 +2950,7 @@
     "move_length": 900,
     "open_speed": 500,
     "close_speed": 500
-   },
-   "extra_rooms": [
-    "room_r12"
-   ]
+   }
   },
   {
    "id": "RotatingDoor2",
@@ -3007,10 +2970,7 @@
     "move_length": 900,
     "open_speed": 500,
     "close_speed": 500
-   },
-   "extra_rooms": [
-    "room_r12"
-   ]
+   }
   },
   {
    "id": "RotatingDoor1",
@@ -3050,10 +3010,7 @@
     "move_length": 900,
     "open_speed": 500,
     "close_speed": 500
-   },
-   "extra_rooms": [
-    "room_r01"
-   ]
+   }
   },
   {
    "id": "SettlersDoor",

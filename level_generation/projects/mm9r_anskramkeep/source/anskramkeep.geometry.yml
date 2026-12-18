@@ -5119,7 +5119,10 @@
     "move_length": 532,
     "open_speed": 128,
     "close_speed": 128
-   }
+   },
+   "extra_rooms": [
+    "room_r42"
+   ]
   },
   {
    "id": "Floordoor1",

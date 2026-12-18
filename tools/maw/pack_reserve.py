@@ -188,7 +188,10 @@ def write(stem: str, pack_reserve: dict, header: list[str]) -> Path:
         "    actors:",
     ]
     lines += [f"      - {json.dumps(entry, separators=(',', ':'))}" for entry in pack_reserve["actors"]]
-    path.write_text("\n".join(lines) + "\n")
+    # a new file, never in place: assets_dev files are hard-linked into play roots and backups
+    fresh = path.with_name(path.name + ".tmp")
+    fresh.write_text("\n".join(lines) + "\n")
+    fresh.replace(path)
     return path
 
 

@@ -565,6 +565,7 @@
     "TRIGGER_shared_r07_r16",
     "TRIGGER_shared_r04_r16",
     "TRIGGER_shared_r05_r16",
+    "TRIGGER_nonsolid_r16",
     "TRIGGER_shared_r24_r16",
     "TRIGGER_shared_r08_r16",
     "TRIGGER_shared_r27_r16",
@@ -573,7 +574,6 @@
     "TRIGGER_shared_r11_r16",
     "TRIGGER_shared_r03_r16",
     "TRIGGER_shared_r29_r16",
-    "TRIGGER_nonsolid_r16",
     "TRIGGER_barrier_r16",
     "MECH_CellBars7",
     "MECH_CellDoor7",
@@ -1321,6 +1321,13 @@
    "back_room": "room_r05"
   },
   {
+   "id": "nonsolid_r16",
+   "source_node": "TRIGGER_nonsolid_r16",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "shared_r24_r16",
    "source_node": "TRIGGER_shared_r24_r16",
    "flags": [],
@@ -1367,13 +1374,6 @@
    "source_node": "TRIGGER_shared_r29_r16",
    "flags": [],
    "back_room": "room_r29"
-  },
-  {
-   "id": "nonsolid_r16",
-   "source_node": "TRIGGER_nonsolid_r16",
-   "flags": [
-    "untouchable"
-   ]
   },
   {
    "id": "barrier_r16",

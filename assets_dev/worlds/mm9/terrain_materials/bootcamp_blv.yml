@@ -9,26 +9,6 @@ fringe:
   strength: 1.6
   scale: 2048
 layers:
-- name: cliff_layered
-  library: rock_layered
-  tint:
-  - 0.8077
-  - 0.8077
-  - 0.6837
-  repeat: 640
-  height_contrast: 0.5
-  normal_strength: 1.4
-  cavity: 0.45
-  macro_brightness: 0.15
-  macro_tint:
-  - 1.0
-  - 1.0
-  - 1.0
-  fringe: 1.0
-  cliff_tint:
-  - 0.8441
-  - 0.8092
-  - 0.6837
 - name: grass_patches
   library: grass_patchy
   tint:
@@ -70,6 +50,26 @@ layers:
   - 0.8441
   - 0.8092
   - 0.6837
+- name: cliff_layered
+  library: rock_layered
+  tint:
+  - 0.8077
+  - 0.8077
+  - 0.6837
+  repeat: 640
+  height_contrast: 0.5
+  normal_strength: 1.4
+  cavity: 0.45
+  macro_brightness: 0.15
+  macro_tint:
+  - 1.0
+  - 1.0
+  - 1.0
+  fringe: 1.0
+  cliff_tint:
+  - 0.8441
+  - 0.8092
+  - 0.6837
 - name: grass
   library: grass_meadow
   tint:
@@ -87,7 +87,7 @@ layers:
   - 0.85
   fringe: 1.0
   meadow: 1.0
-  variant: 1
+  variant: 0
   variant_amount: 0.25
   cliff_tint:
   - 0.8441
@@ -103,6 +103,6 @@ meadow:
   - 0.94
   - 0.82
 slope:
-  layer: 0
+  layer: 2
   start: 0.36
   end: 0.56

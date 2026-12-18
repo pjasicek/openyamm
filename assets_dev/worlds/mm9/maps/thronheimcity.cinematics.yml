@@ -10,10 +10,10 @@ cinematics:
       - {duration: 1, party: true, note: "OnStart: ScreenFadeOut 1 on the party's view"}
       - duration: 5.516
         easing: "linear"
-        note: "Camera0 (ARGUECAM1 Play: to CameraMarker0 at 40)"
+        note: "Camera0 (ARGUECAM1 Play: to CameraMarker0 at 40); gate: moved 16 back along its view ([-10547.2, 15892.5, 3493.4] -> [-10543.1, 15877.0, 3493.4]); path moved 16 back along its view"
         keys:
-          - {at: 0, position: [-10547.2, 15892.5, 3493.4], direction: [-0.2588, 0.9659, 0], fov: 73.7}
-          - {at: 5.016, position: [-11059.2, 15851.5, 3493.4], direction: [-0.2588, 0.9659, 0], fov: 73.7}
+          - {at: 0, position: [-10539, 15861.5, 3493.4], direction: [-0.2588, 0.9659, 0], fov: 73.7}
+          - {at: 5.016, position: [-11055.1, 15836, 3493.4], direction: [-0.2588, 0.9659, 0], fov: 73.7}
       - {duration: 8.7, position: [-11223, 16588.8, 3442.2], direction: [0.849, 0.4765, -0.2284], fov: 73.7, note: "Camera1"}
       - {duration: 4, position: [-11136, 16609.3, 3411.5], direction: [0.9739, -0.0102, -0.2267], fov: 73.7, note: "Camera11"}
       - {duration: 2.033, position: [-11223, 16670.7, 3442.2], direction: [0.7687, -0.6006, -0.2198], fov: 73.7, note: "Camera2"}

@@ -59,10 +59,11 @@ models:
   RoundDoorRight3: {group: RoundDoor3, motion: dat, doorway: true, portal: RoundDoorPortal3}
   RoundDoorLeft3: {group: RoundDoor3, motion: dat, doorway: true, portal: RoundDoorPortal3}
   LeverPanel: {group: LeverPanel, motion: dat}
-  Innerdoor0: {group: Innerdoor, motion: dat, doorway: true, portal: Innerdoorportal, click: false}
-  Innerdoor1: {group: Innerdoor, motion: dat, doorway: true, portal: Innerdoorportal, click: false}
-  Outerdoor0: {group: Outerdoor, motion: dat, doorway: true, portal: Outerdoorportal, click: false, authored_open: true}
-  Outerdoor1: {group: Outerdoor, motion: dat, doorway: true, portal: Outerdoorportal, click: false, authored_open: true}
+  # the airlock's leaves wait for whoever stands between them (movers.linear_mover; pin 010 of 2026-12-17)
+  Innerdoor0: {group: Innerdoor, motion: dat, doorway: true, portal: Innerdoorportal, click: false, bodies: hold}
+  Innerdoor1: {group: Innerdoor, motion: dat, doorway: true, portal: Innerdoorportal, click: false, bodies: hold}
+  Outerdoor0: {group: Outerdoor, motion: dat, doorway: true, portal: Outerdoorportal, click: false, authored_open: true, bodies: hold}
+  Outerdoor1: {group: Outerdoor, motion: dat, doorway: true, portal: Outerdoorportal, click: false, authored_open: true, bodies: hold}
   DoubleDoorL1: {group: DoubleDoor1, motion: rotate, doorway: true, portal: DoubleDoorPortal1}
   DoubleDoorR1: {group: DoubleDoor1, motion: rotate, doorway: true, portal: DoubleDoorPortal1}
   DoubleDoorL2: {group: DoubleDoor2, motion: rotate, doorway: true, portal: DoubleDoorPortal2}
@@ -184,7 +185,8 @@ rect_portals:
 # LadderBlocker's face); top_exit_lt: where the party stands after climbing out through the hatch.
 ladders:
   Ladder4: {facing_lt: [-1, 0], surface_lt: 1220, top_exit_lt: [1240, -192, 752]}
-  Ladder5: {facing_lt: [0, -1], surface_lt: 1216, top_exit_lt: [-1678, -192, 1240]}
+  # Ladder5's hatch touches the pillar behind it (its plinth x -1687..-1664, z 1190..1242): the exit is south of the hole
+  Ladder5: {facing_lt: [0, -1], surface_lt: 1216, top_exit_lt: [-1729, -192, 1180]}
   Ladder6: {facing_lt: [0, -1], surface_lt: 3094, top_exit_lt: [-1678, -192, 3118]}
 
 # Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT

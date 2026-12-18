@@ -130,6 +130,9 @@ struct PathPlanRequest
     // A route may end at any point this close to the target (level), the arrival of a script's walk: a point that the
     // body cannot reach exactly (closer to a wall than its radius) still has a short route (0: the target itself).
     float goalDistance = 0.0f;
+    // A walker's route keeps its centre this far from walls where there is room (0: the shortest route). Nearer steps
+    // cost up to three times as much but are never barred, so doorways work.
+    float preferredWallClearance = 0.0f;
     bool allowPartialPath = false;
     bool allowDirect = true;
 };

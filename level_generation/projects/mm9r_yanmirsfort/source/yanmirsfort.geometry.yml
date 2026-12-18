@@ -151,20 +151,6 @@
    "texture_height": 256
   },
   {
-   "id": "YANMDQW5XS",
-   "source_material": "YANMDQW5XS",
-   "texture": "YANMDQW5XS",
-   "texture_width": 256,
-   "texture_height": 256
-  },
-  {
-   "id": "YANMLEOXZQ",
-   "source_material": "YANMLEOXZQ",
-   "texture": "YANMLEOXZQ",
-   "texture_width": 256,
-   "texture_height": 256
-  },
-  {
    "id": "PERCP5YUWN",
    "source_material": "PERCP5YUWN",
    "texture": "PERCP5YUWN",
@@ -181,7 +167,8 @@
     "TRIGGER_opaque_r02_r01",
     "TRIGGER_shared_r03_r01",
     "TRIGGER_shared_r02_r01",
-    "TRIGGER_opaque_r03_r01"
+    "TRIGGER_opaque_r03_r01",
+    "TRIGGER_nonsolid_r01"
    ],
    "min_ambient_light_level": 31
   },
@@ -433,6 +420,7 @@
     "TRIGGER_opaque_r13_r11",
     "TRIGGER_opaque_r17_r11",
     "TRIGGER_shared_r10_r11",
+    "TRIGGER_nonsolid_r11",
     "TRIGGER_shared_r13_r11",
     "TRIGGER_shared_r17_r11",
     "TRIGGER_opaque_r10_r11",
@@ -643,6 +631,15 @@
     "DECOR_Torch0",
     "DECOR_Torch5",
     "DECOR_Torch6",
+    "TRIGGER_propbox_cog20003_r17",
+    "TRIGGER_propbox_cog20004_r17",
+    "TRIGGER_propbox_cog20005_r17",
+    "TRIGGER_propbox_cog20006_r17",
+    "TRIGGER_propbox_cog20007_r17",
+    "TRIGGER_propbox_cog20008_r17",
+    "TRIGGER_propbox_cog20009_r17",
+    "TRIGGER_propbox_cog20010_r17",
+    "TRIGGER_propbox_cog20011_r17",
     "TRIGGER_propbox_r17"
    ],
    "min_ambient_light_level": 31
@@ -747,6 +744,7 @@
     "TRIGGER_shared_r17_r22",
     "TRIGGER_shared_r20_r22",
     "TRIGGER_shared_r26_r22",
+    "TRIGGER_nonsolid_r22",
     "MECH_Door1a3",
     "MECH_Door1b3",
     "LIGHT_Light26",
@@ -1082,6 +1080,13 @@
    "back_room": "room_r03"
   },
   {
+   "id": "nonsolid_r01",
+   "source_node": "TRIGGER_nonsolid_r01",
+   "flags": [
+    "untouchable"
+   ]
+  },
+  {
    "id": "opaque_r01_r02",
    "source_node": "TRIGGER_opaque_r01_r02",
    "flags": [],
@@ -1409,6 +1414,13 @@
    "source_node": "TRIGGER_shared_r10_r11",
    "flags": [],
    "back_room": "room_r10"
+  },
+  {
+   "id": "nonsolid_r11",
+   "source_node": "TRIGGER_nonsolid_r11",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "shared_r13_r11",
@@ -1838,6 +1850,13 @@
    "source_node": "TRIGGER_shared_r26_r22",
    "flags": [],
    "back_room": "room_r26"
+  },
+  {
+   "id": "nonsolid_r22",
+   "source_node": "TRIGGER_nonsolid_r22",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "opaque_r23",
@@ -2809,6 +2828,78 @@
     "event_id": 205,
     "type": "click"
    }
+  },
+  {
+   "id": "propbox_cog20003_r17",
+   "source_node": "TRIGGER_propbox_cog20003_r17",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20003
+  },
+  {
+   "id": "propbox_cog20004_r17",
+   "source_node": "TRIGGER_propbox_cog20004_r17",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20004
+  },
+  {
+   "id": "propbox_cog20005_r17",
+   "source_node": "TRIGGER_propbox_cog20005_r17",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20005
+  },
+  {
+   "id": "propbox_cog20006_r17",
+   "source_node": "TRIGGER_propbox_cog20006_r17",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20006
+  },
+  {
+   "id": "propbox_cog20007_r17",
+   "source_node": "TRIGGER_propbox_cog20007_r17",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20007
+  },
+  {
+   "id": "propbox_cog20008_r17",
+   "source_node": "TRIGGER_propbox_cog20008_r17",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20008
+  },
+  {
+   "id": "propbox_cog20009_r17",
+   "source_node": "TRIGGER_propbox_cog20009_r17",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20009
+  },
+  {
+   "id": "propbox_cog20010_r17",
+   "source_node": "TRIGGER_propbox_cog20010_r17",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20010
+  },
+  {
+   "id": "propbox_cog20011_r17",
+   "source_node": "TRIGGER_propbox_cog20011_r17",
+   "flags": [
+    "invisible"
+   ],
+   "cog_number": 20011
   },
   {
    "id": "propbox_r26",

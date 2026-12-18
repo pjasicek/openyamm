@@ -7060,6 +7060,10 @@ void AI_Mm9WanderMove(ActorAiCommandContext &ai, float directionX, float directi
     AI_RandomMove(ai, directionX, directionY);
 }
 
+// How far from the walls a walker keeps its middle where the street has room (pins 075, 077, 082, 091, 092 and 094 of
+// 2026-12-17: townspeople scraped along the houses).
+constexpr float Mm9WalkWallClearance = 96.0f;
+
 // RunTo or WalkTo a point (a marker, a hiding place): MM9 steers along its rails, OpenYAMM along the path planner's
 // route, so the move is a pursuit of the point (motionState sets its pace: a walk or a run).
 void AI_Mm9MoveTo(ActorAiCommandContext &ai, const GameplayWorldPoint &point, ActorAiMotionState motionState)
@@ -9448,6 +9452,11 @@ ActorAiUpdate AI_ActiveBehavior(
         if (moveTarget)
         {
             applyMm9MoveTarget(update, actor, *moveTarget);
+
+            if (update.state.motionState.value_or(actor.runtime.motionState) == ActorAiMotionState::Wandering)
+            {
+                update.movementIntent.preferredWallClearance = Mm9WalkWallClearance;
+            }
         }
 
         // A wander walks at MM9's walking speed (WalkVel).

@@ -172,13 +172,18 @@ def main() -> int:
                                 "wakes (wakeup2) and at its kick (3.232 s on) the coffin breaks (CoffinRaise.scr, "
                                 "CoffinMummy.scr)."}},
               {"assert": {"actor_visible": {"actor_index": mummy["actor_index"], "hidden": True}}},
-              walk((pad["centre"][0], pad["centre"][1] - 340, pad["z"] - 2), 90, 0.32, (pad["centre"][0], pad["centre"][1] - 120, pad["z"] - 2), 70),
+              # up to the coffin's side: its box (prop_colliders.py) stops the party inside the trigger
+              walk((pad["centre"][0], pad["centre"][1] - 340, pad["z"] - 2), 90, 0.32,
+                   (pad["centre"][0], pad["centre"][1] - 230, pad["z"] - 2), 30),
               {"assert": {"state_dump_named_map_var": {"name": "Coffin5", "value": 1}}},
               {"assert": {"actor_visible": {"actor_index": mummy["actor_index"], "hidden": False}}},
               {"advance_runtime": {"seconds": lid + 0.5}},
               {"assert": {"state_dump_named_map_var": {"name": "Coffin5", "value": 3}}},
               {"advance_runtime": {"seconds": convert.KICK_SECONDS + 0.5}},
-              {"assert": {"state_dump_named_map_var": {"name": "Coffin5", "value": 2}}}]
+              {"assert": {"state_dump_named_map_var": {"name": "Coffin5", "value": 2}}},
+              # the box went with the coffin: the same walk goes on past its side, up to the rubble
+              walk((pad["centre"][0], pad["centre"][1] - 340, pad["z"] - 2), 90, 0.5,
+                   (pad["centre"][0], pad["centre"][1] - 98, pad["z"] - 2), 30)]
     levers = group["GreatDoorLevers"]
     halves = group["GreatDoor"]
     steps += [{"note": {"text": "Lever6 (event 91) parts the great door for good (Door SDoor11/12, Lever5/6)."}},

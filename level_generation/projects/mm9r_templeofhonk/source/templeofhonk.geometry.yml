@@ -557,6 +557,7 @@
    "id": "room_r15",
    "source_nodes": [
     "ROOM_r15",
+    "TRIGGER_nonsolid_r15",
     "TRIGGER_shared_r05_r15",
     "TRIGGER_shared_r20_r15",
     "TRIGGER_invisible_r15",
@@ -1151,6 +1152,13 @@
    "source_node": "TRIGGER_shared_r08_r14",
    "flags": [],
    "back_room": "room_r08"
+  },
+  {
+   "id": "nonsolid_r15",
+   "source_node": "TRIGGER_nonsolid_r15",
+   "flags": [
+    "untouchable"
+   ]
   },
   {
    "id": "shared_r05_r15",

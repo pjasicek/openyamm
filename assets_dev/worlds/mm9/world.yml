@@ -17,6 +17,10 @@ partyMovement:
   collisionRadius: 38
   collisionHeight: 169
   maxStepHeight: 40.96
+# A monster wider than this meets the level (walls, doorways, its routes) at this radius; its own still sets its reach and
+# how it is hit. The Temple elders stuck in their doorways (pin 002 of 2026-12-17; devdocs/ACTOR_PURSUIT_AND_REACH.md).
+actorMovement:
+  levelRadiusLimit: 100
 actorAwareness:
   # Where the HUD turns yellow, and as far as the party hits and monsters shoot at it (GameplayActorService::
   # partyHitReach): 3800 (the user, 2026-11-09; 4096 before).
@@ -38,6 +42,9 @@ streetNpcs: false
 # MM9's NPCs, townsfolk and animals are solid: the party cannot walk through them (the user, 2026-11-07). MM6-MM8 keep
 # their rule, where only hostile actors block the party.
 friendlyActorsBlockParty: true
+# The right-click popup takes a creature a few pixels beside the pointer when nothing is right under it: a click between
+# a far bone dragon's ribs showed nothing (a player's pin, 2026-12-17). Attacks, spells, talk and use stay exact.
+nearActorInspect: true
 # No combat log unless its setting is On (the user, 2026-11-06): the row under the minimap is the formation button's.
 combatLog: false
 # MM9's formation grid: monsters strike the front rank 70 %, the middle 20 %, the rear 10 % (hirelings included).

@@ -12,6 +12,8 @@ namespace OpenYAMM::Game
 namespace
 {
 constexpr float PlannerEpsilon = 0.0001f;
+constexpr float StraightLineClearanceRadius = 64.0f;
+constexpr float WallSideCostFactor = 2.0f;
 constexpr size_t InvalidNodeIndex = std::numeric_limits<size_t>::max();
 
 struct NodeKey
@@ -286,9 +288,8 @@ std::vector<PathPoint> rebuildPath(const std::vector<SearchNode> &nodes, size_t 
     waypoints.push_back(target);
     return waypoints;
 }
-}
 
-PathPlanResult PathPlanner::plan(const PathMap &map, const PathPlanRequest &request)
+PathPlanResult searchRoute(const PathMap &map, const PathPlanRequest &request)
 {
     PathPlanResult result = {};
     result.mapRevision = request.mapRevision;
@@ -352,7 +353,8 @@ PathPlanResult PathPlanner::plan(const PathMap &map, const PathPlanRequest &requ
         return result;
     }
 
-    if (request.allowDirect && targetValid && map.canReachDirectly(start, target, request.object))
+    if (request.allowDirect && targetValid
+        && canGoStraight(map, start, target, request.object, request.preferredWallClearance))
     {
         result.status = PathPlanStatus::Success;
         result.debug.directReachable = true;
@@ -364,6 +366,36 @@ PathPlanResult PathPlanner::plan(const PathMap &map, const PathPlanRequest &requ
         return result;
     }
 
+    // Keeping off the walls: the distance to the nearest wall of each grid point, asked once.
+    const float clearance = request.object.canFly ? 0.0f : request.preferredWallClearance;
+    std::unordered_map<NodeKey, float, NodeKeyHash> wallDistanceByKey;
+    const auto stepCost = [&](const PathPoint &from, const PathPoint &to, const NodeKey &toKey) -> float
+    {
+        const float cost = travelCost(from, to, request.object.canFly);
+
+        if (clearance <= 0.0f)
+        {
+            return cost;
+        }
+
+        const auto [entry, added] = wallDistanceByKey.try_emplace(toKey, clearance);
+
+        if (added)
+        {
+            entry->second = map.wallDistance(to, request.object.stepHeight,
+                std::max(request.object.height, request.object.stepHeight + 1.0f), clearance);
+        }
+
+        return cost * (1.0f + WallSideCostFactor * (1.0f - entry->second / clearance));
+    };
+    // The squared distance makes the search run straight at the target and take the first route it finds; a route that
+    // weighs its steps needs the plain one.
+    const auto estimateFrom = [&](const PathPoint &point) -> float
+    {
+        return clearance > 0.0f ? travelCost(point, target, false)
+                                : heuristic(point, target, request.object.canFly);
+    };
+
     std::vector<SearchNode> nodes;
     nodes.reserve(std::min<size_t>(request.nodeLimit, 8192));
     std::unordered_map<NodeKey, size_t, NodeKeyHash> nodeIndexByKey;
@@ -372,7 +404,7 @@ PathPlanResult PathPlanner::plan(const PathMap &map, const PathPlanRequest &requ
     SearchNode startNode = {};
     startNode.key = makeNodeKey(start, stepSize);
     startNode.point = start;
-    startNode.estimate = heuristic(start, target, request.object.canFly);
+    startNode.estimate = estimateFrom(start);
     startNode.floorFacetIndex = startFloor.hasFloor ? startFloor.facetIndex : static_cast<size_t>(-1);
     nodes.push_back(startNode);
     nodeIndexByKey[startNode.key] = 0;
@@ -503,8 +535,7 @@ PathPlanResult PathPlanner::plan(const PathMap &map, const PathPlanRequest &requ
             }
 
             NodeKey key = makeNodeKey(candidate, stepSize);
-            float newCost =
-                currentCost + travelCost(currentPoint, candidate, request.object.canFly);
+            float newCost = currentCost + stepCost(currentPoint, candidate, key);
             auto found = nodeIndexByKey.find(key);
 
             if (found != nodeIndexByKey.end())
@@ -538,7 +569,7 @@ PathPlanResult PathPlanner::plan(const PathMap &map, const PathPlanRequest &requ
                 {
                     candidateFloor = map.floorAt({candidate.x, candidate.y, candidate.z + PlannerEpsilon});
                     key = makeNodeKey(candidate, stepSize);
-                    newCost = currentCost + travelCost(currentPoint, candidate, false);
+                    newCost = currentCost + stepCost(currentPoint, candidate, key);
                     found = nodeIndexByKey.find(key);
                     if (found != nodeIndexByKey.end()
                         && (nodes[found->second].closed || newCost >= nodes[found->second].cost))
@@ -555,7 +586,7 @@ PathPlanResult PathPlanner::plan(const PathMap &map, const PathPlanRequest &requ
 
                 knownNode.point = candidate;
                 knownNode.cost = newCost;
-                knownNode.estimate = newCost + heuristic(candidate, target, request.object.canFly);
+                knownNode.estimate = newCost + estimateFrom(candidate);
                 knownNode.parentIndex = openNode.nodeIndex;
                 knownNode.floorFacetIndex = request.object.canFly
                     ? static_cast<size_t>(-1)
@@ -570,7 +601,7 @@ PathPlanResult PathPlanner::plan(const PathMap &map, const PathPlanRequest &requ
             nextNode.key = key;
             nextNode.point = candidate;
             nextNode.cost = newCost;
-            nextNode.estimate = newCost + heuristic(candidate, target, request.object.canFly);
+            nextNode.estimate = newCost + estimateFrom(candidate);
             nextNode.parentIndex = openNode.nodeIndex;
             nextNode.floorFacetIndex = request.object.canFly
                 ? static_cast<size_t>(-1)
@@ -630,5 +661,67 @@ PathPlanResult PathPlanner::plan(const PathMap &map, const PathPlanRequest &requ
 
     result.status = PathPlanStatus::NoRoute;
     return result;
+}
+}
+
+PathObject pathObjectForStraightLine(const PathObject &object, float preferredWallClearance)
+{
+    PathObject body = object;
+
+    if (preferredWallClearance > 0.0f && !object.canFly)
+    {
+        body.radius = std::max(object.radius, StraightLineClearanceRadius);
+    }
+
+    return body;
+}
+
+bool canGoStraight(const PathMap &map, const PathPoint &from, const PathPoint &to, const PathObject &object,
+    float preferredWallClearance)
+{
+    const PathObject body = pathObjectForStraightLine(object, preferredWallClearance);
+
+    if (!map.canReachDirectly(from, to, body))
+    {
+        return false;
+    }
+
+    if (preferredWallClearance <= 0.0f || object.canFly)
+    {
+        return true;
+    }
+
+    constexpr float SampleSpacing = 48.0f;
+    const float length = distance2d(from, to);
+    const float top = std::max(object.height, object.stepHeight + 1.0f);
+
+    for (float along = preferredWallClearance; along <= length - preferredWallClearance; along += SampleSpacing)
+    {
+        const float share = along / length;
+        const PathPoint point = {from.x + (to.x - from.x) * share, from.y + (to.y - from.y) * share,
+            from.z + (to.z - from.z) * share};
+
+        if (map.wallDistance(point, object.stepHeight, top, body.radius) < body.radius)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+PathPlanResult PathPlanner::plan(const PathMap &map, const PathPlanRequest &request)
+{
+    const PathPlanResult result = searchRoute(map, request);
+
+    if (request.preferredWallClearance <= 0.0f || request.object.canFly || result.status == PathPlanStatus::Success)
+    {
+        return result;
+    }
+
+    // No such route within the node limit: the shortest one.
+    PathPlanRequest shortest = request;
+    shortest.preferredWallClearance = 0.0f;
+    return searchRoute(map, shortest);
 }
 }

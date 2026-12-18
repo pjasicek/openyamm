@@ -442,6 +442,10 @@ void CombatRules::characterDamaged(Party &, size_t) const
 {
 }
 
+void CombatRules::monsterHitTaken(Party &, size_t, int) const
+{
+}
+
 void CombatRules::observeRemoteParty(const Party &, const IGameplayWorldRuntime &, float, float) const
 {
 }

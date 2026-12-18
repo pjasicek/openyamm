@@ -262,8 +262,10 @@ def check(scenes: list[Scene]) -> list[str]:
     return problems
 
 
-def install(stem: str, scenes: list[Scene]) -> str | None:
-    """Writes worlds/mm9/maps/<stem>.cinematics.yml into the review root (a conversion's install)."""
+def install(stem: str, scenes: list[Scene], gate: bool = True) -> str | None:
+    """Writes worlds/mm9/maps/<stem>.cinematics.yml into the review root (a conversion's install) and moves the cameras
+    the review root's map has in a wall (camera_gate.py). gate=False: installed during the build, whose own gate follows
+    with the new map."""
     if not scenes:
         return None
     problems = check(scenes)
@@ -271,7 +273,15 @@ def install(stem: str, scenes: list[Scene]) -> str | None:
         raise ValueError("; ".join(problems))
     import review_root
     relative = f"worlds/mm9/maps/{stem}.cinematics.yml"
-    review_root.install(relative, yaml_text(stem, scenes).encode())
+    target = review_root.install(relative, yaml_text(stem, scenes).encode())
+    if gate:
+        import camera_gate
+        projects = (COMMON.parent / name / "overrides.yml" for name in (f"mm9r_{stem}", f"mm9r_{stem}_blv"))
+        overrides = next((yaml.safe_load(p.read_text()) or {} for p in projects if p.is_file()), {})
+        for line in camera_gate.gate_installed(stem, target, target.with_name(f"{stem}.blv"),
+                                               target.with_name(f"{stem}.scene.yml"),
+                                               overrides.get("cinematics_gate") or {}, strict=True):
+            print("camera gate: " + line, flush=True)
     return relative
 
 

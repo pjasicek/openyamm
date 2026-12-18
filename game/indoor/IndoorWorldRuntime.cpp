@@ -7944,7 +7944,9 @@ void IndoorWorldRuntime::answerRepositionQuery(size_t actorIndex, const ActorRep
     const std::shared_ptr<const PathMap> pathMap = indoorPathMap();
     PathObject pathObject = {};
     pathObject.canFly = aiState.canFly;
-    pathObject.radius = float(aiState.collisionRadius);
+    pathObject.radius = m_pGameplayActorService != nullptr
+        ? m_pGameplayActorService->levelCollisionRadius(float(aiState.collisionRadius))
+        : float(aiState.collisionRadius);
     pathObject.height = float(aiState.collisionHeight);
     pathObject.stepLength = aiState.canFly ? std::max(pathObject.radius, 24.0f) : IndoorGroundPathStepLength;
     pathObject.stepHeight = 40.0f;
@@ -11710,6 +11712,7 @@ void IndoorWorldRuntime::applyIndoorActorMovementIntegration(
             // point itself only came by a long way round, dropping onto it from a ledge).
             pathRequest.goalDistance =
                 std::max(0.0f, movementIntent.targetArrivalDistance - pathRequest.waypointReachDistance);
+            pathRequest.preferredWallClearance = movementIntent.preferredWallClearance;
             pathRequest.nowSeconds = m_actorPathRuntimeSeconds;
             pathRequest.failedRetrySeconds = IndoorPathFailedRetrySeconds;
             pathRequest.directCheckIntervalSeconds = IndoorPathDirectCheckIntervalSeconds;

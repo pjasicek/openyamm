@@ -136,6 +136,29 @@ TEST_CASE("MM9 quest marker resolver performs the full available in-progress "
           OpenYAMM::Game::Mm9QuestMarkerState::None);
 }
 
+TEST_CASE("MM9 quest marker offers no quest already taken while its row stays open")
+{
+    // Sigmund's gossip (RUDE 87): the offer row grants key 10 and closes only with key 20, while the journal entry it
+    // opened has already given way to the quest's next stage.
+    OpenYAMM::Game::Mm9RudeDialogueTable rudeTable;
+    REQUIRE(rudeTable.loadDialogueText("NPC1.rude", rudeRow(1, 1, 1, -1, {{16, 10}, {21, 20}})));
+    OpenYAMM::Game::Mm9QuestInteractionTable interactionTable;
+    REQUIRE(interactionTable.loadText("test.yml", metadata(interaction("offer", 0, "[offer]", "[90002]", "[]"))));
+    const OpenYAMM::Game::JournalQuestTable journalTable = questTable();   // has no 90002: never active
+    OpenYAMM::Game::Party party;
+    OpenYAMM::Game::Mm9QuestMarkerResolver resolver;
+    const OpenYAMM::Game::Mm9QuestActorIdentity actor = {"testmap", 7, 1, true};
+
+    CHECK(resolver.markerFor(actor, party, journalTable, rudeTable, interactionTable) ==
+          OpenYAMM::Game::Mm9QuestMarkerState::Available);
+    party.campaign().setQuestBit(90010, true);
+    CHECK(resolver.markerFor(actor, party, journalTable, rudeTable, interactionTable) ==
+          OpenYAMM::Game::Mm9QuestMarkerState::None);
+    party.campaign().setQuestBit(90010, false);   // a key taken back opens the offer again
+    CHECK(resolver.markerFor(actor, party, journalTable, rudeTable, interactionTable) ==
+          OpenYAMM::Game::Mm9QuestMarkerState::Available);
+}
+
 TEST_CASE("MM9 key interactions mark a journal-less quest by its quest keys")
 {
     OpenYAMM::Game::Mm9RudeDialogueTable rudeTable;
@@ -411,6 +434,50 @@ TEST_CASE("MM9 authored key interactions mark the Drangheim cook, the Frosgard p
     CHECK(marker(erlend) == OpenYAMM::Game::Mm9QuestMarkerState::Ready);
     party.campaign().setQuestBit(90318, true);
     CHECK(marker(erlend) == OpenYAMM::Game::Mm9QuestMarkerState::None);
+}
+
+TEST_CASE("Sigmund in Drangheim City offers his gossip quest once")
+{
+    const std::filesystem::path world = std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/worlds/mm9";
+    const auto readText = [&world](const char *pPath)
+    {
+        std::ifstream input(world / pPath);
+        REQUIRE(input.is_open());
+        std::ostringstream text;
+        text << input.rdbuf();
+        return text.str();
+    };
+    OpenYAMM::Game::Mm9QuestInteractionTable interactionTable;
+    REQUIRE(interactionTable.loadText("quest_interactions.yml", readText("state/quest_interactions.yml")));
+    OpenYAMM::Game::Mm9RudeDialogueTable rudeTable;
+    REQUIRE(rudeTable.loadDialogueText("NPC87.rude", readText("dialogue/rude/NPC87.rude")));
+    OpenYAMM::Game::JournalQuestTable journalTable;
+    REQUIRE(journalTable.loadFromRows({
+        {"90630", "Find out who is spreading gossip.", "", "Chedian", "90052", "90053"},
+        {"90634", "Return to Sigmund with the information.", "", "Chedian", "90054", "90055"},
+    }));
+    OpenYAMM::Game::Party party;
+    OpenYAMM::Game::Mm9QuestMarkerResolver resolver;
+    const OpenYAMM::Game::Mm9QuestActorIdentity sigmund = {"drangheimcity", 334, 87, true};
+    const auto marker = [&]()
+    {
+        return resolver.markerFor(sigmund, party, journalTable, rudeTable, interactionTable);
+    };
+
+    // His other quests done: keys 43 to 51 (the alliance, the keep, the Crona Kiga), so only the gossip is left.
+    for (const uint32_t qbitId : {90043u, 90044u, 90046u, 90047u, 90048u, 90049u, 90050u, 90051u})
+    {
+        party.campaign().setQuestBit(qbitId, true);
+    }
+    CHECK(marker() == OpenYAMM::Game::Mm9QuestMarkerState::Available);
+    party.campaign().setQuestBit(90052, true);   // taken
+    CHECK(marker() != OpenYAMM::Game::Mm9QuestMarkerState::Available);
+    party.campaign().setQuestBit(90053, true);   // Greudach talked: its first journal entry closes
+    CHECK(marker() != OpenYAMM::Game::Mm9QuestMarkerState::Available);
+    party.campaign().setQuestBit(90054, true);   // Marsaili found
+    CHECK(marker() == OpenYAMM::Game::Mm9QuestMarkerState::Ready);
+    party.campaign().setQuestBit(90055, true);
+    CHECK(marker() == OpenYAMM::Game::Mm9QuestMarkerState::None);
 }
 
 TEST_CASE("MM9 promotion quests are offered to any party, whatever its classes")

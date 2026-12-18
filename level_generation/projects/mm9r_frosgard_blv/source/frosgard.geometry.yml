@@ -507,9 +507,9 @@
    "source_nodes": [
     "ROOM_r01",
     "TRIGGER_invisible_r01",
+    "TRIGGER_nonsolid_r01",
     "STATIC_glass0_r01",
     "TRIGGER_opaque_r01",
-    "TRIGGER_nonsolid_r01",
     "TRIGGER_barrier_r01",
     "LIGHT_Light0",
     "LIGHT_Light1",
@@ -637,16 +637,16 @@
    ]
   },
   {
-   "id": "opaque_r01",
-   "source_node": "TRIGGER_opaque_r01",
-   "flags": []
-  },
-  {
    "id": "nonsolid_r01",
    "source_node": "TRIGGER_nonsolid_r01",
    "flags": [
     "untouchable"
    ]
+  },
+  {
+   "id": "opaque_r01",
+   "source_node": "TRIGGER_opaque_r01",
+   "flags": []
   },
   {
    "id": "barrier_r01",

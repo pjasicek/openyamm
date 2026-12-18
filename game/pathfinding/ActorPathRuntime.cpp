@@ -39,9 +39,15 @@ PathPlanRequest planRequestFor(const ActorPathResolveRequest &request)
     planRequest.mapRevision = static_cast<uint32_t>(request.mapRevision);
     planRequest.sourceSnapDistance = request.sourceSnapDistance;
     planRequest.goalDistance = request.goalDistance;
+    planRequest.preferredWallClearance = request.preferredWallClearance;
     planRequest.allowDirect = request.allowDirect;
     planRequest.allowPartialPath = request.allowPartialPath;
     return planRequest;
+}
+
+PathObject straightLineObject(const ActorPathResolveRequest &request)
+{
+    return pathObjectForStraightLine(request.object, request.preferredWallClearance);
 }
 
 float distanceSquared2d(const PathPoint &from, const PathPoint &to)
@@ -67,7 +73,7 @@ float distance2d(const PathPoint &from, const PathPoint &to)
 bool directCheckObjectMatchesRequest(const ActorPathState &state, const ActorPathResolveRequest &request)
 {
     const PathObject &previousObject = state.directCheckObject;
-    const PathObject &object = request.object;
+    const PathObject object = straightLineObject(request);
     return state.directCheckValid
         && previousObject.canFly == object.canFly
         && previousObject.radius == object.radius
@@ -92,7 +98,7 @@ void recordDirectCheck(ActorPathState &state, const ActorPathResolveRequest &req
     state.lastDirectReachable = reachable;
     state.directCheckSource = request.source;
     state.directCheckTarget = request.target;
-    state.directCheckObject = request.object;
+    state.directCheckObject = straightLineObject(request);
     state.lastDirectCheckSeconds = request.nowSeconds;
     state.mapRevision = static_cast<uint32_t>(request.mapRevision);
     state.nextDirectCheckSeconds = request.nowSeconds + std::max(0.01, request.directCheckIntervalSeconds);
@@ -379,7 +385,8 @@ ActorPathResolveResult ActorPathRuntime::resolveWaypointInternal(
     {
         if (consumeReachabilityCheck(request.actorIndex))
         {
-            const bool directReachable = pathMap.canReachDirectly(request.source, request.target, request.object);
+            const bool directReachable = canGoStraight(
+                pathMap, request.source, request.target, request.object, request.preferredWallClearance);
             result.directChecked = true;
             if (directReachable)
             {
@@ -913,7 +920,8 @@ size_t ActorPathRuntime::advanceShortcutWaypoints(
             return 0;
         }
         state.nextShortcutCheckSeconds = request.nowSeconds + intervalSeconds;
-        if (!pathMap.canReachDirectly(request.source, state.waypoints[index], request.object))
+        if (!canGoStraight(pathMap, request.source, state.waypoints[index], request.object,
+                request.preferredWallClearance))
         {
             continue;
         }

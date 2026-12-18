@@ -647,6 +647,8 @@ everything below is in its `convert.py`.
   needed about 8 000. Fix without engine code: move the bevels and trim to a `TRIGGER_detail_<room>` node flagged
   invisible, which the outline pass skips, and clear the bit at load with the scene's
   `initial_state.face_attribute_overrides` (`legacy_attributes`). They keep their collision and lose only minimap clutter.
+  Since 2026-12-18 the shared build does this itself when the compiler refuses a map (`dungeon/outlines.py` `reduce`:
+  the smallest up-facing faces first, in `TRIGGER_outline_<room>` nodes; Drangheim Prison).
 - **`STATIC_` nodes ignore surface flags; `TRIGGER_` nodes are not in `faces.yml`.** Find a `TRIGGER_` node's faces in the
   compiled BLV (`parse_blv_file`) by their vertex sets.
 - **The engine's projected sky** is a scene override too: `legacy_attributes` with `IndoorSky` (0x00400000) on the sky
@@ -949,7 +951,7 @@ invisible step (1): shallow pockets a body steps through, not falls; a map hook 
 7-16 units are reported only: Bath House 8 (gaps between its door planks), Ruined Temple 2, Training Hall 2, Inventa
 Storca 1.
 
-- **Outlines can be estimated before the compile.** `mm9r_1000terrors/outlines.py` reproduces the compiler's count exactly
+- **Outlines can be estimated before the compile.** `dungeon/outlines.py` reproduces the compiler's count exactly
   on Lindisfarne and the Chasm (the edges of drawn, non-moving faces that border a floor, normal z >= 0.45, split at every
   non-moving face's vertices, coplanar joins out at 0.01): convert.py moves the fewest smallest up-facing faces to
   `TRIGGER_detail` until the estimate is under 6 300 (binary search; 2 minutes) instead of compiling to find out.
@@ -1354,6 +1356,9 @@ Rulings Q18 and Q15 of `output/pins_fb/p11_20261217/decider_*.md`; evidence in `
   no Invisible faces, no Perception hint glows) over more than 4 units²; `overrides.yml` `prop_clearance_gate:
   {<anchor>: <reason>}` accepts one. `python3 dungeon/prop_clearance.py [stem ...]` measures installed maps (before
   the change: 1 278 props on 44 maps, Sturmford City 108; its scratch build after it: 0).
+- **What holds a prop up** (`prop_pose.holds`, 2026-12-18). A prop MM9 made solid holds anything; one it did not (most
+  tables, thrones) holds what is smaller than itself, so a cup stays on its table and a table does not climb the chair
+  beside it; a plant holds nothing. Compare the rules in memory before rebuilding: 44 maps take minutes, not hours.
 - **Box colliders (F5).** The engine collides with a decoration as one cylinder of its row's radius, half the
   smaller side of an MM9 prop: the party walked into the ends of bookcases, beds, benches and cabinets.
   `prop_colliders.add` (Build.run, after the population) gives every solid `mm9_` prop (row radius and height, not
@@ -1429,3 +1434,31 @@ Evidence in `output/pins_fb/p11_20261217/mm9_geometry_findings.md` and `mm9_game
   (Frosgard City). A link whose walk stops at a destructible's face (the scene's `destructibles` cogs) is
   `breakable`, like a door: it stands until the party breaks it (Training Hall, Connecting Tunnels).
 
+## Package changes from a player's pins (2026-12-18, 166 pins of one day)
+
+Every rule works on all maps at their next conversion. Findings and rulings: `output/pins_fb/p12_20261218/`.
+
+- **Overlays and ramps** (`dungeon/floors.py`): the skirt of a floor overlay that lies in its neighbour's plane is
+  trimmed (`trim_overlay_skirts`); a floor cut away under a ramp stays drawn, without collision (role `nonsolid`).
+  Dropped, it left holes beside the ramp.
+- **Dropped faces that can be seen** (`dungeon/seen_dropped.py`, `restore_seen`): a dropped face that rays from the air
+  in front of it reach is drawn again. The rays also go straight out across its edges (`ACROSS`), or slits one voxel
+  deep stay open (Thronheim City 129, 131); sky markers do not stop them, as they are not drawn (Thjorgard City's gate).
+- **Texture mappings** (`dungeon/mapping_fixes.py`): a mapping with no area on its face (one smeared texel row) is
+  replaced by the face's own plane mapping; `overrides.yml` `mapping_fixes:` turns a named face (`flip_u`, `flip_v`).
+- **Props**: lamp posts get box colliders although their row radius is 0; a breakable prop's box faces carry its cog, so
+  they go when it breaks (`prop_colliders.py`). Only MM9's Solid objects hold up what stands on them (`prop_pose.py`).
+  `overrides.yml` `prop_places: {<DAT name>: {at: [x, y, z], yaw: degrees}}` puts right a prop MM9 itself hung wrong.
+- **Movers** (`dungeon/movers.py`): a mover is also drawn from the room its open pose reaches into; a door that does not
+  close by itself blocks or crushes by its rule's `bodies`.
+- **Standing people** (`dungeon/facing.py`): one MM9 placed with rotation 0 looks at the nearest other standing person
+  with a clear line, else away from the nearest wall, else at an angle from its name. `keep_facing: [<DAT name>]` keeps
+  one as placed.
+- **Opaque windows by name** (`dungeon/rooms.py` `OPAQUE_TEXTURES`): textures whose hard alpha holes are window panes
+  onto an empty house. Make the variant first with `opaque_textures.py <ALIAS>` and look at it; only where grey
+  specks show in the holes, add `--painted-holes` (the native's own colour there). Doors and shop signs
+  are in the list too: MM9 paints the cracks between their boards dark and draws them solid; cut out, the doorway behind
+  showed through them in slivers that crawled as the party moved, reported as z-fighting (Guberland City, pins 072-087).
+  A door leaf takes the variant in `movers.build_movers` (`mover_faces_opaque` in the build's counts). A flicker report
+  without overlapping faces: look at the texture's alpha before calling it shimmer.
+- **Terrain shade** (`terrain_blend.py`): `terrain: {shade: {<material>: 0.55}}` darkens one material of a map.

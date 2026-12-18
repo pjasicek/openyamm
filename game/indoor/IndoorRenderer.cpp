@@ -5632,6 +5632,95 @@ IndoorRenderer::gameplayActorPickAtCursor(
     return pick;
 }
 
+std::optional<IndoorRenderer::GameplayActorPick> IndoorRenderer::gameplayActorPickNearCursor(
+    int viewWidth,
+    int viewHeight,
+    float screenX,
+    float screenY) const
+{
+    if (m_pSceneRuntime == nullptr || viewWidth <= 0 || viewHeight <= 0)
+    {
+        return std::nullopt;
+    }
+
+    // Pixels at a 900-pixel view height; the closer ring wins.
+    constexpr std::array<float, 2> RingRadii = {4.0f, 8.0f};
+    constexpr int RingRays = 8;
+    const IndoorWorldRuntime &worldRuntime = m_pSceneRuntime->worldRuntime();
+    const float pixelScale = static_cast<float>(viewHeight) / 900.0f;
+
+    // The exact pick walks the whole map, so it runs only where the ray meets an actor model's box.
+    const auto meetsActorModel = [&](const GameplayWorldPickRequest &request)
+    {
+        for (size_t actorIndex = 0; actorIndex < worldRuntime.mapActorCount(); ++actorIndex)
+        {
+            const Engine::ModelBounds *pBounds = m_worldFxSystem.actorModelCullingBounds(actorIndex);
+            float distance = 0.0f;
+
+            if (pBounds != nullptr && pBounds->valid
+                && intersectRayAabb(request.rayOrigin, request.rayDirection,
+                    {pBounds->min[0], pBounds->min[1], pBounds->min[2]},
+                    {pBounds->max[0], pBounds->max[1], pBounds->max[2]}, distance))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    };
+
+    for (const float radius : RingRadii)
+    {
+        std::optional<GameplayActorPick> nearestPick;
+        float nearestDistance = std::numeric_limits<float>::max();
+
+        for (int ray = 0; ray < RingRays; ++ray)
+        {
+            const float angle = 2.0f * Pi * static_cast<float>(ray) / static_cast<float>(RingRays);
+            const float rayX = screenX + std::cos(angle) * radius * pixelScale;
+            const float rayY = screenY + std::sin(angle) * radius * pixelScale;
+            const GameplayWorldPickRequest request = buildGameplayWorldPickRequest(
+                GameplayWorldPickRequestInput{
+                    .screenX = rayX,
+                    .screenY = rayY,
+                    .screenWidth = viewWidth,
+                    .screenHeight = viewHeight,
+                    .includeRay = true,
+                });
+
+            if (!request.hasRay || !meetsActorModel(request))
+            {
+                continue;
+            }
+
+            const std::optional<GameplayActorPick> pick =
+                gameplayActorPickAtCursor(viewWidth, viewHeight, rayX, rayY);
+            GameplayRuntimeActorState actorState = {};
+
+            if (!pick || !worldRuntime.actorRuntimeState(pick->runtimeActorIndex, actorState))
+            {
+                continue;
+            }
+
+            const float distance = vecLength(vecSubtract(
+                {actorState.preciseX, actorState.preciseY, actorState.preciseZ}, request.eye));
+
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearestPick = pick;
+            }
+        }
+
+        if (nearestPick)
+        {
+            return nearestPick;
+        }
+    }
+
+    return std::nullopt;
+}
+
 GameplayWorldPickRequest IndoorRenderer::buildGameplayWorldPickRequest(
     const GameplayWorldPickRequestInput &input) const
 {

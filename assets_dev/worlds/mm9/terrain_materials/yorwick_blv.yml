@@ -9,6 +9,26 @@ fringe:
   strength: 1.6
   scale: 2048
 layers:
+- name: rock
+  library: rock_ground
+  tint:
+  - 0.6655
+  - 0.678
+  - 0.678
+  repeat: 640
+  height_contrast: 0.5
+  normal_strength: 1.5
+  cavity: 0.5
+  macro_brightness: 0.15
+  macro_tint:
+  - 1.0
+  - 1.0
+  - 1.0
+  fringe: 1.0
+  cliff_tint:
+  - 0.7896
+  - 1.0531
+  - 1.2657
 - name: grass
   library: grass_meadow
   tint:
@@ -32,26 +52,6 @@ layers:
   - 0.5124
   - 1.094
   - 0.7399
-- name: rock
-  library: rock_ground
-  tint:
-  - 0.6655
-  - 0.678
-  - 0.678
-  repeat: 640
-  height_contrast: 0.5
-  normal_strength: 1.5
-  cavity: 0.5
-  macro_brightness: 0.15
-  macro_tint:
-  - 1.0
-  - 1.0
-  - 1.0
-  fringe: 1.0
-  cliff_tint:
-  - 0.7896
-  - 1.0531
-  - 1.2657
 - name: grass_patches
   library: grass_patchy
   tint:

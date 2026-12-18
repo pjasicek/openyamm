@@ -20,6 +20,7 @@ Commands (run from anywhere):
   rebuild [--world W]        rebuild accepted family masters from their raws with the current recipe
   verify-families            check that family masters still carry their sources' exact shared pixels
   alpha-from-native ID...    give accepted opaque masters of alpha natives the native's alpha at 4x (MM9 32-bit BMPs)
+  repair-junk ID...          replace junk colour under the generator's own transparency by the native's colour
   redo [NAME...] [--world W] --reason R
                              reopen accepted textures for regeneration with the current recipe
   stage RUN [--tier x4|x2]   hard-link assets_dev into output/textures_x4_runs/RUN with accepted masters
@@ -3208,6 +3209,55 @@ def cmd_alpha_from_native(args):
     ledger_append(events)
 
 
+def generator_junk(rgb, native_rgb, hole):
+    """Texels under the image generator's own transparency (`hole`) with a strong colour the native does not have:
+    the model leaves red, yellow or green there, which `master.convert('RGB')` uncovers."""
+    from scipy import ndimage
+    rgb, native_rgb = rgb.astype(int), native_rgb.astype(int)
+    far = np.abs(rgb - native_rgb).max(axis=2)
+    saturation = rgb.max(axis=2) - rgb.min(axis=2)
+    native_saturation = native_rgb.max(axis=2) - native_rgb.min(axis=2)
+    junk = hole & (far > 70) & (saturation > native_saturation + 60)
+    return ndimage.binary_dilation(junk, iterations=3) & hole & (far > 30)
+
+
+def cmd_repair_junk(args):
+    """Accepted masters whose generated image had transparency of its own: the junk colour under it shows wherever the
+    native's alpha is solid (red and yellow blotches on Guberland City's broken doors, pins 069, 070 and 093 of
+    2026-12-17) and in the opaque variants (windghlopq, pins 080 and 081). Those texels take the native's colour,
+    enlarged; the alpha stays. Written as a new file (masters are hard-linked into stages and sources)."""
+    textures, state = inventory(), ledger_state()
+    events = []
+    for name in args.ids:
+        entry_id = name if '/' in name else f'mm9/{name}'
+        entry, record = textures[entry_id], state.get(entry_id, {})
+        candidate = JOBS / str(record.get('job')) / 'candidates' / f"{entry['name']}_v{record.get('version')}.png"
+        if record.get('status') != 'accepted' or not candidate.exists():
+            print(f'{entry_id}: skipped ({record.get("status")}, candidate {candidate.name})')
+            continue
+        generated = Image.open(candidate)
+        if generated.mode != 'RGBA':
+            print(f'{entry_id}: skipped (the generated image is opaque)')
+            continue
+        path = ROOT / record['master']
+        master = Image.open(path).convert('RGBA')
+        pixels = np.array(master)
+        hole = np.asarray(generated.split()[3].resize(master.size, Image.BILINEAR)) < 250
+        native = np.asarray(open_native(entry['world'], entry['name']).convert('RGB').resize(master.size,
+                                                                                             Image.BICUBIC))
+        junk = generator_junk(pixels[..., :3], native, hole)
+        visible = int((junk & (pixels[..., 3] > 127)).sum())
+        print(f'{entry_id}: {int(junk.sum())} texels repaired, {visible} of them in solid parts')
+        if not junk.any():
+            continue
+        pixels[junk, :3] = native[junk]
+        temporary = path.with_name(path.name + '.tmp')
+        Image.fromarray(pixels, 'RGBA').save(temporary, 'PNG')
+        os.replace(temporary, path)
+        events.append({'event': 'repair-junk', 'id': entry_id, 'master': record['master'], 'texels': int(junk.sum())})
+    ledger_append(events)
+
+
 def cmd_verify_families(args):
     """Shared native pixels must be (nearly) identical master pixels between a master and its sources."""
     textures = inventory()
@@ -3741,6 +3791,8 @@ def main():
     p.add_argument('--target', choices=['native', 'esrgan'])
     sub.add_parser('verify-families')
     p = sub.add_parser('alpha-from-native')
+    p.add_argument('ids', nargs='+')
+    p = sub.add_parser('repair-junk')
     p.add_argument('ids', nargs='+')
     p = sub.add_parser('joint-tone')
     p.add_argument('names', nargs='+')

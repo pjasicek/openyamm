@@ -432,6 +432,16 @@ public:
     {
         return m_streetNpcs;
     }
+    // Whether the active world's right-click popup takes an actor a few pixels beside the pointer (world.yml
+    // nearActorInspect).
+    void setNearActorInspect(bool enabled)
+    {
+        m_nearActorInspect = enabled;
+    }
+    bool nearActorInspect() const
+    {
+        return m_nearActorInspect;
+    }
     // Whether the active world has the MM6-MM8 hired NPC followers (world.yml npcFollowers), handed to the party for
     // each map it enters.
     void setNpcFollowers(bool enabled)
@@ -760,6 +770,7 @@ private:
     bool m_guestBodiesPublished = false;
     bool m_tavernHirelings = true;
     bool m_streetNpcs = true;
+    bool m_nearActorInspect = false;
     bool m_npcFollowers = true;
     bool m_worldCombatLog = true;
     bool m_formations = false;

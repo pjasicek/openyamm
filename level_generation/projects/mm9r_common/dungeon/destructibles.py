@@ -304,7 +304,10 @@ def scene_entries(build, scene: dict) -> list[dict]:
         source = build.source.objects[index]
         # a prop is about a man's height; its centre half that above its feet
         centre = (position[0], position[1], position[2] + 48)
-        out.append(entry(source, 0, cog, centre, 96.0, events.get(source["name"], (0, 0)), prop=True))
+        # its box colliders (prop_colliders.add), where it has them, are faces with its key as their cog
+        boxed = cog in build.content.report.get("prop_colliders", {}).get("breakable", ())
+        out.append(entry(source, cog if boxed else 0, cog, centre, 96.0, events.get(source["name"], (0, 0)),
+                         prop=True))
     # Props whose MM9 script takes hits without breaking (OnDamage: Thjorgard's racing boat): `unbreakable` entries
     # whose every hit runs the map event, a map hook's `damage_targets(build)` -> {DAT name: (SetSprite key, event)}
     targets = getattr(build.hooks, "damage_targets", None)
@@ -323,6 +326,6 @@ def scene_entries(build, scene: dict) -> list[dict]:
         print(f"destructible {passage['name']} seals rooms {passage['rooms']} (native {passage['centre_native']}): "
               "no portal over it, so its hole stays a wall once broken; give it `motion: break, doorway: true`",
               flush=True)
-    build.stats["destructible_brushes"] = sum(1 for record in out if "cog" in record)
+    build.stats["destructible_brushes"] = sum(1 for record in out if "decoration_cog" not in record)
     build.stats["destructible_props"] = sum(1 for record in out if "decoration_cog" in record)
     return sorted(out, key=lambda record: record["id"])
