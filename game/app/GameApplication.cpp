@@ -14401,7 +14401,8 @@ void GameApplication::updateMusicArea(float partyX, float partyY)
     }
 }
 
-std::vector<std::string> GameApplication::loadingPagesForMap(const std::string &mapFileName, bool includeFallbackPages)
+std::vector<std::string> GameApplication::loadingPagesForMap(const std::string &mapFileName, bool includeFallbackPages,
+    std::unordered_map<std::string, std::vector<WorldLoadingLayer>> &animations)
 {
     const MapStatsEntry *pMap =
         mapFileName.empty() ? nullptr : m_gameDataLoader.getMapStats().findByFileName(mapFileName);
@@ -14416,13 +14417,16 @@ std::vector<std::string> GameApplication::loadingPagesForMap(const std::string &
     const std::string &destination = pMap != nullptr ? pMap->fileName : mapFileName;
     if (mapWorldId.empty() || mapWorldId == m_activeWorldManifest.id)
     {
+        animations = m_activeWorldManifest.loadingAnimations;
         return worldLoadingPages(m_activeWorldManifest, continents, continentId, destination, includeFallbackPages);
     }
-    // A move into another world: its pages, before it is activated.
+    // A move into another world, or a save of one: its pages, read from its own package before it is activated.
     std::string error;
-    const WorldManifest mapWorld = loadActiveWorldManifestOrDefault(*m_pAssetFileSystem, mapWorldId, error);
-    return worldLoadingPages(
-        error.empty() ? mapWorld : m_activeWorldManifest, continents, continentId, destination, includeFallbackPages);
+    const std::optional<WorldManifest> mapWorld =
+        loadWorldManifest(*m_pAssetFileSystem, "worlds/" + mapWorldId + "/world.yml", mapWorldId, error);
+    const WorldManifest &pageWorld = mapWorld ? *mapWorld : m_activeWorldManifest;
+    animations = pageWorld.loadingAnimations;
+    return worldLoadingPages(pageWorld, continents, continentId, destination, includeFallbackPages);
 }
 
 void GameApplication::beginLoadingOverlay(
@@ -14457,8 +14461,9 @@ void GameApplication::beginLoadingOverlay(
         m_pLoadingOverlayScreen = std::make_unique<LoadingOverlayScreen>(*m_pAssetFileSystem);
     }
 
+    std::unordered_map<std::string, std::vector<WorldLoadingLayer>> animations;
     const std::vector<std::string> worldPages = loadingPagesForMap(
-        mapFileName, presentation == LoadingOverlayScreen::Presentation::Fullscreen);
+        mapFileName, presentation == LoadingOverlayScreen::Presentation::Fullscreen, animations);
     if (!worldPages.empty())
     {
         presentation = LoadingOverlayScreen::Presentation::Fullscreen;
@@ -14476,6 +14481,9 @@ void GameApplication::beginLoadingOverlay(
             1, worldPages.empty() ? LoadingOverlayBackgroundCount : int(worldPages.size()))(rng);
         m_loadingOverlayBackgroundTextureName = worldPages.empty()
             ? "loading" + std::to_string(backgroundIndex) : worldPages[size_t(backgroundIndex - 1)];
+        const auto animation = animations.find(m_loadingOverlayBackgroundTextureName);
+        m_pLoadingOverlayScreen->setProgressLayers(
+            animation != animations.end() ? animation->second : std::vector<WorldLoadingLayer>{});
     }
     else
     {
@@ -16597,10 +16605,22 @@ bool GameApplication::quickLoadFromPath(const std::filesystem::path &path, bool 
     GAMEPLAY_DEBUG_TRACE(
         "load_game_started path=\"" + path.string() + "\""
         + " initialize_view=" + (initializeView ? "true" : "false"));
-    beginLoadingOverlay();
 
+    // The loading page is of the save's world, not of the one active now: its map is in the summary, which is quick to
+    // read, while a whole save can be large.
     std::string error;
-    std::optional<GameSaveData> saveData = loadGameDataFromPath(path, error);
+    std::optional<GameSaveData> saveData;
+    const std::optional<GameSaveSummary> summary = loadGameSaveSummaryFromPath(path, error, &saveData);
+
+    if (summary)
+    {
+        beginLoadingOverlay(LoadingOverlayScreen::Presentation::Fullscreen, summary->mapFileName);
+
+        if (!saveData)
+        {
+            saveData = loadGameDataFromPath(path, error);
+        }
+    }
 
     if (!saveData)
     {
@@ -16634,7 +16654,7 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
             return false;
         }
 
-        beginLoadingOverlay();
+        beginLoadingOverlay(LoadingOverlayScreen::Presentation::Fullscreen, loadedData.mapFileName);
     }
 
     GameSaveData *saveData = &loadedData;

@@ -12,6 +12,10 @@
   Menus need frame 01 as a PNG. One atlas per set, faces_<set>.oytex, with faces_<set>.yml
   (in assets_dev, shared by both profiles) listing its frames. The HUD loads a whole set (a party member's portrait)
   on its first frame and cuts each frame out of the atlas blocks as its own texture, without decoding.
+- Loading pages (loading*.png, 1920 x 1440) and their animation layers (world.yml loadingAnimations): sources
+  assets_source/<package>/icons_x2 for the engine and each world; one cooked file each, beside the package's icons,
+  without mips (drawn once, at about the screen's size). The loading screen draws them through the icon lookup,
+  which prefers the cooked file; assets_dev holds no PNG of them.
 
 Both are of the HUD's own decode and edge bleed (GameplayHudCommon), padded by edge replication to whole 4x4 blocks
 (the mipped Obsidian art to power-of-two sides: NVIDIA's OpenGL 3.3 driver samples a mipped non-power-of-two block
@@ -71,6 +75,9 @@ class Roots:
         self.faces = assets / "engine/icons_x2"
         obsidian = sources / "engine/icons_x2"
         self.obsidian = obsidian if obsidian.is_dir() else None
+        # (source icons folder, cooked icons folder) of the engine and every world with sources checked out.
+        packages = [sources / "engine/icons_x2"] + sorted(sources.glob("worlds/*/icons_x2"))
+        self.loading = [(folder, output / folder.relative_to(sources)) for folder in packages if folder.is_dir()]
         self.output = output
         self.icons = output / "engine/icons_x2"
         # The face set manifests live in assets_dev beside their sources; the android overlay holds only blocks.
@@ -83,6 +90,9 @@ def units(roots):
     result = []
     for path in sorted(roots.obsidian.glob("obsidian_*.png")) if roots.obsidian else []:
         result.append((roots.icons / (path.stem + ".oytex"), "ui", [path], None))
+    for folder, icons in roots.loading:
+        for path in sorted(folder.glob("loading*.png")):
+            result.append((icons / (path.stem + ".oytex"), "page", [path], None))
     for name, frames in sorted(face_sets(roots.faces).items()):
         width, height = Image.open(frames[0]).size
         manifest = {"schema_version": 1, "frame_width": width, "frame_height": height, "columns": FACE_COLUMNS,
@@ -103,6 +113,8 @@ def managed_files(roots):
         managed |= set(icons.glob("faces_*.yml"))
     if roots.obsidian:
         managed |= set(icons.glob("obsidian_*.oytex"))
+    for _, folder in roots.loading:
+        managed |= set(folder.glob("loading*.oytex"))
     return managed
 
 
@@ -158,6 +170,8 @@ def cook(roots, cooker, force, plan):
         path.unlink()
         receipts.pop(path.relative_to(roots.output).as_posix(), None)
     roots.icons.mkdir(parents=True, exist_ok=True)
+    for output, _, _, _, _ in pending:
+        output.parent.mkdir(parents=True, exist_ok=True)
     if pending:
         with tempfile.TemporaryDirectory() as scratch:
             lines = []
@@ -168,9 +182,9 @@ def cook(roots, cooker, force, plan):
                     listing.write_text(f"columns\t{FACE_COLUMNS}\n" + "".join(f"{path}\n" for path in sources))
                     source, mips = listing, "0"
                 else:
-                    source, mips = sources[0], "1"
+                    source, mips = sources[0], "0" if kind == "page" else "1"
                 lines.append("\t".join((str(source), str(output), roots.codec, "linear", "0", mips, "8192", "0",
-                                        source_hash[:16], kind)) + "\n")
+                                        source_hash[:16], "ui" if kind == "page" else kind)) + "\n")
             job_file = Path(scratch) / "jobs.tsv"
             job_file.write_text("".join(lines))
             result = subprocess.run([str(cooker), str(job_file)], text=True, capture_output=True)

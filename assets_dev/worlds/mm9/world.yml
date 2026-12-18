@@ -4,6 +4,14 @@ sourceGame: mm9
 contentSchemaVersion: 1
 dependencies:
   - engine
+# MM9's own loading page (LOCALART/LOADSCREEN/LOADINGBG.pcx, 800 x 600, restored at 1920 x 1440) with its boat: the
+# original moved the boat right and left over the strip above "Loading . . ." (ART/LOADSCREEN/LOADINGCOORDS.txt:
+# "Boat Space 298x 346y 209x36"); here it sails the strip once, left to right, as the map loads, like MM6's fireball
+# (deciders, 2026-12-18). Positions in the page's 640 x 480 units (0.8 of MM9's 800 x 600).
+loadingScreens: [loading_mm9]
+loadingAnimations:
+  loading_mm9:
+  - {texture: loading_mm9_boat, at: [238.4, 276.8], to: [370.4, 276.8], steps: [0, 20]}
 partyMovement:
   eyeHeight: 152
   collisionRadius: 38

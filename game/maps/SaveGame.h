@@ -155,8 +155,12 @@ bool saveGameDataToPath(const std::filesystem::path &path, const GameSaveData &d
 inline constexpr const char *SaveFromNewerVersionError = "written by a newer version of OpenYAMM";
 
 std::optional<GameSaveData> loadGameDataFromPath(const std::filesystem::path &path, std::string &error);
-// Reads only the summary of current saves; older ones keep it behind the game state and are read whole.
-std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(const std::filesystem::path &path, std::string &error);
+// Reads only the summary of current saves; older ones keep it behind the game state and are read whole. pWholeSave then
+// receives that save, so that a caller about to load it does not read it twice.
+std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(
+    const std::filesystem::path &path,
+    std::string &error,
+    std::optional<GameSaveData> *pWholeSave = nullptr);
 // Reads the whole save for its playthrough: for saves whose summary has none.
 std::optional<SavePlaythroughInfo> loadSavePlaythroughInfoFromPath(
     const std::filesystem::path &path,

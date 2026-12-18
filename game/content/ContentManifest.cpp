@@ -540,6 +540,56 @@ bool parseManifestRoot(const YAML::Node &root, WorldManifest &manifest, std::str
         }
     }
 
+    if (const YAML::Node animations = root["loadingAnimations"])
+    {
+        if (!animations.IsMap())
+        {
+            errorMessage = "world.yml loadingAnimations must map page names to lists of layers";
+            return false;
+        }
+        for (const auto &entry : animations)
+        {
+            const std::string page = entry.first.as<std::string>();
+            if (!entry.second.IsSequence() || entry.second.size() == 0)
+            {
+                errorMessage = "world.yml loadingAnimations " + page + " must be a nonempty list of layers";
+                return false;
+            }
+            std::vector<WorldLoadingLayer> &layers = manifest.loadingAnimations[page];
+            for (const YAML::Node &layerNode : entry.second)
+            {
+                const YAML::Node texture = layerNode["texture"];
+                const YAML::Node at = layerNode["at"];
+                const YAML::Node to = layerNode["to"];
+                const YAML::Node steps = layerNode["steps"];
+                WorldLoadingLayer layer;
+                const bool shaped = texture && texture.IsScalar() && !texture.Scalar().empty()
+                    && at && at.IsSequence() && at.size() == 2 && steps && steps.IsSequence() && steps.size() == 2
+                    && (!to || (to.IsSequence() && to.size() == 2));
+                if (shaped)
+                {
+                    layer.texture = texture.Scalar();
+                    layer.x = at[0].as<float>();
+                    layer.y = at[1].as<float>();
+                    layer.travels = bool(to);
+                    layer.toX = to ? to[0].as<float>() : layer.x;
+                    layer.toY = to ? to[1].as<float>() : layer.y;
+                    layer.firstStep = steps[0].as<int>();
+                    layer.lastStep = steps[1].as<int>();
+                }
+                if (!shaped || layer.firstStep < 0 || layer.lastStep > 20 || layer.firstStep > layer.lastStep
+                    || (layer.travels && layer.firstStep == layer.lastStep))
+                {
+                    errorMessage = "world.yml loadingAnimations " + page
+                        + " layers need texture, at: [x, y], steps: [first, last] within 0-20 and an optional "
+                          "to: [x, y] over at least two steps";
+                    return false;
+                }
+                layers.push_back(layer);
+            }
+        }
+    }
+
     if (const YAML::Node completionNode = root["completion"])
     {
         WorldCompletionDefinition &completion = manifest.completion;

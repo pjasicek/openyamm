@@ -9,7 +9,7 @@
 #   switches to the arrival by itself once the map's town file has it, and stops on a place that has neither.
 # skies: clear to storm, sky texture names or aliases (Darkside's from A6's rendering/sky/sky.yml).
 # loading: the face's own loading pages (icons_x2). None since 2026-11-22: the user wants OpenYAMM's own loading
-# screens only, so Xeen shows the engine's pages (no `loading`, no world.yml loadingScreens).
+# screens only (no `loading`); since 2026-12-18 both faces show MM6's page and animation (world.yml, D-256).
 continents:
   - id: 6
     note: Cloudside

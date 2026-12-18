@@ -11,6 +11,19 @@ actorMovement:
 # Audio setting Map music can repeat it instead.
 music:
   repeat: false
+# MM6's own loading page (loading.pcx, restored at 1920 x 1440, engine art) and its progress animation instead of a
+# bar, as MM6.exe drew it (0x438e20, twenty steps): the sorceress's hand gathers the fireball, the fireball flies
+# across the pit, and it hits the demon's face and scorches it. Positions in the page's 640 x 480 units
+# (level_generation/ui/mm6_loading_20261218/README.md, art level_generation/ui/loading_hires_20261218/README.md).
+# World of Xeen shows the same page and animation (worlds/xeen/world.yml): change both.
+loadingScreens: [loading_mm6]
+loadingAnimations:
+  loading_mm6:
+  - {texture: loading_mm6_wom1, at: [122, 151], steps: [0, 0]}
+  - {texture: loading_mm6_wom2, at: [122, 151], steps: [1, 1]}
+  - {texture: loading_mm6_fireball, at: [219.41, 173.59], to: [450, 183], steps: [2, 18]}
+  - {texture: loading_mm6_dem1, at: [449, 56], steps: [19, 19]}
+  - {texture: loading_mm6_dem2, at: [449, 56], steps: [20, 20]}
 # BModel and BLV faces are drawn from their front side only, as the original engine drew them: back-to-back faces such
 # as ship bulwarks and wagon trims would z-fight otherwise (devdocs/BACK_FACE_CULLING.md, ruling Q16).
 backFaceCulling: original

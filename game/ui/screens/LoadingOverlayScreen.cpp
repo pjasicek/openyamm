@@ -101,6 +101,11 @@ void LoadingOverlayScreen::setProgressPercent(int progressPercent)
     m_progressPercent = std::clamp(progressPercent, 0, 100);
 }
 
+void LoadingOverlayScreen::setProgressLayers(const std::vector<WorldLoadingLayer> &layers)
+{
+    m_progressLayers = layers;
+}
+
 void LoadingOverlayScreen::drawHourglass(const Rect &rect)
 {
     namespace Atlas = RestHourglassAtlas;
@@ -189,6 +194,32 @@ void LoadingOverlayScreen::drawScreen(float deltaSeconds)
     const int filledSteps = m_progressPercent >= 100
         ? ProgressStepCount
         : std::clamp(m_progressPercent / ProgressStepPercent, 0, ProgressStepCount - 1);
+
+    if (!m_progressLayers.empty())
+    {
+        // Layer art is made at its page's resolution, whatever that is: scale it as the page is scaled.
+        const std::optional<TextureSize> pageSize = textureSize(m_backgroundTextureName);
+        const float layerScale = pageSize && pageSize->width > 0.0f
+            ? viewportWidth / pageSize->width : baseScale;
+        for (const WorldLoadingLayer &layer : m_progressLayers)
+        {
+            const std::optional<TextureSize> size = textureSize(layer.texture);
+            if (!size || filledSteps < layer.firstStep || filledSteps > layer.lastStep)
+            {
+                continue;
+            }
+            const float travel = layer.travels
+                ? float(filledSteps - layer.firstStep) / float(layer.lastStep - layer.firstStep) : 0.0f;
+            const float x = layer.x + (layer.toX - layer.x) * travel;
+            const float y = layer.y + (layer.toY - layer.y) * travel;
+            drawTexture(layer.texture, Rect{
+                std::round(viewportX + x * baseScale),
+                std::round(viewportY + y * baseScale),
+                std::round(size->width * layerScale),
+                std::round(size->height * layerScale)});
+        }
+        return;
+    }
 
     if (filledSteps <= 0)
     {

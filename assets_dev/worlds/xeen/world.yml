@@ -100,6 +100,16 @@ idRanges:
 # Decider D-32: big monsters are kept in by low openings (their height), not narrow ones.
 actorMovement:
   levelRadiusLimit: 60
+# D-256 (amends U-11): Xeen has no loading screen of its own and shows MM6's page with its fireball animation, the
+# same block as worlds/mm6/world.yml (positions in the page's 640 x 480 units): change both.
+loadingScreens: [loading_mm6]
+loadingAnimations:
+  loading_mm6:
+  - {texture: loading_mm6_wom1, at: [122, 151], steps: [0, 0]}
+  - {texture: loading_mm6_wom2, at: [122, 151], steps: [1, 1]}
+  - {texture: loading_mm6_fireball, at: [219.41, 173.59], to: [450, 183], steps: [2, 18]}
+  - {texture: loading_mm6_dem1, at: [449, 56], steps: [19, 19]}
+  - {texture: loading_mm6_dem2, at: [449, 56], steps: [20, 20]}
 # U-10 (2026-11-22): Xeen's own town themes on the town districts of the outdoor maps (music/92003 Cloudside towns,
 # 92004 Darkside towns; devdocs/xeen/MUSIC.md). Rectangles from the L4 sketches' town: districts, 512 per cell.
 musicAreas:

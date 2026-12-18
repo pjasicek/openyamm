@@ -11,6 +11,9 @@ actorMovement:
 # Audio setting Map music can repeat it instead.
 music:
   repeat: false
+# MM7's own five loading pages (7load1.pcx-7load5.pcx, restored at 1920 x 1440) instead of the engine's MM8 pages;
+# the loading bar sits in their own slot, as in MM8 (level_generation/ui/loading_hires_20261218/README.md).
+loadingScreens: [loading_mm7_1, loading_mm7_2, loading_mm7_3, loading_mm7_4, loading_mm7_5]
 # BModel and BLV faces are drawn from their front side only, as the original engine drew them: back-to-back faces such
 # as ship bulwarks and wagon trims would z-fight otherwise (devdocs/BACK_FACE_CULLING.md, ruling Q16).
 backFaceCulling: original

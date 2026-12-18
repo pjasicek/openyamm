@@ -175,6 +175,22 @@ struct TableContributionDefinition
     size_t canonicalIdColumn = 0;
 };
 
+// One layer of a loading page's own progress animation (world.yml loadingAnimations), in the page's 640 x 480 units:
+// an icon drawn on the progress steps firstStep..lastStep (0-20, five percent each) at (x, y), or, with a travel,
+// moved in a straight line from (x, y) on firstStep to (toX, toY) on lastStep. The icon is made at its page's
+// resolution and drawn at the page's scale. MM6's page uses it for its fireball, MM9's for its boat.
+struct WorldLoadingLayer
+{
+    std::string texture;
+    float x = 0.0f;
+    float y = 0.0f;
+    float toX = 0.0f;
+    float toY = 0.0f;
+    bool travels = false;
+    int firstStep = 0;
+    int lastStep = 0;
+};
+
 // world.yml completion: the certificate the party receives the first time it finishes the world's story (the qbit is
 // set). A variant whose qbit is set at that moment replaces the headline and ending text (MM7's path of the Dark).
 // With a layout the art is an original game's certificate background (an icon, 640 x 480): the text is centred in
@@ -247,6 +263,9 @@ struct WorldManifest
     std::vector<std::string> loadingScreens;
     // A destination map filename can select its own full-screen loading icon.
     std::unordered_map<std::string, std::string> mapLoadingScreens;
+    // world.yml loadingAnimations: {page: [layer, ...]}, a page that shows its progress with its own layers instead of
+    // the engine's loading bar.
+    std::unordered_map<std::string, std::vector<WorldLoadingLayer>> loadingAnimations;
     WorldCompletionDefinition completion;
     // world.yml ambience: {map file: sound name}, a looping bed under the music on that map, at ambienceVolume. A map
     // may instead list story choices, [{sound, qbit, until_qbit}, ...]: the first whose QBits hold when the map loads

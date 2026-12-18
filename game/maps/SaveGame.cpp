@@ -7606,7 +7606,10 @@ void migrateSharedSaveSlots(const std::filesystem::path &savesDirectory)
     }
 }
 
-std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(const std::filesystem::path &path, std::string &error)
+std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(
+    const std::filesystem::path &path,
+    std::string &error,
+    std::optional<GameSaveData> *pWholeSave)
 {
     std::ifstream input(path, std::ios::binary);
 
@@ -7649,12 +7652,18 @@ std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(const std::filesystem
         }
 
         GameSaveSummary summary;
-        summary.mapFileName = std::move(data->mapFileName);
+        summary.mapFileName = data->mapFileName;
         summary.savedGameMinutes = data->savedGameMinutes;
-        summary.ruleset = std::move(data->ruleset);
-        summary.saveName = std::move(data->saveName);
-        summary.previewBmp = std::move(data->previewBmp);
+        summary.ruleset = data->ruleset;
+        summary.saveName = data->saveName;
+        summary.previewBmp = data->previewBmp;
         summary.playthrough = savePlaythroughInfo(*data);
+
+        if (pWholeSave != nullptr)
+        {
+            *pWholeSave = std::move(data);
+        }
+
         return summary;
     }
 

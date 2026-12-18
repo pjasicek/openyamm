@@ -343,7 +343,9 @@ private:
     void beginLoadingOverlay(
         LoadingOverlayScreen::Presentation presentation = LoadingOverlayScreen::Presentation::Fullscreen,
         const std::string &mapFileName = {});
-    std::vector<std::string> loadingPagesForMap(const std::string &mapFileName, bool includeFallbackPages);
+    // The destination's loading pages, and in animations the layers of the pages that animate their own progress.
+    std::vector<std::string> loadingPagesForMap(const std::string &mapFileName, bool includeFallbackPages,
+        std::unordered_map<std::string, std::vector<WorldLoadingLayer>> &animations);
     void drawLoadingOverlay();
     uint32_t renderLoadingOverlayProgress(int progressPercent);
     void prepareGameplayRendering();
