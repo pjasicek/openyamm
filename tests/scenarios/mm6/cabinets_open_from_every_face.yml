@@ -1,0 +1,64 @@
+# Discord reports 2026-12-18: a cabinet in Snergle's Iron Mines named its chest but no click opened it, and another
+# answered on its sides only. The original MM6 faces lack the Clickable flag (6d09 event 31, 6d10 event 37) or the
+# event (6d09 face 2214, event 77's front); the scenes' face_attribute_overrides give them both.
+id: mm6.cabinets_open_from_every_face
+title: "Snergle's Iron Mines and Dragoons' Keep: cabinets open from the faces the original data left dead"
+world: mm6
+mode: faithful
+tags: [mm6, chests, maps, regression]
+steps:
+  - new_game_flow: {start_map: 6d09.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - clear_hostiles: {radius: 30000}
+  # Event 31, its front (face 1416), then its side (face 1417).
+  - set_pose: {map: 6d09.blv, x: 2330, y: -1664, z: 1, yaw: 3.1416, pitch_degrees: -30}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: &open_cabinet_31
+      source: |
+        assert(hover() == 'Cabinet', 'before the cabinet: [' .. hover() .. ']')
+        -- A trap may go off and leave the chest shut: the next use opens it.
+        for _ = 1, 4 do
+          local activated, event = interact()
+          assert(activated and event == 31, 'use: ' .. tostring(activated) .. ', event ' .. tostring(event))
+          wait(0.5)
+          if take_chest() then break end
+        end
+  - assert: {chest_view: {open: true, chest_id: 5}}
+  - play_lua: {source: "close()"}
+  - set_pose: {map: 6d09.blv, x: 2112, y: -1950, z: 1, yaw: 1.5708, pitch_degrees: -30}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: *open_cabinet_31
+  - assert: {chest_view: {open: true, chest_id: 5}}
+  - play_lua: {source: "close()"}
+  # Event 77's front (face 2214).
+  - set_pose: {map: 6d09.blv, x: 13850, y: 3200, z: -511, yaw: 0, pitch_degrees: 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(hover() == 'Cabinet', 'before the tall cabinet: [' .. hover() .. ']')
+        for _ = 1, 4 do
+          local activated, event = interact()
+          assert(activated and event == 77, 'use: ' .. tostring(activated) .. ', event ' .. tostring(event))
+          wait(0.5)
+          if take_chest() then break end
+        end
+  - assert: {chest_view: {open: true, chest_id: 12}}
+  - play_lua: {source: "close()"}
+  # Dragoons' Keep (6d10), event 37, its front (face 901).
+  - load_map: {map: 6d10.blv}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - clear_hostiles: {radius: 30000}
+  - set_pose: {map: 6d10.blv, x: 2688, y: 480, z: 257, yaw: -1.5708, pitch_degrees: -5}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(hover() == 'Cabinet', 'before the cabinet in 6d10: [' .. hover() .. ']')
+        for _ = 1, 4 do
+          local activated, event = interact()
+          assert(activated and event == 37, 'use: ' .. tostring(activated) .. ', event ' .. tostring(event))
+          wait(0.5)
+          if take_chest() then break end
+        end
+  - assert: {chest_view: {open: true, chest_id: 7}}
