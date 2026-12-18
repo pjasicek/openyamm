@@ -1,0 +1,17 @@
+id: rulesets.doomfall_powers_indoor
+title: Standard's Doomfall Blinker reaches the party inside a temple
+world: mm8
+mode: faithful
+tags: [rulesets, doomfall, mm8]
+steps:
+  - new_game_flow:
+      start_map: d05.blv
+      ruleset: standard:bosses_rare
+  - damage_actor: {all: true, amount: 1000000}
+  - set_pose: {map: d05.blv, x: 2500, y: 2460, z: -1056, yaw_degrees: 0}
+  - advance_runtime: {seconds: 0.5}
+  # Held in its place 1000 units away, so that only the blink brings it to the party.
+  - spawn_actor: {monster_id: 96, x: 3500, y: 2460, z: -1056, boss_affix: 66}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: last, near: {x: 2700, y: 2460, max_distance: 300}}}

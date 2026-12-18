@@ -14,6 +14,9 @@ struct MapMonsterPlacement;
 struct MonsterDamageHit;
 struct GameplayBolsterRuntimeContext;
 struct GameplayMonsterBolsterResult;
+struct GameplayRuntimeActorState;
+struct GameplayWorldPoint;
+class IGameplayWorldRuntime;
 class RandomStream;
 
 // MAW's boss affixes in its SkillList order (zzMaw-Monsters.lua); stored on the actor as ActorRulesetFacts::bossAffix.
@@ -50,6 +53,8 @@ enum class MawBossAffix : uint8_t
 };
 
 std::string mawBossAffixName(MawBossAffix affix);
+// The English name of any stored boss affix, MAW's or Doomfall's (DoomfallAffixes.h); empty for none.
+std::string bossAffixName(uint8_t bossAffix);
 // The affix a boss fights with: a Cryptic boss's hidden one, otherwise its own (MAW's getBossSkill).
 MawBossAffix mawBossEffectAffix(const ActorRulesetFacts &facts);
 // Whether a monster's boss affix includes this one: the affix it fights with, and for an Omnipotent boss each of the
@@ -91,12 +96,16 @@ constexpr bool omnipotentCovers(MawBossAffix affix)
     return affix != MawBossAffix::None && affix < MawBossAffix::Broodlord;
 }
 
-// Standard and MAW use the same draws. Beyond Madness rolls special bosses itself with bad-luck protection.
+// The affix and multipliers of a MAW boss; Standard forces a Doomfall affix and takes the multipliers. Beyond Madness
+// rolls special bosses itself with bad-luck protection.
 void rollBossAffix(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix, int baseLevel, bool austerity,
     double chances, RandomStream &affix);
 bool skilledTargetDodges(const ActorRulesetFacts &target, std::mt19937 &rng);
 void applyAdamantite(MonsterDamageHit &hit);
 
+// A boss calls an A (75 %) or B row of its family halfway to the party it fights.
+void summonBossFamilyMember(IGameplayWorldRuntime &world, const GameplayRuntimeActorState &summonerState,
+    const GameplayWorldPoint &partyFeet, std::mt19937 &rng);
 void applyBossAbilities(GameplayMonsterBolsterResult &result, const ActorRulesetFacts &facts);
 std::vector<size_t> doomfallBosses(const GameplayBolsterRuntimeContext &context,
     const std::vector<MapMonsterPlacement> &monsters, uint8_t setting, uint64_t seed, double density = 1);

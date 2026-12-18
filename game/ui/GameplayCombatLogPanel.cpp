@@ -165,6 +165,7 @@ std::string stageName(const std::string &stage)
         {"damage-recompute", Engine::trNoop("Monster damage")},
         {"damage-taken-stacks", Engine::trNoop("Spear stacks")},
         {"boss-affixes", Engine::trNoop("Boss affix")},
+        {"boss-wards", Engine::trNoop("Boss affix")},
         {"map-affixes", Engine::trNoop("Dimension affix")},
         {"map-energy", Engine::trNoop("Energy shield")},
         {"legendary-blows", Engine::trNoop("Legendary")},

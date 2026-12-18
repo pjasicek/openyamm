@@ -28,7 +28,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 234;
+constexpr uint32_t SaveVersion = 235;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -451,6 +451,8 @@ constexpr uint32_t SaveVersionIceBlastShards = 233;
 // A party holds six members: the character buffs have a row for the sixth.
 constexpr uint32_t SaveVersionPartyOfSix = 234;
 constexpr size_t PartyOfFiveBuffRows = 5;
+// A Doomfall boss counts the uses of a power it has only so many times (ActorRulesetFacts::bossPowerUses).
+constexpr uint32_t SaveVersionBossPowerUses = 235;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -1248,6 +1250,7 @@ void writeValue(BinaryWriter &writer, const ActorRulesetFacts &value)
     writeValue(writer, value.crypticAffix);
     writeValue(writer, value.exposedPercent);
     writeValue(writer, value.exposedUntilGameMinutes);
+    writeValue(writer, value.bossPowerUses);
 }
 
 bool readValue(BinaryReader &reader, ActorRulesetFacts &value)
@@ -1280,7 +1283,8 @@ bool readValue(BinaryReader &reader, ActorRulesetFacts &value)
             && (reader.version() < SaveVersionRegeneratingHits || readValue(reader, value.regeneratingDamage))
             && (reader.version() < SaveVersionCrypticBossAffix || readValue(reader, value.crypticAffix))
             && (reader.version() < SaveVersionSoloArchetypes
-                || (readValue(reader, value.exposedPercent) && readValue(reader, value.exposedUntilGameMinutes))));
+                || (readValue(reader, value.exposedPercent) && readValue(reader, value.exposedUntilGameMinutes)))
+            && (reader.version() < SaveVersionBossPowerUses || readValue(reader, value.bossPowerUses)));
 
     if (read && reader.version() < SaveVersionRegeneratingDamage)
     {

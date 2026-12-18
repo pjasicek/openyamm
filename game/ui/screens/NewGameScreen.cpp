@@ -2261,7 +2261,7 @@ void NewGameScreen::drawDoomfall()
 
     slider("doomfall-bosses", Engine::tr("Bosses"), options.bosses, 5, doomfallBossesName);
     describe(m_ruleset.isStandard()
-                 ? Engine::tr("Give some enemies MAW boss abilities. Rare Omnipotent bosses have several.")
+                 ? Engine::tr("Give some enemies Doomfall boss powers. Elite bosses have several.")
                  : Engine::tr("Adjust the number of bosses. Off keeps MAW's own boss rules."));
 
     const Rect row = rulesRect("RulesetRulesDetail", y);

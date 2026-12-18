@@ -1,5 +1,5 @@
 id: rulesets.doomfall_bosses
-title: Doomfall uses MAW powers in Standard and enables map bosses below MAW difficulty
+title: Standard's bosses have Doomfall's powers, MAW's keep their own, below MAW difficulty too
 world: mm6
 mode: faithful
 tags: [rulesets, doomfall, maw]
@@ -9,6 +9,17 @@ steps:
       ruleset: standard:bosses_many
   - assert:
       actor_count: {boss: true, min: 1}
+  # A Clayey boss (68) bursts into five weaker ones of its family when it dies.
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 0.5}
+  - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 68}
+  - assert:
+      actor_count: {name: Clayey Mercenary Captain, boss: true, min: 1, max: 1}
+  - advance_runtime: {seconds: 0.5}
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - advance_runtime: {seconds: 0.6}
+  - assert: {actor_count: {boss: false, near: [0, 0, 100000], min: 5}}
+  # A Broodlord (15) of a game from before Standard had Doomfall's powers still hatches.
   - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 15}
   - assert:
       actor_count: {name: Broodlord Mercenary Captain, boss: true, min: 1}
@@ -22,7 +33,7 @@ steps:
   - advance_runtime: {seconds: 0.3}
   - assert: {actor_count: {monster_id: 194, boss: true, min: 3}}
   - load_map: {map: 6d01.blv}
-  - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 13}
+  - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 100}
   - assert:
       actor_count: {name: Swift Mercenary Captain, boss: true, min: 1}
   - damage_actor: {actor_index: last, amount: 40}

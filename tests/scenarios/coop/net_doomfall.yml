@@ -1,5 +1,5 @@
 id: coop.net_doomfall
-title: A Standard guest sees the host's Doomfall monsters and their shared MAW boss powers
+title: A Standard guest sees the host's Doomfall monsters and bosses, and their auras reach its own party
 world: mm8
 mode: faithful
 tags: [coop, doomfall, regression]
@@ -23,7 +23,19 @@ steps:
   - advance_runtime: {seconds: 1}
   - assert: {actor_visible: {actor_index: last, current_hp: 40, max_hp: 40}}
     game: guest
-  - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 13}
+  - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 100}
   - advance_runtime: {seconds: 1}
   - assert: {actor_count: {name: Swift Mercenary Captain, boss: true, min: 1}}
     game: guest
+  # A Leecher (78) 450 units from the guest and 2300 from the host drains the guest alone.
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop pose 1 3656 4950 545", expect_contains: "player 1 at 3656"}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "coop mark 1"}
+  - console: {line: "coop mark 0"}
+  - spawn_actor: {monster_id: 181, x: 3656, y: 5400, z: 545, boss_affix: 78}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 3}
+  - console: {line: "coop check 1 hp_lost > 0"}
+  - console: {line: "coop check 0 hp_lost <= 0"}

@@ -5,6 +5,7 @@
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/party/Party.h"
 #include "game/rules/BossAffixes.h"
+#include "game/rules/DoomfallAffixes.h"
 #include "game/rules/RandomStreams.h"
 #include "game/tables/MapStats.h"
 
@@ -235,11 +236,22 @@ std::optional<RulesTopicReply> MonsterRules::rulesTopic(
 
 void MonsterRules::updateMonsters(IGameplayWorldRuntime &world, float deltaSeconds) const
 {
-    if (world.party() != nullptr && world.party()->doomfall().bosses != 0)
+    if (world.party() == nullptr)
+    {
+        return;
+    }
+
+    const bool bosses = world.party()->doomfall().bosses != 0;
+
+    if (bosses)
     {
         world.bossRuntime().updateHatching(world, randomNameKey(world.mapName()));
         world.bossRuntime().updateAuras(world, deltaSeconds);
+        world.bossRuntime().updateDoomfall(world, deltaSeconds);
     }
+
+    // Also back to full speed when the bosses are switched off beside a Mudguard.
+    world.party()->setRulesMovementMultiplier(bosses && world.bossRuntime().mudNearby() ? 0.5f : 1.0f);
 }
 
 std::vector<std::pair<std::string, std::string>> MonsterRules::liveMapInstances() const
@@ -485,7 +497,7 @@ void MonsterRules::mapLoaded(const std::string &, bool) const
 std::string MonsterRules::actorDisplayName(const ActorRulesetFacts &facts, const std::string &name) const
 {
     const std::string named =
-        facts.bossAffix != 0 ? mawBossAffixName(MawBossAffix(facts.bossAffix)) + " " + name : name;
+        facts.bossAffix != 0 ? bossAffixName(facts.bossAffix) + " " + name : name;
     return facts.risen ? "Resurrected " + named : named;
 }
 
@@ -497,7 +509,10 @@ float MonsterRules::actorDrawScale(const ActorRulesetFacts &facts, bool indoor) 
     }
 
     const float scale = indoor ? 1.4f : 2.0f;
-    return facts.bossAffix == uint8_t(MawBossAffix::Omnipotent) ? scale + (scale - 1) * 0.5f : scale;
+    const DoomfallAffixEntry *pDoomfall = findDoomfallAffix(facts.bossAffix);
+    const bool larger = facts.bossAffix == uint8_t(MawBossAffix::Omnipotent)
+        || (pDoomfall != nullptr && pDoomfall->elite());
+    return larger ? scale + (scale - 1) * 0.5f : scale;
 }
 
 std::vector<std::string> MonsterRules::actorBadges(const ActorRulesetFacts &facts) const
@@ -507,15 +522,22 @@ std::vector<std::string> MonsterRules::actorBadges(const ActorRulesetFacts &fact
         return {};
     }
 
-    // The special bosses show the skull alone, and so do the later affixes, which have no badge art yet.
-    if (!omnipotentCovers(MawBossAffix(facts.bossAffix)))
+    // The special bosses and the elites show the skull alone, and so do the affixes without badge art: the art is for
+    // MAW's first fourteen, and for Doomfall's powers of the same name.
+    const std::string name = bossAffixName(facts.bossAffix);
+
+    for (uint8_t affix = 1; omnipotentCovers(MawBossAffix(affix)); ++affix)
     {
-        return {"maw_boss_skull"};
+        if (mawBossAffixName(MawBossAffix(affix)) == name)
+        {
+            std::string icon = name;
+            std::transform(
+                icon.begin(), icon.end(), icon.begin(), [](unsigned char c) { return char(std::tolower(c)); });
+            return {"maw_boss_skull", "maw_boss_" + icon};
+        }
     }
 
-    std::string affix = mawBossAffixName(MawBossAffix(facts.bossAffix));
-    std::transform(affix.begin(), affix.end(), affix.begin(), [](unsigned char c) { return char(std::tolower(c)); });
-    return {"maw_boss_skull", "maw_boss_" + affix};
+    return {"maw_boss_skull"};
 }
 
 std::vector<std::string> healthBarBadges(const MonsterRules &rules, const ActorRulesetFacts &facts, bool bossModifier)
@@ -532,13 +554,20 @@ std::vector<std::string> healthBarBadges(const MonsterRules &rules, const ActorR
 
 bool MonsterRules::makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix) const
 {
-    if (forcedAffix > uint8_t(MawBossAffix::Skilled))
+    // A MAW affix is only ever asked for: the Broodlings of a boss from before Standard rolled Doomfall's.
+    if (forcedAffix > uint8_t(MawBossAffix::Skilled) && findDoomfallAffix(forcedAffix) == nullptr)
     {
         return false;
     }
 
     RandomStream affix(randomStreamKey(seed, RandomDomain::BossAffix));
-    rollBossAffix(facts, seed, forcedAffix, facts.level, false, 1, affix);
+    const uint8_t chosen = forcedAffix != 0 ? forcedAffix : uint8_t(rollDoomfallAffix(affix));
+    rollBossAffix(facts, seed, chosen, facts.level, false, 0, affix);
+
+    if (const DoomfallAffixEntry *pDoomfall = findDoomfallAffix(chosen))
+    {
+        facts.bossHealthMultiplier *= pDoomfall->healthMultiplier;
+    }
     return true;
 }
 

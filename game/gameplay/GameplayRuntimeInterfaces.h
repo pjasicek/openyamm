@@ -2030,6 +2030,16 @@ public:
         (void)actorIndex;
         return false;
     }
+    // Blinks the actor to this spot, facing the party it fights (Doomfall's Blinker and Void Stalker bosses), with the
+    // default blink's look; false when it cannot act or does not fit there. The host's map only.
+    virtual bool blinkActorTo(size_t actorIndex, float x, float y, float maxHeightChange)
+    {
+        (void)actorIndex;
+        (void)x;
+        (void)y;
+        (void)maxHeightChange;
+        return false;
+    }
     // An actor script's self:suspendShield / self:restoreShield: its energy shield down without regeneration for the
     // seconds (negative: until restored), or regenerating again. False without a shield.
     virtual bool suspendActorShield(size_t actorIndex, float seconds)

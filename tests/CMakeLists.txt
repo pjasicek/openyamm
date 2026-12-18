@@ -71,6 +71,7 @@ add_executable(openyamm_unit_tests
     MawSync37601b87CrowdControlTests.cpp
     MawSync37601b87RepairIdentifyTests.cpp
     MawSync37601b87SpellstrikeTests.cpp
+    DoomfallAffixTests.cpp
     MawBossAffixTests.cpp
     MawSpellClassTests.cpp
     MawAuraReportTests.cpp
@@ -458,6 +459,8 @@ add_executable(openyamm_unit_tests
     ../game/tables/PotionEffectTable.cpp
     ../game/rules/BossAffixes.cpp
     ../game/rules/BossRuntime.cpp
+    ../game/rules/DoomfallAffixes.cpp
+    ../game/rules/DoomfallBossRuntime.cpp
     ../game/rules/CombatRules.cpp
     ../game/rules/ArcaneSpellRules.cpp
     ../game/rules/SummoningSpellRules.cpp

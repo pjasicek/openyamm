@@ -1387,7 +1387,7 @@ void MainMenuScreen::drawMutators()
         "alegreya_semibold", 12, Muted);
     slider(195, "doomfall-bosses", Engine::tr("Bosses"), draft.bosses, 5, doomfallBossesName);
     textInRect(at(25, 225, 612, 29), m_currentGame->selection.isStandard()
-        ? Engine::tr("Give some enemies MAW boss abilities. Rare Omnipotent bosses have several.")
+        ? Engine::tr("Give some enemies Doomfall boss powers. Elite bosses have several.")
         : Engine::tr("Adjust the number of bosses. Off keeps MAW's own boss rules."), "alegreya_semibold", 12, Muted);
     drawSolidRect(at(24, 255, 613, 0.6f), 0xff3d5163u);
     textInRect(at(25, 261, 494, 25), Engine::tr("Scale XP and gold with density"), "fondamento", 14, Gold);

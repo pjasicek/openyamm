@@ -245,6 +245,8 @@ add_library(openyamm_game STATIC
     tables/PotionEffectTable.cpp
     rules/BossAffixes.cpp
     rules/BossRuntime.cpp
+    rules/DoomfallAffixes.cpp
+    rules/DoomfallBossRuntime.cpp
     rules/CombatRules.cpp
     rules/SummoningSpellRules.cpp
     rules/ArcaneSpellRules.cpp

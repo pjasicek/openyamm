@@ -115,20 +115,52 @@ Under MAW this replaces the normal frequency and also works on Easy and Normal. 
 then choose among the remaining eligible rows. Scripted actors, named NPCs, quest targets and protected actors
 stay out of the draw.
 
-Both rulesets use MAW’s 18 regular powers and the Broodlord, Broodling and Omnipotent special bosses.
-`game/rules/BossAffixes.cpp` owns the rolls and shared powers, `BossRuntime.cpp` handles healing, auras and hatching.
-`ActorRulesetFacts` keeps the affix, hidden Cryptic power and rolled multipliers in saves and replicas.
+MAW keeps its own 18 regular powers and the Broodlord, Broodling and Omnipotent special bosses
+(`game/rules/BossAffixes.cpp`, `BossRuntime.cpp`). Standard rolls only Doomfall’s powers (below); a boss saved in an
+older Standard game keeps the MAW power it had until its map refills. `ActorRulesetFacts` keeps the affix, hidden
+Cryptic power, rolled multipliers and a limited power’s uses in saves and replicas.
 The name, skull, available affix icons and draw scale are shared. Standard keeps its own combat and progression,
 with double kill XP, triple gold dice and a guaranteed equipment roll one tier above the map, capped at six.
 MAW keeps its own level, damage, loot and challenge rules.
 
+### Standard’s boss powers
+
+The 43 working affixes of Doomfall 5.4 and its 12 elite combinations, rebuilt in `game/rules/DoomfallAffixes.cpp`
+(rolls, blows, wards) and `DoomfallBossRuntime.cpp` (auras and timed powers). 15 % of the bosses are elites, each as
+likely; the others draw one power, Stinky a tenth as often. The affixes the mod switches off (Adamantite, Chieftain,
+Pain Diffuser, Shell Guardian, Veilmaster, Woundweaver, Wrath Animator) are left out. Forced ids (`boss_affix`) are
+the `DoomfallAffix` values, 64 up, elites 128 up.
+
+| Kind | Powers |
+| --- | --- |
+| A blow’s condition | Enfeebler weak, Morpheus asleep, Terror afraid, Brewmaster drunk, Horror insane, Venomous severe poison, Plagueborn severe disease; at 50 % Paralyser, Petrifier, Voodoo (zombie) |
+| Harder blows | Bleeder +10 % of the victim’s full health; Smasher 33 % for three times; Berserker up to 2.5 times and 1.25 times faster below 30 % health; Punisher eradicates a member at 30 % health or less (physical) |
+| Draining blows | Lifedrinker heals 7 %; Mana Vampire empties spell points; Souldrinker ages by a year |
+| Wards | Thorn and Reflecting return physical or other damage; Stormshell takes physical alone; Diamondskin takes 2.2 × level^1.05 less physical, at least 45 %; Elusive parries 33 % |
+| Moves the party | Puller, Ironram (away), Skyshaker (up), Swapper (50 %, and shuffles up to three pairs of monsters) |
+| Auras | Shadow ends light and Wizard Eye, Watcher Invisibility, Grounder Fly, Demoralizer Bless and Heroism; Leecher and Mana Leecher drain; Mudguard halves the party’s speed; Immolator burns 10 % every 10 s; Stinky sickens |
+| On its own | Regenerating 2 % a second, less by level; Healer 25 % (six times) or a boss near it 30 %, every 25 s; Survivor whole again once, 10 s after falling to 30 %; Clayey buds at 80/60/40/20 % and five at death; Blinker every 5 s in front, Void Stalker every 3 s behind with a stab; Summoner; Swift |
+
+Where this differs from the mod:
+
+- Its cooldowns are written in seconds but count game seconds, 30 to a real one, so most of them hardly exist. The
+  cooldowns here are the written numbers in real seconds. Blinker and Void Stalker keep the pace they have in play
+  (150 and 90 game seconds), and so do the leeches.
+- Regenerating would restore 15 % a real second in the mod; here 2 %.
+- A Void Stalker’s stab is twice its blow’s average; the mod’s 24 × level kills any Standard character.
+- Bleeder counts once (the mod adds it twice), Ironram throws straight away from the boss (the mod is 90° off) and
+  Plagueborn gives disease (the mod poisons).
+- A Clayey’s buds are worth their normal experience (the mod: 60 %).
+
 ### Checks
+
+- `tests/DoomfallAffixTests.cpp` covers the rolls, every blow, ward, aura and timed power.
 
 - `tests/scenarios/rulesets/doomfall_mutators.yml` covers changing existing games, old populations, saves and refills.
 
 - `tests/scenarios/rulesets/doomfall.yml` covers both rulesets, HP, changes in MAW difficulty, loading and defaults.
 - `doomfall_hive.yml` checks the Hive’s Devil Master and MAW’s capped kill XP with and without Doom.
-- `doomfall_bosses.yml` and `doomfall_world_bosses.yml` exercise shared affixes, hatching and world-specific monsters.
+- `doomfall_bosses.yml` and `doomfall_world_bosses.yml` exercise both rulesets’ powers, hatching and world-specific monsters.
 - `doomfall_density.yml` covers all six worlds, both rulesets and a save across a new game.
-- `tests/scenarios/coop/net_doomfall.yml` checks mismatched settings, a matching guest, health and boss identity.
+- `tests/scenarios/coop/net_doomfall.yml` checks mismatched settings, a matching guest, health, boss identity and a Leecher’s reach.
 - Unit and runtime cases matching `*Doomfall*` cover selection, scaling, rewards, placement and party creation.

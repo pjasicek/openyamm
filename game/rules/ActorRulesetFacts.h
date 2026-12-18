@@ -46,6 +46,9 @@ struct ActorRulesetFacts
     // A Cryptic boss's hidden affix, the one it fights with (MAW's bossData Skills); 0 for every other boss, whose
     // bossAffix is its own.
     uint8_t crypticAffix = 0;
+    // How often a Doomfall boss used a power it has only so many times (DoomfallAffixes.h): a Clayey's buds, a Healer's
+    // own heals, a Survivor's recovery. No boss has two of them.
+    uint8_t bossPowerUses = 0;
 
     bool empty() const
     {

@@ -69,6 +69,7 @@
 #include "game/party/SpellIds.h"
 #include "game/party/SpellSchool.h"
 #include "game/rules/ArcaneSpellRules.h"
+#include "game/rules/DoomfallAffixes.h"
 #include "game/rules/SummoningSpellRules.h"
 #include "game/rules/GameRules.h"
 #include "game/tables/ObjectTable.h"
@@ -13391,7 +13392,9 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
             facts.stats.moveSpeed,
             pStats->speed,
             aiState.spellEffects.slowMoveMultiplier * aiState.spellEffects.moveSlowMultiplier,
-            aiState.spellEffects.darkGraspRemainingSeconds > 0.0f);
+            aiState.spellEffects.darkGraspRemainingSeconds > 0.0f)
+        * (aiState.bolster ? doomfallMoveSpeedFactor(actor.rulesetFacts, actor.hp, aiState.bolster->maxHp)
+                           : 1.0f);
     facts.movement.distanceToParty =
         length2d(partyFacts.position.x - aiState.preciseX, partyFacts.position.y - aiState.preciseY);
     facts.movement.edgeDistanceToParty =
@@ -15469,6 +15472,45 @@ bool IndoorWorldRuntime::blinkActor(size_t actorIndex)
     const bool blinked = blinkMapActor(request);
     m_actorModifiers.finishBlink(request, blinked);
     return blinked;
+}
+
+bool IndoorWorldRuntime::blinkActorTo(size_t actorIndex, float x, float y, float maxHeightChange)
+{
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (m_replica || pMapDeltaData == nullptr || actorIndex >= m_mapActorAiStates.size()
+        || actorIndex >= pMapDeltaData->actors.size() || pMapDeltaData->actors[actorIndex].hp <= 0)
+    {
+        return false;
+    }
+
+    const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+
+    if (aiState.motionState == ActorAiMotionState::Stunned || aiState.motionState == ActorAiMotionState::Dying
+        || aiState.motionState == ActorAiMotionState::Dead || aiState.spellEffects.paralyzeRemainingSeconds > 0.0f
+        || actorTimeStopped(actorIndex))
+    {
+        return false;
+    }
+
+    const float halfHeight = static_cast<float>(aiState.collisionHeight) * 0.5f;
+    const std::array<float, 3> from = {aiState.preciseX, aiState.preciseY, aiState.preciseZ + halfHeight};
+    const ActorPartyBody threat = actorPartyBody(aiState.partyPlayer);
+
+    if (!blinkMapActorTo(actorIndex, x, y, maxHeightChange,
+            std::array<float, 3>{threat.x, threat.y, threat.footZ + PartyTargetHeightOffset}))
+    {
+        return false;
+    }
+
+    if (EventRuntimeState *pEventRuntimeState = eventRuntimeState())
+    {
+        const MapActorAiState &moved = m_mapActorAiStates[actorIndex];
+        GameplayActorModifiers::queueBlinkPresentation(*pEventRuntimeState, GameplayActorModifiers::defaultBlink(),
+            from, {moved.preciseX, moved.preciseY, moved.preciseZ + halfHeight});
+    }
+
+    return true;
 }
 
 void IndoorWorldRuntime::updateActorCharges(float deltaSeconds)

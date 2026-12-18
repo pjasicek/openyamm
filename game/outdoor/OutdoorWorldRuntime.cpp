@@ -58,6 +58,7 @@
 #include "game/party/SpellIds.h"
 #include "game/party/SpellSchool.h"
 #include "game/rules/ArcaneSpellRules.h"
+#include "game/rules/DoomfallAffixes.h"
 #include "game/rules/SummoningSpellRules.h"
 #include "game/rules/GameRules.h"
 #include "game/audio/SoundIds.h"
@@ -8472,6 +8473,41 @@ bool OutdoorWorldRuntime::blinkActor(size_t actorIndex)
     return blinked;
 }
 
+bool OutdoorWorldRuntime::blinkActorTo(size_t actorIndex, float x, float y, float maxHeightChange)
+{
+    if (m_replica || actorIndex >= m_mapActors.size())
+    {
+        return false;
+    }
+
+    const MapActorState &actor = m_mapActors[actorIndex];
+
+    if (isActorUnavailableForCombat(actor) || actor.currentHp <= 0 || actor.aiState == ActorAiState::Stunned
+        || actor.paralyzeRemainingSeconds > 0.0f || actorTimeStopped(actor))
+    {
+        return false;
+    }
+
+    const float halfHeight = static_cast<float>(actor.height) * 0.5f;
+    const std::array<float, 3> from = {actor.preciseX, actor.preciseY, actor.preciseZ + halfHeight};
+    const ActorPartyBody threat = actorPartyBody(actor);
+
+    if (!blinkMapActorTo(actorIndex, x, y, maxHeightChange,
+            std::array<float, 3>{threat.x, threat.y, threat.footZ + PartyTargetHeightOffset}))
+    {
+        return false;
+    }
+
+    if (m_eventRuntimeState)
+    {
+        const MapActorState &moved = m_mapActors[actorIndex];
+        GameplayActorModifiers::queueBlinkPresentation(*m_eventRuntimeState, GameplayActorModifiers::defaultBlink(),
+            from, {moved.preciseX, moved.preciseY, moved.preciseZ + halfHeight});
+    }
+
+    return true;
+}
+
 void OutdoorWorldRuntime::updateActorCharges(float deltaSeconds)
 {
     if (!m_actorModifiers.chargeActive() && !m_actorModifiers.frenzyActive())
@@ -11956,7 +11992,8 @@ std::optional<ActorAiFacts> OutdoorWorldRuntime::collectOutdoorActorAiFacts(
                 facts.stats.moveSpeed,
                 pStats->speed,
                 actor.slowMoveMultiplier * actor.moveSlowMultiplier,
-                actor.darkGraspRemainingSeconds > 0.0f);
+                actor.darkGraspRemainingSeconds > 0.0f)
+            * doomfallMoveSpeedFactor(actor.rulesetFacts, actor.currentHp, actor.maxHp);
     }
     facts.movement.distanceToParty = length2d(partyX - actor.preciseX, partyY - actor.preciseY);
     facts.movement.edgeDistanceToParty =

@@ -688,6 +688,7 @@ public:
     bool debugFireActorProjectileAtParty(size_t actorIndex, GameplayActorAttackAbility ability, int damage) override;
     bool debugDamageActorUnattributed(size_t actorIndex, int damage) override;
     bool blinkActor(size_t actorIndex) override;
+    bool blinkActorTo(size_t actorIndex, float x, float y, float maxHeightChange) override;
     bool suspendActorShield(size_t actorIndex, float seconds) override;
     bool restoreActorShield(size_t actorIndex) override;
     bool swapActorPlaces(size_t actorIndex, std::optional<size_t> otherActorIndex) override;

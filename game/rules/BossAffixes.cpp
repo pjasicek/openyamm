@@ -2,6 +2,7 @@
 
 #include "engine/Localization.h"
 #include "game/rules/CombatRules.h"
+#include "game/rules/DoomfallAffixes.h"
 #include "game/rules/DoomfallEligibility.h"
 #include "game/rules/MonsterRules.h"
 #include "game/rules/RandomStreams.h"
@@ -40,6 +41,12 @@ std::string mawBossAffixName(MawBossAffix affix)
         Engine::trcNoop("monster affix", "Skilled"),
     };
     return size_t(affix) < Names.size() ? std::string(Names[size_t(affix)]) : std::string();
+}
+
+std::string bossAffixName(uint8_t bossAffix)
+{
+    const DoomfallAffixEntry *pDoomfall = findDoomfallAffix(bossAffix);
+    return pDoomfall != nullptr ? std::string(pDoomfall->name) : mawBossAffixName(MawBossAffix(bossAffix));
 }
 
 MawBossAffix mawBossEffectAffix(const ActorRulesetFacts &facts)
@@ -148,6 +155,8 @@ void applyBossAbilities(GameplayMonsterBolsterResult &result, const ActorRuleset
     {
         result.moveSpeed = uint16_t(std::min(3 * int(result.moveSpeed), 65535));
     }
+
+    result.moveSpeed = doomfallBaseMoveSpeed(facts, uint16_t(result.moveSpeed));
 
     // A boss's first spell is cast at its skill times the boss's damage multiplier (generateBoss, MON:3074-3075).
     if (facts.bossAffix != 0 && result.spell1SkillLevel > 0)

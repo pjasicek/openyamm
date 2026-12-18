@@ -7,6 +7,7 @@
 #include "game/party/SpellIds.h"
 #include "game/rules/CombatRules.h"
 #include "game/rules/CorpseLoot.h"
+#include "game/rules/DoomfallAffixes.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/MonsterRules.h"
 #include "game/rules/SpellRules.h"
@@ -122,7 +123,7 @@ TEST_CASE("Doomfall chooses eligible Standard bosses by visit seed even without 
     CHECK(facts != first);
 }
 
-TEST_CASE("Standard Doomfall uses MAW affixes, keeps their rolls on resolve and rewards bosses once")
+TEST_CASE("Standard Doomfall bosses keep their rolls on resolve and reward once, and older MAW ones their powers")
 {
     const GameRules &rules = standardGameRules();
     MonsterTable::MonsterStatsEntry stats;
@@ -133,10 +134,10 @@ TEST_CASE("Standard Doomfall uses MAW affixes, keeps their rolls on resolve and 
     stats.loot.goldDiceSides = 6;
     ActorRulesetFacts facts;
     facts.level = stats.level = 24;
-    REQUIRE(rules.monsters.makeBoss(facts, 77, uint8_t(MawBossAffix::Swift)));
+    REQUIRE(rules.monsters.makeBoss(facts, 77, uint8_t(DoomfallAffix::Swift)));
     const GameplayMonsterBolsterResult first =
         rules.monsters.resolveMonster({.pExistingFacts = &facts}, stats, nullptr);
-    CHECK_EQ(first.moveSpeed, 900);
+    CHECK_EQ(first.moveSpeed, 525);
     CHECK_GT(first.maxHp, stats.hitPoints * 2);
     CHECK_EQ(first.maxHp, first.rulesetFacts.maxHp);
     CHECK_EQ(first.rewardMultiplier, 1.0f);
@@ -206,6 +207,10 @@ TEST_CASE("MAW's later affixes are rolled, named, and not part of an Omnipotent 
         // Only a Cryptic boss carries a hidden affix.
         CHECK_EQ(facts.crypticAffix != 0, facts.bossAffix == uint8_t(MawBossAffix::Cryptic));
     }
+
+    // Doomfall's affixes are Standard's alone.
+    CHECK(std::none_of(rolled.begin(), rolled.end(),
+        [](uint8_t affix) { return findDoomfallAffix(affix) != nullptr; }));
 
     for (const MawBossAffix affix : {MawBossAffix::Unstoppable, MawBossAffix::Berserker, MawBossAffix::Cryptic,
              MawBossAffix::Skilled, MawBossAffix::Summoner, MawBossAffix::Shadow})

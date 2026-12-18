@@ -7,6 +7,7 @@
 #include "game/party/Party.h"
 #include "game/party/SpellIds.h"
 #include "game/rules/BossAffixes.h"
+#include "game/rules/DoomfallAffixes.h"
 #include "game/rules/ClassWeapons.h"
 #include "game/rules/maw/MawMonsterLevels.h"
 #include "game/tables/SpellTable.h"
@@ -21,30 +22,6 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-void summonBossFamilyMember(
-    IGameplayWorldRuntime &world, const GameplayRuntimeActorState &summonerState,
-    const GameplayWorldPoint &partyFeet, std::mt19937 &rng)
-{
-    if (summonerState.monsterId <= 0)
-    {
-        return;
-    }
-
-    const MawMonsterFamily family = mawMonsterFamily(world.monsterTable(), summonerState.monsterId);
-    const int16_t monsterId =
-        int16_t(std::uniform_real_distribution<double>(0, 1)(rng) < 0.75 ? family.row(1) : family.row(2));
-    // Halfway to the party, at MAW's summon speed 350.
-    GameplayMonsterSpawnRequest request;
-    request.monsterId = monsterId;
-    request.x = (summonerState.preciseX + partyFeet.x) / 2;
-    request.y = (summonerState.preciseY + partyFeet.y) / 2;
-    request.z = (summonerState.preciseZ + partyFeet.z) / 2;
-    request.radius = 1.0f;
-    request.moveSpeed = 350;
-    request.seed = rng();
-    world.spawnMonsters(request);
-}
-
 // The stages go to the combat trace and to the combat log while either is on; with both off nothing is recorded.
 template <typename Hit>
 int runRecorded(const DamagePipeline<Hit> &pipeline, Hit &hit, bool onCharacter)
@@ -81,8 +58,34 @@ int runRecorded(const DamagePipeline<Hit> &pipeline, Hit &hit, bool onCharacter)
 }
 }
 
+void summonBossFamilyMember(
+    IGameplayWorldRuntime &world, const GameplayRuntimeActorState &summonerState,
+    const GameplayWorldPoint &partyFeet, std::mt19937 &rng)
+{
+    if (summonerState.monsterId <= 0)
+    {
+        return;
+    }
+
+    const MawMonsterFamily family = mawMonsterFamily(world.monsterTable(), summonerState.monsterId);
+    const int16_t monsterId =
+        int16_t(std::uniform_real_distribution<double>(0, 1)(rng) < 0.75 ? family.row(1) : family.row(2));
+    // Halfway to the party, at MAW's summon speed 350.
+    GameplayMonsterSpawnRequest request;
+    request.monsterId = monsterId;
+    request.x = (summonerState.preciseX + partyFeet.x) / 2;
+    request.y = (summonerState.preciseY + partyFeet.y) / 2;
+    request.z = (summonerState.preciseZ + partyFeet.z) / 2;
+    request.radius = 1.0f;
+    request.moveSpeed = 350;
+    request.seed = rng();
+    world.spawnMonsters(request);
+}
+
 CombatRules::CombatRules()
 {
+    // Doomfall's bosses (Standard only): what never reaches the resistances.
+    m_damageToMonster.add("boss-wards", applyDoomfallWards);
     m_damageToMonster.add(
         "resistance",
         [](MonsterDamageHit &hit)
@@ -133,6 +136,8 @@ CombatRules::CombatRules()
             {
                 hit.amount /= 2;
             }
+
+            applyDoomfallBlow(hit);
         });
 
     // A character with half missile damage (a Shield effect) takes half of a physical missile.
@@ -478,7 +483,8 @@ void CombatRules::applyMonsterHitEffects(
     GameplayRuntimeActorState attackerState = {};
 
     const bool needsActor = mawHasBossAffix(attacker, MawBossAffix::Summoner)
-        || mawHasBossAffix(attacker, MawBossAffix::Swapper) || mawHasBossAffix(attacker, MawBossAffix::Puller);
+        || mawHasBossAffix(attacker, MawBossAffix::Swapper) || mawHasBossAffix(attacker, MawBossAffix::Puller)
+        || findDoomfallAffix(attacker.bossAffix) != nullptr;
 
     for (size_t actorIndex = 0; needsActor && pWorld != nullptr && actorIndex < pWorld->mapActorCount(); ++actorIndex)
     {
@@ -488,6 +494,9 @@ void CombatRules::applyMonsterHitEffects(
             break;
         }
     }
+
+    applyDoomfallHitEffects(party, attackerIndex ? pWorld : nullptr, memberIndex, attacker, attackerIndex.value_or(0),
+        attackerState, type, special, rng);
 
     // An Omnipotent boss's hit does all of these (Damage.lua:1787-1825).
     // Every physical hit of a Summoner, and 40 % of the others, calls a weaker one of the family (75 % A, 25 % B).
@@ -663,7 +672,11 @@ void CombatRules::applyPartyHitEffects(Party &party, const PartyHitOnMonster &hi
     const MawBossAffix reflect =
         hit.type == CombatDamageType::Physical ? MawBossAffix::Thorn : MawBossAffix::Reflecting;
 
-    if (mawHasBossAffix(*hit.pTarget, reflect))
+    const DoomfallAffix doomfallReflect =
+        hit.type == CombatDamageType::Physical ? DoomfallAffix::Thorn : DoomfallAffix::Reflecting;
+    applyDoomfallStruckEffects(party, hit);
+
+    if (mawHasBossAffix(*hit.pTarget, reflect) || doomfallHasAffix(*hit.pTarget, doomfallReflect))
     {
         const int returned = reflectedDamage(party, hit.memberIndex, hit.damage, hit.type);
 

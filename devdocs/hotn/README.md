@@ -50,7 +50,7 @@ Corrections to first impressions, from reading the files:
      Scenario button chooses Original or Rise of Baa. A selected adventure adds a final layer with table patches,
      monster bindings, relations and Lua overlays. Its id travels with the save and co-op rules.
      See [Game modes](../GAME_MODES.md).
-2. **Shared systems.** Both rulesets use MAW’s boss powers. Density uses checked pack reserves where available
+2. **Shared systems.** Standard’s bosses have Doomfall’s own powers, MAW’s keep MAW’s. Density uses checked pack reserves where available
    and the world’s own placement checks for extra monsters on other maps. Class
    abilities are spells with a cooldown, and summons extend the native Summon Wisp path.
 3. **3D only.** Every new monster is a model. Most Rise of Baa families are tiers or retextures of models we already
@@ -65,7 +65,7 @@ Corrections to first impressions, from reading the files:
 | Phase | Content | Depends on | Size |
 |---|---|---|---|
 | H0 | Decisions D1-D8 below; id allocation; layer mechanism in `RulesetSelection` and the Rules panel | — | S-M |
-| H1 | Mutators: difficulty, experience/gold scaling, density on spawn points, shared boss affixes, presentation, co-op | H0 | L |
+| H1 | Mutators: difficulty, experience/gold scaling, density on spawn points, boss affixes, presentation, co-op | H0 | L |
 | H2 | Density for placed groups indoors and outdoors with collision checks and existing reserves | H1 | L |
 | H3 | Rise of Baa content layer: cult and corrupted families, occupation overlays, plague, texts; models per MODELS_3D | H0, H1; H2 for its higher levels | L |
 | H4 | Class engine work: class/skill registries, rules add-on stages, ability slot, class summons, auto-promotion | H0 | L |
@@ -94,7 +94,7 @@ Allocated here so the layers can be checked like worlds and rulesets (`idRanges`
 |---|---|---|
 | D1 | Home for the three: new-game layers in `RulesetSelection` (this plan), named mods, or rulesets | Layers; named mods lack save records, `requires` and localization |
 | D2 | Rise of Baa: keep its premise (an occupied, plague-ridden Enroth, Antagarich and Jadame) as an optional layer | Implemented as a scenario with the full fantasy roster, omitting the droids |
-| D3 | Mutator bosses under MAW: replace MAW's bosses, add to them, or off | Off preserves native behavior. Other settings select frequency for both rulesets using MAW powers |
+| D3 | Mutator bosses under MAW: replace MAW's bosses, add to them, or off | Off preserves native behavior. Other settings select the frequency for both rulesets; Standard rolls Doomfall’s powers, MAW its own (2026-12-18) |
 | D4 | Density: offline reserves only (safe, MAW's rule) or also a runtime clone fallback for maps without a reserve | Use available reserves and collision-checked new spawns elsewhere |
 | D5 | Class pack scope | **User, 2026-12-10:** quality over quantity. The Summoner with a new Summoning school; maybe the Witch later with a hex school; no other pack class. **User, 2026-12-11:** the Jarl and the Barbarian added after a Discord request, each with its own ability page; the Marksman (the ultimate archer, no magic) (CLASSES.md, "Scope") |
 | D6 | The class pack's changes to standard classes (dodge, thieves, wisp, promotions) | Dropped with the rest of the pack's classes (CLASSES.md, "Scope") |
