@@ -1,0 +1,28 @@
+# MM6 events replaced by the hand-written MMMerge overlays also change reputation. The twelve promotion quests
+# (Global_mm6_mmmerge.lua) and exposing Slicker Silvertongue at the High Council (MM6.RevealSilvertongue) run instead of
+# the exported global events, so quest_reward_reputation.yml does not reach them. Albert Newton's Wizards promotion
+# (global event 1371) improves reputation by 2, the High Council's reveal in Free Haven (map event 49) by 10; the
+# engine's reputation is better when lower.
+id: mm6.overlay_reputation
+title: "MM6 overlay quests change reputation: a promotion makes it 2 better, exposing Silvertongue 10"
+world: mm6
+mode: faithful
+tags: [mm6, events, reputation, regression]
+steps:
+  - new_game_flow: {start_map: outc2.odm}
+  - advance_runtime: {seconds: 1}
+  - lua_event: {source: "SetValue(ReputationInCurrentLocation, 0)"}
+  - execute_event: {id: 1371}
+  - lua_event:
+      source: |
+        assert(IsQBitSet(QBit(1639)) or IsQBitSet(QBit(1640)), "the Wizards promotion did not run")
+        assert(IsAtLeast(ReputationInCurrentLocation, -2), "the promotion improved reputation by more than 2")
+        assert(not IsAtLeast(ReputationInCurrentLocation, -1), "the promotion did not improve reputation")
+  - console: {line: "item give 2122"}
+  - play_lua: {source: "stow(); if item_count(2122) ~= 1 then error('the Letter from Zenofex is not in the packs') end"}
+  - execute_event: {id: 49}
+  - lua_event:
+      source: |
+        assert(IsQBitSet(QBit(1192)), "Silvertongue was not exposed")
+        assert(IsAtLeast(ReputationInCurrentLocation, -12), "exposing Silvertongue improved reputation by more than 10")
+        assert(not IsAtLeast(ReputationInCurrentLocation, -11), "exposing Silvertongue did not improve reputation")

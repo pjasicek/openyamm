@@ -180,9 +180,10 @@ enum class SelectorSemantic
     DecorVar,
     Counter,
     History,
-    // MM6's party reputation (variable 0xEB, kept by MMMerge's global events): a higher value is a better
-    // reputation, the opposite of ReputationInCurrentLocation, so every use is written with the sign inverted.
-    Mm6PartyReputation,
+    // MM8's ReputationIs (variable 0xEB; MM6's party reputation, used by the MM6 events MMMerge carries): a higher
+    // value is a better reputation, the opposite of ReputationInCurrentLocation, so every use is written with the sign
+    // inverted, as MMMerge's ExtEvt.lua does.
+    ReputationIs,
 };
 
 struct LegacyLuaInstruction
@@ -1162,7 +1163,7 @@ EvtVariable canonicalMm8Variable(uint32_t rawVariableId, uint32_t index)
     }
 }
 
-constexpr uint32_t Mm6PartyReputationVariableId = 0x00EBu;
+constexpr uint32_t ReputationIsVariableId = 0x00EBu;
 
 std::string negatedValueText(uint32_t value)
 {
@@ -1176,9 +1177,9 @@ FormattedSelector formatSelector(
     const uint32_t rawVariableId = rawValue & 0xFFFFu;
     const uint32_t index = rawValue >> 16;
 
-    if (rawVariableId == Mm6PartyReputationVariableId)
+    if (rawVariableId == ReputationIsVariableId)
     {
-        return {"ReputationInCurrentLocation", SelectorSemantic::Mm6PartyReputation, 0, 0};
+        return {"ReputationInCurrentLocation", SelectorSemantic::ReputationIs, 0, 0};
     }
 
     const EvtVariable variableId = canonicalMm8Variable(rawVariableId, index);
@@ -1510,7 +1511,7 @@ std::string formatCompareExpression(
         return "HasPlayer(" + std::to_string(selector.index) + ")";
     }
 
-    if (selector.semantic == SelectorSemantic::Mm6PartyReputation)
+    if (selector.semantic == SelectorSemantic::ReputationIs)
     {
         // MM6 reputation >= value is the engine's reputation <= -value.
         return "not IsAtLeast(" + selector.expression + ", "
@@ -1536,7 +1537,7 @@ std::string formatAddExpression(
         }
     }
 
-    if (selector.semantic == SelectorSemantic::Mm6PartyReputation)
+    if (selector.semantic == SelectorSemantic::ReputationIs)
     {
         return "SubtractValue(" + selector.expression + ", " + std::to_string(static_cast<int32_t>(value)) + ")";
     }
@@ -1565,7 +1566,7 @@ std::string formatSubtractExpression(
         return "RemoveItem(" + std::to_string(selector.index) + ")";
     }
 
-    if (selector.semantic == SelectorSemantic::Mm6PartyReputation)
+    if (selector.semantic == SelectorSemantic::ReputationIs)
     {
         return "AddValue(" + selector.expression + ", " + std::to_string(static_cast<int32_t>(value)) + ")";
     }
@@ -1595,7 +1596,7 @@ std::string formatSetExpression(
         }
     }
 
-    if (selector.semantic == SelectorSemantic::Mm6PartyReputation)
+    if (selector.semantic == SelectorSemantic::ReputationIs)
     {
         return "SetValue(" + selector.expression + ", " + negatedValueText(value) + ")";
     }

@@ -337,8 +337,9 @@ for _, family in ipairs(promotionFamilies) do
                 if stage.consumeItem then RemoveItem(stage.item) end
                 if stage.consumeBit ~= nil then ClearQBit(QBit(stage.consumeBit)) end
                 if stage.gold ~= nil then AddValue(Gold, stage.gold) end
-                -- Retain the authored first-completion reputation effects.
-                if stageIndex == 1 then AddValue(131307, 2) else AddValue(327915, 5) end
+                -- Retain the authored first-completion reputation effects: MM6 improves it by 2, then by 5 (the
+                -- engine's reputation is better when lower).
+                SubtractValue(ReputationInCurrentLocation, stageIndex == 1 and 2 or 5)
                 if stage.ceremonyBit ~= nil then
                     SetQBit(QBit(stage.ceremonyBit))
                     evt.SetNPCTopic(stage.ceremonyNpc, 0, 0)
