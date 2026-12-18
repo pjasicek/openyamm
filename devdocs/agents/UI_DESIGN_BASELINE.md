@@ -115,6 +115,10 @@ earlier studies. Read it before changing the look or layout of any UI screen.
   The right group uses a 1024-wide scale reference (about 6% smaller at 2:1) to stay beside the full party bar;
   wider phones retain full size. The left group retains its 965-wide reference. Flight arrows are visible and
   touchable only outdoors with the Fly party buff active, or while the party is on an indoor ladder.
+  **Party of six (user, 2026-12-18; built the same day):** with six members only, Cast stands above Attack in the
+  corner, and the fullscreen portrait frame has five shields; parties of up to five keep everything above. The bar
+  shrinks only where it would leave the screen or touch the thumb buttons (`GameplayHudCommon::fitPartyBar`)
+  ([party of six](../../level_generation/ui/party_of_six_20261218/README.md)).
   This follow-up also installs Obsidian Lloyd's Beacon,
   jewelry/magnifier, context illustrations and teleport Close buttons, and removes the legacy shop frame fallback.
   Spellbook art remains intentional. Preserve the separate menu implementation when revisiting gameplay UI.

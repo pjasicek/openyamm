@@ -271,8 +271,9 @@ support.partySelector = support.partySelector or {
     Member2 = 2,
     Member3 = 3,
     Member4 = 4,
-    All = 5,
+    Member5 = 5,
     Current = 7,
+    All = 100,
 }
 
 support.faceAnimation = support.faceAnimation or {
@@ -398,8 +399,9 @@ support.players = support.players or {
     Member2 = 2,
     Member3 = 3,
     Member4 = 4,
-    All = 5,
+    Member5 = 5,
     Current = 7,
+    All = 100,
 }
 
 support.facetBits = support.facetBits or {

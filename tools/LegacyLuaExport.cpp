@@ -5464,7 +5464,8 @@ bool tryEmitReadablePartyMemberLoop(
             wroteMember = true;
         }
 
-        if (members == std::vector<uint32_t>{0, 1, 2, 3})
+        // MM8's lists name its five slots: every member, however many the party holds.
+        if (members == std::vector<uint32_t>{0, 1, 2, 3} || members == std::vector<uint32_t>{0, 1, 2, 3, 4})
         {
             return "PartyMembers()";
         }

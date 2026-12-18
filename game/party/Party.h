@@ -542,6 +542,9 @@ public:
     // MM9: at most three hirelings, at most two of them paid retainers (the third slot is a story companion's).
     static constexpr size_t MaxMm9Hirelings = 3;
     static constexpr size_t MaxPaidMm9Hirelings = 2;
+    // The most members a party holds, and with the hirelings the most combatants (combatantCount).
+    static constexpr size_t MaxMembers = 6;
+    static constexpr size_t MaxCombatants = MaxMembers + MaxMm9Hirelings;
     static constexpr float Mm9HirelingWagePeriodGameMinutes = 28.0f * 24.0f * 60.0f;
     // A hireling's primary stats: the value whose parameter bonus is 0 (MM's table gives 0 for 13-14), so the shared
     // formulas (armour from speed, saves and resistance rolls from luck) add nothing to its row's values.
@@ -555,7 +558,7 @@ public:
         std::vector<AdventurersInnMember> adventurersInnMembers;
         size_t activeMemberIndex = 0;
         std::array<PartyBuffState, PartyBuffCount> partyBuffs = {};
-        std::array<std::array<CharacterBuffState, CharacterBuffCount>, 5> characterBuffs = {};
+        std::array<std::array<CharacterBuffState, CharacterBuffCount>, MaxMembers> characterBuffs = {};
         int gold = 0;
         int bankGold = 0;
         int food = 0;
@@ -1343,8 +1346,6 @@ public:
     const std::vector<ExpiringPotionEffect> &expiringPotionEffects() const;
     void clearExpiringPotionEffects();
     void rebuildMagicalBonusesFromBuffs();
-    // The most members a party holds.
-    static constexpr size_t MaxMembers = 5;
 
 private:
     uint8_t resolveInventoryWidth(uint32_t objectDescriptionId) const;

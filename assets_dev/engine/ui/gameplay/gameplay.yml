@@ -459,6 +459,94 @@ elements:
           scale: 0.75
         notes: Text style of the class counter's number badge (MAW's Elementalist stacks); the counter's gems
           are drawn beside the HP arc (GameplayPortraitGems).
+    - id: ObsidianOverlayPc6
+      anchor: top_left
+      offset_x: 489
+      offset_y: 28
+      width: 78
+      height: 81
+      interactive: true
+      notes: Fixed full-screen slot; split arcs fit below the status/input rail. Hide unused slots.
+      children:
+      - id: ObsidianOverlayPc6Face
+        anchor: top_left
+        offset_x: 16.333333
+        offset_y: 8.0
+        width: 45.333333
+        height: 60.266667
+        notes: Existing overlay portrait size and animated expressions; ellipse clip.
+      - id: ObsidianOverlayPc6Rim
+        anchor: top_left
+        offset_x: 15.033333
+        offset_y: 6.7
+        width: 47.933333
+        height: 62.866667
+        meter_arc:
+          start_degrees: -90
+          sweep_degrees: 360
+          stroke_width: 0.85
+      - id: ObsidianOverlayPc6Selection
+        anchor: top_left
+        offset_x: 29
+        offset_y: -5.5
+        width: 20
+        height: 20
+        asset:
+          default: obsidian_hud_selection_diamond
+      - id: ObsidianOverlayPc6Health
+        anchor: top_left
+        offset_x: 9.893333
+        offset_y: 1.573333
+        width: 58.213333
+        height: 73.12
+        meter_arc:
+          start_degrees: 100
+          sweep_degrees: 160
+          stroke_width: 4.6
+        notes: Shared gameplay HP arc, colours and damage trail; left side fills upward.
+      - id: ObsidianOverlayPc6Mana
+        anchor: top_left
+        offset_x: 9.893333
+        offset_y: 1.573333
+        width: 58.213333
+        height: 73.12
+        meter_arc:
+          start_degrees: 80
+          sweep_degrees: -160
+          stroke_width: 4.6
+        notes: Shared blue SP arc; omit the entire gauge when maximum SP is zero.
+      - id: ObsidianOverlayPc6Readiness
+        anchor: top_left
+        offset_x: 4.2
+        offset_y: 63.3
+        width: 11.6
+        height: 13.2
+        notes: Lower-left aggro diamond and recovery ring; clears the carved bottom frame.
+      - id: ObsidianOverlayPc6PersonalBuffs
+        anchor: top_left
+        offset_x: 60.3
+        offset_y: 63.62
+        width: 15.4
+        height: 15.4
+        asset:
+          default: obsidian_personal_buffs
+        interactive: true
+        visible: false
+        notes: Lower-right live buff medallion; consumes click before portrait selection.
+      - id: ObsidianOverlayPc6Counter
+        anchor: top_left
+        offset_x: 1
+        offset_y: 1
+        width: 16
+        height: 14
+        text:
+          font: Lucida
+          color: '#f2d27a'
+          align_x: center
+          align_y: middle
+          scale: 0.75
+        notes: Text style of the class counter's number badge (MAW's Elementalist stacks); the counter's gems
+          are drawn beside the HP arc (GameplayPortraitGems).
   - id: OutdoorStatusBar
     anchor: top_left
     offset_x: 14.4
@@ -525,7 +613,7 @@ elements:
   offset_y: 0.0
   width: 446
   height: 104
-  notes: 'Approved A split arcs. Dynamic width 46+80*n for 1..5 members, flush with screen bottom.
+  notes: 'Approved A split arcs. Dynamic width 46+80*n for 1..6 members, flush with screen bottom.
     Narrow frame and compact exterior ornaments; all portrait elements clear the border and corners.'
   children:
   - id: MapProgressChannel
@@ -971,6 +1059,94 @@ elements:
         visible: false
         notes: Lower-right medallion; visible with individual effects; consumes click before portrait selection.
       - id: ObsidianPc5Counter
+        anchor: top_left
+        offset_x: 1
+        offset_y: 1
+        width: 16
+        height: 14
+        text:
+          font: Lucida
+          color: '#f2d27a'
+          align_x: center
+          align_y: middle
+          scale: 0.75
+        notes: Text style of the class counter's number badge (MAW's Elementalist stacks); the counter's gems
+          are drawn beside the HP arc (GameplayPortraitGems).
+    - id: ObsidianPc6
+      anchor: top_left
+      offset_x: 424
+      offset_y: 12
+      width: 78
+      height: 88
+      interactive: true
+      notes: Repeated live party slot; hide unused slots.
+      children:
+      - id: ObsidianPc6Face
+        anchor: top_left
+        offset_x: 15.24
+        offset_y: 8.0
+        width: 47.52
+        height: 63.946666
+        notes: Existing animated PC portrait at the accepted 10 percent enlargement; ellipse clip.
+      - id: ObsidianPc6Rim
+        anchor: top_left
+        offset_x: 13.94
+        offset_y: 6.7
+        width: 50.12
+        height: 66.546666
+        meter_arc:
+          start_degrees: -90
+          sweep_degrees: 360
+          stroke_width: 0.85
+      - id: ObsidianPc6Selection
+        anchor: top_left
+        offset_x: 29
+        offset_y: -5.5
+        width: 20
+        height: 20
+        asset:
+          default: obsidian_hud_selection_diamond
+      - id: ObsidianPc6Health
+        anchor: top_left
+        offset_x: 8.8
+        offset_y: 1.573333
+        width: 60.4
+        height: 76.8
+        meter_arc:
+          start_degrees: 100
+          sweep_degrees: 160
+          stroke_width: 4.6
+        notes: Left HP arc fills from bottom toward top; green, amber, red and short damage trail.
+      - id: ObsidianPc6Mana
+        anchor: top_left
+        offset_x: 8.8
+        offset_y: 1.573333
+        width: 60.4
+        height: 76.8
+        meter_arc:
+          start_degrees: 80
+          sweep_degrees: -160
+          stroke_width: 4.6
+        notes: Right blue SP arc fills upward; omit the entire gauge when maximum SP is zero.
+      - id: ObsidianPc6Readiness
+        anchor: top_left
+        offset_x: 4.2
+        offset_y: 68.0
+        width: 11.6
+        height: 13.2
+        notes: Lower-left plain aggro diamond with its existing recovery ring; dim when incapacitated.
+      - id: ObsidianPc6PersonalBuffs
+        anchor: top_left
+        offset_x: 60.3
+        offset_y: 67.3
+        width: 15.4
+        height: 15.4
+        asset:
+          default: obsidian_personal_buffs
+        interactive: true
+        visible: false
+        notes: Lower-right medallion; visible with individual effects; consumes click before portrait selection.
+      - id: ObsidianPc6Counter
         anchor: top_left
         offset_x: 1
         offset_y: 1

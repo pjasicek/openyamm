@@ -331,6 +331,37 @@ GameplayUiViewportRect GameplayHudCommon::computeAnchorRect(
     return computeUiViewportRect(screenWidth, screenHeight);
 }
 
+GameplayHudCommon::PartyBarFit GameplayHudCommon::fitPartyBar(const GameplayResolvedHudLayoutElement &bar,
+    float ornament, float screenWidth, float minimumScale, const GameplayResolvedHudLayoutElement *pLeft,
+    const GameplayResolvedHudLayoutElement *pRight)
+{
+    const float centre = screenWidth * 0.5f;
+    const float left = centre - bar.x + ornament;
+    const float right = bar.x + bar.width + ornament - centre;
+
+    if (left <= 0.0f || right <= 0.0f)
+    {
+        return {};
+    }
+
+    if (pLeft != nullptr && pRight != nullptr)
+    {
+        // Half a pixel of air, so that rounding never counts the bar as touching the buttons.
+        const float beside = std::min({1.0f, (centre - pLeft->x - pLeft->width - 0.5f) / left,
+            (pRight->x - centre - 0.5f) / right});
+
+        if (beside >= minimumScale)
+        {
+            return {beside, 0.0f};
+        }
+    }
+
+    PartyBarFit fit;
+    fit.scale = std::min(1.0f, screenWidth / (left + right));
+    fit.shift = std::max(0.0f, left * fit.scale - centre) - std::max(0.0f, right * fit.scale - centre);
+    return fit;
+}
+
 float GameplayHudCommon::snappedHudFontScale(float scale)
 {
     const float roundedScale = std::round(scale);

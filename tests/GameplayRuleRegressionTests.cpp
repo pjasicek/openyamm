@@ -7974,7 +7974,7 @@ TEST_CASE("event experience variable awards direct member experience without lea
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> scriptedProgram = loadSyntheticScriptedProgram(
         "evt.map[1] = function()\n"
         "    evt._BeginEvent(1)\n"
-        "    evt.ForPlayer(5)\n"
+        "    evt.ForPlayer(evt.Players.All)\n"
         "    evt.Add(13, 50)\n"
         "    return\n"
         "end\n",
@@ -7988,6 +7988,52 @@ TEST_CASE("event experience variable awards direct member experience without lea
     REQUIRE(eventRuntime.executeEventById(scriptedProgram, std::nullopt, 1, runtimeState, &party, nullptr));
     CHECK_EQ(pFirst->experience, 50u);
     CHECK_EQ(pSecond->experience, 50u);
+}
+
+TEST_CASE("event scripts reach the sixth member by index, and everyone by Players.All")
+{
+    using namespace OpenYAMM::Game;
+    PartySeed seed = createRegressionPartySeed();
+    while (seed.members.size() < Party::MaxMembers)
+    {
+        seed.members.push_back(seed.members.front());
+    }
+    Party party = {};
+    party.seed(seed);
+    REQUIRE_EQ(party.members().size(), 6);
+    CHECK(party.isFull());
+
+    const std::optional<ScriptedEventProgram> program = loadSyntheticScriptedProgram(
+        "evt.map[1] = function()\n"
+        "    evt._BeginEvent(1)\n"
+        "    evt.ForPlayer(evt.GetPartyMemberCount() - 1)\n"
+        "    evt.Add(13, 50)\n"
+        "    evt.ForPlayer(evt.Players.Player5)\n"
+        "    evt.Add(13, 50)\n"
+        "    return\n"
+        "end\n"
+        "evt.map[2] = function()\n"
+        "    evt._BeginEvent(2)\n"
+        "    evt.ForPlayer(evt.Players.All)\n"
+        "    evt.Add(13, 1)\n"
+        "    return\n"
+        "end\n",
+        "@SyntheticSixthMember.lua", ScriptedEventScope::Map);
+    REQUIRE(program.has_value());
+    EventRuntime eventRuntime = {};
+    EventRuntimeState runtimeState = {};
+
+    for (uint32_t eventId : {1u, 2u})
+    {
+        REQUIRE(eventRuntime.executeEventById(program, std::nullopt, eventId, runtimeState, &party, nullptr));
+
+        for (size_t member = 0; member < 6; ++member)
+        {
+            CAPTURE(eventId);
+            CAPTURE(member);
+            CHECK_EQ(party.member(member)->experience, (member == 5 ? 100u : 0u) + (eventId - 1));
+        }
+    }
 }
 
 TEST_CASE("lua evt.GiveItem grants an item identified when asked (audit FCOR-2-82)")
@@ -9441,7 +9487,7 @@ TEST_CASE("lua event runtime door locked reaction targets active member")
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> scriptedProgram = loadSyntheticScriptedProgram(
         "evt.map[1] = function()\n"
         "    evt._BeginEvent(1)\n"
-        "    evt.ForPlayer(5)\n"
+        "    evt.ForPlayer(evt.Players.All)\n"
         "    evt.FaceAnimation(18)\n"
         "    return\n"
         "end\n",
@@ -9498,7 +9544,7 @@ TEST_CASE("lua event CheckSkill supports effective checks and explicit mastery c
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> scriptedProgram = loadSyntheticScriptedProgram(
         "evt.map[1] = function()\n"
         "    evt._BeginEvent(1)\n"
-        "    evt.ForPlayer(5)\n"
+        "    evt.ForPlayer(evt.Players.All)\n"
         "    if evt.CheckSkill(31, 0, 8) then\n"
         "        evt.StatusText(\"skill pass\")\n"
         "    else\n"
@@ -9508,7 +9554,7 @@ TEST_CASE("lua event CheckSkill supports effective checks and explicit mastery c
         "end\n"
         "evt.map[2] = function()\n"
         "    evt._BeginEvent(2)\n"
-        "    evt.ForPlayer(5)\n"
+        "    evt.ForPlayer(evt.Players.All)\n"
         "    if evt.CheckSkill(94, 3, 40) then\n"
         "        evt.StatusText(\"gm pass\")\n"
         "    else\n"
@@ -9552,7 +9598,7 @@ TEST_CASE("lua event CheckSkill supports effective checks and explicit mastery c
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> disarmProgram = loadSyntheticScriptedProgram(
         "evt.map[1] = function()\n"
         "    evt._BeginEvent(1)\n"
-        "    evt.ForPlayer(5)\n"
+        "    evt.ForPlayer(evt.Players.All)\n"
         "    if evt.CheckSkill(33, 3, 40) then\n"
         "        evt.StatusText(\"disarm pass\")\n"
         "    else\n"
@@ -9583,7 +9629,7 @@ TEST_CASE("lua event DamagePlayer uses its explicit player argument")
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> scriptedProgram = loadSyntheticScriptedProgram(
         "evt.map[1] = function()\n"
         "    evt._BeginEvent(1)\n"
-        "    evt.ForPlayer(5)\n"
+        "    evt.ForPlayer(evt.Players.All)\n"
         "    evt.DamagePlayer(0, 0, 10)\n"
         "    return\n"
         "end\n",
@@ -9616,7 +9662,7 @@ TEST_CASE("lua event DamagePlayer all can move unconscious member to dead")
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> scriptedProgram = loadSyntheticScriptedProgram(
         "evt.map[1] = function()\n"
         "    evt._BeginEvent(1)\n"
-        "    evt.DamagePlayer(5, 0, 5)\n"
+        "    evt.DamagePlayer(evt.Players.All, 0, 5)\n"
         "    return\n"
         "end\n",
         "@SyntheticDamagePlayerAllUnconscious.lua",
@@ -9739,7 +9785,7 @@ TEST_CASE("lua event inventory possession checks include equipped items")
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> scriptedProgram = loadSyntheticScriptedProgram(
         std::string("evt.map[1] = function()\n")
         + "    evt._BeginEvent(1)\n"
-        + "    evt.ForPlayer(5)\n"
+        + "    evt.ForPlayer(evt.Players.All)\n"
         "    if evt.Cmp(" + std::to_string(cloakInventoryVariable) + ", 1) then\n"
         "        evt.StatusText(\"has cloak\")\n"
         "    else\n"

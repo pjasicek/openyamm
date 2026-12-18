@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game/party/Party.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -9,7 +11,6 @@
 
 namespace OpenYAMM::Game
 {
-class Party;
 struct GameplayInputFrame;
 class IGameplayWorldRuntime;
 enum class ActorTurnBasedMode : uint8_t;
@@ -103,8 +104,7 @@ public:
     void resolvePendingAction();
 
 private:
-    // Five members and three MM9 hirelings (Party::combatantCount).
-    static constexpr size_t MaximumTrackedMembers = 8;
+    static constexpr size_t MaximumTrackedMembers = Party::MaxCombatants;
 
     bool noteMovementInputHeld(
         GameplayInputFrame &input,

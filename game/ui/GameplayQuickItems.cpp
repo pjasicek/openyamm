@@ -1845,7 +1845,7 @@ bool handlePopupInput(GameplayScreenRuntime &context, const GameplayInputFrame &
     }
 
     // A portrait chooses who drinks or reads.
-    for (size_t index = 0; index < std::min<size_t>(5, party.members().size()); ++index)
+    for (size_t index = 0; index < std::min(Party::MaxMembers, party.members().size()); ++index)
     {
         const std::optional<GameplayResolvedHudLayoutElement> face = faceRect(context, width, height, index);
 
@@ -1966,7 +1966,7 @@ void GameplayQuickItems::renderHud(GameplayScreenRuntime &context, int width, in
 
     const Painter paint(context);
     const GameplayOverlayInteractionState &state = context.interactionState();
-    const size_t members = std::min<size_t>(5, pParty->members().size());
+    const size_t members = std::min(Party::MaxMembers, pParty->members().size());
     renderItemButtons(context, *pParty, width, height);
 
     if (state.quickItemPopup != QuickItemPopupKind::None)
@@ -2113,7 +2113,7 @@ bool GameplayQuickItems::handleHudInput(GameplayScreenRuntime &context, const Ga
         state.quickItemClickLatch = false;
     }
 
-    const size_t members = std::min<size_t>(5, pParty->members().size());
+    const size_t members = std::min(Party::MaxMembers, pParty->members().size());
     const auto hoveredSlot = [&]() -> std::optional<size_t>
     {
         const std::optional<RingLayout> layout = ringLayout(context, width, height, state.quickItemRingMember);

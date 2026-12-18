@@ -67,9 +67,10 @@ constexpr char TitleFont[] = "Fondamento";
 constexpr float ContentWidth = 518;
 constexpr float CardLeft = 4;
 constexpr float CardTop = 53;
-constexpr float CardWidth = 98;
 constexpr float CardHeight = 66;
 constexpr float CardGap = 5.25f;
+// The members' cards share the width of five, or of six in a party of six.
+constexpr float CardsWidth = 5 * 98 + 4 * CardGap;
 constexpr float ListLeft = 4;
 constexpr float ListRight = 258;
 constexpr float HeaderTop = 133;
@@ -770,7 +771,11 @@ void renderJournalAuras(
     paint.text(TextFont, TextHeight, Muted, totals, ContentWidth / 2, 37, 1);
 
     // The members' cards.
-    for (size_t memberIndex = 0; memberIndex < pParty->members().size() && memberIndex < 5; ++memberIndex)
+    const size_t cardCount = std::max<size_t>(5, pParty->members().size());
+    const float CardWidth = (CardsWidth - float(cardCount - 1) * CardGap) / float(cardCount);
+
+    for (size_t memberIndex = 0; memberIndex < pParty->members().size() && memberIndex < Party::MaxMembers;
+         ++memberIndex)
     {
         const Character &member = pParty->members()[memberIndex];
         const AuraMemberPool &pool = report->pools[memberIndex];
@@ -1103,7 +1108,9 @@ void renderJournalAuras(
         y += 3;
         paint.text(TitleFont, 12, Label, Engine::tr("The party"), Left, y);
         y += 16;
-        const float whoPitch = pParty->members().size() > 4 && entry.effects.size() > 4 ? 14 : 16;
+        const size_t whoCount = pParty->members().size();
+        const float whoPitch = whoCount > 5 ? (entry.effects.size() > 4 ? 12 : 14)
+            : whoCount > 4 && entry.effects.size() > 4 ? 14 : 16;
 
         for (size_t memberIndex = 0; memberIndex < pParty->members().size() && memberIndex < entry.members.size();
              ++memberIndex)

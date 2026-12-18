@@ -49,7 +49,7 @@ TEST_CASE("pet hud: Hidden orders leave the basebar at its width without pets")
     CHECK(PetHud::barShown(PetHud::BarStyle::Grid));
     CHECK(PetHud::barGrowth(PetHud::BarStyle::Hidden) == doctest::Approx(0.0f));
 
-    for (size_t portraits = 1; portraits <= 5; ++portraits)
+    for (size_t portraits = 1; portraits <= 6; ++portraits)
     {
         CHECK(PetHud::basebarWidth(portraits, true, PetHud::BarStyle::Hidden)
             == doctest::Approx(PetHud::basebarWidth(portraits, false, PetHud::BarStyle::Compass)));
@@ -69,7 +69,7 @@ TEST_CASE("pet hud: the compartment fits its bar at either end")
 {
     for (PetHud::BarStyle style : {PetHud::BarStyle::Compass, PetHud::BarStyle::Grid})
     {
-        for (size_t portraits = 1; portraits <= 5; ++portraits)
+        for (size_t portraits = 1; portraits <= 6; ++portraits)
         {
             const float width = PetHud::basebarWidth(portraits, true, style);
             const PetHud::Rect inner = {PetHud::BorderWidth, 0, width - 2 * PetHud::BorderWidth, PetHud::BarHeight};

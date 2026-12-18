@@ -96,8 +96,35 @@ inline std::vector<size_t> offsets(const OpenYAMM::Game::GameSaveData &save)
 // kind and Greater Summoning, and every actor's Bulwark taunt.
 inline constexpr uint32_t SummoningSpellMarker = 0x5a5a5a5au;
 
+// Version 234 added the sixth member's row of character buffs (empty in a test's save): all of its bytes, found by its
+// first and last fields.
+inline std::vector<size_t> sixthMemberBuffOffsets(const OpenYAMM::Game::GameSaveData &save)
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData marked = save;
+    auto &row = marked.party.characterBuffs[5];
+    row.front().remainingSeconds = std::bit_cast<float>(SummoningSpellMarker);
+    row.back().displaySpellId = SummoningSpellMarker;
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> changed = serialize(marked);
+    REQUIRE_EQ(plain.size(), changed.size());
+    const auto first = std::mismatch(plain.begin(), plain.end(), changed.begin()).first;
+    const auto end = std::mismatch(plain.rbegin(), plain.rend(), changed.rbegin()).first.base();
+    REQUIRE(first < end);
+    REQUIRE_EQ(size_t(end - first) % CharacterBuffCount, 0);
+    std::vector<size_t> cuts;
+
+    for (auto it = first; it != end; ++it)
+    {
+        REQUIRE_EQ(*it, 0);
+        cuts.push_back(size_t(it - plain.begin()));
+    }
+
+    return cuts;
+}
+
 // Version 231 added every buff's display spell (PartyBuffState::displaySpellId; zero in a test's save): the party's
-// buffs, the members' and the MM9 hirelings'.
+// buffs, the members' and the MM9 hirelings'. A save older than it lacks version 234's row too.
 inline std::vector<size_t> buffDisplaySpellOffsets(const OpenYAMM::Game::GameSaveData &save)
 {
     using namespace OpenYAMM::Game;
@@ -106,9 +133,9 @@ inline std::vector<size_t> buffDisplaySpellOffsets(const OpenYAMM::Game::GameSav
     {
         buff.displaySpellId = SummoningSpellMarker;
     }
-    for (auto &memberBuffs : marked.party.characterBuffs)
+    for (size_t member = 0; member < 5; ++member)
     {
-        for (CharacterBuffState &buff : memberBuffs)
+        for (CharacterBuffState &buff : marked.party.characterBuffs[member])
         {
             buff.displaySpellId = SummoningSpellMarker;
         }
@@ -134,6 +161,9 @@ inline std::vector<size_t> buffDisplaySpellOffsets(const OpenYAMM::Game::GameSav
     }
     const size_t buffCount = PartyBuffCount + (5 + save.party.mm9Hirelings.size()) * CharacterBuffCount;
     REQUIRE_EQ(cuts.size(), sizeof(uint32_t) * buffCount);
+    const std::vector<size_t> rowCuts = sixthMemberBuffOffsets(save);
+    cuts.insert(cuts.end(), rowCuts.begin(), rowCuts.end());
+    std::sort(cuts.begin(), cuts.end());
     return cuts;
 }
 

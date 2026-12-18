@@ -963,9 +963,9 @@ bool ScenarioRuntimeDriver::holdGamepad(const GamepadState &state, float seconds
 
 bool ScenarioRuntimeDriver::selectPartyMember(size_t memberIndex, std::string &failure)
 {
-    if (party() == nullptr || memberIndex >= 5 || party()->member(memberIndex) == nullptr)
+    if (party() == nullptr || memberIndex >= Party::MaxMembers || party()->member(memberIndex) == nullptr)
     {
-        failure = "select_member requires an existing party member index from zero to four";
+        failure = "select_member requires an existing party member index from zero to five";
         return false;
     }
     if (party()->activeMemberIndex() == memberIndex)

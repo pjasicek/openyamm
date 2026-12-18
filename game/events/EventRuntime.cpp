@@ -516,7 +516,7 @@ struct PartySelector
 
 PartySelector decodePartySelector(uint32_t selectorValue)
 {
-    if (selectorValue <= static_cast<uint32_t>(EvtPartySelector::Member4))
+    if (selectorValue < Party::MaxMembers)
     {
         PartySelector selector = {};
         selector.kind = PartySelectorKind::Member;
@@ -11675,6 +11675,8 @@ void registerEventBindings(LuaSessionCache &session)
     lua_setfield(pLuaState, -2, "Player3");
     lua_pushinteger(pLuaState, static_cast<int>(EvtPartySelector::Member4));
     lua_setfield(pLuaState, -2, "Player4");
+    lua_pushinteger(pLuaState, static_cast<int>(EvtPartySelector::Member5));
+    lua_setfield(pLuaState, -2, "Player5");
     lua_pushinteger(pLuaState, static_cast<int>(EvtPartySelector::All));
     lua_setfield(pLuaState, -2, "All");
     lua_pushinteger(pLuaState, static_cast<int>(EvtPartySelector::Current));

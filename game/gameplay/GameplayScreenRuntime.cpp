@@ -4516,6 +4516,89 @@ const std::vector<std::string> &GameplayScreenRuntime::sortedHudLayoutIdsForScre
     return uiRuntime().sortedHudLayoutIdsForScreen(screen);
 }
 
+namespace
+{
+// The thumb buttons of a party of six (touch_controls.yml): Cast stands above Attack, so that the wider party bar fits
+// beside them (user, 2026-12-18).
+const char *stackedTouchControl(std::string_view layoutId)
+{
+    static constexpr std::array<std::pair<std::string_view, const char *>, 6> Controls = {{
+        {"OutdoorMobileActionPanel", "OutdoorMobileStackedPanel"},
+        {"OutdoorMobileButtonAttack", "OutdoorMobileStackedAttack"},
+        {"OutdoorMobileButtonCast", "OutdoorMobileStackedCast"},
+        {"OutdoorMobileButtonQuickCast", "OutdoorMobileStackedQuickCast"},
+        {"OutdoorMobileButtonPet", "OutdoorMobileStackedPet"},
+        {"OutdoorMobileContextActionButton", "OutdoorMobileStackedContextAction"}}};
+
+    for (const std::pair<std::string_view, const char *> &control : Controls)
+    {
+        if (layoutId == control.first)
+        {
+            return control.second;
+        }
+    }
+
+    return nullptr;
+}
+
+// Full size takes five members; six shrink the bar further before the thumb buttons have to move above it.
+constexpr size_t ApprovedBarMembers = 5;
+constexpr float SmallestBarBesideButtons = 0.92f;
+constexpr float SmallestSixBesideButtons = 0.78f;
+}
+
+std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRuntime::fullSizePartyBar(
+    int screenWidth, int screenHeight, size_t count) const
+{
+    std::optional<ResolvedHudLayoutElement> bar =
+        uiRuntime().resolveHudLayoutElement("OutdoorGameplayBasebar", screenWidth, screenHeight, 0, 0);
+
+    if (!bar)
+    {
+        return bar;
+    }
+
+    const float unusedWidth = (float(ApprovedBarMembers) - float(count)) * PetHud::SlotPitch * bar->scale;
+    bar->x += unusedWidth * 0.5f;
+    bar->width -= unusedWidth;
+
+    if (!soloHud() && petCompartmentShown())
+    {
+        const float growth = PetHud::barGrowth(petBarStyle()) * bar->scale;
+        bar->x -= touchHudLayout() ? growth : growth * 0.5f;
+        bar->width += growth;
+    }
+
+    return bar;
+}
+
+GameplayHudCommon::PartyBarFit GameplayScreenRuntime::partyBarFit(
+    int screenWidth, int screenHeight, size_t count) const
+{
+    const std::optional<ResolvedHudLayoutElement> bar = fullSizePartyBar(screenWidth, screenHeight, count);
+
+    if (!bar || soloHud())
+    {
+        return {};
+    }
+
+    const float ornament = (GameplayUiSkin::PartyBasebarOrnamentReach + 2) * bar->scale;
+
+    if (!touchHudLayout())
+    {
+        return GameplayHudCommon::fitPartyBar(*bar, ornament, float(screenWidth), 1.0f, nullptr, nullptr);
+    }
+
+    const bool six = count > ApprovedBarMembers;
+    const std::optional<ResolvedHudLayoutElement> left =
+        uiRuntime().resolveHudLayoutElement("OutdoorMobileSystemPanel", screenWidth, screenHeight, 0, 0);
+    const std::optional<ResolvedHudLayoutElement> right = uiRuntime().resolveHudLayoutElement(
+        six ? "OutdoorMobileStackedPanel" : "OutdoorMobileActionPanel", screenWidth, screenHeight, 0, 0);
+    return GameplayHudCommon::fitPartyBar(*bar, ornament, float(screenWidth),
+        six ? SmallestSixBesideButtons : SmallestBarBesideButtons, left ? &*left : nullptr,
+        right ? &*right : nullptr);
+}
+
 std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRuntime::resolveHudLayoutElement(
     const std::string &layoutId,
     int screenWidth,
@@ -4523,15 +4606,48 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
     float fallbackWidth,
     float fallbackHeight) const
 {
+    const Party *pParty = partyReadOnly();
+    const size_t count = pParty != nullptr ? std::clamp(pParty->members().size(), size_t{1}, Party::MaxMembers)
+        : ApprovedBarMembers;
+    const bool six = count > ApprovedBarMembers;
+    if (six && layoutId.starts_with("OutdoorMobile"))
+    {
+        if (const char *pStacked = stackedTouchControl(layoutId);
+            pStacked != nullptr && findHudLayoutElement(pStacked) != nullptr)
+        {
+            return resolveHudLayoutElement(pStacked, screenWidth, screenHeight, fallbackWidth, fallbackHeight);
+        }
+    }
     std::optional<ResolvedHudLayoutElement> rect =
         uiRuntime().resolveHudLayoutElement(layoutId, screenWidth, screenHeight, fallbackWidth, fallbackHeight);
     if (!rect)
     {
         return rect;
     }
-    const Party *pParty = partyReadOnly();
-    const size_t count = pParty != nullptr ? std::clamp(pParty->members().size(), size_t{1}, size_t{5}) : 5;
     const bool solo = soloHud();
+    // The sixth portrait on the fullscreen frame, and the sixth column of the quick reference: the same width, shared
+    // by six. The slots keep their size there; the columns narrow.
+    if (six && layoutId.starts_with("ObsidianOverlayPc"))
+    {
+        constexpr float SixSlotPitch = 77.0f;
+        constexpr float SixFirstSlot = 0.5f;
+        const HudLayoutElement *pFirst = findHudLayoutElement("ObsidianOverlayPc1");
+        const HudLayoutElement *pSecond = findHudLayoutElement("ObsidianOverlayPc2");
+        if (pFirst != nullptr && pSecond != nullptr)
+        {
+            const float slot = float(layoutId[std::string_view("ObsidianOverlayPc").size()] - '1');
+            rect->x += (SixFirstSlot + slot * (SixSlotPitch - (pSecond->gapX - pFirst->gapX))) * rect->scale;
+        }
+        return rect;
+    }
+    if (six && layoutId.starts_with("QuickReferenceMemberColumn"))
+    {
+        const float slot = float(layoutId.back() - '1');
+        const float width = rect->width * float(ApprovedBarMembers) / float(count);
+        rect->x -= slot * (rect->width - width);
+        rect->width = width;
+        return rect;
+    }
     // A solo run (the user's left-bar layout, devdocs/solo_action/HUD.md): the unit frame in the top-left corner, the
     // action bar a column under it, the minimap cluster top right as in a party game, MAW's channel in the unit
     // frame's bottom band. The party frame is not drawn; its rect stays a one-member frame at the bottom
@@ -4584,7 +4700,8 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
         const HudLayoutElement *pSecond = findHudLayoutElement("ObsidianPc2");
         if (pFirst != nullptr && pSecond != nullptr)
         {
-            const float unusedWidth = (5 - count) * (pSecond->gapX - pFirst->gapX) * rect->scale;
+            const float unusedWidth =
+                (float(ApprovedBarMembers) - float(count)) * (pSecond->gapX - pFirst->gapX) * rect->scale;
             rect->x += unusedWidth * 0.5f;
             if (layoutId == "OutdoorGameplayBasebar" || layoutId == "MapProgressChannel")
             {
@@ -4614,6 +4731,17 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
                     rect->width += growth;
                 }
             }
+        }
+        if (!solo)
+        {
+            const GameplayHudCommon::PartyBarFit fit = partyBarFit(screenWidth, screenHeight, count);
+            const float centre = float(screenWidth) * 0.5f;
+            const float bottom = float(screenHeight);
+            rect->x = centre + (rect->x - centre) * fit.scale + fit.shift;
+            rect->y = bottom + (rect->y - bottom) * fit.scale;
+            rect->width *= fit.scale;
+            rect->height *= fit.scale;
+            rect->scale *= fit.scale;
         }
     }
     // The top bar and the clock plate round the minimap; off a solo run the buff panels and movement indicators too.
@@ -4679,7 +4807,8 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
             }
             break;
         }
-        if (pElement->id == "OutdoorMobileActionPanel" || pElement->id == "OutdoorMobileSystemPanel")
+        if (pElement->id == "OutdoorMobileActionPanel" || pElement->id == "OutdoorMobileStackedPanel"
+            || pElement->id == "OutdoorMobileSystemPanel")
         {
             const std::optional<ResolvedHudLayoutElement> panel = uiRuntime().resolveHudLayoutElement(
                 pElement->id, screenWidth, screenHeight, 0, 0);
@@ -4689,7 +4818,9 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
                 solo ? "SoloActionBar" : "OutdoorGameplayBasebar", screenWidth, screenHeight, 0, 0);
             if (panel && basebar)
             {
-                rect->y += GameplayHudCommon::touchPanelVerticalOffset(*panel, *basebar);
+                rect->y += solo ? GameplayHudCommon::touchPanelVerticalOffset(*panel, *basebar)
+                    : GameplayHudCommon::touchPanelVerticalOffset(*panel, *basebar,
+                        GameplayUiSkin::PartyBasebarOrnamentReach + 2);
             }
             break;
         }

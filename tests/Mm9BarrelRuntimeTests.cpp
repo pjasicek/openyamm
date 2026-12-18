@@ -161,6 +161,28 @@ TEST_CASE("MM9 barrel rejects a missing selected character without consuming its
     CHECK_EQ(result.soundName, "sounds/events/error.wav");
 }
 
+TEST_CASE("MM9 barrel serves the sixth member")
+{
+    OpenYAMM::Game::Party party;
+    OpenYAMM::Game::PartySeed seed = OpenYAMM::Game::Party::createDefaultSeed();
+    seed.members.resize(OpenYAMM::Game::Party::MaxMembers, seed.members.front());
+    party.seed(seed);
+    REQUIRE(party.setActiveMemberIndex(5));
+    OpenYAMM::Game::MapDeltaMm9BarrelState state = {
+        10,
+        OpenYAMM::Game::Mm9BarrelType::RedMight,
+        false,
+    };
+    OpenYAMM::Game::ItemTable itemTable;
+    std::mt19937 rng(5);
+
+    const OpenYAMM::Game::Mm9BarrelResult result =
+        OpenYAMM::Game::useMm9Barrel(state, party, itemTable, rng);
+    CHECK_FALSE(result.invalidCharacter);
+    CHECK(result.statRaised);
+    CHECK(state.used);
+}
+
 TEST_CASE("MM9 swamp barrel diseases only the selected member")
 {
     OpenYAMM::Game::Party party;

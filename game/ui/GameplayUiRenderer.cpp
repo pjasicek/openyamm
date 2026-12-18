@@ -1057,7 +1057,8 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
     const bool partyFrameHidden = activeEventDialogHidesPartyFrame(context.activeEventDialog());
     if (isLimitedOverlayHud)
     {
-        draw("OutdoorBasebar");
+        // Six portraits stand closer together (GameplayScreenRuntime), on a frame whose shields stand between them.
+        draw("OutdoorBasebar", members.size() > 5 ? "obsidian_hud_fullscreen_basebar_six" : "");
     }
     else if (!partyFrameHidden && !context.soloHud()
         && (context.settingsSnapshot().partyFrame || hudScreenState != GameplayHudScreenState::Gameplay))
@@ -1106,7 +1107,7 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
         : 10240.0f;
     // A solo run draws its unit frame and action bar (GameplaySoloHud) in place of the portraits on plain play.
     const bool soloHud = !isLimitedOverlayHud && context.soloHud();
-    const size_t portraitCount = partyFrameHidden || soloHud ? 0 : std::min(size_t{5}, members.size());
+    const size_t portraitCount = partyFrameHidden || soloHud ? 0 : std::min(Party::MaxMembers, members.size());
     for (size_t i = 0; i < portraitCount; ++i)
     {
         const Character &member = members[i];

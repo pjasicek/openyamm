@@ -77,8 +77,8 @@ struct GameplayPortraitMeterState
 
 struct GameplayPortraitPresentationState
 {
-    // Per combatant: the five members, then up to three MM9 hirelings (Party::combatant).
-    std::array<GameplayPortraitMeterState, 8> meters;
+    // Per combatant: the members, then up to three MM9 hirelings (Party::combatant).
+    std::array<GameplayPortraitMeterState, Party::MaxCombatants> meters;
     uint32_t lastAnimationUpdateTicks = 0;
     std::vector<uint32_t> memberSpeechCooldownUntilTicks;
     std::vector<uint32_t> memberCombatSpeechCooldownUntilTicks;

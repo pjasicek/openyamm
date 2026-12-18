@@ -3386,7 +3386,7 @@ void GameplayBattleOrders::renderQuickReferenceOrders(GameplayScreenRuntime &con
     std::optional<size_t> pointed;
     Rect pointedCell;
 
-    for (size_t index = 0; index < std::min<size_t>(pParty->members().size(), 5); ++index)
+    for (size_t index = 0; index < std::min(pParty->members().size(), Party::MaxMembers); ++index)
     {
         const Character &member = pParty->members()[index];
         const std::optional<GameplayResolvedHudLayoutElement> column = context.resolveHudLayoutElement(

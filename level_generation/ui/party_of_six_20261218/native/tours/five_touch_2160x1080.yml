@@ -1,0 +1,7 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/party_of_six_20261218/native/captures/five_touch_2160x1080
+exit: true
+steps:
+  - wait: 4
+  - pointer_move: [10, 10]
+  - wait: 0.3
+  - capture: hud

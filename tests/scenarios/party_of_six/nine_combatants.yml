@@ -1,0 +1,38 @@
+# The largest party there is (user, 2026-12-18): six members and three MM9 hirelings, nine combatants in the turn
+# queue, through turns, a save and a load.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/party_of_six/nine_combatants.yml --scenario-no-color
+id: party_of_six.nine_combatants
+title: "Party of six with three hirelings: nine combatants fight by turns and survive a save"
+world: mm9
+mode: faithful
+tags: [party_of_six, mm9, hirelings, turn_based, regression]
+steps:
+  - new_game_flow:
+      start_map: sturmfordcity.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ada, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Bo, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Cid, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Dee, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Eli, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Fay, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - console: {line: hireling add 42}
+  - console: {line: hireling add 43}
+  - console: {line: hireling add 309}
+  - console: {line: hireling list, expect_contains: "309 Tamur Leng"}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, report: true}}
+  - turn_based_turns: {count: 2}
+  - assert: {turn_based: {active: true, report: true}}
+  - press_action: combat
+  - save_game: nine_combatants
+  - load_game: nine_combatants
+  - console: {line: hireling list, expect_contains: "43 Tesar Olin"}
+  - console: {line: hireling list, expect_contains: "309 Tamur Leng"}
+  - assert:
+      member_state: {member_index: 5, class: Knight}

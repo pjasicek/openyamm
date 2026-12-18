@@ -106842,8 +106842,8 @@ msgstr ""
 
 #: game/ui/screens/NewGameScreenPartySheet.cpp:404
 #, python-brace-format
-msgid "{size} / 5 adventurers · {ready} ready"
-msgstr "{size} / 5 avventurieri · {ready} pronti"
+msgid "{size} / 6 adventurers · {ready} ready"
+msgstr "{size} / 6 avventurieri · {ready} pronti"
 
 #: game/ui/screens/NewGameScreenPartySheet.cpp:443
 msgid "change"

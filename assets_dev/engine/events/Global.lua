@@ -415,7 +415,7 @@ end)
 
 RegisterGlobalEvent(25, "Patriarch", function()
     evt.SetMessage("::Cauri looks over the Dark Elf(s) in your party::To rescue me, you must have researched my path, and investigated the places I had been.\nThis demonstrates the intelligence needed to succeed in dealing with the world and business.To get to where I was attacked, you must have the skills needed to fight the Basilisks and other threats, demonstrating your prowess as a warrior.\nSkill in battle is needed when proper negotiations break down.To ask me for promotion demonstrates desire, and without desire success will always escape your grasp.You have all of the traits necessary to hold the title of Patriarch.\nI will notify to Council upon my return.\nIt would be my pleasure to travel with you again.\nYou can find me in the Inn in Ravenshore.")
-    for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+    for _, player in ipairs(PartyMembers()) do
         evt.ForPlayer(player)
         if IsAtLeast(ClassId, 8) then
             SetValue(ClassId, 9)
@@ -570,7 +570,7 @@ end)
 
 RegisterGlobalEvent(36, "Ancient Home Found!", function()
     evt.SetMessage("You have found our Ancient Home?\nIts located in the western area of the Murmurwoods?\nThis is wonderful news.\nPerhaps there is still time to move my people.\nUnfortunately the Elemental threat must be dealt with first, or no people will be safe! All Trolls among you have been promoted to War Troll, and their names will be forever remembered in our songs.\nI will teach the rest of you what skills I can, perhaps it will be enough to help you save all of Jadame.")
-    for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+    for _, player in ipairs(PartyMembers()) do
         evt.ForPlayer(player)
         if IsAtLeast(ClassId, 38) then
             SetValue(ClassId, 39)
@@ -874,7 +874,7 @@ RegisterGlobalEvent(58, "Promotion to Champion", function()
     end
     if not IsQBitSet(QBit(22)) then -- Allied with Dragons. Return Dragon Egg to Dragons done.
         evt.SetMessage("You found Blazen Stormlance?\nWhat about MY spear Ebonest?\nYou have that as well?FANTASTIC!I thank you for this and find myself in your debt!\nI will promote all knights in your party to Champion and teach what skills I can to the rest of your party. ")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 16) then
                 SetValue(ClassId, 19)
@@ -892,7 +892,7 @@ RegisterGlobalEvent(58, "Promotion to Champion", function()
         return
     end
     evt.SetMessage("What is this?\nYou ally with my mortal enemies and then seek to do me a favor?I wonder what the Dragons think of this. But so be it.\nI am in your debt for returning Ebonest to me.\nI will promote any Knights in your party to Champion, however they will never be accepted in my service.\nThe rest I will teach what I can. I do not wish to see you again!")
-    for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+    for _, player in ipairs(PartyMembers()) do
         evt.ForPlayer(player)
         if IsAtLeast(ClassId, 16) then
             SetValue(ClassId, 19)
@@ -996,7 +996,7 @@ RegisterGlobalEvent(62, "Sword of the Slayer", function()
     end
     if IsQBitSet(QBit(22)) then -- Allied with Dragons. Return Dragon Egg to Dragons done.
         evt.SetMessage("You return to me with the sword of the Slayer, Whistlebone!\nYou are indeed worthy of my notice!\nThe Dragons in your group are promoted to Great Wyrm!\nI will teach the others of your group what skills I can as a reward for their assistance!")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 10) then
                 SetValue(ClassId, 11)
@@ -1018,7 +1018,7 @@ RegisterGlobalEvent(62, "Sword of the Slayer", function()
     else
         evt.SetMessage("You return to me with the sword of the Slayer, Whistlebone!\nYou are indeed worthy of my notice!\nThe Dragons in your group are promoted to Great Wyrm!\nI will teach the others of your group what skills I can as a reward for their assistance!")
     end
-for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+for _, player in ipairs(PartyMembers()) do
     evt.ForPlayer(player)
     if IsAtLeast(ClassId, 10) then
         SetValue(ClassId, 11)
@@ -1372,7 +1372,7 @@ RegisterGlobalEvent(81, "Quest", function()
         return
     end
     evt.SetMessage("You have found the lost Prophecies of the Sun?\nMay the Light forever shine upon you and may the Prophet guide your steps.\nWith these we may be able to find the answer to what has befallen Jadame! ")
-    for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+    for _, player in ipairs(PartyMembers()) do
         evt.ForPlayer(player)
         if IsAtLeast(ClassId, 4) then
             SetValue(ClassId, 6)
@@ -1474,7 +1474,7 @@ RegisterGlobalEvent(89, "Promotion to Lich", function()
         evt.SetMessage("You do not have the Lost Book of Khel!\nI cannot help you, if you do not help me!\nReturn here with the Book and a Lich Jar for each necromancer in your party that wishes to become a Lich!")
         return
     end
-    for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+    for _, player in ipairs(PartyMembers()) do
         evt.ForPlayer(player)
         if IsAtLeast(ClassId, 44) then
             if not HasItem(628) then -- Lich Jar
@@ -1484,7 +1484,7 @@ RegisterGlobalEvent(89, "Promotion to Lich", function()
         end
     end
     evt.SetMessage("You have brought everything needed to perform the transformation!\nSo be it!\nAll necromancer’s in your party will be transformed into Liches!\nMay the dark energies flow through them for all eternity!\nThe rest of you will gain what knowledge I can teach them as reward for their assistance!\nLets begin!After we have completed, good friend Lathean can handle any future promotions for your party.")
-    for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+    for _, player in ipairs(PartyMembers()) do
         evt.ForPlayer(player)
         if IsAtLeast(ClassId, 44) then
             SetValue(ClassId, 45)
@@ -1510,7 +1510,7 @@ RegisterGlobalEvent(90, "Return of Korbu", function()
             return
         end
         evt.SetMessage("You have brought us the Sarcophagus of Korbu and his sacred remains.\nWe will attempt to reanimate Korbu and seek his wisdom in these troubled times!\nThe vampires among you will be transformed into Nosferatu, and the others will be taught what skills we can teach them as reward for your service.")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 40) then
                 SetValue(ClassId, 41)
@@ -6922,7 +6922,7 @@ RegisterGlobalEvent(733, "Promote Dark Elves", function()
     if IsQBitSet(QBit(1537)) then -- Promoted to Elf Patriarch.
         evt.SetMessage("Cauri told me of how you helped her with the curse of the Basilisk.\nShe has instructed me to promote any Dark Elves that travel with you to Patriarch.")
         ClearQBit(QBit(39)) -- Find Cauri Blackthorne then return to Dantillion in Murmurwoods with information of her location. - Dark Elf Promotion to Patriarch
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 8) then
                 SetValue(ClassId, 9)
@@ -6935,7 +6935,7 @@ RegisterGlobalEvent(733, "Promote Dark Elves", function()
     elseif HasAward(Award(20)) then -- Rescued Cauri Blackthorne.
         evt.SetMessage("Cauri told me of how you helped her with the curse of the Basilisk.\nShe has instructed me to promote any Dark Elves that travel with you to Patriarch.")
         ClearQBit(QBit(39)) -- Find Cauri Blackthorne then return to Dantillion in Murmurwoods with information of her location. - Dark Elf Promotion to Patriarch
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 8) then
                 SetValue(ClassId, 9)
@@ -6953,7 +6953,7 @@ RegisterGlobalEvent(734, "Promote Trolls", function()
     evt.ForPlayer(Players.Member0)
     if IsQBitSet(QBit(1538)) then -- Promoted to War Troll.
         evt.SetMessage("Before Volog left, he instructed me to promote any Trolls that travel with you to War Troll.\nThe village of Rust will be forever thankful to you!")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 38) then
                 SetValue(ClassId, 39)
@@ -6965,7 +6965,7 @@ RegisterGlobalEvent(734, "Promote Trolls", function()
         return
     elseif IsQBitSet(QBit(1539)) then -- Found Troll Homeland.
         evt.SetMessage("Before Volog left, he instructed me to promote any Trolls that travel with you to War Troll.\nThe village of Rust will be forever thankful to you!")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 38) then
                 SetValue(ClassId, 39)
@@ -6983,7 +6983,7 @@ RegisterGlobalEvent(735, "Promote Knights", function()
     evt.ForPlayer(Players.Member0)
     if IsQBitSet(QBit(1540)) then -- Promoted to Champion.
         evt.SetMessage("Thanks for you help recovering the spear Ebonest!\nI can promote any Knights that travel with you to Champion.")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 16) then
                 SetValue(ClassId, 19)
@@ -6996,7 +6996,7 @@ RegisterGlobalEvent(735, "Promote Knights", function()
         return
     elseif IsQBitSet(QBit(1541)) then -- Returned Ebonest to Charles Quixote.
         evt.SetMessage("Thanks for you help recovering the spear Ebonest!\nI can promote any Knights that travel with you to Champion.")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 16) then
                 SetValue(ClassId, 19)
@@ -7015,7 +7015,7 @@ RegisterGlobalEvent(736, "Promote Dragons", function()
     evt.ForPlayer(Players.Member0)
     if IsQBitSet(QBit(1543)) then -- Promoted to Great Wyrm.
         evt.SetMessage("You have proven yourself and I will promote any Dragons that travel with you to Great Wyrm.")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 10) then
                 SetValue(ClassId, 11)
@@ -7027,7 +7027,7 @@ RegisterGlobalEvent(736, "Promote Dragons", function()
         return
     elseif IsQBitSet(QBit(1544)) then -- Gave the Sword of Whistlebone the Slayer to the Deftclaw Redreaver.
         evt.SetMessage("You have proven yourself and I will promote any Dragons that travel with you to Great Wyrm.")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 10) then
                 SetValue(ClassId, 11)
@@ -7045,7 +7045,7 @@ RegisterGlobalEvent(737, "Promote Clerics", function()
     evt.ForPlayer(Players.Member0)
     if IsQBitSet(QBit(1546)) then -- Promoted to Cleric of the Sun.
         evt.SetMessage("You are always welcome here!\nOf course I will promote any Clerics that travel with you to Priest of the Sun!\n")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 4) then
                 SetValue(ClassId, 6)
@@ -7057,7 +7057,7 @@ RegisterGlobalEvent(737, "Promote Clerics", function()
         return
     elseif HasAward(Award(31)) then -- Found the lost Prophecies of the Sun and returned them to the Temple of the Sun.
         evt.SetMessage("You are always welcome here!\nOf course I will promote any Clerics that travel with you to Priest of the Sun!\n")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 4) then
                 SetValue(ClassId, 6)
@@ -7075,7 +7075,7 @@ RegisterGlobalEvent(738, "Promote Necromancers", function()
     evt.ForPlayer(Players.Member0)
     if IsQBitSet(QBit(1548)) then -- Promoted to Lich.
         evt.SetMessage("Ah, you return seeking promotion for others in your party?\nI have not forgotten your help in recovering the Lost Book of Kehl!\nAll Necromancers in your party will be promoted to Lich.\nBe sure each Necromancer has a Lich Jar in his possession.")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 44) then
                 if not HasItem(628) then -- Lich Jar
@@ -7084,7 +7084,7 @@ RegisterGlobalEvent(738, "Promote Necromancers", function()
                 end
             end
         end
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 44) then
                 SetValue(ClassId, 45)
@@ -7097,7 +7097,7 @@ RegisterGlobalEvent(738, "Promote Necromancers", function()
         return
     elseif HasAward(Award(35)) then -- Found the Lost Book of Khel.
         evt.SetMessage("Ah, you return seeking promotion for others in your party?\nI have not forgotten your help in recovering the Lost Book of Kehl!\nAll Necromancers in your party will be promoted to Lich.\nBe sure each Necromancer has a Lich Jar in his possession.")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 44) then
                 if not HasItem(628) then -- Lich Jar
@@ -7106,7 +7106,7 @@ RegisterGlobalEvent(738, "Promote Necromancers", function()
                 end
             end
         end
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 44) then
                 SetValue(ClassId, 45)
@@ -7125,7 +7125,7 @@ RegisterGlobalEvent(739, "Promote Vampires", function()
     evt.ForPlayer(Players.Member0)
     if IsQBitSet(QBit(1547)) then -- Promoted to Nosferatu.
         evt.SetMessage("Any Vampires among you will be promoted to Nosferatu!\nI remember those who helped in the recovery of the Remains of Korbu.")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 40) then
                 SetValue(ClassId, 41)
@@ -7137,7 +7137,7 @@ RegisterGlobalEvent(739, "Promote Vampires", function()
         return
     elseif HasAward(Award(33)) then -- Found the Sarcophagus and Remains of Korbu.
         evt.SetMessage("Any Vampires among you will be promoted to Nosferatu!\nI remember those who helped in the recovery of the Remains of Korbu.")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 40) then
                 SetValue(ClassId, 41)
@@ -7155,7 +7155,7 @@ RegisterGlobalEvent(740, "Promote Minotuars", function()
     evt.ForPlayer(Players.Member0)
     if IsQBitSet(QBit(1545)) then -- Promoted to Minotaur Lord.
         evt.SetMessage("The Herd of Masul is in debt to you.\nAny Minotaurs in your party are promoted to Minotaur Lord!")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 20) then
                 SetValue(ClassId, 21)
@@ -7167,7 +7167,7 @@ RegisterGlobalEvent(740, "Promote Minotuars", function()
         return
     elseif HasAward(Award(29)) then -- Recovered Axe of Balthazar.
         evt.SetMessage("The Herd of Masul is in debt to you.\nAny Minotaurs in your party are promoted to Minotaur Lord!")
-        for _, player in ipairs({Players.Member0, Players.Member1, Players.Member2, Players.Member3, Players.Member4}) do
+        for _, player in ipairs(PartyMembers()) do
             evt.ForPlayer(player)
             if IsAtLeast(ClassId, 20) then
                 SetValue(ClassId, 21)

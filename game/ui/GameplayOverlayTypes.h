@@ -1081,7 +1081,7 @@ struct GameplayOverlayInteractionState
     bool eventDialogSelectUpLatch = false;
     bool eventDialogSelectDownLatch = false;
     bool eventDialogAcceptLatch = false;
-    std::array<bool, 5> eventDialogPartySelectLatches = {};
+    std::array<bool, Party::MaxMembers> eventDialogPartySelectLatches = {};
     // The MM9 conversation bar's number keys, 0-9.
     std::array<bool, 10> eventDialogNumberLatches = {};
     bool activateInspectLatch = false;

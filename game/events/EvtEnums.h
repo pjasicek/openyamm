@@ -216,6 +216,8 @@ enum class EvtSeason : uint8_t
     Winter = 3,
 };
 
+// Whom evt.ForPlayer names. A member's selector is its index, so scripts may loop over indices. The original events'
+// own 5 (everyone) is the sixth member's index here: the exporter writes Players.All for it, never the number.
 enum class EvtPartySelector : uint8_t
 {
     Member0 = 0,
@@ -223,8 +225,9 @@ enum class EvtPartySelector : uint8_t
     Member2 = 2,
     Member3 = 3,
     Member4 = 4,
-    All = 5,
+    Member5 = 5,
     Current = 7,
+    All = 100,
 };
 
 enum class EvtMechanismState : uint16_t

@@ -2695,9 +2695,9 @@ bool readScenarioPartySeed(
     std::string &failure)
 {
     if (!node.IsMap() || !node["members"].IsSequence()
-        || node["members"].size() == 0 || node["members"].size() > 5)
+        || node["members"].size() == 0 || node["members"].size() > Party::MaxMembers)
     {
-        failure = "party fixture requires one to five explicit members";
+        failure = "party fixture requires one to six explicit members";
         return false;
     }
     seed = {};

@@ -1,0 +1,9 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/party_of_six_20261218/native/captures/maw_desktop
+exit: true
+steps:
+  - wait: 4
+  - pointer_move: [10, 10]
+  - capture: hud
+  - action: open_auras
+  - wait: 1.5
+  - capture: auras

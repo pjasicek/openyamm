@@ -20,6 +20,7 @@
 #include <sstream>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 using namespace OpenYAMM::Game;
 
@@ -182,6 +183,88 @@ TEST_CASE("Obsidian thumb controls retain bottom placement until the party frame
     GameplayResolvedHudLayoutElement alreadyClear = group;
     alreadyClear.y += offset;
     CHECK(GameplayHudCommon::touchPanelVerticalOffset(alreadyClear, fullParty) == 0);
+}
+
+TEST_CASE("the party bar of up to six members fits every screen and clears the thumb buttons")
+{
+    UiLayoutManager desktop;
+    REQUIRE(desktop.loadLayoutText("gameplay.yml", loadGameplayLayout("gameplay.yml")));
+    UiLayoutManager touch;
+    REQUIRE(touch.loadLayoutText("gameplay.yml", loadGameplayLayout("gameplay.yml")));
+    REQUIRE(touch.loadLayoutText("touch_controls.yml", loadGameplayLayout("touch_controls.yml")));
+    REQUIRE(desktop.findElement("ObsidianPc6Face") != nullptr);
+    REQUIRE(desktop.findElement("ObsidianOverlayPc6Face") != nullptr);
+
+    // As GameplayScreenRuntime::fullSizePartyBar and partyBarFit place it; the fitted scale.
+    const auto fitBar = [](const UiLayoutManager &layouts, const std::array<int, 2> &screen, size_t members,
+                            float growth, bool thumbs)
+    {
+        const float width = float(screen[0]);
+        const float height = float(screen[1]);
+        const bool six = members > 5;
+        const float reach = GameplayUiSkin::PartyBasebarOrnamentReach;
+        GameplayResolvedHudLayoutElement bar =
+            resolveLayout(layouts, "OutdoorGameplayBasebar", screen[0], screen[1]);
+        const float unused = (5.0f - float(members)) * 80.0f * bar.scale;
+        bar.x += unused * 0.5f - growth * bar.scale * (thumbs ? 1.0f : 0.5f);
+        bar.width += growth * bar.scale - unused;
+        std::vector<GameplayResolvedHudLayoutElement> panels;
+
+        if (thumbs)
+        {
+            panels.push_back(resolveLayout(layouts, "OutdoorMobileSystemPanel", screen[0], screen[1]));
+            panels.push_back(resolveLayout(
+                layouts, six ? "OutdoorMobileStackedPanel" : "OutdoorMobileActionPanel", screen[0], screen[1]));
+        }
+
+        const GameplayHudCommon::PartyBarFit fit = GameplayHudCommon::fitPartyBar(bar, (reach + 2) * bar.scale, width,
+            six ? 0.78f : 0.92f, thumbs ? &panels[0] : nullptr, thumbs ? &panels[1] : nullptr);
+        bar.x = width * 0.5f + (bar.x - width * 0.5f) * fit.scale + fit.shift;
+        bar.y = height + (bar.y - height) * fit.scale;
+        bar.width *= fit.scale;
+        bar.height *= fit.scale;
+        bar.scale *= fit.scale;
+        GameplayResolvedHudLayoutElement drawn = bar;
+        drawn.x -= reach * bar.scale;
+        drawn.width += 2 * reach * bar.scale;
+        CHECK(drawn.x >= -0.01f);
+        CHECK(drawn.x + drawn.width <= width + 0.01f);
+        CHECK(bar.y + bar.height == doctest::Approx(height));
+
+        for (GameplayResolvedHudLayoutElement panel : panels)
+        {
+            panel.y += GameplayHudCommon::touchPanelVerticalOffset(panel, bar, reach + 2);
+            CHECK_FALSE(intersects(panel, drawn));
+            CHECK(panel.y >= 0);
+        }
+        return fit.scale;
+    };
+
+    const std::array<std::array<int, 2>, 7> screens = {{{2160, 1080}, {2400, 1080}, {2520, 1080}, {1920, 1080},
+        {2560, 1600}, {2048, 1536}, {1280, 720}}};
+
+    for (const std::array<int, 2> &screen : screens)
+    {
+        for (size_t members = 1; members <= 6; ++members)
+        {
+            for (float growth : {0.0f, 100.0f})
+            {
+                CAPTURE(screen[0]);
+                CAPTURE(screen[1]);
+                CAPTURE(members);
+                CAPTURE(growth);
+                CHECK(fitBar(desktop, screen, members, growth, false) >= 0.78f);
+                CHECK(fitBar(touch, screen, members, growth, true) >= 0.78f);
+            }
+        }
+    }
+
+    // The approved sizes: five with pets at 4:3, and six without, at full size on a desktop; six at full size on
+    // phones, beside Cast above Attack.
+    CHECK(fitBar(desktop, {1440, 1080}, 5, 100, false) == 1.0f);
+    CHECK(fitBar(desktop, {1440, 1080}, 6, 0, false) == 1.0f);
+    CHECK(fitBar(touch, {2160, 1080}, 6, 0, true) == 1.0f);
+    CHECK(fitBar(touch, {2400, 1080}, 6, 100, true) == 1.0f);
 }
 
 TEST_CASE("solo action bar on touch screens lies clear of every thumb control")

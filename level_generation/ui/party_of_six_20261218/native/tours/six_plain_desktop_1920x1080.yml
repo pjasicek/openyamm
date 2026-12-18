@@ -1,0 +1,23 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/party_of_six_20261218/native/captures/six_plain_desktop_1920x1080
+exit: true
+steps:
+  - wait: 4
+  - pointer_move: [10, 10]
+  - wait: 0.3
+  - capture: hud
+  - key: 6
+  - wait: 0.6
+  - capture: key6
+  - action: quick_ref
+  - wait: 1
+  - capture: quick_reference
+  - action: quick_ref
+  - wait: 0.8
+  - action: quest
+  - wait: 1.2
+  - capture: inventory
+  - action: quest
+  - wait: 0.8
+  - action: open_auras
+  - wait: 1.2
+  - capture: auras

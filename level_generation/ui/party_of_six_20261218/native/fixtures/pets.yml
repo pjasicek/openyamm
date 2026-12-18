@@ -1,0 +1,24 @@
+id: party_of_six.fixture_pets
+title: "Six members at New Sorpigal (pets), the save the captures start from"
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Ada, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Bo, class: Paladin, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Cid, class: Archer, level: 10, skills: [{name: Bow, level: 5, mastery: 1}], equipment: {}}
+          - {name: Dee, class: Cleric, level: 10, skills: [{name: Mace, level: 5, mastery: 1}], equipment: {}}
+          - {name: Vela, class: Summoner, level: 10, skills: [{name: Summoning, level: 5, mastery: 1}], equipment: {}}
+          - {name: Fay, class: Sorcerer, level: 10, skills: [{name: FireMagic, level: 5, mastery: 1}], equipment: {}}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 161, yaw: 4.758, pitch: -0.07}
+  - advance_runtime: {seconds: 1}
+  - cast_spell: {member_index: 4, spell_id: 144}
+  - advance_runtime: {seconds: 1}
+  - assert: {summoned_pets: {kind: beast, count: 1}}
+  - save_game: autosave

@@ -309,6 +309,23 @@ constexpr uint32_t JaniceNpcId = 1076;
 constexpr uint32_t EarnestNpcId = 1077;
 constexpr uint32_t JakeNpcId = 1078;
 
+// Recruits until the party is full. The roster entries are none of those the full-party tests offer (2, 5, 6).
+void fillParty(OpenYAMM::Game::Party &party, const OpenYAMM::Tests::RegressionGameData &gameData)
+{
+    for (uint32_t rosterId : {3u, 7u, 8u, 9u})
+    {
+        if (!party.isFull())
+        {
+            const OpenYAMM::Game::RosterEntry *pEntry = gameData.rosterTable.get(rosterId);
+            REQUIRE(pEntry != nullptr);
+            REQUIRE(party.recruitRosterMember(*pEntry));
+        }
+    }
+
+    REQUIRE(party.isFull());
+    REQUIRE_EQ(party.members().size(), 6);
+}
+
 const OpenYAMM::Game::Character *findPartyMemberByRosterId(
     const OpenYAMM::Game::Party &party,
     uint32_t rosterId)
@@ -6482,10 +6499,8 @@ TEST_CASE("arius waits at the adventurers inn when the party is full")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
     OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
-    const OpenYAMM::Game::RosterEntry *pExtraMember = gameData.rosterTable.get(3);
 
-    REQUIRE(pExtraMember != nullptr);
-    REQUIRE(harness.party().recruitRosterMember(*pExtraMember));
+    fillParty(harness.party(), gameData);
 
     const OpenYAMM::Game::EventDialogContent &dialog = harness.openNpcDialogue(AriusNpcId, AriusHouseId);
     const std::optional<size_t> joinIndex = findActionIndexByLabel(dialog, "Join");
@@ -6505,7 +6520,7 @@ TEST_CASE("arius waits at the adventurers inn when the party is full")
             return member.character.rosterId == 5;
         });
 
-    CHECK_EQ(harness.party().members().size(), 5u);
+    CHECK_EQ(harness.party().members().size(), OpenYAMM::Game::Party::MaxMembers);
     CHECK(ariusIsAtAdventurersInn);
     REQUIRE(movedHouseIt != harness.eventRuntimeState().npcHouseOverrides.end());
     CHECK_EQ(movedHouseIt->second, AdventurersInnHouseId);
@@ -6562,10 +6577,8 @@ TEST_CASE("actual roster join rohani full party")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
     OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
-    const OpenYAMM::Game::RosterEntry *pExtraMember = gameData.rosterTable.get(3);
 
-    REQUIRE(pExtraMember != nullptr);
-    REQUIRE(harness.party().recruitRosterMember(*pExtraMember));
+    fillParty(harness.party(), gameData);
 
     const OpenYAMM::Game::EventDialogContent &dialog = harness.openNpcDialogue(RohaniNpcId);
     const std::optional<size_t> joinIndex = findActionIndexByLabel(dialog, "Join");
@@ -6797,11 +6810,9 @@ TEST_CASE("synthetic roster join full party")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
     OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
-    const OpenYAMM::Game::RosterEntry *pExtraMember = gameData.rosterTable.get(3);
     const std::optional<std::string> inviteText = gameData.npcDialogTable.getText(202);
 
-    REQUIRE(pExtraMember != nullptr);
-    REQUIRE(harness.party().recruitRosterMember(*pExtraMember));
+    fillParty(harness.party(), gameData);
 
     if (inviteText.has_value())
     {
@@ -6822,7 +6833,7 @@ TEST_CASE("synthetic roster join full party")
     const OpenYAMM::Game::EventDialogContent &resultDialog = harness.executeAndPresent(*yesIndex);
     const auto movedHouseIt = harness.eventRuntimeState().npcHouseOverrides.find(FredrickNpcId);
 
-    CHECK_EQ(harness.party().members().size(), 5u);
+    CHECK_EQ(harness.party().members().size(), OpenYAMM::Game::Party::MaxMembers);
     CHECK_FALSE(harness.eventRuntimeState().unavailableNpcIds.contains(FredrickNpcId));
     REQUIRE(movedHouseIt != harness.eventRuntimeState().npcHouseOverrides.end());
     CHECK_EQ(movedHouseIt->second, AdventurersInnHouseId);
@@ -6946,7 +6957,7 @@ TEST_CASE("standard parties take individual adventurers inn items independently 
     const RosterEntry *pDevlin = gameData.rosterTable.get(1);
     REQUIRE(pDevlin != nullptr);
 
-    for (size_t size : {1u, 3u, 5u})
+    for (size_t size : {1u, 3u, 5u, 6u})
     {
         CAPTURE(size);
         PartySeed seed;
@@ -6961,7 +6972,7 @@ TEST_CASE("standard parties take individual adventurers inn items independently 
         CHECK_EQ(party.inventoryItemCount(79, size - 1), 1);
         CHECK_EQ(party.members().size(), size);
         CHECK_FALSE(party.recruitRosterMember(*pDevlin));
-        CHECK_EQ(party.hireAdventurersInnMember(0), size < 5);
+        CHECK_EQ(party.hireAdventurersInnMember(0), size < Party::MaxMembers);
         CHECK_EQ(party.inventoryItemCount(21), 1);
         CHECK_EQ(party.inventoryItemCount(79), 1);
     }

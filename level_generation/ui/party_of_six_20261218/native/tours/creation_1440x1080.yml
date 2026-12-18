@@ -1,0 +1,28 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/party_of_six_20261218/native/captures/creation_1440x1080
+exit: true
+steps:
+  - wait: 3
+  - click: [1272, 513]
+  - wait: 2
+  - click: [544, 530]
+  - wait: 2.5
+  - capture: one
+  - click: [161, 272]
+  - wait: 0.8
+  - click: [161, 409]
+  - wait: 0.8
+  - click: [161, 546]
+  - wait: 0.8
+  - pointer_move: [800, 890]
+  - wait: 0.3
+  - capture: four
+  - click: [161, 683]
+  - wait: 0.8
+  - pointer_move: [800, 890]
+  - wait: 0.3
+  - capture: five
+  - click: [161, 715]
+  - wait: 0.8
+  - pointer_move: [800, 890]
+  - wait: 0.3
+  - capture: six

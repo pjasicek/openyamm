@@ -106626,8 +106626,8 @@ msgid ""
 msgstr "파티가 도달 가능한 기술 {reachable}개 중 {covered}개 보유 · 그랜드마스터 {grandmaster}개"
 
 #: game/ui/screens/NewGameScreenPartySheet.cpp:404
-msgid "{size} / 5 adventurers · {ready} ready"
-msgstr "모험가 {size} / 5 · {ready}명 준비 완료"
+msgid "{size} / 6 adventurers · {ready} ready"
+msgstr "모험가 {size} / 6 · {ready}명 준비 완료"
 
 #: game/ui/screens/NewGameScreenPartySheet.cpp:443
 msgid "change"

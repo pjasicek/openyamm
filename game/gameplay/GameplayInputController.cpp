@@ -576,7 +576,13 @@ void GameplayInputController::handleStandardUiHotkeys(
 
         for (size_t follower = 0; follower < FollowerActions.size(); ++follower)
         {
-            if (isActionNewlyPressed(context, FollowerActions[follower], config.pInputFrame, config.pKeyboardState))
+            // The number 6 selects the sixth member while there is one (GameplayScreenController).
+            const InputBinding binding = context.settingsSnapshot().keyboard.binding(FollowerActions[follower]);
+            const bool selectsMember = pFollowerParty->members().size() > 5
+                && binding.kind == InputBindingKind::Keyboard && binding.scancode == SDL_SCANCODE_6;
+
+            if (!selectsMember
+                && isActionNewlyPressed(context, FollowerActions[follower], config.pInputFrame, config.pKeyboardState))
             {
                 context.openFollowerNpcDialogueByIndex(follower);
             }

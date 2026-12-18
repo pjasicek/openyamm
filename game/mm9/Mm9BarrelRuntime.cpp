@@ -13,7 +13,6 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr size_t Mm9NativePartyMemberCount = 4;
 constexpr uint32_t StatReward = 2;
 constexpr uint32_t MaximumStat = 500;
 
@@ -121,7 +120,7 @@ Mm9BarrelResult useMm9Barrel(
     Mm9BarrelResult result = {};
     result.handled = true;
     const size_t memberIndex = party.activeMemberIndex();
-    Character *pMember = memberIndex < Mm9NativePartyMemberCount ? party.member(memberIndex) : nullptr;
+    Character *pMember = party.member(memberIndex);
     if (pMember == nullptr)
     {
         result.invalidCharacter = true;

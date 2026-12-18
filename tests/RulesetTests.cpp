@@ -2538,6 +2538,39 @@ TEST_CASE("saves keep the outdoor map the party was last on (OY-303)")
     CHECK_EQ(restored->party.lastOutdoorMapFileName, "oute3.odm");
 }
 
+// Version 234 gave the character buffs a row for the sixth member; versions before it stored five.
+TEST_CASE("saves of version 233 load their five members' buffs, and a party of six keeps the sixth's")
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData save = minimalSave();
+    const size_t haste = size_t(CharacterBuffId::Haste);
+    save.party.characterBuffs[4][haste].remainingSeconds = 120.0f;
+    save.party.characterBuffs[4][haste].power = 7;
+    save.party.gold = 4321;
+    const std::filesystem::path path = makeTemporaryRoot("party_of_six").replace_extension(".oysav");
+    std::string error;
+    std::vector<uint8_t> bytes = SaveIndoorResetCarryCuts::serialize(save);
+    const std::vector<size_t> cuts = SaveIndoorResetCarryCuts::sixthMemberBuffOffsets(save);
+    bytes.erase(bytes.begin() + std::ptrdiff_t(cuts.front()), bytes.begin() + std::ptrdiff_t(cuts.back() + 1));
+    const uint32_t version = 233;
+    std::memcpy(bytes.data() + 8, &version, sizeof(version));
+    writeBytes(path, bytes);
+    std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);
+    REQUIRE_MESSAGE(restored.has_value(), error);
+    CHECK_EQ(restored->party.characterBuffs[4][haste].power, 7);
+    CHECK_EQ(restored->party.gold, 4321);
+    CHECK_EQ(restored->party.characterBuffs[5][haste].remainingSeconds, 0.0f);
+
+    save.party.characterBuffs[5][haste].remainingSeconds = 60.0f;
+    save.party.characterBuffs[5][haste].power = 9;
+    REQUIRE(saveGameDataToPath(path, save, error));
+    restored = loadGameDataFromPath(path, error);
+    std::filesystem::remove(path);
+    REQUIRE_MESSAGE(restored.has_value(), error);
+    CHECK_EQ(restored->party.characterBuffs[5][haste].power, 9);
+    CHECK_EQ(restored->party.gold, 4321);
+}
+
 // Version 192 wrote the crafting and alchemy pouches; the quest pouch came with 193.
 TEST_CASE("saves of version 192 load their two pouches, with an empty quest pouch")
 {

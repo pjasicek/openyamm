@@ -28,7 +28,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 233;
+constexpr uint32_t SaveVersion = 234;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -448,6 +448,9 @@ constexpr uint32_t SaveVersionBuffDisplaySpell = 231;
 constexpr uint32_t SaveVersionLobberPods = 232;
 // An Ice Blast ball in flight keeps its shards' damages (ProjectileState::falloutDamages).
 constexpr uint32_t SaveVersionIceBlastShards = 233;
+// A party holds six members: the character buffs have a row for the sixth.
+constexpr uint32_t SaveVersionPartyOfSix = 234;
+constexpr size_t PartyOfFiveBuffRows = 5;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -2520,16 +2523,19 @@ bool readPartyBuffs(BinaryReader &reader, std::array<PartyBuffState, PartyBuffCo
 
 bool readCharacterBuffs(
     BinaryReader &reader,
-    std::array<std::array<CharacterBuffState, CharacterBuffCount>, 5> &characterBuffs)
+    std::array<std::array<CharacterBuffState, CharacterBuffCount>, Party::MaxMembers> &characterBuffs)
 {
     const size_t storedCount =
         reader.version() < SaveVersionPotionCharacterBuffs ? LegacyCharacterBuffCount : CharacterBuffCount;
 
-    for (std::array<CharacterBuffState, CharacterBuffCount> &memberBuffs : characterBuffs)
+    const size_t storedMembers =
+        reader.version() < SaveVersionPartyOfSix ? PartyOfFiveBuffRows : characterBuffs.size();
+
+    for (size_t memberIndex = 0; memberIndex < storedMembers; ++memberIndex)
     {
         for (size_t buffIndex = 0; buffIndex < storedCount; ++buffIndex)
         {
-            if (!readValue(reader, memberBuffs[buffIndex]))
+            if (!readValue(reader, characterBuffs[memberIndex][buffIndex]))
             {
                 return false;
             }

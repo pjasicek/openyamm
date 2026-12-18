@@ -1,0 +1,46 @@
+# Turn-based combat with six members (user, 2026-12-18): each acts once, in order, the sixth too.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/party_of_six/turn_based_six.yml --scenario-no-color
+id: party_of_six.turn_based_six
+title: "Party of six: every member, the sixth too, acts once in a turn"
+world: mm8
+mode: faithful
+tags: [party_of_six, turn_based, regression]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ada, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Bo, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Cid, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Dee, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Eli, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Fay, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+  - grant_item: {item_id: 1, member_index: 0, equip: main_hand}
+  - grant_item: {item_id: 1, member_index: 1, equip: main_hand}
+  - grant_item: {item_id: 1, member_index: 2, equip: main_hand}
+  - grant_item: {item_id: 1, member_index: 3, equip: main_hand}
+  - grant_item: {item_id: 1, member_index: 4, equip: main_hand}
+  - grant_item: {item_id: 1, member_index: 5, equip: main_hand}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {stage: attack, front_member: "0", report: true}}
+  - press_action: {action: attack, seconds: 0.034}
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {stage: attack, front_member: "1", report: true}}
+  - press_action: {action: attack, seconds: 0.034}
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {stage: attack, front_member: "2", report: true}}
+  - press_action: {action: attack, seconds: 0.034}
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {stage: attack, front_member: "3", report: true}}
+  - press_action: {action: attack, seconds: 0.034}
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {stage: attack, front_member: "4", report: true}}
+  - press_action: {action: attack, seconds: 0.034}
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {stage: attack, front_member: "5", report: true}}
+  - press_action: {action: attack, seconds: 0.034}
+  - advance_runtime: {seconds: 4}

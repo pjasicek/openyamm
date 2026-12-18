@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Party of six mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>body { margin: 0; background: #000; }</style>
+</head>
+<body>
+<div id="screen"></div>
+<script src="mockup.js"></script>
+<script>
+// One mockup at full size: mockup.html#screen=desktop43&party=6small&pets=1&frame=6&guide=0
+function show()
+{
+    const values = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+    drawMockup(document.getElementById('screen'), { screen: 'desktop43', party: '6small', frame: '6', buttons: 'stack', ...values,
+        pets: values.pets === '1', guide: values.guide === '1', everything: values.everything === '1' });
+}
+addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>

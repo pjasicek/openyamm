@@ -124313,8 +124313,8 @@ msgstr ""
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:404
-msgid "{size} / 5 adventurers · {ready} ready"
-msgstr "Poszukiwacze przygód: {size} / 5 · gotowi: {ready}"
+msgid "{size} / 6 adventurers · {ready} ready"
+msgstr "Poszukiwacze przygód: {size} / 6 · gotowi: {ready}"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:443

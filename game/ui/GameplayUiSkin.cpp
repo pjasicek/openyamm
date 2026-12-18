@@ -607,6 +607,8 @@ const PartyBasebarOrnament &partyBasebarOrnament(GameplayScreenRuntime &context)
 }
 }
 
+static_assert(PartyBasebarOrnamentReach >= 104.0f * SocketOrnament.widthPerHeight - 7.0f);
+
 bool partyBasebarHasSockets(GameplayScreenRuntime &context)
 {
     return context.settingsSnapshot().basebarItemButtons

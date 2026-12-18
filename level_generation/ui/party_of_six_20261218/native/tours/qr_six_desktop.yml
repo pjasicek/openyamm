@@ -1,0 +1,9 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/party_of_six_20261218/native/captures/qr_six_desktop
+exit: true
+steps:
+  - wait: 4
+  - action: quick_ref
+  - wait: 1.2
+  - pointer_move: [10, 10]
+  - wait: 0.3
+  - capture: quick_reference

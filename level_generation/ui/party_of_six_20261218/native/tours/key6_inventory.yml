@@ -1,0 +1,12 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/party_of_six_20261218/native/captures/key6_inventory
+exit: true
+steps:
+  - wait: 4
+  - action: quest
+  - wait: 1.2
+  - capture: opened
+  - key_down: 6
+  - wait: 0.3
+  - key_up: 6
+  - wait: 0.5
+  - capture: after_6

@@ -1,0 +1,41 @@
+# A party of six (user, 2026-12-18): the sixth member is reached by quest events and kept by a save. Jadame's cleric
+# promotion (Global_mm8_promotions.lua, event 81) finds the party's only cleric in the sixth place.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/party_of_six/rewards_and_save.yml --scenario-no-color
+id: party_of_six.rewards_and_save
+title: "Party of six: a cleric in the sixth place is promoted, and a save keeps all six"
+world: mm8
+mode: faithful
+tags: [party_of_six, promotions, save, regression]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Ada, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Bo, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Cid, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Dee, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Eli, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: Fay, class: Cleric, level: 10, skills: [{name: Mace, level: 5, mastery: 1}], equipment: {}}
+  - grant_item: {item_id: 626, member_index: 5}
+  # Stephen gives his quest first; then he takes the Prophecies.
+  - lua_event: {source: "evt.SpeakNPC(59)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 59}}
+  - select_topic: {action_id: 78}
+  - select_topic: {action_id: 81}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 5, class: PriestLight}
+  - assert:
+      member_state: {member_index: 0, class: Knight}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - save_game: party_of_six
+  - load_game: party_of_six
+  - assert:
+      member_state: {member_index: 5, class: PriestLight, skill: Mace}
+  - press_action: {action: select_member, member_index: 5}

@@ -528,7 +528,7 @@ std::vector<std::pair<size_t, std::vector<GameplayPetHud::PetView>>> partyBadges
         return result;
     }
 
-    const size_t portraits = std::min<size_t>(5, pParty->members().size());
+    const size_t portraits = std::min(Party::MaxMembers, pParty->members().size());
 
     for (size_t member = 0; member < portraits; ++member)
     {
@@ -851,7 +851,7 @@ std::optional<GameplayPetHud::PlacedCompartment> GameplayPetHud::placedCompartme
     }
 
     PlacedCompartment placed;
-    const size_t portraits = std::clamp<size_t>(pParty->members().size(), 1, 5);
+    const size_t portraits = std::clamp<size_t>(pParty->members().size(), 1, Party::MaxMembers);
     placed.layout = PetHud::compartment(context.petBarStyle(), portraits, touchHudLayout());
     placed.x = bar->x;
     placed.y = bar->y;

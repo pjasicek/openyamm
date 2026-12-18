@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party of six mockups</title>
+<meta name="claude:search" content="A viewer for fantasy RPG interface mockups with six party members instead of five. Switch between 4:3 and wide desktop screens, a tablet, phones and the inventory and shop screens, change the portrait size, add pets, and browse the captured screenshots. Dark stone and brass look.">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  @font-face { font-family: Alegreya; src: url("fonts/alegreya_variable.ttf"); }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: #101613; color: #e8dfc9; font: 16px/1.5 system-ui, sans-serif; overflow-x: clip; }
+  main { max-width: 1320px; margin: 0 auto; padding: 20px 16px 48px; }
+  .row[hidden] { display: none; }
+  h1, h2 { font-family: Alegreya, Georgia, serif; font-weight: 600; line-height: 1.1; color: #f2d89a; margin: 0; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 25px; margin: 34px 0 10px; }
+  p { margin: 8px 0 14px; max-width: 70ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .row > span { width: 92px; color: #b3a888; font-size: 14px; }
+  button { min-height: 44px; padding: 6px 14px; font: 15px system-ui, sans-serif; color: #e8dfc9; background: #1c2721;
+    border: 1px solid #5c5135; border-radius: 4px; cursor: pointer; }
+  button:hover { border-color: #c9ac6a; }
+  button:focus-visible { outline: 3px solid #f2d89a; outline-offset: 2px; }
+  button[aria-pressed=true] { background: #57441a; border-color: #f2d89a; color: #fff6dc; }
+  #stage { margin-top: 14px; overflow: auto; }
+  #under { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 36px; margin-top: 14px; }
+  #under p, #under ul { margin: 0; }
+  ul { padding-left: 20px; }
+  #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  #gallery button { padding: 0; text-align: left; overflow: hidden; background: #17201b; }
+  #gallery img { display: block; width: 100%; }
+  #gallery span { display: block; padding: 8px 10px; font-size: 14px; }
+  a { color: #f2d89a; }
+  @media (max-width: 700px) { #under { grid-template-columns: minmax(0, 1fr); } .row > span { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Party of six mockups</h1>
+  <p>Drawn from the installed art and layout sizes over earlier game captures. Nothing here is built in the game. ★ marks the version I recommend for the chosen screen.</p>
+  <div class="row" id="screens"><span>Screen</span></div>
+  <div class="row" id="parties"><span>Party</span></div>
+  <div class="row" id="buttons"><span>Buttons</span></div>
+  <div class="row" id="extras"><span>Show</span></div>
+  <div id="stage"><div id="screen"></div></div>
+  <div id="under"><p id="note"></p><ul id="facts"></ul></div>
+  <p><a id="full" target="_blank" href="mockup.html">Open this mockup at full size</a></p>
+  <h2>Captures</h2>
+  <p>Select a capture to load it above.</p>
+  <div id="gallery"></div>
+</main>
+<script src="mockup.js"></script>
+<script src="captures/manifest.js"></script>
+<script>
+const get = (id) => document.getElementById(id);
+const state = { screen: 'desktop43', party: '6fit', pets: true, frame: '6', buttons: 'stack', everything: false, guide: false, actual: false };
+const kindOf = (id) => SCREENS[id].full ? 'full' : SCREENS[id].touch ? 'touch' : 'desktop';
+const PARTIES = {
+    desktop: [['5', 'Five, as today'], ['6', 'Six at full size'], ['6fit', 'Six, shrunk only as needed ★'], ['6small', 'Six at 85 %']],
+    touch: [['5', 'Five, as today'], ['6', 'Six at full size'], ['6fit', 'Six, as large as fits ★'], ['6small', 'Six at 85 %']],
+    full: [['5', 'Five, as today'], ['6', 'Six at full size ★'], ['6small', 'Six at 95 %']],
+};
+const FRAMES = [['6', 'Five shields ★'], ['plain', 'No shields'], ['old', 'Today\'s frame']];
+
+function note()
+{
+    const kind = kindOf(state.screen), six = state.party !== '5';
+    if (kind === 'full')
+    {
+        return !six ? 'Today: five portraits with a painted shield between each pair.'
+            : state.frame === 'old' ? 'Why today\'s frame cannot stay: the six portraits cover its four painted shields.'
+            : 'The portraits move closer together inside the same frame. This screen is always 4:3, so phones and tablets show the same picture.';
+    }
+    if (kind === 'touch' && six && state.buttons === 'stack')
+    {
+        return 'Attack is in the corner with Cast above it. The Pet button and the action prompt move to the left of Cast. '
+            + (state.party === '6fit' ? 'Portraits are as large as they can be without moving the buttons, and never below 78 %.' : '');
+    }
+    if (!six)
+    {
+        return kind === 'touch' ? 'Today\'s bar, for comparison. Today\'s buttons are side by side.' : 'Today\'s bar, for comparison.';
+    }
+    if (state.party === '6small')
+    {
+        return 'Without pets, the frame is exactly as wide as today\'s five-member frame.';
+    }
+    if (state.party === '6fit')
+    {
+        return kind === 'touch' ? 'Portraits are as large as they can be without moving the buttons, and never below 78 %.' : 'Full size wherever it fits. It shrinks only when the bar would leave the screen, and never below 85 %.';
+    }
+    return kind === 'touch' ? 'The wider bar reaches the thumb buttons, so on some screens the game pushes them up.'
+        : 'Portraits keep today\'s size, and the frame grows by one slot.';
+}
+
+function choices(row, list, current, pick)
+{
+    row.querySelectorAll('button').forEach((button) => button.remove());
+    list.forEach(([id, label]) => {
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.dataset.id = id;
+        button.setAttribute('aria-pressed', String(id === current || (Array.isArray(current) && current.includes(id))));
+        button.onclick = () => { pick(id); show(); };
+        row.append(button);
+    });
+}
+
+function show()
+{
+    const kind = kindOf(state.screen);
+    if (!PARTIES[kind].some(([id]) => id === state.party))
+    {
+        state.party = kind === 'full' ? '6' : '6fit';
+    }
+    choices(get('screens'), Object.entries(SCREENS).map(([id, s]) => [id, s.name]), state.screen, (id) => {
+        const was = kindOf(state.screen);
+        state.screen = id;
+        if (state.party !== '5' && kindOf(id) !== was)
+        {
+            state.party = kindOf(id) === 'full' ? '6' : '6fit';
+        }
+    });
+    choices(get('parties'), PARTIES[kind], state.party, (id) => { state.party = id; });
+    get('buttons').hidden = kind !== 'touch';
+    choices(get('buttons'), kind === 'touch' ? [['stack', 'Cast above Attack ★'], ['side', 'Side by side, as today']] : [], state.buttons,
+        (id) => { state.buttons = id; });
+    const toggles = kind === 'full' ? (state.party === '5' ? [] : FRAMES) : [['pets', 'Summoner\'s pets'],
+        ...(kind === 'touch' ? [['everything', 'Followers, flight arrows and action prompt']] : []), ['guide', 'Outline of today\'s bar']];
+    const on = [...(kind === 'full' ? [state.frame] : ['pets', 'everything', 'guide'].filter((id) => state[id])), state.actual ? 'actual' : ''];
+    choices(get('extras'), [...toggles, ['actual', 'Actual pixels']], on, (id) => {
+        if (id in state && id !== 'frame') { state[id] = !state[id]; } else { state.frame = id; }
+    });
+    const scale = state.actual ? 1 : Math.min(1, get('stage').clientWidth / SCREENS[state.screen].width, Math.max(360, innerHeight - 310) / 900);
+    const result = drawMockup(get('screen'), state, scale);
+    get('note').textContent = note();
+    get('facts').replaceChildren(...result.facts.map((fact) => Object.assign(document.createElement('li'), { textContent: fact })));
+    get('full').href = 'mockup.html#' + new URLSearchParams({ screen: state.screen, party: state.party, pets: state.pets ? 1 : 0,
+        frame: state.frame, guide: state.guide ? 1 : 0, buttons: state.buttons, everything: state.everything ? 1 : 0 });
+}
+
+(window.CAPTURES || []).forEach((capture) => {
+    const button = document.createElement('button');
+    const picture = Object.assign(document.createElement('img'), { src: 'captures/' + capture.file, alt: '', loading: 'lazy' });
+    button.append(picture, Object.assign(document.createElement('span'), { textContent: capture.caption }));
+    button.onclick = () => { Object.assign(state, { guide: false, everything: false, buttons: 'side' }, capture.options); show(); get('screens').scrollIntoView(); };
+    get('gallery').append(button);
+});
+let drawnWidth = 0;
+new ResizeObserver(() => { const width = get('stage').clientWidth; if (width !== drawnWidth) { drawnWidth = width; show(); } }).observe(get('stage'));
+addEventListener('resize', show);
+</script>
+</body>
+</html>

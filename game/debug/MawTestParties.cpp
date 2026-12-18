@@ -587,9 +587,9 @@ bool MawTestPartyCatalog::loadFromYaml(const std::string &text, std::string &err
                 partyEntry.members.push_back(member);
             }
 
-            if (partyEntry.members.empty() || partyEntry.members.size() > 5)
+            if (partyEntry.members.empty() || partyEntry.members.size() > Party::MaxMembers)
             {
-                errorMessage = "party " + partyEntry.id + " needs one to five members";
+                errorMessage = "party " + partyEntry.id + " needs one to six members";
                 return false;
             }
 

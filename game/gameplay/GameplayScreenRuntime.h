@@ -468,6 +468,9 @@ public:
         int screenHeight,
         float fallbackWidth,
         float fallbackHeight) const;
+    // The party bar of `count` members at full size, with the pets' compartment, and how it fits the screen.
+    std::optional<ResolvedHudLayoutElement> fullSizePartyBar(int screenWidth, int screenHeight, size_t count) const;
+    GameplayHudCommon::PartyBarFit partyBarFit(int screenWidth, int screenHeight, size_t count) const;
     std::optional<ResolvedHudLayoutElement> resolvePartyPortraitRect(int width, int height, size_t memberIndex) const;
     // Apply the same translation to a lower minimap button and its children.
     bool placeMinimapTab(const std::string &layoutId, int screenWidth, int screenHeight,

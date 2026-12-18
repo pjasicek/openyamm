@@ -1,0 +1,11 @@
+@font-face { font-family: Alegreya; src: url("fonts/alegreya_variable.ttf"); }
+@font-face { font-family: Lucida; src: url("fonts/openyamm_lucida_faithful.ttf"); }
+.screen { position: relative; overflow: hidden; background: #000; }
+.screen .units { position: absolute; left: 0; top: 0; transform-origin: 0 0; background-size: 100% 100%; overflow: hidden; }
+.screen .units div, .screen .units img, .screen .units svg { position: absolute; max-width: none; }
+.screen .units svg { overflow: visible; }
+.screen .bar { transform-origin: 0 0; }
+.screen .status { background: url("art/hud_status_plate.png") 0 0 / 100% 100%; color: #fff8e6; text-align: center;
+  font: 7.5px/15px Lucida, sans-serif; white-space: nowrap; }
+.screen .guide { outline: 1.5px dashed #ffd35c; outline-offset: -1px; }
+.screen .prompt { font: 16px/42px Alegreya, Georgia, serif; color: #f4ecd6; text-align: center; }

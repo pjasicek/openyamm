@@ -276,6 +276,14 @@ elements:
     height: 308
     notes: New region for renderer binding; 14 live cells aligned to label rows. No HP/SP bars. Arrus 19, per-cell
       fit floor 14.
+  - id: QuickReferenceMemberColumn6
+    anchor: top_left
+    offset_x: 624
+    offset_y: 13.333333333333334
+    width: 101.973333
+    height: 308
+    notes: New region for renderer binding; 14 live cells aligned to label rows. No HP/SP bars. Arrus 19, per-cell
+      fit floor 14.
   - id: QuickReferenceReputation
     anchor: top_left
     offset_x: 20.266667

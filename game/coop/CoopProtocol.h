@@ -16,7 +16,7 @@ namespace OpenYAMM::Game::Coop
 // 35: a guest's missile carries the spell cast when it casts as another (a Kreegan spell's own look), and buffs
 // their displaySpellId.
 // 36: a guest's Ice Blast ball carries its shards' damages (GameplayPartySpellProjectileRequest::falloutDamages).
-constexpr uint32_t ProtocolVersion = 36;
+constexpr uint32_t ProtocolVersion = 37;
 
 // A message of PackFromBytes or more is sent packed when that makes it smaller: its kind's byte with PackedFlag set,
 // then the rest of it packed (Engine::packBytes). The three messages of the admission are never packed, so that a
@@ -31,7 +31,7 @@ constexpr uint16_t DefaultLobbyPort = 27910;
 constexpr std::string_view DefaultLobbyAddress = "oylobby.jasicek.net";
 constexpr size_t MaxGuests = 3;
 // A party's members after its first, as the players list names them.
-constexpr size_t MaxPartyMates = 4;
+constexpr size_t MaxPartyMates = 5;
 
 // The transport's channels: order is kept within one, so a large state does not hold up play on another.
 constexpr uint8_t ChannelControl = 0;  // Reliable: commands, their results, state that changed.

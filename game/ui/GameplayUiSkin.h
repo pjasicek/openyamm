@@ -113,6 +113,8 @@ void renderPartyBasebar(GameplayScreenRuntime &context, const GameplayResolvedHu
 bool partyBasebarHasSockets(GameplayScreenRuntime &context);
 // Where the drawn party frame ends on the left, its end ornament included.
 float partyBasebarLeft(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect);
+// How far the widest end ornament, the one with the sockets, reaches past the party bar (units).
+inline constexpr float PartyBasebarOrnamentReach = 39.2f;
 // The round socket of the left (scrolls) or right (potions) socketed ornament, in pixels; the buttons keep this place
 // when the frame is hidden.
 struct PartyBasebarSocket

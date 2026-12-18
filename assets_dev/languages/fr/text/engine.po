@@ -123974,8 +123974,8 @@ msgstr ""
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:404
-msgid "{size} / 5 adventurers · {ready} ready"
-msgstr "{size} / 5 aventuriers · prêts : {ready}"
+msgid "{size} / 6 adventurers · {ready} ready"
+msgstr "{size} / 6 aventuriers · prêts : {ready}"
 
 # machine translation (Claude), review
 #: game/ui/screens/NewGameScreenPartySheet.cpp:443

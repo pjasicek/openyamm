@@ -1173,7 +1173,7 @@ GameplayUiOverlayInputResult GameplayScreenController::handleStandardUiInput(
         }
 
         // A solo run's number keys drive its action bar (GameplayInputController), not the member selection.
-        for (size_t memberIndex = 0; memberIndex < 5 && !context.soloHud(); ++memberIndex)
+        for (size_t memberIndex = 0; memberIndex < Party::MaxMembers && !context.soloHud(); ++memberIndex)
         {
             if (isNumberHotkeyNewlyPressed(input, context.previousKeyboardState(), memberIndex) && !bagKeyTaken)
             {

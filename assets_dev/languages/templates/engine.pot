@@ -95876,7 +95876,7 @@ msgid ""
 msgstr ""
 
 #: game/ui/screens/NewGameScreenPartySheet.cpp:404
-msgid "{size} / 5 adventurers · {ready} ready"
+msgid "{size} / 6 adventurers · {ready} ready"
 msgstr ""
 
 #: game/ui/screens/NewGameScreenPartySheet.cpp:443

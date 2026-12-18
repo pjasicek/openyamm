@@ -4714,7 +4714,7 @@ void GameApplication::registerDebugConsoleCommands()
         .description = "Show the game's ruleset; change its difficulty or MAW's level banks; make it a solo run.",
         .usage = "ruleset [difficulty <id> | doomfall <ids|reset> | solo | banks <mm8> <mm7> <mm6> <mm9>"
                  " | maplevels <file.tsv> [banked]"
-                 " | aura <member 1-5> <spell id> | counter <member 1-5> <amount>]",
+                 " | aura <member 1-6> <spell id> | counter <member 1-6> <amount>]",
         .callback = [this, activeParty, commandResult](const DebugConsole::CommandContext &context)
         {
             const RulesetSelection &selection = m_gameSession.ruleset();
@@ -4892,7 +4892,7 @@ void GameApplication::registerDebugConsoleCommands()
                 if (pParty == nullptr || !member || *member < 1 || size_t(*member) > pParty->members().size()
                     || !spellId || *spellId <= 0)
                 {
-                    return commandResult(false, "Usage: ruleset aura <member 1-5> <spell id>");
+                    return commandResult(false, "Usage: ruleset aura <member 1-6> <spell id>");
                 }
                 const std::optional<AuraCastResult> result =
                     pParty->rules().spells.castAura(*pParty, size_t(*member - 1), uint32_t(*spellId));
@@ -4914,7 +4914,7 @@ void GameApplication::registerDebugConsoleCommands()
                 if (pParty == nullptr || !member || *member < 1 || size_t(*member) > pParty->members().size()
                     || !amount || *amount < 0)
                 {
-                    return commandResult(false, "Usage: ruleset counter <member 1-5> <amount>");
+                    return commandResult(false, "Usage: ruleset counter <member 1-6> <amount>");
                 }
                 MawClassRuntime &runtime = pMawRules->classRuntime(pParty->members()[size_t(*member - 1)]);
                 runtime.comboPoints = std::min(5.0, std::floor(double(*amount) * 2) / 2);
@@ -4926,8 +4926,8 @@ void GameApplication::registerDebugConsoleCommands()
             }
             return commandResult(false,
                 "Usage: ruleset [difficulty <id> | banks <mm8> <mm7> <mm6> <mm9> | maplevels <file.tsv> [banked]"
-                " | aura <member 1-5> <spell id>"
-                " | counter <member 1-5> <amount>]");
+                " | aura <member 1-6> <spell id>"
+                " | counter <member 1-6> <amount>]");
         },
         .readOnlyWith = readOnlyConsoleActions(true, {})});
 
@@ -10061,11 +10061,11 @@ void GameApplication::registerDebugConsoleCommands()
         .name = "doll",
         .description = "Paperdoll review: change a member's portrait, wear any item without the wearing rules, "
                        "empty every slot or open the character screen on the member.",
-        .usage = "doll <member 1-5> portrait <character id> | doll <member> equip <slot> <item id, 0 empties>"
+        .usage = "doll <member 1-6> portrait <character id> | doll <member> equip <slot> <item id, 0 empties>"
                  " | doll <member> clear | doll <member> show",
         .callback = [this, activeParty, commandResult](const DebugConsole::CommandContext &context)
         {
-            const std::string usage = "Usage: doll <member 1-5> portrait <character id> | doll <member> equip "
+            const std::string usage = "Usage: doll <member 1-6> portrait <character id> | doll <member> equip "
                                       "<slot> <item id> | doll <member> clear | doll <member> show";
             Party *pParty = activeParty();
 

@@ -3749,12 +3749,13 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
 
     if (view.partyReadOnly() != nullptr && !mm9Talk)
     {
-        static constexpr SDL_Scancode PartySelectScancodes[5] = {
+        static constexpr SDL_Scancode PartySelectScancodes[Party::MaxMembers] = {
             SDL_SCANCODE_1,
             SDL_SCANCODE_2,
             SDL_SCANCODE_3,
             SDL_SCANCODE_4,
             SDL_SCANCODE_5,
+            SDL_SCANCODE_6,
         };
         // A shop's party inventory: a held bag key (by default 1-4, with Shift as bag_number_keys says) opens its bag
         // and selects no member.

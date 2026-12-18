@@ -1326,7 +1326,8 @@ void GameplayHudOverlaySupport::updateBuffInspectOverlay(
             anchor(hit->rect);
         }
     }
-    for (size_t i = 0; !soloGameplay && !overlay.active && i < std::min<size_t>(5, pParty->members().size()); ++i)
+    for (size_t i = 0;
+         !soloGameplay && !overlay.active && i < std::min(Party::MaxMembers, pParty->members().size()); ++i)
     {
         const PortraitCounter counter = pParty->rules().classes.portraitCounter(pParty->members()[i]);
         const std::string id = std::string(context.currentHudScreenState() == GameplayHudScreenState::Gameplay

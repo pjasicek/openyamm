@@ -553,6 +553,7 @@ void NewGameScreen::handleSdlEvent(const SDL_Event &event)
         case SDLK_3:
         case SDLK_4:
         case SDLK_5:
+        case SDLK_6:
             if (!m_state.nameEditing && !isGodLichSelected())
             {
                 const size_t slotIndex = static_cast<size_t>(event.key.key - SDLK_1);
@@ -616,9 +617,9 @@ void NewGameScreen::ensurePartyStates()
         m_partySize = 1;
     }
 
-    if (m_partySize > 5)
+    if (m_partySize > Party::MaxMembers)
     {
-        m_partySize = 5;
+        m_partySize = Party::MaxMembers;
     }
 
     while (m_partyStates.size() < m_partySize)
@@ -662,7 +663,7 @@ void NewGameScreen::addPartySlot()
     endNameEditing(true);
     saveActivePartyState();
 
-    if (m_partySize >= 5)
+    if (m_partySize >= Party::MaxMembers)
     {
         return;
     }

@@ -401,7 +401,7 @@ void NewGameScreen::drawCreationHeader()
     }
 
     label("CharacterCreationPartySummary",
-          summary + Engine::tr("{size} / 5 adventurers · {ready} ready", {{"size", m_partySize}, {"ready", ready}}));
+          summary + Engine::tr("{size} / 6 adventurers · {ready} ready", {{"size", m_partySize}, {"ready", ready}}));
 }
 
 void NewGameScreen::drawCreationRoster(bool input)
@@ -409,13 +409,19 @@ void NewGameScreen::drawCreationRoster(bool input)
     const Rect roster = designRect("CharacterCreationRoster");
     const float u = sheetPx(1);
     const bool godLich = isGodLichSelected();
+    // Up to four adventurers have tall cards; five and six have lower ones, so that six, or five and the button that
+    // adds the sixth, fit the column (694 high).
+    const bool lowCards = m_partySize > 4;
+    const float pitch = lowCards ? 116.0f : 137.0f;
+    const float cardHeight = lowCards ? 110.0f : 130.0f;
+    const float portraitWidth = lowCards ? 69.0f : 82.0f;
 
     for (size_t slotIndex = 0; slotIndex < m_partySize && slotIndex < m_partyStates.size(); ++slotIndex)
     {
         const CreationState &state = slotIndex == m_activePartySlot ? m_state : m_partyStates[slotIndex];
         const bool selected = slotIndex == m_activePartySlot;
-        const Rect card{roster.x, roster.y + slotIndex * 137 * u, roster.width, 130 * u};
-        const Rect portrait{card.x + 7 * u, card.y + 7 * u, 82 * u, 114 * u};
+        const Rect card{roster.x, roster.y + slotIndex * pitch * u, roster.width, cardHeight * u};
+        const Rect portrait{card.x + 7 * u, card.y + 7 * u, portraitWidth * u, (cardHeight - 14) * u};
         const Hotspot cardInput = hotspot("card-" + std::to_string(slotIndex), card, input);
         skin(selected ? "save_row_selected" : "save_row", card, true);
 
@@ -443,16 +449,16 @@ void NewGameScreen::drawCreationRoster(bool input)
             sheetText(bar, Engine::tr("change"), "menu_lucida", 13, NameText, 0);
         }
 
-        const float textX = card.x + 97 * u;
+        const float textX = card.x + (portraitWidth + 15) * u;
         const float textWidth = card.x + card.width - textX - 30 * u;
-        sheetText({textX, card.y + 7 * u, textWidth, 26 * u}, state.name, "menu_arrus", 20, NameText);
+        sheetText({textX, card.y + (lowCards ? 4 : 7) * u, textWidth, 26 * u}, state.name, "menu_arrus", 20, NameText);
         const std::string className = classNameForState(state);
-        drawTexture(classIconTextureName(className), {textX, card.y + 36 * u, 20 * u, 20 * u});
-        sheetText({textX + 24 * u, card.y + 34 * u, textWidth + 4 * u, 24 * u},
+        drawTexture(classIconTextureName(className), {textX, card.y + (lowCards ? 30 : 36) * u, 20 * u, 20 * u});
+        sheetText({textX + 24 * u, card.y + (lowCards ? 28 : 34) * u, textWidth + 4 * u, 24 * u},
                   Engine::localize(displayClassName(className), "class"), "fondamento", 17, ClassText);
         const CharacterDollEntry *pEntry = characterEntryForState(state);
         const bool female = pEntry != nullptr && pEntry->defaultSex == 1;
-        sheetText({textX, card.y + 60 * u, card.x + card.width - textX - 6 * u, 18 * u},
+        sheetText({textX, card.y + (lowCards ? 52 : 60) * u, card.x + card.width - textX - 6 * u, 18 * u},
                   raceDisplayName(candidateForState(state).raceName) + " · "
                       + (female ? Engine::tr("female") : Engine::tr("male")),
                   "menu_lucida", 13, RaceText);
@@ -460,7 +466,7 @@ void NewGameScreen::drawCreationRoster(bool input)
         const int pool = bonusPoolForState(state);
         const size_t required = requiredSkillCount(state);
         const size_t skillsLeft = required - std::min(required, state.selectedOptionalSkills.size());
-        const Rect status{textX, card.y + 90 * u, card.x + card.width - textX - 6 * u, 34 * u};
+        const Rect status{textX, card.y + (lowCards ? 72 : 90) * u, card.x + card.width - textX - 6 * u, 34 * u};
 
         if (stateComplete(state))
         {
@@ -564,9 +570,9 @@ void NewGameScreen::drawCreationRoster(bool input)
         }
     }
 
-    if (m_partySize < 5 && !godLich && !m_soloRun)
+    if (m_partySize < Party::MaxMembers && !godLich && !m_soloRun)
     {
-        const Rect add{roster.x, roster.y + m_partySize * 137 * u, roster.width, 70 * u};
+        const Rect add{roster.x, roster.y + m_partySize * pitch * u, roster.width, 70 * u};
         const Hotspot addInput = hotspot("add-adventurer", add, input);
         skin("save_row", add, true);
         outline(add, addInput.hovered ? Gold : 0xff4a5649u);

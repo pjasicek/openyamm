@@ -120834,8 +120834,8 @@ msgstr "队伍覆盖了 {reachable} 项可习得技能中的 {covered} 项 · {g
 
 # imported from zh-cn-todo.po
 #: game/ui/screens/NewGameScreenPartySheet.cpp:404
-msgid "{size} / 5 adventurers · {ready} ready"
-msgstr "{size} / 5 名冒险者 · {ready} 人就绪"
+msgid "{size} / 6 adventurers · {ready} ready"
+msgstr "{size} / 6 名冒险者 · {ready} 人就绪"
 
 # imported from zh-cn-todo.po
 #: game/ui/screens/NewGameScreenPartySheet.cpp:443

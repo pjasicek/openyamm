@@ -1851,14 +1851,6 @@ constexpr std::array<QuickReferenceRow, 14> QuickReferenceRows = {{
     {"QSpell", 287.0f},
 }};
 
-constexpr std::array<float, 5> QuickReferenceMemberColumnX = {{
-    106.0f,
-    214.0f,
-    322.0f,
-    430.0f,
-    538.0f,
-}};
-
 std::string formatQuickReferenceSignedValue(int value)
 {
     char buffer[32] = {};
@@ -3435,6 +3427,12 @@ void GameplayPartyOverlayRenderer::renderQuickReferenceOverlay(GameplayScreenRun
 
         std::string textureName = pLayout->primaryAsset;
 
+        // The lines between the columns are part of the surface's picture.
+        if (layoutId == "QuickReferenceBackground" && pParty->members().size() > 5)
+        {
+            textureName += "_six";
+        }
+
         if (!textureName.empty())
         {
             if (pLayout->interactive)
@@ -3517,7 +3515,7 @@ void GameplayPartyOverlayRenderer::renderQuickReferenceOverlay(GameplayScreenRun
     const uint32_t headerColor = GameplayUiSkin::Gold;
     const uint32_t bonusColor = GameplayUiSkin::Bonus;
     const uint32_t negativeColor = GameplayUiSkin::Penalty;
-    const size_t visibleMemberCount = std::min<size_t>(pParty->members().size(), 5);
+    const size_t visibleMemberCount = std::min(pParty->members().size(), Party::MaxMembers);
 
     const auto renderMemberRow =
         [&context, width, height](size_t memberIndex, size_t rowIndex, const std::string &text, uint32_t color)
