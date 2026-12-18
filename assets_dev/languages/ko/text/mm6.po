@@ -17,8 +17,8 @@ msgid ""
 "Though your rise to high priest status was almost unseemly quick, I have never seen finer high priests in all my years.\n"
 "I am grateful for all you've done for myself and for Enroth."
 msgstr ""
-"고위 사제의 지위에 오른 속도가 거의 민망할 정도로 빨랐지만, 평생을 살아오며 그대들보다 훌륭한 고위 사제는 본 적이 없소.\n"
-"나와 엔로스를 위해 해 준 모든 일에 감사하오."
+"고위 사제의 지위에 오른 속도가 거의 민망할 정도로 빨랐지만, 평생을 살아오며 여러분보다 훌륭한 고위 사제는 본 적이 없습니다.\n"
+"저와 엔로스를 위해 해 주신 모든 일에 감사드립니다."
 
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:390
 msgid "Hmm..."
@@ -1201,7 +1201,7 @@ msgstr "예"
 
 #: assets_dev/worlds/mm6/events/maps/cd2.lua:586
 msgid "How Clever!  +20 Skill points"
-msgstr "영리하군요! 스킬 포인트 +20"
+msgstr "영리하군요! 기술 점수 +20"
 
 #: assets_dev/worlds/mm6/events/maps/cd3.lua:108 assets_dev/worlds/mm6/events/maps/cd3.lua:131 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:32
 msgid "Guardian of Kriegspire"

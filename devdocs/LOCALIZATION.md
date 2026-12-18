@@ -838,6 +838,13 @@ Done (2026-11-07 and 08):
   intentionally match the source. Summer and Fletcher are names in the shared tables and translated words in Xeen.
   Explicit contexts keep local wording through `update`, including Spionaggio for the Intelligence book at Ta'Sar
   Academy. The 143 extra texts outside the templates are in `engine-pending.po` with world contexts where needed.
+- PR #200 (2026-12-18, akuma815, ko): 75 translations polished in `engine.po`, `mm6.po`, `mm9.po` and `xeen.po`, only
+  msgstr lines: terms made one (안타개릭, 제이덤, 체력 단련, 아이템 식별, 맨손 전투, 방어도, 골드, 교관, 몬스터,
+  마법서), "I won't buy contraband" (the stolen-item sell refusal) as 장물, a stray jamo in mm9, and the ~하오/~이오
+  endings of ordinary speakers made polite while kings keep a commanding register. Left for the translator (older than
+  the PR): "Jadam" in `continent_settings.txt` is still 자담; "ID Item", "Identify Items", "item identified" and two
+  trainer texts still say 아이템 감정; running text says 마나 for spell points while the character screen's label is
+  주문력.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the
