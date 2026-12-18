@@ -145,6 +145,8 @@ engine mixer layer (effects, music, volume groups, fades). Video is FFmpeg OGV w
 - Game runs: `./tools/run_game.sh --isolated <unique name> ...` (starts minimized; `--visible` only for FPS work or when
   the user asks), engine-native screenshots and tours, waiting on your run's exact PID (never `pgrep -f`), the user's
   standing approvals for the run, capture and profiling wrappers: [Game runs](devdocs/agents/GAME_RUNS.md).
+- **VSync on in every game run** (`--set video.vsync=true`), so an idle window does not load the GPU and CPU. Off only
+  when measuring performance or doing optimization work where the FPS must be seen.
 - Android: test with a release APK; a debug APK only when the user asks or instrumentation requires it.
 
 ## Topic Index

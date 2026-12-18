@@ -29,7 +29,7 @@ launching the game, capturing screenshots, waiting on a run or profiling.
   bgfx frame readback, so it is compositor-independent (Wayland-safe) and includes the HUD. Use absolute output paths
   because isolated runs use their own working directory.
   - One pose: `./tools/run_game.sh --isolated <name> --world mm6 --map oute3.odm --position X Y Z --yaw-radians Y
-    --pitch-degrees P --warmup 5 --seconds 12 --set debug.screenshot_path=/absolute/shot.png
+    --pitch-degrees P --warmup 5 --seconds 12 --set video.vsync=true --set debug.screenshot_path=/absolute/shot.png
     --set debug.screenshot_delay_seconds=4`. The delay counts from gameplay start (map loaded, loading overlay closed);
     give it room while tuning settings.
   - Many poses in one boot: author a tour YAML with `output_dir`, optional `settle_seconds` (default 1.5) and
