@@ -1835,7 +1835,7 @@ std::string useSoloTalent(GameplayScreenRuntime &runtime, GameplaySpellService &
         }
         startCooldown();
         showClip("binding_circle");
-        return Engine::tr("{name}: Binding Circle", {{"name", pMember->name}});
+        return Engine::tr("{name}: Binding Circle", {{"name", pMember->displayName()}});
     }
     if (talent.id == "power_shot")
     {
@@ -1987,7 +1987,7 @@ std::string useSoloTalent(GameplayScreenRuntime &runtime, GameplaySpellService &
         playTalentSound(challenge ? "talent_challenge" : "talent_demoralizing_shout");
         startCooldown();
         showClip(talent.id.c_str());
-        return Engine::tr("{name}: {talent}", {{"name", pMember->name}, {"talent", name}});
+        return Engine::tr("{name}: {talent}", {{"name", pMember->displayName()}, {"talent", name}});
     }
     if (talent.id == "feeding_frenzy")
     {
@@ -2020,14 +2020,14 @@ std::string useSoloTalent(GameplayScreenRuntime &runtime, GameplaySpellService &
             pAudio->playSound(SummonerPetLooks::FeedingFrenzySoundId, GameAudioSystem::PlaybackGroup::World,
                 GameAudioSystem::WorldPosition{pWorld->partyX(), pWorld->partyY(), pWorld->partyFootZ() + 96.0f});
         }
-        return Engine::tr("{name}: {talent}", {{"name", pMember->name}, {"talent", name}});
+        return Engine::tr("{name}: {talent}", {{"name", pMember->displayName()}, {"talent", name}});
     }
     if (talent.id == "spell_surge")
     {
         pMember->talentState.spellSurgeArmed = true;
         startCooldown();
         showClip("spell_surge");
-        return Engine::tr("{name}: Spell Surge", {{"name", pMember->name}});
+        return Engine::tr("{name}: Spell Surge", {{"name", pMember->displayName()}});
     }
     return {};
 }

@@ -1634,7 +1634,8 @@ void renderTabs(GameplayScreenRuntime &context, const GameplayObsidianPainter &p
         const float textX = (tab.x - layout.page.x) / s + 33;
         const float textY = (tab.y - layout.page.y) / s;
         const float available = tab.width / s - 37;
-        painter.text(NameFont, 11.5f, Ivory, painter.fitted(NameFont, 11.5f, member.name, available), textX, textY + 5);
+        painter.text(NameFont, 11.5f, Ivory, painter.fitted(NameFont, 11.5f, member.displayName(), available), textX,
+            textY + 5);
         painter.text(TextFont, 8, Muted, painter.fitted(TextFont, 8, Engine::localizeKnown(member.className, "class"),
             available), textX, textY + 19);
         const int maximum = party.reachableMaximumSpellPoints(index);
@@ -1892,7 +1893,7 @@ void renderPresets(const GameplayObsidianPainter &painter, const Layout &layout,
         const Rect item = copyMenuRowRect(presets, layout, row++);
         painter.fill(item, hover.control == Control::CopyMember && hover.index == index ? MenuHot : MenuFill);
         painter.frame(item, abgr(0x8c815f));
-        centredText(painter, layout, TextFont, 9, Body, party.members()[index].name, item);
+        centredText(painter, layout, TextFont, 9, Body, party.members()[index].displayName(), item);
     }
 }
 
@@ -1920,9 +1921,10 @@ void renderEditor(GameplayScreenRuntime &context, const GameplayObsidianPainter 
             : state.upkeep
                 ? Engine::tr("The buffs, heals, cures and potions {member} keeps up. The Upkeep key casts or "
                              "drinks the first that is due, at its usual cost. Add spells and potions on the right, "
-                             "or the member's buffs, healing or carried potions below.", {{"member", member.name}})
+                             "or the member's buffs, healing or carried potions below.",
+                    {{"member", member.displayName()}})
                 : Engine::tr("{member} attacks with the weapon: a blow in reach, the ranged weapon beyond. Add a spell "
-                             "to cast it first, or start from a plan below.", {{"member", member.name}});
+                             "to cast it first, or start from a plan below.", {{"member", member.displayName()}});
 
         for (const std::string &line : painter.wrapped(TextFont, 9, hint, right - left))
         {
@@ -2156,9 +2158,9 @@ void renderPalette(GameplayScreenRuntime &context, const GameplayObsidianPainter
     painter.frame(box, state.armedQuickSlot ? RowSelectedBorder : RowBorder);
     const std::string label = state.armedQuickSlot
         ? Engine::tr("Choose the spell for {key}", {{"key", Engine::tr(QuickSlotNames[*state.armedQuickSlot])}})
-        : state.upkeep        ? Engine::tr("Add: {member}'s spells and potions", {{"member", member.name}})
+        : state.upkeep        ? Engine::tr("Add: {member}'s spells and potions", {{"member", member.displayName()}})
         : context.soloTalents() ? Engine::tr("Add: spells, weapons and talents")
-                                : Engine::tr("Add: {member}'s spells and weapons", {{"member", member.name}});
+                                : Engine::tr("Add: {member}'s spells and weapons", {{"member", member.displayName()}});
     const Rect search = searchRect(layout);
     const float searchLeft = (search.x - layout.page.x) / layout.page.scale;
     fittedText(painter, TextFont, 8.5f, Gold, label, layout.rightLeft + 8, PaletteTop + 6,
@@ -2973,8 +2975,8 @@ void GameplayBattleOrders::handleInput(GameplayScreenRuntime &context, const Gam
                 state.selectedOrder = orders.empty() ? std::nullopt : std::optional<size_t>(0);
                 state.listScroll = 0;
                 context.setStatusBarEvent(
-                    state.upkeep ? Engine::tr("Copied {member}'s upkeep", {{"member", pSource->name}})
-                                 : Engine::tr("Copied {member}'s orders", {{"member", pSource->name}}));
+                    state.upkeep ? Engine::tr("Copied {member}'s upkeep", {{"member", pSource->displayName()}})
+                                 : Engine::tr("Copied {member}'s orders", {{"member", pSource->displayName()}}));
                 playSound(context, SoundId::ClickSkill);
             }
 
@@ -3213,7 +3215,8 @@ void GameplayBattleOrders::renderSpellMenu(GameplayScreenRuntime &context, int w
     painter.spellIcon(uint32_t(pSpell->id), painter.rect(6, 5, 20, 20), false);
     painter.text(TitleFont, 11, Ivory, painter.fitted(TitleFont, 11, spellDisplayName(context, *pMember, *pSpell),
         MenuWidth - 36), 31, 2);
-    painter.text(TextFont, 7.5f, Muted, Engine::tr("assign for {member}", {{"member", pMember->name}}), 31, 16.5f);
+    painter.text(TextFont, 7.5f, Muted, Engine::tr("assign for {member}", {{"member", pMember->displayName()}}), 31,
+        16.5f);
     painter.fill(painter.rect(0, MenuHeader - 2, MenuWidth, 0.6f), Rule);
     const GameplayInputFrame *pInput = context.currentGameplayInputFrame();
     const std::optional<size_t> hot =
@@ -3247,11 +3250,11 @@ void GameplayBattleOrders::renderSpellMenu(GameplayScreenRuntime &context, int w
         }
         else if (row == 5)
         {
-            label = Engine::tr("Add to {member}'s attack orders", {{"member", pMember->name}});
+            label = Engine::tr("Add to {member}'s attack orders", {{"member", pMember->displayName()}});
         }
         else if (row == MenuUpkeepRow)
         {
-            label = Engine::tr("Add to {member}'s upkeep", {{"member", pMember->name}});
+            label = Engine::tr("Add to {member}'s upkeep", {{"member", pMember->displayName()}});
         }
         else if (row == MenuActionBarRow)
         {
@@ -3508,7 +3511,7 @@ void GameplayBattleOrders::renderQuickReferenceOrders(GameplayScreenRuntime &con
     const Rect box = painter.rect(left, top, BoxWidth, boxHeight);
     painter.fill(box, MenuFill);
     painter.frame(box, abgr(0x8c815f));
-    painter.text(TitleFont, 11, Ivory, Engine::tr("{member}: on Attack", {{"member", member.name}}), left + 8,
+    painter.text(TitleFont, 11, Ivory, Engine::tr("{member}: on Attack", {{"member", member.displayName()}}), left + 8,
         top + 4);
     float y = top + 23;
 

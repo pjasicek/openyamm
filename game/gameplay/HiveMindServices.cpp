@@ -383,7 +383,7 @@ bool learnOffer(Party &party, size_t memberIndex, const Offer &offer, const Hive
         return false;
     }
 
-    const std::string name = pMember->name;
+    const std::string name = pMember->displayName();
 
     switch (current.kind)
     {
@@ -463,7 +463,7 @@ TrainingQuote trainingQuote(const Party &party, size_t memberIndex, const HiveMi
     }
     else if (!GameMechanics::canAct(*pMember))
     {
-        quote.reason = Engine::tr("{name} cannot train like this.", {{"name", pMember->name}});
+        quote.reason = Engine::tr("{name} cannot train like this.", {{"name", pMember->displayName()}});
     }
     else if (partyGold(party).total() < quote.price)
     {
@@ -512,7 +512,7 @@ bool trainActiveMember(Party &party, const HiveMindTable &table, IGameplayWorldR
     }
 
     message = Engine::tr("{name} is now level {level} and has earned {points} skill points!",
-        {{"name", party.activeMember()->name}, {"level", newLevel}, {"points", skillPoints}});
+        {{"name", party.activeMember()->displayName()}, {"level", newLevel}, {"points", skillPoints}});
     return true;
 }
 

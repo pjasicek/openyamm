@@ -1981,7 +1981,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
             result.statusText = *aura == AuraCastResult::Held
                 ? Engine::tr("{spell} held by {name}",
                     {{"spell", Engine::localize(spellRules.spellName(*pCaster, *pOwnEntry), "spell")},
-                      {"name", pCaster->name}})
+                      {"name", pCaster->displayName()}})
                 : Engine::tr("{spell} released",
                       {{"spell", Engine::localize(spellRules.spellName(*pCaster, *pOwnEntry), "spell")}});
 

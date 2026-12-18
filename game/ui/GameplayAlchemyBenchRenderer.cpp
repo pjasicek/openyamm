@@ -631,9 +631,9 @@ void GameplayAlchemyBenchRenderer::render(GameplayScreenRuntime &context, int wi
                         members += (members.empty() ? "" : ", ")
                             + (bestStep >= step
                                 ? Engine::tr("{name} already at step {step}",
-                                    {{"name", member.name}, {"step", bestStep}})
+                                    {{"name", member.displayName()}, {"step", bestStep}})
                                 : Engine::tr("{name} +{count} steps",
-                                    {{"name", member.name}, {"count", step - bestStep}}));
+                                    {{"name", member.displayName()}, {"count", step - bestStep}}));
                     }
 
                     const std::string ladder = members.empty()

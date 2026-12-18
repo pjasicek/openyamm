@@ -1541,7 +1541,7 @@ GameplayActionController::PartyAttackExecutionResult executeHirelingAttack(
         config.pRuntime,
         GameplayCombatController::PartyAttackPresentation{
             .memberIndex = combatantIndex,
-            .attackerName = pHireling->name,
+            .attackerName = pHireling->displayName(),
             .targetName = target ? (!config.directTargetName.empty() ? config.directTargetName : target->displayName)
                                  : std::string(),
             .attack = attack,
@@ -2754,7 +2754,7 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
         config.pRuntime,
         GameplayCombatController::PartyAttackPresentation{
             .memberIndex = actingMemberIndex,
-            .attackerName = pAttacker->name,
+            .attackerName = pAttacker->displayName(),
             .targetName = targetName,
             .attack = attack,
             .appliedDamage = appliedMeleeDamage,

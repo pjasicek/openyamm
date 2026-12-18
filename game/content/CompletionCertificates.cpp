@@ -341,9 +341,9 @@ CompletionCertificate buildCompletionCertificate(
         const uint32_t level = std::max<uint32_t>(1u, member.level);
         certificate.partyLines.push_back(original
                 ? Engine::tr("{name} the Level {level} {class}",
-                    {{"name", member.name}, {"level", level}, {"class", displayClass}})
+                    {{"name", member.displayName()}, {"level", level}, {"class", displayClass}})
                 : Engine::tr("{name}, Level {level} {class}",
-                    {{"name", member.name}, {"level", level}, {"class", displayClass}}));
+                    {{"name", member.displayName()}, {"level", level}, {"class", displayClass}}));
     }
 
     for (const std::string &worldId : definition.worldIds)

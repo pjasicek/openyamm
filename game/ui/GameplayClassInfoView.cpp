@@ -330,7 +330,7 @@ void render(GameplayScreenRuntime &context, int width, int height)
     HudClassInfoCanvas canvas(context, page);
     canvas.text({PanelWidth - Margin - CaptionWidth, TitleTop + 14, CaptionWidth, 20},
         Engine::Utf8::upper(Engine::tr("{name} · level {level}",
-            {{"name", pCharacter->name}, {"level", pCharacter->level}})),
+            {{"name", pCharacter->displayName()}, {"level", pCharacter->level}})),
         ClassInfoFont::Text, 12, CaptionText, 1);
     layout(canvas, true);
 }

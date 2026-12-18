@@ -1847,7 +1847,7 @@ void logMonsterHit(
         entry.spell = event.spellId > 0 ? combatLogSpellName(context.pRuntime, event.spellId) : std::string();
     }
 
-    entry.target = pMember->name;
+    entry.target = pMember->displayName();
     entry.amount = damage;
     entry.killed = pMember->conditions.test(size_t(CharacterCondition::Dead))
         || pMember->conditions.test(size_t(CharacterCondition::Eradicated));
@@ -1931,8 +1931,9 @@ void GameplayCombatController::handlePendingCombatEvents(
         {
             const Character *pSourceMember = context.party.combatant(event.sourcePartyMemberIndex);
             const std::optional<GameplayCombatActorInfo> targetActor = resolveActor(context, event.targetActorId);
-            const std::string sourceName =
-                pSourceMember != nullptr && !pSourceMember->name.empty() ? pSourceMember->name : Engine::tr("party");
+            const std::string sourceName = pSourceMember != nullptr && !pSourceMember->name.empty()
+                ? pSourceMember->displayName()
+                : Engine::tr("party");
             const std::string targetName = targetActor ? targetActor->displayName : "monster";
             const std::string displayedTargetName =
                 targetActor ? displayedActorName(targetActor->displayName) : Engine::tr("monster");
@@ -2239,17 +2240,17 @@ void GameplayCombatController::handlePendingCombatEvents(
                         if (pCoverer != nullptr && pCovered != nullptr)
                         {
                             showHitStatus(context.pRuntime, cover->halved
-                                ? Engine::tr("{name} covers the blow", {{"name", pCoverer->name}})
+                                ? Engine::tr("{name} covers the blow", {{"name", pCoverer->displayName()}})
                                 : Engine::tr("{name} covers {covered}",
-                                    {{"name", pCoverer->name}, {"covered", pCovered->name}}));
+                                    {{"name", pCoverer->displayName()}, {"covered", pCovered->displayName()}}));
 
                             // The log says so too, before the blow the coverer takes.
                             if (CombatLog *pLog = recordingCombatLog())
                             {
                                 CombatLogEntry entry;
                                 entry.kind = CombatLogKind::Cover;
-                                entry.attacker = pCoverer->name;
-                                entry.target = cover->halved ? std::string() : pCovered->name;
+                                entry.attacker = pCoverer->displayName();
+                                entry.target = cover->halved ? std::string() : pCovered->displayName();
                                 pLog->add(std::move(entry), false);
                             }
                         }
@@ -2362,7 +2363,7 @@ void GameplayCombatController::handlePendingCombatEvents(
                 context.pWorldRuntime->applyReflectedDamageToActor(
                     event.sourceId, event.damage, event.damageType, static_cast<uint32_t>(*targetMemberIndex));
                 showHitStatus(context.pRuntime,
-                    Engine::tr("{name} sends the missile back", {{"name", pTargetMember->name}}));
+                    Engine::tr("{name} sends the missile back", {{"name", pTargetMember->displayName()}}));
                 continue;
             }
         }
@@ -2424,7 +2425,8 @@ void GameplayCombatController::handlePendingCombatEvents(
                         appendMemberDefenseSummary(out, *pMember, context.pRuntime);
                         gameplayCombatTraceWrite(out.str());
                     });
-                    showHitStatus(context.pRuntime, Engine::tr("{name} evades damage", {{"name", pMember->name}}));
+                    showHitStatus(context.pRuntime,
+                        Engine::tr("{name} evades damage", {{"name", pMember->displayName()}}));
                     continue;
                 }
 
@@ -2499,7 +2501,8 @@ void GameplayCombatController::handlePendingCombatEvents(
                     }
                     gameplayCombatTraceWrite(out.str());
                 });
-                showHitStatus(context.pRuntime, Engine::tr("{name} evades damage", {{"name", pTargetMember->name}}));
+                showHitStatus(context.pRuntime,
+                    Engine::tr("{name} evades damage", {{"name", pTargetMember->displayName()}}));
             }
 
             if (!evaded && targetMemberIndex.has_value())

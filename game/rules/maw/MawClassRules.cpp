@@ -375,7 +375,7 @@ PortraitCounter MawClassRules::portraitCounter(const Character &member) const
         counter.kind = PortraitCounterKind::ComboPoints;
         counter.amount = halves / 2.0;
         counter.pips = 5;
-        counter.title = Engine::tr("{name} - Combo points", {{"name", member.name}});
+        counter.title = Engine::tr("{name} - Combo points", {{"name", member.displayName()}});
         counter.notes.push_back(Engine::tr("{points} of 5 combo points",
             {{"points", std::to_string(halves / 2) + (halves % 2 != 0 ? ".5" : "")}}));
         std::map<int, std::string> spellsByCost;
@@ -408,7 +408,7 @@ PortraitCounter MawClassRules::portraitCounter(const Character &member) const
         counter.kind = PortraitCounterKind::Stacks;
         counter.amount = stacks;
         counter.pips = 10;
-        counter.title = Engine::tr("{name} - Elemental stacks", {{"name", member.name}});
+        counter.title = Engine::tr("{name} - Elemental stacks", {{"name", member.displayName()}});
         counter.notes.push_back(
             Engine::trn("{count} stack", "{count} stacks", uint64_t(std::max(stacks, 0)), {{"count", stacks}}));
         counter.notes.push_back(Engine::tr("Damage {damage}, cast delay {delay}",

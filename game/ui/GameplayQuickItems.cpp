@@ -1179,7 +1179,7 @@ void renderUpkeepView(GameplayScreenRuntime &context, const Party &party, const 
         float y = layout.list.y + 10 * k;
 
         for (const std::string &line : {
-                 Engine::tr("No potions in {name}'s upkeep.", {{"name", member.name}}),
+                 Engine::tr("No potions in {name}'s upkeep.", {{"name", member.displayName()}}),
                  Engine::tr("Right-click a potion in the Potions list and choose Upkeep, or add them in Battle Orders.")})
         {
             paint.text(TextFont, 14 * k, Muted, paint.fitted(TextFont, 14 * k, line, layout.list.width - 16 * k),
@@ -1308,8 +1308,9 @@ void renderPopup(GameplayScreenRuntime &context, const Party &party, int width, 
             34 * k, 40 * k);
     }
 
-    paint.text("Fondamento", 19 * k, Label, paint.fitted("Fondamento", 19 * k, pMember->name, chip.width - 52 * k),
-        chip.x + 46 * k, chip.y + 4 * k);
+    paint.text("Fondamento", 19 * k, Label,
+        paint.fitted("Fondamento", 19 * k, pMember->displayName(), chip.width - 52 * k), chip.x + 46 * k,
+        chip.y + 4 * k);
     paint.text(TextFont, 11 * k, Muted,
         (potions ? Engine::tr("drinks") : Engine::tr("reads")) + "  \xB7  "
             + hubState(context, party, state.quickItemPopupMember),
@@ -1538,7 +1539,7 @@ void renderPopup(GameplayScreenRuntime &context, const Party &party, int width, 
     if (!hovered)
     {
         paint.text(TextFont, 13 * k, Muted,
-            Engine::tr("Point at a potion to see what it does for {name}", {{"name", pMember->name}}),
+            Engine::tr("Point at a potion to see what it does for {name}", {{"name", pMember->displayName()}}),
             footer.x + 16 * k, footer.y + 32 * k);
         return;
     }
@@ -1550,7 +1551,7 @@ void renderPopup(GameplayScreenRuntime &context, const Party &party, int width, 
     const Character *pSource = source ? party.member(source->memberIndex) : nullptr;
     paint.text("Fondamento", 19 * k, Label, entry.name, footer.x + 16 * k, footer.y + 12 * k);
     paint.text(TextFont, 13 * k, Muted, Engine::tr("strength {power}", {{"power", int64_t(entry.power)}})
-            + (pSource != nullptr ? "  \xB7  " + Engine::tr("from {name}'s pack", {{"name", pSource->name}})
+            + (pSource != nullptr ? "  \xB7  " + Engine::tr("from {name}'s pack", {{"name", pSource->displayName()}})
                                   : std::string()),
         footer.x + 24 * k + paint.width("Fondamento", 19 * k, entry.name), footer.y + 17 * k);
     float x = footer.x + 16 * k;
@@ -1563,13 +1564,13 @@ void renderPopup(GameplayScreenRuntime &context, const Party &party, int width, 
 
     if (preview.noEffectNow())
     {
-        say(Engine::tr("No effect on {name} now", {{"name", pMember->name}}), Warn);
+        say(Engine::tr("No effect on {name} now", {{"name", pMember->displayName()}}), Warn);
         return;
     }
 
     if (preview.healthGain > 0)
     {
-        say(pMember->name + " ", Body);
+        say(pMember->displayName() + " ", Body);
         say(Engine::tr("+{gain} HP", {{"gain", int64_t(preview.healthGain)}}), Good);
         say(Engine::tr(" ({from} to {to} of {maximum})", {{"from", int64_t(preview.healthBefore)},
                 {"to", int64_t(preview.healthBefore + preview.healthGain)},
@@ -1580,7 +1581,7 @@ void renderPopup(GameplayScreenRuntime &context, const Party &party, int width, 
 
     if (preview.spellPointGain > 0)
     {
-        say(preview.healthGain > 0 ? "" : pMember->name + " ", Body);
+        say(preview.healthGain > 0 ? "" : pMember->displayName() + " ", Body);
         say(Engine::tr("+{gain} SP", {{"gain", int64_t(preview.spellPointGain)}}), Good);
         say(Engine::tr(" ({from} to {to} of {maximum})", {{"from", int64_t(preview.spellPointsBefore)},
                 {"to", int64_t(preview.spellPointsBefore + preview.spellPointGain)},
@@ -1605,7 +1606,7 @@ void renderPopup(GameplayScreenRuntime &context, const Party &party, int width, 
         notes = notes.substr(0, notes.find("  (To "));
         notes = notes.substr(0, notes.find(" (To "));
         say(!notes.empty() ? paint.fitted(TextFont, 13 * k, notes, footer.width - 48 * k)
-                             : Engine::tr("{name} drinks it", {{"name", pMember->name}}),
+                             : Engine::tr("{name} drinks it", {{"name", pMember->displayName()}}),
             Body);
     }
 }
@@ -1738,7 +1739,7 @@ bool handlePopupInput(GameplayScreenRuntime &context, const GameplayInputFrame &
             {
                 std::erase_if(upkeep, [itemId](const BattleOrder &order)
                     { return order.kind == BattleOrderKind::Potion && order.potionItemId == itemId; });
-                context.setStatusBarEvent(Engine::tr("Taken out of {name}'s upkeep", {{"name", member.name}}));
+                context.setStatusBarEvent(Engine::tr("Taken out of {name}'s upkeep", {{"name", member.displayName()}}));
             }
             else if (upkeep.size() >= BattleOrderLimit)
             {
@@ -1748,7 +1749,7 @@ bool handlePopupInput(GameplayScreenRuntime &context, const GameplayInputFrame &
             else if (context.mergedPotionSettingTable() != nullptr)
             {
                 upkeep.push_back(PotionUpkeep::newOrder(itemId, context.mergedPotionSettingTable()->effects()));
-                context.setStatusBarEvent(Engine::tr("Added to {name}'s upkeep", {{"name", member.name}}));
+                context.setStatusBarEvent(Engine::tr("Added to {name}'s upkeep", {{"name", member.displayName()}}));
             }
 
             return true;
@@ -2077,7 +2078,7 @@ void GameplayQuickItems::renderHud(GameplayScreenRuntime &context, int width, in
 
     paint.disc(layout->hub, abgr(0x0d1716));
     paint.ring(layout->hub, 3.0f, false);
-    paint.text("Fondamento", 19 * unit, Label, pMember->name, layout->hub.x, layout->hub.y - 16 * unit, 1);
+    paint.text("Fondamento", 19 * unit, Label, pMember->displayName(), layout->hub.x, layout->hub.y - 16 * unit, 1);
     const std::string stateText = hubState(context, *pParty, state.quickItemRingMember);
     paint.text("Lucida", 11 * unit, stateText == Engine::tr("nobody ready") ? Warn : Muted, stateText, layout->hub.x,
         layout->hub.y + 8 * unit, 1);

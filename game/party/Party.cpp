@@ -2549,6 +2549,11 @@ bool Character::tryPlaceInventoryItemAt(
     return true;
 }
 
+std::string Character::displayName() const
+{
+    return Engine::localizeKnown(name);
+}
+
 bool Character::hasSkill(const std::string &skillName) const
 {
     const std::string canonicalName = canonicalSkillName(skillName);
@@ -5598,7 +5603,7 @@ bool Party::resetActiveMemberSkills()
     GameMechanics::refreshCharacterBaseResources(*pMember, false, m_pClassMultiplierTable);
     rebuildMagicalBonusesFromBuffs();
     m_lastStatus = Engine::tr("{name}'s skills were reset: {points} skill points.",
-        {{"name", pMember->name}, {"points", pMember->skillPoints}});
+        {{"name", pMember->displayName()}, {"points", pMember->skillPoints}});
     return true;
 }
 

@@ -1872,8 +1872,8 @@ void LoadGameScreen::describeGroup(PlaythroughGroup &group)
                 ? std::string()
                 : Engine::localize(displayClassName(member.className), "class");
             const std::string text = member.name.empty() ? className
-                : className.empty() ? member.name
-                : Engine::tr("{name} ({class})", {{"name", member.name}, {"class", className}});
+                : className.empty() ? Engine::localizeKnown(member.name)
+                : Engine::tr("{name} ({class})", {{"name", Engine::localizeKnown(member.name)}, {"class", className}});
             group.party += (group.party.empty() ? "" : ", ") + text;
         }
     }

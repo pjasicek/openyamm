@@ -374,7 +374,7 @@ std::string generatedMercenaryJoinOfferText(
 {
     return Engine::tr("Good tidings. I am {name}, {impression} {class}. I'd love to see the world and taste the "
                       "adventure, but it'd be foolish to go alone. Perhaps I could come with you?",
-                      {{"name", recruit.character.name},
+                      {{"name", recruit.character.displayName()},
                        {"impression", mercenarySelfImpression(recruit.character.level)},
                        {"class", Engine::localize(displayClassName(recruit.character.className), "class")}});
 }
@@ -2488,7 +2488,7 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
             if (pMember != nullptr && pMember->className != classesBefore[memberIndex])
             {
                 lines.push_back(Engine::tr("{name} is now a {class}.",
-                    {{"name", pMember->name},
+                    {{"name", pMember->displayName()},
                         {"class", Engine::localize(displayClassName(pMember->className), "class")}}));
             }
         }
@@ -2823,7 +2823,7 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 learnAction.kind = EventDialogActionKind::Mm9RudeRacialTrainerLearn;
                 learnAction.memberIndex = memberIndex;
                 learnAction.label = Engine::tr("{member}: {lesson}",
-                    {{"member", party.member(memberIndex)->name}, {"lesson", evaluation->displayText}});
+                    {{"member", party.member(memberIndex)->displayName()}, {"lesson", evaluation->displayText}});
                 if (evaluation->approved)
                 {
                     learnAction.choiceTag = Engine::tr("Train \xC2\xB7 {mastery}",
@@ -2979,7 +2979,7 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 learnAction.secondaryId = static_cast<uint32_t>(skillIndex);
                 learnAction.memberIndex = memberIndex;
                 learnAction.label = Engine::tr("{member}: {lesson}",
-                    {{"member", party.member(memberIndex)->name}, {"lesson", evaluation->displayText}});
+                    {{"member", party.member(memberIndex)->displayName()}, {"lesson", evaluation->displayText}});
 
                 if (evaluation->approved)
                 {
@@ -4015,7 +4015,7 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 context.pParty->campaign().setNpcUnavailable(invite.npcId, true);
                 context.pParty->campaign().clearNpcHouseOverride(invite.npcId);
                 context.eventRuntimeState.messages.push_back(
-                    Engine::tr("{name} waits at the Adventurer's Inn.", {{"name", recruit.character.name}}));
+                    Engine::tr("{name} waits at the Adventurer's Inn.", {{"name", recruit.character.displayName()}}));
                 setPendingDialogueContext(
                     context.eventRuntimeState,
                     DialogueContextKind::NpcTalk,
@@ -4043,7 +4043,8 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
             context.eventRuntimeState.npcHouseOverrides.erase(invite.npcId);
             context.pParty->campaign().setNpcUnavailable(invite.npcId, true);
             context.pParty->campaign().clearNpcHouseOverride(invite.npcId);
-            context.eventRuntimeState.messages.push_back(Engine::tr("{name} joined the party.", {{"name", recruit.character.name}}));
+            context.eventRuntimeState.messages.push_back(
+                Engine::tr("{name} joined the party.", {{"name", recruit.character.displayName()}}));
             queueUiSound(context.eventRuntimeState, HeroismEffectSoundId);
             playSpeechReaction(context, context.pParty->activeMemberIndex(), SpeechId::HireNpc, true);
             setPendingDialogueContext(

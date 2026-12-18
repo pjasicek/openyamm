@@ -226,7 +226,7 @@ std::string blessingEnd(const AuraReportEntry &entry)
 std::string memberName(const Party &party, std::optional<size_t> memberIndex)
 {
     const Character *pMember = memberIndex ? party.member(*memberIndex) : nullptr;
-    return pMember != nullptr ? pMember->name : Engine::tr("a blessing");
+    return pMember != nullptr ? pMember->displayName() : Engine::tr("a blessing");
 }
 
 // English writes the possessive of a name ending in s without a second s ("Lewis'"); the sentences have both forms.
@@ -706,7 +706,7 @@ void activateJournalAuraTarget(
             // A cast as the new holder, as from the spellbook: they must be ready, and pay its recovery.
             if (!GameMechanics::canTakeGameplayAction(*pMember))
             {
-                context.setStatusBarEvent(Engine::tr("{name} is not ready", {{"name", pMember->name}}));
+                context.setStatusBarEvent(Engine::tr("{name} is not ready", {{"name", pMember->displayName()}}));
                 journal.auraMoveMenuOpen = true;
                 break;
             }
@@ -779,7 +779,7 @@ void renderJournalAuras(
         paint.fill(card, CardFill);
         paint.frame(card, CardBorder);
         paint.face(member, paint.rect(x + 5.5f, CardTop + 5, 25, 30), !pool.conscious);
-        paint.text(TitleFont, 12, Label, paint.fitted(TitleFont, 12, member.name, CardWidth - 40), x + 36,
+        paint.text(TitleFont, 12, Label, paint.fitted(TitleFont, 12, member.displayName(), CardWidth - 40), x + 36,
             CardTop + 3);
 
         if (pool.conscious)
@@ -1114,7 +1114,8 @@ void renderJournalAuras(
             paint.face(member, paint.rect(Left + 1, y, faceHeight * 0.84f, faceHeight),
                 !report->pools[memberIndex].conscious);
             const float textY = y + (faceHeight - TextHeight) / 2;
-            paint.text(TextFont, 8.5f, Body, paint.fitted(TextFont, 8.5f, member.name, 50), Left + 17, textY + 0.5f);
+            paint.text(TextFont, 8.5f, Body, paint.fitted(TextFont, 8.5f, member.displayName(), 50), Left + 17,
+                textY + 0.5f);
             constexpr float ValueLeft = Left + 70;
             float x = ValueLeft;
 
@@ -1225,8 +1226,8 @@ void renderJournalAuras(
 
                 paint.face(member, paint.rect(MenuLeft + 7, rowY + 2.5f, 13, 15.5f),
                     !option.knowsSpell || !option.conscious);
-                paint.text(TextFont, 8.5f, option.knowsSpell ? Body : abgr(0x7f8578), member.name, MenuLeft + 26,
-                    rowY + 5.5f);
+                paint.text(TextFont, 8.5f, option.knowsSpell ? Body : abgr(0x7f8578), member.displayName(),
+                    MenuLeft + 26, rowY + 5.5f);
                 std::string what;
                 uint32_t colour = Good;
 

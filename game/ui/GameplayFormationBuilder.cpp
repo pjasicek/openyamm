@@ -478,7 +478,7 @@ void GameplayFormationBuilder::render(GameplayScreenRuntime &context, int width,
         {
             if (const Character *pCharacter = pParty->combatant(*occupant))
             {
-                renderTooltip(context, pCharacter->name, mm9FormationCellRect(*cells, *pointedCell), s, width);
+                renderTooltip(context, pCharacter->displayName(), mm9FormationCellRect(*cells, *pointedCell), s, width);
             }
         }
     }

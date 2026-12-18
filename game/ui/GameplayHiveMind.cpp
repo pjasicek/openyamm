@@ -626,7 +626,7 @@ void renderChart(GameplayScreenRuntime &context, const Painter &painter, const H
 
     if (pMember != nullptr)
     {
-        painter.text(SmallFont, 7, Body, Engine::tr("{name}, {class}", {{"name", pMember->name},
+        painter.text(SmallFont, 7, Body, Engine::tr("{name}, {class}", {{"name", pMember->displayName()},
             {"class", classText(pMember->className)}}), ChartCenterX, RootY + 14, 1);
     }
 }
@@ -648,7 +648,8 @@ void renderQueenRail(GameplayScreenRuntime &context, const Painter &painter, con
     const float width = RailWidth - 24;
     float y = RailBodyY;
     painter.text(NameFont, 10.5f, Ivory, painter.fitted(NameFont, 10.5f, Engine::tr("{name}, {class}, level {level}",
-        {{"name", pMember->name}, {"class", classText(pMember->className)}, {"level", pMember->level}}), width), x, y);
+        {{"name", pMember->displayName()}, {"class", classText(pMember->className)}, {"level", pMember->level}}),
+        width), x, y);
     y += 15;
     painter.text(SmallFont, 7.5f, Body, quote.experienceToSpare >= 0
             ? Engine::tr("Experience to spare: {experience}", {{"experience", thousands(quote.experienceToSpare)}})
@@ -723,7 +724,8 @@ void renderRail(GameplayScreenRuntime &context, const Painter &painter, const Hi
 
     if (!mind.training && party.activeMember() != nullptr)
     {
-        subtitle = Engine::tr("{title}, teaching {name}", {{"title", subtitle}, {"name", party.activeMember()->name}});
+        subtitle = Engine::tr("{title}, teaching {name}",
+            {{"title", subtitle}, {"name", party.activeMember()->displayName()}});
     }
 
     painter.text(SmallFont, 7, Muted, painter.fitted(SmallFont, 7, subtitle, RailWidth - 72), RailX + 58,

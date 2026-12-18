@@ -4093,7 +4093,7 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 const size_t innIndex = context.characterScreenReadOnly().sourceIndex;
                 const AdventurersInnMember *pInnMember = pParty->adventurersInnMember(innIndex);
                 const std::string memberName =
-                    pInnMember != nullptr ? pInnMember->character.name : Engine::tr("Adventurer");
+                    pInnMember != nullptr ? pInnMember->character.displayName() : Engine::tr("Adventurer");
 
                 if (pParty->hireAdventurersInnMember(innIndex))
                 {
@@ -4153,12 +4153,13 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                     context.interactionState().pendingCharacterDismissMemberIndex = memberIndex;
                     context.interactionState().pendingCharacterDismissExpiresTicks = dismissClickTicks + CharacterDismissConfirmWindowMs;
                     context.setStatusBarEvent(
-                        Engine::tr("To confirm {name} dismissal press the button again...", {{"name", pMember->name}}),
+                        Engine::tr("To confirm {name} dismissal press the button again...",
+                            {{"name", pMember->displayName()}}),
                         2.0f);
                 }
                 else
                 {
-                    const std::string dismissedName = pMember->name;
+                    const std::string dismissedName = pMember->displayName();
                     clearPendingCharacterDismiss();
 
                     if (pParty->dismissMemberToAdventurersInn(memberIndex))
@@ -4239,7 +4240,7 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                             : ctrlHeld && shiftHeld ? Engine::tr("All bags of the party sorted")
                             : ctrlHeld              ? Engine::tr("All inventories have been sorted")
                             : shiftHeld             ? Engine::tr("All of {name}'s bags sorted",
-                                {{"name", pMember->name}})
+                                {{"name", pMember->displayName()}})
                                                     : Engine::tr("Inventory sorted"));
                     return;
                 }

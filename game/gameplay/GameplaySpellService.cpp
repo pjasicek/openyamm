@@ -1040,7 +1040,7 @@ PartySpellCastResult GameplaySpellService::castSpell(
         const std::string spellName = pSpell != nullptr && !pSpell->name.empty()
             ? Engine::localize(pSpell->name, "spell")
             : Engine::tr("a spell");
-        logHeals(*pParty, healthBefore, pCaster != nullptr ? pCaster->name : std::string(), spellName);
+        logHeals(*pParty, healthBefore, pCaster != nullptr ? pCaster->displayName() : std::string(), spellName);
     }
 
     // Whirlwind's spins are its turn-based action (GameplayInteractionController strikes them all at once, then the

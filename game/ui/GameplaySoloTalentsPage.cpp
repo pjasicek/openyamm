@@ -348,7 +348,7 @@ void GameplaySoloTalentsPage::render(GameplayScreenRuntime &context, int width, 
     const int available = talentPointsAvailable(table, *pMember);
     painter.text("Lucida", 12, available > 0 ? Gold : Body,
         Engine::tr("{name}: {available} of {total} points to spend · the next at level {level}",
-            {{"name", pMember->name}, {"available", int64_t(available)},
+            {{"name", pMember->displayName()}, {"available", int64_t(available)},
                 {"total", int64_t(talentPointsTotal(table, *pMember))},
                 {"level", int64_t(nextTalentPointLevel(table, *pMember))}}),
         30, 46);
@@ -652,7 +652,7 @@ bool GameplaySoloTalentsPage::handleInput(GameplayScreenRuntime &context, const 
         if (bindKeystone(table, *pMember, keystone.id))
         {
             context.setStatusBarEvent(Engine::tr("{name} binds {keystone}",
-                {{"name", pMember->name}, {"keystone", Engine::tr(keystone.name)}}));
+                {{"name", pMember->displayName()}, {"keystone", Engine::tr(keystone.name)}}));
         }
         else
         {
@@ -671,7 +671,7 @@ bool GameplaySoloTalentsPage::handleInput(GameplayScreenRuntime &context, const 
                     pParty->refreshDerivedState();
                 }
                 context.setStatusBarEvent(Engine::tr("{name} learns {talent} (rank {rank})",
-                    {{"name", pMember->name}, {"talent", Engine::tr(talent.name)},
+                    {{"name", pMember->displayName()}, {"talent", Engine::tr(talent.name)},
                         {"rank", int64_t(talentRank(*pMember, talent.id))}}));
             }
             else

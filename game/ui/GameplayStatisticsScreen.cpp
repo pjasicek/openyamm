@@ -467,7 +467,7 @@ void renderPartyTab(GameplayScreenRuntime &context, const Rect &root, const Play
     for (const Character &member : party.members())
     {
         ids.push_back(member.statsMemberId);
-        names.push_back(member.name);
+        names.push_back(member.displayName());
     }
 
     if (ids.empty())
@@ -879,7 +879,7 @@ Breakdown buildBreakdown(const std::string &id, const PlaythroughStatistics &sta
             for (const Character &member : pParty->members())
             {
                 const PlaythroughMemberCounters *pCounters = memberCounters(t, member.statsMemberId);
-                lines.push_back(row(member.name, count(pCounters != nullptr ? pCounters->levelsGained : 0),
+                lines.push_back(row(member.displayName(), count(pCounters != nullptr ? pCounters->levelsGained : 0),
                     Engine::tr("level {level}", {{"level", member.level}})));
             }
         }
@@ -1042,7 +1042,7 @@ Breakdown buildBreakdown(const std::string &id, const PlaythroughStatistics &sta
             {
                 const PlaythroughMemberCounters *pCounters = memberCounters(l, member.statsMemberId);
                 const uint64_t eradications = pCounters != nullptr ? pCounters->eradications : 0;
-                lines.push_back(row(member.name, count(pCounters != nullptr ? pCounters->deaths : 0),
+                lines.push_back(row(member.displayName(), count(pCounters != nullptr ? pCounters->deaths : 0),
                     eradications > 0 ? Engine::tr("{count} erad.", {{"count", count(eradications)}}) : std::string()));
             }
         }

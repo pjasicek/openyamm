@@ -24,7 +24,7 @@ std::string memberNameOrFallback(const Party &party, size_t memberIndex)
         return Engine::tr("Adventurer");
     }
 
-    return pMember->name;
+    return pMember->displayName();
 }
 
 std::string formatHistoryDate(int32_t unlockedGameMinutes)

@@ -1262,7 +1262,7 @@ void GameplayHudOverlaySupport::updateBuffInspectOverlay(
             context.resolvePartyPortraitRect(width, height, member);
         if (pCharacter != nullptr && rect)
         {
-            overlay.title = pCharacter->name;
+            overlay.title = pCharacter->displayName();
             for (size_t b = 0; b < CharacterBuffCount; ++b)
             {
                 const CharacterBuffState *pBuff = pParty->characterBuff(member, static_cast<CharacterBuffId>(b));
@@ -1610,7 +1610,7 @@ void GameplayHudOverlaySupport::updateCharacterDetailOverlay(
         characterAttackTuningFromSettings(context.settingsSnapshot()));
 
     overlay.active = true;
-    const std::string characterName = pCharacter->name.empty() ? Engine::tr("Member") : pCharacter->name;
+    const std::string characterName = pCharacter->name.empty() ? Engine::tr("Member") : pCharacter->displayName();
     // The rules name the class translated.
     const std::string characterClass = party.rules().classes.displayName(party, *pCharacter);
     overlay.title = characterClass.empty()

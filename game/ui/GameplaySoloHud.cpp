@@ -651,7 +651,7 @@ void renderUnitFrame(GameplayScreenRuntime &context, const Party &party, size_t 
     GameplayUiSkin::renderPanel(context, resolved(box, scale), false, 0.5f);
     painter.fill(painter.rect(layout.name.x, layout.name.y + layout.name.height, layout.name.width, 0.6f), BoxRule);
 
-    const std::string name = painter.fitted("Fondamento", 10.5f, member.name, layout.name.width * 0.62f);
+    const std::string name = painter.fitted("Fondamento", 10.5f, member.displayName(), layout.name.width * 0.62f);
     painter.text("Fondamento", 10.5f, NameGold, name, layout.name.x + 1, layout.name.y + 0.4f);
     outlinedText(painter, "Lucida", 8.0f, ClassText, Engine::localize(displayClassName(member.className), "class"),
         layout.name.x + layout.name.width - 1, layout.name.y + 2.4f, 2);

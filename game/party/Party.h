@@ -89,6 +89,7 @@ struct Character
     static constexpr int InventoryWidth = 14;
     static constexpr int InventoryHeight = 9;
 
+    // The English name: the member's identity in saves, statistics, co-op and scripts.
     std::string name;
     std::string role;
     std::string className;
@@ -325,6 +326,9 @@ struct Character
     size_t inventoryItemCount() const;
     size_t usedInventoryCells() const;
     size_t inventoryCapacity() const;
+    // The name as the interface language shows it: a pre-made name ("Holly", a roster entry) is translated, a name the
+    // player typed is not in the catalogue and stays as typed (issue #84).
+    std::string displayName() const;
     bool hasSkill(const std::string &skillName) const;
     bool hasCanonicalSkill(const std::string &canonicalSkillName) const;
     const CharacterSkill *findSkill(const std::string &skillName) const;

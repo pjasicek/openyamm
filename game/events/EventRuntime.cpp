@@ -6517,7 +6517,7 @@ int luaGetPartyMemberName(lua_State *pLuaState)
 
     if (pMember != nullptr)
     {
-        lua_pushstring(pLuaState, pMember->name.c_str());
+        lua_pushstring(pLuaState, pMember->displayName().c_str());
     }
     else
     {

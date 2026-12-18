@@ -6,6 +6,7 @@
 #include "game/gameplay/ActorNameText.h"
 #include "game/gameplay/BountyHuntRuntime.h"
 #include "game/party/CampaignState.h"
+#include "game/party/Party.h"
 #include "game/tables/MergedBaseTables.h"
 #include "game/ui/GameplayMapEntrances.h"
 
@@ -730,6 +731,35 @@ TEST_CASE("A composed boss name takes the affix's own translation and the langua
     CHECK(OpenYAMM::Game::bountyHuntTargetText(bountyTarget, nullptr).find("Gobline (speed)") != std::string::npos);
     REQUIRE(activateLanguage(fs, EnglishLanguageId));
     CHECK(OpenYAMM::Game::localizedActorName("Swift Goblin") == "Swift Goblin");
+
+    std::filesystem::remove_all(temporaryRoot);
+}
+
+TEST_CASE("A pre-made member's name shows in the interface language, a typed one as typed (issue #84)")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path temporaryRoot = makeTemporaryRoot();
+    const AssetScaleProfile profile = createUniformAssetScaleProfile(AssetScaleTier::X1);
+    const std::filesystem::path developmentRoot = temporaryRoot / "assets_dev";
+    writeTextFile(developmentRoot / "engine" / "data_tables" / "items.txt", "game-items");
+    writeTextFile(developmentRoot / "languages" / "ts" / "language.yml", "name: Test\n");
+    writeTextFile(developmentRoot / "languages" / "ts" / "text" / "engine.po",
+                  "msgid \"Devlin Arcanus\"\nmsgstr \"Devlin Arkanus\"\n");
+
+    InstalledContentOptions options;
+    options.languageId = "ts";
+    AssetFileSystem fs;
+    REQUIRE(fs.initialize(temporaryRoot, developmentRoot, AssetScaleTier::X1, profile, "mm8", options));
+    REQUIRE(activateLanguage(fs, "ts"));
+    OpenYAMM::Game::Character roster;
+    roster.name = "Devlin Arcanus";
+    OpenYAMM::Game::Character typed;
+    typed.name = "Bob the Bold";
+    CHECK(roster.displayName() == "Devlin Arkanus");
+    CHECK(roster.name == "Devlin Arcanus");
+    CHECK(typed.displayName() == "Bob the Bold");
+    REQUIRE(activateLanguage(fs, EnglishLanguageId));
+    CHECK(roster.displayName() == "Devlin Arcanus");
 
     std::filesystem::remove_all(temporaryRoot);
 }

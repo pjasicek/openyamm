@@ -552,7 +552,7 @@ std::optional<std::string> healthRefusal(const Character &character, uint32_t sp
         return std::nullopt;
     }
 
-    return Engine::tr("{name} is not hurt", {{"name", character.name}});
+    return Engine::tr("{name} is not hurt", {{"name", character.displayName()}});
 }
 
 float spend(Character &character, uint32_t spellId)
@@ -866,7 +866,7 @@ std::optional<std::string> spinRefusal(const Character &character)
         return std::nullopt;
     }
 
-    return Engine::tr("{name} is spinning", {{"name", character.name}});
+    return Engine::tr("{name} is spinning", {{"name", character.displayName()}});
 }
 
 std::string grantMasteries(Character &character, const SkillRules &skills, const ClassSkillTable *pClassSkillTable)
@@ -926,29 +926,29 @@ std::string statusText(
     {
     case ClassAbilityEffect::Cleave:
         return Engine::trn("{name}: the next blow cleaves", "{name}: the next {count} blows cleave",
-            uint64_t(state.cleaveBlows), {{"name", character.name}, {"count", int(state.cleaveBlows)}});
+            uint64_t(state.cleaveBlows), {{"name", character.displayName()}, {"count", int(state.cleaveBlows)}});
     case ClassAbilityEffect::SecondWind:
         return Engine::tr("{name} gets a second wind: {hp} HP from {points} {bar}",
-            {{"name", character.name}, {"hp", amount}, {"points", int(std::lround(barSpent))},
+            {{"name", character.displayName()}, {"hp", amount}, {"points", int(std::lround(barSpent))},
                 {"bar", barName(character)}});
     case ClassAbilityEffect::Frenzy:
         return Engine::tr("{name} rages for {seconds} s",
-            {{"name", character.name}, {"seconds", int(std::lround(state.frenzySeconds))}});
+            {{"name", character.displayName()}, {"seconds", int(std::lround(state.frenzySeconds))}});
     case ClassAbilityEffect::ThunderRune:
         return Engine::tr("{spell} burns for {seconds} s",
             {{"spell", spellName}, {"seconds", int(std::lround(state.thunderRuneSeconds))}});
     case ClassAbilityEffect::ThunderBolt:
-        return Engine::tr("{name} hurls {spell}", {{"name", character.name}, {"spell", spellName}});
+        return Engine::tr("{name} hurls {spell}", {{"name", character.displayName()}, {"spell", spellName}});
     case ClassAbilityEffect::Terrify:
         if (amount <= 0)
         {
-            return Engine::tr("{name} roars, but no monster is near", {{"name", character.name}});
+            return Engine::tr("{name} roars, but no monster is near", {{"name", character.displayName()}});
         }
 
         return Engine::trn("{name} roars: {count} monster flees", "{name} roars: {count} monsters flee",
-            uint64_t(amount), {{"name", character.name}, {"count", amount}});
+            uint64_t(amount), {{"name", character.displayName()}, {"count", amount}});
     case ClassAbilityEffect::Whirlwind:
-        return Engine::tr("{name} spins", {{"name", character.name}});
+        return Engine::tr("{name} spins", {{"name", character.displayName()}});
     case ClassAbilityEffect::Thunderclap:
         break;
     }

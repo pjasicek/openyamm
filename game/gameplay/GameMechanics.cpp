@@ -95,7 +95,7 @@ bool canTrainToNextLevel(const Character &character, const ExperienceRules &expe
 
 std::string experienceInspectSubject(const Character &character)
 {
-    return character.name.empty() ? Engine::tr("This character") : character.name;
+    return character.name.empty() ? Engine::tr("This character") : character.displayName();
 }
 
 struct DamageDice

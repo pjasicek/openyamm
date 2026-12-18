@@ -176,7 +176,7 @@ void logHeals(const Party &party, const std::vector<int> &before, const std::str
         entry.kind = CombatLogKind::Heal;
         entry.attacker = healer;
         entry.spell = source;
-        entry.target = pMember->name;
+        entry.target = pMember->displayName();
         entry.amount = pMember->health - before[index];
         pLog->add(std::move(entry), false);
     }

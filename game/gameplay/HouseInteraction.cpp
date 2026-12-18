@@ -241,7 +241,7 @@ void disableHouseOptionsForReputation(std::vector<HouseActionOption> &options, c
 // GUIWindow_House::checkIfPlayerCanInteract).
 std::string noConditionToActText(const Character &member)
 {
-    return Engine::tr("{name} is in no condition to do anything", {{"name", member.name}});
+    return Engine::tr("{name} is in no condition to do anything", {{"name", member.displayName()}});
 }
 
 // Normal temple donations improve reputation by this much, down to the first Friendly value.
@@ -1062,7 +1062,7 @@ std::string selectedMemberLine(const Party *pParty)
     }
 
     return Engine::tr("Selected: {name} the {class}",
-                      {{"name", pMember->name},
+                      {{"name", pMember->displayName()},
                        {"class", pParty->rules().classes.displayName(*pParty, *pMember)}});
 }
 
@@ -2295,12 +2295,14 @@ HouseActionResult performHouseAction(
                 if (party.activeMemberNeedsHealing())
                 {
                     result.messages.push_back(
-                        Engine::tr("The temple staff cannot treat {name}'s condition.", {{"name", pMember->name}}));
+                        Engine::tr("The temple staff cannot treat {name}'s condition.",
+                            {{"name", pMember->displayName()}}));
                 }
                 else
                 {
                     result.messages.push_back(
-                        Engine::tr("The temple staff says {name} is already well.", {{"name", pMember->name}}));
+                        Engine::tr("The temple staff says {name} is already well.",
+                            {{"name", pMember->displayName()}}));
                 }
                 return result;
             }
@@ -2332,7 +2334,7 @@ HouseActionResult performHouseAction(
             }
             result.messages.push_back(
                 Engine::tr("The temple restores {name} for {price} gold.",
-                           {{"name", pMember->name}, {"price", price}}));
+                           {{"name", pMember->displayName()}, {"price", price}}));
             result.succeeded = true;
             return result;
         }
@@ -2614,7 +2616,8 @@ HouseActionResult performHouseAction(
                 resetTalents(*pMember);
                 party.refreshDerivedState();
                 result.messages.push_back(
-                    Engine::tr("{name} forgets every talent; the points are free again.", {{"name", pMember->name}}));
+                    Engine::tr("{name} forgets every talent; the points are free again.",
+                        {{"name", pMember->displayName()}}));
                 result.succeeded = true;
             }
             return result;
@@ -2736,7 +2739,7 @@ HouseActionResult performHouseAction(
 
             result.messages.push_back(
                 Engine::tr("{name} is now level {level} and has earned {points} skill points!",
-                           {{"name", pMember->name}, {"level", newLevel}, {"points", skillPointsEarned}}));
+                           {{"name", pMember->displayName()}, {"level", newLevel}, {"points", skillPointsEarned}}));
             result.succeeded = true;
             result.soundType = HouseSoundType::TrainingTrain;
             return result;
@@ -2768,7 +2771,7 @@ HouseActionResult performHouseAction(
             {
                 result.messages.push_back(
                     Engine::tr("{name} cannot learn {skill} here.",
-                               {{"name", pMember->name},
+                               {{"name", pMember->displayName()},
                                 {"skill", Engine::localize(displaySkillName(action.argument), "skill")}}));
                 return result;
             }
@@ -2796,7 +2799,7 @@ HouseActionResult performHouseAction(
             party.addGold(-price, GoldReason::Guild);
             result.messages.push_back(
                 Engine::tr("{name} learns {skill} for {price} gold.",
-                           {{"name", pMember->name},
+                           {{"name", pMember->displayName()},
                             {"skill", Engine::localize(displaySkillName(action.argument), "skill")},
                             {"price", price}}));
             result.succeeded = true;

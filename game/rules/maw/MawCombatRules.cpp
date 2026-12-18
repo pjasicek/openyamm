@@ -3785,7 +3785,7 @@ void MawCombatRules::updateCombat(Party &party, IGameplayWorldRuntime &world, fl
                 if (pRuntimeState != nullptr)
                 {
                     pRuntimeState->statusMessages.push_back(
-                        Engine::tr("{name}'s poison effect expired", {{"name", member.name}}));
+                        Engine::tr("{name}'s poison effect expired", {{"name", member.displayName()}}));
                 }
 
                 continue;
