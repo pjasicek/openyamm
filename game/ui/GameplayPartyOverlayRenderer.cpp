@@ -3573,7 +3573,7 @@ void GameplayPartyOverlayRenderer::renderQuickReferenceOverlay(GameplayScreenRun
                 ? "0-0"
                 : summary.combat.rangedDamageText;
 
-        renderMemberRow(memberIndex, 0, character.name, headerColor);
+        renderMemberRow(memberIndex, 0, Engine::localize(character.name), headerColor);
         renderMemberRow(
             memberIndex,
             1,
@@ -9763,7 +9763,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             if (pName != nullptr)
             {
                 context.setHudLayoutRuntimeWidthOverride(pId,
-                    std::min(250.0f, context.measureHudTextWidth(pName->fontName, pCharacter->name) * pName->textScale + 4));
+                    std::min(250.0f, context.measureHudTextWidth(pName->fontName, Engine::localize(pCharacter->name)) * pName->textScale + 4));
             }
         }
     }
@@ -11131,7 +11131,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                 label = replaceAllText(label, "{run_deaths}",
                     deaths ? Engine::tr("Death Count: {count}", {{"count", *deaths}}) : std::string());
             }
-            label = replaceAllText(label, "{character_name}", pCharacter != nullptr ? pCharacter->name : "");
+            label = replaceAllText(label, "{character_name}", pCharacter != nullptr ? Engine::localize(pCharacter->name) : "");
             label = replaceAllText(label, "{character_class}", pCharacter != nullptr
                 ? Engine::tr("the {class}", {{"class", party.rules().classes.displayName(party, *pCharacter)}})
                 : "");
@@ -11896,7 +11896,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
         if (pCharacter != nullptr)
         {
             renderInnLabel(
-                Engine::tr("Name: {name}", {{"name", pCharacter->name}}),
+                Engine::tr("Name: {name}", {{"name", Engine::localize(pCharacter->name)}}),
                 AdventurersInnColumn1X + uiViewport.x / baseScale,
                 AdventurersInnColumn1Y + uiViewport.y / baseScale,
                 170.0f,
