@@ -80942,7 +80942,7 @@ msgstr ""
 msgid ""
 "Cleave hits 3 monsters beside the target, Second Wind needs 20 rage and recovers sooner, Frenzy recovers in 20 seconds, Whirlwind spins 10 times"
 msgstr ""
-"Fendente colpisce 3 mostri accanto al bersaglio, Secondo fiato richiede 20 punti di Furia e recupera prima, Frenesia recupera in 20 secondi, Turbine compie 10 giri"
+"Fendente colpisce 3 mostri accanto al bersaglio, Secondo fiato richiede 20 punti di Furia e si ricarica prima, Frenesia si ricarica in 20 secondi, Turbine compie 10 giri"
 
 #: assets_dev/engine/layers/advanced_classes/english/skill_des.append.txt:1
 msgid "Cleave: the next few blows also hit the monsters beside the target"
@@ -80980,7 +80980,7 @@ msgstr ""
 msgid ""
 "Thunder Rune reaches a 4th enemy, costs 28 and recovers in 12 seconds, Thunder Bolt recovers in 5 seconds, Thunderclap's cone widens to 120 degrees"
 msgstr ""
-"Runa del tuono raggiunge un 4º nemico, costa 28 e recupera in 12 secondi, Dardo del tuono recupera in 5 secondi, il cono di Fragore del tuono si allarga a 120 gradi"
+"Runa del tuono raggiunge un 4º nemico, costa 28 e si ricarica in 12 secondi, Dardo del tuono si ricarica in 5 secondi, il cono di Fragore del tuono si allarga a 120 gradi"
 
 #: assets_dev/engine/layers/advanced_classes/english/skill_des.append.txt:2
 msgid "Thunder Rune sends lightning to one nearby enemy per mastery rank"
@@ -84957,7 +84957,7 @@ msgid ""
 "\n"
 "Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
 msgstr ""
-"Sciamano: dopo le resistenze, ogni colpo subito perde altri <good>{school_flat_cut}</> danni.\n"
+"Sciamano: dopo aver applicato le resistenze, i danni di ogni colpo subito si riducono di altri <good>{school_flat_cut}</> punti.\n"
 "\n"
 "Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Il tuo grado di Ascensione da Gran Maestro (<value>{asc_skill:2}</>) è la media dei livelli di addestramento nelle sette scuole. Aumenta i danni magici, le cure, i costi in mana e il tempo di recupero."
 
@@ -84969,7 +84969,7 @@ msgid ""
 msgstr ""
 "Sciamano: i colpi in mischia infliggono 2, 3, 4 o 5 danni aggiuntivi per punto ai gradi Novizio, Esperto, Maestro o Gran Maestro.\n"
 "\n"
-"Ogni punto in una delle sette scuole aumenta inoltre dello 0.5% i danni magici dello Sciamano e dello 0.25% le cure. Il tuo grado di Ascensione da Gran Maestro (<value>{asc_skill:2}</>) è la media dei livelli di addestramento nelle sette scuole. Aumenta i danni magici, le cure, i costi in mana e il tempo di recupero."
+"Ogni punto in una delle sette scuole aumenta dello 0.5 % i danni magici dello Sciamano e dello 0.25 % le cure. Il tuo grado di Ascensione da Gran Maestro (<value>{asc_skill:2}</>) è la media dei livelli di addestramento nelle sette scuole. Aumenta i danni magici, le cure, i costi in mana e il tempo di recupero."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1069
 msgid ""
@@ -85179,12 +85179,12 @@ msgid ""
 "\n"
 "Rotation turns each such cast into another known spell of its kind: single target, shotgun or area. R or the Rotation gem on the skills page switches rotation and stacks on or off: {rotation}."
 msgstr ""
-"Gli Elementalisti imparano gli incantesimi colpendo con essi i mostri ostili, non dai libri.\n"
+"Gli Elementalisti imparano gli incantesimi di una scuola usandoli per colpire mostri ostili, anziché studiandoli sui libri.\n"
 "{elemental_progress_line}\n"
 "\n"
-"Gli incantesimi offensivi lanciati con il comando rapido o d’attacco creano cariche elementali. Ognuna dà +10 % ai danni magici, +5 % alla velocità di lancio e +7.5 % al costo in mana; senza cariche il lancio richiede metà tempo in più. Un colpo con un’arma le consuma tutte, il libro riparte da una e a riposo si dimezzano.\n"
+"Accumuli cariche elementali quando lanci incantesimi offensivi con il comando rapido o d’attacco. Ogni carica aumenta del 10 % i danni magici, del 5 % la velocità di lancio e del 7.5 % il costo in mana. Senza cariche, il lancio richiede il 50 % di tempo in più. Un colpo con un’arma consuma tutte le cariche. Se lanci un incantesimo dal libro, riparti da una carica. Quando smetti di lanciare incantesimi, le cariche si dimezzano.\n"
 "\n"
-"La rotazione cambia ognuno di questi in un altro incantesimo noto dello stesso tipo: bersaglio singolo, a raffica o ad area. R o la gemma Rotazione nella scheda delle abilità attiva o disattiva entrambe: {rotation}."
+"La rotazione sostituisce ogni incantesimo lanciato con il comando rapido o d’attacco con un altro già noto dello stesso tipo (a bersaglio singolo, a raffica o ad area). Premi R o seleziona la gemma Rotazione nella scheda delle abilità per attivare o disattivare insieme rotazione e cariche. Stato attuale: {rotation}."
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:120
 #, python-brace-format
@@ -89516,7 +89516,7 @@ msgstr "Barra di avanzamento della mappa"
 msgid ""
 "The party frame shows how many of the map's monsters are slain. A cleared map's loot is the gather key's either way."
 msgstr ""
-"Il riquadro del gruppo mostra quanti mostri della mappa sono stati uccisi. Il bottino di una mappa ripulita spetta comunque al tasto di raccolta."
+"Il riquadro del gruppo mostra quanti mostri della mappa avete ucciso. Una volta ripulita la mappa, potete usare il tasto Raccogli bottino per raccogliere tutto in una volta, anche a barra nascosta."
 
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:1547 assets_dev/engine/ui/menu/settings_catalog.yml:311
 msgid "Portrait frame"
@@ -90357,7 +90357,7 @@ msgstr "Per aver ispirato lo sviluppo del motore."
 # machine translation (Claude), review
 #: assets_dev/engine/ui/menu/main_menu.yml:252
 msgid "Quick God Lich"
-msgstr "Lich divino rapido"
+msgstr "Avvio rapido con Lich divino"
 
 #: assets_dev/engine/ui/menu/main_menu.yml:98
 msgid "Continue"
@@ -90478,7 +90478,7 @@ msgstr ""
 msgid ""
 "Loot all on a cleared map (MAW: also gather corpses and crafting items)"
 msgstr ""
-"Saccheggia tutto in una mappa ripulita (MAW: raccogli anche cadaveri e oggetti di artigianato)"
+"Raccogli tutto il bottino di una mappa ripulita (in MAW anche il bottino dei cadaveri e i materiali per l’artigianato)"
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1137
 msgid "Show unidentified items (hold, inventory)"
@@ -93014,7 +93014,7 @@ msgstr "Solo l’host può raccogliere il bottino di un mondo cooperativo"
 # machine translation (Claude), review
 #: game/gameplay/GameplayActionController.cpp:3130
 msgid "Clear the map first: {slain} of {needed} slain"
-msgstr "Prima ripulite la mappa: {slain} su {needed} uccisi"
+msgstr "Prima ripulite la mappa. Mostri uccisi: {slain} su {needed}"
 
 # machine translation (Claude), review
 #: game/gameplay/GameplayActionController.cpp:3135
@@ -93538,7 +93538,7 @@ msgstr "Non puoi riposare in modalità a turni!"
 # machine translation (Claude), review
 #: game/gameplay/GameplayInteractionController.cpp:1656
 msgid "{talent} needs the melee weapon drawn"
-msgstr "{talent} richiede l'arma da mischia sguainata"
+msgstr "Per usare {talent} occorre impugnare un’arma da mischia"
 
 #: game/gameplay/GameplayInteractionController.cpp:1663
 #, python-brace-format
@@ -96939,7 +96939,7 @@ msgstr "Sanguinario"
 #: game/rules/DoomfallAffixes.cpp:30
 msgctxt "monster affix"
 msgid "Blinker"
-msgstr "Balenante"
+msgstr "Teletrasportatore"
 
 # machine translation (Claude), review
 #: game/rules/DoomfallAffixes.cpp:31
@@ -96969,7 +96969,7 @@ msgstr "Pelle di diamante"
 #: game/rules/DoomfallAffixes.cpp:35
 msgctxt "monster affix"
 msgid "Elusive"
-msgstr "Elusivo"
+msgstr "Sfuggente"
 
 # machine translation (Claude), review
 #: game/rules/DoomfallAffixes.cpp:36
@@ -96981,7 +96981,7 @@ msgstr "Debilitante"
 #: game/rules/DoomfallAffixes.cpp:37
 msgctxt "monster affix"
 msgid "Grounder"
-msgstr "Atterrante"
+msgstr "Spezzavolo"
 
 # machine translation (Claude), review
 #: game/rules/DoomfallAffixes.cpp:38
@@ -97040,7 +97040,7 @@ msgstr "Il colpo vi scaglia all'indietro!"
 #: game/rules/DoomfallAffixes.cpp:47
 msgctxt "monster affix"
 msgid "Mudguard"
-msgstr "Fangoso"
+msgstr "Guardiano del fango"
 
 # machine translation (Claude), review
 #: game/rules/DoomfallAffixes.cpp:475
@@ -97200,17 +97200,17 @@ msgstr "Mostruoso d'élite"
 # machine translation (Claude), review
 #: game/rules/DoomfallBossRuntime.cpp:131
 msgid "{name} is stabbed in the back!"
-msgstr "{name} viene pugnalato alle spalle!"
+msgstr "Qualcuno pugnala {name} alle spalle!"
 
 # machine translation (Claude), review
 #: game/rules/DoomfallBossRuntime.cpp:217
 msgid "The boss bursts into smaller ones!"
-msgstr "Il boss esplode in altri più piccoli!"
+msgstr "Il boss esplode e si divide in boss più piccoli!"
 
 # machine translation (Claude), review
 #: game/rules/DoomfallBossRuntime.cpp:268
 msgid "The Survivor is whole again!"
-msgstr "Il Sopravvissuto è di nuovo illeso!"
+msgstr "Il Sopravvissuto ha recuperato tutti i punti ferita!"
 
 # machine translation (Claude), review
 #: game/rules/DoomfallBossRuntime.cpp:274
@@ -97230,7 +97230,7 @@ msgstr "Qualcosa vede attraverso la vostra invisibilità."
 # machine translation (Claude), review
 #: game/rules/DoomfallBossRuntime.cpp:375
 msgid "Something drags you down from the air."
-msgstr "Qualcosa vi trascina a terra."
+msgstr "Qualcosa vi trascina a terra mentre siete in volo."
 
 # machine translation (Claude), review
 #: game/rules/DoomfallBossRuntime.cpp:396
@@ -97245,7 +97245,7 @@ msgstr "Un'ondata di fuoco erompe dall'Immolatore!"
 # machine translation (Claude), review
 #: game/rules/DoomfallBossRuntime.cpp:484
 msgid "What a stench! It makes you sick."
-msgstr "Che puzza! Vi fa ammalare."
+msgstr "Che fetore! Vi fa star male."
 
 #: game/rules/ItemRules.cpp:277
 #, python-brace-format
@@ -97498,7 +97498,7 @@ msgstr "Non puoi teletrasportarti ora"
 # machine translation (Claude), review
 #: game/rules/MonsterRules.cpp:365
 msgid "loot it all at once"
-msgstr "saccheggiare tutto in una volta"
+msgstr "raccogliere tutto il bottino in una volta"
 
 #: game/rules/MonsterRules.cpp:608
 msgid "Imm"
@@ -99735,7 +99735,7 @@ msgstr "Apprendimento: {skill}"
 # machine translation (Claude), review
 #: game/rules/maw/MawSkillRules.cpp:823
 msgid "Practised enough, needs {mastery}: <value>{spells}</>"
-msgstr "Pratica sufficiente, richiede {mastery}: <value>{spells}</>"
+msgstr "Pratica sufficiente. Serve il grado {mastery} per <value>{spells}</>"
 
 #: game/rules/maw/MawSkillRules.cpp:833
 msgid ""
@@ -101970,7 +101970,7 @@ msgstr "{name}, {class}, livello {level}"
 # machine translation (Claude), review
 #: game/ui/GameplayHiveMind.cpp:655
 msgid "Experience to spare: {experience}"
-msgstr "Esperienza in eccesso: {experience}"
+msgstr "Esperienza residua: {experience}"
 
 # machine translation (Claude), review
 #: game/ui/GameplayHiveMind.cpp:656
@@ -101999,7 +101999,7 @@ msgstr[1] ""
 # machine translation (Claude), review
 #: game/ui/GameplayHiveMind.cpp:675
 msgid "Paid from your purse, then from the Hoard."
-msgstr "Pagato dalla vostra borsa, poi dal Tesoro."
+msgstr "Prima l'oro del gruppo, poi quello del Tesoro."
 
 #: game/ui/GameplayHiveMind.cpp:691 game/ui/GameplayJournalAuras.cpp:1109
 msgid "The party"
@@ -102008,7 +102008,7 @@ msgstr "Il gruppo"
 # machine translation (Claude), review
 #: game/ui/GameplayHiveMind.cpp:705
 msgid "{name}, level {level}: ready, {price} gold"
-msgstr "{name}, livello {level}: pronto, {price} monete d'oro"
+msgstr "{name}, livello {level}: disponibile, {price} monete d'oro"
 
 # machine translation (Claude), review
 #: game/ui/GameplayHiveMind.cpp:707
@@ -102044,7 +102044,7 @@ msgstr "Conosciuto"
 # machine translation (Claude), review
 #: game/ui/GameplayHiveMind.cpp:831
 msgid "Click an offer to learn it."
-msgstr "Fai clic su un'offerta per apprenderla."
+msgstr "Fai clic su ciò che vuoi apprendere."
 
 # machine translation (Claude), review
 #: game/ui/GameplayHiveMind.cpp:848
@@ -106838,7 +106838,7 @@ msgid ""
 "\n"
 "Break the fortified human cities and take their keys. Enroth only."
 msgstr ""
-"Gioca a Enroth nei panni dei Kreegan. Un gruppo di Bruti, Predatori, Custodi e Invocatori si risveglia ad Ashfall, davanti all'Alveare, e risponde alla mente collettiva della Regina.\n"
+"Gioca nei panni dei Kreegan a Enroth. Un gruppo di Bruti, Predatori, Custodi e Invocatori si risveglia ad Ashfall, davanti all'Alveare, e risponde alla mente collettiva della Regina.\n"
 "\n"
 "Espugna le città fortificate degli umani e prendine le chiavi. Solo Enroth."
 
@@ -107260,7 +107260,7 @@ msgstr ""
 #: game/ui/screens/NewGameScreenPartySheet.cpp:404
 #, python-brace-format
 msgid "{size} / 6 adventurers · {ready} ready"
-msgstr "{size} / 6 avventurieri · {ready} pronti"
+msgstr "Avventurieri: {size} / 6 · Pronti: {ready}"
 
 #: game/ui/screens/NewGameScreenPartySheet.cpp:449
 msgid "change"
