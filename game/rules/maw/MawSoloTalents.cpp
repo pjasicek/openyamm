@@ -117,6 +117,9 @@ void update(Party &party, float partyX, float partyY, bool calm, float deltaSeco
 
         // Rage: its limit counts a second at a time, and the bar drains while nothing fights the character. The
         // Command path's bond meter the same.
+        // A second (in turn-based combat a completed turn) that gained rage was a fight, whatever the alert says: a
+        // struck monster has not noticed the party again until its AI runs, which a turn's time does not wait for.
+        const bool fought = state.rageSecondGained > 0.0f;
         state.rageSecondLeft -= deltaSeconds;
 
         if (state.rageSecondLeft <= 0.0f)
@@ -128,7 +131,7 @@ void update(Party &party, float partyX, float partyY, bool calm, float deltaSeco
 
         // On the Arms path the meter may be a class bar (armsRage: the Barbarian's rage, the Jarl's Runic Power); it
         // drains by these rules then, not the class's.
-        if (float &rage = armsRage(member); calm && rage > 0.0f)
+        if (float &rage = armsRage(member); calm && !fought && rage > 0.0f)
         {
             rage = std::max(0.0f, rage - soloTalentTable().rage().drainPerSecond * deltaSeconds);
         }

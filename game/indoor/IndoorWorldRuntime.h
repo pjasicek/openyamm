@@ -472,6 +472,7 @@ public:
     float gameplayViewAspectRatio() const override;
     float gameplayViewVerticalFovDegrees() const override;
     bool partyNeedsTurnBasedPhysicsUpdate() const override;
+    bool partyDashActive() const override;
     void syncSpellMovementStatesFromPartyBuffs() override;
     void requestPartyJump(float verticalVelocity = 0.0f, float lift = 1.0f) override;
     void setAlwaysRunEnabled(bool enabled) override;

@@ -184,6 +184,11 @@ bool OutdoorPartyRuntime::specialJumpActive() const
     return m_movementDriver.specialJumpActive();
 }
 
+bool OutdoorPartyRuntime::dashActive() const
+{
+    return m_movementDriver.dashActive();
+}
+
 const Party &OutdoorPartyRuntime::party() const
 {
     return m_party;

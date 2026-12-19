@@ -70,6 +70,8 @@ public:
     bool climbingLadder() const;
     // A special jump (the event Jump, a MAW Puller's hit) waits for its first step or still carries the party.
     bool specialJumpActive() const;
+    // A dash (requestDash) still carries the party.
+    bool dashActive() const;
     // Swimming (scene `water_volumes`, devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the look direction and the
     // movement keys for the next update; ignored on a map without water volumes.
     void setSwimInput(const IndoorSwimInput &input);

@@ -1630,8 +1630,9 @@ std::string useSoloTalent(GameplayScreenRuntime &runtime, GameplaySpellService &
     }
     const TalentDefinition &talent = table.talents()[talentIndex];
     TurnBasedCombatRuntime &turns = runtime.turnBasedCombatRuntime();
-    if (turns.active() && (talent.id != "cleave" || soloBowDrawn(runtime, pParty->activeMember())
-            || !turns.beginPlayerActionOrFinishMovement(*pParty)))
+    // In turn-based combat the talent is the ready member's. A talent's blow or shot spends the turn
+    // (executePartyAttack); one that costs no recovery in real time (a shout, Blink, Spell Surge) leaves it.
+    if (turns.active() && !turns.beginPlayerActionOrFinishMovement(*pParty))
     {
         return {};
     }
@@ -1648,6 +1649,11 @@ std::string useSoloTalent(GameplayScreenRuntime &runtime, GameplaySpellService &
     if (std::optional<std::string> spinning = ClassAbilities::spinRefusal(*pMember))
     {
         return pOrder != nullptr ? std::string() : *spinning;
+    }
+    const bool meleeTalent = talent.id == "cleave" || talent.id == "charge" || talent.id == "heroic_strike";
+    if (turns.active() && meleeTalent && soloBowDrawn(runtime, pMember))
+    {
+        return Engine::tr("{talent} needs the melee weapon drawn", {{"talent", name}});
     }
     // atBlow: a talent started earlier lands now, at its clip's blow; it was checked and paid for then.
     if (!atBlow)
@@ -1888,11 +1894,20 @@ std::string useSoloTalent(GameplayScreenRuntime &runtime, GameplaySpellService &
             return Engine::tr("Out of range");
         }
         playTalentSound("talent_charge");
+        // The blow lands now, while the dash still carries the party: it strikes from where the dash ends (from where
+        // it began, a monster beyond melee reach was never hit).
+        GameplayPartyAttackFrameInput strikeInput = attackInput;
         if (distance > StopShort)
         {
-            pWorld->dashParty(dx / distance, dy / distance, distance - StopShort);
+            const float dashDistance = distance - StopShort;
+            pWorld->dashParty(dx / distance, dy / distance, dashDistance);
+            strikeInput.partyPosition.x += dx / distance * dashDistance;
+            strikeInput.partyPosition.y += dy / distance * dashDistance;
+            strikeInput.partyPosition.z += target.preciseZ - pWorld->partyFootZ();
         }
-        blow(chargeTarget, 1.0f, false, false);
+        const TalentBlow strike = {chargeTarget, 1.0f, false, false, 0, 0.0f, recoverySpent, recoveryScale};
+        executePartyAttack(runtime, spellService, strikeInput, standardHoverInput, targetQueries, press,
+            GameplayWorldHit{}, false, &strike);
         pWorld->stunActor(*chargeTarget, talentDurationSeconds(talent, rank));
         startCooldown();
         showClip("charge");

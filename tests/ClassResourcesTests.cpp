@@ -543,6 +543,9 @@ TEST_CASE("a MAW solo Barbarian or Jarl on the Arms path has one rage: the class
     // The Arms drain out of a fight, not the class's.
     ClassResources::update(hero, 10.0f);
     CHECK_EQ(hero.classResource, doctest::Approx(15.0f));
+    // The window that gained rage was still a fight; the next drains.
+    MawSoloTalents::update(party, 0, 0, true, 2.0f);
+    CHECK_EQ(hero.classResource, doctest::Approx(15.0f));
     MawSoloTalents::update(party, 0, 0, true, 2.0f);
     CHECK_EQ(hero.classResource, doctest::Approx(5.0f));
     // Holding it gives nothing; spending it (an Arms talent, GameplayInteractionController) enrages him.

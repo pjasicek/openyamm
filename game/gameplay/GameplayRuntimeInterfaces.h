@@ -1533,6 +1533,11 @@ public:
     {
         return false;
     }
+    // A dash (dashParty) still carries the party: turn-based combat moves it and waits for it to end.
+    virtual bool partyDashActive() const
+    {
+        return false;
+    }
     virtual void syncSpellMovementStatesFromPartyBuffs() = 0;
     virtual void requestPartyJump(float verticalVelocity = 0.0f, float lift = 1.0f) = 0;
     virtual void setAlwaysRunEnabled(bool enabled) = 0;

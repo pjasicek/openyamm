@@ -26079,7 +26079,12 @@ bool OutdoorWorldRuntime::partyNeedsTurnBasedPhysicsUpdate() const
     // while it flies; without this it waited, grounded, for turn-based combat to end.
     return m_pPartyRuntime != nullptr
         && ((m_pPartyRuntime->movementState().airborne && !m_pPartyRuntime->partyMovementState().flying)
-            || m_pPartyRuntime->specialJumpActive());
+            || m_pPartyRuntime->specialJumpActive() || m_pPartyRuntime->dashActive());
+}
+
+bool OutdoorWorldRuntime::partyDashActive() const
+{
+    return m_pPartyRuntime != nullptr && m_pPartyRuntime->dashActive();
 }
 
 void OutdoorWorldRuntime::syncSpellMovementStatesFromPartyBuffs()

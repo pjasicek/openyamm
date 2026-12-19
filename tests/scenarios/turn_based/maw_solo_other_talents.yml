@@ -1,0 +1,70 @@
+id: turn_based.maw_solo_other_talents
+title: MAW solo Archery and Arcana actives work in turn-based combat, indoors, and a blow spends the turn while Blink does not
+world: mm6
+mode: faithful
+tags: [turn_based, maw, solo, regression]
+steps:
+  - note:
+      text: >-
+        The other actives were refused in turn-based combat as Charge was (maw_solo_arms_talents.yml). 6d01: a corridor
+        (x 2560) opens east through a doorway at x 2752. An indoor summon stands 96 east of the point given.
+  - new_game_flow:
+      start_map: 6d01.blv
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Probe
+            class: Archer
+            level: 60
+            accuracy: 900
+            skills: [{name: Bow, level: 10, mastery: 3}]
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - grant_item: {item_id: 56, equip: bow}
+  - console: {line: "talent power_shot 1"}
+  - console: {line: "talent multishot 1"}
+  - console: {line: "talent binding_circle 1"}
+  - console: {line: "talent spell_surge 1"}
+  - console: {line: "talent blink 1"}
+  - clear_hostiles: {radius: 30000}
+  - set_pose: {map: 6d01.blv, x: 2560, y: 384, z: -768, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 195, x: 2774, y: 384, z: -768}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 2}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, front_member: "0", report: true}}
+  # No recovery, so the turn stays.
+  - console: {line: "talent use spell_surge", expect_contains: "using"}
+  - advance_runtime: {seconds: 0.1}
+  - console: {line: "talent list", expect_contains: "spell_surge=1 (cooldown"}
+  - console: {line: "talent use binding_circle", expect_contains: "using"}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {turn_based: {front_member: "0", actor_index: last, actor_effect: slow, effect_min: 1.9, effect_max: 2.0}}
+  # A shot lands and spends the turn; the next turn's shot is the other talent's.
+  - console: {line: "talent use power_shot", expect_contains: "using"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "talent list", expect_contains: "power_shot=1 (cooldown"}
+  - assert: {actor_count: {monster_id: 195, hurt: false, max: 0}}
+  - turn_based_turns: {count: 1}
+  - press_action: pass
+  - advance_runtime: {seconds: 6}
+  - assert: {turn_based: {front_member: "0", report: true}}
+  - console: {line: "talent use multishot", expect_contains: "using"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "talent list", expect_contains: "multishot=1 (cooldown"}
+  # Blink carries the party at once (here through the doorway), and the member may still act afterwards.
+  - clear_hostiles: {radius: 30000}
+  - turn_based_turns: {count: 1}
+  - set_pose: {map: 6d01.blv, x: 2560, y: 384, z: -768, yaw_degrees: 0}
+  - press_action: pass
+  - advance_runtime: {seconds: 6}
+  - assert: {turn_based: {front_member: "0", report: true}}
+  - assert: {party_position: {x: 2560, y: 384, radius: 16}}
+  - console: {line: "talent use blink", expect_contains: "using"}
+  - advance_runtime: {seconds: 0.6}
+  - console: {line: "talent list", expect_contains: "blink=1 (cooldown"}
+  - assert: {party_position: {x: 4160, y: 384, radius: 100}}
+  - assert: {turn_based: {active: true, front_member: "0"}}

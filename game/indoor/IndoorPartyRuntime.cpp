@@ -258,6 +258,11 @@ bool IndoorPartyRuntime::specialJumpActive() const
         || m_pendingImpulseVelocityZ != 0.0f;
 }
 
+bool IndoorPartyRuntime::dashActive() const
+{
+    return m_dashSeconds > 0.0f;
+}
+
 void IndoorPartyRuntime::startLadderGlide(float toX, float toY, float toFootZ, std::optional<size_t> ontoLadderIndex)
 {
     // About walking speed, never so short that it reads as a jump.
@@ -576,6 +581,9 @@ void IndoorPartyRuntime::update(
     while (m_movementAccumulatorSeconds >= IndoorMovementStepSeconds)
     {
         m_collisionTraceClockSeconds += IndoorMovementStepSeconds;
+        // A dash runs out on a ladder and in water too, which do not move by it.
+        const bool dashing = m_dashSeconds > 0.0f;
+        m_dashSeconds = std::max(0.0f, m_dashSeconds - IndoorMovementStepSeconds);
 
         if (stepOnLadder(
                 desiredVelocityX * speedMultiplier,
@@ -621,8 +629,6 @@ void IndoorPartyRuntime::update(
         const float jumpLiftThisStep = m_pendingJumpLift;
         IndoorMoveDebugInfo debugInfo = {};
         IndoorMoveDebugInfo *pDebugInfo = m_collisionTraceEnabled || touchFacesRun ? &debugInfo : nullptr;
-        const bool dashing = m_dashSeconds > 0.0f;
-        m_dashSeconds = std::max(0.0f, m_dashSeconds - IndoorMovementStepSeconds);
         m_movementState = m_movementController.resolveMove(
             m_movementState,
             body,

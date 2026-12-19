@@ -31,7 +31,10 @@ presentation; 6 captures and tests. Each stage updates this note.
 - **Stage 3 (built).** A bar slot of kind `Talent` (its id: the index in the table) sets
   `GameplayOverlayInteractionState::soloTalentRequested`; the world interaction frame uses it
   (`useSoloTalent`, GameplayInteractionController.cpp) when `GameplayScreenRuntime::soloTalents()`, with the member
-  ready and the talent off cooldown. In turn-based combat only Cleave is available as an active talent.
+  ready and the talent off cooldown. In turn-based combat every active talent works for the member
+  whose turn it is: a blow or shot lands at once and spends the turn at its own recovery; a talent that costs no
+  recovery in real time (the shouts, Blink, Binding Circle, Spell Surge, Feeding Frenzy) leaves the turn. Cooldowns,
+  rage and effects run by completed turns. The queue waits for a dash to end (`partyDashActive`).
   Strikes go through the ordinary party attack with three optional `PartyAttackConfig` fields
   (`talentShare`, `talentExtraBlow`, `talentShot`): the ruleset's
   to-hit, damage, effects and experience; an extra blow plays no sound and pays no recovery, and the extra blows run

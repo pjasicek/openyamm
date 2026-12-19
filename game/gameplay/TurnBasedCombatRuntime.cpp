@@ -527,7 +527,8 @@ bool TurnBasedCombatRuntime::update(Party *pParty, IGameplayWorldRuntime *pWorld
         // The rules may also end the walk by distance from where it began (MAW's Doom modes and Austerity).
         if (pWorldRuntime != nullptr)
         {
-            if (!m_movementStart)
+            // A dash that ends the attack stage (Charge) is no walk: the distance counts from where it lands.
+            if (!m_movementStart || pWorldRuntime->partyDashActive())
             {
                 m_movementStart = std::pair(pWorldRuntime->partyX(), pWorldRuntime->partyY());
             }

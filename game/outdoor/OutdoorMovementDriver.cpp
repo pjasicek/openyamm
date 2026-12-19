@@ -785,6 +785,11 @@ bool OutdoorMovementDriver::specialJumpActive() const
         || m_jumpCarryVelocityX != 0.0f || m_jumpCarryVelocityY != 0.0f;
 }
 
+bool OutdoorMovementDriver::dashActive() const
+{
+    return m_dashSeconds > 0.0f;
+}
+
 const OutdoorMovementTuning &OutdoorMovementDriver::tuning() const
 {
     return m_tuning;

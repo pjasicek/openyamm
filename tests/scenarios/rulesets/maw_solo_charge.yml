@@ -1,0 +1,39 @@
+id: rulesets.maw_solo_charge
+title: "Ruleset - solo run: Charge dashes to a monster beyond melee reach, strikes it and staggers it"
+world: mm7
+mode: faithful
+tags: [rulesets, maw, solo, combat, regression]
+steps:
+  - note:
+      text: >-
+        Charge's blow measured its reach from where the dash began, so beyond melee reach (407) it struck the air and
+        only the stagger landed. The blow now strikes from where the dash ends. The monster stands 1200 away.
+  - new_game_flow:
+      start_map: 7out01.odm
+      ruleset: "maw:solo"
+      party:
+        members:
+          - name: Probe
+            class: Knight
+            level: 60
+            accuracy: 900
+            skills: [{name: Sword, level: 10, mastery: 3}]
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - grant_item: {item_id: 1, equip: mainhand}
+  - console: {line: "talent cleave 1"}
+  - console: {line: "talent charge 1"}
+  - set_pose: {map: 7out01.odm, x: 11155, y: 7300, z: 96, yaw_degrees: 0}
+  - advance_runtime: {seconds: 4}
+  - clear_hostiles: {radius: 30000}
+  - spawn_actor: {monster_id: 195, x: 12355, y: 7300, z: 96}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_count: {monster_id: 195, hurt: false, min: 1}}
+  - console: {line: "talent use charge", expect_contains: "using"}
+  - advance_runtime: {seconds: 0.1}
+  - console: {line: "talent list", expect_contains: "charge=1 (cooldown"}
+  - assert: {turn_based: {actor_index: last, actor_effect: stun, effect_min: 1.3, effect_max: 1.5}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {party_position: {x: 12095, y: 7300, radius: 100}}
+  - assert: {actor_count: {monster_id: 195, hurt: false, max: 0}}

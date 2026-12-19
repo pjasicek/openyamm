@@ -13900,7 +13900,13 @@ bool IndoorWorldRuntime::partyNeedsTurnBasedPhysicsUpdate() const
     // A special jump (a MAW Puller's hit) launches the party at once in turn-based combat too; without this it
     // waited, grounded, for turn-based combat to end.
     return m_pPartyRuntime != nullptr
-        && (!m_pPartyRuntime->movementState().grounded || m_pPartyRuntime->specialJumpActive());
+        && (!m_pPartyRuntime->movementState().grounded || m_pPartyRuntime->specialJumpActive()
+            || m_pPartyRuntime->dashActive());
+}
+
+bool IndoorWorldRuntime::partyDashActive() const
+{
+    return m_pPartyRuntime != nullptr && m_pPartyRuntime->dashActive();
 }
 
 void IndoorWorldRuntime::syncSpellMovementStatesFromPartyBuffs()

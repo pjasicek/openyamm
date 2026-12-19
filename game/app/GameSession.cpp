@@ -83,7 +83,9 @@ void synchronizeTurnBasedPendingWorldActions(
         return;
     }
 
-    const size_t pendingWorldActions = pWorldRuntime->turnBasedPendingWorldActionCount();
+    // The queue waits for a dash as it does for a missile: no monster acts on a party still on its way.
+    const size_t pendingWorldActions =
+        pWorldRuntime->turnBasedPendingWorldActionCount() + (pWorldRuntime->partyDashActive() ? 1 : 0);
 
     while (syncedPendingWorldActions < pendingWorldActions)
     {

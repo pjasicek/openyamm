@@ -60,8 +60,8 @@ Shot, Multishot, Cleave, Charge, Blink, Binding Circle, Shield Wall, Spell Surge
 
 - **When.** The order is used where it stands in the list when its conditions hold and the talent can act now: learned,
   off cooldown, and with what it needs (a target in reach for Cleave or Charge, the bow drawn for a bow talent). Else
-  it is passed over like a spell without a target. In turn-based combat only Cleave can act as a talent order,
-  with the melee weapon drawn and an enemy in the arc.
+  it is passed over like a spell without a target. In turn-based combat every talent order can act; Cleave,
+  Charge and Heroic Strike need the melee weapon drawn there. One that costs no recovery (a shout) leaves the turn.
   While it cools down, a melee attack chosen by the next order or the fallback can trigger Sweeping Blows.
 - **Where it lands.** The talent is used where the Attack lands (`PartyAttackConfig::useTalentOrder`, called from
   the order walk in `GameplayActionController::executePartyAttack`; `useSoloTalent` with a `TalentOrderUse`). With the

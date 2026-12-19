@@ -36,7 +36,9 @@ either side of it (three quarters of its radius out). The talent's blow then tak
 testing the middle's line again (`resolveUsableActorTarget`). Sweeping Blows uses the melee target chosen after
 battle orders resolve (`PartyAttackConfig::sweepAround`). In turn-based combat Cleave lands immediately from the
 bar or an order. Only its main blow spends initiative, at half melee recovery. Sweeping Blows adds no recovery
-to the ordinary swing. See `tests/scenarios/turn_based/maw_solo_cleave.yml`,
+to the ordinary swing. Charge's blow strikes from where its dash ends, in real time too. See
+`tests/scenarios/turn_based/maw_solo_cleave.yml`, `maw_solo_arms_talents.yml` and `maw_solo_other_talents.yml`,
+`tests/scenarios/rulesets/maw_solo_charge.yml`,
 `tests/scenarios/rulesets/maw_solo_talent_targets.yml` (outdoors) and
 `maw_solo_talent_targets_indoor.yml` (6d01: a room beyond a doorway, a monster round a corner).
 
