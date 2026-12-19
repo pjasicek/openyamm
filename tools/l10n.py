@@ -73,6 +73,7 @@ TABLE_TEXT_COLUMNS = {
     "transport_locations.txt": (1, [15]),   # Name: a route's place, else its map's name (a world's rows)
     "english/Global.txt": (1, [1]),
     "english/autonote.txt": (1, [1]),
+    "english/pc_names.txt": (1, [0, 1, 2, 3, 4, 5, 6, 7]),   # the new game screen's default names, one column per race and sex
     "english/award_display_aliases.txt": (1, [3]),
     "english/awards.txt": (1, [1]),
     "english/class.txt": (1, [0, 1]),
