@@ -1,4 +1,5 @@
 #include "game/fx/WorldFxSystem.h"
+#include "engine/PumpedTask.h"
 #include "game/content/ContentManifest.h"
 #include "game/content/RulesetDefinition.h"
 #include "game/content/RulesetOptions.h"
@@ -693,6 +694,10 @@ bool WorldFxSystem::configureActorModels(const Engine::AssetFileSystem &assets,
     m_pActorModelManifest = std::move(pManifest);
     for (const std::string &descriptor : eagerDescriptors)
     {
+        if (m_loadingPump)
+        {
+            m_loadingPump();
+        }
         if (m_pActorModelManifest != nullptr && m_pActorModelManifest->binds(descriptor)
             && !m_actorModelBindings.contains(descriptor) && !buildActorModelBinding(descriptor, error))
         {
@@ -4177,6 +4182,11 @@ void WorldFxSystem::presentActorClipSounds(ActorModelInstance &model, const Acto
     }
 }
 
+void WorldFxSystem::setLoadingPump(std::function<void()> pump)
+{
+    m_loadingPump = std::move(pump);
+}
+
 bool WorldFxSystem::loadNamedEffectLibrary(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &libraryPath,
@@ -4185,7 +4195,10 @@ bool WorldFxSystem::loadNamedEffectLibrary(
 {
     EffectDefinitionLoader loader(&assetFileSystem);
     const std::optional<std::vector<std::shared_ptr<const EffectDefinition>>> definitions =
-        loader.load(libraryPath, error);
+        Engine::runPumped(m_loadingPump, [&loader, &libraryPath, &error]()
+        {
+            return loader.load(libraryPath, error);
+        });
     if (!definitions)
     {
         return false;
@@ -4201,7 +4214,7 @@ bool WorldFxSystem::loadNamedEffectLibrary(
     const std::string bindingDirectory =
         directoryEnd == std::string::npos ? std::string() : libraryPath.substr(0, directoryEnd + 1);
     if (!library.replace(*definitions, error) ||
-        !resources.load(assetFileSystem, bindingManifestPath, *definitions, error, &modelAssets) ||
+        !resources.load(assetFileSystem, bindingManifestPath, *definitions, error, &modelAssets, m_loadingPump) ||
         !loadProjectileEffectBindings(
             assetFileSystem, bindingDirectory + "projectiles.yml", library, projectileBindings, error) ||
         !loadSpellAuraEffectBindings(assetFileSystem, bindingDirectory + "spell_auras.yml", library, auraBindings,
@@ -4282,6 +4295,10 @@ bool WorldFxSystem::loadProjectileModels(const Engine::AssetFileSystem &assets, 
     std::unordered_map<int16_t, LoadedProjectileModel> loaded;
     for (const auto &[objectId, binding] : bindings)
     {
+        if (m_loadingPump)
+        {
+            m_loadingPump();
+        }
         const Engine::ModelLoadResult result = m_modelAssets.load(assets, binding.model);
         if (!result)
         {

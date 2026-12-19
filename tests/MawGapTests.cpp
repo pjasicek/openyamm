@@ -3306,12 +3306,17 @@ TEST_CASE("MAW map completion: the Arena never, mdt15 one fewer, hidden hostiles
     progress.slainMonsters = 9;
     CHECK(mawMapCompletion(progress, false).complete);
 
-    // Nothing left but hidden hostiles: cleared; nothing at all: no share.
+    // Nothing left but the slain and hidden hostiles: cleared. Hidden hostiles alone (Wromthrax before his quest) or
+    // nothing at all: no share, never cleared.
     progress.mapFileName = "d24.blv";
-    progress.countedMonsters = 0;
-    progress.slainMonsters = 0;
+    progress.countedMonsters = 4;
+    progress.slainMonsters = 4;
     progress.hiddenMonsters = 3;
     CHECK(mawMapCompletion(progress, false).complete);
+    progress.countedMonsters = 0;
+    progress.slainMonsters = 0;
+    CHECK_FALSE(mawMapCompletion(progress, false).counts);
+    CHECK_FALSE(mawMapCompletion(progress, false).complete);
     progress.hiddenMonsters = 0;
     CHECK_FALSE(mawMapCompletion(progress, false).counts);
 }

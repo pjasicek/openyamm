@@ -4,6 +4,7 @@
 
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/party/Party.h"
+#include "game/rules/ExperienceRules.h"
 #include "game/rules/BossAffixes.h"
 #include "game/rules/DoomfallAffixes.h"
 #include "game/rules/RandomStreams.h"
@@ -329,9 +330,40 @@ CorpseLoot MonsterRules::corpseLoot(const CorpseLootContext &context) const
     return result;
 }
 
-std::optional<RulesetMapProgress> MonsterRules::mapProgress(const IGameplayWorldRuntime &) const
+std::optional<RulesetMapProgress> MonsterRules::mapProgress(const IGameplayWorldRuntime &world) const
 {
-    return std::nullopt;
+    MapKillProgress kills;
+
+    if (!world.mapKillProgress(kills) || kills.countedMonsters <= 0)
+    {
+        return std::nullopt;
+    }
+
+    // The Arena's bouts are no map to clear.
+    std::string mapFileName = kills.mapFileName;
+    std::transform(mapFileName.begin(), mapFileName.end(), mapFileName.begin(),
+        [](unsigned char character) { return char(std::tolower(character)); });
+
+    if (mapFileName == "d42.blv")
+    {
+        return std::nullopt;
+    }
+
+    // MAW's threshold (mawMapCompletion): every counted monster, one in a hundred spared per full hundred, the hidden
+    // ones not counted. Clearing pays nothing here: it only opens the gather key's loot-all
+    // (GameplayActionController::gatherLoot; Tyrkys on Discord, 2026-12-18).
+    RulesetMapProgress result;
+    const int counted = kills.countedMonsters;
+    const double share = std::min(1.0, double(kills.slainMonsters) / counted);
+    result.requiredShare = std::pow(0.99, counted / 100);
+    result.complete = share >= result.requiredShare;
+    result.percent = result.complete ? 100.0 : std::round(share * 1000 / result.requiredShare) / 10;
+    result.slain = std::min(kills.slainMonsters, counted);
+    result.counted = counted;
+    result.needed = int(std::ceil(result.requiredShare * counted - 1e-9));
+    result.hidden = kills.hiddenMonsters;
+    result.reward = Engine::tr("loot it all at once");
+    return result;
 }
 
 bool MonsterRules::countsForMapCompletion(const MapStatsEntry &, const MonsterTable::MonsterStatsEntry &) const

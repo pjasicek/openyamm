@@ -1,4 +1,5 @@
 #include "game/data/GameDataLoader.h"
+#include "engine/PumpedTask.h"
 #include "game/data/MapScriptSources.h"
 #include "game/render/SkyPresets.h"
 
@@ -1264,7 +1265,8 @@ const std::shared_ptr<const ActorModelManifest> &GameDataLoader::actorModelManif
     return m_pActorModelManifest;
 }
 
-bool GameDataLoader::ensureActorModelManifest(const Engine::AssetFileSystem &assetFileSystem)
+bool GameDataLoader::ensureActorModelManifest(const Engine::AssetFileSystem &assetFileSystem,
+    const MapLoadProgressPump &progressPump)
 {
     if (!m_actorModelsEnabled)
     {
@@ -1304,7 +1306,11 @@ bool GameDataLoader::ensureActorModelManifest(const Engine::AssetFileSystem &ass
     }
     std::shared_ptr<ActorModelManifest> pManifest = std::make_shared<ActorModelManifest>();
     std::string error;
-    if (!pManifest->load(assetFileSystem, paths, activePath, m_monsterTable, error))
+    const bool loaded = Engine::runPumped(progressPump, [&]()
+    {
+        return pManifest->load(assetFileSystem, paths, activePath, m_monsterTable, error);
+    });
+    if (!loaded)
     {
         std::cerr << "Actor model manifest failed to load: " << error << '\n';
         m_pActorModelManifest.reset();
@@ -6358,7 +6364,7 @@ bool GameDataLoader::loadSelectedMap(
     }
 
     GameDataLoadTimingLogger timingLogger(selectedMap->fileName, "game_data_loader");
-    if (!ensureActorModelManifest(assetFileSystem))
+    if (!ensureActorModelManifest(assetFileSystem, progressPump))
     {
         return false;
     }
@@ -6394,6 +6400,10 @@ bool GameDataLoader::loadSelectedMap(
         return false;
     }
     timingLogger.stage("map assets loaded");
+    if (progressPump)
+    {
+        progressPump();
+    }
 
     m_selectedMap.emplace(std::move(*loadedMap));
     m_selectedMapRenderSourcePixelsReleased = false;
@@ -6419,6 +6429,10 @@ bool GameDataLoader::loadSelectedMap(
     applyMergedContinentSettingsToSelectedMap(assetFileSystem);
     applyOpenSkyWeatherToSelectedMap(assetFileSystem);
     timingLogger.stage("continent settings applied");
+    if (progressPump)
+    {
+        progressPump();
+    }
 
     const std::string localScriptBaseName = mapScriptBaseName(selectedMap->fileName);
     std::string resolvedSupportLuaPath;
@@ -6438,6 +6452,10 @@ bool GameDataLoader::loadSelectedMap(
             assetFileSystem.resolvePhysicalPath(m_selectedMap->geometryPath),
             m_selectedMap->scenePath ? assetFileSystem.resolvePhysicalPath(*m_selectedMap->scenePath) : std::nullopt);
     timingLogger.stage("lua support sources resolved");
+    if (progressPump)
+    {
+        progressPump();
+    }
 
     {
         std::string resolvedLuaPath;

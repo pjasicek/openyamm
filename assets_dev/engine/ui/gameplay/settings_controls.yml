@@ -303,6 +303,27 @@ elements:
       align_y: middle
       scale: 0.51667
       pad_x: 0.0
+  - id: SettingsControlsDoomfallButton
+    anchor: top_left
+    offset_x: 540.0
+    offset_y: 76.6917
+    width: 108.0
+    height: 20.2667
+    z_index: 10
+    visible: true
+    interactive: true
+    asset:
+      default: hud_x2/menus/omenu_button_small_default.png
+      highlighted: hud_x2/menus/omenu_button_small_hover.png
+      pressed: hud_x2/menus/omenu_button_small_pressed.png
+    text:
+      value: Doomfall…
+      font: fondamento
+      color: '#e8d1a4'
+      align_x: center
+      align_y: middle
+      scale: 0.33333
+      pad_x: 4.0
   - id: SettingsControlsDefaultsButton
     anchor: top_left
     offset_x: 661.9003

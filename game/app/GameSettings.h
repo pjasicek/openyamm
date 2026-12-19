@@ -419,6 +419,9 @@ struct GameSettings
     bool immortal = false;
     bool unlimitedMana = false;
     bool newGameGodLich = false;
+    // A Quick God Lich button on the title menu ([debug] quick_god_lich): the debug God Lich in a Standard game in
+    // New Sorpigal, with no New Game screen.
+    bool quickGodLich = false;
     bool allowIncompleteCharacterCreation = false;
     bool debugConsole = true;
     // 3D actor models instead of sprites ([debug] actor_models); persisted like the other debug toggles. Monsters
@@ -577,6 +580,9 @@ struct GameSettings
     // Items on the ground worth nothing special glint faintly white too, so small loot shows in tall grass (OY-618).
     // Valuable, artifact, quest and coin sparkles do not depend on it.
     bool lootSparkle = true;
+    // The map progress bar on the party frame in a Standard game (gameplay.map_progress_bar); other rulesets always
+    // show it (GameplayScreenRuntime::mapProgressBarShown).
+    bool mapProgressBar = true;
     // Inventory, chest and shop outlines: "auto" (MAW only), "off", "hold" (Show Item Rarity) or "always".
     std::string rarityGlow = "auto";
     // Item popups show, in grey, what crafting would add to the item next: "off", "hold" (the Show Craftable Stats

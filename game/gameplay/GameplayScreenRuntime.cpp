@@ -2260,6 +2260,11 @@ bool GameplayScreenRuntime::combatLogShown() const
     return !m_session.ruleset().isStandard() && m_session.worldCombatLog();
 }
 
+bool GameplayScreenRuntime::mapProgressBarShown() const
+{
+    return !m_session.ruleset().isStandard() || (m_pSettings != nullptr && m_pSettings->mapProgressBar);
+}
+
 bool GameplayScreenRuntime::combatLogPanelShown() const
 {
     return combatLogShown() || m_session.coopSession();
@@ -4227,6 +4232,10 @@ GameplayScreenRuntime::SharedUiBootstrapResult GameplayScreenRuntime::initialize
     }
 
     result.layoutsLoaded = ensureGameplayLayoutsLoaded();
+    if (config.loadingPump)
+    {
+        config.loadingPump();
+    }
     result.portraitRuntimeLoaded = ensurePortraitRuntimeLoaded();
 
     if (result.layoutsLoaded)

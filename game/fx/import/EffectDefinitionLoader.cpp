@@ -507,88 +507,13 @@ std::shared_ptr<EffectDefinition> parseDefinition(const YAML::Node &node, std::s
     }
     return definition;
 }
-}
 
-EffectDefinitionLoader::EffectDefinitionLoader(const Engine::AssetFileSystem *pAssetFileSystem)
-    : m_pAssetFileSystem(pAssetFileSystem)
-{
-}
-
-std::optional<std::vector<std::shared_ptr<const EffectDefinition>>> EffectDefinitionLoader::load(
-    const std::string &virtualPath,
-    std::string &error) const
-{
-    if (m_pAssetFileSystem == nullptr)
-    {
-        error = "effect definition loader has no asset filesystem";
-        return std::nullopt;
-    }
-    std::vector<std::shared_ptr<const EffectDefinition>> definitions;
-    std::unordered_set<std::string> visited;
-    const std::function<bool(const std::string &)> readLibrary = [&](const std::string &path)
-    {
-        if (!visited.insert(path).second)
-        {
-            error = "repeated effect library import: " + path;
-            return false;
-        }
-        const std::optional<std::string> text = m_pAssetFileSystem->readTextFile(path);
-        if (!text)
-        {
-            error = "failed to read effect library '" + path + "'";
-            return false;
-        }
-        const auto parsed = parse(*text, error);
-        if (!parsed)
-        {
-            return false;
-        }
-        definitions.insert(definitions.end(), parsed->begin(), parsed->end());
-        const YAML::Node imports = YAML::Load(*text)["imports"];
-        if (imports)
-        {
-            if (!imports.IsSequence())
-            {
-                error = "effect library imports must be a sequence: " + path;
-                return false;
-            }
-            for (const YAML::Node &entry : imports)
-            {
-                if (!entry.IsScalar() || !readLibrary(entry.as<std::string>()))
-                {
-                    if (error.empty())
-                    {
-                        error = "effect library import must be an asset path: " + path;
-                    }
-                    return false;
-                }
-            }
-        }
-        return true;
-    };
-    try
-    {
-        EffectLibrary validator;
-        if (!readLibrary(virtualPath) || !validator.replace(definitions, error))
-        {
-            return std::nullopt;
-        }
-        return definitions;
-    }
-    catch (const YAML::Exception &exception)
-    {
-        error = std::string("invalid effect library imports: ") + exception.what();
-        return std::nullopt;
-    }
-}
-
-std::optional<std::vector<std::shared_ptr<const EffectDefinition>>> EffectDefinitionLoader::parse(
-    const std::string &text,
+std::optional<std::vector<std::shared_ptr<const EffectDefinition>>> parseLibrary(
+    const YAML::Node &root,
     std::string &error)
 {
     try
     {
-        const YAML::Node root = YAML::Load(text);
         std::string schema;
         if (!root.IsMap() || !readRequired(root, "schema", schema, error) ||
             schema != "openyamm.effectLibrary.v1")
@@ -632,6 +557,105 @@ std::optional<std::vector<std::shared_ptr<const EffectDefinition>>> EffectDefini
     catch (const std::exception &exception)
     {
         error = std::string("failed to parse effect library: ") + exception.what();
+        return std::nullopt;
+    }
+}
+}
+
+EffectDefinitionLoader::EffectDefinitionLoader(const Engine::AssetFileSystem *pAssetFileSystem)
+    : m_pAssetFileSystem(pAssetFileSystem)
+{
+}
+
+std::optional<std::vector<std::shared_ptr<const EffectDefinition>>> EffectDefinitionLoader::load(
+    const std::string &virtualPath,
+    std::string &error) const
+{
+    if (m_pAssetFileSystem == nullptr)
+    {
+        error = "effect definition loader has no asset filesystem";
+        return std::nullopt;
+    }
+    std::vector<std::shared_ptr<const EffectDefinition>> definitions;
+    std::unordered_set<std::string> visited;
+    const std::function<bool(const std::string &)> readLibrary = [&](const std::string &path)
+    {
+        if (!visited.insert(path).second)
+        {
+            error = "repeated effect library import: " + path;
+            return false;
+        }
+        const std::optional<std::string> text = m_pAssetFileSystem->readTextFile(path);
+        if (!text)
+        {
+            error = "failed to read effect library '" + path + "'";
+            return false;
+        }
+        YAML::Node root;
+        try
+        {
+            root = YAML::Load(*text);
+        }
+        catch (const YAML::Exception &exception)
+        {
+            error = std::string("invalid effect library YAML: ") + exception.what();
+            return false;
+        }
+        const auto parsed = parseLibrary(root, error);
+        if (!parsed)
+        {
+            return false;
+        }
+        definitions.insert(definitions.end(), parsed->begin(), parsed->end());
+        const YAML::Node imports = root["imports"];
+        if (imports)
+        {
+            if (!imports.IsSequence())
+            {
+                error = "effect library imports must be a sequence: " + path;
+                return false;
+            }
+            for (const YAML::Node &entry : imports)
+            {
+                if (!entry.IsScalar() || !readLibrary(entry.as<std::string>()))
+                {
+                    if (error.empty())
+                    {
+                        error = "effect library import must be an asset path: " + path;
+                    }
+                    return false;
+                }
+            }
+        }
+        return true;
+    };
+    try
+    {
+        EffectLibrary validator;
+        if (!readLibrary(virtualPath) || !validator.replace(definitions, error))
+        {
+            return std::nullopt;
+        }
+        return definitions;
+    }
+    catch (const YAML::Exception &exception)
+    {
+        error = std::string("invalid effect library imports: ") + exception.what();
+        return std::nullopt;
+    }
+}
+
+std::optional<std::vector<std::shared_ptr<const EffectDefinition>>> EffectDefinitionLoader::parse(
+    const std::string &text,
+    std::string &error)
+{
+    try
+    {
+        return parseLibrary(YAML::Load(text), error);
+    }
+    catch (const YAML::Exception &exception)
+    {
+        error = std::string("invalid effect library YAML: ") + exception.what();
         return std::nullopt;
     }
 }

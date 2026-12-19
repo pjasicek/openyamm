@@ -1,0 +1,123 @@
+"""Process the two Meshy returns on the frozen triangle layouts. Bind positions in mm."""
+import sys,json,hashlib
+import numpy as np
+from PIL import Image
+from texels import P,sample
+sys.path.insert(0,str(P.parent/'claude_shared'))
+sys.path.insert(0,str(P.parents[2]/'tools'))
+import material_classes_to_orm as classes
+import normal_map_convention
+import gutter_fill
+work=P/'work'
+out=P/'textures'
+from texels import regions,cloth,boundary
+from portrait import portrait
+from scipy.ndimage import gaussian_filter
+labels={1:'Arm Face Lash Hand Neck Ear Brow',2:'Hair',4:'Nail',6:'Eye Pupil Iris Limbus',
+        7:'Lip',8:'Trousers Shoe Sole Belt Cuff Wool '+' '.join(cloth),9:'Brass'}
+lookup={k:i for i,words in labels.items() for k in words.split()}
+def img(data):return Image.fromarray(np.clip(data+.5,0,255).astype('uint8'))
+
+def compose(part):
+    head=part=='head'
+    prefix='pman_head' if head else 'pman'
+    size=1024 if head else 2048
+    job=json.loads((P/'creature_3d_progress.json').read_text())['meshy']['jobs'][part]
+    assert job['status']=='SUCCEEDED'
+    def asset(key):
+        record=job['downloads'][key]
+        path=P/record['path']
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==record['sha256']
+        return path
+    def load(kind):
+        im=Image.open(asset('texture_urls_0_'+kind))
+        n=2048 if kind=='roughness' else 4096
+        assert im.size==(n,n)
+        return im
+    uv=gutter_fill.uv_triangles(work/f'{part}.glb')
+    assert np.array_equal(uv,gutter_fill.uv_triangles(asset('model_urls_glb')))
+    a=np.load(work/f'{part}_uv.npz')
+    tags=regions(a)
+    face,xyz,inside=sample(part,4096)
+    rgb=np.array(load('base_color').convert('RGB'),'f')
+    lum=rgb@np.array([.27,.63,.1],dtype='f')
+    detail=lum-gaussian_filter(lum,3)
+    if head:
+        edge=boundary(a,'Hair','Neck Face Ear')
+        coverage=np.zeros_like(lum)
+    else:
+        from tailoring import surface,stitch_lines
+        lines=stitch_lines(a)
+        mask=np.isin(tags,cloth)[face]
+        red=Image.fromarray(mask.astype('uint8')*255).resize((1024,1024),Image.Resampling.BOX)
+        Image.merge('RGB',(red,Image.new('L',red.size),Image.new('L',red.size))).save(out/'pman_region_mask.png')
+    height=np.zeros_like(lum)
+    # Chunk large islands so sampling at the full draw resolution stays bounded.
+    for tag in sorted(set(tags)):
+        selected=np.flatnonzero((tags==tag)[face])
+        for start in range(0,len(selected),350000):
+            m=np.unravel_index(selected[start:start+350000],face.shape)
+            x,y,z=xyz[m].T
+            if head:
+                fade=np.zeros_like(x)
+                rgb[m]=portrait(tag,x,y,z,lum[m],detail[m],edge,fade)
+                coverage[m]=fade
+                if tag in ('Hair','Face','Neck','Ear'):
+                    # Let the relief taper with the painted strands across the polygon boundary.
+                    height[m]=np.minimum(rgb[m][...,1]-111,0)*.0016
+            else:
+                rgb[m],height[m]=surface(tag,x,y,z,lum[m],detail[m],lines)
+        print(part,tag,flush=True)
+    assert np.isfinite(rgb).all()
+    base=img(rgb).resize((size,size),Image.Resampling.LANCZOS)
+    base.save(work/f'{part}_base.png')
+    if head:
+        # Keep the actual swept edge, which crosses triangles behind the ears.
+        img(coverage*255).resize((size,size),Image.Resampling.BOX).save(work/'hair_coverage.png')
+    del xyz,face,rgb,inside,lum,detail
+    face,xyz,inside=sample(part,1024)
+    code=np.array([lookup[k] for k in tags],dtype='uint8')[face]
+    covered=gutter_fill.coverage(uv,1024,1024)
+    Image.fromarray(code*covered).save(out/f'{prefix}_material_classes.png')
+    rough=np.asarray(load('roughness').convert('L').resize((1024,1024),Image.Resampling.LANCZOS),'f')/255
+    spec=np.array([0]+[classes.TABLE[i][3] for i in range(1,12)])[code]
+    metal=(code==9)*.86
+    spec[code==6]=.045
+    roughness=classes.roughness_map(code,rough,1)
+    h=np.array(Image.fromarray(height).resize((1024,1024),Image.Resampling.LANCZOS))
+    roughness[np.isin(tags,cloth+['Trousers','Wool'])[face]]=np.clip(roughness[np.isin(tags,cloth+['Trousers','Wool'])[face]]+.09,.81,.85)
+    roughness[np.isin(tags,['Belt','Cuff','Shoe'])[face]]=.66
+    roughness[code==9]=.395
+    roughness[code==2]=.94
+    orm=np.stack((spec,roughness,metal),axis=-1)
+    img(255*orm).save(out/f'{prefix}_orm.png')
+    normal=load('normal').convert('RGB')
+    correlation=normal_map_convention.measure(np.array(normal))
+    assert abs(correlation)>.15
+    n=np.asarray(normal.resize((1024,1024),Image.Resampling.LANCZOS),'f')/127.5-1
+    if correlation<0: n[:,:,1]*=-1
+    gain=np.select([code==1,code==6,code==2,code==9],[.11,0,.32,.38],.22)
+    gain[np.isin(tags,['Face','Brow','Neck','Trousers','Wool','Lash'])[face]]=.05
+    n[:,:,:2]*=gain[:,:,None]
+    n[:,:,2]=np.maximum(n[:,:,2],.6)
+    dy,dx=np.gradient(h)
+    density=json.loads((P/f'review/s3/{part}_before.json').read_text())['materials'][0]['median_px_m']
+    n[:,:,:2]+=density/size*np.stack([-dx,dy],2)
+    if head:
+        n[code==2,:2]*=.40
+    else:
+        # Keep the sewn folds, but soften the double shadow from the recessed centre panels.
+        panels=(tags=='Seam')&(a['positions'][:,:,1].mean(1)<0)
+        uv=a['uv'][panels]
+        depth=a['positions'][panels,:,1:2]
+        slope=np.linalg.solve(uv[:,1:]-uv[:,:1],depth[:,1:]-depth[:,:1])[:,:,0]
+        tilt=np.zeros((len(tags),2))
+        tilt[panels]=-slope/np.linalg.norm(slope,axis=1,keepdims=True)
+        seam=panels[face]
+        n[seam,:2]=.2*n[seam,:2]+.32*tilt[face[seam]]
+    result=img(127.5+127.5*n/np.linalg.norm(n,axis=2,keepdims=True))
+    result.save(out/f'{prefix}_normal.png')
+    print(part,len(tags),'triangles, normal correlation',correlation,'to',normal_map_convention.measure(np.array(result)),flush=True)
+
+if __name__=='__main__':
+    for name in sys.argv[1:] or ['head','body']: compose(name)

@@ -298,6 +298,13 @@ settings:
   name: Context action menu
   type: toggle
   desc: Offer actions for the object under the pointer.
+- id: map_progress_bar
+  section: interface
+  group: Exploration
+  name: Map progress bar
+  type: toggle
+  desc: The party frame shows how many of the map's monsters are slain. A cleared map's loot is the gather key's either way.
+  game_ruleset: standard
 - id: party_frame
   section: interface
   group: Party
@@ -1116,6 +1123,10 @@ bindings:
 - id: inspect
   name: Inspect (hold; for a right mouse button bound to another action)
   group: Interaction
+# Every ruleset loots a cleared map's corpses at once with it; MAW also brings the kills and crafting items near.
+- id: gather_loot
+  name: 'Loot all on a cleared map (MAW: also gather corpses and crafting items)'
+  group: Interaction
 - id: char_cycle
   name: Next character
   group: Party & books
@@ -1241,10 +1252,6 @@ bindings:
   ruleset: maw
 - id: open_workbench
   name: Open Workbench
-  group: MAW
-  ruleset: maw
-- id: gather_loot
-  name: Gather corpses and crafting items
   group: MAW
   ruleset: maw
 - id: skill_cover

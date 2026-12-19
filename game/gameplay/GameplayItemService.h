@@ -49,6 +49,8 @@ public:
         size_t memberIndex,
         uint8_t targetGridX,
         uint8_t targetGridY);
+    // The same on a worn item: a crafting material opens the Workbench, a potion for equipment is poured onto it.
+    bool tryUseHeldItemOnEquippedItem(GameplayScreenRuntime &runtime, size_t memberIndex, EquipmentSlot slot);
 
     // Mixes the alchemy bench's two slots; mixAll repeats the recipe until the ingredients run out.
     bool mixAlchemyBench(GameplayScreenRuntime &runtime, bool mixAll);

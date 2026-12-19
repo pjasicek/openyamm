@@ -89,6 +89,8 @@ public:
         const Engine::AssetFileSystem *pAssetFileSystem = nullptr;
         size_t portraitMemberCount = 0;
         bool initializeHouseVideoPlayer = false;
+        // Keeps the loading screen moving.
+        std::function<void()> loadingPump;
     };
     struct SharedUiBootstrapResult
     {
@@ -423,6 +425,9 @@ public:
     // Whether the log's button and docked panel are there: while the log is shown, and in a co-op session, where
     // the panel is the players' chat (alone, when the log itself is not shown: GameplayCombatLogPanel).
     bool combatLogPanelShown() const;
+    // Whether the map progress bar may show: always in a ruleset other than Standard (MAW's rewards hang on it), in
+    // Standard while the map_progress_bar setting is on.
+    bool mapProgressBarShown() const;
     GameplayUiRuntime &gameplayUiRuntime() const;
     SharedUiBootstrapResult initializeSharedUiRuntime(const SharedUiBootstrapConfig &config);
     void bindAssetFileSystem(const Engine::AssetFileSystem *pAssetFileSystem);

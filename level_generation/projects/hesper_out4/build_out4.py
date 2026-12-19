@@ -1454,7 +1454,7 @@ local function strike(cannon, px, py, pz)
         evt.StatusText("The great cannon fires!")
         show(cannon, "hes_great_cannon_dark")
     end
-    evt.DamagePlayer(5, 12, damage)
+    evt.DamagePlayer(evt.Players.All, 12, damage)
 end
 
 RegisterMapTimerEvent({EV_CANNONS}, 15, function()

@@ -1690,8 +1690,34 @@ Character NewGameScreen::buildCharacter() const
     return buildCharacterFromState(m_state);
 }
 
+Character buildDebugGodLichCharacter(const GameDataRepository &gameData)
+{
+    Character character = {};
+    character.voiceId = 0;
+    character.birthYear = 1150;
+
+    if (const CharacterDollEntry *pEntry = gameData.characterDollTable().getCharacter(DebugGodLichCharacterDataId))
+    {
+        character.portraitTextureName = portraitTextureNameForEntry(*pEntry);
+        character.portraitPictureId = pEntry->id > 0 ? (pEntry->id - 1) : 0;
+        character.sexId = pEntry->defaultSex;
+        character.raceId = pEntry->raceId >= 0 ? static_cast<uint32_t>(pEntry->raceId) : 0;
+        character.voiceId = int32_t(pEntry->defaultVoiceId);
+    }
+
+    gameData.mergedCharacterSelectionTable().applyRaceBaseResistances(character.raceId, character.baseResistances);
+    applyDebugGodLichCharacter(
+        character, &gameData.classMultiplierTable(), &gameData.itemTable(), &gameData.spellTable());
+    return character;
+}
+
 Character NewGameScreen::buildCharacterFromState(const CreationState &state) const
 {
+    if (isGodLichState(state) && m_pGameData != nullptr)
+    {
+        return buildDebugGodLichCharacter(*m_pGameData);
+    }
+
     Character character = {};
     const CreationCandidate &candidate = candidateForState(state);
     const CharacterDollEntry *pEntry = characterEntryForState(state);
@@ -1743,11 +1769,7 @@ Character NewGameScreen::buildCharacterFromState(const CreationState &state) con
 
     if (isGodLichState(state))
     {
-        applyDebugGodLichCharacter(
-            character,
-            m_pGameData != nullptr ? &m_pGameData->classMultiplierTable() : nullptr,
-            m_pGameData != nullptr ? &m_pGameData->itemTable() : nullptr,
-            m_pGameData != nullptr ? &m_pGameData->spellTable() : nullptr);
+        applyDebugGodLichCharacter(character, nullptr, nullptr, nullptr);
     }
 
     return character;

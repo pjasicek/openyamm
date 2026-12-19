@@ -5588,7 +5588,7 @@ TEST_CASE("harden item potion hardens a weapon once")
     CHECK_FALSE(repeatResult.heldItemConsumed);
 }
 
-TEST_CASE("harden item potion refuses artifacts, broken items and reagents")
+TEST_CASE("harden item potion takes artifacts and refuses broken items and reagents")
 {
     constexpr uint32_t HardenItemPotionId = 236;
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
@@ -5608,9 +5608,9 @@ TEST_CASE("harden item potion refuses artifacts, broken items and reagents")
         OpenYAMM::Game::InventoryItem heldPotion = makeTestInventoryItem(HardenItemPotionId);
         const OpenYAMM::Game::InventoryItemMixResult result = applyHeldPotion(gameData, party, heldPotion);
         CHECK(result.handled);
-        CHECK_FALSE(result.success);
-        CHECK_FALSE(result.heldItemConsumed);
-        CHECK_FALSE(pMember->inventoryItemAt(0, 0)->hardened);
+        CHECK(result.success);
+        CHECK(result.heldItemConsumed);
+        CHECK(pMember->inventoryItemAt(0, 0)->hardened);
     }
 
     {
@@ -5633,6 +5633,76 @@ TEST_CASE("harden item potion refuses artifacts, broken items and reagents")
         CHECK_FALSE(result.handled);
         CHECK_FALSE(pMember->inventoryItemAt(0, 0)->hardened);
     }
+}
+
+TEST_CASE("potions for equipment work on worn items")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    PartySeed seed = {};
+    seed.members.push_back(makeRegressionPartyMember("Ariel", "Knight", "PC01-01", 1));
+    Party party = {};
+    party.setItemTable(&gameData.itemTable);
+    party.setItemEnchantTables(&gameData.standardItemEnchantTable, &gameData.specialItemEnchantTable);
+    party.seed(seed);
+    Character *pMember = party.member(0);
+    REQUIRE(pMember != nullptr);
+
+    const auto wear = [&](uint32_t itemId)
+    {
+        pMember->equipment.mainHand = itemId;
+        pMember->equipmentRuntime.mainHand = {};
+    };
+    const auto pour = [&](uint32_t potionId, uint16_t power = 4)
+    {
+        InventoryItem potion = makeTestInventoryItem(potionId);
+        potion.standardEnchantPower = power;
+        return InventoryItemMixingRuntime::tryApplyHeldItemToEquippedItem(
+            party, 0, potion, EquipmentSlot::MainHand, gameData.itemTable, gameData.mergedPotionSettingTable);
+    };
+    const EquippedItemRuntimeState &worn = pMember->equipmentRuntime.mainHand;
+
+    // Harden Item (236): a plain weapon once, an artifact, never a broken item; a refusal keeps the potion.
+    for (const uint32_t itemId : {1u, 500u})
+    {
+        CAPTURE(itemId);
+        wear(itemId);
+        InventoryItemMixResult result = pour(236);
+        CHECK(result.success);
+        CHECK(result.heldItemConsumed);
+        CHECK(worn.hardened);
+        CHECK(party.equippedItem(0, EquipmentSlot::MainHand)->hardened);
+        result = pour(236);
+        CHECK(result.handled);
+        CHECK_FALSE(result.heldItemConsumed);
+    }
+
+    wear(1);
+    pMember->equipmentRuntime.mainHand.broken = true;
+    CHECK_FALSE(pour(236).heldItemConsumed);
+    CHECK_FALSE(worn.hardened);
+
+    // A weapon potion on a plain weapon, not on an artifact.
+    wear(1);
+    CHECK(pour(246).success);
+    CHECK_EQ(worn.specialEnchantId, gameData.specialItemEnchantTable.findId(SpecialItemEnchantKind::Flame));
+    CHECK(worn.temporaryBonusRemainingSeconds == doctest::Approx(4.0f * 30.0f * 60.0f));
+    wear(500);
+    CHECK_FALSE(pour(246).success);
+
+    // Recharge Item (233) on a wand (152).
+    wear(152);
+    pMember->equipmentRuntime.mainHand.maxCharges = 20;
+    CHECK(pour(233, 30).success);
+    const uint16_t recharged = InventoryItemMixingRuntime::calculatePotionRechargeCharges(20, 0, 30);
+    CHECK_GT(recharged, 0);
+    CHECK_EQ(worn.currentCharges, recharged);
+    CHECK_EQ(worn.maxCharges, recharged);
+
+    // A drinkable potion and an empty slot are left to the other uses of the click.
+    CHECK_FALSE(pour(222).handled);
+    wear(0);
+    CHECK_FALSE(pour(236).handled);
 }
 
 TEST_CASE("weapon potions add a timed special enchantment to plain weapons only")

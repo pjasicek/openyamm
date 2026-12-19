@@ -465,20 +465,20 @@
     "ramps": "textures/pfem_ramps.json"
   },
   "current_stage": 4,
-  "current_substep": "Stage 4 gait correction passed. No installation.",
-  "next_action": "Lead handles installation.",
+  "current_substep": "Distance-level revision ready for lead review.",
+  "next_action": "Lead review of the lighter export.",
   "stage4": {
     "date": "2026-12-18",
     "artist": "Astra",
-    "status": "House gait gate passed for all three tiers under Standard and MAW.",
+    "status": "Lighter distance levels passed offline review checks for A, B and C.",
     "master": "work/pfem_astra.blend",
     "blend_sha256": "0b5bf00d13a5509dc4db6ba7c4f3ace191306ff1fe839f535b37e02be2a53fec",
     "export": "export/mm6_pfem_astra.glb",
-    "sha256": "48450c829bfbda396d632b028583f298c986f2c0971848999e889b8d7c99c298",
+    "sha256": "2769c1c2ecee04469a48f1b00cde24cd8b066c48101099133ec12e9672b208ca",
     "viewer": "review/viewer/index.html",
     "manifest": "review/viewer/manifest.json",
-    "manifest_sha256": "62aee985fde8a5b9d10fa30cb8b19b88a396c37ba167372bd6c8ff64dfe7eeeb",
-    "report": "review/STAGE4_REPORT.md",
+    "manifest_sha256": "789b19c37695c3d8b63c7eae9154986b4329e7e001fa732c4523e3c3865b8dc9",
+    "report": "review/LIGHT_LODS_REPORT.md",
     "notes": "NOTES.md",
     "installed": false,
     "in_game": false,
@@ -490,10 +490,38 @@
       "review/lods/fine.tsv",
       "review/lods/static.json",
       "review/viewer_check.json",
-      "review/playback/playback.json",
-      "review/gait_gate.txt"
+      "review/gait_gate.txt",
+      "review/lods/light_gate.json",
+      "review/lods/light_contacts.json",
+      "review/lods/light_installed.json",
+      "review/lods/light_outline.json",
+      "review/lods/means.json",
+      "review/lods/lit_shadow.json",
+      "review/lods/light_winding.txt"
     ],
-    "visual_check": "12 LOD views, 3 switch sheets, 11 browser shots including run plant and push, and 96 playback samples at 1x and half speed.",
-    "limitations": "Head atlas 64.2% with the removed charts vacant. Two colour draws. LOD3 head and fingers simplify. No game check."
+    "visual_check": "18 views per level at switch and 1.5x, all tiers, fall, Dead and adjacent switches. 96 viewer switches.",
+    "limitations": "Small differences in finger, buckle and pleat highlights. Subpixel LOD3 shadow residue in directional test. No game check.",
+    "light_lods": {
+      "source": "work/before_light/mm6_pfem_astra.glb",
+      "source_sha256": "48450c829bfbda396d632b028583f298c986f2c0971848999e889b8d7c99c298",
+      "prior_report": "review/STAGE4_REPORT.md",
+      "triangles": [
+        11476,
+        5200,
+        2400,
+        1250
+      ],
+      "shadow_triangles": [
+        11476,
+        5200,
+        2400,
+        1250
+      ],
+      "max_outline_pct": [
+        0.4467987882275289,
+        1.3726372637263726,
+        3.327338129496403
+      ]
+    }
   }
 }

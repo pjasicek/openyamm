@@ -113,7 +113,9 @@ InventoryItemMixResult applyEquipmentPotion(
     {
         result.action = InventoryItemMixAction::HardenPotion;
 
-        if (targetItem.broken || ItemRuntime::isArtifact(targetDefinition))
+        // Artifacts and relics take it too, as under GrayFace's HardenArtifacts (on by default) and MMMerge; the
+        // unpatched games stop at item 500 (MM8-Rel.exe 0x416831).
+        if (targetItem.broken)
         {
             return result;
         }
@@ -161,6 +163,37 @@ InventoryItemMixResult applyEquipmentPotion(
     targetItem.temporaryBonusRemainingSeconds = static_cast<float>(power) * potionEffects.timedSecondsPerPower();
     result.success = true;
     result.heldItemConsumed = true;
+    result.targetItemChanged = true;
+    return result;
+}
+
+// Recharge Item poured onto a wand.
+InventoryItemMixResult applyRechargePotion(
+    const InventoryItem &heldItem,
+    InventoryItem &targetItem,
+    const ItemDefinition &targetDefinition)
+{
+    if (!InventoryItemMixingRuntime::isWandItem(targetDefinition) || targetItem.broken)
+    {
+        return {};
+    }
+
+    InventoryItemMixResult result = {};
+    result.handled = true;
+    result.action = InventoryItemMixAction::RechargePotion;
+    result.heldItemConsumed = true;
+    const uint16_t newCharges = InventoryItemMixingRuntime::calculatePotionRechargeCharges(
+        targetItem.maxCharges, targetItem.currentCharges, itemPower(heldItem));
+
+    if (newCharges == 0)
+    {
+        result.statusText = Engine::tr("Wand already charged!");
+        return result;
+    }
+
+    targetItem.maxCharges = newCharges;
+    targetItem.currentCharges = newCharges;
+    result.success = true;
     result.targetItemChanged = true;
     return result;
 }
@@ -274,29 +307,7 @@ InventoryItemMixResult InventoryItemMixingRuntime::mixItems(
 
     if (potionItemAction(potionSettingTable, heldItemId) == PotionItemAction::RechargeWand)
     {
-        if (!isWandItem(*pTargetDefinition) || targetItem.broken)
-        {
-            return {};
-        }
-
-        InventoryItemMixResult result = {};
-        result.handled = true;
-        result.action = InventoryItemMixAction::RechargePotion;
-        result.heldItemConsumed = true;
-        const uint16_t newCharges =
-            calculatePotionRechargeCharges(targetItem.maxCharges, targetItem.currentCharges, itemPower(heldItem));
-
-        if (newCharges == 0)
-        {
-            result.statusText = Engine::tr("Wand already charged!");
-            return result;
-        }
-
-        targetItem.maxCharges = newCharges;
-        targetItem.currentCharges = newCharges;
-        result.success = true;
-        result.targetItemChanged = true;
-        return result;
+        return applyRechargePotion(heldItem, targetItem, *pTargetDefinition);
     }
 
     const std::optional<uint32_t> heldReagentResult = reagentSettingTable.resultItemIdForReagent(heldItemId);
@@ -488,6 +499,43 @@ InventoryItemMixResult InventoryItemMixingRuntime::tryApplyHeldItemToInventoryIt
     if (result.returnsBottle)
     {
         attachBottleResult(party, memberIndex, itemTable, potionSettingTable.emptyBottleItemId(), result);
+    }
+
+    return result;
+}
+
+InventoryItemMixResult InventoryItemMixingRuntime::tryApplyHeldItemToEquippedItem(
+    Party &party,
+    size_t memberIndex,
+    const InventoryItem &heldItem,
+    EquipmentSlot slot,
+    const ItemTable &itemTable,
+    const MergedPotionSettingTable &potionSettingTable)
+{
+    std::optional<InventoryItem> wornItem = party.equippedItem(memberIndex, slot);
+    EquippedItemRuntimeState *pWornState = party.equippedItemRuntimeMutable(memberIndex, slot);
+    const ItemDefinition *pDefinition = wornItem ? itemTable.get(wornItem->objectDescriptionId) : nullptr;
+
+    if (pWornState == nullptr || pDefinition == nullptr)
+    {
+        return {};
+    }
+
+    const InventoryItemMixResult result =
+        potionItemAction(potionSettingTable, heldItem.objectDescriptionId) == PotionItemAction::RechargeWand
+        ? applyRechargePotion(heldItem, *wornItem, *pDefinition)
+        : applyEquipmentPotion(
+            heldItem, *wornItem, *pDefinition, potionSettingTable, party.specialItemEnchantTable());
+
+    if (result.targetItemChanged)
+    {
+        // All that these potions change.
+        pWornState->hardened = wornItem->hardened;
+        pWornState->specialEnchantId = wornItem->specialEnchantId;
+        pWornState->temporaryBonusRemainingSeconds = wornItem->temporaryBonusRemainingSeconds;
+        pWornState->currentCharges = wornItem->currentCharges;
+        pWornState->maxCharges = wornItem->maxCharges;
+        party.refreshDerivedState();
     }
 
     return result;

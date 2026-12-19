@@ -449,6 +449,7 @@ add_library(openyamm_game STATIC
     ui/screens/CutsceneVideoScreen.cpp
     ui/screens/CoopMenuScreen.cpp
     ui/screens/LoadGameScreen.cpp
+    ui/LoadingProgress.cpp
     ui/screens/LoadingOverlayScreen.cpp
     ui/screens/NewGameScreen.cpp
     ui/screens/NewGameScreenPartySheet.cpp

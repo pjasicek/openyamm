@@ -30327,7 +30327,7 @@ msgstr ""
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:915 assets_dev/worlds/mm9/events/maps/afterworld.lua:206 assets_dev/worlds/mm9/events/maps/anskramkeep.lua:564
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:211 assets_dev/worlds/mm9/events/maps/bathhouse.lua:283 assets_dev/worlds/mm9/events/maps/beethoven.lua:244
 #: assets_dev/worlds/mm9/events/maps/bootcamp.lua:270 assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:679 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:537
-#: assets_dev/worlds/mm9/events/maps/dookscastle.lua:217 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:198 assets_dev/worlds/mm9/events/maps/drangheim.lua:163
+#: assets_dev/worlds/mm9/events/maps/dookscastle.lua:217 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:198 assets_dev/worlds/mm9/events/maps/drangheim.lua:166
 #: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:306 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:517 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:815
 #: assets_dev/worlds/mm9/events/maps/frosgard.lua:114 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:510 assets_dev/worlds/mm9/events/maps/guberland.lua:710
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:715 assets_dev/worlds/mm9/events/maps/hallofthegods.lua:109 assets_dev/worlds/mm9/events/maps/inventastorca.lua:402
@@ -30396,7 +30396,7 @@ msgid "Taunt"
 msgstr ""
 
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:929 assets_dev/worlds/mm9/events/maps/bootcamp.lua:280 assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:681
-#: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:540 assets_dev/worlds/mm9/events/maps/drangheim.lua:174 assets_dev/worlds/mm9/events/maps/drangheimcity.lua:326
+#: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:540 assets_dev/worlds/mm9/events/maps/drangheim.lua:177 assets_dev/worlds/mm9/events/maps/drangheimcity.lua:326
 #: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:821 assets_dev/worlds/mm9/events/maps/frosgard.lua:122 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:543
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:719 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:734 assets_dev/worlds/mm9/events/maps/isleofashes.lua:527
 #: assets_dev/worlds/mm9/events/maps/lindisfarne.lua:147 assets_dev/worlds/mm9/events/maps/sturmford.lua:170 assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:503
@@ -30533,7 +30533,7 @@ msgid ""
 "The Stumbling Hero is looking for someone who made good wine when they were alive.  Visit Jokull the Ugly at the tavern if you qualify."
 msgstr ""
 
-#: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:192 assets_dev/worlds/mm9/events/maps/drangheim.lua:150 assets_dev/worlds/mm9/events/maps/drangheim.lua:151
+#: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:192 assets_dev/worlds/mm9/events/maps/drangheim.lua:153 assets_dev/worlds/mm9/events/maps/drangheim.lua:154
 #: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:286 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:468 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:678
 #: assets_dev/worlds/mm9/events/maps/lindisfarne.lua:127 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:128 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:129
 #: assets_dev/worlds/mm9/events/maps/sturmford.lua:150 assets_dev/worlds/mm9/events/maps/sturmford.lua:151 assets_dev/worlds/mm9/events/maps/sturmford.lua:152
@@ -30715,8 +30715,8 @@ msgstr ""
 #: assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:62 assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:63 assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:64
 #: assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:65 assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:66 assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:67
 #: assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:68 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:199 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:200
-#: assets_dev/worlds/mm9/events/maps/dragonstadium.lua:201 assets_dev/worlds/mm9/events/maps/drangheim.lua:168 assets_dev/worlds/mm9/events/maps/drangheim.lua:169
-#: assets_dev/worlds/mm9/events/maps/drangheim.lua:170 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:519 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:520
+#: assets_dev/worlds/mm9/events/maps/dragonstadium.lua:201 assets_dev/worlds/mm9/events/maps/drangheim.lua:171 assets_dev/worlds/mm9/events/maps/drangheim.lua:172
+#: assets_dev/worlds/mm9/events/maps/drangheim.lua:173 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:519 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:520
 #: assets_dev/worlds/mm9/events/maps/inventastorca.lua:403 assets_dev/worlds/mm9/events/maps/inventastorca.lua:404 assets_dev/worlds/mm9/events/maps/inventastorca.lua:405
 #: assets_dev/worlds/mm9/events/maps/lichlab.lua:682 assets_dev/worlds/mm9/events/maps/lichlab.lua:683 assets_dev/worlds/mm9/events/maps/lichlab.lua:684
 #: assets_dev/worlds/mm9/events/maps/mountainpass.lua:142 assets_dev/worlds/mm9/events/maps/mountainpass.lua:143 assets_dev/worlds/mm9/events/maps/mountainpass.lua:144
@@ -30753,7 +30753,7 @@ msgstr ""
 msgid "Fiachna A'Lanth"
 msgstr ""
 
-#: assets_dev/worlds/mm9/events/maps/bootcamp.lua:278 assets_dev/worlds/mm9/events/maps/drangheim.lua:171 assets_dev/worlds/mm9/events/maps/frosgard.lua:118
+#: assets_dev/worlds/mm9/events/maps/bootcamp.lua:278 assets_dev/worlds/mm9/events/maps/drangheim.lua:174 assets_dev/worlds/mm9/events/maps/frosgard.lua:118
 #: assets_dev/worlds/mm9/events/maps/frosgard.lua:119 assets_dev/worlds/mm9/events/maps/lichlab.lua:646 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:140
 #: assets_dev/worlds/mm9/events/maps/lindisfarne.lua:141 assets_dev/worlds/mm9/events/maps/thronheim.lua:92
 msgid "Cook pot"
@@ -30861,26 +30861,26 @@ msgstr ""
 msgid "Dragon trigger"
 msgstr ""
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:90 assets_dev/worlds/mm9/events/maps/drangheim.lua:157 assets_dev/worlds/mm9/events/maps/drangheim.lua:158
-#: assets_dev/worlds/mm9/events/maps/drangheim.lua:159 assets_dev/worlds/mm9/events/maps/drangheim.lua:160 assets_dev/worlds/mm9/events/maps/drangheim.lua:161
-#: assets_dev/worlds/mm9/events/maps/drangheim.lua:162 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:476 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:518
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:90 assets_dev/worlds/mm9/events/maps/drangheim.lua:160 assets_dev/worlds/mm9/events/maps/drangheim.lua:161
+#: assets_dev/worlds/mm9/events/maps/drangheim.lua:162 assets_dev/worlds/mm9/events/maps/drangheim.lua:163 assets_dev/worlds/mm9/events/maps/drangheim.lua:164
+#: assets_dev/worlds/mm9/events/maps/drangheim.lua:165 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:476 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:518
 #: assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:492
 msgid "Ivsar Forktooth"
 msgstr ""
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:103 assets_dev/worlds/mm9/events/maps/drangheim.lua:164
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:103 assets_dev/worlds/mm9/events/maps/drangheim.lua:167
 msgid "Svein Hjarrandssen"
 msgstr ""
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:92 assets_dev/worlds/mm9/events/maps/drangheim.lua:165
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:92 assets_dev/worlds/mm9/events/maps/drangheim.lua:168
 msgid "Ragnheid Lifegiver"
 msgstr ""
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:91 assets_dev/worlds/mm9/events/maps/drangheim.lua:166
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:91 assets_dev/worlds/mm9/events/maps/drangheim.lua:169
 msgid "Hring the Plowhands"
 msgstr ""
 
-#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:93 assets_dev/worlds/mm9/events/maps/drangheim.lua:167
+#: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:93 assets_dev/worlds/mm9/events/maps/drangheim.lua:170
 msgid "Tyock A'Norta a'leipshi"
 msgstr ""
 
@@ -33371,7 +33371,7 @@ msgid ""
 "Ebora: \"Free at Last!!  Thank you, adventurers, for freeing me from that accursed tomb...\""
 msgstr ""
 
-#: assets_dev/worlds/mm9/world.yml:242
+#: assets_dev/worlds/mm9/world.yml:257
 msgid ""
 "By imprisoning Njam in the Tomb of a Thousand Terrors, you have finally fulfilled your destiny! For years to come skalds and poets will sing songs of your heroism and glory. By uniting the six clans of Chedian against a common foe, you've encouraged them to stop fighting amongst themselves and rise to become a single prosperous nation."
 msgstr ""

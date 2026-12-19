@@ -235,6 +235,28 @@ elements:
       scale: 0.38333
       pad_x: 12.8
     notes: 'Live label; image padding, disabled and focus states: level_generation/ui/menu_study_20260928/runtime_stage/contracts/theme.yml.'
+  - id: MainMenuQuickGodLichButton
+    anchor: top_left
+    offset_x: 613.9333
+    offset_y: 438.0
+    width: 130.0
+    height: 24.1584
+    z_index: 10
+    visible: true
+    interactive: true
+    asset:
+      default: hud_x2/menus/omenu_button_quiet_default.png
+      highlighted: hud_x2/menus/omenu_button_quiet_hover.png
+      pressed: hud_x2/menus/omenu_button_quiet_pressed.png
+    text:
+      value: Quick God Lich
+      font: fondamento
+      color: '#cbc5af'
+      align_x: center
+      align_y: middle
+      scale: 0.38333
+      pad_x: 12.8
+    notes: 'Development only: drawn when settings.ini [debug] quick_god_lich=true. The debug God Lich in a Standard game in New Sorpigal.'
   - id: MainMenuContinueInfo
     anchor: top_left
     offset_x: 587.7333

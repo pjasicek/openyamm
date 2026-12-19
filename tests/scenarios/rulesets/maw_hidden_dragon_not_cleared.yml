@@ -1,0 +1,26 @@
+id: rulesets.maw_hidden_dragon_not_cleared
+title: "Ruleset - MAW: a dungeon whose only monster is still hidden (Wromthrax's Cave before the quest) is not cleared"
+world: mm7
+mode: faithful
+tags: [rulesets, maw, mm7]
+steps:
+  # Wromthrax is the cave's only actor and stays invisible until Sir Charles Quixote's quest (QBit 1684). Entering
+  # first must not count as a clear: no completion reward and no reset offer that would come back to an empty cave.
+  - new_game_flow:
+      start_map: mdt09.blv
+      ruleset: {id: maw, difficulty: maw, progression: free}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {monster_id: 224, visible: true, max: 0}}
+  - assert:
+      ruleset: {id: maw, map_cleared: false}
+  - setup_shortcut: {kind: set_qbit, id: 1684, value: true}
+  - load_map: {map: 7out13.odm}
+  - load_map: {map: mdt09.blv}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {monster_id: 224, visible: true, min: 1}}
+  - assert:
+      ruleset: {id: maw, map_cleared: false}
+  - damage_actor: {all: true, amount: 10000000}
+  - advance_runtime: {seconds: 2}
+  - assert:
+      ruleset: {id: maw, map_cleared: true}

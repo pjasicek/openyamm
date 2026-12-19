@@ -1297,13 +1297,13 @@ msgstr "구덩이의 회관에서 나갑니다."
 msgid "Enter the Pit"
 msgstr "구덩이에 들어갑니다."
 
-#: assets_dev/worlds/mm7/world.yml:28
+#: assets_dev/worlds/mm7/world.yml:31
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "진동 과추진기가 회수되면서 고대인의 관문이 열렸습니다. 고대인의 유산을 둘러싼 전쟁은 막을 내렸고, 하몬데일은 여러 왕국 사이에서 당당히 우뚝 섰으며, 안타개릭은 더욱 밝은 시대를 맞이하게 됩니다."
 
-#: assets_dev/worlds/mm7/world.yml:33
+#: assets_dev/worlds/mm7/world.yml:36
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""

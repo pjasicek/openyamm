@@ -250,6 +250,7 @@ TEST_CASE("settings debug startup options round trip")
     settings.skipEventCutscenes = true;
     settings.waitForLevelSprites = false;
     settings.newGameGodLich = true;
+    settings.quickGodLich = true;
     settings.turboMovementEnabled = false;
     settings.bolsterMonsters = true;
     settings.outdoorPathfinding = true;
@@ -290,6 +291,7 @@ TEST_CASE("settings debug startup options round trip")
     CHECK(loadedSettings->skipEventCutscenes);
     CHECK_FALSE(loadedSettings->waitForLevelSprites);
     CHECK(loadedSettings->newGameGodLich);
+    CHECK(loadedSettings->quickGodLich);
     CHECK_FALSE(loadedSettings->turboMovementEnabled);
     CHECK(loadedSettings->bolsterMonsters);
     CHECK(loadedSettings->outdoorPathfinding);
@@ -323,6 +325,7 @@ TEST_CASE("default settings ship without developer cheats or diagnostic logging"
     CHECK_FALSE(settings->overrideStartPosition);
     CHECK_FALSE(settings->preseedParty);
     CHECK_FALSE(settings->newGameGodLich);
+    CHECK_FALSE(settings->quickGodLich);
     CHECK_FALSE(settings->allowIncompleteCharacterCreation);
     CHECK_FALSE(settings->debugConsole);
     CHECK_FALSE(settings->turboMovementEnabled);

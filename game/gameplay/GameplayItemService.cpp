@@ -1000,6 +1000,52 @@ bool GameplayItemService::tryUseHeldItemOnInventoryItem(
     return true;
 }
 
+bool GameplayItemService::tryUseHeldItemOnEquippedItem(
+    GameplayScreenRuntime &runtime,
+    size_t memberIndex,
+    EquipmentSlot slot)
+{
+    GameplayUiController::HeldInventoryItemState &heldItem = m_session.gameplayUiController().heldInventoryItem();
+    Party *pParty = runtime.party();
+
+    if (!heldItem.active || pParty == nullptr || !m_session.hasDataRepository())
+    {
+        return false;
+    }
+
+    CraftItemRef craftTarget;
+    craftTarget.memberIndex = memberIndex;
+    craftTarget.worn = true;
+    craftTarget.slot = slot;
+
+    if (openWorkbenchForHeldMaterial(runtime, craftTarget))
+    {
+        return true;
+    }
+
+    const InventoryItemMixResult mixResult = InventoryItemMixingRuntime::tryApplyHeldItemToEquippedItem(
+        *pParty,
+        memberIndex,
+        heldItem.item,
+        slot,
+        m_session.data().itemTable(),
+        m_session.data().mergedPotionSettingTable());
+
+    if (!mixResult.handled)
+    {
+        return false;
+    }
+
+    if (mixResult.heldItemConsumed)
+    {
+        heldItem = {};
+        pParty->clearHeldItemForQueries();
+    }
+
+    applyMixResultEffects(runtime, *pParty, memberIndex, mixResult, false);
+    return true;
+}
+
 void GameplayItemService::unlockAutonote(
     GameplayScreenRuntime &runtime,
     Party &party,

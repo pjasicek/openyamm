@@ -1,0 +1,9 @@
+# Stage 4d: the faces of LOD1, LOD2 and LOD3 (Claude, 2026-12-19)
+
+4c is accepted except for the faces. Open `review/lods_4c/lead_faces.png` (upper row LOD1 at 450 px, lower row LOD2 at 180 px; columns: finer level, 4b, then the three candidates). At 3,600 his right iris is pale and smeared, the moustache hangs crooked and the mouth is skewed; at 1,400 mouth and chin are lopsided and blotchy. 4b's LOD1 (5,041) was clean. The game shows LOD1 from a few metres.
+
+1. Rebuild **only the face** (hairline to chin, ear to ear, with moustache, lips, eyes, brows) of LOD1 and LOD2, and of LOD3 if it shows the same at 72 px. Start from 4b's or LOD0's face topology, keep the edge loops round eyes, lips and moustache, keep left and right symmetrical, no collapse across a UV border or a colour border in the face. Everything else of the 4c meshes keeps its form; join the rim without gaps.
+2. Budget: LOD1 up to about 250 triangles more (≤ 3,850), LOD2 up to about 120 more (≤ 1,520), LOD3 up to about 60 more (≤ 1,160). Less is better. The shadow meshes do not need the extra face and may stay byte-identical to 4c.
+3. Gate: for every triangle of the face, sample the texture on the surface and compare with LOD0's colour at the nearest surface point: list the worst and the 95th percentile for today, 4b and the new one, with landmark positions (pupils, mouth corners, moustache tips, chin) within 1.5 mm of LOD0 at LOD1, 3 mm at LOD2. A gate that does not fail today's 3,600 measures the wrong thing.
+4. One sheet `review/lods_4d/faces.png`: LOD0, 4b, 4c, 4d at 450, 300, 180 px body height (72 for LOD3), front, 35° left and right, all tiers for 4d, enlarged 4x with hard pixels.
+5. Repeat the 4c gates for the changed meshes (clips, topology, colour means, identity of everything else, reimport, viewer). Export to `export/`. Report `review/STAGE4D_REPORT.md`. Do not install. Then stop.

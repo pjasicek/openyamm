@@ -144,9 +144,53 @@ TEST_CASE("Map progress popup and Standard rules (maw_map_progress)")
     CHECK_EQ(GameplayMapProgressBar::percentText(97.0299), "97 %");
     CHECK_EQ(GameplayMapProgressBar::percentText(98.01), "98 %");
 
-    // Standard shows no bar.
+    // Standard: no bar without kill counts.
     const MonsterRules standard;
-    const OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    const OpenYAMM::Tests::PartySpellTestWorldRuntime noKills;
+    CHECK_FALSE(standard.mapProgress(noKills));
+}
+
+TEST_CASE("Standard map progress: MAW's threshold, no reward but the loot-all, never the Arena (maw_map_progress)")
+{
+    class KillsWorld : public OpenYAMM::Tests::PartySpellTestWorldRuntime
+    {
+    public:
+        MapKillProgress progress;
+
+        bool mapKillProgress(MapKillProgress &out) const override
+        {
+            out = progress;
+            return true;
+        }
+    };
+
+    const MonsterRules standard;
+    KillsWorld world;
+    world.progress = kills("d05.blv", true, 300, 112, 3);
+    std::optional<RulesetMapProgress> progress = standard.mapProgress(world);
+    REQUIRE(progress);
+    CHECK(progress->percent == doctest::Approx(38.5));
+    CHECK_EQ(progress->needed, 292);
+    CHECK_FALSE(progress->complete);
+    CHECK_FALSE(progress->revival);
+    CHECK_EQ(GameplayMapProgressBar::popupBody(*progress),
+        "Slain: 112 of 300\n"
+        "Needed to complete: 292 (97 %)\n"
+        "Alive: 188, 3 hidden, not counted\n"
+        "Reward: loot it all at once");
+
+    world.progress = kills("d05.blv", true, 300, 292);
+    progress = standard.mapProgress(world);
+    REQUIRE(progress);
+    CHECK(progress->complete);
+    CHECK(progress->percent == doctest::Approx(100.0));
+
+    // A small map needs every monster; one with none to count, or the Arena, has no bar.
+    world.progress = kills("out01.odm", false, 12, 11);
+    CHECK_FALSE(standard.mapProgress(world)->complete);
+    world.progress = kills("out01.odm", false, 0, 0, 2);
+    CHECK_FALSE(standard.mapProgress(world));
+    world.progress = kills("D42.blv", true, 40, 40);
     CHECK_FALSE(standard.mapProgress(world));
 }
 

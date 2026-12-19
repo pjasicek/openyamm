@@ -58,6 +58,8 @@ Across 2,935 sampled poses covering all nine clips, exact triangle tests found z
 
 A separate [face and hair clearance test](review/gates/face-clearance.json) found zero crossings with the lateral shoulder plates across 2,037 candidate poses above the original fighter’s jaw cutoff. The 48 Hz arm gate found zero hand samples over 1 cm into the body. The attack wrist reaches 58.0°, with an all-clip maximum of 58.8°. Worst finger edge stretch is 3.20×. The shared floor check passes all tiers with the original scale and zero offset. Body and mace have zero inverted closed parts. [Crossings](review/gates/contacts-candidate.json) · [Hands and fingers](review/gates/hands.json) · [Floor](review/gates/floor.json) · [Winding](review/gates/winding.log) · [All-clip glove and mace views](review/socket.jpg) · [All-clip outfit views](review/outfit.jpg)
 
+**LOD1 tier colours (fixed 2026-12-18).** The LOD1 region mask lost its fabric, leather and copper channels when it was shrunk as RGBA, so all three tiers were green at LOD1 (a player reported Thugs and Brigands changing colour as they move; the fault is visible in the original forced-LOD captures). `scripts/fix_lod1_mask.py` rebuilt that one image in `mm6_fgt.glb` and in the derived `kg_ns_fgt.glb`; `scripts/paint.py` now shrinks each channel separately.
+
 ## Gaits and points for review
 
 Standard chase deliberately plays Walking. Standard wander A/B/C plays at 0.81/0.89/0.98× and chase at 1.63/1.79/1.95×. MAW chase uses Sprint. Raw Running remains available in the file. The October 22 selection and October 31 Sprint rollout determine this mapping. The generic rate audit flags fast Standard chase and MAW wander on each tier.

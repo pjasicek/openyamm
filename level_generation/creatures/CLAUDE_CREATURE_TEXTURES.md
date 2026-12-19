@@ -110,6 +110,9 @@ palette. Its doc says when to use it, partially or not at all, and lists the tra
    flying demon B orange instead of olive).
 4. **Store the base colour unchanged** where no mask applies. Inside masks the hue no longer matters, because the
    ramp replaces it.
+   **Resize a mask one channel at a time** (`Image.merge('RGBA', [c.resize(...) for c in mask.split()])`). Pillow
+   premultiplies RGB by alpha when it resizes an RGBA image, so regions R, G and B vanish wherever region A is 0: the
+   MM6 Thug family turned green at LOD1 (2026-12-18). Compare all tiers at `render lod 0` to `3` before install.
 5. **Write** `textures/<x>_region_mask.png` and `textures/<x>_ramps.json` (format in `region_variants.py`; record
    palette ids and the fit report), from a per-project `scripts/tier_ramps.py` (see `mm6_gob_claude/`). The runtime
    step `claude_shared/region_variants.py` makes one material per tier that shares every image.

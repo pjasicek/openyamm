@@ -995,6 +995,7 @@ bool IndoorGameView::initialize(
             GameplayScreenRuntime::SharedUiBootstrapConfig{
                 .pAssetFileSystem = &assetFileSystem,
                 .portraitMemberCount = sceneRuntime.partyRuntime().party().members().size(),
+                .loadingPump = indoorRenderer.loadingPump(),
             });
 
     if (!sharedUiBootstrap.layoutsLoaded)

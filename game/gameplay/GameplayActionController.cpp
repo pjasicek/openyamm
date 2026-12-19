@@ -3096,9 +3096,10 @@ GameplayActionController::GatherLootResult GameplayActionController::gatherLoot(
 {
     const ItemRules &items = party.rules().items;
     const std::optional<LootGathering> gathering = items.lootGathering();
+    const std::optional<RulesetMapProgress> progress = party.rules().monsters.mapProgress(worldRuntime);
     GatherLootResult result = {};
 
-    if (!gathering)
+    if (!gathering && !progress)
     {
         return result;
     }
@@ -3113,12 +3114,28 @@ GameplayActionController::GatherLootResult GameplayActionController::gatherLoot(
 
     // A completed map has nothing left to fight for its loot: the satchels and the ground items the party spotted
     // empty straight into the bags, and only what did not fit is gathered.
-    const std::optional<RulesetMapProgress> progress = party.rules().monsters.mapProgress(worldRuntime);
+    const bool cleared = progress && progress->complete && progress->kind != RulesetMapProgress::Kind::Arena;
 
-    if (progress && progress->complete && progress->kind != RulesetMapProgress::Kind::Arena)
+    if (cleared)
     {
         result.summary = lootAllCorpses(worldRuntime, party);
         lootSpottedWorldItems(worldRuntime, party, result.summary);
+    }
+
+    // Rules that gather nothing (Standard) have only a cleared map's loot-all.
+    if (!gathering)
+    {
+        if (!cleared)
+        {
+            result.statusText = Engine::tr("Clear the map first: {slain} of {needed} slain",
+                {{"slain", int64_t(progress->slain)}, {"needed", int64_t(progress->needed)}});
+        }
+        else if (!result.summary.active)
+        {
+            result.statusText = Engine::tr("Nothing left to loot");
+        }
+
+        return result;
     }
 
     const size_t corpses = worldRuntime.gatherCorpsesToParty(gathering->corpses);

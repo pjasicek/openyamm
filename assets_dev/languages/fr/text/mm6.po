@@ -14,7 +14,7 @@ msgstr ""
 "Votre équipe a déjà accompli cette quête. Les compagnons qui remplissent les conditions sont promus au rang de {class}."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:369
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:370
 msgid ""
 "Though your rise to high priest status was almost unseemly quick, I have never seen finer high priests in all my years.\n"
 "I am grateful for all you've done for myself and for Enroth."
@@ -23,24 +23,24 @@ msgstr ""
 "Je vous suis reconnaissant pour tout ce que vous avez fait pour moi et pour Enroth."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:390
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:391
 msgid "Hmm..."
 msgstr "Hum..."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:431
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:432
 msgid ""
 "My favorite wine is the stuff they give you for winning at the circus."
 msgstr ""
 "Mon vin préféré, c'est celui qu'on vous donne quand vous gagnez au cirque."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:450
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:451
 msgid "Hurray!"
 msgstr "Hourra !"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:470
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:471
 msgid "Excellent specimen!"
 msgstr "Excellent spécimen !"
 
@@ -2315,7 +2315,7 @@ msgid "New Sorpigal guard hostility fixup"
 msgstr "Correctif de l’hostilité des gardes de Sorpigal la Nouvelle"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:41 assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:43
+#: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:35 assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:37
 msgid "Dimensional Travel"
 msgstr "Voyage dimensionnel"
 
@@ -3130,7 +3130,7 @@ msgid "Desk"
 msgstr "Bureau"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/world.yml:28
+#: assets_dev/worlds/mm6/world.yml:41
 msgid ""
 "The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
 msgstr ""

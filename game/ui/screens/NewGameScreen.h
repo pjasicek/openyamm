@@ -344,4 +344,7 @@ public:
     bool m_escapePressed = false;
     bool m_returnPressed = false;
 };
+
+// The debug God Lich as party creation builds it (settings.ini [debug] new_game_god_lich and quick_god_lich).
+Character buildDebugGodLichCharacter(const GameDataRepository &gameData);
 }

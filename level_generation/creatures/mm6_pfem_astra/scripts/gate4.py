@@ -41,7 +41,12 @@ for mesh in doc['meshes']:
         assert sorted(i for v in variants for i in v['variants']) == [0,1,2]
         mappings += 1
 counts, shadows = [[tris[i] for i in seq] for seq in (lod, shadow)]
-assert counts[0] == 11476 and counts[-1] >= .12 * counts[0]
+assert counts[0] == 11476
+light = '--light' in sys.argv
+if light:
+    assert counts == shadows and all(a<=n<=b for n,a,b in zip(counts[1:],[4500,1900,1000],[5200,2400,1250]))
+else:
+    assert counts[-1] >= .12 * counts[0]
 assert all(a>b for seq in (counts, shadows) for a,b in zip(seq,seq[1:]))
 assert max(weights) < .0001
 
@@ -138,7 +143,10 @@ binding = dict(model=str(path),scale=scale,yaw_offset=-1.570796327,
 bindings = [dict(binding,skin=t,descriptor=n) for t,n in zip(tiers,('PeasantF1 A','PeasantF1 B','Peasantf1 C'))]
 for row in bindings[1:]:
     row['scale_reference'] = bindings[0]['descriptor']
-(work/'scratch_bindings.json').write_text(json.dumps(dict(actors=bindings),indent=2)+'\n')
+if light:
+    assert json.loads((work/'scratch_bindings.json').read_text()) == dict(actors=bindings)
+else:
+    (work/'scratch_bindings.json').write_text(json.dumps(dict(actors=bindings),indent=2)+'\n')
 results = audit('mm6',None,2.5,.01,actors=bindings)
 (review/'floor.json').write_text(json.dumps(results,indent=2)+'\n')
 assert not any(r['problems'] for r in results), results
@@ -161,7 +169,8 @@ for level in ['2','3']:
     for pr in body, head:
         assert pr['own_maps'] and pr['ramps_match'] and not pr.get('variant_issues')
 (review/'lods/static.json').write_text(json.dumps(static,indent=2)+'\n')
-(review/'lods/fine.tsv').write_text(probe('fine_score.py', work/'far'/P.name/'audit'))
+directory = work/'light'/'final'/'pfem_audit' if light else work/'far'/P.name/'audit'
+(review/'lods/fine.tsv').write_text(probe('fine_score.py',directory))
 report = dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), bytes=path.stat().st_size,
               triangles=counts, shadows=shadows, shadow_probe=sample, mapped_primitives=mappings, variants=tiers,
               bind_error_mm=rest_error, corners=counts[0]*3, joints=len(model.joints),

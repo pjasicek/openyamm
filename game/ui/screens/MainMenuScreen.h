@@ -24,6 +24,9 @@ class MainMenuScreen : public MenuDesignScreen
         Action loadGame, saveGame, quit, resume, mainMenu;
         // Opens the New Game screen; false when the game's tables could not be loaded for it.
         std::function<bool()> newGame;
+        // Development: starts the debug God Lich in a Standard game in New Sorpigal ([debug] quick_god_lich); false when
+        // the game did not start.
+        std::function<bool()> quickGodLich;
         // The Multiplayer screen (CoopMenuScreen): at once from the game menu; from the title menu once the game
         // that the title menu then continues or starts is running.
         Action multiplayer;

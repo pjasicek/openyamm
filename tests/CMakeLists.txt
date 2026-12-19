@@ -1,4 +1,5 @@
 add_executable(openyamm_unit_tests
+    LoadingProgressTests.cpp
     AssetFileSystemTests.cpp
     CoopRulesTests.cpp
     UserDataPathsTests.cpp
@@ -105,6 +106,7 @@ add_executable(openyamm_unit_tests
     HudDrawListTests.cpp
     HudReadingTests.cpp
     PetHudLayoutTests.cpp
+    ../game/ui/LoadingProgress.cpp
     ../game/ui/HudDrawList.cpp
     AwardRuntimeTests.cpp
     GameplayProjectileServiceTests.cpp

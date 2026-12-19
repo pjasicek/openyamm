@@ -122,7 +122,8 @@ public:
     // Every map's back-face culling instead of its world's ([debug] back_face_culling); none: the world's.
     void setBackFaceCullingOverride(std::optional<BackFaceCulling> mode) { m_backFaceCullingOverride = mode; }
     // Loads the actor model manifest (every mounted world's actors.yml) when actor models are on; a map load does it.
-    bool ensureActorModelManifest(const Engine::AssetFileSystem &assetFileSystem);
+    bool ensureActorModelManifest(const Engine::AssetFileSystem &assetFileSystem,
+        const MapLoadProgressPump &progressPump = {});
     // Null while actor models are off or before the first map load.
     const std::shared_ptr<const ActorModelManifest> &actorModelManifest() const;
     bool load(const Engine::AssetFileSystem &assetFileSystem);

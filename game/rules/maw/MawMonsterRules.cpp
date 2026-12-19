@@ -370,7 +370,10 @@ MawMapCompletion mawMapCompletion(const MapKillProgress &progress, bool insanity
     const std::string mapFileName = lowerFileName(progress.mapFileName);
     const int counted = progress.countedMonsters - (mapFileName == "mdt15.blv" ? 1 : 0);
 
-    if (mapFileName == "d42.blv" || (counted <= 0 && progress.hiddenMonsters <= 0))
+    // A hidden monster leaves MAW's total (the Invisible bit disables its AI, AIState 19), so a map holding nothing
+    // but hidden ones divides 0 by 0 and is never cleared (zzMaw-Monsters.lua:2686, 2708): Wromthrax's Cave before
+    // Sir Charles Quixote's quest.
+    if (mapFileName == "d42.blv" || counted <= 0)
     {
         return completion;
     }

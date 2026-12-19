@@ -1576,6 +1576,16 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gameplay", "map_progress_bar"))
+    {
+        bool parsed = settings.mapProgressBar;
+
+        if (parseBoolValue(*value, parsed))
+        {
+            settings.mapProgressBar = parsed;
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "video", "blood_splats"))
     {
         bool parsed = settings.bloodSplats;
@@ -2475,6 +2485,16 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "debug", "quick_god_lich"))
+    {
+        bool parsed = settings.quickGodLich;
+
+        if (parseBoolValue(*value, parsed))
+        {
+            settings.quickGodLich = parsed;
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "debug", "allow_incomplete_character_creation"))
     {
         bool parsed = settings.allowIncompleteCharacterCreation;
@@ -3018,6 +3038,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("shop_list_view", boolValue(settings.shopListView));
     serializer.add("hide_helmets", boolValue(settings.hideHelmets));
     serializer.add("loot_sparkle", boolValue(settings.lootSparkle));
+    serializer.add("map_progress_bar", boolValue(settings.mapProgressBar));
     serializer.add("context_action_popup", boolValue(settings.contextActionPopup));
     serializer.add("rarity_glow", settings.rarityGlow);
     serializer.add("craft_preview", settings.craftPreview);
@@ -3167,6 +3188,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("immortal", boolValue(settings.immortal));
     serializer.add("unlimited_mana", boolValue(settings.unlimitedMana));
     serializer.add("new_game_god_lich", boolValue(settings.newGameGodLich));
+    serializer.add("quick_god_lich", boolValue(settings.quickGodLich));
     serializer.add("allow_incomplete_character_creation", boolValue(settings.allowIncompleteCharacterCreation));
     serializer.add("console", boolValue(settings.debugConsole));
     serializer.add("actor_models", boolValue(settings.actorModels));

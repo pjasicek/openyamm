@@ -282,13 +282,13 @@ actors:
 # Skins pmn2_a/b/c share one texture set; red/green/blue cloth comes from the material tint and mask.
 - descriptor: PeasantM2 A
   model: worlds/mm6/models/mm6_pmn2.glb
-  scale: 105.8
+  scale: 99.944016
   yaw_offset: -1.570796327
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.364
-    run_stride_length: 1.87
+    stride_length: 1.375
+    run_stride_length: 1.954
     upper_body_root: mixamorig:Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
@@ -299,12 +299,12 @@ actors:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
       staff_head: Socket_Staff_Head
-    # The staff comes down from overhead 0.979 s into Attack/Cast (draw-up at a uniform ~1.3x of the Mixamo clip);
+    # Clips retargeted from MM9 (Lich King strike and thrust): the staff head points at the target at the impact;
     # bolts and spells leave the staff head.
     events:
-      attack_melee: {impact: 0.98}
-      attack_ranged: {impact: 0.98, glow: [staff_head]}
-      cast: {impact: 0.979, glow: [staff_head], glow_scale: 0.6}
+      attack_melee: {impact: 0.8}
+      attack_ranged: {impact: 0.8, glow: [staff_head]}
+      cast: {impact: 0.767, glow: [staff_head], glow_scale: 0.6}
   clips:
     standing: Standing
     walking: Walking
@@ -313,21 +313,21 @@ actors:
     hit: Hit
     dying: Death
     dead: Dead
-    fidget: Standing
+    fidget: Fidget
   skin: pmn2_a
   attachments:
     - model: worlds/mm6/models/mm6_pmn2_staff.glb
       node: Staff
 - descriptor: PeasantM2 B
   model: worlds/mm6/models/mm6_pmn2.glb
-  scale: 105.8
+  scale: 99.944016
   scale_reference: PeasantM2 A
   yaw_offset: -1.570796327
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.364
-    run_stride_length: 1.87
+    stride_length: 1.375
+    run_stride_length: 1.954
     upper_body_root: mixamorig:Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
@@ -338,12 +338,12 @@ actors:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
       staff_head: Socket_Staff_Head
-    # The staff comes down from overhead 0.979 s into Attack/Cast (draw-up at a uniform ~1.3x of the Mixamo clip);
+    # Clips retargeted from MM9 (Lich King strike and thrust): the staff head points at the target at the impact;
     # bolts and spells leave the staff head.
     events:
-      attack_melee: {impact: 0.98}
-      attack_ranged: {impact: 0.98, glow: [staff_head]}
-      cast: {impact: 0.979, glow: [staff_head], glow_scale: 0.6}
+      attack_melee: {impact: 0.8}
+      attack_ranged: {impact: 0.8, glow: [staff_head]}
+      cast: {impact: 0.767, glow: [staff_head], glow_scale: 0.6}
   clips:
     standing: Standing
     walking: Walking
@@ -352,21 +352,21 @@ actors:
     hit: Hit
     dying: Death
     dead: Dead
-    fidget: Standing
+    fidget: Fidget
   skin: pmn2_b
   attachments:
     - model: worlds/mm6/models/mm6_pmn2_staff.glb
       node: Staff
 - descriptor: PeasantM2 C
   model: worlds/mm6/models/mm6_pmn2.glb
-  scale: 105.8
+  scale: 99.944016
   scale_reference: PeasantM2 A
   yaw_offset: -1.570796327
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.364
-    run_stride_length: 1.87
+    stride_length: 1.375
+    run_stride_length: 1.954
     upper_body_root: mixamorig:Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
@@ -377,12 +377,12 @@ actors:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
       staff_head: Socket_Staff_Head
-    # The staff comes down from overhead 0.979 s into Attack/Cast (draw-up at a uniform ~1.3x of the Mixamo clip);
+    # Clips retargeted from MM9 (Lich King strike and thrust): the staff head points at the target at the impact;
     # bolts and spells leave the staff head.
     events:
-      attack_melee: {impact: 0.98}
-      attack_ranged: {impact: 0.98, glow: [staff_head]}
-      cast: {impact: 0.979, glow: [staff_head], glow_scale: 0.6}
+      attack_melee: {impact: 0.8}
+      attack_ranged: {impact: 0.8, glow: [staff_head]}
+      cast: {impact: 0.767, glow: [staff_head], glow_scale: 0.6}
   clips:
     standing: Standing
     walking: Walking
@@ -391,7 +391,7 @@ actors:
     hit: Hit
     dying: Death
     dead: Dead
-    fidget: Standing
+    fidget: Fidget
   skin: pmn2_c
   attachments:
     - model: worlds/mm6/models/mm6_pmn2_staff.glb
@@ -503,24 +503,24 @@ actors:
   attachments:
     - model: worlds/mm6/models/mm6_gua_halberd.glb
       node: Xbase
-# MM6 male peasant rebuild (mm6_pman_claude_20261013): source-frame B rig, library civilian clips, no attack.
+# MM6 male peasant, built in Blender by Astra (mm6_pman_astra, 2026-12-18): library civilian clips, no attack.
 # Shared tunic region follows native palettes 798/799/800; scale follows the 253 px standing sprite.
 - descriptor: PeasantM1 A
   model: worlds/mm6/models/mm6_pman_v2.glb
-  scale: 104.502737
+  scale: 101.19956
   z_offset: 0.0
   yaw_offset: -1.570796327
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.864
-    run_stride_length: 2.03
-    upper_body_root: B_Spine
+    stride_length: 1.8988
+    run_stride_length: 2.0602
+    upper_body_root: B_Spine2
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walking
@@ -533,21 +533,21 @@ actors:
   skin: pman_a
 - descriptor: PeasantM1 B
   model: worlds/mm6/models/mm6_pman_v2.glb
-  scale: 104.502737
+  scale: 101.19956
   scale_reference: PeasantM1 A
   z_offset: 0.0
   yaw_offset: -1.570796327
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.864
-    run_stride_length: 2.03
-    upper_body_root: B_Spine
+    stride_length: 1.8988
+    run_stride_length: 2.0602
+    upper_body_root: B_Spine2
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walking
@@ -560,21 +560,21 @@ actors:
   skin: pman_b
 - descriptor: PeasantM1 C
   model: worlds/mm6/models/mm6_pman_v2.glb
-  scale: 104.502737
+  scale: 101.19956
   scale_reference: PeasantM1 A
   z_offset: 0.0
   yaw_offset: -1.570796327
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.864
-    run_stride_length: 2.03
-    upper_body_root: B_Spine
+    stride_length: 1.8988
+    run_stride_length: 2.0602
+    upper_body_root: B_Spine2
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walking
@@ -2303,9 +2303,9 @@ actors:
   attachments:
     - model: worlds/mm6/models/mm6_ske_sword.glb
       node: Sword
-# MM6 Acolyte / Cleric / Priest of Baa (cle), Meshy Smart Topology + Meshy rig with baked cloak chains, the ankh staff
-# (from the native sprite) in the left fist as an attachment. Skins cle_a/b/c share one texture set; tunic, trousers
-# (with the trim) and cloak follow palettes 674/675/676 (region ramps). Scale: native stand 248 px x 0.7 / 1.578 m.
+# MM6 Acolyte / Cleric / Priest of Baa (cle), modelled and rigged in Blender by Astra (mm6_cle_astra), the ankh staff
+# (from the native sprite) in the left fist as an attachment. Skins cle_a/b/c share one texture set; tunic, cloak, trim
+# and legs follow palettes 674/675/676 (four region ramps). Scale: native stand 248 px x 0.7 / 1.578 m.
 # Cleric B and C cast (Harm, Flying Fist) with the attack motion; the charge glows at the staff ring, as the mage's.
 # The Air bolt's wind-up lights the staff ring (creature_air_staff) until the release.
 - descriptor: Cleric A
@@ -2318,24 +2318,24 @@ actors:
       staff_head: Socket_Staff_Head
     cast: Cast
     run: Jog
-    stride_length: 1.428
-    run_stride_length: 2.1277
+    stride_length: 1.224
+    run_stride_length: 2.128
     upper_body_root: Spine02
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [neck, Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
-    # The release (0.54 s into the 1.125 s library Attack/Cast: the staff thrust, the right-palm thrust) is when the
+    # The release (0.53 s into Attack, the staff thrust; 0.55 s into Cast, the right-palm thrust) is when the
     # game fires; the rest of the clip is the recovery. Bolts leave the staff ring, spells the right palm.
     events:
-      attack_melee: {impact: 0.541}
+      attack_melee: {impact: 0.5333}
       attack_ranged:
-        impact: 0.541
+        impact: 0.5333
         glow: [staff_head]
         effects:
           Air: openyamm:fx/creature_air_staff
-      cast: {impact: 0.541, glow: [palm_right], release: palm_right, glow_scale: 0.6}
+      cast: {impact: 0.55, glow: [palm_right], release: palm_right, glow_scale: 0.6}
   clips:
     standing: Standing
     walking: Walking
@@ -2347,7 +2347,7 @@ actors:
     fidget: Fidget
   skin: cle_a
   attachments:
-    - model: worlds/mm6/models/mm6_cle_staff.glb
+    - model: worlds/mm6/models/mm6_cle_staff_astra.glb
       node: Staff
 - descriptor: Cleric B
   model: worlds/mm6/models/mm6_cle.glb
@@ -2360,24 +2360,24 @@ actors:
       staff_head: Socket_Staff_Head
     cast: Cast
     run: Jog
-    stride_length: 1.428
-    run_stride_length: 2.1277
+    stride_length: 1.224
+    run_stride_length: 2.128
     upper_body_root: Spine02
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [neck, Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
-    # The release (0.54 s into the 1.125 s library Attack/Cast: the staff thrust, the right-palm thrust) is when the
+    # The release (0.53 s into Attack, the staff thrust; 0.55 s into Cast, the right-palm thrust) is when the
     # game fires; the rest of the clip is the recovery. Bolts leave the staff ring, spells the right palm.
     events:
-      attack_melee: {impact: 0.541}
+      attack_melee: {impact: 0.5333}
       attack_ranged:
-        impact: 0.541
+        impact: 0.5333
         glow: [staff_head]
         effects:
           Air: openyamm:fx/creature_air_staff
-      cast: {impact: 0.541, glow: [palm_right], release: palm_right, glow_scale: 0.6}
+      cast: {impact: 0.55, glow: [palm_right], release: palm_right, glow_scale: 0.6}
   clips:
     standing: Standing
     walking: Walking
@@ -2389,7 +2389,7 @@ actors:
     fidget: Fidget
   skin: cle_b
   attachments:
-    - model: worlds/mm6/models/mm6_cle_staff.glb
+    - model: worlds/mm6/models/mm6_cle_staff_astra.glb
       node: Staff
 - descriptor: Cleric C
   model: worlds/mm6/models/mm6_cle.glb
@@ -2402,24 +2402,24 @@ actors:
       staff_head: Socket_Staff_Head
     cast: Cast
     run: Jog
-    stride_length: 1.428
-    run_stride_length: 2.1277
+    stride_length: 1.224
+    run_stride_length: 2.128
     upper_body_root: Spine02
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [neck, Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
-    # The release (0.54 s into the 1.125 s library Attack/Cast: the staff thrust, the right-palm thrust) is when the
+    # The release (0.53 s into Attack, the staff thrust; 0.55 s into Cast, the right-palm thrust) is when the
     # game fires; the rest of the clip is the recovery. Bolts leave the staff ring, spells the right palm.
     events:
-      attack_melee: {impact: 0.541}
+      attack_melee: {impact: 0.5333}
       attack_ranged:
-        impact: 0.541
+        impact: 0.5333
         glow: [staff_head]
         effects:
           Air: openyamm:fx/creature_air_staff
-      cast: {impact: 0.541, glow: [palm_right], release: palm_right, glow_scale: 0.6}
+      cast: {impact: 0.55, glow: [palm_right], release: palm_right, glow_scale: 0.6}
   clips:
     standing: Standing
     walking: Walking
@@ -2431,7 +2431,7 @@ actors:
     fidget: Fidget
   skin: cle_c
   attachments:
-    - model: worlds/mm6/models/mm6_cle_staff.glb
+    - model: worlds/mm6/models/mm6_cle_staff_astra.glb
       node: Staff
 # MM6 barbarian (bar1, Magyar / Magyar Soldier / Magyar Matron), rig-first test drive (mm6_bar1_claude/TEST_DRIVE.md):
 # Meshy Smart Topology, source-frame rig (cloned B_* frames, mesh-measured hands and fingers), rule-based weights with
@@ -2555,7 +2555,7 @@ actors:
       node: Sword
 
 # MM6 Swordsman / Expert / Master (nobl, monster IDs 586–588).
-# Source-frame rig, native palette ramps 777/778/779, shared body/head maps and Sword attachment.
+# Blender model on the MM9 nobleman skeleton, clips from MM9 donors (mm6_nobl_astra), palette ramps 777/778/779, Sword attachment.
 # Native height 269 px x 0.7, calibrated against the upright walk (1.713772 m).
 
 - descriptor: Nobleman A
@@ -2569,13 +2569,13 @@ actors:
     run_stride_length: 2.8
     sprint: Sprint
     sprint_stride_length: 4.1
-    upper_body_root: B_Spine
+    upper_body_root: Bip01 Spine
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.599}
+      attack_melee: {impact: 0.6}
   clips:
     standing: Standing
     walking: Walk2
@@ -2602,13 +2602,13 @@ actors:
     run_stride_length: 2.8
     sprint: Sprint
     sprint_stride_length: 4.1
-    upper_body_root: B_Spine
+    upper_body_root: Bip01 Spine
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.599}
+      attack_melee: {impact: 0.6}
   clips:
     standing: Standing
     walking: Walk2
@@ -2635,13 +2635,13 @@ actors:
     run_stride_length: 2.8
     sprint: Sprint
     sprint_stride_length: 4.1
-    upper_body_root: B_Spine
+    upper_body_root: Bip01 Spine
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.599}
+      attack_melee: {impact: 0.6}
   clips:
     standing: Standing
     walking: Walk2
@@ -2655,14 +2655,12 @@ actors:
   attachments:
     - model: worlds/mm6/models/mm6_nobl_sword.glb
       node: Sword
-# MM6 Druid / Great Druid / Grand Druid (dru1; level_generation/creatures/mm6_dru1_claude): rig-first gated route
-# (cloned humanoid-set frames, mesh-measured hands and fingers, rule-based weights with twist bones), hooded cloak on
-# 15 verlet chains baked into every clip, open hands. Skins dru1_a/b/c share one texture set and a head set; only the
-# hood and cloak change colour (one cloth region, ramps from palettes 722/723/194). Scale: native stand 266 px x frame
-# scale 0.7 = 186 units over the 1.686 m standing height (hood included; the walk height read 5 % tall indoors). Speeds
-# 160-200 stay under the run threshold: run plays the walk.
-# Attack: both arms swept overhead, then a two-palm thrust (the missile leaves the right palm at 0.65 s); Cast: the palms
-# clap forward (glow between the palms, release 0.717 s after a 0.25 s ready hold).
+# MM6 Druid / Great Druid / Grand Druid (dru1; level_generation/creatures/mm6_dru1_astra): hand-modelled Blender body by
+# Astra with Meshy paint on frozen UVs, free hooded cloak with a lining, open hands. Skins dru1_a/b/c share one texture
+# set and a head set; only hood and cloak change colour (ramps from palettes 722/723/194). Scale: native stand 266 px x
+# frame scale 0.7 = 186 units over the 1.686 m standing height (hood included).
+# Attack and Cast are retargeted from the MM9 Evil Sorcerer. Attack: both arms up, then a two-palm thrust (release
+# 0.700 s); Cast: a wide turn, then the left palm forward (release 0.833 s).
 - descriptor: Druidess A
   model: worlds/mm6/models/mm6_dru1.glb
   scale: 110.4
@@ -2670,21 +2668,21 @@ actors:
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.42
-    run_stride_length: 2.2475
+    stride_length: 1.22
+    run_stride_length: 2.17
     upper_body_root: B_Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
     sockets:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
     events:
-      attack_melee: {impact: 0.847}
-      attack_ranged: {impact: 0.847, glow: [palm_right, palm_left]}
-      cast: {impact: 0.845, glow: [palm_left, palm_right]}
+      attack_melee: {impact: 0.700}
+      attack_ranged: {impact: 0.700, glow: [palm_right, palm_left]}
+      cast: {impact: 0.833, glow: [palm_left, palm_right]}
   clips:
     standing: Standing
     walking: Walking
@@ -2702,21 +2700,21 @@ actors:
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.42
-    run_stride_length: 2.2475
+    stride_length: 1.22
+    run_stride_length: 2.17
     upper_body_root: B_Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
     sockets:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
     events:
-      attack_melee: {impact: 0.847}
-      attack_ranged: {impact: 0.847, glow: [palm_right, palm_left]}
-      cast: {impact: 0.845, glow: [palm_left, palm_right]}
+      attack_melee: {impact: 0.700}
+      attack_ranged: {impact: 0.700, glow: [palm_right, palm_left]}
+      cast: {impact: 0.833, glow: [palm_left, palm_right]}
   clips:
     standing: Standing
     walking: Walking
@@ -2734,21 +2732,21 @@ actors:
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.42
-    run_stride_length: 2.2475
+    stride_length: 1.22
+    run_stride_length: 2.17
     upper_body_root: B_Spine
     # The neck and head share a turn toward the party over every clip but the death.
     look:
       nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
     sockets:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
     events:
-      attack_melee: {impact: 0.847}
-      attack_ranged: {impact: 0.847, glow: [palm_right, palm_left]}
-      cast: {impact: 0.845, glow: [palm_left, palm_right]}
+      attack_melee: {impact: 0.700}
+      attack_ranged: {impact: 0.700, glow: [palm_right, palm_left]}
+      cast: {impact: 0.833, glow: [palm_left, palm_right]}
   clips:
     standing: Standing
     walking: Walking
@@ -3376,8 +3374,10 @@ actors:
     fidget: Fidget
   skin: mnk1_c
 
-# MM6 Sorcerer / Magician / Warlock (sor1, monster IDs 631-633), Codex batch (mm6_sor1_codex/HANDOFF.md): robed
-# caster with a staff attachment. Native stand 179.9 units over the Standing body height (staff excluded).
+# MM6 Sorcerer / Magician / Warlock (sor1, monster IDs 631-633), Astra rebuild of 2026-12-19
+# (level_generation/creatures/mm6_sor1_astra/README.md): robed caster on the MM9 Lich King's skeleton and clips, with
+# a staff attachment (Xeen and Rise of Baa keep the old mm6_sor1_staff.glb). Native stand 179.9 units over the
+# Standing body height (staff excluded). The high collar limits the head turn.
 - descriptor: Sorcerer A
   model: worlds/mm6/models/mm6_sor1.glb
   scale: 106.121
@@ -3385,25 +3385,26 @@ actors:
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.426
-    run_stride_length: 2.0
-    upper_body_root: B_Spine
+    stride_length: 1.56
+    run_stride_length: 2.28
+    upper_body_root: Bip01 Spine2
     look:
-      nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      nodes: [Bip01 Neck, Bip01 Head]
+      max_yaw_degrees: 40
+      min_pitch_degrees: -8
+      max_pitch_degrees: 18
     sockets:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
       staff_head: Socket_Staff_Head
     events:
-      attack_melee: {impact: 1.43}
-      attack_ranged: {impact: 1.43, glow: [staff_head]}
-      cast: {impact: 1, glow: [staff_head, palm_left, palm_right], glow_scale: 0.6}
+      attack_melee: {impact: 0.6}
+      attack_ranged: {impact: 0.75, glow: [staff_head, palm_left], release: palm_left}
+      cast: {impact: 0.85, glow: [staff_head, palm_left, palm_right], glow_scale: 0.6, release: staff_head}
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Attack
+    attack_melee: Strike
     attack_ranged: Attack
     hit: Hit
     dying: Death
@@ -3411,7 +3412,7 @@ actors:
     fidget: Fidget
   skin: sor1_a
   attachments:
-    - model: worlds/mm6/models/mm6_sor1_staff.glb
+    - model: worlds/mm6/models/mm6_sor1_staff_astra.glb
       node: B_Staff
 - descriptor: Sorcerer B
   model: worlds/mm6/models/mm6_sor1.glb
@@ -3420,25 +3421,26 @@ actors:
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.426
-    run_stride_length: 2.0
-    upper_body_root: B_Spine
+    stride_length: 1.56
+    run_stride_length: 2.28
+    upper_body_root: Bip01 Spine2
     look:
-      nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      nodes: [Bip01 Neck, Bip01 Head]
+      max_yaw_degrees: 40
+      min_pitch_degrees: -8
+      max_pitch_degrees: 18
     sockets:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
       staff_head: Socket_Staff_Head
     events:
-      attack_melee: {impact: 1.43}
-      attack_ranged: {impact: 1.43, glow: [staff_head]}
-      cast: {impact: 1, glow: [staff_head, palm_left, palm_right], glow_scale: 0.6}
+      attack_melee: {impact: 0.6}
+      attack_ranged: {impact: 0.75, glow: [staff_head, palm_left], release: palm_left}
+      cast: {impact: 0.85, glow: [staff_head, palm_left, palm_right], glow_scale: 0.6, release: staff_head}
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Attack
+    attack_melee: Strike
     attack_ranged: Attack
     hit: Hit
     dying: Death
@@ -3446,7 +3448,7 @@ actors:
     fidget: Fidget
   skin: sor1_b
   attachments:
-    - model: worlds/mm6/models/mm6_sor1_staff.glb
+    - model: worlds/mm6/models/mm6_sor1_staff_astra.glb
       node: B_Staff
 - descriptor: Sorcerer C
   model: worlds/mm6/models/mm6_sor1.glb
@@ -3455,25 +3457,26 @@ actors:
   animation:
     cast: Cast
     run: Jog
-    stride_length: 1.426
-    run_stride_length: 2.0
-    upper_body_root: B_Spine
+    stride_length: 1.56
+    run_stride_length: 2.28
+    upper_body_root: Bip01 Spine2
     look:
-      nodes: [B_Neck, B_Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      nodes: [Bip01 Neck, Bip01 Head]
+      max_yaw_degrees: 40
+      min_pitch_degrees: -8
+      max_pitch_degrees: 18
     sockets:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
       staff_head: Socket_Staff_Head
     events:
-      attack_melee: {impact: 1.43}
-      attack_ranged: {impact: 1.43, glow: [staff_head]}
-      cast: {impact: 1, glow: [staff_head, palm_left, palm_right], glow_scale: 0.6}
+      attack_melee: {impact: 0.6}
+      attack_ranged: {impact: 0.75, glow: [staff_head, palm_left], release: palm_left}
+      cast: {impact: 0.85, glow: [staff_head, palm_left, palm_right], glow_scale: 0.6, release: staff_head}
   clips:
     standing: Standing
     walking: Walking
-    attack_melee: Attack
+    attack_melee: Strike
     attack_ranged: Attack
     hit: Hit
     dying: Death
@@ -3481,7 +3484,7 @@ actors:
     fidget: Fidget
   skin: sor1_c
   attachments:
-    - model: worlds/mm6/models/mm6_sor1_staff.glb
+    - model: worlds/mm6/models/mm6_sor1_staff_astra.glb
       node: B_Staff
 
 # MM6 Medusa: native palette tiers, serpent rig and gaze/cast release at 0.75 s.

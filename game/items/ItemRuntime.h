@@ -19,7 +19,8 @@ public:
     static bool isRareItem(const ItemDefinition &itemDefinition);
     static bool isUniquelyGeneratedRareItem(const ItemDefinition &itemDefinition);
     static bool isArtifact(const ItemDefinition &itemDefinition);
-    // Items hardened by the potion and all artifacts never break (GrayFace's HardenArtifacts), except on eradication.
+    // Items hardened by the potion never break, except on eradication; nor do artifacts, which no breaking attack picks
+    // (isRegularEquipment). They still take the potion (GrayFace's HardenArtifacts, MMMerge).
     static bool isHardened(bool hardenedFlag, const ItemDefinition &itemDefinition);
     // A weapon, armour piece or jewel that is no artifact, relic or special: what a monster's Break Item attack picks
     // from. MM8 takes its items 1-151 (MM8-Rel.exe 0x48edd6), exactly these rows of its table; by kind, the merged

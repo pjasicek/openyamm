@@ -8575,10 +8575,6 @@ msgid "Shops, guilds, chests and monsters stop giving out MM8 items."
 msgstr "Лавки, гильдии, сундуки и монстры перестают давать предметы MM8."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Short Name"
-msgstr "Короткое название"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Show blood splat effects."
 msgstr "Показывать брызги крови."
 

@@ -2925,8 +2925,36 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
         }
     }
 
+    // The worn item drawn under the pointer, on the doll or in the open jewellery view.
+    const auto wornItemAt = [&context, pActiveCharacter](float pointerX, float pointerY) -> std::optional<EquipmentSlot>
+    {
+        const auto &screen = context.characterScreenReadOnly();
+
+        if (pActiveCharacter != nullptr && pActiveCharacter->showsImplantSockets() && screen.dollImplantsOverlayOpen)
+        {
+            return std::nullopt;
+        }
+
+        const bool hideHelmets = context.settingsSnapshot().hideHelmets;
+
+        for (auto it = context.renderedInspectableHudItems().rbegin();
+             it != context.renderedInspectableHudItems().rend();
+             ++it)
+        {
+            if (it->sourceType == GameplayUiController::ItemInspectSourceType::Equipment
+                && CharacterDollLayout::inJewelryView(it->equipmentSlot, hideHelmets) == screen.dollJewelryOverlayOpen
+                && context.isOpaqueHudPixelAtPoint(*it, pointerX, pointerY))
+            {
+                return it->equipmentSlot;
+            }
+        }
+
+        return std::nullopt;
+    };
+
     const auto findCharacterPointerTarget =
         [&context,
+         &wornItemAt,
          screenWidth,
          screenHeight,
          skillRowHeight,
@@ -3319,27 +3347,14 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
 
             const bool hideHelmets = context.settingsSnapshot().hideHelmets;
             const bool jewelryOpen = context.characterScreenReadOnly().dollJewelryOverlayOpen;
-            if (!context.heldInventoryItem().active && !implantsOpen)
+            if (!context.heldInventoryItem().active)
             {
-                for (auto it = context.renderedInspectableHudItems().rbegin();
-                     it != context.renderedInspectableHudItems().rend();
-                     ++it)
+                if (const std::optional<EquipmentSlot> wornSlot = wornItemAt(pointerX, pointerY))
                 {
-                    if (it->sourceType != GameplayUiController::ItemInspectSourceType::Equipment
-                        || CharacterDollLayout::inJewelryView(it->equipmentSlot, hideHelmets) != jewelryOpen)
-                    {
-                        continue;
-                    }
-
-                    if (!context.isOpaqueHudPixelAtPoint(*it, pointerX, pointerY))
-                    {
-                        continue;
-                    }
-
                     GameplayCharacterPointerTarget pointerTarget = {};
                     pointerTarget.type = GameplayCharacterPointerTargetType::EquipmentSlot;
                     pointerTarget.page = context.characterScreenReadOnly().page;
-                    pointerTarget.equipmentSlot = it->equipmentSlot;
+                    pointerTarget.equipmentSlot = *wornSlot;
                     return pointerTarget;
                 }
             }
@@ -3866,18 +3881,25 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
             }
         }
 
-        // A crafting material held over a worn item opens the Workbench with both in place, as over a pack item.
+        // Over a worn item, as over a pack item: a crafting material opens the Workbench with both in place, and a
+        // potion for equipment (Harden Item) is poured onto it.
         if (rightMousePressed
+            && !isReadOnlyAdventurersInnView
             && context.heldInventoryItem().active
             && !isInventorySpellTargetMode
-            && hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::EquipmentSlot)
+            && (hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::EquipmentSlot
+                || hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::DollPanel))
         {
-            CraftItemRef wornTarget;
-            wornTarget.memberIndex = selectedPartyMemberIndex;
-            wornTarget.worn = true;
-            wornTarget.slot = hoveredCharacterTarget.equipmentSlot;
+            // With an item in hand the pointer target is the whole doll, or a jewellery socket.
+            std::optional<EquipmentSlot> wornSlot = wornItemAt(input.pointerX, input.pointerY);
 
-            if (context.itemService().openWorkbenchForHeldMaterial(context, wornTarget))
+            if (!wornSlot && hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::EquipmentSlot)
+            {
+                wornSlot = hoveredCharacterTarget.equipmentSlot;
+            }
+
+            if (wornSlot
+                && context.itemService().tryUseHeldItemOnEquippedItem(context, selectedPartyMemberIndex, *wornSlot))
             {
                 return;
             }

@@ -28717,7 +28717,6 @@ msgstr ""
 msgid "The glyph of the sun flares beneath you, and the hall is gone."
 msgstr "Il glifo del sole s'illumina sotto i vostri piedi e la sala scompare."
 
-# Xeen v3.5 - pacchetto 41
 #: assets_dev/worlds/xeen/events/maps/xeen_dd15.lua:356 assets_dev/worlds/xeen/events/maps/xeen_dd15.lua:364 assets_dev/worlds/xeen/events/maps/xeen_xd22.lua:137
 #: assets_dev/worlds/xeen/events/maps/xeen_xd22.lua:139 assets_dev/worlds/xeen/events/maps/xeen_xd22.lua:142 assets_dev/worlds/xeen/events/maps/xeen_xd22.lua:144
 #: assets_dev/worlds/xeen/events/maps/xeen_xd22.lua:147 assets_dev/worlds/xeen/events/maps/xeen_xd22.lua:149
@@ -39655,7 +39654,7 @@ msgid ""
 msgstr ""
 "Mentre i muri crollano e la polvere riempie l'aria, decidete tutti di mantenere la calma e dirigervi ordinatamente verso l'uscita più vicina."
 
-#: assets_dev/worlds/xeen/world.yml:164
+#: assets_dev/worlds/xeen/world.yml:174
 msgid ""
 "Sheltem is gone, and Corak with him. At the Pharaoh's shrine the Scepter and the Cube woke the Ancients' last design: the Cloudside and the Darkside are one land under one sky. Prince Roland and Queen Kalindra are wed above the clouds, and the people of Xeen will long tell of the adventurers who made their world whole."
 msgstr ""

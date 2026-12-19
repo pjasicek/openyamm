@@ -4,7 +4,8 @@ Astra, 18 December 2026. The review export is `export/mm6_pfem_astra.glb`. The p
 `work/pfem_astra.blend` uses the two Meshy-7 draws. The accepted temple removal, frozen UVs and
 settled skirt are intact. See `review/STAGE4_REPORT.md` and the lead review fixes at the end of
 `review/STAGE3_REPORT.md`. Earlier versions are in `work/stage1/`, `work/stage1b/`, `work/stage2/`
-and `work/stage3/`. This project has no installation step.
+and `work/stage3/`. The lead's accepted export and its earlier review records are in `work/before_light/`.
+The current file is a distance-level revision for review. See `review/LIGHT_LODS_REPORT.md`. This project has no installation step.
 
 The editable A-pose in `work/model.blend` faces −Y with Z up and its origin between the feet.
 I drew the facial sections and landmarks from the HD busts, with concentric loops around each eye
@@ -24,6 +25,23 @@ The model and rig use named material regions. The textured master has a face att
 and a comma-separated key `parts` on the mesh. Its first material slot takes `pfem_a`, `pfem_b` or
 `pfem_c` and the second stays `pfem_head`.
 I checked the A/B/C sprite records at byte 50 in MM6's dsft.bin and found 786, 787 and 788.
+
+## Lighter distance levels · 18 December 2026
+
+The current GLB has 11,476 / 5,200 / 2,400 / 1,250 triangles. Each shadow has the same count
+as its colour mesh. LOD0, its shadow, the rig, clips and full-size paint are byte-identical to
+`work/before_light/mm6_pfem_astra.glb`. The worst posed outline changes from LOD0 at the switches
+are 0.447%, 1.373% and 3.328%. The lower trials cut through the hand clasp, sleeves or lining,
+or left too little shape for the shoes and shadow. The new meshes preserve the floor contacts
+and keep both hands distinct at 180 px. All four levels passed the eight-clip contact check.
+
+To reproduce this export, run `bash level_generation/creatures/mm6_pfem_astra/scripts/stage6.sh`
+from the repository root with the archived source and the existing bind, pose and texture files.
+The script compiles the intersection test, reduces each level directly from LOD0, insets the
+shadow meshes and transfers the far maps. It then renders, checks the candidate, writes the
+review export and checks the viewer. Use `contacts gate check review` as arguments to repeat just
+the final checks and viewer build from `work/light/final/`. The older Stage 4 build below
+recreates the earlier levels and would overwrite this review export. Run stage6 last.
 
 ## Replay
 
@@ -195,8 +213,11 @@ three.js imports and native sprite views. On the usual repository server the pat
 `/level_generation/creatures/mm6_pfem_astra/review/viewer/`. Pick a tier, clip and view, or step
 through 30 fps keys and 60 Hz samples. `scripts/check_review.py` uses a temporary loopback server
 and the project’s review wrapper. The saved URL in `review/viewer_check.json` records that test only.
-See `review/shots/`, `review/playback/` and `review/lods/` for captures. The viewer shows LOD0.
-The LOD sheets compare adjacent levels at the three switch sizes.
+The model selector includes all three colours at LOD0–3. Earlier LOD0 shots and playback
+are in `review/shots/` and `review/playback/`. In `review/lods/`, the `light_final_*` sheets
+pair the installed level on the left with its replacement on the right. The `switch_*` sheets
+compare adjacent levels of the current file. See `light_clips.png` for the fall and remains
+and `light_tiers.png` for all three colours.
 
 Remaining differences include angular shading near an inner brow, more open lower fingers,
 squarer shoes, a broader plait without a rear ribbon knot and some stretching of the bottom band

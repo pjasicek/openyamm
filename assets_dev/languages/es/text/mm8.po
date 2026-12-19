@@ -399,18 +399,17 @@ msgstr "Salir de la Base de Submarinos Pequeña"
 #: assets_dev/worlds/mm8/events/maps/out01.lua:397 assets_dev/worlds/mm8/events/maps/out01.lua:403 assets_dev/worlds/mm8/events/maps/out01.lua:406
 #: assets_dev/worlds/mm8/events/maps/out01.lua:413 assets_dev/worlds/mm8/events/maps/out01.lua:417 assets_dev/worlds/mm8/events/maps/out01.lua:427
 #: assets_dev/worlds/mm8/events/maps/out02.lua:863 assets_dev/worlds/mm8/events/maps/out02.lua:872 assets_dev/worlds/mm8/events/maps/out02.lua:880
-#: assets_dev/worlds/mm8/events/maps/out02.lua:883 assets_dev/worlds/mm8/events/maps/out02.lua:886 assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:11
-#: assets_dev/worlds/mm8/events/maps/out03.lua:446 assets_dev/worlds/mm8/events/maps/out03.lua:456 assets_dev/worlds/mm8/events/maps/out03.lua:460
-#: assets_dev/worlds/mm8/events/maps/out03.lua:473 assets_dev/worlds/mm8/events/maps/out04.lua:269 assets_dev/worlds/mm8/events/maps/out04.lua:275
-#: assets_dev/worlds/mm8/events/maps/out04.lua:278 assets_dev/worlds/mm8/events/maps/out04.lua:286 assets_dev/worlds/mm8/events/maps/out04.lua:290
-#: assets_dev/worlds/mm8/events/maps/out05.lua:314 assets_dev/worlds/mm8/events/maps/out05.lua:317 assets_dev/worlds/mm8/events/maps/out05.lua:325
-#: assets_dev/worlds/mm8/events/maps/out05.lua:335 assets_dev/worlds/mm8/events/maps/out05.lua:345 assets_dev/worlds/mm8/events/maps/out06.lua:423
-#: assets_dev/worlds/mm8/events/maps/out06.lua:429 assets_dev/worlds/mm8/events/maps/out06.lua:432 assets_dev/worlds/mm8/events/maps/out06.lua:440
-#: assets_dev/worlds/mm8/events/maps/out06.lua:444 assets_dev/worlds/mm8/events/maps/out06.lua:457 assets_dev/worlds/mm8/events/maps/out07.lua:268
-#: assets_dev/worlds/mm8/events/maps/out07.lua:272 assets_dev/worlds/mm8/events/maps/out08.lua:231 assets_dev/worlds/mm8/events/maps/out08.lua:234
-#: assets_dev/worlds/mm8/events/maps/out08.lua:241 assets_dev/worlds/mm8/events/maps/out08.lua:250 assets_dev/worlds/mm8/events/maps/out08.lua:254
-#: assets_dev/worlds/mm8/events/maps/out13.lua:303 assets_dev/worlds/mm8/events/maps/out13.lua:307 assets_dev/worlds/mm8/events/maps/out13.lua:311
-#: assets_dev/worlds/mm8/events/maps/out13.lua:315
+#: assets_dev/worlds/mm8/events/maps/out02.lua:883 assets_dev/worlds/mm8/events/maps/out02.lua:886 assets_dev/worlds/mm8/events/maps/out03.lua:446
+#: assets_dev/worlds/mm8/events/maps/out03.lua:456 assets_dev/worlds/mm8/events/maps/out03.lua:460 assets_dev/worlds/mm8/events/maps/out03.lua:473
+#: assets_dev/worlds/mm8/events/maps/out04.lua:269 assets_dev/worlds/mm8/events/maps/out04.lua:275 assets_dev/worlds/mm8/events/maps/out04.lua:278
+#: assets_dev/worlds/mm8/events/maps/out04.lua:286 assets_dev/worlds/mm8/events/maps/out04.lua:290 assets_dev/worlds/mm8/events/maps/out05.lua:314
+#: assets_dev/worlds/mm8/events/maps/out05.lua:317 assets_dev/worlds/mm8/events/maps/out05.lua:325 assets_dev/worlds/mm8/events/maps/out05.lua:335
+#: assets_dev/worlds/mm8/events/maps/out05.lua:345 assets_dev/worlds/mm8/events/maps/out06.lua:423 assets_dev/worlds/mm8/events/maps/out06.lua:429
+#: assets_dev/worlds/mm8/events/maps/out06.lua:432 assets_dev/worlds/mm8/events/maps/out06.lua:440 assets_dev/worlds/mm8/events/maps/out06.lua:444
+#: assets_dev/worlds/mm8/events/maps/out06.lua:457 assets_dev/worlds/mm8/events/maps/out07.lua:268 assets_dev/worlds/mm8/events/maps/out07.lua:272
+#: assets_dev/worlds/mm8/events/maps/out08.lua:231 assets_dev/worlds/mm8/events/maps/out08.lua:234 assets_dev/worlds/mm8/events/maps/out08.lua:241
+#: assets_dev/worlds/mm8/events/maps/out08.lua:250 assets_dev/worlds/mm8/events/maps/out08.lua:254 assets_dev/worlds/mm8/events/maps/out13.lua:303
+#: assets_dev/worlds/mm8/events/maps/out13.lua:307 assets_dev/worlds/mm8/events/maps/out13.lua:311 assets_dev/worlds/mm8/events/maps/out13.lua:315
 msgid "Refreshing"
 msgstr "Refrescante"
 
@@ -646,9 +645,9 @@ msgstr "Beber del Pozo"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out01.lua:420 assets_dev/worlds/mm8/events/maps/out01.lua:428 assets_dev/worlds/mm8/events/maps/out02.lua:875
-#: assets_dev/worlds/mm8/events/maps/out02.lua:893 assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:18 assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:6
-#: assets_dev/worlds/mm8/events/maps/out03.lua:463 assets_dev/worlds/mm8/events/maps/out03.lua:474 assets_dev/worlds/mm8/events/maps/out06.lua:447
-#: assets_dev/worlds/mm8/events/maps/out06.lua:458 assets_dev/worlds/mm8/events/maps/out13.lua:314 assets_dev/worlds/mm8/events/maps/out13.lua:318
+#: assets_dev/worlds/mm8/events/maps/out02.lua:893 assets_dev/worlds/mm8/events/maps/out03.lua:463 assets_dev/worlds/mm8/events/maps/out03.lua:474
+#: assets_dev/worlds/mm8/events/maps/out06.lua:447 assets_dev/worlds/mm8/events/maps/out06.lua:458 assets_dev/worlds/mm8/events/maps/out13.lua:314
+#: assets_dev/worlds/mm8/events/maps/out13.lua:318
 msgid "Drink from the fountain"
 msgstr "Beber de la Fuente"
 
@@ -772,7 +771,7 @@ msgid "Enter the Merchant House of Alvar"
 msgstr "Entrar en la Casa de los Mercaderes de Alvar"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/worlds/mm8/events/maps/out02.lua:1319 assets_dev/worlds/mm8/events/maps/out02.lua:1326 assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:32
+#: assets_dev/worlds/mm8/events/maps/out02.lua:1319 assets_dev/worlds/mm8/events/maps/out02.lua:1326 assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:15
 #: assets_dev/worlds/mm8/events/maps/pbp.lua:218 assets_dev/worlds/mm8/events/maps/pbp.lua:220
 msgid "Enter Escaton's Crystal"
 msgstr "Entrar en el Cristal de Escaton"
@@ -808,7 +807,7 @@ msgid "ethesunsh"
 msgstr "doElSol"
 
 # imported from xeen-es-pr49.po
-#: assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:36 assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:38
+#: assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:19 assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:21
 msgid "Dimensional Travel"
 msgstr "Viaje Dimensional"
 

@@ -382,6 +382,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.lootSparkle ? "true" : "false";
     }
+    if (id == "map_progress_bar")
+    {
+        return settings.mapProgressBar ? "true" : "false";
+    }
     if (id == "quicksave_slots")
     {
         return std::to_string(settings.quickSaveSlots);
@@ -1128,6 +1132,15 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
             return false;
         }
         settings.lootSparkle = value == "true";
+        return true;
+    }
+    if (id == "map_progress_bar")
+    {
+        if (value != "true" && value != "false")
+        {
+            return false;
+        }
+        settings.mapProgressBar = value == "true";
         return true;
     }
     if (id == "quicksave_slots")

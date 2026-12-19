@@ -1006,7 +1006,8 @@ bool DecorationModelSet::loadParts(const Engine::AssetFileSystem &assets, const 
 }
 
 bool DecorationModelSet::load(const Engine::AssetFileSystem &assets, const std::string &worldId,
-    const std::string &mapFile, const DecorationBillboardSet &decorations, std::string &error, WallFinder wallFinder)
+    const std::string &mapFile, const DecorationBillboardSet &decorations, std::string &error, WallFinder wallFinder,
+    const std::function<void()> &pump)
 {
     clear();
     m_wallFinder = std::move(wallFinder);
@@ -1046,6 +1047,10 @@ bool DecorationModelSet::load(const Engine::AssetFileSystem &assets, const std::
             {
                 error = "unknown, sprite-less or duplicate decoration model binding: " + name;
                 return false;
+            }
+            if (pump)
+            {
+                pump();
             }
             const Engine::ModelLoadResult loaded = m_assets.load(assets, entry["model"].as<std::string>());
             if (!loaded)

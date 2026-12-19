@@ -135,6 +135,10 @@ engine mixer layer (effects, music, volume groups, fades). Video is FFmpeg OGV w
   script), never `systemd`, `bash -l`, `tmux`, `claude`, a terminal or anything whose command you did not start; prefer
   the exact PID you saved at launch or `timeout`. On 2026-11-25 an agent ran `kill $PP $P <pid>` on a scenario run
   started with `systemd-run`: the grandparent was `systemd --user`, and it logged the user out and ended every session.
+- **Leftover helper processes.** A script that starts a helper (headless Chrome, a server, Blender) kills it on every
+  exit path: normal end, SIGTERM/SIGINT/SIGHUP, an uncaught error and an overall time limit
+  (`level_generation/creatures/claude_shared/check_viewer.mjs` is the pattern). On 2026-12-11 a crashed viewer check
+  left software-rendered Chrome burning CPU for three hours.
 - Build: `tools/heavy.sh 24 cmake --build build --target openyamm -j16`. Unit tests (prefer doctest for pure logic):
   target `openyamm_unit_tests`, then `./build/tests/openyamm_unit_tests --test-case='*pattern*'`. Runtime/map behavior:
   `./build/game/openyamm --headless-run-scenario <scenario.yml>` (examples in `tests/scenarios/`).
@@ -159,11 +163,14 @@ Engine and gameplay
   [HUD rendering](devdocs/HUD_RENDERING.md)
 - Approved UI designs (HUD, basebar arcs, overlays, menus, journal, rest, Android layout, party creation):
   [UI design baseline](devdocs/agents/UI_DESIGN_BASELINE.md); read before changing any screen's look
+- Game modes (ruleset, party or solo, layers; where a new feature belongs): [Game modes](devdocs/GAME_MODES.md)
 - Saved map states and rebuilt maps: [Saved map states](devdocs/SAVED_MAP_STATE_IDENTITY.md)
 - Named mods (`mods/<id>/mod.yml`, `mods/enabled.yml`, id ranges, `mods` command): [Named mods](devdocs/NAMED_MODS.md)
 - Localization (`assets_dev/languages/`, `tools/l10n.py`, `qps`): [Localization](devdocs/LOCALIZATION.md)
 - New spells, spellbook page 2, the Arcane school, its guilds and teachers:
   [Spellbook expansion study](devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md)
+- The Summoner (class, Summoning school, pets, pet HUD, Command path); bugs start at its
+  [hand-off](devdocs/plans/summoner_implementation/HANDOFF.md)
 - Turn-based combat and its scenarios: [Turn-based combat audit](devdocs/TURN_BASED_COMBAT_AUDIT.md)
 - Battle orders and the upkeep list: [Battle orders](devdocs/BATTLE_ORDERS.md)
 - MM6–MM8 quest markers (`questHandIns` metadata, door and NPC `?`): [Quest markers](devdocs/QUEST_MARKERS.md)
@@ -204,6 +211,7 @@ Rendering and world look
 - Terrain materials (`tools/terrain_materials.py`): [Terrain materials](level_generation/terrain/materials/README.md)
 - Grass level of detail: [Grass LOD](level_generation/terrain/GRASS_LOD.md); grass art, plants, bushes, ground tint:
   [Meadow](level_generation/terrain/MEADOW.md)
+- MM6–MM8 BLV and outdoor BModel faces use the [4× surface texture playbook](level_generation/textures_x4/PLAYBOOK.md)
 - Surface material maps (relief, metal, glass, glowing windows): [Surface materials](devdocs/SURFACE_MATERIALS_PLAN.md)
 - Indoor baked lighting (`<map>.lighting`): [Indoor baked lighting](devdocs/INDOOR_BAKED_LIGHTING.md)
 - Performance ("the FPS dropped"): [perf workflow](tools/PERF_PROFILING.md) and [Game runs](devdocs/agents/GAME_RUNS.md)
@@ -222,7 +230,7 @@ Worlds and content
 - Hesper (Kreegan hive planet, Map Studio): [Hesper](devdocs/hesper/README.md), [handoff](devdocs/hesper/HANDOFF.md)
 - Legends of Might and Magic dungeons: [LoMM content](devdocs/lomm/README.md)
 - Kreegan campaign for MM6 (play the devils; design only, nothing built): [Mandate of the Hive](devdocs/kreegan/README.md)
-- Doomfall mutators, Rise of Baa and the Advanced Class pack (HotN mods rebuilt natively, 3D only; design only):
+- Doomfall mutators, Rise of Baa and the Advanced Class pack (HotN mods rebuilt natively, 3D only):
   [HotN](devdocs/hotn/README.md)
 - Maps (indoor/outdoor creation or revision), Blender MCP, `level_generation/` git rules, creatures (`CREATURE_TO_3D`,
   `CREATURE_RESTORE` requests), sprites, portraits, 3D models: [Asset generation](devdocs/agents/ASSET_GENERATION.md);

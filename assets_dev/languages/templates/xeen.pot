@@ -34919,7 +34919,7 @@ msgid ""
 "With masonry falling and dust filling the air, you all decide to remain calm and proceed to the nearest exit in an orderly fashion."
 msgstr ""
 
-#: assets_dev/worlds/xeen/world.yml:164
+#: assets_dev/worlds/xeen/world.yml:174
 msgid ""
 "Sheltem is gone, and Corak with him. At the Pharaoh's shrine the Scepter and the Cube woke the Ancients' last design: the Cloudside and the Darkside are one land under one sky. Prince Roland and Queen Kalindra are wed above the clouds, and the people of Xeen will long tell of the adventurers who made their world whole."
 msgstr ""

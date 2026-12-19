@@ -81,7 +81,7 @@ reason).
 | A3.10 | P3 | Monster AC: base AC × (L+10)/(table B level+10) (MON:616) | done 2026-10-24 |
 | A3.11 | P3 | Boss candidates need not be hostile; a refill re-picks bosses | done 2026-10-24 |
 | A3.12 | P3 | Bosses drawn ×1.4 indoors, ×2 outdoors (models and sprites; Omnipotent half as much again), `MonsterRules::actorDrawScale`; Summoner adds and hatched bosses move at 350 | done 2026-10-24 |
-| A3.13 | P3 | Map completion: d42 never, mdt15 one fewer, hidden and non-hostile monsters not counted (hidden only: cleared), MAW's percent, checked every second so any death counts (`mawMapCompletion`) | done 2026-10-24 |
+| A3.13 | P3 | Map completion: d42 never, mdt15 one fewer, hidden and non-hostile monsters not counted (hidden only: never cleared, MAW's 0/0; was 'cleared' until 2026-12-18, Wromthrax's Cave), MAW's percent, checked every second so any death counts (`mawMapCompletion`) | done 2026-10-24 |
 | A3.14 | P3 | Speed bonus only for hostile monsters, neutral ones once they fight (`calmMoveSpeed`) (MON:94-152); the party's allies (summons, reanimated) have it too (audit FMON-2-3). Neutrals fighting monsters keep their calm speed (DEVIATIONS) | done 2026-10-24 |
 | A3.15 | P3 | Antagarich experience bonus min(×2, +1000): on continent 2's maps; MAW reads a stale global | done 2026-10-24 (dev 75) |
 

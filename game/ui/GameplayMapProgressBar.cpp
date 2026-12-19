@@ -160,8 +160,7 @@ std::string lootAllHint(GameplayScreenRuntime &context, const RulesetMapProgress
     const IGameplayWorldRuntime *pWorldRuntime = context.worldRuntime();
 
     if (!progress.complete || progress.kind == RulesetMapProgress::Kind::Arena || pParty == nullptr
-        || pWorldRuntime == nullptr || !pParty->rules().items.lootGathering()
-        || (pWorldRuntime->lootableCorpseActorIndices().empty() && !pWorldRuntime->hasSpottedWorldItems()))
+        || pWorldRuntime == nullptr || (pWorldRuntime->lootableCorpseActorIndices().empty() && !pWorldRuntime->hasSpottedWorldItems()))
     {
         return {};
     }
@@ -338,7 +337,7 @@ std::optional<RulesetMapProgress> currentProgress(GameplayScreenRuntime &context
     const Party *pParty = context.partyReadOnly();
 
     if (pParty == nullptr || context.worldRuntime() == nullptr
-        || context.currentHudScreenState() != GameplayHudScreenState::Gameplay)
+        || context.currentHudScreenState() != GameplayHudScreenState::Gameplay || !context.mapProgressBarShown())
     {
         return std::nullopt;
     }
@@ -381,8 +380,8 @@ std::optional<std::array<float, 4>> GameplayMapProgressBar::tabBounds(GameplaySc
 
 bool GameplayMapProgressBar::gathersOnTap(const GameplayScreenRuntime &context)
 {
-    const Party *pParty = context.partyReadOnly();
-    return pParty != nullptr && pParty->rules().items.lootGathering().has_value();
+    // Every ruleset's gather key does something: MAW gathers, and a cleared map loots everything.
+    return context.partyReadOnly() != nullptr;
 }
 
 bool GameplayMapProgressBar::gatherTabAt(GameplayScreenRuntime &context, int width, int height, float x, float y)

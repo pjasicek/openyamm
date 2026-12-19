@@ -14,7 +14,8 @@ struct GameplayResolvedHudLayoutElement;
 // The map progress bar (level_generation/ui/maw_map_progress_20261025, option A, the inlaid channel): a glowing
 // channel in the party frame's top stone band filled by MonsterRules::mapProgress, the numbers on a tab rising from the
 // frame's right corner (a dimension run's power on a second tab at the left), and the 65 % revival mark where the dead
-// can rise. Drawn only while the rules give a progress (never in Standard) and on plain gameplay.
+// can rise. Drawn only while the rules give a progress and on plain gameplay; in Standard, while the Interface setting
+// Map progress bar is on (GameplayScreenRuntime::mapProgressBarShown).
 namespace GameplayMapProgressBar
 {
 // The channel and its tabs, over the party frame.
@@ -22,8 +23,8 @@ void renderHud(GameplayScreenRuntime &context, int width, int height);
 // The tabs' bounds (left, top, right, bottom) while they show: a solo run's status plate rises above them, and its
 // buff rows move down under the tab.
 std::optional<std::array<float, 4>> tabBounds(GameplayScreenRuntime &context, int width, int height);
-// Whether a tap or click on the tabs gathers the loot as the Gather Loot key does (rules that gather it, MAW): the
-// kills and crafting items come to the party, and on a cleared map everything is looted. A touch player's way to it.
+// Whether a tap or click on the tabs gathers the loot as the Gather Loot key does (MAW: the kills and crafting items
+// come to the party; every ruleset: on a cleared map everything is looted). A touch player's way to it.
 bool gathersOnTap(const GameplayScreenRuntime &context);
 // Whether the point is on the tabs while they gather on a tap.
 bool gatherTabAt(GameplayScreenRuntime &context, int width, int height, float x, float y);

@@ -14910,11 +14910,10 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             failure = "female peasant skins did not follow their native A/B/C descriptors";
             return false;
         }
-        // Rebuilt 2026-11-11 on the MM9 PeasantFemale clips (mm6_pfem_rebuild_claude): MM9 stand, walk (and the game
-        // walk Walk2), run, talk gesture as fidget and attack, wince cut near the native hit, die.
-        const std::array<std::pair<const char *, float>, 9> clips = {{{"Standing", 2.5f}, {"Walking", 0.9f},
-            {"Walk2", 0.9f}, {"Running", 23.0f / 30.0f}, {"Attack", 26.0f / 30.0f}, {"Hit", 22.0f / 30.0f},
-            {"Death", 56.0f / 30.0f}, {"Dead", 1.0f}, {"Fidget", 101.0f / 30.0f}}};
+        // Built in Blender by Astra (mm6_pfem_astra, 2026-12-18).
+        const std::array<std::pair<const char *, float>, 8> clips = {{{"Standing", 2.5f}, {"Walking", 0.9f},
+            {"Running", 22.0f / 30.0f}, {"Attack", 34.0f / 30.0f}, {"Hit", 21.0f / 30.0f},
+            {"Death", 56.0f / 30.0f}, {"Dead", 1.0f / 30.0f}, {"Fidget", 71.0f / 30.0f}}};
         for (const auto &[clipName, seconds] : clips)
         {
             const std::optional<uint32_t> clip = pAsset->findClip(clipName);
@@ -15012,8 +15011,10 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             failure = "male peasant skins did not follow their native A/B/C descriptors";
             return false;
         }
-        const std::array<std::pair<const char *, float>, 6> clips = {{{"Standing", 3.0f}, {"Walking", 1.1667f},
-            {"Hit", 0.5f}, {"Death", 1.3f}, {"Dead", 1.0f / 30.0f}, {"Fidget", 3.2f}}};
+        // Built in Blender by Astra (mm6_pman_astra, 2026-12-18).
+        const std::array<std::pair<const char *, float>, 7> clips = {{{"Standing", 3.0f}, {"Walking", 1.1667f},
+            {"Jog", 23.0f / 30.0f}, {"Hit", 0.5f}, {"Death", 44.0f / 30.0f}, {"Dead", 1.0f / 30.0f},
+            {"Fidget", 3.2f}}};
         for (const auto &[clipName, seconds] : clips)
         {
             const std::optional<uint32_t> clip = pAsset->findClip(clipName);

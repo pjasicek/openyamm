@@ -532,7 +532,8 @@ void GameplayInputController::handleStandardUiHotkeys(
         GameplayLootSummaryRenderer::close(context);
     }
 
-    // MAW's keys (devdocs/maw/GAPS.md §11 D.18), listed in the key bindings of a MAW game only.
+    // MAW's keys (devdocs/maw/GAPS.md §11 D.18), listed in the key bindings of a MAW game only; Gather Loot is every
+    // ruleset's (a cleared map's loot-all).
     if (Party *pParty = context.party(); gameplayIdle && pParty != nullptr && pWorldRuntime != nullptr)
     {
         if (isActionNewlyPressed(context, KeyboardAction::Unstuck, config.pInputFrame, config.pKeyboardState))

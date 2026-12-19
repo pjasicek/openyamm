@@ -85,7 +85,8 @@ public:
         uint32_t subdivision, const std::vector<OutdoorTerrainPropFootprint> &propFootprints,
         const OutdoorLightingData *pBakedLighting, bool renderedWater,
         bgfx::ProgramHandle program, bgfx::ProgramHandle shadowProgram, bgfx::ProgramHandle singleProgram,
-        bgfx::ProgramHandle singleShadowProgram, bgfx::ProgramHandle depthProgram, std::string &error);
+        bgfx::ProgramHandle singleShadowProgram, bgfx::ProgramHandle depthProgram, std::string &error,
+        const std::function<void()> &pump = {});
     void shutdown(bool destroyResources = true);
     bool ready() const
     {

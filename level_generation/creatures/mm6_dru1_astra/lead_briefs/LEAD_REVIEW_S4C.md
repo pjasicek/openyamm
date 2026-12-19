@@ -1,0 +1,12 @@
+# Lead review of round 4b in the game (Claude, 2026-12-19): accepted but for two small repairs
+
+Installed as v2 and accepted: cloak folds, leather (boot A 81/42/29), hair, mouth corners, all motion, LOD1-2. All models validate, own case and map test clean. Look at `review/ingame/cmp_close_v2.png`, `cmp_zoom_v2.png` and, for the two faults, **`review/ingame/dots.png`**.
+
+1. **Dark dots on the cloak** (`dots.png`, top: v1 / v2 / v2 lower; full picture `after_v2/01-close.png`, about x 1180-1186, y 650-735). In tier A single black pixels stand in a regular row, about 15 px apart, along the line where the rolled front edge meets the lining. v1 had none. The user has complained about black dots on this cloak before, so none may stay.
+   Find the cause before you change anything: a hairline gap (vertices of the two sides not at the same place after export and cooking, a T-junction on that line, different weights or normals), the outside layer showing through the lining, or dark gutter texels at the UV border of the rim strip. Say which it was. Test both front edges, hem and hood rim, all LODs.
+   Gate: along every border edge of the cloth the vertices on both sides have bit-identical positions, weights and joints, no T-junctions; the colour within 4 texels outside each chart border equals the border colour within 5 %, also in mips 1-4; a render without anti-aliasing at 1600x900 from 2, 3 and 5 m (Standing, Walking, Attack; front, ±25°, ±50°)
+   with a magenta world and magenta back faces shows no magenta or near-black single pixel inside the cloth.
+2. **LOD3 head** (`dots.png`, bottom: v1 / v2 / v2 at distance): the hair colour runs in ragged teeth and spots over the forehead, worse than in v1. Make the hairline in LOD3 clean: borders of the triangles on the hairline, or forehead texels in LOD3's head map filled with skin and hair texels with hair. Eyes and mouth stay as soft marks. Check LOD2 for the same.
+
+Everything else stays bit-identical to v2 (clips, LOD0 geometry except where point 1 needs it, textures except the named places). Keep v2 as `export/mm6_dru1_astra_v2.glb`, export over `export/mm6_dru1_astra.glb`, run the gates that the change touches (winding, parity, weights, floor, region means, gait gate).
+Deliver `review/s4c/` with the pixel test, the two places enlarged (v2 beside new) and the LOD3 head, and a short "Round 4c" in `review/STAGE4_REPORT.md`. No install, no Meshy, nothing outside this folder. Stop.

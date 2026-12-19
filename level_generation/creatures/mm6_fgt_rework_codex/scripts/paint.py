@@ -66,7 +66,8 @@ for im_i in range(4):
     image=doc['images'][im_i]; bv=doc['bufferViews'][image['bufferView']]
     im=Image.open(io.BytesIO(g.bin[bv['byteOffset']:bv['byteOffset']+bv['byteLength']])).convert('RGB' if im_i!=3 else 'RGBA')
     doc['images'].append(deepcopy(image)); lod_im=len(doc['images'])-1
-    write_image(lod_im,im.resize((1040,512),Image.Resampling.LANCZOS))
+    # One channel at a time: resizing RGBA premultiplies by alpha, which is the mask's skin region.
+    write_image(lod_im,Image.merge(im.mode,[ch.resize((1040,512),Image.Resampling.LANCZOS) for ch in im.split()]))
     tex_i=next(i for i,t in enumerate(doc['textures']) if t['source']==im_i)
     lod_t=len(doc['textures']); doc['textures'].append(dict(doc['textures'][tex_i],source=lod_im))
     for mat in doc['materials'][-3:]:

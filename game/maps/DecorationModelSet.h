@@ -52,7 +52,8 @@ public:
 
     // A map without bound decorations loads empty. False with an error for an invalid manifest or model.
     bool load(const Engine::AssetFileSystem &assets, const std::string &worldId, const std::string &mapFile,
-        const DecorationBillboardSet &decorations, std::string &error, WallFinder wallFinder = {});
+        const DecorationBillboardSet &decorations, std::string &error, WallFinder wallFinder = {},
+        const std::function<void()> &pump = {});
     void clear();
     bool empty() const
     {

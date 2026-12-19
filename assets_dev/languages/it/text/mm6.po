@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Il gruppo ha già completato questa missione. I compagni che soddisfano i requisiti vengono promossi alla classe {class}."
 
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:369
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:370
 msgid ""
 "Though your rise to high priest status was almost unseemly quick, I have never seen finer high priests in all my years.\n"
 "I am grateful for all you've done for myself and for Enroth."
@@ -22,23 +22,23 @@ msgstr ""
 "Vi sono grato per tutto quello che avete fatto per me e per Enroth."
 
 # Catalogo ufficiale mm6.pot, v3.18; aggiunta Engine 85
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:390
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:391
 msgid "Hmm..."
 msgstr "Mmm..."
 
 # Catalogo ufficiale mm6.pot, v3.18; aggiunta Engine 85
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:431
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:432
 msgid ""
 "My favorite wine is the stuff they give you for winning at the circus."
 msgstr "Il mio vino preferito è quello che ti danno quando vinci al circo."
 
 # Catalogo ufficiale mm6.pot, v3.18; aggiunta Engine 85
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:450
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:451
 msgid "Hurray!"
 msgstr "Urrà!"
 
 # Catalogo ufficiale mm6.pot, v3.18; aggiunta Engine 85
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:470
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:471
 msgid "Excellent specimen!"
 msgstr "Un esemplare eccellente!"
 
@@ -1945,7 +1945,7 @@ msgstr ""
 msgid "New Sorpigal guard hostility fixup"
 msgstr "New Sorpigal guard hostility fixup"
 
-#: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:41 assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:43
+#: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:35 assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:37
 msgid "Dimensional Travel"
 msgstr "Viaggio dimensionale"
 
@@ -2619,7 +2619,7 @@ msgstr "Bancone"
 msgid "Desk"
 msgstr "Scrivania"
 
-#: assets_dev/worlds/mm6/world.yml:28
+#: assets_dev/worlds/mm6/world.yml:41
 msgid ""
 "The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
 msgstr ""

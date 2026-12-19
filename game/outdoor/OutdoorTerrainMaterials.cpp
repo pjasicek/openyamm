@@ -1,4 +1,5 @@
 #include "game/outdoor/OutdoorTerrainMaterials.h"
+#include "engine/PumpedTask.h"
 
 #include "engine/ImageAssetLoader.h"
 #include "engine/ParallelFor.h"
@@ -217,7 +218,8 @@ bool OutdoorTerrainMaterials::initialize(const Engine::AssetFileSystem &assets, 
     uint32_t subdivision, const std::vector<OutdoorTerrainPropFootprint> &propFootprints,
     const OutdoorLightingData *pBakedLighting, bool renderedWater,
     bgfx::ProgramHandle program, bgfx::ProgramHandle shadowProgram, bgfx::ProgramHandle singleProgram,
-    bgfx::ProgramHandle singleShadowProgram, bgfx::ProgramHandle depthProgram, std::string &error)
+    bgfx::ProgramHandle singleShadowProgram, bgfx::ProgramHandle depthProgram, std::string &error,
+    const std::function<void()> &pump)
 {
     shutdown();
     m_mapCells = map.terrainSide;
@@ -247,11 +249,23 @@ bool OutdoorTerrainMaterials::initialize(const Engine::AssetFileSystem &assets, 
     }
     m_stats = {};
     m_propYield = OutdoorTerrainPropYield(map, propFootprints, int(std::clamp(subdivision, 1u, 8u)));
-    const SourceImages images = loadSourceImages(assets, config, renderedWater, m_mapCells);
+    const SourceImages images = Engine::runPumped(pump, [&]()
+    {
+        return loadSourceImages(assets, config, renderedWater, m_mapCells);
+    });
+    // Between the steps below, which create the textures and meshes.
+    const auto pumped = [&pump]()
+    {
+        if (pump)
+        {
+            pump();
+        }
+        return true;
+    };
     error = images.error;
-    if (!error.empty() || !m_materials.create(images.materials, config, error)
-        || !createCellTextures(map, tiles) || !createBakedNormals(map, pBakedLighting)
-        || !createShore(images, config, renderedWater, error)
+    if (!error.empty() || !m_materials.create(images.materials, config, error) || !pumped()
+        || !createCellTextures(map, tiles) || !createBakedNormals(map, pBakedLighting) || !pumped()
+        || !createShore(images, config, renderedWater, error) || !pumped()
         || !createMesh(map, tiles, config, subdivision,
             m_shoreDistance.empty() ? std::nullopt : config.shore))
     {

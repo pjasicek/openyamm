@@ -10,6 +10,9 @@ Reference project: `mm6_pfem_astra/` (MM6 New Sorpigal peasant woman, PeasantF1 
 are the template. `review/` and `work/` are not in git. Research behind the route:
 `mm6_pfem_astra/research/AGENT_BLENDER_HUMANOID_PIPELINES.md` (tools, MPFB2, weight transfer, Blender 5.x pitfalls).
 
+Ready-made session prompts for every other MM6–MM8 humanoid, with a shared lead guide and an in-game capture script:
+[astra_prompts/](astra_prompts/README.md).
+
 ## When to use it
 
 - When the Meshy body would be wrong in ways that are hard to repair: faces, hands, layered garments such as a bell
@@ -69,6 +72,9 @@ fixed it:
 - **Cloth in death:** Death and Dead must lay the skirt down. Gate: no lining or cut-leg pixels in nine eye-level
   views at 3, 4 and 5 m.
 - **Contacts:** every clip sampled at half frames (624 poses here), with zero hand, leg or garment penetrations.
+  Not at joints: on the MM6 fighter this gate pushed both arms, built as separate closed shells, out of the shoulders, and the raised axe arm
+  hung in the air beside the body (the user found it in the game). Arm and torso are one welded surface, or the arm root sits deep inside the
+  body. Check raised arms textured, from the front, with the background showing: no landscape between arm, chest and shoulder plate.
 
 ## Lessons
 
@@ -85,6 +91,167 @@ fixed it:
   projection paint only as a review stopgap.
 - **Review viewers need HTTP.** They load three.js and GLBs, so open them from a server on the repository root, not
   `file://`.
+
+### Added by the guard (`mm6_gua_astra/`, Guard A/B/C, 2026-12-18)
+
+- **Judge brightness in the game.** The guard passed every lit Blender render and came out a third to a half darker than the
+  old model in New Sorpigal. Shoot the old model first (`scripts/lead_ingame.py before`), then give the worker mean luma
+  targets per tier at the same camera and let it reinstall that one model to measure (`scripts/game_mail.py`).
+- **Measure skin and hair there too, not only cloth.** The male peasant's tunic landed within 10 % of its target, while his face
+  came out a sixth darker than the old one and his copper hair lost its colour. Give Astra a luma and a saturation target for each.
+- **Look at the turned head from where it looks.** `claude_shared/look_check.py <glb>` renders twelve engine head turns as the party
+  sees them. Face, jaw, ears and hair need 100 % head weight; the male peasant's jaw followed the neck and sheared in the game
+  although every collision gate passed.
+- **Fine patterns (mail, weave) do not survive the far LODs.** They turn into speckles. LOD2/LOD3 take the area-averaged
+  colour, normal and ORM, with the LOD0 mean kept within about 3 %.
+- **Look at a held weapon from the front.** A blade edge-on to the viewer makes a halberd a spear. Roll it about its own shaft
+  on the weapon joint, and re-run the contact, grip and blow-direction checks.
+- **An existing binding is a contract.** Keeping node, joint and clip names, durations and scale made the install a drop-in.
+- **Update the model's regression case with the install** (`HeadlessOutdoorDiagnostics.cpp`): the pfem case kept the old
+  clip list and failed afterwards.
+- **Save the worker's PID from inside the launch** (`bash -c 'echo $$ > pid; exec ...'`) and wait with `tail --pid`.
+
+### Added by the cleric (`mm6_cle_astra/`, Cleric A/B/C, 2026-12-18)
+
+- **Gate the range of motion, not only contact.** Grip, stretch and intersection gates all passed while the casting wrist folded
+  73° sideways and the staff wrist 74°; the user saw it at once. Run `mm6_cle_astra/scripts/lead_wrist_gate.py` on every clip:
+  sideways −18…+25° (staff hand −20…+32°), forwards/backwards ≤ 55°, cuff ≤ 4° off the forearm, a loaded elbow never under 12°.
+- **The twist joint only rolls.** If it takes a share of the wrist's bend, a cuff or bracer tilts and the arm bends twice.
+- **The hand follows the forearm.** Never blend the hand's direction on its own clock against the elbow's path. Level a staff
+  with the whole arm, and tilt it less if the wrist cannot follow.
+- **Gold needs metallic 0 in the engine.** Metallic texels find nothing to reflect and turn dark brown: paint the gold into the base colour.
+- **Cap the far levels: about 2,000 triangles at LOD2 and 1,000 at LOD3.** One ratio for the whole body wastes them on the dense
+  head; give the head its own, lower share (10 % and 5 %) and reserve the fist round a held staff (`mm6_cle_astra/scripts/far6.py`).
+  Compare posed renders at the switch size (`far6_poses.py`, `far6_score.py`): the standing-pose score hides cloth and leg faults.
+- **A suite run during installs proves nothing.** Other sessions swap models mid-run; compare the model files before and after.
+
+### Added by the mage (`mm6_pmn2_astra/`, PeasantM2 A/B/C, 2026-12-18)
+
+- **Do not gate cloth on the sprite's dark and light percentiles.** They contain the sprite's own shading, so the paint gets
+  soot-like clouds. Gate the mean, hue and saturation, and limit folds to 0.70–1.20 of the region's median.
+- **Then gate the grain too.** Clean folds without it look like plastic in the game. Measure the old model's fine grain in the
+  close shot (pixel minus the mean of its four neighbours, as % of the mean); `mm6_pmn2_astra/review/inputs/luma_after.py`
+  has the crops. The old mage had 6–8 % on wool and 15 % on suede, the first Astra paint 1–3 %.
+- **One gain per tier is not enough when regions sit at different angles to the light.** The mantle lies flat under the sky and the
+  trousers stand in shade: matched in neutral light, the blue mantle came out 1.4× too light and the trousers right. Measure
+  each dyed region per tier in the game.
+- **Retarget real clips; do not let the worker compose them from poses.** The first scripted walk, attack and death passed every
+  contact, floor and timing gate, and the user called them "ultra weak". Retargeted MM9 clips were "much better": Lich King AttackMelee
+  (staff strike) and ResurrectSpell with Evil Sorcerer AttackRanged (cast), `dookmilitia` Death and Hit2, guard Walking and Running.
+  Tools in `mm6_pmn2_astra/review/inputs/`: `mm9_donor_scan.py` (strength of every MM9 clip), `mm9_donor_strips.py` (pictures),
+  `motion_strength.py` (old model against new). Gate strength: shoulder twist, chest travel and weapon speed at least the old model's.
+- **Check the level counts against the house targets before the first install.** Locked neck seams and extra weights left 7,072 / 3,836 /
+  2,516; 4,500 / 1,900 / 1,000 with separate shares for head, hands and belt looks the same at the switch sizes. LOD0 went from 11,988 to
+  9,000 with no visible loss; at 8,000 the beard and pouches turned angular.
+- **Look at armholes and elbows with your own close-ups** in the raised-arm poses; the contact gates pass with a leather web
+  under the arm or a crumpled elbow.
+
+### Added by the fighter (`mm6_figc_astra/`, FighterChain A/B/C, 2026-12-18)
+
+- **A tight distance limit can ruin a rigid part.** To keep 15 mm at the neck and 25 mm underneath, the worker bent the steel shoulder
+  plates by 36 mm and shrank them by a third. Plates are rigid: one control, weight 1, bend ≤ 1 mm, size as accepted
+  (`mm6_figc_astra/review/shoulder_fault/plate.py`). Let them sink into the mail unseen, and test for see-through gaps instead of distance.
+- **Give steel a spread as well as a mean.** With only a mean luma the paint came out as flat plastic, then as smoky clouds. Ask for the same
+  pattern size and contrast as a part that already looks right, and a standard deviation in the game of about 10-15.
+- **Ask for whole-body movement in stage 2 from the start:** trunk turn, lean, hip drop and knees folding in death. The first attack moved only the arm.
+- **Actions come from captured clips, MM9 first.** Without a named donor Astra types a few arm poses and smooths between them. It passes every contact
+  gate and looks lifeless. MM9 has the pairings: clan soldier (one-handed weapon and tall shield), guard (polearm), dwarf, highwayman, skeleton warrior.
+  This includes the walk, run and fidget: the fighter's typed walk turned the shoulders 4° (clan soldier 23°). Compare with
+  `mm6_figc_astra/review/motion_fault/gait_cmp.py`, and look at the swing's speed curve for a dip before the blow (`axe_edge.py`).
+- **Match the donor's blow to the weapon.** An axe or hammer chops down and ends in front, a sword may cut across. The fighter's first donor (clan soldier, sword) left the
+  axe pointing out to his right with its flat to the player. Rank donors with `mm6_figc_astra/review/motion_fault/donor_chop.py` (the MM9 dwarf suits axes and hammers), and check
+  path, haft and edge until the recovery (`axe_path.py`), not only at the moment of impact. Compare with the last frames of the native attack.
+- **A rigid plate must follow its limb in the same frame and lie on it.** Measure lag and rim distance in every clip
+  (`mm6_figc_astra/review/shoulder_fault/plate_sync.py`), and look at the moments after the blow, not only at the raised arm.
+- **Try the far-LOD ratios, do not fix them.** 35 / 20 % was never compared; LOD2 at 25 % scored and looked the same. Check that thin dyed parts
+  survive: below 20 % LOD3 lost the sash entirely, although the outline and colour gate passed.
+
+### Added by the swordsman (`mm6_nobl_astra/`, Nobleman A/B/C, 2026-12-19)
+
+- **Look for one-frame jumps, not only peak speeds.** Where two donor clips were joined, the whole body moved 33 cm within 1/30 s in the attack and 24 cm in
+  the hit. The peak table passed and the strips did not show it. `mm6_nobl_astra/review/inputs/lead_jumps.py <glb> Attack Hit Death` prints hips, chest,
+  head, hands and blade tip per 1/60 s: a single step several times faster than its neighbours at the **hips** is a bad join.
+- **Judge hair from 35° above as well.** A fringe that looks right from the front stood out over the forehead like a cap. The player looks down on short bodies.
+- **Compare cloth panels in Standing, not in the bind pose.** The cloth solve had spread a tapering front panel into a square box.
+- **Set face brightness in the game, not in the studio.** A face raised to look right beside its neighbours in the studio came out about 30 % too bright in
+  the game's morning light. Gold with a correct studio hue came out pale cream. Give targets as in-game luma and saturation.
+- **Have three counts per far level tried at the true switching size** (450 / 180 / 72 px, seven poses, next finer level beside them). From a 12,000-triangle
+  body, 3,600 / 1,400 / 1,100 (30 / 12 / 9 %) looked the same as 5,041 / 2,341 / 1,283. Below 1,100 the cape's light cord broke and the tunic showed through
+  at the back, so thin trims set the LOD3 floor, not the outline (`mm6_nobl_astra/review/lods_4c/`).
+  Cut the face separately: those counts smeared an eye and bent the moustache. 248 / 120 triangles back, on the close-up model's own eye, lip and moustache
+  points, gave a cleaner face than the heavier levels had. Final 3,848 / 1,520 / 1,100 (`review/lods_4d/faces.png`).
+
+### Added by the MM7 peasant man (`mm7_m352_astra/`, Human1 Male A/B/C, nine looks, 2026-12-19)
+
+- **Judge the face at 60-80 px, in the game, before accepting the head paint.** At 1000 px he was calm. At 4 m the brow, the socket
+  shadow and the lash line melted into one slanting dark bar and all nine looks scowled. Have Astra render every look at
+  70 px beside the master at the same height, and compare with the old model's head in the same game shot.
+- **Ask for two brow versions, not one corrected number.** "30-35 % less high, inner ends up" overshot to thin, worried brows.
+  Two versions between the last two, tried in the game, settled it in one round. The inner end is level with the brow's middle:
+  lower scowls, higher worries.
+- **Grade the face from the raw paint and keep its detail.** Smoothing the skin turned a good Meshy face into plastic. Gate: at
+  least 85 % of the raw map's high-frequency energy on cheek, nose, temple and lower lid.
+- **Blend dyed hair over the finished skin colour, with the mask as alpha.** A blend through neutral grey left a pale rim round beards
+  and hairlines in every look. Include the tuft under the lip and the moustache's lower edge in the mask.
+- **Measure a candidate in the game without installing it:** `mm7_m352_astra/review/inputs/test_candidate.sh <run> [glb]` cooks it
+  into a hard-linked copy of `assets_dev` under `output/` and runs all looks, LODs, the fight and the head turns there.
+- **The lead can cause faults too.** Narrow hair tips and front shoulder locks, asked for in a review, became spikes and straps.
+  Check a correction against the sprite and the masters before sending it.
+
+### Added by the sorcerer (`mm6_sor1_astra/`, Sorcerer A/B/C, 2026-12-19)
+
+- **Paint warm colours 0.12-0.20 more saturated than they should look.** The game's morning light is cool: gold at saturation 0.50
+  read as straw, skin at 0.32 as grey. In the game aim at gold 0.62-0.72 (hue 36-42°) and skin 0.40-0.46 (hue 18-23°).
+- **Gold with fine lengthwise lines reads as wood.** Broad reflections, a light edge and dark gaps make it metal.
+- **Gate the tip of a stiff wing or crest, not only its root.** The shoulder wings passed the root gate and hung backwards in
+  the air in the strike. Limit the tip's direction against Standing, in the chest's frame.
+- **Gate poses on time too.** A strike that stood still overhead and a death that knelt for 0.6 s passed every contact check.
+- **Choose the look limits by eye.** Zero contact allowed only ±15° against the high collar; at ±40° with little downward pitch
+  the beard simply settles into it, and he still looks at the party.
+- **`gait_gate.py` needs `--candidate <export>` after the install as well.** On the cooked file alone it prints only the targets
+  and exits 0: no "measured" lines means nothing was checked.
+- **An open coat needs an inner robe.** From the party's eye height within 4 m one looks through the slit and under the back hem
+  at bright ground, and it reads as a hole (the user saw it at once). Judge slits at 0.9-1.6 m looking down, against a bright
+  floor, and gate them with rays from the eye (`review/STAGE6_REPORT.md`).
+- **Look who else attaches the old props** (`grep` in `assets_dev`, layers included) before reusing a file name.
+
+### Added by the Warlock (`mm7_m426_astra/`, Warlock A/B/C, 2026-12-19)
+
+- **Gate the faces of the lower levels.** Mean colour and silhouette gates passed while LOD1, which the game shows from about 5 m, had a snarling mouth. Compare each
+  level's face with LOD0 in the same pose and light (450, 300, 180 px), forbid collapses across UV borders in the face, and check every triangle's texture lookup against LOD0.
+- **Gate the feet in attack and cast, not only in walks.** The strike stood on tiptoe with both feet for half a second and passed floor and contact checks.
+  `review/inputs/lead_feet_probe.py <glb>` prints sole angles and "both heels up" per clip.
+- **Measure head height and neck against master and sprite before the rig** (crown to chin, chin to collar, as shares of the body). A head 7 % too small made her hulking; scaling it about the
+  crown after the UV freeze still worked, UVs and weights kept.
+- **Let rendered pictures choose the far collapses.** `scripts/sequence6.py`, `select6.py` and `screen6.cpp` render the textured figure in ten poses and six views and drop every collapse that changes
+  the picture beyond the gate. Result 2,500 / 1,014; a robed, cloaked body with a visible lining could not go to 1,900 / 800. This is not the shared `decimate_tex.py` (LOD0 only, see `LOD_PLAYBOOK.md`).
+- **A reach target makes the worker lengthen the weapon.** Fix the weapon's length in the same gate.
+- **The MM9 Lich King fits a wand carrier** for attack and cast, mirrored for a left-handed one. Run and death came from Ebora, the walk
+  from a 57 / 43 % blend of Ebora and the Evil Sorcerer.
+
+### Added by the druidess (`mm6_dru1_astra/`, Druidess A/B/C, 2026-12-19)
+
+- **Judge a cloak from the front, in the game, before the UV freeze.** Painted folds on a smooth sheet passed every gate and looked like
+  a flat board behind the legs. Model the folds (here seven, 16-20 mm deep at the waist, 36-41 mm at the hem), a rolled front edge and
+  the lining's own folds.
+- **A thin strip between two cloth layers gives dark dots.** The narrow return behind the rolled edge had grazing normals and took
+  foreign colour from the mips: single black pixels in a row, in the game only at some distances. Give the roll and the return one flat dye patch, a flat
+  normal map and smooth vertex normals. Padding a chart may only write texels outside it: the first repair also changed texels inside,
+  which gave the edge a saw-tooth pattern.
+- **A pixel test for dots does not see a pattern.** The repair passed 180 views and left saw-tooth shading along the edge. Also gate
+  evenness along the edge, and let the older version fail or pass the same test to prove that it measures something.
+- **Look at each repair enlarged beside the version before it,** not only at the place that was sent back.
+- **The MM9 Evil Sorcerer fits an unarmed caster** for attack and cast (chosen from six auditions).
+- **Before the install, stand the model beside pfem in the game** (`lead_ingame.py --ids <a>,595,<b>`), from the front at about 2 m. The
+  user rejected a version that had passed every gate: crooked elbows, weak chin and mouth, flat chest. It had been compared only with
+  the old model and the sprite.
+- **A modelled face that still looks like a doll after two rounds: transplant pfem's whole face** (mesh, paint, normals), then
+  make it another person with small, broad changes (length, jaw, brows, eye colour, expression). Ratio gates on mouth and cheek width
+  made the face worse; if ratios are measured, use the pupil distance as the unit.
+- **Long front hair can hide the bust.** Shorter locks and scale rows that follow the form showed it from the front.
+- **After a transplant or a shortened lock, look for straight seams** in hair, throat and forehead at 5x in the game.
+- **Check LOD2 and LOD3 faces after every change to the head paint,** beside the version before. The seam repair washed out the far
+  eyes although its step gates passed; LOD2 starts at 200 px body height, which is how the party first sees a creature.
 
 ## Cost (pfem)
 

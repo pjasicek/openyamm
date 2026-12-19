@@ -45186,7 +45186,7 @@ msgstr ""
 "Вокруг рушится каменная кладка, воздух наполняется пылью. Вы все решаете сохранять спокойствие и организованно направиться к ближайшему выходу."
 
 # imported from xeen-ru-0.10.po
-#: assets_dev/worlds/xeen/world.yml:164
+#: assets_dev/worlds/xeen/world.yml:174
 msgid ""
 "Sheltem is gone, and Corak with him. At the Pharaoh's shrine the Scepter and the Cube woke the Ancients' last design: the Cloudside and the Darkside are one land under one sky. Prince Roland and Queen Kalindra are wed above the clouds, and the people of Xeen will long tell of the adventurers who made their world whole."
 msgstr ""

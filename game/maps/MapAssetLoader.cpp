@@ -1,4 +1,5 @@
 #include "game/render/WaterCoverage.h"
+#include "engine/PumpedTask.h"
 #include "game/data/ActorNameResolver.h"
 #include "game/events/EvtEnums.h"
 #include "game/FaceEnums.h"
@@ -4614,7 +4615,10 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
             {
                 OutdoorSceneYmlLoader sceneLoader = {};
                 std::string sceneError;
-                std::optional<OutdoorSceneData> sceneData = sceneLoader.loadFromText(*sceneText, sceneError);
+                std::optional<OutdoorSceneData> sceneData = Engine::runPumped(progressPump, [&]()
+                {
+                    return sceneLoader.loadFromText(*sceneText, sceneError);
+                });
 
                 if (!sceneData)
                 {
@@ -4854,6 +4858,11 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                 assetInfo.outdoorMapData->noTerrain = (mapExtraBitsRaw & EnvironmentFlagNoTerrain) != 0;
             }
 
+            if (pSharedCache != nullptr && pSharedCache->commonSpriteFrameTableLoading.valid())
+            {
+                Engine::waitPumped(progressPump, pSharedCache->commonSpriteFrameTableLoading);
+            }
+
             if (loadActorPreviews)
             {
                 assetInfo.outdoorActorPreviewBillboardSet =
@@ -5053,7 +5062,10 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
             {
                 IndoorSceneYmlLoader sceneLoader = {};
                 std::string sceneError;
-                std::optional<IndoorSceneData> sceneData = sceneLoader.loadFromText(*sceneText, sceneError);
+                std::optional<IndoorSceneData> sceneData = Engine::runPumped(progressPump, [&]()
+                {
+                    return sceneLoader.loadFromText(*sceneText, sceneError);
+                });
 
                 if (!sceneData)
                 {
@@ -5228,6 +5240,11 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                     progressPump
                 );
                 logStageComplete("indoor textures built");
+            }
+
+            if (pSharedCache != nullptr && pSharedCache->commonSpriteFrameTableLoading.valid())
+            {
+                Engine::waitPumped(progressPump, pSharedCache->commonSpriteFrameTableLoading);
             }
 
             if (loadDecorationBillboards)

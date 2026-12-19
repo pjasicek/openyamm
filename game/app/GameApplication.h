@@ -37,6 +37,7 @@
 #include "game/maps/SaveGame.h"
 #include "game/scene/IMapSceneRuntime.h"
 #include "game/ui/screens/LoadGameScreen.h"
+#include "game/ui/LoadingProgress.h"
 #include "game/ui/screens/LoadingOverlayScreen.h"
 
 #include <array>
@@ -229,13 +230,11 @@ private:
     void synchronizeSessionFromRuntime();
     void synchronizeActiveReputationToParty();
     bool loadCurrentSessionMap(
-        bool initializeView,
-        const std::function<void(int)> &progressCallback = {});
+        bool initializeView);
     // loadCurrentSessionMap for the same game going on (a map move, the defeat's respawn): the item on the cursor
     // belongs to the party and stays on it, as in the originals; the map's views clear the UI state on the way.
     bool loadCurrentSessionMapKeepingHeldItem(
-        bool initializeView,
-        const std::function<void(int)> &progressCallback = {});
+        bool initializeView);
     bool activateWorldForMap(const MapStatsEntry &map);
     bool activateWorldForMapFileName(const std::string &mapFileName);
     bool applyCurrentSessionToRuntime(bool initializeView);
@@ -347,8 +346,11 @@ private:
     std::vector<std::string> loadingPagesForMap(const std::string &mapFileName, bool includeFallbackPages,
         std::unordered_map<std::string, std::vector<WorldLoadingLayer>> &animations);
     void drawLoadingOverlay();
-    uint32_t renderLoadingOverlayProgress(int progressPercent);
+    // A loading stage ended (LoadingProgress.h): draws a frame of the overlay.
+    void reachLoadingProgress(float fraction);
+    uint32_t renderLoadingOverlayFrame();
     void prepareGameplayRendering();
+    // Called often by the work of a load: draws the overlay's next frame when it is due.
     void pumpLoadingOverlayAnimation();
     void completeLoadingOverlay();
     void cancelLoadingOverlay();
@@ -575,7 +577,12 @@ private:
     LoadingOverlayScreen::Presentation m_loadingOverlayPresentation = LoadingOverlayScreen::Presentation::Fullscreen;
     bool m_loadingOverlayActive = false;
     bool m_loadingOverlayReadyToDismiss = false;
-    int m_loadingOverlayCurrentProgressPercent = 0;
+    // True while the warm render's own views are being filled: no frame may be submitted then.
+    bool m_loadingOverlayPumpHeld = false;
+    LoadingProgress m_loadingProgress;
+    // How long this session's last load took, the next one's expectation.
+    double m_expectedLoadSeconds = 3.0;
+    uint64_t m_loadingOverlayLastFrameNanoseconds = 0;
     uint64_t m_loadingOverlayNextAnimationFrameTick = 0;
     bool m_mainMenuChildScreensPrepared = false;
     // The Settings section the menu last showed; kept for the session only.

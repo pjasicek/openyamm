@@ -12,7 +12,7 @@ msgid ""
 "Your party has already completed this quest. Eligible companions are promoted to {class}."
 msgstr "파티는 이미 이 퀘스트를 완료했습니다. 자격이 되는 동료들은 {class}(으)로 승급됩니다."
 
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:369
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:370
 msgid ""
 "Though your rise to high priest status was almost unseemly quick, I have never seen finer high priests in all my years.\n"
 "I am grateful for all you've done for myself and for Enroth."
@@ -20,20 +20,20 @@ msgstr ""
 "고위 사제의 지위에 오른 속도가 거의 민망할 정도로 빨랐지만, 평생을 살아오며 여러분보다 훌륭한 고위 사제는 본 적이 없습니다.\n"
 "저와 엔로스를 위해 해 주신 모든 일에 감사드립니다."
 
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:390
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:391
 msgid "Hmm..."
 msgstr "흠..."
 
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:431
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:432
 msgid ""
 "My favorite wine is the stuff they give you for winning at the circus."
 msgstr "제가 가장 좋아하는 포도주는 서커스에서 우승하면 상품으로 주는 술입니다."
 
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:450
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:451
 msgid "Hurray!"
 msgstr "만세!"
 
-#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:470
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:471
 msgid "Excellent specimen!"
 msgstr "훌륭한 표본이군요!"
 
@@ -1905,7 +1905,7 @@ msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글�
 msgid "New Sorpigal guard hostility fixup"
 msgstr "뉴 소르피갈 경비병 적대 상태 보정"
 
-#: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:41 assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:43
+#: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:35 assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:37
 msgid "Dimensional Travel"
 msgstr "차원 이동"
 
@@ -2571,7 +2571,7 @@ msgstr "카운터"
 msgid "Desk"
 msgstr "책상"
 
-#: assets_dev/worlds/mm6/world.yml:28
+#: assets_dev/worlds/mm6/world.yml:41
 msgid ""
 "The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
 msgstr ""

@@ -2407,6 +2407,12 @@ OutdoorGameView::~OutdoorGameView()
     shutdown();
 }
 
+void OutdoorGameView::setLoadingPump(std::function<void()> pump)
+{
+    m_worldFxSystem.setLoadingPump(pump);
+    m_loadingPump = std::move(pump);
+}
+
 void OutdoorGameView::setCameraEyeHeight(float eyeHeight)
 {
     m_cameraEyeHeight = eyeHeight;
@@ -2511,6 +2517,10 @@ bool OutdoorGameView::initialize(
     GameplayScreenRuntime &screenRuntime = m_gameSession.gameplayScreenRuntime();
     EventRuntimeState *pMutableEventRuntimeState = m_pOutdoorWorldRuntime->eventRuntimeState();
     timingLogger.stage("view state assigned");
+    if (m_loadingPump)
+    {
+        m_loadingPump();
+    }
 
     const EventRuntimeState *pEventRuntimeState = pMutableEventRuntimeState;
     screenRuntime.resetOverlayInteractionState(
@@ -2524,8 +2534,13 @@ bool OutdoorGameView::initialize(
                         ? m_pOutdoorPartyRuntime->party().members().size()
                         : 0,
                 .initializeHouseVideoPlayer = true,
+                .loadingPump = m_loadingPump,
             });
     timingLogger.stage("shared ui runtime initialized");
+    if (m_loadingPump)
+    {
+        m_loadingPump();
+    }
 
     OutdoorInteractionController::rebuildInteractiveDecorationBindings(*this);
     timingLogger.stage("interactive decoration bindings rebuilt");
@@ -2590,10 +2605,18 @@ bool OutdoorGameView::initialize(
         return false;
     }
     timingLogger.stage("world render resources initialized");
+    if (m_loadingPump)
+    {
+        m_loadingPump();
+    }
 
     timingLogger.beginStage("billboard resources initialization");
     OutdoorBillboardRenderer::initializeBillboardResources(*this);
     timingLogger.stage("billboard resources initialized");
+    if (m_loadingPump)
+    {
+        m_loadingPump();
+    }
 
     if (m_gameSettings.waitForLevelSprites)
     {
@@ -2667,6 +2690,10 @@ bool OutdoorGameView::initialize(
     m_secretPulseParamsUniformHandle = bgfx::createUniform("u_secretPulseParams", bgfx::UniformType::Vec4);
     m_bmodelTextureLayerUniformHandle = bgfx::createUniform("u_bmodelTextureLayer", bgfx::UniformType::Vec4);
     timingLogger.stage("outdoor uniforms created");
+    if (m_loadingPump)
+    {
+        m_loadingPump();
+    }
 
     constexpr bool requireTerrainResources = true;
 

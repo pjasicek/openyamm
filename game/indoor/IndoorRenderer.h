@@ -90,6 +90,14 @@ public:
     IndoorRenderer(const IndoorRenderer &) = delete;
     IndoorRenderer &operator=(const IndoorRenderer &) = delete;
 
+    // Called between the steps of initialize, to keep the loading screen moving.
+    void setLoadingPump(std::function<void()> pump);
+    const std::function<void()> &loadingPump() const
+    {
+        return m_loadingPump;
+    }
+    // Scatters the terrain's grass and loads its art, once; the first frame that draws it does so otherwise.
+    void ensureTerrainGrass();
     bool initialize(
         const Engine::AssetFileSystem *pAssetFileSystem,
         Engine::AssetScaleTier assetScaleTier,
@@ -549,7 +557,6 @@ private:
     void applyTerrainVertices(size_t faceIndex, std::vector<TexturedVertex> &vertices) const;
     // Grass over the terrain (scene `terrain: {grass}`): scattered on first use from the terrain faces and the grass
     // layers' density, drawn into viewId with the open sky's daylight and haze (settings: terrain decorations).
-    void ensureTerrainGrass();
     // The terrain faces as triangles, each with the smooth ground normal at its face's centre.
     std::vector<TerrainDecorationSurfaceTriangle> terrainSurfaceTriangles() const;
     // The low bushes placed with the grass: their dissolve by distance and the open sky's light.
@@ -1155,6 +1162,7 @@ private:
     bgfx::UniformHandle m_worldClipPlaneUniform = BGFX_INVALID_HANDLE;
     std::vector<IndoorTextureHandle> m_indoorTextureHandles;
     SpriteAtlasCache &m_spriteAtlasCache;
+    std::function<void()> m_loadingPump;
     NativeSpriteTextureCache &m_nativeSpriteCache;
     std::deque<BillboardTextureHandle> m_billboardTextureHandles;
     std::unordered_map<BillboardTextureLookupKey, size_t, BillboardTextureLookupKeyHash>

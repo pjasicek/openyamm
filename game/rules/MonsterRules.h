@@ -312,7 +312,8 @@ public:
     // Both rulesets update hatching, auras and regeneration here when bosses are enabled.
     virtual void updateMonsters(IGameplayWorldRuntime &world, float deltaSeconds) const;
     // The map's clearing progress the HUD's progress bar shows (MAW: the slain share against its threshold, the
-    // revival mark, dimension runs and the Endless Arena). Standard: none, so no bar.
+    // revival mark, dimension runs and the Endless Arena). Standard: the slain share against MAW's threshold, no reward
+    // beyond the gather key's loot-all on a cleared map; the Interface setting Map progress bar hides its bar.
     virtual std::optional<RulesetMapProgress> mapProgress(const IGameplayWorldRuntime &world) const;
     // Whether a monster of the map counts toward its clearing (MAW: not those a world's balance file leaves out, as
     // MM9's sea monsters). Standard: every one.

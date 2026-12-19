@@ -681,6 +681,11 @@ void MainMenuScreen::drawHome()
         {
             quit();
         }
+        if (m_committed.quickGodLich && m_actions.quickGodLich && action("MainMenuQuickGodLichButton")
+            && !m_actions.quickGodLich())
+        {
+            m_status = Engine::tr("The game's log file, openyamm.log, says why.");
+        }
         drawUpdates();
     }
     if (!m_status.empty())

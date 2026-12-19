@@ -130,7 +130,8 @@ bool EffectResourceLibrary::load(
     const std::string &bindingManifestPath,
     const std::vector<std::shared_ptr<const EffectDefinition>> &definitions,
     std::string &error,
-    Engine::ModelAssetCache *pModelAssets)
+    Engine::ModelAssetCache *pModelAssets,
+    const std::function<void()> &pump)
 {
     try
     {
@@ -142,6 +143,10 @@ bool EffectResourceLibrary::load(
             {
                 error = "repeated effect resource import: " + path;
                 return false;
+            }
+            if (pump)
+            {
+                pump();
             }
             const std::optional<std::string> text = assetFileSystem.readTextFile(path);
             if (!text)
@@ -239,6 +244,10 @@ bool EffectResourceLibrary::load(
         }
         for (const std::string &spriteId : requiredSprites)
         {
+            if (pump)
+            {
+                pump();
+            }
             EffectSpriteResource sprite;
             if (!loadSprite(assetFileSystem, spriteId, assetPaths, sprite, error))
             {
@@ -270,6 +279,10 @@ bool EffectResourceLibrary::load(
         std::unordered_map<std::string, std::shared_ptr<const Engine::ModelAsset>> models;
         for (const std::string &modelId : requiredModels)
         {
+            if (pump)
+            {
+                pump();
+            }
             const auto modelIterator = assetPaths.find(modelId);
             if (modelIterator == assetPaths.end())
             {

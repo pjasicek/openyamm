@@ -2,6 +2,7 @@
 
 #include "game/fx/EffectDefinition.h"
 
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
@@ -42,7 +43,8 @@ public:
         const std::string &bindingManifestPath,
         const std::vector<std::shared_ptr<const EffectDefinition>> &definitions,
         std::string &error,
-        Engine::ModelAssetCache *pModelAssets = nullptr);
+        Engine::ModelAssetCache *pModelAssets = nullptr,
+        const std::function<void()> &pump = {});
     void clear();
 
     const EffectSpriteResource *findSprite(const std::string &id) const;

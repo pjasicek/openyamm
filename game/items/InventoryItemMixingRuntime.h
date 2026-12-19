@@ -85,5 +85,15 @@ public:
         const MergedPotionSettingTable &potionSettingTable,
         const MergedReagentSettingTable &reagentSettingTable,
         const PotionNoteTable *pPotionNoteTable = nullptr);
+
+    // Pours a held potion that works on equipment (Harden Item, the weapon potions, Recharge Item) onto a worn item, as
+    // the original games do on the paper doll. Not handled for any other held item.
+    static InventoryItemMixResult tryApplyHeldItemToEquippedItem(
+        Party &party,
+        size_t memberIndex,
+        const InventoryItem &heldItem,
+        EquipmentSlot slot,
+        const ItemTable &itemTable,
+        const MergedPotionSettingTable &potionSettingTable);
 };
 }

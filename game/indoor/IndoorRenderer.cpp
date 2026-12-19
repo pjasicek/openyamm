@@ -1,4 +1,5 @@
 #include "game/render/RuntimeShader.h"
+#include "engine/PumpedTask.h"
 #include "engine/Localization.h"
 #include "game/rules/GameRules.h"
 #include "game/render/BackFaceCullState.h"
@@ -2712,6 +2713,12 @@ IndoorRenderer::~IndoorRenderer()
     shutdown();
 }
 
+void IndoorRenderer::setLoadingPump(std::function<void()> pump)
+{
+    m_worldFxSystem.setLoadingPump(pump);
+    m_loadingPump = std::move(pump);
+}
+
 bool IndoorRenderer::initialize(
     const Engine::AssetFileSystem *pAssetFileSystem,
     Engine::AssetScaleTier assetScaleTier,
@@ -2820,7 +2827,7 @@ bool IndoorRenderer::initialize(
                 return findIndoorDecorationWall(*m_pIndoorMapData, billboard.x, billboard.y, billboard.z, height);
             };
         if (!m_decorationModels.load(*pAssetFileSystem, map.worldId, map.fileName, *m_indoorDecorationBillboardSet,
-                error, wallFinder))
+                error, wallFinder, m_loadingPump))
         {
             std::cerr << "IndoorRenderer: decoration models failed to load: " << error << '\n';
             m_decorationModels.clear();
@@ -2828,6 +2835,10 @@ bool IndoorRenderer::initialize(
     }
     m_indoorActorPreviewBillboardSet = indoorActorPreviewBillboardSet;
     m_indoorSpriteObjectBillboardSet = indoorSpriteObjectBillboardSet;
+    if (m_loadingPump)
+    {
+        m_loadingPump();
+    }
     rebuildIndoorRenderMemberships();
     m_indoorLightingRuntime.rebuildStaticCache(
         indoorMapData,
@@ -3045,6 +3056,10 @@ bool IndoorRenderer::initialize(
         std::vector<OutdoorBitmapTexture>().swap(m_indoorSpriteObjectBillboardSet->textures);
     }
 
+    if (m_loadingPump)
+    {
+        m_loadingPump();
+    }
     m_faceCount = static_cast<uint32_t>(indoorMapData.faces.size());
     m_programHandle = loadProgram("vs_cubes", "fs_cubes");
     m_texturedProgramHandle = loadProgram("vs_shadowmaps_texture", "fs_shadowmaps_texture");
@@ -3080,6 +3095,10 @@ bool IndoorRenderer::initialize(
         {
             for (const IndoorBakedLightingPage &page : pages)
             {
+                if (m_loadingPump)
+                {
+                    m_loadingPump();
+                }
                 const std::vector<uint32_t> pixels = page.decodePixels();
                 const bgfx::TextureHandle handle = createBgraTexture2D(uint16_t(page.width), uint16_t(page.height),
                     reinterpret_cast<const uint8_t *>(pixels.data()), uint32_t(pixels.size() * sizeof(uint32_t)),
@@ -3225,6 +3244,10 @@ bool IndoorRenderer::initialize(
             std::cerr << "IndoorRenderer: terrain drawn textured: " << terrainError << '\n';
             destroyTerrainResources();
         }
+    }
+    if (m_loadingPump)
+    {
+        m_loadingPump();
     }
     m_billboardProgramHandle = loadProgram("vs_outdoor_billboard_lit", "fs_outdoor_billboard_lit");
     if (!m_spriteAtlasCache.hasProgram())
@@ -12130,16 +12153,19 @@ bool IndoorRenderer::initializeTerrain(const Engine::AssetFileSystem &assets, co
         return false;
     }
     std::vector<std::string> errors(tasks.size());
-    Engine::parallelFor(tasks.size(), [&tasks, &errors](size_t index)
+    Engine::runPumped(m_loadingPump, [&tasks, &errors]()
     {
-        try
+        Engine::parallelFor(tasks.size(), [&tasks, &errors](size_t index)
         {
-            tasks[index](errors[index]);
-        }
-        catch (const std::exception &exception)
-        {
-            errors[index] = exception.what();
-        }
+            try
+            {
+                tasks[index](errors[index]);
+            }
+            catch (const std::exception &exception)
+            {
+                errors[index] = exception.what();
+            }
+        });
     });
     for (const std::string &taskError : errors)
     {
@@ -12163,13 +12189,17 @@ bool IndoorRenderer::initializeTerrain(const Engine::AssetFileSystem &assets, co
             m_terrainFaceMask[faceIndex] = 1;
         }
     }
-    m_terrainSurface.build(indoorMapData, m_renderVertices, m_terrainFaceMask);
-    m_terrainMeadow = buildTerrainSurfaceMeadow(terrainSurfaceTriangles(), [&indoorMapData](float x, float y, float z)
+    Engine::runPumped(m_loadingPump, [this, &indoorMapData, &config]()
     {
-        return indoorLiquidOver(indoorMapData, x, y, z);
+        m_terrainSurface.build(indoorMapData, m_renderVertices, m_terrainFaceMask);
+        m_terrainMeadow = buildTerrainSurfaceMeadow(terrainSurfaceTriangles(),
+            [&indoorMapData](float x, float y, float z)
+        {
+            return indoorLiquidOver(indoorMapData, x, y, z);
+        });
+        // The weight bits serve only the single-material split.
+        markSingleMaterialTerrainFaces(indoorMapData, *config);
     });
-    // The weight bits serve only the single-material split.
-    markSingleMaterialTerrainFaces(indoorMapData, *config);
     m_terrainMaterials.releaseWeightLayers();
     // The grass's density: the weights of the layers with a meadow strength (grass, grass patches), times it.
     m_grassConfigPath = terrain.grass;
@@ -12459,7 +12489,10 @@ void IndoorRenderer::ensureTerrainGrass()
         return indoorLiquidOver(map, x, y, z);
     };
     surface.pMeadow = &m_terrainMeadow;
-    TerrainDecorationPlacement placement = scatterTerrainDecorationsOnSurface(surface, *config);
+    TerrainDecorationPlacement placement = Engine::runPumped(m_loadingPump, [&surface, &config]()
+    {
+        return scatterTerrainDecorationsOnSurface(surface, *config);
+    });
     std::string bushError;
     if (!m_terrainBushes.load(*m_pAssetFileSystem, config->bushes, placement.bushes, bushError))
     {
@@ -12978,6 +13011,10 @@ bool IndoorRenderer::rebuildAllTexturedBatches(uint64_t &texturedBuildNanosecond
     size_t terrainVertexCount = 0;
     for (size_t faceIndex = 0; faceIndex < m_pIndoorMapData->faces.size(); ++faceIndex)
     {
+        if (m_loadingPump)
+        {
+            m_loadingPump();
+        }
         const IndoorFace &face = m_pIndoorMapData->faces[faceIndex];
         const std::string textureName = resolveFaceTextureName(faceIndex, face, eventRuntimeState);
         // A translucent face (devdocs/INDOOR_TRANSLUCENT_FACES.md) may be a portal; a map without any skips the lookup.

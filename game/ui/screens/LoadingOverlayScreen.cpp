@@ -20,7 +20,6 @@ constexpr float ProgressBarX = 173.0f;
 constexpr float ProgressBarY = 459.0f;
 constexpr float ProgressBarWidth = 299.0f;
 constexpr float ProgressBarHeight = 14.0f;
-constexpr int ProgressStepPercent = 5;
 constexpr int ProgressStepCount = 20;
 constexpr float LoadingHourglassSpeed = 4.0f;
 }
@@ -96,9 +95,9 @@ void LoadingOverlayScreen::setBackgroundTextureName(const std::string &textureNa
     m_backgroundTextureName = textureName;
 }
 
-void LoadingOverlayScreen::setProgressPercent(int progressPercent)
+void LoadingOverlayScreen::setProgress(float progress)
 {
-    m_progressPercent = std::clamp(progressPercent, 0, 100);
+    m_progress = std::clamp(progress, 0.0f, 1.0f);
 }
 
 void LoadingOverlayScreen::setProgressLayers(const std::vector<WorldLoadingLayer> &layers)
@@ -146,7 +145,7 @@ void LoadingOverlayScreen::drawTransition()
     drawSolidRect(track, 0xff556975u);
     const Rect inside{track.x + line, track.y + line, track.width - 2 * line, track.height - 2 * line};
     drawSolidRect(inside, 0xff111813u);
-    const float filledWidth = inside.width * float(m_progressPercent) / 100.0f;
+    const float filledWidth = inside.width * m_progress;
     if (filledWidth > 0)
     {
         drawSolidRect({inside.x, inside.y, filledWidth, inside.height}, 0xff3134cfu);
@@ -191,14 +190,12 @@ void LoadingOverlayScreen::drawScreen(float deltaSeconds)
             std::round(viewportHeight)
         });
 
-    const int filledSteps = m_progressPercent >= 100
-        ? ProgressStepCount
-        : std::clamp(m_progressPercent / ProgressStepPercent, 0, ProgressStepCount - 1);
-
     if (!m_progressLayers.empty())
     {
         // Layer art is made at its page's resolution, whatever that is: scale it as the page is scaled.
         const std::optional<TextureSize> pageSize = textureSize(m_backgroundTextureName);
+        const float steps = m_progress * float(ProgressStepCount);
+        const int filledSteps = int(steps);
         const float layerScale = pageSize && pageSize->width > 0.0f
             ? viewportWidth / pageSize->width : baseScale;
         for (const WorldLoadingLayer &layer : m_progressLayers)
@@ -209,7 +206,7 @@ void LoadingOverlayScreen::drawScreen(float deltaSeconds)
                 continue;
             }
             const float travel = layer.travels
-                ? float(filledSteps - layer.firstStep) / float(layer.lastStep - layer.firstStep) : 0.0f;
+                ? std::min((steps - float(layer.firstStep)) / float(layer.lastStep - layer.firstStep), 1.0f) : 0.0f;
             const float x = layer.x + (layer.toX - layer.x) * travel;
             const float y = layer.y + (layer.toY - layer.y) * travel;
             drawTexture(layer.texture, Rect{
@@ -221,13 +218,12 @@ void LoadingOverlayScreen::drawScreen(float deltaSeconds)
         return;
     }
 
-    if (filledSteps <= 0)
+    if (m_progress <= 0.0f)
     {
         return;
     }
 
-    const float fillFraction = static_cast<float>(filledSteps) / static_cast<float>(ProgressStepCount);
-    const float filledWidth = ProgressBarWidth * fillFraction;
+    const float filledWidth = ProgressBarWidth * m_progress;
     const Rect destinationRect = {
         std::round(viewportX + ProgressBarX * baseScale),
         std::round(viewportY + ProgressBarY * baseScale),

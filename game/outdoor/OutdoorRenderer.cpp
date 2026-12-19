@@ -1,4 +1,5 @@
 #include "game/render/RuntimeShader.h"
+#include "engine/PumpedTask.h"
 #include "game/render/CinematicGrading.h"
 #include "game/outdoor/OutdoorRenderer.h"
 
@@ -3049,6 +3050,11 @@ void OutdoorRenderer::createBModelTextureBatches(
 
     for (const OutdoorBitmapTexture &texture : outdoorBModelTextureSet->textures)
     {
+        if (view.m_loadingPump)
+        {
+            view.m_loadingPump();
+        }
+
         OutdoorGameView::BModelTextureAnimationHandle animationHandle = {};
         animationHandle.textureName = toLowerCopy(texture.textureName);
         animationHandle.liquid = texture.liquid;
@@ -3405,10 +3411,12 @@ void OutdoorRenderer::ensureTerrainDecorations(OutdoorGameView &view, const Outd
     }
 
     // Plants stand on the drawn ground: the materials terrain's smoothed surface.
-    TerrainDecorationPlacement placement = scatterTerrainDecorations(outdoorMapData,
-        *view.m_terrainDecorationTileNames, *config,
-        view.m_terrainMaterials.ready() ? view.m_terrainMaterials.smoothing() : 0.0f,
-        view.m_terrainMaterials.propYield());
+    TerrainDecorationPlacement placement = Engine::runPumped(view.m_loadingPump, [&]()
+    {
+        return scatterTerrainDecorations(outdoorMapData, *view.m_terrainDecorationTileNames, *config,
+            view.m_terrainMaterials.ready() ? view.m_terrainMaterials.smoothing() : 0.0f,
+            view.m_terrainMaterials.propYield());
+    });
     if (!view.m_terrainBushes.load(*view.m_pAssetFileSystem, config->bushes, placement.bushes, error))
     {
         std::cerr << "Terrain bushes: " << error << '\n';
@@ -3464,7 +3472,7 @@ bool OutdoorRenderer::ensureTerrainMaterials(OutdoorGameView &view)
             loadProgramHandle(vertex.c_str(), shadowFragment.c_str()),
             loadProgramHandle(vertex.c_str(), singleFragment.c_str()),
             loadProgramHandle(vertex.c_str(), singleShadowFragment.c_str()),
-            loadProgramHandle(vertex.c_str(), depth.c_str()), error))
+            loadProgramHandle(vertex.c_str(), depth.c_str()), error, view.m_loadingPump))
     {
         std::cerr << "Terrain materials unavailable for " << map.fileName << ": " << error << '\n';
         return false;
@@ -3498,7 +3506,8 @@ void OutdoorRenderer::ensureDecorationModels(OutdoorGameView &view)
     view.m_decorationModelsInitializationAttempted = true;
     std::string error;
     if (!view.m_decorationModels.load(*view.m_pAssetFileSystem, view.m_pOutdoorMapData->worldId,
-            view.m_pOutdoorMapData->fileName, *view.m_outdoorDecorationBillboardSet, error))
+            view.m_pOutdoorMapData->fileName, *view.m_outdoorDecorationBillboardSet, error, {},
+            view.m_loadingPump))
     {
         std::cerr << "Decoration models failed to load: " << error << '\n';
         view.m_decorationModels.clear();
@@ -3751,12 +3760,24 @@ bool OutdoorRenderer::initializeWorldRenderResources(
         view.m_terrainDecorationTileNames = tileNames;
         view.m_terrainMaterialTiles = outdoorTerrainTiles->tiles;
     }
+    if (view.m_loadingPump)
+    {
+        view.m_loadingPump();
+    }
+
     if (!outdoorMapData.noTerrain && !ensureTerrainMaterials(view))
     {
         return false;
     }
+    if (view.m_loadingPump)
+    {
+        view.m_loadingPump();
+    }
     ensureTerrainDecorations(view, outdoorMapData);
-
+    if (view.m_loadingPump)
+    {
+        view.m_loadingPump();
+    }
 
     if (renderTerrain && (vertices.empty() || indices.empty()))
     {
@@ -3838,6 +3859,11 @@ bool OutdoorRenderer::initializeWorldRenderResources(
                 ++view.m_bmodelFaceCount;
             }
         }
+    }
+
+    if (view.m_loadingPump)
+    {
+        view.m_loadingPump();
     }
 
     view.m_programHandle = loadProgramHandle("vs_cubes", "fs_cubes");
@@ -3953,7 +3979,16 @@ bool OutdoorRenderer::initializeWorldRenderResources(
     }
 
 
+    if (view.m_loadingPump)
+    {
+        view.m_loadingPump();
+    }
+
     createBModelTextureBatches(view, outdoorMapData, outdoorBModelTextureSet);
+    if (view.m_loadingPump)
+    {
+        view.m_loadingPump();
+    }
     ensureBloodSplatTexture(view);
 
     return true;

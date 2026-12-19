@@ -673,6 +673,11 @@ bool filterIndoorRuntimeToUniqueActor(
     return true;
 }
 
+double loadingClockSeconds()
+{
+    return double(SDL_GetTicksNS()) / 1000000000.0;
+}
+
 bool mapLoadTimingEnabled()
 {
     const char *pValue = std::getenv("OPENYAMM_MAP_LOAD_TIMING");
@@ -1373,6 +1378,8 @@ constexpr const char *DefaultStartupMapFile = "out01.odm";
 constexpr int MainMenuMusicTrack = 14;
 constexpr int LoadingOverlayBackgroundCount = 5;
 constexpr uint32_t DungeonTransitionOverlayFrameMilliseconds = 16;
+// Two display frames at 60 Hz: the previous frame has been shown by then, so a frame of the bar never waits for VSync.
+constexpr uint32_t LoadingBarFrameMilliseconds = 33;
 constexpr uint32_t BronzeRingItemId = 137;
 constexpr uint32_t GoldRingItemId = 138;
 constexpr uint32_t PotionBottleItemId = 220;
@@ -2949,12 +2956,6 @@ std::optional<size_t> chooseRandomActablePartyMember(const Party &party)
     static thread_local std::mt19937 rng(std::random_device{}());
     std::uniform_int_distribution<size_t> distribution(0, actableMemberIndices.size() - 1);
     return actableMemberIndices[distribution(rng)];
-}
-
-int remapLoadingProgress(int localProgress, int startProgress, int endProgress)
-{
-    const int clampedLocal = std::clamp(localProgress, 0, 100);
-    return startProgress + (endProgress - startProgress) * clampedLocal / 100;
 }
 
 float mapMoveHeadingDegreesToYawRadians(int32_t directionDegrees)
@@ -11369,7 +11370,7 @@ bool GameApplication::processPendingDebugMapJump()
     timingLogger.stage("world activated");
 
     beginLoadingOverlay(LoadingOverlayScreen::Presentation::Fullscreen, pTargetMap->fileName);
-    renderLoadingOverlayProgress(15);
+    pumpLoadingOverlayAnimation();
     timingLogger.stage("loading overlay begun");
 
     if (!m_gameDataLoader.loadMapByIdForGameplay(*m_pAssetFileSystem, mapId,
@@ -11388,7 +11389,7 @@ bool GameApplication::processPendingDebugMapJump()
     }
     timingLogger.stage("game data loader map load");
 
-    renderLoadingOverlayProgress(70);
+    reachLoadingProgress(LoadingMapDataFraction);
     const std::optional<MapAssetInfo> &selectedMap = m_gameDataLoader.getSelectedMap();
 
     if (!selectedMap)
@@ -11510,7 +11511,7 @@ bool GameApplication::processPendingDebugMapJump()
             ? std::to_string(*debugStartDirectionDegrees)
             : std::string("none")));
 
-    renderLoadingOverlayProgress(95);
+    reachLoadingProgress(LoadingSessionFraction);
     completeLoadingOverlay();
     synchronizeSessionFromRuntime();
     timingLogger.stage("debug map jump complete");
@@ -13144,7 +13145,10 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
 {
     if (m_pAssetFileSystem != nullptr)
     {
-        m_spriteAtlasCache.beginLevel(*m_pAssetFileSystem, [this]() { pumpLoadingOverlayAnimation(); });
+        const std::function<void()> loadingPump = [this]() { pumpLoadingOverlayAnimation(); };
+        m_outdoorGameView.setLoadingPump(loadingPump);
+        m_indoorRenderer.setLoadingPump(loadingPump);
+        m_spriteAtlasCache.beginLevel(*m_pAssetFileSystem, loadingPump);
         m_nativeSpriteCache.beginLevel(*m_pAssetFileSystem);
     }
 
@@ -13344,6 +13348,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             selectedMap->itemSourceData ? &*selectedMap->itemSourceData : nullptr
         );
         timingLogger.stage("outdoor runtime initialized");
+        pumpLoadingOverlayAnimation();
 
         if (restoreSavedOutdoorState)
         {
@@ -13459,6 +13464,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             return false;
         }
         timingLogger.stage("outdoor on-load events applied");
+        pumpLoadingOverlayAnimation();
 
         preloadMapGameplaySounds(
             m_gameAudioSystem,
@@ -13466,6 +13472,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             m_gameDataLoader.getSpellTable(),
             *selectedMap);
         timingLogger.stage("outdoor gameplay sounds preloaded");
+        pumpLoadingOverlayAnimation();
 
         m_pMapSceneRuntime = std::make_unique<OutdoorSceneRuntime>(
             selectedMap->map.fileName,
@@ -13677,6 +13684,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
         );
         pIndoorSceneRuntime->worldRuntime().setReplica(m_gameSession.coopReplica());
         timingLogger.stage("indoor runtime initialized");
+        pumpLoadingOverlayAnimation();
 
         if (restoreSavedIndoorState && pSavedIndoorState != nullptr)
         {
@@ -13727,6 +13735,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
         pIndoorSceneRuntime->prepareTimers();
 
         timingLogger.stage("indoor saved state restored");
+        pumpLoadingOverlayAnimation();
 
         if (EventRuntimeState *pEventRuntimeState = pIndoorSceneRuntime->eventRuntimeState())
         {
@@ -13787,6 +13796,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             m_gameDataLoader.getSpellTable(),
             *selectedMap);
         timingLogger.stage("indoor gameplay sounds preloaded");
+        pumpLoadingOverlayAnimation();
 
         pIndoorSceneRuntime->partyRuntime().setMovementSpeedMultiplier(m_settings.movementSpeedMultiplier);
         pIndoorSceneRuntime->partyRuntime().setFaceWadeSpeeds(selectedMap->indoorFaceWadeSpeeds);
@@ -13830,6 +13840,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
         }
 
         timingLogger.stage("indoor renderer initialized");
+        pumpLoadingOverlayAnimation();
 
         if (initializeView)
         {
@@ -13849,6 +13860,10 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
                 << selectedMap->map.fileName
                 << '\n';
             return false;
+        }
+        if (initializeView && m_settings.terrainDecorations && bgfx::getRendererType() != bgfx::RendererType::Noop)
+        {
+            m_indoorRenderer.ensureTerrainGrass();
         }
         timingLogger.stage("indoor view initialized");
 
@@ -14077,13 +14092,11 @@ void GameApplication::synchronizeSessionFromRuntime()
     }
 }
 
-bool GameApplication::loadCurrentSessionMapKeepingHeldItem(
-    bool initializeView,
-    const std::function<void(int)> &progressCallback)
+bool GameApplication::loadCurrentSessionMapKeepingHeldItem(bool initializeView)
 {
     const GameplayUiController::HeldInventoryItemState heldItem =
         m_gameSession.gameplayScreenRuntime().heldInventoryItem();
-    const bool loaded = loadCurrentSessionMap(initializeView, progressCallback);
+    const bool loaded = loadCurrentSessionMap(initializeView);
 
     if (heldItem.active)
     {
@@ -14098,9 +14111,7 @@ bool GameApplication::loadCurrentSessionMapKeepingHeldItem(
     return loaded;
 }
 
-bool GameApplication::loadCurrentSessionMap(
-    bool initializeView,
-    const std::function<void(int)> &progressCallback)
+bool GameApplication::loadCurrentSessionMap(bool initializeView)
 {
     setGameplayProfilingEnabled(false);
     m_mapMoveAwaitingAutosave.reset();
@@ -14122,11 +14133,6 @@ bool GameApplication::loadCurrentSessionMap(
     }
 
     MapLoadTimingLogger timingLogger(m_gameSession.currentMapFileName(), "current_session_map");
-
-    if (progressCallback)
-    {
-        progressCallback(10);
-    }
 
     timingLogger.beginStage("world activation");
     if (!activateWorldForMapFileName(m_gameSession.currentMapFileName()))
@@ -14188,10 +14194,7 @@ bool GameApplication::loadCurrentSessionMap(
             ? "game data loader map load reused selected map"
             : "game data loader map load");
 
-    if (progressCallback)
-    {
-        progressCallback(55);
-    }
+    reachLoadingProgress(LoadingMapDataFraction);
 
     timingLogger.beginStage(initializeView ? "runtime and view initialization" : "runtime initialization");
     if (!initializeSelectedMapRuntime(initializeView))
@@ -14225,15 +14228,7 @@ bool GameApplication::loadCurrentSessionMap(
         + " initialize_view=" + (initializeView ? "true" : "false")
         + poseDetails);
 
-    if (progressCallback)
-    {
-        progressCallback(90);
-    }
-
-    if (progressCallback)
-    {
-        progressCallback(100);
-    }
+    reachLoadingProgress(LoadingViewFraction);
 
     timingLogger.stage("current session map load complete");
     ++m_mapLoadSerial;
@@ -14471,7 +14466,8 @@ void GameApplication::beginLoadingOverlay(
     }
     m_pLoadingOverlayScreen->setPresentation(presentation);
     m_loadingOverlayPresentation = presentation;
-    m_loadingOverlayCurrentProgressPercent = 0;
+    m_loadingProgress.begin(loadingClockSeconds(), m_expectedLoadSeconds);
+    m_loadingOverlayLastFrameNanoseconds = 0;
     m_loadingOverlayNextAnimationFrameTick = 0;
 
     if (presentation == LoadingOverlayScreen::Presentation::Fullscreen)
@@ -14499,7 +14495,7 @@ void GameApplication::beginLoadingOverlay(
 
     m_loadingOverlayActive = true;
     m_loadingOverlayReadyToDismiss = false;
-    renderLoadingOverlayProgress(0);
+    renderLoadingOverlayFrame();
     if (presentation == LoadingOverlayScreen::Presentation::DungeonTransition)
     {
         m_cinematicGrading.setOutputFrameBuffer(BGFX_INVALID_HANDLE);
@@ -14515,7 +14511,7 @@ void GameApplication::drawLoadingOverlay()
     }
 
     m_pLoadingOverlayScreen->setBackgroundTextureName(m_loadingOverlayBackgroundTextureName);
-    m_pLoadingOverlayScreen->setProgressPercent(m_loadingOverlayCurrentProgressPercent);
+    m_pLoadingOverlayScreen->setProgress(m_loadingProgress.advance(loadingClockSeconds()));
     m_pLoadingOverlayScreen->renderFrame(
         std::max(1, m_lastFrameWidth),
         std::max(1, m_lastFrameHeight),
@@ -14523,18 +14519,36 @@ void GameApplication::drawLoadingOverlay()
         1.0f / 60.0f);
 }
 
-uint32_t GameApplication::renderLoadingOverlayProgress(int progressPercent)
+void GameApplication::reachLoadingProgress(float fraction)
+{
+    m_loadingProgress.reach(loadingClockSeconds(), fraction);
+    pumpLoadingOverlayAnimation();
+}
+
+uint32_t GameApplication::renderLoadingOverlayFrame()
 {
     if (!m_loadingOverlayActive || m_pLoadingOverlayScreen == nullptr)
     {
         return 0;
     }
 
-    m_loadingOverlayCurrentProgressPercent = std::clamp(progressPercent, 0, 100);
     SDL_PumpEvents();
     m_gameSession.gameplayUiRuntime().flushHudDrawList();
     drawLoadingOverlay();
-    return bgfx::frame();
+    const uint32_t frame = bgfx::frame();
+    const uint64_t now = SDL_GetTicksNS();
+
+    if (mapLoadTimingEnabled() && m_loadingOverlayLastFrameNanoseconds != 0)
+    {
+        std::cout << "[LoadingOverlay] gap_ms=" << double(now - m_loadingOverlayLastFrameNanoseconds) / 1000000.0
+                  << " progress=" << m_loadingProgress.fraction()
+                  << " steady_seconds=" << std::fixed
+                  << std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count()
+                  << std::defaultfloat << '\n';
+    }
+
+    m_loadingOverlayLastFrameNanoseconds = now;
+    return frame;
 }
 
 bool GameApplication::logFramePerformanceDiagnostics(uint32_t currentTick)
@@ -14965,8 +14979,8 @@ void GameApplication::logFrameHitchDiagnostics(const FramePerformanceDiagnostics
 
 void GameApplication::pumpLoadingOverlayAnimation()
 {
-    if (!m_loadingOverlayActive
-        || m_loadingOverlayPresentation != LoadingOverlayScreen::Presentation::DungeonTransition)
+    // A completed load's overlay stays for the frame being drawn now; that frame submits it.
+    if (!m_loadingOverlayActive || m_loadingOverlayReadyToDismiss || m_loadingOverlayPumpHeld)
     {
         return;
     }
@@ -14978,8 +14992,12 @@ void GameApplication::pumpLoadingOverlayAnimation()
         return;
     }
 
-    renderLoadingOverlayProgress(m_loadingOverlayCurrentProgressPercent);
-    m_loadingOverlayNextAnimationFrameTick = SDL_GetTicks() + DungeonTransitionOverlayFrameMilliseconds;
+    const uint64_t frameMilliseconds =
+        m_loadingOverlayPresentation == LoadingOverlayScreen::Presentation::DungeonTransition
+            ? DungeonTransitionOverlayFrameMilliseconds
+            : LoadingBarFrameMilliseconds;
+    renderLoadingOverlayFrame();
+    m_loadingOverlayNextAnimationFrameTick = SDL_GetTicks() + frameMilliseconds;
 }
 
 void GameApplication::prepareGameplayRendering()
@@ -14995,11 +15013,13 @@ void GameApplication::prepareGameplayRendering()
         CinematicGrading &grading;
         GameSession &session;
         const GameplayInputFrame *pPreviousInput;
+        bool &pumpHeld;
         bgfx::FrameBufferHandle target = BGFX_INVALID_HANDLE;
         bgfx::TextureHandle readback = BGFX_INVALID_HANDLE;
 
         ~Resources()
         {
+            pumpHeld = false;
             session.bindCurrentGameplayInputFrame(pPreviousInput);
             grading.resetViews();
             for (uint16_t view : {uint16_t(0), uint16_t(1), uint16_t(2)})
@@ -15015,7 +15035,8 @@ void GameApplication::prepareGameplayRendering()
                 bgfx::destroy(target);
             }
         }
-    } resources{m_cinematicGrading, m_gameSession, m_gameSession.currentGameplayInputFrame()};
+    } resources{m_cinematicGrading, m_gameSession, m_gameSession.currentGameplayInputFrame(),
+        m_loadingOverlayPumpHeld};
     const int width = std::max(1, m_lastFrameWidth);
     const int height = std::max(1, m_lastFrameHeight);
     const bgfx::TextureFormat::Enum format = bgraTextureUploadFormat();
@@ -15039,6 +15060,7 @@ void GameApplication::prepareGameplayRendering()
     // A second submission exercises resources discovered by the first real HUD/world render.
     for (int pass = 0; pass < 2; ++pass)
     {
+        m_loadingOverlayPumpHeld = true;
         m_cinematicGrading.resetViews();
         m_cinematicGrading.setTimeStopScreen({});
         const bool grading = m_cinematicGrading.begin(
@@ -15062,7 +15084,8 @@ void GameApplication::prepareGameplayRendering()
         m_cinematicGrading.submit(target);
         m_gameSession.renderGameplayUi(width, height);
         bgfx::setViewFrameBuffer(2, target);
-        renderLoadingOverlayProgress(100);
+        renderLoadingOverlayFrame();
+        m_loadingOverlayPumpHeld = false;
     }
     const uint64_t requiredCaps = BGFX_CAPS_TEXTURE_BLIT | BGFX_CAPS_TEXTURE_READ_BACK;
     if ((bgfx::getCaps()->supported & requiredCaps) == requiredCaps)
@@ -15077,7 +15100,7 @@ void GameApplication::prepareGameplayRendering()
         std::array<uint8_t, 4> pixel = {};
         bgfx::blit(LoadingReadbackView, readback, 0, 0, bgfx::getTexture(target), 0, 0, 1, 1);
         const uint32_t readyFrame = bgfx::readTexture(readback, pixel.data());
-        while (int32_t(renderLoadingOverlayProgress(100) - readyFrame) < 0)
+        while (int32_t(renderLoadingOverlayFrame() - readyFrame) < 0)
         {
             // Keep presenting the overlay until the warm render's GPU readback has completed.
         }
@@ -15105,7 +15128,9 @@ void GameApplication::completeLoadingOverlay()
     }
 
     prepareGameplayRendering();
-    renderLoadingOverlayProgress(100);
+    m_expectedLoadSeconds = m_loadingProgress.elapsedSeconds(loadingClockSeconds());
+    m_loadingProgress.complete();
+    renderLoadingOverlayFrame();
     // The warm render waited for its GPU readback, so bgfx has consumed and freed the uploads: return the load's
     // freed heap to the system now rather than keeping it for the rest of the session.
     releaseUnusedHeapPages();
@@ -15120,7 +15145,7 @@ void GameApplication::cancelLoadingOverlay()
     m_loadingOverlayReadyToDismiss = false;
     m_loadingOverlayBackgroundTextureName.clear();
     m_loadingOverlayPresentation = LoadingOverlayScreen::Presentation::Fullscreen;
-    m_loadingOverlayCurrentProgressPercent = 0;
+    m_loadingProgress = {};
     m_loadingOverlayNextAnimationFrameTick = 0;
     m_pLoadingOverlayScreen.reset();
 }
@@ -16767,7 +16792,7 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
     GAMEPLAY_DEBUG_TRACE_BLOCK(
         traceSaveDataStateDump("load_file", path, *saveData, &m_gameDataLoader.getItemTable());
     );
-    renderLoadingOverlayProgress(20);
+    pumpLoadingOverlayAnimation();
 
     m_gameSession.restoreFromSaveData(*saveData);
 
@@ -16793,16 +16818,11 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
 
     m_playthroughStatisticsMap.clear();
 
-    renderLoadingOverlayProgress(35);
+    pumpLoadingOverlayAnimation();
 
     const bool previousLoadingSavedGameRuntime = m_loadingSavedGameRuntime;
     m_loadingSavedGameRuntime = true;
-    const bool mapLoaded = loadCurrentSessionMap(
-        initializeView,
-        [this](int localProgress)
-        {
-            renderLoadingOverlayProgress(remapLoadingProgress(localProgress, 40, 85));
-        });
+    const bool mapLoaded = loadCurrentSessionMap(initializeView);
     m_loadingSavedGameRuntime = previousLoadingSavedGameRuntime;
 
     if (!mapLoaded)
@@ -16816,7 +16836,7 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
         return false;
     }
 
-    renderLoadingOverlayProgress(90);
+    pumpLoadingOverlayAnimation();
 
     if (!applyCurrentSessionToRuntime(initializeView))
     {
@@ -16831,7 +16851,7 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
 
     m_gameSession.restoreHeldInventoryItemFromSaveData(*saveData);
 
-    renderLoadingOverlayProgress(95);
+    reachLoadingProgress(LoadingSessionFraction);
     completeLoadingOverlay();
     GAMEPLAY_DEBUG_TRACE(
         "load_game_applied path=\"" + path.string() + "\""
@@ -16997,6 +17017,31 @@ void GameApplication::openMenuScreen(bool paused)
 
         openNewGameScreen(paused ? "gameplay_menu" : "main_menu");
         return true;
+    };
+    actions.quickGodLich = [this]()
+    {
+        // Development ([debug] quick_god_lich): the debug God Lich in a Standard game (Original scenario, no Doomfall)
+        // on Enroth, which starts in New Sorpigal, without the New Game screen.
+        constexpr uint32_t EnrothContinentId = 3;
+
+        if (!ensureCommonGameDataLoaded())
+        {
+            return false;
+        }
+
+        NewGameOptions options = {};
+        options.continentId = EnrothContinentId;
+        options.preserveDebugLoadout = true;
+        std::string error;
+
+        // The character is built on the ruleset's tables, as the New Game screen builds it after choosing a continent.
+        if (!activateRuleset(options.ruleset.id, error, options.ruleset.options.scenario))
+        {
+            std::cerr << "GameApplication: quick God Lich: " << error << '\n';
+            return false;
+        }
+
+        return startNewSessionFromCharacterCreation({buildDebugGodLichCharacter(m_gameSession.data())}, options, true);
     };
     actions.loadGame = [this, paused]() { openLoadGameScreen(paused, paused ? "gameplay_menu" : "main_menu"); };
     actions.saveGame = [this]() { openSaveGameScreen(); };
@@ -17828,14 +17873,9 @@ bool GameApplication::startNewSessionFromCharacterCreation(
     }
 
     setDebugTownPortalUnlocks(sessionParty, false);
-    renderLoadingOverlayProgress(15);
+    pumpLoadingOverlayAnimation();
 
-    if (!loadCurrentSessionMap(
-            initializeView,
-            [this](int localProgress)
-            {
-                renderLoadingOverlayProgress(remapLoadingProgress(localProgress, 20, 80));
-            }))
+    if (!loadCurrentSessionMap(initializeView))
     {
         cancelLoadingOverlay();
         openMainMenuScreen();
@@ -17850,7 +17890,7 @@ bool GameApplication::startNewSessionFromCharacterCreation(
         return false;
     }
 
-    renderLoadingOverlayProgress(90);
+    pumpLoadingOverlayAnimation();
     applyCurrentSettingsToActiveRuntime();
     applyMapStartDestination(startupDestination);
     synchronizeSessionFromRuntime();
@@ -17871,7 +17911,7 @@ bool GameApplication::startNewSessionFromCharacterCreation(
             sessionParty.snapshot(),
             &m_gameDataLoader.getItemTable());
     );
-    renderLoadingOverlayProgress(95);
+    reachLoadingProgress(LoadingSessionFraction);
     completeLoadingOverlay();
 
     // The new game's first autosave, as MM8 and MMerge make one; it is written once a frame has rendered for its
@@ -19519,23 +19559,13 @@ bool GameApplication::processPendingMapMove()
 
     m_gameSession.setCurrentMapFileName(targetMapName);
     m_gameSession.setMapInstanceId(targetMapInstanceId);
-    renderLoadingOverlayProgress(15);
+    pumpLoadingOverlayAnimation();
 
-    if (!loadCurrentSessionMapKeepingHeldItem(
-            true,
-            [this](int localProgress)
-            {
-                renderLoadingOverlayProgress(remapLoadingProgress(localProgress, 20, 85));
-            }))
+    if (!loadCurrentSessionMapKeepingHeldItem(true))
     {
         m_gameSession.setCurrentMapFileName(previousMapFileName);
         m_gameSession.setMapInstanceId(previousMapInstanceId);
-        const bool previousMapRestored = loadCurrentSessionMapKeepingHeldItem(
-            true,
-            [this](int localProgress)
-            {
-                renderLoadingOverlayProgress(remapLoadingProgress(localProgress, 20, 85));
-            });
+        const bool previousMapRestored = loadCurrentSessionMapKeepingHeldItem(true);
 
         if (previousMapRestored && m_pMapSceneRuntime != nullptr)
         {
@@ -19619,7 +19649,7 @@ bool GameApplication::processPendingMapMove()
     }
 
     synchronizeSessionFromRuntime();
-    renderLoadingOverlayProgress(95);
+    reachLoadingProgress(LoadingSessionFraction);
     completeLoadingOverlay();
 
     if (pendingMapMove->travelTimeApplied)
@@ -20645,14 +20675,9 @@ bool GameApplication::respawnPartyAfterDefeat(bool initializeView)
     m_gameSession.setCurrentMapFileName(*m_pendingPartyDefeatRespawnMapFileName);
     m_gameSession.setMapInstanceId({});
     beginLoadingOverlay(LoadingOverlayScreen::Presentation::Fullscreen, m_gameSession.currentMapFileName());
-    renderLoadingOverlayProgress(15);
+    pumpLoadingOverlayAnimation();
 
-    if (!loadCurrentSessionMapKeepingHeldItem(
-            initializeView,
-            [this](int localProgress)
-            {
-                renderLoadingOverlayProgress(remapLoadingProgress(localProgress, 20, 85));
-            }))
+    if (!loadCurrentSessionMapKeepingHeldItem(initializeView))
     {
         cancelLoadingOverlay();
         m_gameSession.setCurrentMapFileName(previousMapFileName);
@@ -20665,7 +20690,7 @@ bool GameApplication::respawnPartyAfterDefeat(bool initializeView)
         .start = m_pendingPartyDefeatRespawnStart,
     });
     synchronizeSessionFromRuntime();
-    renderLoadingOverlayProgress(95);
+    reachLoadingProgress(LoadingSessionFraction);
     completeLoadingOverlay();
 
     // MM9 autosaves after every load, the wake included (cshell.dll 0x100a4b89).

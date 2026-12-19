@@ -110,6 +110,8 @@ public:
     WorldFxSystem();
 
     void reset();
+    // Called between the files a map load reads here, to keep its loading screen moving.
+    void setLoadingPump(std::function<void()> pump);
     bool loadNamedEffectLibrary(
         const Engine::AssetFileSystem &assetFileSystem,
         const std::string &libraryPath,
@@ -1074,6 +1076,7 @@ private:
     EffectSystem m_namedEffects{&m_namedEffectLibrary};
     EffectResourceLibrary m_namedEffectResources;
     Engine::ModelAssetCache m_modelAssets;
+    std::function<void()> m_loadingPump;
     Engine::ModelInstanceSystem m_models;
     GameAudioSystem *m_pNamedEffectAudioSystem = nullptr;
     std::unordered_map<NamedSoundKey, uint64_t, NamedSoundKeyHash> m_namedSoundInstances;

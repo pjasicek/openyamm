@@ -208,6 +208,8 @@ public:
     bool movePartyToStartPoint(std::string_view startPointName);
     void syncCameraToParty();
     void setCameraEyeHeight(float eyeHeight);
+    // Called between the steps of initialize, to keep the loading screen moving.
+    void setLoadingPump(std::function<void()> pump);
     void reopenMenuScreen();
     bool requestQuickSave();
     bool requestTravelAutosave();
@@ -1002,6 +1004,7 @@ private:
     float m_viewShakeYawRadians = 0.0f;
     float m_viewShakePitchRadians = 0.0f;
     float m_cameraEyeHeight;
+    std::function<void()> m_loadingPump;
     float m_cameraDistance;
     float m_cameraOrthoScale;
     float m_mouseRotateSpeed = 0.0045f;
