@@ -363,9 +363,14 @@ BountyHuntClaimResult claimBountyHuntReward(
 
 namespace
 {
-uint32_t bountyHuntSeed(const std::string &prefix, uint32_t month)
+// The hunt's draw: the town, the month and the playthrough's own saved seed (the one its shops use), so a new game
+// posts other bounties while reloading a save keeps them.
+uint32_t bountyHuntSeed(const Party *pParty, const std::string &prefix, uint32_t month)
 {
-    return static_cast<uint32_t>(std::hash<std::string>{}(prefix)) ^ static_cast<uint32_t>(month * 1103515245u);
+    const uint32_t playthroughSeed = pParty != nullptr ? pParty->campaign().houseStockSeed() : 0u;
+    return static_cast<uint32_t>(std::hash<std::string>{}(prefix))
+        ^ static_cast<uint32_t>(month * 1103515245u)
+        ^ static_cast<uint32_t>(playthroughSeed * 2654435761u);
 }
 
 // Places the hunt's target on the current map (the rules' boss, else the monster itself) and its journal note.
@@ -422,7 +427,7 @@ void spawnPendingBountyHunt(IGameplayWorldRuntime &worldRuntime, Party *pParty)
 
     if (entry.month == currentMonth && !entry.done)
     {
-        placeBountyHuntTarget(worldRuntime, pParty, entry, bountyHuntSeed(prefix, entry.month));
+        placeBountyHuntTarget(worldRuntime, pParty, entry, bountyHuntSeed(pParty, prefix, entry.month));
     }
 
     writeRuntimeBountyHuntEntry(*pEventRuntimeState, prefix, entry);
@@ -516,7 +521,7 @@ BountyHuntInteractionResult performBountyHuntInteraction(
 
         // The target: the rules' pick (MAW's arena families) or one of the map's bounty monsters, by the hunt's seed,
         // which placing it uses again, so a hunt posted for another map is placed as the same monster.
-        const uint32_t seed = bountyHuntSeed(prefix, currentMonth);
+        const uint32_t seed = bountyHuntSeed(pParty, prefix, currentMonth);
         std::optional<int16_t> monsterId = rules.bountyTargetMonster(*pMonsterTable, seed);
 
         if (!monsterId)

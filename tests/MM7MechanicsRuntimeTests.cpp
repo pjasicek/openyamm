@@ -206,6 +206,47 @@ TEST_CASE("MMerge bounty hunt interaction creates map entry and hostile target")
     CHECK_EQ(worldRuntime.hostileSummonRequests().front().z, 666.0f);
 }
 
+TEST_CASE("A town's bounty differs between playthroughs and stays the same within one")
+{
+    std::vector<std::vector<std::string>> rows;
+
+    for (int id = 1; id <= 40; ++id)
+    {
+        rows.push_back(monsterStatsRow(id, "Monster " + std::to_string(id), 5));
+    }
+
+    MonsterTable monsterTable;
+    REQUIRE(monsterTable.loadStatsFromRows(rows));
+
+    const auto firstMonthTarget = [&monsterTable](uint32_t playthroughSeed) -> int32_t
+    {
+        Party party = makeOneMemberParty();
+        CampaignState::Snapshot campaign = party.campaign().snapshot();
+        campaign.houseStockSeed = playthroughSeed;
+        party.campaign().restoreSnapshot(campaign);
+        OpenYAMM::Tests::PartySpellTestWorldRuntime worldRuntime = {};
+        EventRuntimeState state = {};
+        worldRuntime.bindParty(&party);
+        worldRuntime.bindEventRuntimeState(&state);
+        worldRuntime.bindMonsterTable(&monsterTable);
+        worldRuntime.setMapName("New Sorpigal");
+        REQUIRE(performBountyHuntInteraction(worldRuntime, &party, true).succeeded);
+        return state.namedGlobalVars["MMerge.BountyHunt.New Sorpigal.MonsterId"];
+    };
+
+    std::vector<int32_t> targets;
+
+    for (uint32_t playthroughSeed = 1; playthroughSeed <= 16; ++playthroughSeed)
+    {
+        const int32_t target = firstMonthTarget(playthroughSeed);
+        CHECK_EQ(firstMonthTarget(playthroughSeed), target);
+        targets.push_back(target);
+    }
+
+    std::sort(targets.begin(), targets.end());
+    CHECK_GE(std::unique(targets.begin(), targets.end()) - targets.begin(), 6);
+}
+
 TEST_CASE("MMerge runtime bounty kill marker scans all active monthly entries")
 {
     MonsterTable monsterTable = makeBountyMonsterTable();
