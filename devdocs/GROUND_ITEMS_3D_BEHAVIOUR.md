@@ -170,8 +170,11 @@ The ground sprites in `object_list.txt` stay for now as data (projectiles and ot
 nothing draws them for items. Their restored images are deleted (2026-10-19: first 359 item-only PNGs, 6.7 MB, then
 the whole `engine/decorations_x2/` pack and the billboard loaders' lookup of it, once nothing drew it), along with
 the map load's preload of every pickable object's sprite. MM9 treasure bags (loot containers on the ground) draw the
-smallest corpse loot satchel (`lootBagModelBinding`, `engine/models/loot_satchel_t1.glb`) and are picked by its box. Outdoor keyboard targeting takes an item's screen rect from
-its pick box (`worldItemPickBoxCorners`) instead of its sprite.
+smallest corpse loot satchel (`lootBagModelBinding`, `engine/models/loot_satchel_t1.glb`) and are picked by its box,
+on BLV maps too since 2026-12-19. There only a bag an event drops (`evt.SpawnLootContainer`, a broken urn's) is an
+object, and it rests on the floor; a placed one is its `mm9_treasurebag` decoration, whose event opens the container.
+Outdoor keyboard targeting takes an item's screen rect from its pick box (`worldItemPickBoxCorners`) instead of its
+sprite.
 
 ## 7. Order of work
 

@@ -3909,6 +3909,67 @@ void materializeIndoorLootContainers(
             pChestTable);
     }
 }
+
+// A treasure bag rests on the floor under its source point (a broken urn's is MM9's own, above the floor the urn stands
+// on), whichever way the bag object's NoGravity flag would leave it.
+void settleIndoorLootBag(
+    const IndoorMapData &indoorMapData,
+    const std::vector<IndoorVertex> &vertices,
+    IndoorFaceGeometryCache &geometryCache,
+    MapDeltaSpriteObject &bag)
+{
+    constexpr float FloorSampleRise = 8.0f;
+    const IndoorFloorSample floorSample = sampleIndoorFloor(
+        indoorMapData,
+        vertices,
+        static_cast<float>(bag.x),
+        static_cast<float>(bag.y),
+        static_cast<float>(bag.z),
+        FloorSampleRise,
+        IndoorInitialActorFloorSampleDrop,
+        bag.sectorId >= 0 ? std::optional<int16_t>(bag.sectorId) : std::nullopt,
+        nullptr,
+        &geometryCache);
+
+    if (floorSample.hasFloor)
+    {
+        bag.z = static_cast<int>(std::lround(floorSample.height + IndoorWorldItemGroundClearance));
+        bag.sectorId = floorSample.sectorId;
+    }
+}
+
+// Saves up to 2026-12-19 hold bags as they were while nothing drew them. A bag placed on a BLV map is a decoration
+// whose event opens its container, so its own object goes (it would draw a second bag); a dropped one comes down to the
+// floor.
+void repairSavedIndoorLootBags(
+    const MapItemSourceData &itemSourceData,
+    const IndoorMapData &indoorMapData,
+    const std::vector<IndoorVertex> &vertices,
+    IndoorFaceGeometryCache &geometryCache,
+    std::vector<MapDeltaSpriteObject> &spriteObjects)
+{
+    std::erase_if(
+        spriteObjects,
+        [&itemSourceData](const MapDeltaSpriteObject &object)
+        {
+            return object.semanticLootContainer
+                && std::any_of(
+                    itemSourceData.lootContainers.begin(),
+                    itemSourceData.lootContainers.end(),
+                    [&object](const MapLootContainerSource &source)
+                    {
+                        return source.sourceId == object.semanticSourceId;
+                    });
+        });
+
+    for (MapDeltaSpriteObject &object : spriteObjects)
+    {
+        if (object.semanticLootContainer)
+        {
+            settleIndoorLootBag(indoorMapData, vertices, geometryCache, object);
+        }
+    }
+}
 }
 
 // The original applies gravity to any item more than three units above its floor, moving or not, so map authors placed
@@ -4063,46 +4124,6 @@ void IndoorWorldRuntime::materializeSemanticWorldItems()
         spriteObject.semanticSourceId = source.sourceId;
         spriteObject.semanticPlacedPickup = true;
         writeIndoorHeldItem(spriteObject, item);
-        appendSpriteObject(*pMapDeltaData, std::move(spriteObject));
-    }
-
-    size_t bagObjectDescriptionId = m_pObjectTable->entries().size();
-    for (size_t objectIndex = 0; objectIndex < m_pObjectTable->entries().size(); ++objectIndex)
-    {
-        if (toLowerCopy(m_pObjectTable->entries()[objectIndex].internalName) == "mm9 treasure bag")
-        {
-            bagObjectDescriptionId = objectIndex;
-            break;
-        }
-    }
-    if (bagObjectDescriptionId >= m_pObjectTable->entries().size()
-        || bagObjectDescriptionId > std::numeric_limits<uint16_t>::max())
-    {
-        synchronizeSemanticWorldItemVisibility();
-        return;
-    }
-
-    const ObjectEntry &bagObject = m_pObjectTable->entries()[bagObjectDescriptionId];
-    for (const MapLootContainerSource &source : m_itemSourceData.lootContainers)
-    {
-        if (source.kind != LootContainerKind::TreasureBag || sourceAlreadyMaterialized(source.sourceId))
-        {
-            continue;
-        }
-
-        MapDeltaSpriteObject spriteObject = {};
-        spriteObject.spriteId = bagObject.spriteId;
-        spriteObject.objectDescriptionId = static_cast<uint16_t>(bagObjectDescriptionId);
-        spriteObject.x = source.position.x;
-        spriteObject.y = source.position.y;
-        spriteObject.z = source.position.z;
-        spriteObject.sectorId = resolveSector(source.position);
-        spriteObject.initialX = spriteObject.x;
-        spriteObject.initialY = spriteObject.y;
-        spriteObject.initialZ = spriteObject.z;
-        spriteObject.semanticSourceId = source.sourceId;
-        spriteObject.semanticLootContainerId = source.containerId;
-        spriteObject.semanticLootContainer = true;
         appendSpriteObject(*pMapDeltaData, std::move(spriteObject));
     }
 
@@ -17809,8 +17830,7 @@ void IndoorWorldRuntime::collectWorldItemPresentationStates(
         const ObjectEntry *pObjectEntry = m_pObjectTable->get(spriteObject.objectDescriptionId);
 
         if ((spriteObject.attributes & SpriteAttrRemoved) != 0
-            || spriteObject.semanticLootContainer
-            || !hasContainingItemPayload(spriteObject.rawContainingItem)
+            || (!spriteObject.semanticLootContainer && !hasContainingItemPayload(spriteObject.rawContainingItem))
             || pObjectEntry == nullptr
             || (pObjectEntry->flags & ObjectDescUnpickable) != 0)
         {
@@ -17819,13 +17839,14 @@ void IndoorWorldRuntime::collectWorldItemPresentationStates(
 
         GameplayWorldItemPresentationState state = {};
         state.key = spriteObject.objectKey;
-        state.itemId = spriteObjectContainedItemId(spriteObject.rawContainingItem);
+        state.lootBag = spriteObject.semanticLootContainer;
+        state.itemId = state.lootBag ? 0 : spriteObjectContainedItemId(spriteObject.rawContainingItem);
         state.x = float(spriteObject.x);
         state.y = float(spriteObject.y);
         state.z = float(spriteObject.z);
         state.sectorId = spriteObject.sectorId;
         state.moving = spriteObject.velocityX != 0 || spriteObject.velocityY != 0 || spriteObject.velocityZ != 0;
-        state.floating = (pObjectEntry->flags & ObjectDescNoGravity) != 0;
+        state.floating = !state.lootBag && (pObjectEntry->flags & ObjectDescNoGravity) != 0;
         if (spriteObject.semanticPose)
         {
             state.pose = WorldItemPose{
@@ -27073,6 +27094,12 @@ bool IndoorWorldRuntime::spawnLootContainer(const std::string &sourceId)
     spriteObject.semanticSourceId = sourceIt->sourceId;
     spriteObject.semanticLootContainerId = containerId;
     spriteObject.semanticLootContainer = true;
+    if (m_pIndoorMapData != nullptr && !m_pIndoorMapData->faces.empty() && !m_pIndoorMapData->vertices.empty())
+    {
+        RuntimeGeometryCache &runtimeGeometry = runtimeGeometryCache();
+        settleIndoorLootBag(
+            *m_pIndoorMapData, runtimeGeometry.vertices, runtimeGeometry.geometryCache, spriteObject);
+    }
     appendSpriteObject(*pMapDeltaData, std::move(spriteObject));
 
     const uint32_t eventId = 30000u + sourceIt->sourceObjectIndex;
@@ -28454,6 +28481,17 @@ void IndoorWorldRuntime::restoreSnapshot(const Snapshot &snapshot)
     waitForPendingIndoorPathMap();
     m_runtimeGeometryCache.pathMapSnapshot.reset();
     invalidateRuntimeGeometryCache();
+    if (mapDeltaData() != nullptr && m_pIndoorMapData != nullptr && !m_pIndoorMapData->faces.empty()
+        && !m_pIndoorMapData->vertices.empty())
+    {
+        RuntimeGeometryCache &runtimeGeometry = runtimeGeometryCache();
+        repairSavedIndoorLootBags(
+            m_itemSourceData,
+            *m_pIndoorMapData,
+            runtimeGeometry.vertices,
+            runtimeGeometry.geometryCache,
+            mapDeltaData()->spriteObjects);
+    }
     m_bloodSplats.clear();
 
     // Snapshots keep only where each splat is; its triangles follow the restored doors.

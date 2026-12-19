@@ -357,6 +357,8 @@ struct RuntimeSpriteObjectBillboard
     uint32_t timeSinceCreatedTicks = 0;
     bool hasContainingItem = false;
     uint32_t containedItemId = 0;
+    // A treasure bag holding loot: drawn and picked as lootBagModelBinding().
+    bool lootBag = false;
     std::string objectName;
 };
 
@@ -684,10 +686,15 @@ std::vector<RuntimeSpriteObjectBillboard> buildRuntimeSpriteObjectBillboards(
                 && (pObjectEntry->flags & ObjectDescUnpickable) == 0);
         billboard.containedItemId =
             billboard.hasContainingItem && !spriteObject.semanticLootContainer ? containedItemId : 0;
+        billboard.lootBag = spriteObject.semanticLootContainer;
         const bool containedItemIdentified =
             spriteObject.rawContainingItem.size() > 0x08 && (spriteObject.rawContainingItem[0x08] & 0x01) != 0;
 
-        if (pContainedItemDefinition != nullptr
+        if (billboard.lootBag)
+        {
+            billboard.objectName = Engine::trNoop("bag");
+        }
+        else if (pContainedItemDefinition != nullptr
             && !containedItemIdentified
             && ItemRuntime::requiresIdentification(*pContainedItemDefinition))
         {
@@ -10195,9 +10202,9 @@ void IndoorRenderer::renderSpriteObjectBillboards(
                 continue;
             }
 
-            // Every item on the ground is a model (the placeholder when it has none): it takes the hover outline, and
-            // no sprite is drawn.
-            if (billboard.containedItemId != 0)
+            // Every item on the ground is a model (the placeholder when it has none), as is a loot bag: it takes the
+            // hover outline, and no sprite is drawn.
+            if (billboard.containedItemId != 0 || billboard.lootBag)
             {
                 const bool contextHighlighted =
                     contextActionHighlightsWorldItem(pContextActionHit, billboard.objectIndex);
@@ -16110,8 +16117,10 @@ IndoorRenderer::InspectHit IndoorRenderer::inspectAtCursor(
                 continue;
             }
 
-            if (object.containedItemId != 0 && m_pItemTable != nullptr)
+            if ((object.containedItemId != 0 || object.lootBag) && m_pItemTable != nullptr)
             {
+                const ItemModelBinding &model =
+                    object.lootBag ? lootBagModelBinding() : m_pItemTable->groundModel(object.containedItemId);
                 // An item is its model: the model's box, turned as it lies (GROUND_ITEMS_3D_BEHAVIOUR.md section 5), or
                 // as its authored pose turns it (a placed item leaning on a wall).
                 const std::optional<MapDeltaData> &deltaForPose = runtimeMapDeltaData();
@@ -16121,13 +16130,13 @@ IndoorRenderer::InspectHit IndoorRenderer::inspectAtCursor(
                         : std::nullopt;
                 const std::optional<float> itemDistance = pose
                     ? intersectPosedWorldItemPickBox(
-                        m_pItemTable->groundModel(object.containedItemId),
+                        model,
                         WorldItemPose{(*pose)[0], (*pose)[1], (*pose)[2]},
                         {float(object.x), float(object.y), float(object.z)},
                         {rayOrigin.x, rayOrigin.y, rayOrigin.z},
                         {rayDirection.x, rayDirection.y, rayDirection.z})
                     : intersectWorldItemPickBox(
-                        m_pItemTable->groundModel(object.containedItemId),
+                        model,
                         worldItemYawRadians(object.objectKey),
                         {float(object.x), float(object.y), float(object.z)},
                         {rayOrigin.x, rayOrigin.y, rayOrigin.z},

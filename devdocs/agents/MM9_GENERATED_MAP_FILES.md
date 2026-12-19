@@ -23,3 +23,7 @@ Moved from the root `AGENTS.md` on 2026-11-24 (unchanged). The root keeps a one-
   lighting bake stale by its recorded hash, whatever changed: run `tools/lighting/stale_bakes.py --check`, and for a
   map lit by MM9's lightmaps run `mm9r_common/lightmap_transfer.py <project>` again (seconds) and install its
   `.lighting` the same way.
+- A region's converter binds the models of its props in its review root's `worlds/mm9/models/indoor_decorations.yml`
+  only. Carry new bindings into `assets_dev` with the map, then run
+  `tools/mm9_import_discovery/check_mm9_decoration_models.py`: it lists the decorations no model draws, which are
+  invisible in the game (the Isle of Ashes' trees until 2026-12-19).

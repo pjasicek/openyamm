@@ -1,0 +1,33 @@
+# The treasure bag a broken urn drops on a BLV map (bathhouse.lua, evt.SpawnLootContainer) is drawn, hovered and opened
+# as the 3D loot bag, resting on the floor. Until 2026-12-19 it was a sprite without an image: unseen, under no
+# crosshair, and at MM9's source height, up to 323 above the floor. Urn15 stands 323 below that point.
+# Run: ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/urn_loot_bag.yml --scenario-no-color
+id: mm9.urn_loot_bag
+title: "A broken urn's treasure bag lies on the floor and opens under the crosshair"
+world: mm9
+mode: faithful
+tags: [mm9, items, destructibles]
+steps:
+  - new_game_flow: {start_map: bathhouse.blv}
+  - setup_shortcut: {kind: immortal}
+
+  - set_pose: {map: bathhouse.blv, x: 2028, y: 1419, z: -279, yaw: -1.5708, pitch_degrees: -36}
+  # No clear_hostiles here: it kills Ebora, whose cutscene keeps the game from saving.
+  - console: {line: destructible 225 destroy}
+  - advance_runtime: {seconds: 1}
+  - console: {line: destructible 225 state, expect_contains: broken}
+  - play_lua: {source: 'local name = hover(); if name ~= "Get bag" then error("Urn1: the crosshair names " .. name) end'}
+  - press_interact: {expect: {kind: world_item}}
+  - assert: {chest_view: {open: true}}
+  - play_lua: {source: 'take_chest(); close(); wait(0.5); if hover() == "Get bag" then error("the emptied bag stays") end'}
+
+  - set_pose: {map: bathhouse.blv, x: 5597, y: -3727, z: -240, yaw: 3.1416, pitch_degrees: -36}
+  - console: {line: destructible 239 destroy}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: 'local name = hover(); if name ~= "Get bag" then error("Urn15: the crosshair names " .. name) end'}
+
+  # The bag is where it lay after a save and a load.
+  - save_game: {name: urn_loot_bag}
+  - load_game: {name: urn_loot_bag}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: 'local name = hover(); if name ~= "Get bag" then error("after a load: " .. name) end'}

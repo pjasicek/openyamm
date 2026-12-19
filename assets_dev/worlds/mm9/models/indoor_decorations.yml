@@ -3481,3 +3481,52 @@ decorations:
     model: worlds/mm9/models/mm9_deco_barrelwater.glb
     height: 122.9
     yaw: facing
+  # --- MM9 outdoor BLVs: outdoor props (mm9r_common/outdoor_blv.py) ---
+  - name: mm9_logsburning
+    model: worlds/mm9/models/mm9_deco_logsburning.glb
+    height: 79.9
+    yaw: facing
+  - name: mm9_roundtable
+    model: worlds/mm9/models/mm9_deco_roundtable.glb
+    height: 92.4
+    yaw: facing
+  - name: mm9_shipwreck
+    model: worlds/mm9/models/mm9_deco_shipwreck.glb
+    height: 1407.5
+    yaw: facing
+  - name: mm9_skull
+    model: worlds/mm9/models/mm9_deco_skull.glb
+    height: 18.5
+    yaw: facing
+  - name: mm9_statstone
+    model: worlds/mm9/models/mm9_deco_statstone.glb
+    height: 220.7
+    yaw: facing
+  - name: mm9_stonedebris02_x150
+    model: worlds/mm9/models/mm9_deco_stonedebris02.glb
+    height: 88.4
+    yaw: facing
+  - name: mm9_stool
+    model: worlds/mm9/models/mm9_deco_stool.glb
+    height: 118.5
+    yaw: facing
+  - name: mm9_well
+    model: worlds/mm9/models/mm9_deco_well.glb
+    height: 255.3
+    yaw: facing
+  - name: tree16
+    model: engine/models/mm8_deco_tree16.glb
+    height: 908
+    height_jitter: 0.12
+    lod_pixels:
+    - 650
+    - 320
+    - 180
+  - name: tree28
+    model: engine/models/mm8_deco_tree28.glb
+    height: 1008
+    height_jitter: 0.12
+    lod_pixels:
+    - 650
+    - 320
+    - 180
