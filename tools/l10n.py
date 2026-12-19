@@ -73,7 +73,6 @@ TABLE_TEXT_COLUMNS = {
     "transport_locations.txt": (1, [15]),   # Name: a route's place, else its map's name (a world's rows)
     "english/Global.txt": (1, [1]),
     "english/autonote.txt": (1, [1]),
-    "english/pc_names.txt": (1, [0, 1, 2, 3, 4, 5, 6, 7]),   # the new game screen's default names, one column per race and sex
     "english/award_display_aliases.txt": (1, [3]),
     "english/awards.txt": (1, [1]),
     "english/class.txt": (1, [0, 1]),
@@ -855,6 +854,20 @@ def extract_voice_names(template):
                 template.add("engine", name, f"{relative(path)}:{line}", context="voice")
 
 
+def extract_pc_names(template):
+    """The new game screen's default names (english/pc_names.txt, one column per race and sex) in the context
+    "player name": a name can also be a word ("Justice", "Rare", "Jade"), so it is translated apart from that word
+    (NewGameScreen::ensurePcNamesLoaded)."""
+    path = ENGINE / "data_tables" / "english" / "pc_names.txt"
+    if not path.is_file():
+        return
+    for line, row in parse_table(read_text(path))[1:]:
+        for cell in row[:8]:
+            name = cell.strip()
+            if name and name != "*end":
+                template.add("engine", name, f"{relative(path)}:{line}", context="player name")
+
+
 def extract_tables(template):
     extract_world_tables(template)
     for name, (skip, columns) in TABLE_TEXT_COLUMNS.items():
@@ -863,6 +876,7 @@ def extract_tables(template):
             extract_table(template, path, skip, columns)
     extract_news_topics(template)
     extract_voice_names(template)
+    extract_pc_names(template)
     # Rulesets, and the layers (engine/layers/<id>: the Summoner class), whose layer.yml uses ruleset.yml's format.
     packages = [(ruleset, "ruleset.yml") for ruleset in sorted((ENGINE / "rulesets").iterdir())]
     if (ENGINE / "layers").is_dir():

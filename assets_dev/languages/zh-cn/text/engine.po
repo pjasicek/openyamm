@@ -121474,1293 +121474,4887 @@ msgstr "商人"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:2
+msgctxt "player name"
+msgid "Aaron"
+msgstr "亚伦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:2
+msgctxt "player name"
 msgid "Alemada"
 msgstr "阿莱马达"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:2
+msgctxt "player name"
 msgid "Aleton"
 msgstr "阿莱顿"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:2
+msgctxt "player name"
+msgid "Alton"
+msgstr "奥尔顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:2
+msgctxt "player name"
 msgid "Abellona"
 msgstr "阿贝罗娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:3
+msgctxt "player name"
+msgid "Abe"
+msgstr "阿部"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:3
+msgctxt "player name"
 msgid "Amadrea"
 msgstr "阿马德蕾亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:3
+msgctxt "player name"
 msgid "Beren"
 msgstr "贝伦"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:3
+msgctxt "player name"
 msgid "Ashburn"
 msgstr "阿什伯恩"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:3
+msgctxt "player name"
 msgid "Abigail"
 msgstr "阿比盖尔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:4
+msgctxt "player name"
+msgid "Abel"
+msgstr "亚伯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:4
+msgctxt "player name"
 msgid "Angeama"
 msgstr "安吉亚玛"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:4
+msgctxt "player name"
 msgid "Blajake"
 msgstr "布拉杰克"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:4
+msgctxt "player name"
 msgid "Aylin"
 msgstr "艾琳"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:4
+msgctxt "player name"
 msgid "Acacia"
 msgstr "阿卡西娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:5
+msgctxt "player name"
+msgid "Adam"
+msgstr "亚当"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:5
+msgctxt "player name"
 msgid "Angebria"
 msgstr "安吉布莉亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:5
+msgctxt "player name"
 msgid "Blajuan"
 msgstr "布拉胡安"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:5
+msgctxt "player name"
 msgid "Basher"
 msgstr "巴舍"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:5
+msgctxt "player name"
 msgid "Adalgisa"
 msgstr "阿达尔吉萨"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:6
+msgctxt "player name"
+msgid "Adrian"
+msgstr "阿德里安"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:6
+msgctxt "player name"
 msgid "Annaju"
 msgstr "安娜珠"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:6
+msgctxt "player name"
 msgid "Brale"
 msgstr "布拉莱"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:6
+msgctxt "player name"
+msgid "Bishop"
+msgstr "毕肖普"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:6
+msgctxt "player name"
 msgid "Aisilinn"
 msgstr "艾西琳"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:7
+msgctxt "player name"
 msgid "Adrienne"
 msgstr "阿德里安娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:7
+msgctxt "player name"
 msgid "Ariasti"
 msgstr "阿里亚斯蒂"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:7
+msgctxt "player name"
 msgid "Breed"
 msgstr "布里德"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:7
+msgctxt "player name"
+msgid "Blaine"
+msgstr "布莱恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:7
+msgctxt "player name"
 msgid "Alethea"
 msgstr "阿莱西娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:8
+msgctxt "player name"
+msgid "Ahmed"
+msgstr "艾哈迈德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:8
+msgctxt "player name"
 msgid "Baimaria"
 msgstr "拜玛丽亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:8
+msgctxt "player name"
 msgid "Chaseleon"
 msgstr "查塞莱昂"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:8
+msgctxt "player name"
+msgid "Brook"
+msgstr "布鲁克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:8
+msgctxt "player name"
 msgid "Alexandra"
 msgstr "亚历山德拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:9
+msgctxt "player name"
+msgid "Akio"
+msgstr "明雄"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:9
+msgctxt "player name"
 msgid "Brida"
 msgstr "布里达"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:9
+msgctxt "player name"
 msgid "Coreywyn"
 msgstr "科里温"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:9
+msgctxt "player name"
+msgid "Bruce"
+msgstr "布鲁斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:9
+msgctxt "player name"
 msgid "Basilia"
 msgstr "巴西莉亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:10
+msgctxt "player name"
+msgid "Akira"
+msgstr "阿基拉"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:10
+msgctxt "player name"
 msgid "Brierly"
 msgstr "布赖尔利"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:10
+msgctxt "player name"
 msgid "Daale"
 msgstr "达莱"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:10
+msgctxt "player name"
+msgid "Bruno"
+msgstr "布鲁诺"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:10
+msgctxt "player name"
 msgid "Benedicta"
 msgstr "贝内迪克塔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:11
+msgctxt "player name"
+msgid "Al"
+msgstr "艾尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:11
+msgctxt "player name"
 msgid "Byire"
 msgstr "拜尔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:11
+msgctxt "player name"
 msgid "Daet"
 msgstr "达埃特"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:11
+msgctxt "player name"
 msgid "Cavein"
 msgstr "卡文"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:11
+msgctxt "player name"
 msgid "Bronwynn"
 msgstr "布朗温恩"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:12
+msgctxt "player name"
+msgid "Alain"
+msgstr "阿兰"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:12
+msgctxt "player name"
 msgid "Cewe"
 msgstr "塞薇"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:12
+msgctxt "player name"
 msgid "Dalo"
 msgstr "达洛"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:12
+msgctxt "player name"
 msgid "Carrion"
 msgstr "卡里恩"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:12
+msgctxt "player name"
 msgid "Calandra"
 msgstr "卡兰德拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:13
+msgctxt "player name"
+msgid "Alaine"
+msgstr "阿拉恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:13
+msgctxt "player name"
 msgid "Cheyelerie"
 msgstr "谢耶莱丽"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:13
+msgctxt "player name"
 msgid "Deed"
 msgstr "迪德"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:13
+msgctxt "player name"
 msgid "Dunerider"
 msgstr "杜内莱德"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:13
+msgctxt "player name"
 msgid "Callista"
 msgstr "卡莉斯塔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:14
+msgctxt "player name"
+msgid "Alan"
+msgstr "艾伦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:14
+msgctxt "player name"
 msgid "Couisa"
 msgstr "库伊莎"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:14
+msgctxt "player name"
 msgid "Gaivan"
 msgstr "盖凡"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:14
+msgctxt "player name"
 msgid "Dust"
 msgstr "达斯特"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:14
+msgctxt "player name"
 msgid "Carissa"
 msgstr "卡丽莎"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:15
+msgctxt "player name"
+msgid "Albert"
+msgstr "阿尔伯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:15
+msgctxt "player name"
 msgid "Daiyve"
 msgstr "戴耶芙"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:15
+msgctxt "player name"
 msgid "Gobra"
 msgstr "戈布拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:15
+msgctxt "player name"
 msgid "Elmwater"
 msgstr "埃尔姆沃特"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:15
+msgctxt "player name"
 msgid "Cassandraree"
 msgstr "卡桑德拉蕾"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:16
+msgctxt "player name"
+msgid "Alec"
+msgstr "亚历克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:16
+msgctxt "player name"
 msgid "Darina"
 msgstr "达莉娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:16
+msgctxt "player name"
 msgid "Hued"
 msgstr "休德"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:16
+msgctxt "player name"
 msgid "Eton"
 msgstr "伊顿"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:16
+msgctxt "player name"
+msgid "Celeste"
+msgstr "赛勒斯提"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:17
+msgctxt "player name"
+msgid "Alejandro"
+msgstr "亚历杭德罗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:17
+msgctxt "player name"
 msgid "Debrie"
 msgstr "德布丽"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:17
+msgctxt "player name"
 msgid "Joren"
 msgstr "乔伦"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:17
+msgctxt "player name"
 msgid "Dalilia"
 msgstr "达莉莉娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:18
+msgctxt "player name"
+msgid "Alexander"
+msgstr "亚历山大"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:18
+msgctxt "player name"
 msgid "Dialia"
 msgstr "迪亚莉娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:18
+msgctxt "player name"
 msgid "Judan"
 msgstr "朱丹"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:18
+msgctxt "player name"
 msgid "Damaris"
 msgstr "达玛丽丝"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:19
+msgctxt "player name"
+msgid "Alfred"
+msgstr "阿尔弗雷德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:19
+msgctxt "player name"
 msgid "Diari"
 msgstr "迪亚里"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:19
+msgctxt "player name"
 msgid "Juevan"
 msgstr "朱瓦"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:19
+msgctxt "player name"
 msgid "Damitia"
 msgstr "达米提亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:20
+msgctxt "player name"
 msgid "Domade"
 msgstr "多马德"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:20
+msgctxt "player name"
 msgid "Juphi"
 msgstr "朱菲"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:20
+msgctxt "player name"
 msgid "Danelis"
 msgstr "达内莉丝"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:21
+msgctxt "player name"
+msgid "Altred"
+msgstr "艾尔特雷德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:21
+msgctxt "player name"
 msgid "Donie"
 msgstr "多妮"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:21
+msgctxt "player name"
 msgid "Kegar"
 msgstr "凯加"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:21
+msgctxt "player name"
 msgid "Delphine"
 msgstr "德尔菲娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:22
+msgctxt "player name"
+msgid "Alvin"
+msgstr "阿尔文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:22
+msgctxt "player name"
 msgid "Dseyria"
 msgstr "德赛里亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:22
+msgctxt "player name"
 msgid "Kesel"
 msgstr "凯塞尔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:22
+msgctxt "player name"
+msgid "Brent"
+msgstr "布伦特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:22
+msgctxt "player name"
 msgid "Demetria"
 msgstr "德米特里亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:23
+msgctxt "player name"
+msgid "Ambrose"
+msgstr "安布罗斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:23
+msgctxt "player name"
 msgid "Fiosama"
 msgstr "菲奥萨玛"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:23
+msgctxt "player name"
 msgid "Kosto"
 msgstr "科斯托"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:23
+msgctxt "player name"
 msgid "Deolinda"
 msgstr "德奥琳达"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:24
+msgctxt "player name"
+msgid "Amos"
+msgstr "阿莫斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:24
+msgctxt "player name"
 msgid "Flonah"
 msgstr "弗洛娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:24
+msgctxt "player name"
 msgid "Loric"
 msgstr "洛里克"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:24
+msgctxt "player name"
 msgid "Dextra"
 msgstr "德克斯特拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:25
+msgctxt "player name"
+msgid "Andrew"
+msgstr "安德鲁"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:25
+msgctxt "player name"
 msgid "Fralie"
 msgstr "弗拉莉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:25
+msgctxt "player name"
 msgid "Maje"
 msgstr "马杰"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:25
+msgctxt "player name"
 msgid "Dimona"
 msgstr "迪莫娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:26
+msgctxt "player name"
+msgid "Andy"
+msgstr "安迪"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:26
+msgctxt "player name"
 msgid "Ganah"
 msgstr "加娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:26
+msgctxt "player name"
+msgid "Maul"
+msgstr "毛尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:26
+msgctxt "player name"
 msgid "Dylanna"
 msgstr "迪兰娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:27
+msgctxt "player name"
+msgid "Anthony"
+msgstr "安东尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:27
+msgctxt "player name"
 msgid "Gemah"
 msgstr "杰玛"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:27
+msgctxt "player name"
 msgid "Moven"
 msgstr "莫文"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:27
+msgctxt "player name"
 msgid "Ebony"
 msgstr "艾邦妮"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:28
+msgctxt "player name"
+msgid "Anton"
+msgstr "安东"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:28
+msgctxt "player name"
 msgid "Geme"
 msgstr "杰姆"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:28
+msgctxt "player name"
 msgid "Mylix"
 msgstr "迈利克斯"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:28
+msgctxt "player name"
 msgid "Edelmira"
 msgstr "埃德尔米拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:29
+msgctxt "player name"
+msgid "Arby"
+msgstr "阿比"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:29
+msgctxt "player name"
 msgid "Haleyther"
 msgstr "海莱瑟"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:29
+msgctxt "player name"
 msgid "Nahen"
 msgstr "纳亨"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:29
+msgctxt "player name"
 msgid "Egelinna"
 msgstr "埃格琳娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:30
+msgctxt "player name"
+msgid "Arda"
+msgstr "阿尔达"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:30
+msgctxt "player name"
 msgid "Hana"
 msgstr "哈娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:30
+msgctxt "player name"
 msgid "Navin"
 msgstr "纳文"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:30
+msgctxt "player name"
 msgid "Electra"
 msgstr "厄勒克特拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:31
+msgctxt "player name"
+msgid "Arden"
+msgstr "阿登"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:31
+msgctxt "player name"
 msgid "Hara"
 msgstr "哈拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:31
+msgctxt "player name"
 msgid "Nelix"
 msgstr "内利克斯"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:31
+msgctxt "player name"
 msgid "Emeline"
 msgstr "艾米琳"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:32
+msgctxt "player name"
+msgid "Ariel"
+msgstr "阿里艾尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:32
+msgctxt "player name"
 msgid "Irelerie"
 msgstr "艾蕾莱丽"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:32
+msgctxt "player name"
 msgid "Nichoisaiah"
 msgstr "尼科伊赛亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:32
+msgctxt "player name"
 msgid "Eudocia"
 msgstr "尤多西娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:33
+msgctxt "player name"
+msgid "Aristeo"
+msgstr "阿里斯托奥"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:33
+msgctxt "player name"
 msgid "Irewa"
 msgstr "艾雷瓦"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:33
+msgctxt "player name"
 msgid "Pago"
 msgstr "帕戈"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:33
+msgctxt "player name"
+msgid "Felicia"
+msgstr "菲利西亚"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:34
+msgctxt "player name"
+msgid "Aristidis"
+msgstr "阿里斯迪斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:34
+msgctxt "player name"
 msgid "Isaeli"
 msgstr "伊赛莉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:34
+msgctxt "player name"
 msgid "Rahu"
 msgstr "拉胡"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:34
+msgctxt "player name"
 msgid "Fiammetta"
 msgstr "菲亚梅塔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:35
+msgctxt "player name"
+msgid "Arlen"
+msgstr "阿伦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:35
+msgctxt "player name"
 msgid "Isafe"
 msgstr "伊萨菲"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:35
+msgctxt "player name"
 msgid "Rilix"
 msgstr "里利克斯"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:35
+msgctxt "player name"
 msgid "Forsythia"
 msgstr "福赛西娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:36
+msgctxt "player name"
+msgid "Arlo"
+msgstr "阿罗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:36
+msgctxt "player name"
 msgid "Jaerin"
 msgstr "杰琳"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:36
+msgctxt "player name"
 msgid "Stogan"
 msgstr "斯托根"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:36
+msgctxt "player name"
 msgid "Freya"
 msgstr "弗蕾娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:37
+msgctxt "player name"
+msgid "Armand"
+msgstr "阿曼德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:37
+msgctxt "player name"
 msgid "Javane"
 msgstr "贾瓦内"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:37
+msgctxt "player name"
 msgid "Stoken"
 msgstr "斯托肯"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:37
+msgctxt "player name"
 msgid "Gelsominia"
 msgstr "杰尔索米尼娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:38
+msgctxt "player name"
+msgid "Arnie"
+msgstr "阿尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:38
+msgctxt "player name"
 msgid "Jeisa"
 msgstr "杰伊莎"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:38
+msgctxt "player name"
 msgid "Tadal"
 msgstr "塔达尔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:38
+msgctxt "player name"
 msgid "Gillian"
 msgstr "吉莉安"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:39
+msgctxt "player name"
+msgid "Arnold"
+msgstr "阿诺德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:39
+msgctxt "player name"
 msgid "Jeuna"
 msgstr "朱娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:39
+msgctxt "player name"
 msgid "Tajos"
 msgstr "塔霍斯"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:39
+msgctxt "player name"
 msgid "Glynis"
 msgstr "格林尼斯"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:40
+msgctxt "player name"
+msgid "Arthur"
+msgstr "亚瑟"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:40
+msgctxt "player name"
 msgid "Jotha"
 msgstr "乔莎"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:40
+msgctxt "player name"
 msgid "Tanat"
 msgstr "塔纳特"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:40
+msgctxt "player name"
 msgid "Gwenda"
 msgstr "格温达"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:41
+msgctxt "player name"
+msgid "Aryeh"
+msgstr "亚列"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:41
+msgctxt "player name"
 msgid "Kade"
 msgstr "凯德"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:41
+msgctxt "player name"
 msgid "Tayrod"
 msgstr "泰罗德"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:41
+msgctxt "player name"
 msgid "Hannah"
 msgstr "汉娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:42
+msgctxt "player name"
+msgid "Ash"
+msgstr "艾什"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:42
+msgctxt "player name"
 msgid "Kariad"
 msgstr "卡里亚德"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:42
+msgctxt "player name"
 msgid "Thrax"
 msgstr "斯拉克斯"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:42
+msgctxt "player name"
+msgid "Heather"
+msgstr "希瑟"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:43
+msgctxt "player name"
+msgid "Ashton"
+msgstr "阿什顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:43
+msgctxt "player name"
 msgid "Kariti"
 msgstr "卡里蒂"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:43
+msgctxt "player name"
 msgid "Triian"
 msgstr "特里安"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:43
+msgctxt "player name"
 msgid "Heladia"
 msgstr "赫拉迪亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:44
+msgctxt "player name"
+msgid "Austin"
+msgstr "奥斯汀"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:44
+msgctxt "player name"
 msgid "Kearia"
 msgstr "凯里亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:44
+msgctxt "player name"
 msgid "Trimark"
 msgstr "特里马克"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:44
+msgctxt "player name"
 msgid "Hibernia"
 msgstr "希伯尼亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:45
+msgctxt "player name"
+msgid "Barett"
+msgstr "巴雷特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:45
+msgctxt "player name"
 msgid "Kieri"
 msgstr "基里"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:45
+msgctxt "player name"
 msgid "Vaune"
 msgstr "沃恩"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:45
+msgctxt "player name"
 msgid "Hildereth"
 msgstr "希尔德雷斯"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:46
+msgctxt "player name"
+msgid "Barney"
+msgstr "巴尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:46
+msgctxt "player name"
+msgid "Kira"
+msgstr "基拉"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:46
+msgctxt "player name"
 msgid "Veron"
 msgstr "韦龙"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:46
+msgctxt "player name"
 msgid "Idona"
 msgstr "伊多娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:47
+msgctxt "player name"
+msgid "Bart"
+msgstr "巴特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:47
+msgctxt "player name"
 msgid "Kiir"
 msgstr "基尔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:47
+msgctxt "player name"
 msgid "Waler"
 msgstr "瓦勒"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:47
+msgctxt "player name"
 msgid "Imelda"
 msgstr "伊梅尔达"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:48
+msgctxt "player name"
+msgid "Beauregard"
+msgstr "博雷加德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:48
+msgctxt "player name"
 msgid "Kile"
 msgstr "凯尔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:48
+msgctxt "player name"
 msgid "Waluke"
 msgstr "瓦卢克"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:48
+msgctxt "player name"
 msgid "Inocencia"
 msgstr "伊诺森西娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:49
+msgctxt "player name"
+msgid "Ben"
+msgstr "本"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:49
+msgctxt "player name"
 msgid "Krira"
 msgstr "克里拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:49
+msgctxt "player name"
 msgid "Wanic"
 msgstr "瓦尼克"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:49
+msgctxt "player name"
 msgid "Isadora"
 msgstr "伊莎多拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:50
+msgctxt "player name"
+msgid "Benedict"
+msgstr "本尼迪克特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:50
+msgctxt "player name"
 msgid "Laueli"
 msgstr "劳埃莉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:50
+msgctxt "player name"
 msgid "Zaje"
 msgstr "扎杰"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:50
+msgctxt "player name"
 msgid "Ivy"
 msgstr "艾薇"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:51
+msgctxt "player name"
+msgid "Benito"
+msgstr "贝尼托"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:51
+msgctxt "player name"
 msgid "Lauuna"
 msgstr "劳乌娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:51
+msgctxt "player name"
 msgid "Jacobina"
 msgstr "雅各比娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:52
+msgctxt "player name"
+msgid "Benjamin"
+msgstr "本杰明"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:52
+msgctxt "player name"
 msgid "Leriedan"
 msgstr "莱里丹"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:52
+msgctxt "player name"
 msgid "Jacquline"
 msgstr "杰奎琳"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:53
+msgctxt "player name"
+msgid "Bennett"
+msgstr "本内特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:53
+msgctxt "player name"
 msgid "Lewe"
 msgstr "莱薇"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:53
+msgctxt "player name"
+msgid "Jade"
+msgstr "杰德"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:54
+msgctxt "player name"
+msgid "Benny"
+msgstr "本尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:54
+msgctxt "player name"
 msgid "Liabra"
 msgstr "利亚布拉"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:54
+msgctxt "player name"
+msgid "Jasmine"
+msgstr "贾斯敏"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:55
+msgctxt "player name"
+msgid "Benoit"
+msgstr "贝诺伊特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:55
+msgctxt "player name"
+msgid "Lyra"
+msgstr "莱拉"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:55
+msgctxt "player name"
 msgid "Jennilee"
 msgstr "詹妮莉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:56
+msgctxt "player name"
+msgid "Bernadette"
+msgstr "贝纳戴特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:56
+msgctxt "player name"
 msgid "Maaly"
 msgstr "玛阿莉"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:56
+msgctxt "player name"
+msgid "Justice"
+msgstr "贾斯蒂斯"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:57
+msgctxt "player name"
+msgid "Bernard"
+msgstr "伯纳德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:57
+msgctxt "player name"
 msgid "Mariline"
 msgstr "玛丽琳"
 
 # player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:58
-msgid "Marinie"
-msgstr "玛丽妮"
-
-# player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:59
-msgid "Maryli"
-msgstr "玛莉莉"
-
-# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:57
+msgctxt "player name"
 msgid "Kaitlin"
 msgstr "凯特琳"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:58
+msgctxt "player name"
+msgid "Bert"
+msgstr "伯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:58
+msgctxt "player name"
+msgid "Marinie"
+msgstr "玛丽妮"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:58
+msgctxt "player name"
 msgid "Kassandra"
 msgstr "卡桑德拉"
 
 # player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:60
-msgid "Mina"
-msgstr "米娜"
+#: assets_dev/engine/data_tables/english/pc_names.txt:59
+msgctxt "player name"
+msgid "Bertrand"
+msgstr "贝特朗"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:59
+msgctxt "player name"
+msgid "Maryli"
+msgstr "玛莉莉"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:59
+msgctxt "player name"
 msgid "Kayley"
 msgstr "凯莉"
 
 # player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:61
-msgid "Miraan"
-msgstr "米拉安"
+#: assets_dev/engine/data_tables/english/pc_names.txt:60
+msgctxt "player name"
+msgid "Billy"
+msgstr "比利"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:60
+msgctxt "player name"
+msgid "Mina"
+msgstr "米娜"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:60
+msgctxt "player name"
 msgid "Kezia"
 msgstr "凯齐亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:61
+msgctxt "player name"
+msgid "Miraan"
+msgstr "米拉安"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:61
+msgctxt "player name"
 msgid "Kynthia"
 msgstr "金西娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:62
+msgctxt "player name"
 msgid "Nicoire"
 msgstr "尼科瓦"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:62
+msgctxt "player name"
 msgid "Lainey"
 msgstr "莱妮"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:63
+msgctxt "player name"
+msgid "Blake"
+msgstr "布雷克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:63
+msgctxt "player name"
 msgid "Nicosi"
 msgstr "尼科西"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:63
+msgctxt "player name"
 msgid "Lakeshia"
 msgstr "拉凯莎"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:64
+msgctxt "player name"
+msgid "Blondeau"
+msgstr "布隆德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:64
+msgctxt "player name"
 msgid "Niqueale"
 msgstr "尼奎尔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:64
+msgctxt "player name"
 msgid "Latanya"
 msgstr "拉塔妮娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:65
+msgctxt "player name"
+msgid "Bo"
+msgstr "博"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:65
+msgctxt "player name"
 msgid "Norene"
 msgstr "诺琳"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:65
+msgctxt "player name"
 msgid "Liana"
 msgstr "莉安娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:66
+msgctxt "player name"
+msgid "Bob"
+msgstr "鲍勃"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:66
+msgctxt "player name"
 msgid "Odethe"
 msgstr "奥德蒂"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:66
+msgctxt "player name"
 msgid "Lilith"
 msgstr "莉莉丝"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:67
+msgctxt "player name"
+msgid "Bobby"
+msgstr "鲍比"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:67
+msgctxt "player name"
 msgid "Odeva"
 msgstr "奥德瓦"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:67
+msgctxt "player name"
 msgid "Lorelie"
 msgstr "洛蕾莉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:68
+msgctxt "player name"
+msgid "Bodo"
+msgstr "博多"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:68
+msgctxt "player name"
 msgid "Pherebe"
 msgstr "费雷贝"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:68
+msgctxt "player name"
 msgid "Lysandra"
 msgstr "莱桑德拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:69
+msgctxt "player name"
+msgid "Boris"
+msgstr "鲍里斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:69
+msgctxt "player name"
 msgid "Rama"
 msgstr "拉玛"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:69
+msgctxt "player name"
 msgid "Maggie"
 msgstr "玛吉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:70
+msgctxt "player name"
+msgid "Brad"
+msgstr "布拉德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:70
+msgctxt "player name"
+msgid "Rare"
+msgstr "瑞尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:70
+msgctxt "player name"
 msgid "Mallcora"
 msgstr "玛尔科拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:71
-msgid "Mercedes"
-msgstr "梅赛德斯"
+msgctxt "player name"
+msgid "Braden"
+msgstr "布莱登"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:71
+msgctxt "player name"
 msgid "Ratha"
 msgstr "拉莎"
 
 # player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:72
-msgid "Nedra"
-msgstr "内德拉"
+#: assets_dev/engine/data_tables/english/pc_names.txt:71
+msgctxt "player name"
+msgid "Mercedes"
+msgstr "梅赛德斯"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:72
+msgctxt "player name"
+msgid "Bradford"
+msgstr "布拉德福德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:72
+msgctxt "player name"
 msgid "Redrea"
 msgstr "雷德蕾亚"
 
 # player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:73
-msgid "Nerys"
-msgstr "内里斯"
+#: assets_dev/engine/data_tables/english/pc_names.txt:72
+msgctxt "player name"
+msgid "Nedra"
+msgstr "内德拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:73
+msgctxt "player name"
+msgid "Bradley"
+msgstr "布拉德利"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:73
+msgctxt "player name"
 msgid "Riakari"
 msgstr "里亚卡里"
 
 # player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:74
-msgid "Nilsine"
-msgstr "尼尔西娜"
+#: assets_dev/engine/data_tables/english/pc_names.txt:73
+msgctxt "player name"
+msgid "Nerys"
+msgstr "内里斯"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:74
+msgctxt "player name"
+msgid "Brain"
+msgstr "布赖恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:74
+msgctxt "player name"
 msgid "Riara"
 msgstr "里亚拉"
 
 # player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:75
-msgid "Odelia"
-msgstr "奥德莉娅"
+#: assets_dev/engine/data_tables/english/pc_names.txt:74
+msgctxt "player name"
+msgid "Nilsine"
+msgstr "尼尔西娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:75
+msgctxt "player name"
+msgid "Brandon"
+msgstr "布兰登"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:75
+msgctxt "player name"
 msgid "Rierina"
 msgstr "里耶里娜"
 
 # player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:77
-msgid "Ronimira"
-msgstr "罗尼米拉"
+#: assets_dev/engine/data_tables/english/pc_names.txt:75
+msgctxt "player name"
+msgid "Odelia"
+msgstr "奥德莉娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:76
+msgctxt "player name"
+msgid "Brendon"
+msgstr "布伦登"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:76
+msgctxt "player name"
 msgid "Rija"
 msgstr "里贾"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:76
+msgctxt "player name"
+msgid "Olesia"
+msgstr "奥莱西亚"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:77
+msgctxt "player name"
+msgid "Ronimira"
+msgstr "罗尼米拉"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:77
+msgctxt "player name"
 msgid "Ophira"
 msgstr "奥菲拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:78
+msgctxt "player name"
+msgid "Brett"
+msgstr "布雷特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:78
+msgctxt "player name"
 msgid "Rore"
 msgstr "罗尔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:78
+msgctxt "player name"
 msgid "Pacifica"
 msgstr "帕西菲卡"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:79
+msgctxt "player name"
+msgid "Bronwyn"
+msgstr "布朗温"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:79
+msgctxt "player name"
 msgid "Rulilian"
 msgstr "鲁利利安"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:79
+msgctxt "player name"
 msgid "Pandora"
 msgstr "潘多拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:80
+msgctxt "player name"
 msgid "Saemi"
 msgstr "赛米"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:80
+msgctxt "player name"
 msgid "Parthenia"
 msgstr "帕特尼亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:81
+msgctxt "player name"
 msgid "Sanina"
 msgstr "萨尼娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:81
+msgctxt "player name"
 msgid "Payne"
 msgstr "佩恩"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:82
+msgctxt "player name"
 msgid "Savale"
 msgstr "萨瓦莱"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:82
+msgctxt "player name"
 msgid "Perfecta"
 msgstr "佩尔费克塔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:83
+msgctxt "player name"
+msgid "Bryce"
+msgstr "布莱斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:83
+msgctxt "player name"
 msgid "Savasarah"
 msgstr "萨瓦莎拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:83
+msgctxt "player name"
 msgid "Quirina"
 msgstr "奎里娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:84
+msgctxt "player name"
+msgid "Bud"
+msgstr "伯德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:84
+msgctxt "player name"
 msgid "Shene"
 msgstr "谢恩"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:84
+msgctxt "player name"
+msgid "Rachel"
+msgstr "瑞秋"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:85
+msgctxt "player name"
+msgid "Buford"
+msgstr "布福德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:85
+msgctxt "player name"
 msgid "Siealy"
 msgstr "希艾莉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:85
+msgctxt "player name"
 msgid "Raign"
 msgstr "雷恩"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:86
+msgctxt "player name"
+msgid "Burton"
+msgstr "伯顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:86
+msgctxt "player name"
 msgid "Sieemi"
 msgstr "希埃米"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:86
+msgctxt "player name"
+msgid "Raven"
+msgstr "雷文"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:87
+msgctxt "player name"
+msgid "Butch"
+msgstr "布奇"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:87
+msgctxt "player name"
 msgid "Sija"
 msgstr "西贾"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:87
+msgctxt "player name"
+msgid "Rook"
+msgstr "鲁克"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:88
+msgctxt "player name"
+msgid "Byron"
+msgstr "拜伦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:88
+msgctxt "player name"
 msgid "Suju"
 msgstr "苏朱"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:88
+msgctxt "player name"
+msgid "Rose"
+msgstr "罗丝"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:89
+msgctxt "player name"
+msgid "Caao"
+msgstr "卡欧"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:89
+msgctxt "player name"
 msgid "Sumanu"
 msgstr "苏马努"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:89
+msgctxt "player name"
 msgid "Ruthina"
 msgstr "鲁西娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:90
+msgctxt "player name"
+msgid "Cal"
+msgstr "卡勒"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:90
+msgctxt "player name"
 msgid "Syfe"
 msgstr "赛菲"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:90
+msgctxt "player name"
+msgid "Sabrina"
+msgstr "萨布丽娜"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:91
+msgctxt "player name"
+msgid "Caleb"
+msgstr "凯勒布"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:91
+msgctxt "player name"
 msgid "Syke"
 msgstr "赛克"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:91
+msgctxt "player name"
 msgid "Sammantha"
 msgstr "萨曼莎"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:92
+msgctxt "player name"
+msgid "Callo"
+msgstr "卡洛"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:92
+msgctxt "player name"
 msgid "Tayfra"
 msgstr "泰芙拉"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:92
+msgctxt "player name"
+msgid "Sapphire"
+msgstr "萨菲尔"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:93
+msgctxt "player name"
+msgid "Calvin"
+msgstr "卡尔文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:93
+msgctxt "player name"
 msgid "Thaaly"
 msgstr "塔阿莉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:93
+msgctxt "player name"
 msgid "Scarlet"
 msgstr "斯嘉丽"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:94
+msgctxt "player name"
+msgid "Cameron"
+msgstr "卡梅伦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:94
+msgctxt "player name"
 msgid "Thade"
 msgstr "塞德"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:94
+msgctxt "player name"
 msgid "Selby"
 msgstr "塞尔比"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:95
+msgctxt "player name"
+msgid "Carl"
+msgstr "卡尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:95
+msgctxt "player name"
 msgid "Uname"
 msgstr "乌娜梅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:95
+msgctxt "player name"
 msgid "Sophia"
 msgstr "索菲娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:96
+msgctxt "player name"
+msgid "Carlo"
+msgstr "卡尔洛"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:96
+msgctxt "player name"
 msgid "Viaas"
 msgstr "维亚斯"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:96
+msgctxt "player name"
 msgid "Tabitha"
 msgstr "塔比莎"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:97
+msgctxt "player name"
+msgid "Carlos"
+msgstr "卡洛斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:97
+msgctxt "player name"
 msgid "Viain"
 msgstr "维安"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:97
+msgctxt "player name"
+msgid "Tamara"
+msgstr "泰玛拉"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:98
+msgctxt "player name"
+msgid "Carter"
+msgstr "卡特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:98
+msgctxt "player name"
 msgid "Viarene"
 msgstr "维亚琳"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:98
+msgctxt "player name"
 msgid "Tanisha"
 msgstr "塔尼莎"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:99
+msgctxt "player name"
+msgid "Cary"
+msgstr "凯里"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:99
+msgctxt "player name"
 msgid "Wela"
 msgstr "韦拉"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:99
+msgctxt "player name"
+msgid "Tempest"
+msgstr "坦佩斯特"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:100
+msgctxt "player name"
+msgid "Casey"
+msgstr "凯西"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:100
+msgctxt "player name"
 msgid "Xafra"
 msgstr "萨夫拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:100
+msgctxt "player name"
 msgid "Tivian"
 msgstr "蒂维安"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:101
+msgctxt "player name"
+msgid "Cecil"
+msgstr "塞西尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:101
+msgctxt "player name"
 msgid "Xasi"
 msgstr "萨西"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:101
+msgctxt "player name"
+msgid "Topaz"
+msgstr "托帕兹"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:102
+msgctxt "player name"
+msgid "Cedric"
+msgstr "塞德里克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:102
+msgctxt "player name"
 msgid "Yvedsey"
 msgstr "伊维塞"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:102
+msgctxt "player name"
 msgid "Ulminia"
 msgstr "乌尔米尼亚"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:103
-msgid "Ultima"
-msgstr "乌尔蒂玛"
+msgctxt "player name"
+msgid "Cesar"
+msgstr "塞萨尔"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:103
+msgctxt "player name"
 msgid "Yveral"
 msgstr "伊维拉尔"
 
 # player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:104
-msgid "Ursula"
-msgstr "厄休拉"
+#: assets_dev/engine/data_tables/english/pc_names.txt:103
+msgctxt "player name"
+msgid "Ultima"
+msgstr "乌尔蒂玛"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:104
+msgctxt "player name"
+msgid "Chad"
+msgstr "查德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:104
+msgctxt "player name"
 msgid "Yvomine"
 msgstr "伊沃明"
 
 # player-character name list (new game screen)
-#: assets_dev/engine/data_tables/english/pc_names.txt:105
-msgid "Valentia"
-msgstr "瓦伦蒂亚"
+#: assets_dev/engine/data_tables/english/pc_names.txt:104
+msgctxt "player name"
+msgid "Ursula"
+msgstr "厄休拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:105
+msgctxt "player name"
+msgid "Charles"
+msgstr "查尔斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:105
+msgctxt "player name"
 msgid "Yvoire"
 msgstr "伊沃瓦"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:105
+msgctxt "player name"
+msgid "Valentia"
+msgstr "瓦伦蒂亚"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:106
+msgctxt "player name"
+msgid "Charlie"
+msgstr "查理"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:106
+msgctxt "player name"
 msgid "Yvovia"
 msgstr "伊沃维娅"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:106
+msgctxt "player name"
+msgid "Veronica"
+msgstr "维罗妮卡"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:107
+msgctxt "player name"
+msgid "Chester"
+msgstr "切斯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:107
+msgctxt "player name"
 msgid "Zoele"
 msgstr "佐埃莱"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:107
+msgctxt "player name"
+msgid "Vivian"
+msgstr "薇薇安"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:108
+msgctxt "player name"
+msgid "Chet"
+msgstr "切特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:108
+msgctxt "player name"
+msgid "Wanda"
+msgstr "温达"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:109
+msgctxt "player name"
+msgid "Chip"
+msgstr "奇普"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:109
+msgctxt "player name"
 msgid "Weslia"
 msgstr "韦斯莉娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:110
+msgctxt "player name"
+msgid "Chris"
+msgstr "克里斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:110
+msgctxt "player name"
 msgid "Winona"
 msgstr "威诺娜"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:111
+msgctxt "player name"
+msgid "Christopher"
+msgstr "克里斯托弗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:111
+msgctxt "player name"
 msgid "Wysandra"
 msgstr "怀桑德拉"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:112
+msgctxt "player name"
+msgid "Chuck"
+msgstr "查克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:112
+msgctxt "player name"
 msgid "Xylia"
 msgstr "西莉娅"
 
 # player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:113
+msgctxt "player name"
+msgid "Cian"
+msgstr "塞恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:113
+msgctxt "player name"
 msgid "Yessica"
 msgstr "耶西卡"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:114
+msgctxt "player name"
+msgid "Clarence"
+msgstr "克拉伦斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:114
+msgctxt "player name"
+msgid "Zephyr"
+msgstr "泽菲尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:115
+msgctxt "player name"
+msgid "Clark"
+msgstr "克拉克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:116
+msgctxt "player name"
+msgid "Clay"
+msgstr "克莱"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:117
+msgctxt "player name"
+msgid "Clifford"
+msgstr "克利福德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:118
+msgctxt "player name"
+msgid "Clyde"
+msgstr "克莱德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:119
+msgctxt "player name"
+msgid "Cody"
+msgstr "科迪"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:120
+msgctxt "player name"
+msgid "Colin"
+msgstr "科林"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:121
+msgctxt "player name"
+msgid "Connor"
+msgstr "康纳"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:122
+msgctxt "player name"
+msgid "Conrad"
+msgstr "康拉德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:123
+msgctxt "player name"
+msgid "Constantin"
+msgstr "康斯坦丁"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:124
+msgctxt "player name"
+msgid "Corbet"
+msgstr "科贝特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:125
+msgctxt "player name"
+msgid "Cord"
+msgstr "考德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:126
+msgctxt "player name"
+msgid "Corey"
+msgstr "考莱利"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:127
+msgctxt "player name"
+msgid "Cornelius"
+msgstr "科尼利厄斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:128
+msgctxt "player name"
+msgid "Cory"
+msgstr "考利"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:129
+msgctxt "player name"
+msgid "Craig"
+msgstr "克雷格"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:130
+msgctxt "player name"
+msgid "Cyrus"
+msgstr "赛勒斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:131
+msgctxt "player name"
+msgid "Dal"
+msgstr "达尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:132
+msgctxt "player name"
+msgid "Dale"
+msgstr "戴尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:133
+msgctxt "player name"
+msgid "Dallas"
+msgstr "达拉斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:134
+msgctxt "player name"
+msgid "Damien"
+msgstr "达米安"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:135
+msgctxt "player name"
+msgid "Dan"
+msgstr "达恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:136
+msgctxt "player name"
+msgid "Daniel"
+msgstr "丹尼尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:137
+msgctxt "player name"
+msgid "Danny"
+msgstr "丹尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:138
+msgctxt "player name"
+msgid "Dante"
+msgstr "丹特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:139
+msgctxt "player name"
+msgid "Daron"
+msgstr "达伦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:140
+msgctxt "player name"
+msgid "Dave"
+msgstr "戴夫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:141
+msgctxt "player name"
+msgid "Davey"
+msgstr "戴维"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:142
+msgctxt "player name"
+msgid "David"
+msgstr "大卫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:143
+msgctxt "player name"
+msgid "Deane"
+msgstr "迪恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:144
+msgctxt "player name"
+msgid "Del"
+msgstr "德尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:145
+msgctxt "player name"
+msgid "Dennis"
+msgstr "丹尼斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:146
+msgctxt "player name"
+msgid "Denny"
+msgstr "德尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:147
+msgctxt "player name"
+msgid "Derek"
+msgstr "德里克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:148
+msgctxt "player name"
+msgid "Desmond"
+msgstr "德斯蒙德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:149
+msgctxt "player name"
+msgid "Devon"
+msgstr "迪温"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:150
+msgctxt "player name"
+msgid "Dieter"
+msgstr "迪特尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:151
+msgctxt "player name"
+msgid "Doc"
+msgstr "多克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:152
+msgctxt "player name"
+msgid "Dodridge"
+msgstr "多德里奇"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:153
+msgctxt "player name"
+msgid "Dolph"
+msgstr "多尔夫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:154
+msgctxt "player name"
+msgid "Dominic"
+msgstr "多明尼克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:155
+msgctxt "player name"
+msgid "Don"
+msgstr "唐"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:156
+msgctxt "player name"
+msgid "Donald"
+msgstr "唐纳德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:157
+msgctxt "player name"
+msgid "Douglas"
+msgstr "道格拉斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:158
+msgctxt "player name"
+msgid "Drew"
+msgstr "德鲁"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:159
+msgctxt "player name"
+msgid "Duke"
+msgstr "杜克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:160
+msgctxt "player name"
+msgid "Duncan"
+msgstr "邓肯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:161
+msgctxt "player name"
+msgid "Dustin"
+msgstr "达斯汀"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:162
+msgctxt "player name"
+msgid "Dwane"
+msgstr "德瓦尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:163
+msgctxt "player name"
+msgid "Dwight"
+msgstr "德怀特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:164
+msgctxt "player name"
+msgid "Dylan"
+msgstr "迪伦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:165
+msgctxt "player name"
+msgid "Earl"
+msgstr "厄尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:166
+msgctxt "player name"
+msgid "Ed"
+msgstr "埃德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:167
+msgctxt "player name"
+msgid "Eddie"
+msgstr "埃迪"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:168
+msgctxt "player name"
+msgid "Edgar"
+msgstr "埃德加"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:169
+msgctxt "player name"
+msgid "Edison"
+msgstr "爱迪生"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:170
+msgctxt "player name"
+msgid "Edmond"
+msgstr "埃德蒙"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:171
+msgctxt "player name"
+msgid "Elijah"
+msgstr "以利亚"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:172
+msgctxt "player name"
+msgid "Elliott"
+msgstr "艾略特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:173
+msgctxt "player name"
+msgid "Elton"
+msgstr "埃尔顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:174
+msgctxt "player name"
+msgid "Emil"
+msgstr "埃米尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:175
+msgctxt "player name"
+msgid "Emmanuel"
+msgstr "埃曼纽尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:176
+msgctxt "player name"
+msgid "Emmett"
+msgstr "埃米特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:177
+msgctxt "player name"
+msgid "Enoch"
+msgstr "以诺"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:178
+msgctxt "player name"
+msgid "Eric"
+msgstr "埃里克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:179
+msgctxt "player name"
+msgid "Ernest"
+msgstr "欧内斯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:180
+msgctxt "player name"
+msgid "Ernie"
+msgstr "厄尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:181
+msgctxt "player name"
+msgid "Errol"
+msgstr "埃罗尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:182
+msgctxt "player name"
+msgid "Ervin"
+msgstr "埃尔文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:183
+msgctxt "player name"
+msgid "Ethan"
+msgstr "伊森"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:184
+msgctxt "player name"
+msgid "Eugene"
+msgstr "尤金"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:185
+msgctxt "player name"
+msgid "Evan"
+msgstr "埃文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:186
+msgctxt "player name"
+msgid "Fabian"
+msgstr "法比安"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:187
+msgctxt "player name"
+msgid "Farrell"
+msgstr "法雷尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:188
+msgctxt "player name"
+msgid "Felix"
+msgstr "菲利克斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:189
+msgctxt "player name"
+msgid "Ferdinand"
+msgstr "费迪南德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:190
+msgctxt "player name"
+msgid "Fletcher"
+msgstr "弗莱彻"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:191
+msgctxt "player name"
+msgid "Floyd"
+msgstr "弗洛伊德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:192
+msgctxt "player name"
+msgid "Forrest"
+msgstr "福雷斯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:193
+msgctxt "player name"
+msgid "Francisco"
+msgstr "弗朗西斯科"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:194
+msgctxt "player name"
+msgid "Frank"
+msgstr "弗兰克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:195
+msgctxt "player name"
+msgid "Franklin"
+msgstr "富兰克林"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:196
+msgctxt "player name"
+msgid "Franz"
+msgstr "弗朗茨"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:197
+msgctxt "player name"
+msgid "Fred"
+msgstr "弗雷德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:198
+msgctxt "player name"
+msgid "Frederick"
+msgstr "弗雷德里克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:199
+msgctxt "player name"
+msgid "Gabe"
+msgstr "加布"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:200
+msgctxt "player name"
+msgid "Gabriel"
+msgstr "加布里埃尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:201
+msgctxt "player name"
+msgid "Gaetano"
+msgstr "加埃塔诺"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:202
+msgctxt "player name"
+msgid "Garett"
+msgstr "加雷特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:203
+msgctxt "player name"
+msgid "Gary"
+msgstr "加里"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:204
+msgctxt "player name"
+msgid "Ged"
+msgstr "盖德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:205
+msgctxt "player name"
+msgid "Geoffrey"
+msgstr "杰弗里"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:206
+msgctxt "player name"
+msgid "George"
+msgstr "乔治"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:207
+msgctxt "player name"
+msgid "Gerald"
+msgstr "杰拉尔德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:208
+msgctxt "player name"
+msgid "Gerry"
+msgstr "格里"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:209
+msgctxt "player name"
+msgid "Gilbert"
+msgstr "吉尔伯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:210
+msgctxt "player name"
+msgid "Gilmore"
+msgstr "吉尔莫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:211
+msgctxt "player name"
+msgid "Gino"
+msgstr "吉野"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:212
+msgctxt "player name"
+msgid "Glenn"
+msgstr "格伦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:213
+msgctxt "player name"
+msgid "Gonzalo"
+msgstr "贡扎洛"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:214
+msgctxt "player name"
+msgid "Gordon"
+msgstr "戈登"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:215
+msgctxt "player name"
+msgid "Graham"
+msgstr "格雷厄姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:216
+msgctxt "player name"
+msgid "Grant"
+msgstr "格兰特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:217
+msgctxt "player name"
+msgid "Greg"
+msgstr "格雷格"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:218
+msgctxt "player name"
+msgid "Gregory"
+msgstr "格雷戈里"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:219
+msgctxt "player name"
+msgid "Grey"
+msgstr "格雷"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:220
+msgctxt "player name"
+msgid "Guillerno"
+msgstr "吉列尔诺"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:221
+msgctxt "player name"
+msgid "Gus"
+msgstr "古斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:222
+msgctxt "player name"
+msgid "Guy"
+msgstr "盖伊"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:223
+msgctxt "player name"
+msgid "Hal"
+msgstr "哈尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:224
+msgctxt "player name"
+msgid "Hampton"
+msgstr "汉普顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:225
+msgctxt "player name"
+msgid "Han"
+msgstr "韩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:226
+msgctxt "player name"
+msgid "Hank"
+msgstr "汉克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:227
+msgctxt "player name"
+msgid "Hans"
+msgstr "汉斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:228
+msgctxt "player name"
+msgid "Hardy"
+msgstr "哈迪"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:229
+msgctxt "player name"
+msgid "Harlan"
+msgstr "哈兰"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:230
+msgctxt "player name"
+msgid "Harley"
+msgstr "哈雷"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:231
+msgctxt "player name"
+msgid "Harold"
+msgstr "哈罗德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:232
+msgctxt "player name"
+msgid "Harrison"
+msgstr "哈里森"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:233
+msgctxt "player name"
+msgid "Harry"
+msgstr "哈里"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:234
+msgctxt "player name"
+msgid "Harvey"
+msgstr "哈维"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:235
+msgctxt "player name"
+msgid "Hayden"
+msgstr "海登"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:236
+msgctxt "player name"
+msgid "Heath"
+msgstr "希斯"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:237
+msgctxt "player name"
 msgid "Heathet"
 msgstr "希瑟特"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:238
+msgctxt "player name"
+msgid "Hector"
+msgstr "赫克托"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:239
+msgctxt "player name"
+msgid "Helmut"
+msgstr "赫尔穆特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:240
+msgctxt "player name"
+msgid "Henry"
+msgstr "亨利"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:241
+msgctxt "player name"
+msgid "Herb"
+msgstr "赫布"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:242
+msgctxt "player name"
+msgid "Herbert"
+msgstr "赫伯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:243
+msgctxt "player name"
+msgid "Herman"
+msgstr "赫尔曼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:244
+msgctxt "player name"
+msgid "Herzl"
+msgstr "赫兹尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:245
+msgctxt "player name"
+msgid "Hoc"
+msgstr "霍克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:246
+msgctxt "player name"
+msgid "Holden"
+msgstr "霍尔顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:247
+msgctxt "player name"
+msgid "Homer"
+msgstr "荷马"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:248
+msgctxt "player name"
+msgid "Horace"
+msgstr "霍勒斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:249
+msgctxt "player name"
+msgid "Howard"
+msgstr "霍华德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:250
+msgctxt "player name"
+msgid "Hugh"
+msgstr "休"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:251
+msgctxt "player name"
+msgid "Hugo"
+msgstr "雨果"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:252
+msgctxt "player name"
+msgid "Hunter"
+msgstr "亨特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:253
+msgctxt "player name"
+msgid "Ian"
+msgstr "伊恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:254
+msgctxt "player name"
+msgid "Ignacio"
+msgstr "伊格纳西奥"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:255
+msgctxt "player name"
+msgid "Igor"
+msgstr "伊格"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:256
+msgctxt "player name"
+msgid "Ike"
+msgstr "艾克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:257
+msgctxt "player name"
+msgid "Ira"
+msgstr "艾拉"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:258
+msgctxt "player name"
+msgid "Irving"
+msgstr "艾尔文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:259
+msgctxt "player name"
+msgid "Irwin"
+msgstr "艾尔温"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:260
+msgctxt "player name"
+msgid "Isaac"
+msgstr "艾萨克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:261
+msgctxt "player name"
+msgid "Isao"
+msgstr "勇夫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:262
+msgctxt "player name"
+msgid "Ismael"
+msgstr "伊斯梅尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:263
+msgctxt "player name"
+msgid "Ivan"
+msgstr "伊万"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:264
+msgctxt "player name"
+msgid "Ivar"
+msgstr "伊瓦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:265
+msgctxt "player name"
+msgid "Jack"
+msgstr "杰克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:266
+msgctxt "player name"
+msgid "Jacob"
+msgstr "雅各布"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:267
+msgctxt "player name"
+msgid "Jake"
+msgstr "杰克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:268
+msgctxt "player name"
+msgid "James"
+msgstr "詹姆斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:269
+msgctxt "player name"
+msgid "Jamie"
+msgstr "杰米"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:270
+msgctxt "player name"
+msgid "Jarrod"
+msgstr "贾罗德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:271
+msgctxt "player name"
+msgid "Jason"
+msgstr "杰森"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:272
+msgctxt "player name"
+msgid "Jasper"
+msgstr "贾斯珀"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:273
+msgctxt "player name"
+msgid "Javier"
+msgstr "哈维尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:274
+msgctxt "player name"
+msgid "Jay"
+msgstr "杰伊"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:275
+msgctxt "player name"
+msgid "Jean-Paul"
+msgstr "让-保罗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:276
+msgctxt "player name"
+msgid "Jean-Pierre"
+msgstr "让-皮埃尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:277
+msgctxt "player name"
+msgid "Jed"
+msgstr "杰德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:278
+msgctxt "player name"
+msgid "Jeremiah"
+msgstr "耶利米"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:279
+msgctxt "player name"
+msgid "Jeremy"
+msgstr "杰里米"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:280
+msgctxt "player name"
+msgid "Jerome"
+msgstr "杰罗姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:281
+msgctxt "player name"
+msgid "Jesse"
+msgstr "杰西"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:282
+msgctxt "player name"
+msgid "Jim"
+msgstr "吉姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:283
+msgctxt "player name"
+msgid "Jo"
+msgstr "乔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:284
+msgctxt "player name"
+msgid "Joe"
+msgstr "乔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:285
+msgctxt "player name"
+msgid "Joel"
+msgstr "乔伊尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:286
+msgctxt "player name"
+msgid "Joeseph"
+msgstr "约瑟夫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:287
+msgctxt "player name"
+msgid "Johann"
+msgstr "乔安"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:288
+msgctxt "player name"
+msgid "John"
+msgstr "约翰"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:289
+msgctxt "player name"
+msgid "Jon"
+msgstr "乔恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:290
+msgctxt "player name"
+msgid "Jonah"
+msgstr "约拿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:291
+msgctxt "player name"
+msgid "Jonathan"
+msgstr "乔纳森"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:292
+msgctxt "player name"
+msgid "Jordan"
+msgstr "乔丹"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:293
+msgctxt "player name"
+msgid "Joshua"
+msgstr "约书亚"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:294
+msgctxt "player name"
+msgid "Judd"
+msgstr "贾德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:295
+msgctxt "player name"
+msgid "Jules"
+msgstr "朱尔斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:296
+msgctxt "player name"
+msgid "Justin"
+msgstr "贾斯汀"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:297
+msgctxt "player name"
+msgid "Kai"
+msgstr "凯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:298
+msgctxt "player name"
+msgid "Kareen"
+msgstr "卡琳"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:299
+msgctxt "player name"
+msgid "Karl"
+msgstr "科尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:300
+msgctxt "player name"
+msgid "Keegan"
+msgstr "基冈"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:301
+msgctxt "player name"
+msgid "Keith"
+msgstr "基思"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:302
+msgctxt "player name"
+msgid "Kel"
+msgstr "凯尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:303
+msgctxt "player name"
+msgid "Kelly"
+msgstr "凯利"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:304
+msgctxt "player name"
+msgid "Ken"
+msgstr "肯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:305
+msgctxt "player name"
+msgid "Kenneth"
+msgstr "肯尼斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:306
+msgctxt "player name"
+msgid "Kern"
+msgstr "克恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:307
+msgctxt "player name"
+msgid "Kevin"
+msgstr "凯文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:308
+msgctxt "player name"
+msgid "Khanh"
+msgstr "可汗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:309
+msgctxt "player name"
+msgid "Kirk"
+msgstr "柯克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:310
+msgctxt "player name"
+msgid "Lance"
+msgstr "兰斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:311
+msgctxt "player name"
+msgid "Larry"
+msgstr "拉里"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:312
+msgctxt "player name"
+msgid "Lars"
+msgstr "拉尔斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:313
+msgctxt "player name"
+msgid "Lazare"
+msgstr "拉扎尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:314
+msgctxt "player name"
+msgid "Lee"
+msgstr "李"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:315
+msgctxt "player name"
+msgid "Leif"
+msgstr "雷夫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:316
+msgctxt "player name"
+msgid "Leland"
+msgstr "李蓝"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:317
+msgctxt "player name"
+msgid "Leo"
+msgstr "利奥"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:318
+msgctxt "player name"
+msgid "Leon"
+msgstr "莱昂"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:319
+msgctxt "player name"
+msgid "Leonard"
+msgstr "伦纳德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:320
+msgctxt "player name"
+msgid "Leroy"
+msgstr "莱洛伊"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:321
+msgctxt "player name"
+msgid "Lester"
+msgstr "莱斯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:322
+msgctxt "player name"
+msgid "Lewis"
+msgstr "刘易斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:323
+msgctxt "player name"
+msgid "Liam"
+msgstr "利亚姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:324
+msgctxt "player name"
+msgid "Lindsey"
+msgstr "林赛"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:325
+msgctxt "player name"
+msgid "Lionel"
+msgstr "莱昂内尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:326
+msgctxt "player name"
+msgid "Lloyd"
+msgstr "劳埃德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:327
+msgctxt "player name"
+msgid "Logan"
+msgstr "洛根"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:328
+msgctxt "player name"
+msgid "Lon"
+msgstr "朗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:329
+msgctxt "player name"
+msgid "Lonny"
+msgstr "朗尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:330
+msgctxt "player name"
+msgid "Lou"
+msgstr "卢"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:331
+msgctxt "player name"
+msgid "Louie"
+msgstr "路易"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:332
+msgctxt "player name"
+msgid "Louis"
+msgstr "路易斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:333
+msgctxt "player name"
+msgid "Lowell"
+msgstr "洛厄尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:334
+msgctxt "player name"
+msgid "Lucky"
+msgstr "拉基"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:335
+msgctxt "player name"
+msgid "Ludwig"
+msgstr "路德维希"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:336
+msgctxt "player name"
+msgid "Luigi"
+msgstr "路易吉"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:337
+msgctxt "player name"
+msgid "Luke"
+msgstr "卢克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:338
+msgctxt "player name"
+msgid "Luther"
+msgstr "路德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:339
+msgctxt "player name"
+msgid "Lyman"
+msgstr "莱曼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:340
+msgctxt "player name"
+msgid "Lynden"
+msgstr "林登"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:341
+msgctxt "player name"
+msgid "Mac"
+msgstr "迈克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:342
+msgctxt "player name"
+msgid "Macro"
+msgstr "迈克罗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:343
+msgctxt "player name"
+msgid "Malcolm"
+msgstr "马尔科姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:344
+msgctxt "player name"
+msgid "Manfred"
+msgstr "曼弗雷德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:345
+msgctxt "player name"
+msgid "Manny"
+msgstr "曼尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:346
+msgctxt "player name"
+msgid "Marc"
+msgstr "马科"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:347
+msgctxt "player name"
+msgid "Marcello"
+msgstr "马塞洛"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:348
+msgctxt "player name"
+msgid "Marco"
+msgstr "马可"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:349
+msgctxt "player name"
+msgid "Marcus"
+msgstr "马库斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:350
+msgctxt "player name"
+msgid "Mario"
+msgstr "马里奥"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:351
+msgctxt "player name"
+msgid "Marion"
+msgstr "马里昂"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:352
+msgctxt "player name"
+msgid "Mark"
+msgstr "马克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:353
+msgctxt "player name"
+msgid "Marlon"
+msgstr "马龙"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:354
+msgctxt "player name"
+msgid "Marshal"
+msgstr "马歇尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:355
+msgctxt "player name"
+msgid "Martin"
+msgstr "马丁"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:356
+msgctxt "player name"
+msgid "Marvin"
+msgstr "马文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:357
+msgctxt "player name"
+msgid "Mathew"
+msgstr "马修"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:358
+msgctxt "player name"
+msgid "Matt"
+msgstr "马特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:359
+msgctxt "player name"
+msgid "Max"
+msgstr "马克斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:360
+msgctxt "player name"
+msgid "Maxwell"
+msgstr "麦克斯韦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:361
+msgctxt "player name"
+msgid "Mel"
+msgstr "梅尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:362
+msgctxt "player name"
+msgid "Melvin"
+msgstr "梅尔文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:363
+msgctxt "player name"
+msgid "Mick"
+msgstr "米克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:364
+msgctxt "player name"
+msgid "Mike"
+msgstr "麦克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:365
+msgctxt "player name"
+msgid "Miles"
+msgstr "迈尔斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:366
+msgctxt "player name"
+msgid "Mitch"
+msgstr "米奇"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:367
+msgctxt "player name"
+msgid "Mohammed"
+msgstr "穆罕默德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:368
+msgctxt "player name"
+msgid "Monte"
+msgstr "蒙特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:369
+msgctxt "player name"
+msgid "Morel"
+msgstr "莫雷尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:370
+msgctxt "player name"
+msgid "Morris"
+msgstr "莫里斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:371
+msgctxt "player name"
+msgid "Morton"
+msgstr "莫顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:372
+msgctxt "player name"
+msgid "Murray"
+msgstr "穆雷"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:373
+msgctxt "player name"
+msgid "Myles"
+msgstr "迈利斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:374
+msgctxt "player name"
+msgid "Nate"
+msgstr "内特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:375
+msgctxt "player name"
+msgid "Nathan"
+msgstr "内森"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:376
+msgctxt "player name"
+msgid "Nathaniel"
+msgstr "纳撒尼尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:377
+msgctxt "player name"
+msgid "Neal"
+msgstr "尼尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:378
+msgctxt "player name"
+msgid "Ned"
+msgstr "内德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:379
+msgctxt "player name"
+msgid "Nelson"
+msgstr "尼尔森"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:380
+msgctxt "player name"
+msgid "Newt"
+msgstr "纽特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:381
+msgctxt "player name"
+msgid "Nicholas"
+msgstr "尼古拉斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:382
+msgctxt "player name"
+msgid "Nick"
+msgstr "尼克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:383
+msgctxt "player name"
+msgid "Nickolas"
+msgstr "尼克拉斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:384
+msgctxt "player name"
+msgid "Noah"
+msgstr "诺亚"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:385
+msgctxt "player name"
+msgid "Norm"
+msgstr "诺姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:386
+msgctxt "player name"
+msgid "Norman"
+msgstr "诺曼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:387
+msgctxt "player name"
+msgid "Norris"
+msgstr "诺里斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:388
+msgctxt "player name"
+msgid "Olaf"
+msgstr "奥拉夫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:389
+msgctxt "player name"
+msgid "Oliver"
+msgstr "奥利弗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:390
+msgctxt "player name"
+msgid "Otis"
+msgstr "奥的斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:391
+msgctxt "player name"
+msgid "Owen"
+msgstr "欧文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:392
+msgctxt "player name"
+msgid "Parker"
+msgstr "帕克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:393
+msgctxt "player name"
+msgid "Pat"
+msgstr "帕特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:394
+msgctxt "player name"
+msgid "Patrick"
+msgstr "帕特里克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:395
+msgctxt "player name"
+msgid "Paul"
+msgstr "保罗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:396
+msgctxt "player name"
+msgid "Pavel"
+msgstr "帕维尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:397
+msgctxt "player name"
+msgid "Percival"
+msgstr "帕西佛"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:398
+msgctxt "player name"
+msgid "Percy"
+msgstr "珀西"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:399
+msgctxt "player name"
+msgid "Perry"
+msgstr "佩里"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:400
+msgctxt "player name"
+msgid "Pete"
+msgstr "皮特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:401
+msgctxt "player name"
+msgid "Peter"
+msgstr "彼得"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:402
+msgctxt "player name"
+msgid "Phaedrus"
+msgstr "费德鲁斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:403
+msgctxt "player name"
+msgid "Phil"
+msgstr "菲尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:404
+msgctxt "player name"
+msgid "Philip"
+msgstr "菲利普"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:405
+msgctxt "player name"
+msgid "Pierce"
+msgstr "皮尔斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:406
+msgctxt "player name"
+msgid "Pierre"
+msgstr "皮埃尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:407
+msgctxt "player name"
+msgid "Preston"
+msgstr "普雷斯顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:408
+msgctxt "player name"
+msgid "Quan"
+msgstr "昆安"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:409
+msgctxt "player name"
+msgid "Quentin"
+msgstr "昆汀"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:410
+msgctxt "player name"
+msgid "Quinn"
+msgstr "奎因"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:411
+msgctxt "player name"
+msgid "Radu"
+msgstr "拉杜"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:412
+msgctxt "player name"
+msgid "Rafael"
+msgstr "拉斐尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:413
+msgctxt "player name"
+msgid "Ralph"
+msgstr "拉尔夫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:414
+msgctxt "player name"
+msgid "Ramey"
+msgstr "拉米"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:415
+msgctxt "player name"
+msgid "Ramsey"
+msgstr "拉姆西"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:416
+msgctxt "player name"
+msgid "Randall"
+msgstr "兰德尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:417
+msgctxt "player name"
+msgid "Randolph"
+msgstr "伦道夫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:418
+msgctxt "player name"
+msgid "Randy"
+msgstr "兰迪"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:419
+msgctxt "player name"
+msgid "Raul"
+msgstr "劳尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:420
+msgctxt "player name"
+msgid "Raymond"
+msgstr "雷蒙德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:421
+msgctxt "player name"
+msgid "Reg"
+msgstr "雷格"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:422
+msgctxt "player name"
+msgid "Reginald"
+msgstr "雷金纳德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:423
+msgctxt "player name"
+msgid "Rene"
+msgstr "雷内"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:424
+msgctxt "player name"
+msgid "Renzo"
+msgstr "伦佐"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:425
+msgctxt "player name"
+msgid "Rex"
+msgstr "雷克斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:426
+msgctxt "player name"
+msgid "Reynaldo"
+msgstr "雷纳尔多"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:427
+msgctxt "player name"
+msgid "Richard"
+msgstr "理查德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:428
+msgctxt "player name"
+msgid "Ricky"
+msgstr "瑞奇"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:429
+msgctxt "player name"
+msgid "Rob"
+msgstr "罗布"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:430
+msgctxt "player name"
+msgid "Robby"
+msgstr "罗比"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:431
+msgctxt "player name"
+msgid "Robert"
+msgstr "罗伯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:432
+msgctxt "player name"
+msgid "Robin"
+msgstr "罗宾"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:433
+msgctxt "player name"
+msgid "Rocky"
+msgstr "洛基"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:434
+msgctxt "player name"
+msgid "Rodney"
+msgstr "罗德尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:435
+msgctxt "player name"
+msgid "Roland"
+msgstr "罗兰德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:436
+msgctxt "player name"
+msgid "Ron"
+msgstr "罗恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:437
+msgctxt "player name"
+msgid "Ronald"
+msgstr "罗纳德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:438
+msgctxt "player name"
+msgid "Rory"
+msgstr "罗利"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:439
+msgctxt "player name"
+msgid "Ross"
+msgstr "罗斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:440
+msgctxt "player name"
+msgid "Roy"
+msgstr "罗伊"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:441
+msgctxt "player name"
+msgid "Rudy"
+msgstr "鲁迪"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:442
+msgctxt "player name"
+msgid "Rupert"
+msgstr "鲁珀特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:443
+msgctxt "player name"
+msgid "Russell"
+msgstr "罗素"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:444
+msgctxt "player name"
+msgid "Rusty"
+msgstr "拉斯蒂"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:445
+msgctxt "player name"
+msgid "Ryan"
+msgstr "瑞安"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:446
+msgctxt "player name"
+msgid "Saad"
+msgstr "萨德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:447
+msgctxt "player name"
+msgid "Sal"
+msgstr "萨尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:448
+msgctxt "player name"
+msgid "Salvatore"
+msgstr "萨尔瓦多"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:449
+msgctxt "player name"
+msgid "Sam"
+msgstr "山姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:450
+msgctxt "player name"
+msgid "Samuel"
+msgstr "塞缪尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:451
+msgctxt "player name"
+msgid "Sandeep"
+msgstr "桑迪普"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:452
+msgctxt "player name"
+msgid "Santos"
+msgstr "桑托斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:453
+msgctxt "player name"
+msgid "Saul"
+msgstr "索尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:454
+msgctxt "player name"
+msgid "Scalise"
+msgstr "斯卡利斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:455
+msgctxt "player name"
+msgid "Scott"
+msgstr "斯科特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:456
+msgctxt "player name"
+msgid "Sean"
+msgstr "肖恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:457
+msgctxt "player name"
+msgid "Sebastian"
+msgstr "塞巴斯蒂安"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:458
+msgctxt "player name"
+msgid "Sergio"
+msgstr "塞尔吉奥"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:459
+msgctxt "player name"
+msgid "Seth"
+msgstr "赛斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:460
+msgctxt "player name"
+msgid "Seymour"
+msgstr "西摩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:461
+msgctxt "player name"
+msgid "Sheldon"
+msgstr "谢尔顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:462
+msgctxt "player name"
+msgid "Shelley"
+msgstr "雪莱"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:463
+msgctxt "player name"
+msgid "Sherdon"
+msgstr "西尔登"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:464
+msgctxt "player name"
+msgid "Sherman"
+msgstr "谢尔曼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:465
+msgctxt "player name"
+msgid "Shimon"
+msgstr "希蒙"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:466
+msgctxt "player name"
+msgid "Sidney"
+msgstr "西德尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:467
+msgctxt "player name"
+msgid "Simon"
+msgstr "西蒙"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:468
+msgctxt "player name"
+msgid "Slade"
+msgstr "斯莱德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:469
+msgctxt "player name"
+msgid "Sonny"
+msgstr "桑尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:470
+msgctxt "player name"
+msgid "Spencer"
+msgstr "斯宾塞"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:471
+msgctxt "player name"
+msgid "Stacey"
+msgstr "斯泰西"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:472
+msgctxt "player name"
+msgid "Stan"
+msgstr "斯坦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:473
+msgctxt "player name"
+msgid "Stanley"
+msgstr "史坦力"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:474
+msgctxt "player name"
+msgid "Stephen"
+msgstr "斯蒂芬"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:475
+msgctxt "player name"
+msgid "Steve"
+msgstr "史蒂夫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:476
+msgctxt "player name"
+msgid "Steven"
+msgstr "史蒂文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:477
+msgctxt "player name"
+msgid "Stuart"
+msgstr "斯图尔特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:478
+msgctxt "player name"
+msgid "Suleman"
+msgstr "苏莱曼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:479
+msgctxt "player name"
+msgid "Sven"
+msgstr "斯文"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:480
+msgctxt "player name"
+msgid "Sylvester"
+msgstr "西尔维斯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:481
+msgctxt "player name"
+msgid "Tad"
+msgstr "泰德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:482
+msgctxt "player name"
+msgid "Taka"
+msgstr "塔卡"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:483
+msgctxt "player name"
+msgid "Terrance"
+msgstr "特伦斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:484
+msgctxt "player name"
+msgid "Thaddeus"
+msgstr "萨德乌斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:485
+msgctxt "player name"
+msgid "Thane"
+msgstr "塞恩"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:486
+msgctxt "player name"
+msgid "Theodore"
+msgstr "西奥多"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:487
+msgctxt "player name"
+msgid "Thomas"
+msgstr "托马斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:488
+msgctxt "player name"
+msgid "Tim"
+msgstr "蒂姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:489
+msgctxt "player name"
+msgid "Timothy"
+msgstr "蒂莫西"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:490
+msgctxt "player name"
+msgid "Tobias"
+msgstr "托比亚斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:491
+msgctxt "player name"
+msgid "Todd"
+msgstr "托德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:492
+msgctxt "player name"
+msgid "Tom"
+msgstr "汤姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:493
+msgctxt "player name"
+msgid "Tony"
+msgstr "托尼"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:494
+msgctxt "player name"
+msgid "Tran"
+msgstr "特兰"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:495
+msgctxt "player name"
+msgid "Travis"
+msgstr "特拉维斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:496
+msgctxt "player name"
+msgid "Trent"
+msgstr "特伦特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:497
+msgctxt "player name"
+msgid "Trenton"
+msgstr "特伦顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:498
+msgctxt "player name"
+msgid "Trevor"
+msgstr "特雷弗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:499
+msgctxt "player name"
+msgid "Trip"
+msgstr "特利普"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:500
+msgctxt "player name"
+msgid "Tyler"
+msgstr "泰勒"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:501
+msgctxt "player name"
+msgid "Tyson"
+msgstr "泰森"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:502
+msgctxt "player name"
+msgid "Vadim"
+msgstr "瓦迪姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:503
+msgctxt "player name"
+msgid "Val"
+msgstr "瓦尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:504
+msgctxt "player name"
+msgid "Vance"
+msgstr "万斯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:505
+msgctxt "player name"
+msgid "Verne"
+msgstr "凡尔纳"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:506
+msgctxt "player name"
+msgid "Vernon"
+msgstr "弗农"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:507
+msgctxt "player name"
+msgid "Victor"
+msgstr "维克多"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:508
+msgctxt "player name"
+msgid "Viktor"
+msgstr "维克托"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:509
+msgctxt "player name"
+msgid "Vincenzo"
+msgstr "文森佐"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:510
+msgctxt "player name"
 msgid "Volg"
 msgstr "沃尔格"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:511
+msgctxt "player name"
+msgid "Virgil"
+msgstr "维吉尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:512
+msgctxt "player name"
+msgid "Vladimir"
+msgstr "弗拉基米尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:513
+msgctxt "player name"
+msgid "Wade"
+msgstr "韦德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:514
+msgctxt "player name"
+msgid "Waldo"
+msgstr "沃尔多"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:515
+msgctxt "player name"
+msgid "Wallace"
+msgstr "华莱士"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:516
+msgctxt "player name"
+msgid "Walter"
+msgstr "沃尔特"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:517
+msgctxt "player name"
 msgid "Wayne"
 msgstr "韦恩"
 
 # player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:518
+msgctxt "player name"
+msgid "Warren"
+msgstr "沃伦"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:519
+msgctxt "player name"
+msgid "Webb"
+msgstr "韦伯"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:520
+msgctxt "player name"
+msgid "Wendell"
+msgstr "温德尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:521
+msgctxt "player name"
+msgid "Wesley"
+msgstr "卫斯理"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:522
+msgctxt "player name"
+msgid "Wilbert"
+msgstr "威尔伯特"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:523
+msgctxt "player name"
+msgid "Wilfred"
+msgstr "威尔弗雷德"
+
+# player-character name list (new game screen)
 #: assets_dev/engine/data_tables/english/pc_names.txt:524
+msgctxt "player name"
 msgid "Wilam"
 msgstr "威拉姆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:525
+msgctxt "player name"
+msgid "Will"
+msgstr "威尔"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:526
+msgctxt "player name"
+msgid "Willard"
+msgstr "威拉德"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:527
+msgctxt "player name"
+msgid "William"
+msgstr "威廉"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:528
+msgctxt "player name"
+msgid "Wilson"
+msgstr "威尔逊"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:529
+msgctxt "player name"
+msgid "Winston"
+msgstr "温斯顿"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:530
+msgctxt "player name"
+msgid "Woodrow"
+msgstr "伍德罗"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:531
+msgctxt "player name"
+msgid "Xuan"
+msgstr "宣"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:532
+msgctxt "player name"
+msgid "Yancy"
+msgstr "扬西"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:533
+msgctxt "player name"
+msgid "Yuri"
+msgstr "尤里"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:534
+msgctxt "player name"
+msgid "Yves"
+msgstr "伊夫"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:535
+msgctxt "player name"
+msgid "Zaccharia"
+msgstr "扎卡里亚"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:536
+msgctxt "player name"
+msgid "Zack"
+msgstr "扎克"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:537
+msgctxt "player name"
+msgid "Zebulon"
+msgstr "赞布隆"
+
+# player-character name list (new game screen)
+#: assets_dev/engine/data_tables/english/pc_names.txt:538
+msgctxt "player name"
+msgid "Zeke"
+msgstr "泽科"
 
 # imported from packs (base v1.21)
 #~ msgid "Gather corpses and crafting items"
