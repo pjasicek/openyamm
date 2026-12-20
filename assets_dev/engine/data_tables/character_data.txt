@@ -8,9 +8,9 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 7	0	4	6	0	x	29	-34	backdolm	pc07bod	null	pc07LHo	pc07LHu	pc07LHu	pc07RHb	pc07lwp1	pc07lhu	pc07RHd	pc07RHu	pc07-	0	0	1058	0		mm8
 8	1	4	7	1	x	60	-47	backdoll	pc08bod	pc08head	pc08LHd	pc08LHu	pc08LHo	pc08RHb	pc18la2b	pc08lhu	pc08RHd	pc08RHu	pc08-	0	0	1057	0		mm8
 9	0	44	8	0	x	29	-34	backdolm	pc09bod	pc09head	pc09LHo	pc09LHu	pc09LHu	pc09RHb	pc07lwp1	pc09lhu	pc09RHd	pc09RHu	pc09-	0	0	1056	0		mm8
-10	1	44	9	1	x	60	-54	backdoll	pc10bod	pc10head	pc10LHd	pc10LHu	pc10LHo	pc10RHb	pc18la2b	pc10lhu	pc10RHd	pc10RHu	pc10-	0	0	1055	0		mm8
+10	1	44	9	1	x	60	-47	backdoll	pc10bod	pc10head	pc10LHd	pc10LHu	pc10LHo	pc10RHb	pc18la2b	pc10lhu	pc10RHd	pc10RHu	pc10-	0	0	1055	0		mm8
 11	0	44	10	0	x	29	-38	backdolm	pc11bod	pc11head	pc11LHo	pc11LHu	pc11LHu	pc11RHb	pc07lwp1	pc11lhu	pc11RHd	pc11RHu	pc11-	0	0	1054	0		mm8
-12	1	44	11	1	x	60	-48	backdoll	pc12bod	pc12head	pc12LHd	pc12LHu	pc12LHo	pc12RHb	pc18la2b	pc12lhu	pc12RHd	pc12RHu	pc12-	0	0	1053	0		mm8
+12	1	44	11	1	x	60	-47	backdoll	pc12bod	pc12head	pc12LHd	pc12LHu	pc12LHo	pc12RHb	pc18la2b	pc12lhu	pc12RHd	pc12RHu	pc12-	0	0	1053	0		mm8
 13	0	40	12	0	x	30	-33	backdolm	pc13bod	pc13head	pc13LHo	pc13LHu	pc13LHu	pc13RHb	pc07lwp1	pc13lhu	pc13RHd	pc13RHu	pc13-	0	0	1052	1		mm8
 14	1	40	13	1	x	60	-47	backdoll	pc14bod	none	pc14LHd	pc14LHu	pc14LHo	pc14RHb	pc18la2b	pc14lhu	pc14RHd	pc14RHu	pc14-	0	0	1051	1		mm8
 15	0	40	14	0	x	30	-34	backdolm	pc15bod	pc15head	pc15LHo	pc15LHu	pc15LHu	pc15RHb	pc07lwp1	pc15lhu	pc15RHd	pc15RHu	pc15-	0	0	1050	1		mm8
@@ -34,7 +34,7 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 33	0	0	32	0	x	29	-34	BackElfM	pc33bod	none	pc33LHo	pc33LHu	pc33LHu	pc33RHb	none	pc33lhu	pc33RHd	pc33RHu	pc33-	0	0	1570	7	Elf M1	mm7
 34	1	0	31	1	x	60	-47	BackElfF	pc32bod	none	pc32LHd	pc32LHu	pc32LHo	pc32RHb	none	pc32lhu	pc32RHd	pc32RHu	pc32-	0	0	1569	7	Elf F2	mm7
 35	0	0	34	0	x	29	-34	BackElfM	pc34bod	none	pc34LHo	pc34LHu	pc34LHu	pc34RHb	none	pc34lhu	pc34RHd	pc34RHu	pc34-	0	0	1571	7	Elf M2	mm7
-36	0	16	35	0	x	30	-33	backdolm	pc35bod	none	pc35LHo	pc35LHu	pc35LHu	pc35RHb	none	pc35lhu	pc35RHd	pc35RHu	pc35-	0	0	1572	0		mm7
+36	0	16	35	0	x	30	-33	backdolm	pc35bod	none	pc35LHo	pc35LHu	pc35LHd	pc35RHb	none	pc35lhu	pc35RHd	pc35RHu	pc35-	0	0	1572	0		mm7
 37	1	16	36	1	x	60	-47	backdoll	pc36bod	none	pc36LHd	pc36LHu	pc36LHo	pc36RHb	none	pc36lhu	pc36RHd	pc36RHu	pc36-	0	0	1573	0		mm7
 38	0	16	37	0	x	29	-34	6backdol	mlabod	none	malealho	malealhu	malealhu	malearhb	none	malealhu	malearhd	malearhu	malea	0	0	1575	0	MM6 man 1	mm6
 39	1	4	38	1	x	60	-47	6backdol	grlabod	none	grlalhd	grlalhu	grlalho	grlarhb	none	grlalhu	grlarhd	grlarhu	girla	0	0	1579	0	MM6 girl 1	mm6
@@ -48,15 +48,15 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 47	0	16	46	0	x	29	-34	6backdol	mlebod	none	maleelho	maleelhu	maleelhu	maleerhb	none	maleelhu	maleerhd	maleerhu	malee	0	0	1584	0	MM6 man 6	mm6
 48	0	16	47	0	x	29	-34	6backdol	mlfbod	none	maleflho	maleflhu	maleflhu	malefrhb	none	maleflhu	malefrhd	malefrhu	malef	0	0	1585	0	MM6 man 7	mm6
 49	0	16	48	0	x	29	-34	6backdol	mlgbod	none	maleglho	maleglhu	maleglhu	malegrhb	none	maleglhu	malegrhd	malegrhu	maleg	0	0	1586	0	MM6 man 8	mm6
-50	0	16	49	0	x	29	-34	7backdoll	7pc01bod	none	7pc01LHo	7pc01LHu	7pc01LHd	7pc01rhb	none	7pc01lhu	7pc01rhd	7pc01rhu	7pc01-	0	0	7001	0	MM7 man 1	mm7
+50	0	16	49	0	x	30	-33	7backdoll	7pc01bod	none	7pc01LHo	7pc01LHu	7pc01LHd	7pc01rhb	none	7pc01lhu	7pc01rhd	7pc01rhu	7pc01-	0	0	7001	0	MM7 man 1	mm7
 51	1	4	50	1	x	60	-47	7backdoll	7pc05bod	none	7pc05LHd	7pc05LHu	7pc05LHo	7pc05RHb	none	7pc05lhu	7pc05RHd	7pc05RHu	7pc05-	0	0	7005	0	MM7 girl 1	mm7
-52	0	16	51	0	x	29	-34	7backdoll	7pc02bod	none	7pc02LHo	7pc02LHu	7pc02LHd	7pc02rhb	none	7pc02lhu	7pc02rhd	7pc02rhu	7pc02-	0	0	7002	0	MM7 man 2	mm7
+52	0	16	51	0	x	30	-33	7backdoll	7pc02bod	none	7pc02LHo	7pc02LHu	7pc02LHd	7pc02rhb	none	7pc02lhu	7pc02rhd	7pc02rhu	7pc02-	0	0	7002	0	MM7 man 2	mm7
 53	1	4	52	1	x	60	-47	7backdoll	7pc07bod	none	7pc07LHd	7pc07LHu	7pc07LHo	7pc07RHb	none	7pc07lhu	7pc07RHd	7pc07RHu	7pc07-	0	0	7007	0	MM7 girl 3	mm7
-54	0	16	53	0	x	29	-34	7backdoll	7pc04bod	none	7pc04LHo	7pc04LHu	7pc04LHd	7pc04rhb	none	7pc04lhu	7pc04rhd	7pc04rhu	7pc04-	0	0	7004	0	MM7 man 4	mm7
+54	0	16	53	0	x	30	-33	7backdoll	7pc04bod	none	7pc04LHo	7pc04LHu	7pc04LHd	7pc04rhb	none	7pc04lhu	7pc04rhd	7pc04rhu	7pc04-	0	0	7004	0	MM7 man 4	mm7
 55	1	4	54	1	x	60	-47	7backdoll	7pc08bod	none	7pc08LHd	7pc08LHu	7pc08LHo	7pc08RHb	none	7pc08lhu	7pc08RHd	7pc08RHu	7pc08-	0	0	7008	0	MM7 girl 4	mm7
-56	0	30	55	0	x	29	-34	backdol3	7pc17bod	none	7pc17LHo	7pc17LHu	7pc17LHd	7pc17rhb	none	7pc17lhu	7pc17rhd	7pc17rhu	7pc17-	0	0	7017	8	MM7 Mgob 1	mm7
+56	0	30	55	0	x	32	-33	backdol3	7pc17bod	none	7pc17LHo	7pc17LHu	7pc17LHd	7pc17rhb	none	7pc17lhu	7pc17rhd	7pc17rhu	7pc17-	0	0	7017	8	MM7 Mgob 1	mm7
 57	1	34	56	1	x	60	-47	backdol3	7pc19bod	none	7pc19LHd	7pc19LHu	7pc19LHo	7pc19RHb	none	7pc19lhu	7pc19RHd	7pc19RHu	7pc19-	0	0	7019	8	MM7 Fgob 1	mm7
-58	0	30	57	0	x	29	-34	backdol3	7pc18bod	none	7pc18LHo	7pc18LHu	7pc18LHd	7pc18rhb	none	7pc18lhu	7pc18rhd	7pc18rhu	7pc18-	0	0	7018	8	MM7 Mgob 2	mm7
+58	0	30	57	0	x	31	-33	backdol3	7pc18bod	none	7pc18LHo	7pc18LHu	7pc18LHd	7pc18rhb	none	7pc18lhu	7pc18rhd	7pc18rhu	7pc18-	0	0	7018	8	MM7 Mgob 2	mm7
 59	1	34	58	1	x	60	-47	backdol3	7pc20bod	none	7pc20LHd	7pc20LHu	7pc20LHo	7pc20RHb	none	7pc20lhu	7pc20RHd	7pc20RHu	7pc20-	0	0	7020	8	MM7 Fgob 2	mm7
 60	0	16	59	0	-	30	-33	backdolm	7pc24bod	none	7pc24LHo	7pc24LHu	7pc24LHd	7pc24rhb	none	7pc24lhu	7pc24rhd	7pc24rhu	7pc24-	0	0	7025	10	Zombie M (conditional portrait)	mm7
 61	1	16	60	1	-	60	-47	backdoll	7pc25bod	none	7pc25LHd	7pc25LHu	7pc25LHo	7pc25RHb	none	7pc25lhu	7pc25RHd	7pc25RHu	7pc25-	0	0	7026	10	Zombie F (conditional portrait)	mm7
@@ -88,25 +88,25 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 88	1	16	100	1	x	58	-52	backdoll	lzf4bod	none	lzf4lhd	lzf4lhu	lzf4lho	lzf4rhb	none	lzf4lhu	lzf4rhd	lzf4rhu	lzf4-	0	0	8052	11	Lizardfolk female 4	mm8
 89	1	4	38	1	x	60	-47	6backdol	grlebod	none	grlelhd	grlelhu	grlelho	grlerhb	none	grlelhu	grlerhd	grlerhu	girle	0	0	1587	0	MM6 girl 5 (NPC 157 Heather Mitchell)	mm6
 9001	0	4	90	0	x	29	-34	backdolm	9pc01bod	none	pc05LHo	pc05LHu	pc05LHu	pc05RHb	pc07lwp1	pc05lhu	pc05RHd	pc05RHu	9pc01-	0	0	9101	0	MM9 PC01 human male (body pc05bod)	mm9
-9002	1	16	81	1	x	60	-47	backdoll	9pc02bod	none	pc02LHd	pc02LHu	pc02LHo	pc02RHb	pc18la2b	pc02lhu	pc02RHd	pc02RHu	9pc02-	0	0	9102	0	MM9 PC02 human female (body pc02bod)	mm9
+9002	1	16	81	1	x	60	-47	backdoll	9pc02bod	none	9pc02lhd	9pc02lhu	9pc02lho	9pc02rhb	pc18la2b	9pc02lhu	9pc02rhd	9pc02rhu	9pc02-	0	0	9102	0	MM9 PC02 human female	mm9
 9003	0	4	89	0	x	29	-34	backdolm	9pc03bod	none	pc07LHo	pc07LHu	pc07LHu	pc07RHb	pc07lwp1	pc07lhu	pc07RHd	pc07RHu	9pc03-	0	0	9103	0	MM9 PC03 human male (body pc07bod)	mm9
-9004	1	16	84	1	x	60	-47	backdoll	9pc04bod	none	pc04LHd	pc04LHu	pc04LHo	pc04RHb	pc18la2b	pc04lhu	pc04RHd	pc04RHu	9pc04-	0	0	9104	0	MM9 PC04 human female (body pc04bod)	mm9
+9004	1	16	84	1	x	60	-47	backdoll	9pc04bod	none	9pc04lhd	9pc04lhu	9pc04lho	9pc04rhb	pc18la2b	9pc04lhu	9pc04rhd	9pc04rhu	9pc04-	0	0	9104	0	MM9 PC04 human female	mm9
 9005	0	0	94	0	x	29	-34	BackElfM	9pc05bod	none	9pc05lho	9pc05lhu	9pc05lhu	9pc05rhb	none	9pc05lhu	9pc05rhd	9pc05rhu	9pc05-	0	0	9105	7	MM9 PC05 elf male (pc34bod layout)	mm9
 9006	1	0	80	1	x	60	-47	BackElfF	9pc06bod	none	9pc06lhd	9pc06lhu	9pc06lho	9pc06rhb	none	9pc06lhu	9pc06rhd	9pc06rhu	9pc06-	0	0	9106	7	MM9 PC06 elf female (pc31bod layout)	mm9
 9007	0	0	93	0	x	29	-34	BackElfM	9pc07bod	none	9pc07lho	9pc07lhu	9pc07lhu	9pc07rhb	none	9pc07lhu	9pc07rhd	9pc07rhu	9pc07-	0	0	9107	7	MM9 PC07 elf male (pc33bod layout)	mm9
 9008	1	0	85	1	x	60	-47	BackElfF	9pc08bod	none	9pc08lhd	9pc08lhu	9pc08lho	9pc08rhb	none	9pc08lhu	9pc08rhd	9pc08rhu	9pc08-	0	0	9108	7	MM9 PC08 elf female (pc32bod layout)	mm9
 9009	0	16	88	0	x	30	-33	7backdoll	9pc09bod	none	9pc09lho	9pc09lhu	9pc09lhu	9pc09rhb	none	9pc09lhu	9pc09rhd	9pc09rhu	9pc09-	0	0	9109	8	MM9 PC09 half-orc male (pc01bod layout)	mm9
-9010	1	4	79	1	x	60	-47	7backdoll	9pc10bod	none	7pc08LHd	7pc08LHu	7pc08LHo	7pc08RHb	none	7pc08lhu	7pc08RHd	7pc08RHu	9pc10-	0	0	9110	8	MM9 PC10 half-orc female (body 7pc08bod)	mm9
+9010	1	4	79	1	x	60	-47	7backdoll	9pc10bod	none	9pc10lhd	9pc10lhu	9pc10lho	9pc10rhb	none	9pc10lhu	9pc10rhd	9pc10rhu	9pc10-	0	0	9110	8	MM9 PC10 half-orc female	mm9
 9011	0	16	92	0	x	30	-33	backdolm	9pc11bod	none	9pc56lho	9pc56lhu	9pc56lhu	9pc11rhb	none	9pc56lhu	9pc56rhd	9pc56rhu	9pc11-	0	0	9111	8	MM9 PC11 half-orc male (pc01bod layout)	mm9
-9012	1	8	83	1	x	60	-47	backdoll	9pc12bod	none	pc18LHd	pc18LHu	pc18LHo	pc18RHb	pc18la2b	pc18lhu	pc18RHd	pc18RHu	9pc12-	0	0	9112	8	MM9 PC12 half-orc female (body pc18bod)	mm9
+9012	1	8	83	1	x	60	-47	backdoll	9pc12bod	none	9pc12lhd	9pc12lhu	9pc12lho	9pc12rhb	pc18la2b	9pc12lhu	9pc12rhd	9pc12rhu	9pc12-	0	0	9112	8	MM9 PC12 half-orc female	mm9
 9013	4	16	91	0	x	43	-43	7backdoll	9pc13bod	none	7pc13LHd	7pc13LHu	7pc13LHo	7pc13RHb	none	7pc13lhu	7pc13RHd	7pc13RHu	9pc13-	0	0	9113	9	MM9 PC13 dwarf male (body 7pc13bod)	mm9
 9014	4	16	82	1	x	43	-43	7backdoll	9pc14bod	none	7pc16LHd	7pc16LHu	7pc16LHo	7pc16RHb	none	7pc16lhu	7pc16RHd	7pc16RHu	9pc14-	0	0	9114	9	MM9 PC14 dwarf female (body 7pc16bod)	mm9
 9015	4	16	93	0	x	43	-43	7backdoll	9pc15bod	none	7pc14LHd	7pc14LHu	7pc14LHo	7pc14RHb	none	7pc14lhu	7pc14RHd	7pc14RHu	9pc15-	0	0	9115	9	MM9 PC15 dwarf male (body 7pc14bod)	mm9
 9016	4	16	81	1	x	43	-43	7backdoll	9pc16bod	none	7pc15LHd	7pc15LHu	7pc15LHo	7pc15RHb	none	7pc15lhu	7pc15RHd	7pc15RHu	9pc16-	0	0	9116	9	MM9 PC16 dwarf female (body 7pc15bod)	mm9
 9019	0	45	95	0	-	29	-33	backdolm	9pc19bod	none	pc27LHo	pc27LHu	pc27LHu	pc27RHb	pc07lwp1	pc27lhu	pc27RHd	pc27RHu	9pc19-	0	0	9119	6	MM9 PC19 lich male (body pc27bod)	mm9
-9020	1	45	86	1	-	61	-45	backdoll	9pc20bod	none	pc28LHd	pc28LHu	pc28LHo	pc28RHb	pc07lwp1	pc28lhu	pc28RHd	pc28RHu	9pc20-	0	0	9120	6	MM9 PC20 lich female (body pc28bod)	mm9
+9020	1	45	86	1	-	61	-45	backdoll	9pc20bod	none	9pc20lhd	9pc20lhu	9pc20lho	9pc20rhb	pc07lwp1	9pc20lhu	9pc20rhd	9pc20rhu	9pc20-	0	0	9120	6	MM9 PC20 lich female	mm9
 9023	0	45	95	0	-	29	-33	backdolm	9pc23bod	none	pc27LHo	pc27LHu	pc27LHu	pc27RHb	pc07lwp1	pc27lhu	pc27RHd	pc27RHu	9pc23-	0	0	9123	6	MM9 PC23 lich male (body pc27bod)	mm9
-9024	1	45	86	1	-	61	-45	backdoll	9pc24bod	none	pc28LHd	pc28LHu	pc28LHo	pc28RHb	pc07lwp1	pc28lhu	pc28RHd	pc28RHu	9pc24-	0	0	9124	6	MM9 PC24 lich female (body pc28bod)	mm9
+9024	1	45	86	1	-	61	-45	backdoll	9pc24bod	none	9pc24lhd	9pc24lhu	9pc24lho	9pc24rhb	pc07lwp1	9pc24lhu	9pc24rhd	9pc24rhu	9pc24-	0	0	9124	6	MM9 PC24 lich female	mm9
 9041	1	0	85	1	x	60	-47	BackElfF	9pc41bod	none	9pc41lhd	9pc41lhu	9pc41lho	9pc41rhb	none	9pc41lhu	9pc41rhd	9pc41rhu	9pc41-	0	0	9141	7	MM9 PC41 elf female (pc20bod layout)	mm9
 9052	0	4	89	0	x	29	-34	backdolm	9pc52bod	none	9pc52lho	9pc52lhu	9pc52lhu	9pc52rhb	none	9pc52lhu	9pc52rhd	9pc52rhu	9pc52-	0	0	9152	0	MM9 PC52 human male (pc09bod layout)	mm9
 9053	0	0	94	0	x	30	-36	BackElfM	9pc53bod	none	9pc53lho	9pc53lhu	9pc53lhu	9pc53rhb	none	9pc53lhu	9pc53rhd	9pc53rhu	9pc53-	0	0	9153	7	MM9 PC53 elf male (pc19bod layout)	mm9
@@ -116,3 +116,6 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 9057	0	16	89	0	x	30	-33	backdolm	9pc57bod	none	9pc57lho	9pc57lhu	9pc57lhu	9pc57rhb	none	9pc57lhu	9pc57rhd	9pc57rhu	9pc57-	0	0	9157	0	MM9 PC57 human male (pc01bod layout)	mm9
 9058	0	4	90	0	x	29	-34	backdolm	9pc58bod	none	9pc58lho	9pc58lhu	9pc58lhu	9pc58rhb	none	9pc58lhu	9pc58rhd	9pc58rhu	9pc58-	0	0	9158	0	MM9 PC58 human male (pc05bod layout)	mm9
 9059	0	16	88	0	x	30	-33	backdolm	9pc59bod	none	9pc59lho	9pc59lhu	9pc59lhu	9pc59rhb	none	9pc59lhu	9pc59rhd	9pc59rhu	9pc59-	0	0	9159	0	MM9 PC59 human male (pc13bod layout)	mm9
+9060	1	16	81	1	x	60	-47	backdoll	9pc60bod	none	9pc60lhd	9pc60lhu	9pc60lho	9pc60rhb	pc18la2b	9pc60lhu	9pc60rhd	9pc60rhu	9pc60-	0	0	9160	0	MM9 PC60 human female	mm9
+9061	1	16	84	1	x	60	-47	backdoll	9pc61bod	none	9pc61lhd	9pc61lhu	9pc61lho	9pc61rhb	pc18la2b	9pc61lhu	9pc61rhd	9pc61rhu	9pc61-	0	0	9161	0	MM9 PC61 human female	mm9
+9062	1	0	80	1	x	60	-47	BackElfF	9pc62bod	none	9pc62lhd	9pc62lhu	9pc62lho	9pc62rhb	none	9pc62lhu	9pc62rhd	9pc62rhu	9pc62-	0	0	9162	7	MM9 PC62 elf female	mm9

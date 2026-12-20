@@ -82,3 +82,13 @@ the installed PNGs. The two extras excluded on 2026-12-15 are unchanged.
 `minotaur_woman.zip` v1.2.2 is part of the base table (MM8 rows 83–84, guild pictures 8047–8048).
 Keep the supplied `mnf1-` and `mnf2-` prefixes. The cooker accepts single-digit family numbers, which also
 covers the four Lizardfolk families. Enabling the standalone mod alongside the base would duplicate the rows.
+
+## Contributed dolls (2026-12-20)
+
+Gundulka's `PC Paperdolls MM7 T0.zip` covers seven MM7 men. `PC Paperdolls Female Char T1.zip` covers 32 women
+across MM7–MM9 and includes all 70 files from `PC Paperdolls 1st batch.zip` unchanged. MM9 PC02, PC04, PC10,
+PC12, PC20 and PC24 now have their own hand layers. PC41's 56 portrait frames matched the existing files.
+
+PC60 and PC61 use the human defaults from PC02 and PC04. PC62 uses the elf defaults from PC06. The artwork
+determined these assignments. Rows 9060–9062 use guild pictures 9160–9162 made with `install.py`'s `npc_picture`.
+The three new face sets need both desktop and Android cooks.
