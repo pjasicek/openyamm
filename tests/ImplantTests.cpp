@@ -16,6 +16,7 @@
 #include "game/tables/ClassSkillTable.h"
 #include "game/ui/GameplayBuffHud.h"
 #include "tests/RegressionGameData.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <array>
@@ -1304,7 +1305,7 @@ TEST_CASE("implants: six sockets round-trip a save; a character without the skil
     GameSaveData saveData = {};
     saveData.mapFileName = "implants_roundtrip.odm";
     saveData.party = party.snapshot();
-    const std::filesystem::path savePath = std::filesystem::temp_directory_path() / "openyamm_implants_roundtrip.oysav";
+    const std::filesystem::path savePath = OpenYAMM::Tests::processTempPath("openyamm_implants_roundtrip.oysav");
     std::string error;
     REQUIRE(saveGameDataToPath(savePath, saveData, error));
     const std::optional<GameSaveData> loaded = loadGameDataFromPath(savePath, error);
@@ -1434,7 +1435,7 @@ TEST_CASE("lava walk: Lua gives it by name and a save keeps it")
     saveData.mapFileName = "lava_walk_roundtrip.odm";
     saveData.party = party.snapshot();
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_lava_walk_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_lava_walk_roundtrip.oysav");
     REQUIRE(saveGameDataToPath(savePath, saveData, error));
     const std::optional<GameSaveData> loaded = loadGameDataFromPath(savePath, error);
     std::filesystem::remove(savePath);

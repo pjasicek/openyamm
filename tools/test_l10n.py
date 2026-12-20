@@ -11,6 +11,21 @@ import l10n
 
 
 class CoverageTests(unittest.TestCase):
+    def test_player_names_keep_the_world_item_with_the_same_spelling(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            engine = root / "engine"
+            worlds = root / "worlds"
+            (engine / "rulesets").mkdir(parents=True)
+            l10n.write_text_file(engine / "ui/menu/settings_catalog.yml", "{}")
+            l10n.write_text_file(engine / "data_tables/english/pc_names.txt",
+                                 "Header\n Maul \t*end\t\t\t\t\t\tJade\tIgnored\n")
+            l10n.write_text_file(worlds / "mm9/data_tables/items.txt", "Name\nMaul\n")
+            with patch.multiple(l10n, ROOT=root, ENGINE=engine, WORLDS=worlds):
+                domains = l10n.build_template().domains
+            self.assertEqual(set(domains["engine"]), {("player name", "Maul"), ("player name", "Jade")})
+            self.assertIn(("", "Maul"), domains["mm9"])
+
     def test_release_checks_live_text_and_context(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as log:
             root = Path(folder)

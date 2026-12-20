@@ -1,0 +1,12 @@
+- number: 9601
+  world: mm6
+  file: fc_cellar.blv
+  name: Saltwatch Cellar
+  refill_days: 168
+  lock_difficulty: 3
+  treasure_level: 2
+  encounter1_monster: BGoblin
+  encounter1_picture: BGoblin
+  encounter1_count: 2-4
+  music_track: 37
+  environment: CAVE

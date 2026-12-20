@@ -20,11 +20,13 @@
 #include "game/items/ItemRuntime.h"
 #include "game/maps/MapIdentity.h"
 #include "game/maps/SaveGame.h"
+#include "game/mm9/Mm9QuestMarkers.h"
 #include "game/party/Party.h"
 #include "game/party/SpellCooldowns.h"
 #include "game/party/SummonerPets.h"
 #include "game/gameplay/CombatLog.h"
 #include "game/rules/maw/MawRules.h"
+#include "game/render/SkyPresets.h"
 #include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/scenario/ScenarioRuntimeDriver.h"
 #include "game/tables/ItemTable.h"
@@ -3297,6 +3299,18 @@ bool runNewGameFlow(
     if (context.gameDataLoader.activeRuleset().id != ruleset.id
         || context.gameDataLoader.activeScenario() != ruleset.options.scenario)
     {
+        // As GameApplication::activateRuleset: the content mods that are on must compose under the new ruleset
+        // before anything of the game in progress changes.
+        std::vector<std::string> contentModProblems;
+
+        if (!context.gameDataLoader.preflightContentMods(
+                context.assetFileSystem, rulesetDefinition, ruleset.options.scenario, contentModProblems))
+        {
+            failures.push_back(stepLocation(step) + ": the mods that are on cannot be played with " + ruleset.id + ": "
+                + (contentModProblems.empty() ? std::string("the tables failed to load") : contentModProblems.front()));
+            return false;
+        }
+
         context.gameDataLoader.setActiveRuleset(rulesetDefinition, ruleset.options.scenario);
         context.gameDataLoaded = false;
     }
@@ -3690,6 +3704,10 @@ bool runDamageActor(
             }
         }
         const std::string name = step.payload["name"].as<std::string>("");
+        // limit: at most this many actors, the first by index (one of a spawn, so a kill credit that waits for the
+        // last one can be checked).
+        const size_t limit = step.payload["limit"].as<size_t>(std::numeric_limits<size_t>::max());
+        std::vector<size_t> struck;
         const auto selected = [&context, &monsterIds, &name](size_t actorIndex)
         {
             if (monsterIds.empty() && name.empty())
@@ -3721,10 +3739,21 @@ bool runDamageActor(
                 {
                     continue;
                 }
+                const bool known = std::find(struck.begin(), struck.end(), actorIndex) != struck.end();
+
+                if (!known && struck.size() >= limit)
+                {
+                    continue;
+                }
                 std::string ignored;
-                anyHit = context.runtimeDriver->damageActor(
-                             actorIndex, step.payload["amount"].as<int>(1), *shieldTier, ignored, byMonster)
-                    || anyHit;
+                const bool hit = context.runtimeDriver->damageActor(
+                    actorIndex, step.payload["amount"].as<int>(1), *shieldTier, ignored, byMonster);
+
+                if (hit && !known)
+                {
+                    struck.push_back(actorIndex);
+                }
+                anyHit = hit || anyHit;
             }
         }
 
@@ -4099,7 +4128,18 @@ bool runConsoleCommand(
         return false;
     }
 
-    const std::string line = step.payload["line"].as<std::string>("");
+    // `{scenario_dir}` in the line is the scenario file's folder: a fixture the line names is found wherever the run's
+    // user data folder (its working folder) is.
+    std::string line = step.payload["line"].as<std::string>("");
+    const std::string scenarioDirectoryKey = "{scenario_dir}";
+    const std::string scenarioDirectory = step.sourcePath.parent_path().lexically_normal().generic_string();
+
+    for (size_t at = line.find(scenarioDirectoryKey); at != std::string::npos;
+         at = line.find(scenarioDirectoryKey, at + scenarioDirectory.size()))
+    {
+        line.replace(at, scenarioDirectoryKey.size(), scenarioDirectory);
+    }
+
     std::string output;
     std::string failure;
     seedRuntimeDriverFromContext(context);
@@ -4592,6 +4632,24 @@ int scenarioPlayStatus(lua_State *pLuaState)
     return 1;
 }
 
+// shop_slot(slot): the item id on that slot of the open stock screen (0 when empty) and the price a click charges.
+int scenarioPlayShopSlot(lua_State *pLuaState)
+{
+    ScenarioPlayContext &play = scenarioPlayContext(pLuaState);
+    uint32_t itemId = 0;
+    int price = 0;
+    std::string failure;
+
+    if (!play.pContext->runtimeDriver->shopSlot(size_t(luaL_checkinteger(pLuaState, 1)), itemId, price, failure))
+    {
+        return luaL_error(pLuaState, "shop_slot: %s", failure.c_str());
+    }
+
+    lua_pushinteger(pLuaState, lua_Integer(itemId));
+    lua_pushinteger(pLuaState, lua_Integer(price));
+    return 2;
+}
+
 int scenarioPlayQBit(lua_State *pLuaState)
 {
     ScenarioPlayContext &play = scenarioPlayContext(pLuaState);
@@ -4618,6 +4676,37 @@ int scenarioPlayJournalQuest(lua_State *pLuaState)
                 lua_pushstring(pLuaState, entry.text.c_str());
                 return 1;
             }
+        }
+    }
+
+    lua_pushnil(pLuaState);
+    return 1;
+}
+
+// initiative("member", index) or initiative("actor"[, index]): the initiative of that turn-based queue entry (the
+// first actor's without an index), the ticks until it acts; nil when it is not queued.
+int scenarioPlayInitiative(lua_State *pLuaState)
+{
+    ScenarioPlayContext &play = scenarioPlayContext(pLuaState);
+    const std::string kindName = luaL_checkstring(pLuaState, 1);
+    const bool member = kindName == "member";
+
+    if (!member && kindName != "actor")
+    {
+        return luaL_error(pLuaState, "initiative: the kind is member or actor, not %s", kindName.c_str());
+    }
+
+    const TurnBasedCombatRuntime::QueueEntry::Kind kind = member
+        ? TurnBasedCombatRuntime::QueueEntry::Kind::Character : TurnBasedCombatRuntime::QueueEntry::Kind::Actor;
+    const bool anyActor = !member && lua_isnoneornil(pLuaState, 2);
+    const size_t id = anyActor ? 0 : size_t(luaL_checkinteger(pLuaState, 2));
+
+    for (const TurnBasedCombatRuntime::QueueEntry &entry : play.pContext->runtimeDriver->turnBasedCombat().queue())
+    {
+        if (entry.kind == kind && (anyActor || entry.id == id))
+        {
+            lua_pushinteger(pLuaState, entry.initiative);
+            return 1;
         }
     }
 
@@ -5103,7 +5192,8 @@ bool runPlayLua(
     luaL_requiref(pLuaState, LUA_TABLIBNAME, luaopen_table, 1);
     luaL_requiref(pLuaState, LUA_MATHLIBNAME, luaopen_math, 1);
     lua_settop(pLuaState, 0);
-    const std::array<std::pair<const char *, lua_CFunction>, 33> functions = {{
+    const std::array<std::pair<const char *, lua_CFunction>, 35> functions = {{
+        {"shop_slot", scenarioPlayShopSlot},
         {"clear_hostiles", scenarioPlayClearHostiles}, {"hostiles", scenarioPlayHostiles}, {"party", scenarioPlayParty},
         {"held", scenarioPlayHeld},
         {"hover", scenarioPlayHover},
@@ -5116,6 +5206,7 @@ bool runPlayLua(
         {"click", scenarioPlayClick}, {"hud_click", scenarioPlayHudClick}, {"wait", scenarioPlayWait},
         {"status", scenarioPlayStatus},
         {"qbit", scenarioPlayQBit}, {"journal_quest", scenarioPlayJournalQuest}, {"has_item", scenarioPlayHasItem},
+        {"initiative", scenarioPlayInitiative},
         {"mapvar", scenarioPlayMapVar},
         {"ground_items", scenarioPlayGroundItems},
         {"take_chest", scenarioPlayTakeChest}, {"close", scenarioPlayClose}, {"log", scenarioPlayLog},
@@ -7171,6 +7262,128 @@ bool assertMusicTrack(
     return true;
 }
 
+// assert music_file: PATH: the track the map plays for the party where it stands (as music_track) plays from PATH, a
+// content mod's own (@mods/<id>/assets/music/<name>.mp3, its music table) or Music/<number>.mp3.
+bool assertMusicFile(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["music_file"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    if (!node.IsScalar() || !context.runtimeDriver)
+    {
+        failures.push_back(stepLocation(step) + ": music_file assertion requires a path and a running map");
+        return false;
+    }
+
+    const std::string expected = node.as<std::string>();
+    const std::string actual = std::as_const(*context.runtimeDriver).musicFile();
+    scenarioLogAssert(context, step, "music_file", expected, actual, actual == expected);
+
+    if (actual != expected)
+    {
+        failures.push_back(stepLocation(step) + ": music file " + actual + ", expected " + expected);
+        return false;
+    }
+
+    return true;
+}
+
+// assert music_playing: {track, file}: the music the audio system plays once its fades have run (the last map's
+// track faded out, this one's started): the track number and the file it streams from. Unlike music_track and
+// music_file (the map's choice), it shows the music resumed after a content mod's map (mods/bloodmoon_isle.yml).
+bool assertMusicPlaying(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["music_playing"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    if (!node.IsMap() || (!node["track"] && !node["file"]) || !context.runtimeDriver)
+    {
+        failures.push_back(stepLocation(step) + ": music_playing assertion requires track or file and a running map");
+        return false;
+    }
+
+    std::string file;
+    const int track = context.runtimeDriver->playingMusicTrack(file);
+    const std::string actual = std::to_string(track) + " " + (file.empty() ? "<none>" : file);
+    const std::string expected = (node["track"] ? node["track"].as<std::string>() : std::to_string(track)) + " "
+        + (node["file"] ? node["file"].as<std::string>() : (file.empty() ? "<none>" : file));
+    const bool success = actual == expected;
+    scenarioLogAssert(context, step, "music_playing", expected, actual, success);
+
+    if (!success)
+    {
+        failures.push_back(stepLocation(step) + ": music playing " + actual + ", expected " + expected);
+    }
+
+    return success;
+}
+
+// assert loading_pictures: [NAME, ...]: entering the current map shows these loading pictures, in this order (a
+// content mod's own map: its loading_pictures rows; else its world's and continent's pages).
+bool assertLoadingPictures(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["loading_pictures"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    if (!node.IsSequence() || !context.runtimeDriver)
+    {
+        failures.push_back(
+            stepLocation(step) + ": loading_pictures assertion requires a list of names and a running map");
+        return false;
+    }
+
+    const auto joined = [](const std::vector<std::string> &names)
+    {
+        std::string text;
+
+        for (const std::string &name : names)
+        {
+            text += (text.empty() ? "" : ", ") + name;
+        }
+
+        return "[" + text + "]";
+    };
+    std::vector<std::string> expected;
+
+    for (const YAML::Node &name : node)
+    {
+        expected.push_back(name.as<std::string>());
+    }
+
+    const std::vector<std::string> actual = context.runtimeDriver->loadingPictures();
+    scenarioLogAssert(context, step, "loading_pictures", joined(expected), joined(actual), actual == expected);
+
+    if (actual != expected)
+    {
+        failures.push_back(stepLocation(step) + ": loading pictures " + joined(actual) + ", expected "
+            + joined(expected));
+        return false;
+    }
+
+    return true;
+}
+
 // assert game_hour: N: the clock shows hour N (0-23) of the current day.
 bool assertGameHour(
     ScenarioExecutionContext &context,
@@ -7644,6 +7857,95 @@ bool assertTeacherLedger(
     return true;
 }
 
+std::string questMarkerStateName(Mm9QuestMarkerState marker)
+{
+    return marker == Mm9QuestMarkerState::Ready ? "ready"
+        : marker == Mm9QuestMarkerState::InProgress ? "in_progress"
+        : marker == Mm9QuestMarkerState::None ? "none"
+                                              : "other";
+}
+
+// assert quest_marker: {npc | house, state: none|in_progress|ready, map_door: bool, hand_ins: [{npc, qbit, state}]}:
+// the quest hand-in `?` (devdocs/QUEST_MARKERS.md) the game shows now, read from the session's marker cache the
+// drawing reads (a stale marker fails; review S5#10): a house's door marker, or an NPC's over its placed actors and
+// in the records of the doors it hands in behind. map_door: whether the current map's door markers hold the house (the
+// journal map draws only those). hand_ins: exactly these records (the journal map's hover), in order.
+bool assertQuestMarker(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["quest_marker"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    if (!node.IsMap() || (!node["npc"] && !node["house"]) || !node["state"])
+    {
+        failures.push_back(stepLocation(step) + ": quest_marker assertion requires npc or house, and state");
+        return false;
+    }
+
+    if (!ensureRuntimeDriver(context, failures))
+    {
+        return false;
+    }
+
+    const uint32_t npc = node["npc"].as<uint32_t>(0);
+    const uint32_t house = node["house"].as<uint32_t>(0);
+    bool onMapDoor = false;
+    std::vector<QuestMarkerHandIn> handIns;
+    const Mm9QuestMarkerState marker = context.runtimeDriver->questMarker(npc, house, onMapDoor, handIns);
+    const std::string actual = questMarkerStateName(marker);
+    std::string expected = node["state"].as<std::string>();
+    bool success = actual == expected;
+    std::string reported = actual;
+
+    if (node["map_door"])
+    {
+        success = success && onMapDoor == node["map_door"].as<bool>();
+        reported += onMapDoor ? " on a map door" : " on no map door";
+    }
+
+    if (const YAML::Node expectedHandIns = node["hand_ins"])
+    {
+        const auto describe = [](uint32_t handInNpc, uint32_t qbit, const std::string &state)
+        {
+            return " {npc " + std::to_string(handInNpc) + ", qbit " + std::to_string(qbit) + ", " + state + "}";
+        };
+        std::string expectedRecords;
+        std::string actualRecords;
+
+        for (const YAML::Node &record : expectedHandIns)
+        {
+            expectedRecords += describe(record["npc"].as<uint32_t>(0), record["qbit"].as<uint32_t>(0),
+                record["state"].as<std::string>(""));
+        }
+
+        for (const QuestMarkerHandIn &handIn : handIns)
+        {
+            actualRecords += describe(handIn.npcId, handIn.qbitId, questMarkerStateName(handIn.state));
+        }
+
+        success = success && expectedHandIns.IsSequence() && expectedRecords == actualRecords;
+        expected += ", hand-ins" + (expectedRecords.empty() ? std::string(" none") : expectedRecords);
+        reported += ", hand-ins" + (actualRecords.empty() ? std::string(" none") : actualRecords);
+    }
+
+    const std::string subject = house != 0 ? "house " + std::to_string(house) : "npc " + std::to_string(npc);
+    scenarioLogAssert(context, step, "quest_marker", subject + " " + expected, reported, success);
+
+    if (!success)
+    {
+        failures.push_back(stepLocation(step) + ": quest marker of " + subject + " is " + reported + ", expected "
+            + expected);
+    }
+
+    return success;
+}
+
 // assert journal_map_note: {map, id, text, present: bool}: a pin on the journal map (present by default).
 bool assertJournalMapNote(
     ScenarioExecutionContext &context,
@@ -7845,7 +8147,8 @@ bool assertTurnBased(
 
     if (node["actor_queued"])
     {
-        const size_t actorIndex = node["actor_index"].as<size_t>(0);
+        // An index or `last` (the actor spawned last), as actor_effect reads it.
+        const size_t actorIndex = node["actor_index"] ? scenarioActorIndex(context, node["actor_index"]) : 0;
         const std::vector<TurnBasedCombatRuntime::QueueEntry> &queue = turnBased.queue();
         const bool queued = std::any_of(queue.begin(), queue.end(),
             [actorIndex](const TurnBasedCombatRuntime::QueueEntry &entry)
@@ -11237,6 +11540,50 @@ bool runSaveGame(
         return context.mode != ScenarioMode::Faithful;
     }
 
+    // as_ruleset: maw rewrites the save as one of that ruleset, so its load switches rulesets and checks the content
+    // mods under it first; content_mods: [ids] keeps only those of the mods it records (a save made without the
+    // others), so its load is refused while they are on.
+    if (step.payload.IsMap() && (step.payload["as_ruleset"] || step.payload["content_mods"]))
+    {
+        std::optional<GameSaveData> rewritten = loadGameDataFromPath(path, failure);
+
+        if (!rewritten)
+        {
+            failures.push_back(stepLocation(step) + ": " + failure);
+            return false;
+        }
+
+        if (step.payload["as_ruleset"])
+        {
+            rewritten->ruleset.id = step.payload["as_ruleset"].as<std::string>();
+        }
+
+        if (const YAML::Node kept = step.payload["content_mods"])
+        {
+            if (!kept.IsSequence())
+            {
+                failures.push_back(stepLocation(step) + ": content_mods needs a list of mod ids");
+                return false;
+            }
+
+            std::vector<std::string> ids;
+
+            for (const YAML::Node &id : kept)
+            {
+                ids.push_back(id.as<std::string>());
+            }
+
+            std::erase_if(rewritten->contentMods.mods, [&ids](const SavedContentMod &mod)
+                { return std::find(ids.begin(), ids.end(), mod.id) == ids.end(); });
+        }
+
+        if (!saveGameDataToPath(path, *rewritten, failure))
+        {
+            failures.push_back(stepLocation(step) + ": " + failure);
+            return false;
+        }
+    }
+
     // required_package_schema: {package: rulesets/maw, schema: 999} rewrites the save to need a package schema the
     // game does not have, so a load of it fails its package check.
     if (step.payload.IsMap() && step.payload["required_package_schema"])
@@ -11466,11 +11813,31 @@ bool runLoadGame(
     const bool expectFailure = step.payload.IsMap() && step.payload["expect_failure"].as<bool>(false);
     const bool loaded = context.runtimeDriver->loadGameFromPath(path, failure);
 
+    // expect_status: the refusal must give this reason (the status line's text), so a damaged save or another
+    // failure cannot pass for the refusal a scenario means.
+    const std::string expectedStatus =
+        step.payload.IsMap() ? step.payload["expect_status"].as<std::string>("") : std::string();
+
+    if (!expectedStatus.empty() && !expectFailure)
+    {
+        failures.push_back(stepLocation(step) + ": load_game expect_status needs expect_failure: true");
+        return false;
+    }
+
     if (expectFailure)
     {
         if (loaded)
         {
             failures.push_back(stepLocation(step) + ": load_game was expected to fail but loaded '" + name + "'");
+            return false;
+        }
+
+        std::cout << "LOAD REFUSED " << name << ": " << failure << '\n';
+
+        if (!expectedStatus.empty() && failure.find(expectedStatus) == std::string::npos)
+        {
+            failures.push_back(stepLocation(step) + ": load_game was refused for another reason than \""
+                + expectedStatus + "\": " + failure);
             return false;
         }
 
@@ -12537,8 +12904,8 @@ bool assertAiTrace(
     return true;
 }
 
-// actor_count: {name, monster_id, boss, shrunk, hurt, hostile, near: [x, y, radius], min, max}: the living actors of the
-// map that match; `near` keeps those standing within `radius` of (x, y).
+// actor_count: {name, monster_id, monster_ids, not_monster_ids, boss, shrunk, hurt, hostile, near: [x, y, radius], min,
+// max}: the living actors of the map that match; `near` keeps those standing within `radius` of (x, y).
 bool assertActorCount(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -12559,6 +12926,27 @@ bool assertActorCount(
 
     const std::string name = countNode["name"].as<std::string>("");
     const int monsterId = countNode["monster_id"].as<int>(0);
+    // monster_ids: any of these monster rows (a family's tiers); not_monster_ids: none of them.
+    const auto readIds = [&countNode](const char *pKey)
+    {
+        std::vector<int> ids;
+
+        if (const YAML::Node idsNode = countNode[pKey]; idsNode && idsNode.IsSequence())
+        {
+            for (const YAML::Node &idNode : idsNode)
+            {
+                ids.push_back(idNode.as<int>());
+            }
+        }
+
+        return ids;
+    };
+    const std::vector<int> monsterIds = readIds("monster_ids");
+    const std::vector<int> notMonsterIds = readIds("not_monster_ids");
+    const auto listed = [](const std::vector<int> &ids, int id)
+    {
+        return std::find(ids.begin(), ids.end(), id) != ids.end();
+    };
     const auto optionalFlag = [&countNode](const char *pKey)
     {
         return countNode[pKey] ? std::optional<bool>(countNode[pKey].as<bool>()) : std::nullopt;
@@ -12596,6 +12984,8 @@ bool assertActorCount(
 
         if ((name.empty() || inspectState.displayName == name)
             && (monsterId == 0 || inspectState.monsterId == monsterId)
+            && (monsterIds.empty() || listed(monsterIds, int(inspectState.monsterId)))
+            && !listed(notMonsterIds, int(inspectState.monsterId))
             && (!boss || (inspectState.rulesetFacts.bossAffix != 0) == *boss)
             && (!shrunk || (inspectState.shrinkRemainingSeconds > 0.0f) == *shrunk)
             && (!hurt || (inspectState.currentHp < inspectState.maxHp) == *hurt)
@@ -14298,8 +14688,12 @@ bool runAssert(
     success = assertGameHour(context, step, failures) && success;
     success = assertShownHour(context, step, failures) && success;
     success = assertMusicTrack(context, step, failures) && success;
+    success = assertMusicFile(context, step, failures) && success;
+    success = assertMusicPlaying(context, step, failures) && success;
+    success = assertLoadingPictures(context, step, failures) && success;
     success = assertSoundPlayed(context, step, failures) && success;
     success = assertJournalMapNote(context, step, failures) && success;
+    success = assertQuestMarker(context, step, failures) && success;
     success = assertAutonote(context, step, failures) && success;
     success = assertTeacherLedger(context, step, failures) && success;
     success = assertCreationOffers(context, step, failures) && success;
@@ -14801,6 +15195,29 @@ ScenarioRunResult ScenarioRunner::run(
             return result;
         }
 
+        // The `extra` mod folders beside the fixture's own, never over one of them.
+        for (const std::filesystem::path &extraMod : document.mods->extraMods)
+        {
+            const std::filesystem::path target = scenarioModsCopy / extraMod.filename();
+
+            if (!std::filesystem::exists(target, copyError))
+            {
+                std::filesystem::copy(extraMod, target, std::filesystem::copy_options::recursive, copyError);
+            }
+            else
+            {
+                copyError = std::make_error_code(std::errc::file_exists);
+            }
+
+            if (copyError)
+            {
+                result.failures.push_back("could not copy the extra mod " + extraMod.string() + " beside the fixture: "
+                    + copyError.message());
+                std::filesystem::remove_all(scenarioModsCopy, copyError);
+                return result;
+            }
+        }
+
         if (document.mods->enabled)
         {
             std::ofstream enabledFile(scenarioModsCopy / EnabledModListFileName, std::ios::binary | std::ios::trunc);
@@ -14850,7 +15267,16 @@ ScenarioRunResult ScenarioRunner::run(
             return result;
         }
 
-        context.gameDataLoader.setNamedMods(modCatalog.mountedManifests());
+        // As the game's start does, through the same check: a content selection that does not compose under the
+        // first ruleset, or whose sky files do not, is put aside whole, here and there alike.
+        std::vector<SkyLibraryModText> skyTexts;
+        std::string refusal;
+
+        if (!context.gameDataLoader.activateContentMods(context.assetFileSystem, modCatalog, skyTexts, refusal))
+        {
+            result.failures.push_back("could not clear the refused content mods' mounts: " + refusal);
+            return result;
+        }
     }
 
     scenarioLog(context, ScenarioLogColor::Blue, "Scenario run: " + document.id);

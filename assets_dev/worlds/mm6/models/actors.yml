@@ -4579,8 +4579,8 @@ actors:
   - model: worlds/mm6/models/mm6_natf_shield.glb
     node: LeafShield
   scale_reference: PeasantF4 A
-# MM6 Follower / Mystic / Fanatic of Baa (mep, monster IDs 613-615), Codex batch (mm6_mep_codex/HANDOFF.md): robed
-# cultist with a staff; the Mystic casts Mind Blast from the staff head. Native stand 175 units.
+# MM6 Follower / Mystic / Fanatic of Baa (613-615), mm6_mep_astra. Native stand 175 units.
+# The Mystic casts Mind Blast from the staff head. Limit head turns to keep the beard clear of the coat.
 - descriptor: PeasantM3 A
   model: worlds/mm6/models/mm6_mep.glb
   scale: 103.127492
@@ -4598,8 +4598,8 @@ actors:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 40
+      max_pitch_degrees: 16
     sockets:
       eye_left: Socket_Eye_Left
       eye_right: Socket_Eye_Right
@@ -4641,8 +4641,8 @@ actors:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 40
+      max_pitch_degrees: 16
     sockets:
       eye_left: Socket_Eye_Left
       eye_right: Socket_Eye_Right
@@ -4684,8 +4684,8 @@ actors:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 40
+      max_pitch_degrees: 16
     sockets:
       eye_left: Socket_Eye_Left
       eye_right: Socket_Eye_Right

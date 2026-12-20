@@ -178,6 +178,18 @@ TEST_CASE("the journal map's pins are the map's notes in id order, then the know
     CHECK(findGameplayJournalMapPin(pins, 0) == nullptr);
     CHECK(findGameplayJournalMapPin(pins, 3) == nullptr);
     CHECK(gameplayJournalMapPins(nullptr, "hh_kreegfall.odm", entrances).size() == 1);
+
+    JournalMapNote house = quest;
+    house.id = HouseJournalMapNoteIdBase + 1;
+    house.text = "Training Hall";
+    campaign.setJournalMapNote(house);
+    campaign.rememberMapTransition(quest.mapFileName, 102, 1000, 2000, "hh_gullet.blv");
+    const std::vector<GameplayJournalMapPin> notes =
+        gameplayJournalMapPins(&campaign, quest.mapFileName, entrances, false);
+    REQUIRE(notes.size() == 2);
+    CHECK(notes[0].id == quest.id);
+    CHECK(notes[1].id == personal.id);
+    CHECK(gameplayJournalMapPins(&campaign, quest.mapFileName, entrances, true).size() == 5);
 }
 
 TEST_CASE("a used doorway is one journal map pin per doorway of its event")

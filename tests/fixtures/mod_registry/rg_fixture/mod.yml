@@ -1,0 +1,10 @@
+format: 2
+id: rg_fixture
+name: Registry fixture
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+author: OpenYAMM tests
+worlds: [mm6]
+tables:
+  - {table: map_stats, patch: tables/town.yml}

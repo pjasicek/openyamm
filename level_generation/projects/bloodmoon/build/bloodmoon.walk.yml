@@ -1,0 +1,439 @@
+studio_walk:
+  format: 1
+  kind: indoor
+  world: mm7
+  map: bloodmoon.blv
+  party:
+    radius: 37
+    height: 160
+    eye_height: 160
+    max_step_height: 0
+  doors:
+    - id: door:court
+      mechanisms: [1]
+    - id: door:dorm
+      mechanisms: [2, 3]
+    - id: door:eclipse
+      mechanisms: [4]
+    - id: door:idol
+      mechanisms: [5, 6]
+    - id: door:library
+      mechanisms: [7, 8]
+    - id: door:treasury
+      mechanisms: [9]
+    - id: door:vestry
+      mechanisms: [10, 11]
+    - id: switch:ash
+      mechanisms: [12]
+    - id: switch:rain
+      mechanisms: [13]
+    - id: switch:vent
+      mechanisms: [14]
+  rooms:
+    - sector: 1
+      id: room:court
+    - sector: 2
+      id: room:dorm
+    - sector: 3
+      id: room:east_lower
+    - sector: 4
+      id: room:east_upper
+    - sector: 5
+      id: room:high
+    - sector: 6
+      id: room:high_steps
+    - sector: 7
+      id: room:idol
+    - sector: 8
+      id: room:laboratory
+    - sector: 9
+      id: room:library
+    - sector: 10
+      id: room:low
+    - sector: 11
+      id: room:low_steps
+    - sector: 12
+      id: room:mirror
+    - sector: 13
+      id: room:nave
+    - sector: 14
+      id: room:north
+    - sector: 15
+      id: room:north_eye
+    - sector: 16
+      id: room:porch
+    - sector: 17
+      id: room:south
+    - sector: 18
+      id: room:south_eye
+    - sector: 19
+      id: room:treasury
+    - sector: 20
+      id: room:vestry
+    - sector: 21
+      id: room:walk
+    - sector: 22
+      id: room:well
+    - sector: 23
+      id: room:west_lower
+    - sector: 24
+      id: room:west_upper
+format_version: 1
+kind: indoor_scene
+source:
+  geometry_file: bloodmoon.blv
+environment:
+  sky_texture: ""
+  day_bits_raw: 0
+  map_extra_bits_raw: 0
+  ceiling: 1024
+  flags:
+    foggy: false
+    raining: false
+    snowing: false
+    underwater: false
+    no_terrain: false
+    always_dark: false
+    always_light: false
+    always_foggy: false
+    red_fog: false
+  fog:
+    weak_distance: 4096
+    strong_distance: 8192
+initial_state:
+  location:
+    respawn_count: 0
+    last_respawn_day: 0
+    reputation: 0
+    alert_status: 0
+  visible_outlines:
+    bitset_hex: "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  face_attribute_overrides: []
+  decoration_flags: []
+  actors: []
+  sprite_objects: []
+  chests: []
+  doors:
+    - door_index: 0
+      legacy_attributes: 0
+      door_id: 1
+      time_since_triggered_ms: 0
+      direction: [0, 0, -65536]
+      move_length: 352
+      open_speed: 192
+      close_speed: 192
+      state: 2
+      vertex_ids: [3184, 3185, 3186, 3187, 3188, 3189, 3190, 3191]
+      face_ids: [2281, 2282]
+      sector_ids: [12]
+      delta_us: [0, 0]
+      delta_vs: [0, 0]
+      x_offsets: [-1112, -1112, -1112, -1112, -1096, -1096, -1096, -1096]
+      y_offsets: [192, -192, -192, 192, 192, -192, -192, 192]
+      z_offsets: [352, 352, 704, 704, 704, 704, 352, 352]
+      mover:
+        bodies: reverse
+    - door_index: 1
+      legacy_attributes: 0
+      door_id: 2
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3192, 3193, 3194, 3195, 3196, 3197, 3198, 3199, 3200, 3201, 3202, 3203, 3204, 3205, 3206, 3207]
+      face_ids: [2283, 2284, 2285, 2286, 2287]
+      sector_ids: [1, 2]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [152, 0, 0, 152, 152, 0, 0, 152, 2, 2, 2, 2, 150, 150, 150, 150]
+      y_offsets: [-1000, -1000, -1000, -1000, -1016, -1016, -1016, -1016, -1000, -1016, -1016, -1000, -1000, -1016, -1016, -1000]
+      z_offsets: [0, 0, 304, 304, 304, 304, 0, 0, 0, 0, 302, 302, 302, 302, 0, 0]
+      mover:
+        rotation:
+          pivot: [152, -1008, 0]
+          axis: [0, 0, 1]
+          open_degrees: -90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 2
+      legacy_attributes: 0
+      door_id: 3
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3208, 3209, 3210, 3211, 3212, 3213, 3214, 3215, 3216, 3217, 3218, 3219, 3220, 3221, 3222, 3223]
+      face_ids: [2288, 2289, 2290, 2291, 2292]
+      sector_ids: [1, 2]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [0, -152, -152, 0, 0, -152, -152, 0, -150, -150, -150, -150, -2, -2, -2, -2]
+      y_offsets: [-1000, -1000, -1000, -1000, -1016, -1016, -1016, -1016, -1000, -1016, -1016, -1000, -1000, -1016, -1016, -1000]
+      z_offsets: [0, 0, 304, 304, 304, 304, 0, 0, 0, 0, 302, 302, 302, 302, 0, 0]
+      mover:
+        rotation:
+          pivot: [-152, -1008, 0]
+          axis: [0, 0, 1]
+          open_degrees: 90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 3
+      legacy_attributes: 0
+      door_id: 4
+      time_since_triggered_ms: 0
+      direction: [0, 0, -65536]
+      move_length: 352
+      open_speed: 192
+      close_speed: 192
+      state: 2
+      vertex_ids: [3224, 3225, 3226, 3227, 3228, 3229, 3230, 3231]
+      face_ids: [2293, 2294]
+      sector_ids: [1]
+      delta_us: [0, 0]
+      delta_vs: [0, 0]
+      x_offsets: [1096, 1096, 1096, 1096, 1112, 1112, 1112, 1112]
+      y_offsets: [192, -192, -192, 192, 192, -192, -192, 192]
+      z_offsets: [512, 512, 864, 864, 864, 864, 512, 512]
+      mover:
+        bodies: reverse
+    - door_index: 4
+      legacy_attributes: 0
+      door_id: 5
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3232, 3233, 3234, 3235, 3236, 3237, 3238, 3239, 3240, 3241, 3242, 3243, 3244, 3245, 3246, 3247]
+      face_ids: [2295, 2296, 2297, 2298, 2299]
+      sector_ids: [5, 7]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [1896, 1896, 1896, 1896, 1912, 1912, 1912, 1912, 1896, 1912, 1912, 1896, 1896, 1912, 1912, 1896]
+      y_offsets: [2096, 1952, 1952, 2096, 2096, 1952, 1952, 2096, 1954, 1954, 1954, 1954, 2094, 2094, 2094, 2094]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [1904, 2096, 0]
+          axis: [0, 0, 1]
+          open_degrees: -90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 5
+      legacy_attributes: 0
+      door_id: 6
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3248, 3249, 3250, 3251, 3252, 3253, 3254, 3255, 3256, 3257, 3258, 3259, 3260, 3261, 3262, 3263]
+      face_ids: [2300, 2301, 2302, 2303, 2304]
+      sector_ids: [5, 7]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [1896, 1896, 1896, 1896, 1912, 1912, 1912, 1912, 1896, 1912, 1912, 1896, 1896, 1912, 1912, 1896]
+      y_offsets: [1952, 1808, 1808, 1952, 1952, 1808, 1808, 1952, 1810, 1810, 1810, 1810, 1950, 1950, 1950, 1950]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [1904, 1808, 0]
+          axis: [0, 0, 1]
+          open_degrees: 90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 6
+      legacy_attributes: 0
+      door_id: 7
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3264, 3265, 3266, 3267, 3268, 3269, 3270, 3271, 3272, 3273, 3274, 3275, 3276, 3277, 3278, 3279]
+      face_ids: [2305, 2306, 2307, 2308, 2309]
+      sector_ids: [1, 9]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [-144, 0, 0, -144, -144, 0, 0, -144, -2, -2, -2, -2, -142, -142, -142, -142]
+      y_offsets: [1000, 1000, 1000, 1000, 1016, 1016, 1016, 1016, 1000, 1016, 1016, 1000, 1000, 1016, 1016, 1000]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [-144, 1008, 0]
+          axis: [0, 0, 1]
+          open_degrees: -90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 7
+      legacy_attributes: 0
+      door_id: 8
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3280, 3281, 3282, 3283, 3284, 3285, 3286, 3287, 3288, 3289, 3290, 3291, 3292, 3293, 3294, 3295]
+      face_ids: [2310, 2311, 2312, 2313, 2314]
+      sector_ids: [1, 9]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [0, 144, 144, 0, 0, 144, 144, 0, 142, 142, 142, 142, 2, 2, 2, 2]
+      y_offsets: [1000, 1000, 1000, 1000, 1016, 1016, 1016, 1016, 1000, 1016, 1016, 1000, 1000, 1016, 1016, 1000]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [144, 1008, 0]
+          axis: [0, 0, 1]
+          open_degrees: 90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 8
+      legacy_attributes: 0
+      door_id: 9
+      time_since_triggered_ms: 0
+      direction: [0, 0, -65536]
+      move_length: 322
+      open_speed: 192
+      close_speed: 192
+      state: 2
+      vertex_ids: [3296, 3297, 3298, 3299, 3300, 3301, 3302, 3303, 3304, 3305, 3306, 3307]
+      face_ids: [2315, 2316, 2317]
+      sector_ids: [2]
+      delta_us: [176, 176, 176]
+      delta_vs: [642, 642, -2152]
+      x_offsets: [176, -176, -176, 176, 176, -176, -176, 176, -176, 176, 176, -176]
+      y_offsets: [-2152, -2152, -2152, -2152, -2168, -2168, -2168, -2168, -2152, -2152, -2168, -2168]
+      z_offsets: [322, 322, 642, 642, 642, 642, 322, 322, 324, 324, 324, 324]
+      mover:
+        bodies: reverse
+    - door_index: 9
+      legacy_attributes: 0
+      door_id: 10
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3308, 3309, 3310, 3311, 3312, 3313, 3314, 3315, 3316, 3317, 3318, 3319, 3320, 3321, 3322, 3323]
+      face_ids: [2318, 2319, 2320, 2321, 2322]
+      sector_ids: [10, 20]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [1896, 1896, 1896, 1896, 1912, 1912, 1912, 1912, 1896, 1912, 1912, 1896, 1896, 1912, 1912, 1896]
+      y_offsets: [-1808, -1952, -1952, -1808, -1808, -1952, -1952, -1808, -1950, -1950, -1950, -1950, -1810, -1810, -1810, -1810]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [1904, -1808, 0]
+          axis: [0, 0, 1]
+          open_degrees: -90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 10
+      legacy_attributes: 0
+      door_id: 11
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3324, 3325, 3326, 3327, 3328, 3329, 3330, 3331, 3332, 3333, 3334, 3335, 3336, 3337, 3338, 3339]
+      face_ids: [2323, 2324, 2325, 2326, 2327]
+      sector_ids: [10, 20]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [1896, 1896, 1896, 1896, 1912, 1912, 1912, 1912, 1896, 1912, 1912, 1896, 1896, 1912, 1912, 1896]
+      y_offsets: [-1952, -2096, -2096, -1952, -1952, -2096, -2096, -1952, -2094, -2094, -2094, -2094, -1954, -1954, -1954, -1954]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [1904, -2096, 0]
+          axis: [0, 0, 1]
+          open_degrees: 90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 11
+      legacy_attributes: 0
+      door_id: 12
+      time_since_triggered_ms: 0
+      direction: [65536, 0, 0]
+      move_length: 27
+      open_speed: 50
+      close_speed: 50
+      state: 2
+      vertex_ids: [3340, 3341, 3342, 3343, 3344, 3345, 3346, 3347]
+      face_ids: [2328, 2329, 2330, 2331, 2332]
+      sector_ids: [18]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [-3039, -3067, -3067, -3039, -3039, -3039, -3067, -3067]
+      y_offsets: [-1304, -1304, -1304, -1304, -1192, -1192, -1192, -1192]
+      z_offsets: [200, 200, 88, 88, 200, 88, 200, 88]
+      mover:
+        carry: true
+    - door_index: 12
+      legacy_attributes: 0
+      door_id: 13
+      time_since_triggered_ms: 0
+      direction: [65536, 0, 0]
+      move_length: 27
+      open_speed: 50
+      close_speed: 50
+      state: 2
+      vertex_ids: [3348, 3349, 3350, 3351, 3352, 3353, 3354, 3355]
+      face_ids: [2333, 2334, 2335, 2336, 2337]
+      sector_ids: [15]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [-3039, -3067, -3067, -3039, -3039, -3039, -3067, -3067]
+      y_offsets: [1192, 1192, 1192, 1192, 1304, 1304, 1304, 1304]
+      z_offsets: [200, 200, 88, 88, 200, 88, 200, 88]
+      mover:
+        carry: true
+    - door_index: 13
+      legacy_attributes: 0
+      door_id: 14
+      time_since_triggered_ms: 0
+      direction: [0, 0, 65536]
+      move_length: 16
+      open_speed: 50
+      close_speed: 50
+      state: 2
+      vertex_ids: [3356, 3357, 3358, 3359, 3360, 3361, 3362, 3363]
+      face_ids: [2338, 2339, 2340, 2341, 2342, 2343]
+      sector_ids: [20]
+      delta_us: [2067, 2648, -2059, -2616, -2560, -2560]
+      delta_vs: [130, 130, 130, 130, -2048, -2048]
+      x_offsets: [2648, 2648, 2648, 2648, 2616, 2616, 2616, 2616]
+      y_offsets: [-2059, -2067, -2067, -2059, -2059, -2059, -2067, -2067]
+      z_offsets: [130, 130, 126, 126, 130, 126, 130, 126]
+  variables:
+    map: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    decor: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+party_start_points:
+  - start_index: 0
+    source_name: StartPoint0
+    position: [-2816, 0, 0]
+    direction_degrees: 0
+loot_containers: []
+pulsing_lights: []
+ambient_sounds: []

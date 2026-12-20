@@ -1,0 +1,6 @@
+- number: 141001
+  text: Dagny the trader gave you a Moonstone Ring for breaking the Blood Moon pact.
+  notes: "Set by the hand-in of topic 61102."
+- number: 141010
+  text: You struck down the guards of the smugglers' den.
+  notes: "Set by kill_credits (fc_den.blv, group 7)."

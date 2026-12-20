@@ -24,6 +24,7 @@
 #include <string>
 #include <string_view>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 namespace OpenYAMM::Game
@@ -413,7 +414,9 @@ public:
     void resetPortraitPresentationState(size_t memberCount);
     GameplayPortraitPresentationState &portraitPresentationState();
     const GameplayPortraitPresentationState &portraitPresentationState() const;
-    std::string resolvePortraitTextureName(const Character &character) const;
+    // The face a character shows now: its portrait animation's frame, or the resting frame 01 when that frame's art
+    // is missing (a content mod's portrait with fewer than the 56 frames).
+    std::string resolvePortraitTextureName(const Character &character);
     // The resting face of a character known only by its portrait picture (another player of a co-op session).
     static std::string portraitTextureNameForPicture(uint32_t pictureId);
     // A character's resting face: its own portrait art where it names one (Character::portraitTextureName, as the
@@ -567,6 +570,8 @@ private:
     HudDrawTarget hudDrawTarget(bgfx::TextureHandle textureHandle, TextureFilterProfile filterProfile,
         uint32_t samplerFlags) const;
     std::unordered_map<std::string, size_t> m_hudTextureIndexByName;
+    // Portrait frames with no art: shown as the face's frame 01, looked up once.
+    std::unordered_set<std::string> m_missingPortraitFrames;
     std::unordered_map<std::string, std::string> m_dynamicHudTextureContentSignatures;
     std::vector<GameplayHudFontData> m_hudFontHandles;
     std::vector<GameplayHudTextureColorTextureData> m_hudTextureColorTextureHandles;

@@ -1,0 +1,16 @@
+# Evenmorn Island gains a campfire that ferries the party to Harmondale, a brazier beside it (the light) and a goblin.
+- id: ferry_fire
+  add: entrance
+  decoration: dec04
+  at: [9000, -3176, 32]
+  hint: "Ferry to Harmondale"
+  to: {map: 7out02.odm, at: [-16635, 14000, 711], facing: 90}
+- id: pier_light
+  add: decoration
+  decoration: brazir2f
+  at: [9000, -2900, 32]
+- id: ferryman_guard
+  add: actor
+  monster: Goblin A
+  at: [9300, -3176, 32]
+  facing: 180

@@ -130,12 +130,15 @@ bool readLiquidTable(const std::filesystem::path &assetRoot, const std::string &
 std::string studioStyleWorld(const std::filesystem::path &assetRoot, const std::string &world);
 // An engine table of the asset root (engine/data_tables/<fileName>) with the rows the world adds to it: its world.yml
 // tableContributions of tableName in mode append, as the game composes it. False when the engine table is missing.
+// A mount's own copy of the engine table (`mountRoot`, where `oymap mod stage` composes a content mod's rows into it)
+// stands in front of the asset root's, as in the game.
 bool readWorldTable(
     const std::filesystem::path &assetRoot,
     const std::string &world,
     const std::string &fileName,
     const std::string &tableName,
-    std::string &text);
+    std::string &text,
+    const std::filesystem::path &mountRoot = {});
 
 // A named place where the party arrives on a map (D-4: a dungeon with several mouths): a plan entrance of kind
 // arrival or both, or `start`; `oymap install` writes the map's into its <stem>.studio.yml (`arrivals`), and a door

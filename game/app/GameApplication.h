@@ -26,6 +26,8 @@
 #include "game/app/ScreenManager.h"
 #include "game/content/CompletionCertificates.h"
 #include "game/content/ContentManifest.h"
+#include "game/content/ContentModInstaller.h"
+#include "game/content/ModsFolderState.h"
 #include "game/content/NamedMods.h"
 #include "game/debug/AiArena.h"
 #include "game/debug/DebugConsole.h"
@@ -235,6 +237,11 @@ private:
     // belongs to the party and stays on it, as in the originals; the map's views clear the UI state on the way.
     bool loadCurrentSessionMapKeepingHeldItem(
         bool initializeView);
+    // loadCurrentSessionMap for a new game's first map: its load events see the cause "new_game".
+    bool loadNewGameSessionMap(bool initializeView);
+    // Why the party is on the map whose load events run now (EventRuntimeState::mapEnterCause): "load" from a save,
+    // "new_game" at a new game's start, else "travel".
+    std::string mapEnterCause() const;
     bool activateWorldForMap(const MapStatsEntry &map);
     bool activateWorldForMapFileName(const std::string &mapFileName);
     bool applyCurrentSessionToRuntime(bool initializeView);
@@ -296,6 +303,12 @@ private:
     // Puts the game on the state of a save that was read: its ruleset, world, map and party. pPath names the file it
     // came from; null for a world a co-op host sent, which has no file and no playthrough here.
     bool loadSaveData(GameSaveData &loadedData, bool initializeView, const std::filesystem::path *pPath);
+    // Why the content mods that are on refuse a save, or empty: other mods than it was made with
+    // (contentModSaveMismatch), or a save of another ruleset under which they do not compose. The English detail is
+    // for the log; pPlayerText receives the player's sentence (ModsPageText.h). Changes nothing.
+    std::string contentModLoadProblem(const GameSaveData &saveData, std::string *pPlayerText = nullptr) const;
+    // A mod's name for the player, by id (its id when it is not installed).
+    std::string contentModName(const std::string &id) const;
     // A co-op session between games (game/coop/CoopSession.h): the frame's part of it, and what the host sends a
     // guest's game to load: a save of this game as it stands, cut down to the map being played and holding the
     // guest's character in place of the host's.
@@ -323,6 +336,16 @@ private:
     void openSaveGameScreen();
     // The game menu's Multiplayer screen: hosting, joining and the session.
     void openCoopMenuScreen();
+    // The main menu's Mods screen (ModsScreen).
+    void openModsScreen();
+    // Whether the mods folder changed since this start (enabled list, installed versions, the files of a mod that is
+    // on): the main menu then asks for a restart before a game starts.
+    bool modsChangedSinceStart() const;
+    // The player's sentence when a mod that is on at this start has other files now (an update, a rollback, an edit),
+    // so that no game is started or loaded with files the start did not mount; empty when none changed.
+    std::string changedModsRefusal() const;
+    // Quits, and starts the game again where it can (gameCanRestartItself).
+    void restartForMods();
     void resumeMenuGameplay();
     bool applyMenuSettings(const GameSettings &settings, bool persist, std::string &error);
     void openLoadGameScreen(bool returnToGameplayMenu = false, const std::string &source = "main_menu");
@@ -446,6 +469,15 @@ private:
     WorldManifest m_activeWorldManifest;
     // The mods folder as read at the start and the named mods that are on (the `mods` console command).
     NamedModCatalog m_namedModCatalog;
+    // The mods folder as this start read it, which the Mods screen and the main menu compare the folder with.
+    ModsFolderState m_modsAtStart;
+    // Publications of mods that an ended process left half done, as this start finished or undid them
+    // (recoverContentModPublications); the Mods screen tells them once.
+    std::vector<ContentModRecovery> m_modRecoveries;
+    // Restart now was asked: the game starts itself again when it has shut down.
+    bool m_restartRequested = false;
+    // The player's sentence for the last load the content mods refused (the main menu's Continue shows it).
+    std::string m_lastLoadRefusal;
     std::string m_playthroughStatisticsMap;
     uint64_t m_playthroughStatisticsRoster = 0;
     uint64_t m_lastPlayerInputTicks = 0;
@@ -604,6 +636,7 @@ private:
     bool m_pendingInputTextActive = false;
     bool m_skipGameplayUpdateUntilPromptSubmitKeysReleased = false;
     bool m_loadingSavedGameRuntime = false;
+    bool m_loadingNewGameMap = false;
     // The status notice of a map whose saved state was reset when it was entered (judgeSavedMapStateOnEntry),
     // shown once its view is up: building the view clears the status bar.
     std::string m_mapStateResetNotice;

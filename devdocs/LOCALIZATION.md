@@ -96,6 +96,10 @@ Diagnostic texts meant for developers (`"Invalid MM9 quest key: "`) stay English
 A lookup tries the most specific context first and falls back to the next, ending at no context:
 `map:7out01` → `world:mm7` → none. So one shared translation covers a text everywhere, and a map, world or
 control can override it where the same English needs a different translation (Celeste reads differently in MM7).
+
+Party creation looks up the eight name columns of `english/pc_names.txt` in the `player name` context. The chosen
+name stays with the character like a typed name. Only a context-free engine entry replaces a plain world entry
+during extraction, so MM9 keeps its translation of the weapon Maul even when the party can have a member named Maul.
 Contexts are `msgctxt` in the `.po` file.
 
 House names (`house_data.txt`) are looked up with the context `house` first: a language whose translation of a name
@@ -107,6 +111,12 @@ the hireling in a `msgctxt "profession"` entry (obchodník, not the skill Obchod
 A text found in none of these is looked up last in the other worlds' files (`TextCatalog::findInWorldFiles`, in the
 files' name order): a world's own text is also shown outside its world, as when the party carries an MM9 item to
 Jadame or MAW puts MM9's items into every world, and its translation exists only in `text/mm9.po`.
+
+A content mod's texts are looked up apart from all of this, in the mod's own catalogue
+(`languages/<id>/text/mod.po` in its folder, `engine/ModTextCatalogs.h`) by owner, context and English, and never in
+the game's files ([Named mods](NAMED_MODS.md), "Content mods"). A display site of a table text calls
+`localizeRecord(english, kind, id, field)` (or `localizeMapName`): the mod that supplied the field translates it by
+its context `<kind>:<id>.<field>`, and the game's own text takes the lookup above unchanged.
 
 ## C++ API
 
@@ -845,6 +855,25 @@ Done (2026-11-07 and 08):
   the PR): "Jadam" in `continent_settings.txt` is still 자담; "ID Item", "Identify Items", "item identified" and two
   trainer texts still say 아이템 감정; running text says 마나 for spell points while the character screen's label is
   주문력.
+- PR #163 (2026-12-20, Wyvern99t, es, `9f46af8c24`). Took Ramplay's 22 spellbook pages (Dragon keeps the original),
+  12 MM6 and 18 MM9 voice fixes, and the Dagger Wound Islands and Emerald Island start labels. Kept the existing
+  Combat log and Cloudside terms and Hesper's accents and Spanish "Open Directives". The Lantern dub is pending.
+  It lacks `hh_lantern_vharg.wav`, and 35 of 64 clips exceed `hesper_data.lua`'s voice times plus the 0.35 s queue gap.
+- PR #212 (2026-12-20, jimmyownd-hash, zh-cn, `2d5a11820e`). Added 814 default character names. Latin-script packs
+  retain the original spellings. Russian and Korean reuse existing names with Codex transliterations marked for
+  review. The context fix also restores the MM6 puzzle letters E, G, M and N and MM9's monster Shadow.
+- Content mod screens (2026-12-20, evening): `extract`, `update`, then Claude drafts (`import machine`, one agent
+  per two languages, brief and drafts in `output/l10n_fill_20261220/`) for the 245 engine texts the content mod
+  work added in all ten languages (cs, de, es, es-419, fr, it, ko, pl, ru, zh-cn): the Mods screen and its Browse
+  tab, the mods page sentences (refusals, requirements, install and restore questions), the Load screen's mod
+  restore, the console mods commands, the entrance-markers setting, "Quest updated" and "{item} handed in". Two
+  texts got a context in the code so each language can word them: the Mods tabs (`trc("mods tab", "Installed")`,
+  "Browse"; the plain "Installed" is now a single mod's badge or change) and a save's mod state
+  (`trc("mod status", "on")`; zh-cn's packed translation of the bare "on" read "correct"). Every language is at
+  100 % with no check problem; ko and zh-cn need no new font characters (ko writes 코멘트, not 댓글, whose 댓 the
+  subset lacks). Coined terms are in each agent's report; es uses *vosotros*, es-419 *ustedes*, it keeps the
+  translator's "la mod". The German and Chinese Mods page and Load screen were checked in a tour
+  (`output/l10n_fill_20261220/tour/`).
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the

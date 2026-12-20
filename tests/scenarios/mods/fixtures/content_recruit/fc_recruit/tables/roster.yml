@@ -1,0 +1,6 @@
+- {number: 7101, name: Ysolde, class: Ranger, picture: 7100, voice: 52, level: 6, might: 16, intellect: 10,
+   personality: 11, endurance: 15, speed: 18, accuracy: 22, luck: 12, bow_mastery: E, bow_level: 5, item1: 845,
+   blurb: The first hunter.}
+- {number: 7102, name: Maren, class: Archer, picture: 7100, voice: 52, level: 4, might: 14, intellect: 12,
+   personality: 10, endurance: 14, speed: 16, accuracy: 20, luck: 10, bow_mastery: B, bow_level: 4,
+   blurb: The second hunter.}

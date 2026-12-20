@@ -2,6 +2,7 @@
 
 #include "game/app/GameSettings.h"
 #include "game/debug/PinInbox.h"
+#include "tests/TestTempPath.h"
 
 #include <yaml-cpp/yaml.h>
 
@@ -95,7 +96,7 @@ TEST_CASE("pin file is pins format 1 and reads back as written")
 
 TEST_CASE("pin writer creates the inbox and never overwrites a pin")
 {
-    const std::filesystem::path inbox = std::filesystem::temp_directory_path() / "openyamm-pin-inbox-test";
+    const std::filesystem::path inbox = OpenYAMM::Tests::processTempPath("openyamm-pin-inbox-test");
     std::filesystem::remove_all(inbox);
 
     std::string error;
@@ -142,7 +143,7 @@ TEST_CASE("pin inbox setting defaults to pins_inbox and persists")
 {
     CHECK(GameSettings{}.pinInboxPath == "pins_inbox");
 
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-pin-inbox-settings-test.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-pin-inbox-settings-test.ini");
     {
         std::ofstream output(path);
         output << "[debug]\npin_inbox_path=/data/pins\n";

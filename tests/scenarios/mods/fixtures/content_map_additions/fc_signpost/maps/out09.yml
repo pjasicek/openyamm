@@ -1,0 +1,7 @@
+# A second mod's entrance on the same map: it takes the next event number after fc_ferry's.
+- id: back_fire
+  add: entrance
+  decoration: dec04
+  at: [9000, -3600, 32]
+  hint: "Ferry to the Emerald Isle"
+  to: {map: out01.odm, at: [12000, 4000, 200], facing: 0}

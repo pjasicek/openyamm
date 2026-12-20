@@ -987,7 +987,7 @@ void renderDirectives(GameplayScreenRuntime &context, const Painter &painter, co
             continue;
         }
 
-        const std::string itemName = Engine::localize(pItem->name, "item");
+        const std::string itemName = Engine::localizeRecord(pItem->name, "item", pItem->itemId, "name", "item");
         painter.text(NameFont, 9, Ivory, directive.handIn == HiveMindHandIn::Report
                 ? Engine::tr("{item}, in your mailbox", {{"item", itemName}})
                 : Engine::tr("{item}, from the Secretary", {{"item", itemName}}),

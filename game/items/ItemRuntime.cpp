@@ -380,14 +380,29 @@ bool ItemRuntime::canDrop(const ItemDefinition &itemDefinition)
     return !itemDefinition.hasContentFlag("NoDrop");
 }
 
+std::string ItemRuntime::localizedName(const ItemDefinition &itemDefinition)
+{
+    return Engine::localizeRecord(itemDefinition.name, "item", itemDefinition.itemId, "name");
+}
+
+std::string ItemRuntime::localizedUnidentifiedName(const ItemDefinition &itemDefinition)
+{
+    return Engine::localizeRecord(itemDefinition.unidentifiedName, "item", itemDefinition.itemId, "unidentified_name");
+}
+
+std::string ItemRuntime::localizedDescription(const ItemDefinition &itemDefinition)
+{
+    return Engine::localizeRecord(itemDefinition.notes, "item", itemDefinition.itemId, "description");
+}
+
 std::string ItemRuntime::foundItemName(const ItemDefinition &itemDefinition)
 {
     if (hasMeaningfulUnidentifiedName(itemDefinition))
     {
-        return Engine::localize(itemDefinition.unidentifiedName);
+        return localizedUnidentifiedName(itemDefinition);
     }
 
-    return !itemDefinition.name.empty() ? Engine::localize(itemDefinition.name) : Engine::tr("item");
+    return !itemDefinition.name.empty() ? localizedName(itemDefinition) : Engine::tr("item");
 }
 
 std::string ItemRuntime::displayName(const InventoryItem &item, const ItemDefinition &itemDefinition)
@@ -404,7 +419,7 @@ std::string ItemRuntime::displayName(
     // An item that needs no identifying (Zokarr's Axe: OY-362) is named as identified, as its tooltip already is.
     if (!item.identified && requiresIdentification(itemDefinition))
     {
-        return Engine::localize(itemDefinition.unidentifiedName);
+        return localizedUnidentifiedName(itemDefinition);
     }
 
     return boundGameRules().items.displayName(item, itemDefinition, pStandardEnchantTable, pSpecialEnchantTable);
@@ -425,12 +440,12 @@ std::string ItemRuntime::identifiedDisplayName(
 
     if (!itemDefinition.name.empty())
     {
-        return Engine::localize(itemDefinition.name);
+        return localizedName(itemDefinition);
     }
 
     if (hasMeaningfulUnidentifiedName(itemDefinition))
     {
-        return Engine::localize(itemDefinition.unidentifiedName);
+        return localizedUnidentifiedName(itemDefinition);
     }
 
     return Engine::tr("Unknown item");

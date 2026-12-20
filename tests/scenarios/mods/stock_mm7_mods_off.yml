@@ -1,0 +1,58 @@
+# Stock MM7 with a content mod installed but off (review_5 finding 11): the shared dialogue and map-move code the mod
+# work changed still plays the shipped game. fixtures/content_map_operations holds fq_ops, which adds a chest, a potion
+# and goblins to the Temple of the Moon (7d06.blv); `enabled: []` turns it off. On Emerald Island, Lord Markham's
+# headquarters opens with his topics and his own text; the Temple of the Moon's shipped entrance (7out01.lua event
+# 101) asks, moves the party there, and none of the mod's additions is in the temple. A save and a load keep the map.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/stock_mm7_mods_off.yml --scenario-no-color
+id: mods.stock_mm7_mods_off
+title: "Stock MM7 with a content mod off: a shipped house's dialogue and a shipped dungeon entrance"
+world: mm7
+mode: faithful
+tags: [mods, mm7, regression]
+mods:
+  fixture: fixtures/content_map_operations
+  enabled: []
+steps:
+  - new_game_flow:
+      start_map: 7out01.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fq_ops: off"}
+
+  # Lord Markham's headquarters (house 1163): his topics and the text of Castle Harmondale.
+  - execute_event: {id: 66}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert:
+      dialog: {active: true, house_dialog: true, source_id: 1163, action_label_present: "Thomas the Judge"}
+  - select_topic: {match_label: "Lord Markham"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      dialog: {active: true, source_id: 340, action_label_present: "The Hunt"}
+  - assert:
+      dialog: {active: true, action_label_present: "Missing Contestants"}
+  - select_topic: {match_label: "Castle Harmondale"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      dialog: {active: true, text_contains: "It's a bit of a fixer-upper, but it's quite roomy"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: false}}
+
+  # The Temple of the Moon's entrance: the shipped prompt, its confirm line, the move.
+  - execute_event: {id: 101}
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: 7d06.blv}
+  # fq_ops is off: no potion of its on the floor and none of its goblins.
+  - play_lua: {source: "assert(ground_items(222) == 0, 'a potion lies where the mod would put one')"}
+  - assert: {actor_count: {monster_id: 271, max: 0}}
+  - assert: {actor_count: {monster_id: 272, max: 0}}
+  - assert: {actor_count: {monster_id: 273, max: 0}}
+  - save_game: {name: temple}
+  - load_game: {name: temple}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: 7d06.blv}
+  - console: {line: mods, expect_contains: "fq_ops: off"}

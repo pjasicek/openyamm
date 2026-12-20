@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -115,6 +116,9 @@ struct MapStatsEntry
     // guards" (continent_settings.txt; MMMerge's Enroth only). Elsewhere those groups are the map scripts' alone, as
     // MM7 gives group 55 to Celeste's guards and other hostile groups (IGameplayWorldRuntime::reputationTurnsGuards).
     bool reputationTurnsGuards = false;
+    // The content mod (mod.yml format 2) that ships this map, whose folder holds its files (maps/<file> and the files
+    // beside it); empty for a map of the game's own worlds.
+    std::string contentOwner;
 
     const std::optional<MapEdgeTransition> *edgeTransition(MapBoundaryEdge edge) const;
     std::optional<MapEdgeTransition> *edgeTransition(MapBoundaryEdge edge);
@@ -139,7 +143,10 @@ public:
         const std::vector<std::vector<std::string>> &rows,
         const std::string &worldId = "mm8"
     );
-    bool applyMergedBolsterMaps(const MergedBolsterMapTable &bolsterMaps);
+    // Each map's continent from its bolster_maps row; a map without one takes its entry of `derivedContinents` (map id
+    // to continent: the mods' new maps on their world's continent), else keeps the default.
+    bool applyMergedBolsterMaps(const MergedBolsterMapTable &bolsterMaps,
+        const std::unordered_map<uint32_t, uint32_t> &derivedContinents = {});
     // After applyMergedBolsterMaps: marks the maps of the continents whose reputation turns their guards
     // (MapStatsEntry::reputationTurnsGuards).
     void applyMergedContinentSettings(const MergedContinentSettingTable &continentSettings);
@@ -162,6 +169,8 @@ public:
     const std::vector<MapStatsEntry> &getEntries() const;
     const MapStatsEntry *findById(uint32_t id) const;
     const MapStatsEntry *findByFileName(const std::string &fileName) const;
+    // Marks the map as one a content mod ships (MapStatsEntry::contentOwner); false when there is no such map.
+    bool setContentOwner(const std::string &fileName, const std::string &modId);
 
 private:
     static bool isDataRow(const std::vector<std::string> &row);

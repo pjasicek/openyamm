@@ -1453,17 +1453,18 @@ actors:
   skin: m406_a
   animation:
     run: Jog
-    stride_length: 1.7013
-    run_stride_length: 1.9894
+    stride_length: 1.7
+    run_stride_length: 2.08
     sprint: Sprint
-    sprint_stride_length: 2.9207
+    sprint_stride_length: 2.71
     upper_body_root: Bip01 Spine
     look:
       nodes:
       - Bip01 Neck
       - Bip01 Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+      min_pitch_degrees: -18
     events:
       attack_melee:
         impact: 0.75
@@ -1489,17 +1490,18 @@ actors:
   skin: m406_b
   animation:
     run: Jog
-    stride_length: 1.7013
-    run_stride_length: 1.9894
+    stride_length: 1.7
+    run_stride_length: 2.08
     sprint: Sprint
-    sprint_stride_length: 2.9207
+    sprint_stride_length: 2.71
     upper_body_root: Bip01 Spine
     look:
       nodes:
       - Bip01 Neck
       - Bip01 Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+      min_pitch_degrees: -18
     events:
       attack_melee:
         impact: 0.75
@@ -1525,17 +1527,18 @@ actors:
   skin: m406_c
   animation:
     run: Jog
-    stride_length: 1.7013
-    run_stride_length: 1.9894
+    stride_length: 1.7
+    run_stride_length: 2.08
     sprint: Sprint
-    sprint_stride_length: 2.9207
+    sprint_stride_length: 2.71
     upper_body_root: Bip01 Spine
     look:
       nodes:
       - Bip01 Neck
       - Bip01 Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+      min_pitch_degrees: -18
     events:
       attack_melee:
         impact: 0.75
@@ -2731,8 +2734,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.989
-    run_stride_length: 2.5024
+    stride_length: 1.224
+    run_stride_length: 2.184
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2757,8 +2760,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.989
-    run_stride_length: 2.5024
+    stride_length: 1.224
+    run_stride_length: 2.184
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2783,8 +2786,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.989
-    run_stride_length: 2.5024
+    stride_length: 1.224
+    run_stride_length: 2.184
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2809,8 +2812,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.989
-    run_stride_length: 2.5024
+    stride_length: 1.224
+    run_stride_length: 2.184
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2835,8 +2838,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.989
-    run_stride_length: 2.5024
+    stride_length: 1.224
+    run_stride_length: 2.184
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2861,8 +2864,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.989
-    run_stride_length: 2.5024
+    stride_length: 1.224
+    run_stride_length: 2.184
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2887,8 +2890,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.989
-    run_stride_length: 2.5024
+    stride_length: 1.224
+    run_stride_length: 2.184
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2913,8 +2916,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.989
-    run_stride_length: 2.5024
+    stride_length: 1.224
+    run_stride_length: 2.184
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2939,8 +2942,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.989
-    run_stride_length: 2.5024
+    stride_length: 1.224
+    run_stride_length: 2.184
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2966,8 +2969,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2995,8 +2998,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -3024,8 +3027,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -3053,8 +3056,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -3082,8 +3085,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -3111,8 +3114,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -3140,8 +3143,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -3169,8 +3172,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -3198,8 +3201,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -4381,13 +4384,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes: [FHP Neck, FHP Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4406,13 +4409,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes: [FHP Neck, FHP Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4431,13 +4434,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes: [FHP Neck, FHP Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4456,13 +4459,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes: [FHP Neck, FHP Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4481,13 +4484,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes: [FHP Neck, FHP Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4506,13 +4509,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes: [FHP Neck, FHP Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4531,13 +4534,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes: [FHP Neck, FHP Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4556,13 +4559,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes: [FHP Neck, FHP Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4581,13 +4584,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes: [FHP Neck, FHP Head]
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4606,8 +4609,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
@@ -4631,8 +4634,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
@@ -4656,8 +4659,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
@@ -4681,8 +4684,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
@@ -4706,8 +4709,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
@@ -4731,8 +4734,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
@@ -4756,8 +4759,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
@@ -4781,8 +4784,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
@@ -4806,8 +4809,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes: [Bip01 Neck, Bip01 Head]
@@ -4831,13 +4834,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.351
-    run_stride_length: 1.6066
+    stride_length: 1.35
+    run_stride_length: 1.597
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4856,13 +4859,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.351
-    run_stride_length: 1.6066
+    stride_length: 1.35
+    run_stride_length: 1.597
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4881,13 +4884,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.351
-    run_stride_length: 1.6066
+    stride_length: 1.35
+    run_stride_length: 1.597
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4906,13 +4909,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.351
-    run_stride_length: 1.6066
+    stride_length: 1.35
+    run_stride_length: 1.597
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4931,13 +4934,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.351
-    run_stride_length: 1.6066
+    stride_length: 1.35
+    run_stride_length: 1.597
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4956,13 +4959,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.351
-    run_stride_length: 1.6066
+    stride_length: 1.35
+    run_stride_length: 1.597
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -4981,13 +4984,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.351
-    run_stride_length: 1.6066
+    stride_length: 1.35
+    run_stride_length: 1.597
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -5006,13 +5009,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.351
-    run_stride_length: 1.6066
+    stride_length: 1.35
+    run_stride_length: 1.597
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -5031,13 +5034,13 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.351
-    run_stride_length: 1.6066
+    stride_length: 1.35
+    run_stride_length: 1.597
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
       max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2

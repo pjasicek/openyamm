@@ -33,6 +33,16 @@ uint64_t semanticId(ImageMipSemantic semantic)
     throw std::invalid_argument("Unknown cooked texture semantic");
 }
 
+// bimg decodes every other codec to BGRA on the CPU; for EAC R11 and RG11 it falls back to a conversion that calls
+// the decoder again, without end (a stack overflow, found by openyamm_fuzz_oytex).
+void requireCpuDecodableCodec(TextureBlockCodec codec)
+{
+    if (codec == TextureBlockCodec::EacR || codec == TextureBlockCodec::EacRg)
+    {
+        throw std::invalid_argument("Cooked texture codec has no CPU decoder");
+    }
+}
+
 // RFC 8878: a zstd frame starts with its magic number, then the frame header descriptor, whose bit 2 is the
 // Content_Checksum_flag.
 bool hasZstdFrameChecksum(std::span<const uint8_t> frame)
@@ -256,6 +266,7 @@ std::vector<uint8_t> cookedTextureRegionBlocks(const CookedTexture &texture, int
 
 std::vector<uint8_t> decodeCookedTextureRegionBgra(const CookedTexture &texture, int x, int y, int width, int height)
 {
+    requireCpuDecodableCodec(texture.codec);
     const std::vector<uint8_t> blocks = cookedTextureRegionBlocks(texture, x, y, width, height);
     std::vector<uint8_t> pixels(size_t(width) * height * 4);
     bx::DefaultAllocator allocator;
@@ -271,6 +282,7 @@ std::vector<uint8_t> decodeCookedTextureLevelBgra(const CookedTexture &texture, 
     {
         throw std::invalid_argument("Cooked texture has no such mip level");
     }
+    requireCpuDecodableCodec(texture.codec);
     size_t offset = 0;
     for (uint8_t index = 0; index < level; ++index)
     {

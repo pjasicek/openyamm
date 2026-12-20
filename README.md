@@ -315,6 +315,17 @@ screen imports saves from another installation folder and opens the data folder.
 everything the game prints, so a failed start or a crash can be diagnosed without a console; headless commands keep
 no log file.
 
+## Modding
+
+Content mods add maps, quests, items, NPCs, monsters, recruitable characters, music, placed sounds and loading pictures
+without replacing any game file. The game's Mods screen
+manages the mods you have installed; the reviewed mods are listed at https://mods.jasicek.net/ (an in-game browser
+comes later). To make one, point your agent, or yourself, at [devdocs/modding/README.md](devdocs/modding/README.md):
+it covers the layout, Map Studio, art, testing, release and submission. The example mod, Bloodmoon Isle, is in
+`examples/mods/bloodmoon_isle/` and in its own repository,
+[openyamm-mod-bloodmoon-isle](https://github.com/pjasicek/openyamm-mod-bloodmoon-isle), a template for yours.
+Mods are submitted to the registry at [openyamm-mods](https://github.com/pjasicek/openyamm-mods).
+
 ## Useful CMake Options
 
 ```text
@@ -332,6 +343,7 @@ game/                game application and gameplay systems
 core/                code the game shares with Map Studio (map formats, scenes, collision, map builds)
 tools/               asset cooking, reusable review apps and development tools
 tests/               unit and regression tests
+examples/            the example content mod (examples/mods/bloodmoon_isle)
 assets_dev/          development asset root
 assets_cooked/android/sprites_new/  prebuilt Android creature GPU packages
 assets_source/       optional authoring banks (local; selected binaries can use LFS)

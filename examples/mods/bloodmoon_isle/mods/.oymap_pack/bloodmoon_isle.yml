@@ -1,0 +1,20 @@
+# What `oymap mod pack --format 2` wrote into bloodmoon_isle/: the SHA-256 of each file. A later pack overwrites a file only
+# while it still has these bytes, so a map script or scene changed by hand stops the pack. Keep this file in
+# version control with the mod and never edit it.
+format: 1
+mod: bloodmoon_isle
+files:
+  "assets/terrain_materials/bloodmoonisle.yml": cef4f6f1ec3a0b2e081de451d9024cd81113e51767bb332b17eba83956fe8603
+  "assets/terrain_materials/bloodmoonisle_shore.png": 9d0af4306d83816fc488384e67fb0105e25b9491971c2c9ca20b7ac725df4182
+  "assets/terrain_materials/bloodmoonisle_weights0.png": 1a5483e5b32f548ee14dfbd1dd0f10d531907dfbc9aa20a37f19562232315ef5
+  "assets/terrain_materials/bloodmoonisle_weights1.png": df3b9ec840674f71a58931c0fbf614207829b051734f36712a3b332e9bc5c453
+  "maps/bloodmoon.blv": e2fc3d57beb33a17e324557dccdb9faea80129f9ec6bab7319a129bf98fa3c92
+  "maps/bloodmoon.lua": e034236f09a8e631444919eaf321a090b40b8e61cbc3883b68b5c6f9c96fb62b
+  "maps/bloodmoon.scene.yml": f85ace64cbbf8e308e9a28e62a2fd99bce68836f6484413d866031b10508c6e0
+  "maps/bloodmoonisle.lua": b54810d556116cb4e9487a1e6e4663d5b0a052be4980d71140060baada16cb69
+  "maps/bloodmoonisle.model_copies.yml": eb8c8c0e1e2f24c214f4b8d92cf00d93a8cee317a34622351b2c5382453f9ec9
+  "maps/bloodmoonisle.odm": c858c944df2a720bd61f110399ae078e9cbee02be54d2fe0709f8fd6a5f85e86
+  "maps/bloodmoonisle.scene.yml": 14ce024f6ead3163a465b5a245905aa7dc097f81787f9c421d229ca7ec1515bc
+  "rendering/sky.yml": 9f4ca49e8e228e98029eee759f0f6f18738c34598158823c0fc17869e1956204
+  "tables/bolster_maps.yml": c3531ab3322e706bf4f781cbeda15fcb9897007612d26b62ccbdc1be90e6c4e3
+  "tables/maps.yml": 92f9388e11988625eb5079f1e14d9b3df89ca81631b2f11c1fd700c9451fefbc

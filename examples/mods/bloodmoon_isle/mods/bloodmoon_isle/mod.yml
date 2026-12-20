@@ -1,0 +1,95 @@
+format: 2
+id: bloodmoon_isle
+name: Bloodmoon Isle
+version: "1.1.1"
+api: "1.0"
+save_schema: 1
+author: OpenYAMM
+description: >-
+  The example content mod (devdocs/modding/README.md): a new MM7 island south of Evenmorn with the House of the Blood
+  Moon under it, Sister Vela and her quest, the Blood Moon Ghouls and their named Revenant, Ysolde the moon hunter
+  who joins the party, two new items, a boat route, a signal brazier, an altar and a ruined arch on Evenmorn Island,
+  and an altar on the isle that marks each adventurer once.
+worlds: [mm7]
+idRanges:
+  maps: {begin: 9673, end: 9674}
+  qbits: {begin: 140001, end: 140099}
+  npcs: {begin: 7001, end: 7099}
+  npc_topics: {begin: 61001, end: 61099}
+  npc_texts: {begin: 61001, end: 61099}
+  houses: {begin: 2001, end: 2099}
+  items: {begin: 14001, end: 14099}
+  transport_locations: {begin: 900, end: 909}
+  # Ysolde the moon hunter: her adventurer and her portrait (source/portraits/ makes its frames).
+  roster: {begin: 7001, end: 7009}
+  characters: {begin: 7001, end: 7009}
+  # The mod's own art (source/README.md): one monster family, two decorations (the altar, the ruined arch) with their
+  # sprites, sounds and a track.
+  monsters: {begin: 20401, end: 20409}
+  decorations: {begin: 5001, end: 5009}
+  sprites: {begin: 30001, end: 30009}
+  sounds: {begin: 38001, end: 38009}
+  music: {begin: 100011, end: 100019}
+  # The name the dungeon's Revenant bears (tables/placed_monster_names.yml).
+  placed_monster_names: {begin: 2001, end: 2009}
+  # Bits each character carries (the isle altar's Lua in studio/isle/sketch.yml: the Blood Moon's mark, once for each
+  # character), chosen by `oymap mod ids <mod> player_bits` in the player_bits domain (20000-65535).
+  player_bits: {begin: 51520, end: 51539}
+tables:
+  # The two new maps' rows (written by pack.sh from the Map Studio projects) and the isle's weather.
+  - {table: map_stats, append: tables/maps.yml}
+  - {table: bolster_maps, append: tables/bolster_maps.yml}
+  # The quest: its journal lines, the items, Sister Vela, her hut, her topics and what they do.
+  - {table: quests, append: tables/quests.yml}
+  - {table: items, append: tables/items.yml}
+  - {table: houses, append: tables/houses.yml}
+  - {table: npcs, append: tables/npcs.yml}
+  - {table: npcs, attach: tables/npc_topic_slots.yml}
+  - {table: npc_texts, append: tables/npc_texts.yml}
+  - {table: npc_topics, append: tables/npc_topics.yml}
+  - {table: hand_ins, append: tables/hand_ins.yml}
+  # Ysolde, who joins the party when the pact is broken (hand-in 61005), and her portrait on an MM7 body.
+  - {table: character_data, append: tables/character_data.yml}
+  - {table: roster, append: tables/roster.yml}
+  # The way in: Evenmorn's boat Sacred Sails gains a route to the isle.
+  - {table: transport_locations, append: tables/transport_locations.yml}
+  - {table: boat_routes, attach: tables/boat_routes.yml}
+  # The Blood Moon Ghouls (models/actors.yml draws them), the Blood Moon altar and the ghouls' howl.
+  - {table: monster_stats, append: tables/monster_stats.yml}
+  - {table: monster_descriptors, append: tables/monster_descriptors.yml}
+  - {table: monster_drops, append: tables/monster_drops.yml}
+  - {table: decorations, append: tables/decorations.yml}
+  - {table: sounds, append: tables/sounds.yml}
+  # The isle's own track and the loading picture of the two new maps.
+  - {table: music, append: tables/music.yml}
+  - {table: loading_pictures, append: tables/loading_pictures.yml}
+  # The Revenant's own name, which it bears while it lives.
+  - {table: placed_monster_names, append: tables/placed_monster_names.yml}
+maps:
+  - {world: mm7, file: bloodmoonisle.odm, kind: new}
+  - {world: mm7, file: bloodmoon.blv, kind: new}
+  # A second way in: a signal brazier on Evenmorn Island that calls a rowboat.
+  - {world: mm7, file: out09.odm, kind: overlay, operations: maps/out09.yml}
+# Where the game finds the mod's own art (cooked from source/ by source/build.sh).
+bindings:
+  - {kind: actor_models, file: models/actors.yml}
+  - {kind: decoration_models, file: models/decorations.yml}
+  - {kind: indoor_decoration_models, file: models/indoor_decorations.yml}
+  - {kind: item_models, file: world_items/items.yml}
+  # The isle's sky theme (written by pack.sh from studio/isle/atmosphere.yml) and the blade's MAW base.
+  - {kind: sky, file: rendering/sky.yml}
+  - {kind: maw_items, file: rulesets/maw/items.yml}
+# The mod's own Lua (game/events/ModLuaApi.yml is all it may call): the Revenant's death in the dungeon.
+scripts:
+  - {file: scripts/revenant.lua, map: bloodmoon.blv}
+  # The isle's: a counted line on each landing, not on a loaded save (map_enter's cause). The isle altar's question
+  # and mark are the map's own script (studio/isle/sketch.yml thing:stone_ring), which runs in the mod's environment.
+  - {file: scripts/isle.lua, map: bloodmoonisle.odm}
+# The mod Lua API its scripts need (game/events/ModLuaApi.yml `features`): map_enter's cause is observers 2, the
+# altar's question and mark are questions 1 and player_bits 1, mod.qbit and mod.ref are aliases 1. A game without
+# them refuses the mod before it goes on, instead of a script failing in play.
+lua_api: {version: "1.0", features: {observers: 2, aliases: 1, questions: 1, player_bits: 1}}
+# Names the scripts use instead of numbers (mod.qbit("revenant_destroyed"), mod.ref("player_bits", "moon_mark")).
+aliases:
+  qbits: {revenant_destroyed: 140010}
+  player_bits: {moon_mark: 51520}

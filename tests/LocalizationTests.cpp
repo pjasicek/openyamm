@@ -1,8 +1,24 @@
+#include "engine/AssetFileSystem.h"
 #include "engine/Localization.h"
+#include "engine/ModTextCatalogs.h"
 #include "engine/TextCatalog.h"
+#include "game/content/ContentModHandIns.h"
+#include "game/content/ContentModManifest.h"
+#include "game/data/GameDataLoader.h"
+#include "game/data/GameDataRepository.h"
+#include "game/events/EventRuntime.h"
+#include "game/events/ScriptedEventProgram.h"
+#include "game/items/ItemRuntime.h"
+#include "game/party/Party.h"
+#include "game/tables/ItemTable.h"
 
 #include <doctest/doctest.h>
 
+#include <chrono>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -20,6 +36,242 @@ TextCatalog catalogOf(const std::string &poText, const std::string &defaultConte
     catalog.add(*file, "test.po", defaultContext, warnings);
     return catalog;
 }
+
+PoFile poOf(const std::string &poText)
+{
+    std::string error;
+    const std::optional<PoFile> file = parsePoFile(poText, error);
+    REQUIRE_MESSAGE(file.has_value(), error);
+    return *file;
+}
+
+void writeTextFile(const std::filesystem::path &path, const std::string &contents)
+{
+    std::filesystem::create_directories(path.parent_path());
+    std::ofstream file(path, std::ios::binary);
+    file << contents;
+}
+
+// A game with a test language "ts" (its own catalogue translates "Long Sword" and "Seal") and two content mods,
+// "isle" and "cove", mounted privately, each with a catalogue for "ts".
+struct ModTextFixture
+{
+    ModTextFixture()
+        : root(std::filesystem::temp_directory_path()
+               / ("openyamm_modtext_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count())))
+    {
+        const std::filesystem::path assets = root / "assets_dev";
+        writeTextFile(assets / "engine" / "data_tables" / "items.txt", "game-items");
+        writeTextFile(assets / "languages" / "ts" / "language.yml", "name: Test\n");
+        writeTextFile(assets / "languages" / "ts" / "text" / "engine.po",
+                      "msgid \"Long Sword\"\nmsgstr \"Dlouhy mec\"\n\n"
+                      "msgid \"Seal\"\nmsgstr \"Pecet hry\"\n");
+        // The isle's own item, a text of the game's item 1 it has no right to, its topic answer, and a context-free
+        // "Seal" the cove also translates.
+        writeTextFile(root / "mods" / "isle" / "languages" / "ts" / "text" / "mod.po",
+                      "msgctxt \"item:14002.name\"\nmsgid \"Blood Moon Seal\"\nmsgstr \"Pecet krvaveho mesice\"\n\n"
+                      "msgctxt \"item:1.name\"\nmsgid \"Long Sword\"\nmsgstr \"Mec ostrova\"\n\n"
+                      "msgctxt \"npc_text:61005.text\"\nmsgid \"The moon bleeds.\"\nmsgstr \"Mesic krvaci.\"\n\n"
+                      "msgid \"Seal\"\nmsgstr \"Pecet ostrova\"\n");
+        writeTextFile(root / "mods" / "cove" / "languages" / "ts" / "text" / "mod.po",
+                      "msgid \"Seal\"\nmsgstr \"Znak zatoky\"\n");
+
+        InstalledContentOptions options;
+        options.languageId = "ts";
+        options.modsRoot = root / "mods";
+        REQUIRE(fs.initialize(root, assets, AssetScaleTier::X1, createUniformAssetScaleProfile(AssetScaleTier::X1),
+                              "mm7", options));
+        const std::vector<std::string> catalogue = {modTextCatalogPath("ts")};
+        REQUIRE(fs.setPrivateMods({{"isle", catalogue, {}}, {"cove", catalogue, {}}}));
+        REQUIRE(activateLanguage(fs, "ts"));
+        // What GameDataRepository::bind hands over: the isle wrote items 14002 and 14003 and its answer, the cove
+        // item 15002; the game's item 1 is nobody's.
+        setModTexts({{"isle", ""}, {"cove", ""}}, {{"item:14002.name", "isle"}, {"item:14003.name", "isle"},
+                                                   {"npc_text:61005.text", "isle"}, {"item:15002.name", "cove"}});
+    }
+
+    ~ModTextFixture()
+    {
+        setModTexts({}, {});
+        activateLanguage(fs, EnglishLanguageId);
+        std::error_code error;
+        std::filesystem::remove_all(root, error);
+    }
+
+    std::filesystem::path root;
+    AssetFileSystem fs;
+};
+
+OpenYAMM::Game::ItemDefinition itemOf(uint32_t itemId, const std::string &name)
+{
+    OpenYAMM::Game::ItemDefinition item;
+    item.itemId = itemId;
+    item.name = name;
+    return item;
+}
+}
+
+TEST_CASE("Localization: a content mod's item name comes from its own catalogue")
+{
+    ModTextFixture fixture;
+    CHECK(OpenYAMM::Game::ItemRuntime::localizedName(itemOf(14002, "Blood Moon Seal")) == "Pecet krvaveho mesice");
+    CHECK(localizeRecord("Blood Moon Seal", "item", 14002, "name") == "Pecet krvaveho mesice");
+}
+
+TEST_CASE("Localization: a content mod's text without a translation stays English")
+{
+    ModTextFixture fixture;
+    // The isle owns item 14003 and has no entry for it; its context-free "Seal" is not this English.
+    CHECK(OpenYAMM::Game::ItemRuntime::localizedName(itemOf(14003, "Moon Blade")) == "Moon Blade");
+    // An owned text never falls through to the game's catalogue, which translates "Long Sword".
+    CHECK(localizeOwned("Long Sword", "isle", "item:14003.name") == "Long Sword");
+    CHECK(localizeOwned("Long Sword", "nobody", "item:1.name") == "Long Sword");
+}
+
+TEST_CASE("Localization: a content mod's catalogue entry for the game's text is ignored")
+{
+    ModTextFixture fixture;
+    // The isle's PO names item 1, which the isle did not write: the game's own translation stands.
+    CHECK(OpenYAMM::Game::ItemRuntime::localizedName(itemOf(1, "Long Sword")) == "Dlouhy mec");
+    CHECK(localizeRecord("Long Sword", "item", 1, "name") == "Dlouhy mec");
+}
+
+TEST_CASE("Localization: two content mods translate the same English apart")
+{
+    ModTextFixture fixture;
+    // Both mods' items are "Seal": each takes its own mod's context-free entry, the game's text its own.
+    CHECK(localizeRecord("Seal", "item", 15002, "name") == "Znak zatoky");
+    CHECK(localizeOwned("Seal", "isle", "item:14004.name") == "Pecet ostrova");
+    CHECK(localizeRecord("Seal", "item", 2, "name") == "Pecet hry");
+}
+
+TEST_CASE("Localization: _ModText speaks the owning mod's translation")
+{
+    ModTextFixture fixture;
+    std::ifstream stream(
+        std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/scripts/common/event_support.lua");
+    REQUIRE(stream.good());
+    const std::string support((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
+    const std::string lua = OpenYAMM::Game::contentModTopicsLua(
+        {{"isle", 61001, "The cult", "The moon bleeds.", 61005}, {"cove", 61009, "Tides", "The moon bleeds.", 0}},
+        {});
+    std::string error;
+    std::optional<OpenYAMM::Game::ScriptedEventProgram> program =
+        OpenYAMM::Game::ScriptedEventProgram::loadFromLuaText(support + lua, "@mod_text_test.lua",
+                                                              OpenYAMM::Game::ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+
+    OpenYAMM::Game::Party party;
+    OpenYAMM::Game::PartySeed seed;
+    seed.members.emplace_back();
+    party.seed(seed);
+    OpenYAMM::Game::EventRuntime eventRuntime;
+    OpenYAMM::Game::EventRuntimeState runtimeState;
+    eventRuntime.executeNpcTopicEventById(std::nullopt, program, 61001, runtimeState, &party);
+    CHECK(runtimeState.messages == std::vector<std::string>{"Mesic krvaci."});
+
+    // The same English of the cove, which has no entry for it, stays English.
+    runtimeState.messages.clear();
+    eventRuntime.executeNpcTopicEventById(std::nullopt, program, 61009, runtimeState, &party);
+    CHECK(runtimeState.messages == std::vector<std::string>{"The moon bleeds."});
+}
+
+TEST_CASE("Localization: mod catalogue precedence, add-on conflicts and refused entries")
+{
+    ModTextCatalogs catalogs;
+    std::vector<std::string> warnings;
+    catalogs.add("isle", "", poOf("msgctxt \"item:14002.name\"\nmsgid \"Seal\"\nmsgstr \"Bundled\"\n\n"
+                                  "msgctxt \"item:14003.name\"\nmsgid \"Blade\"\nmsgstr \"Bundled blade\"\n\n"
+                                  "msgid \"Sold {item}.\"\nmsgstr \"Prodano.\"\n"),
+                 "isle.po", warnings);
+    // The placeholder lost: refused, with its file and line.
+    REQUIRE(warnings.size() == 1);
+    CHECK(warnings.front().starts_with("isle.po:9: refused"));
+    CHECK(catalogs.find("isle", {}, "Sold {item}.") == nullptr);
+
+    // One add-on's entry comes before the bundled one.
+    warnings.clear();
+    catalogs.add("isle", "isle_cs", poOf("msgctxt \"item:14003.name\"\nmsgid \"Blade\"\nmsgstr \"Add-on blade\"\n"),
+                 "isle_cs.po", warnings);
+    CHECK(warnings.empty());
+    REQUIRE(catalogs.find("isle", "item:14003.name", "Blade") != nullptr);
+    CHECK(*catalogs.find("isle", "item:14003.name", "Blade") == "Add-on blade");
+
+    // Two add-ons disagree: both reported, neither used, the bundled entry stands; other entries survive.
+    catalogs.add("isle", "isle_a", poOf("msgctxt \"item:14002.name\"\nmsgid \"Seal\"\nmsgstr \"A\"\n"), "a.po",
+                 warnings);
+    catalogs.add("isle", "isle_b", poOf("msgctxt \"item:14002.name\"\nmsgid \"Seal\"\nmsgstr \"B\"\n"), "b.po",
+                 warnings);
+    REQUIRE(warnings.size() == 1);
+    CHECK(warnings.front().find("b.po:2") != std::string::npos);
+    CHECK(warnings.front().find("a.po:2") != std::string::npos);
+    REQUIRE(catalogs.find("isle", "item:14002.name", "Seal") != nullptr);
+    CHECK(*catalogs.find("isle", "item:14002.name", "Seal") == "Bundled");
+    CHECK(*catalogs.find("isle", "item:14003.name", "Blade") == "Add-on blade");
+
+    // A duplicate key of one package and a plural entry are refused.
+    warnings.clear();
+    catalogs.add("cove", "", poOf("msgid \"Tide\"\nmsgstr \"Priliv\"\n\nmsgid \"Tide\"\nmsgstr \"Again\"\n\n"
+                                  "msgid \"{count} wave\"\nmsgid_plural \"{count} waves\"\nmsgstr[0] \"{count} x\"\n"),
+                 "cove.po", warnings);
+    CHECK(warnings.size() == 2);
+    CHECK(*catalogs.find("cove", "item:15002.name", "Tide") == "Priliv");
+    // Another owner's entries are not this owner's.
+    CHECK(catalogs.find("isle", {}, "Tide") == nullptr);
+}
+
+TEST_CASE("Localization: a translation add-on translates in play but composes nothing and is no save content")
+{
+    ModTextFixture fixture;
+    writeTextFile(fixture.root / "mods" / "isle_ts" / "languages" / "ts" / "text" / "mod.po",
+                  "msgctxt \"item:14002.name\"\nmsgid \"Blood Moon Seal\"\nmsgstr \"Pecet z doplnku\"\n");
+    const std::vector<std::string> catalogue = {modTextCatalogPath("ts")};
+    REQUIRE(fixture.fs.setPrivateMods({{"isle", catalogue, {}}, {"isle_ts", catalogue, {}}}));
+
+    std::string error;
+    const std::optional<OpenYAMM::Game::ContentModManifest> isle = OpenYAMM::Game::parseContentModManifest(
+        "format: 2\nid: isle\nname: Isle\nversion: \"1.0.0\"\napi: \"1.0\"\nsave_schema: 1\n", "isle", error);
+    REQUIRE_MESSAGE(isle, error);
+    const std::optional<OpenYAMM::Game::ContentModManifest> addOn = OpenYAMM::Game::parseContentModManifest(
+        "format: 2\nid: isle_ts\nname: Isle TS\nversion: \"1.0\"\napi: \"1.0\"\ntranslation_for: isle\n", "isle_ts",
+        error);
+    REQUIRE_MESSAGE(addOn, error);
+    // An add-on brings no table, map, script or binding of its own (the manifest reader refuses them).
+    CHECK(addOn->tables.empty());
+    CHECK(addOn->maps.empty());
+
+    // What loadGameData does: the loader gets the gameplay mods alone, so the add-on composes nothing and the save's
+    // record (and with it the fingerprint check) holds only the isle.
+    OpenYAMM::Game::GameDataLoader loader;
+    loader.setContentMods({*isle});
+    REQUIRE(loader.contentMods().size() == 1);
+    REQUIRE(loader.contentModSaveRecord().mods.size() == 1);
+    CHECK(loader.contentModSaveRecord().mods.front().id == "isle");
+    // An add-on handed to a loader all the same stays out of the record.
+    OpenYAMM::Game::GameDataLoader careless;
+    careless.setContentMods({*isle, *addOn});
+    REQUIRE(careless.contentModSaveRecord().mods.size() == 1);
+    CHECK(careless.contentModSaveRecord().mods.front().id == "isle");
+
+    // The repository hands the add-on to the interface language; a gameplay mod given as a translation is ignored.
+    OpenYAMM::Game::GameDataRepository repository;
+    repository.setContentModTranslations({*addOn, *isle});
+    repository.bind(loader);
+    CHECK(localizeOwned("Blood Moon Seal", "isle", "item:14002.name") == "Pecet z doplnku");
+
+    // Cleared with the game data: the bundled catalogue stands again.
+    repository.clear();
+    repository.bind(loader);
+    CHECK(localizeOwned("Blood Moon Seal", "isle", "item:14002.name") == "Pecet krvaveho mesice");
+}
+
+TEST_CASE("Localization: qps marks a content mod's text without a catalogue")
+{
+    ModTextFixture fixture;
+    REQUIRE(activateLanguage(fixture.fs, PseudoLanguageId));
+    const std::string pseudo = localizeRecord("Moon Blade", "item", 14003, "name");
+    CHECK(pseudo.front() == '[');
+    CHECK(pseudo.back() == ']');
 }
 
 TEST_CASE("Localization: a .po file reads contexts, plurals, escapes and flags")

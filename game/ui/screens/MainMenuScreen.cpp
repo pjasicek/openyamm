@@ -533,6 +533,14 @@ void MainMenuScreen::drawHome()
 {
     loadDesign(m_paused ? "gameplay/menu" : "menu/main_menu");
     beginDesign(m_paused ? "Menu" : "MainMenu");
+
+    if (!m_paused)
+    {
+        // The title panel is taller than its art (the Mods row): only the plain middle grows, so the corner
+        // ornaments (the art's top and bottom quarters) keep their shape.
+        stretchDesignElementBand("MainMenuActionPanel", 0.25f, 0.75f);
+    }
+
     drawDesign();
     const auto settings = [this]()
     {
@@ -638,36 +646,69 @@ void MainMenuScreen::drawHome()
         }
         label("MainMenuContinueInfo",
               m_latestSave ? m_latestSaveLocation : Engine::tr("Your adventure begins here"));
-        if (action("MainMenuContinueButton", m_latestSave.has_value()))
+        // Mods changed since this start take effect at the next: a game is not started with the old ones unasked.
+        const auto unlessModsChanged = [this](std::function<void()> start)
+        {
+            if (!m_actions.modsRestartPending)
+            {
+                start();
+                return;
+            }
+
+            confirm(Engine::tr("Mods changed. Restart now?"),
+                Engine::tr("The mods you turned on, off or moved take effect when the game starts again."),
+                {Engine::tr("Cancel"), Engine::tr("Restart")},
+                [this](int choice)
+                {
+                    if (choice == 1 && m_actions.restartForMods)
+                    {
+                        m_actions.restartForMods();
+                    }
+                });
+        };
+        const auto continueLatest = [this]()
         {
             if (!m_actions.continueGame(*m_latestSave))
             {
-                m_status = Engine::tr("The saved adventure could not be loaded.");
+                const std::string refusal = m_actions.lastLoadRefusal ? m_actions.lastLoadRefusal() : std::string();
+                m_status = refusal.empty() ? Engine::tr("The saved adventure could not be loaded.") : refusal;
             }
+        };
+        if (action("MainMenuContinueButton", m_latestSave.has_value()))
+        {
+            unlessModsChanged(continueLatest);
         }
         if (action("MainMenuNewGameButton"))
         {
-            newGame();
+            unlessModsChanged(newGame);
         }
         if (action("MainMenuLoadGameButton", m_latestSave.has_value()))
         {
-            m_actions.loadGame();
+            unlessModsChanged([this]() { m_actions.loadGame(); });
         }
         if (action("MainMenuMultiplayerButton") && m_actions.multiplayer)
         {
             // Hosting and joining are done with a game in progress: the latest adventure, or a new one, and the
             // Multiplayer screen opens when it runs.
-            m_actions.multiplayer();
+            unlessModsChanged([this, newGame, continueLatest]()
+                {
+                    m_actions.multiplayer();
 
-            if (!m_latestSave)
-            {
-                newGame();
-            }
-            else if (!m_actions.continueGame(*m_latestSave))
-            {
-                m_status = Engine::tr("The saved adventure could not be loaded.");
-            }
+                    if (!m_latestSave)
+                    {
+                        newGame();
+                    }
+                    else
+                    {
+                        continueLatest();
+                    }
+                });
         }
+        if (m_actions.openMods && action("MainMenuModsButton"))
+        {
+            m_actions.openMods();
+        }
+        drawModsMark();
         if (action("MainMenuSettingsButton"))
         {
             settings();
@@ -690,8 +731,37 @@ void MainMenuScreen::drawHome()
     }
     if (!m_status.empty())
     {
-        const Rect status = m_paused ? canvasRect(310, 416, 420, 35) : canvasRect(563.2f, 438, 231.4667f, 28);
+        const Rect status = m_paused ? canvasRect(310, 416, 420, 35) : canvasRect(563.2f, 450, 231.4667f, 28);
         textInRect(status, m_status, "menu_lucida", 11);
+    }
+}
+
+void MainMenuScreen::drawModsMark()
+{
+    if (!m_actions.openMods || (!m_actions.modsRestartPending && m_actions.refusedModCount == 0))
+    {
+        return;
+    }
+
+    const Rect button = designRect("MainMenuModsButton");
+    const float unit = designScale();
+    const float size = 13.0f * unit;
+    const Rect mark = {button.x + button.width - size - 9 * unit, button.y + (button.height - size) / 2, size, size};
+    drawSolidRect(mark, 0xd01a2a2cu);
+
+    if (m_actions.modsRestartPending)
+    {
+        // Gold: changes wait for a restart.
+        outline(mark, 0xff60a6c9u);
+        drawTextureColor("hud_x2/menus/omenu_glyph_spark.png",
+            {mark.x + 2 * unit, mark.y + 2 * unit, size - 4 * unit, size - 4 * unit}, 0xffa0e1ffu);
+    }
+    else
+    {
+        // Red: mods this start refused.
+        outline(mark, 0xff495a8du);
+        textInRect({mark.x, mark.y + 0.5f * unit, mark.width, mark.height},
+            std::to_string(std::min<size_t>(m_actions.refusedModCount, 99)), "menu_lucida", 8.5f, 0xff829ae3u, true);
     }
 }
 

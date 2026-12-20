@@ -1,0 +1,44 @@
+# The mod's own wisp model (a copy of the game's mm8_m528.glb and its textures, under assets/) for its three tiers.
+actors:
+- descriptor: Pit Wisp A
+  model: assets/models/pit_wisp.glb
+  scale: 100
+  z_offset: 64
+  yaw_offset: -1.570796327
+  animation: &wisp_animation
+    cast: Attack
+    run: Walking
+    stride_length: 1.5
+    run_stride_length: 1.5
+    upper_body_root: Root
+    sockets:
+      core: Socket_Core
+    events:
+      attack_melee:
+        impact: 0.75
+      attack_ranged:
+        impact: 0.75
+        release: core
+  clips: &wisp_clips
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Hit
+- descriptor: Pit Wisp B
+  model: assets/models/pit_wisp.glb
+  scale: 110
+  z_offset: 64
+  yaw_offset: -1.570796327
+  animation: *wisp_animation
+  clips: *wisp_clips
+- descriptor: Pit Wisp C
+  model: assets/models/pit_wisp.glb
+  scale: 120
+  z_offset: 64
+  yaw_offset: -1.570796327
+  animation: *wisp_animation
+  clips: *wisp_clips

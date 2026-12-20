@@ -11,6 +11,7 @@
 #include "core/Ops.h"
 #include "core/OutdoorDecorationCollision.h"
 #include "core/OutdoorLowering.h"
+#include "core/OutdoorModelCopies.h"
 #include "core/OutdoorPlaces.h"
 #include "core/OutdoorThings.h"
 #include "core/Schema.h"
@@ -1656,6 +1657,40 @@ std::string writeLuaText(
     }
 
     lua << "}";
+
+    // The house doors, as the exported scripts declare them: each event that enters a house is its enter_house context
+    // action, which is how the game finds the map's house doors (the journal map's quest markers). In event number
+    // order; left out when there is none, so maps without houses keep their bytes.
+    std::map<int, const OutdoorEventPlan *> houseDoors;
+
+    for (const OutdoorEventPlan &event : events)
+    {
+        if (event.house != 0)
+        {
+            houseDoors.emplace(event.number, &event);
+        }
+    }
+
+    if (!houseDoors.empty())
+    {
+        lua << ", contextActions = {";
+
+        for (const std::pair<const int, const OutdoorEventPlan *> &door : houseDoors)
+        {
+            lua << "[" << door.first << "] = {kind = \"enter_house\", source = \"opcode\", houseId = "
+                << door.second->house;
+
+            if (!door.second->title.empty())
+            {
+                lua << ", targetName = " << luaQuoted(door.second->title);
+            }
+
+            lua << "}, ";
+        }
+
+        lua << "}";
+    }
+
     bool firstTimer = true;
 
     // Timers as the scripts exported from the original maps declare them: an interval counted in half minutes of
@@ -1963,11 +1998,18 @@ void warnOutdoorCoplanar(
         }
     }
 
+    // The pairs a model copied from a shipped map brought with it (core/OutdoorModelCopies.h) are no warning: the
+    // summary counts them. The shipped maps read are kept by a service, as the original's places are.
+    const std::vector<OutdoorModelCopy> copies = project.has("sketch.yml")
+        ? sketchModelCopies(project.document("sketch.yml"), lowered.world) : std::vector<OutdoorModelCopy>();
+    OutdoorShippedMaps ownShipped;
+    OutdoorShippedMaps &shipped = options.pOriginals != nullptr ? options.pOriginals->shippedModels : ownShipped;
+    const size_t asShipped = markOutdoorPairsAsShipped(models, pairs, false, copies, options.assetRoot, shipped);
     std::vector<OutdoorCoplanarPair> fresh;
 
     for (const OutdoorCoplanarPair &pair : pairs)
     {
-        if (!pair.asOriginal)
+        if (!pair.asOriginal && pair.asShipped.empty())
         {
             fresh.push_back(pair);
         }
@@ -1978,21 +2020,31 @@ void warnOutdoorCoplanar(
         warnings.push_back("faces in one plane: " + sentence);
     }
 
+    // Faces back to back (P2 feedback F31): the game draws outdoor faces from both sides, so a sheet laid both ways
+    // flickers.
+    std::vector<OutdoorCoplanarPair> backToBack = findOutdoorBackToBackFaces(models);
+    const size_t backAsShipped = markOutdoorPairsAsShipped(models, backToBack, true, copies, options.assetRoot,
+        shipped);
+    std::erase_if(backToBack, [](const OutdoorCoplanarPair &pair) { return !pair.asShipped.empty(); });
+
     if (!pairs.empty())
     {
         warnings.push_back("faces in one plane: " + std::to_string(pairs.size()) + " pairs, "
             + (matched.empty() ? std::string("no original to match")
                 : std::to_string(asOriginal) + " as the original (" + matched + ")")
+            + (asShipped == 0 ? std::string() : ", " + std::to_string(asShipped) + " as the shipped model")
             + ", " + std::to_string(fresh.size()) + " new (`oymap audit` lists each pair)");
     }
-
-    // Faces back to back (P2 feedback F31): the game draws outdoor faces from both sides, so a sheet laid both ways
-    // flickers.
-    const std::vector<OutdoorCoplanarPair> backToBack = findOutdoorBackToBackFaces(models);
 
     for (const std::string &sentence : describeOutdoorCoplanarGroups(models, backToBack, parts, true))
     {
         warnings.push_back("faces.back_to_back: " + sentence);
+    }
+
+    if (backAsShipped != 0)
+    {
+        warnings.push_back("faces.back_to_back: " + std::to_string(backAsShipped) + " more pairs as the shipped "
+            "model (`oymap audit` lists each pair)");
     }
 }
 
@@ -2955,7 +3007,7 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
             }
 
             words.actions(doorNode, door.path, body);
-            events.push_back({door.event, id, door.title, body});
+            events.push_back({door.event, id, door.title, body, door.house});
         }
 
         // A building without a door of its own has nothing that runs the plot's words.
@@ -3019,7 +3071,7 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
                     body.push_back("evt.EnterHouse(" + std::to_string(sign.house) + ")");
                 }
 
-                events.push_back({sign.event, id, sign.title, body});
+                events.push_back({sign.event, id, sign.title, body, sign.house});
             }
         }
 
@@ -3266,10 +3318,12 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
     OutdoorPlaces places;
     std::string decorationTable;
 
-    // The engine's decorations and the world's own (world.yml `decorations`: Xeen's basalt boulders, A5 on X7).
+    // The engine's decorations and the world's own (world.yml `decorations`: Xeen's basalt boulders, A5 on X7), with a
+    // staged content mod's in the mount's copy of the engine table.
     if (!options.assetRoot.empty())
     {
-        readWorldTable(options.assetRoot, lowered.world, "decoration_data.txt", "decorations", decorationTable);
+        readWorldTable(options.assetRoot, lowered.world, "decoration_data.txt", "decorations", decorationTable,
+            options.mountRoot);
     }
 
     // The scatter keeps clear of the sketch's placed decorations, by how far each one's model reaches as drawn.
@@ -3281,7 +3335,7 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
     }
 
     const std::map<std::string, double> drawnReach =
-        decorationDrawnReach(options.assetRoot, lowered.world, lowered.mapStem, placedNames);
+        decorationDrawnReach(options.assetRoot, lowered.world, lowered.mapStem, placedNames, options.mountRoot);
     // With the event a click on each runs and the number events change it by: the scatter keeps further from a
     // decoration that is clicked (P7 2026-11-27, D6 p2: a rock took the crosshair from the archers' campfire).
     std::vector<OutdoorPlacedDecoration> placed = things.decorations;
@@ -3323,7 +3377,7 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
     const size_t drawnModelCount = models.size();
     std::vector<Game::OutdoorBModel> collision = raiseDecorationCollision(options.assetRoot, lowered.world,
         lowered.mapStem, things.decorations, things.decorationIds, things.decorationHidden, result.warnings,
-        places.decorations);
+        places.decorations, options.mountRoot);
     models.insert(models.end(), std::make_move_iterator(collision.begin()), std::make_move_iterator(collision.end()));
     stepAsideFromSolids(lowered, models, drawnModelCount,
         decorationCylinders(decorationTable, things.decorations, things.decorationHidden, places.decorations),

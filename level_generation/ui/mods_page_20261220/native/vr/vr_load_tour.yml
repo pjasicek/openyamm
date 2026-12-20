@@ -1,0 +1,18 @@
+# VR, second tour: the save made with the lantern 1.2.0 is greyed where 1.4.0 is installed; the Load screen offers
+# Restore mods, shows where each release comes from (1.2.0 from mods/.archive) and puts it back. Clicks are 1600x900
+# menu coordinates; @CAPTURES@ is filled in by run_vr_tours.sh.
+output_dir: @CAPTURES@
+exit: true
+steps:
+  - wait: 4
+  - click: [1273, 560]       # Load Game
+  - wait: 1.5
+  - click: [470, 322]        # the save made with 1.2.0
+  - wait: 1
+  - capture: vr-04-load-restore-offered
+  - click: [1240, 657]       # Restore mods
+  - wait: 3
+  - capture: vr-05-restore-plan
+  - click: [1032, 601]       # Restore: 1.2.0 from .archive, 1.4.0 into .previous, 1.3.0 kept nowhere (no save)
+  - wait: 3
+  - capture: vr-07-restored

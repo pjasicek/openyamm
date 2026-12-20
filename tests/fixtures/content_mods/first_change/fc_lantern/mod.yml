@@ -1,0 +1,9 @@
+format: 2
+id: fc_lantern
+name: First change, the lantern
+version: "1.2.0"
+api: "1.0"
+save_schema: 1
+worlds: [mm6]
+tables:
+  - {table: map_stats, patch: tables/town.yml}

@@ -83,6 +83,10 @@ bool hasPcxSignature(const std::vector<uint8_t> &bytes)
         && bytes[3] == 8;
 }
 
+// The widest and tallest image decoded, as for cooked textures: a small file must not decode to gigabytes. The largest
+// shipped image is 3344 pixels wide (2026-12-20).
+constexpr uint32_t ImageMaxSide = uint32_t(CookedTextureSizeLimit);
+
 bool isTransparentKey(
     uint8_t red,
     uint8_t green,
@@ -90,11 +94,30 @@ bool isTransparentKey(
     const ImageDecodeOptions &options
 );
 
+uint32_t bigEndian32(const std::vector<uint8_t> &bytes, size_t offset)
+{
+    return uint32_t(bytes[offset]) << 24 | uint32_t(bytes[offset + 1]) << 16 | uint32_t(bytes[offset + 2]) << 8
+        | bytes[offset + 3];
+}
+
 std::optional<ImagePixelsBgra> decodePngPixelsBgra(
     const std::vector<uint8_t> &imageBytes,
     const ImageDecodeOptions &options
 )
 {
+    // Only a PNG (bimg would also take DDS, KTX, EXR and others), its IHDR first, sized before it is decoded.
+    constexpr uint32_t IhdrType = 0x49484452;
+    if (!hasPngSignature(imageBytes) || imageBytes.size() < 24 || bigEndian32(imageBytes, 12) != IhdrType)
+    {
+        return std::nullopt;
+    }
+    const uint32_t width = bigEndian32(imageBytes, 16);
+    const uint32_t height = bigEndian32(imageBytes, 20);
+    if (width == 0 || height == 0 || width > ImageMaxSide || height > ImageMaxSide)
+    {
+        return std::nullopt;
+    }
+
     bx::DefaultAllocator allocator;
     bx::Error error;
     bimg::ImageContainer *pImage = bimg::imageParse(
@@ -223,7 +246,14 @@ std::optional<ImagePixelsBgra> decodePcxPixelsBgra(
 
     const int width = static_cast<int>(header.xMax) - static_cast<int>(header.xMin) + 1;
     const int height = static_cast<int>(header.yMax) - static_cast<int>(header.yMin) + 1;
-    if (width <= 0 || height <= 0 || header.bytesPerLine < width)
+    if (width <= 0 || height <= 0 || header.bytesPerLine < width || uint32_t(width) > ImageMaxSide
+        || uint32_t(height) > ImageMaxSide)
+    {
+        return std::nullopt;
+    }
+    // A run byte pair gives at most 63 bytes: a file too short for its scanlines is refused before they are made.
+    if (uint64_t(header.bytesPerLine) * header.colorPlanes * uint64_t(height)
+        > uint64_t(imageBytes.size() - sizeof(PcxHeader)) * 32)
     {
         return std::nullopt;
     }
@@ -296,6 +326,11 @@ std::optional<ImagePixelsBgra> decodeBmpPixelsBgra(
     const ImageDecodeOptions &options
 )
 {
+    if (!bmpHeaderWithinLimits(imageBytes))
+    {
+        return std::nullopt;
+    }
+
     SDL_IOStream *pIoStream = SDL_IOFromConstMem(imageBytes.data(), imageBytes.size());
 
     if (pIoStream == nullptr)
@@ -400,6 +435,25 @@ std::optional<ImagePixelsBgra> decodeBmpPixelsBgra(
 }
 }
 
+bool bmpHeaderWithinLimits(std::span<const uint8_t> bytes)
+{
+    // The DIB header's size fields.
+    if (bytes.size() < 26 || bytes[0] != 'B' || bytes[1] != 'M')
+    {
+        return false;
+    }
+    const auto little32 = [bytes](size_t offset)
+    {
+        return uint32_t(bytes[offset]) | uint32_t(bytes[offset + 1]) << 8 | uint32_t(bytes[offset + 2]) << 16
+            | uint32_t(bytes[offset + 3]) << 24;
+    };
+    // An OS/2 core header (12 bytes) holds 16-bit sizes, every later one 32-bit sizes (a negative height: top down).
+    const bool coreHeader = little32(14) == 12;
+    const int64_t width = coreHeader ? int64_t(little32(18) & 0xffffu) : int64_t(int32_t(little32(18)));
+    const int64_t height = coreHeader ? int64_t(little32(18) >> 16) : int64_t(int32_t(little32(22)));
+    return width > 0 && width <= ImageMaxSide && height != 0 && height <= ImageMaxSide && -height <= ImageMaxSide;
+}
+
 std::optional<ImagePixelsBgra> decodeImagePixelsBgra(
     const std::vector<uint8_t> &imageBytes,
     std::string_view virtualPath,
@@ -413,6 +467,7 @@ std::optional<ImagePixelsBgra> decodeImagePixelsBgra(
 
     const std::string lowerPath = toLowerCopy(virtualPath);
 
+    // A .png that is not one is refused, never sniffed as another format.
     if (endsWith(lowerPath, ".png") || hasPngSignature(imageBytes))
     {
         return decodePngPixelsBgra(imageBytes, options);

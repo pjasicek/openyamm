@@ -28,6 +28,18 @@ list replaces the base scene's), and offered by `IGameplayWorldRuntime::ambientS
 `OutdoorWorldRuntime`). No shipped MM6-MM9 outdoor scene has one. Map Studio writes them from objects.yml `sounds`
 indoors and sketch.yml `sounds` outdoors.
 
+**Saves.** A map's sounds are no part of its saved-state identity ([saved map states](SAVED_MAP_STATE_IDENTITY.md):
+"An overlay that changes only lists the identity leaves out (ladders, lights, sounds, fog) keeps saves"). Adding,
+moving or removing a sound keeps a save's state of the map; only a sound's switch, the map variable
+`AmbientSound<key>`, is saved with the map, so a script's switch survives while the key stays.
+
+**Content mods** ([modding/AUDIO.md](modding/AUDIO.md)). A mod's own maps place sounds through Map Studio as above:
+the clip is the game's or the mod's own (its `sounds` table, `assets/audio/<mod>_<name>.wav`), which the build finds
+in the staged mount's `sounds.txt` and the game in the sound catalog's world scope by name. A mod adds sounds to a
+shipped map with `add: ambient_sound` ([MAPS.md](modding/MAPS.md#adding-to-a-shipped-map)), appended after the scene's
+own with keys from 70000 (`appendContentModAdditionRecords`), which, by the rule above, leaves saves of the map as
+they were.
+
 ## World rules
 
 `world.yml` `ambientSounds` (`WorldAmbientSoundDefinition`, passed to the runtime as `WorldAmbientSoundRules`):
@@ -96,7 +108,6 @@ the converters:
 ## Not yet
 
 - No occlusion: a sound is heard through walls within its radius, as in MM9.
-- Outdoor (ODM) scenes have no `ambient_sounds`.
 - MM9's `LoopCount` sounds play once per switch-on in or out of range and keep their waits running out of range; here
   `loop: false` plays once per arrival and an out-of-range sound stops (MM9_AMBIENT_AUDIO_RE.md G11).
 - The world's music rules (repeat gap, battle music) are `world.yml` `music`: MM9_AMBIENT_AUDIO_RE.md section 4.

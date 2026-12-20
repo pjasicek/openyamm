@@ -1,0 +1,11 @@
+# The Moonstone Ring, on the Platinum Ring's art (icon and ground sprite). Its bonuses are in item_effects.yml.
+- number: 14101
+  picture: 7item122
+  name: Moonstone Ring
+  value: 1200
+  equip_stat: Ring
+  skill_group: Misc
+  identify_difficulty: 0
+  unidentified_name: Ring
+  sprite: 185
+  description: A ring set with a pale moonstone. It lends strength, and its weight spoils the aim.

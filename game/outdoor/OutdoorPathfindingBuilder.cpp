@@ -2,6 +2,7 @@
 
 #include "game/FaceEnums.h"
 #include "game/maps/MapDeltaData.h"
+#include "game/outdoor/OutdoorDecorationMeshCollision.h"
 #include "game/outdoor/OutdoorGeometryUtils.h"
 
 #include <algorithm>
@@ -505,6 +506,17 @@ OutdoorPathMapBuildResult OutdoorPathfindingBuilder::buildPathMap(
                 *pFaceGeometries,
                 result,
                 pathFacets);
+
+            // The placed collision meshes of decorations (`collision: mesh`) are not in the cooked navigation: they
+            // join it as the faces they are.
+            for (const OutdoorFaceGeometryData &geometry : *pFaceGeometries)
+            {
+                if (isOutdoorDecorationMeshModel(geometry.bModelIndex) && geometry.vertices.size() >= 3)
+                {
+                    pathFacets.push_back(buildBModelPathFacet(geometry, geometry.attributes));
+                    ++result.bModelPathFacetCount;
+                }
+            }
         }
 
         result.pathFacetCount = pathFacets.size();

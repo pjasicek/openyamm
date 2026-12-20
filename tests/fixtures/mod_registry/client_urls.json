@@ -1,0 +1,43 @@
+{
+ "description": "Addresses the game's index reader accepts and refuses (game/mods/ModRegistry.cpp parseHttpsUrl). The registry's tests run tools/registry_lib.py client_url_problem over both lists; the game's unit tests are to read the same file, so the two grammars cannot drift apart.",
+ "accept": [
+  "https://github.com/someone/mod/releases/download/v1.0.0/mod-1.0.0.zip",
+  "https://mods.jasicek.net/",
+  "https://mods.jasicek.net",
+  "https://pjasicek.github.io/openyamm-mods/images/a/1.0.0/preview.png",
+  "https://codeberg.org/a-b/c_d/releases/download/1.0/x.zip?raw=1#top",
+  "https://gitlab.com/x/y/-/releases/1.0/downloads/mod%20name.zip",
+  "https://example.org/path/with~tilde/and!bang/(1).zip",
+  "https://example.org?query",
+  "https://xn--bcher-kva.example/file.zip",
+  "https://example-1.org/a"
+ ],
+ "refuse": [
+  "http://example.org/a.zip",
+  "HTTPS://example.org/a.zip",
+  "https://example.org:443/a.zip",
+  "https://Example.org/a.zip",
+  "https://EXAMPLE.ORG/a.zip",
+  "https://user@example.org/a.zip",
+  "https://user:secret@example.org/a.zip",
+  "https:///a.zip",
+  "https://",
+  "https://.example.org/a.zip",
+  "https://example.org./a.zip",
+  "https://-example.org/a.zip",
+  "https://example..org/a.zip",
+  "https://exa_mple.org/a.zip",
+  "https://[::1]/a.zip",
+  "https://example.org/a b.zip",
+  "https://example.org/a\"b.zip",
+  "https://example.org/a<b>.zip",
+  "https://example.org/a\\b.zip",
+  "https://example.org/a`b.zip",
+  "https://example.org/a{b}.zip",
+  "https://example.org/a|b.zip",
+  "https://example.org/a^b.zip",
+  "https://example.org/caf\u00e9.zip",
+  "https://b\u00fccher.example/file.zip",
+  "https://example.org/tab\there.zip"
+ ]
+}

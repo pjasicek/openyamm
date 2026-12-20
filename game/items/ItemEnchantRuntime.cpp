@@ -1720,8 +1720,9 @@ std::string ItemEnchantRuntime::displayName(
 {
     // The name and its enchantment in the interface language, each from its own table, put together by a template
     // so a language can order them its own way ("Long Sword of Fire" is not every language's order).
-    const std::string baseName =
-        itemDefinition.name.empty() ? Engine::tr("Unknown item") : Engine::localize(itemDefinition.name);
+    const std::string baseName = itemDefinition.name.empty()
+        ? Engine::tr("Unknown item")
+        : Engine::localizeRecord(itemDefinition.name, "item", itemDefinition.itemId, "name");
     const auto withSuffix = [&baseName](const std::string &enchantment)
     {
         return Engine::tr("{item} {enchantment}", {{"item", baseName}, {"enchantment", enchantment}});

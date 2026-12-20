@@ -18,7 +18,7 @@ std::vector<std::string> buildCurrentQuestTexts(const JournalQuestTable &questTa
             && questTable.isVisible(entry, party))
         {
             // Shown in the journal: the interface language's text of quests.txt.
-            questTexts.push_back(Engine::localize(entry.text));
+            questTexts.push_back(Engine::localizeRecord(entry.text, "qbit", entry.qbitId, "text"));
         }
     }
 

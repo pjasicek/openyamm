@@ -1,0 +1,15 @@
+# Sister Vela lives in her hut (house 2001). Her topics are attached in npc_topic_slots.yml, the same way a topic is
+# added to an NPC of the game: attach fills a free topic place and never touches the ones there.
+- number: 7001
+  name: Sister Vela
+  portrait: 791
+  house: 2001
+  title: Moon Seer
+# Ysolde the moon hunter waits in Evenmorn Island's tavern, The Laughing Monk (house 247 of the game); she joins the
+# party (roster.yml 7001) once the pact is broken. Her dialogue picture is a game's NPC picture: an NPC picture is a
+# numbered game icon, which a mod cannot add.
+- number: 7002
+  name: Ysolde
+  portrait: 5105
+  house: 247
+  title: Moon Hunter

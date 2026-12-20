@@ -501,10 +501,29 @@ inline std::vector<size_t> summonerPetOffsets(const OpenYAMM::Game::GameSaveData
     return cuts;
 }
 
-// Remove the last fields of the summary's ruleset, before the name, preview and playthrough.
+// Version 237 ends the summary with the content mods' count (none in a test's save): cuts it, for a save stamped older.
+inline void eraseSummaryContentMods(std::vector<uint8_t> &bytes)
+{
+    constexpr size_t SizeOffset = 12;
+    uint32_t size = 0;
+    REQUIRE(bytes.size() >= SizeOffset + sizeof(size));
+    std::memcpy(&size, bytes.data() + SizeOffset, sizeof(size));
+    REQUIRE(size >= sizeof(uint32_t));
+    const size_t offset = SizeOffset + sizeof(size) + size - sizeof(uint32_t);
+    REQUIRE(offset + sizeof(uint32_t) <= bytes.size());
+    REQUIRE(std::all_of(bytes.begin() + std::ptrdiff_t(offset),
+        bytes.begin() + std::ptrdiff_t(offset + sizeof(uint32_t)), [](uint8_t value) { return value == 0; }));
+    bytes.erase(bytes.begin() + std::ptrdiff_t(offset), bytes.begin() + std::ptrdiff_t(offset + sizeof(uint32_t)));
+    size -= uint32_t(sizeof(uint32_t));
+    std::memcpy(bytes.data() + SizeOffset, &size, sizeof(size));
+}
+
+// Remove the last fields of the summary's ruleset, before the name, preview and playthrough; and the content mods'
+// count after them, since such a save is older than version 237.
 inline void eraseRulesetTail(
     const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes, uint32_t count)
 {
+    eraseSummaryContentMods(bytes);
     constexpr size_t SizeOffset = 12;
     uint32_t size = 0;
     std::memcpy(&size, bytes.data() + SizeOffset, sizeof(size));

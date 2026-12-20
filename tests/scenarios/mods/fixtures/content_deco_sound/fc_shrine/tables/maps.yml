@@ -1,0 +1,6 @@
+- number: 9691
+  world: mm7
+  file: fc_shrine.blv
+  name: The Dwarf Shrine
+  refill_days: 168
+  environment: CAVE

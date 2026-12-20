@@ -1,0 +1,6 @@
+# The Blood Moon altar in dungeons (the engine's models/indoor_decorations.yml format): the same model and height as
+# outdoors (models/decorations.yml).
+decorations:
+  - name: bloodmoon_isle_moon_altar
+    model: assets/models/bloodmoon_isle_moon_altar.glb
+    height: 201

@@ -242,7 +242,8 @@ public:
     // CloseToGroundHeight under the feet to maxFloorRise over them. It asks the map, not a body's support state.
     bool hasNonFluidBModelFloorUnder(float x, float y, float footZ, float reach, float maxFloorRise) const;
     void setActorColliders(const std::vector<OutdoorActorCollision> &actorColliders);
-    // Per map entity: decorations that are hidden now (hiddenDecorationEntities) and so do not collide.
+    // Per map entity: decorations that are hidden now (hiddenDecorationEntities) and so do not collide, neither their
+    // cylinders nor their collision meshes.
     void setHiddenDecorationEntities(const std::vector<bool> &hiddenEntities);
     void setFaceAttributes(size_t bModelIndex, size_t faceIndex, uint32_t attributes);
     void updateFaceGeometries(const std::vector<OutdoorFaceGeometryData> &geometries);
@@ -251,6 +252,8 @@ private:
     const OutdoorMapData *m_pOutdoorMapData;
     std::optional<std::vector<uint8_t>> m_outdoorLandMask;
     std::vector<OutdoorFaceGeometryData> m_faces;
+    // m_faces from here on are decorations' collision meshes (OutdoorDecorationMeshCollision.h).
+    size_t m_firstDecorationMeshFace = 0;
     std::vector<std::vector<size_t>> m_faceGridCells;
     std::unordered_map<uint64_t, size_t> m_faceIndexById;
     mutable std::vector<uint32_t> m_faceGridVisitMarks;
@@ -278,7 +281,7 @@ private:
         bool actorConditionalBModelSupport,
         bool preserveFootZ,
         float arrivalStepUp = 0.0f) const;
-    void buildFaceCache();
+    void buildFaceCache(const std::optional<OutdoorDecorationCollisionSet> &outdoorDecorationCollisionSet);
     void buildFaceSpatialIndex();
     void buildDecorationColliderCache(const std::optional<OutdoorDecorationCollisionSet> &outdoorDecorationCollisionSet);
     void buildActorColliderCache(const std::optional<OutdoorActorCollisionSet> &outdoorActorCollisionSet);

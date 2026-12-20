@@ -1246,15 +1246,36 @@ GameplayUiOverlayInputResult GameplayScreenController::handleStandardUiInput(
         && !context.utilitySpellOverlayReadOnly().active
         && !context.pendingSpellTargetActive();
 
-    // A solo run's 6-9 are action bar keys; its followers stay on the follower panel.
-    if (canUseFollowerNumberHotkeys && !context.soloHud())
+    // Solo uses 6-9 for the action bar. A sixth member takes 6, shifting the first three followers to 7-9.
+    const Party *pParty = context.partyReadOnly();
+    if (canUseFollowerNumberHotkeys && !context.soloHud() && pParty != nullptr && pParty->npcFollowersActive())
     {
-        for (size_t followerIndex = 0; followerIndex < 4; ++followerIndex)
+        constexpr std::array<KeyboardAction, 4> FollowerActions = {KeyboardAction::Follower1,
+            KeyboardAction::Follower2, KeyboardAction::Follower3, KeyboardAction::Follower4};
+        const size_t shift = pParty->memberCount() > 5 ? 1 : 0;
+        for (size_t slot = 0; slot < FollowerActions.size(); ++slot)
         {
-            if (isNumberHotkeyNewlyPressed(input, context.previousKeyboardState(), followerIndex + 5))
+            const size_t numberIndex = slot + 5;
+            const KeyboardAction action = FollowerActions[slot];
+            const bool numberPressed = isNumberHotkeyNewlyPressed(input, context.previousKeyboardState(), numberIndex);
+            if (!numberPressed && !input.action(action).pressed)
             {
-                context.openFollowerNpcDialogueByIndex(followerIndex);
+                continue;
             }
+
+            // Only the number shortcuts shift. A custom binding still addresses its named follower.
+            const SDL_Scancode key = context.settingsSnapshot().keyboard.keyboardBinding(action);
+            const bool numbered = numberPressed || key == NumberHotkeyScancodes[numberIndex]
+                || key == KeypadNumberHotkeyScancodes[numberIndex];
+            if (numbered && slot >= shift)
+            {
+                context.openFollowerNpcDialogueByIndex(slot - shift);
+            }
+            else if (!numbered && (shift == 0 || (key != SDL_SCANCODE_6 && key != SDL_SCANCODE_KP_6)))
+            {
+                context.openFollowerNpcDialogueByIndex(slot);
+            }
+            break;
         }
     }
 

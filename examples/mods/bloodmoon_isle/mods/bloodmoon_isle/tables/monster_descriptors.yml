@@ -1,0 +1,16 @@
+# The Blood Moon Ghouls' descriptors: the MM7 Ghoul's (monster_descriptors.txt 454-456) with the billboard sprites
+# of the Ghast, Ghoul and Revenant (they size the model and draw it when 3D models are off), the Ghoul's attack,
+# death and wince sounds and the mod's own howl (tables/sounds.yml 38001) in aware_sound, which the game plays
+# while a ghoul idles.
+- {number: 20401, internal_name: Bloodmoon Ghoul A, height: 173, radius: 55, attack_sound: 2500, death_sound: 2501,
+   wince_sound: 2502, aware_sound: 38001, sprite_standing: 7m471s, sprite_walking: 7m471w,
+   sprite_attack_melee: 7m471a, sprite_attack_ranged: 7m471a, sprite_hit: 7m471n, sprite_dying: 7m471d,
+   sprite_dead: 7m471x, sprite_bored: 7m471f, inspect_y_offset: -40, hit_material: Flesh}
+- {number: 20402, internal_name: Bloodmoon Ghoul B, height: 173, radius: 55, attack_sound: 2500, death_sound: 2501,
+   wince_sound: 2502, aware_sound: 38001, sprite_standing: m472s, sprite_walking: m472w,
+   sprite_attack_melee: m472a, sprite_attack_ranged: m472a, sprite_hit: m472n, sprite_dying: m472d,
+   sprite_dead: m472x, sprite_bored: m472f, inspect_y_offset: -40, hit_material: Flesh}
+- {number: 20403, internal_name: Bloodmoon Ghoul C, height: 173, radius: 55, attack_sound: 2500, death_sound: 2501,
+   wince_sound: 2502, aware_sound: 38001, sprite_standing: 7m473s, sprite_walking: 7m473w,
+   sprite_attack_melee: 7m473a, sprite_attack_ranged: 7m473a, sprite_hit: 7m473n, sprite_dying: 7m473d,
+   sprite_dead: 7m473x, sprite_bored: 7m473f, inspect_y_offset: -40, hit_material: Flesh}

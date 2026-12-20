@@ -34,6 +34,11 @@ void AssetSession::setExtraMount(const std::filesystem::path &mountRoot)
     extraMount() = mountRoot;
 }
 
+const std::filesystem::path &AssetSession::extraMountRoot()
+{
+    return extraMount();
+}
+
 bool AssetSession::open(const std::filesystem::path &assetRoot, const std::string &world, std::string &errorMessage)
 {
     std::error_code error;
@@ -63,6 +68,8 @@ bool AssetSession::open(const std::filesystem::path &assetRoot, const std::strin
     }
 
     m_world = world;
+    m_contentModWarnings.clear();
+    m_contentMods = stagedContentMods(extraMount(), m_contentModWarnings);
     return true;
 }
 
@@ -74,6 +81,30 @@ const Engine::AssetFileSystem &AssetSession::files() const
 const std::string &AssetSession::world() const
 {
     return m_world;
+}
+
+const std::vector<StagedContentMod> &AssetSession::contentMods() const
+{
+    return m_contentMods;
+}
+
+void AssetSession::addContentMods(const std::vector<StagedContentMod> &mods, const std::vector<std::string> &warnings)
+{
+    m_contentModWarnings.insert(m_contentModWarnings.end(), warnings.begin(), warnings.end());
+
+    for (const StagedContentMod &mod : mods)
+    {
+        if (std::none_of(m_contentMods.begin(), m_contentMods.end(),
+                [&mod](const StagedContentMod &known) { return known.manifest.id == mod.manifest.id; }))
+        {
+            m_contentMods.push_back(mod);
+        }
+    }
+}
+
+const std::vector<std::string> &AssetSession::contentModWarnings() const
+{
+    return m_contentModWarnings;
 }
 
 std::string loadScriptSupport(const AssetSession &session)
@@ -242,15 +273,56 @@ bool loadMapFrom(
     // Every common script of the world that exists, joined, as the game does.
     const std::optional<std::string> worldCommon =
         Game::readExistingTexts(files, Game::buildLuaWorldCommonPathCandidates(files, map.world), worldCommonPath);
-    const std::string source = Game::prependLuaSupport(support, worldCommon, map.scriptText);
+    // The content mods' scripts as the game runs them with this map. A mod's own map runs its script as the mod's: the
+    // one read here (the mount's install of the build stands in front of the copy the mod's folder holds).
+    const std::vector<StagedContentMod> &mods = session.contentMods();
+    const std::string owner = contentOwnerOfMap(mods, map.world, map.fileName);
+
+    for (const std::string &warning : session.contentModWarnings())
+    {
+        map.warnings.push_back(warning);
+    }
+
+    if (!mods.empty())
+    {
+        const Game::ContentModFileReader folderReader = contentModFolderReader(mods);
+        const std::string ownPath = Game::contentModMapFilePath(map.stem + ".lua");
+        const Game::ContentModFileReader reader = [&](const std::string &modId, const std::string &path)
+        {
+            return modId == owner && path == ownPath ? std::optional<std::string>(map.scriptText)
+                                                     : folderReader(modId, path);
+        };
+        const std::vector<Game::ContentModManifest> manifests = manifestsOf(mods);
+        std::vector<std::string> problems;
+        map.modGlobalChunks = Game::contentModGlobalScriptChunks(reader, manifests, problems);
+        map.modMapChunks = Game::contentModMapScriptChunks(reader, manifests, map.fileName, owner, problems);
+
+        for (const std::string &problem : problems)
+        {
+            map.warnings.push_back(problem);
+        }
+    }
+
+    const std::string source = Game::prependLuaSupport(support, worldCommon, owner.empty() ? map.scriptText : "");
     map.fullScriptSource = source;
     std::string scriptError;
+    std::vector<std::string> modErrors;
     map.events = Game::ScriptedEventProgram::loadFromLuaText(
-        source, "@" + resolvedPath, Game::ScriptedEventScope::Map, scriptError);
+        source, "@" + resolvedPath, Game::ScriptedEventScope::Map, map.modMapChunks, scriptError, modErrors);
+
+    for (const std::string &modError : modErrors)
+    {
+        map.warnings.push_back("a content mod's script does not run with the map: " + modError);
+    }
 
     if (!map.events)
     {
         map.warnings.push_back("the event script does not run: " + scriptError);
+    }
+    else
+    {
+        // As the game: a mod's script that does not run is left out.
+        map.modMapChunks = map.events->modChunks();
     }
 
     return true;

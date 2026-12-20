@@ -6,6 +6,8 @@
 #include "game/content/WorldDecorations.h"
 #include "game/content/RulesetDefinition.h"
 #include "game/gameplay/InteractiveDecorationRules.h"
+#include "game/content/ContentModManifest.h"
+#include "game/content/ContentModMapAdditions.h"
 #include "game/maps/ActorModelManifest.h"
 #include "game/maps/DecorationModelManifest.h"
 #include "game/maps/IndoorSceneYml.h"
@@ -19,6 +21,7 @@
 #include "game/maps/TerrainTileData.h"
 #include "game/indoor/IndoorBakedLighting.h"
 #include "game/indoor/IndoorGeometryUtils.h"
+#include "game/outdoor/OutdoorDecorationMeshCollision.h"
 #include "game/outdoor/OutdoorGeometryUtils.h"
 #include "game/outdoor/OutdoorNavigationData.h"
 #include "game/outdoor/OutdoorRenderData.h"
@@ -46,6 +49,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
+#include <functional>
 #include <future>
 #include <iostream>
 #include <iterator>
@@ -1678,7 +1682,7 @@ std::optional<IndexedBitmapData> loadIndexedBitmapData(
         binaryFileCache[bitmapPath] = bitmapBytes;
     }
 
-    if (!bitmapBytes || bitmapBytes->empty())
+    if (!bitmapBytes || !Engine::bmpHeaderWithinLimits(*bitmapBytes))
     {
         bitmapLoadCache.indexedBitmapsByPath[bitmapPath] = std::nullopt;
         return std::nullopt;
@@ -2199,10 +2203,21 @@ std::optional<DecorationBillboardSet> buildDecorationBillboardSet(
         return std::nullopt;
     }
 
+    // The content mods' decorations name sprites of their own that no sprite file has.
+    std::string modSpriteError;
+
+    if (!appendContentModDecorationSpriteFrames(
+            assetFileSystem, decorationRows, billboardSet.spriteFrameTable, modSpriteError))
+    {
+        std::cerr << "Failed to add the content mods' decoration sprites: " << modSpriteError << '\n';
+        return std::nullopt;
+    }
+
     // A broken manifest leaves every sprite loaded; DecorationModelSet::load reports it and draws the sprites.
     std::vector<std::string> modelledNames;
     std::string modelError;
-    if (modelledDecorationNames(assetFileSystem, worldId, mapFile, modelledNames, modelError))
+    if (modelledDecorationNames(
+            assetFileSystem, worldId, mapFile, modelledNames, modelError, &billboardSet.meshCollisionBindings))
     {
         for (const std::string &name : modelledNames)
         {
@@ -2329,11 +2344,102 @@ std::optional<DecorationBillboardSet> buildDecorationBillboardSet(
     return billboardSet;
 }
 
+// The collision meshes of the map's `collision: mesh` decorations, placed as DecorationModelSet places their models
+// (decorationGroundPlacement), into collisionSet.meshFaces; meshEntities marks the entities they cover. A mesh that
+// cannot be read, or would take the map past DecorationCollisionMaxPolygonsPerMap, is refused with a log line and its
+// decoration keeps its cylinder.
+void placeOutdoorDecorationMeshes(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<OutdoorEntity> &entities,
+    const DecorationTable &decorationTable,
+    const std::vector<DecorationMeshCollisionBinding> &bindings,
+    const std::string &mapFile,
+    OutdoorDecorationCollisionSet &collisionSet,
+    std::vector<bool> &meshEntities)
+{
+    meshEntities.assign(entities.size(), false);
+
+    if (bindings.empty())
+    {
+        return;
+    }
+
+    std::unordered_map<std::string, const DecorationMeshCollisionBinding *> bindingByName;
+
+    for (const DecorationMeshCollisionBinding &binding : bindings)
+    {
+        bindingByName.emplace(binding.name, &binding);
+    }
+
+    // Each model read once; nullopt when it was refused.
+    std::unordered_map<std::string, std::optional<DecorationCollisionMesh>> meshes;
+    size_t polygonCount = 0;
+
+    for (size_t entityIndex = 0; entityIndex < entities.size() && entityIndex < OutdoorDecorationMeshMaxEntities;
+         ++entityIndex)
+    {
+        const OutdoorEntity &entity = entities[entityIndex];
+        const DecorationEntry *pDecoration = resolveDecorationEntry(decorationTable, entity).pEntry;
+
+        // The table's radius and height are the cylinder's: a decoration solid by its mesh needs neither.
+        if (pDecoration == nullptr || hasDecorationFlag(pDecoration->flags, DecorationDescFlag::MoveThrough)
+            || hasDecorationFlag(pDecoration->flags, DecorationDescFlag::DontDraw))
+        {
+            continue;
+        }
+
+        const auto found = bindingByName.find(toLowerCopy(pDecoration->internalName));
+
+        if (found == bindingByName.end())
+        {
+            continue;
+        }
+
+        const DecorationMeshCollisionBinding &binding = *found->second;
+        auto [cached, inserted] = meshes.try_emplace(binding.model);
+
+        if (inserted)
+        {
+            std::string error;
+            cached->second = readDecorationCollisionMesh(assetFileSystem, binding.model, error);
+
+            if (!cached->second)
+            {
+                std::cerr << "Map " << mapFile << ": decoration " << binding.name << " (collision: mesh): "
+                    << binding.model << ": " << error << "; it keeps its cylinder\n";
+            }
+        }
+
+        if (!cached->second)
+        {
+            continue;
+        }
+
+        const DecorationCollisionMesh &mesh = *cached->second;
+
+        if (polygonCount + mesh.polygons.size() > DecorationCollisionMaxPolygonsPerMap)
+        {
+            std::cerr << "Map " << mapFile << ": decoration " << binding.name << " (entity " << entityIndex
+                << "): its collision mesh would take the map past " << DecorationCollisionMaxPolygonsPerMap
+                << " collision polygons; it keeps its cylinder\n";
+            continue;
+        }
+
+        polygonCount += mesh.polygons.size();
+        const Engine::ModelMatrix placement = decorationGroundPlacement(binding.placement,
+            mesh.drawnHigh - mesh.drawnLow, entity.x, entity.y, float(entity.z), entity.facing);
+        appendOutdoorDecorationMeshFaces(mesh, placement, entityIndex, binding.name, collisionSet.meshFaces);
+        meshEntities[entityIndex] = true;
+    }
+}
+
 template <typename EntityType>
 std::optional<OutdoorDecorationCollisionSet> buildOutdoorDecorationCollisionSet(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::vector<EntityType> &entities,
-    MapAssetLoadSharedCache *pSharedCache
+    MapAssetLoadSharedCache *pSharedCache,
+    const std::vector<DecorationMeshCollisionBinding> &meshBindings,
+    const std::string &mapFile
 )
 {
     DecorationTable decorationTable;
@@ -2348,6 +2454,9 @@ std::optional<OutdoorDecorationCollisionSet> buildOutdoorDecorationCollisionSet(
 
     OutdoorDecorationCollisionSet collisionSet = {};
     collisionSet.clearRules = decorationClearRules(std::span<const EntityType>(entities), decorationTable);
+    std::vector<bool> meshEntities;
+    placeOutdoorDecorationMeshes(
+        assetFileSystem, entities, decorationTable, meshBindings, mapFile, collisionSet, meshEntities);
 
     for (size_t entityIndex = 0; entityIndex < entities.size(); ++entityIndex)
     {
@@ -2355,7 +2464,7 @@ std::optional<OutdoorDecorationCollisionSet> buildOutdoorDecorationCollisionSet(
         const DecorationLookupResult decoration = resolveDecorationEntry(decorationTable, entity);
         const DecorationEntry *pDecoration = decoration.pEntry;
 
-        if (pDecoration == nullptr)
+        if (pDecoration == nullptr || meshEntities[entityIndex])
         {
             continue;
         }
@@ -2379,7 +2488,7 @@ std::optional<OutdoorDecorationCollisionSet> buildOutdoorDecorationCollisionSet(
         collisionSet.colliders.push_back(std::move(collision));
     }
 
-    if (collisionSet.colliders.empty())
+    if (collisionSet.colliders.empty() && collisionSet.meshFaces.empty())
     {
         return std::nullopt;
     }
@@ -4219,6 +4328,285 @@ std::optional<OutdoorBitmapTexture> loadSurfaceTexture(
 
 namespace
 {
+// Where one of an addition's points stands on the map: its height and (indoors) its sector.
+struct ContentModPlacedPoint
+{
+    int z = 0;
+    int16_t sectorId = 0;
+};
+
+// The point (x, y) of an addition as the map places it; nullopt when it stands nowhere on the map.
+using ContentModPointPlacer =
+    std::function<std::optional<ContentModPlacedPoint>(const ContentModMapAddition &addition, int x, int y)>;
+// A decoration, an entrance or a chest: an entity of the map with its decoration and its event, at the addition's
+// x, y and the height its point was placed at.
+using ContentModEntityAdder = std::function<void(
+    const ContentModMapAddition &addition, uint16_t decorationListId, uint16_t eventId, int z)>;
+
+// The content mods' additions in the map's records, after the map's own: each decoration, entrance and chest an entity
+// (addEntity) with its decoration's id and its event; each actor, and each monster of a spawn, an actor of its
+// monster's stats and size, hostile as the monster is, in the group of its kill hook; each chest a loot container from
+// `firstChest` on, opened by its entity's event; each item a world item of its own (taken once). Facing: an actor's
+// in the map's 2048 units, a decoration's in degrees as the map's own decorations keep it (addEntity); each ambient
+// sound one of the scene's, keyed after the map's own from ContentModAmbientSoundKeyFirst on. False with the reason
+// when a point stands nowhere on the map.
+bool appendContentModAdditionRecords(
+    const std::vector<ContentModMapAdditionSet> &sets,
+    const MonsterTable &monsterTable,
+    const ContentModPointPlacer &place,
+    const ContentModEntityAdder &addEntity,
+    uint32_t firstChest,
+    std::vector<MapDeltaActor> &actors,
+    MapItemSourceData &itemSources,
+    std::vector<WorldAmbientSound> &ambientSounds,
+    std::string &error)
+{
+    uint32_t nextChest = firstChest;
+    uint32_t nextSoundKey = ContentModAmbientSoundKeyFirst;
+
+    for (const WorldAmbientSound &sound : ambientSounds)
+    {
+        nextSoundKey = std::max(nextSoundKey, sound.key + 1);
+    }
+
+    for (const ContentModMapAdditionSet &set : sets)
+    {
+        for (size_t index = 0; index < set.additions.size(); ++index)
+        {
+            const ContentModMapAddition &addition = set.additions[index];
+            const std::vector<std::array<int, 2>> points = contentModAdditionPoints(addition);
+            std::vector<ContentModPlacedPoint> placed;
+
+            for (const std::array<int, 2> &point : points)
+            {
+                const std::optional<ContentModPlacedPoint> placedPoint = place(addition, point[0], point[1]);
+
+                if (!placedPoint)
+                {
+                    error = set.mod + " addition " + addition.id + ": [" + std::to_string(point[0]) + ", "
+                        + std::to_string(point[1]) + ", " + std::to_string(addition.z) + "] lies in no sector";
+                    return false;
+                }
+
+                placed.push_back(*placedPoint);
+            }
+
+            if (addition.kind == ContentModMapAdditionActor || addition.kind == ContentModMapAdditionSpawn)
+            {
+                // Resolved when the monster table loaded (GameDataLoader::checkContentMapActors).
+                static const std::vector<int16_t> None;
+                const std::vector<int16_t> &monsterIds =
+                    index < set.actorMonsterIds.size() ? set.actorMonsterIds[index] : None;
+
+                for (size_t actorIndex = 0; actorIndex < placed.size() && actorIndex < monsterIds.size(); ++actorIndex)
+                {
+                    const int16_t monsterId = monsterIds[actorIndex];
+                    const MonsterTable::MonsterStatsEntry *pStats = monsterTable.findStatsById(monsterId);
+                    const MonsterEntry *pMonster = monsterTable.findById(monsterId);
+
+                    if (pStats == nullptr || pMonster == nullptr)
+                    {
+                        continue;
+                    }
+
+                    MapDeltaActor actor = {};
+                    actor.name = pStats->name;
+                    actor.monsterId = monsterId;
+                    actor.monsterInfoId = monsterId;
+                    actor.hp = std::max(1, pStats->hitPoints);
+                    actor.radius = pMonster->radius;
+                    actor.height = pMonster->height;
+                    actor.moveSpeed = uint16_t(pStats->speed);
+                    actor.x = points[actorIndex][0];
+                    actor.y = points[actorIndex][1];
+                    actor.z = placed[actorIndex].z;
+                    actor.sectorId = placed[actorIndex].sectorId;
+                    actor.initialYawUnits = uint16_t(contentModYawUnits(addition.facingDegrees));
+                    // The group its kill hook checks (0: none).
+                    actor.group = index < set.groupIds.size() ? set.groupIds[index] : 0;
+                    actors.push_back(std::move(actor));
+                }
+
+                continue;
+            }
+
+            if (addition.kind == ContentModMapAdditionAmbientSound)
+            {
+                WorldAmbientSound sound;
+                sound.key = nextSoundKey++;
+                sound.sound = addition.sound;
+                sound.position = {float(addition.x), float(addition.y),
+                    float(placed.front().z + (addition.hasZ ? 0 : ContentModAmbientSoundHeight))};
+                sound.innerRadius = float(addition.innerRadius);
+                sound.outerRadius = float(addition.radius);
+                sound.volume = addition.volume;
+                sound.loop = addition.loop;
+                sound.waitMinSeconds = addition.waitMinSeconds;
+                sound.waitMaxSeconds = addition.waitMaxSeconds;
+                sound.dayOnly = addition.dayOnly;
+                sound.nightOnly = addition.nightOnly;
+                ambientSounds.push_back(std::move(sound));
+                continue;
+            }
+
+            const MapItemSourcePosition position = {addition.x, addition.y, placed.front().z};
+            const std::string sourceId = "mod:" + set.mod + "/" + addition.id;
+
+            if (addition.kind == ContentModMapAdditionItem)
+            {
+                MapWorldItemSource item;
+                item.sourceId = sourceId;
+                item.sourceName = addition.id;
+                item.position = position;
+                item.itemId = addition.items.empty() ? 0 : addition.items.front();
+                itemSources.worldItems.push_back(std::move(item));
+                continue;
+            }
+
+            const uint16_t eventId = index < set.eventIds.size() ? set.eventIds[index] : 0;
+            addEntity(addition, index < set.decorationIds.size() ? set.decorationIds[index] : 0, eventId,
+                placed.front().z);
+
+            if (addition.kind == ContentModMapAdditionChest)
+            {
+                MapLootContainerSource chest;
+                chest.sourceId = sourceId;
+                chest.sourceName = addition.hint;
+                chest.position = position;
+                chest.containerId = nextChest++;
+                chest.kind = LootContainerKind::Chest;
+                chest.randomTreasureLevel = addition.treasureLevel;
+                chest.random = addition.treasureLevel > 0;
+                chest.randomRecords = addition.treasureLevel > 0 ? addition.randomSlots : 0;
+                chest.trapLevel = addition.trapped ? 1 : 0;
+
+                for (size_t slot = 0; slot < addition.items.size(); ++slot)
+                {
+                    chest.fixedItems.push_back({uint8_t(slot), 0, addition.items[slot]});
+                }
+
+                itemSources.lootContainers.push_back(std::move(chest));
+            }
+        }
+    }
+
+    return true;
+}
+
+// The first chest number free for the additions: after the map's own chests and its loot containers.
+uint32_t firstContentModChest(size_t mapChests, const MapItemSourceData &itemSources)
+{
+    uint32_t first = uint32_t(mapChests);
+
+    for (const MapLootContainerSource &container : itemSources.lootContainers)
+    {
+        first = std::max(first, container.containerId + 1);
+    }
+
+    return first;
+}
+
+// An outdoor map's additions: a point without z stands on the ground under it (the terrain, or a floor of a building
+// at the terrain's height), one with z where it says.
+void appendContentModAdditions(
+    OutdoorSceneData &sceneData,
+    const OutdoorMapData &outdoorMapData,
+    const std::vector<ContentModMapAdditionSet> &sets,
+    const MonsterTable &monsterTable,
+    uint32_t &firstChest)
+{
+    // Nothing to place: the map loads as it does without mods.
+    if (!contentModHasMapAdditions(sets))
+    {
+        return;
+    }
+
+    const ContentModPointPlacer place =
+        [&outdoorMapData](const ContentModMapAddition &addition, int x, int y) -> std::optional<ContentModPlacedPoint>
+    {
+        if (addition.hasZ)
+        {
+            return ContentModPlacedPoint{addition.z, 0};
+        }
+
+        const float terrain = sampleOutdoorRenderedTerrainHeight(outdoorMapData, float(x), float(y));
+        const float ground = sampleOutdoorActorPlacementFloorHeight(outdoorMapData, float(x), float(y), terrain);
+        return ContentModPlacedPoint{int(std::lround(ground)), 0};
+    };
+    const ContentModEntityAdder addEntity =
+        [&sceneData](const ContentModMapAddition &addition, uint16_t decorationListId, uint16_t eventId, int z)
+    {
+        OutdoorSceneEntity entity;
+        entity.entityIndex = sceneData.entities.size();
+        entity.entity.name = addition.decoration;
+        entity.entity.decorationListId = decorationListId;
+        entity.entity.x = addition.x;
+        entity.entity.y = addition.y;
+        entity.entity.z = z;
+        entity.entity.facing = contentModFacingDegrees(addition.facingDegrees);
+        entity.entity.eventIdSecondary = eventId;
+        sceneData.entities.push_back(std::move(entity));
+    };
+    std::string error;
+    firstChest = firstContentModChest(sceneData.initialState.chests.size(), sceneData.itemSources);
+    appendContentModAdditionRecords(sets, monsterTable, place, addEntity, firstChest, sceneData.initialState.actors,
+        sceneData.itemSources, sceneData.ambientSounds, error);
+}
+
+// An indoor map's additions: each point in a sector of the map (its first at the addition's z, a spawn's others on
+// the floor nearest that height); false with the reason when one lies in none.
+bool appendContentModAdditions(
+    IndoorSceneData &sceneData,
+    IndoorMapData &indoorMapData,
+    const std::vector<ContentModMapAdditionSet> &sets,
+    const MonsterTable &monsterTable,
+    uint32_t &firstChest,
+    std::string &error)
+{
+    // Nothing to place: the map loads as it does without mods, and no cache of its faces is built.
+    if (!contentModHasMapAdditions(sets))
+    {
+        return true;
+    }
+
+    // Built for the first point that needs a floor found under it (a spawn's monsters round its centre).
+    std::optional<IndoorFaceGeometryCache> geometryCache;
+    const ContentModPointPlacer place = [&indoorMapData, &geometryCache](const ContentModMapAddition &addition, int x,
+                                            int y) -> std::optional<ContentModPlacedPoint>
+    {
+        constexpr float StandingReach = 256.0f;
+        const bool centre = x == addition.x && y == addition.y;
+
+        if (!centre && !geometryCache)
+        {
+            geometryCache.emplace(indoorMapData.faces.size());
+        }
+
+        const std::optional<float> floor = centre ? std::nullopt
+            : findIndoorStandingFloorHeight(indoorMapData, indoorMapData.vertices, *geometryCache, float(x), float(y),
+                float(addition.z), StandingReach);
+        const int z = floor ? int(std::lround(*floor)) : addition.z;
+        const std::optional<int16_t> sector = MapAssetLoader::findContentModAdditionSector(indoorMapData, x, y, z);
+        return sector ? std::optional<ContentModPlacedPoint>(ContentModPlacedPoint{z, *sector}) : std::nullopt;
+    };
+    const ContentModEntityAdder addEntity =
+        [&indoorMapData](const ContentModMapAddition &addition, uint16_t decorationListId, uint16_t eventId, int z)
+    {
+        IndoorEntity entity;
+        entity.name = addition.decoration;
+        entity.decorationListId = decorationListId;
+        entity.x = addition.x;
+        entity.y = addition.y;
+        entity.z = z;
+        entity.facing = contentModFacingDegrees(addition.facingDegrees);
+        entity.eventIdSecondary = eventId;
+        indoorMapData.entities.push_back(std::move(entity));
+    };
+    firstChest = firstContentModChest(sceneData.initialState.chests.size(), sceneData.itemSources);
+    return appendContentModAdditionRecords(sets, monsterTable, place, addEntity, firstChest,
+        sceneData.initialState.actors, sceneData.itemSources, sceneData.ambientSounds, error);
+}
+
 size_t texturePixelBytes(const std::vector<OutdoorBitmapTexture> &textures)
 {
     size_t byteCount = 0;
@@ -4429,6 +4817,23 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
             }).share();
         }
     }
+    // The worker never outlives this load: a load that builds no billboards (HeadlessGameplay, an early return) does
+    // not collect the table, and a world switch right after remounts the files the worker still reads (a crash in
+    // PHYSFS_stat, content_mod_maw_failure.yml). Collected on every return, kept for the next load.
+    struct CommonSpriteFrameTableCollector
+    {
+        MapAssetLoadSharedCache *pCache = nullptr;
+
+        ~CommonSpriteFrameTableCollector()
+        {
+            if (pCache != nullptr && pCache->commonSpriteFrameTableLoading.valid())
+            {
+                pCache->commonSpriteFrameTable = pCache->commonSpriteFrameTableLoading.get();
+                pCache->commonSpriteFrameTableLoading = {};
+            }
+        }
+    };
+    const CommonSpriteFrameTableCollector commonSpriteFrameTableCollector{pSharedCache};
     bitmapLoadCache.pSharedCache = pSharedCache;
     MapLoadTimingLogger timingLogger(map.fileName);
     auto logStageComplete = [&progressPump, &timingLogger](const std::string &stageName)
@@ -4437,7 +4842,7 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
         pumpMapLoadProgress(progressPump);
     };
 
-    const std::optional<std::string> geometryPath = findAssetPath(assetFileSystem, map.worldId, map.fileName);
+    const std::optional<std::string> geometryPath = findMapFile(assetFileSystem, map, map.fileName);
 
     if (!geometryPath)
     {
@@ -4503,7 +4908,7 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
 
     if (sceneFileName)
     {
-        const std::optional<std::string> scenePath = findAssetPath(assetFileSystem, map.worldId, *sceneFileName);
+        const std::optional<std::string> scenePath = findMapFile(assetFileSystem, map, *sceneFileName);
 
         if (scenePath)
         {
@@ -4515,8 +4920,13 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                 assetInfo.sceneSize = sceneText->size();
                 logStageComplete("scene yml loaded");
 
-                for (const std::string &overlayPath : buildSceneOverlayPathCandidates(assetFileSystem,
-                         *sceneFileName, companionLoadOptions.rulesetRoot, companionLoadOptions.scenarioRoot))
+                // A map a content mod ships takes no overlay from a game path.
+                const std::vector<std::string> overlayPaths = map.contentOwner.empty()
+                    ? buildSceneOverlayPathCandidates(assetFileSystem, *sceneFileName,
+                          companionLoadOptions.rulesetRoot, companionLoadOptions.scenarioRoot)
+                    : std::vector<std::string>();
+
+                for (const std::string &overlayPath : overlayPaths)
                 {
                     const std::optional<std::string> overlayText = assetFileSystem.readTextFile(overlayPath);
 
@@ -4533,13 +4943,26 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
         }
     }
 
+    // The content mods' additions are records of the scene: a map read without one (a legacy companion, or no state
+    // at all) cannot take them, and loading it without them would start a game that lacks part of a mod. The
+    // selection's preflight refuses such a mod first (GameDataLoader::bindContentModMaps).
+    if (!sceneText && companionLoadOptions.pContentAdditions != nullptr
+        && contentModHasMapAdditions(*companionLoadOptions.pContentAdditions))
+    {
+        std::cerr << "Failed to load " << map.fileName << ": content mods add to it and it has no scene file ("
+                  << sceneFileName.value_or("scene files are off for this load") << ")\n";
+        return std::nullopt;
+    }
+
     const std::optional<std::string> companionFileName =
         !sceneText && companionLoadOptions.allowLegacyCompanion ? buildCompanionFileName(map.fileName) : std::nullopt;
 
     if (companionFileName)
     {
         const std::optional<std::string> companionPath =
-            findCompanionAssetPath(assetFileSystem, map.worldId, *companionFileName);
+            map.contentOwner.empty()
+                ? findCompanionAssetPath(assetFileSystem, map.worldId, *companionFileName)
+                : findMapFile(assetFileSystem, map, *companionFileName);
 
         if (companionPath)
         {
@@ -4637,6 +5060,14 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                     }
                 }
 
+                // The content mods' additions come after every shipped overlay, as records of their own: a
+                // decoration by its name, an entrance or a chest with the map event the loader gave it.
+                if (companionLoadOptions.pContentAdditions != nullptr)
+                {
+                    appendContentModAdditions(*sceneData, *assetInfo.outdoorMapData,
+                        *companionLoadOptions.pContentAdditions, monsterTable, assetInfo.contentModFirstChest);
+                }
+
                 if (!sceneData->geometryFile.empty()
                     && toLowerCopy(sceneData->geometryFile) != toLowerCopy(map.fileName))
                 {
@@ -4660,6 +5091,15 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                     return std::nullopt;
                 }
 
+                // A content mod's map has its terrain materials in the mod's assets/terrain_materials/, named as a
+                // world's are, unless its scene names a file.
+                if (!map.contentOwner.empty() && assetInfo.outdoorMapData->terrainMaterialsPath.empty())
+                {
+                    assetInfo.outdoorMapData->terrainMaterialsPath = Engine::AssetFileSystem::privateModPath(
+                        map.contentOwner,
+                        "assets/terrain_materials/" + std::filesystem::path(map.fileName).stem().string() + ".yml");
+                }
+
                 if (!applyActorLootOverrides(sceneData->itemSources, sceneMapDeltaData, sceneError))
                 {
                     std::cerr << "Failed to apply outdoor item sources for " << map.fileName
@@ -4678,7 +5118,7 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                 {
                     const std::optional<std::string> navigationFileName = buildNavigationFileName(map.fileName);
                     const std::optional<std::string> navigationPath = navigationFileName
-                        ? findAssetPath(assetFileSystem, map.worldId, *navigationFileName)
+                        ? findMapFile(assetFileSystem, map, *navigationFileName)
                         : std::nullopt;
                     const std::optional<std::vector<uint8_t>> navigationBytes = navigationPath
                         ? assetFileSystem.readBinaryFile(*navigationPath)
@@ -4712,7 +5152,7 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                     const std::optional<std::string> renderDataFileName =
                         buildRenderDataFileName(map.fileName);
                     const std::optional<std::string> renderDataPath = renderDataFileName
-                        ? findAssetPath(assetFileSystem, map.worldId, *renderDataFileName)
+                        ? findMapFile(assetFileSystem, map, *renderDataFileName)
                         : std::nullopt;
                     const std::optional<std::vector<uint8_t>> renderDataBytes = renderDataPath
                         ? assetFileSystem.readBinaryFile(*renderDataPath)
@@ -4764,7 +5204,7 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                 buildLightingDataFileName(map.fileName);
             const std::optional<std::string> lightingDataPath =
                 lightingDataFileName && purpose != MapLoadPurpose::DecorationPlacements
-                ? findAssetPath(assetFileSystem, map.worldId, *lightingDataFileName)
+                ? findMapFile(assetFileSystem, map, *lightingDataFileName)
                 : std::nullopt;
 
             if (lightingDataPath)
@@ -4805,7 +5245,7 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                     lightingDataFileName->substr(0, lightingDataFileName->size() - 9) + ".lamps";
 
                 if (const std::optional<std::string> lampDataPath =
-                        findAssetPath(assetFileSystem, map.worldId, lampDataFileName))
+                        findMapFile(assetFileSystem, map, lampDataFileName))
                 {
                     const std::optional<std::vector<uint8_t>> lampDataBytes =
                         assetFileSystem.readBinaryFile(*lampDataPath);
@@ -4823,7 +5263,7 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                     lightingDataFileName->substr(0, lightingDataFileName->size() - 9) + ".landshade";
 
                 if (const std::optional<std::string> landShadePath =
-                        findAssetPath(assetFileSystem, map.worldId, landShadeFileName))
+                        findMapFile(assetFileSystem, map, landShadeFileName))
                 {
                     const std::optional<std::vector<uint8_t>> landShadeBytes =
                         assetFileSystem.readBinaryFile(*landShadePath);
@@ -4917,12 +5357,6 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
 
             if (loadFullPresentation)
             {
-                assetInfo.outdoorDecorationCollisionSet =
-                    buildOutdoorDecorationCollisionSet(
-                        assetFileSystem,
-                        assetInfo.outdoorMapData->entities,
-                        pSharedCache);
-                logStageComplete("outdoor decoration collisions built");
                 assetInfo.outdoorActorCollisionSet =
                     buildOutdoorActorCollisionSet(
                         map,
@@ -4950,6 +5384,21 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                         progressPump,
                         pSharedCache);
                 logStageComplete("outdoor decoration billboards built");
+            }
+
+            // After the billboards: the model bindings they read name the decorations solid by a collision mesh.
+            if (loadFullPresentation)
+            {
+                static const std::vector<DecorationMeshCollisionBinding> NoMeshBindings;
+                assetInfo.outdoorDecorationCollisionSet =
+                    buildOutdoorDecorationCollisionSet(
+                        assetFileSystem,
+                        assetInfo.outdoorMapData->entities,
+                        pSharedCache,
+                        assetInfo.outdoorDecorationBillboardSet
+                            ? assetInfo.outdoorDecorationBillboardSet->meshCollisionBindings : NoMeshBindings,
+                        map.fileName);
+                logStageComplete("outdoor decoration collisions built");
             }
 
             if (loadSpriteObjectBillboards)
@@ -5033,7 +5482,7 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
             // stale_bakes.py lists it.
             const std::optional<std::string> lightingDataFileName = buildLightingDataFileName(map.fileName);
             const std::optional<std::string> lightingDataPath = lightingDataFileName && loadFullPresentation
-                ? findAssetPath(assetFileSystem, map.worldId, *lightingDataFileName)
+                ? findMapFile(assetFileSystem, map, *lightingDataFileName)
                 : std::nullopt;
             const std::optional<std::vector<uint8_t>> lightingDataBytes =
                 lightingDataPath ? assetFileSystem.readBinaryFile(*lightingDataPath) : std::nullopt;
@@ -5106,6 +5555,18 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                 {
                     std::cerr << "Failed to build indoor scene state for " << map.fileName
                               << ": scene geometry_file does not match loaded indoor geometry\n";
+                    return std::nullopt;
+                }
+
+                // The content mods' additions after every shipped overlay (the decorations before the map's state
+                // counts them).
+                if (companionLoadOptions.pContentAdditions != nullptr
+                    && !appendContentModAdditions(*sceneData, *assetInfo.indoorMapData,
+                        *companionLoadOptions.pContentAdditions, monsterTable, assetInfo.contentModFirstChest,
+                        sceneError))
+                {
+                    std::cerr << "Failed to place the content mods' additions on " << map.fileName << ": "
+                              << sceneError << '\n';
                     return std::nullopt;
                 }
 
@@ -5407,6 +5868,46 @@ std::optional<std::string> MapAssetLoader::findAssetPathInDirectory(
     }
 
     return std::nullopt;
+}
+
+bool MapAssetLoader::hasSceneFile(const Engine::AssetFileSystem &assetFileSystem, const MapStatsEntry &map)
+{
+    const std::optional<std::string> sceneFileName = buildSceneFileName(map.fileName);
+    return sceneFileName && findMapFile(assetFileSystem, map, *sceneFileName).has_value();
+}
+
+std::optional<int16_t> MapAssetLoader::findContentModAdditionSector(
+    const IndoorMapData &indoorMapData, int x, int y, int z)
+{
+    // A little over the point, so a point on a floor finds that floor under it.
+    constexpr float FloorClearance = 1.0f;
+    const bx::Vec3 point = {float(x), float(y), float(z) + FloorClearance};
+    const std::optional<int16_t> sector =
+        findIndoorSectorForPoint(indoorMapData, indoorMapData.vertices, point, nullptr, false);
+
+    if (!sector || *sector <= 0
+        || !indoorSectorHasFloorUnderPoint(indoorMapData, indoorMapData.vertices, *sector, point))
+    {
+        return std::nullopt;
+    }
+
+    return sector;
+}
+
+std::optional<std::string> MapAssetLoader::findMapFile(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const MapStatsEntry &map,
+    const std::string &fileName
+)
+{
+    if (map.contentOwner.empty())
+    {
+        return findAssetPath(assetFileSystem, map.worldId, fileName);
+    }
+
+    const std::string path =
+        Engine::AssetFileSystem::privateModPath(map.contentOwner, contentModMapFilePath(fileName));
+    return assetFileSystem.exists(path) ? std::optional<std::string>(path) : std::nullopt;
 }
 
 std::optional<std::string> MapAssetLoader::findCompanionAssetPath(

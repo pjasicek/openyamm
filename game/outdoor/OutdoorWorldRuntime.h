@@ -774,6 +774,7 @@ public:
         uint32_t actorIndex = 0;
         uint32_t monsterId = 0;
         bool byParty = false;   // the party dealt the killing blow (MapActorState::killedByParty)
+        uint32_t group = 0;     // MapActorState::group, for the hook context
     };
 
     void setMonsterKilledHooksEnabled(bool enabled);
@@ -2121,6 +2122,10 @@ private:
     GameplayWorldMovementFrameDiagnostics m_lastWorldMovementFrameDiagnostics = {};
     std::optional<std::vector<uint8_t>> m_outdoorLandMask;
     std::vector<OutdoorFaceGeometryData> m_outdoorFaces;
+    // The decorations' collision meshes (OutdoorDecorationMeshCollision.h), placed at load; in m_outdoorFaces from
+    // m_firstDecorationMeshFace on.
+    std::vector<OutdoorFaceGeometryData> m_decorationMeshFaces;
+    size_t m_firstDecorationMeshFace = 0;
     std::vector<std::vector<size_t>> m_outdoorFaceGridCells;
     mutable std::vector<uint32_t> m_outdoorFaceVisitGenerations;
     mutable uint32_t m_outdoorFaceVisitGenerationCounter = 1;

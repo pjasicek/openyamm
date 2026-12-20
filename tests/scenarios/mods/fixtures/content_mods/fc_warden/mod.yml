@@ -1,0 +1,8 @@
+format: 2
+id: fc_warden
+name: First change, the warden
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+tables:
+  - {table: placed_monster_names, patch: tables/names.yml}

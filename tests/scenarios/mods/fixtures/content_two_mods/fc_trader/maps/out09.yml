@@ -1,0 +1,6 @@
+# A lantern on Evenmorn Island beside the example's signal brazier (bloodmoon_isle's maps/out09.yml): both mods add to
+# one shipped map, in enabled.yml's order.
+- id: pier_lantern
+  add: decoration
+  decoration: dec07
+  at: [9000, -3400, 32]

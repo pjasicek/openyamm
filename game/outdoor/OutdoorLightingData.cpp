@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <set>
 
 namespace OpenYAMM::Game
 {
@@ -458,6 +459,10 @@ std::optional<OutdoorLightingData> OutdoorLightingDataLoader::loadFromBytes(
     result.ambientColorAbgr = ambientColorAbgr;
     result.atlasPages.reserve(pageCount);
     uint64_t expectedPagePixelOffset = pixelDataOffset;
+    // The pages are decoded here: a small file of long runs must not decode to gigabytes. Shipped bakes hold at most
+    // 33 million texels in all.
+    constexpr uint64_t MaxAtlasPixels = 128ull * 1024 * 1024;
+    uint64_t atlasPixels = 0;
 
     for (size_t pageIndex = 0; pageIndex < pageCount; ++pageIndex)
     {
@@ -478,6 +483,14 @@ std::optional<OutdoorLightingData> OutdoorLightingDataLoader::loadFromBytes(
         }
 
         const size_t pixelCount = static_cast<size_t>(page.width) * page.height;
+        atlasPixels += pixelCount;
+
+        if (atlasPixels > MaxAtlasPixels)
+        {
+            errorMessage = "outdoor lighting atlas pages are larger than a bake makes";
+            return std::nullopt;
+        }
+
         if (!BakedLightingFormat::decodeRle(
                 lightingBytes, pagePixelOffset, pagePixelBytes, pixelCount, &page.pixelsBgra))
         {
@@ -957,6 +970,9 @@ bool OutdoorLightingDataLoader::loadLandShade(
     constexpr uint32_t LandShadeHeaderSize = 48;
     constexpr size_t ProbeRecordSize = 44;
     constexpr uint32_t MaxCount = 1000000;
+    // Shipped bakes hold at most 16 groups and 18 states; the overlap check below is quadratic in the states.
+    constexpr uint32_t MaxGroupCount = 256;
+    constexpr uint32_t MaxStateCount = 256;
     lightingData.landShadeGroups.clear();
     lightingData.landShadeStates.clear();
     lightingData.landShadeBaseSun.clear();
@@ -1015,7 +1031,14 @@ bool OutdoorLightingDataLoader::loadLandShade(
         cursor += 4;
         return value <= MaxCount;
     };
-    std::vector<OutdoorLightingData::LandShadeGroup> groups(std::min(groupCount, MaxCount));
+
+    if (groupCount > MaxGroupCount || stateCount > MaxStateCount)
+    {
+        errorMessage = "outdoor land-shade data has more groups or states than a bake makes";
+        return false;
+    }
+
+    std::vector<OutdoorLightingData::LandShadeGroup> groups(groupCount);
 
     for (OutdoorLightingData::LandShadeGroup &group : groups)
     {
@@ -1045,7 +1068,7 @@ bool OutdoorLightingDataLoader::loadLandShade(
         }
     }
 
-    std::vector<OutdoorLightingData::LandShadeState> states(std::min(stateCount, MaxCount));
+    std::vector<OutdoorLightingData::LandShadeState> states(stateCount);
     std::vector<bool> swapped(lightingData.probes.size(), false);
 
     for (OutdoorLightingData::LandShadeState &state : states)
@@ -1176,6 +1199,12 @@ bool OutdoorLightingDataLoader::loadLandShade(
         std::sort(groupIndices.begin(), groupIndices.end());
         return groupIndices;
     };
+    std::set<std::vector<uint32_t>> stateGroups;
+
+    for (const OutdoorLightingData::LandShadeState &state : states)
+    {
+        stateGroups.insert(sorted(state.groups));
+    }
 
     for (size_t first = 0; first < states.size(); ++first)
     {
@@ -1191,8 +1220,7 @@ bool OutdoorLightingDataLoader::loadLandShade(
             both = sorted(both);
             both.erase(std::unique(both.begin(), both.end()), both.end());
 
-            if (std::none_of(states.begin(), states.end(),
-                    [&](const OutdoorLightingData::LandShadeState &state) { return sorted(state.groups) == both; }))
+            if (!stateGroups.contains(both))
             {
                 errorMessage = "overlapping outdoor land-shade states without the state of both";
                 return false;

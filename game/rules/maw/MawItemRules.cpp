@@ -4003,7 +4003,7 @@ std::optional<std::string> MawItemRules::itemDescription(const InventoryItem &it
         if (const ItemDefinition *pDefinition = pItemTable->get(item.objectDescriptionId))
         {
             // Looked up whole, then cut: the translations are of the whole text.
-            return mawArtifactDescription(pDefinition->notes, Engine::localize(pDefinition->notes));
+            return mawArtifactDescription(pDefinition->notes, ItemRuntime::localizedDescription(*pDefinition));
         }
     }
 

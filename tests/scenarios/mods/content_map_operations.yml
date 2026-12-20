@@ -1,0 +1,107 @@
+# A content mod's chests, ground items and spawns on shipped maps (devdocs/NAMED_MODS.md, "Content mods"):
+# fixtures/content_map_operations turns on fq_ops, which adds to Evenmorn Island (out09.odm, outdoors, every point on
+# the ground under it) a sea chest, a sword in the sand and two goblin raiders, and to the Temple of the Moon
+# (7d06.blv, indoors, each point in a sector) an altar chest, a potion and three goblins of the family. Each map numbers
+# its additions' events from 62000: the chest 62000, the spawn's kill hook 62001.
+# The chests are looted, the items picked up, and a spawn's QBit is set by its last goblin only: one goblin is killed,
+# no credit, a save and a load, then the rest. Both maps are visited again: the chests reopen empty (the packs' exact
+# counts stay), the items stay taken and the dead stay dead.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_map_operations.yml --scenario-no-color
+id: mods.content_map_operations
+title: "Content mods: chests, items and spawns added to a shipped outdoor and indoor map are looted, taken and killed"
+world: mm7
+mode: faithful
+tags: [mods, actors, items]
+mods:
+  fixture: fixtures/content_map_operations
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+      party:
+        gold: 100
+        food: 20
+        members:
+          - {name: Ana, class: Knight, level: 5, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fq_ops 1.0.0: on, content mod"}
+  - assert:
+      inventory_any_member: [{item_id: 2, count: 0}, {item_id: 101, count: 0}, {item_id: 220, count: 0},
+        {item_id: 222, count: 0}]
+
+  # Outdoors: the raiders stand by their point, the chest holds its two items, the sword lies in the sand.
+  - assert: {actor_count: {monster_id: 271, min: 2, max: 2}, qbit_clear: [142101]}
+  - play_lua: {source: "assert(ground_items(2) == 1, 'the sword lies on the beach')"}
+  - play_lua: {source: "loot_chest(62000)"}
+  - assert: {inventory_any_member: [{item_id: 101, count: 1}, {item_id: 222, count: 1}]}
+  - set_pose: {map: out09.odm, x: 8650, y: -3500, z: 32, yaw_degrees: 0}
+  - advance_runtime: {seconds: 0.5}
+  - pick_up: {item_id: 2}
+  - assert: {inventory_any_member: [{item_id: 2, count: 1}]}
+  # One raider killed: no credit while the other stands.
+  - damage_actor: {all: true, monster_ids: [271], limit: 1, amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {monster_id: 271, min: 1, max: 1}, qbit_clear: [142101]}
+
+  # Saved and loaded between the kills: the one raider left, no credit, the sword and the chest's items taken.
+  - save_game: {name: beach_half}
+  - load_game: {name: beach_half}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 271, min: 1, max: 1}, qbit_clear: [142101]}
+  - play_lua: {source: "assert(ground_items(2) == 0, 'the sword was taken')"}
+  - play_lua: {source: "loot_chest(62000)"}
+  - assert: {inventory_any_member: [{item_id: 2, count: 1}, {item_id: 101, count: 1}, {item_id: 222, count: 1}]}
+  # The last raider: the credit, once.
+  - damage_actor: {all: true, monster_ids: [271], amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {monster_id: 271, max: 0}, qbit_set: [142101]}
+  - save_game: {name: beach_looted}
+
+  # Indoors: the same in the Temple of the Moon.
+  - load_map: {map: 7d06.blv}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: 7d06.blv, qbit_clear: [142102]}
+  - assert: {actor_count: {monster_ids: [271, 272, 273], near: [3700, -1536, 400], min: 3, max: 3}}
+  - play_lua: {source: "assert(ground_items(222) == 1, 'the potion lies on the temple floor')"}
+  - play_lua: {source: "loot_chest(62000)"}
+  - assert: {inventory_any_member: [{item_id: 220, count: 1}]}
+  - set_pose: {map: 7d06.blv, x: 3350, y: -1536, z: 768, yaw_degrees: 180}
+  - advance_runtime: {seconds: 0.5}
+  - pick_up: {item_id: 222}
+  - assert: {inventory_any_member: [{item_id: 222, count: 2}]}
+  # One goblin of three: no credit.
+  - damage_actor: {all: true, monster_ids: [271, 272, 273], limit: 1, amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {monster_ids: [271, 272, 273], near: [3700, -1536, 400], min: 2, max: 2}}
+  - assert: {qbit_clear: [142102]}
+  - save_game: {name: temple_half}
+  - load_game: {name: temple_half}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: 7d06.blv, qbit_clear: [142102]}
+  - assert: {actor_count: {monster_ids: [271, 272, 273], near: [3700, -1536, 400], min: 2, max: 2}}
+
+  # Out to the island and back in: the temple keeps its dead, its emptied chest and its taken potion.
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - load_map: {map: 7d06.blv}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_ids: [271, 272, 273], near: [3700, -1536, 400], min: 2, max: 2}}
+  - play_lua: {source: "assert(ground_items(222) == 0, 'the potion is back on the floor')"}
+  - play_lua: {source: "loot_chest(62000)"}
+  - assert: {inventory_any_member: [{item_id: 220, count: 1}, {item_id: 222, count: 2}]}
+  - assert: {qbit_clear: [142102]}
+  # The last two: the credit.
+  - damage_actor: {all: true, monster_ids: [271, 272, 273], amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [142102]}
+  - assert: {actor_count: {monster_ids: [271, 272, 273], near: [3700, -1536, 400], max: 0}}
+
+  # And the beach again, after the temple: no raider back, the sword gone, the chest empty.
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 271, max: 0}, qbit_set: [142101, 142102]}
+  - play_lua: {source: "assert(ground_items(2) == 0, 'the sword is back on the beach')"}
+  - play_lua: {source: "loot_chest(62000)"}
+  - assert:
+      inventory_any_member: [{item_id: 2, count: 1}, {item_id: 101, count: 1}, {item_id: 220, count: 1},
+        {item_id: 222, count: 2}]

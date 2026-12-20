@@ -155,7 +155,7 @@ std::string resolveSaveLocationName(const std::vector<MapStatsEntry> &mapEntries
         if (toLowerCopy(entry.fileName) == mapId || toLowerCopy(entry.canonicalId) == mapId)
         {
             // map_stats.txt names are English; the save lists show them in the interface language.
-            return Engine::localize(entry.name);
+            return Engine::localizeMapName(entry.name, entry.fileName);
         }
     }
 

@@ -1,0 +1,19 @@
+# The desktop tour of Ysolde's portrait (run_tour.sh): the HUD's portrait bar with her as the sixth member, a few
+# idle frames, a hit and a condition (other frames of her face), and the character screen on her doll.
+exit: true
+steps:
+  - wait: 4
+  - capture: hud_party
+  - wait: 2.5
+  - capture: hud_idle_a
+  - wait: 3.5
+  - capture: hud_idle_b
+  - console: lua evt.DamagePlayer(Players.All, const.Damage.Fire, 5)
+  - wait: 0.3
+  - capture: hud_hurt
+  - console: lua evt.ForPlayer(Players.All) SetValue(PoisonedRed, 0)
+  - wait: 1.5
+  - capture: hud_condition
+  - console: doll 6 show
+  - wait: 1.5
+  - capture: doll

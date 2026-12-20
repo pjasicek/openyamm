@@ -1,0 +1,47 @@
+# Caddy in front of the OpenYAMM mod ratings service (README.md beside this file). Install as /etc/caddy/Caddyfile.
+# HTTPS on 443 only: the certificate comes by TLS-ALPN-01 on 443 itself, so port 80 stays closed. Only /mods/* goes to
+# the service on 127.0.0.1:8095; everything else is 404. No access log (it would hold players' addresses).
+{
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+		max_header_size 16KB
+		timeouts {
+			read_header 10s
+			read_body 10s
+			write 30s
+			idle 2m
+		}
+	}
+}
+
+oylobby.jasicek.net {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+
+	# A declared body of 1000 bytes or more is refused here with 413 (the service's own cap is 512 bytes); a longer
+	# body without Content-Length hits max_size below and gets 502.
+	@too_large header_regexp Content-Length ^[0-9]{4,}$
+	handle @too_large {
+		respond 413
+	}
+
+	handle /mods/* {
+		request_body {
+			max_size 1KB
+		}
+		reverse_proxy 127.0.0.1:8095 {
+			header_down -Server
+			# Caddy reads the whole body (at most 1 KB, above) before passing it on, so the service gets complete
+			# requests. Caddy 2.6 of Ubuntu 24.04; from Caddy 2.7 on this is written "request_buffers 2KB".
+			buffer_requests
+		}
+	}
+
+	handle {
+		respond 404
+	}
+}

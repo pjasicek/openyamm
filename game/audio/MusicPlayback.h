@@ -9,4 +9,13 @@ struct MusicPlayback
     bool repeat = true;
     float repeatGapSeconds = 0.0f;
 };
+
+// What the music decoder accepts. The game's own tracks are probed (MP3, and a WAV in the tests); a content mod's track
+// is read by FFmpeg's MP3 demuxer and MP3 decoder only, so a mod's file reaches no other parser
+// (devdocs/modding/AUDIO.md, tests/fuzz/FuzzMusic.cpp).
+enum class MusicContainer
+{
+    Probe,
+    Mp3,
+};
 }

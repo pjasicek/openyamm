@@ -1,0 +1,15 @@
+format: 2
+id: fc_cellar
+name: First change, the cellar
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+worlds: [mm6]
+idRanges:
+  maps: {begin: 9601, end: 9601}
+tables:
+  - {table: map_stats, append: tables/new_maps.yml}
+  - {table: bolster_maps, append: tables/bolster_maps.yml}
+  - {table: map_stats, patch: tables/town.yml}
+maps:
+  - {world: mm6, file: fc_cellar.blv, kind: new}

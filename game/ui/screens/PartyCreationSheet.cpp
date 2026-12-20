@@ -238,7 +238,7 @@ const std::vector<CreationSkillGroup> &creationSkillGroups()
 {
     static const std::vector<CreationSkillGroup> Groups = {
         {std::string(Engine::trNoop("Weapons")),
-         {"Staff", "Sword", "Dagger", "Axe", "Spear", "Bow", "Throwing", "Mace", "Blaster", "Unarmed"}},
+         {"Staff", "Sword", "Dagger", "Axe", "Spear", "Bow", "Throwing", "Mace", "Unarmed"}},
         {std::string(Engine::trNoop("Armour")),
          {"Shield", "LeatherArmor", "ChainArmor", "PlateArmor", "Dodging", "Cover", "Retaliation", "ManaShield"}},
         {std::string(Engine::trNoop("Magic")),

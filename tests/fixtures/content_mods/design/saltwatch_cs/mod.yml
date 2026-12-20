@@ -1,0 +1,6 @@
+format: 2
+id: saltwatch_cs
+name: Saltwatch Čeština
+version: "1.0.0"
+api: "1.0"
+translation_for: saltwatch

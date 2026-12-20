@@ -8,6 +8,7 @@
 #include "game/maps/SaveGame.h"
 #include "game/outdoor/OutdoorMovementController.h"
 #include "game/outdoor/OutdoorWorldRuntime.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <array>
@@ -107,7 +108,7 @@ TEST_CASE("New Sorpigal temple braziers toggle and retain their light state acro
     save.hasIndoorSceneState = true;
     save.indoorScene = scene.snapshot();
     save.indoorSceneStates[save.mapFileName] = save.indoorScene;
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_temple_brazier.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_temple_brazier.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error.c_str());
     const auto restored = loadGameDataFromPath(path, error);
@@ -247,7 +248,7 @@ TEST_CASE("Ironfist Temple of Baa gold bags clear rewards and collision across s
     save.hasIndoorSceneState = true;
     save.indoorScene = scene.snapshot();
     save.indoorSceneStates[save.mapFileName] = save.indoorScene;
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_baa_gold_bags.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_baa_gold_bags.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error.c_str());
     const std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);

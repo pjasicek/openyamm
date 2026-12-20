@@ -2,6 +2,7 @@
 
 #include "engine/Localization.h"
 #include "engine/scripting/LuaStateOwner.h"
+#include "game/events/ModLuaSandbox.h"
 
 #include <algorithm>
 #include <atomic>
@@ -57,6 +58,15 @@ void registerMetadataBindings(lua_State *pLuaState)
                           return 1;
                       });
     lua_setglobal(pLuaState, "tr");
+
+    // _ModText(owner, context, english) gives back its English the same way.
+    lua_pushcfunction(pLuaState, [](lua_State *pState) -> int
+                      {
+                          luaL_checkstring(pState, 3);
+                          lua_settop(pState, 3);
+                          return 1;
+                      });
+    lua_setglobal(pLuaState, "_ModText");
 }
 
 bool pushEvtSubtable(lua_State *pLuaState, const char *pFieldName)
@@ -754,6 +764,7 @@ bool ScriptedEventProgram::populateMetadataFromLua(
     program.m_hints = readStringMapFromField(pLuaState, -1, "hint");
     program.m_learnedEffects = readLearnedEffects(pLuaState, -1);
     program.m_summaries = readStringMapFromField(pLuaState, -1, "title");
+    program.m_eventOwners = readStringMapFromField(pLuaState, -1, "owners");
 
     if (program.m_summaries.empty())
     {
@@ -795,7 +806,7 @@ std::optional<ScriptedEventProgram> ScriptedEventProgram::loadFromLuaText(
         return std::nullopt;
     }
 
-    lua.openApprovedLibraries();
+    lua.openEventLibraries();
     registerMetadataBindings(lua.state());
 
     std::optional<std::string> runtimeError;
@@ -820,6 +831,81 @@ std::optional<ScriptedEventProgram> ScriptedEventProgram::loadFromLuaText(
     return program;
 }
 
+std::optional<ScriptedEventProgram> ScriptedEventProgram::loadFromLuaText(
+    const std::string &luaSourceText,
+    const std::string &luaSourceName,
+    ScriptedEventScope scope,
+    const std::vector<ModLuaChunk> &modChunks,
+    std::string &error,
+    std::vector<std::string> &modErrors)
+{
+    if (modChunks.empty())
+    {
+        return loadFromLuaText(luaSourceText, luaSourceName, scope, error);
+    }
+
+    // A mod's script that fails may have registered part of itself first: the program is read again without it, so
+    // nothing of a left-out script stays.
+    std::vector<ModLuaChunk> chunks = modChunks;
+
+    while (true)
+    {
+        error.clear();
+        Engine::LuaStateOwner lua = {};
+
+        if (!lua.isValid())
+        {
+            error = "lua state unavailable";
+            return std::nullopt;
+        }
+
+        lua.openEventLibraries();
+        registerMetadataBindings(lua.state());
+        std::optional<std::string> runtimeError;
+
+        if (!lua.runChunk(luaSourceText, luaSourceName, runtimeError))
+        {
+            error = runtimeError.value_or("failed to execute lua chunk");
+            return std::nullopt;
+        }
+
+        // After `lua`, so it is gone before the state closes.
+        ModLuaSandbox sandbox(lua);
+        std::optional<size_t> failed;
+
+        for (size_t index = 0; index < chunks.size() && !failed; ++index)
+        {
+            std::string chunkError;
+
+            if (!sandbox.runChunk(chunks[index], scope, chunkError))
+            {
+                modErrors.push_back("Mod " + chunks[index].owner->modId + ": " + chunkError);
+                failed = index;
+            }
+        }
+
+        if (failed)
+        {
+            chunks.erase(chunks.begin() + static_cast<std::ptrdiff_t>(*failed));
+            continue;
+        }
+
+        ScriptedEventProgram program = {};
+        program.m_luaSourceText = luaSourceText;
+        program.m_luaSourceName = luaSourceName;
+        program.m_modChunks = std::move(chunks);
+        program.m_cacheId = NextScriptedEventProgramCacheId.fetch_add(1, std::memory_order_relaxed);
+        program.m_scope = scope;
+
+        if (!populateMetadataFromLua(lua.state(), scope, program, error))
+        {
+            return std::nullopt;
+        }
+
+        return program;
+    }
+}
+
 const std::optional<std::string> &ScriptedEventProgram::luaSourceText() const
 {
     return m_luaSourceText;
@@ -828,6 +914,17 @@ const std::optional<std::string> &ScriptedEventProgram::luaSourceText() const
 const std::optional<std::string> &ScriptedEventProgram::luaSourceName() const
 {
     return m_luaSourceName;
+}
+
+const std::vector<ModLuaChunk> &ScriptedEventProgram::modChunks() const
+{
+    return m_modChunks;
+}
+
+std::string ScriptedEventProgram::eventOwner(uint16_t eventId) const
+{
+    const auto iterator = m_eventOwners.find(eventId);
+    return iterator != m_eventOwners.end() ? iterator->second : std::string();
 }
 
 uint64_t ScriptedEventProgram::cacheId() const
@@ -927,11 +1024,18 @@ bool ScriptedEventProgram::isHintOnlyEvent(uint16_t eventId) const
 std::optional<std::string> ScriptedEventProgram::getHint(uint16_t eventId) const
 {
     const auto iterator = m_hints.find(eventId);
-    return iterator != m_hints.end() ? std::optional<std::string>(localizedText(iterator->second)) : std::nullopt;
+    return iterator != m_hints.end() ? std::optional<std::string>(localizedText(eventId, iterator->second))
+                                     : std::nullopt;
 }
 
-std::string ScriptedEventProgram::localizedText(const std::string &english) const
+std::string ScriptedEventProgram::localizedText(uint16_t eventId, const std::string &english) const
 {
+    // A mod's event speaks through the mod's own catalogue, never the game's (MOD_LUA_API.md "As built").
+    if (const auto owner = m_eventOwners.find(eventId); owner != m_eventOwners.end())
+    {
+        return Engine::localizeOwned(english, owner->second, "");
+    }
+
     // A map's script ("@events/maps/oute3.lua") has its own translations first; the global script has none.
     return Engine::localize(english, m_scope == ScriptedEventScope::Map && m_luaSourceName
                                          ? Engine::mapTextContext(*m_luaSourceName)
@@ -947,13 +1051,14 @@ std::optional<ScriptedEventProgram::LearnedEffect> ScriptedEventProgram::learned
         return std::nullopt;
     }
 
-    return LearnedEffect{iterator->second.autonoteId, localizedText(iterator->second.effect)};
+    return LearnedEffect{iterator->second.autonoteId, localizedText(eventId, iterator->second.effect)};
 }
 
 std::optional<std::string> ScriptedEventProgram::summarizeEvent(uint16_t eventId) const
 {
     const auto iterator = m_summaries.find(eventId);
-    return iterator != m_summaries.end() ? std::optional<std::string>(localizedText(iterator->second)) : std::nullopt;
+    return iterator != m_summaries.end() ? std::optional<std::string>(localizedText(eventId, iterator->second))
+                                         : std::nullopt;
 }
 
 std::vector<uint32_t> ScriptedEventProgram::getOpenedChestIds(uint16_t eventId) const
@@ -982,7 +1087,7 @@ std::optional<ScriptedEventProgram::ContextActionMetadata> ScriptedEventProgram:
 
     if (metadata.targetName)
     {
-        metadata.targetName = localizedText(*metadata.targetName);
+        metadata.targetName = localizedText(eventId, *metadata.targetName);
     }
 
     return metadata;

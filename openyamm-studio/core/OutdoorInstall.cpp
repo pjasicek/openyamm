@@ -314,22 +314,6 @@ constexpr size_t BolsterColumnSnow = 11;
 constexpr size_t BolsterColumnCount = 12;
 constexpr size_t MapStatsColumnFile = 2;
 
-// The continent of a world's own maps: its row of continent_settings.txt.
-int continentOfWorld(const std::string &world)
-{
-    static const std::pair<const char *, int> Continents[] = {{"mm8", 1}, {"mm7", 2}, {"mm6", 3}, {"mm9", 5}};
-
-    for (const std::pair<const char *, int> &entry : Continents)
-    {
-        if (world == entry.first)
-        {
-            return entry.second;
-        }
-    }
-
-    return 0;
-}
-
 std::vector<std::vector<std::string>> tableRowsOf(const std::string &text)
 {
     std::vector<std::vector<std::string>> rows;
@@ -357,6 +341,21 @@ std::vector<std::vector<std::string>> tableRowsOf(const std::string &text)
 
     return rows;
 }
+}
+
+int worldContinent(const std::string &world)
+{
+    static const std::pair<const char *, int> Continents[] = {{"mm8", 1}, {"mm7", 2}, {"mm6", 3}, {"mm9", 5}};
+
+    for (const std::pair<const char *, int> &entry : Continents)
+    {
+        if (world == entry.first)
+        {
+            return entry.second;
+        }
+    }
+
+    return 0;
 }
 
 // map_stats.bolster in the table's words: the game's kinds (game/gameplay/GameplayBolsterRuntime.cpp: "0" none,
@@ -397,7 +396,7 @@ OutdoorWeatherRow outdoorWeatherRow(const Project &project)
     row.reference = lower(textOf(stats, "reference"));
     row.bolster = bolsterWord(textOf(stats, "bolster"));
     row.continent = childOf(stats, "continent").IsDefined() ? stats["continent"].as<int>(0)
-        : continentOfWorld(textOf(card, "world"));
+        : worldContinent(textOf(card, "world"));
     row.continentGiven = childOf(stats, "continent").IsDefined();
 
     if (!outdoor)

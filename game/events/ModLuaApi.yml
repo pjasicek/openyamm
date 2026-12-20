@@ -1,0 +1,155 @@
+# The Lua a content mod's script may call: the mod Lua API (devdocs/plans/MOD_LUA_API.md "As built"). The one list of
+# it: the game builds each mod's environment from it and refuses everything else, `oymap event-functions --mod` and
+# `oymap script-reference` print it, and `oymap mod check` reads a mod's scripts against it.
+# cmake/EmbedModLuaApi.cmake embeds this file in the game and in Map Studio (game/events/ModLuaApi.h reads it).
+#
+# A mod's script (its new maps' maps/<stem>.lua and the files mod.yml `scripts:` names) runs in an environment of its
+# own: the names below and the Lua library subset in `library`, its own globals, nothing of the game's or another mod's.
+#
+# Entry fields:
+#   name       the name a script calls (`evt.StatusText`, `RegisterEvent`, `mod.on`, `DoorAction`)
+#   kind       register: records a handler; only at the script's top level (registering acts on nothing)
+#              action:   changes the game; only in a handler, never in a predicate (RegisterCanShowTopic)
+#              draw:     draws the event dice; as an action
+#              query:    reads the game; in handlers and predicates
+#              pure:     computes from its arguments and the mod's own declarations; anywhere
+#              text:     a display text in the interface language, through the mod's own catalogue; anywhere
+#              value:    a read-only constant
+#   scope      map or global: the scripts that may call it (map: a new map's own script and map-bound `scripts:`;
+#              global: the other `scripts:`); both when left out
+#   args, result, doc   the reference (square brackets mark optional arguments)
+#   since      the API version that added it; stability: stable or stable-ish (MOD_LUA_API.md "What to promise")
+#   impl       the game's function or value behind it, when that is not `name`
+#   queued     counts against the handler's queue cap (messages, sounds, spells, spawns, items)
+#   owned, owned_arg   argument owned_arg is a number of that id domain the mod must own: its own range, a required
+#              mod's, or (qbits) one mod.yml `writes_qbits` names with a reason
+#   selector   argument N is a variable selector the call changes: MapVar(n), a party variable (Gold, HP, ...), or a
+#              QBit, award or autonote the mod owns; the journal's other selectors are refused
+#   event, events   argument `event` is an event number no script has taken yet in that table (map, global,
+#              CanShowTopic); global and CanShowTopic numbers are the mod's own npc_topics
+#   handler    argument N is a function the call registers, run as the mod's handler (predicate: as a predicate)
+#   handler_nil  the handler may be nil: an event with a hover text and nothing to run
+#   text       argument N, a string, is shown in the interface language through the mod's own catalogue
+#   owner      the game's function receives the calling mod's id first
+#   own_map    only in the script of a map the mod itself adds
+#   spread     a value table whose every key is a name of its own (the party variables)
+api: "1.0"
+# Optional features a script can test with mod.supports(feature, revision): the highest revision this game has.
+# A change a script may depend on raises its feature's revision, or adds a feature at revision 1; `since` stays the
+# API version. Revisions: observers 2 adds map_enter's `cause`; questions 1 is evt.AskQuestion; player_bits 1 is
+# PlayerBit, IsPlayerBitSet, SetPlayerBit and ClearPlayerBit.
+features:
+  - {name: observers, revision: 2}
+  - {name: aliases, revision: 1}
+  - {name: questions, revision: 1}
+  - {name: player_bits, revision: 1}
+library: [assert, error, ipairs, next, pairs, pcall, select, tonumber, tostring, type, xpcall, string, table, math]
+entries:
+  # Registration (the script's top level).
+  - {name: RegisterEvent, kind: register, scope: map, args: "event, title, handler or nil[, hint]", since: "1.0", stability: stable, event: 1, events: map, handler: 3, handler_nil: true, owner: true, impl: __modapi.registerEvent, doc: "An interaction on this map (a face, decoration, sprite or entrance bound to the event number). title and hint are shown on hover, through the mod's catalogue."}
+  - {name: RegisterGlobalEvent, kind: register, scope: global, args: "event, title, handler or nil[, hint]", since: "1.0", stability: stable, event: 1, events: global, handler: 3, handler_nil: true, owner: true, impl: __modapi.registerGlobalEvent, doc: "A global event: an NPC topic of the mod's own npc_topics range, run on every map."}
+  - {name: RegisterCanShowTopic, kind: register, scope: global, args: "topic, predicate", since: "1.0", stability: stable, event: 1, events: CanShowTopic, handler: 2, predicate: true, doc: "Whether a topic of the mod's npc_topics range shows. The predicate only reads (query calls): an action, a message or a dice draw in it is an error, which hides the topic."}
+  - {name: SetMapMetadata, kind: register, scope: map, args: "{onLoad, onLeave, openedChestIds, timers, contextActions, levitateTrapEvents}", since: "1.0", stability: stable-ish, own_map: true, impl: __modapi.setMapMetadata, doc: "What Map Studio writes at the top of a map's script: the events run on load and on leave, the chests events open, timers, context actions. Merged with the map's other metadata; other keys are refused."}
+  - {name: mod.on, kind: register, args: "event, filter, handler", since: "1.0", stability: stable, handler: 3, owner: true, impl: __modapi.on, doc: "An observer. event: map_enter, map_leave, monster_killed, dialogue_topic or time_of_day. filter: a table whose every field must equal the payload's ({} for all); time_of_day takes {hour = 0-23[, minute = 0-59]}. Observers run after the game's own handlers, global scripts' before map scripts', and within each in the order of the enabled mods and of registration. Payloads: map_enter {map, cause}, cause new_game (a new game's first map), travel (any other arrival: a map move, a spell, a defeat's waking) or load (a saved game loaded), from feature observers 2; map_leave {map}; monster_killed {map, monster, actor, group, byParty}; dialogue_topic {map, topic}; time_of_day {map, hour, minute}."}
+  # Text.
+  - {name: tr, kind: text, args: "text[, {name = value, ...}]", result: string, since: "1.0", stability: stable, text: 1, doc: "One sentence in the interface language through the mod's own catalogue (its context-free entry), its {placeholders} filled from the table."}
+  - {name: _ModText, kind: text, args: "mod, context, text", result: string, since: "1.0", stability: stable, owner: true, impl: __modapi.modText, doc: "A text of the mod's own records by its translation context (item:14002.name). mod must be the calling mod."}
+  # Messages.
+  - {name: evt.StatusText, kind: action, args: "text[, seconds]", since: "1.0", stability: stable, queued: true, text: 1, doc: "A status line, 2 seconds unless given."}
+  - {name: evt.SimpleMessage, kind: action, args: "text", since: "1.0", stability: stable, queued: true, text: 1, doc: "A message window the player closes."}
+  - {name: evt.SetMessage, kind: action, args: "text", since: "1.0", stability: stable-ish, queued: true, text: 1, doc: "The text of the dialogue the event runs in."}
+  - {name: evt.AskChoiceWithAnswerSteps, kind: action, args: "event, fallbackStep, question, {{text, step}, ...}", since: "1.0", stability: stable-ish, queued: true, text: 3, doc: "Answer buttons; a click runs the handler again with that answer's step as its argument."}
+  - {name: evt.AskQuestion, kind: action, args: "event, wrongStep, 0, rightStep, question, {answer, ...}", since: "1.0", stability: stable-ish, queued: true, text: 5, doc: "A typed answer (feature questions 1): the handler runs again with rightStep as its argument when the answer is one of the answers (as written, without regard to case), else with wrongStep. The question goes through the mod's catalogue; the answers do not."}
+  # Map-local actions on the script's own map.
+  - {name: evt.SetDoorState, kind: action, args: "door, action", since: "1.0", stability: stable, doc: "DoorAction.Open, Close or Trigger."}
+  - {name: evt.GetDoorState, kind: query, args: "door", result: "state or nil", since: "1.0", stability: stable, doc: "Open 0, closing 1, closed 2, opening 3."}
+  - {name: evt.SpinMover, kind: action, args: "door, action", since: "1.0", stability: stable-ish, doc: "A rotating mover: on, off, toggle, reverse."}
+  - {name: evt.OpenChest, kind: action, args: "chest", since: "1.0", stability: stable-ish, doc: "Opens a chest of this map; a chest that stays shut (trapped, locked) ends the handler."}
+  - {name: evt.SetLight, kind: action, args: "light, on", since: "1.0", stability: stable, doc: "Switches a light group of this map."}
+  - {name: evt.SetTexture, kind: action, args: "face[, texture]", since: "1.0", stability: stable-ish, doc: "Retextures a face cog of this map; no texture restores it."}
+  - {name: evt.SetFacetBit, kind: action, args: "face, bit, on", since: "1.0", stability: stable-ish, doc: "A face attribute (FacetBits, FaceAttribute) of a face cog."}
+  - {name: evt.SetSprite, kind: action, args: "cog, visible[, sprite]", since: "1.0", stability: stable-ish, doc: "Shows, hides or changes the decorations of a cog."}
+  - {name: evt.CameraShake, kind: action, args: "strength, seconds[, x, y, z, inner, outer]", since: "1.0", stability: stable, queued: true, doc: "Shakes the view."}
+  - {name: evt.PlaySound, kind: action, args: "sound[, x, y]", since: "1.0", stability: stable, queued: true, doc: "A sound by number; the mod's own sounds are in its sounds range."}
+  - {name: evt.PlayCinematic, kind: action, args: "name[, doneEvent]", since: "1.0", stability: stable, queued: true, doc: "A cinematic of this map's cinematics file."}
+  - {name: evt.IsDestructibleDestroyed, kind: query, args: "id", result: boolean, since: "1.0", stability: stable, doc: "Whether a destructible of this map is destroyed."}
+  - {name: evt.DamageDestructible, kind: action, args: "id, amount", result: boolean, since: "1.0", stability: stable, doc: "Damages a destructible."}
+  - {name: evt.DestroyDestructible, kind: action, args: "id", result: boolean, since: "1.0", stability: stable, doc: "Destroys a destructible."}
+  - {name: evt.SetDestructibleDamage, kind: action, args: "id, enabled", result: boolean, since: "1.0", stability: stable, doc: "Whether a destructible takes damage."}
+  # Monsters on the map.
+  - {name: evt.CheckMonstersKilled, kind: query, args: "check, id, count, invisibleAsDead", result: boolean, since: "1.0", stability: stable-ish, doc: "ActorKillCheck.Any, Group, MonsterId or ActorIdOe; count 0 means all of them."}
+  - {name: evt.SummonMonsters, kind: action, args: "slot, level, count, x, y, z, group, nameId", since: "1.0", stability: stable-ish, queued: true, doc: "Monsters of the map's encounter slot."}
+  - {name: evt.WakeGroup, kind: action, args: "group", result: boolean, since: "1.0", stability: stable-ish, doc: "Wakes a dormant group."}
+  - {name: evt.SetMonGroupBit, kind: action, args: "group, bit, on", since: "1.0", stability: stable-ish, doc: "A MonsterBits flag of a group (Invisible, Hostile, ...)."}
+  - {name: evt.SetMonsterRelation, kind: action, args: "left, right, relation", since: "1.0", stability: stable-ish, doc: "This map's relation between two monster ids (0 the party) or {group = n}."}
+  - {name: evt.CastSpell, kind: action, args: "spell, mastery, skill, x1, y1, z1, x2, y2, z2", since: "1.0", stability: stable-ish, queued: true, doc: "An event spell between two points."}
+  # Travel and houses.
+  - {name: evt.MoveToMap, kind: action, args: "x, y, z, yaw, ..., mapFile", since: "1.0", stability: stable-ish, doc: "Moves the party, on this map or to another (the legacy travel tuple)."}
+  - {name: evt.EnterHouse, kind: action, args: "house", since: "1.0", stability: stable, doc: "Enters a house: the mod's own, a required mod's or the game's."}
+  # The party.
+  - {name: evt.DamagePlayer, kind: action, args: "who, damageType, amount", since: "1.0", stability: stable-ish, doc: "Players.Current or All; const.Damage types."}
+  - {name: evt.ForPlayer, kind: action, args: "who", since: "1.0", stability: stable-ish, doc: "The members the next calls act on: Players.All, Current or Player0-Player5."}
+  - {name: evt.GiveItem, kind: action, args: "item | level, kind[, item]", since: "1.0", stability: stable-ish, queued: true, doc: "An item to the party, by number or a random one of a treasure level and kind."}
+  - {name: RemoveItem, kind: action, args: "item", since: "1.0", stability: stable-ish, doc: "Takes one of the item from the party."}
+  - {name: HasItem, kind: query, args: "item", result: boolean, since: "1.0", stability: stable-ish, doc: "Whether the selected members carry the item."}
+  - {name: evt.HasItemAnywhere, kind: query, args: "item", result: boolean, since: "1.0", stability: stable, doc: "The party's packs, equipment and the held item."}
+  - {name: evt.HasEverOwnedItem, kind: query, args: "item", result: boolean, since: "1.0", stability: stable, doc: "Whether the party ever had the item."}
+  - {name: evt.CheckItemsCount, kind: query, args: "item, count", result: boolean, since: "1.0", stability: stable-ish, doc: "At least count of the item in the party."}
+  - {name: evt.GetPartyMemberCount, kind: query, result: integer, since: "1.0", stability: stable, doc: "The party's size."}
+  - {name: evt.GetCurrentPlayerIndex, kind: query, result: "slot or -1", since: "1.0", stability: stable, doc: "The active member's slot, from 0."}
+  - {name: evt.GetPartyMemberName, kind: query, args: "slot", result: "string or nil", since: "1.0", stability: stable, doc: "A member's name."}
+  - {name: evt.GetPlayerClass, kind: query, args: "slot", result: "class or -1", since: "1.0", stability: stable, doc: "A member's class number."}
+  - {name: evt.GetPlayerClassName, kind: query, args: "slot", result: string, since: "1.0", stability: stable, doc: "A member's class key."}
+  - {name: evt.GetPlayerSkill, kind: query, args: "slot, skill", result: "level, mastery", since: "1.0", stability: stable, doc: "A member's base skill level and mastery 0-4."}
+  - {name: PartyMembers, kind: query, result: "{slot, ...}", since: "1.0", stability: stable, doc: "The members' slots, from 0."}
+  - {name: evt.GetPartyPosition, kind: query, result: "x, y, z", since: "1.0", stability: stable, doc: "The party's position on the map."}
+  - {name: evt.IsTurnBased, kind: query, result: boolean, since: "1.0", stability: stable, doc: "Turn-based combat on."}
+  # Time and the map.
+  - {name: evt.CurrentGameMinutes, kind: query, result: integer, since: "1.0", stability: stable, doc: "Whole game minutes since the start."}
+  - {name: evt.CheckSeason, kind: query, args: "season", result: boolean, since: "1.0", stability: stable, doc: "Spring 0, summer 1, autumn 2, winter 3."}
+  - {name: evt.GetCurrentMapName, kind: query, result: string, since: "1.0", stability: stable-ish, doc: "The map's file name (out09.odm)."}
+  - {name: evt.RandomBetween, kind: draw, args: "low, high", result: integer, since: "1.0", stability: stable, doc: "An inclusive event dice draw."}
+  # QBits, awards, autonotes.
+  - {name: evt.HasQuestBit, kind: query, args: "qbit", result: boolean, since: "1.0", stability: stable, doc: "Any QBit, the game's included."}
+  - {name: evt.SetQuestBit, kind: action, args: "qbit", since: "1.0", stability: stable, owned: qbits, owned_arg: 1, doc: "Sets a QBit of the mod's range, a required mod's or one mod.yml writes_qbits names, with the journal's feedback."}
+  - {name: evt.ClearQuestBit, kind: action, args: "qbit", since: "1.0", stability: stable, owned: qbits, owned_arg: 1, doc: "Clears such a QBit."}
+  - {name: HasAward, kind: query, args: "award", result: boolean, since: "1.0", stability: stable, doc: "Whether the selected members have the award."}
+  - {name: SetAward, kind: action, args: "award", since: "1.0", stability: stable, owned: awards, owned_arg: 1, doc: "Gives the selected members an award of the mod's awards range."}
+  - {name: ClearAward, kind: action, args: "award", since: "1.0", stability: stable, owned: awards, owned_arg: 1, doc: "Takes such an award away."}
+  - {name: IsAutonoteSet, kind: query, args: "note", result: boolean, since: "1.0", stability: stable, doc: "Whether the party has the autonote."}
+  - {name: SetAutonote, kind: action, args: "note", since: "1.0", stability: stable, owned: autonotes, owned_arg: 1, doc: "Records an autonote of the mod's autonotes range."}
+  - {name: ClearAutonote, kind: action, args: "note", since: "1.0", stability: stable, owned: autonotes, owned_arg: 1, doc: "Removes such an autonote."}
+  # Player bits: one bit per party member ("once for each character"), feature player_bits 1.
+  - {name: PlayerBit, kind: pure, args: "bit", result: selector, since: "1.0", stability: stable-ish, doc: "Player bit n as the three calls below take it (they take the bare number too)."}
+  - {name: IsPlayerBitSet, kind: query, args: "bit", result: boolean, since: "1.0", stability: stable-ish, doc: "Whether the selected member (evt.ForPlayer; the one who acts by default) has the bit: any bit, the game's included."}
+  - {name: SetPlayerBit, kind: action, args: "bit", since: "1.0", stability: stable-ish, owned: player_bits, owned_arg: 1, doc: "Sets a bit of the mod's idRanges player_bits (or a required mod's) on the selected members."}
+  - {name: ClearPlayerBit, kind: action, args: "bit", since: "1.0", stability: stable-ish, owned: player_bits, owned_arg: 1, doc: "Clears such a bit on the selected members."}
+  # Saved integers.
+  - {name: evt.GetMapVar, kind: query, args: "name[, default]", result: integer, since: "1.0", stability: stable, doc: "A named integer of this map, shared by every script on it (mod.mapGet for the mod's own)."}
+  - {name: evt.SetMapVar, kind: action, args: "name, value", since: "1.0", stability: stable, doc: "Stores a named integer of this map."}
+  - {name: mod.get, kind: query, args: "key[, default]", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.get, doc: "A saved integer of the mod's own, for the whole game."}
+  - {name: mod.set, kind: action, args: "key, value", since: "1.0", stability: stable, owner: true, impl: __modapi.set, doc: "Stores a saved integer of the mod's own."}
+  - {name: mod.mapGet, kind: query, args: "key[, default]", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.mapGet, doc: "A saved integer of the mod's own on this map."}
+  - {name: mod.mapSet, kind: action, args: "key, value", since: "1.0", stability: stable, owner: true, impl: __modapi.mapSet, doc: "Stores a saved integer of the mod's own on this map."}
+  # The variables of a map's events, as Map Studio writes them.
+  - {name: MapVar, kind: pure, args: "n", result: selector, since: "1.0", stability: stable-ish, doc: "This map's numbered variable n (0-74), for IsAtLeast, SetValue, AddValue and SubtractValue."}
+  - {name: IsAtLeast, kind: query, args: "selector, value", result: boolean, since: "1.0", stability: stable-ish, doc: "Whether a variable (MapVar(n), Gold, HP, a skill, ...) is at least value; a flag variable, whether it is set."}
+  - {name: SetValue, kind: action, args: "selector, value", since: "1.0", stability: stable-ish, selector: 1, doc: "Sets a variable."}
+  - {name: AddValue, kind: action, args: "selector, value", since: "1.0", stability: stable-ish, selector: 1, doc: "Adds to a variable."}
+  - {name: SubtractValue, kind: action, args: "selector, value", since: "1.0", stability: stable-ish, selector: 1, doc: "Subtracts from a variable."}
+  # Names: the mod's aliases (mod.yml `aliases`) and features.
+  - {name: mod.ref, kind: pure, args: "domain, name", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.ref, doc: "The number mod.yml `aliases` gives a name in an id domain (items, qbits, npcs, houses, ...); \"<mod>:<name>\" reads a required mod's. An unknown name is an error."}
+  - {name: mod.item, kind: pure, args: "name", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.item, doc: "mod.ref(\"items\", name)."}
+  - {name: mod.qbit, kind: pure, args: "name", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.qbit, doc: "mod.ref(\"qbits\", name)."}
+  - {name: mod.npc, kind: pure, args: "name", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.npc, doc: "mod.ref(\"npcs\", name)."}
+  - {name: mod.id, kind: pure, result: string, since: "1.0", stability: stable, owner: true, impl: __modapi.id, doc: "The mod's id."}
+  - {name: mod.supports, kind: pure, args: "feature[, revision]", result: boolean, since: "1.0", stability: stable, impl: __modapi.supports, doc: "Whether this game has an optional feature (the contract's `features`) at that revision or a later one."}
+  # Constants.
+  - {name: DoorAction, kind: value, since: "1.0", stability: stable, doc: "Open, Close, Trigger."}
+  - {name: Players, kind: value, since: "1.0", stability: stable-ish, doc: "Player0-Player5, All, Current."}
+  - {name: ActorKillCheck, kind: value, since: "1.0", stability: stable-ish, doc: "Any, Group, MonsterId, ActorIdOe, UniqueNameId, Hostile."}
+  - {name: FacetBits, kind: value, since: "1.0", stability: stable-ish, doc: "Face flags for evt.SetFacetBit."}
+  - {name: FaceAttribute, kind: value, since: "1.0", stability: stable-ish, doc: "Face attributes for evt.SetFacetBit."}
+  - {name: MonsterBits, kind: value, since: "1.0", stability: stable-ish, doc: "Monster flags for evt.SetMonGroupBit."}
+  - {name: const, kind: value, since: "1.0", stability: stable-ish, doc: "const.Damage and the game scripts' other constant tables."}
+  - {name: Variables, kind: value, spread: true, since: "1.0", stability: stable-ish, impl: __modapi.variables, doc: "Not a name of its own: each party variable (Gold, Food, HP, SP, Experience, the stats, skills and conditions) is a global, one selector each, for IsAtLeast, SetValue, AddValue and SubtractValue. QBits, awards, autonotes, inventory and the journal's other selectors are not among them."}

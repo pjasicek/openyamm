@@ -1,5 +1,6 @@
 #pragma once
 
+#include "game/events/ModLuaApi.h"
 #include "game/events/ScriptedEventTimer.h"
 
 #include <array>
@@ -68,9 +69,24 @@ public:
         const std::string &luaSourceName,
         ScriptedEventScope scope,
         std::string &error);
+    // The game's program text, then content mods' scripts, each in its mod's environment (ModLuaSandbox), in the
+    // order given (the enabled order). A mod's script that fails (a syntax error, a refused call at its top level)
+    // is left out of the program, its problem added to modErrors as "Mod <mod>: <file>:<line>: <message>"; the
+    // game's text failing fails the load.
+    static std::optional<ScriptedEventProgram> loadFromLuaText(
+        const std::string &luaSourceText,
+        const std::string &luaSourceName,
+        ScriptedEventScope scope,
+        const std::vector<ModLuaChunk> &modChunks,
+        std::string &error,
+        std::vector<std::string> &modErrors);
 
     const std::optional<std::string> &luaSourceText() const;
     const std::optional<std::string> &luaSourceName() const;
+    // The content mods' scripts that run after the program's text (they all loaded).
+    const std::vector<ModLuaChunk> &modChunks() const;
+    // The mod that registered the event, or empty for the game's.
+    std::string eventOwner(uint16_t eventId) const;
     uint64_t cacheId() const;
     ScriptedEventScope scope() const;
     const std::vector<uint16_t> &eventIds() const;
@@ -98,8 +114,9 @@ public:
     const std::vector<QuestHandIn> *questHandIns(uint16_t eventId) const;
 
 private:
-    // A title, hint or target name in the interface language (devdocs/LOCALIZATION.md).
-    std::string localizedText(const std::string &english) const;
+    // A title, hint or target name of an event in the interface language (devdocs/LOCALIZATION.md): a mod's event
+    // through the mod's own catalogue.
+    std::string localizedText(uint16_t eventId, const std::string &english) const;
     static bool populateMetadataFromLua(
         lua_State *pLuaState,
         ScriptedEventScope scope,
@@ -108,6 +125,8 @@ private:
 
     std::optional<std::string> m_luaSourceText;
     std::optional<std::string> m_luaSourceName;
+    std::vector<ModLuaChunk> m_modChunks;
+    std::unordered_map<uint16_t, std::string> m_eventOwners;
     uint64_t m_cacheId = 0;
     ScriptedEventScope m_scope = ScriptedEventScope::Map;
     std::vector<uint16_t> m_eventIds;

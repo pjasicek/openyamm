@@ -1,0 +1,8 @@
+- id: warden_bounty
+  journal: Bring the Warden's Seal from the cellar chest to Andover Potbello in New Sorpigal.
+  bits: [warden_defeated, paid]
+  requires: [warden_defeated]
+  forbids: [paid]
+  consume: [{item: warden_seal, quantity: 1}]
+  reward: {item: tide_ring}
+  set: [paid]

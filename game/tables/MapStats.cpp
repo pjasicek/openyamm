@@ -736,7 +736,8 @@ bool MapStats::loadFromRows(const std::vector<std::vector<std::string>> &rows, c
     return true;
 }
 
-bool MapStats::applyMergedBolsterMaps(const MergedBolsterMapTable &bolsterMaps)
+bool MapStats::applyMergedBolsterMaps(const MergedBolsterMapTable &bolsterMaps,
+    const std::unordered_map<uint32_t, uint32_t> &derivedContinents)
 {
     for (MapStatsEntry &entry : m_entries)
     {
@@ -745,6 +746,11 @@ bool MapStats::applyMergedBolsterMaps(const MergedBolsterMapTable &bolsterMaps)
         if (pBolsterMap != nullptr && pBolsterMap->continent != 0)
         {
             entry.mergedContinentId = pBolsterMap->continent;
+        }
+        else if (const auto derived = derivedContinents.find(static_cast<uint32_t>(entry.id));
+                 derived != derivedContinents.end())
+        {
+            entry.mergedContinentId = derived->second;
         }
     }
 
@@ -1182,6 +1188,19 @@ const MapStatsEntry *MapStats::findById(uint32_t id) const
     }
 
     return nullptr;
+}
+
+bool MapStats::setContentOwner(const std::string &fileName, const std::string &modId)
+{
+    MapStatsEntry *pEntry = findMutableByFileName(fileName);
+
+    if (pEntry == nullptr)
+    {
+        return false;
+    }
+
+    pEntry->contentOwner = modId;
+    return true;
 }
 
 const MapStatsEntry *MapStats::findByFileName(const std::string &fileName) const

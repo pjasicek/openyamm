@@ -1,5 +1,6 @@
 #pragma once
 
+#include "game/content/ContentModSelection.h"
 #include "game/content/RulesetOptions.h"
 #include "game/scene/IndoorSceneRuntime.h"
 #include "game/scene/SceneKind.h"
@@ -49,6 +50,9 @@ struct GameSaveData
     float heldInventoryItemGrabOffsetX = 0.0f;
     float heldInventoryItemGrabOffsetY = 0.0f;
     std::unordered_map<std::string, uint32_t> requiredContentPackages;
+    // The content mods (mod.yml format 2) the game was played with, and the numbers bound to their records; empty in
+    // saves without them and in saves older than them.
+    ContentModSaveRecord contentMods;
     RulesetSelection ruleset;
     // Root of the game's random streams (game/rules/RandomStreams.h); 0 in saves older than the streams.
     uint64_t randomRootSeed = 0;
@@ -84,6 +88,9 @@ struct GameSaveSummary
     std::vector<uint8_t> previewBmp;
     // Nothing in saves before version 175, which keep it behind the game state (loadSavePlaythroughInfoFromPath).
     std::optional<SavePlaythroughInfo> playthrough;
+    // The content mods the save was made with, in their order (ContentModSaveRecord::mods): none in saves from before
+    // content mods. Saves of version 236 keep them behind the game state, so their summary is read from the whole save.
+    std::vector<SavedContentMod> contentMods;
 };
 
 // MAW games carry four bags a member from this version on; older saves fit theirs into four when loaded
@@ -149,10 +156,19 @@ void markLegacySmallBarrelDecorVars(GameSaveData &data, uint32_t sourceSaveVersi
 // Saves before version 144 gave Liches (and Lich or vampire mercenaries) Light and Dark immunity in place of the Mind
 // and Body ones the rules now derive: clears it from every member, Adventurer's Inn character and offered recruit.
 void migrateLegacyLichImmunities(GameSaveData &data, uint32_t sourceSaveVersion);
+// Writes a save: checked first (saveDataWriteProblem), written beside the file and renamed over it, so that a save the
+// reader would refuse is never written and a failed write leaves the old file as it was. False with the reason.
 bool saveGameDataToPath(const std::filesystem::path &path, const GameSaveData &data, std::string &error);
 
 // The load error for a save written by a newer build; the Load screen counts such saves instead of listing them.
 inline constexpr const char *SaveFromNewerVersionError = "written by a newer version of OpenYAMM";
+// The largest save file the game reads (a played-through save is about 30 MiB): a shared save is a stranger's file.
+inline constexpr uint64_t SaveFileSizeLimit = 512ull * 1024ull * 1024ull;
+
+// Why a save of `data`, `encodedByteCount` bytes long, would not read back, or empty: the reader's limits held by the
+// writer (the content mod record as contentModSaveRecordProblem reads it: at most SavedContentModLimit mods and
+// SavedContentIdAssignmentLimit numbers; the file within SaveFileSizeLimit).
+std::string saveDataWriteProblem(const GameSaveData &data, uint64_t encodedByteCount);
 
 std::optional<GameSaveData> loadGameDataFromPath(const std::filesystem::path &path, std::string &error);
 // Reads only the summary of current saves; older ones keep it behind the game state and are read whole. pWholeSave then
@@ -161,6 +177,18 @@ std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(
     const std::filesystem::path &path,
     std::string &error,
     std::optional<GameSaveData> *pWholeSave = nullptr);
+// What the mods folder's archive and the Mods page read of a save (ContentModArchive.h): its shown name and the content
+// mods it was made with.
+struct SaveContentModsSummary
+{
+    std::string saveName;
+    std::vector<SavedContentMod> contentMods;
+};
+// Reads as little as the save's version allows: its header only for saves from before content mods (they name none),
+// its summary for current ones, the whole save for version 236 (the only one that kept its mods behind the game state).
+std::optional<SaveContentModsSummary> loadSaveContentModsFromPath(
+    const std::filesystem::path &path,
+    std::string &error);
 // Reads the whole save for its playthrough: for saves whose summary has none.
 std::optional<SavePlaythroughInfo> loadSavePlaythroughInfoFromPath(
     const std::filesystem::path &path,

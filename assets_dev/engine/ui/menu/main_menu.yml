@@ -73,9 +73,9 @@ elements:
   - id: MainMenuActionPanel
     anchor: top_left
     offset_x: 563.2
-    offset_y: 192.0
+    offset_y: 184.0
     width: 231.4667
-    height: 238.0251
+    height: 259.53
     z_index: 2
     visible: true
     interactive: false
@@ -84,7 +84,7 @@ elements:
   - id: MainMenuContinueButton
     anchor: top_left
     offset_x: 587.7333
-    offset_y: 211.0
+    offset_y: 206.0
     width: 182.4
     height: 28.8
     z_index: 10
@@ -106,7 +106,7 @@ elements:
   - id: MainMenuNewGameButton
     anchor: top_left
     offset_x: 587.7333
-    offset_y: 262.0
+    offset_y: 253.0
     width: 182.4
     height: 25.6
     z_index: 10
@@ -128,7 +128,7 @@ elements:
   - id: MainMenuLoadGameButton
     anchor: top_left
     offset_x: 587.7333
-    offset_y: 291.5
+    offset_y: 281.5
     width: 182.4
     height: 25.6
     z_index: 10
@@ -150,7 +150,7 @@ elements:
   - id: MainMenuMultiplayerButton
     anchor: top_left
     offset_x: 587.7333
-    offset_y: 321.0
+    offset_y: 310.0
     width: 182.4
     height: 25.6
     z_index: 10
@@ -169,10 +169,33 @@ elements:
       scale: 0.43333
       pad_x: 12.8
     notes: 'Live label; image padding, disabled and focus states: level_generation/ui/menu_study_20260928/runtime_stage/contracts/theme.yml.'
+  - id: MainMenuModsButton
+    anchor: top_left
+    offset_x: 587.7333
+    offset_y: 338.5
+    width: 182.4
+    height: 25.6
+    z_index: 10
+    visible: true
+    interactive: true
+    asset:
+      default: hud_x2/menus/omenu_button_default.png
+      highlighted: hud_x2/menus/omenu_button_hover.png
+      pressed: hud_x2/menus/omenu_button_pressed.png
+    text:
+      value: Mods
+      font: fondamento
+      color: '#e8d1a4'
+      align_x: center
+      align_y: middle
+      scale: 0.43333
+      pad_x: 12.8
+    notes: 'The Mods screen (ModsScreen). A count of refused mods at its right end, or a restart mark when the
+      mods were changed since the game started.'
   - id: MainMenuSettingsButton
     anchor: top_left
     offset_x: 587.7333
-    offset_y: 350.5
+    offset_y: 367.0
     width: 182.4
     height: 25.6
     z_index: 10
@@ -194,7 +217,7 @@ elements:
   - id: MainMenuCreditsButton
     anchor: top_left
     offset_x: 587.7333
-    offset_y: 381.8667
+    offset_y: 397.37
     width: 88.0
     height: 24.1584
     z_index: 10
@@ -216,7 +239,7 @@ elements:
   - id: MainMenuQuitButton
     anchor: top_left
     offset_x: 682.1333
-    offset_y: 381.8667
+    offset_y: 397.37
     width: 88.0
     height: 24.1584
     z_index: 10
@@ -238,7 +261,7 @@ elements:
   - id: MainMenuQuickGodLichButton
     anchor: top_left
     offset_x: 613.9333
-    offset_y: 438.0
+    offset_y: 452.0
     width: 130.0
     height: 24.1584
     z_index: 10
@@ -260,7 +283,7 @@ elements:
   - id: MainMenuContinueInfo
     anchor: top_left
     offset_x: 587.7333
-    offset_y: 244.5
+    offset_y: 239.5
     width: 182.4
     height: 9.6
     z_index: 10

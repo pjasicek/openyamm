@@ -1,0 +1,23 @@
+format: 2
+id: fc_recruit
+name: Two hunters
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+description: >-
+  The fixture of tests/scenarios/mods/content_recruit.yml: two hunters who join the party through hand-ins once a QBit
+  is set, both wearing one portrait of the mod's own on the game's 7pc07 body, with only its first face frame.
+worlds: [mm7]
+idRanges:
+  qbits: {begin: 143001, end: 143009}
+  npcs: {begin: 7101, end: 7109}
+  npc_topics: {begin: 61101, end: 61109}
+  roster: {begin: 7101, end: 7109}
+  characters: {begin: 7101, end: 7109}
+tables:
+  - {table: character_data, append: tables/character_data.yml}
+  - {table: roster, append: tables/roster.yml}
+  - {table: npcs, append: tables/npcs.yml}
+  - {table: npcs, attach: tables/npc_topic_slots.yml}
+  - {table: npc_topics, append: tables/npc_topics.yml}
+  - {table: hand_ins, append: tables/hand_ins.yml}

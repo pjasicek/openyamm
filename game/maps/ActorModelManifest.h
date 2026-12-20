@@ -26,7 +26,8 @@ struct ActorAttackTiming;
 struct ActorClipChoices;
 
 // Actor model bindings (worlds/<world>/models/actors.yml, and a layer's engine/layers/<id>/actors.yml, bound as a
-// world's that is never the active one): the monster descriptors drawn as 3D models. Descriptors are
+// world's that is never the active one, and a content mod's actor_models file, ModBindings): the monster descriptors
+// drawn as 3D models. Descriptors are
 // global, so every mounted world contributes its bindings to all worlds (an MM9 map spawning an MM6 monster shows the
 // MM6 model). A world binds a descriptor once; the active world's binding replaces another world's, and two other
 // worlds binding one descriptor is an error. Loading only indexes the entries: WorldFxSystem builds a binding (loads
@@ -90,9 +91,31 @@ public:
         std::string scaleReference;
     };
 
-    // Reads the existing manifests among paths, then activePath (empty for none), whose bindings replace theirs.
+    // A content mod's bindings (mod.yml `bindings`, ContentModManifest.h): its actors.yml (kind actor_models) and its
+    // actor_sounds.yml (actor_sounds), read after the game's files. It binds only the descriptors it adds, never one
+    // that another file binds; its `model` paths (the entry's and its attachments') name its own files under assets/
+    // or a file of the game (resolveContentModAssetPath), and it gives its scale itself (no scale_reference, which
+    // sizes by the game's sprites).
+    struct ModBindings
+    {
+        std::string modId;
+        // The files' virtual paths (AssetFileSystem::privateModPath); empty when the mod has no such file.
+        std::string modelsPath;
+        std::string soundsPath;
+        // The internal names of the monster_descriptors rows the mod adds.
+        std::vector<std::string> descriptors;
+    };
+
+    // The files of one binding as a content mod's preflight checks them (before any map's load, which quits on a
+    // broken binding: WorldFxSystem::buildActorModelBinding stays the whole build): its model and each attachment's
+    // load with their textures, its skins are variants of them, and each clip it names (clips, script_clips,
+    // animation run, cast and sprint) is a clip of its model.
+    bool checkBindingFiles(const std::string &descriptor, std::string &error) const;
+    // Reads the existing manifests among paths, then activePath (empty for none), whose bindings replace theirs, then
+    // each mod's files (whose every file must exist).
     bool load(const Engine::AssetFileSystem &assets, const std::vector<std::string> &paths,
-        const std::string &activePath, const MonsterTable &monsters, std::string &error);
+        const std::string &activePath, const MonsterTable &monsters, std::string &error,
+        const std::vector<ModBindings> &mods = {});
     // Keyed by the monster table's internal name.
     const Entry *find(const std::string &descriptor) const;
     bool binds(const std::string &descriptor) const

@@ -3,6 +3,7 @@
 #include "core/Json.h"
 
 #include "engine/scripting/LuaStateOwner.h"
+#include "game/events/ModLuaSandbox.h"
 
 #include <lua.hpp>
 #include <yaml-cpp/yaml.h>
@@ -154,6 +155,10 @@ local function describe(entry)
         if what:find("^item") then return "take " .. what end
         return "subtract " .. what .. " - " .. tostring(a[2])
     end
+    -- The mod Lua API's QBit calls, which Map Studio writes, read as the selector forms do.
+    if name == "HasQuestBit" then return "qbit " .. tostring(a[1]) end
+    if name == "SetQuestBit" then return "set qbit " .. tostring(a[1]) end
+    if name == "ClearQuestBit" then return "clear qbit " .. tostring(a[1]) end
     -- A member's count of an item (PlayerItemCount, Xeen.itemCount): as a test on the item.
     if name == "PartyMemberItemCount" and type(a[2]) == "number" then return "item " .. a[2] end
     if name == "SetDoorState" then
@@ -325,6 +330,30 @@ bool exploreEventHandlers(const LoadedMap &map, std::string &json, std::string &
     {
         errorMessage = "the map's script does not run in the sandbox: " + runError.value_or("unknown error");
         return false;
+    }
+
+    // The content mods' scripts, each in its mod's environment as the game runs them (the mod Lua API's calls reach
+    // the recording evt above): the global ones, then the map's. After `lua`, so it is gone before the state closes.
+    std::optional<Game::ModLuaSandbox> modSandbox;
+
+    if (!map.modGlobalChunks.empty() || !map.modMapChunks.empty())
+    {
+        modSandbox.emplace(lua);
+        // The game turns a failing mod handler off and goes on; here every error ends the way, as a game handler's.
+        modSandbox->setHandlerEndedCheck([]() { return true; });
+
+        for (const auto &[chunks, scope] :
+            {std::pair{&map.modGlobalChunks, Game::ScriptedEventScope::Global},
+                std::pair{&map.modMapChunks, Game::ScriptedEventScope::Map}})
+        {
+            for (const Game::ModLuaChunk &chunk : *chunks)
+            {
+                std::string chunkError;
+
+                // One that does not run is left out, as the game leaves it out (MapLoad warns of a map's).
+                modSandbox->runChunk(chunk, scope, chunkError);
+            }
+        }
     }
 
     lua_sethook(lua.state(), instructionLimitHook, LUA_MASKCOUNT, 20000000);

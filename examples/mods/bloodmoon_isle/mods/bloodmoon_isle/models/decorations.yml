@@ -1,0 +1,15 @@
+# The Blood Moon altar on outdoor maps (the engine's models/decorations.yml format): the mod's model, at the height of
+# the MM7 magic pedestal it is made from (dec64).
+decorations:
+  - name: bloodmoon_isle_moon_altar
+    model: assets/models/bloodmoon_isle_moon_altar.glb
+    height: 201
+  # The ruined arch on the shrine road (source/make_arch.py): a walkable decoration. `collision: mesh` makes it solid
+  # by the collision mesh its model carries (the maker's collision_* objects, cooked by install_model.py --mod): the
+  # party walks through the opening and onto the threshold slab, the pillars and the fallen stone stop it. `height`
+  # is the drawn model's own (576), so it is not scaled; `yaw: facing` turns it with the placement's facing.
+  - name: bloodmoon_isle_ruined_arch
+    model: assets/models/bloodmoon_isle_ruined_arch.glb
+    height: 576
+    yaw: facing
+    collision: mesh

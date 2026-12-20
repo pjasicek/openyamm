@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game/gameplay/InteractiveDecorationRules.h"
+#include "game/outdoor/OutdoorGeometryUtils.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -25,7 +26,11 @@ struct OutdoorDecorationCollision
 
 struct OutdoorDecorationCollisionSet
 {
+    // Upright cylinders: every colliding decoration without a collision mesh.
     std::vector<OutdoorDecorationCollision> colliders;
+    // The placed collision meshes of decorations bound with `collision: mesh` (OutdoorDecorationMeshCollision.h):
+    // they join the BModel faces of movement, the path planner and missiles, and those decorations have no cylinder.
+    std::vector<OutdoorFaceGeometryData> meshFaces;
     // Per map entity: how a cleared decor var hides it (hiddenDecorationEntities); colliders of hidden entities are
     // skipped at runtime.
     std::vector<DecorationClearRule> clearRules;

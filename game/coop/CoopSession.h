@@ -316,6 +316,10 @@ public:
     const Traffic &traffic() const;
 
 private:
+    // False with the reason while a content mod (mod.yml format 2) is on: co-op does not yet carry their bindings and
+    // fingerprints (devdocs/plans/MODDING_IMPLEMENTATION.md, release criteria), so it is refused, not risked.
+    bool contentModsAllowCoop(std::string &error) const;
+
     enum class Role : uint8_t
     {
         None,

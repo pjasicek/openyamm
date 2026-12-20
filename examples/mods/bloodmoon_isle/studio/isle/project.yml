@@ -1,0 +1,39 @@
+format: 0
+id: bloodmoonisle
+name: Bloodmoon Isle
+world: mm7
+kind: outdoor
+profile: odm
+new: true
+units: {plan_grid: 512}
+extent: {terrain_cells: 128}
+map_stats:
+  id: 9674
+  reference: out09.odm
+  continent: 2
+  encounter_chance: 10
+  treasure_level: 3
+  trap_dice: 2
+  perception_difficulty: 3
+  refill_days: 336
+  music: 100011
+  environment: PLAINS
+  lock_difficulty: 3
+  slots:
+    - {monster: Skeleton Warrior, tier: 1, per_marker: [1, 3], weight: 45}
+    - {monster: Cleric Moon, tier: 1, per_marker: [1, 2], weight: 35}
+    - {monster: Bloodmoon Ghoul, tier: 2, per_marker: [1, 2], weight: 20}
+neighbours:
+  - id: exit:evenmorn
+    to: out09.odm
+    kind: door
+    arrival: [15616, 6390, 193]
+    arrival_hint: "Evenmorn Island's north pier, where the shipped boat routes land (transport_locations.txt)."
+    direction: 270
+  - id: exit:house
+    to: bloodmoon.blv
+    kind: door
+    arrival: [-2816, 0, 0]
+    arrival_hint: "The porch of the House of the Blood Moon, facing east into the dungeon."
+    direction: 0
+notes: "Example content mod map: a small MM7 island south of Evenmorn with the way into The House of the Blood Moon (bloodmoon.blv, map 9673, project ../house). Sea all round, a pier on the north shore where a boat lands the party, a road south over the island to the shrine that holds the dungeon's door, a cult camp in the east and a rocky ridge in the west."

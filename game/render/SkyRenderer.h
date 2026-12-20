@@ -75,7 +75,11 @@ public:
     SkyRenderer &operator=(const SkyRenderer &) = delete;
     ~SkyRenderer();
 
+    // Loads the library (the engine's, the worlds' and the content mods' skies given to setContentModTexts).
     bool initialize(const Engine::AssetFileSystem &assets);
+    // The sky files of the content mods that are on (readContentModSkyTexts), as the game holds the selection; the
+    // renderer reads no mod itself. Used by the next initialize.
+    void setContentModTexts(std::vector<SkyLibraryModText> texts);
     void shutdown();
     // Drops handles without destroying them, for when the bgfx context is already gone.
     void abandonGpuResources();
@@ -108,6 +112,7 @@ private:
 
     const Engine::AssetFileSystem *m_pAssets = nullptr;
     SkyPresetLibrary m_library;
+    std::vector<SkyLibraryModText> m_contentModTexts;
     SkyStateModel m_state;
     bgfx::ProgramHandle m_program = BGFX_INVALID_HANDLE;
     bgfx::ProgramHandle m_upscaleProgram = BGFX_INVALID_HANDLE;

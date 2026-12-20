@@ -9,9 +9,11 @@
 #include "core/Looks.h"
 #include "core/Metrics.h"
 #include "core/OutdoorInteractive.h"
+#include "core/OutdoorModelCopies.h"
 #include "core/Project.h"
 #include "core/Reachability.h"
 #include "core/Things.h"
+#include "core/Walk.h"
 
 #include "game/FaceEnums.h"
 #include "game/events/EventRuntime.h"
@@ -382,7 +384,9 @@ std::vector<AuditFinding> auditCoplanarFaces(
     bool strict,
     CoplanarSummary &summary,
     const CoplanarNames &names,
-    const OutdoorFaceParts &outdoorParts)
+    const OutdoorFaceParts &outdoorParts,
+    const std::vector<OutdoorModelCopy> &modelCopies,
+    const std::filesystem::path &assetRoot)
 {
     std::vector<AuditFinding> findings;
 
@@ -390,27 +394,37 @@ std::vector<AuditFinding> auditCoplanarFaces(
     {
         const std::vector<Game::OutdoorBModel> &models = map.outdoor->bmodels;
         std::vector<OutdoorCoplanarPair> pairs = findOutdoorCoplanarFaces(models);
+        OutdoorShippedMaps shipped;
         summary.pairs = pairs.size();
         summary.asOriginal =
             pOriginalPlaces != nullptr ? markOutdoorPairsAsOriginal(models, pairs, *pOriginalPlaces) : 0;
+        summary.asShipped = markOutdoorPairsAsShipped(models, pairs, false, modelCopies, assetRoot, shipped);
+        const std::string shippedHint = "As the shipped model: leave it (`drop_overlaps: true` on the structure "
+            "drops the smaller face of each such pair).";
 
         for (const OutdoorCoplanarPair &pair : pairs)
         {
-            findings.push_back({"geometry.coplanar", pair.asOriginal ? "info" : strict ? "error" : "warning",
+            const bool known = pair.asOriginal || !pair.asShipped.empty();
+            findings.push_back({"geometry.coplanar", known ? "info" : strict ? "error" : "warning",
                 describeOutdoorCoplanarPair(models, pair, outdoorParts),
                 pair.asOriginal ? "As the original: leave it, or do better than the original."
+                    : !pair.asShipped.empty() ? shippedHint
                     : "Move one face off the other's plane or cut it where the other lies: two parts that are the "
                       "same, or run through each other along a wall, become one part or meet at the wall."});
         }
 
         // Back to back (P2 feedback F31): the game draws outdoor faces from both sides.
-        for (const OutdoorCoplanarPair &pair : findOutdoorBackToBackFaces(models))
+        std::vector<OutdoorCoplanarPair> backToBack = findOutdoorBackToBackFaces(models);
+        markOutdoorPairsAsShipped(models, backToBack, true, modelCopies, assetRoot, shipped);
+
+        for (const OutdoorCoplanarPair &pair : backToBack)
         {
-            findings.push_back({"faces.back_to_back", strict ? "error" : "warning",
+            findings.push_back({"faces.back_to_back", !pair.asShipped.empty() ? "info" : strict ? "error" : "warning",
                 describeOutdoorCoplanarPair(models, pair, outdoorParts, true),
-                "The game draws an outdoor model's faces from both sides: lay one face (hide the other if the party "
-                "must still meet it from behind), or move one off the other's plane. Two solids that touch hide "
-                "theirs: leave those."});
+                !pair.asShipped.empty() ? shippedHint
+                    : "The game draws an outdoor model's faces from both sides: lay one face (hide the other if the "
+                      "party must still meet it from behind), or move one off the other's plane. Two solids that "
+                      "touch hide theirs: leave those."});
         }
 
         return findings;
@@ -1254,6 +1268,8 @@ struct DressingKind
     bool blocks = false;
     bool container = false;
     bool setPiece = false;
+    // Drawn in the game: not DontDraw, no unseen row (hint "null" or "pending": the party start, sounds, glows).
+    bool drawn = true;
     std::string hint;
     // The row's internal name.
     std::string name;
@@ -1323,6 +1339,8 @@ DressingKinds readDressingKinds(const std::string &decorationTableText)
         kind.blocks = kind.radius > 0.0 && cells[11].find("MoveThrough") == std::string::npos
             && cells[11].find("DontDraw") == std::string::npos && !decorationHangs(cells[2])
             && names.find("party start") == std::string::npos;
+        kind.drawn = cells[11].find("DontDraw") == std::string::npos && trimmedLower(cells[2]) != "null"
+            && trimmedLower(cells[2]) != "pending" && !trimmedLower(cells[1]).empty();
         kind.setPiece = std::regex_search(names, setPieceWords);
         kind.container = !kind.setPiece
             && (std::regex_search(names, containerWords) || trimmedLower(cells[2]) == "wood");
@@ -5980,6 +5998,1303 @@ std::vector<AuditFinding> auditPropOverlap(const LoadedMap &map, const PropOverl
         {
             findings.push_back({"item.hidden", "error", where + " lies " + roundedUnits(depth) + " into a wall",
                 "Move the item out of the wall."});
+        }
+    }
+
+    return findings;
+}
+
+// The map finishing checks (Audit.h auditFinishing; devdocs/modding/MAP_FINISHING.md).
+namespace
+{
+namespace Finish
+{
+// A base this near the floor under it stands on it (the game's step).
+constexpr double OnFloor = 24.0;
+// A decoration's base deeper than this under its floor is sunk; the floor cuts off half its height and at least
+// SunkCut: an error.
+constexpr double Sunk = 16.0;
+constexpr double SunkCut = 24.0;
+// An item more than this under its floor is half hidden in it (the game only ever lowers a resting item).
+constexpr double ItemSunk = 16.0;
+// Trees, rocks and plants stand sunk by design (on slopes, roots in the ground): only deeper than this is sunk.
+constexpr double NaturalSunk = 96.0;
+// How far over a base the sunk checks look for the floor that buries it.
+constexpr double SunkReach = 128.0;
+constexpr double Floating = 24.0;
+constexpr double MonsterAir = 64.0;
+constexpr double MonsterWall = 16.0;
+// A passage is open this far past the prop's radius both ways along it.
+constexpr double PassageLength = 96.0;
+// A hallway: a passage under this wide across the prop, at least twice as long as wide.
+constexpr double Hallway = 400.0;
+// A passage's walls run on at least this far ahead of and behind a prop in it.
+constexpr double PassageRun = 128.0;
+// A torch or a lantern whose collision circle comes this near a wall hangs on it.
+constexpr double OnWall = 24.0;
+// In front of a doorway's span (its foot between the opening's ends), at its level.
+constexpr double DoorwayFront = 128.0;
+constexpr double DoorwayLevel = 56.0;
+// The body the in-geometry check gives a spawn point (its own radius is the area its monsters fill).
+constexpr double SpawnBody = 32.0;
+constexpr double OverlapDepth = 8.0;
+// The rays across a passage run this high over the prop's base (the party's body).
+constexpr double BodyProbe = 40.0;
+// A passage's walls stand at least this high over its floor (a trench's or a hearth's low sides make none).
+constexpr double WallProbe = 128.0;
+constexpr int Directions = 16;
+}
+
+// A blocking decoration's collision cylinder: an obstacle of the finishing checks' level rays.
+struct FinishCircle
+{
+    size_t entity = 0;
+    double x = 0.0;
+    double y = 0.0;
+    double radius = 0.0;
+    double low = 0.0;
+    double high = 0.0;
+};
+
+// Along a level ray from (x, y) at height z: the distance to the first cylinder it meets (1e18 when none), the
+// entity `skip` (the prop itself) left out.
+double circleRay(const std::vector<const FinishCircle *> &circles, size_t skip, double x, double y, double z,
+    double dx, double dy)
+{
+    double best = 1.0e18;
+
+    for (const FinishCircle *pCircle : circles)
+    {
+        const FinishCircle &circle = *pCircle;
+
+        if (circle.entity == skip || z < circle.low || z > circle.high)
+        {
+            continue;
+        }
+
+        const double ox = circle.x - x;
+        const double oy = circle.y - y;
+        const double ahead = ox * dx + oy * dy;
+        const double across = ox * dy - oy * dx;
+
+        if (ahead <= 0.0 || std::abs(across) >= circle.radius)
+        {
+            continue;
+        }
+
+        best = std::min(best, std::max(0.0, ahead - std::sqrt(circle.radius * circle.radius - across * across)));
+    }
+
+    return best;
+}
+
+// The walls of the finishing checks: indoors the upright faces that are no portal, no door leaf (doors count as
+// open) and no unseen face the party walks through; outdoors the models' upright faces.
+// The walls the finishing rules meet: the map's faces, and outdoors the placed collision meshes of decorations solid by
+// one (decorationFaces).
+OverlapWalls finishingWalls(const LoadedMap &map, const std::vector<Game::OutdoorFaceGeometryData> &decorationFaces)
+{
+    OverlapWalls walls;
+    const auto add = [&walls](std::vector<std::array<double, 3>> points, const std::array<double, 3> &normal)
+    {
+        const double length = std::sqrt(normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]);
+
+        if (points.size() < 3 || length <= 0.0 || std::abs(normal[2] / length) >= Overlap::WallNormalZ)
+        {
+            return;
+        }
+
+        OverlapWall wall;
+        wall.points = std::move(points);
+        wall.normal = {normal[0] / length, normal[1] / length, normal[2] / length};
+        wall.distance = -(wall.normal[0] * wall.points[0][0] + wall.normal[1] * wall.points[0][1]
+            + wall.normal[2] * wall.points[0][2]);
+        wall.low = wall.points[0];
+        wall.high = wall.points[0];
+
+        for (const std::array<double, 3> &point : wall.points)
+        {
+            for (size_t axis = 0; axis < 3; ++axis)
+            {
+                wall.low[axis] = std::min(wall.low[axis], point[axis]);
+                wall.high[axis] = std::max(wall.high[axis], point[axis]);
+            }
+        }
+
+        const size_t index = walls.walls.size();
+        walls.walls.push_back(std::move(wall));
+        const OverlapWall &added = walls.walls.back();
+
+        for (int64_t gx = OverlapWalls::cell(added.low[0]); gx <= OverlapWalls::cell(added.high[0]); ++gx)
+        {
+            for (int64_t gy = OverlapWalls::cell(added.low[1]); gy <= OverlapWalls::cell(added.high[1]); ++gy)
+            {
+                walls.grid[{gx, gy}].push_back(index);
+            }
+        }
+    };
+
+    if (map.indoor)
+    {
+        const Game::IndoorMapData &indoor = *map.indoor;
+        std::set<size_t> doorFaces;
+
+        if (map.state)
+        {
+            for (const Game::MapDeltaDoor &door : map.state->doors)
+            {
+                doorFaces.insert(door.faceIds.begin(), door.faceIds.end());
+            }
+        }
+
+        for (size_t faceIndex = 0; faceIndex < indoor.faces.size(); ++faceIndex)
+        {
+            const Game::IndoorFace &face = indoor.faces[faceIndex];
+
+            if (face.isPortal || Game::hasFaceAttribute(face.attributes, Game::FaceAttribute::IsPortal)
+                || doorFaces.contains(faceIndex)
+                || (Game::hasFaceAttribute(face.attributes, Game::FaceAttribute::Invisible)
+                    && Game::hasFaceAttribute(face.attributes, Game::FaceAttribute::Untouchable)))
+            {
+                continue;
+            }
+
+            std::vector<std::array<double, 3>> points;
+
+            for (const uint16_t vertexIndex : face.vertexIndices)
+            {
+                if (vertexIndex < indoor.vertices.size())
+                {
+                    const Game::IndoorVertex &vertex = indoor.vertices[vertexIndex];
+                    points.push_back({double(vertex.x), double(vertex.y), double(vertex.z)});
+                }
+            }
+
+            std::array<double, 3> normal = {0.0, 0.0, 0.0};
+
+            if (face.planeNormal)
+            {
+                normal = {double((*face.planeNormal)[0]), double((*face.planeNormal)[1]),
+                    double((*face.planeNormal)[2])};
+            }
+            else
+            {
+                for (size_t index = 0; index < points.size(); ++index)
+                {
+                    const std::array<double, 3> &a = points[index];
+                    const std::array<double, 3> &b = points[(index + 1) % points.size()];
+                    normal[0] += (a[1] - b[1]) * (a[2] + b[2]);
+                    normal[1] += (a[2] - b[2]) * (a[0] + b[0]);
+                    normal[2] += (a[0] - b[0]) * (a[1] + b[1]);
+                }
+            }
+
+            add(std::move(points), normal);
+        }
+    }
+    else if (map.outdoor)
+    {
+        for (const Game::OutdoorBModel &model : map.outdoor->bmodels)
+        {
+            for (const Game::OutdoorBModelFace &face : model.faces)
+            {
+                std::vector<std::array<double, 3>> points;
+
+                for (const uint16_t vertexIndex : face.vertexIndices)
+                {
+                    if (vertexIndex < model.vertices.size())
+                    {
+                        const Game::OutdoorBModelVertex &vertex = model.vertices[vertexIndex];
+                        points.push_back({double(vertex.x), double(vertex.y), double(vertex.z)});
+                    }
+                }
+
+                add(std::move(points),
+                    {double(face.planeNormalX), double(face.planeNormalY), double(face.planeNormalZ)});
+            }
+        }
+
+        for (const Game::OutdoorFaceGeometryData &face : decorationFaces)
+        {
+            std::vector<std::array<double, 3>> points;
+
+            for (const bx::Vec3 &vertex : face.vertices)
+            {
+                points.push_back({double(vertex.x), double(vertex.y), double(vertex.z)});
+            }
+
+            add(std::move(points), {double(face.normal.x), double(face.normal.y), double(face.normal.z)});
+        }
+    }
+
+    return walls;
+}
+
+// Every floor or top at (x, y) as the support rules take them, and outdoors the ground.
+std::vector<double> floorsAt(const SupportWorld &world, double x, double y)
+{
+    std::vector<double> heights;
+
+    if (world.pOutdoor != nullptr)
+    {
+        heights.push_back(Game::outdoorNativeTerrainHeight(*world.pOutdoor,
+            Game::outdoorWorldToGridXFloat(*world.pOutdoor, float(x)),
+            Game::outdoorWorldToGridYFloat(*world.pOutdoor, float(y))));
+    }
+
+    const std::map<std::pair<int64_t, int64_t>, std::vector<size_t>>::const_iterator cell =
+        world.grid.find({supportCell(x), supportCell(y)});
+
+    if (cell == world.grid.end())
+    {
+        return heights;
+    }
+
+    for (const size_t index : cell->second)
+    {
+        const SupportFace &face = world.faces[index];
+
+        if (!face.floor || x < face.low[0] - 0.5 || x > face.high[0] + 0.5 || y < face.low[1] - 0.5
+            || y > face.high[1] + 0.5 || !insidePlan(face.points, x, y))
+        {
+            continue;
+        }
+
+        heights.push_back(-(face.normal[0] * x + face.normal[1] * y + face.distance) / face.normal[2]);
+    }
+
+    return heights;
+}
+
+// How far a base at z lies under the floor: the nearest floor over it within SunkReach, when that is nearer than any
+// floor under it (else it floats over a lower floor, under an upper one). 0 when it is not sunk by more than
+// `tolerance`.
+double sunkDepth(const std::vector<double> &floors, double z, double tolerance)
+{
+    double over = 1.0e18;
+    double under = 1.0e18;
+
+    for (const double height : floors)
+    {
+        if (height >= z - Finish::OnFloor && height <= z + tolerance)
+        {
+            return 0.0;
+        }
+
+        if (height > z + tolerance && height <= z + Finish::SunkReach)
+        {
+            over = std::min(over, height - z);
+        }
+        else if (height < z)
+        {
+            under = std::min(under, z - height);
+        }
+    }
+
+    return over < 1.0e17 && over < under ? over : 0.0;
+}
+
+// What a map's cell holds by world position (core/OutdoorGround's outdoorCellKinds, laid out as distanceToRoad reads
+// them); 0 (land) off the map or without kinds.
+uint8_t cellKindAt(const std::vector<uint8_t> &cellKinds, double x, double y)
+{
+    const int cells = static_cast<int>(std::lround(std::sqrt(static_cast<double>(cellKinds.size()))));
+    const int half = cells / 2;
+    const int cellX = static_cast<int>(std::floor(x / Game::OutdoorMapData::TerrainTileSize)) + half;
+    const int cellY = half - static_cast<int>(std::ceil(y / Game::OutdoorMapData::TerrainTileSize));
+
+    if (cells <= 0 || cellX < 0 || cellY < 0 || cellX >= cells || cellY >= cells)
+    {
+        return 0;
+    }
+
+    return cellKinds[size_t(cellY) * size_t(cells) + size_t(cellX)];
+}
+
+// A placed decoration as the finishing checks read it, indoors or outdoors.
+struct FinishDecoration
+{
+    size_t entity = 0;
+    std::string name;
+    const DressingKind *pKind = nullptr;
+    double x = 0.0;
+    double y = 0.0;
+    double z = 0.0;
+    bool hangs = false;
+    bool hasEvent = false;
+    // Solid by its collision mesh (FinishingData::meshDecorations), not by its cylinder.
+    bool meshCollision = false;
+    // The floor under its middle (the support rules' supportUnder), when there is one.
+    std::optional<double> under;
+    std::string object;
+    std::string label;
+};
+}
+
+std::vector<AuditFinding> auditFinishing(const LoadedMap &map, const FinishingData &data)
+{
+    std::vector<AuditFinding> findings;
+
+    if (!map.indoor && !map.outdoor)
+    {
+        return findings;
+    }
+
+    const bool outdoors = map.outdoor.has_value();
+    const DressingKinds kinds = readDressingKinds(data.decorationTableText);
+    const SupportWorld world = supportWorldOf(map);
+    // Outdoors, the placed collision meshes of the decorations solid by one, as the game places them.
+    std::vector<Game::OutdoorFaceGeometryData> decorationFaces;
+    std::set<size_t> meshEntities;
+
+    for (size_t entityIndex = 0; outdoors && !data.meshDecorations.empty()
+         && entityIndex < map.outdoor->entities.size(); ++entityIndex)
+    {
+        const Game::OutdoorEntity &entity = map.outdoor->entities[entityIndex];
+        const std::map<std::string, int>::const_iterator named = kinds.idByName.find(trimmedLower(entity.name));
+        std::map<int, DressingKind>::const_iterator row =
+            kinds.byId.find(named != kinds.idByName.end() ? named->second : entity.decorationListId);
+
+        if (row == kinds.byId.end())
+        {
+            row = kinds.byId.find(entity.decorationListId);
+        }
+
+        const std::map<std::string, FinishingMeshDecoration>::const_iterator mesh = row == kinds.byId.end()
+            ? data.meshDecorations.end() : data.meshDecorations.find(trimmedLower(row->second.name));
+
+        if (mesh == data.meshDecorations.end())
+        {
+            continue;
+        }
+
+        const Game::DecorationCollisionMesh &collision = mesh->second.mesh;
+        Game::appendOutdoorDecorationMeshFaces(collision,
+            Game::decorationGroundPlacement(mesh->second.placement, collision.drawnHigh - collision.drawnLow, entity.x,
+                entity.y, float(entity.z), entity.facing),
+            entityIndex, row->second.name, decorationFaces);
+        meshEntities.insert(entityIndex);
+    }
+
+    const OverlapWalls walls = finishingWalls(map, decorationFaces);
+    const double partyWidth = 2.0 * double(WalkParty().radius);
+    static const std::regex naturalWords("tree|\\brock|boulder|basalt|stalag|stlmite|crag|plant|bush|flower|fern"
+        "|shrub|grass|reed|mushroom|mushrm|weed|cactus|vine|lily|stump|log\\b|crystal|geode");
+    static const std::regex looseWords("heap|pile|bone|skull|skelet|dirt|straw|rubble|guano|muck|nest|ash\\b|corpse"
+        "|carcass|trash|debris|chaff|spoil|sklpl");
+    static const std::regex waterWords("lily|reed|seaweed|kelp|coral|buoy|boat|ship|swan|duck|fish|water");
+    static const std::regex fireWords("brazi|brzier|flamb|campfire|camp fire|cmpfyr|ckfyr|fire(?!wood)|beacon|pyre"
+        "|candelab|cndlab|candle stick|torch|lantern");
+    static const std::regex mountedWords("torch|lantern");
+    const auto at = [](double x, double y, double z)
+    {
+        return " at [" + roundedUnits(x) + ", " + roundedUnits(y) + ", " + roundedUnits(z) + "]";
+    };
+    const auto add = [&findings](const std::string &code, const std::string &severity, const std::string &object,
+        const std::string &message, const std::string &hint)
+    {
+        AuditFinding finding{code, severity, message, hint};
+        finding.object = object;
+        findings.push_back(std::move(finding));
+    };
+
+    // The decorations.
+    std::vector<FinishDecoration> decorations;
+    const size_t entityCount = outdoors ? map.outdoor->entities.size() : map.indoor->entities.size();
+
+    for (size_t entityIndex = 0; entityIndex < entityCount; ++entityIndex)
+    {
+        FinishDecoration decoration;
+        decoration.entity = entityIndex;
+        int listId = 0;
+
+        if (outdoors)
+        {
+            const Game::OutdoorEntity &entity = map.outdoor->entities[entityIndex];
+            decoration.name = entity.name;
+            listId = entity.decorationListId;
+            decoration.x = entity.x;
+            decoration.y = entity.y;
+            decoration.z = entity.z;
+            decoration.hasEvent = entity.eventIdPrimary != 0 || entity.eventIdSecondary != 0;
+        }
+        else
+        {
+            const Game::IndoorEntity &entity = map.indoor->entities[entityIndex];
+            decoration.name = entity.name;
+            listId = entity.decorationListId;
+            decoration.x = entity.x;
+            decoration.y = entity.y;
+            decoration.z = entity.z;
+            decoration.hasEvent = entity.eventIdPrimary != 0 || entity.eventIdSecondary != 0;
+        }
+
+        // The row by its name, else by its number (as the game resolves a placed decoration).
+        const std::map<std::string, int>::const_iterator named = kinds.idByName.find(trimmedLower(decoration.name));
+        std::map<int, DressingKind>::const_iterator row =
+            kinds.byId.find(named != kinds.idByName.end() ? named->second : listId);
+
+        if (row == kinds.byId.end())
+        {
+            row = kinds.byId.find(listId);
+        }
+
+        if (row == kinds.byId.end() || !row->second.drawn || decoration.name.find("Party Start") == 0)
+        {
+            continue;
+        }
+
+        decoration.pKind = &row->second;
+        decoration.meshCollision = meshEntities.contains(entityIndex);
+        decoration.hangs = data.hanging.contains(static_cast<int>(entityIndex)) || decorationHangs(decoration.name)
+            || decorationHangs(row->second.hint);
+        decoration.under = supportUnder(world, decoration.x, decoration.y, decoration.z);
+        const std::map<int, std::string>::const_iterator id = data.decorationIds.find(static_cast<int>(entityIndex));
+        decoration.object = id != data.decorationIds.end() ? id->second : "decoration " + std::to_string(entityIndex);
+        decoration.label = "decoration " + std::to_string(entityIndex)
+            + (id != data.decorationIds.end() ? " " + id->second : std::string()) + " (" + decoration.name + ", "
+            + row->second.hint + ", radius " + roundedUnits(row->second.radius) + ")"
+            + at(decoration.x, decoration.y, decoration.z);
+        decorations.push_back(std::move(decoration));
+    }
+
+    const auto words = [](const DressingKind &kind)
+    {
+        return trimmedLower(kind.name + " " + kind.hint);
+    };
+    const auto onFloor = [](const FinishDecoration &decoration)
+    {
+        return decoration.under && decoration.z - *decoration.under <= Finish::OnFloor;
+    };
+
+    // Outdoors the land is drawn smoothed (native only under the props the game reads as standing on it), anywhere
+    // between the lowest and the highest corner of its native cell: a base in that band is on the drawn land.
+    const auto landBand = [&](double x, double y) -> std::pair<double, double>
+    {
+        const float gridX = std::floor(Game::outdoorWorldToGridXFloat(*map.outdoor, float(x)));
+        const float gridY = std::floor(Game::outdoorWorldToGridYFloat(*map.outdoor, float(y)));
+        double low = 1.0e18;
+        double high = -1.0e18;
+
+        for (const std::pair<float, float> corner :
+            {std::pair(gridX, gridY), std::pair(gridX + 1, gridY), std::pair(gridX, gridY + 1),
+                std::pair(gridX + 1, gridY + 1)})
+        {
+            const double height = Game::outdoorNativeTerrainHeight(*map.outdoor, corner.first, corner.second);
+            low = std::min(low, height);
+            high = std::max(high, height);
+        }
+
+        return {low, high};
+    };
+    // How far a base at z lies under the floor or the land, with the land's band outdoors (0 when not sunk).
+    const auto sunkAt = [&](double x, double y, double z, double tolerance)
+    {
+        const double depth = sunkDepth(floorsAt(world, x, y), z, tolerance);
+
+        if (!outdoors || depth <= 0.0)
+        {
+            return depth;
+        }
+
+        const double underLand = landBand(x, y).first - z;
+        return underLand > tolerance ? std::min(depth, underLand) : 0.0;
+    };
+
+    // 1. Sunk and floating decorations.
+    for (const FinishDecoration &decoration : decorations)
+    {
+        const DressingKind &kind = *decoration.pKind;
+
+        if (decoration.hangs)
+        {
+            continue;
+        }
+
+        const double height = std::max(kind.height, 32.0);
+        const std::string kindWords = words(kind);
+        const bool natural = std::regex_search(kindWords, naturalWords) || std::regex_search(kindWords, looseWords);
+        const double depth =
+            sunkAt(decoration.x, decoration.y, decoration.z, natural ? Finish::NaturalSunk : Finish::Sunk);
+
+        if (depth > 0.0)
+        {
+            const bool cut = !natural && depth >= std::max(Finish::SunkCut, height * 0.5);
+            add("finish.sunk", cut ? "error" : "warning", decoration.object, decoration.label + " stands "
+                    + roundedUnits(depth) + " under the floor or ground at its middle"
+                    + (cut ? ": the floor cuts off " + roundedUnits(std::min(depth, height)) + " of its "
+                            + roundedUnits(height) + " height" : std::string()),
+                "Raise it onto the floor (in a project: its room's floor, or `floor_height`), or move it off the "
+                "slope or step that buries it.");
+            continue;
+        }
+
+        // Outdoors: the decorations support.floating does not judge (unblocking, natural); indoors thing.floating.
+        const double over = decoration.under
+            ? std::min(decoration.z - *decoration.under,
+                  outdoors ? decoration.z - landBand(decoration.x, decoration.y).second : 1.0e18)
+            : 0.0;
+
+        if (outdoors && over > Finish::Floating && (!kind.blocks || natural))
+        {
+            bool onDecoration = false;
+
+            for (const FinishDecoration &other : decorations)
+            {
+                onDecoration = onDecoration
+                    || (&other != &decoration && other.z < decoration.z
+                        && std::hypot(other.x - decoration.x, other.y - decoration.y) <= other.pKind->radius);
+            }
+
+            if (!onDecoration)
+            {
+                add("finish.floating", "warning", decoration.object, decoration.label + " stands "
+                        + roundedUnits(over) + " over the ground or the model under it",
+                    "Lower it onto the ground or the model's top under it, or mark it as hanging.");
+            }
+        }
+    }
+
+    // The props: blocking decorations on the floor, and the cylinders the rays meet.
+    std::vector<const FinishDecoration *> props;
+    std::vector<FinishCircle> circles;
+
+    for (const FinishDecoration &decoration : decorations)
+    {
+        const DressingKind &kind = *decoration.pKind;
+
+        // A decoration solid by its mesh is in the walls.
+        if (!kind.blocks || decoration.hangs || kind.radius <= 0.0 || !onFloor(decoration) || decoration.meshCollision)
+        {
+            continue;
+        }
+
+        props.push_back(&decoration);
+        circles.push_back({decoration.entity, decoration.x, decoration.y, kind.radius, decoration.z,
+            decoration.z + std::max(kind.height, 32.0)});
+    }
+
+    // One prop's passage measure: per direction along the passage, the free room on its two sides across it (to the
+    // walls and the other props) and the open length along it each way (walls only).
+    struct Across
+    {
+        double sideA = 0.0;
+        double sideB = 0.0;
+        double alongA = 0.0;
+        double alongB = 0.0;
+    };
+
+    const auto measure = [&](double x, double y, double z, double radius, size_t self)
+    {
+        const double reach = std::max(Finish::Hallway, radius + partyWidth + Finish::PassageLength) + 64.0;
+        const std::vector<const OverlapWall *> near = walls.near(x, y, reach);
+        std::vector<const FinishCircle *> nearCircles;
+
+        for (const FinishCircle &circle : circles)
+        {
+            if (std::hypot(circle.x - x, circle.y - y) <= reach + circle.radius)
+            {
+                nearCircles.push_back(&circle);
+            }
+        }
+
+        std::vector<Across> rows;
+
+        for (int direction = 0; direction < Finish::Directions; ++direction)
+        {
+            const double angle = std::numbers::pi * direction / Finish::Directions;
+            const double dx = std::cos(angle);
+            const double dy = std::sin(angle);
+            Across row;
+            row.sideA = std::min(
+                overlapRay(near, x, y, z, -dy, dx, reach), circleRay(nearCircles, self, x, y, z, -dy, dx));
+            row.sideB = std::min(
+                overlapRay(near, x, y, z, dy, -dx, reach), circleRay(nearCircles, self, x, y, z, dy, -dx));
+            row.alongA = overlapRay(near, x, y, z, dx, dy, reach);
+            row.alongB = overlapRay(near, x, y, z, -dx, -dy, reach);
+            rows.push_back(row);
+        }
+
+        return rows;
+    };
+
+    // The width between the walls across a level line through (x, y), WallProbe over the floor at `base`, square to
+    // (dx, dy), when it is a passage there: walls on both sides under Hallway apart (and the party's width or more),
+    // there and PassageRun ahead or behind (a free-standing hearth, open both ways, is none; a passage's bend is one).
+    const auto passageWidth = [&](double x, double y, double base, double dx, double dy) -> std::optional<double>
+    {
+        const double z = base + Finish::WallProbe;
+        const double reach = Finish::Hallway + 64.0;
+        const std::vector<const OverlapWall *> near = walls.near(x, y, reach + Finish::PassageRun);
+        const auto across = [&](double step)
+        {
+            const double px = x + dx * step;
+            const double py = y + dy * step;
+            const double wide =
+                overlapRay(near, px, py, z, -dy, dx, reach) + overlapRay(near, px, py, z, dy, -dx, reach);
+            return wide < Finish::Hallway && wide >= partyWidth ? std::optional<double>(wide) : std::nullopt;
+        };
+        const std::optional<double> here = across(0.0);
+
+        if (!here || (!across(Finish::PassageRun) && !across(-Finish::PassageRun)))
+        {
+            return std::nullopt;
+        }
+
+        return here;
+    };
+
+    // 2. Props closing a passage to the party: across the passage, from wall to wall, the props on that line (this one
+    // and those beside it) leave no gap the party's width fits through.
+    for (const FinishDecoration *pProp : props)
+    {
+        const FinishDecoration &prop = *pProp;
+        const DressingKind &kind = *prop.pKind;
+        const std::string kindWords = words(kind);
+
+        if (outdoors && std::regex_search(kindWords, naturalWords))
+        {
+            continue;
+        }
+
+        const double radius = kind.radius;
+        const double z = prop.z + Finish::BodyProbe;
+        const double reach = std::max(Finish::Hallway, radius + partyWidth + Finish::PassageLength) + 64.0;
+        const std::vector<const OverlapWall *> near = walls.near(prop.x, prop.y, reach);
+        struct Closed
+        {
+            double wide = 0.0;
+            double widest = 0.0;
+        };
+        std::optional<Closed> worst;
+
+        for (int direction = 0; direction < Finish::Directions; ++direction)
+        {
+            const double angle = std::numbers::pi * direction / Finish::Directions;
+            const double dx = std::cos(angle);
+            const double dy = std::sin(angle);
+
+            if (overlapRay(near, prop.x, prop.y, z, dx, dy, reach) - radius < Finish::PassageLength
+                || overlapRay(near, prop.x, prop.y, z, -dx, -dy, reach) - radius < Finish::PassageLength)
+            {
+                continue;
+            }
+
+            // Across: +t toward (-dy, dx). The walls bound the passage; open on a side, it is no passage.
+            const double wallA = overlapRay(near, prop.x, prop.y, z, -dy, dx, reach);
+            const double wallB = overlapRay(near, prop.x, prop.y, z, dy, -dx, reach);
+
+            if (wallA >= reach || wallB >= reach || !passageWidth(prop.x, prop.y, prop.z, dx, dy))
+            {
+                continue;
+            }
+
+            std::vector<std::pair<double, double>> taken = {{-radius, radius}};
+
+            for (const FinishCircle &circle : circles)
+            {
+                const double ox = circle.x - prop.x;
+                const double oy = circle.y - prop.y;
+                const double along = ox * dx + oy * dy;
+                const double across = -ox * dy + oy * dx;
+
+                if (circle.entity == prop.entity || z < circle.low || z > circle.high
+                    || std::abs(along) > radius + circle.radius || across + circle.radius < -wallB
+                    || across - circle.radius > wallA)
+                {
+                    continue;
+                }
+
+                taken.emplace_back(across - circle.radius, across + circle.radius);
+            }
+
+            std::sort(taken.begin(), taken.end());
+            double edge = -wallB;
+            double widest = 0.0;
+
+            for (const std::pair<double, double> &span : taken)
+            {
+                widest = std::max(widest, span.first - edge);
+                edge = std::max(edge, span.second);
+            }
+
+            widest = std::max(widest, wallA - edge);
+
+            if (widest < partyWidth && (!worst || widest < worst->widest))
+            {
+                worst = Closed{wallA + wallB, widest};
+            }
+        }
+
+        if (worst)
+        {
+            add("finish.narrow", "warning", prop.object, prop.label + " closes a passage " + roundedUnits(worst->wide)
+                    + " wide: the widest gap left past it is " + roundedUnits(worst->widest) + ", and the party needs "
+                    + roundedUnits(partyWidth),
+                "Move it (or the props beside it) against a wall so that " + roundedUnits(partyWidth)
+                    + " or more stays open, or into a room.");
+        }
+    }
+
+    // The openings a fire keeps out of: indoors a doorway (a portal a party may walk through) or a door; outdoors a
+    // house door (a model face whose click enters a house).
+    std::vector<UprightFace> ways;
+
+    if (map.indoor)
+    {
+        std::set<size_t> doorFaces;
+
+        if (map.state)
+        {
+            for (const Game::MapDeltaDoor &door : map.state->doors)
+            {
+                doorFaces.insert(door.faceIds.begin(), door.faceIds.end());
+            }
+        }
+
+        for (size_t faceIndex = 0; faceIndex < map.indoor->faces.size(); ++faceIndex)
+        {
+            const Game::IndoorFace &face = map.indoor->faces[faceIndex];
+            const bool portal = face.isPortal || Game::hasFaceAttribute(face.attributes, Game::FaceAttribute::IsPortal);
+
+            if (!portal && !doorFaces.contains(faceIndex))
+            {
+                continue;
+            }
+
+            const std::optional<UprightFace> upright = uprightFace(*map.indoor, faceIndex);
+
+            if (upright && upright->width() >= Dressing::DoorwayWay
+                && upright->high - upright->low >= Dressing::DoorwayHigh)
+            {
+                ways.push_back(*upright);
+            }
+        }
+    }
+    else
+    {
+        const std::set<int> houseEvents = houseDoorEvents(map.scriptText);
+        size_t faceNumber = 0;
+
+        for (const Game::OutdoorBModel &model : map.outdoor->bmodels)
+        {
+            for (const Game::OutdoorBModelFace &face : model.faces)
+            {
+                ++faceNumber;
+
+                if (face.cogTriggeredNumber == 0 || !houseEvents.contains(face.cogTriggeredNumber))
+                {
+                    continue;
+                }
+
+                std::vector<std::array<double, 3>> points;
+
+                for (const uint16_t vertexIndex : face.vertexIndices)
+                {
+                    if (vertexIndex < model.vertices.size())
+                    {
+                        const Game::OutdoorBModelVertex &vertex = model.vertices[vertexIndex];
+                        points.push_back({double(vertex.x), double(vertex.y), double(vertex.z)});
+                    }
+                }
+
+                std::optional<UprightFace> upright = uprightPolygon(points);
+
+                if (upright)
+                {
+                    upright->face = faceNumber - 1;
+                    ways.push_back(*upright);
+                }
+            }
+        }
+    }
+
+    // Standing fires and lights, by their rows' names (torches and lanterns on poles stand on the floor; those on walls
+    // do not): in a hallway, or in front of an opening.
+    for (const FinishDecoration &decoration : decorations)
+    {
+        const DressingKind &kind = *decoration.pKind;
+
+        if (kind.radius <= 0.0 || data.hanging.contains(static_cast<int>(decoration.entity)) || !onFloor(decoration)
+            || !std::regex_search(words(kind), fireWords) || words(kind).find("burned out") != std::string::npos)
+        {
+            continue;
+        }
+
+        const double radius = kind.radius;
+        const std::vector<Across> rows =
+            measure(decoration.x, decoration.y, decoration.z + Finish::BodyProbe, radius, decoration.entity);
+        // (The rows' rays along them meet walls only, and both ways they cover every direction.)
+        double nearestWall = 1.0e18;
+
+        for (const Across &row : rows)
+        {
+            nearestWall = std::min({nearestWall, row.alongA, row.alongB});
+        }
+
+        // A torch or a lantern against a wall is mounted on it.
+        if (std::regex_search(words(kind), mountedWords) && nearestWall <= radius + Finish::OnWall)
+        {
+            continue;
+        }
+
+        std::optional<double> hall;
+
+        for (int direction = 0; direction < Finish::Directions; ++direction)
+        {
+            const Across &row = rows[size_t(direction)];
+            const double angle = std::numbers::pi * direction / Finish::Directions;
+            const std::optional<double> wide = row.alongA - radius >= Finish::PassageLength
+                    && row.alongB - radius >= Finish::PassageLength
+                ? passageWidth(decoration.x, decoration.y, decoration.z, std::cos(angle), std::sin(angle))
+                : std::nullopt;
+
+            if (wide && row.alongA + row.alongB >= 2.0 * *wide && (!hall || *wide < *hall))
+            {
+                hall = wide;
+            }
+        }
+
+        if (hall)
+        {
+            add("finish.fire_in_way", "warning", decoration.object, decoration.label + " stands in a hallway "
+                    + roundedUnits(*hall) + " wide: fires and lights on stands belong in rooms",
+                "Move it into a room or a niche off the hallway; light a hallway from its walls (a sconce or a wall "
+                "torch).");
+            continue;
+        }
+
+        for (const UprightFace &way : ways)
+        {
+            double beyond = 0.0;
+            const double distance = distanceToSegment({decoration.x, decoration.y}, way.from, way.to, &beyond);
+
+            if (beyond <= 0.0 && distance < Finish::DoorwayFront + radius
+                && std::abs(decoration.z - way.low) <= Finish::DoorwayLevel)
+            {
+                add("finish.fire_in_way", "warning", decoration.object, decoration.label + " stands "
+                        + roundedUnits(distance) + " in front of the " + (outdoors ? "house door" : "doorway or door")
+                        + " of face " + std::to_string(way.face) + ", within its width",
+                    "Move it beside the opening (flanking it), clear of the way in and out.");
+                break;
+            }
+        }
+    }
+
+    // 3. Outdoors: props into each other or into a model's wall.
+    if (outdoors)
+    {
+        for (size_t first = 0; first < props.size(); ++first)
+        {
+            const FinishDecoration &a = *props[first];
+
+            if (std::regex_search(words(*a.pKind), naturalWords))
+            {
+                continue;
+            }
+
+            for (size_t second = first + 1; second < props.size(); ++second)
+            {
+                const FinishDecoration &b = *props[second];
+                const double distance = std::hypot(a.x - b.x, a.y - b.y);
+                const double into = a.pKind->radius + b.pKind->radius - distance;
+
+                if (distance < 2.0 || into <= Finish::OverlapDepth || std::regex_search(words(*b.pKind), naturalWords)
+                    || b.z >= a.z + std::max(a.pKind->height, 32.0) || a.z >= b.z + std::max(b.pKind->height, 32.0))
+                {
+                    continue;
+                }
+
+                add("finish.overlap", "warning", a.object, a.label + " and " + b.label + ": their collision cylinders "
+                        + "stand " + roundedUnits(into) + " into each other",
+                    "Move one of them clear of the other (their radii apart).");
+            }
+
+            const double z = a.z + std::min(std::max(a.pKind->height, 32.0) * 0.5, Finish::BodyProbe);
+            const std::vector<const OverlapWall *> near = walls.near(a.x, a.y, a.pKind->radius + 64.0);
+            double nearest = 1.0e18;
+
+            for (int direction = 0; direction < 2 * Finish::Directions; ++direction)
+            {
+                const double angle = std::numbers::pi * direction / Finish::Directions;
+                nearest = std::min(nearest,
+                    overlapRay(near, a.x, a.y, z, std::cos(angle), std::sin(angle), a.pKind->radius + 64.0));
+            }
+
+            if (a.pKind->radius - nearest > Finish::OverlapDepth)
+            {
+                add("finish.overlap", "warning", a.object, a.label + " stands "
+                        + roundedUnits(a.pKind->radius - nearest) + " into a model's wall",
+                    "Move it out from the wall by at least that much.");
+            }
+        }
+    }
+
+    // 4. Monsters: placed ones and the spawn points of monsters.
+    struct Body
+    {
+        std::string object;
+        std::string label;
+        double x = 0.0;
+        double y = 0.0;
+        double z = 0.0;
+        double radius = 0.0;
+        double height = 0.0;
+        bool placed = false;
+        bool keepsHeight = false;
+        std::optional<size_t> spawn;
+    };
+
+    std::vector<Body> bodies;
+
+    if (map.state)
+    {
+        for (size_t index = 0; index < map.state->actors.size(); ++index)
+        {
+            const Game::MapDeltaActor &actor = map.state->actors[index];
+            Body body;
+            body.object = "actor " + std::to_string(index);
+            body.label = "actor " + std::to_string(index) + (actor.name.empty() ? "" : " (" + actor.name + ")")
+                + at(actor.x, actor.y, actor.z);
+            body.x = actor.x;
+            body.y = actor.y;
+            body.z = actor.z;
+            body.radius = actor.radius > 0 ? double(actor.radius) : Finish::SpawnBody;
+            body.height = actor.height > 0 ? double(actor.height) : 128.0;
+            body.placed = true;
+            body.keepsHeight = actor.keepsHeight || actor.posed;
+            bodies.push_back(std::move(body));
+        }
+    }
+
+    const auto addSpawn = [&](size_t index, int x, int y, int z, uint16_t typeId)
+    {
+        // MM6-MM8 spawn types: 2 an item (treasure), 3 a monster.
+        if (typeId != 3)
+        {
+            return;
+        }
+
+        Body body;
+        body.object = "spawn " + std::to_string(index);
+        body.label = "monster spawn " + std::to_string(index) + at(x, y, z);
+        body.x = x;
+        body.y = y;
+        body.z = z;
+        body.radius = Finish::SpawnBody;
+        body.height = 128.0;
+        body.spawn = index;
+        bodies.push_back(std::move(body));
+    };
+
+    if (outdoors)
+    {
+        for (size_t index = 0; index < map.outdoor->spawns.size(); ++index)
+        {
+            const Game::OutdoorSpawn &spawn = map.outdoor->spawns[index];
+            addSpawn(index, spawn.x, spawn.y, spawn.z, spawn.typeId);
+        }
+    }
+    else
+    {
+        for (size_t index = 0; index < map.indoor->spawns.size(); ++index)
+        {
+            const Game::IndoorSpawn &spawn = map.indoor->spawns[index];
+            addSpawn(index, spawn.x, spawn.y, spawn.z, spawn.typeId);
+        }
+    }
+
+    // What the party does not reach: the sectors the walk (on foot, every door open) does not reach, and the solve
+    // (levers, keys and teleports followed, though it may stop short at an event it cannot read) never does; with
+    // only one of them, its own. Its spawn points the walk judges by its walk to each.
+    const bool solved = data.pSolved != nullptr && data.pSolved->ran;
+    const bool walked = data.pReach != nullptr && data.pReach->ran;
+    const std::set<size_t> solveUnreached = solved
+        ? std::set<size_t>(data.pSolved->neverReached.begin(), data.pSolved->neverReached.end())
+        : std::set<size_t>();
+    std::set<size_t> unreachedSectors;
+    std::set<size_t> unreachedSpawns;
+
+    if (walked)
+    {
+        for (const size_t sector : data.pReach->unreachableSectors)
+        {
+            if (!solved || solveUnreached.contains(sector))
+            {
+                unreachedSectors.insert(sector);
+            }
+        }
+
+        unreachedSpawns.insert(data.pReach->unreachableSpawns.begin(), data.pReach->unreachableSpawns.end());
+    }
+    else
+    {
+        unreachedSectors = solveUnreached;
+    }
+
+    const std::string unreachedWhy = solved
+        ? "neither the walk with every door open nor the map's solve (levers, keys and teleports) reaches"
+        : "the party does not reach on foot from its start with every door open (`--solve` follows teleports)";
+    // The sector a point lies in, as the game finds one (indoors; none outdoors or in the rock).
+    std::optional<Game::IndoorFaceGeometryCache> geometryCache;
+
+    if (map.indoor)
+    {
+        geometryCache.emplace(map.indoor->faces.size());
+    }
+
+    const auto sectorAt = [&](double x, double y, double z) -> std::optional<int16_t>
+    {
+        if (!map.indoor)
+        {
+            return std::nullopt;
+        }
+
+        return Game::findIndoorSectorForPoint(*map.indoor, map.indoor->vertices,
+            {float(x), float(y), float(z + Finish::OnFloor)}, &*geometryCache, false);
+    };
+    // Why the party does not reach a thing at (x, y, z) (a spawn point by its number), or nothing.
+    const auto unreached = [&](double x, double y, double z, std::optional<size_t> spawn) -> std::optional<std::string>
+    {
+        const std::optional<int16_t> sector = sectorAt(x, y, z);
+        const bool inUnreached = sector && *sector > 0 && unreachedSectors.contains(size_t(*sector));
+
+        if (walked && spawn && unreachedSpawns.contains(*spawn))
+        {
+            if (!solved || (sector && *sector > 0 && solveUnreached.contains(size_t(*sector))))
+            {
+                return std::string(" is not reached by the walk with every door open") + (solved
+                    ? ", nor by the map's solve (levers, keys and teleports)"
+                    : " (`--solve` follows teleports)");
+            }
+
+            return std::nullopt;
+        }
+
+        if (inUnreached)
+        {
+            return " stands in sector " + std::to_string(*sector) + ", which " + unreachedWhy;
+        }
+
+        return std::nullopt;
+    };
+    const auto inWater = [&](double x, double y, double z)
+    {
+        if (!outdoors || data.cellKinds.empty())
+        {
+            return false;
+        }
+
+        const uint8_t kind = cellKindAt(data.cellKinds, x, y);
+        const std::optional<double> under = supportUnder(world, x, y, z);
+        const double ground = Game::outdoorNativeTerrainHeight(*map.outdoor,
+            Game::outdoorWorldToGridXFloat(*map.outdoor, float(x)),
+            Game::outdoorWorldToGridYFloat(*map.outdoor, float(y)));
+        // On a model's top (a bridge, a pier) over the water it stands dry.
+        return (kind == 2 || kind == 4) && (!under || *under <= ground + 8.0);
+    };
+
+    for (const Body &body : bodies)
+    {
+        // (A monster a little under its floor is no fault: the game stands placed monsters and spawned ones on the
+        // floor nearest them as the map fills.)
+        const std::vector<double> floors = floorsAt(world, body.x, body.y);
+        const std::optional<double> under = supportUnder(world, body.x, body.y, body.z);
+
+        if (floors.empty())
+        {
+            add("finish.monster_in_geometry", "warning", body.object, body.label
+                    + " has no floor under or over it (it stands in the rock)",
+                "Move it onto the floor of its room.");
+        }
+        else
+        {
+            const double z = body.z + std::min(body.height * 0.5, 64.0);
+            const double reach = body.radius + 16.0;
+            const std::vector<const OverlapWall *> near = walls.near(body.x, body.y, reach);
+            double nearest = 1.0e18;
+
+            for (int direction = 0; direction < 2 * Finish::Directions; ++direction)
+            {
+                const double angle = std::numbers::pi * direction / Finish::Directions;
+                nearest = std::min(
+                    nearest, overlapRay(near, body.x, body.y, z, std::cos(angle), std::sin(angle), reach));
+            }
+
+            const double into = body.radius - nearest;
+
+            if (into > std::max(Finish::MonsterWall, body.radius * 0.5))
+            {
+                add("finish.monster_in_geometry", "warning", body.object, body.label + " (radius "
+                        + roundedUnits(body.radius) + ") reaches " + roundedUnits(into) + " into a wall",
+                    "Move it out from the wall by at least its radius.");
+            }
+            else if (body.placed && !body.keepsHeight && under && body.z - *under > Finish::MonsterAir)
+            {
+                add("finish.monster_off_floor", "warning", body.object, body.label + " stands "
+                        + roundedUnits(body.z - *under) + " over the floor under it: unless it flies, the game "
+                        "stands it on that floor as the map starts",
+                    "Stand it on the floor meant (a balcony's, a ledge's); keep the air for a flyer.");
+            }
+        }
+
+        if (inWater(body.x, body.y, body.z))
+        {
+            add("finish.water", "warning", body.object, body.label + " stands in water",
+                "Move it onto the land, unless it is a water creature.");
+        }
+
+        // (Under the solve the stranded monsters are its own warnings, `reach.stranded`.)
+        if (const std::optional<std::string> why =
+                solved ? std::nullopt : unreached(body.x, body.y, body.z, body.spawn))
+        {
+            add("finish.unreachable", "warning", body.object, body.label + *why,
+                "Move it into a room the party reaches, or open a way there.");
+        }
+    }
+
+    // 5. Items: the sprite objects that are no missiles, and the treasure spawns.
+    struct Pickup
+    {
+        std::string object;
+        std::string label;
+        double x = 0.0;
+        double y = 0.0;
+        double z = 0.0;
+        std::optional<size_t> spawn;
+    };
+
+    std::vector<Pickup> pickups;
+
+    if (map.state)
+    {
+        for (size_t index = 0; index < map.state->spriteObjects.size(); ++index)
+        {
+            const Game::MapDeltaSpriteObject &object = map.state->spriteObjects[index];
+
+            if (object.spellId != 0 || (object.attributes & 0x4) != 0)
+            {
+                continue;
+            }
+
+            pickups.push_back({"item " + std::to_string(index), "item " + std::to_string(index) + " (object "
+                    + std::to_string(object.objectDescriptionId) + ")" + at(object.x, object.y, object.z),
+                double(object.x), double(object.y), double(object.z), std::nullopt});
+        }
+    }
+
+    const auto addTreasure = [&](size_t index, int x, int y, int z, uint16_t typeId)
+    {
+        if (typeId == 2)
+        {
+            pickups.push_back({"spawn " + std::to_string(index), "treasure spawn " + std::to_string(index)
+                    + at(x, y, z), double(x), double(y), double(z), index});
+        }
+    };
+
+    if (outdoors)
+    {
+        for (size_t index = 0; index < map.outdoor->spawns.size(); ++index)
+        {
+            const Game::OutdoorSpawn &spawn = map.outdoor->spawns[index];
+            addTreasure(index, spawn.x, spawn.y, spawn.z, spawn.typeId);
+        }
+    }
+    else
+    {
+        for (size_t index = 0; index < map.indoor->spawns.size(); ++index)
+        {
+            const Game::IndoorSpawn &spawn = map.indoor->spawns[index];
+            addTreasure(index, spawn.x, spawn.y, spawn.z, spawn.typeId);
+        }
+    }
+
+    for (const Pickup &pickup : pickups)
+    {
+        // (The game lays a treasure spawn's item on the floor under it.)
+        const double depth =
+            pickup.spawn ? 0.0 : sunkAt(pickup.x, pickup.y, pickup.z, Finish::ItemSunk);
+
+        if (depth > 0.0)
+        {
+            add("finish.sunk", "warning", pickup.object, pickup.label + " lies " + roundedUnits(depth)
+                    + " under the floor or ground at its middle: the party does not see it",
+                "Put it on the floor (in a project: its room's floor, or `floor_height`).");
+        }
+
+        if (outdoors && Game::outdoorTerrainSlopeTooHigh(*map.outdoor, float(pickup.x), float(pickup.y)))
+        {
+            const std::optional<double> under = supportUnder(world, pickup.x, pickup.y, pickup.z + 8.0);
+            const double ground = Game::outdoorNativeTerrainHeight(*map.outdoor,
+                Game::outdoorWorldToGridXFloat(*map.outdoor, float(pickup.x)),
+                Game::outdoorWorldToGridYFloat(*map.outdoor, float(pickup.y)));
+
+            if (!under || *under <= ground + 8.0)
+            {
+                add("finish.slope", "warning", pickup.object, pickup.label
+                        + " lies on ground too steep to walk: the party slides off before it gets there",
+                    "Move it to level ground.");
+            }
+        }
+
+        if (inWater(pickup.x, pickup.y, pickup.z + 8.0))
+        {
+            add("finish.water", "warning", pickup.object, pickup.label + " lies in water: the party cannot walk "
+                    "there",
+                "Move it onto the land or a model's top.");
+        }
+
+        if (const std::optional<std::string> why = unreached(pickup.x, pickup.y, pickup.z, pickup.spawn))
+        {
+            add("finish.unreachable", "warning", pickup.object, pickup.label + *why,
+                "Move it into a room the party reaches, or open a way there.");
+        }
+    }
+
+    // 6. Chests the party does not reach (indoors, by the sector of their faces).
+    if (map.indoor && !unreachedSectors.empty())
+    {
+        for (const InteractiveThing &thing : listInteractiveThings(map, data.flowJson, CoplanarNames()))
+        {
+            if (thing.kind == "chest" && thing.sector > 0 && unreachedSectors.contains(size_t(thing.sector)))
+            {
+                add("finish.unreachable", "warning", "chest event " + std::to_string(thing.eventId), "chest \""
+                        + thing.title + "\" (event " + std::to_string(thing.eventId) + ") stands in sector "
+                        + std::to_string(thing.sector) + ", which " + unreachedWhy,
+                    "Move it into a room the party reaches, or open a way there.");
+            }
+        }
+    }
+
+    // 7. Outdoors: props on steep ground or in water.
+    if (outdoors)
+    {
+        for (const FinishDecoration *pProp : props)
+        {
+            const FinishDecoration &prop = *pProp;
+            const std::string kindWords = words(*prop.pKind);
+            const double ground = Game::outdoorNativeTerrainHeight(*map.outdoor,
+                Game::outdoorWorldToGridXFloat(*map.outdoor, float(prop.x)),
+                Game::outdoorWorldToGridYFloat(*map.outdoor, float(prop.y)));
+            const bool onGround = prop.under && *prop.under <= ground + 8.0;
+
+            if (!onGround || std::regex_search(kindWords, naturalWords))
+            {
+                continue;
+            }
+
+            if (Game::outdoorTerrainSlopeTooHigh(*map.outdoor, float(prop.x), float(prop.y)))
+            {
+                add("finish.slope", "warning", prop.object, prop.label
+                        + " stands on ground too steep to walk (it stands tilted against the slope)",
+                    "Move it to level ground.");
+            }
+
+            if (inWater(prop.x, prop.y, prop.z) && !std::regex_search(kindWords, waterWords))
+            {
+                add("finish.water", "warning", prop.object, prop.label + " stands in water",
+                    "Move it onto the land, or use a water decoration.");
+            }
         }
     }
 

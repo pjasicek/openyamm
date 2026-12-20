@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "mods": {
+  "rg_fixture": {
+   "discussion": null,
+   "likes": 3,
+   "count": 2,
+   "comments": [
+    {
+     "author": "kestrel",
+     "date": "2026-12-19T08:00:00Z",
+     "text": "Works on my save.",
+     "url": "https://mods.jasicek.net/"
+    },
+    {
+     "author": "tharin",
+     "date": "2026-12-20T09:00:00Z",
+     "text": "Thanks!\nA second line.",
+     "url": "https://mods.jasicek.net/"
+    }
+   ]
+  }
+ }
+}

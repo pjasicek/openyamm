@@ -1,0 +1,33 @@
+# VR, first tour: the Mods page names the saves a removal or an update of the lantern 1.2.0 affects (the tour's save
+# was made with it), then updates it to 1.3.0 from the dropped ZIP, and the console installs 1.4.0 (@LANTERN_1_4@ is
+# filled in by run_vr_tours.sh), which keeps 1.2.0 in mods/.archive for the save. Clicks are 1600x900 menu coordinates.
+output_dir: @CAPTURES@
+exit: true
+steps:
+  - wait: 4
+  - click: [1273, 665]       # Mods
+  - wait: 1.5
+  - click: [453, 368]        # row 2: the lantern 1.2.0, with a newer ZIP beside it
+  - wait: 1
+  - capture: vr-01-update-offered
+  - click: [1372, 726]       # Remove
+  - wait: 1.5
+  - capture: vr-02-remove-names-saves
+  - click: [650, 585]        # Cancel
+  - wait: 1
+  - click: [800, 726]        # Update
+  - wait: 1.5
+  - capture: vr-03-update-names-saves
+  - click: [940, 601]        # Update: 1.3.0 in, 1.2.0 into .previous (the question since EF2-L is taller)
+  - wait: 3
+  - console: mods install @LANTERN_1_4@
+  - wait: 2
+  - console: mods archive
+  - wait: 1
+  - click: [230, 801]        # Back
+  - wait: 1
+  - click: [1273, 665]       # Mods again: 1.4.0, with a rollback to 1.3.0
+  - wait: 1.5
+  - click: [453, 368]
+  - wait: 1
+  - capture: vr-06-after-two-updates

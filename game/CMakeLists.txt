@@ -166,7 +166,11 @@ add_library(openyamm_game STATIC
     audio/HouseVideoPlayer.cpp
     content/CompletionCertificates.cpp
     content/ContentManifest.cpp
-    content/ContentTableComposer.cpp
+    content/ContentModArchive.cpp
+    content/ModsFolderState.cpp
+    mods/ModRegistry.cpp
+    mods/ModRegistryClient.cpp
+    mods/ModRegistryConsole.cpp
     content/NamedMods.cpp
     content/WorldDecorations.cpp
     content/RulesetDefinition.cpp
@@ -449,6 +453,8 @@ add_library(openyamm_game STATIC
     ui/screens/CutsceneVideoScreen.cpp
     ui/screens/CoopMenuScreen.cpp
     ui/screens/LoadGameScreen.cpp
+    ui/screens/ModsScreen.cpp
+    ui/ModsPageText.cpp
     ui/LoadingProgress.cpp
     ui/screens/LoadingOverlayScreen.cpp
     ui/screens/NewGameScreen.cpp
@@ -463,6 +469,7 @@ add_library(openyamm_game STATIC
     app/GameSettings.cpp
     app/ContentSetup.cpp
     app/GameUpdater.cpp
+    app/GameRestart.cpp
     ${OPENYAMM_IMGUI_SOURCE_DIR}/backends/imgui_impl_sdl3.cpp
 )
 

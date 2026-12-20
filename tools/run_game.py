@@ -57,6 +57,9 @@ def parse_args():
     parser.add_argument('--mount-world', action='append', default=[], metavar='WORLD',
                         help='Mount a world whose world.yml says `mount: on_request` '
                              '(the game\'s --mount-world); repeatable')
+    parser.add_argument('--mods', type=Path, metavar='FOLDER',
+                        help='A mods folder (enabled.yml and one folder per mod, such as '
+                             'examples/mods/bloodmoon_isle/mods), copied as the run\'s own mods folder')
     parser.add_argument('--set', action='append', default=[], metavar='SECTION.KEY=VALUE', help='Repeatable override')
     parser.add_argument('--seconds', type=finite_number, default=15, help='Run after warmup; 0 waits until closed')
     parser.add_argument('--warmup', type=finite_number, default=3, help='Seconds after startup save is loaded')
@@ -78,7 +81,21 @@ def parse_args():
         parser.error('--ruleset starts a new game; it cannot be combined with --save or --menu')
     if args.seconds < 0 or args.warmup < 0:
         parser.error('seconds and warmup must be nonnegative')
+    if args.mods:
+        if not args.mods.is_dir():
+            parser.error(f'--mods: {args.mods} is not a folder')
+        if (args.mods / 'mod.yml').is_file():
+            parser.error('--mods takes the folder that holds enabled.yml and the mods\' folders, not a mod\'s own '
+                         f'folder (here perhaps {args.mods.parent})')
     return args
+
+
+def copy_mods(args, run):
+    """The game reads <user data>/mods; an isolated run's user data is its folder, so the mods are copied there.
+
+    A copy, so that the console's `mods enable` and `mods disable` change the run's enabled.yml, not the source's."""
+    if args.mods:
+        shutil.copytree(args.mods.resolve(strict=True), run / 'mods', symlinks=False)
 
 
 def extra_mount_arguments(args):
@@ -171,6 +188,9 @@ def prepare(args, run, binary, metadata):
     # An autosave name: maps that forbid saving (an arena's allow_save_game: false) still accept the game's autosave.
     steps.append({'save_game': 'autosave'})
     scenario = {'id': 'desktop_launch', 'world': args.world, 'mode': 'faithful', 'steps': steps}
+    if args.mods:
+        # Scenarios play without mods unless told: this one starts the game with the run's own mods folder.
+        scenario['mods'] = {'user_data': True}
     # JSON is a YAML subset; use the existing scenario loader without a Python YAML dependency.
     scenario_path = run / 'prepare.yml'
     scenario_path.write_text(json.dumps(scenario, indent=2) + '\n')
@@ -286,6 +306,7 @@ def main():
     print(f'Isolated run: {run}', flush=True)
     try:
         metadata['binary_sha256'] = digest(binary)
+        copy_mods(args, run)
         environment = prepare(args, run, binary, metadata)
         metadata['status'] = 'prepared'
         if not args.prepare_only:

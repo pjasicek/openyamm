@@ -42,6 +42,11 @@ __pycache__/
 /assets_dev/_legacy/
 /android/emulator-*.log
 /android/artwork/
+# Example mods: Studio builds and tool state (the mod folder holds the built maps; pack.sh builds under output/).
+/examples/mods/*/studio/*/build/
+.oymap/
+# A content mod repository's cook receipts and staged model sources (tools/cook_mod.py, beside mods/); never shipped.
+/examples/mods/*/.cook/
 /codex-session*.txt
 /gprof*.txt
 /hitch*.txt

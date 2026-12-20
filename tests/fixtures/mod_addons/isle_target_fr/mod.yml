@@ -1,0 +1,8 @@
+format: 2
+id: isle_target_fr
+name: Isle Target (Français)
+version: "1.0.0"
+api: "1.0"
+author: OpenYAMM registry tests
+description: Le texte de Isle Target en français.
+translation_for: isle_target

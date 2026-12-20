@@ -357,6 +357,27 @@ for a reader change, a test of the older layout.
 | Desktop runs with a ruleset | [tools/RUN_GAME.md](../../tools/RUN_GAME.md#rulesets) (`--ruleset maw:hell:horizontal`) |
 | Pre-MAW Standard comparison | build HEAD `7fdb25667` in a private tree and run the same scenarios on both |
 
+### 0.9 Content mods
+
+Content mods (format 2, [modding root](../modding/README.md)) add items (artifacts and relics included), maps and
+monsters, and MAW plays them. They enter MAW in two ways ([NAMED_MODS.md](../NAMED_MODS.md), "Rulesets (MAW)"):
+
+- **Bindings** `maw_items` (`rulesets/maw/items.yml`, the worlds' `item_bases.yml` format, through
+  `MawItemData::loadWorldBases`) and `maw_balance` (`rulesets/maw/balance.yml`, the worlds' `balance.yml` format,
+  through `MawMapLevels::loadWorldBalance`), only for the mod's own items, new maps and monsters.
+- **Derived defaults** (`game/content/ContentModMaw.{h,cpp}`, shared with `oymap mod check`): a borrowed MM6-MM8 base
+  (`contentModMawBorrowedItem`), an artifact budget from the item's Standard bonuses (`deriveContentModMawItem`,
+  `MawArtifact` fields), a map's band from its way in (`deriveContentModMawMaps`). Added by
+  `GameDataLoader::applyContentModMaw` after `applyMergedRuntimeTables` (`MawItemData::addDerivedBase`,
+  `addDerivedArtifact`, `MawMapLevels::addDerivedMap`); `checkContentModMaw` repeats it in every preflight.
+
+A MAW change that renames or adds a field of `MawBaseItem`/`MawArtifact`, changes the world file formats, the band
+rules or the artifact formulas (`artifactBonuses`, slot multipliers, the 3-unit budget) changes the mods' derivations:
+keep `ContentModMaw.cpp` in step and run `tests/ContentModMawTests.cpp` (`--test-case='*content mod MAW*'`) and
+`tests/scenarios/mods/content_maw.yml`. Every MAW hook and what a mod gets there:
+[MAW_MOD_AUDIT.md](../plans/modding_finish/MAW_MOD_AUDIT.md); the modders' page:
+[RULESETS_MAW.md](../modding/RULESETS_MAW.md).
+
 ## 1. Decisions taken (2026-10-23)
 
 | Topic | Decision |

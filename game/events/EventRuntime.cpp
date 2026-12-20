@@ -12,6 +12,7 @@
 #include "game/gameplay/HouseInteraction.h"
 #include "game/gameplay/ReputationRuntime.h"
 #include "game/items/ItemGenerator.h"
+#include "game/items/ItemRuntime.h"
 #include "game/party/PlaythroughStatistics.h"
 #include "game/StringUtils.h"
 #include "game/party/Party.h"
@@ -19,6 +20,7 @@
 #include "game/party/SkillData.h"
 #include "game/events/MechanismAudio.h"
 #include "game/events/MechanismDistance.h"
+#include "game/events/ModLuaSandbox.h"
 #include "game/outdoor/OutdoorMechanismRuntime.h"
 #include "game/items/InventoryBags.h"
 #include "game/rules/GameRules.h"
@@ -4894,6 +4896,7 @@ struct LuaScopeProgram
     std::vector<uint16_t> monsterDamageHookEventIds;
     std::vector<uint16_t> chestOpenHookEventIds;
     std::vector<uint16_t> inventoryOpenHookEventIds;
+    std::vector<uint16_t> dialogueTopicHookEventIds;
 };
 
 struct LuaExecutionContext
@@ -4924,6 +4927,8 @@ struct LuaExecutionContext
 struct LuaSessionCache
 {
     Engine::LuaStateOwner lua;
+    // Content mods' scripts' environments, when a program has any; after `lua`, so it goes before the state closes.
+    std::unique_ptr<ModLuaSandbox> pModSandbox;
     std::optional<std::string> lastError;
     // The last event handler error logged, so a repeating timer that fails each time logs it once.
     std::string lastLoggedError;
@@ -4956,6 +4961,7 @@ void prepareRuntimeStateForEventExecution(
         runtimeState.pendingDialogueContext.reset();
         runtimeState.pendingMapMove.reset();
         runtimeState.pendingMovie.reset();
+        runtimeState.pendingRosterRecruit.reset();
         runtimeState.pendingReturnToMainMenu = false;
         runtimeState.pendingInputPrompt.reset();
     }
@@ -5081,6 +5087,15 @@ const EventRuntimeState *readableRuntimeState(lua_State *pLuaState)
 // the shared one (devdocs/LOCALIZATION.md). English when no language is active.
 std::string localizedEventText(lua_State *pLuaState, std::string_view english)
 {
+    // A content mod's handler speaks through the mod's own catalogue, never the game's.
+    if (const ModLuaSandbox *pSandbox = ModLuaSandbox::fromState(pLuaState); pSandbox != nullptr)
+    {
+        if (const std::string_view owner = pSandbox->currentOwner(); !owner.empty())
+        {
+            return Engine::localizeOwned(english, owner, "");
+        }
+    }
+
     const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
     const std::string context = pRuntimeState != nullptr ? Engine::mapTextContext(pRuntimeState->mapFileName) : "";
     return Engine::localize(english, context);
@@ -6906,6 +6921,8 @@ int luaGetHookContext(lua_State *pLuaState)
     lua_setfield(pLuaState, -2, "actorIndex");
     lua_pushinteger(pLuaState, pContext->monsterId);
     lua_setfield(pLuaState, -2, "monsterId");
+    lua_pushinteger(pLuaState, pContext->group);
+    lua_setfield(pLuaState, -2, "group");
     lua_pushinteger(pLuaState, pContext->damage);
     lua_setfield(pLuaState, -2, "damage");
     lua_pushinteger(pLuaState, pContext->damageType);
@@ -6930,6 +6947,8 @@ int luaGetHookContext(lua_State *pLuaState)
     lua_setfield(pLuaState, -2, "boundaryEdge");
     lua_pushinteger(pLuaState, pContext->chestId);
     lua_setfield(pLuaState, -2, "chestId");
+    lua_pushinteger(pLuaState, pContext->topicId);
+    lua_setfield(pLuaState, -2, "topicId");
     lua_pushinteger(pLuaState, pContext->heldItemId);
     lua_setfield(pLuaState, -2, "heldItemId");
     lua_pushinteger(pLuaState, pContext->inventorySource);
@@ -6944,6 +6963,15 @@ int luaGetHookContext(lua_State *pLuaState)
     lua_setfield(pLuaState, -2, "promotion");
     lua_pushinteger(pLuaState, pContext->baseRestFoodCost);
     lua_setfield(pLuaState, -2, "baseRestFoodCost");
+    return 1;
+}
+
+// Why the party is on the map while its load events run: "new_game", "travel" or "load" (the mod API's map_enter
+// payload `cause`).
+int luaGetMapEnterCause(lua_State *pLuaState)
+{
+    const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
+    lua_pushstring(pLuaState, pRuntimeState != nullptr ? pRuntimeState->mapEnterCause.c_str() : "travel");
     return 1;
 }
 
@@ -10700,6 +10728,225 @@ int luaGiveItem(lua_State *pLuaState)
     return 0;
 }
 
+// A content mod's hand-in as its generated script passes it (game/content/ContentModHandIns.cpp).
+struct ContentHandInRequest
+{
+    std::vector<uint32_t> requiresQBits;
+    std::vector<uint32_t> forbidsQBits;
+    uint32_t consumeItem = 0;
+    uint32_t consumeCount = 1;
+    uint32_t rewardItem = 0;
+    int32_t rewardGold = 0;
+    int32_t rewardExperience = 0;
+    std::vector<uint32_t> setQBits;
+    std::vector<uint32_t> clearQBits;
+    // The roster adventurer who joins; 0 none.
+    uint32_t recruit = 0;
+};
+
+ContentHandInRequest readContentHandIn(lua_State *pLuaState, int index)
+{
+    luaL_checktype(pLuaState, index, LUA_TTABLE);
+    ContentHandInRequest request;
+    const auto integer = [pLuaState, index](const char *pName)
+    {
+        lua_getfield(pLuaState, index, pName);
+        const lua_Integer value = lua_isnil(pLuaState, -1) ? 0 : luaL_checkinteger(pLuaState, -1);
+        lua_pop(pLuaState, 1);
+        return value;
+    };
+    const auto numbers = [pLuaState, index](const char *pName)
+    {
+        std::vector<uint32_t> values;
+        lua_getfield(pLuaState, index, pName);
+
+        if (lua_istable(pLuaState, -1))
+        {
+            const lua_Integer count = static_cast<lua_Integer>(lua_rawlen(pLuaState, -1));
+
+            for (lua_Integer position = 1; position <= count; ++position)
+            {
+                lua_rawgeti(pLuaState, -1, position);
+                values.push_back(static_cast<uint32_t>(std::max<lua_Integer>(0, luaL_checkinteger(pLuaState, -1))));
+                lua_pop(pLuaState, 1);
+            }
+        }
+
+        lua_pop(pLuaState, 1);
+        return values;
+    };
+    request.requiresQBits = numbers("requires");
+    request.forbidsQBits = numbers("forbids");
+    request.consumeItem = static_cast<uint32_t>(std::max<lua_Integer>(0, integer("consume")));
+    request.consumeCount = static_cast<uint32_t>(std::max<lua_Integer>(1, integer("count")));
+    request.rewardItem = static_cast<uint32_t>(std::max<lua_Integer>(0, integer("item")));
+    request.rewardGold = static_cast<int32_t>(std::max<lua_Integer>(0, integer("gold")));
+    request.rewardExperience = static_cast<int32_t>(std::max<lua_Integer>(0, integer("experience")));
+    request.setQBits = numbers("set");
+    request.clearQBits = numbers("clear");
+    request.recruit = static_cast<uint32_t>(std::max<lua_Integer>(0, integer("recruit")));
+    return request;
+}
+
+// Why the hand-in cannot be made now, as a stable reason, or empty: the QBits first, then (with `includeItems`) the
+// item it takes, counted where Party::planItemTake takes it from (the cursor, bags, pouches once, equipment; never
+// items that wait for room or an event still gives), so the check and the removal cannot disagree. Reward room is not
+// asked: an event's item waits for room (Party::waitingGivenItems).
+std::string contentHandInBlocker(
+    const EventRuntimeState &runtimeState,
+    const Party *pParty,
+    const ContentHandInRequest &request,
+    bool includeItems)
+{
+    if (pParty == nullptr)
+    {
+        return "no_party";
+    }
+
+    const auto isSet = [&runtimeState, pParty](uint32_t qbit)
+    {
+        const uint64_t selector = (static_cast<uint64_t>(qbit) << 16) | static_cast<uint64_t>(EvtVariable::QBits);
+        return EventRuntime::getVariableValue(runtimeState, EventRuntime::decodeVariable(selector), pParty) != 0;
+    };
+
+    if (std::any_of(request.forbidsQBits.begin(), request.forbidsQBits.end(), isSet))
+    {
+        return "already_completed";
+    }
+
+    // An adventurer joins once: not while with the party or waiting at the Adventurer's Inn.
+    if (request.recruit != 0 && pParty->hasRosterMember(request.recruit))
+    {
+        return "already_recruited";
+    }
+
+    if (!std::all_of(request.requiresQBits.begin(), request.requiresQBits.end(), isSet))
+    {
+        return "requirements_unmet";
+    }
+
+    if (includeItems && request.consumeItem != 0 && !pParty->planItemTake(request.consumeItem, request.consumeCount))
+    {
+        return "missing_items";
+    }
+
+    return {};
+}
+
+// The status line of a hand-in that went through: the item it took, else the quest.
+std::string contentHandInStatus(const Party &party, const ContentHandInRequest &request)
+{
+    const ItemTable *pItemTable = party.itemTable();
+    const ItemDefinition *pItem =
+        pItemTable != nullptr && request.consumeItem != 0 ? pItemTable->get(request.consumeItem) : nullptr;
+
+    if (pItem == nullptr)
+    {
+        return Engine::tr("Quest updated");
+    }
+
+    InventoryItem item = {};
+    item.objectDescriptionId = request.consumeItem;
+    item.identified = true;
+    return Engine::tr("{item} handed in", {{"item", ItemRuntime::displayName(item, *pItem)}});
+}
+
+// evt._ContentHandIn(handIn) -> true, or false and a reason: checks the whole hand-in, then takes the item, gives the
+// reward and sets and clears the QBits together. A failure changes nothing; the reward comes only once the item is
+// taken, and the status line and the quest sound only then.
+int luaContentHandIn(lua_State *pLuaState)
+{
+    const ContentHandInRequest request = readContentHandIn(pLuaState, 1);
+    EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
+    Party *pParty = writableParty(pLuaState);
+    std::string blocker =
+        pRuntimeState != nullptr ? contentHandInBlocker(*pRuntimeState, pParty, request, false) : "read_only";
+    std::optional<ItemTakePlan> take;
+
+    if (blocker.empty() && request.consumeItem != 0)
+    {
+        take = pParty->planItemTake(request.consumeItem, request.consumeCount);
+
+        if (!take || !pParty->applyItemTake(*take))
+        {
+            blocker = "missing_items";
+        }
+    }
+
+    if (!blocker.empty())
+    {
+        lua_pushboolean(pLuaState, 0);
+        lua_pushstring(pLuaState, blocker.c_str());
+        return 2;
+    }
+
+    // The cursor's item leaves the cursor with the next frame (GameplayHeldItemController).
+    if (take && take->takesHeldItem())
+    {
+        pRuntimeState->takenHeldItemId = request.consumeItem;
+    }
+
+    const std::vector<size_t> everyone = resolveTargetMemberIndices({PartySelectorKind::All, 0}, pParty);
+
+    if (request.rewardItem != 0)
+    {
+        std::optional<InventoryItem> reward = createGrantedEventItem(*pRuntimeState, pParty, 1, 0, request.rewardItem);
+
+        if (reward)
+        {
+            reward->identified = true;
+            pRuntimeState->grantedItems.push_back(*reward);
+        }
+    }
+
+    if (request.rewardGold > 0 && !everyone.empty())
+    {
+        EventRuntime::addVariableValue(*pRuntimeState,
+            EventRuntime::decodeVariable(static_cast<uint64_t>(EvtVariable::Gold)), request.rewardGold, pParty,
+            {everyone.front()});
+    }
+
+    if (request.rewardExperience > 0)
+    {
+        EventRuntime::addVariableValue(*pRuntimeState,
+            EventRuntime::decodeVariable(static_cast<uint64_t>(EvtVariable::Experience)), request.rewardExperience,
+            pParty, everyone);
+    }
+
+    for (const uint32_t qbit : request.setQBits)
+    {
+        EventRuntime::setQuestBitValue(*pRuntimeState, *pParty, qbit, true);
+    }
+
+    for (const uint32_t qbit : request.clearQBits)
+    {
+        EventRuntime::setQuestBitValue(*pRuntimeState, *pParty, qbit, false);
+    }
+
+    // The adventurer joins through the game's recruit once the topic's event has run (the dialogue takes it).
+    if (request.recruit != 0)
+    {
+        pRuntimeState->pendingRosterRecruit = request.recruit;
+    }
+
+    // One quest sound however many journal QBits changed: requests of one kind merge.
+    queuePortraitFxRequest(*pRuntimeState, PortraitFxEventKind::QuestComplete, pParty, everyone);
+    pRuntimeState->statusMessages.push_back(contentHandInStatus(*pParty, request));
+    lua_pushboolean(pLuaState, 1);
+    return 1;
+}
+
+// evt._ContentHandInReady(handIn, "quest_state" or "eligible") -> whether the topic is offered.
+int luaContentHandInReady(lua_State *pLuaState)
+{
+    const ContentHandInRequest request = readContentHandIn(pLuaState, 1);
+    const std::string show = luaL_checkstring(pLuaState, 2);
+    const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
+    lua_pushboolean(pLuaState, pRuntimeState != nullptr
+        && contentHandInBlocker(*pRuntimeState, readableParty(pLuaState), request, show == "eligible").empty());
+    return 1;
+}
+
 int luaRemoveItems(lua_State *pLuaState)
 {
     EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
@@ -11337,6 +11584,32 @@ int luaQuestion(lua_State *pLuaState)
     return 0;
 }
 
+// _ModText(owner, context, english): a message of a content mod's generated script (its hand-ins, topics and map
+// additions), by the mod that owns it and the record it comes from, translated by that mod's own catalogue
+// (Engine::localizeOwned) when the event runs. The message's sink (evt.SetMessage, StatusText) localizes what it gets
+// once more, as for every script text: under qps that sink marks it, so the English passes through unmarked here.
+int luaModText(lua_State *pLuaState)
+{
+    size_t ownerLength = 0;
+    const char *pOwner = luaL_checklstring(pLuaState, 1, &ownerLength);
+    size_t contextLength = 0;
+    const char *pContext = luaL_checklstring(pLuaState, 2, &contextLength);
+    size_t length = 0;
+    const char *pEnglish = luaL_checklstring(pLuaState, 3, &length);
+    const std::string_view english(pEnglish, length);
+
+    if (Engine::activeLanguageId() == Engine::PseudoLanguageId)
+    {
+        lua_pushlstring(pLuaState, pEnglish, length);
+        return 1;
+    }
+
+    const std::string text = Engine::localizeOwned(english, std::string_view(pOwner, ownerLength),
+                                                   std::string_view(pContext, contextLength));
+    lua_pushlstring(pLuaState, text.data(), text.size());
+    return 1;
+}
+
 // tr(text[, {name = value, ...}]): a sentence a hand-written script builds, in the interface language, with its
 // {name} placeholders filled from the table (devdocs/LOCALIZATION.md). Joining translated pieces with .. cannot be
 // translated; one sentence with placeholders can.
@@ -11399,6 +11672,8 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "Cmp", luaCompare);
     registerLuaFunction(pLuaState, "HasEverOwnedItem", luaHasEverOwnedItem);
     registerLuaFunction(pLuaState, "HasItemAnywhere", luaHasItemAnywhere);
+    registerLuaFunction(pLuaState, "_ContentHandIn", luaContentHandIn);
+    registerLuaFunction(pLuaState, "_ContentHandInReady", luaContentHandInReady);
     registerLuaFunction(pLuaState, "HasQuestBit", luaHasQuestBit);
     registerLuaFunction(pLuaState, "SetQuestBit", luaSetQuestBit);
     registerLuaFunction(pLuaState, "QuestCompleteFeedback", luaQuestCompleteFeedback);
@@ -11478,6 +11753,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "CanFitWorkshopMod", luaCanFitWorkshopMod);
     registerLuaFunction(pLuaState, "FitWorkshopMod", luaFitWorkshopMod);
     registerLuaFunction(pLuaState, "GetHookContext", luaGetHookContext);
+    registerLuaFunction(pLuaState, "GetMapEnterCause", luaGetMapEnterCause);
     registerLuaFunction(pLuaState, "SetHookBlocked", luaSetHookBlocked);
     registerLuaFunction(pLuaState, "SetHookDamage", luaSetHookDamage);
     registerLuaFunction(pLuaState, "SetHookRestFoodCost", luaSetHookRestFoodCost);
@@ -11700,6 +11976,8 @@ void registerEventBindings(LuaSessionCache &session)
 
     lua_pushcfunction(pLuaState, luaTranslate);
     lua_setglobal(pLuaState, "tr");
+    lua_pushcfunction(pLuaState, luaModText);
+    lua_setglobal(pLuaState, "_ModText");
 }
 
 void releaseScopeProgram(Engine::LuaStateOwner &lua, LuaScopeProgram &scopeProgram)
@@ -11732,6 +12010,7 @@ void releaseScopeProgram(Engine::LuaStateOwner &lua, LuaScopeProgram &scopeProgr
     scopeProgram.monsterDamageHookEventIds.clear();
     scopeProgram.chestOpenHookEventIds.clear();
     scopeProgram.inventoryOpenHookEventIds.clear();
+    scopeProgram.dialogueTopicHookEventIds.clear();
 }
 
 void freezeHandlerTable(
@@ -11821,6 +12100,29 @@ LuaScopeProgram buildScopeProgram(
         return scopeProgram;
     }
 
+    // Content mods' scripts, each in its own environment. They all loaded when the program was read; one that fails
+    // here all the same is logged and left out, and the game's events go on.
+    for (const ModLuaChunk &chunk : program.modChunks())
+    {
+        if (session.pModSandbox == nullptr)
+        {
+            session.pModSandbox = std::make_unique<ModLuaSandbox>(session.lua);
+            LuaSessionCache *pSession = &session;
+            session.pModSandbox->setHandlerEndedCheck(
+                [pSession]()
+                {
+                    return pSession->pExecutionContext != nullptr && pSession->pExecutionContext->handlerEndedByScript;
+                });
+        }
+
+        std::string chunkError;
+
+        if (!session.pModSandbox->runChunk(chunk, program.scope(), chunkError))
+        {
+            std::cerr << "Mod " << chunk.owner->modId << ": " << chunkError << '\n';
+        }
+    }
+
     freezeHandlerTable(session.lua, scopeName == LuaScopeGlobal ? LuaScopeGlobal : LuaScopeMap, scopeProgram.handlers);
 
     if (scopeName == LuaScopeGlobal)
@@ -11844,6 +12146,7 @@ LuaScopeProgram buildScopeProgram(
     scopeProgram.monsterDamageHookEventIds = readMetaEventIdArray(session.lua, scopeName, "monsterDamageHooks");
     scopeProgram.chestOpenHookEventIds = readMetaEventIdArray(session.lua, scopeName, "chestOpenHooks");
     scopeProgram.inventoryOpenHookEventIds = readMetaEventIdArray(session.lua, scopeName, "inventoryOpenHooks");
+    scopeProgram.dialogueTopicHookEventIds = readMetaEventIdArray(session.lua, scopeName, "dialogueTopicHooks");
 
     return scopeProgram;
 }
@@ -11880,7 +12183,7 @@ bool ensureLuaSession(
         return false;
     }
 
-    session->lua.openApprovedLibraries();
+    session->lua.openEventLibraries();
     registerEventBindings(*session);
 
     lua_State *pLuaState = session->lua.state();
@@ -11968,7 +12271,21 @@ bool invokeLuaHandler(
 
     std::optional<std::string> errorMessage;
     executionContext.handlerEndedByScript = false;
+
+    // The game's handler, run from inside a mod's (a kill hook a mod's evt call set off), speaks as the game; a mod's
+    // handler takes its mod's place again inside.
+    if (session.pModSandbox != nullptr)
+    {
+        session.pModSandbox->enterGameCode();
+    }
+
     const bool ok = session.lua.call(continueStep ? 1 : 0, pBooleanResult != nullptr ? 1 : 0, errorMessage);
+
+    if (session.pModSandbox != nullptr)
+    {
+        session.pModSandbox->leaveGameCode();
+    }
+
     session.pExecutionContext = pOuterExecutionContext;
     finishExperienceAward();
 
@@ -12075,6 +12392,7 @@ void clearTransientEventRuntimeState(EventRuntimeState &runtimeState)
     runtimeState.pendingDialogueContext.reset();
     runtimeState.pendingMapMove.reset();
     runtimeState.pendingMovie.reset();
+    runtimeState.pendingRosterRecruit.reset();
     runtimeState.pendingCinematic.reset();
     runtimeState.pendingCinematicSkip = false;
     runtimeState.cameraShakeRequests.clear();
@@ -12114,6 +12432,7 @@ void keepTransientEventRuntimeState(EventRuntimeState &runtimeState, const Event
     runtimeState.pendingDialogueContext = source.pendingDialogueContext;
     runtimeState.pendingMapMove = source.pendingMapMove;
     runtimeState.pendingMovie = source.pendingMovie;
+    runtimeState.pendingRosterRecruit = source.pendingRosterRecruit;
     runtimeState.pendingCinematic = source.pendingCinematic;
     runtimeState.pendingCinematicSkip = source.pendingCinematicSkip;
     runtimeState.cameraShakeRequests = source.cameraShakeRequests;
@@ -12153,6 +12472,7 @@ void swapTransientEventRuntimeState(EventRuntimeState &first, EventRuntimeState 
     std::swap(first.pendingDialogueContext, second.pendingDialogueContext);
     std::swap(first.pendingMapMove, second.pendingMapMove);
     std::swap(first.pendingMovie, second.pendingMovie);
+    std::swap(first.pendingRosterRecruit, second.pendingRosterRecruit);
     std::swap(first.pendingCinematic, second.pendingCinematic);
     std::swap(first.pendingCinematicSkip, second.pendingCinematicSkip);
     std::swap(first.cameraShakeRequests, second.cameraShakeRequests);
@@ -12456,7 +12776,8 @@ bool EventRuntime::executeOnLeaveEvents(
     ISceneEventContext *pSceneEventContext
 ) const
 {
-    if (!localProgram || !ensureLuaSession(*this, localProgram, globalProgram) || m_luaSessionCache == nullptr)
+    if ((!localProgram && !globalProgram) || !ensureLuaSession(*this, localProgram, globalProgram)
+        || m_luaSessionCache == nullptr)
     {
         return false;
     }
@@ -12469,18 +12790,26 @@ bool EventRuntime::executeOnLeaveEvents(
 
     bool executedAny = false;
 
-    for (uint16_t eventId : m_luaSessionCache->localScope.onLeaveEventIds)
+    // The global program's leave events (content mods' map_leave observers in global scripts), then the map's, as
+    // on load.
+    for (const LuaScopeProgram *pScope : {&m_luaSessionCache->globalScope, &m_luaSessionCache->localScope})
     {
-        const auto iterator = m_luaSessionCache->localScope.handlers.find(eventId);
-
-        if (iterator == m_luaSessionCache->localScope.handlers.end())
+        for (uint16_t eventId : pScope->onLeaveEventIds)
         {
-            continue;
-        }
+            const auto iterator = pScope->handlers.find(eventId);
 
-        if (invokeLuaHandler(*this, iterator->second, executionContext))
-        {
-            executedAny = true;
+            if (iterator == pScope->handlers.end())
+            {
+                continue;
+            }
+
+            executionContext.currentEventId = eventId;
+            executionContext.executingGlobalHandler = pScope == &m_luaSessionCache->globalScope;
+
+            if (invokeLuaHandler(*this, iterator->second, executionContext))
+            {
+                executedAny = true;
+            }
         }
     }
 
@@ -12699,6 +13028,12 @@ bool EventRuntime::executeEventById(
     return false;
 }
 
+bool executeHookScope(
+    const EventRuntime &eventRuntime,
+    const LuaScopeProgram &scopeProgram,
+    EventRuntimeHookKind kind,
+    LuaExecutionContext &executionContext);
+
 bool EventRuntime::executeNpcTopicEventById(
     const std::optional<ScriptedEventProgram> &localProgram,
     const std::optional<ScriptedEventProgram> &globalProgram,
@@ -12746,19 +13081,60 @@ bool EventRuntime::executeNpcTopicEventById(
         }
     }
 
+    // Content mods' dialogue_topic observers, once the topic's own event ran from its click (not an answer's step).
+    const auto runTopicObservers =
+        [this, eventId, &runtimeState, &executionContext, continueStep]()
+        {
+            const LuaScopeProgram &globalScope = m_luaSessionCache->globalScope;
+            const LuaScopeProgram &localScope = m_luaSessionCache->localScope;
+
+            if (continueStep || (globalScope.dialogueTopicHookEventIds.empty()
+                                 && localScope.dialogueTopicHookEventIds.empty()))
+            {
+                return;
+            }
+
+            const std::optional<EventRuntimeState::ActiveHookContext> outerContext = runtimeState.activeHookContext;
+            EventRuntimeState::ActiveHookContext hookContext = {};
+            hookContext.kind = EventRuntimeHookKind::DialogueTopic;
+            hookContext.topicId = eventId;
+            runtimeState.activeHookContext = hookContext;
+            executionContext.preservePendingOutputsOnBegin = true;
+            executionContext.preserveRuntimeOutputsOnBegin = true;
+            executionContext.executingGlobalHandler = true;
+            executeHookScope(*this, globalScope, EventRuntimeHookKind::DialogueTopic, executionContext);
+            executionContext.executingGlobalHandler = false;
+            executeHookScope(*this, localScope, EventRuntimeHookKind::DialogueTopic, executionContext);
+            runtimeState.activeHookContext = outerContext;
+        };
+
     const auto globalIterator = m_luaSessionCache->globalScope.handlers.find(eventId);
 
     if (globalIterator != m_luaSessionCache->globalScope.handlers.end())
     {
         executionContext.executingGlobalHandler = true;
-        return invokeLuaHandler(*this, globalIterator->second, executionContext, continueStep);
+        const bool executed = invokeLuaHandler(*this, globalIterator->second, executionContext, continueStep);
+
+        if (executed)
+        {
+            runTopicObservers();
+        }
+
+        return executed;
     }
 
     const auto localIterator = m_luaSessionCache->localScope.handlers.find(eventId);
 
     if (localIterator != m_luaSessionCache->localScope.handlers.end())
     {
-        return invokeLuaHandler(*this, localIterator->second, executionContext, continueStep);
+        const bool executed = invokeLuaHandler(*this, localIterator->second, executionContext, continueStep);
+
+        if (executed)
+        {
+            runTopicObservers();
+        }
+
+        return executed;
     }
 
     if ((globalProgram && globalProgram->isHintOnlyEvent(eventId))
@@ -12846,6 +13222,8 @@ const std::vector<uint16_t> &hookEventIdsForKind(
             return scopeProgram.chestOpenHookEventIds;
         case EventRuntimeHookKind::InventoryOpen:
             return scopeProgram.inventoryOpenHookEventIds;
+        case EventRuntimeHookKind::DialogueTopic:
+            return scopeProgram.dialogueTopicHookEventIds;
     }
 
     return scopeProgram.npcEnterHookEventIds;

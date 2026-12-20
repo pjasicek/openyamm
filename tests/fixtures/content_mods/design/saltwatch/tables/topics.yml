@@ -1,0 +1,6 @@
+- target: mm6:npc/andover_potbello
+  id: ask_about_warden
+  title: The cellar warden
+  visible_when: ready
+  action: collect
+  hand_in: warden_bounty

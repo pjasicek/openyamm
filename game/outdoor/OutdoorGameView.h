@@ -135,6 +135,8 @@ public:
     void setDebugSkyTheme(const std::optional<std::string> &themeName);
     // The next Enhanced sky update jumps to its target instead of cross-fading.
     void snapSky();
+    // The content mods' sky files (readContentModSkyTexts), set by the game before the sky first loads.
+    void setContentModSkyTexts(std::vector<SkyLibraryModText> texts);
     // The Enhanced sky for the current frame, or nullptr while the Classic sky is drawn.
     const SkyFrameState *enhancedSkyFrame() const;
     // Weather as shown this frame: faded precipitation, gusting wind and lightning.

@@ -3,11 +3,14 @@
 #include "engine/AssetFileSystem.h"
 #include "game/StringUtils.h"
 #include "game/content/ContentManifest.h"
+#include "game/content/ContentModManifest.h"
 #include "game/content/RulesetDefinition.h"
+#include "game/content/WorldDecorations.h"
 
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
+#include <cmath>
 #include <filesystem>
 #include <optional>
 
@@ -83,6 +86,95 @@ bool mergedManifestEntries(const Engine::AssetFileSystem &assets, const std::vec
     }
     return true;
 }
+
+// The content mods' bindings of their own decorations (their binding decoration_models is models/decorations.yml,
+// indoor_decoration_models models/indoor_decorations.yml), after the game's: each entry names a decoration of its mod
+// (<mod>_...), and its model paths name the mod's assets/ through resolveContentModAssetPath.
+bool appendContentModEntries(const Engine::AssetFileSystem &assets, const std::string &fileName,
+    std::vector<YAML::Node> &entries, std::string &error)
+{
+    for (const Engine::PrivateModRoot &mod : assets.installedContentOptions().privateMods)
+    {
+        const std::string path = Engine::AssetFileSystem::privateModPath(mod.id, contentModDecorationModelsPath(
+            fileName == "indoor_decorations.yml" ? "indoor_decoration_models" : "decoration_models"));
+        const std::optional<std::string> text = assets.readTextFile(path);
+
+        if (!text)
+        {
+            continue;
+        }
+
+        try
+        {
+            const YAML::Node document = YAML::Load(*text);
+
+            if (!document["decorations"] || !document["decorations"].IsSequence())
+            {
+                error = "decoration manifest requires a decorations sequence: " + path;
+                return false;
+            }
+
+            const std::string prefix = toLowerCopy(mod.id) + "_";
+
+            for (const YAML::Node &source : document["decorations"])
+            {
+                YAML::Node entry = YAML::Clone(source);
+                const std::string name = toLowerCopy(source["name"].as<std::string>(""));
+
+                if (!name.starts_with(prefix) || !source["model"] || !source["model"].IsScalar())
+                {
+                    error = path + ": an entry binds a decoration of its own mod (" + prefix + "...) to a model: "
+                        + name;
+                    return false;
+                }
+
+                const auto resolve = [&mod, &path, &error](YAML::Node node) -> bool
+                {
+                    std::string pathError;
+                    const std::optional<std::string> resolved =
+                        resolveContentModAssetPath(mod.id, node.as<std::string>(), pathError);
+
+                    if (!resolved)
+                    {
+                        error = path + ": " + pathError;
+                        return false;
+                    }
+
+                    node = *resolved;
+                    return true;
+                };
+
+                for (const char *pKey : {"model", "animated", "free_model"})
+                {
+                    if (source[pKey] && source[pKey].IsScalar() && !resolve(entry[pKey]))
+                    {
+                        return false;
+                    }
+                }
+
+                if (source["parts"] && source["parts"].IsSequence())
+                {
+                    for (YAML::Node part : entry["parts"])
+                    {
+                        if (!resolve(part))
+                        {
+                            return false;
+                        }
+                    }
+                }
+
+                entries.push_back(entry);
+            }
+        }
+        catch (const YAML::Exception &exception)
+        {
+            error = path + ": " + exception.what();
+            return false;
+        }
+    }
+
+    return true;
+}
 }
 
 std::vector<std::string> decorationModelManifestPaths(const std::string &worldId, const std::string &mapFile)
@@ -121,7 +213,8 @@ bool decorationModelEntries(const Engine::AssetFileSystem &assets, const std::st
     {
         paths.insert(paths.end() - 1, layerPackageRoot(layer) + "models/" + fileName);
     }
-    if (!mergedManifestEntries(assets, paths, "decorations", "model", entries, error))
+    if (!mergedManifestEntries(assets, paths, "decorations", "model", entries, error)
+        || !appendContentModEntries(assets, fileName, entries, error))
     {
         return false;
     }
@@ -152,20 +245,68 @@ bool decorationOverlayEntries(const Engine::AssetFileSystem &assets, const std::
         error);
 }
 
+bool decorationModelCollisionOf(const YAML::Node &entry, DecorationModelCollision &collision, std::string &error)
+{
+    try
+    {
+        const std::string value = entry["collision"].as<std::string>("");
+        collision = value == "model" ? DecorationModelCollision::Model
+            : value == "mesh" ? DecorationModelCollision::Mesh : DecorationModelCollision::Cylinder;
+
+        if (!value.empty() && collision == DecorationModelCollision::Cylinder)
+        {
+            error = "decoration model collision must be model or mesh, not " + value;
+            return false;
+        }
+
+        if (collision == DecorationModelCollision::Mesh
+            && (entry["mount"].as<std::string>("ground") != "ground" || entry["swing"]))
+        {
+            error = "decoration model collision: mesh needs a model standing still on the ground (no mount: wall, "
+                "no swing)";
+            return false;
+        }
+    }
+    catch (const YAML::Exception &exception)
+    {
+        error = "decoration model collision: " + std::string(exception.what());
+        return false;
+    }
+
+    return true;
+}
+
 bool modelledDecorationNames(const Engine::AssetFileSystem &assets, const std::string &worldId,
-    const std::string &mapFile, std::vector<std::string> &names, std::string &error)
+    const std::string &mapFile, std::vector<std::string> &names, std::string &error,
+    std::vector<DecorationMeshCollisionBinding> *pMeshCollision)
 {
     names.clear();
+    if (pMeshCollision != nullptr)
+    {
+        pMeshCollision->clear();
+    }
     std::vector<YAML::Node> entries;
     if (!decorationModelEntries(assets, worldId, mapFile, entries, error))
     {
         return false;
     }
+    const bool outdoor = !toLowerCopy(mapFile).ends_with(".blv");
     try
     {
         for (const YAML::Node &entry : entries)
         {
             names.push_back(toLowerCopy(entry["name"].as<std::string>()));
+            DecorationModelCollision collision = DecorationModelCollision::Cylinder;
+            std::string fieldError;
+            DecorationMeshCollisionBinding binding;
+            if (pMeshCollision != nullptr && outdoor && decorationModelCollisionOf(entry, collision, fieldError)
+                && collision == DecorationModelCollision::Mesh
+                && decorationGroundPlacementOf(entry, binding.placement, fieldError))
+            {
+                binding.name = names.back();
+                binding.model = entry["model"].as<std::string>();
+                pMeshCollision->push_back(std::move(binding));
+            }
         }
     }
     catch (const YAML::Exception &exception)

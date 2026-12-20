@@ -1,0 +1,25 @@
+# EF2-L: the one question before every install. A ZIP of fc_beacon, which enabled.yml lists although it is not
+# installed, says it is on from the next start (the row's hint and the question); the lantern's Update names the save
+# made with 1.2.0 and says it stays on. Clicks are 1600x900 menu coordinates; @CAPTURES@ is filled in by
+# run_ef2l_tour.sh.
+output_dir: @CAPTURES@
+exit: true
+steps:
+  - wait: 4
+  - click: [1273, 665]       # Mods
+  - wait: 1.5
+  - click: [453, 464]        # row 3: the ZIP of fc_beacon
+  - wait: 1
+  - capture: ef2l-01-zip-listed-as-on
+  - click: [800, 726]        # Install
+  - wait: 1.5
+  - capture: ef2l-02-install-question-listed
+  - key: Escape
+  - wait: 1
+  - click: [453, 368]        # row 2: the lantern 1.2.0, with a newer ZIP beside it
+  - wait: 1
+  - click: [800, 726]        # Update
+  - wait: 1.5
+  - capture: ef2l-03-update-question
+  - key: Escape
+  - wait: 1

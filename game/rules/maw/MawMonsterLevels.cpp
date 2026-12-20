@@ -312,6 +312,21 @@ bool MawMapLevels::loadWorldBalance(const std::string &text, std::string &errorM
     return true;
 }
 
+void MawMapLevels::addDerivedMap(const std::string &mapFileName, const std::array<double, 3> &band, int madnessLevel)
+{
+    const std::string file = lowerCopy(mapFileName);
+
+    if (!m_bands.emplace(file, band).second)
+    {
+        return;
+    }
+
+    if (madnessLevel > 0)
+    {
+        m_madnessLevels[file] = madnessLevel;
+    }
+}
+
 const MawMapLevels::ImplantScale &MawMapLevels::implantScale() const
 {
     return m_implantScale;

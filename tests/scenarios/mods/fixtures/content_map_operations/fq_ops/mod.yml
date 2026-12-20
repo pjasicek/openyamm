@@ -1,0 +1,12 @@
+format: 2
+id: fq_ops
+name: Map operations
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+worlds: [mm7]
+idRanges:
+  qbits: {begin: 142101, end: 142109}
+maps:
+  - {world: mm7, file: out09.odm, kind: overlay, operations: maps/out09.yml}
+  - {world: mm7, file: 7d06.blv, kind: overlay, operations: maps/7d06.yml}

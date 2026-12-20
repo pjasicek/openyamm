@@ -1,4 +1,4 @@
-"""Add the PC art tools to a local copy of the static equipment fitting site."""
+"""Add the PC art tools to the static equipment fitting site built by tools/paperdoll_bench/build_site.py."""
 import argparse
 import csv
 import json
@@ -93,7 +93,8 @@ def gear_catalog(out, types):
 
 
 def build(site):
-    equipment = json.loads((site / "bench.js").read_text().splitlines()[1].removeprefix("const D = ").removesuffix(";"))
+    data_line = (site / "bench_data.js").read_text().strip()
+    equipment = json.loads(data_line.removeprefix("const D = ").removesuffix(";"))
     assert equipment["canvas"] == [350, 756] and equipment["scale"] == 2
     data = portrait_data()
     data["bodies"] = []
@@ -148,5 +149,6 @@ def build(site):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("site", type=Path)
+    parser.add_argument("site", type=Path, nargs="?", default=ROOT / "output/paperdoll_bench/site",
+                        help="base site from tools/paperdoll_bench/build_site.py (default: %(default)s)")
     build(parser.parse_args().site)

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "engine/ModTextCatalogs.h"
 #include "game/arcomage/ArcomageTypes.h"
 #include "game/gameplay/TrainerDirectory.h"
 #include "game/items/ItemEnchantTables.h"
@@ -56,11 +57,17 @@ class MawCraftingData;
 class MawDimensionData;
 class MawTextData;
 class MawMapLevels;
+struct ContentModSaveRecord;
+struct ContentModManifest;
 
 class GameDataRepository
 {
 public:
     void clear();
+    // The translation add-ons that are on (NamedModCatalog::translationManifests): their catalogues translate their
+    // targets' texts from the next bind. They are never handed to the loader, so they compose nothing and stay out of
+    // the save's record and fingerprint; a manifest that is no add-on is ignored here.
+    void setContentModTranslations(const std::vector<ContentModManifest> &translations);
     void bind(const GameDataLoader &loader);
     bool isBound() const;
 
@@ -142,8 +149,16 @@ public:
     const MergedRaceSkillTable &mergedRaceSkillTable() const;
     const MergedTeacherAutonoteTable &mergedTeacherAutonoteTable() const;
     const TrainerDirectory &trainerDirectory() const;
+    // What a save made with these tables records of the content mods (GameDataLoader::contentModSaveRecord).
+    const ContentModSaveRecord &contentModSaveRecord() const;
 
 private:
+    // Hands the loader's gameplay mods, the translation add-ons and the owner of each text the mods' tables supplied to
+    // the interface language (Engine::setModTexts), which reads their catalogues.
+    void bindContentModTexts(const GameDataLoader &loader);
+
+    std::vector<Engine::ModTextPackage> m_contentModTranslations;
+
     const MapStats *m_pMapStats = nullptr;
     const MonsterTable *m_pMonsterTable = nullptr;
     const MonsterProjectileTable *m_pMonsterProjectileTable = nullptr;
@@ -216,5 +231,6 @@ private:
     const MergedRaceSkillTable *m_pMergedRaceSkillTable = nullptr;
     const MergedTeacherAutonoteTable *m_pMergedTeacherAutonoteTable = nullptr;
     const TrainerDirectory *m_pTrainerDirectory = nullptr;
+    const ContentModSaveRecord *m_pContentModSaveRecord = nullptr;
 };
 } // namespace OpenYAMM::Game

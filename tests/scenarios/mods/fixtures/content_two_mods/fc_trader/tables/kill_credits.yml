@@ -1,0 +1,3 @@
+# The den's two guards are placed with actor group 7 (maps/fc_den.scene.yml): any of them killed by the party sets
+# the journal QBit 141010.
+- {map: fc_den.blv, group: 7, set_qbits: [141010]}

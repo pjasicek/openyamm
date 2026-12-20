@@ -1,8 +1,11 @@
 #pragma once
 
 #include "engine/AssetFileSystem.h"
+#include "game/events/ModLuaApi.h"
 
 #include <filesystem>
+#include <functional>
+#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
@@ -83,4 +86,55 @@ std::string prependLuaSupport(
     const std::optional<std::string> &supportSource,
     const std::optional<std::string> &worldCommonSource,
     const std::optional<std::string> &scriptSource);
+
+struct ContentModManifest;
+
+// Content mods' scripts (the mod Lua API, game/events/ModLuaApi.yml), kept apart from the game's scripts and their
+// overlays: each runs after the program's own text, in its mod's environment (ModLuaSandbox).
+// Who a mod's scripts run as: the numbers they may write or register (the mod's ranges, its required mods', its
+// writes_qbits) and the names its aliases give.
+std::shared_ptr<const ModLuaOwner> contentModLuaOwner(
+    const ContentModManifest &mod,
+    const std::vector<ContentModManifest> &mods);
+
+// A file of a content mod's folder by its path there (maps/<stem>.lua, scripts/isle.lua): its text, or nullopt when
+// the folder has none or it cannot be read. The game's serves the mods' private folders (AssetFileSystem); the map
+// studio reads mod folders from disk through the same order below.
+using ContentModFileReader =
+    std::function<std::optional<std::string>(const std::string &modId, const std::string &path)>;
+
+// The mods' scripts a map's program runs, in the order of the enabled mods: the map's own script first when a mod adds
+// the map (maps/<stem>.lua of `contentOwner`, which may set the map's metadata), then the scripts each mod binds to
+// the map. A bound script that cannot be read is a problem; a map without a script of its own has none.
+std::vector<ModLuaChunk> contentModMapScriptChunks(
+    const ContentModFileReader &readModFile,
+    const std::vector<ContentModManifest> &mods,
+    const std::string &mapFileName,
+    const std::string &contentOwner,
+    std::vector<std::string> &problems);
+
+std::vector<ModLuaChunk> contentModMapScriptChunks(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<ContentModManifest> &mods,
+    const std::string &mapFileName,
+    const std::string &contentOwner,
+    std::vector<std::string> &problems);
+
+// The mods' global scripts (`scripts:` entries without a map), in the order of the enabled mods.
+std::vector<ModLuaChunk> contentModGlobalScriptChunks(
+    const ContentModFileReader &readModFile,
+    const std::vector<ContentModManifest> &mods,
+    std::vector<std::string> &problems);
+
+std::vector<ModLuaChunk> contentModGlobalScriptChunks(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<ContentModManifest> &mods,
+    std::vector<std::string> &problems);
+
+// Before a game with the mods starts: every mod script read on its own behind the support library (its syntax, what
+// its top level calls) and its literal QBit writes against what the mod may write, as "<mod>: <file>:<line>: ...".
+std::vector<std::string> checkContentModScripts(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<ContentModManifest> &mods,
+    const std::optional<std::string> &supportSource);
 }

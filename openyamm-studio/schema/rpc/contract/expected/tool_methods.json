@@ -19,6 +19,10 @@
      "title": "mod.yml: a mod's manifest (devdocs/map_studio/S6_PLAN.md item M), written by `oymap mod pack`"
     },
     {
+     "name": "mod2.schema.json",
+     "title": "mod.yml format 2: a content mod's manifest (devdocs/plans/CONTENT_MODS.md)"
+    },
+    {
      "name": "objects.schema.json",
      "title": "objects.yml: what stands in the map (start, doors, lights, switches, chests, spawns, decorations, exits), schema v0"
     },

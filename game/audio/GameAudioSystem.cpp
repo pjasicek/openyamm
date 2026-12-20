@@ -1,6 +1,7 @@
 #include "game/audio/GameAudioSystem.h"
 #include "game/audio/ActorAudioRules.h"
 #include "game/audio/MusicStream.h"
+#include "game/content/ContentModMedia.h"
 
 #include "engine/TextTable.h"
 
@@ -164,10 +165,12 @@ bool GameAudioSystem::initialize(
     return true;
 }
 
-bool GameAudioSystem::initializeMenuAudio(const Engine::AssetFileSystem &assetFileSystem)
+bool GameAudioSystem::initializeMenuAudio(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<ContentModSound> &contentModSounds)
 {
     shutdown();
-    return initializeSoundCatalog(assetFileSystem);
+    return initializeSoundCatalog(assetFileSystem, contentModSounds);
 }
 
 void GameAudioSystem::bindGameplayTables(
@@ -178,7 +181,9 @@ void GameAudioSystem::bindGameplayTables(
     m_pCharacterVoiceTable = &characterVoiceTable;
 }
 
-bool GameAudioSystem::initializeSoundCatalog(const Engine::AssetFileSystem &assetFileSystem)
+bool GameAudioSystem::initializeSoundCatalog(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<ContentModSound> &contentModSounds)
 {
     m_pAssetFileSystem = &assetFileSystem;
 
@@ -209,6 +214,7 @@ bool GameAudioSystem::initializeSoundCatalog(const Engine::AssetFileSystem &asse
     std::string soundCatalogError;
     if (!loadWorldSoundRows(assetFileSystem, engineSoundRows, worldSoundRows, soundCatalogError)
         || !m_soundCatalog.loadFromScopedRows(engineSoundRows, worldSoundRows, soundCatalogError)
+        || !m_soundCatalog.appendContentModSounds(contentModSounds, soundCatalogError)
         || !m_speechReactionTable.loadFromRows(speechRows)
         || !m_audioSystem.initialize(assetFileSystem))
     {
@@ -1185,6 +1191,32 @@ std::optional<uint32_t> GameAudioSystem::resolveCharacterVoiceId(const Character
     return std::nullopt;
 }
 
+void GameAudioSystem::setContentModMusicTracks(std::unordered_map<int, std::string> tracks)
+{
+    if (tracks == m_contentModMusicTracks)
+    {
+        return;
+    }
+
+    // A number the mods set before held must not play its old file (a playing stream keeps its own bytes).
+    for (const auto &[track, path] : m_contentModMusicTracks)
+    {
+        m_loadedMusicTracks.erase(track);
+    }
+
+    m_contentModMusicTracks = std::move(tracks);
+}
+
+MusicContainer GameAudioSystem::musicContainer(int track) const
+{
+    return m_contentModMusicTracks.contains(track) ? MusicContainer::Mp3 : MusicContainer::Probe;
+}
+
+std::string GameAudioSystem::musicTrackPath(int track) const
+{
+    return musicTrackVirtualPath(track, m_contentModMusicTracks);
+}
+
 void GameAudioSystem::setBackgroundMusicTrack(int redbookTrack, MusicPlayback playback)
 {
     const int normalizedTrack = std::max(redbookTrack, 0);
@@ -1396,7 +1428,7 @@ std::shared_ptr<const std::vector<uint8_t>> GameAudioSystem::loadBackgroundMusic
         return loadedIt->second;
     }
 
-    const std::string virtualPath = "Music/" + std::to_string(redbookTrack) + ".mp3";
+    const std::string virtualPath = musicTrackVirtualPath(redbookTrack, m_contentModMusicTracks);
     std::optional<std::vector<uint8_t>> musicBytes = m_pAssetFileSystem->readBinaryFile(virtualPath);
 
     if (!musicBytes || musicBytes->empty())
@@ -1420,11 +1452,11 @@ bool GameAudioSystem::startBackgroundMusicTrack(int redbookTrack)
         return false;
     }
 
-    const std::string clipKey = "Music/" + std::to_string(redbookTrack) + ".mp3";
+    const std::string clipKey = musicTrackVirtualPath(redbookTrack, m_contentModMusicTracks);
     Engine::AudioSystem::PlaybackOptions options = {};
     options.volume = 0.0f;
-    const uint64_t instanceId =
-        m_audioSystem.playStream(std::make_shared<MusicStream>(pTrack, m_musicPlayback), options);
+    const uint64_t instanceId = m_audioSystem.playStream(
+        std::make_shared<MusicStream>(pTrack, m_musicPlayback, musicContainer(redbookTrack)), options);
 
     if (instanceId == 0)
     {
@@ -1505,7 +1537,8 @@ void GameAudioSystem::setBattleMusic(int track, bool active, float fadeSeconds)
 
     Engine::AudioSystem::PlaybackOptions options = {};
     options.volume = targetMusicVolume();
-    const uint64_t instanceId = m_audioSystem.playStream(std::make_shared<MusicStream>(pTrack), options);
+    const uint64_t instanceId = m_audioSystem.playStream(
+        std::make_shared<MusicStream>(pTrack, MusicPlayback{}, musicContainer(track)), options);
 
     if (instanceId == 0)
     {

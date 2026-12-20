@@ -1,0 +1,10 @@
+# On the flat ground east of Harmondale: a gatehouse whose arch opens north-south at x 13000 and a bridge whose deck
+# runs north-south at x 14600 (both facing 0: their fronts face north).
+- id: gatehouse
+  add: decoration
+  decoration: fc_walkable_gatehouse
+  at: [13000, -2700, 64]
+- id: bridge
+  add: decoration
+  decoration: fc_walkable_bridge
+  at: [14600, -4200, 64]

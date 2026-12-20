@@ -2,6 +2,7 @@
 #include "engine/render/CookedTextureHeader.h"
 #include "game/app/GameSettings.h"
 #include "game/tables/ItemTable.h"
+#include "tests/TestTempPath.h"
 
 #include <chrono>
 
@@ -275,8 +276,7 @@ TEST_CASE("restored icon preference settings round trip without changing explici
     Game::GameSettings settings = Game::GameSettings::createDefault();
     CHECK(settings.assetScaleProfile.preferRestoredIcons);
     settings.assetScaleProfile.icons = Engine::AssetScaleTier::X4;
-    const std::filesystem::path path = std::filesystem::temp_directory_path()
-        / "openyamm_restored_icons_settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_restored_icons_settings.ini");
     for (const bool enabled : {true, false})
     {
         settings.assetScaleProfile.preferRestoredIcons = enabled;

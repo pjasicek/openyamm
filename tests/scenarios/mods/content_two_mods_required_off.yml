@@ -1,0 +1,25 @@
+# content_two_mods.yml's fixture with only fc_trader on: bloodmoon_isle, which it requires, is installed and off.
+# fc_trader is refused with the way out (switch the required mod on, list it first); none of its content is there.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_two_mods_required_off.yml --scenario-no-color
+id: mods.content_two_mods_required_off
+title: "Content mods: a mod whose required mod is off is refused"
+world: mm7
+mode: faithful
+tags: [mods]
+mods:
+  fixture: fixtures/content_two_mods
+  extra: [../../../examples/mods/bloodmoon_isle/mods/bloodmoon_isle]
+  enabled: [fc_trader]
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "bloodmoon_isle: off"}
+  - console:
+      line: mods
+      expect_contains: "fc_trader: refused, it requires bloodmoon_isle 1.0.1, which is installed and off: switch it on
+        (mods enable bloodmoon_isle) and list it before fc_trader in enabled.yml; listed for the next start"
+  # Neither mod's content: no signal brazier on Evenmorn Island.
+  - press_interact:
+      pose: {map: out09.odm, x: 8700, y: -3176, z: 32, yaw_degrees: 0, pitch_degrees: 0}
+      expect: {kind: none}

@@ -7,6 +7,10 @@ report and check them, and import existing translations. Run by hand before a re
   report [lang ...]       coverage of current sources; --list shows gaps, --strict fails on gaps or stale templates
   check [lang ...]        placeholders and codes, characters the fonts lack, joined Lua sentences, C++ literals
                           without tr(); --charset FILE writes the characters a language uses (for font subsetting)
+  extract|update|report|check --mod DIR [--mods DIR] [--workspace DIR] [lang ...]
+                          a content mod: its template from `oymap mod pot` (into output/l10n_mods/<mod>/ unless
+                          --workspace), merged into DIR/languages/<lang>/text/mod.po; the game's catalogues untouched.
+                          A translation add-on's template is the texts of the mod it translates (in --mods)
   import tsv FILE --lang ID [--context CTX]     English<TAB>translation pairs (PR #25's catalogue)
   import pack DIR --lang ID [--base REV]        translated copies of the game's files (the Chinese pack)
   import mmmerge DIR --lang ID [--audio] [--videos]
@@ -854,6 +858,20 @@ def extract_voice_names(template):
                 template.add("engine", name, f"{relative(path)}:{line}", context="voice")
 
 
+def extract_pc_names(template):
+    """The new game screen's default names (english/pc_names.txt, one column per race and sex) in the context
+    "player name": a name can also be a word ("Justice", "Rare", "Jade"), so it is translated apart from that word
+    (NewGameScreen::ensurePcNamesLoaded)."""
+    path = ENGINE / "data_tables" / "english" / "pc_names.txt"
+    if not path.is_file():
+        return
+    for line, row in parse_table(read_text(path))[1:]:
+        for cell in row[:8]:
+            name = cell.strip()
+            if name and name != "*end":
+                template.add("engine", name, f"{relative(path)}:{line}", context="player name")
+
+
 def extract_tables(template):
     extract_world_tables(template)
     for name, (skip, columns) in TABLE_TEXT_COLUMNS.items():
@@ -862,6 +880,7 @@ def extract_tables(template):
             extract_table(template, path, skip, columns)
     extract_news_topics(template)
     extract_voice_names(template)
+    extract_pc_names(template)
     # Rulesets, and the layers (engine/layers/<id>: the Summoner class), whose layer.yml uses ruleset.yml's format.
     packages = [(ruleset, "ruleset.yml") for ruleset in sorted((ENGINE / "rulesets").iterdir())]
     if (ENGINE / "layers").is_dir():
@@ -1092,11 +1111,11 @@ def build_template():
     extract_layouts(template)
     extract_settings(template)
     extract_yaml(template)
-    # A text the shared file has is translated once: world files keep only their own texts.
-    shared = {entry.msgid for entry in template.domains["engine"].values()}
+    # Only a context-free engine entry can replace a world's plain text (e.g. Maul the weapon vs. the name).
+    shared = template.domains["engine"]
     for domain, entries in template.domains.items():
         if domain != "engine":
-            for key in [key for key, entry in entries.items() if entry.msgid in shared and not entry.context]:
+            for key in [key for key, entry in entries.items() if key in shared and not entry.context]:
                 del entries[key]
     return template
 
@@ -2269,13 +2288,198 @@ def _import_mmmerge_videos(source, language):
                     print(f"{language}: {target}")
 
 
+# ----------------------------------------------------------------------------------------------------------------------
+# A content mod's translations (--mod <folder>): its template comes from `oymap mod pot`, which knows the game's
+# contexts (the table descriptors' `<kind>:<name>.<field>`, map addition hints, the literal _ModText and tr texts of its
+# Lua); its catalogues are <mod>/languages/<lang>/text/mod.po. The game's own language tree is never touched. A
+# translation add-on (`translation_for`) has no texts of its own: `oymap mod pot` gives it the template of the mod it
+# translates, found in --mods (default: the folder that holds the add-on), and refuses when that mod is not there, so
+# the add-on's catalogues are written from the target's texts and never made obsolete by the add-on's own emptiness.
+
+MOD_CATALOGUE = Path("text") / "mod.po"
+
+
+def mod_workspace(arguments, mod):
+    """The folder that holds the mod's template: outside the mod, which ships catalogues only."""
+    return Path(arguments.workspace) if arguments.workspace else ROOT / "output" / "l10n_mods" / mod.name
+
+
+def mod_template(arguments):
+    """Runs `oymap mod pot` (OYMAP names another binary) into the workspace; returns (mod folder, pot path,
+    entries)."""
+    mod = Path(arguments.mod).resolve()
+    if not (mod / "mod.yml").is_file():
+        sys.exit(f"{arguments.mod} holds no mod.yml")
+    oymap = Path(os.environ.get("OYMAP", ROOT / "openyamm-studio" / "build" / "oymap"))
+    if not oymap.is_file():
+        sys.exit(f"{oymap} is missing: build Map Studio first (openyamm-studio/build.sh)")
+    pot = mod_workspace(arguments, mod) / f"{mod.name}.pot"
+    pot.parent.mkdir(parents=True, exist_ok=True)
+    mods = ["--mods", str(Path(arguments.mods).resolve())] if arguments.mods else []
+    run = subprocess.run([str(oymap), "mod", "pot", str(mod), "--assets", str(ASSETS), "--out", str(pot), *mods],
+                         capture_output=True, text=True)
+    sys.stderr.write(run.stderr)
+    if run.returncode != 0:
+        sys.exit(f"oymap mod pot failed ({run.returncode})")
+    return mod, pot, parse_po(read_text(pot))[1]
+
+
+def mod_languages(mod, requested):
+    if requested:
+        return requested
+    folder = mod / "languages"
+    return sorted(path.name for path in folder.iterdir() if (path / MOD_CATALOGUE).is_file()) if folder.is_dir() else []
+
+
+def cmd_mod_extract(arguments):
+    _, pot, entries = mod_template(arguments)
+    print(f"{relative(pot)}: {len(entries)} texts")
+
+
+def is_translation_add_on(mod):
+    try:
+        manifest = yaml.safe_load(read_text(mod / "mod.yml"))
+    except yaml.YAMLError:
+        return False
+    return isinstance(manifest, dict) and bool(manifest.get("translation_for"))
+
+
+def cmd_mod_update(arguments):
+    # A translation add-on reads as a mod only with a catalogue (the game's rule), so its first language starts as an
+    # empty one: taken out again when the template cannot be made (its mod missing from --mods).
+    started = []
+    folder = Path(arguments.mod).resolve()
+    if (folder / "mod.yml").is_file() and is_translation_add_on(folder):
+        for language in arguments.languages:
+            path = folder / "languages" / language / MOD_CATALOGUE
+            if not path.is_file():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                write_po(path, default_header(language, ""), [])
+                started.append(path)
+    try:
+        mod, _, template = mod_template(arguments)
+    except SystemExit:
+        for path in started:
+            path.unlink()
+            for parent in (path.parent, path.parent.parent, path.parent.parent.parent):
+                if parent.is_dir() and not any(parent.iterdir()):
+                    parent.rmdir()
+        raise
+    languages = mod_languages(mod, arguments.languages)
+    if not languages:
+        sys.exit("the mod has no translation yet: name the languages to start (tools/l10n.py update --mod <folder> de)")
+    template_keys = {entry.key for entry in template}
+    for language in languages:
+        path = mod / "languages" / language / MOD_CATALOGUE
+        header, old_entries = parse_po(read_text(path)) if path.is_file() else ("", [])
+        by_key = {entry.key: entry for entry in old_entries if not entry.obsolete}
+        totals = collections.Counter()
+        entries = []
+        for template_entry in template:
+            entry = Entry(template_entry.msgid, template_entry.context, template_entry.plural)
+            entry.references = list(template_entry.references)
+            old = by_key.get(entry.key)
+            if old is not None and (old.plural is None) == (entry.plural is None):
+                entry.msgstr = list(old.msgstr)
+                entry.flags = set(old.flags)
+                entry.translator = list(old.translator)
+                totals["kept"] += 1
+            else:
+                totals["new"] += 1
+            entries.append(entry)
+        # A text whose English changed keeps the closest removed translation, marked fuzzy for review; the rest of
+        # the removed translations stay as obsolete entries.
+        removed = [entry for entry in old_entries if entry.key not in template_keys and any(entry.msgstr)]
+        for entry in entries:
+            texts = [old.msgid for old in removed if old.context == entry.context]
+            close = difflib.get_close_matches(entry.msgid, texts, n=1, cutoff=0.8) if not any(entry.msgstr) else []
+            if close:
+                source = next(old for old in removed if old.context == entry.context and old.msgid == close[0])
+                entry.msgstr = list(source.msgstr)
+                entry.flags.add("fuzzy")
+                entry.previous = source.msgid
+                removed.remove(source)
+                totals["fuzzy"] += 1
+        for entry in removed:
+            totals["obsolete"] += 0 if entry.obsolete else 1
+            entry.obsolete = True
+            entries.append(entry)
+        if header:
+            header = header if "Language:" in header else header + f"Language: {language}\n"
+        else:
+            header = default_header(language, "").replace("Project-Id-Version: OpenYAMM",
+                                                          f"Project-Id-Version: {mod.name}")
+        write_po(path, header, entries)
+        print(f"{relative(path)}: {totals['kept']} kept, {totals['new']} new, {totals['fuzzy']} fuzzy from changed "
+              f"English, {totals['obsolete']} newly obsolete")
+
+
+def cmd_mod_report(arguments):
+    mod, _, template = mod_template(arguments)
+    incomplete = False
+    for language in mod_languages(mod, arguments.languages):
+        path = mod / "languages" / language / MOD_CATALOGUE
+        translated = {entry.key: entry for entry in parse_po(read_text(path))[1] if not entry.obsolete} \
+            if path.is_file() else {}
+        counts = collections.Counter()
+        missing = []
+        for template_entry in template:
+            entry = translated.get(template_entry.key)
+            state = "translated" if entry is not None and entry.translated() else \
+                "fuzzy" if entry is not None and any(entry.msgstr) else "missing"
+            counts[state] += 1
+            if state != "translated":
+                missing.append((state, template_entry))
+                incomplete = True
+        print(f"{language}: {counts['translated']} of {len(template)} translated, {counts['fuzzy']} fuzzy, "
+              f"{counts['missing']} missing")
+        if arguments.list:
+            for state, entry in missing:
+                print(f"  [{state}] {entry.references[0] if entry.references else '?'}: "
+                      f"{entry.msgid.replace(chr(10), '|')[:100]}")
+    return 1 if arguments.strict and incomplete else 0
+
+
+def cmd_mod_check(arguments):
+    mod, _, template = mod_template(arguments)
+    keys = {entry.key for entry in template}
+    problems = 0
+    for language in mod_languages(mod, arguments.languages):
+        path = mod / "languages" / language / MOD_CATALOGUE
+        for entry in parse_po(read_text(path))[1] if path.is_file() else []:
+            if entry.obsolete:
+                continue
+            if entry.key not in keys:
+                print(f"{language}: {entry.context or '-'}: translates a text the mod does not have (stale; run "
+                      f"update --mod): {entry.msgid[:60]!r}")
+            if not entry.translated():
+                continue
+            for form, value in enumerate(entry.msgstr):
+                english = entry.plural if entry.plural is not None and form > 0 else entry.msgid
+                problem = mismatch(english, value) if value else None
+                if problem:
+                    problems += 1
+                    print(f"{language}: {entry.context or '-'}: {problem}: {entry.msgid[:60]!r}")
+    print(f"{problems} problems" if problems else "No problems in the translations")
+    return 1 if problems else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("extract")
+    extract = commands.add_parser("extract")
+    extract.add_argument("--mod", help="a content mod's folder: its template instead of the game's")
+    extract.add_argument("--workspace", help="with --mod: the folder for its template (default output/l10n_mods/<mod>)")
+    mods_help = ("with --mod: the folder that holds the mods it requires (a translation add-on: the mod it "
+                 "translates); default: the folder that holds the mod")
+    extract.add_argument("--mods", help=mods_help)
     for name in ("update", "report", "check"):
         command = commands.add_parser(name)
         command.add_argument("languages", nargs="*")
+        command.add_argument("--mod", help="a content mod's folder: its languages/<lang>/text/mod.po instead of the "
+                                           "game's catalogues")
+        command.add_argument("--workspace", help="with --mod: the folder for its template")
+        command.add_argument("--mods", help=mods_help)
         if name in ("report", "check"):
             command.add_argument("--list", action="store_true")
         if name == "report":
@@ -2331,6 +2535,9 @@ def main():
     machine.add_argument("--lang", required=True)
     machine.add_argument("--label", default="Claude")
     arguments = parser.parse_args()
+    if getattr(arguments, "mod", None):
+        return {"extract": cmd_mod_extract, "update": cmd_mod_update, "report": cmd_mod_report,
+                "check": cmd_mod_check}[arguments.command](arguments)
     if arguments.command == "extract":
         return cmd_extract(arguments)
     if arguments.command == "update":

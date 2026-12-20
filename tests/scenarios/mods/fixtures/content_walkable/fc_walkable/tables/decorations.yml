@@ -1,0 +1,2 @@
+- {number: 5121, name: fc_walkable_gatehouse, hint: A gatehouse, radius: 500, height: 660, sprite: 30121}
+- {number: 5122, name: fc_walkable_bridge, hint: A wooden bridge, radius: 600, height: 200, sprite: 30122}

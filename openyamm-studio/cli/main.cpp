@@ -70,8 +70,10 @@ const Command Commands[] = {
     {"probe", "probe <map file> --world <world> --assets <asset root> --from x,y,z --to x,y,z [--doors-open]",
         "why the party can or cannot walk between two points of an indoor map", OpenYAMM::Studio::runProbe},
     {"edit", "edit <project> --ops <file|-> [--dry-run] [--expect <revision>] [--rebase] [--allow-issues] "
-             "[--author <user|agent:name>] [--label <text>] [--merge-key <text>] [--json]",
-        "apply operations (add, set, replace, remove, set_value, patch, rename) as one checked transaction",
+             "[--assets <root>] [--mount <folder>] [--author <user|agent:name>] [--label <text>] [--merge-key <text>] "
+             "[--json]",
+        "apply operations (add, set, replace, remove, set_value, patch, rename) as one checked transaction (checked "
+        "against the asset root with --mount in front: a mod's staged records, oymap mod stage)",
         OpenYAMM::Studio::runEdit},
     {"record", "record <project> --author <agent:name|user> [--label <what>] [--json]",
         "put an author and a label on the edits made outside the tool (run it after a generator run)",
@@ -81,12 +83,41 @@ const Command Commands[] = {
         OpenYAMM::Studio::runPins},
     {"lock", "lock prune <project> [--dry-run] [--json]",
         "drop the id lock's entries of ids the project no longer has (builds keep them)", OpenYAMM::Studio::runLock},
-    {"mod", "mod pack <project>... --id <mod> --out <folder> --assets <root> [--name <n>] [--version <v>] [--author <a>]"
-            " [--maps <first>-<last>] [--build] | mod map-number --world <w> --assets <root> [--mods <folder>] [--mod <id>]"
-            " [<project>...] | mod install <mod folder> --mods <mods folder> --assets <root> [--layout merged|named]"
-            " | mod disable|enable <id> --mods <mods folder> --assets <root> | mod list --mods <mods folder>",
-        "named mods and sharing: builds packed into a mod folder, installed into a game's mods folder, switched off and "
-        "on; a free map number from the mod's or the world's declared range", OpenYAMM::Studio::runMod},
+    {"mod", "mod new <id> --world <mm6|mm7|mm8> [--dir <folder>] [--name <n>] [--author <a>] [--mods <folder>]"
+            " [--domains <domain>,...] [--allocations <file>]"
+            " | mod ids <mod folder> <domain>... [--mods <folder>] [--allocations <file>] [--dry-run]"
+            " | mod zip <mod folder> [--out <file.zip | folder>]"
+            " | mod pack <project>... --id <mod> --out <folder> --assets <root> [--name <n>] [--version <v>]"
+            " [--author <a>] [--maps <first>-<last>] [--build] [--format 2] [--builds <folder>] [--mount <folder>]"
+            " [--replace]"
+            " | mod map-number --world <w> --assets <root> [--mods <folder>] [--mod <id>] [<project>...]"
+            " | mod install <mod folder or .zip> --mods <mods folder> --layout named"
+            " | mod install <mod folder> --mods <mods folder> --assets <root> [--layout merged]"
+            " | mod install --rollback <id> --mods <mods folder>"
+            " | mod disable|enable <id> --mods <mods folder> (--layout named | --assets <root>)"
+            " | mod list --mods <mods folder>"
+            " | mod check <mod folder> --assets <root> [--mods <mods folder>] [--json] [--scenario <file>]"
+            " [--allocations <file>]"
+            " | mod stage <mod folder> --assets <root> --mount <folder> [--mods <mods folder>]"
+            " | mod pot <mod folder> --assets <root> [--out <file.pot>] [--mods <mods folder>]",
+        "named mods and sharing. pack: project builds into a mod folder (format 2 writes only the maps, their terrain "
+        "files and sky row, and the tables it wrote before; a hand-written table is kept unless --replace; --builds "
+        "keeps each build in <folder>/<project id>, --build --mount builds the projects in order, each installed into "
+        "the mount for the next one's arrivals). install: --layout named runs the game's installer (a folder or ZIP, "
+        "checked and staged, the old version kept for --rollback, a new mod left off); merged takes format 1 only. "
+        "enable/disable: switch a mod on or off (named: mods/enabled.yml). check: a content mod's structural checks "
+        "with the game's own readers (manifest, files, tables composed on the asset root, numbers, map additions, "
+        "hand-ins, translations), its contributions, numbers, maps and conflicts with the other mods of --mods, and "
+        "the headless game check (--scenario writes it with its fixture: the mod and the mods it requires, a save "
+        "and its load); --allocations compares its numbers with the registry's allocation list, a file the modder "
+        "downloaded (https://mods.jasicek.net/allocations.json). ids: a block of numbers for each domain the mod's records start to "
+        "need, added to mod.yml. stage: the mod's tables composed into a mount, so its own "
+        "maps build with its records. pot: its translation template (record texts, addition hints, literal "
+        "_ModText/tr texts of its Lua, never run). map-number: a free map number from the mod's or the world's range. "
+        "new: a mod repository laid out for a modder (devdocs/modding/README.md), with number blocks only for "
+        "--domains. zip: the release ZIP, its bytes a function of the mod's files alone, after the installer's and "
+        "the listing's checks, at most the registry's 512 MiB",
+        OpenYAMM::Studio::runMod},
     {"status", "status <project> [--json]",
         "the project's revision, edits made outside the tool, and its history", OpenYAMM::Studio::runStatus},
     {"undo", "undo <project>", "revert the latest change (an entry of its own; anybody's, outside edits too)",
@@ -103,10 +134,12 @@ const Command Commands[] = {
     {"assets", "assets <text> --assets <asset root> [--world <w>] [--kind decoration|texture] [--limit <n>]",
         "search the asset catalogue: decorations and face textures with their sizes", OpenYAMM::Studio::runAssets},
     {"script-reference", "script-reference --assets <asset root> [--world <w>]",
-        "what a hand-written handler may use: the scripts' helpers, selectors and enumerations",
+        "what a hand-written handler may use: the scripts' helpers, selectors and enumerations, then the mod Lua "
+        "API",
         OpenYAMM::Studio::runScriptReference},
-    {"event-functions", "event-functions",
-        "the names of the functions the game gives event scripts (evt.<name>)", OpenYAMM::Studio::runEventFunctions},
+    {"event-functions", "event-functions [--mod]",
+        "the names of the functions the game gives event scripts (evt.<name>); --mod: what a content mod's script may "
+        "call (the mod Lua API)", OpenYAMM::Studio::runEventFunctions},
     {"fmt", "fmt <project> [--check]",
         "rewrite a project's files in canonical form", OpenYAMM::Studio::runFmt},
     {"reads", "reads <outdoor project> [--assets <asset root>] [--land] [--json]",

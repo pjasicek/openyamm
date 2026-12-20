@@ -1,6 +1,7 @@
 #include "core/OutdoorDecorationCollision.h"
 
 #include "core/OutdoorModel.h"
+#include "core/StagedMods.h"
 #include "game/FaceEnums.h"
 
 #include <cgltf/cgltf.h>
@@ -11,7 +12,6 @@
 #include <cmath>
 #include <map>
 #include <memory>
-#include <numbers>
 #include <optional>
 #include <regex>
 
@@ -34,26 +34,17 @@ std::string lowercase(std::string text)
     return text;
 }
 
-// The game's placement randomness (DecorationModelSet.cpp placementRandom): the same number for the same spot.
-double placementRandom(int x, int y, uint32_t salt)
-{
-    uint32_t hash = uint32_t(x) * 0x9e3779b1u ^ uint32_t(y) * 0x85ebca77u ^ salt * 0xc2b2ae3du;
-    hash ^= hash >> 15;
-    hash *= 0x2c1b3c6du;
-    hash ^= hash >> 12;
-    hash *= 0x297a2d39u;
-    hash ^= hash >> 15;
-    return double(hash & 0xffffffu) / double(0x1000000u);
-}
-
 // The bindings that ask for collision, by decoration name: the engine's, each replaced by the world's of that name (a
-// world entry without `collision` or with `model: null` takes the engine's away). `drawn`: every binding to a model on
-// the ground, collision or not.
+// world entry without `collision` or with `model: null` takes the engine's away), then the content mods' staged in
+// `mountRoot` (core/StagedMods.h), whose models under their own assets/ are named by their paths on disk. `drawn`:
+// every binding to a model on the ground, collision or not.
 std::map<std::string, CollisionBinding> collisionBindings(const std::filesystem::path &assetRoot,
-    const std::string &world, const std::string &mapStem, bool indoors, bool drawn = false)
+    const std::string &world, const std::string &mapStem, bool indoors, bool drawn,
+    const std::filesystem::path &mountRoot)
 {
     std::map<std::string, CollisionBinding> bindings;
     const std::string manifest = indoors ? "indoor_decorations.yml" : "decorations.yml";
+    std::vector<std::vector<YAML::Node>> entrySets;
 
     for (const std::filesystem::path &path : {assetRoot / "engine" / "models" / manifest,
              assetRoot / "worlds" / world / "models" / manifest})
@@ -65,23 +56,28 @@ std::map<std::string, CollisionBinding> collisionBindings(const std::filesystem:
             continue;
         }
 
-        YAML::Node root;
-
         try
         {
-            root = YAML::LoadFile(path.string());
+            const YAML::Node entries = YAML::LoadFile(path.string())["decorations"];
+            entrySets.emplace_back(entries && entries.IsSequence() ? std::vector<YAML::Node>(entries.begin(),
+                entries.end()) : std::vector<YAML::Node>());
         }
         catch (const YAML::Exception &)
         {
             continue;
         }
+    }
 
-        const YAML::Node entries = root["decorations"];
+    // A mod's entries name decorations of its own (<mod>_...): they replace none of the game's.
+    std::vector<std::string> modWarnings;
+    entrySets.push_back(contentModDecorationBindings(stagedContentMods(mountRoot, modWarnings), indoors, modWarnings));
+
+    for (const std::vector<YAML::Node> &entries : entrySets)
+    {
         std::map<std::string, bool> seen;
 
-        for (size_t index = 0; entries && entries.IsSequence() && index < entries.size(); ++index)
+        for (const YAML::Node &entry : entries)
         {
-            const YAML::Node entry = entries[index];
 
             if (!entry.IsMap() || !entry["name"])
             {
@@ -126,13 +122,9 @@ std::map<std::string, CollisionBinding> collisionBindings(const std::filesystem:
             binding.model = entry["model"].as<std::string>("");
             binding.collisionModel = entry["collision_model"].as<std::string>("");
             binding.scatter = entry["collision_scatter"].as<bool>(false);
-            binding.height = entry["height"].as<double>(0.0);
-            binding.heightJitter = entry["height_jitter"].as<double>(0.0);
-            binding.randomYaw = entry["yaw"].as<std::string>("random") == "random";
-            binding.yawOffset = entry["yaw_offset"].as<double>(0.0);
-            binding.zOffset = entry["z_offset"].as<double>(0.0);
+            std::string placementError;
 
-            if (!binding.model.empty() && binding.height > 0.0)
+            if (!binding.model.empty() && Game::decorationGroundPlacementOf(entry, binding.placement, placementError))
             {
                 bindings[name] = binding;
             }
@@ -299,7 +291,7 @@ std::optional<CollisionShape> readCollisionShape(const std::filesystem::path &gl
 }
 
 std::map<std::string, double> decorationDrawnReach(const std::filesystem::path &assetRoot, const std::string &world,
-    const std::string &mapStem, const std::vector<std::string> &names)
+    const std::string &mapStem, const std::vector<std::string> &names, const std::filesystem::path &mountRoot)
 {
     std::map<std::string, double> reach;
 
@@ -308,7 +300,8 @@ std::map<std::string, double> decorationDrawnReach(const std::filesystem::path &
         return reach;
     }
 
-    const std::map<std::string, CollisionBinding> bindings = collisionBindings(assetRoot, world, mapStem, false, true);
+    const std::map<std::string, CollisionBinding> bindings =
+        collisionBindings(assetRoot, world, mapStem, false, true, mountRoot);
 
     for (const std::string &name : names)
     {
@@ -319,6 +312,7 @@ std::map<std::string, double> decorationDrawnReach(const std::filesystem::path &
             continue;
         }
 
+        // A mod's model is named by its path on disk, which the asset root does not change.
         const std::optional<CollisionShape> shape = readCollisionShape(assetRoot / found->second.model);
 
         if (!shape)
@@ -327,7 +321,7 @@ std::map<std::string, double> decorationDrawnReach(const std::filesystem::path &
         }
 
         // The game scales the model to the binding's height (glTF is y-up): across x and z from its origin.
-        const double scale = found->second.height / (shape->high - shape->low);
+        const double scale = double(found->second.placement.height) / (shape->high - shape->low);
         double farthest = 0.0;
 
         for (const std::array<double, 3> &point : shape->triangles)
@@ -342,8 +336,8 @@ std::map<std::string, double> decorationDrawnReach(const std::filesystem::path &
 }
 
 DecorationCollisionModels::DecorationCollisionModels(const std::filesystem::path &assets,
-    const std::string &world, const std::string &mapStem, bool indoors)
-    : m_assets(assets), m_bindings(collisionBindings(assets, world, mapStem, indoors))
+    const std::string &world, const std::string &mapStem, bool indoors, const std::filesystem::path &mountRoot)
+    : m_assets(assets), m_bindings(collisionBindings(assets, world, mapStem, indoors, false, mountRoot))
 {
 }
 
@@ -389,19 +383,15 @@ std::vector<std::array<double, 3>> DecorationCollisionModels::place(const std::s
         return {};
     }
     const Shape &shape = *cached->second;
-    const double jitter = 1.0 + binding.heightJitter * (2.0 * placementRandom(int(x), int(y), 1) - 1.0);
-    const double scale = binding.height / (shape.high - shape.low) * jitter;
-    const double yaw = (binding.randomYaw ? placementRandom(int(x), int(y), 2) * 2.0 * std::numbers::pi
-        : facing * std::numbers::pi / 180.0) + binding.yawOffset;
-    const double cosine = std::cos(yaw);
-    const double sine = std::sin(yaw);
+    // Placed as the game places the drawn model (DecorationModelSet, decorationGroundMatrix).
+    const std::array<double, 16> m =
+        Game::decorationGroundMatrix(binding.placement, shape.high - shape.low, x, y, z, facing);
     std::vector<std::array<double, 3>> triangles;
     triangles.reserve(shape.triangles.size());
-    for (const auto &point : shape.triangles)
+    for (const auto &p : shape.triangles)
     {
-        const double a = -scale * point[0];
-        const double b = scale * point[2];
-        triangles.push_back({x + a * cosine - b * sine, y + a * sine + b * cosine, z + binding.zOffset + scale * point[1]});
+        triangles.push_back({m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12],
+            m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]});
     }
     return triangles;
 }
@@ -409,9 +399,9 @@ std::vector<std::array<double, 3>> DecorationCollisionModels::place(const std::s
 std::vector<Game::OutdoorBModel> raiseDecorationCollision(const std::filesystem::path &assetRoot,
     const std::string &world, const std::string &mapStem, const std::vector<OutdoorPlacedDecoration> &decorations,
     const std::vector<std::string> &ids, const std::vector<bool> &hidden, std::vector<std::string> &warnings,
-    const std::vector<OutdoorPlacedDecoration> &scatter)
+    const std::vector<OutdoorPlacedDecoration> &scatter, const std::filesystem::path &mountRoot)
 {
-    DecorationCollisionModels library(assetRoot, world, mapStem, false);
+    DecorationCollisionModels library(assetRoot, world, mapStem, false, mountRoot);
     std::vector<Game::OutdoorBModel> models;
     const auto add = [&](const OutdoorPlacedDecoration &decoration, const std::string &id, bool scattered)
     {

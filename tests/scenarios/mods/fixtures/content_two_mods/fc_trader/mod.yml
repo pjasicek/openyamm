@@ -1,0 +1,41 @@
+format: 2
+id: fc_trader
+name: The moonstone trader
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+description: >-
+  A second content mod over the example (tests/scenarios/mods/content_two_mods.yml): Dagny's trading post on
+  Bloodmoon Isle, the example mod's own map, with a magic shop's stock; Dagny gives the Moonstone Ring (item_effects,
+  signed bonuses) to those who broke the Blood Moon pact (the example's QBit, read only); a smugglers' den of its own
+  whose guards give a kill credit (kill_credits); a lantern on Evenmorn Island beside the example's brazier.
+worlds: [mm7]
+requires:
+  - {mod: bloodmoon_isle, version: "1.0.1"}
+idRanges:
+  maps: {begin: 9680, end: 9680}
+  qbits: {begin: 141001, end: 141099}
+  npcs: {begin: 7101, end: 7109}
+  npc_topics: {begin: 61101, end: 61199}
+  npc_texts: {begin: 61101, end: 61199}
+  houses: {begin: 2101, end: 2109}
+  items: {begin: 14101, end: 14109}
+tables:
+  - {table: map_stats, append: tables/maps.yml}
+  - {table: bolster_maps, append: tables/bolster_maps.yml}
+  - {table: quests, append: tables/quests.yml}
+  - {table: items, append: tables/items.yml}
+  - {table: item_effects, append: tables/item_effects.yml}
+  - {table: houses, append: tables/houses.yml}
+  - {table: npcs, append: tables/npcs.yml}
+  - {table: npcs, attach: tables/npc_topic_slots.yml}
+  - {table: npc_texts, append: tables/npc_texts.yml}
+  - {table: npc_topics, append: tables/npc_topics.yml}
+  - {table: hand_ins, append: tables/hand_ins.yml}
+  - {table: kill_credits, append: tables/kill_credits.yml}
+maps:
+  - {world: mm7, file: fc_den.blv, kind: new}
+  # The trading post's door on the required mod's own isle.
+  - {world: mm7, file: bloodmoonisle.odm, kind: overlay, operations: maps/bloodmoonisle.yml}
+  # A lantern on Evenmorn Island, a shipped map the example adds to as well.
+  - {world: mm7, file: out09.odm, kind: overlay, operations: maps/out09.yml}

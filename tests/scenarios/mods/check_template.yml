@@ -1,0 +1,28 @@
+# The headless game check of a content mod, as `oymap mod check <mod folder> --assets assets_dev --scenario <file>`
+# writes it, here for the example mod (examples/mods/bloodmoon_isle). oymap mod check runs the structural checks with
+# the game's own readers; this runs the full typed load: the mod on with the mods it requires, a new game on the
+# shipped map it changes, the console's `mods` line, and each map it brings or changes loaded. For a mod of your own,
+# let oymap write the file (its fixture is then the absolute path of your mods folder), or copy this one and change
+# the fixture, the ids, the world and the maps.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/check_template.yml --scenario-no-color
+id: mods.check.bloodmoon_isle
+title: "Content mod bloodmoon_isle 1.1.1: on, and every map it touches loads"
+world: mm7
+mode: faithful
+tags: [mods, check]
+mods:
+  fixture: ../../../examples/mods/bloodmoon_isle/mods
+  enabled: [bloodmoon_isle]
+steps:
+  - new_game_flow: {start_map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - load_map: {map: bloodmoonisle.odm}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: bloodmoonisle.odm}
+  - load_map: {map: bloodmoon.blv}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: bloodmoon.blv}
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: out09.odm}

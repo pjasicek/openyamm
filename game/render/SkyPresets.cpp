@@ -1,6 +1,7 @@
 #include "game/render/SkyPresets.h"
 
 #include "game/StringUtils.h"
+#include "game/content/ContentModManifest.h"
 #include "game/party/CampaignState.h"
 #include "game/render/SkyClock.h"
 
@@ -1005,13 +1006,163 @@ bool SkyPresetLibrary::empty() const
     return m_presets.empty();
 }
 
+namespace
+{
+// Whether a section already holds a name; the library reads its names in lower case, so case does not tell two apart.
+bool sectionDefines(const YAML::Node &section, const std::string &name)
+{
+    if (!section || !section.IsMap())
+    {
+        return false;
+    }
+
+    const std::string key = toLowerCopy(name);
+
+    for (const auto &entry : section)
+    {
+        if (toLowerCopy(entry.first.as<std::string>()) == key)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// The texture names a preset gives: its moon, horizon ring, stars and cloud layers.
+std::vector<std::string> presetTextureNames(const YAML::Node &preset)
+{
+    std::vector<std::string> names;
+    const auto add = [&names](const YAML::Node &node)
+    {
+        if (node && node.IsScalar())
+        {
+            names.push_back(node.as<std::string>());
+        }
+    };
+
+    if (!preset.IsMap())
+    {
+        return names;
+    }
+
+    add(preset["moon_texture"]);
+
+    for (const char *pKey : {"horizon_ring", "stars"})
+    {
+        if (const YAML::Node part = preset[pKey]; part && part.IsMap())
+        {
+            add(part["texture"]);
+        }
+    }
+
+    if (const YAML::Node clouds = preset["clouds"]; clouds && clouds.IsSequence())
+    {
+        for (const YAML::Node &layer : clouds)
+        {
+            if (layer.IsMap())
+            {
+                add(layer["texture"]);
+            }
+        }
+    }
+
+    return names;
+}
+
+// Adds one world's or content mod's sky file to the library. pOwnMaps is a mod's own new maps, the only maps it may
+// give a theme; null for a world.
+bool addSkyText(
+    YAML::Node &library,
+    const std::string &owner,
+    const std::string &text,
+    const std::vector<std::string> *pOwnMaps,
+    std::string &errorMessage)
+{
+    const YAML::Node file = YAML::Load(text);
+
+    if (!file.IsMap() || file["version"].as<int>(0) != library["version"].as<int>(0))
+    {
+        errorMessage = owner + " must be a map with the engine library's version";
+        return false;
+    }
+
+    for (const auto &entry : file)
+    {
+        const std::string section = entry.first.as<std::string>();
+
+        if (section == "version")
+        {
+            continue;
+        }
+
+        if (pOwnMaps != nullptr && section != "presets" && section != "themes" && section != "maps")
+        {
+            errorMessage = owner + ": a mod adds only presets, themes and maps, not " + section;
+            return false;
+        }
+
+        if (section != "aliases" && section != "presets" && section != "themes" && section != "maps")
+        {
+            errorMessage = owner + ": a world adds only aliases, presets, themes and maps, not " + section;
+            return false;
+        }
+
+        if (!entry.second.IsMap())
+        {
+            errorMessage = owner + ": " + section + " must be a map";
+            return false;
+        }
+
+        YAML::Node target = library[section];
+
+        for (const auto &item : entry.second)
+        {
+            const std::string name = item.first.as<std::string>();
+
+            if (pOwnMaps != nullptr && section == "maps"
+                && std::find(pOwnMaps->begin(), pOwnMaps->end(), toLowerCopy(name)) == pOwnMaps->end())
+            {
+                errorMessage = owner + ": maps " + name
+                    + " is not one of the mod's new maps; a mod gives a sky theme only to its own maps";
+                return false;
+            }
+
+            if (sectionDefines(target, name))
+            {
+                errorMessage = owner + ": " + section + " " + name + " is defined already";
+                return false;
+            }
+
+            if (pOwnMaps != nullptr && section == "presets")
+            {
+                for (const std::string &texture : presetTextureNames(item.second))
+                {
+                    if (texture.starts_with("worlds/") || !isContainedModPath(texture))
+                    {
+                        errorMessage = owner + ": presets " + name + " names texture " + texture
+                            + "; a mod's sky uses the engine's sky textures (engine/rendering/sky/) only";
+                        return false;
+                    }
+                }
+            }
+
+            target[name] = item.second;
+        }
+    }
+
+    return true;
+}
+}
+
 bool composeSkyLibraryYaml(
     const std::string &engineText,
     const std::vector<std::pair<std::string, std::string>> &worldTexts,
     std::string &composed,
-    std::string &errorMessage)
+    std::string &errorMessage,
+    const std::vector<SkyLibraryModText> &modTexts)
 {
-    if (worldTexts.empty())
+    if (worldTexts.empty() && modTexts.empty())
     {
         composed = engineText;
         return true;
@@ -1023,50 +1174,18 @@ bool composeSkyLibraryYaml(
 
         for (const auto &[worldId, worldText] : worldTexts)
         {
-            const YAML::Node world = YAML::Load(worldText);
-            const std::string owner = "worlds/" + worldId + "/rendering/sky/sky.yml";
-
-            if (!world.IsMap() || world["version"].as<int>(0) != library["version"].as<int>(0))
+            if (!addSkyText(library, "worlds/" + worldId + "/rendering/sky/sky.yml", worldText, nullptr, errorMessage))
             {
-                errorMessage = owner + " must be a map with the engine library's version";
                 return false;
             }
+        }
 
-            for (const auto &entry : world)
+        for (const SkyLibraryModText &mod : modTexts)
+        {
+            if (!addSkyText(library, "content mod " + mod.modId + " (" + mod.path + ")", mod.text, &mod.ownMaps,
+                    errorMessage))
             {
-                const std::string section = entry.first.as<std::string>();
-
-                if (section == "version")
-                {
-                    continue;
-                }
-
-                if (section != "aliases" && section != "presets" && section != "themes" && section != "maps")
-                {
-                    errorMessage = owner + ": a world adds only aliases, presets, themes and maps, not " + section;
-                    return false;
-                }
-
-                if (!entry.second.IsMap())
-                {
-                    errorMessage = owner + ": " + section + " must be a map";
-                    return false;
-                }
-
-                YAML::Node target = library[section];
-
-                for (const auto &item : entry.second)
-                {
-                    const std::string name = item.first.as<std::string>();
-
-                    if (target[name])
-                    {
-                        errorMessage = owner + ": " + section + " " + name + " is defined already";
-                        return false;
-                    }
-
-                    target[name] = item.second;
-                }
+                return false;
             }
         }
 
@@ -1082,7 +1201,10 @@ bool composeSkyLibraryYaml(
     }
 }
 
-std::optional<std::string> readSkyLibraryYaml(const Engine::AssetFileSystem &assets, std::string &errorMessage)
+std::optional<std::string> readSkyLibraryYaml(
+    const Engine::AssetFileSystem &assets,
+    std::string &errorMessage,
+    const std::vector<SkyLibraryModText> &modTexts)
 {
     const std::optional<std::string> engineText = assets.readTextFile("engine/rendering/sky/sky.yml");
 
@@ -1107,11 +1229,72 @@ std::optional<std::string> readSkyLibraryYaml(const Engine::AssetFileSystem &ass
 
     std::string composed;
 
-    if (!composeSkyLibraryYaml(*engineText, worldTexts, composed, errorMessage))
+    if (!composeSkyLibraryYaml(*engineText, worldTexts, composed, errorMessage, modTexts))
     {
         return std::nullopt;
     }
 
     return composed;
+}
+
+std::optional<std::vector<SkyLibraryModText>> readContentModSkyTexts(
+    const Engine::AssetFileSystem &assets,
+    const std::vector<ContentModManifest> &mods,
+    std::string &errorMessage)
+{
+    std::vector<SkyLibraryModText> texts;
+
+    for (const ContentModManifest &mod : mods)
+    {
+        const ContentModBinding *pBinding = mod.findBinding("sky");
+
+        if (pBinding == nullptr)
+        {
+            continue;
+        }
+
+        const std::optional<std::string> text =
+            assets.readTextFile(Engine::AssetFileSystem::privateModPath(mod.id, pBinding->path));
+
+        if (!text)
+        {
+            errorMessage = "content mod " + mod.id + ": its sky file " + pBinding->path + " could not be read";
+            return std::nullopt;
+        }
+
+        SkyLibraryModText modText;
+        modText.modId = mod.id;
+        modText.path = pBinding->path;
+        modText.text = *text;
+
+        for (const ContentModMapEntry &map : mod.maps)
+        {
+            if (map.kind == ContentModMapKindNew)
+            {
+                modText.ownMaps.push_back(toLowerCopy(map.file));
+            }
+        }
+
+        texts.push_back(std::move(modText));
+        // Checked as each mod joins, so that a library that no longer loads names the mod that broke it.
+        std::string error;
+        const std::optional<std::string> composed = readSkyLibraryYaml(assets, error, texts);
+        SkyPresetLibrary library;
+
+        if (!composed)
+        {
+            errorMessage = error;
+            return std::nullopt;
+        }
+
+        if (!library.loadFromYaml(*composed, error))
+        {
+            errorMessage = "content mod " + mod.id + ": the sky library does not load with " + pBinding->path + ": "
+                + error;
+            return std::nullopt;
+        }
+    }
+
+    return texts;
 }
 }

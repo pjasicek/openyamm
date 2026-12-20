@@ -1,0 +1,5 @@
+# What the Blood Moon Ghouls may drop at death, besides their treasure: a Moonstone (the game's MM7 reagent, items
+# 1010), likelier from the stronger tiers.
+- {monster: 20401, monster_name: Blood Moon Ghast, item: 1010, item_name: Moonstone, chance: 10}
+- {monster: 20402, monster_name: Blood Moon Ghoul, item: 1010, item_name: Moonstone, chance: 20}
+- {monster: 20403, monster_name: Blood Moon Revenant, item: 1010, item_name: Moonstone, chance: 40}

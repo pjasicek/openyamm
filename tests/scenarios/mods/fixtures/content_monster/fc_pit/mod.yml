@@ -1,0 +1,23 @@
+format: 2
+id: fc_pit
+name: The wisp pit
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+worlds: [mm7]
+idRanges:
+  maps: {begin: 9690, end: 9690}
+  items: {begin: 14301, end: 14309}
+  monsters: {begin: 20101, end: 20103}
+tables:
+  - {table: map_stats, append: tables/maps.yml}
+  - {table: bolster_maps, append: tables/bolster_maps.yml}
+  - {table: items, append: tables/items.yml}
+  - {table: monster_stats, append: tables/monster_stats.yml}
+  - {table: monster_descriptors, append: tables/monster_descriptors.yml}
+  - {table: monster_drops, append: tables/monster_drops.yml}
+maps:
+  - {world: mm7, file: fc_pit.blv, kind: new}
+bindings:
+  - {kind: actor_models, file: models/actors.yml}
+  - {kind: modifiers, file: models/modifiers.yml}

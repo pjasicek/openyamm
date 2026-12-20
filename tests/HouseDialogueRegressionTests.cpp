@@ -26,6 +26,7 @@
 
 #include "tests/HouseDialogueTestHarness.h"
 #include "tests/RegressionGameData.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <array>
@@ -1619,7 +1620,7 @@ TEST_CASE("generated follower actor state hides and survives save data round tri
     saveData.outdoorWorld.eventRuntimeState = runtimeState;
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_generated_follower_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_generated_follower_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -1681,7 +1682,7 @@ TEST_CASE("persistent lua runtime travel state survives save data round trip")
     saveData.outdoorWorld.eventRuntimeState = runtimeState;
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_persistent_lua_runtime_state_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_persistent_lua_runtime_state_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -8452,8 +8453,12 @@ TEST_CASE("event beacon actual stat checks include equipped item bonuses")
 
     pMember->endurance = 20;
     pMember->permanentBonuses.endurance = 0;
-    pMember->magicalBonuses.endurance = 0;
-    pMember->equipment.mainHand = 503;
+    // Equipped as the game equips it: the party rebuilds the member's bonuses, the item's Endurance among them.
+    OpenYAMM::Game::InventoryItem item = {};
+    item.objectDescriptionId = 503;
+    REQUIRE(harness.party().forceEquippedItem(
+        harness.party().activeMemberIndex(), OpenYAMM::Game::EquipmentSlot::MainHand, item));
+    REQUIRE_GT(pMember->magicalBonuses.endurance, 0);
 
     REQUIRE(harness.executeGlobalEvent(544));
     REQUIRE_FALSE(harness.eventRuntimeState().statusMessages.empty());

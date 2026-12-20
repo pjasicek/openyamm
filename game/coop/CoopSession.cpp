@@ -470,6 +470,11 @@ bool CoopSession::host(uint16_t port, std::string &error, const std::string &nam
         return false;
     }
 
+    if (!contentModsAllowCoop(error))
+    {
+        return false;
+    }
+
     if (m_session.activeWorldRuntime() == nullptr)
     {
         error = "there is no game to host";
@@ -591,6 +596,20 @@ bool CoopSession::hostAsksLobby() const
     return m_role == Role::Host && (m_pLobby != nullptr || m_hostLobbyAsked);
 }
 
+bool CoopSession::contentModsAllowCoop(std::string &error) const
+{
+    const ContentModSaveRecord &mods = m_application.m_gameDataLoader.contentModSaveRecord();
+
+    if (mods.mods.empty())
+    {
+        return true;
+    }
+
+    error = Engine::tr("co-op cannot be played with content mods yet: switch {mod} off (mods disable {mod}) and "
+        "start the game again", {{"mod", mods.mods.front().id}});
+    return false;
+}
+
 bool CoopSession::joinByCode(
     const std::string &lobbyAddress,
     const std::string &code,
@@ -600,6 +619,11 @@ bool CoopSession::joinByCode(
     if (m_role != Role::None)
     {
         error = "a co-op session is already running";
+        return false;
+    }
+
+    if (!contentModsAllowCoop(error))
+    {
         return false;
     }
 
@@ -669,6 +693,11 @@ bool CoopSession::join(const std::string &address, std::string &error)
     if (m_role != Role::None)
     {
         error = "a co-op session is already running";
+        return false;
+    }
+
+    if (!contentModsAllowCoop(error))
+    {
         return false;
     }
 

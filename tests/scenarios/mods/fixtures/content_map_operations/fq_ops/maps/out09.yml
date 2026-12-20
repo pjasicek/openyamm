@@ -1,0 +1,18 @@
+# Evenmorn Island's beach gains a sea chest, a sword in the sand and two goblin raiders: all on the ground, no z given.
+- id: sea_chest
+  add: chest
+  decoration: bag01
+  at: [8900, -3700]
+  hint: "Sea Chest"
+  items: [101, 222]
+- id: beached_sword
+  add: item
+  item: 2
+  at: [8800, -3500]
+- id: goblin_raiders
+  add: spawn
+  monster: Goblin A
+  at: [9400, -3600]
+  count: 2
+  radius: 128
+  on_killed: {set_qbits: [142101]}

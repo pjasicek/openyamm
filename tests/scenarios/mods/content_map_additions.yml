@@ -1,0 +1,47 @@
+# Content mods add to a shipped map (devdocs/NAMED_MODS.md, "Content mods"): fixtures/content_map_additions turns on
+# fc_ferry (a campfire on Evenmorn Island that ferries the party to Harmondale, a brazier and a goblin) and
+# fc_signpost (a second campfire to the Emerald Isle). In the order of enabled.yml the entrances take the map events
+# 62000 and 62001.
+# Each click travels; the additions are still there, once, after a save, a load and a second visit.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_map_additions.yml --scenario-no-color
+id: mods.content_map_additions
+title: "Content mods: two mods add entrances to Evenmorn Island, each click travels, and a reload keeps them"
+world: mm7
+mode: faithful
+tags: [mods, travel]
+mods:
+  fixture: fixtures/content_map_additions
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_ferry 1.0.0: on, content mod"}
+  # fc_ferry's goblin (Goblin A, monster 271) stands by its campfire, once.
+  - assert: {actor_count: {monster_id: 271, min: 1, max: 1}}
+  - press_interact:
+      pose: {map: out09.odm, x: 8700, y: -3176, z: 32, yaw_degrees: 0, pitch_degrees: 0}
+      expect: {kind: event_target, name: "Ferry to Harmondale"}
+  - advance_runtime: {seconds: 1}
+  - assert: {map: 7out02.odm}
+  - save_game: {name: harmondale}
+  - load_game: {name: harmondale}
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - press_interact:
+      pose: {map: out09.odm, x: 8700, y: -3600, z: 32, yaw_degrees: 0, pitch_degrees: 0}
+      expect: {kind: event_target, name: "Ferry to the Emerald Isle"}
+  - advance_runtime: {seconds: 1}
+  - assert: {map: out01.odm}
+  # Back on Evenmorn after a save made there: the first entrance is where it was and still the first.
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - save_game: {name: evenmorn}
+  - load_game: {name: evenmorn}
+  - assert: {actor_count: {monster_id: 271, min: 1, max: 1}}
+  - advance_runtime: {seconds: 0.5}
+  - press_interact:
+      pose: {map: out09.odm, x: 8700, y: -3176, z: 32, yaw_degrees: 0, pitch_degrees: 0}
+      expect: {kind: event_target, name: "Ferry to Harmondale"}
+  - advance_runtime: {seconds: 1}
+  - assert: {map: 7out02.odm}

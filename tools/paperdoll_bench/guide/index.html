@@ -1,0 +1,635 @@
+<meta charset="utf-8">
+<title>OpenYAMM Paperdoll Bodies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a five-doll strip up top, then one plate per doll with image rows that wrap. */
+:root {
+  --bg: #f3f2ee;
+  --panel: #e7e5de;
+  --fg: #23221f;
+  --muted: #615d55;
+  --line: #cfccc2;
+  --accent: #8a3b12;
+  --mask: #1b1a18;
+  --ok: #2f7a3a;
+  --warn: #a8670a;
+  --bad: #b3261e;
+  --display: "Alegreya SC", Georgia, serif;
+  --body: "Source Sans 3", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1a1917; --panel: #24231f; --fg: #e9e6de; --muted: #a8a397; --line: #3a3832; --accent: #e08a52; --mask: #0d0c0b; --ok: #6cc47a; --warn: #e3a64a; --bad: #f2776d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1a1917; --panel: #24231f; --fg: #e9e6de; --muted: #a8a397; --line: #3a3832; --accent: #e08a52; --mask: #0d0c0b; --ok: #6cc47a; --warn: #e3a64a; --bad: #f2776d; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 48px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; font-weight: 700; }
+h1 { font-size: 2.4rem; line-height: 1.1; }
+h2 { font-size: 1.6rem; color: var(--accent); }
+h3 { font-size: 1.15rem; }
+p { margin: 0; max-width: 68ch; }
+section { display: grid; gap: 16px; }
+code, .mono { font-family: var(--mono); font-size: .86em; }
+.lede { font-size: 1.1rem; color: var(--muted); }
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 560px; width: 100%; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.yes { color: var(--fg); } .no { color: var(--muted); }
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+figure { margin: 0; display: grid; gap: 6px; align-content: start; min-width: 0; }
+figure img { width: 100%; height: auto; display: block; background: var(--panel); border: 1px solid var(--line); }
+figure img.px { image-rendering: pixelated; background: var(--mask); }
+figcaption { font-size: .85rem; color: var(--muted); line-height: 1.35; }
+figcaption b { color: var(--fg); font-weight: 600; }
+.plate { display: grid; gap: 18px; padding-top: 28px; border-top: 2px solid var(--fg); }
+.plate header { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.plate header .mono { color: var(--muted); }
+.row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.rowlabel { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9rem; }
+.sw { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); }
+ol, ul { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 70ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note { background: var(--panel); padding: 14px 16px; border-left: 3px solid var(--accent); max-width: 74ch; }
+</style>
+
+<div class="wrap">
+
+<section>
+  <h1>OpenYAMM Paperdoll Bodies</h1>
+  <p class="lede">The character screen shows each party member as a paperdoll: a painted body with armor, helmet, belt,
+  boots and cloak laid over it as separate images. Every equippable item needs its own fitted image for each body shape.
+  This package has one example of each of the five body shapes, the masks we compute from them, and one fully fitted
+  armor (MM9 <i>Full Plate</i>) so you can see what a finished set looks like. The fitting bench below lets you drop your own art onto any body and get its table offsets.</p>
+</section>
+
+<style>
+.bench { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+.stagebox { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+#stage { display: block; max-width: 100%; height: auto; image-rendering: pixelated; border: 1px solid var(--line);
+  background: repeating-conic-gradient(var(--panel) 0 25%, var(--bg) 0 50%) 0 0 / 16px 16px; cursor: grab; touch-action: none; }
+#stage.dragging { cursor: grabbing; }
+#stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stagecap { font-size: .85rem; color: var(--muted); max-width: 52ch; }
+.ctl { display: grid; gap: 18px; min-width: 0; }
+.group { display: grid; gap: 8px; }
+.group > .rowlabel { margin: 0; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button, .btn { font: 600 .9rem var(--body); padding: 6px 12px; border: 1px solid var(--line); background: var(--panel);
+  color: var(--fg); cursor: pointer; border-radius: 3px; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.seg button:disabled { opacity: .35; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.seg button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#drop { border: 2px dashed var(--line); padding: 16px; display: grid; gap: 6px; text-align: left; cursor: pointer; }
+#drop.over { border-color: var(--accent); background: var(--panel); }
+#drop strong { font-family: var(--display); font-size: 1.05rem; }
+.inline { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: .92rem; }
+.inline label { display: inline-flex; gap: 6px; align-items: center; }
+.inline select { font: .92rem var(--body); padding: 4px 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.inline input[type="number"], .inline input[type="text"] { font: .92rem var(--mono); width: 6.5em; padding: 4px 6px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.inline input[type="text"] { width: 14em; font-family: var(--body); }
+.expect { font: .92rem var(--mono); }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.checks li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: .92rem; }
+.pill { font: 600 .72rem var(--body); letter-spacing: .05em; text-transform: uppercase; padding: 2px 0; text-align: center;
+  border-radius: 2px; border: 1px solid currentColor; }
+.pill.ok { color: var(--ok); } .pill.warn { color: var(--warn); } .pill.bad { color: var(--bad); } .pill.info { color: var(--muted); }
+#rowout { font: .85rem var(--mono); width: 100%; padding: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+  white-space: pre; overflow-x: auto; min-height: 3.2em; resize: vertical; box-sizing: border-box; }
+.banner { background: var(--panel); border-left: 3px solid var(--bad); padding: 10px 14px; font-size: .92rem; }
+#fittable td, #fittable th { padding: 5px 10px 5px 0; font-size: .9rem; }
+#fittable { min-width: 0; }
+</style>
+
+<section id="bench-section">
+  <h2>Fitting bench</h2>
+  <p>Drop your equipment art here to check that it fits before it goes into the game. The bench stacks the layers
+  exactly as the game does, so what you see is what the character screen shows. Drag the art (or use the arrow keys)
+  until it sits right, and the bench writes the offsets row for our table.</p>
+  <p class="stagecap">Name your files with the suffix and you can drop a whole set at once: <code>myarmor_v1.png</code>,
+  <code>myarmor_v1a.png</code> … <code>myarmor_v5a.png</code>. Pick the slot first. A file without a suffix goes to the body and pose selected below.</p>
+  <div class="banner" id="taint" hidden>The checks cannot read pixels because this page was opened straight from a file.
+    Browsers forbid that. Serve the folder instead, for example <code>python3 -m http.server</code> inside it, then open
+    <code>http://localhost:8000/</code>. Dragging and the preview still work.</div>
+  <div class="bench">
+    <div class="stagebox">
+      <canvas id="stage" width="350" height="756" tabindex="0" aria-label="Paperdoll preview. Drag the equipment or use arrow keys to move it."></canvas>
+      <div class="inline">
+        <label>Zoom <select id="zoom"><option value="1">1×</option><option value="1.5" selected>1.5×</option><option value="2">2×</option></select></label>
+      </div>
+      <p class="stagecap" id="stagecap"></p>
+    </div>
+    <div class="ctl">
+      <div class="group"><p class="rowlabel">Body</p><div class="seg" id="seg-doll"></div></div>
+      <div class="group"><p class="rowlabel">Right hand</p><div class="seg" id="seg-pose">
+        <button type="button" data-v="weapon">Holding a weapon</button><button type="button" data-v="empty">Empty</button></div></div>
+      <div class="group"><p class="rowlabel">Slot</p><div class="seg" id="seg-slot"></div></div>
+      <div class="group"><p class="rowlabel">File this view needs</p><p class="expect" id="expect"></p></div>
+
+      <label id="drop" for="file">
+        <strong>Drop art here or choose files</strong>
+        <span class="stagecap">PNG with transparency. One file or a whole set.</span>
+        <input type="file" id="file" accept="image/png,image/bmp,image/gif,image/webp" multiple hidden>
+      </label>
+      <div class="inline">
+        <label>Art scale <select id="artscale"><option value="2" selected>2× (350 × 756 canvas)</option><option value="1">1× (original 175 × 378)</option></select></label>
+        <label><input type="checkbox" id="keyout" checked> Preview with magenta / cyan background removed</label>
+      </div>
+
+      <div class="group"><p class="rowlabel">Position (game pixels, as in the table)</p>
+        <div class="inline">
+          <label>X <input type="number" id="ox" step="1"></label>
+          <label>Y <input type="number" id="oy" step="1"></label>
+          <button type="button" class="btn primary" id="autofit">Snap to reference shape</button>
+          <button type="button" class="btn" id="resetpos">Use reference position</button>
+          <button type="button" class="btn" id="clearart">Remove this art</button>
+        </div>
+        <p class="stagecap">Each body has one position for its weapon and empty-hand images, so both poses must line up at the same X and Y.</p>
+      </div>
+
+      <div class="group"><p class="rowlabel">Show</p>
+        <div class="inline">
+          <label><input type="checkbox" id="ov-bg" checked> Background</label>
+          <label><input type="checkbox" id="ov-ref" checked> Reference item (ghost)</label>
+          <label><input type="checkbox" id="ov-feet" checked> Feet zone</label>
+          <label><input type="checkbox" id="ov-lines"> Armor length lines</label>
+          <label>Armor length <select id="profile">
+            <option value="full_harness">Full harness (no limit)</option><option value="thigh_length">Thigh length</option>
+            <option value="hip_length">Hip length</option><option value="short_torso">Short torso</option></select></label>
+        </div>
+      </div>
+
+      <div class="group"><p class="rowlabel">Checks</p><ul class="checks" id="checks"></ul></div>
+
+      <div class="group"><p class="rowlabel">This item on every body</p>
+        <div class="tablebox"><table id="fittable"><thead><tr><th>Body</th><th>Files</th><th>X</th><th>Y</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="group"><p class="rowlabel">Table row</p>
+        <div class="inline">
+          <label>Row id <input type="number" id="rowid" value="31"></label>
+          <label>Item id <input type="number" id="itemid" value="10500"></label>
+          <label>Name <input type="text" id="itemname" value="My Armor"></label>
+        </div>
+        <textarea id="rowout" readonly rows="2" aria-label="Table row"></textarea>
+        <div class="inline">
+          <button type="button" class="btn primary" id="copyrow">Copy row</button>
+          <button type="button" class="btn" id="savepng" hidden>Save cleaned PNG</button>
+          <span class="stagecap" id="copymsg" aria-live="polite"></span>
+        </div>
+        <p class="stagecap">Paste the row into <code>complex_item_pictures.txt</code> (tab separated:
+          row id, item id, name, slot, then X and Y for each body v1 to v5, then 0 0 for the dragon).
+          Bodies with no art yet are written as 0 0.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+const D = @BENCH_DATA@;
+const S = D.scale, W = D.canvas[0], H = D.canvas[1], LW = W / S, LH = H / S;
+const SLOTS = ["Armor", "Helm", "Belt", "Boots", "Cloak"];
+const st = { t: 0, pose: "weapon", slot: "Armor", art: {}, off: {}, tainted: false };
+SLOTS.forEach(s => st.off[s] = {});
+const $ = id => document.getElementById(id);
+const canvas = $("stage"), ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+
+const suffix = (slot, t, pose) => slot === "Armor" ? `v${t + 1}${pose === "weapon" ? "" : "a"}`
+  : slot === "Cloak" ? `v${t === 2 || t === 3 ? 1 : t + 1}a` : `v${t + 1}`;
+const canWear = (slot, t) => !!D.dolls[t].can[slot];
+const refFor = (slot, t, pose) => { const r = D.refs[slot].dolls[t]; return r ? r[pose] : null; };
+
+const imgCache = {};
+function img(src) {
+  if (!imgCache[src]) imgCache[src] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  return imgCache[src];
+}
+const gridCache = {};
+function readPixels(source) {
+  const c = document.createElement("canvas"); c.width = source.width; c.height = source.height;
+  const x = c.getContext("2d"); x.drawImage(source, 0, 0);
+  try { return x.getImageData(0, 0, c.width, c.height); }
+  catch (e) { st.tainted = true; $("taint").hidden = false; return null; }
+}
+// Logical (1x) occupancy grid: a game pixel counts when any of its 2x2 physical pixels is opaque (or bright, for masks).
+function logicalGrid(data, w, h, useLuma) {
+  const gw = Math.ceil(w / S), gh = Math.ceil(h / S), g = new Uint8Array(gw * gh);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, on = useLuma ? data[i] > 127 : data[i + 3] > 0;
+    if (on) g[((y / S) | 0) * gw + ((x / S) | 0)] = 1;
+  }
+  return { g, w: gw, h: gh };
+}
+async function gridOf(src, useLuma) {
+  if (gridCache[src] !== undefined) return gridCache[src];
+  const i = await img(src); const p = i && readPixels(i);
+  return (gridCache[src] = p ? logicalGrid(p.data, i.width, i.height, useLuma) : null);
+}
+
+function isKey(r, g, b) { return (r > 170 && g < 100 && b > 170) || (r < 80 && g > 170 && b > 170); }
+function processArt(entry) {
+  const raw = entry.raw, f = +$("artscale").value === 1 ? S : 1;
+  const c = document.createElement("canvas"); c.width = raw.width * f; c.height = raw.height * f;
+  const x = c.getContext("2d"); x.imageSmoothingEnabled = false; x.drawImage(raw, 0, 0, c.width, c.height);
+  const p = x.getImageData(0, 0, c.width, c.height), d = p.data;
+  let keyed = 0, transparent = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] === 0) { transparent++; continue; }
+    if (isKey(d[i], d[i + 1], d[i + 2])) { keyed++; if ($("keyout").checked) d[i + 3] = 0; }
+  }
+  x.putImageData(p, 0, 0);
+  entry.canvas = c; entry.keyed = keyed; entry.transparent = transparent;
+  entry.grid = logicalGrid(p.data, c.width, c.height, false);
+}
+
+function addFiles(files) {
+  [...files].forEach(file => {
+    const m = file.name.match(/v([1-5])(a?)\.[a-z0-9]+$/i);
+    let suf, slot = st.slot;
+    if (m) suf = `v${m[1]}${m[2].toLowerCase()}`; else suf = suffix(slot, st.t, st.pose);
+    const reader = new FileReader();
+    reader.onload = () => { const i = new Image(); i.onload = () => {
+      const e = { raw: i, name: file.name, slot, suf }; processArt(e); st.art[`${slot}|${suf}`] = e;
+      if (m && files.length === 1 && suffix(slot, st.t, st.pose) !== suf) {
+        outer: for (let t = 0; t < 5; t++) for (const pose of ["weapon", "empty"])
+          if (suffix(slot, t, pose) === suf && canWear(slot, t)) { st.t = t; st.pose = pose; break outer; }
+      }
+      ensureOffset(); update(); }; i.src = reader.result; };
+    reader.readAsDataURL(file);
+  });
+}
+
+const curArt = () => st.art[`${st.slot}|${suffix(st.slot, st.t, st.pose)}`];
+function ensureOffset() {
+  for (let t = 0; t < 5; t++) {
+    if (st.off[st.slot][t]) continue;
+    const has = ["weapon", "empty"].some(p => st.art[`${st.slot}|${suffix(st.slot, t, p)}`]);
+    if (!has) continue;
+    const r = refFor(st.slot, t, "weapon");
+    st.off[st.slot][t] = r ? { x: r.x, y: r.y } : { x: 0, y: 0 };
+  }
+}
+
+async function draw() {
+  const doll = D.dolls[st.t], pre = doll.prefix, art = curArt(), ref = refFor(st.slot, st.t, st.pose);
+  const [bg, body, rh, lh, fing, feet, refImg] = await Promise.all([
+    img(pre + "bg.png"), img(pre + "body.png"), img(pre + (st.pose === "weapon" ? "rhand_hold.png" : "rhand_open.png")),
+    img(pre + "lhand.png"), img(pre + "fingers.png"), img(pre + "feet.png"), ref ? img(ref.file) : null]);
+  ctx.clearRect(0, 0, W, H);
+  if ($("ov-bg").checked && bg) ctx.drawImage(bg, 0, 0);
+  const o = st.off[st.slot][st.t];
+  const item = () => {
+    if (art && o) ctx.drawImage(art.canvas, o.x * S, o.y * S);
+    else if (!art && refImg) ctx.drawImage(refImg, ref.x * S, ref.y * S);
+  };
+  if (st.slot === "Cloak") item();
+  ctx.drawImage(body, 0, 0); ctx.drawImage(rh, 0, 0); ctx.drawImage(lh, 0, 0);
+  if (st.slot !== "Cloak") item();
+  if (st.pose === "weapon") ctx.drawImage(fing, 0, 0);
+  if (art && refImg && $("ov-ref").checked) { ctx.globalAlpha = 0.35; ctx.drawImage(refImg, ref.x * S, ref.y * S); ctx.globalAlpha = 1; }
+  if ($("ov-feet").checked && feet) { ctx.globalAlpha = 0.55; ctx.drawImage(feet, 0, 0); ctx.globalAlpha = 1; }
+  if ($("ov-lines").checked) {
+    const cols = { short_torso: "#ffdc00", hip_length: "#00c8ff", thigh_length: "#78ff78" };
+    for (const [k, c] of Object.entries(cols)) {
+      const y = D.profiles[k][st.t] * S; ctx.fillStyle = c; ctx.fillRect(0, y - 1, W, 2);
+      ctx.font = "12px sans-serif"; ctx.fillText(k.replace("_", " "), 4, y - 5);
+    }
+  }
+  if (art && o) { ctx.setLineDash([4, 4]); ctx.strokeStyle = "#ff3b8d"; ctx.lineWidth = 1;
+    ctx.strokeRect(o.x * S + 0.5, o.y * S + 0.5, art.canvas.width - 1, art.canvas.height - 1); ctx.setLineDash([]); }
+  $("stagecap").textContent = art
+    ? `Your art: ${art.name} (${art.canvas.width} × ${art.canvas.height}) at X ${o.x}, Y ${o.y}.` + (refImg && $("ov-ref").checked ? ` Ghost: reference ${D.refs[st.slot].name}.` : "")
+    : refImg ? `Showing the reference item ${D.refs[st.slot].name} (${ref.suffix}) at X ${ref.x}, Y ${ref.y}. Drop your art to replace it.`
+    : "This body cannot wear this slot.";
+}
+
+function placedCount(grid, ox, oy, test) {
+  let n = 0;
+  for (let y = 0; y < grid.h; y++) for (let x = 0; x < grid.w; x++) {
+    if (!grid.g[y * grid.w + x]) continue;
+    if (test(ox + x, oy + y)) n++;
+  }
+  return n;
+}
+function iou(a, ax, ay, b, bx, by) {
+  let inter = 0, na = 0, nb = 0;
+  for (let i = 0; i < b.g.length; i++) nb += b.g[i];
+  for (let y = 0; y < a.h; y++) for (let x = 0; x < a.w; x++) {
+    if (!a.g[y * a.w + x]) continue; na++;
+    const u = ax + x - bx, v = ay + y - by;
+    if (u >= 0 && v >= 0 && u < b.w && v < b.h && b.g[v * b.w + u]) inter++;
+  }
+  return { iou: inter / Math.max(1, na + nb - inter), inter, na, nb };
+}
+function bbox(g) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) if (g.g[y * g.w + x]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  return x1 < 0 ? null : { w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+
+async function checks() {
+  const ul = $("checks"), art = curArt(), ref = refFor(st.slot, st.t, st.pose), out = [];
+  const add = (k, t) => out.push(`<li><span class="pill ${k}">${{ ok: "ok", warn: "check", bad: "fix", info: "info" }[k]}</span><span>${t}</span></li>`);
+  if (!canWear(st.slot, st.t)) { add("info", `${D.dolls[st.t].name} cannot wear this slot. No file needed.`); ul.innerHTML = out.join(""); return; }
+  if (!art) { add("info", "No art loaded for this body and pose yet. Drop a file to run the checks."); ul.innerHTML = out.join(""); return; }
+  const o = st.off[st.slot][st.t], g = art.grid;
+  if (art.canvas.width % 2 || art.canvas.height % 2) add("warn", `Size ${art.canvas.width} × ${art.canvas.height} is odd. 2× art should have even width and height.`);
+  if (art.transparent === 0 && art.keyed === 0) add("bad", "The image has no transparent pixels. Save it with a transparent background.");
+  if (art.keyed > 0) add($("keyout").checked ? "warn" : "bad", `${art.keyed} magenta or cyan pixels. The game does not remove a coloured background from PNG files: save with real transparency.`);
+  const outside = placedCount(g, o.x, o.y, (x, y) => x < 0 || y < 0 || x >= LW || y >= LH);
+  add(outside ? "bad" : "ok", outside ? `${outside} game pixels fall outside the doll area and will be cut off.` : "Inside the doll area.");
+  const feet = await gridOf(D.dolls[st.t].foot, true);
+  if (feet) {
+    const onFeet = placedCount(g, o.x, o.y, (x, y) => x >= 0 && y >= 0 && x < feet.w && y < feet.h && feet.g[y * feet.w + x]);
+    if (st.slot === "Boots") {
+      let total = 0; feet.g.forEach(v => total += v);
+      add("info", `Covers ${Math.round(100 * onFeet / Math.max(1, total))}% of the feet zone.`);
+    } else if (st.slot === "Armor") {
+      add(onFeet ? "bad" : "ok", onFeet ? `${onFeet} game pixels paint over the feet. Armor must leave boots, feet and hooves visible.` : "Leaves the feet visible.");
+    }
+  }
+  if (st.slot === "Armor") {
+    const p = $("profile").value, lim = D.profiles[p] ? D.profiles[p][st.t] : null;
+    if (lim != null) {
+      const below = placedCount(g, o.x, o.y, (x, y) => y >= lim);
+      add(below ? "bad" : "ok", below ? `${below} game pixels hang below the ${p.replace("_", " ")} line (y ${lim}).` : `Ends above the ${p.replace("_", " ")} line.`);
+    }
+  }
+  if (ref) {
+    const rg = await gridOf(ref.file, false);
+    if (rg) {
+      const r = iou(g, o.x, o.y, rg, ref.x, ref.y), pct = Math.round(r.iou * 100);
+      add(pct >= 70 ? "ok" : pct >= 45 ? "warn" : "info", `Shape overlaps the reference ${D.refs[st.slot].name} by ${pct}%. Different designs can legitimately differ; a low value after snapping usually means wrong scale or pose.`);
+      const a = bbox(g), b = bbox(rg);
+      if (a && b) { const sh = a.h / b.h; if (sh < 0.8 || sh > 1.25) add("warn", `Height is ${Math.round(sh * 100)}% of the reference. Check the art scale setting.`); }
+    }
+  }
+  const other = st.pose === "weapon" ? "empty" : "weapon";
+  if (st.slot === "Armor" && !st.art[`Armor|${suffix("Armor", st.t, other)}`]) add("info", `Armor needs a ${other === "empty" ? "empty-hand" : "weapon"} image too (${suffix("Armor", st.t, other)}).`);
+  ul.innerHTML = out.join("");
+}
+
+async function autofit() {
+  const art = curArt(), ref = refFor(st.slot, st.t, st.pose);
+  if (!art || !ref) return;
+  const rg = await gridOf(ref.file, false); if (!rg) return;
+  const o = st.off[st.slot][st.t]; let best = { s: -1, x: o.x, y: o.y };
+  const tryAt = (x, y) => { const s = iou(art.grid, x, y, rg, ref.x, ref.y).iou; if (s > best.s) best = { s, x, y }; };
+  for (let dy = -60; dy <= 60; dy += 3) for (let dx = -60; dx <= 60; dx += 3) tryAt(o.x + dx, o.y + dy);
+  const c = { ...best };
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) tryAt(c.x + dx, c.y + dy);
+  st.off[st.slot][st.t] = { x: best.x, y: best.y }; update();
+}
+
+function tableRow() {
+  const pairs = [];
+  for (let t = 0; t < 5; t++) { const o = st.off[st.slot][t]; pairs.push(o && canWear(st.slot, t) ? `${o.x}\t${o.y}` : "0\t0"); }
+  return [$("rowid").value, $("itemid").value, $("itemname").value, st.slot, ...pairs, "0\t0"].join("\t");
+}
+
+function renderControls() {
+  $("seg-doll").innerHTML = D.dolls.map(d => `<button type="button" data-v="${d.t}" aria-pressed="${d.t === st.t}">${d.v} ${d.name}</button>`).join("");
+  $("seg-slot").innerHTML = SLOTS.map(s => `<button type="button" data-v="${s}" aria-pressed="${s === st.slot}" ${canWear(s, st.t) ? "" : "disabled"}>${s}</button>`).join("");
+  document.querySelectorAll("#seg-pose button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st.pose));
+  const suf = suffix(st.slot, st.t, st.pose);
+  $("expect").textContent = canWear(st.slot, st.t) ? `<item>${suf}.png` + (st.slot === "Armor" ? "" : "  (same file for both hand poses)") : "none: this body cannot wear it";
+  const o = st.off[st.slot][st.t];
+  $("ox").value = o ? o.x : ""; $("oy").value = o ? o.y : "";
+  $("ox").disabled = $("oy").disabled = !o;
+  $("fittable").querySelector("tbody").innerHTML = D.dolls.map(d => {
+    if (!canWear(st.slot, d.t)) return `<tr><td>${d.v} ${d.name}</td><td colspan="3" class="no">cannot wear</td></tr>`;
+    const files = [...new Set(["weapon", "empty"].map(p => suffix(st.slot, d.t, p)))]
+      .map(s => st.art[`${st.slot}|${s}`] ? `<b>${s}</b>` : `<span class="no">${s} missing</span>`).join(" · ");
+    const q = st.off[st.slot][d.t];
+    return `<tr><td>${d.v} ${d.name}</td><td>${files}</td><td>${q ? q.x : "–"}</td><td>${q ? q.y : "–"}</td></tr>`;
+  }).join("");
+  $("rowout").value = tableRow();
+}
+
+function update() { if (!canWear(st.slot, st.t)) st.slot = SLOTS.find(s => canWear(s, st.t)); renderControls(); draw(); checks(); }
+
+$("seg-doll").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { st.t = +b.dataset.v; update(); } });
+$("seg-pose").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { st.pose = b.dataset.v; update(); } });
+$("seg-slot").addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) { st.slot = b.dataset.v; update(); } });
+["ov-bg", "ov-ref", "ov-feet", "ov-lines"].forEach(id => $(id).addEventListener("change", draw));
+$("profile").addEventListener("change", () => { if ($("profile").value !== "full_harness") $("ov-lines").checked = true; update(); });
+["keyout", "artscale"].forEach(id => $(id).addEventListener("change", () => { Object.values(st.art).forEach(processArt); update(); }));
+["ox", "oy"].forEach(id => $(id).addEventListener("input", () => {
+  const o = st.off[st.slot][st.t]; if (!o) return; o.x = parseInt($("ox").value) || 0; o.y = parseInt($("oy").value) || 0; draw(); checks(); $("rowout").value = tableRow(); }));
+["rowid", "itemid", "itemname"].forEach(id => $(id).addEventListener("input", () => $("rowout").value = tableRow()));
+$("autofit").addEventListener("click", autofit);
+$("resetpos").addEventListener("click", () => { const r = refFor(st.slot, st.t, "weapon"); if (r && st.off[st.slot][st.t]) { st.off[st.slot][st.t] = { x: r.x, y: r.y }; update(); } });
+$("clearart").addEventListener("click", () => { delete st.art[`${st.slot}|${suffix(st.slot, st.t, st.pose)}`];
+  if (!["weapon", "empty"].some(p => st.art[`${st.slot}|${suffix(st.slot, st.t, p)}`])) delete st.off[st.slot][st.t]; update(); });
+$("zoom").addEventListener("change", () => canvas.style.width = (W * +$("zoom").value) + "px");
+canvas.style.width = (W * 1.5) + "px";
+$("file").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+const drop = $("drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+canvas.addEventListener("dragover", e => e.preventDefault());
+canvas.addEventListener("drop", e => { e.preventDefault(); addFiles(e.dataTransfer.files); });
+
+let drag = null;
+canvas.addEventListener("pointerdown", e => {
+  const o = st.off[st.slot][st.t]; if (!o || !curArt()) return;
+  canvas.setPointerCapture(e.pointerId); canvas.classList.add("dragging");
+  drag = { sx: e.clientX, sy: e.clientY, ox: o.x, oy: o.y };
+});
+canvas.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const r = canvas.getBoundingClientRect(), k = W / r.width / S, o = st.off[st.slot][st.t];
+  o.x = drag.ox + Math.round((e.clientX - drag.sx) * k); o.y = drag.oy + Math.round((e.clientY - drag.sy) * k);
+  $("ox").value = o.x; $("oy").value = o.y; draw();
+});
+const endDrag = () => { if (drag) { drag = null; canvas.classList.remove("dragging"); update(); } };
+canvas.addEventListener("pointerup", endDrag); canvas.addEventListener("pointercancel", endDrag);
+canvas.addEventListener("keydown", e => {
+  const o = st.off[st.slot][st.t]; if (!o) return;
+  const step = e.shiftKey ? 10 : 1, k = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+  if (!k) return; e.preventDefault(); o.x += k[0]; o.y += k[1]; update();
+});
+
+$("copyrow").addEventListener("click", () => {
+  const ta = $("rowout"), done = m => $("copymsg").textContent = m;
+  navigator.clipboard.writeText(ta.value).then(() => done("Copied.")).catch(() => { ta.select(); done("Selected. Press Ctrl+C to copy."); });
+});
+if (window.top === window) {
+  $("savepng").hidden = false;
+  $("savepng").addEventListener("click", () => { const a = curArt(); if (!a) return;
+    a.canvas.toBlob(b => { const l = document.createElement("a"); l.href = URL.createObjectURL(b); l.download = a.name.replace(/\.[^.]+$/, "") + "_clean.png"; l.click(); }); });
+}
+update();
+})();
+</script>
+
+
+
+<section>
+  <h2>The five body shapes</h2>
+  <p>About @PORTRAITS_TOTAL@ portraits exist, but they share only five body shapes ("doll types"). Art fitted to one portrait of a type
+  fits every portrait of that type. The number in the file suffix (<code>v1</code> to <code>v5</code>) is the doll type plus one.</p>
+  <div class="strip">
+    <figure><img src="type0_human_male/doll_weapon_on_background.png" alt="Human male doll"><figcaption><b>v1 · Human male</b><br>@PORTRAITS_0@ portraits</figcaption></figure>
+    <figure><img src="type1_human_female/doll_weapon_on_background.png" alt="Human female doll"><figcaption><b>v2 · Human female</b><br>@PORTRAITS_1@ portraits</figcaption></figure>
+    <figure><img src="type2_minotaur/doll_weapon_on_background.png" alt="Minotaur doll"><figcaption><b>v3 · Minotaur</b><br>@PORTRAITS_2@ portraits</figcaption></figure>
+    <figure><img src="type3_troll/doll_weapon_on_background.png" alt="Troll doll"><figcaption><b>v4 · Troll</b><br>@PORTRAITS_3@ portraits</figcaption></figure>
+    <figure><img src="type4_dwarf/doll_weapon_on_background.png" alt="Dwarf doll"><figcaption><b>v5 · Dwarf</b><br>@PORTRAITS_4@ portraits</figcaption></figure>
+  </div>
+  <p>Elves and the other human-shaped races reuse the human male or female shape. A sixth type, the dragon, cannot
+  wear anything and is left out.</p>
+</section>
+
+<section>
+  <h2>Holding a weapon or not</h2>
+  <p>The right arm has two poses. When the character holds a weapon in the right hand, the arm is drawn with a closed
+  fist around the grip. With nothing in that hand, the arm hangs with an open hand. The arm moves enough between the two
+  that a sleeve fitted to one pose does not fit the other.</p>
+  <p>So <b>body armor needs two images per body shape</b>: <code>v1</code> for the weapon pose and <code>v1a</code> for the
+  empty hand (the extra <code>a</code> means "empty right hand"). That is 10 images per armor. The other slots do not
+  touch the right arm and need one image per shape.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Slot</th><th>Images per item</th><th>File suffixes</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Armor</td><td>10</td><td class="mono">v1 v1a v2 v2a v3 v3a v4 v4a v5 v5a</td><td>Weapon pose and empty-hand pose for every shape</td></tr>
+      <tr><td>Helm</td><td>4</td><td class="mono">v1 v2 v4 v5</td><td>Minotaurs cannot wear helmets (horns)</td></tr>
+      <tr><td>Boots</td><td>4</td><td class="mono">v1 v2 v4 v5</td><td>Minotaurs cannot wear boots (hooves)</td></tr>
+      <tr><td>Belt</td><td>5</td><td class="mono">v1 v2 v3 v4 v5</td><td>All shapes</td></tr>
+      <tr><td>Cloak</td><td>3</td><td class="mono">v1a v2a v5a</td><td>Drawn behind the body; minotaur and troll borrow the human male cloak</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>How the picture is stacked</h2>
+  <p>The game paints these layers from back to front. Equipment sits above the hands, except that the fingers wrapped
+  around a weapon grip are painted last so they stay in front of the sleeve.</p>
+  <ol>
+    <li>Background scene</li>
+    <li>Cloak</li>
+    <li>Body (head, torso, legs, left arm)</li>
+    <li>Right hand (open, or the fist holding the grip) and left hand</li>
+    <li>Armor and helmet</li>
+    <li>Belt and boots</li>
+    <li>Weapon-grip fingers (weapon pose only)</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Canvas and coordinates</h2>
+  <p>The doll area is <b>175 × 378</b> pixels in the original game. Every image here is shown at <b>2×</b>
+  (<b>350 × 756</b>), the resolution OpenYAMM draws at today. All full-canvas images line up exactly, so you can stack
+  them in any image editor. Fitted item images are smaller cut-outs; <code>manifest.json</code> gives the top-left point
+  where each one is placed, in original 1× pixels (multiply by 2 for these files).</p>
+</section>
+
+<section>
+  <h2>What the masks mean</h2>
+  <p>Each body shape comes with these computed images. White is "yes", black is "no".</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>File</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">doll_weapon.png<br>doll_empty_hand.png</td><td>The bare body in each arm pose, on a transparent background.</td></tr>
+      <tr><td class="mono">mask_body_*.png</td><td>Outline of the body in that pose. Anything outside it is empty canvas.</td></tr>
+      <tr><td class="mono">mask_foot_exclusion.png</td><td>Where the feet, shoes or hooves are. Body armor must never paint here, so boots stay visible.
+        For humans, the troll and the dwarf it is the outline of a standard pair of fitted boots; for the minotaur (no boots) it is
+        everything below the hoof line.</td></tr>
+      <tr><td class="mono">zones_*.png</td><td>A visual summary: body in gray, forbidden feet in red, and three horizontal lines showing where
+        each armor length must stop (below).</td></tr>
+      <tr><td class="mono">example_…_layer.png</td><td>A finished fitted armor image (MM9 Full Plate) for this shape and pose.</td></tr>
+      <tr><td class="mono">example_…_mask_guide.png</td><td>The same image reduced to two colors: gray where armor is allowed, magenta (#FF00FF)
+        background. This is what we give an artist or image generator as the exact outline to paint into.</td></tr>
+      <tr><td class="mono">example_…_mask_on_canvas.png</td><td>The armor outline placed on the full 350 × 756 canvas, so it lines up with the body mask.</td></tr>
+      <tr><td class="mono">example_…_equipped_*.png</td><td>The finished result: background, body, hands and armor stacked as the game draws them.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Armor lengths</h3>
+  <p>Not all armor covers the same amount of body. Each armor is assigned one length, and nothing of it may go below that
+  line. Values are the y pixel (from the top, 1× scale) where the armor must end.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Length</th><th>Looks like</th><th>v1 male</th><th>v2 female</th><th>v3 minotaur</th><th>v4 troll</th><th>v5 dwarf</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:#ffdc00"></span>Short torso</td><td>Vest, cuirass, short mail shirt</td><td>210</td><td>190</td><td>220</td><td>210</td><td>220</td></tr>
+      <tr><td><span class="sw" style="background:#00c8ff"></span>Hip length</td><td>Jerkin, tabard, mail to the hips</td><td>260</td><td>220</td><td>270</td><td>270</td><td>270</td></tr>
+      <tr><td><span class="sw" style="background:#78ff78"></span>Thigh length</td><td>Hauberk, long coat with split skirt</td><td>285</td><td>260</td><td>300</td><td>300</td><td>300</td></tr>
+      <tr><td>Full harness</td><td>Complete plate with leg pieces</td><td colspan="5">No line; only the feet mask applies</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">The rule that matters most: <b>armor never covers feet</b>. Every shape keeps its own boots, sandals,
+  bare feet or hooves visible, even under full plate.</div>
+</section>
+
+<section>
+  <h2>Each body shape in detail</h2>
+  <div class="key">
+    <span><span class="sw" style="background:#5a5a5a"></span>body</span>
+    <span><span class="sw" style="background:#dc2828"></span>feet, no armor here</span>
+    <span><span class="sw" style="background:#ffdc00"></span>short torso line</span>
+    <span><span class="sw" style="background:#00c8ff"></span>hip line</span>
+    <span><span class="sw" style="background:#78ff78"></span>thigh line</span>
+  </div>
+</section>
+
+<div id="plates" style="display:grid;gap:48px"></div>
+
+<section>
+  <h2>Where this comes from</h2>
+  <p>Body shapes and hand positions: <code>assets_dev/engine/data_tables/character_data.txt</code> and
+  <code>doll_types.txt</code>. Feet masks: <code>assets_dev/worlds/mm9/state/armor_foot_exclusions/</code>, built from
+  <code>tools/mm9_import_discovery/mm9_armor_foot_exclusions.yml</code>. Armor placement:
+  <code>complex_item_pictures.txt</code>. Rendering follows
+  <code>tools/mm9_import_discovery/render_paperdoll_equipment_preview.py</code>.</p>
+</section>
+
+</div>
+
+<script>
+const dolls = [
+  { dir: "type0_human_male", v: "v1", name: "Human male", who: "Male human, elf and other human-shaped male portraits", eq: "Everything" },
+  { dir: "type1_human_female", v: "v2", name: "Human female", who: "Female portraits of every race except the dwarf", eq: "Everything" },
+  { dir: "type2_minotaur", v: "v3", name: "Minotaur", who: "Minotaur portraits", eq: "Armor, belt, cloak. No helmet, no boots" },
+  { dir: "type3_troll", v: "v4", name: "Troll", who: "Troll portraits", eq: "Everything" },
+  { dir: "type4_dwarf", v: "v5", name: "Dwarf", who: "Dwarf portraits, male and female", eq: "Everything" },
+];
+const item = "mm9_item_10110";
+const fig = (src, cap, px) =>
+  `<figure><img${px ? ' class="px"' : ""} loading="lazy" src="${src}" alt="${cap.replace(/<[^>]+>/g, "")}"><figcaption>${cap}</figcaption></figure>`;
+document.getElementById("plates").innerHTML = dolls.map(d => {
+  const p = d.dir + "/";
+  const poses = [["weapon", "Weapon pose", d.v], ["empty_hand", "Empty hand", d.v + "a"]];
+  return `<article class="plate">
+    <header><h2>${d.v} · ${d.name}</h2><span class="mono">${d.dir}/</span></header>
+    <p>${d.who}. Can wear: ${d.eq}.</p>
+    <div class="rowlabel">Body and masks</div>
+    <div class="row">
+      ${fig(p + "doll_weapon.png", "<b>Body</b>, weapon pose")}
+      ${fig(p + "doll_empty_hand.png", "<b>Body</b>, empty hand")}
+      ${fig(p + "mask_body_weapon.png", "<b>Body outline</b>, weapon pose", true)}
+      ${fig(p + "mask_body_empty_hand.png", "<b>Body outline</b>, empty hand", true)}
+      ${fig(p + "mask_foot_exclusion.png", "<b>Feet mask</b>, never covered by armor", true)}
+      ${fig(p + "zones_weapon.png", "<b>Zones</b>, armor length lines", true)}
+    </div>
+    ${poses.map(([pose, label, suf]) => `
+    <div class="rowlabel">Example: Full Plate, ${label.toLowerCase()} (${suf})</div>
+    <div class="row">
+      ${fig(p + "example_" + item + suf + "_layer.png", "<b>Fitted armor</b> " + suf)}
+      ${fig(p + "example_" + item + suf + "_mask_guide.png", "<b>Mask guide</b>, gray = paint here")}
+      ${fig(p + "example_" + item + suf + "_mask_on_canvas.png", "<b>Armor outline</b> on full canvas", true)}
+      ${fig(p + "example_" + item + "_equipped_" + pose + ".png", "<b>Equipped</b>, as in game")}
+    </div>`).join("")}
+  </article>`;
+}).join("");
+</script>

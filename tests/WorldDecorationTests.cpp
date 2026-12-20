@@ -1,11 +1,18 @@
 #include "engine/AssetFileSystem.h"
 #include "engine/AssetScaleTier.h"
+#include "game/content/ContentModManifest.h"
+#include "game/content/ContentModTableCatalog.h"
+#include "game/content/RulesetDefinition.h"
 #include "game/content/WorldDecorations.h"
+#include "game/data/GameDataLoader.h"
+#include "game/maps/DecorationModelManifest.h"
 #include "game/outdoor/OutdoorMapData.h"
 #include "game/tables/SpriteTables.h"
 
 #include <doctest/doctest.h>
+#include <yaml-cpp/yaml.h>
 
+#include <algorithm>
 #include <chrono>
 #include <cstdint>
 #include <filesystem>
@@ -321,4 +328,166 @@ TEST_CASE("the shipped worlds load their decoration tables")
                 std::optional<uint16_t>(table.get(*book)->spriteId));
         }
     }
+}
+
+namespace
+{
+const std::string ShrineModId = "shrine";
+
+// A content mod (format 2) in a temporary folder with a decorations table, its indoor model binding and a copy of the
+// game's dwarf statue model under its assets/, mounted as a private mod under MM7.
+class DecorationModFixture
+{
+public:
+    DecorationModFixture()
+    {
+        const uint64_t tickCount = uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
+        m_modsRoot =
+            std::filesystem::temp_directory_path() / ("openyamm_content_decorations_" + std::to_string(tickCount));
+        const std::filesystem::path models = m_sourceRoot / "assets_dev" / "engine" / "models";
+        const std::filesystem::path assets = m_modsRoot / ShrineModId / "assets" / "models";
+        std::filesystem::create_directories(assets / "textures");
+        std::filesystem::copy_file(models / "mm7_deco_7dec55.glb", assets / "shrine_statue.glb");
+
+        for (const char *pTexture : {"a9fcd4651b2a9d33c1173bec3bdc86f0.oytex",
+                 "c9a0b3f424dda3c48126a975abf69fb5.oytex", "f29b9bcc93ba7010c49679f6d1ae9c61.oytex"})
+        {
+            std::filesystem::copy_file(models / "textures" / pTexture, assets / "textures" / pTexture);
+        }
+
+        writeTextFile(m_modsRoot / ShrineModId / "models" / "indoor_decorations.yml",
+            "decorations:\n"
+            "  - name: shrine_statue\n"
+            "    model: assets/models/shrine_statue.glb\n"
+            "    height: 171\n"
+            "    yaw: facing\n");
+    }
+
+    ~DecorationModFixture()
+    {
+        std::filesystem::remove_all(m_modsRoot);
+    }
+
+    OpenYAMM::Game::ContentModManifest mount(OpenYAMM::Engine::AssetFileSystem &assetFileSystem,
+        const std::string &rows)
+    {
+        writeTextFile(m_modsRoot / ShrineModId / "tables" / "decorations.yml", rows);
+        OpenYAMM::Engine::InstalledContentOptions options;
+        options.modsRoot = m_modsRoot;
+        REQUIRE(assetFileSystem.initialize(m_sourceRoot, m_sourceRoot / "assets_dev",
+            OpenYAMM::Engine::AssetScaleTier::X1,
+            OpenYAMM::Engine::createUniformAssetScaleProfile(OpenYAMM::Engine::AssetScaleTier::X1), "mm7", options));
+        REQUIRE(assetFileSystem.setPrivateMods(
+            {{ShrineModId, {"tables/decorations.yml", "models/indoor_decorations.yml"}, {"assets"}}}));
+        std::string error;
+        std::optional<OpenYAMM::Game::ContentModManifest> parsed = OpenYAMM::Game::parseContentModManifest(
+            "format: 2\nid: " + ShrineModId + "\nname: Shrine\nversion: \"1.0.0\"\napi: \"1.0\"\nsave_schema: 1\n"
+            "worlds: [mm7]\nidRanges:\n  decorations: {begin: 5101, end: 5109}\n"
+            "  sprites: {begin: 30101, end: 30109}\n"
+            "tables:\n  - {table: decorations, append: tables/decorations.yml}\n"
+            "bindings:\n  - {kind: indoor_decoration_models, file: models/indoor_decorations.yml}\n",
+            ShrineModId, error);
+        REQUIRE_MESSAGE(parsed, error);
+        parsed->tables.front().text = rows;
+        return *parsed;
+    }
+
+private:
+    std::filesystem::path m_sourceRoot = OPENYAMM_SOURCE_DIR;
+    std::filesystem::path m_modsRoot;
+};
+
+// The problems of a preflight under Standard, one per line; empty when it passes.
+std::string decorationPreflightProblems(const OpenYAMM::Engine::AssetFileSystem &assetFileSystem,
+    const OpenYAMM::Game::ContentModManifest &mod)
+{
+    OpenYAMM::Game::GameDataLoader loader;
+    loader.setContentMods({mod});
+    std::vector<std::string> problems;
+    const bool passed = loader.preflightContentMods(assetFileSystem, OpenYAMM::Game::standardRulesetDefinition(),
+        OpenYAMM::Game::AdventureScenario::Original, problems);
+    std::string all;
+
+    for (const std::string &problem : problems)
+    {
+        all += problem + "\n";
+    }
+
+    CHECK(passed == problems.empty());
+    return all;
+}
+}
+
+TEST_CASE("content mod decoration with its own model composes into the decoration table")
+{
+    OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+    DecorationModFixture fixture;
+    const OpenYAMM::Game::ContentModManifest mod = fixture.mount(assetFileSystem,
+        "- {number: 5101, name: shrine_statue, hint: A dwarf statue, radius: 60, height: 200, sprite: 30101}\n");
+    // The preflight composes the row (range, prefix, sprite) and loads the binding's model from the mod's assets/.
+    const std::string problems = decorationPreflightProblems(assetFileSystem, mod);
+    CHECK_MESSAGE(problems.empty(), problems);
+
+    // The rows a map load reads: the game's, then the mod's.
+    Rows rows;
+    std::string error;
+    REQUIRE_MESSAGE(OpenYAMM::Game::loadDecorationTableRows(assetFileSystem, rows, error), error);
+    OpenYAMM::Game::ContentModTableProvenance provenance;
+    std::vector<OpenYAMM::Game::ContentModDiagnostic> diagnostics;
+    REQUIRE(OpenYAMM::Game::composeContentModTable(OpenYAMM::Game::decorationsModTable(),
+        OpenYAMM::Game::contentModTableContributions({mod}, "decorations"), rows, provenance, diagnostics));
+    OpenYAMM::Game::DecorationTable table;
+    REQUIRE(table.loadRows(rows));
+    const std::optional<uint16_t> statue = table.findIdByInternalName("shrine_statue");
+    REQUIRE(statue);
+    CHECK_EQ(*statue, 5100);
+    CHECK_EQ(table.get(*statue)->spriteId, 30101);
+    CHECK_EQ(table.get(*statue)->hint, "A dwarf statue");
+
+    // Its sprite is a placeholder frame the game adds; its model is the mod's own.
+    OpenYAMM::Game::SpriteFrameTable sprites;
+    REQUIRE_MESSAGE(OpenYAMM::Game::appendContentModDecorationSpriteFrames(assetFileSystem, rows, sprites, error),
+        error);
+    REQUIRE(sprites.getFrame(30101, 0) != nullptr);
+    CHECK_EQ(sprites.getFrame(30101, 0)->textureName, "pending");
+    std::vector<YAML::Node> entries;
+    REQUIRE_MESSAGE(OpenYAMM::Game::decorationModelEntries(assetFileSystem, "mm7", "d01.blv", entries, error), error);
+    const auto entry = std::find_if(entries.begin(), entries.end(),
+        [](const YAML::Node &candidate) { return candidate["name"].as<std::string>() == "shrine_statue"; });
+    REQUIRE(entry != entries.end());
+    CHECK_EQ((*entry)["model"].as<std::string>(), "@mods/shrine/assets/models/shrine_statue.glb");
+    // The game's own bindings stay.
+    CHECK(std::any_of(entries.begin(), entries.end(),
+        [](const YAML::Node &candidate) { return candidate["name"].as<std::string>() == "7dec55"; }));
+}
+
+TEST_CASE("content mod decoration redefining a game decoration or outside its ranges is refused")
+{
+    OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+    DecorationModFixture fixture;
+    // Decoration 300 is the game's dwarf statue: a mod adds decorations, it does not redefine one.
+    std::string problems = decorationPreflightProblems(assetFileSystem, fixture.mount(assetFileSystem,
+        "- {number: 300, name: shrine_statue, sprite: 30101}\n"));
+    CHECK_MESSAGE(problems.find("exists already") != std::string::npos, problems);
+
+    problems = decorationPreflightProblems(assetFileSystem, fixture.mount(assetFileSystem,
+        "- {number: 5101, name: 7dec55, sprite: 30101}\n"));
+    CHECK_MESSAGE(problems.find("is taken") != std::string::npos, problems);
+
+    problems = decorationPreflightProblems(assetFileSystem, fixture.mount(assetFileSystem,
+        "- {number: 5101, name: shrine_statue, sprite: 8086}\n"));
+    CHECK_MESSAGE(problems.find("lies outside the mod's idRanges sprites 30101-30109") != std::string::npos, problems);
+
+    problems = decorationPreflightProblems(assetFileSystem, fixture.mount(assetFileSystem,
+        "- {number: 5101, name: statue, sprite: 30101}\n"));
+    CHECK_MESSAGE(problems.find("its name must start with shrine_") != std::string::npos, problems);
+
+    // The binding names a decoration the mod does not add.
+    problems = decorationPreflightProblems(assetFileSystem, fixture.mount(assetFileSystem,
+        "- {number: 5101, name: shrine_altar, sprite: 30101}\n"));
+    CHECK_MESSAGE(problems.find("a mod binds only the decorations it adds") != std::string::npos, problems);
+
+    problems = decorationPreflightProblems(assetFileSystem, fixture.mount(assetFileSystem,
+        "- {number: 5101, name: shrine_statue, flags: Glowing, sprite: 30101}\n"));
+    CHECK_MESSAGE(problems.find("flag 'glowing' is no flag the game reads") != std::string::npos, problems);
 }

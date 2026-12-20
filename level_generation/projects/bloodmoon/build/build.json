@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "map": "bloodmoon.blv",
+  "source_revision": "64b57cc762bb689e63a10e00363b6cb5",
+  "lock_hash": "840d3f9bb0837e161dcfedb6ae901d77",
+  "counts": {
+    "sectors": 25,
+    "vertices": 3364,
+    "faces": 2344,
+    "portals": 24,
+    "doors": 14,
+    "lights": 30,
+    "spawns": 5,
+    "entities": 129,
+    "events": 28,
+    "chests": 5
+  },
+  "named_arrivals": [{
+      "name": "start",
+      "at": [-2816, 0, 0],
+      "facing": 0
+    }
+  ],
+  "warnings": []
+}

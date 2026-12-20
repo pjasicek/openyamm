@@ -5,6 +5,7 @@
 #include "game/maps/SaveGame.h"
 #include "game/tables/Mm9MonsterAi.h"
 #include "game/tables/MonsterModifiers.h"
+#include "tests/TestTempPath.h"
 
 #include <yaml-cpp/yaml.h>
 
@@ -562,7 +563,7 @@ TEST_CASE("saves keep a placed actor's MM9 AI settings")
     delta.actors = {actor, plain};
     save.indoorSceneStates["thearena.blv"].mapDeltaData = delta;
 
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_mm9_ai_placement.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_mm9_ai_placement.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error.c_str());
     const std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);

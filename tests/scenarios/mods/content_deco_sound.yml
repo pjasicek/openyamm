@@ -1,0 +1,32 @@
+# A content mod's own decoration and sound (devdocs/NAMED_MODS.md, "Content mods"): fixtures/content_deco_sound turns
+# on fc_shrine, a new map (a copy of the Arena's geometry) whose entity 26 places the mod's decoration fc_shrine_statue
+# (decorations row 5101, sprite 30101 from the mod's own range), drawn by the mod's model under assets/ (a copy of the
+# game's dwarf statue, bound in models/indoor_decorations.yml). Touching it runs the map's event 1, which plays the mod's
+# sound 64101 (sounds row fc_shrine_chime, its clip assets/audio/fc_shrine_chime.wav).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_deco_sound.yml --scenario-no-color
+id: mods.content_deco_sound
+title: "Content mods: a mod's own decoration on its own map, and the mod's own sound from its event"
+world: mm7
+mode: faithful
+tags: [mods, decorations, audio]
+mods:
+  fixture: fixtures/content_deco_sound
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_shrine 1.0.0: on, content mod"}
+  - load_map: {map: fc_shrine.blv}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: fc_shrine.blv}
+  - assert: {sound_played: {sound_id: 64101, min: 0, max: 0}}
+  # The statue is a decoration the map places and picks (an entity naming no decoration is neither), with its entity's
+  # event and that event's hint.
+  - press_interact:
+      pose: {map: fc_shrine.blv, x: 3849, y: 5770, z: 0, yaw_degrees: 90, pitch_degrees: 0}
+      expect: {kind: event_target, target_kind: 2, target_index: 26, name: "Touch the statue"}
+  - advance_runtime: {seconds: 0.5}
+  # A headless run queues the event's sound without a view to play it: the queue counts. That the number reaches the
+  # mod's clip is tests/ContentModSoundTests.cpp; the game refuses the mod at startup when it would not.
+  - assert: {sound_played: {sound_id: 64101, min: 1, max: 1}}

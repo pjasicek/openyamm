@@ -32,7 +32,7 @@ std::string eventGrantedItemStatusName(const InventoryItem &item, const ItemTabl
     }
 
     return item.identified && !pItemDefinition->name.empty()
-        ? Engine::localize(pItemDefinition->name) : ItemRuntime::foundItemName(*pItemDefinition);
+        ? ItemRuntime::localizedName(*pItemDefinition) : ItemRuntime::foundItemName(*pItemDefinition);
 }
 
 void notifyEventGrantedItemReceived(

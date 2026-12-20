@@ -55,8 +55,8 @@ std::vector<std::string> buildArcomageTavernTexts(const HouseTable &houseTable, 
 
         const MapStatsEntry *pMap = mapStats.findById(house.mapId);
         ArcomageTavern tavern;
-        tavern.town = pMap != nullptr ? Engine::localize(pMap->name) : std::string();
-        tavern.name = Engine::localize(house.name, "house");
+        tavern.town = pMap != nullptr ? Engine::localizeMapName(pMap->name, pMap->fileName) : std::string();
+        tavern.name = Engine::localizeRecord(house.name, "house", house.id, "name", "house");
         tavern.won = party.campaign().hasArcomageWinAt(houseId);
         tavern.countsForChampion = Party::arcomageTavernCountsForChampion(houseId);
         tavernsByContinent[pMap != nullptr ? rankOf(pMap->mergedContinentId) : continents.size()].push_back(

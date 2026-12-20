@@ -13,6 +13,7 @@
 namespace OpenYAMM::Game
 {
 class CampaignState;
+struct ContentModManifest;
 
 using SkyColor = std::array<float, 3>;
 
@@ -240,17 +241,42 @@ private:
     float m_transitionSeconds = 45.0f;
 };
 
-// The sky library with the worlds' own skies (worldTexts: world id, its rendering/sky/sky.yml): a world file has the
-// library's version and may hold aliases, presets, themes and maps, each a name the library and the other worlds do
-// not define (a world adds skies; it changes none). Its presets may inherit the engine's. composed is the library's
-// YAML text.
+// A content mod's sky file: the file of its `sky` binding (ContentModManifest::bindings).
+struct SkyLibraryModText
+{
+    std::string modId;
+    // The binding's path inside the mod's folder, for messages.
+    std::string path;
+    std::string text;
+    // The mod's own new maps (`kind: new`, lower case file names): the only maps its `maps` may give a theme.
+    std::vector<std::string> ownMaps;
+};
+
+// The sky library with the worlds' own skies (worldTexts: world id, its rendering/sky/sky.yml), then the content mods'
+// (modTexts, in the selection's order). A world file has the library's version and may hold aliases, presets, themes
+// and maps, each a name the library and the files before it do not define, in any case (a world adds skies; it
+// changes none). Its presets may inherit the engine's. A mod's file is a world file with presets, themes and maps
+// only: its maps are its own new maps, and its presets name engine sky textures (engine/rendering/sky/) only. A
+// refusal names the world's file or the mod. composed is the library's YAML text.
 bool composeSkyLibraryYaml(
     const std::string &engineText,
     const std::vector<std::pair<std::string, std::string>> &worldTexts,
     std::string &composed,
-    std::string &errorMessage);
+    std::string &errorMessage,
+    const std::vector<SkyLibraryModText> &modTexts = {});
 
-// engine/rendering/sky/sky.yml composed with every mounted world's worlds/<id>/rendering/sky/sky.yml; nothing when it
-// cannot be read or composed (errorMessage says why).
-std::optional<std::string> readSkyLibraryYaml(const Engine::AssetFileSystem &assets, std::string &errorMessage);
+// engine/rendering/sky/sky.yml composed with every mounted world's worlds/<id>/rendering/sky/sky.yml and the content
+// mods' sky files; nothing when it cannot be read or composed (errorMessage says why).
+std::optional<std::string> readSkyLibraryYaml(
+    const Engine::AssetFileSystem &assets,
+    std::string &errorMessage,
+    const std::vector<SkyLibraryModText> &modTexts = {});
+
+// The sky files of the content mods that are on (each mod's `sky` binding, read from its private folder), each checked
+// as it joins: the library composes and loads with it. Nullopt with the reason, naming the mod, when one cannot be
+// read or breaks the library; the game then refuses the selection.
+std::optional<std::vector<SkyLibraryModText>> readContentModSkyTexts(
+    const Engine::AssetFileSystem &assets,
+    const std::vector<ContentModManifest> &mods,
+    std::string &errorMessage);
 }

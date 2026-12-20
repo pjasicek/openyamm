@@ -8,6 +8,10 @@ where models are never loaded (GROUND_ITEMS_3D_BEHAVIOUR.md section 3).
 
 Reads the runtime copies under assets_dev (or --assets, a stage), the models the game loads. Re-run after installing or
 replacing a model; --check only reports bindings whose bounds are missing or stale.
+
+A content mod's ground models (devdocs/NAMED_MODS.md, "Content mods"): --mod <the mod's folder> writes the bounds into
+its world_items/items.yml, reading an `assets/...` model from the mod's folder and an `engine/...` or `worlds/...` one
+from --assets, as the game resolves them.
 """
 
 import argparse
@@ -104,7 +108,11 @@ def main():
     parser.add_argument('--bindings', type=Path, default=BINDINGS)
     parser.add_argument('--assets', type=Path, default=REPO / 'assets_dev',
                         help='the asset root the bindings\' model paths are relative to (a stage, say)')
+    parser.add_argument('--mod', type=Path,
+                        help='a content mod\'s folder: its world_items/items.yml, its assets/ models')
     args = parser.parse_args()
+    if args.mod is not None and args.bindings == BINDINGS:
+        args.bindings = args.mod / 'world_items' / 'items.yml'
 
     lines = args.bindings.read_text().splitlines(keepends=True)
     stale = []
@@ -117,6 +125,8 @@ def main():
         if 'model' not in fields or 'length' not in fields:
             continue
         model = args.assets / fields['model']
+        if args.mod is not None and fields['model'].startswith('assets/'):
+            model = args.mod / fields['model']
         bounds = item_bounds(model, float(fields['length']))
         current = None
         if 'bounds' in fields:

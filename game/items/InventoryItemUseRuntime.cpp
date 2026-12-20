@@ -606,7 +606,9 @@ std::string inactiveCharacterStatusText(const Character &member)
 
 std::string itemDisplayNameForStatus(const ItemDefinition &itemDefinition)
 {
-    return itemDefinition.name.empty() ? Engine::tr("Item") : Engine::localize(itemDefinition.name);
+    return itemDefinition.name.empty()
+        ? Engine::tr("Item")
+        : Engine::localizeRecord(itemDefinition.name, "item", itemDefinition.itemId, "name");
 }
 
 std::string itemCannotBeUsedStatusText(const ItemDefinition &itemDefinition)
@@ -1333,7 +1335,9 @@ InventoryItemUseResult InventoryItemUseRuntime::useItemOnMember(
             result.handled = true;
             // The scroll and book tables stay English; their text is shown in the interface language.
             result.readableTitle =
-                Engine::localize(pItemDefinition->name.empty() ? pEntry->itemName : pItemDefinition->name);
+                pItemDefinition->name.empty()
+                    ? Engine::localize(pEntry->itemName)
+                    : Engine::localizeRecord(pItemDefinition->name, "item", pItemDefinition->itemId, "name");
             result.readableBody = Engine::localize(pEntry->text);
             return result;
         }

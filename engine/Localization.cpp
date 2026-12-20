@@ -31,12 +31,82 @@ struct ActiveLanguage
     bool pseudo = false;
     TextCatalog catalog;
     std::string worldContext;
+    // The assets the language was activated with: the content mods' catalogues are read from them.
+    const AssetFileSystem *pAssetFileSystem = nullptr;
 };
 
 ActiveLanguage &activeLanguage()
 {
     static ActiveLanguage language;
     return language;
+}
+
+// The content mods' texts (setModTexts): kept across activateLanguage, their catalogues read again for each language.
+struct ModTexts
+{
+    std::vector<ModTextPackage> packages;
+    std::unordered_map<std::string, std::string> owners;
+    ModTextCatalogs catalogs;
+};
+
+ModTexts &modTexts()
+{
+    static ModTexts texts;
+    return texts;
+}
+
+void loadModCatalogs()
+{
+    const ActiveLanguage &language = activeLanguage();
+    ModTexts &texts = modTexts();
+    texts.catalogs.clear();
+
+    if (language.pseudo || language.id == EnglishLanguageId || language.pAssetFileSystem == nullptr
+        || texts.packages.empty())
+    {
+        return;
+    }
+
+    std::vector<std::string> warnings;
+    texts.catalogs.load(*language.pAssetFileSystem, language.id, texts.packages, warnings);
+
+    for (size_t index = 0; index < warnings.size() && index < LoggedWarningCount; ++index)
+    {
+        std::cout << "Language: mod " << warnings[index] << '\n';
+    }
+
+    if (warnings.size() > LoggedWarningCount)
+    {
+        std::cout << "Language: and " << warnings.size() - LoggedWarningCount << " more refused mod entries\n";
+    }
+}
+
+// The text of a record's field when a content mod supplied it, translated by that mod; nullopt for the game's own.
+std::optional<std::string> localizeModRecord(std::string_view english, std::string_view kind, std::string_view name,
+                                             std::string_view field)
+{
+    const ModTexts &texts = modTexts();
+
+    if (texts.owners.empty() || english.empty())
+    {
+        return std::nullopt;
+    }
+
+    std::string context;
+    context.reserve(kind.size() + name.size() + field.size() + 2);
+    context += kind;
+    context += ':';
+    context += name;
+    context += '.';
+    context += field;
+    const auto owner = texts.owners.find(context);
+
+    if (owner == texts.owners.end())
+    {
+        return std::nullopt;
+    }
+
+    return localizeOwned(english, owner->second, context);
 }
 
 // OPENYAMM_UNTRANSLATED_TEXT_LOG=<file>: each text the active language lacks, once, for translators.
@@ -278,6 +348,8 @@ bool activateLanguage(const AssetFileSystem &assetFileSystem, std::string_view l
     const std::string worldContext = language.worldContext;
     language = ActiveLanguage();
     language.worldContext = worldContext;
+    language.pAssetFileSystem = &assetFileSystem;
+    modTexts().catalogs.clear();
 
     if (languageId.empty() || languageId == EnglishLanguageId)
     {
@@ -347,6 +419,7 @@ bool activateLanguage(const AssetFileSystem &assetFileSystem, std::string_view l
     language.id = std::string(languageId);
     std::cout << "Language: " << language.id << ", " << language.catalog.size() << " translations from " << fileCount
               << (fileCount == 1 ? " file\n" : " files\n");
+    loadModCatalogs();
     return true;
 }
 
@@ -443,6 +516,89 @@ std::string localizeKnown(std::string_view text, std::string_view context)
     }
 
     return findTrimmedTranslation(language, key, context).value_or(std::string(text));
+}
+
+void setModTexts(std::vector<ModTextPackage> packages, std::unordered_map<std::string, std::string> owners)
+{
+    ModTexts &texts = modTexts();
+    texts.packages = std::move(packages);
+    texts.owners = std::move(owners);
+    loadModCatalogs();
+}
+
+std::string localizeOwned(std::string_view english, std::string_view owner, std::string_view context)
+{
+    if (english.empty())
+    {
+        return {};
+    }
+
+    if (activeLanguage().pseudo)
+    {
+        return pseudoLocalize(english);
+    }
+
+    const std::string *pTranslation = modTexts().catalogs.find(owner, context, english);
+    return pTranslation != nullptr ? *pTranslation : std::string(english);
+}
+
+std::string localizeRecord(std::string_view english, std::string_view kind, std::string_view name,
+                           std::string_view field, std::string_view shippedContext)
+{
+    if (std::optional<std::string> text = localizeModRecord(english, kind, name, field))
+    {
+        return std::move(*text);
+    }
+
+    return localize(english, shippedContext);
+}
+
+std::string localizeRecord(std::string_view english, std::string_view kind, uint32_t id, std::string_view field,
+                           std::string_view shippedContext)
+{
+    if (!modTexts().owners.empty())
+    {
+        if (std::optional<std::string> text = localizeModRecord(english, kind, std::to_string(id), field))
+        {
+            return std::move(*text);
+        }
+    }
+
+    return localize(english, shippedContext);
+}
+
+std::string localizeKnownRecord(std::string_view english, std::string_view kind, uint32_t id, std::string_view field)
+{
+    if (!modTexts().owners.empty())
+    {
+        if (std::optional<std::string> text = localizeModRecord(english, kind, std::to_string(id), field))
+        {
+            return std::move(*text);
+        }
+    }
+
+    return localizeKnown(english);
+}
+
+std::string localizeMapName(std::string_view english, std::string_view mapFileName, bool known)
+{
+    if (!modTexts().owners.empty())
+    {
+        // mapTextContext gives "map:oute3", the kind and name of the map's row.
+        const std::string mapContext = mapTextContext(mapFileName);
+        constexpr std::string_view MapPrefix = "map:";
+
+        if (mapContext.size() > MapPrefix.size())
+        {
+            if (std::optional<std::string> text = localizeModRecord(english, "map",
+                    std::string_view(mapContext).substr(MapPrefix.size()), "name"))
+            {
+                return std::move(*text);
+            }
+        }
+    }
+
+    return known ? localizeKnown(english) : localize(english);
 }
 
 std::string tr(std::string_view english)

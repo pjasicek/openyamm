@@ -23,6 +23,10 @@ struct ImageDimensions
 std::optional<ImageDimensions> readImageDimensions(std::span<const uint8_t> header);
 std::optional<ImageDimensions> loadImageDimensions(const AssetFileSystem &assets, const std::string &path);
 
+// A BMP whose header declares a size the image decoders accept (each side at most the cooked texture limit), checked
+// before SDL_LoadBMP_IO allocates the surface: a small file must not decode to gigabytes.
+bool bmpHeaderWithinLimits(std::span<const uint8_t> bytes);
+
 struct ImagePixelsBgra
 {
     int width = 0;

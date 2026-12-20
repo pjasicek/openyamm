@@ -1,0 +1,32 @@
+# The native Mods page (package P): open it from the title menu, turn the example mod off and on again (it comes
+# back last), move it up, look at an off mod and a dropped ZIP, go back and open the Load screen.
+# Run: run_tour.sh <scratch folder>. Clicks are 1600x900 menu coordinates (design units x 1.875).
+output_dir: captures
+exit: true
+steps:
+  - wait: 4
+  - capture: 01-main-menu
+  - click: [1273, 665]       # Mods
+  - wait: 1.5
+  - capture: 02-installed
+  - click: [615, 272]        # row 1 (Bloodmoon Isle): Off
+  - wait: 1
+  - capture: 03-turned-off
+  - click: [615, 368]        # row 2 (Bloodmoon Isle, now off): On; it joins the order last
+  - wait: 1
+  - capture: 04-on-again-last
+  - click: [680, 354]        # row 2: move up
+  - wait: 1
+  - capture: 05-moved-up
+  - click: [453, 458]        # row 3: the cellar, off
+  - wait: 1
+  - capture: 06-off-mod
+  - click: [453, 554]        # row 4: Saltwatch, a dropped ZIP
+  - wait: 1
+  - capture: 07-dropped-zip
+  - click: [230, 801]        # Back
+  - wait: 1
+  - capture: 08-title-again
+  - click: [1273, 560]       # Load Game
+  - wait: 1.5
+  - capture: 09-load

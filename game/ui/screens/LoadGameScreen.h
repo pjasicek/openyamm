@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game/content/ContentModSelection.h"
+#include "game/ui/ModsPageText.h"
 #include "game/data/GameDataRepository.h"
 #include "game/party/PlaythroughStatistics.h"
 #include "game/ui/MenuDesignScreen.h"
@@ -59,6 +61,25 @@ class LoadGameScreen : public MenuDesignScreen
                                      std::vector<PlaythroughStatistics::PartyMember> party);
     // The list order (gameplay.save_list_order) and where a change of it is remembered.
     void configureSortOrder(bool newestFirst, SortOrderAction changed);
+    // What a save's content mods (its summary, save version 237) are compared with: the mods on now in their order
+    // (the game's save record), each installed mod's name and state (InstalledModState), the player's
+    // sentence for the last refused load, and the Mods screen (the title menu's Load screen only). A save whose mods
+    // differ is greyed, says which and why, and does not load.
+    // On the title menu's Load screen, a greyed save offers Restore mods (ContentModArchive.h): the mods folder is
+    // switched to the save's mods, versions and order from the releases kept in it (the mod registry by exact version
+    // when one is kept nowhere and the player asks), then `restart`.
+    struct ContentMods
+    {
+        std::vector<SavedContentMod> current;
+        std::unordered_map<std::string, std::string> names;
+        std::unordered_map<std::string, InstalledModState> installed;
+        std::function<std::string()> lastLoadRefusal;
+        std::function<void()> openMods;
+        std::filesystem::path modsRoot;
+        std::filesystem::path savesFolder;
+        std::function<void()> restart;
+    };
+    void configureContentMods(ContentMods contentMods);
     void handleSdlEvent(const SDL_Event &event) override;
 
   private:
@@ -86,6 +107,8 @@ class LoadGameScreen : public MenuDesignScreen
         int previewWidth = 0;
         int previewHeight = 0;
         std::vector<uint8_t> previewPixelsBgra;
+        // The content mods it was made with, in their order.
+        std::vector<SavedContentMod> contentMods;
     };
 
     // A playthrough's saves under one heading.
@@ -149,6 +172,20 @@ class LoadGameScreen : public MenuDesignScreen
     bool drawGroupRow(const std::string &id, const Rect &rect, const PlaythroughGroup &group, bool selected);
     void drawSaveDetails(const std::string &prefix, const SaveSlotSummary *pSlot, bool saveAffordable);
     void drawPlaythroughDetails(const PlaythroughGroup &group);
+    // How a save's mods compare with the mods on now (checkSavedContentMods), and whether that keeps it from loading.
+    std::vector<SavedContentModCheck> contentModChecks(const SaveSlotSummary &slot) const;
+    bool contentModsRefuse(const SaveSlotSummary &slot) const;
+    // The height (design units) of the details' "Mods this save needs" part for a save, 0 without mods.
+    float contentModsHeight(const SaveSlotSummary &slot) const;
+    // That part, its top at y (design units).
+    void drawContentMods(const SaveSlotSummary &slot, float y);
+    // Restore mods: plans the switch on a worker thread, asks, carries it out on a worker thread, then offers the
+    // restart; pollRestore follows it every frame.
+    void requestRestore(const SaveSlotSummary &slot);
+    void pollRestore();
+    void showRestorePlan();
+    void startRestore();
+    std::string modName(const std::string &id) const;
     // Orders m_slots by the switch and groups them again.
     void sortSlots();
     void rebuildGroups();
@@ -210,6 +247,9 @@ class LoadGameScreen : public MenuDesignScreen
     std::string m_currentDate;
     std::string m_currentClock;
     std::string m_error;
+    ContentMods m_contentMods;
+    struct RestoreJob;
+    std::shared_ptr<RestoreJob> m_pRestore;
     SaveFoodCost m_foodCost;
     TextEdit m_textEdit = TextEdit::None;
     // The playthrough being renamed and its name as typed so far.

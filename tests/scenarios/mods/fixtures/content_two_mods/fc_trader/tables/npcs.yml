@@ -1,0 +1,6 @@
+# Dagny lives in her trading post; her topics are attached in npc_topic_slots.yml.
+- number: 7101
+  name: Dagny
+  portrait: 1153
+  house: 2101
+  title: Moonstone Trader

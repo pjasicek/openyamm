@@ -126,7 +126,7 @@ void addInspectable(GameplayScreenRuntime &context, const InventoryItem &item, c
 std::string itemName(const GameplayScreenRuntime &context, uint32_t itemId)
 {
     const ItemDefinition *pDefinition = context.itemTable() != nullptr ? context.itemTable()->get(itemId) : nullptr;
-    return pDefinition != nullptr ? Engine::localize(pDefinition->name) : "";
+    return pDefinition != nullptr ? ItemRuntime::localizedName(*pDefinition) : "";
 }
 
 // A short tag on a material cell: the gem tier, or a charged orb or Endless Potion's content.
@@ -492,7 +492,7 @@ void GameplayCraftingBenchRenderer::render(GameplayScreenRuntime &context, const
 
             const ItemDefinition *pDefinition = pItemTable->get(pMaterial->key.itemId);
             painter.paragraph("CraftingBenchCompare",
-                pDefinition != nullptr ? Engine::localize(pDefinition->notes) : "", DimTextColor, lineY);
+                pDefinition != nullptr ? ItemRuntime::localizedDescription(*pDefinition) : "", DimTextColor, lineY);
         }
     }
 

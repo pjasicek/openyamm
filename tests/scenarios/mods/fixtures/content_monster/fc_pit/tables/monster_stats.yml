@@ -1,0 +1,8 @@
+# One family: A, B and C, the first number one past a multiple of three. The picture names the family and tier.
+- {number: 20101, name: Pit Wisp, picture: Pit Wisp A, level: 5, hp: 40, ac: 4, experience: 120, fly: Y,
+   move: Free, ai_type: Normal, attack1_type: Fire, attack1_damage: 2D4, fire_resistance: Imm}
+- {number: 20102, name: Pit Flame, picture: Pit Wisp B, level: 9, hp: 70, ac: 8, experience: 300, fly: Y,
+   move: Free, ai_type: Normal, attack1_type: Fire, attack1_damage: 3D4, attack1_missile: Fire, fire_resistance: Imm}
+- {number: 20103, name: Pit Blaze, picture: Pit Wisp C, level: 14, hp: 110, ac: 12, experience: 600, fly: Y,
+   move: Free, ai_type: Aggress, attack1_type: Fire, attack1_damage: 4D4, attack1_missile: Fire,
+   fire_resistance: Imm}

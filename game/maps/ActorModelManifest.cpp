@@ -2,6 +2,7 @@
 
 #include "engine/AssetFileSystem.h"
 #include "engine/models/GltfModelLoader.h"
+#include "game/content/ContentModManifest.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayActorAiTypes.h"
 #include "game/tables/MonsterTable.h"
@@ -10,22 +11,149 @@
 #include <algorithm>
 #include <cmath>
 #include <optional>
+#include <tuple>
 #include <unordered_set>
 
 namespace OpenYAMM::Game
 {
+bool ActorModelManifest::checkBindingFiles(const std::string &descriptor, std::string &error) const
+{
+    const Entry *pEntry = find(descriptor);
+    if (pEntry == nullptr || m_pAssets == nullptr)
+    {
+        error = "no binding";
+        return false;
+    }
+    try
+    {
+        const YAML::Node &entry = pEntry->node;
+        const Engine::GltfModelLoader loader;
+        const auto loadModel = [&](const YAML::Node &node, const std::string &skin)
+        {
+            const std::string path = node["model"].as<std::string>("");
+            const Engine::ModelLoadResult loaded = loader.load(*m_pAssets, path);
+            if (!loaded)
+            {
+                error = path + ": " + loaded.error;
+                return std::shared_ptr<const Engine::ModelAsset>();
+            }
+            if (!skin.empty() && !loaded.asset->findMaterialVariant(skin))
+            {
+                error = path + ": no skin (material variant) " + skin;
+                return std::shared_ptr<const Engine::ModelAsset>();
+            }
+            return loaded.asset;
+        };
+        const std::shared_ptr<const Engine::ModelAsset> pModel = loadModel(entry, entry["skin"].as<std::string>(""));
+        if (pModel == nullptr)
+        {
+            return false;
+        }
+        for (const YAML::Node &attachment : entry["attachments"])
+        {
+            if (loadModel(attachment, attachment["skin"].as<std::string>("")) == nullptr)
+            {
+                return false;
+            }
+        }
+        if (!(entry["scale"].as<float>(0.0f) > 0.0f))
+        {
+            error = "a binding needs a positive scale";
+            return false;
+        }
+        std::vector<std::pair<std::string, std::string>> clips;
+        for (const auto &clip : entry["clips"])
+        {
+            clips.emplace_back("clips " + clip.first.as<std::string>(), clip.second.as<std::string>());
+        }
+        for (const auto &clip : entry["script_clips"])
+        {
+            clips.emplace_back("script_clips " + clip.first.as<std::string>(), clip.second.as<std::string>());
+        }
+        const YAML::Node animation = entry["animation"];
+        if (!animation["run"])
+        {
+            error = "animation needs its run clip";
+            return false;
+        }
+        for (const char *pKey : {"run", "cast", "sprint"})
+        {
+            if (animation[pKey])
+            {
+                clips.emplace_back(std::string("animation ") + pKey, animation[pKey].as<std::string>());
+            }
+        }
+        for (const auto &[what, clip] : clips)
+        {
+            if (!pModel->findClip(clip))
+            {
+                error = what + ": the model has no clip " + clip;
+                return false;
+            }
+        }
+    }
+    catch (const YAML::Exception &exception)
+    {
+        error = exception.what();
+        return false;
+    }
+    return true;
+}
+
 bool ActorModelManifest::load(const Engine::AssetFileSystem &assets, const std::vector<std::string> &paths,
-    const std::string &activePath, const MonsterTable &monsters, std::string &error)
+    const std::string &activePath, const MonsterTable &monsters, std::string &error,
+    const std::vector<ModBindings> &mods)
 {
     m_entries.clear();
     m_boundMonsterIds.clear();
     m_entryByMonsterId.clear();
     m_pAssets = &assets;
-    const auto read = [&](const std::string &path, bool active)
+    // A mod's entry: a descriptor the mod adds, a scale of its own, and its model paths resolved inside the mod.
+    const auto adoptModEntry = [&](const ModBindings &mod, const std::string &descriptor, YAML::Node entry)
+    {
+        if (std::find(mod.descriptors.begin(), mod.descriptors.end(), descriptor) == mod.descriptors.end())
+        {
+            error = mod.modelsPath + ": " + descriptor + " is not a monster the mod adds (monster_descriptors): a mod "
+                "binds models to its own monsters only";
+            return false;
+        }
+        if (entry["scale_reference"])
+        {
+            error = mod.modelsPath + ": " + descriptor + ": scale_reference sizes a model by the game's sprites; a "
+                "mod's binding gives its scale";
+            return false;
+        }
+        std::vector<YAML::Node> modelNodes = {entry};
+        for (const YAML::Node &attachment : entry["attachments"])
+        {
+            modelNodes.push_back(attachment);
+        }
+        for (YAML::Node node : modelNodes)
+        {
+            std::string pathError;
+            const std::optional<std::string> resolved = node["model"].IsScalar()
+                ? resolveContentModAssetPath(mod.modId, node["model"].as<std::string>(), pathError)
+                : std::nullopt;
+            if (!resolved)
+            {
+                error = mod.modelsPath + ": " + descriptor + ": "
+                    + (pathError.empty() ? std::string("a binding and each attachment need a model") : pathError);
+                return false;
+            }
+            node["model"] = *resolved;
+        }
+        return true;
+    };
+    const auto read = [&](const std::string &path, bool active, const ModBindings *pMod)
     {
         const std::optional<std::string> text = assets.readTextFile(path);
         if (!text)
         {
+            if (pMod != nullptr)
+            {
+                error = path + ": the mod's actor_models file could not be read";
+                return false;
+            }
             return true;
         }
         try
@@ -60,6 +188,10 @@ bool ActorModelManifest::load(const Engine::AssetFileSystem &assets, const std::
                     error = path + ": unknown or duplicate actor model descriptor: " + descriptor;
                     return false;
                 }
+                if (pMod != nullptr && !adoptModEntry(*pMod, pMonster->internalName, entry))
+                {
+                    return false;
+                }
                 const std::optional<bool> entryClipsTimeAttacks = actorEntryClipsTimeAttacks(entry, attackTiming);
                 if (!entryClipsTimeAttacks)
                 {
@@ -89,18 +221,29 @@ bool ActorModelManifest::load(const Engine::AssetFileSystem &assets, const std::
     };
     for (const std::string &path : paths)
     {
-        if (path != activePath && !read(path, false))
+        if (path != activePath && !read(path, false, nullptr))
         {
             m_entries.clear();
             return false;
         }
     }
-    if (!activePath.empty() && !read(activePath, true))
+    if (!activePath.empty() && !read(activePath, true, nullptr))
     {
         m_entries.clear();
         return false;
     }
-    // actor_sounds.yml beside each actors.yml: its entries join the bindings that file's actors.yml made.
+    // A mod's file is never the active one: a descriptor another file binds is refused.
+    for (const ModBindings &mod : mods)
+    {
+        if (!mod.modelsPath.empty() && !read(mod.modelsPath, false, &mod))
+        {
+            m_entries.clear();
+            return false;
+        }
+    }
+    // actor_sounds.yml beside each actors.yml, and each mod's actor_sounds file: its entries join the bindings that
+    // actors.yml made. {sounds file, actors.yml, the mod's: the file must exist}.
+    std::vector<std::tuple<std::string, std::string, bool>> soundFiles;
     std::vector<std::string> manifestPaths = paths;
     if (!activePath.empty() && std::find(paths.begin(), paths.end(), activePath) == paths.end())
     {
@@ -108,10 +251,26 @@ bool ActorModelManifest::load(const Engine::AssetFileSystem &assets, const std::
     }
     for (const std::string &path : manifestPaths)
     {
-        const std::string soundsPath = path.substr(0, path.rfind('/') + 1) + "actor_sounds.yml";
+        soundFiles.emplace_back(path.substr(0, path.rfind('/') + 1) + "actor_sounds.yml", path, false);
+    }
+    for (const ModBindings &mod : mods)
+    {
+        if (!mod.soundsPath.empty())
+        {
+            soundFiles.emplace_back(mod.soundsPath, mod.modelsPath, true);
+        }
+    }
+    for (const auto &[soundsPath, path, required] : soundFiles)
+    {
         const std::optional<std::string> text = assets.readTextFile(soundsPath);
         if (!text)
         {
+            if (required)
+            {
+                error = soundsPath + ": the mod's actor_sounds file could not be read";
+                m_entries.clear();
+                return false;
+            }
             continue;
         }
         try
@@ -122,9 +281,10 @@ bool ActorModelManifest::load(const Engine::AssetFileSystem &assets, const std::
                 const std::string descriptor = item["descriptor"].as<std::string>();
                 const MonsterEntry *pMonster = monsters.findByInternalName(descriptor);
                 const auto entry = pMonster != nullptr ? m_entries.find(pMonster->internalName) : m_entries.end();
-                if (entry == m_entries.end())
+                if (entry == m_entries.end() || (required && entry->second.manifestPath != path))
                 {
-                    error = soundsPath + ": sounds for an unbound actor model descriptor: " + descriptor;
+                    error = soundsPath + ": sounds for an unbound actor model descriptor: " + descriptor
+                        + (required ? " (a mod's sounds join the models its own actor_models file binds)" : "");
                     m_entries.clear();
                     return false;
                 }

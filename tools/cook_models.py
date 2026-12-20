@@ -6,13 +6,16 @@ textures into assets_cooked/android (the GLB is identical across profiles). A co
 textures/<key>.oytex beside it; the key depends on the source image and how the model samples it, never on the
 codec, so identical images used the same way are stored once and every profile shares one GLB. The geometry passes
 (tools/cook_model_geometry.py: hidden back faces culled, burn order baked per vertex, vertex cache order) run
-before the textures.
+before the textures; before them, a decoration's collision nodes (collision_*) leave the drawn model and their
+polygons go into its asset extras (tools/cook_model_collision.py).
 
 The cook is incremental and idempotent: a model whose source, rules, COOKER_REVISION and cook scripts are unchanged,
 and whose outputs are intact, is skipped without being read further; anything else is cooked again, and the same
 inputs give the same bytes. A full run (no --only) also removes cooked GLBs whose source is gone and textures that no
 model references. A full production cook includes only worlds with a manifest in assets_dev. World projects can
-cook unpublished models with --only and --output. Sources live in assets_source.
+cook unpublished models with --only and --output. Sources live in assets_source; a content mod's model is cooked
+from a staged copy with --source, --output and --class (tools/install_model.py --mod). Every texture a cooked GLB
+uses is written beside it under --output, whatever other roots already hold.
 
   tools/cook_models.py --plan [--only PATTERN]       decisions and projected sizes; writes nothing
   tools/cook_models.py --profile desktop|android     cook changed models (receipts in assets_source/.cook-cache)
@@ -39,6 +42,7 @@ import numpy as np
 import yaml
 from PIL import Image
 
+import cook_model_collision
 import cook_model_geometry
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -155,13 +159,23 @@ def role_of(slot):
 
 
 class Rules:
-    def __init__(self, path):
+    def __init__(self, path, forced_class=None):
         self.text = path.read_bytes()
         self.data = yaml.safe_load(self.text)
         if self.data.get("version") != 1:
             raise ValueError(f"Unsupported rules version in {path}")
+        # --class: one class for every model, chosen by its exact match (models outside assets_source, such as a
+        # content mod's, whose paths match no class).
+        self.forced = None
+        if forced_class is not None:
+            self.forced = next((entry for entry in self.data["classes"] if entry["match"] == forced_class), None)
+            if self.forced is None:
+                matches = ", ".join(entry["match"] for entry in self.data["classes"])
+                raise ValueError(f"--class {forced_class}: no class in {path} has this match ({matches})")
 
     def model_class(self, relative):
+        if self.forced is not None:
+            return self.forced
         for entry in self.data["classes"]:
             if fnmatch.fnmatch(relative, entry["match"]):
                 return entry
@@ -316,6 +330,7 @@ def plan_model(rules, source_root, path, profiles, cooker=None):
     sidecar = yaml.safe_load(sidecar_path.read_text()) if sidecar_path.exists() else {}
     if sidecar.get("back_faces", "cull") not in ("cull", "keep"):
         raise ValueError(f"{sidecar_path}: back_faces must be cull or keep")
+    cook_model_collision.extract_collision(document, binary, relative)
     geometry = None
     if cooker is not None:
         binary, geometry = cook_model_geometry.cook_geometry(document, binary, cooker,
@@ -575,7 +590,8 @@ def cook(args, rules, paths):
         if not key.startswith("model:"):
             receipt["inputs"].pop("rules", None)
     texture_recipe = {"cooker": COOKER_REVISION, "profile": profile}
-    scripts = sha256(Path(__file__).read_bytes() + Path(cook_model_geometry.__file__).read_bytes())
+    scripts = sha256(Path(__file__).read_bytes() + Path(cook_model_geometry.__file__).read_bytes()
+                     + Path(cook_model_collision.__file__).read_bytes())
     model_recipe = dict(texture_recipe, rules=sha256(rules.text), scripts=scripts,
                         geometry=cook_model_geometry.recipe())
 
@@ -728,12 +744,20 @@ def verify(args):
     count = 0
     for path, document in cooked_models(dev_root, args.only):
         count += 1
+        problems += [f"{path}: {problem}" for problem in cook_model_collision.collision_problems(document)]
         for _, _, texture_index, semantic, cutoff, _ in texture_uses(document):
             texture = document["textures"][texture_index]
             uri = document["images"][texture["source"]]["uri"]
             relative = (path.parent / uri).relative_to(dev_root)
             expected[relative] = (semantic, cutoff, sampler_uses_mips(document, texture))
             referenced.add(relative)
+    # An explicit selection that checks nothing is a mistake (a path relative to another root, a model not cooked):
+    # it must not pass as verified.
+    if args.only and count == 0:
+        selected = source_models(dev_root, args.only)
+        problems.append(f"--only {args.only!r} matches no cooked model under {dev_root}"
+                        + (f" ({len(selected)} uncooked: install them with tools/install_model.py)" if selected
+                           else " (paths are relative to --dev, such as models/<name>.glb)"))
     for root in (roots[profile] for profile in profiles):
         files = [root / relative for relative in sorted(expected)]
         missing = [str(path) for path in files if not path.exists()]
@@ -800,6 +824,9 @@ def main():
     parser.add_argument("--cooker", type=Path, default=ROOT / ("build/game/openyamm_model_texture_cook"
                                                                + (".exe" if os.name == "nt" else "")))
     parser.add_argument("--only", help="Only models whose relative path matches (also selects WIP ground items)")
+    parser.add_argument("--class", dest="forced_class", metavar="MATCH",
+                        help="Cook every model with the rules class of this exact match (such as "
+                             "'worlds/*/models/*.glb'), whatever its path: models outside assets_source")
     parser.add_argument("--plan", action="store_true", help="Print decisions and projected sizes; write nothing")
     parser.add_argument("--verify", action="store_true", help="Validate cooked runtime files without sources")
     parser.add_argument("--force", action="store_true", help="Ignore receipts and re-cook every model and texture")
@@ -812,7 +839,7 @@ def main():
         return verify(args)
     if args.migrate:
         return migrate(args)
-    rules = Rules(args.rules)
+    rules = Rules(args.rules, args.forced_class)
     profiles = [args.profile] if args.profile else ["desktop", "android"]
     source = args.source.resolve()
     mounted_worlds = None

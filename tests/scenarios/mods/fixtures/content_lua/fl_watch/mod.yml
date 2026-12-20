@@ -1,0 +1,16 @@
+format: 2
+id: fl_watch
+name: The watchful eye
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+worlds: [mm7]
+idRanges:
+  qbits: {begin: 142901, end: 142909}
+scripts:
+  # Runs on every map: the observers of kills and of leaving a map.
+  - scripts/global.lua
+  # Runs on Evenmorn Island only: a message on arrival.
+  - {file: scripts/evenmorn.lua, map: out09.odm}
+aliases:
+  qbits: {first_blood: 142901, left_a_map: 142902}

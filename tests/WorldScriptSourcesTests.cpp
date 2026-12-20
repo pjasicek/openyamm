@@ -3,6 +3,7 @@
 #include "engine/AssetFileSystem.h"
 #include "engine/AssetScaleTier.h"
 #include "game/data/MapScriptSources.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -51,7 +52,7 @@ TEST_CASE("a map's common scripts are its own world's: never another world's wor
 TEST_CASE("a world's other <world>_*.lua scripts follow its <world>_common.lua, by name")
 {
     const std::filesystem::path root =
-        std::filesystem::temp_directory_path() / "openyamm_world_script_sources_test";
+        OpenYAMM::Tests::processTempPath("openyamm_world_script_sources_test");
     std::filesystem::remove_all(root);
     const std::filesystem::path common = root / "assets" / "worlds" / "demo" / "events" / "common";
     std::filesystem::create_directories(common);

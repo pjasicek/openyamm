@@ -1,0 +1,27 @@
+{
+  "tool": "built-in image_gen",
+  "prompts": [
+    "Generate one original photographic Might and Magic VII party portrait, resting frame 01, of Ysolde the moon hunter of Bloodmoon Isle. Transparent PNG RGBA, target 472 x 632 pixels, tall 3:4 portrait. Image 1 is the precise framing and studio style reference ONLY. Replace the entire identity with a distinctly different woman. Image 2 is a hair colour and complexion reference only. Ignore its pose, outfit and accessories.\nMatch image 1 edge to edge: one isolated head filling virtually the entire canvas in a tall oval silhouette. Crown touches top, sides of hair just reach side edges, eyes at 51% height, chin at 90%, ONLY a very short neck stub rounded off at bottom centre, as in image 1. Absolutely no shoulders, chest or clothing. Perfectly frontal, upright, symmetrical head angle, looking straight at viewer. Calm, alert, serious, neutral expression, mouth closed.\nWoman about thirty with jet-black hair pulled back tightly from the forehead and tied behind her head, compact hairline and width like image 1, a few loose strands at temples. Oval face, high cheekbones, firm jaw, straight dark brows, watchful grey-green eyes, straight narrow nose, natural muted rose lips. Fair cool-toned skin with light outdoor weathering. A thin crimson crescent moon painted in the middle of her forehead, both horns pointing UP like a shallow U. Small plain silver hoop earrings. No hood, headband, necklace or other face paint.\nBright warm even photographic studio light, natural saturated skin, crisp hair strands, fresh high-resolution fine skin detail. No pixel enlargement, painterly strokes or blur. Actual alpha zero outside the head and rounded neck, clean thin antialiased edge. No backdrop, checkerboard, shadow, halo, text, label, border or framing ring."
+  ],
+  "inputs": [
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/examples/mods/bloodmoon_isle/source/portraits/template_01_x4.png",
+      "sha256": "dfe96664f1b97631a6eeaf5741cb9babafa6687dc2d22812be06b3d816663117"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/examples/mods/bloodmoon_isle/source/portraits/doll_head.png",
+      "sha256": "79dd246888af40bd95bc648ba12265a6210a791e9168b395567f63ddde8ae8a4"
+    }
+  ],
+  "output": {
+    "path": "/home/pjasicek/github/OpenYAMM/examples/mods/bloodmoon_isle/source/portraits/identity.png",
+    "sha256": "d26cf789d44ea3327c4f688fbbae12caa182b3a5a560e26b7cec4c0cd540885b",
+    "size": [
+      1083,
+      1452
+    ],
+    "size_bytes": 2435203,
+    "mode": "RGBA"
+  },
+  "self_check": "Ysolde has a distinct face, pulled-back black hair, grey-green eyes, closed rose lips, small silver hoops and an upward crimson crescent. The frontal gaze, warm studio lighting, tight oval framing and short rounded neck match the reference closely. The eyes sit slightly higher than in the template and there is a small scratch on the viewer’s right cheek. All four corners have zero alpha, with no visible backdrop or shoulders. The generated canvas is 1083 × 1452, close to the template’s proportions but larger than 472 × 632. The original PNG was copied without resizing and both hashes match. No corrective regeneration was needed."
+}

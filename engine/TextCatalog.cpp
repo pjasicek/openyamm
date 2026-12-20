@@ -276,8 +276,44 @@ private:
         return true;
     }
 
+    // Nesting deeper than any real rule (gettext's longest chain a few ternaries): a crafted catalogue's thousands of
+    // parentheses or `!` would otherwise overflow the stack.
+    static constexpr size_t MaxDepth = 64;
+
+    // Counts one level of nesting for as long as it lives; past MaxDepth the formula fails.
+    class DepthGuard
+    {
+    public:
+        explicit DepthGuard(PluralFormula &formula)
+            : m_formula(formula)
+        {
+            if (++m_formula.m_depth > MaxDepth)
+            {
+                m_formula.m_failed = true;
+            }
+        }
+
+        ~DepthGuard()
+        {
+            --m_formula.m_depth;
+        }
+
+        DepthGuard(const DepthGuard &) = delete;
+        DepthGuard &operator=(const DepthGuard &) = delete;
+
+    private:
+        PluralFormula &m_formula;
+    };
+
     uint64_t ternary()
     {
+        const DepthGuard guard(*this);
+
+        if (m_failed)
+        {
+            return 0;
+        }
+
         const uint64_t condition = logicalOr();
 
         if (!accept("?"))
@@ -429,6 +465,13 @@ private:
 
     uint64_t unary()
     {
+        const DepthGuard guard(*this);
+
+        if (m_failed)
+        {
+            return 0;
+        }
+
         if (accept("!"))
         {
             return unary() == 0 ? 1 : 0;
@@ -477,6 +520,7 @@ private:
     std::string_view m_formula;
     uint64_t m_number = 0;
     size_t m_offset = 0;
+    size_t m_depth = 0;
     bool m_failed = false;
 };
 

@@ -48,6 +48,8 @@ struct TransactionOptions
     // Apply even when the change introduces validation issues that were not there before.
     bool allowNewIssues = false;
     std::filesystem::path assetRoot;
+    // A mount folder read in front of the asset root by the checks (a mod's staged records: oymap mod stage).
+    std::filesystem::path mountRoot;
     // Who makes the change ("user", "agent:<name>") and a short label, kept in the history entry.
     std::string author = "agent";
     std::string label;

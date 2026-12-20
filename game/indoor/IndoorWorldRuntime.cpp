@@ -17285,6 +17285,9 @@ void IndoorWorldRuntime::notifyMonsterKilledEventHooks(size_t actorIndex, int16_
     hookContext.kind = EventRuntimeHookKind::MonsterKilled;
     hookContext.actorIndex = static_cast<uint32_t>(actorIndex);
     hookContext.monsterId = static_cast<uint32_t>(monsterId);
+    hookContext.group = pMapDeltaData != nullptr && actorIndex < pMapDeltaData->actors.size()
+        ? pMapDeltaData->actors[actorIndex].group
+        : 0;
     hookContext.byParty = killedByParty;
     pEventRuntimeState->activeHookContext = hookContext;
     executeEventHooks(EventRuntimeHookKind::MonsterKilled);

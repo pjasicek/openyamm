@@ -1,0 +1,48 @@
+# The Mods page's Browse tab (RG3) against the live registry (https://mods.jasicek.net/): nothing is fetched until
+# Check for mods, then the cards, the example mod's details (pictures, versions, comments) and its install, which stays
+# off on Installed. Run: run_browse_tour.sh <scratch folder>. Clicks are 1600x900 menu coordinates (design units x
+# 1.875).
+output_dir: captures
+exit: true
+steps:
+  - wait: 4
+  - click: [1273, 665]       # Mods
+  - wait: 1.5
+  - click: [565, 168]        # Browse
+  - wait: 1
+  - capture: 20-browse-consent
+  - click: [800, 531]        # Check for mods
+  - wait: 8
+  - capture: 21-browse-cards
+  - pointer_move: [478, 339]
+  - wait: 0.5
+  - capture: 22-browse-card-hover
+  - click: [478, 339]        # the example mod's card
+  - wait: 8
+  - capture: 23-browse-details
+  - key: Right               # the next picture
+  - wait: 4
+  - capture: 24-browse-details-picture-2
+  - pointer_move: [1150, 600]
+  - wheel: -6
+  - wait: 1
+  - capture: 25-browse-details-versions
+  - wheel: -12
+  - wait: 1
+  - capture: 26-browse-details-comments
+  - wheel: 30
+  - wait: 1
+  - click: [971, 364]        # Install
+  - wait: 0.6
+  - capture: 27-browse-installing
+  - wait: 25
+  - capture: 28-browse-installed
+  - click: [940, 548]        # Go to Installed
+  - wait: 1.5
+  - capture: 29-installed-after-browse
+  - click: [565, 168]        # Browse again: the card says Installed
+  - wait: 1
+  - click: [230, 801]        # Back to the cards
+  - wait: 1
+  - capture: 30-browse-cards-installed
+  - wait: 1

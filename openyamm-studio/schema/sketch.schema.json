@@ -5645,7 +5645,7 @@
             "x-unit": "map"
           },
           "sound": {
-            "description": "The sound file's name among the world's sounds (worlds/<world>/audio), with or without `.wav`.",
+            "description": "The sound file's name among the world's sounds (worlds/<world>/audio), with or without `.wav`; in a content mod built with `--mount` (pack.sh) also a sound of its sounds table (<mod>_surf).",
             "type": "string",
             "minLength": 1
           },

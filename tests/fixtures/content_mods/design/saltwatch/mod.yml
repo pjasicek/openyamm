@@ -1,0 +1,16 @@
+format: 2
+id: saltwatch
+name: Saltwatch
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+worlds: [mm6]
+tables:
+  - {table: items, append: tables/items.yml}
+  - {table: quests, append: tables/quests.yml}
+  - {table: npc_topics, attach: tables/topics.yml}
+  - {table: map_stats, patch: tables/maps.yml}
+maps:
+  - {world: mm6, file: saltwatch_cellar.blv, kind: new}
+  - {world: mm6, file: oute3.odm, kind: overlay, operations: maps/entrance.yml}
+scripts: [events/cellar.lua]

@@ -148,6 +148,30 @@ bool MawItemData::loadWorldBases(const std::string &text, std::string &errorMess
     }
 }
 
+bool MawItemData::addDerivedBase(uint32_t itemId, const MawBaseItem &base)
+{
+    if (m_baseItems.contains(itemId) || m_artifactIndex.contains(itemId))
+    {
+        return false;
+    }
+
+    m_baseItems[itemId] = base;
+    return true;
+}
+
+bool MawItemData::addDerivedArtifact(const MawArtifact &artifact)
+{
+    if (artifact.dropWeight != 0 || m_baseItems.contains(artifact.itemId)
+        || m_artifactIndex.contains(artifact.itemId))
+    {
+        return false;
+    }
+
+    m_artifactIndex[artifact.itemId] = m_artifacts.size();
+    m_artifacts.push_back(artifact);
+    return true;
+}
+
 bool MawItemData::loadFromYaml(const std::string &text, std::string &errorMessage)
 {
     try

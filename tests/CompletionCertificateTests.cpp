@@ -3,6 +3,7 @@
 #include "game/content/CompletionCertificates.h"
 #include "game/maps/SaveGame.h"
 #include "game/party/Party.h"
+#include "tests/TestTempPath.h"
 
 #include <doctest/doctest.h>
 
@@ -311,7 +312,7 @@ TEST_CASE("completion records survive a save round trip")
     saveData.mapFileName = "completion_roundtrip.odm";
     saveData.party = party.snapshot();
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_completion_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_completion_roundtrip.oysav");
     std::string error;
     REQUIRE(saveGameDataToPath(savePath, saveData, error));
     const std::optional<GameSaveData> loaded = loadGameDataFromPath(savePath, error);

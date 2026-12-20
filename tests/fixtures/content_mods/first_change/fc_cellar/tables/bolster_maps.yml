@@ -1,0 +1,6 @@
+# Every new map belongs to a continent: a party defeated there wakes on its death map.
+- number: 9601
+  note: "Saltwatch Cellar"
+  continent: 3
+  bolster_kind: "0"
+  spells: "-"

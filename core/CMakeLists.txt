@@ -20,16 +20,35 @@ add_library(openyamm_core STATIC
     ../engine/models/CgltfImplementation.cpp
     ../engine/update/Sha256.cpp
     ../engine/Localization.cpp
+    ../engine/ModTextCatalogs.cpp
     ../engine/TextCatalog.cpp
+    # Table composition and content mods (mod.yml format 2): manifests, table descriptors, merge operations.
+    ../game/content/ContentTableComposer.cpp
+    ../game/content/ContentModManifest.cpp
+    ../game/content/ContentModCharacters.cpp
+    ../game/content/ContentModHandIns.cpp
+    ../game/content/ContentModInstaller.cpp
+    ../game/content/ContentModListing.cpp
+    ../game/content/ContentModMapAdditions.cpp
+    ../game/content/ContentModMaw.cpp
+    ../game/content/ContentModMedia.cpp
+    ../game/content/ContentModSelection.cpp
+    ../game/content/ContentModTables.cpp
+    ../game/content/ContentModTableCatalog.cpp
     # Map event scripts.
     ../engine/scripting/LuaStateOwner.cpp
     ../game/events/ScriptedEventProgram.cpp
     ../game/data/MapScriptSources.cpp
+    # The mod Lua API: its contract (game/events/ModLuaApi.yml, embedded below) and the mods' environments.
+    ../game/events/ModLuaApi.cpp
+    ../game/events/ModLuaSandbox.cpp
+    ${CMAKE_CURRENT_BINARY_DIR}/ModLuaApiContract.cpp
     # Map formats.
     ../game/outdoor/OutdoorMapData.cpp
     ../game/indoor/IndoorMapData.cpp
     ../game/maps/MapDeltaData.cpp
     ../game/maps/MapIdentity.cpp
+    ../game/maps/DecorationGroundPlacement.cpp
     # Scene files.
     ../game/maps/OutdoorSceneYml.cpp
     ../game/maps/IndoorSceneYml.cpp
@@ -58,10 +77,21 @@ add_library(openyamm_core STATIC
     ../game/events/MechanismDistance.cpp
     ../game/outdoor/OutdoorGeometryUtils.cpp
     ../game/outdoor/OutdoorMovementController.cpp
+    ../game/outdoor/OutdoorDecorationMeshCollision.cpp
     ../game/outdoor/OutdoorPathfindingBuilder.cpp
     ../game/pathfinding/PathMap.cpp
     ../game/pathfinding/PathPlanner.cpp
 )
+
+# The mod Lua API contract as a C++ string (cmake/EmbedModLuaApi.cmake), so the game and Map Studio read one file.
+add_custom_command(
+    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/ModLuaApiContract.cpp
+    COMMAND ${CMAKE_COMMAND} -DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}/../game/events/ModLuaApi.yml
+        -DOUT=${CMAKE_CURRENT_BINARY_DIR}/ModLuaApiContract.cpp
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/../cmake/EmbedModLuaApi.cmake
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../game/events/ModLuaApi.yml
+        ${CMAKE_CURRENT_SOURCE_DIR}/../cmake/EmbedModLuaApi.cmake
+    VERBATIM)
 
 get_filename_component(openyammCoreRoot "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 target_include_directories(openyamm_core

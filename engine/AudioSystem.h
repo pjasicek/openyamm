@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <span>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -27,6 +28,18 @@ public:
     // No frame will come any more (a decoding error, or the end of a source that does not loop).
     virtual bool finished() const = 0;
 };
+
+// The longest clip a WAV file may decode to: anything longer would be gigabytes of float samples in memory.
+inline constexpr uint32_t WavClipMaxSeconds = 600;
+
+// A WAV file's samples converted to `outputSpec` (interleaved float frames). False with the reason, and no samples,
+// for a file SDL cannot read, one that decodes to no samples, one whose rate or channel count is outside what a sound
+// may have (1 kHz to 384 kHz, one to eight channels), or one longer than WavClipMaxSeconds.
+bool decodeWavClip(
+    std::span<const uint8_t> bytes,
+    const SDL_AudioSpec &outputSpec,
+    std::vector<float> &samples,
+    std::string &errorMessage);
 
 class AudioSystem
 {

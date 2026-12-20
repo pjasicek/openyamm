@@ -1,0 +1,11 @@
+# Every new map belongs to a continent: a party defeated there wakes on its death map.
+- number: 20010
+  note: "Target Isle"
+  continent: 2
+  bolster_kind: "0"
+  spells: "-"
+- number: 20011
+  note: "Target Cave"
+  continent: 2
+  bolster_kind: "0"
+  spells: "-"

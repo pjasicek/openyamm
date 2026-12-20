@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "listing.yml: how a content mod presents itself (devdocs/plans/MOD_REGISTRY.md, section 1)",
+  "description": "A mod's listing lies beside its mod.yml, with its images in the listing/ folder. The game shows it on the Mods screen and the mod registry (github.com/pjasicek/openyamm-mods) shows it on its website and in index.json, so a mod looks the same however it was installed. Name, version, author, worlds, requires and api stay in mod.yml; the listing does not repeat them. Text is plain text: no Markdown, no HTML. Images are PNG files under listing/, 16:9; the registry re-encodes them before anyone downloads them. This file is the source of truth; the registry carries a copy that its CI compares with this one.",
+  "type": "object",
+  "required": [
+    "summary",
+    "description",
+    "tags",
+    "preview"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "description": "One line shown on the mod's card: at most 120 characters, no line break.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 120,
+      "pattern": "^[^\\n\\r\\t]+$"
+    },
+    "description": {
+      "description": "A few paragraphs of plain text, separated by blank lines: at most 3000 characters.",
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 3000
+    },
+    "adds": {
+      "description": "What the mod adds, as bullet points: at most 12, each one line of at most 100 characters.",
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 100,
+        "pattern": "^[^\\n\\r\\t]+$"
+      }
+    },
+    "tags": {
+      "description": "One to six tags from the fixed list, each once.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "quest",
+          "story",
+          "map",
+          "dungeon",
+          "outdoor",
+          "town",
+          "travel",
+          "monsters",
+          "npcs",
+          "items",
+          "spells",
+          "classes",
+          "balance",
+          "difficulty",
+          "models",
+          "textures",
+          "audio",
+          "translation",
+          "fix"
+        ]
+      }
+    },
+    "preview": {
+      "description": "The card image: a PNG under listing/, 16:9, from 1280x720 to 1920x1080 pixels, at most 8 MiB.",
+      "$ref": "#/$defs/imagePath"
+    },
+    "gallery": {
+      "description": "Screenshots shown on the mod's page, in order: at most 8 PNG files under listing/, 16:9, from 960x540 to 1920x1080 pixels, at most 8 MiB each, each with a caption of at most 100 characters.",
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "image",
+          "caption"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "image": {
+            "$ref": "#/$defs/imagePath"
+          },
+          "caption": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[^\\n\\r\\t]+$"
+          }
+        }
+      }
+    },
+    "example": {
+      "description": "True for a mod made to show how content mods are built, not to be played for its own sake. The Mods screen and the registry mark it as an example and list it after the other mods. Absent: false.",
+      "type": "boolean"
+    },
+    "links": {
+      "description": "Where to find more: HTTPS URLs of at most 300 characters.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "The mod's source repository.",
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "homepage": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "issues": {
+          "description": "Where players report bugs in the mod.",
+          "$ref": "#/$defs/httpsUrl"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "imagePath": {
+      "description": "A path relative to the mod's folder: listing/<name>.png, lower case letters, digits, '-' and '_'.",
+      "type": "string",
+      "pattern": "^listing/[a-z0-9][a-z0-9_-]{0,63}\\.png$"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^https://[^\\s\"'<>]+$"
+    }
+  }
+}

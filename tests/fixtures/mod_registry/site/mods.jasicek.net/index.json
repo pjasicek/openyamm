@@ -1,0 +1,176 @@
+{
+ "format": 1,
+ "name": "OpenYAMM mod registry (test fixture)",
+ "generated": "2026-12-20T10:00:00Z",
+ "site": "https://mods.jasicek.net/",
+ "info": {
+  "privacy": "Checking for mods contacts GitHub.",
+  "submit": "https://mods.jasicek.net/submit/",
+  "comments": "https://mods.jasicek.net/comments.json",
+  "stats": "https://mods.jasicek.net/stats.json"
+ },
+ "mods": [
+  {
+   "id": "rg_fixture",
+   "name": "Registry fixture",
+   "author": "OpenYAMM tests",
+   "summary": "Changes one encounter chance.",
+   "example": false,
+   "description": "Registry fixture is a test fixture.\n\nIt changes one encounter chance on Mire of the Damned.",
+   "adds": [
+    "One changed encounter chance"
+   ],
+   "tags": [
+    "fix"
+   ],
+   "links": {},
+   "preview": {
+    "url": "https://mods.jasicek.net/images/rg_fixture/1.0.0/preview.png",
+    "thumb": "https://mods.jasicek.net/images/rg_fixture/1.0.0/preview-thumb.png",
+    "width": 64,
+    "height": 36
+   },
+   "gallery": [
+    {
+     "url": "https://mods.jasicek.net/images/rg_fixture/1.0.0/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/rg_fixture/1.0.0/gallery-1-thumb.png",
+     "width": 64,
+     "height": 36,
+     "caption": "A plain colour"
+    }
+   ],
+   "page": "https://mods.jasicek.net/mods/rg_fixture/",
+   "discussion": null,
+   "discussion_number": null,
+   "updated": "2026-12-20T10:00:00Z",
+   "likes": 3,
+   "downloads": 40,
+   "releases": [
+    {
+     "version": "1.0.0",
+     "api": "1.0",
+     "worlds": [
+      "mm6"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "size": 480,
+     "sha256": "d14327fe4aaf74d683a3455d6ff24a79ba47be6b320fe81a1601827faf7e1608",
+     "urls": [
+      "https://github.com/openyamm-test/registry/releases/download/sha256-d14327fe4aaf74d683a3455d6ff24a79ba47be6b320fe81a1601827faf7e1608/rg_fixture-1.0.0.zip",
+      "https://github.com/openyamm-test/rg-fixture/releases/download/v1.0.0/rg_fixture-1.0.0.zip"
+     ],
+     "published": "2026-12-20T10:00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "rg_bad_hash",
+   "name": "Registry fixture, wrong checksum",
+   "author": "OpenYAMM tests",
+   "summary": "Its ZIP does not match its checksum.",
+   "example": false,
+   "description": "Registry fixture, wrong checksum is a test fixture.\n\nIt changes one encounter chance on Mire of the Damned.",
+   "adds": [
+    "One changed encounter chance"
+   ],
+   "tags": [
+    "fix"
+   ],
+   "links": {},
+   "preview": {
+    "url": "https://mods.jasicek.net/images/rg_bad_hash/1.0.0/preview.png",
+    "thumb": "https://mods.jasicek.net/images/rg_bad_hash/1.0.0/preview-thumb.png",
+    "width": 64,
+    "height": 36
+   },
+   "gallery": [
+    {
+     "url": "https://mods.jasicek.net/images/rg_bad_hash/1.0.0/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/rg_bad_hash/1.0.0/gallery-1-thumb.png",
+     "width": 64,
+     "height": 36,
+     "caption": "A plain colour"
+    }
+   ],
+   "page": "https://mods.jasicek.net/mods/rg_bad_hash/",
+   "discussion": null,
+   "discussion_number": null,
+   "updated": "2026-12-20T10:00:00Z",
+   "likes": 9,
+   "downloads": 5,
+   "releases": [
+    {
+     "version": "1.0.0",
+     "api": "1.0",
+     "worlds": [
+      "mm6"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "size": 480,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "urls": [
+      "https://github.com/openyamm-test/registry/releases/download/sha256-0000000000000000000000000000000000000000000000000000000000000000/rg_bad_hash-1.0.0.zip",
+      "https://github.com/openyamm-test/rg-fixture/releases/download/v1.0.0/rg_fixture-1.0.0.zip"
+     ],
+     "published": "2026-12-20T10:00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "rg_newer_api",
+   "name": "Registry fixture, newer API",
+   "author": "OpenYAMM tests",
+   "summary": "Needs a newer game.",
+   "example": false,
+   "description": "Registry fixture, newer API is a test fixture.\n\nIt changes one encounter chance on Mire of the Damned.",
+   "adds": [
+    "One changed encounter chance"
+   ],
+   "tags": [
+    "fix"
+   ],
+   "links": {},
+   "preview": {
+    "url": "https://mods.jasicek.net/images/rg_newer_api/1.0.0/preview.png",
+    "thumb": "https://mods.jasicek.net/images/rg_newer_api/1.0.0/preview-thumb.png",
+    "width": 64,
+    "height": 36
+   },
+   "gallery": [
+    {
+     "url": "https://mods.jasicek.net/images/rg_newer_api/1.0.0/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/rg_newer_api/1.0.0/gallery-1-thumb.png",
+     "width": 64,
+     "height": 36,
+     "caption": "A plain colour"
+    }
+   ],
+   "page": "https://mods.jasicek.net/mods/rg_newer_api/",
+   "discussion": null,
+   "discussion_number": null,
+   "updated": "2026-12-20T10:00:00Z",
+   "likes": 1,
+   "downloads": 90,
+   "releases": [
+    {
+     "version": "1.0.0",
+     "api": "1.9",
+     "worlds": [
+      "mm6"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "size": 480,
+     "sha256": "d14327fe4aaf74d683a3455d6ff24a79ba47be6b320fe81a1601827faf7e1608",
+     "urls": [
+      "https://github.com/openyamm-test/registry/releases/download/sha256-d14327fe4aaf74d683a3455d6ff24a79ba47be6b320fe81a1601827faf7e1608/rg_newer_api-1.0.0.zip",
+      "https://github.com/openyamm-test/rg-fixture/releases/download/v1.0.0/rg_fixture-1.0.0.zip"
+     ],
+     "published": "2026-12-20T10:00:00Z"
+    }
+   ]
+  }
+ ]
+}

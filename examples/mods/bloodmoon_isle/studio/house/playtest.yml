@@ -1,0 +1,85 @@
+id: example.bloodmoon_isle.house
+title: Close the eyes, loot the ossuary and break the pact
+world: mm7
+mode: faithful
+steps:
+  - new_game_flow: {start_map: bloodmoon.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert: {actor_count: {monster_id: 214, hostile: true, min: 3}}
+  - assert: {actor_count: {monster_id: 220, hostile: true, min: 1}}
+  - play_lua:
+      source: |
+        click(25)
+        wait(3)
+        assert(door_state(9) == "closed", "treasury opened before guardian died")
+  - walk_to: {x: -1696, y: 0, z: 0, radius: 96, clear_hostiles: 900}
+  - walk_to: {x: -2800, y: 1248, z: 0, radius: 96, clear_hostiles: 900}
+  - play_lua:
+      source: |
+        click(16)
+        wait(1)
+        assert(mapvar(1) == 1 and door_state(13) == "open")
+        click(13)
+        wait(3)
+        assert(door_state(4) == "closed", "one eye was enough")
+  - save_game: moon_half
+  - load_game: moon_half
+  - walk_to: {x: -2800, y: -1248, z: 0, radius: 96, clear_hostiles: 900}
+  - play_lua:
+      source: |
+        click(10)
+        wait(1)
+        assert(mapvar(0) == 1 and mapvar(1) == 1)
+  - walk_to: {x: -1328, y: 0, z: 0, radius: 80, clear_hostiles: 900}
+  - play_lua: {source: "open_door(2, 1)"}
+  - walk_to: {x: -208, y: -208, z: -512, radius: 144, clear_hostiles: 1200}
+  - clear_hostiles: {radius: 1200}
+  - walk_to: {x: 0, y: -432, z: -512, radius: 80}
+  - play_lua: {source: "loot_chest(12); assert(has_item(123))"}
+  - walk_to: {x: 0, y: 480, z: -512, radius: 96, clear_hostiles: 1200}
+  - play_lua: {source: "click(9); wait(1)"}
+  - assert: {party_position: {x: 0, y: 704, radius: 80, z_min: -16, z_max: 32}}
+  - play_lua: {source: "open_door(6, 7)"}
+  - walk_to: {x: -800, y: 1616, z: 0, radius: 80, clear_hostiles: 1300}
+  - play_lua: {source: "loot_chest(15)"}
+  - walk_to: {x: 800, y: 0, z: 64, radius: 96, clear_hostiles: 896}
+  - play_lua: {source: "open_door(13, 4)"}
+  - walk_to: {x: 1504, y: 0, z: 160, radius: 112, clear_hostiles: 1100}
+  - walk_to: {x: 1664, y: -1952, z: 0, radius: 96, clear_hostiles: 1100}
+  - play_lua: {source: "open_door(7, 10)"}
+  - walk_to: {x: 3088, y: -1112, z: 0, radius: 80, clear_hostiles: 900}
+  - play_lua: {source: "loot_chest(22)"}
+  - save_game: moon_grate
+  - walk_to: {x: 2304, y: -1104, z: 0, radius: 56, clear_hostiles: 896}
+  - play_lua: {source: "wait(1); assert(mapvar(4) == 1, 'grate did not fire')"}
+  - load_game: moon_grate
+  - walk_to: {x: 2456, y: -2056, z: 0, radius: 80}
+  - play_lua: {source: "click(27); wait(1); assert(mapvar(5) == 1)"}
+  - walk_to: {x: 2304, y: -1104, z: 0, radius: 56, clear_hostiles: 896}
+  - play_lua: {source: "wait(1); assert(mapvar(4) == 0, 'lever did not disarm grate')"}
+  - walk_to: {x: 3488, y: 192, z: 128, radius: 88, clear_hostiles: 1300}
+  - play_lua:
+      source: |
+        click(25)
+        wait(3)
+        assert(door_state(9) == "open", "treasury still closed")
+  - walk_to: {x: 2912, y: 2104, z: 80, radius: 80, clear_hostiles: 1300}
+  - play_lua: {source: "click(20); wait(1); assert(mapvar(2) == 1); click(20); wait(1)"}
+  - walk_to: {x: 2128, y: 1952, z: 0, radius: 80, clear_hostiles: 900}
+  - play_lua: {source: "open_door(4, 5)"}
+  - walk_to: {x: 1504, y: 0, z: 160, radius: 96}
+  - walk_to: {x: 0, y: -752, z: 0, radius: 96}
+  - play_lua: {source: "open_door(3, 2)"}
+  - walk_to: {x: 672, y: -1296, z: 0, radius: 64, clear_hostiles: 800}
+  - play_lua: {source: "loot_chest(8)"}
+  - walk_to: {x: 0, y: -2480, z: 0, radius: 96, clear_hostiles: 900}
+  - play_lua: {source: "loot_chest(18); assert(has_item(143) and has_item(29))"}
+  - save_game: moon_end
+  - load_game: moon_end
+  - assert_mechanism: {id: 9, state: open}
+  - walk_to: {x: -2800, y: 0, z: 0, radius: 96}
+  - execute_event: {id: 5}
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 0.5, follow_map_move: true}
+  - assert: {map: bloodmoonisle.odm, party_position: {x: 0, y: -1024, radius: 160}}

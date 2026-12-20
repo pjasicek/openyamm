@@ -273,6 +273,12 @@ settings:
   name: Quest markers
   type: toggle
   desc: Mark characters with quests to offer or complete, where the world has them.
+- id: entrance_markers
+  section: interface
+  group: Exploration
+  name: Entrance markers
+  type: toggle
+  desc: Mark discovered buildings and dungeon entrances on the map and minimap.
 - id: map_style
   section: interface
   group: Exploration

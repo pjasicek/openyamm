@@ -1,0 +1,16 @@
+# A caravan stop in New Sorpigal, every day.
+- number: 950
+  map: oute3.odm
+  monday: x
+  tuesday: x
+  wednesday: x
+  thursday: x
+  friday: x
+  saturday: x
+  sunday: x
+  days: 1
+  x: 0
+  y: 0
+  z: 0
+  direction: 0
+  name: New Sorpigal's back road

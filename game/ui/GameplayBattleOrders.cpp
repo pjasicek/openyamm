@@ -365,7 +365,8 @@ const PotionDefinition *orderPotion(const GameplayScreenRuntime &context, const 
 std::string potionName(const GameplayScreenRuntime &context, uint32_t itemId)
 {
     const ItemDefinition *pDefinition = context.itemTable() != nullptr ? context.itemTable()->get(itemId) : nullptr;
-    return pDefinition != nullptr ? Engine::localize(pDefinition->name) : Engine::tr("potion");
+    return pDefinition != nullptr ? Engine::localizeRecord(pDefinition->name, "item", pDefinition->itemId, "name")
+                                  : Engine::tr("potion");
 }
 
 // The drinks of an upkeep potion the party carries, at least at the power its stock is brewed at.

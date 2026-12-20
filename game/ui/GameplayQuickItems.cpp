@@ -252,7 +252,7 @@ std::vector<PickerRow> pickerRows(GameplayScreenRuntime &context, const Party &p
         row.power = kind.power;
         row.count = kind.count;
         row.scroll = kind.scroll;
-        row.name = Engine::localize(pDefinition->name);
+        row.name = Engine::localizeRecord(pDefinition->name, "item", pDefinition->itemId, "name");
         row.icon = pDefinition->iconName;
 
         for (size_t carrier : kind.carriers)
@@ -701,7 +701,8 @@ std::vector<PopupEntry> popupEntries(GameplayScreenRuntime &context, const Party
             continue;
         }
 
-        entries.push_back({item.itemId, item.power, item.count, Engine::localize(pDefinition->name),
+        entries.push_back({item.itemId, item.power, item.count,
+            Engine::localizeRecord(pDefinition->name, "item", pDefinition->itemId, "name"),
             pDefinition->iconName, item.carriers});
     }
 
@@ -770,7 +771,7 @@ std::vector<UpkeepRow> upkeepRows(GameplayScreenRuntime &context, const Party &p
         UpkeepRow row;
         row.orderIndex = index;
         row.itemId = order.potionItemId;
-        row.name = Engine::localize(pDefinition->name);
+        row.name = Engine::localizeRecord(pDefinition->name, "item", pDefinition->itemId, "name");
         row.icon = pDefinition->iconName;
         row.enabled = order.enabled;
         row.carried = PotionUpkeep::carriedDrinks(party, *pPotion, effects, order.brewPower);
@@ -1602,7 +1603,9 @@ void renderPopup(GameplayScreenRuntime &context, const Party &party, int width, 
     {
         const ItemDefinition *pDefinition = pItemTable->get(entry.itemId);
         // The item's description, without its inventory hint ("(To drink, pick the potion up ...)").
-        std::string notes = pDefinition != nullptr ? Engine::localize(pDefinition->notes) : std::string();
+        std::string notes = pDefinition != nullptr
+            ? Engine::localizeRecord(pDefinition->notes, "item", pDefinition->itemId, "description")
+            : std::string();
         notes = notes.substr(0, notes.find("  (To "));
         notes = notes.substr(0, notes.find(" (To "));
         say(!notes.empty() ? paint.fitted(TextFont, 13 * k, notes, footer.width - 48 * k)

@@ -14,7 +14,9 @@
 #include "game/gameplay/SavePreviewImage.h"
 
 #include "game/StringUtils.h"
+#include "game/app/GameRestart.h"
 #include "game/app/ProfilingControl.h"
+#include "game/content/ContentModArchive.h"
 #include "game/debug/ExitPose.h"
 #include "game/debug/GameplayDebugTrace.h"
 #include "game/debug/MawTestParties.h"
@@ -38,6 +40,7 @@
 #include "game/mm9/Mm9Formation.h"
 #include "game/mm9/Mm9HirelingServices.h"
 #include "game/mm9/Mm9HirelingTable.h"
+#include "game/mods/ModRegistryConsole.h"
 #include "game/party/SpellSchool.h"
 #include "game/render/SkyClock.h"
 #include "game/render/TextureFiltering.h"
@@ -73,6 +76,8 @@
 #include "game/ui/screens/LoadGameScreen.h"
 #include "game/ui/screens/LoadingOverlayScreen.h"
 #include "game/ui/screens/MainMenuScreen.h"
+#include "game/ui/screens/ModsScreen.h"
+#include "game/ui/ModsPageText.h"
 #include "game/ui/screens/NewGameScreen.h"
 #include "game/ui/screens/WinGameScreen.h"
 #include "engine/BgfxContext.h"
@@ -1891,7 +1896,9 @@ std::string judgeSavedMapStateOnEntry(
                       : " has no layout identity in this older save; its state was reset")
               << (partyInside ? " and the party starts at its start point" : "")
               << "; kept " << carry.killCount() << " killed monsters and the explored map\n";
-    const std::string mapName = mapAssetInfo.map.name.empty() ? fileName : Engine::localize(mapAssetInfo.map.name);
+    const std::string mapName = mapAssetInfo.map.name.empty()
+        ? fileName
+        : Engine::localizeMapName(mapAssetInfo.map.name, mapAssetInfo.map.fileName);
     return Engine::tr("{map} has changed since this save: it starts afresh", {{"map", mapName}});
 }
 
@@ -4884,6 +4891,45 @@ void GameApplication::registerDebugConsoleCommands()
                 }
                 return commandResult(true, std::to_string(rows.size()) + " monsters written to " + context.args[1]);
             }
+            if ((context.args.size() == 2 || context.args.size() == 3) && toLowerCopy(context.args[0]) == "mod"
+                && pMawRules != nullptr)
+            {
+                // A content mod's item or new map under MAW: where its MAW data comes from (explicit or derived,
+                // GameDataLoader::contentModMawReport) and what it makes, an item at an item power (level / 5).
+                const std::string key = toLowerCopy(context.args[1]);
+                const std::optional<int32_t> itemId = parseInt32Argument(key);
+                const std::map<std::string, std::string> &report = m_gameDataLoader.contentModMawReport();
+                const auto origin = report.find(itemId ? "item:" + std::to_string(*itemId) : "map:" + key);
+                const std::string originText = origin != report.end() ? origin->second : "MAW: not a mod's";
+                if (!itemId)
+                {
+                    const std::array<double, 3> band = pMawRules->mapLevels().band(key);
+                    std::ostringstream text;
+                    text << originText << "; band " << band[0] << '/' << band[1] << '/' << band[2];
+                    return commandResult(true, text.str());
+                }
+                const ItemDefinition *pItem = m_gameDataLoader.getItemTable().get(uint32_t(std::max(0, *itemId)));
+                const std::optional<int32_t> power =
+                    context.args.size() == 3 ? parseInt32Argument(context.args[2]) : std::optional<int32_t>(0);
+                if (pItem == nullptr || !power || *power < 0)
+                {
+                    return commandResult(false, "Usage: ruleset mod <item id> [item power] | <map file>");
+                }
+                ItemRulesetFields fields;
+                fields.itemPower = uint16_t(std::min(*power, 2000));
+                std::string stats;
+                const int level = *power * 5;
+                if (const std::optional<MawWeaponDamage> damage =
+                        pMawRules->itemRules().weaponDamage(*pItem, fields, level))
+                {
+                    stats = "; damage " + std::to_string(damage->minimum) + "-" + std::to_string(damage->maximum);
+                }
+                if (const std::optional<int> armour = pMawRules->itemRules().armorClass(*pItem, fields, level))
+                {
+                    stats += "; armour " + std::to_string(*armour);
+                }
+                return commandResult(true, originText + stats);
+            }
             if (context.args.size() == 3 && toLowerCopy(context.args[0]) == "aura")
             {
                 // Toggles a buff aura as casting it would (no mana), so a MAW tester can hold one at once.
@@ -4947,12 +4993,17 @@ void GameApplication::registerDebugConsoleCommands()
             return commandResult(saved, saved ? "Saved " + path.string() : "Not saved (see the status bar)");
         }});
 
+    // The mod registry for `mods registry ...` (ModRegistryConsole.h), made at its first use.
+    const std::shared_ptr<std::unique_ptr<ModRegistryConsole>> pRegistryConsole =
+        std::make_shared<std::unique_ptr<ModRegistryConsole>>();
     m_debugConsole.registerCommand({
         .name = "mods",
         .description = "List the named mods (mods/<id>/mod.yml) or switch one on or off in mods/enabled.yml; a switch "
-            "takes effect at the next start.",
-        .usage = "mods [list] | mods enable <id> | mods disable <id>",
-        .callback = [this, commandResult](const DebugConsole::CommandContext &context)
+            "takes effect at the next start. mods registry ... reads the mod registry.",
+        .usage = "mods [list] | mods enable <id> | mods disable <id> | mods install <folder or zip> | mods archive | "
+            "mods restore <save> [download] | mods registry check | list | install <id> [version] | fixture <folder> "
+            "<key>",
+        .callback = [this, commandResult, pRegistryConsole](const DebugConsole::CommandContext &context)
         {
             const std::filesystem::path modsRoot = m_pAssetFileSystem != nullptr
                 ? m_pAssetFileSystem->installedContentOptions().modsRoot
@@ -4961,6 +5012,144 @@ void GameApplication::registerDebugConsoleCommands()
             if (modsRoot.empty())
             {
                 return commandResult(false, "This run has no mods folder (a tool run without one).");
+            }
+
+            if (*pRegistryConsole == nullptr)
+            {
+                *pRegistryConsole = std::make_unique<ModRegistryConsole>(modsRoot, "saves",
+                    [this](const std::string &worldId)
+                    { return isWorldPackageMounted(*m_pAssetFileSystem, worldId); });
+            }
+
+            // While a game is played, no folder of a mod this start mounted is replaced from here: its maps, scripts
+            // and tables are read again as the party travels, and its saves record what this start mounted. The title
+            // menu's Mods page and Load screen replace it, and the menu asks for the restart before the next game.
+            const auto onInPlay = [this](const std::string &id)
+            {
+                const NamedModEntry *pEntry = m_namedModCatalog.find(id);
+                return m_gameSession.playthroughStatistics().active() && pEntry != nullptr
+                    && pEntry->state == NamedModState::On;
+            };
+            const auto inPlayRefusal = [](const std::string &what, const std::string &id)
+            {
+                return what + ": " + id + " is on in the game being played. Save, go to the main menu and do it "
+                    "there; the change loads at the next start.";
+            };
+
+            if (context.args.size() >= 3 && context.args[0] == "registry" && context.args[1] == "install"
+                && onInPlay(context.args[2]))
+            {
+                return commandResult(false, inPlayRefusal("Not installed", context.args[2]));
+            }
+
+            if (!context.args.empty() && context.args[0] == "registry")
+            {
+                std::string output;
+                const bool done = (*pRegistryConsole)->run(
+                    std::vector<std::string>(context.args.begin() + 1, context.args.end()), output);
+                return commandResult(done, output);
+            }
+
+            // The releases kept for older saves (ContentModArchive.h), installs that keep them, and a save's restore.
+            if (context.args.size() == 2 && context.args[0] == "install")
+            {
+                ContentModInstallResult result;
+                std::string id;
+                std::string version;
+                std::string error;
+
+                if (!readContentModPackageIdentity(context.args[1], id, version, error))
+                {
+                    return commandResult(false, "Not installed: " + error);
+                }
+
+                if (onInPlay(id))
+                {
+                    return commandResult(false, inPlayRefusal("Not installed", id));
+                }
+
+                // The question the Mods page asks before an install, said here: what it replaces, the saves made with
+                // the installed version (kept for them in the archive) and the state the mod is in afterwards.
+                const ContentModReplacement replacement = contentModReplacement(modsRoot, "saves", id);
+                const ModInstallQuestion question = modInstallQuestion(contentModName(id), replacement.installedVersion,
+                    version, replacement.listed, replacement.affectedSaves, {});
+
+                if (!installContentMod(context.args[1], modsRoot, result, error, ContentModPublishStop::None,
+                        contentModArchiveHooks("saves")))
+                {
+                    return commandResult(false, "Not installed: " + error);
+                }
+
+                return commandResult(true,
+                    (question.ask ? question.body + "\n" : std::string()) + modRegistryInstalledLine(result));
+            }
+
+            if (context.args.size() == 1 && context.args[0] == "archive")
+            {
+                std::string text =
+                    "Releases kept for older saves in " + (modsRoot / ContentModArchiveFolder).generic_string() + ":";
+
+                for (const ContentModArchivedRelease &release : listContentModArchive(modsRoot))
+                {
+                    text += "\n  " + release.id + " " + release.version + " (" + release.fingerprintPrefix + ")";
+                }
+
+                return commandResult(true, text);
+            }
+
+            if ((context.args.size() == 2 || context.args.size() == 3) && context.args[0] == "restore")
+            {
+                const std::filesystem::path path = std::filesystem::path("saves") / (context.args[1] + ".oysav");
+                std::string error;
+                const std::optional<SaveContentModsSummary> save = loadSaveContentModsFromPath(path, error);
+                ContentModRestorePlan plan;
+
+                if (!save || !planContentModRestore(modsRoot, save->contentMods, plan, error))
+                {
+                    return commandResult(false, "Not restored: " + error);
+                }
+
+                for (const ContentModRestoreStep &step : plan.steps)
+                {
+                    if (step.source != ContentModRestoreSource::Installed && onInPlay(step.mod.id))
+                    {
+                        return commandResult(false, inPlayRefusal("Not restored", step.mod.id));
+                    }
+                }
+
+                std::string text = "Restored the mods of " + path.generic_string() + ":";
+
+                for (const ContentModRestoreStep &step : plan.steps)
+                {
+                    const char *pSource = step.source == ContentModRestoreSource::Installed ? "installed"
+                        : step.source == ContentModRestoreSource::Previous                  ? "previous"
+                        : step.source == ContentModRestoreSource::Archive                   ? "archive"
+                                                                                            : "registry";
+                    text += "\n  " + step.mod.id + " " + step.mod.version + " from " + pSource;
+                }
+
+                for (const std::string &id : plan.turnedOff)
+                {
+                    text += "\n  " + id + " turned off";
+                }
+
+                // The registry only when asked: `mods restore <save> download` (the fixture's after `mods registry
+                // fixture`).
+                const bool download = context.args.size() == 3 && context.args[2] == "download";
+
+                if (plan.needsRegistry() && !download)
+                {
+                    return commandResult(false, "Not restored: a release is kept nowhere here; add download to fetch "
+                        "it from the mod registry");
+                }
+
+                if (!restoreContentMods(modsRoot, "saves", plan,
+                        plan.needsRegistry() ? &(*pRegistryConsole)->client() : nullptr, error))
+                {
+                    return commandResult(false, "Not restored: " + error);
+                }
+
+                return commandResult(true, text + "\nThey load at the next start.");
             }
 
             if (context.args.size() == 2 && (context.args[0] == "enable" || context.args[0] == "disable"))
@@ -5000,6 +5189,26 @@ void GameApplication::registerDebugConsoleCommands()
                 text += listedNext(id) ? "" : "; off from the next start";
             }
 
+            // Content mods (mod.yml format 2): added to the game's records, never mounted over its files.
+            for (const std::vector<std::string> *pOrder :
+                {&m_namedModCatalog.contentOrder, &m_namedModCatalog.translationOrder})
+            {
+                for (const std::string &id : *pOrder)
+                {
+                    const ContentModManifest &manifest = *m_namedModCatalog.find(id)->contentManifest;
+                    text += "\n  " + id + " " + manifest.versionText + ": on, content mod (" + manifest.name;
+                    text += manifest.isTranslationAddOn() ? ", translation of " + manifest.translationFor : "";
+
+                    for (const ContentModRequirement &requirement : manifest.requirements)
+                    {
+                        text += ", requires " + requirement.id + " " + requirement.minimumVersion.text();
+                    }
+
+                    text += ")";
+                    text += listedNext(id) ? "" : "; off from the next start";
+                }
+            }
+
             for (const NamedModEntry &entry : next.mods)
             {
                 const NamedModEntry *pNow = m_namedModCatalog.find(entry.id);
@@ -5010,9 +5219,16 @@ void GameApplication::registerDebugConsoleCommands()
                     continue;
                 }
 
-                text += "\n  " + entry.id + ": " + (state == NamedModState::Refused ? "refused, " + pNow->reason
-                                                                                     : std::string("off"));
+                text += "\n  " + entry.id + ": ";
+                text += state == NamedModState::Refused ? "refused, " + pNow->reason
+                    : state == NamedModState::Waiting ? "waiting, " + pNow->reason
+                    : std::string("off");
                 text += listedNext(entry.id) ? "; listed for the next start" : "";
+            }
+
+            if (!m_namedModCatalog.contentSelectionProblem.empty())
+            {
+                text += "\n  No content mod is on: " + m_namedModCatalog.contentSelectionProblem;
             }
 
             for (const std::string &id : m_namedModCatalog.missingIds)
@@ -12596,6 +12812,17 @@ void GameApplication::shutdownApplication()
     m_nativeSpriteCache.clear(Engine::BgfxContext::isBgfxInitialized());
     shutdownDebugConsoleRenderer();
     m_gameAudioSystem.shutdown();
+
+    // The Mods screen's Restart now: the new game reads the mods folder at its start.
+    if (m_restartRequested)
+    {
+        std::string error;
+
+        if (!startGameAgain(error))
+        {
+            std::cerr << "Mods: the game could not start again: " << error << '\n';
+        }
+    }
 }
 
 bool GameApplication::loadGameData(Engine::AssetFileSystem &assetFileSystem)
@@ -12610,13 +12837,74 @@ bool GameApplication::loadGameData(Engine::AssetFileSystem &assetFileSystem)
     m_gameplayController.clearRuntime();
     m_screenManager.setActiveScreen(nullptr);
 
+    // An install, rollback or removal that an ended process left half done is finished or undone before the folder
+    // is read (ContentModInstaller.h), so that no mod that is on is missing.
+    const std::filesystem::path &modsRoot = assetFileSystem.installedContentOptions().modsRoot;
+
+    if (!modsRoot.empty())
+    {
+        m_modRecoveries = recoverContentModPublications(modsRoot);
+    }
+
+    for (const ContentModRecovery &recovery : m_modRecoveries)
+    {
+        (recovery.recovered ? std::cout : std::cerr)
+            << "Mods: an interrupted " << recovery.operation << " of " << recovery.id
+            << (recovery.recovered ? " was recovered: " : " could not be recovered: ") << recovery.message
+            << (recovery.version.empty() ? std::string() : " (installed now: " + recovery.version + ")") << '\n';
+    }
+
+    // A restore of a save's mods (ContentModArchive.h) that an ended process left: the save's set or the one before.
+    if (!modsRoot.empty())
+    {
+        if (const ContentModRestoreRecovery restore = recoverContentModRestore(modsRoot); restore.found)
+        {
+            (restore.recovered ? std::cout : std::cerr) << "Mods: an interrupted restore of a save's mods "
+                << (restore.recovered ? "was recovered: " : "could not be recovered: ") << restore.message << '\n';
+        }
+    }
+
+    // Releases kept for older saves (ContentModArchive.h) go once no save names them; the saves' summaries are read
+    // only when the archive holds something.
+    if (!modsRoot.empty() && !listContentModArchive(modsRoot).empty())
+    {
+        const SaveContentModsScan saves = scanSaveContentMods("saves");
+        const size_t pruned = pruneContentModArchiveForSaves(modsRoot, saves);
+        std::cout << "Mods: the archive of releases for older saves: " << saves.fileCount << " saves read, " << pruned
+                  << " releases no save names removed"
+                  << (saves.complete() ? std::string() : " (none: " + saves.incompleteReason() + ")") << '\n';
+    }
+
     // The named mods, chosen once per start (devdocs/NAMED_MODS.md): mounted before anything is read from the assets.
     if (!mountNamedMods(assetFileSystem, m_namedModCatalog))
     {
         return false;
     }
 
-    m_gameDataLoader.setNamedMods(m_namedModCatalog.mountedManifests());
+    m_modsAtStart = modsFolderState(m_namedModCatalog);
+
+    // The content mods must compose under the ruleset the tables first load with. A selection that does not is put
+    // aside whole with its reason (the log and the `mods` command), so that the menu opens and no game is played
+    // with part of a mod; activateRuleset checks the same before every change of ruleset.
+    // Their sky files are checked here too, and handed to the outdoor sky, which reads no mod itself.
+    std::vector<SkyLibraryModText> contentModSkyTexts;
+    std::string contentModRefusal;
+
+    if (!m_gameDataLoader.activateContentMods(assetFileSystem, m_namedModCatalog, contentModSkyTexts,
+            contentModRefusal))
+    {
+        return false;
+    }
+
+    m_outdoorGameView.setContentModSkyTexts(contentModSkyTexts);
+
+    // The content mods' sounds (checked by the preflight) join the sound catalog when the menu audio starts.
+    std::vector<ContentModSound> contentModSounds;
+    m_gameDataLoader.loadContentModSounds(assetFileSystem, contentModSounds);
+
+    // Translation add-ons only translate: they never reach the loader, so they compose nothing and stay out of the
+    // save's record and fingerprint. A refused selection has cleared them with its mods.
+    m_gameDataRepository.setContentModTranslations(m_namedModCatalog.translationManifests());
 
     std::string manifestError;
     m_activeWorldManifest = loadActiveWorldManifestOrDefault(
@@ -12651,7 +12939,7 @@ bool GameApplication::loadGameData(Engine::AssetFileSystem &assetFileSystem)
     m_pUpdater = GameUpdater::create(m_settings.updateUrl, m_settings.keepModifiedPacks,
                                      m_config.installedContent.languageId);
 
-    if (!m_gameAudioSystem.initializeMenuAudio(assetFileSystem))
+    if (!m_gameAudioSystem.initializeMenuAudio(assetFileSystem, contentModSounds))
     {
         return false;
     }
@@ -12695,6 +12983,8 @@ bool GameApplication::ensureCommonGameDataLoaded()
     m_gameAudioSystem.bindGameplayTables(
         m_gameDataLoader.getCharacterDollTable(),
         m_gameDataLoader.getMergedCharacterVoiceTable());
+    // The content mods' tracks, which their own maps' music_track may name: known before any map sets its track.
+    m_gameAudioSystem.setContentModMusicTracks(m_gameDataLoader.contentModMusicPaths());
 
     if (gameplayDebugTraceEnabled() && !m_traceSessionHeaderLogged)
     {
@@ -12740,6 +13030,17 @@ bool GameApplication::activateRuleset(
 
     if (!ruleset)
     {
+        return false;
+    }
+
+    // Before anything of the running game is cleared: the content mods must compose under the new ruleset too. When
+    // they do not, the session, the tables and the mounts stay as they are and the caller reports why.
+    std::vector<std::string> contentModProblems;
+
+    if (!m_gameDataLoader.preflightContentMods(*m_pAssetFileSystem, *ruleset, scenario, contentModProblems))
+    {
+        error = Engine::tr("The mods that are on cannot be played with {ruleset}: {reason}",
+            {{"ruleset", ruleset->name}, {"reason", contentModProblems.front()}});
         return false;
     }
 
@@ -12914,6 +13215,7 @@ bool GameApplication::activateWorldForMap(const MapStatsEntry &map)
         }
 
         m_gameDataRepository.bind(m_gameDataLoader);
+        m_gameAudioSystem.setContentModMusicTracks(m_gameDataLoader.contentModMusicPaths());
 
         if (m_gameSession.partyState())
         {
@@ -13430,6 +13732,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             // A replica's host has run the map's load events; their results are in the state it sent.
             if (!m_gameSession.coopReplica())
             {
+                pEventRuntimeState->mapEnterCause = mapEnterCause();
                 eventRuntime.executeOnLoadEvents(
                     selectedMap->localEventProgram,
                     selectedMap->globalEventProgram,
@@ -13756,6 +14059,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             // A replica's host has run the map's load events; their results are in the state it sent.
             if (!m_gameSession.coopReplica())
             {
+                pEventRuntimeState->mapEnterCause = mapEnterCause();
                 eventRuntime.executeOnLoadEvents(
                     selectedMap->localEventProgram,
                     selectedMap->globalEventProgram,
@@ -14111,6 +14415,24 @@ bool GameApplication::loadCurrentSessionMapKeepingHeldItem(bool initializeView)
     return loaded;
 }
 
+bool GameApplication::loadNewGameSessionMap(bool initializeView)
+{
+    m_loadingNewGameMap = true;
+    const bool loaded = loadCurrentSessionMap(initializeView);
+    m_loadingNewGameMap = false;
+    return loaded;
+}
+
+std::string GameApplication::mapEnterCause() const
+{
+    if (m_loadingSavedGameRuntime)
+    {
+        return "load";
+    }
+
+    return m_loadingNewGameMap ? "new_game" : "travel";
+}
+
 bool GameApplication::loadCurrentSessionMap(bool initializeView)
 {
     setGameplayProfilingEnabled(false);
@@ -14402,6 +14724,15 @@ std::vector<std::string> GameApplication::loadingPagesForMap(const std::string &
 {
     const MapStatsEntry *pMap =
         mapFileName.empty() ? nullptr : m_gameDataLoader.getMapStats().findByFileName(mapFileName);
+    // A content mod's own map with loading pictures of its own (its loading_pictures rows) shows those; the others
+    // keep their world's and continent's.
+    std::vector<std::string> modPictures =
+        pMap != nullptr ? m_gameDataLoader.contentModLoadingPictures(pMap->fileName) : std::vector<std::string>();
+    if (!modPictures.empty())
+    {
+        animations.clear();
+        return modPictures;
+    }
     std::optional<uint32_t> continentId;
     if (pMap != nullptr)
     {
@@ -15749,7 +16080,9 @@ void GameApplication::updateCoopPrompts(float realDeltaSeconds)
         {
             const std::string mapFile = m_coopVoteMove.mapName.value_or(std::string());
             const MapStatsEntry *pMap = m_gameDataLoader.getMapStats().findByFileName(mapFile);
-            const std::string place = pMap != nullptr && !pMap->name.empty() ? Engine::localize(pMap->name) : mapFile;
+            const std::string place = pMap != nullptr && !pMap->name.empty()
+                ? Engine::localizeMapName(pMap->name, pMap->fileName)
+                : mapFile;
             EventRuntimeState::PendingDialogueContext::OwnQuestion question;
             std::vector<TravelChoice> choices;
             const auto offer = [&](TravelChoice choice, std::string label)
@@ -16004,6 +16337,12 @@ std::vector<std::string> GameApplication::coopContentIdentity() const
     for (const NamedModManifest &mod : m_namedModCatalog.mountedManifests())
     {
         lines.push_back("mod " + mod.id + " " + mod.version);
+    }
+
+    // Content mods as a save records them: gameplay mods in order, by their bytes; translation add-ons are no part.
+    for (const SavedContentMod &mod : m_gameDataLoader.contentModSaveRecord().mods)
+    {
+        lines.push_back("content mod " + mod.id + " " + mod.version + " " + mod.fingerprint);
     }
 
     // What the packages hold where it decides how the game plays: the tables, the rulesets' patches of them and
@@ -16662,10 +17001,105 @@ bool GameApplication::quickLoadFromPath(const std::filesystem::path &path, bool 
     // (its character goes home first, as on any leaving). The host's load is every guest's next map.
     if (m_pCoopSession != nullptr && (m_pCoopSession->joined() || m_pCoopSession->joining()))
     {
+        // A save the content mods refuse keeps the guest in the session; loadSaveData checks it for every other load.
+        std::string playerText;
+
+        if (const std::string problem = contentModLoadProblem(*saveData, &playerText); !problem.empty())
+        {
+            cancelLoadingOverlay();
+            GAMEPLAY_DEBUG_TRACE("load_game_failed path=\"" + path.string() + "\" reason=\"" + problem + "\"");
+            std::cerr << "Load refused: " << problem << '\n';
+            m_lastLoadRefusal = playerText;
+            reportQuickSaveStatus(playerText);
+            return false;
+        }
+
         m_pCoopSession->leave();
     }
 
     return loadSaveData(*saveData, initializeView, &path);
+}
+
+std::string GameApplication::contentModName(const std::string &id) const
+{
+    const NamedModEntry *pEntry = m_namedModCatalog.find(id);
+
+    if (pEntry != nullptr && pEntry->contentManifest)
+    {
+        return pEntry->contentManifest->name;
+    }
+
+    return pEntry != nullptr && pEntry->manifest ? pEntry->manifest->name : id;
+}
+
+std::string GameApplication::contentModLoadProblem(const GameSaveData &saveData, std::string *pPlayerText) const
+{
+    std::string playerText;
+    const std::string problem = [&]() -> std::string
+    {
+        // A mod that is on has other files than this start mounted: the save's fingerprints were taken from those.
+        if (std::string changed = changedModsRefusal(); !changed.empty())
+        {
+            playerText = std::move(changed);
+            return "a mod that is on changed since this start";
+        }
+
+        const ContentModSaveRecord &current = m_gameDataLoader.contentModSaveRecord();
+
+        if (std::string mismatch = contentModSaveMismatch(saveData.contentMods, current); !mismatch.empty())
+        {
+            playerText = contentModLoadRefusalText(checkSavedContentMods(saveData.contentMods.mods, current.mods),
+                [this](const std::string &id) { return contentModName(id); });
+
+            if (playerText.empty())
+            {
+                playerText = Engine::tr("This save's mod records do not fit the mods that are on.");
+            }
+
+            return mismatch;
+        }
+
+        // A save of another ruleset: the mods must compose under it too, before a world is switched or a table
+        // cleared.
+        const bool switchesRuleset =
+            m_commonGameDataLoaded && (m_gameDataLoader.activeRuleset().id != saveData.ruleset.id
+                || m_gameDataLoader.activeScenario() != saveData.ruleset.options.scenario);
+
+        if (!switchesRuleset || m_gameDataLoader.contentMods().empty() || m_pAssetFileSystem == nullptr)
+        {
+            return {};
+        }
+
+        std::string error;
+        const std::optional<RulesetDefinition> ruleset =
+            loadRulesetDefinition(*m_pAssetFileSystem, saveData.ruleset.id, error);
+
+        if (!ruleset)
+        {
+            playerText = Engine::tr("The rules this save was made with cannot be read.");
+            return error;
+        }
+
+        std::vector<std::string> problems;
+
+        if (!m_gameDataLoader.preflightContentMods(*m_pAssetFileSystem, *ruleset, saveData.ruleset.options.scenario,
+                problems))
+        {
+            playerText = Engine::tr("The mods that are on cannot be played with {ruleset}.",
+                {{"ruleset", Engine::localizeKnown(ruleset->name)}});
+            return "the mods that are on cannot be played with " + ruleset->name + ": "
+                + (problems.empty() ? std::string() : problems.front());
+        }
+
+        return {};
+    }();
+
+    if (pPlayerText != nullptr)
+    {
+        *pPlayerText = problem.empty() ? std::string() : playerText;
+    }
+
+    return problem;
 }
 
 bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView, const std::filesystem::path *pPath)
@@ -16701,6 +17135,22 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
         reportQuickSaveStatus("Quick load failed: " + reason);
         return false;
     };
+
+    // The content mods first, before any item, NPC or map number of the save is read: their records and numbers are
+    // only those of the mods it was made with (devdocs/NAMED_MODS.md).
+    m_lastLoadRefusal.clear();
+    std::string playerText;
+
+    if (const std::string problem = contentModLoadProblem(*saveData, &playerText); !problem.empty())
+    {
+        // The English detail in the log and the trace, the player's sentence for the status and the menus (B13).
+        std::cerr << "Load refused: " << problem << '\n';
+        cancelLoadingOverlay();
+        GAMEPLAY_DEBUG_TRACE("load_game_failed path=\"" + path.string() + "\" reason=\"" + problem + "\"");
+        m_lastLoadRefusal = playerText;
+        reportQuickSaveStatus(playerText);
+        return false;
+    }
 
     // The party's map must exist: a map a named mod brought is gone while the mod is off. Refused here, before the
     // game in progress changes (devdocs/NAMED_MODS.md).
@@ -17067,11 +17517,20 @@ void GameApplication::openMenuScreen(bool paused)
     };
     actions.applySettings = [this](const GameSettings &settings, bool persist, std::string &error)
     { return applyMenuSettings(settings, persist, error); };
+    if (!paused)
+    {
+        actions.openMods = [this]() { openModsScreen(); };
+        actions.refusedModCount = size_t(std::count_if(m_namedModCatalog.mods.begin(), m_namedModCatalog.mods.end(),
+            [](const NamedModEntry &entry) { return entry.state == NamedModState::Refused; }));
+        actions.modsRestartPending = modsChangedSinceStart();
+        actions.restartForMods = [this]() { restartForMods(); };
+        actions.lastLoadRefusal = [this]() { return m_lastLoadRefusal; };
+    }
     std::string location = m_gameSession.currentMapFileName();
     if (const std::optional<MapAssetInfo> &map = m_gameDataLoader.getSelectedMap())
     {
         // In the interface language, as the journal's map title (issue #31).
-        location = Engine::localizeKnown(map->map.name);
+        location = Engine::localizeMapName(map->map.name, map->map.fileName, true);
     }
     // The running clock: the session's copy is as old as the last save or load (issue #198).
     const int days = int(m_gameSession.liveGameMinutes()) / (24 * 60);
@@ -17123,6 +17582,81 @@ void GameApplication::openMenuScreen(bool paused)
         m_mainMenuRenderedFrameCount = 0;
         m_deferredMainMenuChildWarmupStage = m_mainMenuChildScreensPrepared ? 0 : 1;
     }
+    m_screenManager.setActiveScreen(std::move(pScreen));
+}
+
+bool GameApplication::modsChangedSinceStart() const
+{
+    if (m_pAssetFileSystem == nullptr)
+    {
+        return false;
+    }
+
+    const NamedModCatalog now = readNamedModCatalog(m_pAssetFileSystem->installedContentOptions().modsRoot);
+    // A hint on every menu: the stamps alone. The check before a game starts (changedModsRefusal) reads the gameplay
+    // bytes.
+    return !modsFolderChanges(m_modsAtStart, modsFolderState(now)).empty()
+        || !changedActiveMods(m_modsAtStart, now.modsRoot, false).empty();
+}
+
+std::string GameApplication::changedModsRefusal() const
+{
+    if (m_pAssetFileSystem == nullptr || m_modsAtStart.fileStamps.empty())
+    {
+        return {};
+    }
+
+    const std::vector<std::string> changed =
+        changedActiveMods(m_modsAtStart, m_pAssetFileSystem->installedContentOptions().modsRoot);
+
+    if (changed.empty())
+    {
+        return {};
+    }
+
+    std::cerr << "Mods: the files of " << changed.front() << " changed since this start; a restart reads them\n";
+    return Engine::tr("The mod {mod} changed since the game started. Restart the game to play.",
+        {{"mod", contentModName(changed.front())}});
+}
+
+void GameApplication::restartForMods()
+{
+    // Where the game cannot start itself, Restart is Quit: the player starts it again.
+    m_restartRequested = gameCanRestartItself();
+    requestApplicationQuit();
+}
+
+void GameApplication::openModsScreen()
+{
+    if (m_pAssetFileSystem == nullptr)
+    {
+        return;
+    }
+
+    ModsScreen::Setup setup;
+    setup.modsRoot = m_pAssetFileSystem->installedContentOptions().modsRoot;
+    setup.savesFolder = "saves";
+    setup.startCatalog = m_namedModCatalog;
+    setup.startState = m_modsAtStart;
+    NamedModResolveContext context;
+    std::string error;
+
+    if (collectNamedModResolveContext(*m_pAssetFileSystem, context, error))
+    {
+        setup.resolveContext = std::move(context);
+    }
+    else
+    {
+        std::cerr << "Mods: the next start's refusals cannot be foreseen: " << error << '\n';
+    }
+
+    setup.back = [this]() { openMainMenuScreen(); };
+    setup.restart = [this]() { restartForMods(); };
+    // Told once: the interrupted publications this start finished or undid.
+    setup.recoveries = std::move(m_modRecoveries);
+    m_modRecoveries.clear();
+    std::unique_ptr<ModsScreen> pScreen =
+        std::make_unique<ModsScreen>(*m_pAssetFileSystem, &m_gameAudioSystem, std::move(setup));
     m_screenManager.setActiveScreen(std::move(pScreen));
 }
 
@@ -17408,6 +17942,39 @@ void GameApplication::openLoadGameScreen(bool returnToGameplayMenu, const std::s
             m_gameSession.playthroughStatistics().timeline().playedSeconds,
         m_gameSession.playthroughStatistics().party());
     }
+    // A save is compared with the mods of this start; the folder as it is now says what is installed and on.
+    LoadGameScreen::ContentMods contentMods;
+    contentMods.current = m_gameDataLoader.contentModSaveRecord().mods;
+    const NamedModCatalog folder = readNamedModCatalog(m_pAssetFileSystem->installedContentOptions().modsRoot);
+
+    for (const NamedModEntry &entry : folder.mods)
+    {
+        contentMods.names[entry.id] = entry.contentManifest ? entry.contentManifest->name
+            : entry.manifest                                ? entry.manifest->name
+                                                            : entry.id;
+        const bool listed =
+            std::find(folder.enabledIds.begin(), folder.enabledIds.end(), entry.id) != folder.enabledIds.end();
+        const NamedModEntry *pAtStart = m_namedModCatalog.find(entry.id);
+        const bool onNow = std::any_of(contentMods.current.begin(), contentMods.current.end(),
+            [&entry](const SavedContentMod &mod) { return mod.id == entry.id; });
+        contentMods.installed[entry.id] = !listed ? InstalledModState::Off
+            : onNow                               ? InstalledModState::On
+            : pAtStart != nullptr && pAtStart->state == NamedModState::Refused ? InstalledModState::Refused
+                                                                                : InstalledModState::OnNextStart;
+    }
+
+    contentMods.lastLoadRefusal = [this]() { return m_lastLoadRefusal; };
+
+    if (!returnToGameplayMenu)
+    {
+        contentMods.openMods = [this]() { openModsScreen(); };
+        // Restore mods (ContentModArchive.h), then the restart as the Mods screen offers it.
+        contentMods.modsRoot = m_pAssetFileSystem->installedContentOptions().modsRoot;
+        contentMods.savesFolder = "saves";
+        contentMods.restart = [this]() { restartForMods(); };
+    }
+
+    pScreen->configureContentMods(std::move(contentMods));
     pScreen->configureSortOrder(m_settings.saveListNewestFirst, [this](bool newestFirst)
         {
             m_settings.saveListNewestFirst = newestFirst;
@@ -17440,6 +18007,13 @@ void GameApplication::openNewGameScreen(const std::string &source)
         return;
     }
 
+    // A mod that is on changed since this start: the title menu, which asks for a restart, instead of a new game.
+    if (!changedModsRefusal().empty())
+    {
+        openMainMenuScreen();
+        return;
+    }
+
     GAMEPLAY_DEBUG_TRACE("new_game_screen_opened source=\"" + source + "\"");
 
     std::unique_ptr<NewGameScreen> pScreen = std::make_unique<NewGameScreen>(
@@ -17451,6 +18025,13 @@ void GameApplication::openNewGameScreen(const std::string &source)
         m_settings.allowIncompleteCharacterCreation,
         [this](const std::vector<Character> &characters, const NewGameOptions &options)
         {
+            // The mods changed while the party was made: no game starts with files this start did not mount.
+            if (!changedModsRefusal().empty())
+            {
+                openMainMenuScreen();
+                return;
+            }
+
             startNewSessionFromCharacterCreation(characters, options, true);
         },
         [this](const RulesetSelection &ruleset, std::string &error)
@@ -17697,7 +18278,7 @@ bool GameApplication::startNewSession(std::optional<uint32_t> rosterId, bool ini
         giveSoloRunStartScrolls(ensureSessionPartyState());
     }
 
-    if (!loadCurrentSessionMap(initializeView))
+    if (!loadNewGameSessionMap(initializeView))
     {
         std::cerr
             << "GameApplication: startNewSession failed to load configured startup map "
@@ -17712,7 +18293,7 @@ bool GameApplication::startNewSession(std::optional<uint32_t> rosterId, bool ini
         {
             m_gameSession.setCurrentMapFileName(fallbackStartupMapFile);
 
-            if (loadCurrentSessionMap(initializeView))
+            if (loadNewGameSessionMap(initializeView))
             {
                 // Use the world manifest startup map when the configured one cannot be loaded.
                 std::cerr
@@ -17875,7 +18456,7 @@ bool GameApplication::startNewSessionFromCharacterCreation(
     setDebugTownPortalUnlocks(sessionParty, false);
     pumpLoadingOverlayAnimation();
 
-    if (!loadCurrentSessionMap(initializeView))
+    if (!loadNewGameSessionMap(initializeView))
     {
         cancelLoadingOverlay();
         openMainMenuScreen();
@@ -19784,8 +20365,8 @@ bool GameApplication::processPendingArcomageGame()
     const std::string playerName =
         (pActiveMember != nullptr && !pActiveMember->name.empty()) ? pActiveMember->displayName() : Engine::tr("Party");
     const std::string opponentName = !pHouseEntry->proprietorName.empty()
-        ? Engine::localize(pHouseEntry->proprietorName)
-        : Engine::localize(pHouseEntry->name, "house");
+        ? Engine::localizeRecord(pHouseEntry->proprietorName, "house", pHouseEntry->id, "proprietor_name")
+        : Engine::localizeRecord(pHouseEntry->name, "house", pHouseEntry->id, "name", "house");
     int winGoldReward = 0;
 
     if (!pParty->campaign().hasArcomageWinAt(pendingArcomageGame->houseId))

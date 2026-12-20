@@ -1,0 +1,112 @@
+# Turn-based combat against a content mod's monster (review_5 "missing", strengthened by review S5#9): the example
+# mod's Blood Moon Ghast (monster 20401, examples/mods/bloodmoon_isle) on Evenmorn Island, fought in turn-based mode
+# through the turn queue as a player plays it: the Attack and Pass keys, one swing per turn of the member, the ghast's
+# own turns (its blows on the party), the kill, the experience for it, its corpse looted and the return to
+# exploration. No `party_attack` (it clears recovery and swings from a made-up position) and no Immortal cheat (its
+# blows must land).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_turn_based.yml --scenario-no-color
+id: mods.content_turn_based
+title: "Content mods: turn-based combat against the example mod's ghast through the turn queue"
+world: mm7
+mode: faithful
+tags: [mods, turn_based, combat]
+mods:
+  fixture: ../../../examples/mods/bloodmoon_isle/mods
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+      party:
+        gold: 0
+        food: 20
+        members:
+          # Two blows of hers kill the ghast (40 hit points): it lives through her first and takes its turns.
+          - name: Ana
+            class: Knight
+            level: 10
+            accuracy: 900
+            skills: [{name: Sword, level: 2, mastery: 1}]
+            equipment: {}
+  - grant_item: {item_id: 5, equip: mainhand}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - set_pose: {map: out09.odm, x: 8650, y: -3500, z: 32, yaw_degrees: 0}
+  - clear_hostiles: {radius: 20000}
+  # Close enough for its claws and the party's sword; it stays where it stands (immobile), so the fight is the turns'.
+  - spawn_actor: {monster_id: 20401, x: 8770, y: -3500, z: 32}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      actor_count: {monster_id: 20401, min: 1, max: 1}
+  - play_lua: {source: 'remember("xp", experience(0))'}
+
+  # Into turn-based mode: the ghast is in the queue, and Ana is the front of it, her initiative not spent.
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack, front_member: "0", report: true}}
+  - assert: {turn_based: {actor_index: last, actor_queued: true}}
+  - play_lua:
+      source: |
+        assert(initiative("member", 0) == 0, "Ana is not ready: " .. tostring(initiative("member", 0)))
+        remember("ghast", initiative("actor"))
+
+  # One press of Attack is Ana's turn: her swing lands and spends her initiative. Her entry goes back in the queue by
+  # her recovery: she waits behind the ghast (her initiative above zero), or the queue's time ran on past her
+  # recovery, as far as hers, and the ghast's came that much closer.
+  - press_action: {action: attack, seconds: 0.034}
+  - assert: {turn_based: {active: true, report: true}}
+  - play_lua:
+      source: |
+        local ana = initiative("member", 0)
+        local ghast = initiative("actor")
+        assert(ana > 0 or ghast < recall("ghast"),
+          "Ana's swing spent no initiative: Ana " .. ana .. ", ghast " .. ghast .. " (was " .. recall("ghast") .. ")")
+  - assert:
+      actor_count: {monster_id: 20401, min: 1, max: 1}
+  - play_lua: {source: 'remember("hp", tonumber(string.match(party(), "hp (%d+)/")))'}
+
+  # Ana passes her turns (the Pass key, and the end of each movement phase): the ghast takes its turns and strikes her.
+  - turn_based_turns: {count: 2}
+  - assert: {turn_based: {active: true, report: true}}
+  - assert: {combat_log: {taken_min: 1}}
+  - play_lua:
+      source: |
+        local hp = tonumber(string.match(party(), "hp (%d+)/"))
+        assert(hp < recall("hp"), "the ghast never struck in its turns: " .. party())
+
+  # Then her blows until it falls, as a player plays the turns: Attack when she is ready (her initiative 0), else Pass
+  # (it ends a movement phase; while another acts it does nothing).
+  - play_lua:
+      max_seconds: 90
+      source: |
+        local swings = 0
+        while hostiles(2048) > 0 do
+          if initiative("member", 0) == 0 then
+            action("attack")
+            swings = swings + 1
+          else
+            action("pass")
+          end
+          wait(1)
+        end
+        log("swings until the ghast fell: " .. swings)
+  - assert: {turn_based: {active: true, report: true}}
+  - assert: {combat_log: {dealt_min: 2}}
+  - assert:
+      actor_count: {monster_id: 20401, max: 0}
+  - play_lua: {source: 'assert(experience(0) > recall("xp"), "no experience for the kill: " .. experience(0))'}
+  # Its corpse searched: its treasure comes to the party.
+  - combat_loot: {actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: 'assert(gold() > 0 or item_count(1010) > 0, "nothing looted: " .. gold() .. " gold, " .. pack_items())'}
+  # Nothing hostile left: turns pass with no one to act, and the combat key returns the party to exploring (turn-based
+  # mode ends by the player's key, not by itself).
+  - turn_based_turns: {count: 2}
+  - assert: {turn_based: {active: true}}
+  - press_action: combat
+  - advance_runtime: {seconds: 2}
+  - assert: {turn_based: {active: false}}
+  - save_game: {name: after_fight}
+  - load_game: {name: after_fight}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      actor_count: {monster_id: 20401, max: 0}

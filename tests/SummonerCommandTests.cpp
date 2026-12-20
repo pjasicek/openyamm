@@ -17,6 +17,7 @@
 #include "tests/PartySpellTestHarness.h"
 #include "tests/RegressionGameData.h"
 #include "tests/SummonerTestTables.h"
+#include "tests/TestTempPath.h"
 
 #include <cmath>
 #include <filesystem>
@@ -502,7 +503,7 @@ TEST_CASE("Last Stand: a killing blow takes a pet instead, once per cooldown; th
     save.mapFileName = "oute3.odm";
     save.saveName = "last stand";
     save.party = party.snapshot();
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_summoner_command.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_summoner_command.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error);
     const std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);

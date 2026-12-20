@@ -1,0 +1,243 @@
+# Two content mods, the second requiring the first (REVIEW_ENGINE 3.7, WP8). fixtures/content_two_mods turns on the
+# example mod bloodmoon_isle (mods.extra copies it from examples/mods/bloodmoon_isle) and then fc_trader, which
+# requires it: Dagny's Trading Post (house 2101, a magic shop on a shipped stock row) entered from a cask fc_trader adds
+# to the example's own Bloodmoon Isle; Dagny (NPC 7101) with her own topic and a hand-in that reads the example's
+# QBit 140002 (pact broken) and gives the Moonstone Ring (14101, item_effects +5 Might, -2 melee attack) once, on full
+# packs with a gem on the cursor; the ring's bonuses on the character sheet, worn, saved, loaded, taken off; a save
+# without fc_trader refused; the shop's stock bought from and saved; the ring dropped in the map and picked up again;
+# enabled.yml written for the next start. The
+# refusals of the next start: content_two_mods_order.yml and content_two_mods_required_off.yml.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_two_mods.yml --scenario-no-color
+id: mods.content_two_mods
+title: "Content mods: two mods, one requiring the other: a trader on the example's isle, her ring's bonuses, saves"
+world: mm7
+mode: faithful
+tags: [mods, items, quest]
+mods:
+  fixture: fixtures/content_two_mods
+  extra: [../../../examples/mods/bloodmoon_isle/mods/bloodmoon_isle]
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+      party:
+        gold: 5000
+        food: 20
+        members:
+          - {name: Ana, class: Knight, level: 5, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod (Bloodmoon Isle)"}
+  - console:
+      line: mods
+      expect_contains: "fc_trader 1.0.0: on, content mod (The moonstone trader, requires bloodmoon_isle 1.0.1)"
+
+  # The example's signal brazier on Evenmorn Island still rows the party over (both mods add to out09.odm).
+  - press_interact:
+      pose: {map: out09.odm, x: 8700, y: -3176, z: 32, yaw_degrees: 0, pitch_degrees: 0}
+      expect: {kind: event_target, name: "Light the signal brazier: a rowboat to Bloodmoon Isle"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoonisle.odm}
+
+  # The trading post's door, added by fc_trader to the required mod's own map.
+  - press_interact:
+      pose: {map: bloodmoonisle.odm, x: 1280, y: 6900, z: 241, yaw_degrees: 90, pitch_degrees: -30}
+      expect: {kind: event_target, name: "Dagny's Trading Post"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert:
+      dialog: {active: true, house_dialog: true, source_id: 2101, action_label_present: "Dagny, Trader"}
+
+  # Dagny herself, before the pact is broken: her own topic, and no ring topic, no marker.
+  - assert: {quest_marker: {npc: 7101, state: none}}
+  - select_topic: {match_label: "Dagny"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      dialog: {active: true, action_label_present: "Trade", action_label_absent: "The moonstone"}
+  - select_topic: {match_label: "Trade"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, text_contains: "moonstones the cult hoarded"}}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: false}}
+
+  # The pact broken (the example's QBit 140002, which fc_trader reads and never changes): the ring topic shows.
+  - setup_shortcut: {kind: set_qbit, id: 140002}
+  # No marker: a hand-in that closes no journal quest (clears no QBit) has none (QUEST_MARKERS.md).
+  - assert: {quest_marker: {npc: 7101, state: none}}
+  # A full hand on full packs: 126 gems fill the knight's empty 14 x 9 pack, one more on the cursor.
+  - play_lua: {source: "assert(pack_items() == '', 'the packs are not empty: ' .. pack_items())"}
+  - grant_item: {item_id: 995, count: 126, member_index: 0}
+  - play_lua: {source: "assert(take(995), 'no gem to lift')\nassert(held() == 995)"}
+  - grant_item: {item_id: 995, count: 1, member_index: 0}
+  - execute_event: {id: 62000}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Dagny"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "The moonstone"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {qbit_set: [141001]}
+  - assert:
+      dialog: {active: true, action_label_present: "Trade", action_label_absent: "The moonstone"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  # The ring comes to the hand once the dialogue closes; the gem held there has no room in the packs and goes to the
+  # ground. Nothing is lost.
+  - assert: {dialog: {active: false}, held_item: {active: true, item_id: 14101}}
+  - play_lua:
+      source: |
+        assert(ground_items(995) == 1, "the held gem is not on the ground: " .. ground_items(995))
+        assert(item_count(995) == 126, "packs: " .. pack_items())
+        assert(discard(995), "no gem to drop")
+        assert(stow(), "the ring does not fit the room made")
+        assert(item_count(14101) == 1 and held() == 0, "packs: " .. pack_items())
+
+  # The ring's item_effects: +5 Might and -2 melee attack while worn, as the character sheet shows them.
+  - console: {line: player sheet, expect_contains: "Ana (Knight) level 5, might 15, unarmed -, dragon -: attack 1 "}
+  - equip_item: {item_id: 14101, member_index: 0, slot: ring1}
+  - assert:
+      equipped_item: [{item_id: 14101, member_index: 0, slot: ring1}]
+  - console: {line: player sheet, expect_contains: "Ana (Knight) level 5, might 20, unarmed -, dragon -: attack -1 "}
+  # The event variable ActualMight (39) reads the sheet's value: the ring's +5 once, not twice.
+  - assert: {runtime_event_variable: {id: 39, member_index: 0, value: 20}}
+
+  # A save with both mods loads, the ring still worn and its bonuses still there.
+  - save_game: {name: both_mods}
+  - load_game: {name: both_mods}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: bloodmoonisle.odm, qbit_set: [140002, 141001]}
+  - assert:
+      equipped_item: [{item_id: 14101, member_index: 0, slot: ring1}]
+  - console: {line: player sheet, expect_contains: "might 20, unarmed -, dragon -: attack -1 "}
+
+  # Taken off (a Brass Ring worn in its place sends it to the packs): the bonuses go, and stay gone after a load.
+  - grant_item: {item_id: 922, member_index: 0}
+  - equip_item: {item_id: 922, member_index: 0, slot: ring1}
+  - assert:
+      equipped_item: [{item_id: 922, member_index: 0, slot: ring1}]
+  - console: {line: player sheet, expect_contains: "might 15, unarmed -, dragon -: attack 1 "}
+  - assert: {runtime_event_variable: {id: 39, member_index: 0, value: 15}}
+  - save_game: {name: ring_off}
+  - load_game: {name: ring_off}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: player sheet, expect_contains: "might 15, unarmed -, dragon -: attack 1 "}
+  - assert:
+      inventory_any_member: [{item_id: 14101, count: 1}]
+
+  # A save made without fc_trader (only the first mod in its record) is refused while fc_trader is on; the game in
+  # progress stays (P: greyed in the load list).
+  - save_game: {name: first_mod_only, content_mods: [bloodmoon_isle]}
+  - load_game:
+      name: first_mod_only
+      expect_failure: true
+      expect_status: "This save was made without the mod The moonstone trader"
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: bloodmoonisle.odm, gold: 5000}
+  - assert:
+      inventory_any_member: [{item_id: 14101, count: 1}]
+
+  # Dagny's shop sells from the stock rows it reuses (Magic shops, row 9); the stock is the house's own and is saved.
+  - play_lua: {source: "for i = 1, 20 do assert(discard(995)) end"}
+  - execute_event: {id: 62000}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Dagny, Trader"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Buy Standard"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: coop shop, expect_contains: "stock of Dagny's Trading Post: 12 things, the party has 5000 gold"}
+  # Slot 0's item and price, as the stock screen shows them.
+  - play_lua:
+      source: |
+        local item, price = shop_slot(0)
+        assert(item ~= 0 and price > 0 and price <= 5000, "slot 0: item " .. item .. " for " .. price)
+        remember("item", item)
+        remember("price", price)
+        remember("count", item_count(item))
+  # Without the gold the purchase is refused: the stock, the gold and the packs stay as they were.
+  - console: {line: "gold add -1000000"}
+  - assert: {gold: 0}
+  - console: {line: coop shop buy 0}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: coop shop, expect_contains: "stock of Dagny's Trading Post: 12 things, the party has 0 gold"}
+  - play_lua:
+      source: |
+        assert(item_count(recall("item")) == recall("count"), "a refused purchase gave the item: " .. pack_items())
+        assert(shop_slot(0) == recall("item"), "a refused purchase emptied the slot")
+  # With the gold: slot 0's item comes to the packs, at its price exactly.
+  - console: {line: "gold add 5000"}
+  - assert: {gold: 5000}
+  - console: {line: coop shop buy 0}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: coop shop, expect_contains: "stock of Dagny's Trading Post: 11 things"}
+  - play_lua:
+      source: |
+        local item, price = recall("item"), recall("price")
+        assert(gold() == 5000 - price, "charged " .. (5000 - gold()) .. ", the price was " .. price)
+        assert(item_count(item) == recall("count") + 1, "item " .. item .. " not in the packs: " .. pack_items())
+        assert(shop_slot(0) == 0, "slot 0 still holds " .. shop_slot(0))
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+  - save_game: {name: bought}
+  - load_game: {name: bought}
+  - advance_runtime: {seconds: 0.5}
+  # The purchase is saved: the item, the gold and the emptied slot.
+  - play_lua:
+      source: |
+        assert(gold() == 5000 - recall("price"), "gold after the load: " .. gold())
+        assert(item_count(recall("item")) == recall("count") + 1, "the item after the load: " .. pack_items())
+  - execute_event: {id: 62000}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Dagny, Trader"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Buy Standard"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: coop shop, expect_contains: "stock of Dagny's Trading Post: 11 things"}
+  - play_lua: {source: "assert(shop_slot(0) == 0, 'slot 0 holds ' .. shop_slot(0) .. ' after the load')"}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  # The stock comes again with time, as a shipped shop's does: full shelves after a season.
+  - advance_game_time: {days: 120}
+  - execute_event: {id: 62000}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Dagny, Trader"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Buy Standard"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: coop shop, expect_contains: "stock of Dagny's Trading Post: 12 things"}
+  - play_lua: {source: "assert(shop_slot(0) ~= 0, 'slot 0 is still empty after a season')"}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+
+  # Dropped and recovered: the ring as an item lying in the map (its ground sprite is the Platinum Ring's), picked up
+  # again; it survives a save and a load. The party steps aside, clear of the cask.
+  - play_lua: {source: "pose(1700, 6900, 300, 3.1416, 0)\nwait(1)\nassert(discard(14101) and item_count(14101) == 0)"}
+  - console: {line: "item drop 14101 1700 7050 300", expect_contains: "Dropped item 14101"}
+  - advance_runtime: {seconds: 2}
+  - pick_up: {item_id: 14101}
+  - assert:
+      inventory_any_member: [{item_id: 14101, count: 1}]
+  - save_game: {name: recovered}
+  - load_game: {name: recovered}
+  - assert:
+      inventory_any_member: [{item_id: 14101, count: 1}]
+
+  # The order of enabled.yml for the next start: the required mod switched off is written there, and both mods stay
+  # mounted until then (the refusals of the next start: content_two_mods_order.yml, content_two_mods_required_off.yml).
+  - console: {line: mods disable bloodmoon_isle, expect_contains: "bloodmoon_isle is off in"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod (Bloodmoon Isle); off from the next start"}
+  - console: {line: mods, expect_not_contains: "bloodmoon_isle 1.0.1); off from the next start"}

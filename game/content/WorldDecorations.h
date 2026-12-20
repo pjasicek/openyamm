@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game/content/ContentManifest.h"
+#include "game/content/ContentModManifest.h"
 #include "game/tables/SpriteTables.h"
 
 #include <algorithm>
@@ -55,6 +56,42 @@ bool appendWorldDecorationSpriteFrames(
     const Engine::AssetFileSystem &assetFileSystem,
     SpriteFrameTable &spriteFrameTable,
     std::string &errorMessage);
+
+// The largest decoration number among the rows (the engine table's last row, for the content mods' checks).
+uint32_t lastDecorationNumber(const std::vector<std::vector<std::string>> &rows);
+
+// The lowest sprite a content mod's decoration may take: the game's own sprites end below it.
+inline constexpr uint32_t ContentModSpriteFirstId = 30000;
+
+// Why a content mod's decorations row cannot be its decoration, or empty: its number lies outside the mod's idRanges
+// decorations (or the mod declares none) or not past the engine table's last row, its name lacks the mod's prefix,
+// its flags hold a word the table does not read, or its sprite lies outside the mod's idRanges sprites, below
+// ContentModSpriteFirstId or is another decoration's (`spriteTaken`).
+std::string contentModDecorationProblem(
+    const ContentModIdRange *pDecorations,
+    const ContentModIdRange *pSprites,
+    const std::string &modId,
+    uint32_t number,
+    uint32_t engineLastNumber,
+    const std::string &name,
+    const std::string &flags,
+    uint32_t spriteId,
+    bool spriteTaken);
+
+// The decorations of the mounted content mods among `rows` (an internal name starting with a mod's id and an
+// underscore, AssetFileSystem::installedContentOptions().privateMods) each get a one-frame sprite of the engine's
+// `pending` texture, as a world's modelled decorations do: the model is found through the sprite, and the mod writes
+// no sprite file. A sprite the table already has is left as it is. Nothing without content mods.
+bool appendContentModDecorationSpriteFrames(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<std::vector<std::string>> &rows,
+    SpriteFrameTable &spriteFrameTable,
+    std::string &errorMessage);
+
+// Where a content mod keeps the model bindings of its decorations, by binding kind: decoration_models
+// (models/decorations.yml, outdoor maps) or indoor_decoration_models (models/indoor_decorations.yml, dungeons). Read
+// by DecorationModelManifest after the game's manifests.
+std::string contentModDecorationModelsPath(const std::string &kind);
 
 // A decoration id map entities place that the table does not have (skipped by its rows, or past its end).
 struct UnresolvedMapDecoration

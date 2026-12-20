@@ -12,6 +12,7 @@
 #include "game/tables/CharacterDollTable.h"
 #include "game/tables/JournalQuestTable.h"
 #include "tests/RegressionGameData.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <array>
@@ -353,7 +354,7 @@ TEST_CASE("party carries generated hired follower identity into a new map runtim
     saveData.party = party.snapshot();
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_generated_party_follower_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_generated_party_follower_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
     const std::optional<OpenYAMM::Game::GameSaveData> loaded =
@@ -408,7 +409,7 @@ TEST_CASE("autonotes are party state that survive map changes and save round tri
     saveData.party = party.snapshot();
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_party_autonote_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_party_autonote_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
     const std::optional<OpenYAMM::Game::GameSaveData> loaded =
@@ -556,7 +557,7 @@ TEST_CASE("personal journal map notes survive a save")
     OpenYAMM::Game::GameSaveData save;
     save.mapFileName = "oute3.odm";
     save.party.campaign.journalMapNotes = {eventPin, personal};
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_personal_map_notes.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_personal_map_notes.oysav");
     std::string error;
     REQUIRE_MESSAGE(OpenYAMM::Game::saveGameDataToPath(path, save, error), error.c_str());
     const std::optional<OpenYAMM::Game::GameSaveData> restored = OpenYAMM::Game::loadGameDataFromPath(path, error);
@@ -714,7 +715,7 @@ TEST_CASE("party quest bits survive save data round trip")
     saveData.party = party.snapshot();
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_quest_bits_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_quest_bits_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -758,7 +759,7 @@ TEST_CASE("held cursor item survives save data round trip")
     saveData.heldInventoryItemGrabOffsetY = 17.0f;
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_held_cursor_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_held_cursor_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -789,7 +790,7 @@ TEST_CASE("party continent reputations survive save data round trip")
     saveData.party = party.snapshot();
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_continent_reputation_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_continent_reputation_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -824,7 +825,7 @@ TEST_CASE("named runtime globals survive save data round trip")
     saveData.namedGlobalVars["MMerge.BountyHunt.new_sorpigal.odm.Claimed"] = 0;
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_named_globals_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_named_globals_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -859,7 +860,7 @@ TEST_CASE("consumed barrel states survive save data round trip for active and vi
     saveData.indoorSceneStates["mm6:6d01.blv"] = saveData.indoorScene;
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_consumed_barrels_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_consumed_barrels_roundtrip.oysav");
     std::string error;
     REQUIRE(saveGameDataToPath(savePath, saveData, error));
     const std::optional<GameSaveData> loaded = loadGameDataFromPath(savePath, error);
@@ -913,7 +914,7 @@ TEST_CASE("outdoor location reset metadata survives save data round trip")
     saveData.outdoorWorldStates["legacy_absent.odm"] = {};
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_outdoor_location_info_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_outdoor_location_info_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -968,7 +969,7 @@ TEST_CASE("party ever owned item ids survive save data round trip")
     saveData.party = party.snapshot();
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_ever_owned_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_ever_owned_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -2088,7 +2089,7 @@ TEST_CASE("MM9 temporary primary stat reward survives save round trip")
     saveData.mapFileName = "mm9_stat_reward_roundtrip.blv";
     saveData.party = party.snapshot();
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_mm9_stat_reward_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_mm9_stat_reward_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -2119,7 +2120,7 @@ TEST_CASE("temporary event bonuses survive save round trip and remain rest-clear
     saveData.mapFileName = "temporary_event_bonus_roundtrip.odm";
     saveData.party = party.snapshot();
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_temporary_event_bonus_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_temporary_event_bonus_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 

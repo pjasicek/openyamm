@@ -1,0 +1,12 @@
+format: 2
+id: fs_caravan
+name: A caravan too many
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+worlds: [mm6]
+idRanges:
+  transport_locations: {begin: 950, end: 951}
+tables:
+  - {table: transport_locations, append: tables/transport_locations.yml}
+  - {table: stable_routes, attach: tables/stable_routes.yml}

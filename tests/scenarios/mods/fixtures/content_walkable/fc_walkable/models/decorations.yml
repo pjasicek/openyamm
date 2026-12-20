@@ -1,0 +1,13 @@
+# Both are solid by their own collision meshes (collision: mesh): the party walks through the gatehouse's arch and
+# over the bridge's deck. Their sources are built by ../../source/build_models.py.
+decorations:
+  - name: fc_walkable_gatehouse
+    model: assets/models/fc_gatehouse.glb
+    height: 660
+    yaw: facing
+    collision: mesh
+  - name: fc_walkable_bridge
+    model: assets/models/fc_bridge.glb
+    height: 200
+    yaw: facing
+    collision: mesh

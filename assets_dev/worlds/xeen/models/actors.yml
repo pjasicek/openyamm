@@ -9924,15 +9924,15 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes:
       - FHP Neck
       - FHP Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -9950,15 +9950,15 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.351
-    run_stride_length: 1.6066
+    stride_length: 1.35
+    run_stride_length: 1.597
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
       max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -10341,15 +10341,15 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes:
       - FHP Neck
       - FHP Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -10367,15 +10367,15 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes:
       - FHP Neck
       - FHP Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2
@@ -10393,15 +10393,15 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4301
-    run_stride_length: 2.1909
+    stride_length: 1.28
+    run_stride_length: 1.799
     upper_body_root: FHP Spine1
     look:
       nodes:
       - FHP Neck
       - FHP Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walk2

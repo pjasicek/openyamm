@@ -1,5 +1,6 @@
 #include "game/outdoor/OutdoorMovementController.h"
 #include "game/FaceEnums.h"
+#include "game/outdoor/OutdoorDecorationMeshCollision.h"
 
 #include <algorithm>
 #include <cmath>
@@ -18,7 +19,7 @@ constexpr float ClosestDistance = 0.5f;
 constexpr float FloorSelectionHeightTolerance = 5.0f;
 constexpr float FloorCheckSlack = 5.0f;
 constexpr float FaceGridCellSize = 2048.0f;
-constexpr float WalkableNormalZ = 0.70767211914f;
+constexpr float WalkableNormalZ = OutdoorWalkableNormalZ;
 constexpr float DefaultBodyRadius = 37.0f;
 constexpr float DefaultBodyHeight = 192.0f;
 constexpr float MaxSmallSlopeHeight = 128.0f;
@@ -1796,7 +1797,7 @@ OutdoorMovementController::OutdoorMovementController(
     , m_mapBounds(mapBounds)
     , m_outdoorLandMask(outdoorLandMask)
 {
-    buildFaceCache();
+    buildFaceCache(outdoorDecorationCollisionSet);
     buildDecorationColliderCache(outdoorDecorationCollisionSet);
     buildActorColliderCache(outdoorActorCollisionSet);
     buildSpriteObjectColliderCache(outdoorSpriteObjectCollisionSet);
@@ -3584,6 +3585,7 @@ OutdoorMoveState OutdoorMovementController::resolveOutdoorActorMove(
 void OutdoorMovementController::setHiddenDecorationEntities(const std::vector<bool> &hiddenEntities)
 {
     m_hiddenDecorationEntities = hiddenEntities;
+    applyHiddenDecorationMeshFaces(m_faces, m_firstDecorationMeshFace, m_hiddenDecorationEntities);
 }
 
 void OutdoorMovementController::setActorColliders(const std::vector<OutdoorActorCollision> &actorColliders)
@@ -3609,7 +3611,8 @@ void OutdoorMovementController::clampPositionToBounds(float bodyRadius, float &x
     y = std::clamp(y, minY, maxY);
 }
 
-void OutdoorMovementController::buildFaceCache()
+void OutdoorMovementController::buildFaceCache(
+    const std::optional<OutdoorDecorationCollisionSet> &outdoorDecorationCollisionSet)
 {
     m_faces.clear();
     m_faceIndexById.clear();
@@ -3637,6 +3640,20 @@ void OutdoorMovementController::buildFaceCache()
             m_faces.push_back(std::move(geometry));
             const uint64_t faceId =
                 (static_cast<uint64_t>(bModelIndex) << 32) | static_cast<uint32_t>(faceIndex);
+            m_faceIndexById[faceId] = m_faces.size() - 1;
+        }
+    }
+
+    // The decorations' collision meshes after the BModels' faces (their model indices are past every BModel's).
+    m_firstDecorationMeshFace = m_faces.size();
+
+    if (outdoorDecorationCollisionSet)
+    {
+        for (const OutdoorFaceGeometryData &geometry : outdoorDecorationCollisionSet->meshFaces)
+        {
+            m_faces.push_back(geometry);
+            const uint64_t faceId = (static_cast<uint64_t>(geometry.bModelIndex) << 32)
+                | static_cast<uint32_t>(geometry.faceIndex);
             m_faceIndexById[faceId] = m_faces.size() - 1;
         }
     }

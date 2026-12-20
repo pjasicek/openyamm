@@ -53,6 +53,9 @@ inline float outdoorWorldToGridYFloat(float y)
     return 64.0f - (y / static_cast<float>(OutdoorMapData::TerrainTileSize));
 }
 
+// The steepest floor the party walks without sliding off (a face's unit normal z): about 45 degrees.
+constexpr float OutdoorWalkableNormalZ = 0.70767211914f;
+
 struct OutdoorFaceGeometryData
 {
     size_t bModelIndex = 0;

@@ -3,6 +3,7 @@
 #include "game/outdoor/OutdoorSunlight.h"
 #include "game/outdoor/OutdoorGeometryUtils.h"
 #include "game/outdoor/OutdoorLightingData.h"
+#include "tests/TestTempPath.h"
 
 #include <fstream>
 
@@ -198,7 +199,7 @@ TEST_CASE("baked lighting settings validate input atomically and round trip thro
     }
     CHECK_FALSE(getBakedLightingSetting(settings, "not_a_setting"));
     CHECK_FALSE(setBakedLightingSetting(settings, "not_a_setting", "1", error));
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-baked-lighting-test.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-baked-lighting-test.ini");
     REQUIRE(saveGameSettings(path, settings, error));
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);
     REQUIRE(loaded);

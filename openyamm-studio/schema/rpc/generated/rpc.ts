@@ -951,6 +951,8 @@ export type ChecksJobResult = {
   coplanar: {
     pairs: number;
     as_original: number;
+    /** Outdoors: the pairs that models copied from a shipped map brought with them (left out when none). */
+    as_shipped?: number;
     new: number;
     /** The original matched against (empty: none). */
     original: string;
@@ -1357,6 +1359,8 @@ export type CheckAuditResult = {
   coplanar: {
     pairs: number;
     as_original: number;
+    /** Outdoors: the pairs that models copied from a shipped map brought with them (left out when none). */
+    as_shipped?: number;
     new: number;
     /** The original matched against (empty: none). */
     original: string;

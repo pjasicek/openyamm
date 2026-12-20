@@ -1,0 +1,32 @@
+id: example.bloodmoon_isle.round_trip
+title: Land on Bloodmoon Isle, enter the House of the Blood Moon, come back out and sail to Evenmorn
+world: mm7
+mode: faithful
+steps:
+  - new_game_flow: {start_map: bloodmoonisle.odm}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert: {map: bloodmoonisle.odm, party_position: {x: 0, y: 8704, radius: 128}}
+  - assert: {actor_count: {monster_id: 215, hostile: true, min: 2}}
+  - walk_to: {x: 0, y: 3584, z: 256, radius: 160, clear_hostiles: 1500, timeout_seconds: 90}
+  - walk_to: {x: 0, y: -1024, z: 416, radius: 128, clear_hostiles: 1500, timeout_seconds: 90}
+  - clear_hostiles: {radius: 2000}
+  - walk_to: {x: 1100, y: -1050, z: 448, radius: 128, timeout_seconds: 30}
+  - play_lua: {source: "loot_chest(8)"}
+  - walk_to: {x: 0, y: -1600, z: 480, radius: 96, timeout_seconds: 30}
+  - play_lua: {source: "click(1)"}
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoon.blv, party_position: {x: -2816, y: 0, radius: 128}}
+  - walk_to: {x: -2800, y: 0, z: 0, radius: 96}
+  - execute_event: {id: 5}
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoonisle.odm, party_position: {x: 0, y: -1024, radius: 160}}
+  - walk_to: {x: 5500, y: 2600, z: 224, radius: 160, clear_hostiles: 1500, timeout_seconds: 90}
+  - play_lua: {source: "loot_chest(7)"}
+  - walk_to: {x: 0, y: 8704, z: 128, radius: 160, clear_hostiles: 1500, timeout_seconds: 120}
+  - play_lua: {source: "click(5)"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: out09.odm, party_position: {x: 15616, y: 6390, radius: 192}}

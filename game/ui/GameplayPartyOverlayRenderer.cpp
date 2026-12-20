@@ -892,7 +892,8 @@ void renderJournalQuestMarkerPopup(
 
     if (pHouse != nullptr && !pHouse->name.empty())
     {
-        lines.push_back({Engine::localize(pHouse->name, "house"), TitleColor, false});
+        lines.push_back(
+            {Engine::localizeRecord(pHouse->name, "house", pHouse->id, "name", "house"), TitleColor, false});
     }
 
     for (const QuestMarkerHandIn &handIn : hover.pDoor->handIns)
@@ -903,13 +904,15 @@ void renderJournalQuestMarkerPopup(
 
         if (pNpc != nullptr && !pNpc->name.empty())
         {
-            lines.push_back({Engine::localize(pNpc->name), NameColor, first});
+            lines.push_back({Engine::localizeRecord(pNpc->name, "npc", pNpc->id, "name"), NameColor, first});
             first = false;
         }
 
         if (pQuest != nullptr)
         {
-            for (const std::string &line : context.wrapHudTextToWidth(*font, Engine::localize(pQuest->text), textWidth))
+            const std::string questText = Engine::localizeRecord(pQuest->text, "qbit", pQuest->qbitId, "text");
+
+            for (const std::string &line : context.wrapHudTextToWidth(*font, questText, textWidth))
             {
                 lines.push_back({line, QuestTextColor, first});
                 first = false;
@@ -1032,7 +1035,7 @@ void renderJournalMapTextFields(
         {
             // A door says which map it leads into, by the map's name.
             const std::string label = isTransitionJournalMapNote(pActiveNote->id)
-                ? Engine::localize(context.mapDisplayName(pActiveNote->text))
+                ? Engine::localizeMapName(context.mapDisplayName(pActiveNote->text), pActiveNote->text)
                 : pActiveNote->entrance ? Engine::localize(pActiveNote->text)
                                         : pActiveNote->text;
             context.renderLayoutLabel(*pNoteLayout, *noteResolved, label);
@@ -2801,7 +2804,7 @@ std::string resolveItemInspectTypeText(const InventoryItem *pItemState, const It
         && itemDefinition.unidentifiedName != "0"
         && itemDefinition.unidentifiedName != "N / A")
     {
-        return Engine::localize(itemDefinition.unidentifiedName);
+        return ItemRuntime::localizedUnidentifiedName(itemDefinition);
     }
 
     if (!itemDefinition.skillGroup.empty()
@@ -4842,12 +4845,14 @@ void GameplayPartyOverlayRenderer::renderJournalOverlay(GameplayScreenRuntime &c
         const std::vector<GameplayJournalMapPin> mapPins = gameplayJournalMapPins(
             pMapParty != nullptr ? &pMapParty->campaign() : nullptr,
             normalizedCurrentMapFileName,
-            context.knownMapEntrances());
+            context.knownMapEntrances(),
+            context.settingsSnapshot().entranceMarkers);
         const GameplayJournalMapPin *pActiveMapNote = activeJournalMapPin(mapPins, journalScreen);
 
         if (pMapTitleLayout != nullptr && mapTitleResolved && pWorldRuntime != nullptr)
         {
-            context.renderLayoutLabel(*pMapTitleLayout, *mapTitleResolved, Engine::localize(pWorldRuntime->mapName()));
+            context.renderLayoutLabel(*pMapTitleLayout, *mapTitleResolved,
+                Engine::localizeMapName(pWorldRuntime->mapName(), context.currentMapFileName()));
         }
 
         if (mapResolved)
@@ -6788,7 +6793,8 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
         }
         else
         {
-            itemDescription = Engine::localizeKnown(pItemDefinition->notes);
+            itemDescription = Engine::localizeKnownRecord(
+                pItemDefinition->notes, "item", pItemDefinition->itemId, "description");
         }
     }
     const std::string itemStatusText = showBrokenOnly
@@ -11847,15 +11853,16 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             {
                 continue;
             }
-            std::string portraitTextureName = npcPortraitTextureName(innMembers[innIndex].portraitPictureId);
+            std::optional<GameplayHudTextureHandle> portraitTexture =
+                context.gameplayUiRuntime().ensureHudTextureLoaded(
+                    npcPortraitTextureName(innMembers[innIndex].portraitPictureId));
 
-            if (portraitTextureName.empty())
+            // An adventurer with no NPC picture (a content mod's) shows its own face.
+            if (!portraitTexture)
             {
-                portraitTextureName = context.resolvePortraitTextureName(innMembers[innIndex].character);
+                portraitTexture = context.gameplayUiRuntime().ensureHudTextureLoaded(
+                    context.resolvePortraitTextureName(innMembers[innIndex].character));
             }
-
-            const std::optional<GameplayHudTextureHandle> portraitTexture =
-                context.gameplayUiRuntime().ensureHudTextureLoaded(portraitTextureName);
 
             if (portraitTexture.has_value())
             {

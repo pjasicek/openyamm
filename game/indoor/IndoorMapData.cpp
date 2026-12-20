@@ -550,6 +550,55 @@ std::vector<uint32_t> resolveIndoorLightReferenceIds(const IndoorMapData &indoor
     return {absoluteEventReferenceId(rawReferenceId)};
 }
 
+namespace
+{
+// Whether every reference between the map's records names a record the map has: the sectors' face, light and
+// decoration lists, the faces' rooms and the outlines. The game indexes its arrays with them, so a file that breaks
+// one is refused (a mod's map is a stranger's file). BSP links are left alone: only the map tools follow them.
+bool indoorReferencesInRange(const IndoorMapData &map)
+{
+    const auto within = [](const std::vector<uint16_t> &ids, size_t count)
+    {
+        return std::all_of(ids.begin(), ids.end(), [count](uint16_t id) { return id < count; });
+    };
+    for (const IndoorSector &sector : map.sectors)
+    {
+        for (const std::vector<uint16_t> *pFaceIds : {&sector.floorFaceIds, &sector.wallFaceIds, &sector.ceilingFaceIds,
+                 &sector.portalFaceIds, &sector.faceIds, &sector.nonBspFaceIds, &sector.cylinderFaceIds})
+        {
+            if (!within(*pFaceIds, map.faces.size()))
+            {
+                return false;
+            }
+        }
+
+        if (!within(sector.lightIds, map.lights.size()) || !within(sector.decorationIds, map.entities.size()))
+        {
+            return false;
+        }
+    }
+
+    for (const IndoorFace &face : map.faces)
+    {
+        if (face.roomNumber >= map.sectors.size() || face.roomBehindNumber >= map.sectors.size())
+        {
+            return false;
+        }
+    }
+
+    for (const IndoorOutline &outline : map.outlines)
+    {
+        if (outline.vertex1Id >= map.vertices.size() || outline.vertex2Id >= map.vertices.size()
+            || outline.face1Id >= map.faces.size() || outline.face2Id >= map.faces.size())
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+}
+
 std::optional<IndoorMapData> IndoorMapDataLoader::loadFromBytes(const std::vector<uint8_t> &bytes) const
 {
     const ByteReader reader(bytes);
@@ -1060,6 +1109,11 @@ std::optional<IndoorMapData> IndoorMapDataLoader::loadFromBytes(const std::vecto
         reader.readInt16(outlineOffset + 0x08, outline.z);
         reader.readUInt16(outlineOffset + 0x0a, outline.flags);
         indoorMapData.outlines.push_back(outline);
+    }
+
+    if (!indoorReferencesInRange(indoorMapData))
+    {
+        return std::nullopt;
     }
 
     return indoorMapData;

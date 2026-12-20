@@ -1,5 +1,7 @@
 #include "game/gameplay/SavePreviewImage.h"
 
+#include "engine/ImageAssetLoader.h"
+
 #include <algorithm>
 #include <cstddef>
 #include <cstdlib>
@@ -73,7 +75,9 @@ bool decodeBmpBytesToBgra(
     height = 0;
     pixels.clear();
 
-    if (bmpBytes.size() < 54 || bmpBytes[0] != 'B' || bmpBytes[1] != 'M')
+    // A save from elsewhere is untrusted: its declared size must be one the image decoders accept, which also keeps
+    // std::abs below defined and the row arithmetic from wrapping.
+    if (bmpBytes.size() < 54 || !Engine::bmpHeaderWithinLimits(bmpBytes))
     {
         return false;
     }

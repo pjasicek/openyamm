@@ -29,6 +29,7 @@
 #include "game/tables/MonsterTable.h"
 #include "tests/PartySpellTestHarness.h"
 #include "tests/RegressionGameData.h"
+#include "tests/TestTempPath.h"
 
 #include <cmath>
 #include <filesystem>
@@ -1658,7 +1659,7 @@ TEST_CASE("A Regenerating boss counts the party's damage with itself, and a save
     save.hasOutdoorRuntimeState = true;
     save.outdoorWorld.mapActors.push_back(actor);
     save.outdoorWorldStates[save.mapFileName] = save.outdoorWorld;
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_regenerating_hits.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_regenerating_hits.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error.c_str());
     const std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);
@@ -1902,7 +1903,7 @@ TEST_CASE("A summoned actor keeps its summoner across a save, indoors and outdoo
     save.outdoorWorldStates[save.mapFileName] = save.outdoorWorld;
     save.indoorSceneStates["6d19.blv"].mapDeltaData.emplace();
     save.indoorSceneStates["6d19.blv"].mapDeltaData->actors.push_back(indoorActor);
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_summoner.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_summoner.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error.c_str());
     const std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);

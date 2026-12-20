@@ -295,6 +295,11 @@
                 "type": "integer",
                 "minimum": 0
               },
+              "as_shipped": {
+                "description": "Outdoors: the pairs that models copied from a shipped map brought with them (left out when none).",
+                "type": "integer",
+                "minimum": 1
+              },
               "new": {
                 "type": "integer",
                 "minimum": 0

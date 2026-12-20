@@ -169,7 +169,7 @@ std::optional<SoloBarSelectorEntry> entryFor(GameplayScreenRuntime &context, con
         }
         entry.category = InventoryItemUseRuntime::scrollSpellId(*pItem) ? SoloBarSelectorTab::Scrolls
                                                                          : SoloBarSelectorTab::Potions;
-        entry.name = Engine::localize(pItem->name);
+        entry.name = Engine::localizeRecord(pItem->name, "item", pItem->itemId, "name");
         const size_t count = QuickItemSlots::countPartyItems(party, slot.item, bagCount(party));
         entry.detail = Engine::tr("{count} carried", {{"count", int64_t(count)}});
         entry.noneCarried = count == 0;
@@ -203,10 +203,11 @@ std::optional<SoloBarSelectorEntry> entryFor(GameplayScreenRuntime &context, con
         const ItemDefinition *pItem = pItemTable != nullptr && itemId != 0 ? pItemTable->get(itemId) : nullptr;
         entry.category = SoloBarSelectorTab::Actions;
         entry.name = swap ? Engine::tr("Swap weapon") : Engine::tr("Attack");
-        entry.detail = swap ? (pItem != nullptr ? Engine::tr("Draw {weapon} or put it away",
-                                                      {{"weapon", Engine::localize(pItem->name)}})
+        const std::string weaponName =
+            pItem != nullptr ? Engine::localizeRecord(pItem->name, "item", pItem->itemId, "name") : std::string();
+        entry.detail = swap ? (pItem != nullptr ? Engine::tr("Draw {weapon} or put it away", {{"weapon", weaponName}})
                                                 : std::string())
-                            : pItem != nullptr ? Engine::localize(pItem->name) : Engine::tr("Bare hands");
+                            : pItem != nullptr ? weaponName : Engine::tr("Bare hands");
         return entry;
     }
 

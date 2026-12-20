@@ -562,32 +562,12 @@ void GameplayInputController::handleStandardUiHotkeys(
         }
     }
 
-    // MMMerge's follower keys (NPCFollowers.lua:345-351): the follower panel, and a word with each of the first four
-    // followers; none in a world without followers (MM9).
+    // The follower panel stays on 0. GameplayScreenController handles the numbers shared with party selection.
     const Party *pFollowerParty = context.partyReadOnly();
-    if (gameplayIdle && pFollowerParty != nullptr && pFollowerParty->npcFollowersActive())
+    if (gameplayIdle && pFollowerParty != nullptr && pFollowerParty->npcFollowersActive()
+        && isActionNewlyPressed(context, KeyboardAction::FollowerPanel, config.pInputFrame, config.pKeyboardState))
     {
-        if (isActionNewlyPressed(context, KeyboardAction::FollowerPanel, config.pInputFrame, config.pKeyboardState))
-        {
-            context.toggleFollowerPanel();
-        }
-
-        constexpr std::array<KeyboardAction, 4> FollowerActions = {KeyboardAction::Follower1,
-            KeyboardAction::Follower2, KeyboardAction::Follower3, KeyboardAction::Follower4};
-
-        for (size_t follower = 0; follower < FollowerActions.size(); ++follower)
-        {
-            // The number 6 selects the sixth member while there is one (GameplayScreenController).
-            const InputBinding binding = context.settingsSnapshot().keyboard.binding(FollowerActions[follower]);
-            const bool selectsMember = pFollowerParty->members().size() > 5
-                && binding.kind == InputBindingKind::Keyboard && binding.scancode == SDL_SCANCODE_6;
-
-            if (!selectsMember
-                && isActionNewlyPressed(context, FollowerActions[follower], config.pInputFrame, config.pKeyboardState))
-            {
-                context.openFollowerNpcDialogueByIndex(follower);
-            }
-        }
+        context.toggleFollowerPanel();
     }
 
     // The potion radial's slots for the active member (GAPS.md H.6), in every world.

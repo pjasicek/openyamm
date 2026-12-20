@@ -34,6 +34,16 @@ class MainMenuScreen : public MenuDesignScreen
         std::function<bool(const GameSettings &, bool, std::string &)> applySettings;
         // Changes the options of the game in progress (the pause menu's Rules tab).
         std::function<bool(const RulesetOptions &, std::string &)> applyRuleset;
+        // The title menu's Mods screen (ModsScreen).
+        Action openMods;
+        // The mods refused at this start, counted on the Mods button.
+        size_t refusedModCount = 0;
+        // The mods folder changed since this start: the Mods button is marked, and Continue, New Game, Load Game
+        // and Multiplayer ask for a restart first (restartForMods) instead of playing with the mods of this start.
+        bool modsRestartPending = false;
+        Action restartForMods;
+        // The player's sentence for why the content mods refused the last load; empty otherwise.
+        std::function<std::string()> lastLoadRefusal;
     };
     // The ruleset of the game in progress; the pause menu of a game with a ruleset shows it in a Rules tab.
     struct CurrentGame
@@ -129,6 +139,8 @@ class MainMenuScreen : public MenuDesignScreen
     void revertDisplay();
     // The main menu's update notice, question and progress (packaging/UPDATER_PLAN.md 10).
     void drawUpdates();
+    // The Mods button's mark: a restart pending, else the count of refused mods.
+    void drawModsMark();
     void drawUpdateSettings(const std::string &prefix);
     void askAboutUpdates();
     void setUpdateCheck(const std::string &mode);

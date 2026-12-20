@@ -2823,7 +2823,7 @@ std::string GameplayHudOverlaySupport::itemSearchText(
             }
         };
 
-    add(Engine::localize(pDefinition->unidentifiedName));
+    add(ItemRuntime::localizedUnidentifiedName(*pDefinition));
     add(pDefinition->skillGroup);
     add(pDefinition->equipStat);
 

@@ -143,13 +143,7 @@ bool intersectTriangle(const std::array<float, 3> &origin, const std::array<floa
 // Stable per-placement variation from the map position, so a decoration looks the same every visit.
 float placementRandom(int x, int y, uint32_t salt)
 {
-    uint32_t hash = uint32_t(x) * 0x9e3779b1u ^ uint32_t(y) * 0x85ebca77u ^ salt * 0xc2b2ae3du;
-    hash ^= hash >> 15;
-    hash *= 0x2c1b3c6du;
-    hash ^= hash >> 12;
-    hash *= 0x297a2d39u;
-    hash ^= hash >> 15;
-    return float(hash & 0xffffffu) / float(0x1000000u);
+    return decorationPlacementRandom(x, y, salt);
 }
 
 // A rigid placement matrix (uniform scale) as a model transform.
@@ -366,21 +360,19 @@ Engine::ModelStaticPlacement DecorationModelSet::placementFor(const Binding &bin
     const DecorationBillboard &billboard, const std::optional<DecorationWallContact> &wall) const
 {
     const Engine::ModelBounds &bounds = binding.asset->staticBounds;
-    const float scale = binding.height / (bounds.max[1] - bounds.min[1]) * heightJitter(binding, billboard);
-    // Studio bakes solid model faces at the authored height. A fire or smoke sprite can be snapped to the terrain.
-    const int baseZ = binding.modelCollision ? billboard.authoredEmitterZ.value_or(billboard.z) : billboard.z;
-    const float z = float(baseZ) + binding.zOffset;
+    // Studio bakes solid model faces, and the map loader places a collision mesh, at the authored height. A fire or
+    // smoke sprite can be snapped to the terrain.
+    const int baseZ = binding.collision != DecorationModelCollision::Cylinder
+        ? billboard.authoredEmitterZ.value_or(billboard.z) : billboard.z;
     Engine::ModelStaticPlacement placement;
     if (wall)
     {
-        placement.matrix = wallMountedPlacement(*wall, bounds.min[2], z, scale);
+        const float scale = binding.ground.height / (bounds.max[1] - bounds.min[1]) * heightJitter(binding, billboard);
+        placement.matrix = wallMountedPlacement(*wall, bounds.min[2], float(baseZ) + binding.ground.zOffset, scale);
         return placement;
     }
-    const float yaw = (binding.randomYaw
-        ? placementRandom(billboard.x, billboard.y, 2) * 2.0f * std::numbers::pi_v<float>
-        : float(billboard.facing) * std::numbers::pi_v<float> / 180.0f) + binding.yawOffset;
-    placement.matrix = Engine::composeModelTransform(Engine::gltfModelPlacement(
-        {float(billboard.x), float(billboard.y), z}, yaw, scale));
+    placement.matrix = decorationGroundPlacement(binding.ground, bounds.max[1] - bounds.min[1], billboard.x,
+        billboard.y, float(baseZ), billboard.facing);
     return placement;
 }
 
@@ -405,14 +397,15 @@ std::optional<DecorationPortraitModel> DecorationModelSet::portraitModel(
         // A decoration placed at facing 0 shows its front a quarter turn from +X (a posed figure at facing 270 faces
         // +X in the world): a quarter turn back turns it to the portrait's camera.
         found = DecorationPortraitModel{binding.asset, binding.materialVariant,
-            binding.yawOffset - 0.5f * std::numbers::pi_v<float>, extent > 0.0f ? binding.height / extent : 1.0f};
+            binding.ground.yawOffset - 0.5f * std::numbers::pi_v<float>,
+            extent > 0.0f ? binding.ground.height / extent : 1.0f};
     }
     return found;
 }
 
 float DecorationModelSet::heightJitter(const Binding &binding, const DecorationBillboard &billboard)
 {
-    return 1.0f + binding.heightJitter * (2.0f * placementRandom(billboard.x, billboard.y, 1) - 1.0f);
+    return decorationHeightJitter(binding.ground, billboard.x, billboard.y);
 }
 
 void DecorationModelSet::place(size_t billboardIndex, const DecorationBillboard &billboard, uint32_t binding)
@@ -424,7 +417,7 @@ void DecorationModelSet::place(size_t billboardIndex, const DecorationBillboard 
     if (m_bindings[binding].mountWall)
     {
         const Binding &mounted = m_bindings[binding];
-        wall = m_wallFinder ? m_wallFinder(billboard, mounted.height * heightJitter(mounted, billboard))
+        wall = m_wallFinder ? m_wallFinder(billboard, mounted.ground.height * heightJitter(mounted, billboard))
             : std::nullopt;
         if (!wall && mounted.freeBinding >= 0)
         {
@@ -1060,18 +1053,12 @@ bool DecorationModelSet::load(const Engine::AssetFileSystem &assets, const std::
             }
             Binding binding;
             binding.asset = loaded.asset;
-            binding.height = entry["height"].as<float>();
-            binding.heightJitter = entry["height_jitter"].as<float>(0.0f);
-            const std::string yaw = entry["yaw"].as<std::string>("random");
-            if (yaw != "random" && yaw != "facing")
+            if (!decorationGroundPlacementOf(entry, binding.ground, error)
+                || !decorationModelCollisionOf(entry, binding.collision, error))
             {
-                error = "decoration model yaw must be random or facing: " + name;
+                error += ": " + name;
                 return false;
             }
-            binding.randomYaw = yaw == "random";
-            binding.yawOffset = entry["yaw_offset"].as<float>(0.0f);
-            binding.zOffset = entry["z_offset"].as<float>(0.0f);
-            binding.modelCollision = entry["collision"].as<std::string>("") == "model";
             const std::string mount = entry["mount"].as<std::string>("ground");
             if (mount != "ground" && mount != "wall")
             {
@@ -1128,9 +1115,7 @@ bool DecorationModelSet::load(const Engine::AssetFileSystem &assets, const std::
                 std::copy(pixels.begin(), pixels.end(), binding.lodPixels.begin());
             }
             const Engine::ModelBounds &bounds = binding.asset->staticBounds;
-            if (!bounds.valid || bounds.max[1] - bounds.min[1] <= 0.0f || !std::isfinite(binding.height)
-                || binding.height <= 0.0f || binding.heightJitter < 0.0f || binding.heightJitter >= 1.0f
-                || !std::isfinite(binding.yawOffset) || !std::isfinite(binding.zOffset))
+            if (!bounds.valid || bounds.max[1] - bounds.min[1] <= 0.0f)
             {
                 error = "invalid decoration model placement: " + name;
                 return false;

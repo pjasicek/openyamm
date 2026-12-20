@@ -1,0 +1,71 @@
+# A content mod that attaches a caravan route to the shipped stable 1 (house 452, Guild Caravans), which already rides
+# to transport locations 0, 2, 3 and 15 (house_rules.txt): fixtures/content_stable_full's fs_caravan is refused for want
+# of a free place (R1#4: location 0 is a real destination, never taken for an empty place), and over a week the stable
+# still offers all four of its rides on their days: 0 Alvar (Monday, Saturday), 2 Shadowspire (Thursday), 3 Garrote
+# Gorge and 15 the Arena (Sunday), and never the mod's.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_stable_full.yml --scenario-no-color
+id: mods.content_stable_full
+title: "Content mods: a route attached to the full stable 1 is refused; the stable keeps destinations 0, 2, 3 and 15"
+world: mm6
+mode: faithful
+tags: [mods, travel]
+mods:
+  fixture: fixtures/content_stable_full
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+  - advance_runtime: {seconds: 0.5}
+  - console:
+      line: mods
+      expect_contains: "fs_caravan: refused, fs_caravan tables/stable_routes.yml:3: stable_routes engine:stable/1 field
+        destinations: destinations has no free place left (it holds 4)"
+  - console: {line: mods, expect_not_contains: "fs_caravan 1.0.0: on"}
+  # Monday.
+  - lua_event: {source: "evt.EnterHouse(452)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 452, action_label_present: "2 days to Alvar for 8 gold"}}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Tuesday.
+  - advance_game_time: {days: 1}
+  - lua_event: {source: "evt.EnterHouse(452)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 452, action_label_present: "Sorry, come back another day"}}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Wednesday.
+  - advance_game_time: {days: 1}
+  - lua_event: {source: "evt.EnterHouse(452)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 452, action_label_present: "Sorry, come back another day"}}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Thursday.
+  - advance_game_time: {days: 1}
+  - lua_event: {source: "evt.EnterHouse(452)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 452, action_label_present: "2 days to Shadowspire for 8 gold"}}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Friday.
+  - advance_game_time: {days: 1}
+  - lua_event: {source: "evt.EnterHouse(452)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 452, action_label_present: "Sorry, come back another day"}}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Saturday.
+  - advance_game_time: {days: 1}
+  - lua_event: {source: "evt.EnterHouse(452)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 452, action_label_present: "2 days to Alvar for 8 gold"}}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Sunday.
+  - advance_game_time: {days: 1}
+  - lua_event: {source: "evt.EnterHouse(452)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 452, action_label_present: "2 days to Garrote Gorge for 8 gold"}}
+  - assert: {dialog: {active: true, source_id: 452, action_label_present: "5 days to Arena for 8 gold"}}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}

@@ -1,0 +1,3 @@
+# Signed bonuses: +5 Might and -2 melee attack while the ring is worn (profile fc_trader:item_effect/14101). Both show
+# on the character sheet (the console's `player sheet`).
+- {item_id: 14101, might: 5, melee_attack: -2}

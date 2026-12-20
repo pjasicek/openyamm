@@ -1,0 +1,489 @@
+#include "engine/AssetFileSystem.h"
+#include "engine/AssetScaleTier.h"
+#include "engine/ModFileRules.h"
+#include "game/content/ContentModManifest.h"
+#include "game/content/ContentModMapAdditions.h"
+#include "game/content/NamedMods.h"
+#include "game/content/RulesetDefinition.h"
+#include "game/data/GameDataLoader.h"
+#include "game/items/ItemGenerator.h"
+#include "game/items/ItemRuntime.h"
+#include "game/tables/ItemTable.h"
+#include "tests/ContentModsTestSupport.h"
+
+#include <doctest/doctest.h>
+
+#include <chrono>
+#include <filesystem>
+#include <optional>
+#include <random>
+#include <string>
+#include <utility>
+#include <vector>
+
+// The loader's wiring of content mods (devdocs/plans/modding_finish/REVIEW_ENGINE.md, WP3): mod items placed only and
+// of their mod's package, item_effects, kill credits on a mod's own map, the house rule check, additions to a required
+// mod's map (B3) and event clashes found at preflight (B15).
+namespace
+{
+using namespace OpenYAMM::Game;
+using namespace OpenYAMM::Tests;
+
+ContentModManifest loaderMod(
+    const std::string &id,
+    const std::string &extra,
+    const std::vector<std::pair<std::string, std::string>> &files = {})
+{
+    std::string error;
+    std::optional<ContentModManifest> manifest = parseContentModManifest("format: 2\nid: " + id + "\nname: Mod " + id
+        + "\nversion: \"1.0.0\"\napi: \"1.0\"\nsave_schema: 1\n" + extra, id, error);
+    REQUIRE_MESSAGE(manifest, error);
+
+    for (ContentModTableEntry &table : manifest->tables)
+    {
+        for (const auto &[path, text] : files)
+        {
+            table.text = path == table.path ? text : table.text;
+        }
+    }
+
+    for (ContentModMapEntry &map : manifest->maps)
+    {
+        for (const auto &[path, text] : files)
+        {
+            map.operationsText = path == map.operationsPath ? text : map.operationsText;
+        }
+    }
+
+    return *manifest;
+}
+
+std::string joined(const std::vector<std::string> &problems)
+{
+    std::string all;
+
+    for (const std::string &problem : problems)
+    {
+        all += problem + "\n";
+    }
+
+    return all;
+}
+
+// The problems of a preflight under Standard that is expected to fail.
+std::string refusal(const OpenYAMM::Engine::AssetFileSystem &assetFileSystem, const ContentModManifest &mod)
+{
+    GameDataLoader loader;
+    loader.setContentMods({mod});
+    std::vector<std::string> problems;
+    CHECK_FALSE(loader.preflightContentMods(assetFileSystem, standardRulesetDefinition(), AdventureScenario::Original,
+        problems));
+    return joined(problems);
+}
+
+const std::string ItemManifest =
+    "idRanges:\n"
+    "  items: {begin: 14001, end: 14099}\n"
+    "tables:\n"
+    "  - {table: items, append: tables/items.yml}\n";
+
+const std::string ItemRows =
+    "- {number: 14001, picture: item001, name: Blood Moon Relic, value: 5000, equip_stat: Ring, material: relic}\n"
+    "- {number: 14002, picture: item001, name: Blood Seal, value: 50, equip_stat: Misc, content_flags: QuestItem}\n";
+}
+
+TEST_CASE("content mod relic never rolls, and a mod item is its mod's package")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    AssetFileSystem assetFileSystem;
+    REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1, "mm7"));
+
+    GameDataLoader loader;
+    loader.setContentMods({loaderMod("isle", ItemManifest, {{"tables/items.yml", ItemRows}})});
+    REQUIRE(loader.loadCommonForGameplay(assetFileSystem));
+    const ItemTable &items = loader.getItemTable();
+    const ItemDefinition *pRelic = items.get(14001);
+    const ItemDefinition *pSeal = items.get(14002);
+    REQUIRE(pRelic != nullptr);
+    REQUIRE(pSeal != nullptr);
+
+    // Placed only: NoRandom is added, the mod's own flags are kept; the package is the mod's.
+    CHECK(pRelic->hasContentFlag("NoRandom"));
+    CHECK(ItemRuntime::isUniquelyGeneratedRareItem(*pRelic));
+    CHECK(pSeal->hasContentFlag("QuestItem"));
+    CHECK(pSeal->hasContentFlag("NoRandom"));
+    CHECK(pRelic->packageId == "isle");
+    CHECK(pSeal->packageId == "isle");
+    CHECK(items.get(1)->packageId == "engine");
+    // A save that holds one needs the mod at its save schema (collectRequiredContentPackages).
+    REQUIRE(loader.getLoadedContentPackageSchemas().contains("isle"));
+    CHECK(loader.getLoadedContentPackageSchemas().at("isle") == 1);
+
+    // A shipped artifact that random rare loot can give, as the control.
+    uint32_t shippedRelic = 0;
+
+    for (const ItemDefinition &entry : items.entries())
+    {
+        if (entry.itemId != 0 && entry.itemId < 14001 && ItemRuntime::isUniquelyGeneratedRareItem(entry)
+            && !entry.hasContentFlag("NoRandom") && entry.equipStat != "Implant" && entry.availableInWorld("mm7"))
+        {
+            shippedRelic = entry.itemId;
+            break;
+        }
+    }
+
+    REQUIRE(shippedRelic != 0);
+    ItemGenerationRequest request;
+    request.treasureLevel = 6;
+    request.mode = ItemGenerationMode::ChestLoot;
+    request.rareItemsOnly = true;
+    request.worldId = "mm7";
+    const auto rolls = [&](uint32_t itemId)
+    {
+        for (uint32_t seed = 0; seed < 200; ++seed)
+        {
+            std::mt19937 rng(seed);
+            const std::optional<InventoryItem> item = ItemGenerator::generateRandomInventoryItem(items,
+                loader.getStandardItemEnchantTable(), loader.getSpecialItemEnchantTable(), request, nullptr, rng,
+                [itemId](const ItemDefinition &entry) { return entry.itemId == itemId; });
+
+            if (item && item->objectDescriptionId == itemId)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    };
+
+    CHECK(rolls(shippedRelic));
+    CHECK_FALSE(rolls(14001));
+}
+
+TEST_CASE("content mod item_effects give signed bonuses to a mod's own item and refuse a foreign item")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    AssetFileSystem assetFileSystem;
+    REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1, "mm7"));
+    const std::string manifest = ItemManifest + "  - {table: item_effects, append: tables/effects.yml}\n";
+    const auto withEffects = [&](const std::string &effects)
+    {
+        return loaderMod("isle", manifest, {{"tables/items.yml", ItemRows}, {"tables/effects.yml", effects}});
+    };
+
+    GameDataLoader loader;
+    loader.setContentMods({withEffects(
+        "- {item_id: 14001, might: 5, luck: -3, armor_class: 2, fire_resistance: -10, skill_bonuses: \"Sword:2\"}\n")});
+    REQUIRE(loader.loadCommonForGameplay(assetFileSystem));
+    const ItemDefinition *pRelic = loader.getItemTable().get(14001);
+    REQUIRE(pRelic != nullptr);
+    CHECK(pRelic->effectProfile == "isle:item_effect/14001");
+    CHECK(pRelic->contentEffect.might == 5);
+    CHECK(pRelic->contentEffect.luck == -3);
+    CHECK(pRelic->contentEffect.armorClass == 2);
+    CHECK(pRelic->contentEffect.fireResistance == -10);
+    CHECK(pRelic->contentEffect.skillBonuses.size() == 1);
+    // The item without a row has no profile.
+    CHECK(loader.getItemTable().get(14002)->effectProfile.empty());
+
+    // A shipped item, and a number of the mod's range that it adds no item under.
+    CHECK(textContains(refusal(assetFileSystem, withEffects("- {item_id: 1, might: 5}\n")),
+        "item_effects 1: the item is not one the mod adds"));
+    CHECK(textContains(refusal(assetFileSystem, withEffects("- {item_id: 14050, might: 5}\n")),
+        "item_effects 14050: the item is not one the mod adds"));
+    // A skill bonus the game cannot read refuses the mod instead of failing the load silently.
+    CHECK(textContains(refusal(assetFileSystem, withEffects("- {item_id: 14001, skill_bonuses: \"Sword\"}\n")),
+        "item_effects: item 14001: invalid skill bonus token 'Sword'"));
+}
+
+TEST_CASE("content mod house type_index names an existing stock rule")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    AssetFileSystem assetFileSystem;
+    REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1, "mm7"));
+    const auto houseMod = [](const std::string &houses)
+    {
+        return loaderMod("isle", "idRanges:\n  houses: {begin: 2001, end: 2099}\n"
+            "tables:\n  - {table: houses, append: tables/houses.yml}\n", {{"tables/houses.yml", houses}});
+    };
+
+    // A weapon shop that reuses the first stock row, and a plain house: both pass.
+    GameDataLoader loader;
+    loader.setContentMods({houseMod("- {number: 2001, type: Weapon Shop, type_index: 1, name: Crimson Blades, "
+        "map: 1}\n- {number: 2002, type: House, name: Vela's Hut, map: 1}\n")});
+    std::vector<std::string> problems;
+    CHECK(loader.preflightContentMods(assetFileSystem, standardRulesetDefinition(), AdventureScenario::Original,
+        problems));
+    CHECK_MESSAGE(problems.empty(), joined(problems));
+
+    // A row that no section of its type has.
+    const std::string refused = refusal(assetFileSystem,
+        houseMod("- {number: 2001, type: Weapon Shop, type_index: 999, name: Crimson Blades, map: 1}\n"));
+    CHECK_MESSAGE(textContains(refused, "house 2001 (Weapon Shop): type_index 999 names no row of house_rules.txt's "
+        "Weapon shops Standart section"), refused);
+    CHECK(textContains(refusal(assetFileSystem,
+        houseMod("- {number: 2001, type: Training, type_index: 999, name: Crimson Hall, map: 1}\n")),
+        "Training halls section"));
+}
+
+TEST_CASE("content mod kill credit generated hook, and an entrance added to a required mod's new map gets its event")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    // The keep's scene file, which holds what other mods add to it (a map without one takes no additions).
+    const uint64_t tickCount = static_cast<uint64_t>(std::chrono::steady_clock::now().time_since_epoch().count());
+    const std::filesystem::path modsRoot =
+        std::filesystem::temp_directory_path() / ("openyamm_content_keep_" + std::to_string(tickCount));
+    writeContentModTestFile(modsRoot / "isle" / "maps" / "isle_keep.scene.yml", "");
+    InstalledContentOptions options;
+    options.modsRoot = modsRoot;
+    AssetFileSystem assetFileSystem;
+    REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1,
+        createUniformAssetScaleProfile(AssetScaleTier::X1), "mm7", options));
+    REQUIRE(assetFileSystem.setPrivateMods({{"isle", {"maps/isle_keep.scene.yml"}, {}}}));
+    const std::string ownerManifest =
+        "worlds: [mm7]\n"
+        "idRanges:\n"
+        "  qbits: {begin: 140001, end: 140099}\n"
+        "tables:\n"
+        "  - {table: map_stats, append: tables/maps.yml}\n"
+        "  - {table: bolster_maps, append: tables/bolster_maps.yml}\n"
+        "  - {table: kill_credits, append: tables/kills.yml}\n"
+        "maps:\n"
+        "  - {world: mm7, file: isle_keep.odm, kind: new}\n";
+    const std::string mapRow = "- number: 9701\n  world: mm7\n  file: isle_keep.odm\n  name: Isle Keep\n";
+    // Every new map belongs to a continent (its bolster_maps row).
+    const std::pair<std::string, std::string> continent = {"tables/bolster_maps.yml",
+        "- {number: 9701, continent: 2}\n"};
+    const ContentModManifest owner = loaderMod("isle", ownerManifest, {{"tables/maps.yml", mapRow}, continent,
+        {"tables/kills.yml", "- {map: isle_keep.odm, group: 5, set_qbits: [140010], clear_qbits: 140011}\n"}});
+    const ContentModManifest adder = loaderMod("port",
+        "worlds: [mm7]\nrequires:\n  - {mod: isle, version: \"1.0\"}\n"
+        "maps:\n  - {world: mm7, file: isle_keep.odm, kind: overlay, operations: maps/isle_keep.yml}\n",
+        {{"maps/isle_keep.yml", "- {id: keep_ship, add: entrance, decoration: SHP, at: [100, 200, 0], hint: Sail home, "
+            "to: {map: out09.odm, at: [0, 0, 0]}}\n"}});
+
+    GameDataLoader loader;
+    loader.setContentMods({owner, adder});
+    REQUIRE(loader.loadCommonForGameplay(assetFileSystem));
+    CHECK_MESSAGE(loader.contentModProblems().empty(), joined(loader.contentModProblems()));
+
+    // The entrance takes the first event of the band, the owner's credit the next: one band, no clash.
+    REQUIRE(loader.contentMapAdditions("isle_keep.odm").size() == 1);
+    CHECK(loader.contentMapAdditions("isle_keep.odm")[0].eventIds == std::vector<uint16_t>{62000});
+    const std::vector<ContentModKillCredit> &credits = loader.contentKillCredits("isle_keep.odm");
+    REQUIRE(credits.size() == 1);
+    CHECK(credits[0].mod == "isle");
+    CHECK(credits[0].eventId == 62001);
+    CHECK(credits[0].group == 5);
+    CHECK(credits[0].action.setQBits == std::vector<uint32_t>{140010});
+    CHECK(credits[0].action.clearQBits == std::vector<uint32_t>{140011});
+
+    // B3: the required mod's entrance and the owner's kill hook are the game's code for the map; the owner's own
+    // script is not in it: it runs after it, in the owner's mod Lua environment (contentModMapScriptChunks).
+    const MapStatsEntry *pKeep = loader.getMapStats().findByFileName("isle_keep.odm");
+    REQUIRE(pKeep != nullptr);
+    CHECK(pKeep->contentOwner == "isle");
+    std::string resolvedPath = "maps/isle_keep.lua";
+    const std::optional<std::string> script =
+        loader.composeMapLuaSource(assetFileSystem, *pKeep, std::string("-- the keep's own script\n"), resolvedPath);
+    REQUIRE(script);
+    CAPTURE(*script);
+    CHECK_FALSE(textContains(*script, "the keep's own script"));
+    CHECK(textContains(*script, "RegisterEvent(62000, _ModText(\"port\", \"map_addition:isle_keep/keep_ship.hint"));
+    CHECK(textContains(*script, "\"Sail home\"), function()"));
+    CHECK(textContains(*script, "RegisterMonsterKilledHook(62001, "));
+    CHECK(textContains(*script, "if context.group ~= 5 or not context.byParty then"));
+    CHECK(textContains(*script, "SetQBit(QBit(140010))"));
+    CHECK(textContains(*script, "ClearQBit(QBit(140011))"));
+
+    // A map without a script of its own still runs what the mods generate for it; a map nobody adds to gets nothing.
+    std::string noPath;
+    const std::optional<std::string> generatedOnly =
+        loader.composeMapLuaSource(assetFileSystem, *pKeep, std::nullopt, noPath);
+    REQUIRE(generatedOnly);
+    CHECK(textContains(*generatedOnly, "RegisterMonsterKilledHook(62001, "));
+    CHECK(noPath == "isle_keep.lua");
+    std::string otherPath;
+    CHECK_FALSE(loader.composeMapLuaSource(assetFileSystem, *loader.getMapStats().findByFileName("out09.odm"),
+        std::nullopt, otherPath));
+
+    // A kill credit for a map of the game is refused.
+    const ContentModManifest stranger = loaderMod("isle", ownerManifest, {{"tables/maps.yml", mapRow}, continent,
+        {"tables/kills.yml", "- {map: out09.odm, group: 5, set_qbits: [140010]}\n"}});
+    CHECK(textContains(refusal(assetFileSystem, stranger),
+        "kill_credits out09.odm group 5: the map is not one of the mod's own new maps"));
+    std::filesystem::remove_all(modsRoot);
+}
+
+TEST_CASE("content mod map script event in the mods' band is refused at preflight")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    const uint64_t tickCount = static_cast<uint64_t>(std::chrono::steady_clock::now().time_since_epoch().count());
+    const std::filesystem::path modsRoot =
+        std::filesystem::temp_directory_path() / ("openyamm_content_loader_" + std::to_string(tickCount));
+    const std::string manifest =
+        "worlds: [mm7]\n"
+        "idRanges:\n"
+        "  qbits: {begin: 140001, end: 140099}\n"
+        "tables:\n"
+        "  - {table: map_stats, append: tables/maps.yml}\n"
+        "  - {table: bolster_maps, append: tables/bolster_maps.yml}\n"
+        "  - {table: kill_credits, append: tables/kills.yml}\n"
+        "maps:\n"
+        "  - {world: mm7, file: isle_keep.odm, kind: new}\n";
+    const ContentModManifest mod = loaderMod("isle", manifest,
+        {{"tables/maps.yml", "- number: 9701\n  world: mm7\n  file: isle_keep.odm\n  name: Isle Keep\n"},
+            {"tables/bolster_maps.yml", "- {number: 9701, continent: 2}\n"},
+            {"tables/kills.yml", "- {map: isle_keep.odm, group: 5, set_qbits: [140010]}\n"}});
+
+    const auto preflight = [&](const std::string &ownScript, std::vector<std::string> &problems)
+    {
+        writeContentModTestFile(modsRoot / "isle" / "maps" / "isle_keep.lua", ownScript);
+        InstalledContentOptions options;
+        options.modsRoot = modsRoot;
+        AssetFileSystem assetFileSystem;
+        REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1,
+            createUniformAssetScaleProfile(AssetScaleTier::X1), "mm7", options));
+        REQUIRE(assetFileSystem.setPrivateMods({{"isle", {"maps/isle_keep.lua"}, {}}}));
+        GameDataLoader loader;
+        loader.setContentMods({mod});
+        return loader.preflightContentMods(assetFileSystem, standardRulesetDefinition(), AdventureScenario::Original,
+            problems);
+    };
+
+    // The credit takes event 62000; a script that keeps to its own events passes.
+    std::vector<std::string> problems;
+    CHECK(preflight("RegisterEvent(1, \"Gate\", function() end)\n", problems));
+    CHECK_MESSAGE(problems.empty(), joined(problems));
+
+    // The script's own event 62000 would stop the map's load in play: the selection is refused before it, by the mod
+    // and the map.
+    problems.clear();
+    CHECK_FALSE(preflight("RegisterEvent(62000, \"Gate\", function() end)\n", problems));
+    CHECK_MESSAGE(textContains(joined(problems), "isle isle_keep.odm: the map's own script has event 62000, which the "
+        "game gives the content mods' entrances and kill credits on this map"), joined(problems));
+
+    std::filesystem::remove_all(modsRoot);
+}
+
+TEST_CASE("content mod new map without its own continent is on its world's, and refused on an unknown one")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    const std::string mapRow = "- number: 9701\n  world: mm7\n  file: isle_keep.odm\n  name: Isle Keep\n";
+    const std::string head = "worlds: [mm7]\ntables:\n  - {table: map_stats, append: tables/maps.yml}\n";
+    const std::string keep = "maps:\n  - {world: mm7, file: isle_keep.odm, kind: new}\n";
+    const std::string bolster = "  - {table: bolster_maps, append: tables/bolster_maps.yml}\n";
+    struct Loaded
+    {
+        bool loaded = false;
+        std::string problems;
+        uint32_t continent = 0;
+        std::string deathMap;
+    };
+    const auto load = [&](const ContentModManifest &mod)
+    {
+        AssetFileSystem assetFileSystem;
+        REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1, "mm7"));
+        GameDataLoader loader;
+        loader.setContentMods({mod});
+        std::vector<std::string> problems;
+        Loaded result;
+        result.loaded = loader.preflightContentMods(assetFileSystem, standardRulesetDefinition(),
+            AdventureScenario::Original, problems) && loader.loadCommonForGameplay(assetFileSystem);
+        result.problems = joined(problems) + joined(loader.contentModProblems());
+
+        if (const MapStatsEntry *pKeep = loader.getMapStats().findByFileName("isle_keep.odm"))
+        {
+            result.continent = pKeep->mergedContinentId;
+            const MergedContinentSettingEntry *pContinent = loader.findMergedContinentSettingsForMap(*pKeep);
+            result.deathMap = pContinent != nullptr ? pContinent->deathMap1 : std::string();
+        }
+
+        return result;
+    };
+
+    // No row (as the releases packed before 2026-12-20 have none for their dungeons), or one on continent 0: the
+    // keep is on MM7's continent, that of the world's start map 7out01.odm, Antagarich (2), whose defeated wake on
+    // Emerald Island.
+    for (const ContentModManifest &mod : {loaderMod("isle", head + keep, {{"tables/maps.yml", mapRow}}),
+             loaderMod("isle", head + bolster + keep,
+                 {{"tables/maps.yml", mapRow}, {"tables/bolster_maps.yml", "- {number: 9701, continent: 0}\n"}})})
+    {
+        const Loaded derived = load(mod);
+        CHECK_MESSAGE(derived.loaded, derived.problems);
+        CHECK(derived.continent == 2);
+        CHECK(derived.deathMap == "7out01.odm");
+    }
+
+    // Its own row decides: Enroth (3).
+    const Loaded own = load(loaderMod("isle", head + bolster + keep,
+        {{"tables/maps.yml", mapRow}, {"tables/bolster_maps.yml", "- {number: 9701, continent: 3}\n"}}));
+    CHECK_MESSAGE(own.loaded, own.problems);
+    CHECK(own.continent == 3);
+
+    // A continent the game has no row for is refused.
+    const Loaded unknown = load(loaderMod("isle", head + bolster + keep,
+        {{"tables/maps.yml", mapRow}, {"tables/bolster_maps.yml", "- {number: 9701, continent: 77}\n"}}));
+    CHECK_FALSE(unknown.loaded);
+    CHECK_MESSAGE(textContains(unknown.problems, "isle: its new map isle_keep.odm is on continent 77, which "
+        "continent_settings has no row for"), unknown.problems);
+}
+
+TEST_CASE("content mod published Bloodmoon Isle 1.1.0 tables: the dungeon is on the isle's continent")
+{
+    // Releases 1.0.0 to 1.1.0 carry a bolster_maps row for the isle (9674, continent 2) and none for the dungeon
+    // (9673): the example's folder with that row taken out loads, and the dungeon is on Antagarich as the isle is.
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    const std::filesystem::path modsRoot = std::filesystem::temp_directory_path()
+        / ("openyamm_content_published_" + std::to_string(std::random_device{}()));
+    std::filesystem::create_directories(modsRoot);
+    std::filesystem::copy(sourceRoot / "examples" / "mods" / "bloodmoon_isle" / "mods" / "bloodmoon_isle",
+        modsRoot / "bloodmoon_isle", std::filesystem::copy_options::recursive);
+    writeContentModTestFile(modsRoot / "bloodmoon_isle" / "tables" / "bolster_maps.yml",
+        "- number: 9674\n  note: Bloodmoon Isle\n  continent: 2\n  summons: x\n  weather: x\n"
+        "  profs_max_rarity: 10\n");
+    writeContentModTestFile(modsRoot / "enabled.yml", "format: 1\nenabled: [bloodmoon_isle]\n");
+
+    const NamedModCatalog catalog = readNamedModCatalog(modsRoot);
+    const NamedModEntry *pEntry = catalog.find("bloodmoon_isle");
+    REQUIRE(pEntry != nullptr);
+    REQUIRE_MESSAGE(pEntry->contentManifest, pEntry->reason);
+    InstalledContentOptions options;
+    options.modsRoot = modsRoot;
+    AssetFileSystem assetFileSystem;
+    REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1,
+        createUniformAssetScaleProfile(AssetScaleTier::X1), "mm7", options));
+    // Its folder served as the game serves it (NamedModCatalog::privateRoots after the selection).
+    PrivateModRoot root;
+    root.id = "bloodmoon_isle";
+    root.files = declaredContentModFiles(*pEntry->contentManifest);
+    root.directories = {ContentModAssetFolder, std::string(ModAndroidOverlayFolder)};
+    REQUIRE(assetFileSystem.setPrivateMods({root}));
+    GameDataLoader loader;
+    loader.setContentMods({*pEntry->contentManifest});
+    std::vector<std::string> problems;
+    CHECK_MESSAGE(loader.preflightContentMods(assetFileSystem, standardRulesetDefinition(),
+        AdventureScenario::Original, problems), joined(problems));
+    REQUIRE(loader.loadCommonForGameplay(assetFileSystem));
+    CHECK_MESSAGE(loader.contentModProblems().empty(), joined(loader.contentModProblems()));
+
+    const MapStatsEntry *pIsle = loader.getMapStats().findByFileName("bloodmoonisle.odm");
+    const MapStatsEntry *pDungeon = loader.getMapStats().findByFileName("bloodmoon.blv");
+    REQUIRE(pIsle != nullptr);
+    REQUIRE(pDungeon != nullptr);
+    CHECK(pDungeon->mergedContinentId == pIsle->mergedContinentId);
+    CHECK(pDungeon->mergedContinentId == 2);
+    const MergedContinentSettingEntry *pContinent = loader.findMergedContinentSettingsForMap(*pDungeon);
+    REQUIRE(pContinent != nullptr);
+    CHECK(pContinent->deathMap1 == "7out01.odm");
+    // The dungeon has no row of its own: its monsters are not bolstered, as in those releases.
+    CHECK(loader.getMergedBolsterMapTable().findById(9673) == nullptr);
+    std::filesystem::remove_all(modsRoot);
+}

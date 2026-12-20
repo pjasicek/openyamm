@@ -1,0 +1,16 @@
+format: 0
+weather: {rain: true}
+daily_fog:
+  small: {chance: 15, weak_distance: 6144, strong_distance: 14336}
+fog_tint: [150, 96, 92]
+mist:
+  layer:
+    color_rgb: [140, 88, 88]
+    base_height: 40
+    falloff_height: 200
+    visibility: 14000
+    max_opacity: 0.18
+    noise: 0.4
+    noise_size: 1400
+    drift: [10, 4]
+sky_theme: ashen

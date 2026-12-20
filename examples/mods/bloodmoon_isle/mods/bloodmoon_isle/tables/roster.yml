@@ -1,0 +1,32 @@
+# Ysolde the moon hunter, who joins once Sister Vela's quest is done (hand_ins.yml, topic 61005). Her picture is her
+# portrait's number minus one (character_data.yml 7001); her items are the game's (a longbow, a saber, a leather vest).
+- number: 7001
+  name: Ysolde
+  class: Ranger
+  birth_year: 1138
+  picture: 7000
+  voice: 52
+  experience: 16000
+  level: 6
+  might: 16
+  intellect: 10
+  personality: 11
+  endurance: 15
+  speed: 18
+  accuracy: 22
+  luck: 12
+  skill_points: 4
+  bow_mastery: E
+  bow_level: 5
+  sword_mastery: B
+  sword_level: 3
+  leather_mastery: B
+  leather_level: 3
+  perception_mastery: B
+  perception_level: 4
+  item1: 845
+  item2: 804
+  item3: 85
+  blurb: >-
+    Ysolde has hunted the beasts of Bloodmoon Isle since the moon first rose red over it. With the cult's pact broken,
+    she is free to follow her bow wherever it leads.

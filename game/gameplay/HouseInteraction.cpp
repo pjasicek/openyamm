@@ -1068,7 +1068,8 @@ std::string selectedMemberLine(const Party *pParty)
 
 std::string houseWelcomeLine(const HouseEntry &houseEntry)
 {
-    return Engine::tr("Welcome to {house}", {{"house", Engine::localize(houseEntry.name, "house")}});
+    return Engine::tr("Welcome to {house}",
+                      {{"house", Engine::localizeRecord(houseEntry.name, "house", houseEntry.id, "name", "house")}});
 }
 
 HouseServiceType resolveHouseServiceType(const HouseEntry &houseEntry)

@@ -1,0 +1,3 @@
+- target: world.mm6.map.oute3
+  expect: {name: New Sorpigal}
+  set: {name: New Sorpigal and Saltwatch}

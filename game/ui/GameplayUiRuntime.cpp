@@ -1933,6 +1933,7 @@ void GameplayUiRuntime::releaseHudGpuResources(bool destroyBgfxResources)
     m_hudTextureHandles.clear();
     m_hudDrawTextures.clear();
     m_hudTextureIndexByName.clear();
+    m_missingPortraitFrames.clear();
     m_hudFontHandles.clear();
     m_hudTextureColorTextureHandles.clear();
     m_hudPaletteTextureHandle = BGFX_INVALID_HANDLE;
@@ -2931,7 +2932,7 @@ std::string GameplayUiRuntime::restingPortraitTextureName(const std::string &por
     return !ownArt.empty() ? ownArt : portraitTextureNameForPictureFrame(pictureId, 1);
 }
 
-std::string GameplayUiRuntime::resolvePortraitTextureName(const Character &character) const
+std::string GameplayUiRuntime::resolvePortraitTextureName(const Character &character)
 {
     if (character.portraitState == PortraitId::Eradicated)
     {
@@ -2956,12 +2957,25 @@ std::string GameplayUiRuntime::resolvePortraitTextureName(const Character &chara
     const PortraitFrameEntry *pFrame =
         m_pDataRepository->portraitFrameTable().getFrame(character.portraitState, character.portraitElapsedTicks);
 
-    if (pFrame != nullptr && pFrame->textureIndex > 0)
+    if (pFrame == nullptr || pFrame->textureIndex == 0)
     {
-        return portraitTextureNameForCharacterFrame(character, pFrame->textureIndex);
+        return character.portraitTextureName;
     }
 
-    return character.portraitTextureName;
+    const std::string frameName = portraitTextureNameForCharacterFrame(character, pFrame->textureIndex);
+
+    if (pFrame->textureIndex == 1 || !canUseBgfxResources())
+    {
+        return frameName;
+    }
+
+    if (!m_missingPortraitFrames.contains(frameName) && ensureHudTextureLoaded(frameName))
+    {
+        return frameName;
+    }
+
+    m_missingPortraitFrames.insert(frameName);
+    return portraitTextureNameForCharacterFrame(character, 1);
 }
 
 bool GameplayUiRuntime::triggerPortraitFxAnimation(
@@ -3203,6 +3217,7 @@ void GameplayUiRuntime::clearHudResources()
         m_hudTextureHandles.clear();
     m_hudDrawTextures.clear();
         m_hudTextureIndexByName.clear();
+        m_missingPortraitFrames.clear();
         m_dynamicHudTextureContentSignatures.clear();
         m_hudFontHandles.clear();
             m_hudTextureColorTextureHandles.clear();
@@ -3240,6 +3255,7 @@ void GameplayUiRuntime::clearHudResources()
     m_hudTextureHandles.clear();
     m_hudDrawTextures.clear();
     m_hudTextureIndexByName.clear();
+    m_missingPortraitFrames.clear();
     m_dynamicHudTextureContentSignatures.clear();
     m_hudFontHandles.clear();
     m_hudTextureColorTextureHandles.clear();

@@ -21,6 +21,25 @@ output/hesper_hive/root for worlds/hesper); the source still goes to assets_sour
 Install the unprocessed export: never copy a runtime copy back over a project export or a source.
 Installs are serialised (an exclusive lock on assets_source/.cook-cache/install.lock): several sessions may install
 at once, and concurrent cooks would race on the cook receipts.
+
+Content mods (format 2, devdocs/modding): --mod cooks a source GLB kept in the mod author's own folder (never in
+assets_source) into the mod's served assets, and writes nothing into assets_source or assets_dev:
+
+    tools/install_model.py --mod <mod folder> <source.glb> [--world mm7 | --engine | --world-items [--world mm9]]
+                           [--decoration] [--name <file name>]
+
+The cooked GLB goes to <mod folder>/assets/models/<name>.glb (a binding names it assets/models/<name>.glb) and every
+texture it uses to <mod folder>/assets/models/textures/, also those the game ships: a mod's model reads its textures
+only from its own folder. The other options choose the cook class of tools/cook/model_textures.yml, as for a shipped
+model: by default (or --world) a creature or attachment; --engine a shared engine model; --world-items a ground item;
+--decoration a decoration (the engine's, or with --world a world's own), which must also pass check_winding.py (0
+inverted closed parts). The cook runs the same geometry passes (hidden back faces culled unless the source's
+<name>.cook.yml sidecar says back_faces: keep). The source and its sidecar are copied (never changed) into the mod
+repository's git-ignored .cook/<id>/models/<class>/models/ (beside mods/, outside the mod folder), where
+tools/cook_mod.py finds them again, and the mod's models are cooked
+for both profiles (tools/cook_mod.py install_model): the desktop textures beside the GLB, the Android ones (ETC2/EAC)
+in <mod folder>/cooked/android/assets/models/textures/. Afterwards the mod's cook is verified (every texture a GLB
+names present in both profiles, no half cook), and textures none of its models uses any more are removed.
 """
 import argparse
 import fcntl
@@ -36,6 +55,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Models whose runtime copy is cooked: every model since the switch (2026-10-14). Each install cooks its model for
 # desktop; Android cooks only on demand (tools/cook_android.sh).
 COOKED_MODELS = ("*",)
+CHECK_WINDING = ROOT / "level_generation/decorations/mm8_3d/animated/scripts/check_winding.py"
 
 
 def copy_atomically(source, target):
@@ -65,23 +85,33 @@ def main():
     parser.add_argument("--cooker", type=Path,
                         help="the model texture cooker to cook with (tools/cook_models.py --cooker; default its own, "
                              "build/game/openyamm_model_texture_cook); Kore's lanes pass output/kore/bin's")
+    parser.add_argument("--mod", type=Path,
+                        help="a content mod's folder (with mod.yml): cook into <mod>/assets/models/ instead")
+    parser.add_argument("--decoration", action="store_true",
+                        help="--mod: a decoration (check_winding gate and the decorations' cook class)")
     args = parser.parse_args()
     if args.engine and (args.world or args.world_items):
         raise SystemExit("--engine excludes --world and --world-items")
     if args.view_model and (args.engine or args.world or args.world_items):
         raise SystemExit("--view-model excludes --engine, --world and --world-items")
+    if args.mod and (args.view_model or args.root):
+        raise SystemExit("--mod excludes --view-model and --root")
+    if args.decoration and (not args.mod or args.world_items):
+        raise SystemExit("--decoration needs --mod and excludes --world-items")
     model = args.model.resolve(strict=True)
     if model.suffix.lower() != ".glb":
         raise SystemExit(f"{model}: not a .glb")
     name = args.name or model.name
+    if Path(name).name != name or Path(name).suffix.lower() != ".glb":
+        raise SystemExit("--name must be a GLB filename, without directories")
+    if args.mod:
+        return install_mod_model(model, name, args)
     if fnmatch.fnmatch(name, "mm9_deco_*.glb"):
         if args.engine or args.world != "mm9" or args.world_items:
             raise SystemExit(f"{name}: MM9's decoration models are MM9 world content (only MM9 binds them); "
                              "use --world mm9")
     elif fnmatch.fnmatch(name, "mm*_deco_*.glb") and not args.engine:
         raise SystemExit(f"{name}: decoration models are engine content (any world binds them); use --engine")
-    if Path(name).name != name or Path(name).suffix.lower() != ".glb":
-        raise SystemExit("--name must be a GLB filename, without directories")
     if args.view_model:
         relative = Path("engine/view_model") / name
     else:
@@ -116,6 +146,39 @@ def install(model, source, runtime, relative, output_root=None, cooker=None):
     copy_atomically(source, runtime)
     subprocess.run([sys.executable, str(ROOT / "tools/model_backface_split.py"), str(runtime)], check=True)
     print(f"runtime copy (uncooked): {runtime if output_root else runtime.relative_to(ROOT)}")
+    return 0
+
+
+def mod_cook_class(args):
+    """The model class (tools/cook_mod.py MODEL_CLASSES, each a class of tools/cook/model_textures.yml) that a mod's
+    model cooks with: the class a shipped model installed with the same options gets."""
+    if args.decoration:
+        return "world_decoration" if args.world else "decoration"
+    if args.world_items:
+        return "world_item" if args.world else "item"
+    if args.engine:
+        return "engine"
+    return "creature"
+
+
+def install_mod_model(model, name, args):
+    mod = args.mod.resolve(strict=True)
+    if not (mod / "mod.yml").is_file():
+        raise SystemExit(f"{mod}: not a content mod folder (no mod.yml)")
+    for package_root in ("assets_source", "assets_dev"):
+        if mod.is_relative_to((ROOT / package_root).resolve()):
+            raise SystemExit(f"{mod}: a mod folder never lies in {package_root}")
+    models = mod / "assets" / "models"
+    if model.is_relative_to((ROOT / "assets_dev").resolve()) or model.is_relative_to(models) \
+            or model.is_relative_to(mod.parent.parent / ".cook"):
+        raise SystemExit("Install from the mod's source folder, not from an installed, cooked or staged copy")
+    if args.decoration:
+        result = subprocess.run([sys.executable, str(CHECK_WINDING), str(model)])
+        if result.returncode != 0:
+            raise SystemExit(f"{model.name}: inverted closed parts (check_winding.py); fix the source first")
+    import cook_mod
+
+    cook_mod.install_model(mod, model, name, mod_cook_class(args), args.cooker or cook_mod.DEFAULT_COOKER)
     return 0
 
 

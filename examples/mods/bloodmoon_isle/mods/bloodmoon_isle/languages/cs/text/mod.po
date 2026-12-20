@@ -1,0 +1,437 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+#: tables/maps.yml:5
+msgctxt "map:bloodmoonisle.name"
+msgid "Bloodmoon Isle"
+msgstr "Ostrov krvavého měsíce"
+
+#: tables/maps.yml:33
+msgctxt "map:bloodmoon.name"
+msgid "The House of the Blood Moon"
+msgstr "Dům krvavého měsíce"
+
+#: tables/quests.yml:3
+msgctxt "qbit:140001.text"
+msgid ""
+"Find the Blood Moon Seal in the treasury under the House of the Blood Moon on Bloodmoon Isle and bring it to Sister Vela in her hut on the isle."
+msgstr ""
+"Najděte Pečeť krvavého měsíce v pokladnici pod Domem krvavého měsíce na Ostrově krvavého měsíce a přineste ji sestře Vele do její chýše na ostrově."
+
+#: tables/quests.yml:8
+msgctxt "qbit:140002.text"
+msgid ""
+"You brought Sister Vela the Blood Moon Seal and broke the pact of the Blood Moon cult."
+msgstr ""
+"Přinesli jste sestře Vele Pečeť krvavého měsíce a zlomili smlouvu kultu krvavého měsíce."
+
+#: tables/quests.yml:11
+msgctxt "qbit:140010.text"
+msgid ""
+"You destroyed Abbot Corvin, the Revenant in the ossuary under the House of the Blood Moon."
+msgstr ""
+"Zničili jste opata Corvina, Zjevení v kostnici pod Domem krvavého měsíce."
+
+#: tables/items.yml:8
+msgctxt "item:14001.name"
+msgid "Moonsilver Blade"
+msgstr "Čepel z měsíčního stříbra"
+
+#: tables/items.yml:15
+msgctxt "item:14001.unidentified_name"
+msgid "Silvered Sword"
+msgstr "Postříbřený meč"
+
+#: tables/items.yml:19
+msgctxt "item:14001.description"
+msgid ""
+"Forged from the silver of a fallen moon idol, this blade is light in the hand and cold to the touch. Sister Vela gave it to those who broke the pact of the Blood Moon."
+msgstr ""
+"Tato čepel, ukovaná ze stříbra padlé měsíční modly, je lehká v ruce a studená na dotek. Sestra Vela ji darovala těm, kdo zlomili smlouvu krvavého měsíce."
+
+#: tables/items.yml:24
+msgctxt "item:14002.name"
+msgid "Blood Moon Seal"
+msgstr "Pečeť krvavého měsíce"
+
+#: tables/items.yml:28
+msgctxt "item:14002.unidentified_name"
+msgid "Seal"
+msgstr "Pečeť"
+
+#: tables/items.yml:30
+msgctxt "item:14002.description"
+msgid ""
+"Quest Item: A disc of red glass stamped with a weeping moon. It is warm, and it beats like a heart."
+msgstr ""
+"Úkolový předmět: Kotouč z rudého skla s vyraženým plačícím měsícem. Je teplý a tluče jako srdce."
+
+#: tables/houses.yml:7
+msgctxt "house:2001.name"
+msgid "Vela's Hut"
+msgstr "Velina chýše"
+
+#: tables/npcs.yml:4
+msgctxt "npc:7001.name"
+msgid "Sister Vela"
+msgstr "Sestra Vela"
+
+#: tables/npcs.yml:7
+msgctxt "npc:7001.title"
+msgid "Moon Seer"
+msgstr "Měsíční věštkyně"
+
+#: tables/npcs.yml:12
+msgctxt "npc:7002.name"
+msgid "Ysolde"
+msgstr "Ysolde"
+
+#: tables/npcs.yml:15
+msgctxt "npc:7002.title"
+msgid "Moon Hunter"
+msgstr "Měsíční lovkyně"
+
+#: tables/npc_texts.yml:2
+msgctxt "npc_text:61001.text"
+msgid ""
+"Every night the moon rises red over this isle, and every night the cult under the hill sings louder.\n"
+"They bound themselves to it with a pact, and the pact is sealed with a seal of red glass. Break it, and the moon\n"
+"is only a moon again."
+msgstr ""
+"Každou noc vychází nad tímto ostrovem rudý měsíc a každou noc zpívá kult pod kopcem hlasitěji.\n"
+"Spoutali se s ním smlouvou a ta je zpečetěna pečetí z rudého skla. Zlomte ji a měsíc\n"
+"bude zase jen měsícem."
+
+#: tables/npc_texts.yml:7
+msgctxt "npc_text:61004.text"
+msgid ""
+"I hunted what the red moon sends up from under the hill on Bloodmoon Isle. Ghouls, mostly. They do not stay dead.\n"
+"Sister Vela says the cult's seal keeps them coming. I came over for arrows; while the seal holds, I go back."
+msgstr ""
+"Lovila jsem na Ostrově krvavého měsíce to, co rudý měsíc vyhání zpod kopce. Většinou ghúly. Mrtví nezůstávají.\n"
+"Sestra Vela říká, že je sem přivádí pečeť kultu. Přišla jsem pro šípy; dokud pečeť drží, vracím se tam."
+
+#: tables/npc_topics.yml:4
+msgctxt "npc_topic:61001.title"
+msgid "The Blood Moon"
+msgstr "Krvavý měsíc"
+
+#: tables/npc_topics.yml:7
+msgctxt "npc_topic:61002.title"
+msgid "The cult"
+msgstr "Kult"
+
+#: tables/npc_topics.yml:10
+msgctxt "npc_topic:61003.title"
+msgid "The seal"
+msgstr "Pečeť"
+
+#: tables/npc_topics.yml:14
+msgctxt "npc_topic:61004.title"
+msgid "The hunt"
+msgstr "Lov"
+
+#: tables/npc_topics.yml:17
+msgctxt "npc_topic:61005.title"
+msgid "Join us"
+msgstr "Přidej se k nám"
+
+#: tables/hand_ins.yml:8
+msgctxt "hand_in:61002.text"
+msgid ""
+"The cult keeps its seal in the treasury at the bottom of their house, past the well and the library.\n"
+"Bring me the Blood Moon Seal and I will reward you with a blade of moonsilver."
+msgstr ""
+"Kult střeží svou pečeť v pokladnici na samém dně svého domu, za studnou a knihovnou.\n"
+"Přineste mi Pečeť krvavého měsíce a odměním vás čepelí z měsíčního stříbra."
+
+#: tables/hand_ins.yml:23
+msgctxt "hand_in:61003.text"
+msgid ""
+"The seal! Feel how it beats... no longer. The pact is broken.\n"
+"Take this blade, and my thanks."
+msgstr ""
+"Pečeť! Cítíte, jak tluče... už ne. Smlouva je zlomena.\n"
+"Vezměte si tuto čepel a mé díky."
+
+#: tables/hand_ins.yml:26
+msgctxt "hand_in:61003.not_ready_text"
+msgid ""
+"The seal lies in the treasury under the House of the Blood Moon. Bring it to me."
+msgstr "Pečeť leží v pokladnici pod Domem krvavého měsíce. Přineste mi ji."
+
+#: tables/hand_ins.yml:34
+msgctxt "hand_in:61005.text"
+msgid "The moon is only a moon again. My bow is yours."
+msgstr "Měsíc je zase jen měsícem. Můj luk je váš."
+
+#: tables/hand_ins.yml:35
+msgctxt "hand_in:61005.not_ready_text"
+msgid ""
+"Not while the moon is red. Break the cult's pact, and I will follow you anywhere."
+msgstr "Ne, dokud je měsíc rudý. Zlomte smlouvu kultu a půjdu s vámi kamkoli."
+
+#: tables/roster.yml:4
+msgctxt "roster:7001.name"
+msgid "Ysolde"
+msgstr "Ysolde"
+
+#: tables/roster.yml:30
+msgctxt "roster:7001.blurb"
+msgid ""
+"Ysolde has hunted the beasts of Bloodmoon Isle since the moon first rose red over it. With the cult's pact broken, she is free to follow her bow wherever it leads."
+msgstr ""
+"Ysolde loví bestie Ostrova krvavého měsíce od chvíle, kdy nad ním měsíc poprvé vyšel rudý. Teď, když je smlouva kultu zlomena, může jít, kamkoli ji její luk povede."
+
+#: tables/transport_locations.yml:12
+msgctxt "transport_location:900.name"
+msgid "Bloodmoon Isle"
+msgstr "Ostrov krvavého měsíce"
+
+#: tables/monster_stats.yml:4
+msgctxt "monster:20401.name"
+msgid "Blood Moon Ghast"
+msgstr "Děs krvavého měsíce"
+
+#: tables/monster_stats.yml:8
+msgctxt "monster:20402.name"
+msgid "Blood Moon Ghoul"
+msgstr "Ghúl krvavého měsíce"
+
+#: tables/monster_stats.yml:12
+msgctxt "monster:20403.name"
+msgid "Blood Moon Revenant"
+msgstr "Zjevení krvavého měsíce"
+
+#: tables/decorations.yml:5
+msgctxt "decoration:5001.hint"
+msgid "Altar of the Blood Moon"
+msgstr "Oltář krvavého měsíce"
+
+#: tables/decorations.yml:10
+msgctxt "decoration:5002.hint"
+msgid "Ruined arch"
+msgstr "Zřícený oblouk"
+
+#: tables/placed_monster_names.yml:4
+msgctxt "placed_name:2001.name"
+msgid "Abbot Corvin"
+msgstr "Opat Corvin"
+
+#: maps/out09.yml:4
+msgctxt "map_addition:out09/signal_brazier.hint"
+msgid "Light the signal brazier: a rowboat to Bloodmoon Isle"
+msgstr "Zapalte signální oheň: loďka na Ostrov krvavého měsíce"
+
+#: scripts/revenant.lua:15
+msgid "Abbot Corvin falls, and the red light in the ossuary fades."
+msgstr "Opat Corvin padl a rudé světlo v kostnici pohasíná."
+
+#: scripts/isle.lua:10
+msgid ""
+"The keel grinds onto the shingle. The oarsman will not look up at the red moon."
+msgstr "Kýl zaskřípe o oblázky. Veslař se na rudý měsíc nepodívá."
+
+#: maps/bloodmoonisle.lua:12 maps/bloodmoonisle.lua:7
+msgid "The House of the Blood Moon"
+msgstr "Dům krvavého měsíce"
+
+#: maps/bloodmoonisle.lua:15 maps/bloodmoonisle.lua:20
+msgid "Vela's Hut"
+msgstr "Velina chýše"
+
+#: maps/bloodmoonisle.lua:23
+msgid "Sail back to Evenmorn Island"
+msgstr "Odplout zpět na ostrov Evenmorn"
+
+#: maps/bloodmoonisle.lua:28
+msgid "Blood-stained altar"
+msgstr "Krví potřísněný oltář"
+
+#: maps/bloodmoonisle.lua:32
+msgid ""
+"The Blood Moon has marked you already. The stone is cold under your hand."
+msgstr "Krvavý měsíc tě už označil. Kámen je pod tvou dlaní studený."
+
+#: maps/bloodmoonisle.lua:37
+msgid ""
+"The stone drinks your blood. The Blood Moon's mark burns on your wrist: +5 Might."
+msgstr ""
+"Kámen pije tvou krev. Znamení krvavého měsíce ti pálí na zápěstí: Síla +5."
+
+#: maps/bloodmoonisle.lua:39
+msgid "You step back from the altar."
+msgstr "Ustoupíš od oltáře."
+
+#: maps/bloodmoonisle.lua:41
+msgid ""
+"The stone is wet and warm. Something was offered here tonight. Offer your own blood to the Blood Moon (Yes/No)?"
+msgstr ""
+"Kámen je vlhký a teplý. Dnes v noci tu někdo něco obětoval. Obětuješ krvavému měsíci vlastní krev (Ano/Ne)?"
+
+#: maps/bloodmoon.lua:120 maps/bloodmoon.lua:154 maps/bloodmoon.lua:46
+#: maps/bloodmoon.lua:76 maps/bloodmoon.lua:95 maps/bloodmoonisle.lua:48
+#: maps/bloodmoonisle.lua:53 maps/bloodmoonisle.lua:58
+msgid "Chest"
+msgstr "Truhla"
+
+#: maps/bloodmoonisle.lua:63
+msgid "South to the House of the Blood Moon"
+msgstr "Na jih k Domu krvavého měsíce"
+
+#: maps/bloodmoonisle.lua:66
+msgid "East to the camp"
+msgstr "Na východ k táboru"
+
+#: maps/bloodmoonisle.lua:69
+msgid "North to the pier"
+msgstr "Na sever k molu"
+
+#: maps/bloodmoonisle.lua:75
+msgid "A red moon hangs over the isle. Inland, a bell tolls under the hill."
+msgstr "Nad ostrovem visí rudý měsíc. Ve vnitrozemí pod kopcem vyzvání zvon."
+
+#: maps/bloodmoon.lua:8
+msgid ""
+"Two eyes watch the pool. Beyond them, something stirs beneath the floor."
+msgstr "Nad tůní bdí dvě oči. Za nimi se pod podlahou cosi hýbe."
+
+#: maps/bloodmoon.lua:12 maps/bloodmoon.lua:17 maps/bloodmoon.lua:23
+#: maps/bloodmoon.lua:34 maps/bloodmoon.lua:40
+msgid "Door"
+msgstr "Dveře"
+
+#: maps/bloodmoon.lua:29
+msgid "Return to Bloodmoon Isle"
+msgstr "Vrátit se na Ostrov krvavého měsíce"
+
+#: maps/bloodmoon.lua:51
+msgid "Return to the rim"
+msgstr "Vrátit se nahoru k okraji"
+
+#: maps/bloodmoon.lua:56
+msgid "Eye of Ash"
+msgstr "Oko popela"
+
+#: maps/bloodmoon.lua:102 maps/bloodmoon.lua:58
+msgid "The eye is closed."
+msgstr "Oko je zavřené."
+
+#: maps/bloodmoon.lua:67
+msgid "The Eye of Ash closes. A lock turns beyond the pool."
+msgstr "Oko popela se zavírá. Za tůní cvakl zámek."
+
+#: maps/bloodmoon.lua:71
+msgid "Seal of Ash"
+msgstr "Pečeť popela"
+
+#: maps/bloodmoon.lua:72
+msgid "The seal answers to the south chapel."
+msgstr "Pečeť odpovídá jižní kapli."
+
+#: maps/bloodmoon.lua:81
+msgid "Gate of the eclipse"
+msgstr "Brána zatmění"
+
+#: maps/bloodmoon.lua:83
+msgid "Close both eyes in the chapels west of the pool."
+msgstr "Zavřete obě oči v kaplích západně od tůně."
+
+#: maps/bloodmoon.lua:90
+msgid "Book of debts"
+msgstr "Kniha dluhů"
+
+#: maps/bloodmoon.lua:91
+msgid ""
+"Four novices, four beds. The fifth slept under the moon. We lowered his share into the well. Touch the spirit on the north wall to rise again. The rest is sealed behind the dormitory until the horned one dies and his altar is broken."
+msgstr ""
+"Čtyři novicové, čtyři lůžka. Pátý spal pod měsícem. Jeho podíl jsme spustili do studny. Dotkněte se ducha na severní stěně a vystoupáte zpět nahoru. Zbytek je zapečetěn za ložnicí, dokud rohatý nezemře a jeho oltář nebude rozbit."
+
+#: maps/bloodmoon.lua:100
+msgid "Eye of Rain"
+msgstr "Oko deště"
+
+#: maps/bloodmoon.lua:111
+msgid "The Eye of Rain closes. A lock turns beyond the pool."
+msgstr "Oko deště se zavírá. Za tůní cvakl zámek."
+
+#: maps/bloodmoon.lua:115
+msgid "Seal of Rain"
+msgstr "Pečeť deště"
+
+#: maps/bloodmoon.lua:116
+msgid "The seal answers to the north chapel."
+msgstr "Pečeť odpovídá severní kapli."
+
+#: maps/bloodmoon.lua:125
+msgid "Sealed stone"
+msgstr "Zapečetěný kámen"
+
+#: maps/bloodmoon.lua:126
+msgid "The horned one holds the tithe. Break his altar to release it."
+msgstr "Desátek střeží rohatý. Rozbijte jeho oltář a uvolníte ho."
+
+#: maps/bloodmoon.lua:130
+msgid "Drink from the chalice"
+msgstr "Napít se z kalicha"
+
+#: maps/bloodmoon.lua:133
+msgid "Only bitter dregs remain."
+msgstr "Zbyl jen hořký kal."
+
+#: maps/bloodmoon.lua:138
+msgid "The wine closes your wounds."
+msgstr "Víno vám zacelí rány."
+
+#: maps/bloodmoon.lua:150
+msgid "Break the pact at the high altar in the east."
+msgstr "Zlomte smlouvu u hlavního oltáře na východě."
+
+#: maps/bloodmoon.lua:170
+msgid "Fire leaps through the grate!"
+msgstr "Mřížemi vyšlehne oheň!"
+
+#: maps/bloodmoon.lua:174
+msgid "Inscription"
+msgstr "Nápis"
+
+#: maps/bloodmoon.lua:175
+msgid "You may drink once. A second mouthful belongs to the dead."
+msgstr "Napít se smíte jednou. Druhý doušek patří mrtvým."
+
+#: maps/bloodmoon.lua:179
+msgid "Break the pact"
+msgstr "Zlomit smlouvu"
+
+#: maps/bloodmoon.lua:184
+msgid "The horned one still lives."
+msgstr "Rohatý ještě žije."
+
+#: maps/bloodmoon.lua:194
+msgid "The moon goes dark. A hidden door opens south of the four beds."
+msgstr "Měsíc potemní. Jižně od čtyř lůžek se otevírají skryté dveře."
+
+#: maps/bloodmoon.lua:198
+msgid "The horned one"
+msgstr "Rohatý"
+
+#: maps/bloodmoon.lua:199
+msgid "The pact is carved into the altar beneath the skull."
+msgstr "Smlouva je vytesána do oltáře pod lebkou."
+
+#: maps/bloodmoon.lua:203
+msgid "Damper lever"
+msgstr "Páka klapky"
+
+#: maps/bloodmoon.lua:205
+msgid "The vent is shut."
+msgstr "Průduch je zavřený."
+
+#: maps/bloodmoon.lua:212
+msgid "The grate in the passage falls cold."
+msgstr "Mříž v chodbě vychladla."
+
+#~ msgid "The stone is wet and warm. Something was offered here tonight."
+#~ msgstr "Kámen je vlhký a teplý. Dnes v noci tu někdo něco obětoval."

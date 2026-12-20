@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenYAMM Mods page mockups</title>
+<meta name="claude:search" content="Review page for the OpenYAMM game's Mods screen mockups in the dark stone and brass menu style. Pick a screen and a state on the left to see the live 1600x900 mockup, open it full size, and read what it shows. Covers the Installed and Browse tabs, the install and update dialogs, and the load-game list with a save's mods.">
+<style>
+@font-face { font-family: Fondamento; src: url(assets/fonts/Fondamento-Regular.ttf); }
+:root { color-scheme: dark; --bg: #0b1112; --panel: #131c1b; --ink: #eadfc6; --muted: #a9b0a4; --gold: #d8bb7c; --edge: #3d453b; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; overflow-x: clip; }
+header { padding: 18px 24px 14px; border-bottom: 1px solid var(--edge); display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; }
+h1 { margin: 0; font: 34px/1.1 Fondamento, serif; color: #efe0bc; font-weight: normal; }
+header p { margin: 0; color: var(--muted); font-size: 14px; }
+main { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 22px; padding: 18px 24px 30px; max-width: 1700px; margin: auto; }
+nav h2 { margin: 14px 0 6px; font: 20px Fondamento, serif; color: var(--gold); font-weight: normal; }
+nav h2:first-child { margin-top: 0; }
+nav button { display: block; width: 100%; min-height: 40px; text-align: left; padding: 8px 12px; margin-bottom: 4px; border: 1px solid transparent;
+  background: none; color: #cfd2c4; font: 15px system-ui, sans-serif; cursor: pointer; }
+nav button:hover { background: #b8a25d16; color: #f2dfb0; }
+nav button[aria-current="true"] { border-color: #a28d5e; background: linear-gradient(90deg, #a18a4440, #87754c0b); box-shadow: inset 3px 0 #d1b274; color: #f5dfae; }
+nav button:focus-visible, a:focus-visible { outline: 2px solid #f0d7a2; outline-offset: 2px; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #04090b; border: 1px solid #5d5640; box-shadow: 0 12px 40px #0008; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; margin: 12px 0 4px; }
+.bar h2 { margin: 0; font: 26px Fondamento, serif; color: #efe0bc; font-weight: normal; }
+.bar a { color: #e3c98f; }
+#about { margin: 4px 0 0; max-width: 70ch; color: #d8d0bb; }
+.note { color: var(--muted); font-size: 14px; max-width: 80ch; }
+section { margin-top: 26px; }
+section h2 { font: 24px Fondamento, serif; color: var(--gold); font-weight: normal; margin: 0 0 8px; }
+.caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.caps a { display: block; color: #cfd2c4; font-size: 13px; text-decoration: none; }
+.caps img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--edge); margin-bottom: 4px; }
+.caps a:hover img { border-color: #d1b274; }
+ul.q { margin: 0; padding-left: 20px; max-width: 80ch; }
+ul.q li { margin-bottom: 6px; }
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav h2 { width: 100%; margin: 8px 0 2px; }
+  nav button { width: auto; flex: 1 1 140px; margin: 0; }
+  header { padding: 14px 12px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mods page mockups</h1>
+  <p>Carved Obsidian menus, revision 03 · 1600x900 canvas · the game's own menu art and fonts</p>
+</header>
+<main>
+  <nav id="nav" aria-label="Mockups and states"></nav>
+  <div>
+    <div class="frame"><iframe id="live" title="Live mockup"></iframe></div>
+    <div class="bar"><h2 id="label"></h2><a id="full" target="_blank" rel="noopener">Open full size</a><a id="cap" target="_blank" rel="noopener">Capture (PNG)</a></div>
+    <p id="about"></p>
+    <p class="note">Bloodmoon Isle is the real example mod (its listing text and pictures). Every other mod, author, like count,
+      comment and save is an invented sample; their pictures carry a SAMPLE tag. Likes are the GitHub likes on each mod's
+      page: the game shows them and downloads, and has no rating of its own.</p>
+    <section>
+      <h2>Questions for you</h2>
+      <ul class="q">
+        <li>Main menu: Mods shares the Settings row (Settings | Mods). The other choice is a third button in the
+          Credits | Quit row. Which?</li>
+        <li>The likes icon is drawn as a brass thumbs-up glyph, not the emoji, since the game fonts have none. A new glyph
+          image beside the star and diamond ones would be needed.</li>
+        <li>Touch: on a phone the menu canvas is about 0.46 dp per unit, so the 30x24 order arrows are tiny. Keep them
+          for desktop and let touch reorder with Move up and Move down buttons in the details?</li>
+      </ul>
+    </section>
+    <section>
+      <h2>All captures</h2>
+      <div class="caps" id="caps"></div>
+    </section>
+  </div>
+</main>
+<script src="mods.js"></script>
+<script>
+{
+  const screens = window.MODS_MOCKUP.SCREENS;
+  const order = ['menu', 'installed', 'browse', 'load'];
+  const nav = document.getElementById('nav');
+  const items = [];
+  nav.innerHTML = order.map(s => `<h2>${screens[s].title}</h2>` + Object.entries(screens[s].states).map(([k, v]) => {
+    items.push({ key: `${s}-${k}`, screen: s, state: k, label: v.label, about: v.about });
+    const short = v.label.replace(/^[^:]+: /, '');
+    return `<button data-key="${s}-${k}">${short[0].toUpperCase()}${short.slice(1)}</button>`;
+  }).join('')).join('');
+  document.getElementById('caps').innerHTML = items.map(i => `<a href="captures/${i.key}.png" target="_blank" rel="noopener">`
+    + `<img loading="lazy" src="captures/${i.key}.png" alt="">${i.label}</a>`).join('');
+  const live = document.getElementById('live');
+  const pick = key => {
+    const item = items.find(i => i.key === key) || items[0];
+    const url = `${item.screen}.html#${item.state}`;
+    if (!live.src.endsWith(url)) live.src = url;
+    document.getElementById('label').textContent = item.label;
+    document.getElementById('about').textContent = item.about;
+    document.getElementById('full').href = url;
+    document.getElementById('cap').href = `captures/${item.key}.png`;
+    for (const b of nav.querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.key === item.key ? 'true' : 'false');
+    if (location.hash.slice(1) !== item.key) history.replaceState(null, '', `#${item.key}`);
+  };
+  nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.key); });
+  addEventListener('hashchange', () => pick(location.hash.slice(1)));
+  addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const i = items.findIndex(x => x.key === location.hash.slice(1));
+    const next = items[Math.max(0, Math.min(items.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))];
+    pick(next.key); e.preventDefault();
+  });
+  pick(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

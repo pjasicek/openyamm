@@ -6,6 +6,7 @@
 
 #include "tests/HouseDialogueTestHarness.h"
 #include "tests/RegressionGameData.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -274,7 +275,7 @@ TEST_CASE("Generated mercenary recruits persist in event runtime saves")
     saveData.outdoorWorld.eventRuntimeState = state;
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_generated_mercenary_save_test.oys";
+        OpenYAMM::Tests::processTempPath("openyamm_generated_mercenary_save_test.oys");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 

@@ -1,0 +1,18 @@
+{
+  "world": "mm7",
+  "map": "bloodmoon.blv",
+  "units_per_texel": 10,
+  "page_size": 2048,
+  "samples": 48,
+  "bounces": 3,
+  "light_size": 30,
+  "direct_scale": 1.32,
+  "bounce_scale": 3.2,
+  "ambient_scale": 0.81,
+  "ambient_colour": [0.83, 0.9, 1.18],
+  "max_lighting": 2.6,
+  "rendered_limit": {"mean": 78, "ceiling": 0.88},
+  "emitters": [
+    {"textures": ["staingls"], "colour": [1.0, 0.26, 0.22], "strength": 0.45, "display": 1.8, "outward": false}
+  ]
+}

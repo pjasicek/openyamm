@@ -1,0 +1,1043 @@
+format_version: 1
+kind: indoor_scene
+source:
+  geometry_file: bloodmoon.blv
+environment:
+  sky_texture: ""
+  day_bits_raw: 0
+  map_extra_bits_raw: 0
+  ceiling: 1024
+  flags:
+    foggy: false
+    raining: false
+    snowing: false
+    underwater: false
+    no_terrain: false
+    always_dark: false
+    always_light: false
+    always_foggy: false
+    red_fog: false
+  fog:
+    weak_distance: 4096
+    strong_distance: 8192
+initial_state:
+  location:
+    respawn_count: 0
+    last_respawn_day: 0
+    reputation: 0
+    alert_status: 0
+  visible_outlines:
+    bitset_hex: "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  face_attribute_overrides: []
+  decoration_flags: []
+  actors:
+    - actor_index: 0
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 100
+      hostility_type: 0
+      monster_info_id: 215
+      monster_id: 600
+      radius: 74
+      height: 190
+      move_speed: 180
+      position:
+        x: 2640
+        y: 1872
+        z: 0
+      initial_yaw_units: 1536
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 7
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 1
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 100
+      hostility_type: 0
+      monster_info_id: 215
+      monster_id: 600
+      radius: 74
+      height: 190
+      move_speed: 180
+      position:
+        x: 3280
+        y: -2048
+        z: 0
+      initial_yaw_units: 1024
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 8
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 2
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 40
+      hostility_type: 0
+      monster_info_id: 398
+      monster_id: 200
+      radius: 65
+      height: 185
+      move_speed: 250
+      position:
+        x: 664
+        y: -1740
+        z: 0
+      initial_yaw_units: 1024
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 3
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 3
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 61
+      hostility_type: 0
+      monster_info_id: 421
+      monster_id: 336
+      radius: 72
+      height: 171
+      move_speed: 180
+      position:
+        x: -320
+        y: -224
+        z: -512
+      initial_yaw_units: 0
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 22
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 4
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 61
+      hostility_type: 0
+      monster_info_id: 399
+      monster_id: 336
+      radius: 70
+      height: 200
+      move_speed: 280
+      position:
+        x: 1576
+        y: 528
+        z: 160
+      initial_yaw_units: 1536
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 21
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 5
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 360
+      hostility_type: 0
+      monster_info_id: 220
+      monster_id: 1200
+      radius: 125
+      height: 200
+      move_speed: 200
+      position:
+        x: 2848
+        y: 192
+        z: 0
+      initial_yaw_units: 1024
+      leash_radius: 1600
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 13
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 61
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 6
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 61
+      hostility_type: 0
+      monster_info_id: 421
+      monster_id: 336
+      radius: 72
+      height: 171
+      move_speed: 180
+      position:
+        x: 320
+        y: 192
+        z: -512
+      initial_yaw_units: 1024
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 22
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 7
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 61
+      hostility_type: 0
+      monster_info_id: 399
+      monster_id: 336
+      radius: 70
+      height: 200
+      move_speed: 280
+      position:
+        x: 1576
+        y: -528
+        z: 160
+      initial_yaw_units: 512
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 21
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 8
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 40
+      hostility_type: 0
+      monster_info_id: 214
+      monster_id: 200
+      radius: 74
+      height: 190
+      move_speed: 160
+      position:
+        x: -1400
+        y: 1368
+        z: 0
+      initial_yaw_units: 1536
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 14
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 9
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 61
+      hostility_type: 0
+      monster_info_id: 399
+      monster_id: 336
+      radius: 70
+      height: 200
+      move_speed: 280
+      position:
+        x: 3024
+        y: -192
+        z: 0
+      initial_yaw_units: 1024
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 13
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 10
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 61
+      hostility_type: 0
+      monster_info_id: 399
+      monster_id: 336
+      radius: 70
+      height: 200
+      move_speed: 280
+      position:
+        x: 3024
+        y: 576
+        z: 0
+      initial_yaw_units: 1024
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 13
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 11
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 100
+      hostility_type: 0
+      monster_info_id: 215
+      monster_id: 600
+      radius: 74
+      height: 190
+      move_speed: 180
+      position:
+        x: 352
+        y: 1936
+        z: 0
+      initial_yaw_units: 1536
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 9
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 12
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 40
+      hostility_type: 0
+      monster_info_id: 214
+      monster_id: 200
+      radius: 74
+      height: 190
+      move_speed: 160
+      position:
+        x: -1400
+        y: -1368
+        z: 0
+      initial_yaw_units: 512
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 17
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 13
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 40
+      hostility_type: 0
+      monster_info_id: 398
+      monster_id: 200
+      radius: 65
+      height: 185
+      move_speed: 250
+      position:
+        x: -664
+        y: -1740
+        z: 0
+      initial_yaw_units: 0
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 23
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+  sprite_objects:
+    - sprite_object_index: 0
+      sprite_id: 45
+      object_description_id: 41
+      position:
+        x: 3656
+        y: -2144
+        z: 0
+      velocity:
+        x: 0
+        y: 0
+        z: 0
+      yaw_angle: 0
+      sound_id: 0
+      attributes: 0
+      sector_id: 8
+      time_since_created: 0
+      temporary_lifetime: 0
+      glow_radius_multiplier: 0
+      spell_id: 0
+      spell_level: 0
+      spell_skill: 0
+      field54: 0
+      spell_caster_pid: 0
+      spell_target_pid: 0
+      lod_distance: 0
+      spell_caster_ability: 0
+      initial_position:
+        x: 3656
+        y: -2144
+        z: 0
+      raw_containing_item_hex: CB0000000000000000000000000000000000000000000000000000000000000000000000
+    - sprite_object_index: 1
+      sprite_id: 154
+      object_description_id: 148
+      position:
+        x: -472
+        y: -2456
+        z: 0
+      velocity:
+        x: 0
+        y: 0
+        z: 0
+      yaw_angle: 0
+      sound_id: 0
+      attributes: 0
+      sector_id: 19
+      time_since_created: 0
+      temporary_lifetime: 0
+      glow_radius_multiplier: 0
+      spell_id: 0
+      spell_level: 0
+      spell_skill: 0
+      field54: 0
+      spell_caster_pid: 0
+      spell_target_pid: 0
+      lod_distance: 0
+      spell_caster_ability: 0
+      initial_position:
+        x: -472
+        y: -2456
+        z: 0
+      raw_containing_item_hex: B70000000000000000000000000000000000000000000000000000000000000000000000
+    - sprite_object_index: 2
+      sprite_id: 155
+      object_description_id: 149
+      position:
+        x: -272
+        y: -2456
+        z: 0
+      velocity:
+        x: 0
+        y: 0
+        z: 0
+      yaw_angle: 0
+      sound_id: 0
+      attributes: 0
+      sector_id: 19
+      time_since_created: 0
+      temporary_lifetime: 0
+      glow_radius_multiplier: 0
+      spell_id: 0
+      spell_level: 0
+      spell_skill: 0
+      field54: 0
+      spell_caster_pid: 0
+      spell_target_pid: 0
+      lod_distance: 0
+      spell_caster_ability: 0
+      initial_position:
+        x: -272
+        y: -2456
+        z: 0
+      raw_containing_item_hex: B80000000000000000000000000000000000000000000000000000000000000000000000
+    - sprite_object_index: 3
+      sprite_id: 156
+      object_description_id: 150
+      position:
+        x: 272
+        y: -2456
+        z: 0
+      velocity:
+        x: 0
+        y: 0
+        z: 0
+      yaw_angle: 0
+      sound_id: 0
+      attributes: 0
+      sector_id: 19
+      time_since_created: 0
+      temporary_lifetime: 0
+      glow_radius_multiplier: 0
+      spell_id: 0
+      spell_level: 0
+      spell_skill: 0
+      field54: 0
+      spell_caster_pid: 0
+      spell_target_pid: 0
+      lod_distance: 0
+      spell_caster_ability: 0
+      initial_position:
+        x: 272
+        y: -2456
+        z: 0
+      raw_containing_item_hex: B90000000000000000000000000000000000000000000000000000000000000000000000
+    - sprite_object_index: 4
+      sprite_id: 154
+      object_description_id: 148
+      position:
+        x: 472
+        y: -2456
+        z: 0
+      velocity:
+        x: 0
+        y: 0
+        z: 0
+      yaw_angle: 0
+      sound_id: 0
+      attributes: 0
+      sector_id: 19
+      time_since_created: 0
+      temporary_lifetime: 0
+      glow_radius_multiplier: 0
+      spell_id: 0
+      spell_level: 0
+      spell_skill: 0
+      field54: 0
+      spell_caster_pid: 0
+      spell_target_pid: 0
+      lod_distance: 0
+      spell_caster_ability: 0
+      initial_position:
+        x: 472
+        y: -2456
+        z: 0
+      raw_containing_item_hex: B70000000000000000000000000000000000000000000000000000000000000000000000
+  chests: []
+  doors:
+    - door_index: 0
+      legacy_attributes: 0
+      door_id: 1
+      time_since_triggered_ms: 0
+      direction: [0, 0, -65536]
+      move_length: 352
+      open_speed: 192
+      close_speed: 192
+      state: 2
+      vertex_ids: [3184, 3185, 3186, 3187, 3188, 3189, 3190, 3191]
+      face_ids: [2281, 2282]
+      sector_ids: [12]
+      delta_us: [0, 0]
+      delta_vs: [0, 0]
+      x_offsets: [-1112, -1112, -1112, -1112, -1096, -1096, -1096, -1096]
+      y_offsets: [192, -192, -192, 192, 192, -192, -192, 192]
+      z_offsets: [352, 352, 704, 704, 704, 704, 352, 352]
+      mover:
+        bodies: reverse
+    - door_index: 1
+      legacy_attributes: 0
+      door_id: 2
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3192, 3193, 3194, 3195, 3196, 3197, 3198, 3199, 3200, 3201, 3202, 3203, 3204, 3205, 3206, 3207]
+      face_ids: [2283, 2284, 2285, 2286, 2287]
+      sector_ids: [1, 2]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [152, 0, 0, 152, 152, 0, 0, 152, 2, 2, 2, 2, 150, 150, 150, 150]
+      y_offsets: [-1000, -1000, -1000, -1000, -1016, -1016, -1016, -1016, -1000, -1016, -1016, -1000, -1000, -1016, -1016, -1000]
+      z_offsets: [0, 0, 304, 304, 304, 304, 0, 0, 0, 0, 302, 302, 302, 302, 0, 0]
+      mover:
+        rotation:
+          pivot: [152, -1008, 0]
+          axis: [0, 0, 1]
+          open_degrees: -90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 2
+      legacy_attributes: 0
+      door_id: 3
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3208, 3209, 3210, 3211, 3212, 3213, 3214, 3215, 3216, 3217, 3218, 3219, 3220, 3221, 3222, 3223]
+      face_ids: [2288, 2289, 2290, 2291, 2292]
+      sector_ids: [1, 2]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [0, -152, -152, 0, 0, -152, -152, 0, -150, -150, -150, -150, -2, -2, -2, -2]
+      y_offsets: [-1000, -1000, -1000, -1000, -1016, -1016, -1016, -1016, -1000, -1016, -1016, -1000, -1000, -1016, -1016, -1000]
+      z_offsets: [0, 0, 304, 304, 304, 304, 0, 0, 0, 0, 302, 302, 302, 302, 0, 0]
+      mover:
+        rotation:
+          pivot: [-152, -1008, 0]
+          axis: [0, 0, 1]
+          open_degrees: 90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 3
+      legacy_attributes: 0
+      door_id: 4
+      time_since_triggered_ms: 0
+      direction: [0, 0, -65536]
+      move_length: 352
+      open_speed: 192
+      close_speed: 192
+      state: 2
+      vertex_ids: [3224, 3225, 3226, 3227, 3228, 3229, 3230, 3231]
+      face_ids: [2293, 2294]
+      sector_ids: [1]
+      delta_us: [0, 0]
+      delta_vs: [0, 0]
+      x_offsets: [1096, 1096, 1096, 1096, 1112, 1112, 1112, 1112]
+      y_offsets: [192, -192, -192, 192, 192, -192, -192, 192]
+      z_offsets: [512, 512, 864, 864, 864, 864, 512, 512]
+      mover:
+        bodies: reverse
+    - door_index: 4
+      legacy_attributes: 0
+      door_id: 5
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3232, 3233, 3234, 3235, 3236, 3237, 3238, 3239, 3240, 3241, 3242, 3243, 3244, 3245, 3246, 3247]
+      face_ids: [2295, 2296, 2297, 2298, 2299]
+      sector_ids: [5, 7]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [1896, 1896, 1896, 1896, 1912, 1912, 1912, 1912, 1896, 1912, 1912, 1896, 1896, 1912, 1912, 1896]
+      y_offsets: [2096, 1952, 1952, 2096, 2096, 1952, 1952, 2096, 1954, 1954, 1954, 1954, 2094, 2094, 2094, 2094]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [1904, 2096, 0]
+          axis: [0, 0, 1]
+          open_degrees: -90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 5
+      legacy_attributes: 0
+      door_id: 6
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3248, 3249, 3250, 3251, 3252, 3253, 3254, 3255, 3256, 3257, 3258, 3259, 3260, 3261, 3262, 3263]
+      face_ids: [2300, 2301, 2302, 2303, 2304]
+      sector_ids: [5, 7]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [1896, 1896, 1896, 1896, 1912, 1912, 1912, 1912, 1896, 1912, 1912, 1896, 1896, 1912, 1912, 1896]
+      y_offsets: [1952, 1808, 1808, 1952, 1952, 1808, 1808, 1952, 1810, 1810, 1810, 1810, 1950, 1950, 1950, 1950]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [1904, 1808, 0]
+          axis: [0, 0, 1]
+          open_degrees: 90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 6
+      legacy_attributes: 0
+      door_id: 7
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3264, 3265, 3266, 3267, 3268, 3269, 3270, 3271, 3272, 3273, 3274, 3275, 3276, 3277, 3278, 3279]
+      face_ids: [2305, 2306, 2307, 2308, 2309]
+      sector_ids: [1, 9]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [-144, 0, 0, -144, -144, 0, 0, -144, -2, -2, -2, -2, -142, -142, -142, -142]
+      y_offsets: [1000, 1000, 1000, 1000, 1016, 1016, 1016, 1016, 1000, 1016, 1016, 1000, 1000, 1016, 1016, 1000]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [-144, 1008, 0]
+          axis: [0, 0, 1]
+          open_degrees: -90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 7
+      legacy_attributes: 0
+      door_id: 8
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3280, 3281, 3282, 3283, 3284, 3285, 3286, 3287, 3288, 3289, 3290, 3291, 3292, 3293, 3294, 3295]
+      face_ids: [2310, 2311, 2312, 2313, 2314]
+      sector_ids: [1, 9]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [0, 144, 144, 0, 0, 144, 144, 0, 142, 142, 142, 142, 2, 2, 2, 2]
+      y_offsets: [1000, 1000, 1000, 1000, 1016, 1016, 1016, 1016, 1000, 1016, 1016, 1000, 1000, 1016, 1016, 1000]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [144, 1008, 0]
+          axis: [0, 0, 1]
+          open_degrees: 90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 8
+      legacy_attributes: 0
+      door_id: 9
+      time_since_triggered_ms: 0
+      direction: [0, 0, -65536]
+      move_length: 322
+      open_speed: 192
+      close_speed: 192
+      state: 2
+      vertex_ids: [3296, 3297, 3298, 3299, 3300, 3301, 3302, 3303, 3304, 3305, 3306, 3307]
+      face_ids: [2315, 2316, 2317]
+      sector_ids: [2]
+      delta_us: [176, 176, 176]
+      delta_vs: [642, 642, -2152]
+      x_offsets: [176, -176, -176, 176, 176, -176, -176, 176, -176, 176, 176, -176]
+      y_offsets: [-2152, -2152, -2152, -2152, -2168, -2168, -2168, -2168, -2152, -2152, -2168, -2168]
+      z_offsets: [322, 322, 642, 642, 642, 642, 322, 322, 324, 324, 324, 324]
+      mover:
+        bodies: reverse
+    - door_index: 9
+      legacy_attributes: 0
+      door_id: 10
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3308, 3309, 3310, 3311, 3312, 3313, 3314, 3315, 3316, 3317, 3318, 3319, 3320, 3321, 3322, 3323]
+      face_ids: [2318, 2319, 2320, 2321, 2322]
+      sector_ids: [10, 20]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [1896, 1896, 1896, 1896, 1912, 1912, 1912, 1912, 1896, 1912, 1912, 1896, 1896, 1912, 1912, 1896]
+      y_offsets: [-1808, -1952, -1952, -1808, -1808, -1952, -1952, -1808, -1950, -1950, -1950, -1950, -1810, -1810, -1810, -1810]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [1904, -1808, 0]
+          axis: [0, 0, 1]
+          open_degrees: -90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 10
+      legacy_attributes: 0
+      door_id: 11
+      time_since_triggered_ms: 0
+      direction: [0, 0, 0]
+      move_length: 900
+      open_speed: 900
+      close_speed: 900
+      state: 2
+      vertex_ids: [3324, 3325, 3326, 3327, 3328, 3329, 3330, 3331, 3332, 3333, 3334, 3335, 3336, 3337, 3338, 3339]
+      face_ids: [2323, 2324, 2325, 2326, 2327]
+      sector_ids: [10, 20]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [1896, 1896, 1896, 1896, 1912, 1912, 1912, 1912, 1896, 1912, 1912, 1896, 1896, 1912, 1912, 1896]
+      y_offsets: [-1952, -2096, -2096, -1952, -1952, -2096, -2096, -1952, -2094, -2094, -2094, -2094, -1954, -1954, -1954, -1954]
+      z_offsets: [0, 0, 288, 288, 288, 288, 0, 0, 0, 0, 286, 286, 286, 286, 0, 0]
+      mover:
+        rotation:
+          pivot: [1904, -2096, 0]
+          axis: [0, 0, 1]
+          open_degrees: 90
+          open_away: true
+        easing: sine
+        bodies: reverse
+    - door_index: 11
+      legacy_attributes: 0
+      door_id: 12
+      time_since_triggered_ms: 0
+      direction: [65536, 0, 0]
+      move_length: 27
+      open_speed: 50
+      close_speed: 50
+      state: 2
+      vertex_ids: [3340, 3341, 3342, 3343, 3344, 3345, 3346, 3347]
+      face_ids: [2328, 2329, 2330, 2331, 2332]
+      sector_ids: [18]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [-3039, -3067, -3067, -3039, -3039, -3039, -3067, -3067]
+      y_offsets: [-1304, -1304, -1304, -1304, -1192, -1192, -1192, -1192]
+      z_offsets: [200, 200, 88, 88, 200, 88, 200, 88]
+      mover:
+        carry: true
+    - door_index: 12
+      legacy_attributes: 0
+      door_id: 13
+      time_since_triggered_ms: 0
+      direction: [65536, 0, 0]
+      move_length: 27
+      open_speed: 50
+      close_speed: 50
+      state: 2
+      vertex_ids: [3348, 3349, 3350, 3351, 3352, 3353, 3354, 3355]
+      face_ids: [2333, 2334, 2335, 2336, 2337]
+      sector_ids: [15]
+      delta_us: [0, 0, 0, 0, 0]
+      delta_vs: [0, 0, 0, 0, 0]
+      x_offsets: [-3039, -3067, -3067, -3039, -3039, -3039, -3067, -3067]
+      y_offsets: [1192, 1192, 1192, 1192, 1304, 1304, 1304, 1304]
+      z_offsets: [200, 200, 88, 88, 200, 88, 200, 88]
+      mover:
+        carry: true
+    - door_index: 13
+      legacy_attributes: 0
+      door_id: 14
+      time_since_triggered_ms: 0
+      direction: [0, 0, 65536]
+      move_length: 16
+      open_speed: 50
+      close_speed: 50
+      state: 2
+      vertex_ids: [3356, 3357, 3358, 3359, 3360, 3361, 3362, 3363]
+      face_ids: [2338, 2339, 2340, 2341, 2342, 2343]
+      sector_ids: [20]
+      delta_us: [2067, 2648, -2059, -2616, -2560, -2560]
+      delta_vs: [130, 130, 130, 130, -2048, -2048]
+      x_offsets: [2648, 2648, 2648, 2648, 2616, 2616, 2616, 2616]
+      y_offsets: [-2059, -2067, -2067, -2059, -2059, -2059, -2067, -2067]
+      z_offsets: [130, 130, 126, 126, 130, 126, 130, 126]
+  variables:
+    map: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    decor: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+party_start_points:
+  - start_index: 0
+    source_name: StartPoint0
+    position: [-2816, 0, 0]
+    direction_degrees: 0
+loot_containers:
+  - source_id: mm7:bloodmoon:alms
+    source_object_index: 0
+    source_name: alms
+    position:
+      x: 784
+      y: -1136
+      z: 0
+    container_id: 0
+    kind: chest
+    presentation: wooden chest
+    random_treasure_level: 2
+    treasure_type: 0
+    gold: 100
+    gold_only: false
+    random: true
+    ai_drop: false
+    trap_level: 0
+    should_repopulate: true
+    fixed_items: []
+    remove_when_empty: false
+    random_records: 2
+  - source_id: mm7:bloodmoon:burial
+    source_object_index: 1
+    source_name: burial
+    position:
+      x: 0
+      y: -616
+      z: -512
+    container_id: 1
+    kind: chest
+    presentation: wooden chest
+    random_treasure_level: 4
+    treasure_type: 0
+    gold: 420
+    gold_only: false
+    random: true
+    ai_drop: false
+    trap_level: 4
+    should_repopulate: true
+    fixed_items:
+      - slot: 1
+        raw_mm9_item_id: 0
+        item_id: 123
+    remove_when_empty: false
+    random_records: 3
+  - source_id: mm7:bloodmoon:distillates
+    source_object_index: 4
+    source_name: distillates
+    position:
+      x: 3096
+      y: -928
+      z: 0
+    container_id: 4
+    kind: chest
+    presentation: wooden chest
+    random_treasure_level: 4
+    treasure_type: 0
+    gold: 450
+    gold_only: false
+    random: true
+    ai_drop: false
+    trap_level: 4
+    should_repopulate: true
+    fixed_items: []
+    remove_when_empty: false
+    random_records: 4
+  - source_id: mm7:bloodmoon:library_loot
+    source_object_index: 2
+    source_name: library_loot
+    position:
+      x: -966
+      y: 1616
+      z: 0
+    container_id: 2
+    kind: chest
+    presentation: wooden chest
+    random_treasure_level: 3
+    treasure_type: 0
+    gold: 215
+    gold_only: false
+    random: true
+    ai_drop: false
+    trap_level: 2
+    should_repopulate: true
+    fixed_items: []
+    remove_when_empty: false
+    random_records: 3
+  - source_id: mm7:bloodmoon:tithe
+    source_object_index: 3
+    source_name: tithe
+    position:
+      x: 0
+      y: -2664
+      z: 0
+    container_id: 3
+    kind: chest
+    presentation: wooden chest
+    random_treasure_level: 5
+    treasure_type: 0
+    gold: 1650
+    gold_only: false
+    random: true
+    ai_drop: false
+    trap_level: 6
+    should_repopulate: true
+    fixed_items:
+      - slot: 1
+        raw_mm9_item_id: 0
+        item_id: 143
+      - slot: 2
+        raw_mm9_item_id: 0
+        item_id: 29
+      - slot: 3
+        raw_mm9_item_id: 0
+        item_id: 14002
+    remove_when_empty: false
+    random_records: 5
+pulsing_lights:
+  - key: 40001
+    position: [0, 0, 96]
+    color: [184, 72, 97]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [992, 992, 0.26, 0]
+    start_on: true
+  - key: 40002
+    position: [-2848, -1248, 144]
+    color: [255, 52, 36]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [640, 640, 0.26, 0]
+    start_on: true
+  - key: 40003
+    position: [864, -400, 416]
+    color: [255, 52, 36]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [496, 496, 0.26, 0]
+    start_on: false
+  - key: 40011
+    position: [2304, -1104, 96]
+    color: [255, 52, 36]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [416, 416, 0.26, 0]
+    start_on: false
+  - key: 40004
+    position: [0, 0, 868]
+    color: [255, 52, 36]
+    intensity: [0.58, 1, 0.15, 0]
+    radius: [1216, 1216, 0.15, 0]
+    start_on: true
+  - key: 40005
+    position: [-1696, 1632, 416]
+    color: [74, 164, 255]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [768, 768, 0.26, 0]
+    start_on: true
+  - key: 40012
+    position: [3620, 192, 536]
+    color: [255, 52, 36]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [864, 864, 0.26, 0]
+    start_on: true
+  - key: 40006
+    position: [-2848, 1248, 144]
+    color: [74, 164, 255]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [640, 640, 0.26, 0]
+    start_on: true
+  - key: 40007
+    position: [864, 400, 416]
+    color: [74, 164, 255]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [496, 496, 0.26, 0]
+    start_on: false
+  - key: 40008
+    position: [-1696, -236, 96]
+    color: [74, 164, 255]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [520, 520, 0.26, 0]
+    start_on: true
+  - key: 40009
+    position: [-1696, 236, 96]
+    color: [74, 164, 255]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [520, 520, 0.26, 0]
+    start_on: true
+  - key: 40010
+    position: [-1696, -1632, 416]
+    color: [255, 52, 36]
+    intensity: [0.55, 1, 0.26, 0]
+    radius: [768, 768, 0.26, 0]
+    start_on: true
+ambient_sounds:
+  - key: 1
+    sound: drip03
+    position: [0, 0, -448]
+    inner_radius: 320
+    outer_radius: 1280
+    volume: 0.42
+    loop: true
+    wait: [3, 8]
+    start_on: true
+  - key: 2
+    sound: 7fountain
+    position: [-1696, 0, 48]
+    inner_radius: 250
+    outer_radius: 1000
+    volume: 0.37
+    loop: true
+    start_on: true

@@ -7851,7 +7851,7 @@ TEST_CASE("a texture name with a hyphen, a kill count and a Lua test as conditio
         != std::string::npos);
     CHECK(luaOf("{kills: {at_least: 2}}", issues).find("ActorKillCheck.Any, 0, 2, false") != std::string::npos);
     CHECK(luaOf("{lua: \"IsAtLeast(MapVar(3), 2)\", qbit: 7}", issues)
-        .find("if not ((IsAtLeast(MapVar(3), 2)) and IsQBitSet(QBit(7))) then") != std::string::npos);
+        .find("if not ((IsAtLeast(MapVar(3), 2)) and evt.HasQuestBit(7)) then") != std::string::npos);
     CHECK(issues.empty());
     luaOf("{kills: {group: 9}}", issues);
     REQUIRE(issues.size() == 1);

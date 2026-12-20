@@ -1,4 +1,5 @@
 #include "engine/AssetFileSystem.h"
+#include "engine/ModFileRules.h"
 
 #include <physfs.h>
 #include <yaml-cpp/yaml.h>
@@ -10,6 +11,7 @@
 #include <array>
 #include <cctype>
 #include <cstdint>
+#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <memory>
@@ -404,6 +406,237 @@ bool isZipArchivePath(const std::filesystem::path &path)
     return std::filesystem::is_regular_file(path) && toLowerAscii(path.extension().string()) == ".zip";
 }
 
+// Whether a mod's manifest says format 1, the layout whose engine/ and worlds/ folders mount over the game's. A
+// folder without a manifest is such a layout too (the tests' and the studio's bare folders).
+bool isOverlayModManifest(const std::filesystem::path &manifestPath)
+{
+    std::error_code error;
+
+    if (!std::filesystem::is_regular_file(manifestPath, error))
+    {
+        return true;
+    }
+
+    try
+    {
+        const YAML::Node root = YAML::LoadFile(manifestPath.string());
+        return root.IsMap() && root["format"] && root["format"].IsScalar() && root["format"].Scalar() == "1";
+    }
+    catch (const std::exception &)
+    {
+        return false;
+    }
+}
+
+// Content mods' private folders are read below this virtual folder and nowhere else. No game folder has this name.
+constexpr const char *PrivateModMountRoot = "@mods";
+
+bool isPrivateModVirtualPath(const std::string &normalizedPath)
+{
+    const std::string lowered = toLowerAscii(normalizedPath);
+    return lowered == PrivateModMountRoot || lowered.starts_with(std::string(PrivateModMountRoot) + "/");
+}
+
+// A path inside a mod's folder: relative, forward slashes, no empty, `.` or `..` part.
+bool isContainedRelativePath(const std::string &path)
+{
+    if (path.empty() || path.front() == '/' || path.back() == '/' || path.find_first_of("\\:") != std::string::npos)
+    {
+        return false;
+    }
+
+    std::istringstream parts(path);
+    std::string part;
+
+    while (std::getline(parts, part, '/'))
+    {
+        if (part.empty() || part == "." || part == "..")
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// Whether `relativePath` below `root` is reached without passing a link; `isFile` says what it must be.
+bool isPlainPathBelow(const std::filesystem::path &root, const std::string &relativePath, bool isFile)
+{
+    std::filesystem::path path = root;
+    std::istringstream parts(relativePath);
+    std::string part;
+    std::error_code error;
+
+    while (std::getline(parts, part, '/'))
+    {
+        path /= part;
+
+        if (std::filesystem::is_symlink(std::filesystem::symlink_status(path, error)))
+        {
+            return false;
+        }
+    }
+
+    return isFile ? std::filesystem::is_regular_file(path, error) : std::filesystem::is_directory(path, error);
+}
+
+// The files the content mods may be read at: the lower case virtual path of each to the path as the mod spells it.
+// False with the reason when a mod's folder or one of its declared files breaks the rules of a private folder.
+bool collectPrivateModFiles(
+    const InstalledContentOptions &options,
+    std::unordered_map<std::string, std::string> &files,
+    std::string &errorMessage)
+{
+    files.clear();
+    std::unordered_set<std::string> ids;
+
+    for (const PrivateModRoot &mod : options.privateMods)
+    {
+        const std::filesystem::path root = options.modsRoot / mod.id;
+        const std::string prefix = std::string(PrivateModMountRoot) + "/" + mod.id + "/";
+        std::error_code error;
+        const bool plainId = !mod.id.empty() && std::all_of(mod.id.begin(), mod.id.end(),
+            [](char character)
+            {
+                return (character >= 'a' && character <= 'z') || (character >= '0' && character <= '9')
+                    || character == '_';
+            });
+
+        if (options.modsRoot.empty() || !plainId || !ids.insert(mod.id).second
+            || std::filesystem::is_symlink(std::filesystem::symlink_status(root, error))
+            || !std::filesystem::is_directory(root, error))
+        {
+            errorMessage = "content mod " + mod.id + " is not a folder of its own in " + utf8String(options.modsRoot);
+            return false;
+        }
+
+        if (std::find(options.namedMods.begin(), options.namedMods.end(), mod.id) != options.namedMods.end())
+        {
+            errorMessage = "content mod " + mod.id + " is also listed as a mod mounted over the game's files";
+            return false;
+        }
+
+        for (const char *pReplacementFolder : {EngineDevelopmentRootName, WorldsDevelopmentRootName})
+        {
+            if (std::filesystem::exists(std::filesystem::symlink_status(root / pReplacementFolder, error)))
+            {
+                errorMessage = "content mod " + mod.id + " holds the folder " + pReplacementFolder
+                    + "/: a format 2 mod replaces no game file";
+                return false;
+            }
+        }
+
+        size_t modFileCount = 0;
+        uintmax_t modByteCount = 0;
+        const auto addFile = [&](const std::string &relativePath)
+        {
+            const std::string lowered = toLowerAscii(relativePath);
+
+            if (!isContainedRelativePath(relativePath) || lowered.starts_with("engine/")
+                || lowered.starts_with("worlds/"))
+            {
+                errorMessage = "content mod " + mod.id + ": " + relativePath + " is no path of its own inside the mod";
+                return false;
+            }
+
+            // The installer's rules (ModFileRules.h) hold for every file served, however the folder came to be.
+            if (!isAllowedModFile(relativePath))
+            {
+                errorMessage = "content mod " + mod.id + ": " + relativePath + " is no file type a mod may hold";
+                return false;
+            }
+
+            if (!isPlainPathBelow(root, relativePath, true))
+            {
+                errorMessage = "content mod " + mod.id + ": " + relativePath + " is missing, or is or lies behind a link";
+                return false;
+            }
+
+            std::error_code sizeError;
+            const uintmax_t fileSize = std::filesystem::file_size(root / relativePath, sizeError);
+            modByteCount += sizeError ? 0 : fileSize;
+
+            if (sizeError || fileSize > modFileSizeLimit(relativePath) || modByteCount > ModTotalSizeLimit
+                || ++modFileCount > ModFileCountLimit)
+            {
+                errorMessage = "content mod " + mod.id + ": " + relativePath + " cannot be read, or the mod is past "
+                    "its file count or size limits";
+                return false;
+            }
+
+            if (!files.emplace(prefix + lowered, prefix + relativePath).second)
+            {
+                errorMessage = "content mod " + mod.id + ": " + relativePath + " is declared twice (names are compared "
+                    "without case)";
+                return false;
+            }
+
+            return true;
+        };
+
+        for (const std::string &file : mod.files)
+        {
+            if (!addFile(file))
+            {
+                return false;
+            }
+        }
+
+        for (const std::string &directory : mod.directories)
+        {
+            if (!isContainedRelativePath(directory))
+            {
+                errorMessage = "content mod " + mod.id + ": " + directory + " is no folder inside the mod";
+                return false;
+            }
+
+            // A mod without assets has no such folder.
+            if (!std::filesystem::exists(std::filesystem::symlink_status(root / directory, error)))
+            {
+                continue;
+            }
+
+            if (!isPlainPathBelow(root, directory, false))
+            {
+                errorMessage = "content mod " + mod.id + ": " + directory + " is no folder, or is or lies behind a link";
+                return false;
+            }
+
+            std::vector<std::string> found;
+
+            for (std::filesystem::recursive_directory_iterator entry(root / directory, error), end;
+                 !error && entry != end; entry.increment(error))
+            {
+                std::error_code typeError;
+
+                if (entry->is_symlink(typeError))
+                {
+                    errorMessage = "content mod " + mod.id + ": " + utf8String(entry->path().lexically_relative(root))
+                        + " is a link";
+                    return false;
+                }
+
+                if (entry->is_regular_file(typeError))
+                {
+                    found.push_back(utf8String(entry->path().lexically_relative(root).generic_u8string()));
+                }
+            }
+
+            std::sort(found.begin(), found.end());
+
+            for (const std::string &file : found)
+            {
+                if (!addFile(file))
+                {
+                    return false;
+                }
+            }
+        }
+    }
+
+    return true;
+}
+
 bool legacyDirectoryExistsForTier(
     const std::filesystem::path &assetRoot,
     const std::string &legacyDirectoryName,
@@ -723,6 +956,12 @@ bool AssetFileSystem::initialize(
         }
     }
 
+    if (!mountPrivateMods())
+    {
+        shutdown();
+        return false;
+    }
+
     if (!loadIconPackagePolicy())
     {
         shutdown();
@@ -761,6 +1000,17 @@ bool AssetFileSystem::setNamedMods(const std::vector<std::string> &modIds)
         return true;
     }
 
+    // A content mod (format 2) is refused before anything is mounted again: the mounts stay as they are.
+    for (const std::string &modId : modIds)
+    {
+        if (!isOverlayModManifest(m_installedContentOptions.modsRoot / modId / "mod.yml"))
+        {
+            std::cerr << "Mods: named mod " << modId << " is not a format 1 mod: its folder is not mounted over the "
+                      << "game's files\n";
+            return false;
+        }
+    }
+
     const std::filesystem::path basePath = m_basePath;
     const std::filesystem::path assetRoot = m_developmentRoot;
     const AssetScaleTier assetScaleTier = m_assetScaleTier;
@@ -770,6 +1020,171 @@ bool AssetFileSystem::setNamedMods(const std::vector<std::string> &modIds)
     installedContentOptions.namedMods = modIds;
 
     return initialize(basePath, assetRoot, assetScaleTier, assetScaleProfile, activeWorldId, installedContentOptions);
+}
+
+bool AssetFileSystem::setPrivateMods(const std::vector<PrivateModRoot> &mods)
+{
+    if (!isInitialized())
+    {
+        return false;
+    }
+
+    if (mods == m_installedContentOptions.privateMods)
+    {
+        return true;
+    }
+
+    InstalledContentOptions installedContentOptions = m_installedContentOptions;
+    installedContentOptions.privateMods = mods;
+    std::unordered_map<std::string, std::string> files;
+    std::string error;
+
+    // Checked before anything is mounted again, so that a refusal leaves the mounts as they are.
+    if (!collectPrivateModFiles(installedContentOptions, files, error))
+    {
+        std::cerr << "Mods: " << error << '\n';
+        return false;
+    }
+
+    const std::filesystem::path basePath = m_basePath;
+    const std::filesystem::path assetRoot = m_developmentRoot;
+    const AssetScaleTier assetScaleTier = m_assetScaleTier;
+    const AssetScaleProfile assetScaleProfile = m_assetScaleProfile;
+    const std::string activeWorldId = m_activeWorldId;
+
+    return initialize(basePath, assetRoot, assetScaleTier, assetScaleProfile, activeWorldId, installedContentOptions);
+}
+
+std::string AssetFileSystem::privateModPath(const std::string &modId, const std::string &relativePath)
+{
+    return std::string(PrivateModMountRoot) + "/" + modId + "/" + relativePath;
+}
+
+std::vector<std::string> AssetFileSystem::privateModFiles(const std::string &modId) const
+{
+    const std::string prefix = privateModPath(modId, {});
+    std::vector<std::string> files;
+
+    for (const auto &[key, path] : m_privateModFiles)
+    {
+        if (path.starts_with(prefix))
+        {
+            files.push_back(path.substr(prefix.size()));
+        }
+    }
+
+    std::sort(files.begin(), files.end());
+    return files;
+}
+
+std::optional<std::vector<uint8_t>> AssetFileSystem::readPrivateModFile(
+    const std::string &modId,
+    const std::string &relativePath) const
+{
+    const auto file = m_privateModFiles.find(toLowerAscii(privateModPath(modId, relativePath)));
+
+    if (!isInitialized() || file == m_privateModFiles.end())
+    {
+        return std::nullopt;
+    }
+
+    const std::unique_ptr<AssetReadStream> pStream = openResolvedReadStream(file->second);
+    const int64_t length = pStream ? pStream->length() : -1;
+
+    if (length < 0)
+    {
+        return std::nullopt;
+    }
+
+    std::vector<uint8_t> contents(static_cast<size_t>(length));
+
+    if (pStream->read(contents.data(), contents.size()) != length)
+    {
+        return std::nullopt;
+    }
+
+    return contents;
+}
+
+std::vector<std::string> AssetFileSystem::privateModIconPaths(const std::string &fileName) const
+{
+    const auto icon = m_privateModIcons.find(toLowerAscii(fileName));
+    return icon != m_privateModIcons.end() ? icon->second : std::vector<std::string>();
+}
+
+bool AssetFileSystem::mountPrivateMods()
+{
+    m_privateModFiles.clear();
+    m_privateModIcons.clear();
+    m_privateModOverlay.clear();
+
+    if (m_installedContentOptions.privateMods.empty())
+    {
+        return true;
+    }
+
+    std::string error;
+
+    if (!collectPrivateModFiles(m_installedContentOptions, m_privateModFiles, error))
+    {
+        m_privateModFiles.clear();
+        std::cerr << "Mods: " << error << '\n';
+        return false;
+    }
+
+    for (const PrivateModRoot &mod : m_installedContentOptions.privateMods)
+    {
+        // Behind every other mount, at a folder of its own: nothing here is found for a game file's path.
+        if (!mountSearchRootAt(m_installedContentOptions.modsRoot / mod.id,
+                std::string("/") + PrivateModMountRoot + "/" + mod.id, true, {}, false, true))
+        {
+            return false;
+        }
+
+        const std::vector<std::string> files = privateModFiles(mod.id);
+        std::cout << "Mods: " << mod.id << ": private content folder, " << files.size()
+                  << (files.size() == 1 ? " file\n" : " files\n");
+
+        // Its icons, by file name: the icons_x2 folder's before the icons folder's.
+        for (const char *pFolder : {"assets/icons_x2/", "assets/icons/"})
+        {
+            for (const std::string &file : files)
+            {
+                const std::string lowered = toLowerAscii(file);
+
+                if (lowered.starts_with(pFolder) && lowered.find('/', std::strlen(pFolder)) == std::string::npos)
+                {
+                    m_privateModIcons[lowered.substr(std::strlen(pFolder))].push_back(privateModPath(mod.id, file));
+                }
+            }
+        }
+
+        // On Android, its cooked overlay in place of the files it has a counterpart for (an overlay file without one
+        // is never read; `oymap mod check` refuses it).
+        if (m_installedContentOptions.contentModAndroidOverlay)
+        {
+            const std::string overlayFolder = std::string(ModAndroidOverlayFolder) + "/";
+
+            for (const std::string &file : files)
+            {
+                const std::string lowered = toLowerAscii(file);
+
+                if (!lowered.starts_with(overlayFolder))
+                {
+                    continue;
+                }
+
+                const std::string counterpart = toLowerAscii(privateModPath(mod.id, file.substr(overlayFolder.size())));
+
+                if (m_privateModFiles.contains(counterpart))
+                {
+                    m_privateModOverlay[counterpart] = privateModPath(mod.id, file);
+                }
+            }
+        }
+    }
+
+    return true;
 }
 
 const InstalledContentOptions &AssetFileSystem::installedContentOptions() const
@@ -1408,6 +1823,14 @@ bool AssetFileSystem::mountNamedMods(bool packagedRoot)
             return false;
         }
 
+        // Only format 1 mounts over the game's files. A content mod (format 2) is private, whoever lists it here.
+        if (!isOverlayModManifest(modRoot / "mod.yml"))
+        {
+            std::cerr << "Mods: named mod " << modId << " is not a format 1 mod: its folder is not mounted over the "
+                      << "game's files\n";
+            return false;
+        }
+
         // Its package folders, as mods/ holds them: engine/ and worlds/<id>/. Its manifest and tables/ are read by the
         // game, not mounted in a release.
         std::vector<std::pair<std::filesystem::path, std::string>> folders;
@@ -1583,7 +2006,8 @@ bool AssetFileSystem::mountSearchRootAt(
     const std::string &mountPoint,
     bool appendToPath,
     const std::string &packageMountPoint,
-    bool languagePack)
+    bool languagePack,
+    bool privateMod)
 {
     if (!isInitialized())
     {
@@ -1610,6 +2034,7 @@ bool AssetFileSystem::mountSearchRootAt(
         packageMountPoint.empty() ? searchMount.mountPoint : normalizeVirtualPath(packageMountPoint);
     searchMount.archive = isZipArchivePath(assetRoot);
     searchMount.languagePack = languagePack;
+    searchMount.privateMod = privateMod;
     recordSearchMount(std::move(searchMount), appendToPath);
     return true;
 }
@@ -1963,18 +2388,19 @@ std::optional<std::string> AssetFileSystem::readTextFile(const std::string &virt
 std::unique_ptr<AssetReadStream> AssetFileSystem::openReadStream(const std::string &virtualPath) const
 {
     const std::optional<std::string> resolved = resolveExistingFilePath(virtualPath);
-    if (!resolved)
-    {
-        return nullptr;
-    }
-    PHYSFS_File *pFile = PHYSFS_openRead(resolved->c_str());
+    return resolved ? openResolvedReadStream(*resolved) : nullptr;
+}
+
+std::unique_ptr<AssetReadStream> AssetFileSystem::openResolvedReadStream(const std::string &resolvedPath) const
+{
+    PHYSFS_File *pFile = PHYSFS_openRead(resolvedPath.c_str());
     if (pFile == nullptr)
     {
         return nullptr;
     }
     std::unique_ptr<AssetReadStream::Impl> pImpl = std::make_unique<AssetReadStream::Impl>();
     pImpl->pFile = pFile;
-    pImpl->virtualPath = *resolved;
+    pImpl->virtualPath = resolvedPath;
     return std::unique_ptr<AssetReadStream>(new AssetReadStream(std::move(pImpl)));
 }
 
@@ -2179,6 +2605,9 @@ void AssetFileSystem::shutdown()
     m_installedContentOptions = {};
     m_iconPackages.clear();
     m_searchMounts.clear();
+    m_privateModFiles.clear();
+    m_privateModIcons.clear();
+    m_privateModOverlay.clear();
     m_androidApkAssetRoot = false;
     m_languagePacksMissing = false;
     m_missingLanguageBytes.clear();
@@ -2343,6 +2772,27 @@ std::vector<std::string> AssetFileSystem::resolveVirtualPathCandidates(const std
     std::vector<std::string> resolvedPaths;
     std::unordered_set<std::string> knownPaths;
     const std::string normalizedPath = normalizeVirtualPath(virtualPath);
+
+    // A content mod's folder: only a declared file, as the mod spells it; no alias, tier or other package. On Android
+    // its cooked counterpart alone, where the mod has one: the desktop file is no fallback (BC is not sampled there).
+    if (!normalizedPath.empty() && normalizedPath.front() == '@' && isPrivateModVirtualPath(normalizedPath))
+    {
+        const std::string key = toLowerAscii(normalizedPath);
+        const auto overlay = m_privateModOverlay.find(key);
+        const auto file = m_privateModFiles.find(key);
+
+        if (overlay != m_privateModOverlay.end())
+        {
+            resolvedPaths.push_back(overlay->second);
+        }
+        else if (file != m_privateModFiles.end())
+        {
+            resolvedPaths.push_back(file->second);
+        }
+
+        return resolvedPaths;
+    }
+
     const bool packageQualified = normalizedPath.starts_with("engine/") || normalizedPath.starts_with("worlds/");
     if (!m_iconPackages.empty())
     {
@@ -2403,7 +2853,7 @@ std::vector<std::string> AssetFileSystem::resolveVirtualPathCandidates(const std
             // mounted in front of all others, would put their package first (an MM7 game read MM8's world.yml).
             for (const SearchMount &mount : m_searchMounts)
             {
-                if (mount.archive && !mount.languagePack)
+                if (mount.archive && !mount.languagePack && !mount.privateMod)
                 {
                     appendCandidate(
                         mount.packageMountPoint.empty() ? candidate : mount.packageMountPoint + "/" + candidate);

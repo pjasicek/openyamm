@@ -1,5 +1,7 @@
 #include "tests/RegressionMapLoader.h"
 
+#include "tests/RegressionGameData.h"
+
 #include "engine/AssetScaleTier.h"
 
 #include <doctest/doctest.h>
@@ -52,6 +54,10 @@ const RegressionMapLoaderState &regressionMapLoaderState()
     std::unique_ptr<RegressionMapLoaderState> &state = sharedState();
     if (state == nullptr)
     {
+        // The shared game data first: it opens its own asset file system, which cannot start while this loader holds
+        // PhysFS, and its result is kept for the whole run (a test of the map suite asking for it first failed
+        // every later test that needs it, depending on the shard order).
+        regressionGameDataLoaded();
         state = std::make_unique<RegressionMapLoaderState>();
         state->loaded = loadRegressionMapLoader(state->loader, state->failure);
     }

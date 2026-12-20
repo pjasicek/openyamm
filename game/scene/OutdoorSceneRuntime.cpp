@@ -788,6 +788,7 @@ bool OutdoorSceneRuntime::processMonsterKilledEvents()
         context.kind = EventRuntimeHookKind::MonsterKilled;
         context.actorIndex = event.actorIndex;
         context.monsterId = event.monsterId;
+        context.group = event.group;
         context.byParty = event.byParty;
         pState->activeHookContext = std::move(context);
         executed = executeEventHooks(EventRuntimeHookKind::MonsterKilled) || executed;

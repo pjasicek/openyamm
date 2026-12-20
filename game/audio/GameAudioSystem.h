@@ -46,7 +46,10 @@ public:
         const Engine::AssetFileSystem &assetFileSystem,
         const CharacterDollTable &characterDollTable,
         const MergedCharacterVoiceTable &characterVoiceTable);
-    bool initializeMenuAudio(const Engine::AssetFileSystem &assetFileSystem);
+    // The content mods' sounds (GameDataLoader::loadContentModSounds) join the catalog for the session.
+    bool initializeMenuAudio(
+        const Engine::AssetFileSystem &assetFileSystem,
+        const std::vector<ContentModSound> &contentModSounds = {});
     void bindGameplayTables(
         const CharacterDollTable &characterDollTable,
         const MergedCharacterVoiceTable &characterVoiceTable);
@@ -77,6 +80,11 @@ public:
     // playback: whether the track plays once or repeats, and the silence between two plays (world.yml music and the
     // map_music setting). A track that played once and ended starts again when set again.
     void setBackgroundMusicTrack(int redbookTrack, MusicPlayback playback = {});
+    // The content mods' tracks (GameDataLoader::contentModMusicPaths): the file each number plays from in place of
+    // Music/<number>.mp3. Empty without mods.
+    void setContentModMusicTracks(std::unordered_map<int, std::string> tracks);
+    // The file a track plays from: a content mod's (@mods/<id>/assets/music/<name>.mp3) or Music/<number>.mp3.
+    std::string musicTrackPath(int track) const;
     // Battle music (world.yml music battleTrack; MM9): while active, the track plays in place of the map's, which waits
     // paused; once inactive it fades out over fadeSeconds and the map's track resumes where it stopped, fading in as
     // fast. Called every frame; track 0 or inactive with no battle music playing does nothing.
@@ -191,7 +199,9 @@ private:
     };
 
     static bool isExclusiveGroup(PlaybackGroup group);
-    bool initializeSoundCatalog(const Engine::AssetFileSystem &assetFileSystem);
+    bool initializeSoundCatalog(
+        const Engine::AssetFileSystem &assetFileSystem,
+        const std::vector<ContentModSound> &contentModSounds = {});
     void preloadSpellEffectSounds(const SpellTable &spellTable);
     // The encoded track, read once and kept while it is active or pending; MusicStream decodes it as it plays.
     std::shared_ptr<const std::vector<uint8_t>> loadBackgroundMusicTrack(int redbookTrack);
@@ -233,6 +243,9 @@ private:
     std::unordered_set<std::string> m_mapPreloadedClipKeys;
     std::unordered_set<std::string> m_previousMapPreloadedClipKeys;
     std::unordered_map<int, std::shared_ptr<const std::vector<uint8_t>>> m_loadedMusicTracks;
+    std::unordered_map<int, std::string> m_contentModMusicTracks;
+    // MP3 only for a mod's track (MusicContainer).
+    MusicContainer musicContainer(int track) const;
     int m_activeMusicTrack = 0;
     int m_pendingMusicTrack = 0;
     MusicPlayback m_musicPlayback;   // of the latest setBackgroundMusicTrack: tracks start with it

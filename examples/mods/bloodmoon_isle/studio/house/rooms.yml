@@ -1,0 +1,657 @@
+format: 0
+themes:
+  - id: theme:abbey
+    wall: {texture: twb2, size: [128, 256], scale: 1.5}
+    bands:
+      - {height: 64, surface: {texture: t4bs, size: [128, 256], scale: 1.25}}
+      - {height: 96, surface: {texture: 7tws1fa, size: [128, 32]}}
+    floor: {texture: tfb05, size: [128, 128], scale: 2}
+    ceiling: {texture: t5s1c3, size: [128, 128], scale: 2}
+    reveal: {texture: t5bs, size: [128, 256]}
+    door: {texture: td1, size: [512, 512], fit: true}
+  - id: theme:chapel
+    wall: {texture: t2s2b, size: [128, 256], scale: 1.5}
+    bands:
+      - {height: 64, surface: {texture: t4bs, size: [128, 256], scale: 1.25}}
+      - {height: 96, surface: {texture: 7tws1fa, size: [128, 32]}}
+    floor: {texture: 7tfb11, size: [128, 128], scale: 2}
+    ceiling: {texture: t2s1c, size: [128, 128], scale: 2}
+    reveal: {texture: t5bs, size: [128, 256]}
+    door: {texture: td1, size: [512, 512], fit: true}
+  - id: theme:stairs
+    wall: {texture: twb2, size: [128, 256], scale: 1.5}
+    floor: {texture: tfb05, size: [128, 128], scale: 2}
+    ceiling: {texture: t5s1c3, size: [128, 128], scale: 2}
+    reveal: {texture: t5bs, size: [128, 256]}
+    door: {texture: td1, size: [512, 512], fit: true}
+  - id: theme:vault
+    wall: {texture: t4bs, size: [128, 256], scale: 1.25}
+    bands:
+      - {height: 64, surface: {texture: t4bs, size: [128, 256], scale: 1.25}}
+      - {height: 96, surface: {texture: 7tws1fa, size: [128, 32]}}
+    floor: {texture: t4s1fl, size: [128, 128], scale: 1.5}
+    ceiling: {texture: t4s1c, size: [128, 128], scale: 2}
+    reveal: {texture: t5bs, size: [128, 256]}
+    door: {texture: td1, size: [512, 512], fit: true}
+defaults: {theme: theme:abbey, ambient: 18}
+rooms:
+  - id: room:court
+    name: Court of the eclipse
+    outline: [[-1056, -960], [1056, -960], [1056, 960], [-1056, 960]]
+    floor: 0
+    ceiling: 640
+    theme: theme:chapel
+    walls:
+      - wall: south
+        panels:
+          - {offset: 208, length: 192, bottom: 144, height: 384, surface: {texture: staingls, size: [128, 256], fit: true}}
+          - {offset: 1712, length: 192, bottom: 144, height: 384, surface: {texture: staingls, size: [128, 256], fit: true}}
+      - wall: north
+        panels:
+          - {offset: 208, length: 192, bottom: 144, height: 384, surface: {texture: staingls, size: [128, 256], fit: true}}
+          - {offset: 1712, length: 192, bottom: 144, height: 384, surface: {texture: staingls, size: [128, 256], fit: true}}
+      - wall: east
+        panels:
+          - {id: panel:rain_lens, offset: 1288, length: 144, bottom: 296, height: 144, surface: {texture: sgtempl, size: [64, 64], fit: true}}
+          - {id: panel:ash_lens, offset: 488, length: 144, bottom: 296, height: 144, surface: {texture: sgtempl, size: [64, 64], fit: true}}
+    platforms:
+      - {at: [-768, -672], size: [176, 176], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [-768, -672], size: [168, 168], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [132, 132]}
+      - {rise: 488, surface: {texture: tws1i, size: [128, 128], scale: 1.25}, outline: [[-701, -644], [-740, -605], [-796, -605], [-835, -644], [-835, -700], [-796, -739], [-740, -739], [-701, -700]], base: 76}
+      - {at: [-768, -672], size: [132, 132], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 564, top_size: [168, 168]}
+      - {at: [-768, -672], size: [176, 176], rise: 40, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 600}
+      - {at: [-768, 672], size: [176, 176], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [-768, 672], size: [168, 168], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [132, 132]}
+      - {rise: 488, surface: {texture: tws1i, size: [128, 128], scale: 1.25}, outline: [[-701, 700], [-740, 739], [-796, 739], [-835, 700], [-835, 644], [-796, 605], [-740, 605], [-701, 644]], base: 76}
+      - {at: [-768, 672], size: [132, 132], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 564, top_size: [168, 168]}
+      - {at: [-768, 672], size: [176, 176], rise: 40, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 600}
+      - {at: [768, -672], size: [176, 176], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [768, -672], size: [168, 168], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [132, 132]}
+      - {rise: 488, surface: {texture: tws1i, size: [128, 128], scale: 1.25}, outline: [[835, -644], [796, -605], [740, -605], [701, -644], [701, -700], [740, -739], [796, -739], [835, -700]], base: 76}
+      - {at: [768, -672], size: [132, 132], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 564, top_size: [168, 168]}
+      - {at: [768, -672], size: [176, 176], rise: 40, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 600}
+      - {at: [768, 672], size: [176, 176], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [768, 672], size: [168, 168], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [132, 132]}
+      - {rise: 488, surface: {texture: tws1i, size: [128, 128], scale: 1.25}, outline: [[835, 700], [796, 739], [740, 739], [701, 700], [701, 644], [740, 605], [796, 605], [835, 644]], base: 76}
+      - {at: [768, 672], size: [132, 132], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 564, top_size: [168, 168]}
+      - {at: [768, 672], size: [176, 176], rise: 40, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 600}
+    ceiling_levels:
+      - outline: [[727, 115], [656, 334], [520, 520], [334, 656], [115, 727], [-115, 727], [-334, 656], [-520, 520], [-656, 334], [-727, 115], [-727, -115], [-656, -334], [-520, -520], [-334, -656], [-115, -727], [115, -727], [334, -656], [520, -520], [656, -334], [727, -115]]
+        ceiling: 992
+        top_scale: 0.52
+        edge: {texture: t2s1c, size: [128, 128], scale: 2}
+        surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}
+      - outline: [[348, 55], [314, 160], [249, 249], [160, 314], [55, 348], [-55, 348], [-160, 314], [-249, 249], [-314, 160], [-348, 55], [-348, -55], [-314, -160], [-249, -249], [-160, -314], [-55, -348], [55, -348], [160, -314], [249, -249], [314, -160], [348, -55]]
+        ceiling: 1088
+        top_scale: 0.92
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: tfb1r3j, size: [64, 64], scale: 3}
+    flights:
+      - {from: [640, 0], to: [1056, 0], to_height: 160, width: 384, steps: 8, sides: {height: 32, thickness: 32, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}, riser: {texture: 7tws1fa, size: [128, 32]}, tread: {texture: tfb05, size: [128, 128], scale: 2}}
+    parapets:
+      - path: [[468, 74], [422, 215], [335, 335], [215, 422], [74, 468], [-74, 468], [-215, 422], [-335, 335], [-422, 215], [-468, 74], [-468, -74], [-422, -215], [-335, -335], [-215, -422], [-74, -468], [74, -468], [215, -422], [335, -335], [422, -215], [468, -74], [468, 74]]
+        height: 28
+        thickness: 36
+        surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}
+    ambient: 21
+  - id: room:dorm
+    name: Procession of the four
+    outline: [[-448, -2112], [448, -2112], [448, -1056], [-448, -1056]]
+    floor: 0
+    ceiling: 512
+    theme: theme:chapel
+    platforms:
+      - {at: [0, -1584], size: [288, 992], rise: 4, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, top_surface: {texture: tfb1r3j, size: [64, 64], scale: 2}}
+      - {at: [0, -1272], size: [124, 124], rise: 2, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, top_surface: {texture: tfb1r3i, size: [64, 64], fit: true}, base: 4}
+      - {at: [0, -1584], size: [124, 124], rise: 2, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, top_surface: {texture: tfb1r3i, size: [64, 64], fit: true}, base: 4}
+      - {at: [0, -1896], size: [124, 124], rise: 2, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, top_surface: {texture: tfb1r3i, size: [64, 64], fit: true}, base: 4}
+    ceiling_levels:
+      - outline: [[-384, -2064], [384, -2064], [384, -1104], [-384, -1104]]
+        ceiling: 656
+        top_scale: 0.65
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t2s1c, size: [128, 128], scale: 2}
+  - id: room:east_lower
+    name: Cell of the east lower novice
+    outline: [[544, -2112], [1056, -2112], [1056, -1632], [544, -1632]]
+    floor: 0
+    ceiling: 352
+    theme: theme:abbey
+    platforms:
+      - {at: [864, -1872], size: [248, 184], rise: 6, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: tfb09r1k, size: [128, 128]}}
+      - {at: [894, -1872], size: [216, 120], rise: 40, surface: {texture: 7t1bed, size: [128, 64]}, top_surface: {texture: 7t1beds2, size: [128, 256]}, base: 6}
+      - {at: [894, -1872], size: [208, 112], rise: 18, surface: {texture: 7t1beds2, size: [128, 256]}, top_surface: {texture: tfb1r3j, size: [64, 64], scale: 1.6}, base: 46}
+      - {at: [964, -1872], size: [56, 88], rise: 16, surface: {texture: 7t1beds2, size: [128, 256]}, base: 64}
+  - id: room:east_upper
+    name: Cell of the east upper novice
+    outline: [[544, -1536], [1056, -1536], [1056, -1056], [544, -1056]]
+    floor: 0
+    ceiling: 352
+    theme: theme:abbey
+    platforms:
+      - {at: [864, -1296], size: [248, 184], rise: 6, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: tfb09r1k, size: [128, 128]}}
+      - {at: [894, -1296], size: [216, 120], rise: 40, surface: {texture: 7t1bed, size: [128, 64]}, top_surface: {texture: 7t1beds2, size: [128, 256]}, base: 6}
+      - {at: [894, -1296], size: [208, 112], rise: 18, surface: {texture: 7t1beds2, size: [128, 256]}, top_surface: {texture: tfb1r3j, size: [64, 64], scale: 1.6}, base: 46}
+      - {at: [964, -1296], size: [56, 88], rise: 16, surface: {texture: 7t1beds2, size: [128, 256]}, base: 64}
+  - id: room:high
+    name: North landing
+    outline: [[1152, 1600], [1856, 1600], [1856, 2304], [1152, 2304]]
+    floor: 0
+    ceiling: 480
+    theme: theme:abbey
+  - id: room:high_steps
+    name: Gallery stairs
+    outline: [[1216, 1152], [1792, 1152], [1792, 1600], [1216, 1600]]
+    floor: 0
+    slope: {to: 160, toward: south, steps: 8, riser: {texture: 7tws1fa, size: [128, 32]}, tread: {texture: t5bs, size: [128, 256], scale: 1.5}}
+    ceiling: 448
+    theme: theme:stairs
+  - id: room:idol
+    name: Chapel of the chained one
+    outline: [[1952, 1216], [3872, 1216], [3872, 2496], [1952, 2496]]
+    floor: 0
+    ceiling: 576
+    theme: theme:chapel
+    walls:
+      - wall: north
+        panels:
+          - {id: panel:mask, at: centre, length: 224, bottom: 96, height: 448, surface: {texture: twb3d, size: [128, 256], fit: true}}
+          - {offset: 264, length: 176, bottom: 144, height: 352, surface: {texture: staingls, size: [128, 256], fit: true}}
+          - {offset: 1480, length: 176, bottom: 144, height: 352, surface: {texture: staingls, size: [128, 256], fit: true}}
+      - wall: south
+        panels:
+          - {offset: 264, length: 176, bottom: 144, height: 352, surface: {texture: staingls, size: [128, 256], fit: true}}
+          - {offset: 1480, length: 176, bottom: 144, height: 352, surface: {texture: staingls, size: [128, 256], fit: true}}
+    platforms:
+      - {id: platform:chalice, at: [2912, 2216], size: [208, 112], rise: 20, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 80}
+      - {part_of: platform:chalice, at: [2912, 2216], size: [176, 96], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, base: 100}
+      - {part_of: platform:chalice, at: [2912, 2216], size: [224, 112], rise: 16, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.75}, base: 160}
+      - {at: [2608, 2272], size: [176, 176], rise: 28, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 80}
+      - {at: [2608, 2272], size: [136, 136], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 108}
+      - {at: [2608, 2272], size: [156, 156], rise: 16, surface: {texture: 7tws1fa, size: [128, 32]}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 168}
+      - {at: [2224, 1576], size: [144, 144], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [2224, 1576], size: [136, 136], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [100, 100]}
+      - {rise: 424, surface: {texture: tws1i, size: [128, 128], scale: 1.25}, outline: [[2276, 1597], [2245, 1628], [2203, 1628], [2172, 1597], [2172, 1555], [2203, 1524], [2245, 1524], [2276, 1555]], base: 76}
+      - {at: [2224, 1576], size: [100, 100], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 500, top_size: [136, 136]}
+      - {at: [2224, 1576], size: [144, 144], rise: 40, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 536}
+      - {at: [3216, 2272], size: [176, 176], rise: 28, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 80}
+      - {at: [3216, 2272], size: [136, 136], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 108}
+      - {at: [3216, 2272], size: [156, 156], rise: 16, surface: {texture: 7tws1fa, size: [128, 32]}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 168}
+      - {at: [3600, 1576], size: [144, 144], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [3600, 1576], size: [136, 136], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [100, 100]}
+      - {rise: 424, surface: {texture: tws1i, size: [128, 128], scale: 1.25}, outline: [[3652, 1597], [3621, 1628], [3579, 1628], [3548, 1597], [3548, 1555], [3579, 1524], [3621, 1524], [3652, 1555]], base: 76}
+      - {at: [3600, 1576], size: [100, 100], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 500, top_size: [136, 136]}
+      - {at: [3600, 1576], size: [144, 144], rise: 40, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 536}
+    levels:
+      - outline: [[2496, 2016], [3328, 2016], [3408, 2096], [3408, 2496], [2416, 2496], [2416, 2096]]
+        floor: 80
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t5bs, size: [128, 256], scale: 1.5}
+    ceiling_levels:
+      - outline: [[2080, 1312], [3744, 1312], [3744, 2400], [2080, 2400]]
+        ceiling: 864
+        top_scale: 0.48
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t2s1c, size: [128, 128], scale: 2}
+    flights:
+      - {from: [2912, 1816], to: [2912, 2016], width: 320, steps: 4, sides: {height: 32, thickness: 24, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}, riser: {texture: 7tws1fa, size: [128, 32]}, tread: {texture: tfb05, size: [128, 128], scale: 2}}
+  - id: room:laboratory
+    name: Distillery of tears
+    outline: [[2752, -2496], [3872, -2496], [3872, -832], [2752, -832]]
+    floor: 0
+    ceiling: 480
+    theme: theme:abbey
+    walls:
+      - wall: east
+        panels:
+          - {at: centre, length: 144, bottom: 112, height: 272, surface: {texture: t5s1bf, size: [128, 256], fit: true}}
+      - wall: south
+        panels:
+          - {offset: 152, length: 128, bottom: 112, height: 256, surface: {texture: staingls, size: [128, 256], fit: true}}
+          - {offset: 840, length: 128, bottom: 112, height: 256, surface: {texture: staingls, size: [128, 256], fit: true}}
+    platforms:
+      - {at: [3084, -2320], size: [68, 144], rise: 72, surface: {texture: 7t1books1, size: [128, 128]}}
+      - {at: [3588, -2320], size: [68, 144], rise: 72, surface: {texture: 7t1books1, size: [128, 128]}}
+      - {at: [3336, -2320], size: [640, 176], rise: 16, surface: {texture: 7t1beds1, size: [256, 32]}, top_surface: {texture: 7t1books1, size: [128, 128]}, base: 72}
+      - {at: [3816, -2192], size: [96, 336], rise: 240, surface: {texture: 7t1cab, size: [128, 256]}, end_surface: {texture: 7t1books1, size: [128, 128], fit: false}, top_surface: {texture: 7t1books1, size: [128, 128]}}
+      - {at: [3816, -1184], size: [96, 336], rise: 240, surface: {texture: 7t1cab, size: [128, 256]}, end_surface: {texture: 7t1books1, size: [128, 128], fit: false}, top_surface: {texture: 7t1books1, size: [128, 128]}}
+    ceiling_levels:
+      - outline: [[2816, -2368], [3808, -2368], [3808, -960], [2816, -960]]
+        ceiling: 640
+        top_scale: 0.65
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t2s1c, size: [128, 128], scale: 2}
+  - id: room:library
+    name: The index of names
+    outline: [[-1056, 1056], [1056, 1056], [1056, 2176], [-1056, 2176]]
+    floor: 0
+    ceiling: 512
+    theme: theme:abbey
+    walls:
+      - wall: north
+        panels:
+          - {offset: 468, length: 168, bottom: 96, height: 336, surface: {texture: staingls, size: [128, 256], fit: true}}
+          - {offset: 972, length: 168, bottom: 96, height: 336, surface: {texture: staingls, size: [128, 256], fit: true}}
+          - {offset: 1476, length: 168, bottom: 96, height: 336, surface: {texture: staingls, size: [128, 256], fit: true}}
+    platforms:
+      - {at: [-752, 1328], size: [400, 80], rise: 24, surface: {texture: 7t1books1, size: [128, 128]}}
+      - {at: [-752, 1328], size: [384, 72], rise: 256, surface: {texture: 7t1books, size: [128, 256]}, end_surface: {texture: 7t1books1, size: [128, 128], fit: false}, base: 24}
+      - {at: [-752, 1328], size: [400, 80], rise: 20, surface: {texture: 7t1books1, size: [128, 128]}, base: 280}
+      - {at: [-752, 1904], size: [400, 80], rise: 24, surface: {texture: 7t1books1, size: [128, 128]}}
+      - {at: [-752, 1904], size: [384, 72], rise: 256, surface: {texture: 7t1books, size: [128, 256]}, end_surface: {texture: 7t1books1, size: [128, 128], fit: false}, base: 24}
+      - {at: [-752, 1904], size: [400, 80], rise: 20, surface: {texture: 7t1books1, size: [128, 128]}, base: 280}
+      - {at: [752, 1328], size: [400, 80], rise: 24, surface: {texture: 7t1books1, size: [128, 128]}}
+      - {at: [752, 1328], size: [384, 72], rise: 256, surface: {texture: 7t1books, size: [128, 256]}, end_surface: {texture: 7t1books1, size: [128, 128], fit: false}, base: 24}
+      - {at: [752, 1328], size: [400, 80], rise: 20, surface: {texture: 7t1books1, size: [128, 128]}, base: 280}
+      - {at: [752, 1904], size: [400, 80], rise: 24, surface: {texture: 7t1books1, size: [128, 128]}}
+      - {at: [752, 1904], size: [384, 72], rise: 256, surface: {texture: 7t1books, size: [128, 256]}, end_surface: {texture: 7t1books1, size: [128, 128], fit: false}, base: 24}
+      - {at: [752, 1904], size: [400, 80], rise: 20, surface: {texture: 7t1books1, size: [128, 128]}, base: 280}
+      - {at: [-188, 1648], size: [68, 192], rise: 72, surface: {texture: 7t1books1, size: [128, 128]}}
+      - {at: [188, 1648], size: [68, 192], rise: 72, surface: {texture: 7t1books1, size: [128, 128]}}
+      - {at: [0, 1648], size: [512, 224], rise: 16, surface: {texture: 7t1beds1, size: [256, 32]}, top_surface: {texture: 7t1books1, size: [128, 128]}, base: 72}
+      - {id: platform:ledger, at: [0, 1600], size: [112, 80], rise: 10, surface: {texture: 7t1beds2, size: [128, 256]}, top_surface: {texture: mdr01, size: [256, 256], fit: true}, base: 88}
+    ceiling_levels:
+      - outline: [[-952, 1152], [-472, 1152], [-472, 2080], [-952, 2080]]
+        ceiling: 656
+        top_scale: 0.65
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t2s1c, size: [128, 128], scale: 2}
+      - outline: [[472, 1152], [952, 1152], [952, 2080], [472, 2080]]
+        ceiling: 656
+        top_scale: 0.65
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t2s1c, size: [128, 128], scale: 2}
+  - id: room:low
+    name: South landing
+    outline: [[1152, -2304], [1856, -2304], [1856, -1600], [1152, -1600]]
+    floor: 0
+    ceiling: 480
+    theme: theme:abbey
+  - id: room:low_steps
+    name: Gallery stairs
+    outline: [[1216, -1600], [1792, -1600], [1792, -1152], [1216, -1152]]
+    floor: 0
+    slope: {to: 160, toward: north, steps: 8, riser: {texture: 7tws1fa, size: [128, 32]}, tread: {texture: t5bs, size: [128, 256], scale: 1.5}}
+    ceiling: 448
+    theme: theme:stairs
+  - id: room:mirror
+    name: Pool of the two eyes
+    outline: [[-2240, -576], [-1152, -576], [-1152, 576], [-2240, 576]]
+    floor: 0
+    ceiling: 512
+    theme: theme:chapel
+    walls:
+      - wall: south
+        panels:
+          - {offset: 72, length: 128, bottom: 128, height: 256, surface: {texture: twb3d, size: [128, 256], fit: true}}
+          - {offset: 888, length: 128, bottom: 128, height: 256, surface: {texture: twb3d, size: [128, 256], fit: true}}
+      - wall: north
+        panels:
+          - {offset: 72, length: 128, bottom: 128, height: 256, surface: {texture: twb3d, size: [128, 256], fit: true}}
+          - {offset: 888, length: 128, bottom: 128, height: 256, surface: {texture: twb3d, size: [128, 256], fit: true}}
+    levels:
+      - id: level:mirror
+        outline: [[-1936, -352], [-1456, -352], [-1456, 352], [-1936, 352]]
+        floor: -16
+        edge: {texture: 7tws1fa, size: [128, 32]}
+        surface: {texture: 7wtrtyl, size: [128, 128]}
+    ceiling_levels:
+      - outline: [[-2080, -448], [-1312, -448], [-1312, 448], [-2080, 448]]
+        ceiling: 704
+        top_scale: 0.65
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t2s1c, size: [128, 128], scale: 2}
+  - id: room:nave
+    name: Sanctuary of the horned moon
+    outline: [[1952, -736], [3872, -736], [3872, 1120], [1952, 1120]]
+    floor: 0
+    ceiling: 704
+    theme: theme:vault
+    walls:
+      - wall: east
+        panels:
+          - {offset: 192, length: 224, bottom: 160, height: 448, surface: {texture: staingls, size: [128, 256], fit: true}}
+          - {offset: 1440, length: 224, bottom: 160, height: 448, surface: {texture: staingls, size: [128, 256], fit: true}}
+          - {at: centre, length: 256, bottom: 192, height: 512, surface: {texture: tws2c, size: [128, 256], fit: true}}
+      - wall: west
+        panels:
+          - {offset: 248, length: 224, bottom: 120, height: 448, surface: {texture: tws2c, size: [128, 256], fit: true}}
+          - {offset: 1384, length: 224, bottom: 120, height: 448, surface: {texture: tws2c, size: [128, 256], fit: true}}
+    platforms:
+      - {at: [2480, -424], size: [176, 176], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [2480, -424], size: [168, 168], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [132, 132]}
+      - {rise: 552, surface: {texture: tws1i, size: [128, 128], scale: 1.25}, outline: [[2547, -396], [2508, -357], [2452, -357], [2413, -396], [2413, -452], [2452, -491], [2508, -491], [2547, -452]], base: 76}
+      - {at: [2480, -424], size: [132, 132], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 628, top_size: [168, 168]}
+      - {at: [2480, -424], size: [176, 176], rise: 40, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 664}
+      - {at: [3264, -424], size: [176, 176], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [3264, -424], size: [168, 168], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [132, 132]}
+      - {rise: 552, surface: {texture: tws1i, size: [128, 128], scale: 1.25}, outline: [[3331, -396], [3292, -357], [3236, -357], [3197, -396], [3197, -452], [3236, -491], [3292, -491], [3331, -452]], base: 76}
+      - {at: [3264, -424], size: [132, 132], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 628, top_size: [168, 168]}
+      - {at: [3264, -424], size: [176, 176], rise: 40, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 664}
+      - {at: [2480, 808], size: [176, 176], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [2480, 808], size: [168, 168], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [132, 132]}
+      - {rise: 552, surface: {texture: tws1i, size: [128, 128], scale: 1.25}, outline: [[2547, 836], [2508, 875], [2452, 875], [2413, 836], [2413, 780], [2452, 741], [2508, 741], [2547, 780]], base: 76}
+      - {at: [2480, 808], size: [132, 132], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 628, top_size: [168, 168]}
+      - {at: [2480, 808], size: [176, 176], rise: 40, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 664}
+      - {at: [3264, 808], size: [176, 176], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [3264, 808], size: [168, 168], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [132, 132]}
+      - {rise: 552, surface: {texture: tws1i, size: [128, 128], scale: 1.25}, outline: [[3331, 836], [3292, 875], [3236, 875], [3197, 836], [3197, 780], [3236, 741], [3292, 741], [3331, 780]], base: 76}
+      - {at: [3264, 808], size: [132, 132], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 628, top_size: [168, 168]}
+      - {at: [3264, 808], size: [176, 176], rise: 40, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 664}
+      - {at: [3680, -56], size: [176, 176], rise: 28, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 128}
+      - {at: [3680, -56], size: [136, 136], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 156}
+      - {at: [3680, -56], size: [156, 156], rise: 16, surface: {texture: 7tws1fa, size: [128, 32]}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 216}
+      - {at: [3680, 440], size: [176, 176], rise: 28, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 128}
+      - {at: [3680, 440], size: [136, 136], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 156}
+      - {at: [3680, 440], size: [156, 156], rise: 16, surface: {texture: 7tws1fa, size: [128, 32]}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 216}
+      - {id: platform:pact, at: [3672, 192], size: [208, 112], rise: 20, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 128}
+      - {part_of: platform:pact, at: [3672, 192], size: [176, 96], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, base: 148}
+      - {part_of: platform:pact, at: [3672, 192], size: [224, 112], rise: 16, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, top_surface: {texture: t4s1c, size: [128, 128], scale: 1.75}, base: 208}
+    levels:
+      - outline: [[3344, -136], [3440, -232], [3872, -232], [3872, 616], [3440, 616], [3344, 520]]
+        floor: 128
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t5bs, size: [128, 256], scale: 1.5}
+    ceiling_levels:
+      - outline: [[2176, -544], [3648, -544], [3648, 928], [2176, 928]]
+        ceiling: 1088
+        top_scale: 0.46
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t2s1c, size: [128, 128], scale: 2}
+    flights:
+      - {from: [3056, 192], to: [3344, 192], width: 384, steps: 6, sides: {height: 32, thickness: 24, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}, riser: {texture: 7tws1fa, size: [128, 32]}, tread: {texture: tfb05, size: [128, 128], scale: 2}}
+  - id: room:north
+    name: Chapel of Rain
+    outline: [[-2240, 672], [-1152, 672], [-1152, 1824], [-2240, 1824]]
+    floor: 0
+    ceiling: 512
+    theme: theme:abbey
+    walls:
+      - wall: north
+        panels:
+          - {offset: 460, length: 168, bottom: 112, height: 336, surface: {texture: tws2c, size: [128, 256], fit: true}}
+      - wall: east
+        panels:
+          - {offset: 504, length: 144, bottom: 96, height: 288, surface: {texture: staingls, size: [128, 256], fit: true}}
+    platforms:
+      - {at: [-1696, 1632], size: [176, 176], rise: 28, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [-1696, 1632], size: [136, 136], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 28}
+      - {at: [-1696, 1632], size: [156, 156], rise: 16, surface: {texture: 7tws1fa, size: [128, 32]}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 88}
+    ceiling_levels:
+      - outline: [[-2128, 768], [-1264, 768], [-1264, 1728], [-2128, 1728]]
+        ceiling: 704
+        top_scale: 0.65
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t2s1c, size: [128, 128], scale: 2}
+  - id: room:north_eye
+    name: The weeping eye
+    outline: [[-3040, 1008], [-2336, 1008], [-2336, 1488], [-3040, 1488]]
+    floor: 0
+    ceiling: 384
+    theme: theme:vault
+  - id: room:porch
+    name: The last daylight
+    outline: [[-3040, -576], [-2336, -576], [-2336, 576], [-3040, 576]]
+    floor: 0
+    ceiling: 448
+    theme: theme:abbey
+    walls:
+      - wall: south
+        panels:
+          - {offset: 280, length: 144, bottom: 96, height: 288, surface: {texture: staingls, size: [128, 256], fit: true}}
+      - wall: north
+        panels:
+          - {offset: 280, length: 144, bottom: 96, height: 288, surface: {texture: staingls, size: [128, 256], fit: true}}
+    platforms:
+      - {at: [-2592, -368], size: [176, 176], rise: 28, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [-2592, -368], size: [136, 136], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 28}
+      - {at: [-2592, -368], size: [156, 156], rise: 16, surface: {texture: 7tws1fa, size: [128, 32]}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 88}
+      - {at: [-2592, 368], size: [176, 176], rise: 28, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [-2592, 368], size: [136, 136], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 28}
+      - {at: [-2592, 368], size: [156, 156], rise: 16, surface: {texture: 7tws1fa, size: [128, 32]}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 88}
+    ceiling_levels:
+      - outline: [[-3008, -480], [-2368, -480], [-2368, 480], [-3008, 480]]
+        ceiling: 592
+        top_scale: 0.65
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t2s1c, size: [128, 128], scale: 2}
+  - id: room:south
+    name: Chapel of Ash
+    outline: [[-2240, -1824], [-1152, -1824], [-1152, -672], [-2240, -672]]
+    floor: 0
+    ceiling: 512
+    theme: theme:abbey
+    walls:
+      - wall: south
+        panels:
+          - {offset: 460, length: 168, bottom: 112, height: 336, surface: {texture: tws2c, size: [128, 256], fit: true}}
+      - wall: east
+        panels:
+          - {offset: 504, length: 144, bottom: 96, height: 288, surface: {texture: staingls, size: [128, 256], fit: true}}
+    platforms:
+      - {at: [-1696, -1632], size: [176, 176], rise: 28, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [-1696, -1632], size: [136, 136], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 28}
+      - {at: [-1696, -1632], size: [156, 156], rise: 16, surface: {texture: 7tws1fa, size: [128, 32]}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 88}
+    ceiling_levels:
+      - outline: [[-2128, -1728], [-1264, -1728], [-1264, -768], [-2128, -768]]
+        ceiling: 704
+        top_scale: 0.65
+        edge: {texture: t4bs, size: [128, 256], scale: 1.25}
+        surface: {texture: t2s1c, size: [128, 128], scale: 2}
+  - id: room:south_eye
+    name: The burning eye
+    outline: [[-3040, -1488], [-2336, -1488], [-2336, -1008], [-3040, -1008]]
+    floor: 0
+    ceiling: 384
+    theme: theme:vault
+  - id: room:treasury
+    name: The unrecorded tithe
+    outline: [[-656, -2784], [656, -2784], [656, -2208], [-656, -2208]]
+    floor: 0
+    ceiling: 448
+    theme: theme:vault
+  - id: room:vestry
+    name: Vestibule of the dead
+    outline: [[1952, -2496], [2656, -2496], [2656, -832], [1952, -832]]
+    floor: 0
+    ceiling: 448
+    theme: theme:abbey
+  - id: room:walk
+    name: The high walk
+    outline: [[1152, -1152], [1856, -1152], [1856, 1152], [1152, 1152]]
+    floor: 160
+    ceiling: 672
+    theme: theme:abbey
+    walls:
+      - wall: east
+        panels:
+          - {offset: 436, length: 152, bottom: 112, height: 304, surface: {texture: tws2c, size: [128, 256], fit: true}}
+          - {offset: 1076, length: 152, bottom: 112, height: 304, surface: {texture: tws2c, size: [128, 256], fit: true}}
+          - {offset: 1716, length: 152, bottom: 112, height: 304, surface: {texture: tws2c, size: [128, 256], fit: true}}
+    platforms:
+      - {at: [1280, -704], size: [176, 176], rise: 28, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [1280, -704], size: [136, 136], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 28}
+      - {at: [1280, -704], size: [156, 156], rise: 16, surface: {texture: 7tws1fa, size: [128, 32]}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 88}
+      - {at: [1280, 704], size: [176, 176], rise: 28, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
+      - {at: [1280, 704], size: [136, 136], rise: 60, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 28}
+      - {at: [1280, 704], size: [156, 156], rise: 16, surface: {texture: 7tws1fa, size: [128, 32]}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 88}
+  - id: room:well
+    name: Ossuary beneath the court
+    outline: [[-688, -688], [688, -688], [688, 688], [-688, 688]]
+    floor: -512
+    ceiling: -96
+    theme: theme:vault
+    walls:
+      - wall: north
+        panels:
+          - {id: panel:ascent, at: centre, length: 176, bottom: 96, height: 176, surface: {texture: sgspirit, size: [64, 64], fit: true}}
+    ambient: 25
+  - id: room:west_lower
+    name: Cell of the west lower novice
+    outline: [[-1056, -2112], [-544, -2112], [-544, -1632], [-1056, -1632]]
+    floor: 0
+    ceiling: 352
+    theme: theme:abbey
+    platforms:
+      - {at: [-864, -1872], size: [248, 184], rise: 6, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: tfb09r1k, size: [128, 128]}}
+      - {at: [-894, -1872], size: [216, 120], rise: 40, surface: {texture: 7t1bed, size: [128, 64]}, top_surface: {texture: 7t1beds2, size: [128, 256]}, base: 6}
+      - {at: [-894, -1872], size: [208, 112], rise: 18, surface: {texture: 7t1beds2, size: [128, 256]}, top_surface: {texture: tfb1r3j, size: [64, 64], scale: 1.6}, base: 46}
+      - {at: [-964, -1872], size: [56, 88], rise: 16, surface: {texture: 7t1beds2, size: [128, 256]}, base: 64}
+  - id: room:west_upper
+    name: Cell of the west upper novice
+    outline: [[-1056, -1536], [-544, -1536], [-544, -1056], [-1056, -1056]]
+    floor: 0
+    ceiling: 352
+    theme: theme:abbey
+    platforms:
+      - {at: [-864, -1296], size: [248, 184], rise: 6, surface: {texture: t4bs, size: [128, 256], scale: 1.25}, top_surface: {texture: tfb09r1k, size: [128, 128]}}
+      - {at: [-894, -1296], size: [216, 120], rise: 40, surface: {texture: 7t1bed, size: [128, 64]}, top_surface: {texture: 7t1beds2, size: [128, 256]}, base: 6}
+      - {at: [-894, -1296], size: [208, 112], rise: 18, surface: {texture: 7t1beds2, size: [128, 256]}, top_surface: {texture: tfb1r3j, size: [64, 64], scale: 1.6}, base: 46}
+      - {at: [-964, -1296], size: [56, 88], rise: 16, surface: {texture: 7t1beds2, size: [128, 256]}, base: 64}
+openings:
+  - id: open:arrival
+    from: room:porch
+    to: room:mirror
+    width: 480
+    height: 272
+    shape: arch
+    apex: 384
+  - id: open:court
+    from: room:mirror
+    to: room:court
+    width: 384
+    height: 352
+  - id: open:dorm
+    from: room:court
+    to: room:dorm
+    width: 304
+    height: 304
+  - id: open:east_lower
+    from: room:dorm
+    to: room:east_lower
+    width: 240
+    height: 208
+    shape: arch
+    apex: 320
+  - id: open:east_upper
+    from: room:dorm
+    to: room:east_upper
+    width: 240
+    height: 208
+    shape: arch
+    apex: 320
+  - id: open:eclipse
+    from: room:court
+    to: room:walk
+    width: 384
+    height: 352
+    sill: 0
+  - id: open:high
+    from: room:high_steps
+    to: room:high
+    width: full
+    height: full
+  - id: open:high_steps
+    from: room:walk
+    to: room:high_steps
+    width: full
+    height: full
+  - id: open:idol
+    from: room:high
+    to: room:idol
+    width: 288
+    height: 288
+  - id: open:laboratory
+    from: room:vestry
+    to: room:laboratory
+    width: 320
+    height: 240
+    shape: arch
+    apex: 352
+  - id: open:library
+    from: room:court
+    to: room:library
+    width: 288
+    height: 288
+  - id: open:low
+    from: room:low_steps
+    to: room:low
+    width: full
+    height: full
+  - id: open:low_steps
+    from: room:walk
+    to: room:low_steps
+    width: full
+    height: full
+  - id: open:nave
+    from: room:idol
+    to: room:nave
+    width: 448
+    height: 320
+    shape: arch
+    apex: 432
+  - id: open:north
+    from: room:mirror
+    to: room:north
+    width: 352
+    height: 256
+    shape: arch
+    apex: 368
+  - id: open:north_eye
+    from: room:north
+    to: room:north_eye
+    width: 320
+    height: 240
+    shape: arch
+    apex: 352
+  - id: open:south
+    from: room:mirror
+    to: room:south
+    width: 352
+    height: 256
+    shape: arch
+    apex: 368
+  - id: open:south_eye
+    from: room:south
+    to: room:south_eye
+    width: 320
+    height: 240
+    shape: arch
+    apex: 352
+  - id: open:south_nave
+    from: room:vestry
+    to: room:nave
+    width: 352
+    height: 256
+    shape: arch
+    apex: 368
+  - id: open:treasury
+    from: room:dorm
+    to: room:treasury
+    width: 352
+    height: 320
+  - id: open:vestry
+    from: room:low
+    to: room:vestry
+    width: 288
+    height: 288
+  - id: open:well
+    from: room:court
+    to: room:well
+    in: floor
+    outline: [[442, 70], [399, 203], [317, 317], [203, 399], [70, 442], [-70, 442], [-203, 399], [-317, 317], [-399, 203], [-442, 70], [-442, -70], [-399, -203], [-317, -317], [-203, -399], [-70, -442], [70, -442], [203, -399], [317, -317], [399, -203], [442, -70]]
+    reveal: {texture: t5s1c2, size: [128, 128], scale: 1.25}
+  - id: open:west_lower
+    from: room:dorm
+    to: room:west_lower
+    width: 240
+    height: 208
+    shape: arch
+    apex: 320
+  - id: open:west_upper
+    from: room:dorm
+    to: room:west_upper
+    width: 240
+    height: 208
+    shape: arch
+    apex: 320

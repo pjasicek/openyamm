@@ -1,0 +1,18 @@
+# A topic's number is also the event a click runs. 61001 says its answer (npc_texts.yml); 61002 and 61003 have text 0
+# because their hand-ins speak (hand_ins.yml).
+- number: 61001
+  title: The Blood Moon
+  text: 61001
+- number: 61002
+  title: The cult
+  text: 0
+- number: 61003
+  title: The seal
+  text: 0
+# Ysolde's: 61004 answers; 61005 is her recruit (hand_ins.yml).
+- number: 61004
+  title: The hunt
+  text: 61004
+- number: 61005
+  title: Join us
+  text: 0

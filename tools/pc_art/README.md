@@ -12,20 +12,23 @@ reloading the page. The ZIP lists missing files and never fills them with exampl
 
 ## Build and test
 
-Start with a **local copy** of the static fitting bench. The existing site supplies `index.html`, `bench.js`,
-`bench.css`, `layers/` and `openyamm_paperdolls.zip`. Run from the repository root with Pillow, NumPy, SciPy,
-PyYAML and the source HUD art available. The browser check needs Playwright and installed Google Chrome.
+The whole site is built from the repository. `tools/paperdoll_bench/build_site.py` writes the fitting bench
+(`index.html`, `bench.js`, `bench_data.js`, `bench.css`, `layers/`, `openyamm_paperdolls.zip`) from `assets_dev`
+and then runs `build.py`, which adds these tabs. Run from the repository root with Pillow, NumPy, SciPy, PyYAML
+and the `assets_source` submodule checked out (the selection diamond comes from it). The browser check needs
+Playwright and installed Google Chrome.
 
 ```sh
-rsync -a server:/var/www/oyeditor/paperdoll/ output/pc_bench/site/
-python3 -B tools/pc_art/build.py output/pc_bench/site
-uv run --with playwright python tools/pc_art/test_site.py output/pc_bench/site
-python3 -m http.server 8899 --bind 127.0.0.1 --directory output/pc_bench/site
+python3 -B tools/paperdoll_bench/build_site.py --out output/paperdoll_bench/site
+uv run --with playwright python tools/pc_art/test_site.py output/paperdoll_bench/site --captures output/paperdoll_bench/shots
+python3 -m http.server 8899 --bind 127.0.0.1 --directory output/paperdoll_bench/site
 ```
 
-Open <http://127.0.0.1:8899/#portraits>. The build replaces its marked section of the local index and writes
-`pc/`. It verifies both published masks per shape against live table offsets and art. For a release, sync
-`pc/` first, then the index. Run the same browser check with the public URL in place of the local directory.
+Open <http://127.0.0.1:8899/#portraits>. After a change to these tabs alone, `python3 -B tools/pc_art/build.py`
+(default folder `output/paperdoll_bench/site`) rebuilds them on the existing base: it replaces its marked section
+of the index and writes `pc/`. It verifies both published masks per shape against live table offsets and art.
+Publishing is `tools/paperdoll_bench/deploy.sh` ([its README](../paperdoll_bench/README.md)). Run the same browser
+check with the public URL in place of the local directory.
 
 ## Data and limits
 

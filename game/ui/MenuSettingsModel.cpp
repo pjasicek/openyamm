@@ -86,6 +86,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.questMarkers ? "true" : "false";
     }
+    if (id == "entrance_markers")
+    {
+        return settings.entranceMarkers ? "true" : "false";
+    }
     if (id == "map_style")
     {
         return settings.paintedMaps ? "painted" : "lines";
@@ -554,13 +558,13 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
         settings.bolsterMonsters = value == "true";
         return true;
     }
-    if (id == "quest_markers")
+    if (id == "quest_markers" || id == "entrance_markers")
     {
         if (value != "true" && value != "false")
         {
             return false;
         }
-        settings.questMarkers = value == "true";
+        (id == "quest_markers" ? settings.questMarkers : settings.entranceMarkers) = value == "true";
         return true;
     }
     if (id == "map_style")

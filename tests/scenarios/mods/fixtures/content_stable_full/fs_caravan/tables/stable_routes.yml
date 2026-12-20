@@ -1,0 +1,3 @@
+# Stable 1 (house 452) already rides to transport locations 0, 2, 3 and 15: no free place, so the mod is refused and
+# none of the four is overwritten (R1#4: location 0 is a real destination, not an empty place).
+- {target: engine:stable/1, destinations: 950}

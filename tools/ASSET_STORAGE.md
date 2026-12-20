@@ -11,7 +11,7 @@ The default game loads `assets_dev`; CI creates release ZIPs from those assets.
 | `assets_cooked/android/sprites_new/` | Prebuilt Android ETC2/EAC creature packages in normal Git |
 | `assets_dev/engine/effects/authored/textures/*.oytex`, `assets_cooked/android/engine/effects/` | Prebuilt BC7 and ASTC effect sprite atlases in normal Git; their generated PNG frames stay local in `assets_source` (`ASSET_COOKING_PLAN.md` §11) |
 | `assets_dev/engine/icons_x2/obsidian_*.oytex`, `assets_cooked/android/engine/icons_x2/` | Prebuilt BC7 and ASTC Obsidian HUD art (and ASTC face atlases) in normal Git; the Obsidian PNG sources are in `assets_source/engine/icons_x2` (`ASSET_COOKING_PLAN.md` §10) |
-| `assets_source/` | Submodule [openyamm-source-assets](https://github.com/pjasicek/openyamm-source-assets) (private, plain Git, shallow): the source assets below |
+| `assets_source/` | Submodule [openyamm-source-assets](https://github.com/pjasicek/openyamm-source-assets) (public, plain Git, shallow; fetched over HTTPS, so a clone needs no GitHub key): the source assets below |
 | `assets_source/worlds/mm*/models`, `assets_source/engine/models` | 3D model sources (creatures, attachments, decorations, satchels; `tools/install_model.py`) |
 | `assets_source/worlds/mm*/textures*`, `terrain_x2`, `assets_source/engine/terrain` | Original MM6–MM9 BMPs, the x2/x4 surface masters the build cooks and the native terrain tiles `tools/terrain_materials.py` reads |
 | `assets_source/engine/terrain_materials`, `assets_source/engine/effects` | Packed terrain material sources (raw CC0 downloads stay local) and generated effect frames |

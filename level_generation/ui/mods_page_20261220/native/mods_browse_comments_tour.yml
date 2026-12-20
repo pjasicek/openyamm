@@ -1,0 +1,20 @@
+# The Browse tab's comments (RG5) without the network: run_browse_tour.sh <scratch> comments fills the mods folder's
+# registry cache with the signed live index of 2026-12-20 (tests/fixtures/mod_registry/live, verified again when it
+# loads), its pictures and browse_comments_demo.json, made-up comments for the shot (the live mod had none yet). The tab
+# shows the cache without fetching; Check for mods is never pressed.
+output_dir: captures
+exit: true
+steps:
+  - wait: 4
+  - click: [1273, 665]       # Mods
+  - wait: 1.5
+  - click: [565, 168]        # Browse
+  - wait: 1
+  - capture: 31-browse-cached
+  - click: [478, 339]        # the example mod's card
+  - wait: 3
+  - pointer_move: [1150, 600]
+  - wheel: -40
+  - wait: 1
+  - capture: 32-browse-comments
+  - wait: 1

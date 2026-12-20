@@ -1,0 +1,6 @@
+# Every new map belongs to a continent: a party defeated there wakes on its death map.
+- number: 9680
+  note: "The Smugglers' Den"
+  continent: 2
+  bolster_kind: "0"
+  spells: "-"

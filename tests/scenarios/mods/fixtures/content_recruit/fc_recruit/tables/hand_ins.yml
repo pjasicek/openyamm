@@ -1,0 +1,10 @@
+- topic: 61101
+  requires_qbits: [143001]
+  recruit: 7101
+  text: My bow is yours.
+  not_ready_text: Not yet.
+- topic: 61102
+  requires_qbits: [143001]
+  recruit: 7102
+  text: I will follow.
+  not_ready_text: Not yet.

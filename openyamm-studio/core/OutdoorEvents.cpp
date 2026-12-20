@@ -522,7 +522,7 @@ std::string OutdoorEventWords::condition(const YAML::Node &condition, const std:
         }
         else if (key == "qbit")
         {
-            terms.push_back("IsQBitSet(QBit(" + std::to_string(namedNumber(value, "qbits", path + ".qbit")) + "))");
+            terms.push_back("evt.HasQuestBit(" + std::to_string(namedNumber(value, "qbits", path + ".qbit")) + ")");
         }
         else if (key == "map_var")
         {
@@ -912,8 +912,8 @@ void OutdoorEventWords::effects(const YAML::Node &effects, const std::string &pa
         }
         else if (key == "qbit" || key == "clear_qbit")
         {
-            body.push_back(indent + (key == "qbit" ? "SetQBit(QBit(" : "ClearQBit(QBit(")
-                + std::to_string(namedNumber(value, "qbits", at + "." + key)) + "))");
+            body.push_back(indent + (key == "qbit" ? "evt.SetQuestBit(" : "evt.ClearQuestBit(")
+                + std::to_string(namedNumber(value, "qbits", at + "." + key)) + ")");
         }
         else if (key == "give_item")
         {

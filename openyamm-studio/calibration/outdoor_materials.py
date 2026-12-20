@@ -9,7 +9,8 @@ with its weight and shore images; level_generation/terrain/materials/README.md),
 makes from the map's tiles. That tool writes beside the maps of the asset root it is given, and rewrites the
 world's liquid edge masks in place. A scratch root is a hard-link copy of assets_dev, so it must never be that
 root: this script lays out a small root of its own (<build>/materials_root: the built map and its scene, the tile
-tables, the world's world.yml, all as copies), runs the tool there and copies the three results into the target
+tables, the material library, the engine's and the world's liquids, the world's world.yml and liquid edge masks, all
+as copies), runs the tool there and copies the three results into the target
 as new files (written beside and renamed over, never opened in place).
 
 The project must be built (`oymap build`); its build folder is <project>/build unless --build names another.
@@ -51,11 +52,23 @@ def make_materials(project, target, build=None, preview=None):
     maps = work / 'worlds' / world / 'maps'
     materials = work / 'worlds' / world / 'terrain_materials'
     tables = work / 'engine' / 'data_tables'
-    for folder in (maps, materials, tables):
+    for folder in (maps, materials, tables, work / 'engine' / 'terrain_materials', work / 'engine' / 'liquids'):
         folder.mkdir(parents=True)
     for name in (f'{stem}.odm', f'{stem}.scene.yml'):
         shutil.copyfile(build / name, maps / name)
-    shutil.copyfile(assets / 'worlds' / world / 'terrain_materials' / 'world.yml', materials / 'world.yml')
+    # The tables tools/terrain_materials.py reads from its --assets root: the material library, the engine's and the
+    # world's liquids (tools/liquid_files.py), and the world's rules and liquid edge masks (the tool rewrites those
+    # masks, here in the copy only).
+    world_materials = assets / 'worlds' / world / 'terrain_materials'
+    shutil.copyfile(world_materials / 'world.yml', materials / 'world.yml')
+    if (world_materials / 'liquid_edges').is_dir():
+        shutil.copytree(world_materials / 'liquid_edges', materials / 'liquid_edges')
+    shutil.copyfile(assets / 'engine/terrain_materials/library.yml', work / 'engine/terrain_materials/library.yml')
+    shutil.copyfile(assets / 'engine/liquids/liquids.yml', work / 'engine/liquids/liquids.yml')
+    world_liquids = assets / 'worlds' / world / 'liquids' / 'liquids.yml'
+    if world_liquids.is_file():
+        (work / 'worlds' / world / 'liquids').mkdir(parents=True)
+        shutil.copyfile(world_liquids, work / 'worlds' / world / 'liquids' / 'liquids.yml')
     # The reference map's own shades and shore (world.yml `maps`: Shadowspire's beach of grey dust) for the rebuild,
     # in this copy only.
     reference = str((card.get('map_stats') or {}).get('reference', '')).lower()

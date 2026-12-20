@@ -1,6 +1,7 @@
 add_executable(openyamm_unit_tests
     LoadingProgressTests.cpp
     AssetFileSystemTests.cpp
+    ContentModCookTests.cpp
     CoopRulesTests.cpp
     UserDataPathsTests.cpp
     LogFileTests.cpp
@@ -27,6 +28,27 @@ add_executable(openyamm_unit_tests
     WorldDecorationTests.cpp
     RulesetTests.cpp
     NamedModsTests.cpp
+    ContentModSelectionTests.cpp
+    ContentModFormatTests.cpp
+    ContentModLoaderTests.cpp
+    ContentModHandInTests.cpp
+    ContentModMonsterTests.cpp
+    ContentModMawTests.cpp
+    ModsPageTests.cpp
+    ModRegistryTests.cpp
+    ContentModSoundTests.cpp
+    ContentModMediaTests.cpp
+    ContentModCharacterTests.cpp
+    ContentModMapAdditionTests.cpp
+    ContentModReviewFixTests.cpp
+    ContentModReviewTwoTests.cpp
+    ContentModTestReviewTwoTests.cpp
+    ContentModLifecycleTests.cpp
+    ContentModArchiveTests.cpp
+    ContentModLifecycleReviewTests.cpp
+    FileReaderHardeningTests.cpp
+    SaveReaderHardeningTests.cpp
+    AssetReaderHardeningTests.cpp
     MapLayoutIdentityTests.cpp
     WorldScriptSourcesTests.cpp
     PlaythroughStatisticsTests.cpp
@@ -53,6 +75,7 @@ add_executable(openyamm_unit_tests
     CombatActorHealthBarPolicyTests.cpp
     ActorBehaviorRuntimeTests.cpp
     StandardRulesGoldenTests.cpp
+    StockGameRegressionTests.cpp
     RulesSeamTests.cpp
     MawBalanceModelTests.cpp
     MawCombatFormulaTests.cpp
@@ -148,6 +171,8 @@ add_executable(openyamm_unit_tests
     InventoryEquipRegressionTests.cpp
     LegacyLuaExportTests.cpp
     EventScriptingTests.cpp
+    LuaSandboxTests.cpp
+    ModLuaApiTests.cpp
     VoiceLineQueueTests.cpp
     MapStatsRegressionTests.cpp
     MapDeltaDataTests.cpp
@@ -169,6 +194,7 @@ add_executable(openyamm_unit_tests
     QuestHandInMarkerTests.cpp
     MapItemSourceTests.cpp
     DecorationModelPlacementTests.cpp
+    DecorationMeshCollisionTests.cpp
     TalkPortraitTests.cpp
     MapDecorationTexturesTests.cpp
     MapPresentationTests.cpp
@@ -297,14 +323,19 @@ add_executable(openyamm_unit_tests
     ../game/audio/SoundCatalog.cpp
     ../game/content/CompletionCertificates.cpp
     ../game/content/ContentManifest.cpp
-    ../game/content/ContentTableComposer.cpp
+    ../game/content/ContentModArchive.cpp
+    ../game/content/ModsFolderState.cpp
     ../game/content/NamedMods.cpp
+    ../game/ui/ModsPageText.cpp
+    ../game/mods/ModRegistry.cpp
+    ../game/mods/ModRegistryClient.cpp
     ../game/content/WorldDecorations.cpp
     ../game/content/RulesetDefinition.cpp
     ../game/content/RulesetOptions.cpp
     ../game/coop/CoopCharacter.cpp
     ../game/data/ActorNameResolver.cpp
     ../game/data/GameDataLoader.cpp
+    ../game/data/GameDataRepository.cpp
     ../game/debug/GameplayDebugTrace.cpp
     ../game/debug/MawTestParties.cpp
     ../game/events/EventRuntime.cpp

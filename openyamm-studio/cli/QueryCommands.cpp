@@ -9,6 +9,7 @@
 #include "core/Project.h"
 
 #include "engine/ImageAssetLoader.h"
+#include "game/events/ModLuaApi.h"
 
 #include <yaml-cpp/yaml.h>
 
@@ -649,8 +650,28 @@ std::vector<std::string> eventFunctionNames()
     return sorted;
 }
 
-int runEventFunctions(const std::vector<std::string> &)
+int runEventFunctions(const std::vector<std::string> &rawArguments)
 {
+    std::vector<std::string> arguments = rawArguments;
+    const bool mod = takeFlag(arguments, "--mod");
+
+    if (!arguments.empty())
+    {
+        std::cerr << "usage: oymap event-functions [--mod]\n";
+        return 2;
+    }
+
+    // --mod: what a content mod's script may call, the mod Lua API's contract (game/events/ModLuaApi.yml).
+    if (mod)
+    {
+        for (const Game::ModLuaApiEntry &entry : Game::modLuaApi().entries)
+        {
+            std::cout << entry.name << "\t" << Game::modLuaApiKindName(entry.kind) << "\t" << entry.since << "\n";
+        }
+
+        return 0;
+    }
+
     for (const std::string &name : eventFunctionNames())
     {
         std::cout << name << "\n";
@@ -683,7 +704,8 @@ int runScriptReference(const std::vector<std::string> &rawArguments)
         return 1;
     }
 
-    std::cout << text << "\n";
+    // A content mod's scripts have less: the mod Lua API's contract.
+    std::cout << text << "\n\n" << Game::modLuaApiReference();
     return 0;
 }
 

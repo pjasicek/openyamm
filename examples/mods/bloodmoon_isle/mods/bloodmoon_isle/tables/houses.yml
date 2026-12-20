@@ -1,0 +1,7 @@
+# Sister Vela's hut on the isle: the isle's hut (studio/isle/sketch.yml, thing:hut) enters this house.
+- number: 2001
+  type_index: 2001
+  type: House
+  map: 9674
+  video: "246"
+  name: Vela's Hut

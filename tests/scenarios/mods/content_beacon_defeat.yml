@@ -1,0 +1,98 @@
+# The example content mod (examples/mods/bloodmoon_isle) with the game's travel and defeat (review_5 "missing"): a
+# Lloyd's Beacon set in the mod's dungeon (bloodmoon.blv) and recalled from New Sorpigal in another world (MM6's
+# oute3.odm), across a save and a load; a party defeated on the mod's island and in the mod's dungeon wakes where
+# MM7's defeated parties wake, alive, with the mod still on.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_beacon_defeat.yml --scenario-no-color
+id: mods.content_beacon_defeat
+title: "Content mods: Lloyd's Beacon into a mod dungeon across a world switch and a reload; defeat on mod maps"
+world: mm7
+mode: faithful
+tags: [mods, travel, spells]
+mods:
+  fixture: ../../../examples/mods/bloodmoon_isle/mods
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+
+  # Into the mod's dungeon by its own ways: the brazier to the isle, the isle's door to the dungeon.
+  - press_interact:
+      pose: {map: out09.odm, x: 8700, y: -3176, z: 32, yaw_degrees: 0, pitch_degrees: 0}
+      expect: {kind: event_target, name: "Light the signal brazier: a rowboat to Bloodmoon Isle"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoonisle.odm}
+  - execute_event: {id: 1}
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoon.blv}
+  - assert:
+      party_position: {x: -2816, y: 0, radius: 96}
+
+  # The beacon set at the dungeon's door (a Lloyd's Beacon scroll, slot 0).
+  - cast_spell:
+      member_index: 0
+      spell_id: 33
+      skill: 10
+      mastery: 4
+      scroll: true
+      beacon: {action: set, slot: 0}
+  - advance_runtime: {seconds: 0.5}
+
+  # To New Sorpigal, in MM6's world, saved and loaded there.
+  - load_map: {map: oute3.odm}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: oute3.odm}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - save_game: {name: beacon_set}
+  - load_game: {name: beacon_set}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: oute3.odm}
+
+  # Recalled: back in the mod's dungeon, at the beacon.
+  - cast_spell:
+      member_index: 0
+      spell_id: 33
+      skill: 10
+      mastery: 4
+      scroll: true
+      beacon: {action: recall, slot: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoon.blv}
+  - assert:
+      party_position: {x: -2816, y: 0, radius: 96}
+  - console: {line: map, expect_contains: "session_map=bloodmoon.blv"}
+
+  # Defeated on the mod's island: the party wakes where MM7's parties wake (Emerald Island while its contest is
+  # unfinished), alive, the mod still on.
+  - setup_shortcut: {kind: immortal, value: false}
+  - load_map: {map: bloodmoonisle.odm}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: bloodmoonisle.odm}
+  - party_defeat: {knock_out: true, wait_seconds: 5, expect_map: 7out01.odm}
+  - advance_runtime: {seconds: 1}
+  - assert: {condition: {name: dead, present: false, member_index: 0}}
+  - assert: {condition: {name: unconscious, present: false, member_index: 0}}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+
+  # The woken party saves and loads, and the isle is reached again.
+  - save_game: {name: woke}
+  - load_game: {name: woke}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: 7out01.odm}
+  - load_map: {map: bloodmoonisle.odm}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: bloodmoonisle.odm}
+
+  # Defeated in the mod's dungeon: the same, as from a shipped MM7 dungeon. Its bolster_maps row (written by the pack
+  # for every new map, package DF) puts it on Antagarich (continent 2), whose death map is Emerald Island while the
+  # contest is unfinished.
+  - load_map: {map: bloodmoon.blv}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: bloodmoon.blv}
+  - party_defeat: {knock_out: true, wait_seconds: 5, expect_map: 7out01.odm}
+  - advance_runtime: {seconds: 1}
+  - assert: {condition: {name: dead, present: false, member_index: 0}}
+  - assert: {condition: {name: unconscious, present: false, member_index: 0}}

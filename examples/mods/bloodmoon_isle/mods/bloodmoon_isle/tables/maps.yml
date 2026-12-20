@@ -1,0 +1,56 @@
+# The map_stats rows of the mod's new maps (oymap mod pack --format 2).
+- number: 9674
+  world: mm7
+  file: bloodmoonisle.odm
+  name: Bloodmoon Isle
+  perception_difficulty: 3
+  refill_days: 336
+  stealing_fine: 5
+  lock_difficulty: 3
+  trap_dice: 2
+  treasure_level: 3
+  encounter_chance: 10
+  encounter1_chance: 45
+  encounter1_picture: Skeleton Warrior
+  encounter1_monster: Skeleton Warrior
+  encounter1_difficulty: 1
+  encounter1_count: 1-3
+  encounter2_chance: 35
+  encounter2_picture: Cleric Moon
+  encounter2_monster: Cleric Moon
+  encounter2_difficulty: 1
+  encounter2_count: 1-2
+  encounter3_chance: 20
+  encounter3_picture: Bloodmoon Ghoul
+  encounter3_monster: Bloodmoon Ghoul
+  encounter3_difficulty: 2
+  encounter3_count: 1-2
+  music_track: 100011
+  environment: PLAINS
+- number: 9673
+  world: mm7
+  file: bloodmoon.blv
+  name: The House of the Blood Moon
+  perception_difficulty: 4
+  refill_days: 336
+  lock_difficulty: 5
+  trap_dice: 2
+  treasure_level: 4
+  encounter_chance: 12
+  encounter1_chance: 45
+  encounter1_picture: Skeleton Warrior
+  encounter1_monster: Skeleton Warrior
+  encounter1_difficulty: 1
+  encounter1_count: 1-2
+  encounter2_chance: 35
+  encounter2_picture: Cleric Moon
+  encounter2_monster: Cleric Moon
+  encounter2_difficulty: 1
+  encounter2_count: 1-2
+  encounter3_chance: 20
+  encounter3_picture: Bloodmoon Ghoul
+  encounter3_monster: Bloodmoon Ghoul
+  encounter3_difficulty: 1
+  encounter3_count: 1-2
+  music_track: 28
+  environment: STONEROOM

@@ -1,0 +1,78 @@
+format: 0
+level: L3
+pitch: "A small island under a red moon. A boat lands the party at a pier on the north shore. A road climbs south over the island to a stone shrine that hides the stair down into The House of the Blood Moon. Moon cultists camp in the east round a blood-stained altar; skeletons walk the beaches and the rocky western ridge."
+datum: sea_level
+spaces:
+  - id: water:sea
+    name: The sea
+    kind: water
+  - id: zone:camp
+    name: Cult camp
+    kind: zone
+    purpose: "A hut, a fire and a ring of standing stones round an altar."
+    population:
+      - {id: pop:camp_clerics, slot: 2, groups: 2, per_marker: [1, 2]}
+  - id: zone:fork
+    name: Signpost fork
+    kind: junction
+    signpost: true
+  - id: zone:pier
+    name: North pier
+    kind: zone
+    purpose: "Where the boat lands and leaves. Quiet, no spawns on the pier."
+  - id: zone:ridge
+    name: West ridge
+    kind: zone
+    purpose: Rocks and a hidden chest on the island's high ground.
+    population:
+      - {id: pop:ridge_skeletons, slot: 1, groups: 2, per_marker: [1, 3]}
+  - id: zone:shrine
+    name: Shrine of the Blood Moon
+    kind: zone
+    purpose: "The stone shrine over the dungeon's stair, on a low hill in the south."
+    population:
+      - {id: pop:shrine_ghouls, slot: 3, groups: 2, per_marker: [1, 2]}
+  - id: zone:strand
+    name: West strand
+    kind: zone
+    population:
+      - {id: pop:strand_skeletons, slot: 1, groups: 1, per_marker: [1, 3]}
+  - id: zone:woods
+    name: North-east woods
+    kind: zone
+    population:
+      - {id: pop:woods_skeletons, slot: 1, groups: 1, per_marker: [1, 3]}
+links:
+  - id: link:camp_path
+    from: zone:fork
+    to: zone:camp
+    kind: path
+  - id: link:pier_road
+    from: zone:pier
+    to: zone:fork
+    kind: road
+  - id: link:shrine_road
+    from: zone:fork
+    to: zone:shrine
+    kind: road
+entrances:
+  - id: entrance:boat
+    space: zone:pier
+    kind: exit
+    neighbour: exit:evenmorn
+    how: "The moored boat; a click sails back to Evenmorn Island."
+  - id: entrance:house_door
+    space: zone:shrine
+    kind: both
+    neighbour: exit:house
+    facing: n
+    how: In front of the shrine's door. The dungeon's exit lands the party here.
+  - id: entrance:pier
+    space: zone:pier
+    kind: arrival
+    facing: s
+    how: The landward end of the pier. The map's party start and the boat's landing place.
+height_bands:
+  - id: band:island
+    range: [0, 1200]
+sketch: {file: sketch.yml, grid: 512}

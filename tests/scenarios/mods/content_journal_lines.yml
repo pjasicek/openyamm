@@ -1,0 +1,40 @@
+# A content mod's journal lines (tables/quests.yml) show only while their QBit is set, as the game's own do: the
+# example mod's quest line (140001) and its done line (140002) before the quest, once it is taken, and the done line
+# still hidden then (review S5#10 "check the visible journal entry", package RT2). The journal reads them as the
+# journal screen does (journal_quest: JournalQuestTable::isVisible, which buildCurrentQuestTexts uses).
+#
+# KNOWN BUG, failing on purpose (2026-12-20, RT2): both lines show from the start of the game. The mod's rows reach
+# english/quests.txt with empty "Required QBits" and "Forbidden QBits" cells, so JournalQuestTable takes them as rows
+# with explicit conditions and no condition: always shown. The game's own rows list their own QBit there. Fix in the
+# content mod table writer (questsModTable, game/content/ContentModTableCatalog.cpp): a row's own QBit is required.
+#   ./build/game/openyamm --user-data "$(mktemp -d)" --headless-run-scenario \
+#       tests/scenarios/mods/content_journal_lines.yml --scenario-no-color
+id: mods.content_journal_lines
+title: "Content mods: a mod's journal lines show only while their QBit is set"
+world: mm7
+mode: faithful
+tags: [mods, quest, journal]
+mods:
+  fixture: ../../../examples/mods/bloodmoon_isle/mods
+steps:
+  - new_game_flow:
+      start_map: bloodmoonisle.odm
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - assert: {qbit_clear: [140001, 140002]}
+  - play_lua:
+      source: |
+        assert(journal_quest(140001) == nil, "the quest's line shows before the quest: " .. tostring(journal_quest(140001)))
+        assert(journal_quest(140002) == nil, "the done line shows before the quest: " .. tostring(journal_quest(140002)))
+
+  # Sister Vela gives the quest: its line shows, the done line does not.
+  - execute_event: {id: 3}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "The Blood Moon"}
+  - select_topic: {match_label: "The cult"}
+  - assert: {qbit_set: [140001], qbit_clear: [140002]}
+  - play_lua:
+      source: |
+        local line = journal_quest(140001)
+        assert(line ~= nil and string.find(line, "Find the Blood Moon Seal", 1, true), "journal: " .. tostring(line))
+        assert(journal_quest(140002) == nil, "the done line shows while the quest runs")

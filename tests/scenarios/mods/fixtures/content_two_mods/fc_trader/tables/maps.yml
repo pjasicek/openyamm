@@ -1,0 +1,7 @@
+# The smugglers' den: the Arena's geometry (a copy of fc_pit.blv of the content_monster fixture).
+- number: 9680
+  world: mm7
+  file: fc_den.blv
+  name: The Smugglers' Den
+  refill_days: 168
+  environment: CAVE

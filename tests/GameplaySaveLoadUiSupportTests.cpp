@@ -2,6 +2,7 @@
 
 #include "game/gameplay/GameplaySaveLoadUiSupport.h"
 #include "game/maps/SaveGame.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -114,7 +115,7 @@ TEST_CASE("a new quicksave pushes the playthrough's earlier quicksaves down a sl
     CHECK(isQuickSavePath("saves/quicksave3.oysav"));
     CHECK_FALSE(isAutosavePath("saves/quicksave3.oysav"));
 
-    const std::filesystem::path directory = std::filesystem::temp_directory_path() / "openyamm_quicksave_rotation_test";
+    const std::filesystem::path directory = OpenYAMM::Tests::processTempPath("openyamm_quicksave_rotation_test");
     std::filesystem::remove_all(directory);
     const auto slotPath = [&directory](int slot)
     {

@@ -1,0 +1,7 @@
+# 61101 says its answer (npc_texts.yml); 61102 is a hand-in (hand_ins.yml), so its text is 0.
+- number: 61101
+  title: Trade
+  text: 61101
+- number: 61102
+  title: The moonstone
+  text: 0

@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mod.yml format 2: a content mod's manifest (devdocs/plans/CONTENT_MODS.md)",
+  "description": "A content mod adds records to the game and changes published fields of existing ones; it replaces no game file. Its folder is private: the game reads only the files this manifest declares (tables, map operations, scripts) and never mounts the folder over its own files, so the folder holds no engine/ or worlds/ folder. The `format` value selects the reader: 1 is the overlay mod of mod.schema.json, which keeps working unchanged. The game's reader (game/content/ContentModManifest.cpp) is the authority; this schema is the same envelope for editors and for `oymap mod check`.",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "name",
+    "version",
+    "api"
+  ],
+  "additionalProperties": false,
+  "x-groups": [
+    [
+      "Mod",
+      [
+        "format",
+        "id",
+        "name",
+        "version",
+        "author",
+        "description"
+      ]
+    ],
+    [
+      "Compatibility",
+      [
+        "api",
+        "lua_api",
+        "save_schema",
+        "requires",
+        "translation_for"
+      ]
+    ],
+    [
+      "Contents",
+      [
+        "worlds",
+        "tables",
+        "maps",
+        "scripts",
+        "idRanges",
+        "bindings",
+        "writes_qbits",
+        "aliases"
+      ]
+    ]
+  ],
+  "properties": {
+    "format": {
+      "const": 2
+    },
+    "id": {
+      "description": "The mod's id and its folder's name: lower case letters, digits and underscores, starting with a letter, at most 48 characters. Ids the game keeps for itself (engine, worlds, mods, self, the worlds' and rulesets' ids) are refused. A string id the mod gives a record is local to this id.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,47}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "description": "The mod's own version, up to three dotted numbers (\"1.0.0\"), quoted so that YAML keeps it as text. Another mod's `requires` compares against it.",
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+){0,2}$"
+    },
+    "author": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "api": {
+      "description": "The content API the mod was written for, \"<major>.<minor>\" and quoted. The game runs a mod of its own major and of its minor or an older one.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "save_schema": {
+      "description": "The version of what this mod writes into a save: raise it when a release changes the meaning of its stored ids or variables. Every mod but a translation add-on declares it.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "translation_for": {
+      "description": "Makes this a translation add-on of the named mod: a manifest and languages/<language>/text/mod.po files, nothing else. It needs no save_schema and may be switched without touching a save.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,47}$"
+    },
+    "worlds": {
+      "description": "The worlds whose content it adds to or changes.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-flow": true
+    },
+    "requires": {
+      "description": "Mods that must be on, and listed before this one, with the least version of each and, with `below`, the first version that no longer fits. A mod may change another mod's record, or name it, only when it requires that mod.",
+      "type": "array",
+      "x-key": "mod",
+      "items": {
+        "type": "object",
+        "required": [
+          "mod",
+          "version"
+        ],
+        "additionalProperties": false,
+        "x-flow": true,
+        "properties": {
+          "mod": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "version": {
+            "description": "The least version of that mod.",
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+){0,2}$"
+          },
+          "below": {
+            "description": "Optional: the first version of that mod that no longer fits (\"2.0.0\" accepts every 1.x from `version` on). Above `version`.",
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+){0,2}$"
+          }
+        }
+      }
+    },
+    "tables": {
+      "description": "Its table files: one logical table and one operation each. `append` adds new records, `attach` adds a child to a record that exists, `patch` changes published fields of a record that exists. There is no override, replace or delete.",
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "table",
+              "append"
+            ],
+            "additionalProperties": false,
+            "x-flow": true,
+            "properties": {
+              "table": {
+                "$ref": "#/$defs/tableName"
+              },
+              "append": {
+                "$ref": "#/$defs/recordFile"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "table",
+              "attach"
+            ],
+            "additionalProperties": false,
+            "x-flow": true,
+            "properties": {
+              "table": {
+                "$ref": "#/$defs/tableName"
+              },
+              "attach": {
+                "$ref": "#/$defs/recordFile"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "table",
+              "patch"
+            ],
+            "additionalProperties": false,
+            "x-flow": true,
+            "properties": {
+              "table": {
+                "$ref": "#/$defs/tableName"
+              },
+              "patch": {
+                "$ref": "#/$defs/recordFile"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "maps": {
+      "description": "Its maps: a new map of its own, or operations on a map the game ships.",
+      "type": "array",
+      "x-key": "file",
+      "items": {
+        "type": "object",
+        "required": [
+          "world",
+          "file",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "x-flow": true,
+        "properties": {
+          "world": {
+            "type": "string"
+          },
+          "file": {
+            "description": "The map file: a new map's own, or the shipped map an overlay changes.",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]+\\.(blv|odm)$"
+          },
+          "kind": {
+            "enum": [
+              "new",
+              "overlay"
+            ]
+          },
+          "operations": {
+            "description": "For an overlay: its file of map operations, inside the mod.",
+            "type": "string",
+            "pattern": "\\.yml$"
+          }
+        }
+      }
+    },
+    "scripts": {
+      "description": "Its Lua files, inside the mod, for the mod Lua API (game/events/ModLuaApi.yml), each declared once. A path alone is a global script, which runs on every map after Global.lua; {file, map} runs only on that map (its .odm or .blv file), after the map's own script.",
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/scriptFile"
+          },
+          {
+            "type": "object",
+            "required": [
+              "file",
+              "map"
+            ],
+            "additionalProperties": false,
+            "x-flow": true,
+            "properties": {
+              "file": {
+                "$ref": "#/$defs/scriptFile"
+              },
+              "map": {
+                "description": "The map the script runs on: its .odm or .blv file.",
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\.([Oo][Dd][Mm]|[Bb][Ll][Vv])$"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "writes_qbits": {
+      "description": "QBits outside the mod's own ranges (the game's, another mod's) that its scripts may set and clear, each with the reason a reviewer reads. A script's write of any other QBit is refused.",
+      "type": "array",
+      "x-key": "qbit",
+      "items": {
+        "type": "object",
+        "required": [
+          "qbit",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "x-flow": true,
+        "properties": {
+          "qbit": {
+            "description": "A QBit of the game or of another mod, not one of the mod's own qbits range.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999999999,
+            "x-unit": "index"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "lua_api": {
+      "description": "The mod Lua API the mod's scripts need (game/events/ModLuaApi.yml, `oymap event-functions --mod`): its version, and the least revision of each optional feature the scripts cannot do without. The game refuses the mod before it goes on when it lacks the version or a feature at that revision.",
+      "type": "object",
+      "required": [
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "description": "The contract's version, \"<major>.<minor>\" and quoted: the game's own major and its minor or an older one.",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$"
+        },
+        "features": {
+          "description": "Required features by name with their least revision, as {observers: 1}.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "aliases": {
+      "description": "Names the mod's scripts give its own numbers (mod.item(\"seal\") for 14002), by id domain: {items: {seal: 14002}}. A domain needs the mod's idRanges entry, and each number lies in that range. Names are lower case letters, digits and underscores.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maps": {"$ref": "#/$defs/aliasNames"},
+        "placed_monster_names": {"$ref": "#/$defs/aliasNames"},
+        "monster_names": {"$ref": "#/$defs/aliasNames"},
+        "monsters": {"$ref": "#/$defs/aliasNames"},
+        "npcs": {"$ref": "#/$defs/aliasNames"},
+        "qbits": {"$ref": "#/$defs/aliasNames"},
+        "items": {"$ref": "#/$defs/aliasNames"},
+        "objects": {"$ref": "#/$defs/aliasNames"},
+        "decorations": {"$ref": "#/$defs/aliasNames"},
+        "sprites": {"$ref": "#/$defs/aliasNames"},
+        "npc_topics": {"$ref": "#/$defs/aliasNames"},
+        "npc_texts": {"$ref": "#/$defs/aliasNames"},
+        "npc_greetings": {"$ref": "#/$defs/aliasNames"},
+        "houses": {"$ref": "#/$defs/aliasNames"},
+        "sounds": {"$ref": "#/$defs/aliasNames"},
+        "portraits": {"$ref": "#/$defs/aliasNames"},
+        "vendors": {"$ref": "#/$defs/aliasNames"},
+        "continents": {"$ref": "#/$defs/aliasNames"},
+        "awards": {"$ref": "#/$defs/aliasNames"},
+        "autonotes": {"$ref": "#/$defs/aliasNames"},
+        "roster": {"$ref": "#/$defs/aliasNames"},
+        "characters": {"$ref": "#/$defs/aliasNames"},
+        "transport_locations": {"$ref": "#/$defs/aliasNames"},
+        "music": {"$ref": "#/$defs/aliasNames"},
+        "player_bits": {"$ref": "#/$defs/aliasNames"}
+      }
+    },
+    "idRanges": {
+      "description": "Numbers the mod takes in lookups whose numbers an author must choose ({begin, end}, both included), as a world's world.yml declares its own. Maps, placed monster names, monsters and NPCs take 1-32767, QBits 10000-999999 (custom QBits start at 10000), every other lookup 1-65535. An npc_topics range stays clear of 62000-64899, the events the game gives map additions. A mod that adds topics declares npc_topics, and item_effects need the items range.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maps": {"$ref": "#/$defs/idRange32767"},
+        "placed_monster_names": {"$ref": "#/$defs/idRange32767"},
+        "monster_names": {"$ref": "#/$defs/idRange32767"},
+        "monsters": {"$ref": "#/$defs/idRange32767"},
+        "npcs": {"$ref": "#/$defs/idRange32767"},
+        "qbits": {
+          "type": "object",
+          "required": ["begin", "end"],
+          "additionalProperties": false,
+          "x-flow": true,
+          "properties": {
+            "begin": {"type": "integer", "minimum": 10000, "maximum": 999999, "x-unit": "index"},
+            "end": {"type": "integer", "minimum": 10000, "maximum": 999999, "x-unit": "index"}
+          }
+        },
+        "items": {"$ref": "#/$defs/idRange65535"},
+        "objects": {"$ref": "#/$defs/idRange65535"},
+        "decorations": {"$ref": "#/$defs/idRange65535"},
+        "sprites": {"$ref": "#/$defs/idRange65535"},
+        "npc_topics": {"$ref": "#/$defs/idRange65535"},
+        "npc_texts": {"$ref": "#/$defs/idRange65535"},
+        "npc_greetings": {"$ref": "#/$defs/idRange65535"},
+        "houses": {"$ref": "#/$defs/idRange65535"},
+        "sounds": {"$ref": "#/$defs/idRange65535"},
+        "music": {
+          "description": "The numbers of the mod's own music tracks (its music table): from 100000 to 999999, above every track the game ships.",
+          "type": "object",
+          "required": ["begin", "end"],
+          "additionalProperties": false,
+          "x-flow": true,
+          "properties": {
+            "begin": {"type": "integer", "minimum": 100000, "maximum": 999999, "x-unit": "index"},
+            "end": {"type": "integer", "minimum": 100000, "maximum": 999999, "x-unit": "index"}
+          }
+        },
+        "portraits": {"$ref": "#/$defs/idRange65535"},
+        "vendors": {"$ref": "#/$defs/idRange65535"},
+        "continents": {"$ref": "#/$defs/idRange65535"},
+        "awards": {"$ref": "#/$defs/idRange65535"},
+        "autonotes": {"$ref": "#/$defs/idRange65535"},
+        "roster": {"$ref": "#/$defs/idRange65535"},
+        "characters": {"$ref": "#/$defs/idRange65535"},
+        "transport_locations": {"$ref": "#/$defs/idRange65535"},
+        "player_bits": {
+          "description": "The per-character bits the mod's scripts set and clear (SetPlayerBit, ClearPlayerBit; the project words `player_bit` and `clear_player_bit`): from 20000 to 65535, above every bit a shipped world uses.",
+          "type": "object",
+          "required": ["begin", "end"],
+          "additionalProperties": false,
+          "x-flow": true,
+          "properties": {
+            "begin": {"type": "integer", "minimum": 20000, "maximum": 65535, "x-unit": "index"},
+            "end": {"type": "integer", "minimum": 20000, "maximum": 65535, "x-unit": "index"}
+          }
+        }
+      }
+    },
+    "bindings": {
+      "description": "Structured files of the mod that the game's own readers take beside its files of that kind, one file per kind. A path inside one names the mod's art as assets/... (its own folder) or a file of the game as engine/... or worlds/...; any other path is refused.",
+      "type": "array",
+      "x-key": "kind",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "file"
+        ],
+        "additionalProperties": false,
+        "x-flow": true,
+        "properties": {
+          "kind": {
+            "description": "actor_models (models/actors.yml), actor_sounds, relations, modifiers, shields, decoration_models, indoor_decoration_models, item_models (world_items/items.yml), sky (rendering/sky.yml), maw_items (rulesets/maw/items.yml) or maw_balance (rulesets/maw/balance.yml).",
+            "enum": [
+              "actor_models",
+              "actor_sounds",
+              "relations",
+              "modifiers",
+              "shields",
+              "decoration_models",
+              "indoor_decoration_models",
+              "item_models",
+              "sky",
+              "maw_items",
+              "maw_balance"
+            ]
+          },
+          "file": {
+            "$ref": "#/$defs/recordFile"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "idRange32767": {
+      "type": "object",
+      "required": ["begin", "end"],
+      "additionalProperties": false,
+      "x-flow": true,
+      "properties": {
+        "begin": {"type": "integer", "minimum": 1, "maximum": 32767, "x-unit": "index"},
+        "end": {"type": "integer", "minimum": 1, "maximum": 32767, "x-unit": "index"}
+      }
+    },
+    "idRange65535": {
+      "type": "object",
+      "required": ["begin", "end"],
+      "additionalProperties": false,
+      "x-flow": true,
+      "properties": {
+        "begin": {"type": "integer", "minimum": 1, "maximum": 65535, "x-unit": "index"},
+        "end": {"type": "integer", "minimum": 1, "maximum": 65535, "x-unit": "index"}
+      }
+    },
+    "tableName": {
+      "description": "A logical table of the content API (map_stats, items, quests), not a file name.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "scriptFile": {
+      "description": "A Lua file inside the mod.",
+      "type": "string",
+      "pattern": "\\.[Ll][Uu][Aa]$"
+    },
+    "aliasNames": {
+      "description": "{name: number} of one id domain.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "x-unit": "index"
+      }
+    },
+    "recordFile": {
+      "description": "A YAML file of records inside the mod, never under engine/ or worlds/.",
+      "type": "string",
+      "pattern": "\\.yml$"
+    }
+  }
+}

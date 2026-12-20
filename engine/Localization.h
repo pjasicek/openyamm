@@ -1,11 +1,13 @@
 #pragma once
 
+#include "engine/ModTextCatalogs.h"
 #include "engine/TextCatalog.h"
 
 #include <cstdint>
 #include <initializer_list>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 // The interface language (devdocs/LOCALIZATION.md). English is the key and the default: with no language active, every
@@ -54,6 +56,27 @@ std::string localize(std::string_view english, std::string_view context = {});
 // The same for a display boundary that also receives text already in the interface language or built from parts
 // (event messages): a text the catalogue lacks passes through without a missing-text log entry.
 std::string localizeKnown(std::string_view text, std::string_view context = {});
+
+// The content mods whose texts their own catalogues translate (ModTextCatalogs), in the enabled order, and by
+// translation context the mod that supplied each displayed text of the composed tables ("item:14002.name" to
+// "bloodmoon_isle", ContentModFieldOrigin::textContext). Their catalogues for the active language are read now, from
+// the assets activateLanguage was given, and again at each activateLanguage. Empty lists when no content mod is on.
+void setModTexts(std::vector<ModTextPackage> packages, std::unordered_map<std::string, std::string> owners);
+// A text a content mod supplied, as the interface language shows it: the owner's catalogue entry for the context, else
+// its context-free entry, else the English (marked under qps). Never the game's catalogue or another mod's.
+std::string localizeOwned(std::string_view english, std::string_view owner, std::string_view context);
+// A displayed field of a table record ("item", 14002, "name"): the mod that supplied the field, when one did,
+// translates it by its context "<kind>:<name>.<field>"; the game's own text goes through localize(english,
+// shippedContext). A mod's catalogue never reaches a text it did not supply.
+std::string localizeRecord(std::string_view english, std::string_view kind, std::string_view name,
+                           std::string_view field, std::string_view shippedContext = {});
+std::string localizeRecord(std::string_view english, std::string_view kind, uint32_t id, std::string_view field,
+                           std::string_view shippedContext = {});
+// The same where the game's own text goes through localizeKnown.
+std::string localizeKnownRecord(std::string_view english, std::string_view kind, uint32_t id, std::string_view field);
+// A map's name ("map:<stem>.name" for a mod's map or a mod's patch of it); localizeKnown for the game's own when
+// `known` (a boundary that also receives text already in the interface language).
+std::string localizeMapName(std::string_view english, std::string_view mapFileName, bool known = false);
 
 // Text written in the code: tr("Not enough gold."),
 // tr("Sold {item} for {price} gold.", {{"item", name}, {"price", 5}}).

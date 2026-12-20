@@ -1,0 +1,38 @@
+# Additions to Evenmorn Island (a shipped map): nothing of the map is replaced, these entities come after its own.
+# Lighting the signal brazier calls a rowboat that lands the party on Bloodmoon Isle's pier, any day (the boat
+# Sacred Sails sails there on Mondays and Thursdays: tables/boat_routes.yml).
+- id: signal_brazier
+  add: entrance
+  decoration: brazir2f
+  at: [9000, -3176, 32]
+  hint: "Light the signal brazier: a rowboat to Bloodmoon Isle"
+  to: {map: bloodmoonisle.odm, at: [0, 8704, 128], facing: 270}
+- id: signal_campfire
+  add: decoration
+  decoration: dec04
+  at: [9000, -2900, 32]
+# The ruined arch of the old Blood Moon pilgrims' road, on level ground west of the Temple of the Moon (the mod's own
+# decoration 5002, source/make_arch.py): a walkable decoration. Its model's collision mesh (models/decorations.yml
+# `collision: mesh`) lets the party walk through the opening and up onto its threshold slab, 24 over the ground, while
+# the pillars and the fallen stone stop it. Facing 90 turns the opening east-west, toward the temple.
+- id: ruined_arch
+  add: decoration
+  decoration: bloodmoon_isle_ruined_arch
+  at: [4672, -3516]
+  facing: 90
+# The cult's mark on Evenmorn's south shore: an altar of the Blood Moon (the mod's own decoration,
+# tables/decorations.yml) facing the sea towards the isle. The mod's monsters live on its own maps (Map Studio
+# projects); an `add: actor` or `add: spawn` here would place them on Evenmorn the same way.
+- id: moon_altar
+  add: decoration
+  decoration: bloodmoon_isle_moon_altar
+  at: [9240, -7780]
+# The altar hums (the mod's own sound, tables/sounds.yml): heard within 1600 of it, loudest within 400, 64 over the
+# ground. A sound changes no saved state of the map, so a save made before the mod keeps Evenmorn as it was.
+- id: altar_hum
+  add: ambient_sound
+  sound: bloodmoon_isle_moon_hum
+  at: [9240, -7780]
+  radius: 1600
+  inner_radius: 400
+  volume: 0.5

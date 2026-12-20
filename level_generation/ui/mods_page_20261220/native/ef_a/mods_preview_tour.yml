@@ -1,0 +1,24 @@
+# Package EF-A (devdocs/plans/modding_finish/FINISH_PLAN.md): the Mods page tells an update the game was closed in
+# the middle of, which its start put right, and Browse previews what an install leaves of the selection (an installed
+# mod whose `requires` range would not take the release). Offline: run_preview_tour.sh <scratch folder>.
+# Clicks are 1600x900 menu coordinates.
+output_dir: captures
+exit: true
+steps:
+  - wait: 4
+  - click: [1273, 665]       # Mods
+  - wait: 1.5
+  - capture: 40-recovery-told
+  - click: [795, 555]        # OK
+  - wait: 1
+  - capture: 41-installed-after-recovery
+  - click: [565, 168]        # Browse
+  - wait: 1
+  - click: [478, 339]        # Bloodmoon Isle's card
+  - wait: 3
+  - capture: 42-browse-preview
+  - click: [975, 364]        # Install
+  - wait: 1
+  - capture: 43-install-confirm
+  - key: Escape
+  - wait: 1

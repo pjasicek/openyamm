@@ -1,0 +1,5 @@
+# Under Standard placed name 162 is the unused "Placeholder"; MAW's own patch of place_mon.txt names it "162", so
+# this expectation holds only under Standard and the mod cannot be played under MAW.
+- target: engine:placed_name/162
+  expect: {name: Placeholder}
+  set: {name: Saltwatch Warden}

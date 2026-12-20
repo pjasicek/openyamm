@@ -35,6 +35,11 @@ public:
     static bool canCharacterIdentifyItem(const Character &character, const ItemDefinition &itemDefinition);
     static bool canCharacterRepairItem(const Character &character, const ItemDefinition &itemDefinition);
     static bool canDrop(const ItemDefinition &itemDefinition);
+    // The item's own texts in the interface language: a content mod's from the mod's catalogue
+    // (Engine::localizeRecord, context item:<number>.<field>), the game's from its own.
+    static std::string localizedName(const ItemDefinition &itemDefinition);
+    static std::string localizedUnidentifiedName(const ItemDefinition &itemDefinition);
+    static std::string localizedDescription(const ItemDefinition &itemDefinition);
     static std::string displayName(const InventoryItem &item, const ItemDefinition &itemDefinition);
     // Generic item-class name used by "You found an item (...)" messages, never revealing an unidentified item.
     static std::string foundItemName(const ItemDefinition &itemDefinition);

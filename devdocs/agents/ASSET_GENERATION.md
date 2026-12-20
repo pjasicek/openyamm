@@ -117,6 +117,14 @@ for the renderer, export commands and size comparisons.
   re-export or copy back from an `assets_dev` model, and run `tools/model_backface_split.py` only on such runtime
   copies, never on a source or a project export. Bindings and tables (`actors.yml`, `decorations.yml`) stay in
   `assets_dev`.
+- A content mod's model (format 2, [modding index](../modding/README.md)): its source GLB stays in the mod author's
+  folder, never in `assets_source`. `tools/install_model.py --mod <mod folder> <source.glb>` (`--world`, `--engine`,
+  `--world-items` choose the cook class as for a shipped model; `--decoration` adds the `check_winding.py` gate and
+  the decorations' class; `--name`) cooks it into `<mod folder>/assets/models/<name>.glb`, bound as
+  `assets/models/<name>.glb`, with every texture it uses in `<mod folder>/assets/models/textures/`, also those the
+  game ships (a mod model reads textures only from its own folder). It writes nothing into `assets_source` or
+  `assets_dev`, never changes the source, checks that every texture URI of the mod's models resolves and removes
+  textures none of them uses.
 
 ## MM9 equipment art
 

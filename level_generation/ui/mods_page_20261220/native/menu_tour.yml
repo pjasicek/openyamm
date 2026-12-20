@@ -1,0 +1,6 @@
+# The title menu alone, for before/after captures of its panel (run_menu_tour.sh). CAPTURE names the shot.
+output_dir: captures
+exit: true
+steps:
+  - wait: 4
+  - capture: menu

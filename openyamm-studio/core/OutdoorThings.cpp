@@ -924,7 +924,8 @@ private:
                 return 0;
             }
 
-            event.body.push_back("evt.EnterHouse(" + std::to_string(static_cast<int>(number)) + ")");
+            event.house = static_cast<int>(number);
+            event.body.push_back("evt.EnterHouse(" + std::to_string(event.house) + ")");
         }
 
         if (into.IsDefined())
@@ -1491,7 +1492,9 @@ private:
         if (found == m_decorations.end())
         {
             add(m_path + ".decoration", "there is no decoration named " + (name.empty() ? "(nothing)" : name)
-                + " in engine/data_tables/decoration_data.txt; `oymap assets <text> --kind decoration` lists them");
+                + " in engine/data_tables/decoration_data.txt" + (m_mountRoot.empty() ? std::string(" (a content "
+                "mod's own: give --mount the mount `oymap mod stage` wrote)") : std::string(" of the mount"))
+                + "; `oymap assets <text> --kind decoration` lists them");
             return;
         }
 
@@ -1529,7 +1532,8 @@ private:
         m_decorationsLoaded = true;
         std::string text;
 
-        if (!readWorldTable(m_assetRoot, m_lowered.world, "decoration_data.txt", "decorations", text))
+        // A content mod's own decorations come with the mount `oymap mod stage` composed its rows into.
+        if (!readWorldTable(m_assetRoot, m_lowered.world, "decoration_data.txt", "decorations", text, m_mountRoot))
         {
             return false;
         }
@@ -7586,7 +7590,8 @@ private:
                 add(m_path + ".sound", "the world " + m_lowered.world + " has no sound file " + sound.sound
                     + " (looked in worlds/" + m_lowered.world + "/audio and engine/audio of the asset root"
                     + (m_mountRoot.empty() ? std::string() : " and of the mount") + ", with and without .wav): name a "
-                    ".wav file of those folders");
+                    ".wav file of those folders, or a content mod's own sound, staged with oymap mod stage and given "
+                    "with --mount");
                 continue;
             }
 

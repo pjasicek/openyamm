@@ -858,7 +858,7 @@ bool GameplayItemService::useQuickItemKind(GameplayScreenRuntime &runtime, size_
 
     if (!found)
     {
-        runtime.setStatusBarEvent(Engine::tr("No {item} left", {{"item", Engine::localize(pDefinition->name)}}));
+        runtime.setStatusBarEvent(Engine::tr("No {item} left", {{"item", ItemRuntime::localizedName(*pDefinition)}}));
         return false;
     }
 
@@ -1700,7 +1700,7 @@ std::string GameplayItemService::restockUpkeepPotions(GameplayScreenRuntime &run
     const auto potionName = [&tables](uint32_t itemId)
     {
         const ItemDefinition *pDefinition = tables.itemTable.get(itemId);
-        return pDefinition != nullptr ? Engine::localize(pDefinition->name) : Engine::tr("potion");
+        return pDefinition != nullptr ? ItemRuntime::localizedName(*pDefinition) : Engine::tr("potion");
     };
     std::vector<std::string> brewed;
     std::string shortfall;

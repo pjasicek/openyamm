@@ -1,0 +1,33 @@
+# The save the portrait tour starts from (source/portraits/tour/run_tour.sh): a party of five on Evenmorn Island with the
+# example mod on, Sister Vela's quest marked done, and Ysolde recruited in The Laughing Monk as the sixth member.
+id: bloodmoon_isle.portrait_tour_prepare
+title: "Bloodmoon Isle: Ysolde recruited, for the portrait tour"
+world: mm7
+mode: faithful
+mods:
+  fixture: ../../../mods
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+      party:
+        members:
+          - {name: Ariel, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+          - {name: Brom, class: Cleric, level: 1, skills: [{name: Mace, level: 1, mastery: 1}], equipment: {}}
+          - {name: Cela, class: Sorcerer, level: 1, skills: [{name: Staff, level: 1, mastery: 1}], equipment: {}}
+          - {name: Dain, class: Archer, level: 1, skills: [{name: Bow, level: 1, mastery: 1}], equipment: {}}
+          - {name: Eira, class: Druid, level: 1, skills: [{name: Staff, level: 1, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 0.5}
+  - setup_shortcut: {kind: set_qbit, id: 140002, value: true}
+  - lua_event: {source: "evt.EnterHouse(247)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "Ysolde"}}
+  - select_topic: {match_label: "Ysolde"}
+  - assert: {dialog: {active: true, action_label_present: "Join us"}}
+  - select_topic: {match_label: "Join us"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(string.find(party(), "Ysolde"), party())
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  - save_game: {name: ysolde}

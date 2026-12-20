@@ -1,0 +1,21 @@
+format: 2
+id: fc_shrine
+name: The dwarf shrine
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+worlds: [mm7]
+idRanges:
+  maps: {begin: 9691, end: 9691}
+  decorations: {begin: 5101, end: 5109}
+  sprites: {begin: 30101, end: 30109}
+  sounds: {begin: 64101, end: 64109}
+tables:
+  - {table: map_stats, append: tables/maps.yml}
+  - {table: bolster_maps, append: tables/bolster_maps.yml}
+  - {table: decorations, append: tables/decorations.yml}
+  - {table: sounds, append: tables/sounds.yml}
+maps:
+  - {world: mm7, file: fc_shrine.blv, kind: new}
+bindings:
+  - {kind: indoor_decoration_models, file: models/indoor_decorations.yml}

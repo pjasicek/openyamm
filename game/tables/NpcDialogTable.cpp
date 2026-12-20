@@ -936,8 +936,9 @@ std::string npcNameAndTitle(const NpcEntry &npc, const MergedNpcProfessionTable 
 
     if (!npc.title.empty())
     {
-        return Engine::tr("{name}, {title}", {{"name", Engine::localize(npc.name)},
-                                              {"title", Engine::localize(npc.title)}});
+        return Engine::tr("{name}, {title}",
+                          {{"name", Engine::localizeRecord(npc.name, "npc", npc.id, "name")},
+                           {"title", Engine::localizeRecord(npc.title, "npc", npc.id, "title")}});
     }
 
     const MergedNpcProfessionEntry *pProfession =
@@ -946,10 +947,10 @@ std::string npcNameAndTitle(const NpcEntry &npc, const MergedNpcProfessionTable 
     if (pProfession != nullptr && !pProfession->profession.empty())
     {
         return Engine::tr("{name} the {profession}",
-                          {{"name", Engine::localize(npc.name)},
+                          {{"name", Engine::localizeRecord(npc.name, "npc", npc.id, "name")},
                            {"profession", Engine::localize(pProfession->profession, "profession")}});
     }
 
-    return Engine::localize(npc.name);
+    return Engine::localizeRecord(npc.name, "npc", npc.id, "name");
 }
 }

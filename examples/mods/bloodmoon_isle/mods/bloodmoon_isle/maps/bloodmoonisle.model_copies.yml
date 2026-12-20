@@ -1,0 +1,6 @@
+# For `oymap audit` of the installed map (oymap mod pack --format 2), which compares each copy with the shipped model
+# face by face. The game does not read this file.
+# The models copied from shipped maps as they are (sketch.yml `kind: model`, `from: {map, models}`): the audit says the
+# overlaps the shipped models have themselves as info.
+model_copies:
+  - {model: "thing:boat", world: "mm7", map: "out09.odm", models: ["Boat 201_S", "Boat 2f01 Mastprt1_SBoat 2f01 M", "Boat 2g01 Mastprt2_SBoat 2g01 M", "Boat 2h01 FrntMast_SBoat 2h01 F"]}

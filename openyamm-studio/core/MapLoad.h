@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/MapExport.h"
+#include "core/StagedMods.h"
 
 #include "engine/AssetFileSystem.h"
 #include "game/events/ScriptedEventProgram.h"
@@ -39,8 +40,14 @@ struct LoadedMap
     // The map's own script and its overlays, joined as the game joins them, without the support scripts.
     std::string scriptText;
     std::vector<std::string> scriptPaths;
-    // What the game runs: the support script, the world's common scripts and scriptText.
+    // What the game runs: the support script, the world's common scripts and scriptText (without scriptText when a
+    // content mod adds the map: its script is then the first of modMapChunks, run as the mod's).
     std::string fullScriptSource;
+    // The session's content mods' scripts (AssetSession::contentMods), as the game builds them
+    // (Game::contentModGlobalScriptChunks, Game::contentModMapScriptChunks): each runs in its mod's environment
+    // (Game::ModLuaSandbox), the global ones first, then the map's after fullScriptSource.
+    std::vector<Game::ModLuaChunk> modGlobalChunks;
+    std::vector<Game::ModLuaChunk> modMapChunks;
     std::optional<Game::ScriptedEventProgram> events;
     // Problems that did not stop the load (a map without a scene or a script, a script that does not run).
     std::vector<std::string> warnings;
@@ -54,12 +61,22 @@ public:
     // A build's mount folder (`oymap install --mount`) read in front of every asset root opened after this call, as
     // the game's --extra-mount does. Empty: none.
     static void setExtraMount(const std::filesystem::path &mountRoot);
+    // The mount set by setExtraMount (empty: none).
+    static const std::filesystem::path &extraMountRoot();
     const Engine::AssetFileSystem &files() const;
     const std::string &world() const;
+    // The content mods the game would run the maps with: those the mount's record names (core/StagedMods.h, read by
+    // open), then those added (a map given by its path in a mod's folder), each once, in that order.
+    const std::vector<StagedContentMod> &contentMods() const;
+    void addContentMods(const std::vector<StagedContentMod> &mods, const std::vector<std::string> &warnings);
+    // Why a staged or added mod was left out.
+    const std::vector<std::string> &contentModWarnings() const;
 
 private:
     Engine::AssetFileSystem m_files;
     std::string m_world;
+    std::vector<StagedContentMod> m_contentMods;
+    std::vector<std::string> m_contentModWarnings;
 };
 
 // The support script and the world's common scripts, as they stand in front of every map script of the session's

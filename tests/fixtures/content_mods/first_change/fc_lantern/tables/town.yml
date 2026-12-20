@@ -1,0 +1,3 @@
+- target: world.mm6.map.oute3
+  expect: {encounter_chance: 10}
+  set: {encounter_chance: 25}

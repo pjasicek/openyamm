@@ -149,6 +149,32 @@ std::optional<std::string> findTieredAssetPath(
         }
     }
 
+    // An icon no icon of the game has may be a content mod's own (assets/icons/ or assets/icons_x2/ of its folder): a
+    // mod adds icons and never replaces one.
+    const std::string directory = toLowerCopy(directoryPath);
+
+    if (!fallbackPath && (directory == "data/icons" || directory == "icons"))
+    {
+        for (const std::string &candidateFileName : candidateFileNames)
+        {
+            for (const std::string &modPath : assetFileSystem.privateModIconPaths(candidateFileName))
+            {
+                const std::optional<std::string> resolvedPath = assetFileSystem.resolveExistingFilePath(modPath);
+
+                if (resolvedPath && assetScaleTierFromResolvedPath(*resolvedPath) == preferredTier)
+                {
+                    assetPathByKey[cacheKey] = resolvedPath;
+                    return resolvedPath;
+                }
+
+                if (resolvedPath && !fallbackPath)
+                {
+                    fallbackPath = resolvedPath;
+                }
+            }
+        }
+    }
+
     assetPathByKey[cacheKey] = fallbackPath;
     return fallbackPath;
 }

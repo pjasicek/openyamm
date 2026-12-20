@@ -192,43 +192,6 @@ constexpr int JournalRevealHeight = 88;
 constexpr int JournalRevealBytesPerRow = 11;
 constexpr float JournalMapWorldHalfExtent = 32768.0f;
 
-bool decodeBmpBytesToBgra(
-    const std::vector<uint8_t> &bmpBytes,
-    int &width,
-    int &height,
-    std::vector<uint8_t> &pixels)
-{
-    SDL_IOStream *pIoStream = SDL_IOFromConstMem(bmpBytes.data(), bmpBytes.size());
-
-    if (pIoStream == nullptr)
-    {
-        return false;
-    }
-
-    SDL_Surface *pLoadedSurface = SDL_LoadBMP_IO(pIoStream, true);
-
-    if (pLoadedSurface == nullptr)
-    {
-        return false;
-    }
-
-    SDL_Surface *pConvertedSurface = SDL_ConvertSurface(pLoadedSurface, SDL_PIXELFORMAT_BGRA32);
-    SDL_DestroySurface(pLoadedSurface);
-
-    if (pConvertedSurface == nullptr)
-    {
-        return false;
-    }
-
-    width = pConvertedSurface->w;
-    height = pConvertedSurface->h;
-    const size_t pixelCount = static_cast<size_t>(width) * static_cast<size_t>(height) * 4;
-    pixels.resize(pixelCount);
-    std::memcpy(pixels.data(), pConvertedSurface->pixels, pixelCount);
-    SDL_DestroySurface(pConvertedSurface);
-    return true;
-}
-
 void clampJournalMapState(GameplayUiController::JournalScreenState &journalScreen)
 {
     journalScreen.mapZoomStep = std::clamp(
@@ -4559,6 +4522,11 @@ std::string OutdoorGameView::terrainMaterialsStatus() const
 void OutdoorGameView::snapSky()
 {
     m_skyRenderer.state().snap();
+}
+
+void OutdoorGameView::setContentModSkyTexts(std::vector<SkyLibraryModText> texts)
+{
+    m_skyRenderer.setContentModTexts(std::move(texts));
 }
 
 const WeatherPresentation &OutdoorGameView::weatherPresentation() const

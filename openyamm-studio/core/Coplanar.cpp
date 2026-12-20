@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 #include <cmath>
 #include <optional>
 #include <set>
@@ -1101,6 +1102,202 @@ size_t markOutdoorPairsAsOriginal(
     return marked;
 }
 
+namespace
+{
+// A face's area and the length of its outline (Newell's method); nothing when a corner is not the model's.
+std::optional<std::pair<double, double>> outdoorFaceMeasure(
+    const Game::OutdoorBModel &model,
+    const Game::OutdoorBModelFace &face)
+{
+    std::array<double, 3> sum = {0.0, 0.0, 0.0};
+    double outline = 0.0;
+    const size_t count = face.vertexIndices.size();
+
+    for (size_t index = 0; index < count; ++index)
+    {
+        const size_t current = face.vertexIndices[index];
+        const size_t next = face.vertexIndices[(index + 1) % count];
+
+        if (current >= model.vertices.size() || next >= model.vertices.size())
+        {
+            return std::nullopt;
+        }
+
+        const Game::OutdoorBModelVertex &a = model.vertices[current];
+        const Game::OutdoorBModelVertex &b = model.vertices[next];
+        sum[0] += static_cast<double>(a.y) * b.z - static_cast<double>(a.z) * b.y;
+        sum[1] += static_cast<double>(a.z) * b.x - static_cast<double>(a.x) * b.z;
+        sum[2] += static_cast<double>(a.x) * b.y - static_cast<double>(a.y) * b.x;
+        const std::array<double, 3> edge = {static_cast<double>(b.x) - a.x, static_cast<double>(b.y) - a.y,
+            static_cast<double>(b.z) - a.z};
+        outline += std::sqrt(edge[0] * edge[0] + edge[1] * edge[1] + edge[2] * edge[2]);
+    }
+
+    return std::pair<double, double>{0.5 * std::sqrt(sum[0] * sum[0] + sum[1] * sum[1] + sum[2] * sum[2]), outline};
+}
+
+// Two areas of the same face or overlap, one moved and turned: a turn rounds each corner to a whole unit, which
+// moves an edge by under a unit, so the areas differ by less than the outline's length; a move alone changes nothing.
+bool sameAreaAfterCopy(double area, double copied, double outline)
+{
+    return std::fabs(area - copied) <= 2.0 + 0.75 * outline;
+}
+
+// The shipped models `from.models` names, in the order the build takes them (OutdoorThings' raiseImport): a number
+// is the model's number from 0, a name every model of that name. Empty when one names nothing.
+std::vector<size_t> copiedSourceModels(const OutdoorModelCopy &copy, const std::vector<Game::OutdoorBModel> &models)
+{
+    std::vector<size_t> picked;
+
+    for (const std::string &source : copy.sources)
+    {
+        const size_t before = picked.size();
+        int number = -1;
+        const std::from_chars_result parsed = std::from_chars(source.data(), source.data() + source.size(), number);
+
+        if (!source.empty() && parsed.ec == std::errc() && parsed.ptr == source.data() + source.size())
+        {
+            if (number >= 0 && static_cast<size_t>(number) < models.size())
+            {
+                picked.push_back(static_cast<size_t>(number));
+            }
+        }
+        else
+        {
+            for (size_t index = 0; index < models.size(); ++index)
+            {
+                if (!source.empty() && lowerText(models[index].name) == lowerText(source))
+                {
+                    picked.push_back(index);
+                }
+            }
+        }
+
+        if (picked.size() == before)
+        {
+            return {};
+        }
+    }
+
+    return picked;
+}
+}
+
+size_t markOutdoorPairsAsShipped(
+    const std::vector<Game::OutdoorBModel> &models,
+    std::vector<OutdoorCoplanarPair> &pairs,
+    const OutdoorModelCopy &copy,
+    const std::vector<Game::OutdoorBModel> &sourceModels,
+    const std::vector<OutdoorCoplanarPair> &sourcePairs)
+{
+    // The copy's model: the one model of the structure's name.
+    std::optional<size_t> copied;
+
+    for (size_t index = 0; index < models.size(); ++index)
+    {
+        if (models[index].name == copy.model)
+        {
+            if (copied)
+            {
+                return 0;
+            }
+
+            copied = index;
+        }
+    }
+
+    if (!copied)
+    {
+        return 0;
+    }
+
+    // The shipped face each of its faces is: the build takes the models' faces in order, leaving out those without
+    // corners. A model that is no longer that, face for face, is no copy.
+    const Game::OutdoorBModel &model = models[*copied];
+    std::vector<std::pair<size_t, size_t>> shippedFace;
+    std::vector<double> outlines;
+
+    for (const size_t sourceIndex : copiedSourceModels(copy, sourceModels))
+    {
+        const Game::OutdoorBModel &source = sourceModels[sourceIndex];
+
+        for (size_t faceIndex = 0; faceIndex < source.faces.size(); ++faceIndex)
+        {
+            const Game::OutdoorBModelFace &shipped = source.faces[faceIndex];
+
+            if (shipped.vertexIndices.empty())
+            {
+                continue;
+            }
+
+            if (shippedFace.size() >= model.faces.size())
+            {
+                return 0;
+            }
+
+            const Game::OutdoorBModelFace &face = model.faces[shippedFace.size()];
+            const std::optional<std::pair<double, double>> shippedMeasure = outdoorFaceMeasure(source, shipped);
+            const std::optional<std::pair<double, double>> measure = outdoorFaceMeasure(model, face);
+
+            if (!shippedMeasure || !measure || face.vertexIndices.size() != shipped.vertexIndices.size()
+                || lowerText(face.textureName) != lowerText(shipped.textureName)
+                || !sameAreaAfterCopy(shippedMeasure->first, measure->first, shippedMeasure->second))
+            {
+                return 0;
+            }
+
+            shippedFace.push_back({sourceIndex, faceIndex});
+            outlines.push_back(shippedMeasure->second);
+        }
+    }
+
+    if (shippedFace.empty() || shippedFace.size() != model.faces.size())
+    {
+        return 0;
+    }
+
+    using FacePair = std::pair<std::pair<size_t, size_t>, std::pair<size_t, size_t>>;
+    const auto pairOf = [](std::pair<size_t, size_t> first, std::pair<size_t, size_t> second)
+    {
+        return first < second ? FacePair{first, second} : FacePair{second, first};
+    };
+    std::map<FacePair, double> shippedAreas;
+
+    for (const OutdoorCoplanarPair &pair : sourcePairs)
+    {
+        shippedAreas[pairOf({pair.firstModel, pair.firstFace}, {pair.secondModel, pair.secondFace})] = pair.area;
+    }
+
+    size_t marked = 0;
+
+    for (OutdoorCoplanarPair &pair : pairs)
+    {
+        if (pair.asOriginal || !pair.asShipped.empty() || pair.firstModel != *copied || pair.secondModel != *copied)
+        {
+            continue;
+        }
+
+        const std::pair<size_t, size_t> first = shippedFace[pair.firstFace];
+        const std::pair<size_t, size_t> second = shippedFace[pair.secondFace];
+        const std::map<FacePair, double>::const_iterator shipped = shippedAreas.find(pairOf(first, second));
+
+        // An overlap lies inside both faces, so its outline is no longer than the shorter of theirs.
+        if (shipped == shippedAreas.end() || !sameAreaAfterCopy(shipped->second, pair.area,
+                std::min(outlines[pair.firstFace], outlines[pair.secondFace])))
+        {
+            continue;
+        }
+
+        const std::string &firstName = sourceModels[first.first].name;
+        const std::string &secondName = sourceModels[second.first].name;
+        pair.asShipped = firstName + (secondName == firstName ? std::string() : " and " + secondName) + " of "
+            + copy.map;
+        ++marked;
+    }
+
+    return marked;
+}
+
 std::string describeOutdoorCoplanarPair(
     const std::vector<Game::OutdoorBModel> &models,
     const OutdoorCoplanarPair &pair,
@@ -1118,7 +1315,9 @@ std::string describeOutdoorCoplanarPair(
         + (backToBack ? " lie in one plane back to back" : " lie in one plane facing the same way")
         + " and overlap by " + whole(pair.area) + " square units at ["
         + whole(pair.at[0]) + ", " + whole(pair.at[1]) + ", " + whole(pair.at[2]) + "]: they flicker (z-fighting)"
-        + (pair.asOriginal ? std::string("; the original has the same pair here") : std::string());
+        + (pair.asOriginal ? std::string("; the original has the same pair here") : std::string())
+        + (pair.asShipped.empty() ? std::string()
+            : "; as the shipped model " + pair.asShipped + ", which the structure copies: leave it");
 }
 
 std::vector<std::string> describeOutdoorCoplanarGroups(

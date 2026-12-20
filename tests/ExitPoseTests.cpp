@@ -2,6 +2,7 @@
 
 #include "game/app/GameSettings.h"
 #include "game/debug/ExitPose.h"
+#include "tests/TestTempPath.h"
 
 #include <yaml-cpp/yaml.h>
 
@@ -55,7 +56,7 @@ TEST_CASE("the exit pose is the loc pose with its map and world, shaped as a pin
 
 TEST_CASE("the exit pose file is written whole, its folder made, an older file replaced")
 {
-    const std::filesystem::path folder = std::filesystem::temp_directory_path() / "openyamm-exit-pose-test";
+    const std::filesystem::path folder = OpenYAMM::Tests::processTempPath("openyamm-exit-pose-test");
     std::filesystem::remove_all(folder);
     const std::filesystem::path path = folder / "play" / "exit_pose.yml";
     std::string error;
@@ -72,7 +73,7 @@ TEST_CASE("the exit pose file is written whole, its folder made, an older file r
 
 TEST_CASE("the start console file and the exit pose path are read but never persisted")
 {
-    const std::filesystem::path folder = std::filesystem::temp_directory_path() / "openyamm-exit-pose-settings-test";
+    const std::filesystem::path folder = OpenYAMM::Tests::processTempPath("openyamm-exit-pose-settings-test");
     std::filesystem::remove_all(folder);
     std::filesystem::create_directories(folder);
     const std::filesystem::path path = folder / "settings.ini";

@@ -4,6 +4,7 @@
 #include "game/party/SpellIds.h"
 #include "game/ui/GameplayUiController.h"
 #include "game/ui/SpellbookUiLayout.h"
+#include "tests/TestTempPath.h"
 
 #include <filesystem>
 #include <optional>
@@ -80,7 +81,7 @@ TEST_CASE("a character's spellbook page survives a save and load")
     GameSaveData save;
     save.party.members.resize(2);
     save.party.members[0].spellbookSchool = int32_t(GameplayUiController::SpellbookSchool::Body);
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_spellbook_school.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_spellbook_school.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error.c_str());
     const std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);

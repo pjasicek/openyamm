@@ -23,6 +23,12 @@ namespace
 {
 constexpr int OutputSampleRate = 48000;
 constexpr int OutputChannels = 2;
+// The sources the resampler takes: what music holds, with room (an MP3 has 1-2 channels at 8-48 kHz).
+constexpr int MaxSourceChannels = 8;
+constexpr int MinSourceSampleRate = 4000;
+constexpr int MaxSourceSampleRate = 192000;
+// The most samples one decoded frame holds (an MP3 frame has 1152; a WAV packet a few thousand).
+constexpr int MaxFrameSamples = 1 << 20;
 
 struct AvFormatContextCloser
 {
@@ -193,9 +199,22 @@ enum class DecodeStep
 class TrackDecoder
 {
 public:
-    bool open(const std::vector<uint8_t> &bytes)
+    bool open(const std::vector<uint8_t> &bytes, MusicContainer container)
     {
         m_reader.pBytes = &bytes;
+        const AVInputFormat *pInputFormat = nullptr;
+
+        if (container == MusicContainer::Mp3)
+        {
+            pInputFormat = av_find_input_format("mp3");
+
+            if (pInputFormat == nullptr)
+            {
+                std::cerr << "MusicStream: this build has no MP3 demuxer\n";
+                return false;
+            }
+        }
+
         uint8_t *pIoBuffer = static_cast<uint8_t *>(av_malloc(4096));
 
         if (pIoBuffer == nullptr)
@@ -221,7 +240,7 @@ public:
 
         pRawFormatContext->pb = m_pIoContext.get();
         pRawFormatContext->flags |= AVFMT_FLAG_CUSTOM_IO;
-        int result = avformat_open_input(&pRawFormatContext, nullptr, nullptr, nullptr);
+        int result = avformat_open_input(&pRawFormatContext, nullptr, pInputFormat, nullptr);
 
         if (result < 0)
         {
@@ -248,6 +267,13 @@ public:
         }
 
         const AVStream *pStream = m_pFormatContext->streams[m_streamIndex];
+
+        if (container == MusicContainer::Mp3 && pStream->codecpar->codec_id != AV_CODEC_ID_MP3)
+        {
+            std::cerr << "MusicStream: a mod's track must be MPEG audio layer III\n";
+            return false;
+        }
+
         const AVCodec *pCodec = avcodec_find_decoder(pStream->codecpar->codec_id);
 
         if (pCodec == nullptr)
@@ -279,25 +305,9 @@ public:
             return false;
         }
 
-        m_pResampler.reset(swr_alloc());
-
-        if (m_pResampler == nullptr)
+        if (!configureResampler(m_pCodecContext->ch_layout, m_pCodecContext->sample_rate,
+                m_pCodecContext->sample_fmt))
         {
-            return false;
-        }
-
-        AVChannelLayout outputLayout = AV_CHANNEL_LAYOUT_STEREO;
-        av_opt_set_chlayout(m_pResampler.get(), "in_chlayout", &m_pCodecContext->ch_layout, 0);
-        av_opt_set_chlayout(m_pResampler.get(), "out_chlayout", &outputLayout, 0);
-        av_opt_set_int(m_pResampler.get(), "in_sample_rate", m_pCodecContext->sample_rate, 0);
-        av_opt_set_int(m_pResampler.get(), "out_sample_rate", OutputSampleRate, 0);
-        av_opt_set_sample_fmt(m_pResampler.get(), "in_sample_fmt", m_pCodecContext->sample_fmt, 0);
-        av_opt_set_sample_fmt(m_pResampler.get(), "out_sample_fmt", AV_SAMPLE_FMT_FLT, 0);
-        result = swr_init(m_pResampler.get());
-
-        if (result < 0)
-        {
-            std::cerr << "MusicStream: swr_init failed: " << ffmpegErrorString(result) << '\n';
             return false;
         }
 
@@ -381,9 +391,65 @@ private:
         }
     }
 
+    // The resampler for the source's layout, rate and format; false (with nothing set) for values no track holds.
+    bool configureResampler(const AVChannelLayout &layout, int sampleRate, int sampleFormat)
+    {
+        if (layout.nb_channels < 1 || layout.nb_channels > MaxSourceChannels || sampleRate < MinSourceSampleRate
+            || sampleRate > MaxSourceSampleRate || sampleFormat < 0 || sampleFormat >= AV_SAMPLE_FMT_NB)
+        {
+            std::cerr << "MusicStream: unsupported audio format (" << layout.nb_channels << " channels, "
+                      << sampleRate << " Hz)\n";
+            return false;
+        }
+
+        m_pResampler.reset(swr_alloc());
+
+        if (m_pResampler == nullptr)
+        {
+            return false;
+        }
+
+        AVChannelLayout outputLayout = AV_CHANNEL_LAYOUT_STEREO;
+        av_opt_set_chlayout(m_pResampler.get(), "in_chlayout", &layout, 0);
+        av_opt_set_chlayout(m_pResampler.get(), "out_chlayout", &outputLayout, 0);
+        av_opt_set_int(m_pResampler.get(), "in_sample_rate", sampleRate, 0);
+        av_opt_set_int(m_pResampler.get(), "out_sample_rate", OutputSampleRate, 0);
+        av_opt_set_sample_fmt(m_pResampler.get(), "in_sample_fmt", AVSampleFormat(sampleFormat), 0);
+        av_opt_set_sample_fmt(m_pResampler.get(), "out_sample_fmt", AV_SAMPLE_FMT_FLT, 0);
+        const int result = swr_init(m_pResampler.get());
+
+        if (result < 0)
+        {
+            std::cerr << "MusicStream: swr_init failed: " << ffmpegErrorString(result) << '\n';
+            m_pResampler.reset();
+            return false;
+        }
+
+        m_sourceChannels = layout.nb_channels;
+        m_sourceRate = sampleRate;
+        m_sourceFormat = sampleFormat;
+        return true;
+    }
+
     bool appendFrame(std::vector<float> &samples)
     {
-        const int sourceRate = m_pCodecContext->sample_rate;
+        // An MP3 may change its channels or rate between frames: the resampler reads as many planes as it was set up
+        // for, so it follows the frame.
+        if (m_pFrame->ch_layout.nb_channels != m_sourceChannels || m_pFrame->sample_rate != m_sourceRate
+            || m_pFrame->format != m_sourceFormat)
+        {
+            if (!configureResampler(m_pFrame->ch_layout, m_pFrame->sample_rate, m_pFrame->format))
+            {
+                return false;
+            }
+        }
+
+        if (m_pFrame->nb_samples <= 0 || m_pFrame->nb_samples > MaxFrameSamples)
+        {
+            return m_pFrame->nb_samples == 0;
+        }
+
+        const int sourceRate = m_sourceRate;
         const int outputCapacity = int(av_rescale_rnd(swr_get_delay(m_pResampler.get(), sourceRate)
             + m_pFrame->nb_samples, OutputSampleRate, sourceRate, AV_ROUND_UP));
 
@@ -416,11 +482,40 @@ private:
     AvPacketPtr m_pPacket;
     AvFramePtr m_pFrame;
     int m_streamIndex = -1;
+    int m_sourceChannels = 0;
+    int m_sourceRate = 0;
+    int m_sourceFormat = -1;
 };
 }
 
-MusicStream::MusicStream(std::shared_ptr<const std::vector<uint8_t>> pEncodedTrack, MusicPlayback playback)
+std::optional<uint64_t> decodeMusicTrack(const std::vector<uint8_t> &bytes, MusicContainer container,
+    uint64_t maxFrames)
+{
+    TrackDecoder decoder;
+
+    if (!decoder.open(bytes, container))
+    {
+        return std::nullopt;
+    }
+
+    std::vector<float> samples;
+    uint64_t frames = 0;
+    DecodeStep step = DecodeStep::Samples;
+
+    while (step == DecodeStep::Samples && frames < maxFrames)
+    {
+        samples.clear();
+        step = decoder.decodeNext(samples);
+        frames += samples.size() / OutputChannels;
+    }
+
+    return step == DecodeStep::Error ? std::nullopt : std::optional<uint64_t>(frames);
+}
+
+MusicStream::MusicStream(std::shared_ptr<const std::vector<uint8_t>> pEncodedTrack, MusicPlayback playback,
+    MusicContainer container)
     : m_pEncodedTrack(std::move(pEncodedTrack))
+    , m_container(container)
     , m_repeat(playback.repeat)
     , m_loopGapFrames(uint32_t(std::clamp(playback.repeatGapSeconds, 0.0f, 600.0f) * float(OutputSampleRate)))
     , m_buffer(size_t(BufferFrames) * OutputChannels)
@@ -481,7 +576,7 @@ void MusicStream::decodeTrack()
     {
         TrackDecoder decoder;
         uint64_t passFrames = 0;
-        DecodeStep step = decoder.open(*m_pEncodedTrack) ? DecodeStep::Samples : DecodeStep::Error;
+        DecodeStep step = decoder.open(*m_pEncodedTrack, m_container) ? DecodeStep::Samples : DecodeStep::Error;
 
         while (step == DecodeStep::Samples)
         {

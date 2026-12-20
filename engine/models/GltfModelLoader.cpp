@@ -168,6 +168,102 @@ bool hasPngSignature(const std::vector<uint8_t> &bytes)
     return bytes.size() >= Signature.size() && std::equal(Signature.begin(), Signature.end(), bytes.begin());
 }
 
+// Limits a model file is held to before anything is allocated for it, about ten times the largest shipped model's
+// (2026-12-20: 67,200 elements in one accessor, 1.48 million in all, 482 nodes 36 deep, 44 primitives, 15 variants).
+constexpr size_t GltfMaxAccessorElements = size_t(1) << 20;
+constexpr size_t GltfMaxTotalElements = size_t(1) << 23;
+constexpr size_t GltfMaxNodes = 16384;
+constexpr size_t GltfMaxHierarchyDepth = 256;
+constexpr size_t GltfMaxPrimitives = 16384;
+constexpr size_t GltfMaxVariants = 256;
+// glTF's own limit on a buffer view's byteStride.
+constexpr size_t GltfMaxByteStride = 252;
+
+// `count` items of `itemBytes` from `offset` lie within `size` bytes (without overflow).
+bool rangeFits(size_t offset, size_t itemBytes, size_t count, size_t size)
+{
+    return offset <= size && (count == 0 || (itemBytes != 0 && count <= (size - offset) / itemBytes));
+}
+
+// The bytes a data: URI's base64 text decodes to at most.
+size_t base64DecodedBytes(const char *pUri)
+{
+    const char *pComma = std::strchr(pUri, ',');
+    return pComma != nullptr ? std::strlen(pComma + 1) / 4 * 3 + 3 : 0;
+}
+
+// The counts, sizes and offsets of a parsed file, checked before its buffers are read or allocated and before
+// cgltf_validate (whose own offset sums can overflow on hostile values): false with the reason for a file past the
+// limits above or whose buffer views and accessors do not lie inside their buffers.
+bool checkGltfLimits(const cgltf_data &data, std::string &error)
+{
+    size_t primitiveCount = 0;
+    for (size_t meshIndex = 0; meshIndex < data.meshes_count; ++meshIndex)
+    {
+        primitiveCount += data.meshes[meshIndex].primitives_count;
+    }
+    if (data.nodes_count > GltfMaxNodes || primitiveCount > GltfMaxPrimitives || data.variants_count > GltfMaxVariants)
+    {
+        error = "model has more nodes, primitives or material variants than a model may have";
+        return false;
+    }
+    for (size_t bufferIndex = 0; bufferIndex < data.buffers_count; ++bufferIndex)
+    {
+        const cgltf_buffer &buffer = data.buffers[bufferIndex];
+        if (buffer.uri != nullptr && std::string_view(buffer.uri).starts_with("data:")
+            && buffer.size > base64DecodedBytes(buffer.uri))
+        {
+            error = "model buffer " + std::to_string(bufferIndex) + " is longer than its data";
+            return false;
+        }
+    }
+    for (size_t viewIndex = 0; viewIndex < data.buffer_views_count; ++viewIndex)
+    {
+        const cgltf_buffer_view &view = data.buffer_views[viewIndex];
+        if (view.buffer == nullptr || view.stride > GltfMaxByteStride
+            || !rangeFits(view.offset, 1, view.size, view.buffer->size))
+        {
+            error = "model buffer view " + std::to_string(viewIndex) + " lies outside its buffer";
+            return false;
+        }
+    }
+    size_t totalElements = 0;
+    for (size_t accessorIndex = 0; accessorIndex < data.accessors_count; ++accessorIndex)
+    {
+        const cgltf_accessor &accessor = data.accessors[accessorIndex];
+        const size_t elementBytes = cgltf_calc_size(accessor.type, accessor.component_type);
+        totalElements += accessor.count;
+        if (accessor.count > GltfMaxAccessorElements || totalElements > GltfMaxTotalElements)
+        {
+            error = "model accessor " + std::to_string(accessorIndex) + " has more elements than a model may have";
+            return false;
+        }
+        // The last element starts (count - 1) strides in.
+        if (accessor.buffer_view != nullptr && accessor.count != 0
+            && (accessor.stride > std::max(GltfMaxByteStride, elementBytes)
+                || !rangeFits(accessor.offset, 1, (accessor.count - 1) * accessor.stride + elementBytes,
+                    accessor.buffer_view->size)))
+        {
+            error = "model accessor " + std::to_string(accessorIndex) + " lies outside its buffer view";
+            return false;
+        }
+        if (accessor.is_sparse)
+        {
+            const cgltf_accessor_sparse &sparse = accessor.sparse;
+            if (sparse.count > accessor.count || sparse.indices_buffer_view == nullptr
+                || sparse.values_buffer_view == nullptr
+                || !rangeFits(sparse.indices_byte_offset, cgltf_component_size(sparse.indices_component_type),
+                    sparse.count, sparse.indices_buffer_view->size)
+                || !rangeFits(sparse.values_byte_offset, elementBytes, sparse.count, sparse.values_buffer_view->size))
+            {
+                error = "model accessor " + std::to_string(accessorIndex) + " has invalid sparse data";
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 const cgltf_accessor *findAttribute(const cgltf_primitive &primitive, cgltf_attribute_type type, int index = 0)
 {
     for (size_t attributeIndex = 0; attributeIndex < primitive.attributes_count; ++attributeIndex)
@@ -224,11 +320,17 @@ std::array<float, 3> transformPoint(const ModelMatrix &matrix, const std::array<
 bool visitHierarchy(
     const ModelAsset &asset,
     uint32_t nodeIndex,
+    size_t depth,
     std::vector<uint8_t> &states,
     std::vector<uint32_t> &order,
     std::string &error
 )
 {
+    if (depth > GltfMaxHierarchyDepth)
+    {
+        error = "model node hierarchy is deeper than " + std::to_string(GltfMaxHierarchyDepth) + " levels";
+        return false;
+    }
     if (states[nodeIndex] == 1)
     {
         error = "model node hierarchy contains a cycle at node " + std::to_string(nodeIndex);
@@ -243,7 +345,7 @@ bool visitHierarchy(
     order.push_back(nodeIndex);
     for (uint32_t childIndex : asset.nodes[nodeIndex].childIndices)
     {
-        if (!visitHierarchy(asset, childIndex, states, order, error))
+        if (!visitHierarchy(asset, childIndex, depth + 1, states, order, error))
         {
             return false;
         }
@@ -258,7 +360,7 @@ bool buildHierarchy(ModelAsset &asset, std::string &error)
     for (uint32_t nodeIndex = 0; nodeIndex < asset.nodes.size(); ++nodeIndex)
     {
         if (asset.nodes[nodeIndex].parentIndex < 0 &&
-            !visitHierarchy(asset, nodeIndex, states, asset.hierarchyOrder, error))
+            !visitHierarchy(asset, nodeIndex, 0, states, asset.hierarchyOrder, error))
         {
             return false;
         }
@@ -1241,11 +1343,19 @@ void splitCardPrimitives(ModelAsset &asset)
                 primitives.push_back(std::move(primitive));
                 continue;
             }
+            // One map for every group, its entries cleared after each: a fresh one per group would make many small
+            // cards cost groups times vertices.
+            std::vector<uint32_t> remap(vertexCount, std::numeric_limits<uint32_t>::max());
+            std::vector<uint32_t> remapped;
             for (const std::vector<uint32_t> &triangles : groupTriangles)
             {
                 ModelPrimitive part;
                 part.materialIndices = primitive.materialIndices;
-                std::vector<uint32_t> remap(vertexCount, std::numeric_limits<uint32_t>::max());
+                for (const uint32_t vertex : remapped)
+                {
+                    remap[vertex] = std::numeric_limits<uint32_t>::max();
+                }
+                remapped.clear();
                 for (uint32_t triangle : triangles)
                 {
                     for (uint32_t corner = 0; corner < 3; ++corner)
@@ -1254,6 +1364,7 @@ void splitCardPrimitives(ModelAsset &asset)
                         if (remap[vertex] == std::numeric_limits<uint32_t>::max())
                         {
                             remap[vertex] = uint32_t(part.vertices.size());
+                            remapped.push_back(vertex);
                             part.vertices.push_back(primitive.vertices[vertex]);
                             if (!primitive.colors.empty())
                             {
@@ -1712,6 +1823,13 @@ std::optional<GltfJson> readGltfJson(AssetReadStream &stream)
         return std::nullopt;
     }
     result.data.reset(pParsedData);
+    // The summary walks parent chains (cgltf_node_transform_world): a hierarchy with a cycle or past the limits is
+    // refused here as a full load would refuse it.
+    std::string error;
+    if (!checkGltfLimits(*result.data, error) || cgltf_validate(result.data.get()) != cgltf_result_success)
+    {
+        return std::nullopt;
+    }
     return result;
 }
 
@@ -1904,6 +2022,11 @@ ModelLoadResult GltfModelLoader::loadBytes(
         return result;
     }
     std::unique_ptr<cgltf_data, CgltfDeleter> data(pParsedData);
+    if (!checkGltfLimits(*data, result.error))
+    {
+        result.error = "model " + virtualPath + ": " + result.error;
+        return result;
+    }
 
     for (size_t index = 0; index < data->extensions_required_count; ++index)
     {

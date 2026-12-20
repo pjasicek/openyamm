@@ -1,0 +1,6 @@
+# The Moonsilver Blade under the MAW ruleset (devdocs/modding/RULESETS_MAW.md): a sword on rung 3.5 of MAW's sword
+# ladder with three dice, one-handed, no armour. Without this entry it would borrow the base of the nearest MM6-MM8
+# sword (oymap mod check names it). The Blood Moon Seal, a quest item, plays its Standard row.
+bases:
+  # id: [rung 1-6, dice count, two-handed 0/1, AC at power 0, AC of the family's top rung]
+  14001: [3.5, 3, 0, 0, 0]

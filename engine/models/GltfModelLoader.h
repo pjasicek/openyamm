@@ -50,8 +50,8 @@ public:
     // A self-contained GLB on disk outside the mounted packages (every buffer and image embedded): debug and
     // prototype models only, such as the first-person view model's ([debug] view_model_path).
     ModelLoadResult loadStandaloneFile(const std::filesystem::path &path) const;
-
-private:
+    // A model from its bytes; without an asset file system only embedded buffers and images are read (the fuzz
+    // target, tests/fuzz/FuzzGlb.cpp, and the hardening tests).
     ModelLoadResult loadBytes(const std::vector<uint8_t> &sourceBytes, const std::string &virtualPath,
         const AssetFileSystem *pAssetFileSystem) const;
 };

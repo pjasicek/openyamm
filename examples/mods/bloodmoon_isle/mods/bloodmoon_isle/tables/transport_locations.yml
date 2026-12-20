@@ -1,0 +1,12 @@
+# Where a trip to the isle lands: the landward end of its pier, facing inland (south). Boats sail there on Mondays
+# and Thursdays and take one day.
+- number: 900
+  map: bloodmoonisle.odm
+  monday: x
+  thursday: x
+  days: 1
+  x: 0
+  y: 8704
+  z: 128
+  direction: 1536
+  name: Bloodmoon Isle

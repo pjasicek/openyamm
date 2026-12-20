@@ -8,6 +8,7 @@
 #include "game/app/GamepadNavigation.h"
 #include "game/events/EventRuntime.h"
 #include "game/gameplay/GameplayWorldInteraction.h"
+#include "game/gameplay/QuestHandInMarkers.h"
 #include "game/party/Party.h"
 
 #include <array>
@@ -23,6 +24,7 @@ class CombatLog;
 class CoopSession;
 class TurnBasedCombatRuntime;
 class MawRules;
+enum class Mm9QuestMarkerState : uint8_t;
 struct ScenarioPose
 {
     std::string mapFileName;
@@ -400,6 +402,12 @@ public:
     bool travelDays(float days, std::string &failure);
     // The turn engine of the running game (turn_based_turns, assert turn_based).
     const TurnBasedCombatRuntime &turnBasedCombat() const;
+    // assert quest_marker: the quest hand-in marker (game/gameplay/QuestHandInMarkers.h) the game shows now, read from
+    // the session's marker cache that the drawing reads (review S5#10): a house's door marker (houseId) with its
+    // hand-in records, or an NPC's (npcId): over its placed actors, and the records of the doors it hands in behind.
+    // `onMapDoor`: whether the current map's cached door markers hold the house (the journal map draws only those).
+    Mm9QuestMarkerState questMarker(uint32_t npcId, uint32_t houseId, bool &onMapDoor,
+        std::vector<QuestMarkerHandIn> &handIns);
     // Plays `turns` turn-based turns from the live input path: the party presses Pass whenever it may (each ready
     // member passes, each movement phase ends) and the monsters take their turns. A turn counts when it reaches its
     // movement phase. False when that takes longer than maxSeconds of frames or turn-based mode ends. gameSpeed plays
@@ -477,6 +485,9 @@ public:
     // that carries one, or out of the party's pouch it lies in. False when nobody carries one, the cursor holds
     // something or the game refuses the lift: `refusal` then has the status line of a pouch it only shows.
     bool liftCarriedItem(uint32_t itemId, std::string &refusal);
+    // The open stock screen's slot as the player sees it: the item on it (0 for an empty slot) and the price a click
+    // on it charges. False when no stock screen is open.
+    bool shopSlot(size_t slot, uint32_t &itemId, int &price, std::string &failure);
     // A MAW game's banked levels by world (Jadame, Antagarich, Enroth, other); false outside MAW.
     bool setRulesetBanks(const std::array<double, 5> &levels, std::string &failure);
     // The MAW rules of the game, or null outside MAW.
@@ -589,6 +600,13 @@ public:
     const OutdoorLightingData *outdoorLightingData();
     // The music track the map plays for the party where it stands: its world.yml music area's or the map's own.
     int musicTrack() const;
+    // The file that track plays from (GameAudioSystem::musicTrackPath): a content mod's own or Music/<number>.mp3.
+    std::string musicFile() const;
+    // The track the audio system plays (0 for none or paused) once three seconds of its fades have run, and its file:
+    // the music the player hears, not the map's choice (assert music_playing).
+    int playingMusicTrack(std::string &file);
+    // The loading pictures shown when the current map is entered (GameApplication::loadingPagesForMap, fullscreen).
+    std::vector<std::string> loadingPictures();
     // How often the sound id has started playing in this run (GameAudioSystem::playedSoundCount), plus the world's
     // sounds of it still queued for the view, which plays them when it draws (a headless run never does).
     uint32_t playedSoundCount(uint32_t soundId);

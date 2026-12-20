@@ -2807,7 +2807,7 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
     const std::vector<GameplayJournalMapPin> journalMapPins =
         journalScreen.view == GameplayUiController::JournalView::Map
         ? gameplayJournalMapPins(pJournalParty != nullptr ? &pJournalParty->campaign() : nullptr,
-            normalizedCurrentMapFileName, view.knownMapEntrances())
+            normalizedCurrentMapFileName, view.knownMapEntrances(), view.settingsSnapshot().entranceMarkers)
         : std::vector<GameplayJournalMapPin>();
 
     const auto resolveJournalTarget =

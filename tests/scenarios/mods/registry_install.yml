@@ -1,0 +1,46 @@
+# The mod registry (devdocs/plans/MOD_REGISTRY.md) read from a local signed fixture, no network: the index is signed
+# with a test key that only `mods registry fixture` trusts (the game trusts the registry's key slot 3 alone). Its
+# rg_bad_hash release does not match its checksum and is refused before anything is written, rg_newer_api needs a newer
+# game, and rg_fixture downloads (its mirror URL is missing, so from the GitHub URL), installs and stays off.
+# The fixture is made by tests/fixtures/mod_registry/make_fixture.py.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/registry_install.yml --scenario-no-color
+id: mods.registry_install
+title: "Mod registry: a signed fixture index installs a mod that stays off"
+world: mm6
+mode: faithful
+tags: [mods]
+mods:
+  fixture: fixtures/registry_mods
+  enabled: []
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ragnar
+            class: Knight
+            level: 10
+            skills:
+              - {name: Sword, level: 4, mastery: 1}
+            equipment: {main_hand: 1}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods registry list, expect_refusal: "run mods registry check first"}
+  - console:
+      line: mods registry fixture {scenario_dir}/../../fixtures/mod_registry/site
+        9ca0da86726d8282ce4e0719df6d1f4db2902bdfe78632ac4890d0b9a8e38e27
+      expect_contains: "with a test key"
+  - console: {line: mods registry check, expect_contains: "Verified index (2026-12-20T10:00:00Z): 3 mods"}
+  - console: {line: mods registry list, expect_contains: "rg_fixture 1.0.0: fits"}
+  - console: {line: mods registry list, expect_contains: "rg_newer_api 1.0.0: needs a newer game"}
+  - console: {line: mods registry install rg_newer_api, expect_refusal: "Not installed (not installable)"}
+  - console: {line: mods registry install rg_bad_hash, expect_refusal: "Not installed (checksum mismatch)"}
+  - console: {line: mods, expect_not_contains: "rg_bad_hash"}
+  - console: {line: mods registry install rg_fixture, expect_contains: "Installed rg_fixture 1.0.0"}
+  - console: {line: mods registry install rg_fixture, expect_contains: "(an update)"}
+  - console: {line: mods, expect_contains: "rg_fixture: off"}
+  # An update says the state it keeps (review R2#8): off as it was, then on once the mod is turned on.
+  - console: {line: mods registry install rg_fixture, expect_contains: "it stays off, as it was"}
+  - console: {line: mods enable rg_fixture, expect_contains: "rg_fixture is on"}
+  - console: {line: mods registry install rg_fixture, expect_contains: "it stays on, and the new version loads"}

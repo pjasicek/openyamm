@@ -1,0 +1,65 @@
+# The OpenYAMM mod ratings service (README.md beside this file). Install as
+# /etc/systemd/system/openyamm-mod-ratings.service with the program at /opt/openyamm-mod-ratings/ratings_server.py
+# and the system user openyamm-ratings (no shell, no home). Caddy in front serves it on https://<host>/mods/.
+[Unit]
+Description=OpenYAMM mod ratings (HTTP on 127.0.0.1:8095 behind Caddy)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+ExecStart=/usr/bin/python3 -I -B /opt/openyamm-mod-ratings/ratings_server.py serve --listen 127.0.0.1 --port 8095
+Restart=on-failure
+RestartSec=5
+
+# A dedicated user (not DynamicUser) so that the admin commands of README.md can run as it on the same database.
+User=openyamm-ratings
+Group=openyamm-ratings
+# The database and the saved copy of the registry's mod ids: /var/lib/openyamm-mod-ratings, the only writable place.
+StateDirectory=openyamm-mod-ratings
+StateDirectoryMode=0700
+
+# It reads requests from anyone on the internet (through Caddy), so it sees the system read-only and nobody's files,
+# can listen only on its own port, and can talk only to this machine (Caddy, the DNS resolver) and GitHub Pages
+# (185.199.108.0/22, 2606:50c0:8000::/46), where it fetches the registry index.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+SocketBindAllow=tcp:8095
+SocketBindDeny=any
+IPAddressDeny=any
+IPAddressAllow=localhost 185.199.108.0/22 2606:50c0:8000::/46
+MemoryMax=64M
+TasksMax=32
+LimitNOFILE=256
+LimitCORE=0
+CPUQuota=50%
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=100
+
+[Install]
+WantedBy=multi-user.target

@@ -515,10 +515,13 @@ std::vector<InventoryItem> generateStockItems(
 
     for (const ItemDefinition &entry : itemTable.entries())
     {
-        // Implants are never sold, whatever their flags (only scripts and placed chests give them).
+        // Implants are never sold, whatever their flags (only scripts and placed chests give them). Nor is a NoRandom
+        // item of a package outside the shop's pools: a content mod's items (all NoRandom, their package the mod's).
         if (entry.itemId == 0
             || entry.name.empty()
             || entry.hasContentFlag("NoShop")
+            || (entry.hasContentFlag("NoRandom")
+                && std::find(worldPools.begin(), worldPools.end(), entry.packageId) == worldPools.end())
             || entry.equipStat == "Implant"
             || !entry.availableInWorld(houseEntry.worldId)
             || !ItemGenerator::shopPoolAllows(entry, worldPools)

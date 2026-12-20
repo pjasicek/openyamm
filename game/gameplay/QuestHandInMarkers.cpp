@@ -77,14 +77,15 @@ void watchItems(const ScriptedEventProgram::QuestHandIn &handIn, std::vector<uin
     }
 }
 
-// Whether the party carries at least count[2] items of the range count[0]..count[1].
+// Whether the party carries at least count[2] items of the range count[0]..count[1], the one on the cursor included
+// (as evt.CheckItemsCount and a content mod's hand-in count it).
 bool carriesItemCount(const Party &party, const std::array<uint32_t, 3> &count)
 {
     int carried = 0;
 
     for (uint32_t item = count[0]; item <= count[1]; ++item)
     {
-        carried += party.inventoryItemCount(item);
+        carried += party.inventoryItemCount(item) + (party.heldItemIdForQueries() == item ? 1 : 0);
     }
 
     return carried >= int(count[2]);
@@ -198,7 +199,8 @@ uint64_t QuestHandInMarkerCache::itemSignature(const Party &party) const
 
     for (const uint32_t item : m_watchedItems)
     {
-        signature ^= uint64_t(party.inventoryItemCount(item)) * 2 + (party.hasItemAnywhere(item) ? 1 : 0);
+        // The cursor's item apart: it counts beside the packs' (hasItemAnywhere, carriesItemCount).
+        signature ^= uint64_t(party.inventoryItemCount(item)) * 2 + (party.heldItemIdForQueries() == item ? 1 : 0);
         signature *= 1099511628211ULL;
     }
 

@@ -1,0 +1,9 @@
+# The map_stats rows of the two new maps.
+- number: 20010
+  world: mm7
+  file: targetisle.odm
+  name: Target Isle
+- number: 20011
+  world: mm7
+  file: targetcave.blv
+  name: Target Cave

@@ -1,0 +1,12 @@
+# Written again by portraits.py (prepare, extract, sheet) or by a Codex run's retries.
+frames/
+template_A.png
+template_B.png
+template_01_x4.png
+doll_head.png
+review_grey.png
+review_dark.png
+report.json
+raw_A_rejected.png
+codex_run_*.log
+codex_run_*.log.retry_*

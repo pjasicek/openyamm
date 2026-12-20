@@ -1,0 +1,17 @@
+# One portrait on the game's 7pc07 body; only frame 01 of its face is in assets/icons_x2 (the others show frame 01).
+- number: 7101
+  doll_type: 1
+  class: 4
+  voice: 52
+  sex: 1
+  body_x: 60
+  body_y: -47
+  background: 7backdoll
+  body: 7pc07bod
+  left_hand_closed: 7pc07LHd
+  left_hand_hold: 7pc07LHu
+  left_hand_open: 7pc07LHo
+  right_hand_fingers: 7pc07RHb
+  right_hand_open: 7pc07RHd
+  right_hand_hold: 7pc07RHu
+  face_prefix: fc_recruit_face

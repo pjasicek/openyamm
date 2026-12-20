@@ -1,0 +1,11 @@
+# Dagny's trading post: a magic shop on the stock rows of Emerald Enchantments (Magic shops, row 9); the stock is the
+# house's own. It stands on Bloodmoon Isle (map 9674, the required mod's), entered from maps/bloodmoonisle.yml.
+- number: 2101
+  type_index: 9
+  type: Magic Shop
+  map: 9674
+  video: "194"
+  name: Dagny's Trading Post
+  proprietor_name: Dagny
+  proprietor_title: Trader
+  proprietor_picture: 529

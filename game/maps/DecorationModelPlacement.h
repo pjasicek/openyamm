@@ -1,6 +1,7 @@
 #pragma once
 
 #include "engine/models/ModelAsset.h"
+#include "game/maps/DecorationGroundPlacement.h"
 
 #include <array>
 

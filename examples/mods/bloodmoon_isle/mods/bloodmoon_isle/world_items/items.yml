@@ -1,0 +1,6 @@
+# The ground model of the Moonsilver Blade's icon (tables/items.yml, picture bloodmoon_isle_moonsilver): the Iron
+# Longsword's model recoloured (source/make_blade.py), cooked by tools/install_model.py --mod --world-items. length:
+# the Iron Longsword's (engine/world_items/items.yml); bounds: from tools/item_model_shapes.py --mod.
+schema: openyamm.itemModels.v1
+items:
+  - {icon: bloodmoon_isle_moonsilver, model: assets/models/bloodmoon_isle_moonsilver.glb, length: 134.6, bounds: [-12.5, -67.3, 0, 12.5, 67.3, 5.8]}

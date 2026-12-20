@@ -2318,6 +2318,9 @@ TEST_CASE("a dry build is what validate runs: arrival points, travel, ids and wh
     CHECK(scene.find("ash_chance: 40") != std::string::npos);
     const std::string lua = fileText("groundtest.lua");
     CHECK(lua.find("evt.EnterHouse(904)") != std::string::npos);
+    // The door is declared as the house's door (the game's house doors, the journal map's quest markers).
+    CHECK(lua.find("contextActions = {[1] = {kind = \"enter_house\", source = \"opcode\", houseId = 904")
+        != std::string::npos);
     CHECK(lua.find("RegisterEvent(2, \"Home\", nil, \"Home\")") != std::string::npos);
     const std::string json = fileText("build.json");
     CHECK(json.find("\"arrival_side\": \"south\"") != std::string::npos);
@@ -2988,6 +2991,7 @@ TEST_CASE("a model of a shipped map is taken by name to where the sketch says, w
     const OutdoorEventPlan *pShip = eventOf(things, "evt:thing:ship");
     REQUIRE(pShip != nullptr);
     CHECK(pShip->body == std::vector<std::string>{"evt.EnterHouse(480)"});
+    CHECK(pShip->house == 480);
 
     for (const Game::OutdoorBModelFace &face : ship.faces)
     {
@@ -3192,12 +3196,12 @@ TEST_CASE("a door behind a condition; a chest that opens with its key; a part wi
     REQUIRE(built.built);
     const std::string &lua = built.lua;
     // The plot's own door: shut while the bit is set, with what happens then; else the house.
-    CHECK(lua.find("    if not (not (IsQBitSet(QBit(695)))) then\n"
+    CHECK(lua.find("    if not (not (evt.HasQuestBit(695))) then\n"
         "        evt.FaceAnimation(FaceAnimation.DoorLocked)\n"
         "        evt.StatusText(\"This Door is Locked\")\n        return\n    end\n    evt.EnterHouse(904)\n")
         != std::string::npos);
     // The second door: a bit by its name in project.yml, an NPC speaks while it is not set.
-    CHECK(lua.find("    if not (IsQBitSet(QBit(59))) then\n        evt.SpeakNPC(3)\n        return\n    end\n"
+    CHECK(lua.find("    if not (evt.HasQuestBit(59)) then\n        evt.SpeakNPC(3)\n        return\n    end\n"
         "    evt.MoveToMap(320, -1290, 513, 512, 0, 0, 0, 1, \"d09.blv\")\n") != std::string::npos);
     // The vault: the chest only with the key or once opened; then the key is taken and the opening remembered.
     CHECK(lua.find("    if not (((HasItem(661)) or (IsAtLeast(MapVar(0), 1)))) then\n        return\n    end\n"
@@ -3295,7 +3299,7 @@ TEST_CASE("events nobody clicks: on entering, by the clock, a floor stepped on; 
     const size_t timerId = lua.find("{ eventId = ") + 12;
     const int fire = std::atoi(lua.c_str() + timerId);
     CHECK(lua.find("RegisterEvent(" + std::to_string(fire) + ", nil, function()\n"
-        "    if not (not (IsQBitSet(QBit(760)))) then\n        return\n    end\n"
+        "    if not (not (evt.HasQuestBit(760))) then\n        return\n    end\n"
         "    evt.CastSpell(6, 10, 3, 7368, 4920, 416, 4903, 7358, 1)\nend)") != std::string::npos);
     // The trap: once, behind its condition; the spell, the monsters, and the two hidden things shown by their
     // faces' numbers.
@@ -4294,7 +4298,7 @@ TEST_CASE("lua_before runs after the lock and before the house; into.screen show
     }
 
     REQUIRE(built.built);
-    const size_t lock = built.lua.find("IsQBitSet(QBit(57))");
+    const size_t lock = built.lua.find("evt.HasQuestBit(57)");
     const size_t movie = built.lua.find("evt.ShowMovie(\"confluxkey\", true)");
     const size_t enter = built.lua.find("evt.EnterHouse(899)");
     const size_t done = built.lua.find("Done()");
@@ -7377,7 +7381,7 @@ TEST_CASE("O-A: an event on leaving the map goes into onLeave; a timer at a flyi
     const int heart = std::atoi(lua.c_str() + leave + 11);
     CHECK(heart != 0);
     CHECK(lua.find("RegisterEvent(" + std::to_string(heart) + ", nil, function()\n"
-        "    if not (IsQBitSet(QBit(12))) then\n        return\n    end\n    SetQBit(QBit(13))") != std::string::npos);
+        "    if not (evt.HasQuestBit(12)) then\n        return\n    end\n    evt.SetQuestBit(13)") != std::string::npos);
     // The load list keeps only the load event; the flying timer is a timer, listed, and its handler returns at once
     // unless the party flies, before its condition (as the original's event 230 of oute3).
     const size_t traps = lua.find("SetMapMetadata({levitateTrapEvents = {");
@@ -7388,7 +7392,7 @@ TEST_CASE("O-A: an event on leaving the map goes into onLeave; a timer at a flyi
         + ", triggerStep = 0, origin = \"legacy\", triggerKind = \"timer\", scheduleKind = \"interval\", "
         "intervalHalfMinutes = 10 }") != std::string::npos);
     CHECK(lua.find("RegisterEvent(" + std::to_string(antiFly) + ", nil, function()\n"
-        "    if not IsAtLeast(IsFlying, 0) then return end\n    if not (not (IsQBitSet(QBit(1180)))) then")
+        "    if not IsAtLeast(IsFlying, 0) then return end\n    if not (not (evt.HasQuestBit(1180))) then")
         != std::string::npos);
     CHECK(lua.find("evt.CastSpell(6, 5, 3, -6152, -9208, 2700, 0, 0, 0)") != std::string::npos);
     const size_t load = lua.find("onLoad = {");

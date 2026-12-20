@@ -1,0 +1,4 @@
+# The sky themes of the mod's new outdoor maps (oymap mod pack --format 2).
+version: 1
+maps:
+  bloodmoonisle.odm: ashen

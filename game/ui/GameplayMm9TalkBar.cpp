@@ -887,7 +887,8 @@ void GameplayMm9TalkBar::render(GameplayScreenRuntime &context, int width, int h
     const float nameX = bar->content.x + 112 * k;
     const float nameHeight = 30 * k;
     text.draw(NameFont, nameHeight, Heading, dialog.title, nameX, bar->headerY + 6 * k);
-    const std::string place = Engine::localizeKnown(context.mapDisplayName(context.currentMapFileName()));
+    const std::string &mapFileName = context.currentMapFileName();
+    const std::string place = Engine::localizeMapName(context.mapDisplayName(mapFileName), mapFileName, true);
 
     if (!place.empty())
     {

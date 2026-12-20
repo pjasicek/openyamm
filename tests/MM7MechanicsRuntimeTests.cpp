@@ -20,6 +20,7 @@
 
 #include "tests/RegressionGameData.h"
 #include "tests/PartySpellTestHarness.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -408,7 +409,7 @@ TEST_CASE("potion buffs survive a save and older saves still load")
     GameSaveData save;
     save.mapFileName = "out02.odm";
     save.party = party.snapshot();
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_potion_buffs.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_potion_buffs.oysav");
     std::string error;
     REQUIRE(saveGameDataToPath(path, save, error));
     const std::optional<GameSaveData> loaded = loadGameDataFromPath(path, error);
@@ -1178,7 +1179,7 @@ TEST_CASE("hireling bonuses are rebuilt after a disk save and never applied twic
     GameSaveData save;
     save.mapFileName = "out02.odm";
     save.party = party.snapshot();
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_hireling_bonuses.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_hireling_bonuses.oysav");
     std::string error;
     REQUIRE(saveGameDataToPath(path, save, error));
     const std::optional<GameSaveData> loaded = loadGameDataFromPath(path, error);

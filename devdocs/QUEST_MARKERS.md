@@ -41,7 +41,10 @@ random jump) does not matter when every outcome reaches the clear (the promotion
 some outcome does not, the way is `unknown`: it still marks where the quest is handed in, never gold. Ways with the
 same checks merge; past eight ways (a chain of independent turn-ins) the event becomes one `unknown` hand-in.
 Regenerate with `tools/regenerate_lua_events.sh` after a change to the exporter or to which `quests.txt` rows have
-text. Hand-written Lua (the MMerge overlays, MAW's `Global_maw.lua`) has no hand-ins.
+text. Hand-written Lua (the MMerge overlays, MAW's `Global_maw.lua`) has no hand-ins. A content mod's hand-in that
+clears QBits gets its entry from `contentModTopicsLua` (`game/content/ContentModHandIns.cpp`), built from the same
+`hand_ins` record as its check and its topic's visibility (`evt.meta.global.questHandIns[<topic>]`). A held item
+counts toward `itemCounts` as it does in `evt.CheckItemsCount`.
 
 At export time (2026-12-08), 182 topic events hand in quests; 11 are unknown.
 

@@ -55,6 +55,7 @@
 #include "tests/RegressionGameData.h"
 #include "tests/RegressionMapLoader.h"
 #include "tests/PartySpellTestHarness.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <array>
@@ -5793,7 +5794,7 @@ TEST_CASE("hardened item flag survives save round trip")
     saveData.party = party.snapshot();
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_hardened_items_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_hardened_items_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -10188,6 +10189,36 @@ TEST_CASE("save preview bmp decoder accepts current 32 bit preview payloads")
     CHECK_EQ(decodedPixels, sourcePixels);
 }
 
+TEST_CASE("save preview bmp decoder refuses a shared save's preview with an impossible size")
+{
+    const std::vector<uint8_t> sourcePixels = {10, 20, 30, 255, 40, 50, 60, 128};
+    const std::vector<uint8_t> valid = OpenYAMM::Game::SavePreviewImage::encodeBgraToBmp(2, 1, sourcePixels);
+    REQUIRE_FALSE(valid.empty());
+
+    const auto withSize = [&valid](uint32_t width, uint32_t height)
+    {
+        std::vector<uint8_t> bytes = valid;
+        for (size_t i = 0; i < 4; ++i)
+        {
+            bytes[18 + i] = uint8_t(width >> (8 * i));
+            bytes[22 + i] = uint8_t(height >> (8 * i));
+        }
+        return bytes;
+    };
+
+    int width = 0;
+    int height = 0;
+    std::vector<uint8_t> pixels;
+    // The smallest int32 height (std::abs of it is undefined), a width and height whose row arithmetic would wrap,
+    // and a width far over the decoders' limit.
+    CHECK_FALSE(OpenYAMM::Game::SavePreviewImage::decodeBmpBytesToBgra(
+        withSize(2, 0x80000000u), width, height, pixels));
+    CHECK_FALSE(OpenYAMM::Game::SavePreviewImage::decodeBmpBytesToBgra(
+        withSize(0x7fffffffu, 0x7fffffffu), width, height, pixels));
+    CHECK_FALSE(OpenYAMM::Game::SavePreviewImage::decodeBmpBytesToBgra(withSize(1u << 20, 1), width, height, pixels));
+    CHECK(pixels.empty());
+}
+
 TEST_CASE("lua MoveToMap with transition ids opens shared transition dialog instead of immediate move")
 {
     const std::optional<OpenYAMM::Game::ScriptedEventProgram> scriptedProgram = loadSyntheticScriptedProgram(
@@ -12688,6 +12719,9 @@ TEST_CASE("MMerge monster kill reputation ignores ordinary monsters")
 
 TEST_CASE("item class restrictions accept role-only base classes and promotions")
 {
+    // Promotions are read from the class registry, which the shared test data registers.
+    requireRegressionGameData();
+
     OpenYAMM::Game::ItemDefinition broderickItem = {};
     broderickItem.allowedClassRoots = {"Paladin"};
 

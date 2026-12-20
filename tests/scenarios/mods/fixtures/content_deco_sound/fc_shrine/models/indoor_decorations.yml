@@ -1,0 +1,6 @@
+decorations:
+  - name: fc_shrine_statue
+    model: assets/models/fc_shrine_statue.glb
+    height: 171
+    yaw: facing
+    yaw_offset: -1.5708

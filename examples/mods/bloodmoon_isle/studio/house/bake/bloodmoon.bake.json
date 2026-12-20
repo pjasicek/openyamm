@@ -1,0 +1,50 @@
+{
+  "backend": "5.3.1",
+  "extra_lights": [],
+  "geometry_helper_sha256": "ad6d96bcb290762a5a57b52f62f7b0fbab466e51cf32bad2c327db1a8f1aca81",
+  "producer_sha256": "c688e8a8ed37da008286c1e63913205978f0a9cbd4e73945f21a682c284c1537",
+  "profile": {
+    "ambient_colour": [
+      0.83,
+      0.9,
+      1.18
+    ],
+    "ambient_scale": 0.81,
+    "blur_radius": 2,
+    "bounce_scale": 3.2,
+    "bounces": 3,
+    "direct_scale": 1.32,
+    "emitters": [
+      {
+        "colour": [
+          1.0,
+          0.26,
+          0.22
+        ],
+        "display": 1.8,
+        "outward": false,
+        "strength": 0.45,
+        "textures": [
+          "staingls"
+        ]
+      }
+    ],
+    "glass": [],
+    "light_size": 30,
+    "map": "bloodmoon.blv",
+    "max_lighting": 2.6,
+    "outward_distance": 4096,
+    "padding": 2,
+    "page_size": 2048,
+    "rendered_limit": {
+      "ceiling": 0.88,
+      "mean": 78
+    },
+    "samples": 48,
+    "shadowless_faces": [],
+    "sky_bounce_scale": 3.2,
+    "sky_scale": 1.0,
+    "units_per_texel": 10,
+    "world": "mm7"
+  }
+}

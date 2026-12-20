@@ -1,9 +1,12 @@
 #include "game/data/MapScriptSources.h"
 
 #include "game/StringUtils.h"
+#include "game/content/ContentModManifest.h"
+#include "game/events/ScriptedEventProgram.h"
 #include "game/maps/MapIdentity.h"
 
 #include <algorithm>
+#include <set>
 
 namespace OpenYAMM::Game
 {
@@ -391,5 +394,272 @@ std::string prependLuaSupport(
 
     combinedSource += *scriptSource;
     return combinedSource;
+}
+
+std::shared_ptr<const ModLuaOwner> contentModLuaOwner(
+    const ContentModManifest &mod,
+    const std::vector<ContentModManifest> &mods)
+{
+    std::shared_ptr<ModLuaOwner> owner = std::make_shared<ModLuaOwner>();
+    owner->modId = mod.id;
+    const auto addRanges = [&owner](const ContentModManifest &source)
+    {
+        for (const ContentModIdRange &range : source.idRanges)
+        {
+            owner->ownedRanges[range.domain].emplace_back(range.begin, range.end);
+        }
+    };
+    addRanges(mod);
+
+    for (const ContentModAlias &alias : mod.aliases)
+    {
+        owner->aliases[alias.domain + "/" + alias.name] = alias.value;
+    }
+
+    for (const ContentModRequirement &requirement : mod.requirements)
+    {
+        const auto required = std::find_if(mods.begin(), mods.end(),
+            [&requirement](const ContentModManifest &candidate) { return candidate.id == requirement.id; });
+
+        if (required == mods.end())
+        {
+            continue;
+        }
+
+        addRanges(*required);
+
+        for (const ContentModAlias &alias : required->aliases)
+        {
+            owner->aliases[alias.domain + "/" + required->id + ":" + alias.name] = alias.value;
+        }
+    }
+
+    for (const ContentModQBitWrite &write : mod.writesQBits)
+    {
+        owner->ownedRanges["qbits"].emplace_back(write.qbit, write.qbit);
+    }
+
+    return owner;
+}
+
+namespace
+{
+// The mods' files as the game serves them: each from its private folder.
+ContentModFileReader assetModFileReader(const Engine::AssetFileSystem &assetFileSystem)
+{
+    return [&assetFileSystem](const std::string &modId, const std::string &path)
+    {
+        std::string resolvedPath;
+        return readFirstExistingText(
+            assetFileSystem, {Engine::AssetFileSystem::privateModPath(modId, path)}, resolvedPath);
+    };
+}
+
+ModLuaChunk modChunkOf(
+    const std::shared_ptr<const ModLuaOwner> &owner,
+    const std::string &path,
+    std::string text,
+    bool ownMap)
+{
+    ModLuaChunk chunk;
+    chunk.owner = owner;
+    chunk.path = path;
+    chunk.text = std::move(text);
+    chunk.ownMap = ownMap;
+    return chunk;
+}
+
+std::optional<ModLuaChunk> readModChunk(
+    const ContentModFileReader &readModFile,
+    const std::shared_ptr<const ModLuaOwner> &owner,
+    const std::string &path,
+    bool ownMap,
+    std::vector<std::string> &problems)
+{
+    std::optional<std::string> text = readModFile(owner->modId, path);
+
+    if (!text)
+    {
+        problems.push_back(owner->modId + ": " + path + ": the script cannot be read");
+        return std::nullopt;
+    }
+
+    return modChunkOf(owner, path, std::move(*text), ownMap);
+}
+}
+
+std::vector<ModLuaChunk> contentModMapScriptChunks(
+    const ContentModFileReader &readModFile,
+    const std::vector<ContentModManifest> &mods,
+    const std::string &mapFileName,
+    const std::string &contentOwner,
+    std::vector<std::string> &problems)
+{
+    std::vector<ModLuaChunk> chunks;
+    const std::string map = toLowerCopy(mapFileName);
+
+    for (const ContentModManifest &mod : mods)
+    {
+        std::shared_ptr<const ModLuaOwner> owner;
+
+        if (mod.id == contentOwner)
+        {
+            owner = contentModLuaOwner(mod, mods);
+            const std::string path = contentModMapFilePath(mapScriptBaseName(map) + ".lua");
+
+            // A new map without a script of its own has only what the game generates for it.
+            if (std::optional<std::string> text = readModFile(mod.id, path))
+            {
+                chunks.insert(chunks.begin(), modChunkOf(owner, path, std::move(*text), true));
+            }
+        }
+
+        for (size_t index = 0; index < mod.scripts.size(); ++index)
+        {
+            if (index < mod.scriptMaps.size() && mod.scriptMaps[index] == map)
+            {
+                owner = owner != nullptr ? owner : contentModLuaOwner(mod, mods);
+
+                if (std::optional<ModLuaChunk> chunk =
+                        readModChunk(readModFile, owner, mod.scripts[index], false, problems))
+                {
+                    chunks.push_back(std::move(*chunk));
+                }
+            }
+        }
+    }
+
+    return chunks;
+}
+
+std::vector<ModLuaChunk> contentModMapScriptChunks(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<ContentModManifest> &mods,
+    const std::string &mapFileName,
+    const std::string &contentOwner,
+    std::vector<std::string> &problems)
+{
+    return contentModMapScriptChunks(assetModFileReader(assetFileSystem), mods, mapFileName, contentOwner, problems);
+}
+
+std::vector<ModLuaChunk> contentModGlobalScriptChunks(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<ContentModManifest> &mods,
+    std::vector<std::string> &problems)
+{
+    return contentModGlobalScriptChunks(assetModFileReader(assetFileSystem), mods, problems);
+}
+
+std::vector<ModLuaChunk> contentModGlobalScriptChunks(
+    const ContentModFileReader &readModFile,
+    const std::vector<ContentModManifest> &mods,
+    std::vector<std::string> &problems)
+{
+    std::vector<ModLuaChunk> chunks;
+
+    for (const ContentModManifest &mod : mods)
+    {
+        std::shared_ptr<const ModLuaOwner> owner;
+
+        for (size_t index = 0; index < mod.scripts.size(); ++index)
+        {
+            if (index >= mod.scriptMaps.size() || mod.scriptMaps[index].empty())
+            {
+                owner = owner != nullptr ? owner : contentModLuaOwner(mod, mods);
+
+                if (std::optional<ModLuaChunk> chunk =
+                        readModChunk(readModFile, owner, mod.scripts[index], false, problems))
+                {
+                    chunks.push_back(std::move(*chunk));
+                }
+            }
+        }
+    }
+
+    return chunks;
+}
+
+std::vector<std::string> checkContentModScripts(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<ContentModManifest> &mods,
+    const std::optional<std::string> &supportSource)
+{
+    std::vector<std::string> problems;
+    const std::string support = supportSource.value_or(std::string());
+
+    for (const ContentModManifest &mod : mods)
+    {
+        // Each script alone: its own map's script as a map script that may set the map's metadata, the others in
+        // the scope they run in.
+        struct Script
+        {
+            std::string path;
+            ScriptedEventScope scope = ScriptedEventScope::Global;
+            bool ownMap = false;
+        };
+
+        std::vector<Script> scripts;
+
+        for (const ContentModMapEntry &map : mod.maps)
+        {
+            const std::string path = contentModMapFilePath(mapScriptBaseName(map.file) + ".lua");
+
+            if (map.kind == ContentModMapKindNew
+                && assetFileSystem.exists(Engine::AssetFileSystem::privateModPath(mod.id, path)))
+            {
+                scripts.push_back({path, ScriptedEventScope::Map, true});
+            }
+        }
+
+        for (size_t index = 0; index < mod.scripts.size(); ++index)
+        {
+            const bool mapBound = index < mod.scriptMaps.size() && !mod.scriptMaps[index].empty();
+            scripts.push_back({mod.scripts[index], mapBound ? ScriptedEventScope::Map : ScriptedEventScope::Global,
+                false});
+        }
+
+        if (scripts.empty())
+        {
+            continue;
+        }
+
+        const std::shared_ptr<const ModLuaOwner> owner = contentModLuaOwner(mod, mods);
+
+        for (const Script &script : scripts)
+        {
+            std::optional<ModLuaChunk> chunk = readModChunk(assetModFileReader(assetFileSystem), owner, script.path,
+                script.ownMap, problems);
+
+            if (!chunk)
+            {
+                continue;
+            }
+
+            for (const std::string &problem : modLuaOwnedWriteProblems(*chunk))
+            {
+                problems.push_back(mod.id + ": " + problem);
+            }
+
+            std::string error;
+            std::vector<std::string> modErrors;
+            ScriptedEventProgram::loadFromLuaText(support, "@" + script.path + ".support", script.scope, {*chunk},
+                error, modErrors);
+
+            for (const std::string &modError : modErrors)
+            {
+                // "Mod <id>: <file>:<line>: ..." as the game logs it; the check names the mod once.
+                const std::string prefix = "Mod " + mod.id + ": ";
+                problems.push_back(mod.id + ": "
+                    + (modError.starts_with(prefix) ? modError.substr(prefix.size()) : modError));
+            }
+
+            if (!error.empty())
+            {
+                problems.push_back(mod.id + ": " + script.path + ": " + error);
+            }
+        }
+    }
+
+    return problems;
 }
 }

@@ -1,0 +1,2 @@
+# On the Ruby's art: its icon and its ground object (a drop needs a ground sprite to land as a world item).
+- {number: 14301, picture: item163, sprite: 41, name: Pit Ember, value: 300, equip_stat: Misc}

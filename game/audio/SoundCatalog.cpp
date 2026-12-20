@@ -249,6 +249,7 @@ bool SoundCatalog::loadFromScopedRows(
 {
     errorMessage.clear();
     m_entries.clear();
+    m_contentModSounds.clear();
     m_engineEntryIndexById.clear();
     m_worldEntryIndexById.clear();
 
@@ -322,6 +323,47 @@ void SoundCatalog::initializeVirtualPathIndex(const Engine::AssetFileSystem &ass
         MergedAudioDirectory,
         m_engineVirtualPathByLowerName);
     m_worldVirtualPathByLowerName = m_engineVirtualPathByLowerName;
+    indexContentModSounds();
+}
+
+bool SoundCatalog::appendContentModSounds(const std::vector<ContentModSound> &sounds, std::string &errorMessage)
+{
+    errorMessage.clear();
+
+    for (const ContentModSound &sound : sounds)
+    {
+        if (m_engineEntryIndexById.contains(sound.soundId) || m_worldEntryIndexById.contains(sound.soundId))
+        {
+            errorMessage = "mod " + sound.mod + " sound " + std::to_string(sound.soundId) + " is already a sound";
+            return false;
+        }
+
+        SoundCatalogEntry entry = {};
+        entry.scope = SoundScope::World;
+        entry.soundId = sound.soundId;
+        entry.name = sound.name;
+        entry.positional = sound.positional;
+        m_worldEntryIndexById[sound.soundId] = m_entries.size();
+        m_entries.push_back(entry);
+        m_contentModSounds.push_back(sound);
+    }
+
+    indexContentModSounds();
+    return true;
+}
+
+void SoundCatalog::indexContentModSounds()
+{
+    // A mod's clip is found by its name in both scopes, as a top-level clip of the merged folder is.
+    for (const ContentModSound &sound : m_contentModSounds)
+    {
+        for (std::unordered_map<std::string, std::string> *pIndex :
+            {&m_engineVirtualPathByLowerName, &m_worldVirtualPathByLowerName})
+        {
+            (*pIndex)[sound.name] = sound.virtualPath;
+            (*pIndex)[sound.name + ".wav"] = sound.virtualPath;
+        }
+    }
 }
 
 const std::unordered_map<uint32_t, size_t> &SoundCatalog::entryIndexByScope(SoundScope scope) const

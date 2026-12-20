@@ -1,0 +1,34 @@
+format: 0
+id: bloodmoon
+name: The House of the Blood Moon
+world: mm7
+kind: indoor
+profile: dungeon
+new: true
+units: {plan_grid: 192, snap: 16}
+map_stats:
+  id: 9673
+  encounter_chance: 12
+  treasure_level: 4
+  trap_dice: 2
+  disarm_difficulty: 5
+  perception_difficulty: 4
+  refill_days: 336
+  music: 28
+  environment: STONEROOM
+  slots:
+    - {monster: Skeleton Warrior, tier: 1, per_marker: [1, 2], weight: 45}
+    - {monster: Cleric Moon, tier: 1, per_marker: [1, 2], weight: 35}
+    - {monster: Wight, tier: 1, per_marker: [1, 2], weight: 20}
+neighbours:
+  - id: exit:evenmorn
+    to: out09.odm
+    kind: door
+    arrival: [8472, -3176, 32]
+    direction: 247.5
+    screen: {picture: 8}
+notes: Standalone MM7 dungeon after the supplied Arcane Library plan. One square spans 192 units. The western eyes open the eastern gate. Break the pact on the high altar to reach the treasury south of the four cells.
+identity:
+  shape: temple
+  family: 7d19.blv
+  seen: [The mirror pool and its twin chapels, The open eye beneath the red dome, The horned guardian on the eastern steps]

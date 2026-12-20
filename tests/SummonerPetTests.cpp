@@ -18,6 +18,7 @@
 #include "tests/PartySpellTestHarness.h"
 #include "tests/RegressionGameData.h"
 #include "tests/SummonerTestTables.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <array>
@@ -1152,7 +1153,7 @@ TEST_CASE("Aggressive is saved with the party, and a co-op merge keeps the host'
 {
     GameSaveData save;
     save.party.petMode = PetMode::Aggressive;
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_summoner_aggressive.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_summoner_aggressive.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error);
     const std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);
@@ -1350,7 +1351,7 @@ TEST_CASE("a save keeps the pet records and the actors' pet marks; the world's i
     actor.petOwnerPlayer = 3;
     save.outdoorWorld.mapActors.push_back(actor);
 
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_summoner_pets.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_summoner_pets.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error);
     const std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);

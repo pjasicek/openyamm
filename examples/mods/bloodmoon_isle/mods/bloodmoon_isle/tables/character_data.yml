@@ -1,0 +1,23 @@
+# Ysolde's portrait: her own face (56 frames, assets/icons_x2/bloodmoon_isle_hunter01.png ... 56.png, made by
+# source/portraits/) on the body of the game's MM7 woman 7pc07 (character 53): her doll type, layers, body offset and
+# voice. Party creation does not offer it (available_at_start -): only the recruit wears it.
+- number: 7001
+  doll_type: 1
+  class: 4
+  voice: 52
+  sex: 1
+  available_at_start: "-"
+  body_x: 60
+  body_y: -47
+  background: 7backdoll
+  body: 7pc07bod
+  head: none
+  left_hand_closed: 7pc07LHd
+  left_hand_hold: 7pc07LHu
+  left_hand_open: 7pc07LHo
+  right_hand_fingers: 7pc07RHb
+  right_hand_open: 7pc07RHd
+  right_hand_hold: 7pc07RHu
+  face_prefix: bloodmoon_isle_hunter
+  race: 0
+  notes: Bloodmoon Isle's moon hunter Ysolde, on the 7pc07 body

@@ -4,6 +4,7 @@
 #include "engine/models/ModelAnimation.h"
 #include "engine/render/ModelRenderer.h"
 #include "game/fx/TalkPortraitFrame.h"
+#include "game/maps/DecorationModelManifest.h"
 #include "game/maps/DecorationModelPlacement.h"
 
 #include <cstddef>
@@ -143,12 +144,9 @@ private:
     struct Binding
     {
         std::shared_ptr<const Engine::ModelAsset> asset;
-        float height = 0.0f;
-        float heightJitter = 0.0f;
-        bool randomYaw = true;
-        float yawOffset = 0.0f;
-        float zOffset = 0.0f;
-        bool modelCollision = false;
+        // height, height_jitter, yaw, yaw_offset, z_offset.
+        DecorationGroundPlacement ground;
+        DecorationModelCollision collision = DecorationModelCollision::Cylinder;
         std::array<float, 3> lodPixels = Engine::ModelLodPixels;
         // variant: the glTF material variant (KHR_materials_variants) it draws, one GLB serving several colours;
         // 0 is the default material.

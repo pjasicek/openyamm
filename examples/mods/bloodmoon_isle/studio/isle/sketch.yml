@@ -1,0 +1,320 @@
+format: 1
+grid: 512
+map_cells: 128
+notes: "Cells of 512 map units on the 128 x 128 map, [x, y], x east and y south from the north-west corner. Map units: x = (cell x - 64) * 512, y = (64 - cell y) * 512. The island spans cells 45 to 83 east-west and 45 to 79 north-south; sea everywhere else."
+frame:
+  playable: [19, 19, 90, 90]
+  rim:
+    - {key: rim1, side: north, form: level, height: 0, notes: Open sea to the map's edge.}
+    - {key: rim2, side: east, form: level, height: 0, notes: Open sea to the map's edge.}
+    - {key: rim3, side: south, form: level, height: 0, notes: Open sea to the map's edge.}
+    - {key: rim4, side: west, form: level, height: 0, notes: Open sea to the map's edge.}
+  edge: {height: 0}
+heights:
+  points:
+    - {key: point1, at: [64, 46], h: 64, notes: The pier's landward end on the beach.}
+  grid:
+    step: 4
+    unit: 32
+    rows: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6, 7, 7, 8, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 10, 10, 12, 12, 12, 13, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 28, 17, 13, 13, 13, 13, 10, 6, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 29, 17, 13, 13, 13, 13, 11, 7, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 16, 13, 13, 13, 13, 10, 6, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 7, 10, 16, 16, 10, 7, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 9, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+water:
+  bodies:
+    - id: water:sea
+      index: 1
+      kind: sea
+      level: 0
+      polygon: [[0, 0], [128, 0], [128, 62], [83, 62], [82, 56], [79, 51], [74, 47], [68, 45], [60, 45], [54, 47], [49, 51], [46, 56], [45, 62], [0, 62]]
+      notes: "North half of the sea, down to row 62 and round the island's north coast."
+    - id: water:sea
+      index: 2
+      kind: sea
+      level: 0
+      polygon: [[0, 62], [45, 62], [47, 68], [50, 73], [55, 77], [61, 79], [68, 79], [74, 76], [79, 72], [82, 67], [83, 62], [128, 62], [128, 128], [0, 128]]
+      notes: "South half of the sea, from row 62 round the island's south coast."
+roads:
+  - key: road1
+    link: link:pier_road
+    line: [[64, 46.5], [64, 52], [64, 57]]
+    width: road
+    surface: pebbles
+  - key: road2
+    link: link:shrine_road
+    line: [[64, 57], [64, 62], [64, 66.5]]
+    width: road
+    surface: cobbles
+  - key: road3
+    link: link:camp_path
+    line: [[64, 57], [69, 58], [72.5, 59.5]]
+    width: lane
+    surface: dirt
+points:
+  - {id: entrance:pier, at: [64, 47], facing: s}
+  - {id: entrance:house_door, at: [64, 66], facing: n}
+  - {id: zone:fork, at: [64, 57]}
+  - {id: entrance:boat, at: [65, 42], notes: The moored boat east of the pier.}
+areas:
+  - id: pop:strand_skeletons
+    kind: encounter
+    count: 2
+    slot: 1
+    circle: {at: [54, 52], r: 1.5}
+  - id: pop:ridge_skeletons
+    kind: encounter
+    count: 2
+    slot: 1
+    circle: {at: [53, 65], r: 2}
+  - id: pop:woods_skeletons
+    kind: encounter
+    count: 1
+    slot: 1
+    circle: {at: [75, 53], r: 2}
+  - id: pop:camp_clerics
+    kind: encounter
+    count: 2
+    slot: 2
+    circle: {at: [70, 61], r: 1.5}
+  - id: pop:shrine_ghouls
+    kind: encounter
+    count: 1
+    slot: 3
+    circle: {at: [60, 70], r: 1.5}
+  - id: zone:ridge
+    kind: items
+    count: 2
+    level: 2
+    circle: {at: [51, 60], r: 2}
+  - id: zone:pier
+    kind: keep_clear
+    circle: {at: [64, 47], r: 2}
+  - id: pop:shrine_ghouls
+    kind: encounter
+    count: 1
+    slot: 3
+    circle: {at: [57, 69], r: 1.5}
+    notes: "The second pack of the shrine's ghouls, under the south-west trees."
+scatter:
+  - id: scatter:ne_woods
+    kinds:
+      bush03: 1
+      tree41: 2
+      tree42: 2
+    count: 40
+    spacing: 0.9
+    polygon: [[68, 47], [75, 48], [80, 53], [80, 57], [74, 55], [68, 51]]
+  - id: scatter:sw_trees
+    kinds:
+      bush03: 1
+      tree41: 1
+      tree42: 1
+    count: 12
+    spacing: 1
+    polygon: [[52, 70], [58, 72], [60, 77], [55, 76], [51, 72]]
+  - id: scatter:ridge_rocks
+    kinds:
+      7rock01: 1
+      7rock02: 1
+      7rock03: 1
+      7rock04: 1
+      7rock05: 1
+    count: 26
+    spacing: 0.9
+    steep: true
+    polygon: [[48, 54], [54, 54], [54, 68], [48, 68]]
+  - id: scatter:meadow
+    kinds:
+      bush03: 1
+      flower16: 3
+    count: 30
+    spacing: 0.8
+    polygon: [[55, 49], [62, 48], [62, 62], [56, 62]]
+  - id: scatter:east_meadow
+    kinds:
+      bush03: 1
+      flower16: 2
+    count: 14
+    spacing: 0.8
+    polygon: [[66, 62], [72, 65], [71, 72], [66, 69]]
+  - id: scatter:shrine_bones
+    decoration: dec19
+    count: 5
+    spacing: 1
+    circle: {at: [64, 71], r: 3}
+ground:
+  - key: zone1
+    material: grass
+    polygon: [[45, 62], [46, 56], [49, 51], [54, 47], [60, 45], [68, 45], [74, 47], [79, 51], [82, 56], [83, 62], [82, 67], [79, 72], [74, 76], [68, 79], [61, 79], [55, 77], [50, 73], [47, 68]]
+  - key: zone2
+    material: wasteland
+    polygon: [[60, 64], [68, 64], [69, 69], [67, 72], [61, 72], [59, 69]]
+    notes: Blighted ground round the shrine.
+  - key: zone3
+    material: wasteland
+    polygon: [[70, 57], [78, 57], [79, 62], [75, 65], [71, 63]]
+    notes: Blighted ground round the cult camp.
+structures:
+  - id: thing:pier
+    kind: deck
+    thickness: 48
+    textures: {post: TRIM2_32, top: 7t1beds, under: 7t1beds, wall: Hhm3ch}
+    notes: "The pier on the north shore, 410 wide, from the beach 7 cells out to sea."
+    outline: [[63.6, 46.5], [64.4, 46.5], [64.4, 39.5], [63.6, 39.5]]
+    level: 96
+    posts: 48
+  - id: thing:boat
+    kind: model
+    at: [65.4, 41.5]
+    from: {map: out09.odm, models: [Boat 201_S, Boat 2f01 Mastprt1_SBoat 2f01 M, Boat 2g01 Mastprt2_SBoat 2g01 M, Boat 2h01 FrntMast_SBoat 2h01 F]}
+    title: Sail back to Evenmorn Island
+    into: {map: out09.odm, at: [15616, 6390, 193], facing: 1536}
+    notes: "Evenmorn's own ship (out09.odm), moored east of the pier, bow north. A click moves the party to Evenmorn's pier."
+  - id: thing:shrine
+    kind: building
+    at: [62.5, 67]
+    size: [3, 2]
+    kit: stone
+    textures: {door: 7hhr1d, roof: 7hhr1rf, trim: 7trimda, wall: 7hhr1b}
+    windows: none
+    facing: n
+    parts:
+      - {id: hall, at: [192, 192], size: [1152, 768], porches: [{key: porch1, wall: n, bays: [3, 5], depth: 256, height: 352, posts: 48, form: portico, columns: 2, pediment: gable}], wall_height: 384, roof: gable, ridge_along: ns}
+      - {id: tower, at: [448, 320], size: [640, 512], wall_height: 768, roof: hip, roof_height: 448}
+    door:
+      bay: 4
+      part: hall
+      wall: n
+    title: The House of the Blood Moon
+    into: {map: bloodmoon.blv, at: [-2816, 0, 0], facing: 0}
+    notes: "The shrine over the dungeon's stair: a gabled hall with a portico on its north front and a tower with a steep hip roof, in the Temple of the Moon's textures. Its door (the hall's north wall, bay 4, cell x 64) leads to bloodmoon.blv's start (the porch, facing east)."
+  - id: thing:fire_west
+    kind: decoration
+    at: [63.2, 66.3]
+    decoration: dec06
+  - id: thing:fire_east
+    kind: decoration
+    at: [64.8, 66.3]
+    decoration: dec06
+  - id: thing:skulls_west
+    kind: decoration
+    at: [63.2, 63.5]
+    decoration: sklplrev
+  - id: thing:skulls_east
+    kind: decoration
+    at: [64.8, 63.5]
+    decoration: sklplrev
+  - id: thing:skull_road
+    kind: decoration
+    at: [63.1, 60.5]
+    decoration: 7dec20
+  - id: thing:statue
+    kind: decoration
+    at: [61.2, 66]
+    decoration: 7dec54
+  - id: thing:torch_1
+    kind: decoration
+    at: [63.2, 50]
+    decoration: dec06
+  - id: thing:torch_2
+    kind: decoration
+    at: [64.8, 54]
+    decoration: dec06
+  - id: thing:signpost
+    kind: sign
+    at: [65.2, 56.2]
+    arms:
+      - {key: arm1, title: South to the House of the Blood Moon, toward: s}
+      - {key: arm2, title: East to the camp, toward: e}
+      - {key: arm3, title: North to the pier, toward: n}
+  - id: thing:hut
+    kind: building
+    at: [76, 56.5]
+    size: [1.5, 1.5]
+    kit: poor
+    windows: none
+    facing: w
+    title: Vela's Hut
+    house: 2001
+  - id: thing:campfire
+    kind: decoration
+    at: [74, 59.8]
+    decoration: dec24
+  - id: thing:camp_barrel
+    kind: decoration
+    at: [76.4, 58.15]
+    decoration: 7dec32
+  - id: thing:camp_cauldron
+    kind: decoration
+    at: [74.8, 60.4]
+    decoration: 7dec03
+  - id: thing:camp_wood
+    kind: decoration
+    at: [73.2, 59.2]
+    decoration: 7dec12
+  - id: thing:offering_1
+    kind: decoration
+    at: [72.2, 62.4]
+    decoration: corpse04
+  - id: thing:offering_2
+    kind: decoration
+    at: [73.9, 63.7]
+    decoration: dec05
+  - id: thing:stone_ring
+    kind: stone_ring
+    at: [73, 63]
+    title: Blood-stained altar
+    # The handler's own Lua (mod Lua API: evt.AskQuestion, the PlayerBit family, mod.ref, mod.get/mod.set). Naming
+    # continueStep makes the handler take the step a question continues at, naming eventId gives it its own number:
+    # the first click asks, the answer runs the handler again at step 1 (any other answer) or 2 (a right answer).
+    # The mark is player bit 51520 (mod.yml idRanges player_bits, alias moon_mark): each character once.
+    lua: |
+      local mark = PlayerBit(mod.ref("player_bits", "moon_mark"))
+      if IsPlayerBitSet(mark) then
+          evt.StatusText("The Blood Moon has marked you already. The stone is cold under your hand.", 4)
+      elseif continueStep == 2 then
+          SetPlayerBit(mark)
+          AddValue(BaseMight, 5)
+          mod.set("altar_marks", mod.get("altar_marks", 0) + 1)
+          evt.StatusText("The stone drinks your blood. The Blood Moon's mark burns on your wrist: +5 Might.", 5)
+      elseif continueStep == 1 then
+          evt.StatusText("You step back from the altar.", 3)
+      else
+          evt.AskQuestion(eventId, 1, 0, 2,
+              "The stone is wet and warm. Something was offered here tonight. Offer your own blood to the Blood Moon (Yes/No)?",
+              {"yes", "y", "ano"})
+      end
+    notes: "A yes/no question (evt.AskQuestion, typed answers), then the Blood Moon's mark once for each character (a PlayerBit of the mod's range) for +5 Might."
+    lintel: false
+    altar: [192, 128, 96]
+  - id: thing:camp_chest
+    kind: chest
+    at: [75.4, 58.6]
+    title: Chest
+    chest: {level: 3, random_items: 3}
+  - id: thing:shrine_chest
+    kind: chest
+    at: [66.4, 66.3]
+    title: Chest
+    chest: {level: 4, random_items: 2, trapped: true, random_levels: [5]}
+  - id: thing:ridge_chest
+    kind: chest
+    at: [50.5, 61]
+    title: Chest
+    chest: {level: 2, random_items: 3}
+actors:
+  - {id: actor:door_guards, monster: Cleric of the Moon, at: [66, 65], count: 2, spread: 0.6, group: 7, hostile: true}
+sounds:
+  - {id: sound:surf_north, at: [64, 43], sound: bloodmoon_isle_surf, radius: 4000, inner_radius: 1500, volume: 0.6}
+  - {id: sound:surf_south, at: [64, 78], sound: bloodmoon_isle_surf, radius: 4000, inner_radius: 1500, volume: 0.5}
+  - {id: sound:surf_west, at: [44, 62], sound: bloodmoon_isle_surf, radius: 4000, inner_radius: 1500, volume: 0.5}
+  - {id: sound:surf_east, at: [84, 62], sound: bloodmoon_isle_surf, radius: 4000, inner_radius: 1500, volume: 0.5}
+relations:
+  - {of: [214, 215, 216], toward: party, relation: hostile}
+  - {of: [397, 398, 399, 421, 422, 423], toward: 214, relation: friendly, both_ways: true}
+  - {of: [397, 398, 399, 421, 422, 423], toward: 215, relation: friendly, both_ways: true}
+  - {of: [397, 398, 399, 421, 422, 423], toward: 216, relation: friendly, both_ways: true}
+events:
+  - id: evt:arrival_text
+    trigger: timer
+    every: 1
+    effects:
+      - text: "A red moon hangs over the isle. Inland, a bell tolls under the hill."
+    once: true

@@ -1,4 +1,5 @@
 #include "game/maps/IndoorSceneYml.h"
+#include "engine/BoundedYaml.h"
 #include "game/maps/MistYml.h"
 
 #include "game/StringUtils.h"
@@ -1926,7 +1927,7 @@ bool parseIndoorSceneFog(const std::string &yamlText, IndoorFog &fog, std::strin
 {
     try
     {
-        return parseFogNode(YAML::Load(yamlText), fog, errorMessage);
+        return parseFogNode(Engine::loadBoundedYaml(yamlText), fog, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -2122,7 +2123,7 @@ bool parseIndoorSceneFootstepSounds(
 {
     try
     {
-        return parseFootstepSoundsNode(YAML::Load(yamlText), footstepSounds, errorMessage);
+        return parseFootstepSoundsNode(Engine::loadBoundedYaml(yamlText), footstepSounds, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -2138,7 +2139,7 @@ bool parseIndoorSceneWaterVolumes(
 {
     try
     {
-        return parseWaterVolumesNode(YAML::Load(yamlText), volumes, errorMessage);
+        return parseWaterVolumesNode(Engine::loadBoundedYaml(yamlText), volumes, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -2154,7 +2155,7 @@ bool parseIndoorSceneAmbientSounds(
 {
     try
     {
-        return parseAmbientSoundsNode(YAML::Load(yamlText), sounds, errorMessage);
+        return parseAmbientSoundsNode(Engine::loadBoundedYaml(yamlText), sounds, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -2178,7 +2179,7 @@ bool parseIndoorScenePulsingLights(
 {
     try
     {
-        return parsePulsingLightsNode(YAML::Load(yamlText), lights, errorMessage);
+        return parsePulsingLightsNode(Engine::loadBoundedYaml(yamlText), lights, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -2194,7 +2195,7 @@ bool parseIndoorSceneDestructibles(
 {
     try
     {
-        return parseDestructiblesNode(YAML::Load(yamlText), destructibles, errorMessage);
+        return parseDestructiblesNode(Engine::loadBoundedYaml(yamlText), destructibles, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -2207,7 +2208,7 @@ bool parseIndoorSceneDaylight(const std::string &yamlText, IndoorDaylight &dayli
 {
     try
     {
-        return parseDaylightNode(YAML::Load(yamlText), daylight, errorMessage);
+        return parseDaylightNode(Engine::loadBoundedYaml(yamlText), daylight, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -2220,7 +2221,7 @@ bool parseIndoorSceneOpenSky(const std::string &yamlText, IndoorOpenSky &sky, st
 {
     try
     {
-        return parseOpenSkyNode(YAML::Load(yamlText), sky, errorMessage);
+        return parseOpenSkyNode(Engine::loadBoundedYaml(yamlText), sky, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -2236,7 +2237,7 @@ bool parseIndoorSceneModelLighting(
 {
     try
     {
-        return parseModelLightingNode(YAML::Load(yamlText), lighting, errorMessage);
+        return parseModelLightingNode(Engine::loadBoundedYaml(yamlText), lighting, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -2252,7 +2253,7 @@ bool parseIndoorSceneTranslucentFaces(
 {
     try
     {
-        return parseTranslucentFacesNode(YAML::Load(yamlText), entries, errorMessage);
+        return parseTranslucentFacesNode(Engine::loadBoundedYaml(yamlText), entries, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -2703,7 +2704,7 @@ std::optional<IndoorSceneData> IndoorSceneYmlLoader::loadFromText(
 
     try
     {
-        rootNode = YAML::Load(yamlText);
+        rootNode = Engine::loadBoundedYaml(yamlText);
     }
     catch (const std::exception &exception)
     {
@@ -3416,7 +3417,7 @@ bool IndoorSceneYmlLoader::applyOverlayFromText(
 
     try
     {
-        rootNode = YAML::Load(yamlText);
+        rootNode = Engine::loadBoundedYaml(yamlText);
     }
     catch (const std::exception &exception)
     {

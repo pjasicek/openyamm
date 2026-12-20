@@ -1,0 +1,12 @@
+# Journal lines: each shows while its QBit is set. 140001 is the quest taken; 140002 is the quest done.
+- number: 140001
+  text: >-
+    Find the Blood Moon Seal in the treasury under the House of the Blood Moon on Bloodmoon Isle and bring it to
+    Sister Vela in her hut on the isle.
+  notes: "Given by Sister Vela (topic 61002); taken by her (topic 61003)."
+- number: 140002
+  text: You brought Sister Vela the Blood Moon Seal and broke the pact of the Blood Moon cult.
+  notes: "Set by the hand-in of topic 61003."
+- number: 140010
+  text: You destroyed Abbot Corvin, the Revenant in the ossuary under the House of the Blood Moon.
+  notes: "Set by scripts/revenant.lua when the party kills it (mod.yml alias revenant_destroyed)."

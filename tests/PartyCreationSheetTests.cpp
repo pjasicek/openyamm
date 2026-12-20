@@ -34,7 +34,7 @@ RaceStatLine stat(int base, int maximum, int gain, int cost)
 }
 } // namespace
 
-TEST_CASE("party creation sheet groups every classic and ruleset skill once")
+TEST_CASE("party creation sheet groups skills once and omits Blaster and taught-only skills")
 {
     std::set<std::string> listed;
 
@@ -48,7 +48,7 @@ TEST_CASE("party creation sheet groups every classic and ruleset skill once")
 
     for (const std::string &skill : allCanonicalSkillNames())
     {
-        CHECK_MESSAGE(listed.contains(skill) == !isTaughtOnlySkill(skill), skill);
+        CHECK_MESSAGE(listed.contains(skill) == (skill != "Blaster" && !isTaughtOnlySkill(skill)), skill);
     }
 }
 

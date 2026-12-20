@@ -1,0 +1,10 @@
+# The mod's own decoration: the Blood Moon altar, an MM7 magic pedestal turned to blackened iron under a pulsing red
+# orb (source/make_altar.py), drawn by models/decorations.yml and models/indoor_decorations.yml. Its collision is the
+# pedestal's (decoration_data.txt dec64); it lights its surroundings dull red. Sprite 30001 is its own number, which
+# the game gives a placeholder frame.
+- {number: 5001, name: bloodmoon_isle_moon_altar, hint: Altar of the Blood Moon, radius: 64, height: 190,
+   light_radius: 256, light_red: 255, light_green: 48, light_blue: 40, sprite: 30001}
+# The pilgrims' ruined arch on Evenmorn's beach (source/make_arch.py, placed by maps/out09.yml). It is solid by its
+# model's own collision mesh (models/decorations.yml `collision: mesh`), never by the row's cylinder; the radius is 0
+# because a cylinder round its middle would stand in the opening.
+- {number: 5002, name: bloodmoon_isle_ruined_arch, hint: Ruined arch, radius: 0, height: 576, sprite: 30002}

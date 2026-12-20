@@ -2,6 +2,7 @@
 
 #include "game/app/GameSettings.h"
 #include "game/debug/ScreenshotTour.h"
+#include "tests/TestTempPath.h"
 
 #include <filesystem>
 #include <fstream>
@@ -11,7 +12,7 @@ using namespace OpenYAMM::Game;
 
 TEST_CASE("screenshot tour loads ordered poses and relative output with per-shot delays")
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-screenshot-tour-test.yml";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-screenshot-tour-test.yml");
     {
         std::ofstream output(path);
         output << "output_dir: screenshots\nsettle_seconds: 2\nexit: true\nshots:\n"
@@ -44,7 +45,7 @@ TEST_CASE("screenshot tour loads ordered poses and relative output with per-shot
 
 TEST_CASE("screenshot tour rejects malformed poses paths and non-finite values")
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-screenshot-invalid-test.yml";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-screenshot-invalid-test.yml");
     for (const char *pYaml : {
         "shots: []",
         "shots: [{name: ../escape, position: [0, 0, 0]}]",
@@ -76,7 +77,7 @@ TEST_CASE("screenshot tour rejects malformed poses paths and non-finite values")
 
 TEST_CASE("screenshot launch directives are read but never persisted")
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-screenshot-settings-test.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-screenshot-settings-test.ini");
     {
         std::ofstream output(path);
         output << "[debug]\nmenu_input_tour_path=menu.yml\nscreenshot_path=shot.png\nscreenshot_delay_seconds=4\n"
@@ -153,7 +154,7 @@ TEST_CASE("melee hit blood effects setting defaults on as shipped and persists w
     CHECK(GameSettings{}.meleeHitBloodEffects);
 
     const std::filesystem::path path =
-        std::filesystem::temp_directory_path() / "openyamm-melee-hit-blood-settings-test.ini";
+        OpenYAMM::Tests::processTempPath("openyamm-melee-hit-blood-settings-test.ini");
     {
         std::ofstream output(path);
         output << "[gameplay]\nmelee_hit_blood_effects=false\n";

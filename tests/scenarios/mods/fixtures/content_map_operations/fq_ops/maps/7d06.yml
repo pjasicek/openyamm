@@ -1,0 +1,19 @@
+# The Temple of the Moon gains an altar chest, a potion on its floor and three goblins of the family (A, B or C each).
+# An indoor addition gives its z: each point lies in a sector of the temple.
+- id: altar_chest
+  add: chest
+  decoration: bag01
+  at: [4224, -1536, 768]
+  hint: "Altar Chest"
+  items: [220]
+- id: temple_potion
+  add: item
+  item: 222
+  at: [3200, -1536, 768]
+- id: temple_goblins
+  add: spawn
+  monster: Goblin
+  at: [3700, -1536, 768]
+  count: 3
+  radius: 96
+  on_killed: {set_qbits: [142102]}

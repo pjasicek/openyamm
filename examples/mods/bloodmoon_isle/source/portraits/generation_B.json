@@ -1,0 +1,30 @@
+{
+  "prompts": [
+    "Edit reference 1 into a true transparent PNG game sprite sheet, 1536x1024. Keep its exact 7 by 4 placement. Use reference 2 and 3 ONLY for the person, ignore any apparent background in reference 3. Preserve empty transparent space above the two lowered partial hair crops at row 1 column 7 and row 2 column 1. Follow these slot directions:\nSheet B holds portrait slots 29-56.\n\n## Inputs (attached in this order)\n\n1. `template_B.png`: LAYOUT, FRAMING AND STYLE TARGET. 28 transparent portraits of an existing Might and Magic VII\n   party member (not the new character) in 7 columns x 4 rows, read left to right then top to bottom. Sheet 1092x728,\n   slots 156x182, each portrait window 118x158 at inset (19,12). For every slot it defines the head size and position\n   inside its window, the head angle and tilt, the gaze, the expression, how much of the head is visible (partial\n   heads stay partial: the ducking slots show only the top of the head), the tall oval cut-out with only a short neck\n   stub and no shoulders, the bright warm photographic studio lighting, and the state treatment (bruises, flushed\n   red).\n2. `identity.png`: IDENTITY. The NEW character's neutral face (transparent; view it over a solid colour).\n3. `raw_A.png`: the accepted sheet A of the same new character. Match its hair, skin, face and marks exactly, so that\n   the two sheets show one person.\n\n## The new character\n\nYsolde, a moon hunter, a woman of about thirty: jet-black hair pulled back tight from the forehead and tied behind the\nhead, a few loose strands at the temples; an oval face with high cheekbones and a firm jaw; straight dark brows;\nwatchful grey-green eyes; a straight narrow nose; muted rose lips; fair skin with a cool tone; a thin crimson crescent\nmoon painted in the middle of her forehead, horns up; a faint short scratch scar on her own left cheekbone (the\nviewer's right), which never mirrors; small plain silver hoop earrings. No hood, no headband.\n\n## What to produce\n\nOne image: the new character drawn into the 28 slots of input 1, so the result can replace the template character in\nthe same game without looking out of place.\n\n- Identity, hair, face proportions, eyes, brows, lips, skin tone, the crescent mark and the silver hoops come from\n  inputs 2 and 3. Do not copy the template's face, curly hair or large gold earrings.\n- Framing comes from input 1: same head size in its window (the face as large as the template's face), same horizontal\n  centre, same oval cut-out and lower cut-off with only a short neck stub, same head angle, tilt and gaze direction,\n  same partial/low position for the ducking slots. No shoulders, collar or clothing.\n- Expression and state per slot: exactly the template's in the same slot, on the new face. The slots mean (slot:\n  meaning): 29 head turned fully to the other side; 30 chin up; 31 chin slightly up; 32 level; 33 chin down; 34 dodge,\n  head tilted aside; 35 duck low; 36 low duck, almost out of the window; 37 minor hit, wince with a bruise; 38 moderate\n  hit, cuts, head turned; 39 major hit, battered, mouth open; 40 small smile; 41 wide smile; 42 sad, frown; 43 casting,\n  eyes squeezed shut; 44 determined, lips parted; 45 pout; 46 scared, brows raised; 47 calm, eyes closed, relaxed; 48\n  smug closed-mouth smile; 49 disgust, tongue out; 50 happy, bright expression; 51 suspicious squint; 52 faint smile;\n  53 angry, brows lowered; 54 enraged, face flushed red, snarling; 55 grin showing teeth; 56 shout, mouth wide open.\n- The crescent stays in the middle of her forehead and turns with the head.\n- Style: the photographic Might and Magic VII party-portrait look of input 1. Fresh high-resolution rendering with real\n  fine detail; no pixel-art enlargement, painterly strokes or blur.\n\n## Transparency and layout\n\n- Genuinely transparent RGBA background (alpha 0) outside each oval portrait. No checkerboard, painted backdrop, shadow\n  or halo. Clean thin antialiased edges. Transparency can look brown or grey in a preview: check the alpha channel\n  before rejecting a result for its background.\n- EXACTLY 7 columns x 4 rows, 28 separate portraits in reading order, generous uniform transparent gutters so no two\n  portraits touch. Landscape around 1536x1024. No text, labels, borders, rings or guide marks."
+  ],
+  "inputs": [
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/examples/mods/bloodmoon_isle/source/portraits/template_B.png",
+      "sha256": "de8ea4048e601098f7e350b9040c2285a481743c27c0bf447ab91ece636f9ba9"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/examples/mods/bloodmoon_isle/source/portraits/identity.png",
+      "sha256": "d26cf789d44ea3327c4f688fbbae12caa182b3a5a560e26b7cec4c0cd540885b"
+    },
+    {
+      "path": "/home/pjasicek/github/OpenYAMM/examples/mods/bloodmoon_isle/source/portraits/raw_A.png",
+      "sha256": "539f91f6f1dafd98d79651ab9d6e1ccd8199271cc50c3d9546e27b1641e33586"
+    }
+  ],
+  "output": {
+    "path": "/home/pjasicek/github/OpenYAMM/examples/mods/bloodmoon_isle/source/portraits/raw_B.png",
+    "sha256": "4f4b941ee5c7a195060786dcc0695be28dd21a0fce5f7a91c6a62481100f5922",
+    "size": [
+      1536,
+      1024
+    ],
+    "bytes": 2438394,
+    "mode": "RGBA"
+  },
+  "self_check": "I counted seven columns and four rows with 28 separate portraits of Ysolde matching sheet A, including the two partial ducking crops, progressive injuries and flushed snarl. The oval crops have short necks and no shoulders. The crescent follows the face and the cheek scratch is faint where visible. The chin lift in slots 30–31 and dodge tilt in 34 are subtle, and 35 shows a sliver of the eyes. Sampled background pixels include alpha 0, with a maximum alpha of 1/255 along each internal grid divider. The first generation met the brief’s retention criteria and the saved copy matches the generated PNG byte for byte."
+}

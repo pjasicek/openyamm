@@ -1,0 +1,372 @@
+# The example content mod (examples/mods/bloodmoon_isle, devdocs/modding/README.md) played through: both ways in from
+# Evenmorn Island (the boat Sacred Sails' attached route, the signal brazier added to the shipped map), the mod's
+# Blood Moon Ghouls at the isle's spawn markers, its altar on Evenmorn, Sister Vela's quest given and refused while the
+# seal is missing, the seal looted from the dungeon's treasury chest, a save and a load, the dungeon's ghouls and its
+# named Revenant whose death the mod's script observes, the hand-in that takes the seal and gives the Moonsilver
+# Blade, gold and experience once, with another item on the cursor that goes back to the packs, and Ysolde the moon
+# hunter recruited in Evenmorn's tavern once the pact is broken. Also the walkable ruined arch on Evenmorn (a
+# decoration with its own collision mesh), the isle's landings counted by a map_enter observer for travel and not for
+# a load, and the isle's altar that asks (evt.AskQuestion) before it marks each member once (a PlayerBit). Vela's quest marker
+# (assert quest_marker, from the hand-in's generated questHandIns metadata): none before the quest, grey once taken,
+# gold with the seal (on the isle's map door: the journal map's `?`), none once handed in. The Czech catalogue is
+# checked by a desktop run (--set gameplay.language=cs), as scenarios do not choose a language.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/bloodmoon_isle.yml --scenario-no-color
+id: mods.bloodmoon_isle
+title: "Content mods: the example mod Bloodmoon Isle, from Evenmorn's boat to Sister Vela's reward"
+world: mm7
+mode: faithful
+tags: [mods, quest, travel]
+mods:
+  fixture: ../../../examples/mods/bloodmoon_isle/mods
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  # The mod counts landings on the isle (scripts/isle.lua, a map_enter observer with cause travel): none yet.
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:landings", value: 0}
+
+  # Evenmorn's boat sails to the isle too (tables/boat_routes.yml); the isle's own boat sails back.
+  - lua_event: {source: "evt.EnterHouse(489)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, house_dialog: true, source_id: 489}}
+  - select_topic: {match_label: "1 day to Bloodmoon Isle for 16 gold"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoonisle.odm}
+  # Arriving by boat is travel: the landing is counted (and its status line shown).
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:landings", value: 1}
+  # The isle plays the mod's own track (tables/music.yml, its map_stats music_track) from the mod's file, and its
+  # loading picture is the mod's own (tables/loading_pictures.yml), not MM7's pages.
+  - assert:
+      music_track: 100011
+      music_file: "@mods/bloodmoon_isle/assets/music/bloodmoon_isle_moonrise.mp3"
+      loading_pictures: [bloodmoon_isle_loading]
+  # And the audio system streams it: Evenmorn's track faded out, the mod's started.
+  - assert:
+      music_playing: {track: 100011, file: "@mods/bloodmoon_isle/assets/music/bloodmoon_isle_moonrise.mp3"}
+  # The isle's encounter slot 3 is the mod's Blood Moon Ghouls (studio/isle): ghouls at the shrine's and the dead
+  # trees' spawn markers (which tiers is the encounter's roll), and none of the MM7 Wights the slot held before.
+  - assert:
+      actor_count: {near: [-2144, -3008, 1200], monster_ids: [20401, 20402, 20403], min: 1}
+  - assert:
+      actor_count: {near: [-2144, -3008, 1200], not_monster_ids: [20401, 20402, 20403], max: 0}
+  - assert:
+      actor_count: {near: [-4128, -2560, 1200], monster_ids: [20401, 20402, 20403], min: 1}
+  - assert:
+      actor_count: {near: [-4128, -2560, 1200], not_monster_ids: [20401, 20402, 20403], max: 0}
+  - assert:
+      actor_count: {monster_id: 421, max: 0}
+  - assert:
+      actor_count: {monster_id: 422, max: 0}
+  - assert:
+      actor_count: {monster_id: 423, max: 0}
+  - execute_event: {id: 5}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: out09.odm}
+  # Back on a shipped map, its own music plays again: the mod's track faded out, MM7's Evenmorn track streams from
+  # the game's file (review 5 "Approach").
+  - assert:
+      music_track: 21
+      music_file: Music/21.mp3
+      music_playing: {track: 21, file: Music/21.mp3}
+
+  # The mod's altar on Evenmorn's south shore (maps/out09.yml, an addition to a shipped map), named on hover.
+  - set_pose: {map: out09.odm, x: 9240, y: -7380, z: 320, yaw: -1.5708, pitch_degrees: -10}
+  - advance_runtime: {seconds: 0.3}
+  - play_lua: {source: 'local name = hover(); if name ~= "Altar of the Blood Moon" then error("the crosshair names " .. name) end'}
+
+  # The ruined arch west of the Temple of the Moon (maps/out09.yml, decoration 5002), a walkable decoration: its model's
+  # collision mesh (models/decorations.yml `collision: mesh`) lets the party walk through the opening onto its threshold
+  # slab, 12 over the ground there, and its north pillar stops a walk beside the opening.
+  - clear_hostiles: {radius: 8000}
+  - movement_segment:
+      input: forward
+      seconds: 1
+      actor_collision: false
+      actor_ai: false
+      start: {map: out09.odm, x: 3904, y: -3516, z: 268, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: out09.odm, x: 4672, y: -3516, z: 280, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 150
+      tolerance_z: 4
+  - assert: {party_position: {x: 4672, y: -3516, radius: 150, z_min: 276, z_max: 284}}
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: false
+      start: {map: out09.odm, x: 3904, y: -3248, z: 268, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: out09.odm, x: 4544, y: -3248, z: 280, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 4
+
+  # The signal brazier the mod adds to Evenmorn Island (maps/out09.yml) rows the party over, any day.
+  - press_interact:
+      pose: {map: out09.odm, x: 8700, y: -3176, z: 32, yaw_degrees: 0, pitch_degrees: 0}
+      expect: {kind: event_target, name: "Light the signal brazier: a rowboat to Bloodmoon Isle"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoonisle.odm}
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:landings", value: 2}
+
+  # The isle's blood-stained altar (studio/isle thing:stone_ring, event 6, the thing's own lua) asks
+  # before it marks (evt.AskQuestion): "no" changes nothing, "Yes" marks the acting member (PlayerBit 51520, the mod's
+  # player_bits alias moon_mark) and gives +5 Might; a marked member is refused.
+  - execute_event: {id: 6}
+  - advance_runtime: {seconds: 0.2}
+  - answer_input:
+      text: "no"
+      expect_before:
+        input_prompt: {event_id: 6}
+      expect: {matched: false}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:altar_marks", value: 0}
+  - execute_event: {id: 6}
+  - advance_runtime: {seconds: 0.2}
+  - answer_input:
+      text: "Yes"
+      expect_before:
+        input_prompt: {event_id: 6}
+      expect: {matched: true}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:altar_marks", value: 1}
+  - play_lua:
+      source: |
+        local shown = status()
+        assert(string.find(shown, "+5 Might", 1, true), "no mark: " .. shown)
+  - execute_event: {id: 6}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {input_prompt: {active: false}}
+  - play_lua:
+      source: |
+        local shown = status()
+        assert(string.find(shown, "marked you already", 1, true), "not refused: " .. shown)
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:altar_marks", value: 1}
+
+  # Sister Vela in her hut: the hand-in topic is hidden until the quest is taken; taking it hides the quest topic.
+  # No quest marker on her door before the quest is taken. The markers asserted are the ones the game draws (the
+  # session's marker cache, refreshed by the frames), not a recomputation (review S5#10). That the journal shows no
+  # line of the quest before it is taken is mods/content_journal_lines.yml's (a known bug, 2026-12-20).
+  - assert: {quest_marker: {house: 2001, state: none, map_door: false, hand_ins: []}}
+  - execute_event: {id: 3}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert:
+      dialog: {active: true, action_label_present: "The cult", action_label_absent: "The seal"}
+  - select_topic: {match_label: "The Blood Moon"}
+  - select_topic: {match_label: "The cult"}
+  - assert: {qbit_set: [140001], qbit_clear: [140002]}
+  - assert:
+      dialog: {active: true, action_label_present: "The seal", action_label_absent: "The cult"}
+  # The quest taken: a grey marker on her door with Vela's hand-in record (the hand-in's metadata, generated from
+  # hand_ins.yml), once a frame has drawn it; the journal shows the quest's line.
+  - advance_runtime: {seconds: 0.1}
+  - assert:
+      quest_marker: {house: 2001, state: in_progress, map_door: true,
+        hand_ins: [{npc: 7001, qbit: 140001, state: in_progress}]}
+  - assert: {quest_marker: {npc: 7001, state: in_progress}}
+  - play_lua:
+      source: |
+        local line = journal_quest(140001)
+        assert(line ~= nil and string.find(line, "Find the Blood Moon Seal", 1, true), "journal: " .. tostring(line))
+  # Without the seal the hand-in changes nothing.
+  - select_topic: {match_label: "The seal"}
+  - assert: {qbit_set: [140001], qbit_clear: [140002]}
+  - assert:
+      inventory_any_member: [{item_id: 14001, count: 0}]
+
+  # The seal lies in the dungeon's treasury chest (studio/house/objects.yml, chest:tithe; event 18).
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: false}}
+  - execute_event: {id: 1}
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoon.blv}
+  # The dungeon keeps a track of the game's and shows the mod's loading picture.
+  - assert:
+      music_track: 28
+      music_file: Music/28.mp3
+      loading_pictures: [bloodmoon_isle_loading]
+  - play_lua: {source: "loot_chest(18)"}
+  - assert:
+      inventory_any_member: [{item_id: 14002, count: 1}]
+  - save_game: {name: seal}
+  - load_game: {name: seal}
+  - assert:
+      inventory_any_member: [{item_id: 14002, count: 1}]
+
+  # The dungeon's Blood Moon Ghouls (studio/house): placed ones and the ossuary's Revenant, a tier C ghoul under the
+  # name the mod gives it (tables/placed_monster_names.yml). Killing it runs the mod's script (scripts/revenant.lua):
+  # its own QBit, sound and status line, once.
+  - assert:
+      actor_count: {monster_id: 20401, min: 1}
+  - assert:
+      actor_count: {name: "Abbot Corvin", monster_id: 20403, min: 1, max: 1}
+  - assert: {qbit_clear: [140010]}
+  - damage_actor: {all: true, name: "Abbot Corvin", monster_ids: [20403], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [140010]}
+  - assert: {sound_played: {sound_id: 38001, min: 1, max: 1}}
+  - play_lua:
+      source: |
+        local shown = status()
+        assert(string.find(shown, "Abbot Corvin falls", 1, true), "no status line: " .. shown)
+  - advance_runtime: {seconds: 2}
+  - assert:
+      actor_count: {name: "Abbot Corvin", max: 0}
+  - assert: {qbit_set: [140010]}
+
+  # Back to Vela by the dungeon's own way out (bloodmoon.lua event 5, "Return to Bloodmoon Isle"): the seal is taken
+  # and the reward given, once.
+  - execute_event: {id: 5}
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoonisle.odm}
+  - assert:
+      party_position: {x: 0, y: -1024, radius: 64}
+  - advance_runtime: {seconds: 0.5}
+  # With the seal, the marker turns gold, on the isle's map door too: the Studio-built script declares Vela's hut
+  # door (its enter_house context action), so the journal map draws the `?` there.
+  - assert:
+      quest_marker: {house: 2001, state: ready, map_door: true, hand_ins: [{npc: 7001, qbit: 140001, state: ready}]}
+  # Saved and loaded with the seal, the gold marker is drawn again from the loaded game.
+  - save_game: {name: ready}
+  - load_game: {name: ready}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      quest_marker: {house: 2001, state: ready, map_door: true, hand_ins: [{npc: 7001, qbit: 140001, state: ready}]}
+  # Loading a save on the isle is no landing (cause load): still three, the boat, the brazier and the dungeon's way
+  # out (evt.MoveToMap is travel too).
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:landings", value: 3}
+  - assert: {quest_marker: {npc: 7001, state: ready}}
+  - console: {line: "gold add -1000000"}
+  - assert: {gold: 0}
+  # A full hand: another carried item on the cursor when the blade comes.
+  - play_lua:
+      source: |
+        for id in string.gmatch(pack_items(), "(%d+)x") do
+          local item = tonumber(id)
+          if item ~= 14002 and take(item) then
+            remember("held", item)
+            remember("packed", item_count(item))
+            break
+          end
+        end
+        assert(recall("held") ~= nil and held() == recall("held"), "no item to hold: " .. pack_items())
+        for member = 0, 3 do remember("xp" .. member, experience(member)) end
+  - execute_event: {id: 3}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "The seal"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {qbit_set: [140002], qbit_clear: [140001]}
+  - assert:
+      inventory_any_member: [{item_id: 14002, count: 0}]
+  - assert:
+      dialog: {active: true, action_label_absent: "The seal"}
+  # The quest handed in: no marker any more, once a frame has drawn the markers again; the journal shows the done line.
+  - advance_runtime: {seconds: 0.1}
+  - assert: {quest_marker: {house: 2001, state: none, map_door: false, hand_ins: []}}
+  - assert: {quest_marker: {npc: 7001, state: none}}
+  - play_lua:
+      source: |
+        local line = journal_quest(140002)
+        assert(line ~= nil and string.find(line, "broke the pact", 1, true), "journal: " .. tostring(line))
+  # The blade comes to the hand once the dialogue closes, as every item an event gives; the item held there goes back
+  # to the packs. Nothing is lost.
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}, held_item: {active: true, item_id: 14001}}
+  - play_lua:
+      source: |
+        local item = recall("held")
+        assert(item_count(item) == recall("packed") + 1, "the held item is gone: " .. pack_items())
+  # The reward's 1000 gold and 5000 experience came (hand_ins.yml, topic 61003).
+  - assert: {gold: 1000}
+  - play_lua:
+      source: |
+        local gained = ""
+        for member = 0, 3 do
+          local delta = experience(member) - recall("xp" .. member)
+          gained = gained .. " " .. delta
+          remember("xp_after" .. member, experience(member))
+        end
+        -- The scenario's party is one member (Ariel): she has the 5000; members 1-3 do not exist.
+        assert(gained == " 5000 0 0 0", "experience gained by member:" .. gained .. "; party: " .. party())
+
+  # Saved and loaded, the reward is given once: no hand-in topic, the gold, the blade and the experience as they were.
+  - play_lua: {source: 'stow()'}
+  - save_game: {name: handed_in}
+  - load_game: {name: handed_in}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {gold: 1000, qbit_set: [140002], qbit_clear: [140001]}
+  - assert:
+      inventory_any_member: [{item_id: 14001, count: 1}, {item_id: 14002, count: 0}]
+  - execute_event: {id: 3}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert:
+      dialog: {active: true, action_label_absent: "The seal"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}, gold: 1000}
+  - play_lua:
+      source: |
+        assert(item_count(14001) == 1, "blades: " .. pack_items())
+        for member = 0, 3 do
+          assert(experience(member) == recall("xp_after" .. member), "member " .. member .. " experience changed")
+        end
+
+  # With the pact broken, Ysolde the moon hunter in Evenmorn's tavern (house 247) joins the party (hand-in 61005,
+  # `recruit: 7001`), with the mod's portrait and class.
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "evt.EnterHouse(247)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Ysolde"}
+  - assert: {dialog: {active: true, action_label_present: "Join us"}}
+  - select_topic: {match_label: "Join us"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(string.find(party(), "Ysolde"), "Ysolde did not join: " .. party())
+
+  # The altar's mark is per character (a PlayerBit): back on the isle, Ysolde is asked and marked, Ariel, marked
+  # before, is still refused.
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+  - press_interact:
+      pose: {map: out09.odm, x: 8700, y: -3176, z: 32, yaw_degrees: 0, pitch_degrees: 0}
+      expect: {kind: event_target, name: "Light the signal brazier: a rowboat to Bloodmoon Isle"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoonisle.odm}
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:landings", value: 4}
+  - press_action: {action: select_member, member_index: 1}
+  - execute_event: {id: 6}
+  - advance_runtime: {seconds: 0.2}
+  - answer_input:
+      text: "yes"
+      expect_before:
+        input_prompt: {event_id: 6}
+      expect: {matched: true}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:altar_marks", value: 2}
+  - press_action: {action: select_member, member_index: 0}
+  - execute_event: {id: 6}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {input_prompt: {active: false}}
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:altar_marks", value: 2}

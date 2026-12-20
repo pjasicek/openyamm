@@ -104,6 +104,42 @@ void MenuDesignScreen::hideDesignElement(const std::string &id)
     m_hiddenDesignElements.push_back(id);
 }
 
+void MenuDesignScreen::stretchDesignElementBand(const std::string &id, float top, float bottom)
+{
+    m_stretchBands.push_back({id, top, bottom});
+}
+
+void MenuDesignScreen::drawStretchedBand(const std::string &asset, const Rect &rect, const StretchBand &band)
+{
+    const std::optional<TextureSize> source = textureSize(asset);
+
+    if (!source || source->width <= 0 || source->height <= 0)
+    {
+        drawTexture(asset, rect);
+        return;
+    }
+
+    // The ends keep the width's scale; the band takes what is left, or the image is drawn as it is when none is.
+    const float scale = rect.width / source->width;
+    const float sourceTop = source->height * band.top;
+    const float sourceBottom = source->height * band.bottom;
+    const float topHeight = sourceTop * scale;
+    const float bottomHeight = (source->height - sourceBottom) * scale;
+    const float middleHeight = rect.height - topHeight - bottomHeight;
+
+    if (middleHeight <= 0 || sourceBottom <= sourceTop)
+    {
+        drawTexture(asset, rect);
+        return;
+    }
+
+    drawTextureRegion(asset, {0, 0, source->width, sourceTop}, {rect.x, rect.y, rect.width, topHeight});
+    drawTextureRegion(asset, {0, sourceTop, source->width, sourceBottom - sourceTop},
+                      {rect.x, rect.y + topHeight, rect.width, middleHeight});
+    drawTextureRegion(asset, {0, sourceBottom, source->width, source->height - sourceBottom},
+                      {rect.x, rect.y + topHeight + middleHeight, rect.width, bottomHeight});
+}
+
 void MenuDesignScreen::beginDesign(const std::string &screen)
 {
     m_revealFocus.reset();
@@ -118,6 +154,7 @@ void MenuDesignScreen::beginDesign(const std::string &screen)
     }
     m_designScreen = screen;
     m_hiddenDesignElements.clear();
+    m_stretchBands.clear();
     setDesignClip(std::nullopt);
     if (leftMouseJustPressed() || rightMouseJustPressed())
     {
@@ -288,7 +325,17 @@ void MenuDesignScreen::drawDesign()
         const Rect rect = designRect(id);
         if (!element.primaryAsset.empty())
         {
-            drawTexture(element.primaryAsset, rect);
+            const auto band = std::find_if(m_stretchBands.begin(), m_stretchBands.end(),
+                [&id](const StretchBand &candidate) { return candidate.id == id; });
+
+            if (band != m_stretchBands.end())
+            {
+                drawStretchedBand(element.primaryAsset, rect, *band);
+            }
+            else
+            {
+                drawTexture(element.primaryAsset, rect);
+            }
         }
         if (id.ends_with("Rule"))
         {

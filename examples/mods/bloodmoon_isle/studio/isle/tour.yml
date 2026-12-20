@@ -1,0 +1,16 @@
+output_dir: "@OUTPUT@"
+exit: true
+settle_seconds: 1.2
+shots:
+  - {name: pier, position: [0, 12300, 96], yaw: -1.5708, pitch: 0.03, commands: ["render hud off", "time set 13:00"]}
+  - {name: overview-nw, position: [-6000, 7000, 1800], yaw: -0.956, pitch: -0.25}
+  - {name: shrine-door, position: [0, 2000, 330], yaw: -1.5708, pitch: 0.02}
+  - {name: shrine-close, position: [-700, -300, 440], yaw: -1.25, pitch: 0.05}
+  - {name: camp, position: [2500, 1500, 300], yaw: 0.367, pitch: -0.05}
+  - {name: camp-close, position: [4000, 1000, 330], yaw: 0.72, pitch: -0.12}
+  - {name: overview-se, position: [9000, -12000, 2500], yaw: 2.176, pitch: -0.22}
+  - {name: aerial-north, position: [0, 11000, 3200], yaw: -1.5708, pitch: -0.55}
+  - {name: ridge, position: [-3500, 3500, 400], yaw: -2.57, pitch: 0.05}
+  - {name: shrine-night, position: [0, 1200, 380], yaw: -1.5708, pitch: 0.02, commands: ["time set 23:30"]}
+  - {name: ghouls-shrine, position: [-1000, -1200, 520], yaw: -2.135, pitch: -0.08, commands: ["time set 13:00"]}
+  - {name: ghouls-trees, position: [-3000, -800, 520], yaw: -2.141, pitch: -0.08}

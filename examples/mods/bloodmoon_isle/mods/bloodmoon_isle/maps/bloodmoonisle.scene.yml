@@ -1,0 +1,6494 @@
+format_version: 1
+kind: outdoor_scene
+source:
+  geometry_file: bloodmoonisle.odm
+environment:
+  sky_texture: ""
+  ground_tileset_name: ""
+  master_tile: 1
+  tile_set_lookup_indices: [90, 126, 306, 414]
+  day_bits_raw: 0
+  map_extra_bits_raw: 0
+  flags:
+    foggy: false
+    raining: false
+    snowing: false
+    underwater: false
+    no_terrain: false
+    always_dark: false
+    always_light: false
+    always_foggy: false
+    red_fog: false
+  fog:
+    weak_distance: 0
+    strong_distance: 0
+  ceiling: 0
+  weather:
+    fog_mode: daily_random
+    precipitation: none
+    fog_tint_rgb: [150, 96, 92]
+    daily_fog:
+      small_chance: 15
+      small:
+        weak_distance: 6144
+        strong_distance: 14336
+mist:
+  layer:
+    color_rgb: [140, 88, 88]
+    base_height: 40
+    falloff_height: 200
+    visibility: 14000
+    max_opacity: 0.18
+    noise: 0.4
+    noise_size: 1400
+    drift: [10, 4]
+ambient_sounds:
+  - key: 1
+    sound: bloodmoon_isle_surf
+    position: [0, 10752, 64]
+    inner_radius: 1500
+    outer_radius: 4000
+    volume: 0.6
+    loop: true
+    start_on: true
+  - key: 2
+    sound: bloodmoon_isle_surf
+    position: [0, -7168, 64]
+    inner_radius: 1500
+    outer_radius: 4000
+    volume: 0.5
+    loop: true
+    start_on: true
+  - key: 3
+    sound: bloodmoon_isle_surf
+    position: [-10240, 1024, 64]
+    inner_radius: 1500
+    outer_radius: 4000
+    volume: 0.5
+    loop: true
+    start_on: true
+  - key: 4
+    sound: bloodmoon_isle_surf
+    position: [10240, 1024, 64]
+    inner_radius: 1500
+    outer_radius: 4000
+    volume: 0.5
+    loop: true
+    start_on: true
+terrain:
+  attribute_overrides: []
+  footstep_sound_overrides: []
+bmodel_faces:
+  interactive_faces:
+    - bmodel_index: 0
+      face_index: 0
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 1
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 2
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 3
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 4
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 5
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 6
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 7
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 8
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 9
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 10
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 11
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 12
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 13
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 14
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 15
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 16
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 17
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 1
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 18
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 19
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 20
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 21
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 22
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 23
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 24
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 25
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 26
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 27
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 28
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 29
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 30
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 31
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 32
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 33
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 34
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 35
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 36
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 37
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 38
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 39
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 40
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 41
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 42
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 43
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 44
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 45
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 46
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 47
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 48
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 49
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 50
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 51
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 52
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 53
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 54
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 55
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 56
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 57
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 58
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 59
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 60
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 61
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 62
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 63
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 64
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 65
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 66
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 67
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 68
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 69
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 70
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 71
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 72
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 73
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 74
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 75
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 76
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 77
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 78
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 79
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 80
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 81
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 82
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 83
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 84
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 85
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 86
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 87
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 88
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 89
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 90
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 91
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 92
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 93
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 94
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 95
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 96
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 97
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 98
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 99
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 100
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 101
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 102
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 103
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 104
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 105
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 106
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 107
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 108
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 109
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 110
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 111
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 112
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 113
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 114
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 115
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 116
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 117
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 118
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 119
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 120
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 121
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 0
+      face_index: 122
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 2
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 0
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 1
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 2
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 3
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 4
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 5
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 6
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 7
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 8
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 9
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 10
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 11
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 12
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 13
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 14
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 15
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 3
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 16
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 17
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 18
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 19
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 20
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 1
+      face_index: 21
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 4
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 0
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 1
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 2
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 3
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 4
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 5
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 6
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 7
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 8
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 9
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 10
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 11
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 12
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 13
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 14
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 15
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 16
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 17
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 18
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 19
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 20
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 21
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 22
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 23
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 24
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 25
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 26
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 27
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 28
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 29
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 30
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 31
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 32
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 33
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 34
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 35
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 36
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 37
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 38
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 39
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 40
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 41
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 42
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 43
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 44
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 45
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 46
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 47
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 48
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 49
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 50
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 51
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 52
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 53
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 54
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 55
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 56
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 57
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 58
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 59
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 60
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 61
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 62
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 63
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 64
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 65
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 66
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 67
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 68
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 69
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 70
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 71
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 72
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 73
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 74
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 75
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 76
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 77
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 78
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 79
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 80
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 81
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 82
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 83
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 84
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 85
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 86
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 87
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 88
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 89
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 90
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 91
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 92
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 93
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 94
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 95
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 96
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 97
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 98
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 99
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 100
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 101
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 102
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 103
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 104
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 105
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 106
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 107
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 108
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 109
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 110
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 111
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 112
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 113
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 114
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 115
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 116
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 117
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 118
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 119
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 120
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 121
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 122
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 123
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 124
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 125
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 126
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 127
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 128
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 129
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 130
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 131
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 132
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 133
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 134
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 135
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 136
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 137
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 138
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 139
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 140
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 141
+      legacy_attributes: 33566984
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 142
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 143
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 144
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 145
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 146
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 147
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 148
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 149
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 150
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 151
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 152
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 153
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 154
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 155
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 156
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 157
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 158
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 159
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 160
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 161
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 162
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 163
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 164
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 165
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 166
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 167
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 168
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 169
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 170
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 171
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 172
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 173
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 174
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 175
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 176
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 177
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 178
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 179
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 180
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 181
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 182
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 183
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 184
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 185
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 186
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 187
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 188
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 189
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 190
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 191
+      legacy_attributes: 570429960
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 192
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 193
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 194
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 195
+      legacy_attributes: 33566984
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 196
+      legacy_attributes: 33566984
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 197
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 198
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 199
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 200
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 201
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 202
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 203
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 204
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 205
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 206
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 207
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 208
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 209
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 210
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 211
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 212
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 213
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 214
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 215
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 216
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 217
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 218
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 219
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 220
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 221
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 222
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 223
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 224
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 225
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 226
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 227
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 228
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 229
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 230
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 231
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 232
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 233
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 234
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 235
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 236
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 237
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 238
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 239
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 240
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 241
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 242
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 243
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 244
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 245
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 246
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 247
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 248
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 249
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 250
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 251
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 252
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 253
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 254
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 255
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 256
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 257
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 258
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 259
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 260
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 261
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 262
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 263
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 264
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 265
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 266
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 267
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 268
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 269
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 270
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 271
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 272
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 273
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 274
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 275
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 276
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 277
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 278
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 279
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 280
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 281
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 282
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 283
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 284
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 285
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 286
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 287
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 288
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 289
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 290
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 291
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 292
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 293
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 294
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 295
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 296
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 297
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 298
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 299
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 300
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 301
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 302
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 303
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 304
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 305
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 306
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 307
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 308
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 309
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 310
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 311
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 312
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 313
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 314
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 315
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 316
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 317
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 318
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 319
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 320
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 321
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 322
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 323
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 324
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 325
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 326
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 327
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 328
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 329
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 330
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 331
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 332
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 333
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 334
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 335
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 336
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 337
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 338
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 339
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 340
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 341
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 342
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 343
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 344
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 345
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 346
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 347
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 348
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 349
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 350
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 351
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 352
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 353
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 354
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 355
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 356
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 357
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 358
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 359
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 360
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 361
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 362
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 363
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 364
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 365
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 366
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 367
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 368
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 369
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 370
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 371
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 372
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 373
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 374
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 375
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 376
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 377
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 378
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 379
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 380
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 381
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 382
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 383
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 384
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 385
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 386
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 387
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 388
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 389
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 390
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 391
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 392
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 393
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 394
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 395
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 396
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 397
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 398
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 399
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 400
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 401
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 402
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 403
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 404
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 405
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 406
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 407
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 408
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 409
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 410
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 411
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 412
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 413
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 414
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 415
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 416
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 417
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 418
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 419
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 420
+      legacy_attributes: 33559560
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 421
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 422
+      legacy_attributes: 33558792
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 423
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 424
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 425
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 426
+      legacy_attributes: 33559048
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 427
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 428
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 429
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 430
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 431
+      legacy_attributes: 33567752
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 3
+      face_index: 432
+      legacy_attributes: 33567240
+      cog_number: 0
+      cog_triggered_number: 5
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 5
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 10
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 6
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 10
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 7
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 10
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 8
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 10
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 9
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 10
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 10
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 10
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 11
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 11
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 12
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 11
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 13
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 11
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 14
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 11
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 15
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 11
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 16
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 11
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 17
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 12
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 18
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 12
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 19
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 12
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 20
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 12
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 21
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 12
+      cog_trigger: 0
+    - bmodel_index: 4
+      face_index: 22
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 12
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 0
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 1
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 2
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 3
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 4
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 5
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 6
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 7
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 8
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 9
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 10
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 11
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 12
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 13
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 14
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 15
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 16
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 17
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 18
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 19
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 20
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 21
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 22
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 23
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 24
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 25
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 26
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 27
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 28
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 5
+      face_index: 29
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 6
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 0
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 1
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 2
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 3
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 4
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 5
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 6
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 7
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 8
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 9
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 10
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 11
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 12
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 13
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 14
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 15
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 16
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 17
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 6
+      face_index: 18
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 7
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 0
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 1
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 2
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 3
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 4
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 5
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 6
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 7
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 8
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 9
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 10
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 11
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 12
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 13
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 14
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 15
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 16
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 17
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 7
+      face_index: 18
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 8
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 0
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 1
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 2
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 3
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 4
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 5
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 6
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 7
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 8
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 9
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 10
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 11
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 12
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 13
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 14
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 15
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 16
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 17
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+    - bmodel_index: 8
+      face_index: 18
+      legacy_attributes: 33554688
+      cog_number: 0
+      cog_triggered_number: 9
+      cog_trigger: 0
+entities:
+  - entity_index: 0
+    name: party start
+    decoration_list_id: 13
+    ai_attributes: 2
+    position:
+      x: 0
+      y: 8704
+      z: 128
+    facing: 1536
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 2
+  - entity_index: 1
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 7200
+      y: 6112
+      z: 0
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 2
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 3904
+      y: 6944
+      z: 322
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 3
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 2976
+      y: 6848
+      z: 276
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 4
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 3424
+      y: 6240
+      z: 336
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 5
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 4256
+      y: 5984
+      z: 394
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 6
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 5792
+      y: 6688
+      z: 256
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 7
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 6272
+      y: 5504
+      z: 240
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 8
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 3072
+      y: 7776
+      z: 212
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 9
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 5216
+      y: 6976
+      z: 320
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 10
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 3872
+      y: 8224
+      z: 150
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 11
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 6944
+      y: 5472
+      z: 134
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 12
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 2304
+      y: 8160
+      z: 162
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 13
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 3584
+      y: 7360
+      z: 264
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 14
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 4480
+      y: 7424
+      z: 288
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 15
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 4960
+      y: 7968
+      z: 112
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 16
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 8032
+      y: 5184
+      z: 18
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 17
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 5120
+      y: 6272
+      z: 376
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 18
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 7328
+      y: 4672
+      z: 136
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 19
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 2688
+      y: 7360
+      z: 232
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 20
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 7552
+      y: 4000
+      z: 136
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 21
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 4576
+      y: 5024
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 22
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 5024
+      y: 4768
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 23
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 6016
+      y: 4416
+      z: 304
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 24
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 5152
+      y: 5280
+      z: 412
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 25
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 8064
+      y: 4320
+      z: 78
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 26
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 5952
+      y: 7296
+      z: 32
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 27
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 6624
+      y: 7104
+      z: 0
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 28
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 6656
+      y: 4928
+      z: 204
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 29
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 5728
+      y: 5664
+      z: 332
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 30
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 7968
+      y: 3712
+      z: 110
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 31
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 5344
+      y: 7648
+      z: 160
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 32
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 2560
+      y: 8608
+      z: 108
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 33
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 4096
+      y: 6432
+      z: 366
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 34
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 5920
+      y: 4896
+      z: 316
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 35
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 4704
+      y: 6912
+      z: 336
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 36
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 6144
+      y: 5952
+      z: 236
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 37
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 6432
+      y: 6368
+      z: 156
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 38
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 2528
+      y: 6592
+      z: 292
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 39
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: 2176
+      y: 7456
+      z: 214
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 40
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: 6560
+      y: 4416
+      z: 236
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 41
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: -4576
+      y: -4736
+      z: 154
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 42
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: -3904
+      y: -5472
+      z: 138
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 43
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: -3264
+      y: -5376
+      z: 164
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 44
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: -5472
+      y: -4384
+      z: 120
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 45
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: -4672
+      y: -3680
+      z: 186
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 46
+    name: tree42
+    decoration_list_id: 525
+    ai_attributes: 0
+    position:
+      x: -6432
+      y: -4128
+      z: 48
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 47
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: -5920
+      y: -4128
+      z: 126
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 48
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: -2752
+      y: -5472
+      z: 190
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 49
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: -3296
+      y: -4064
+      z: 244
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 50
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: -6368
+      y: -3520
+      z: 172
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 51
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: -5472
+      y: -3712
+      z: 162
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 52
+    name: tree41
+    decoration_list_id: 524
+    ai_attributes: 0
+    position:
+      x: -4832
+      y: -5504
+      z: 78
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 53
+    name: 7rock01
+    decoration_list_id: 351
+    ai_attributes: 0
+    position:
+      x: -7680
+      y: -1184
+      z: 674
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 54
+    name: 7rock02
+    decoration_list_id: 353
+    ai_attributes: 0
+    position:
+      x: -7008
+      y: 1120
+      z: 918
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 55
+    name: 7rock03
+    decoration_list_id: 355
+    ai_attributes: 0
+    position:
+      x: -5184
+      y: 1440
+      z: 556
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 56
+    name: 7rock03
+    decoration_list_id: 355
+    ai_attributes: 0
+    position:
+      x: -6400
+      y: 2784
+      z: 848
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 57
+    name: 7rock05
+    decoration_list_id: 359
+    ai_attributes: 0
+    position:
+      x: -7424
+      y: -384
+      z: 856
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 58
+    name: 7rock02
+    decoration_list_id: 353
+    ai_attributes: 0
+    position:
+      x: -7040
+      y: 2720
+      z: 910
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 59
+    name: 7rock01
+    decoration_list_id: 351
+    ai_attributes: 0
+    position:
+      x: -7296
+      y: 4960
+      z: 550
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 60
+    name: 7rock01
+    decoration_list_id: 351
+    ai_attributes: 0
+    position:
+      x: -5920
+      y: 1568
+      z: 730
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 61
+    name: 7rock02
+    decoration_list_id: 353
+    ai_attributes: 0
+    position:
+      x: -7616
+      y: 4384
+      z: 602
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 62
+    name: 7rock02
+    decoration_list_id: 353
+    ai_attributes: 0
+    position:
+      x: -7584
+      y: 3808
+      z: 700
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 63
+    name: 7rock03
+    decoration_list_id: 355
+    ai_attributes: 0
+    position:
+      x: -8096
+      y: 4448
+      z: 172
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 64
+    name: 7rock02
+    decoration_list_id: 353
+    ai_attributes: 0
+    position:
+      x: -5568
+      y: 4832
+      z: 412
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 65
+    name: 7rock05
+    decoration_list_id: 359
+    ai_attributes: 0
+    position:
+      x: -8096
+      y: -928
+      z: 502
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 66
+    name: 7rock03
+    decoration_list_id: 355
+    ai_attributes: 0
+    position:
+      x: -8160
+      y: 1984
+      z: 560
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 67
+    name: 7rock02
+    decoration_list_id: 353
+    ai_attributes: 0
+    position:
+      x: -5504
+      y: 2848
+      z: 616
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 68
+    name: 7rock03
+    decoration_list_id: 355
+    ai_attributes: 0
+    position:
+      x: -6144
+      y: 416
+      z: 800
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 69
+    name: 7rock01
+    decoration_list_id: 351
+    ai_attributes: 0
+    position:
+      x: -8064
+      y: 2528
+      z: 602
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 70
+    name: 7rock03
+    decoration_list_id: 355
+    ai_attributes: 0
+    position:
+      x: -6944
+      y: 3520
+      z: 840
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 71
+    name: 7rock02
+    decoration_list_id: 353
+    ai_attributes: 0
+    position:
+      x: -5504
+      y: -1664
+      z: 504
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 72
+    name: 7rock01
+    decoration_list_id: 351
+    ai_attributes: 0
+    position:
+      x: -5984
+      y: -160
+      z: 750
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 73
+    name: 7rock01
+    decoration_list_id: 351
+    ai_attributes: 0
+    position:
+      x: -7968
+      y: -1984
+      z: 210
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 74
+    name: 7rock05
+    decoration_list_id: 359
+    ai_attributes: 0
+    position:
+      x: -7232
+      y: -1856
+      z: 620
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 75
+    name: 7rock03
+    decoration_list_id: 355
+    ai_attributes: 0
+    position:
+      x: -6528
+      y: 1792
+      z: 872
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 76
+    name: 7rock03
+    decoration_list_id: 355
+    ai_attributes: 0
+    position:
+      x: -8064
+      y: 3008
+      z: 576
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 77
+    name: 7rock05
+    decoration_list_id: 359
+    ai_attributes: 0
+    position:
+      x: -7520
+      y: 704
+      z: 840
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 78
+    name: 7rock03
+    decoration_list_id: 355
+    ai_attributes: 0
+    position:
+      x: -6048
+      y: 4224
+      z: 598
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 79
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -3168
+      y: 1152
+      z: 422
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 80
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: -3968
+      y: 4640
+      z: 350
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 81
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -2624
+      y: 7904
+      z: 146
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 82
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -3456
+      y: 4320
+      z: 370
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 83
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -2944
+      y: 7232
+      z: 188
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 84
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -2432
+      y: 6880
+      z: 218
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 85
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -1408
+      y: 2624
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 86
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -2400
+      y: 4896
+      z: 344
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 87
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -3520
+      y: 6624
+      z: 226
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 88
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -4192
+      y: 2720
+      z: 454
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 89
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -2528
+      y: 5888
+      z: 274
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 90
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -3904
+      y: 6944
+      z: 186
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 91
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -2400
+      y: 3072
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 92
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -3872
+      y: 5376
+      z: 304
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 93
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -3552
+      y: 3872
+      z: 396
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 94
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -2432
+      y: 1536
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 95
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -2752
+      y: 2368
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 96
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: -4000
+      y: 1984
+      z: 448
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 97
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -3392
+      y: 2560
+      z: 436
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 98
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -1376
+      y: 1120
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 99
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -2048
+      y: 1824
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 100
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -1472
+      y: 6496
+      z: 270
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 101
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -1824
+      y: 7552
+      z: 200
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 102
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -4064
+      y: 1248
+      z: 448
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 103
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: -1376
+      y: 7840
+      z: 182
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 104
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: -3680
+      y: 1728
+      z: 448
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 105
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -1792
+      y: 4256
+      z: 400
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 106
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -4416
+      y: 6080
+      z: 240
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 107
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -4416
+      y: 6592
+      z: 200
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 108
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: -2816
+      y: 1728
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 109
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 2560
+      y: -2048
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 110
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 2112
+      y: -768
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 111
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: 2272
+      y: -1696
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 112
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 1568
+      y: -128
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 113
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: 3584
+      y: -1440
+      z: 384
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 114
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: 2336
+      y: -3200
+      z: 380
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 115
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 2816
+      y: -3008
+      z: 340
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 116
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: 3200
+      y: -1696
+      z: 376
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 117
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 1536
+      y: -1472
+      z: 444
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 118
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 3264
+      y: -2592
+      z: 338
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 119
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 2592
+      y: -64
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 120
+    name: flower16
+    decoration_list_id: 650
+    ai_attributes: 0
+    position:
+      x: 2112
+      y: -320
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 121
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 3904
+      y: -576
+      z: 396
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 122
+    name: bush03
+    decoration_list_id: 653
+    ai_attributes: 0
+    position:
+      x: 2944
+      y: -3616
+      z: 302
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 123
+    name: dec19
+    decoration_list_id: 259
+    ai_attributes: 0
+    position:
+      x: 896
+      y: -4384
+      z: 380
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 124
+    name: dec19
+    decoration_list_id: 259
+    ai_attributes: 0
+    position:
+      x: -416
+      y: -3840
+      z: 448
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 125
+    name: dec19
+    decoration_list_id: 259
+    ai_attributes: 0
+    position:
+      x: -1216
+      y: -3360
+      z: 482
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 126
+    name: dec19
+    decoration_list_id: 259
+    ai_attributes: 0
+    position:
+      x: 0
+      y: -2944
+      z: 504
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 127
+    name: dec19
+    decoration_list_id: 259
+    ai_attributes: 0
+    position:
+      x: 512
+      y: -3456
+      z: 488
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 128
+    name: dec06
+    decoration_list_id: 235
+    ai_attributes: 0
+    position:
+      x: -410
+      y: -1178
+      z: 435
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 129
+    name: dec06
+    decoration_list_id: 235
+    ai_attributes: 0
+    position:
+      x: 410
+      y: -1178
+      z: 435
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 130
+    name: sklplrev
+    decoration_list_id: 157
+    ai_attributes: 0
+    position:
+      x: -410
+      y: 256
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 131
+    name: sklplrev
+    decoration_list_id: 157
+    ai_attributes: 0
+    position:
+      x: 410
+      y: 256
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 132
+    name: 7dec20
+    decoration_list_id: 260
+    ai_attributes: 0
+    position:
+      x: -461
+      y: 1792
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 133
+    name: 7dec54
+    decoration_list_id: 297
+    ai_attributes: 0
+    position:
+      x: -1434
+      y: -1024
+      z: 416
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 134
+    name: dec06
+    decoration_list_id: 235
+    ai_attributes: 0
+    position:
+      x: -410
+      y: 7168
+      z: 224
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 135
+    name: dec06
+    decoration_list_id: 235
+    ai_attributes: 0
+    position:
+      x: 410
+      y: 5120
+      z: 384
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 136
+    name: dec24
+    decoration_list_id: 305
+    ai_attributes: 0
+    position:
+      x: 5120
+      y: 2150
+      z: 320
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 137
+    name: 7dec32
+    decoration_list_id: 274
+    ai_attributes: 0
+    position:
+      x: 6349
+      y: 2995
+      z: 251
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 138
+    name: 7dec03
+    decoration_list_id: 228
+    ai_attributes: 0
+    position:
+      x: 5530
+      y: 1843
+      z: 320
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 139
+    name: 7dec12
+    decoration_list_id: 245
+    ai_attributes: 0
+    position:
+      x: 4710
+      y: 2458
+      z: 371
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 140
+    name: corpse04
+    decoration_list_id: 120
+    ai_attributes: 0
+    position:
+      x: 4198
+      y: 819
+      z: 384
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 141
+    name: dec05
+    decoration_list_id: 233
+    ai_attributes: 0
+    position:
+      x: 5069
+      y: 154
+      z: 355
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+spawns:
+  - spawn_index: 0
+    position:
+      x: -4448
+      y: 5984
+      z: 244
+    radius: 32
+    type_id: 3
+    index: 1
+    attributes: 0
+    group: 0
+  - spawn_index: 1
+    position:
+      x: -5824
+      y: 5856
+      z: 290
+    radius: 32
+    type_id: 3
+    index: 1
+    attributes: 0
+    group: 0
+  - spawn_index: 2
+    position:
+      x: -6208
+      y: -320
+      z: 812
+    radius: 32
+    type_id: 3
+    index: 1
+    attributes: 0
+    group: 0
+  - spawn_index: 3
+    position:
+      x: -5152
+      y: -1152
+      z: 502
+    radius: 32
+    type_id: 3
+    index: 1
+    attributes: 0
+    group: 0
+  - spawn_index: 4
+    position:
+      x: 5280
+      y: 6592
+      z: 336
+    radius: 32
+    type_id: 3
+    index: 1
+    attributes: 0
+    group: 0
+  - spawn_index: 5
+    position:
+      x: 2976
+      y: 1536
+      z: 416
+    radius: 32
+    type_id: 3
+    index: 2
+    attributes: 0
+    group: 0
+  - spawn_index: 6
+    position:
+      x: 2528
+      y: 1888
+      z: 416
+    radius: 32
+    type_id: 3
+    index: 2
+    attributes: 0
+    group: 0
+  - spawn_index: 7
+    position:
+      x: -2144
+      y: -3008
+      z: 408
+    radius: 32
+    type_id: 3
+    index: 3
+    attributes: 0
+    group: 0
+  - spawn_index: 8
+    position:
+      x: -6464
+      y: 2080
+      z: 860
+    radius: 32
+    type_id: 2
+    index: 2
+    attributes: 0
+    group: 0
+  - spawn_index: 9
+    position:
+      x: -7264
+      y: 2720
+      z: 894
+    radius: 32
+    type_id: 2
+    index: 2
+    attributes: 0
+    group: 0
+  - spawn_index: 10
+    position:
+      x: -4128
+      y: -2560
+      z: 288
+    radius: 32
+    type_id: 3
+    index: 3
+    attributes: 0
+    group: 0
+initial_state:
+  location:
+    respawn_count: 0
+    last_respawn_day: 0
+    reputation: 0
+    alert_status: 0
+  face_attribute_overrides: []
+  actors:
+    - actor_index: 0
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 100
+      hostility_type: 0
+      monster_info_id: 215
+      monster_id: 215
+      radius: 74
+      height: 190
+      move_speed: 180
+      position:
+        x: 1178
+        y: -512
+        z: 416
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 7
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 1
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 100
+      hostility_type: 0
+      monster_info_id: 215
+      monster_id: 215
+      radius: 74
+      height: 190
+      move_speed: 180
+      position:
+        x: 828
+        y: -692
+        z: 416
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 7
+      ally: 0
+      unique_name_index: 0
+  sprite_objects: []
+  chests:
+    - chest_index: 0
+      chest_type_id: 0
+      flags: 0
+      raw_items_hex: FDFFFFFF0000000000000000000000000000000000000000000000000000000000000000FDFFFFFF0000000000000000000000000000000000000000000000000000000000000000FDFFFFFF0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      inventory_matrix: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    - chest_index: 1
+      chest_type_id: 0
+      flags: 1
+      raw_items_hex: FCFFFFFF0000000000000000000000000000000000000000000000000000000000000000FCFFFFFF0000000000000000000000000000000000000000000000000000000000000000FBFFFFFF0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      inventory_matrix: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    - chest_index: 2
+      chest_type_id: 0
+      flags: 0
+      raw_items_hex: FEFFFFFF0000000000000000000000000000000000000000000000000000000000000000FEFFFFFF0000000000000000000000000000000000000000000000000000000000000000FEFFFFFF0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      inventory_matrix: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  variables:
+    map: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    decor: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

@@ -1,4 +1,5 @@
 #include "game/ui/MenuSettingsModel.h"
+#include "tests/TestTempPath.h"
 #include <doctest/doctest.h>
 #include <algorithm>
 #include <array>
@@ -12,7 +13,7 @@ using namespace OpenYAMM::Game;
 TEST_CASE("creature shadow quality and LOD settings validate and persist")
 {
     GameSettings settings = GameSettings::createDefault();
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-model-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-model-settings.ini");
     std::string error;
     for (const std::string quality : {"0", "1", "2", "3"})
     {
@@ -39,7 +40,7 @@ TEST_CASE("item rarity glow defaults to MAW games and keeps explicit choices")
     CHECK_FALSE(setMenuSettingValue(settings, "rarity_glow", "invalid"));
     CHECK_FALSE(setMenuSettingValue(settings, "craft_preview", "auto"));
 
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-rarity-glow.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-rarity-glow.ini");
     std::string error;
     for (const std::string mode : {"off", "hold", "always", "auto"})
     {
@@ -55,7 +56,7 @@ TEST_CASE("item rarity glow defaults to MAW games and keeps explicit choices")
 TEST_CASE("MAW number keys select a member by default and the bag choice persists")
 {
     GameSettings settings = GameSettings::createDefault();
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-bag-number-keys.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-bag-number-keys.ini");
     std::string error;
     CHECK(menuSettingValue(settings, "bag_number_keys") == "member");
     CHECK_FALSE(setMenuSettingValue(settings, "bag_number_keys", "shift"));
@@ -136,7 +137,7 @@ TEST_CASE("mouse wheel bindings distinguish directions and survive settings save
     GameSettings settings = GameSettings::createDefault();
     settings.keyboard.setBinding(KeyboardAction::FlyUp, up);
     settings.keyboard.setBinding(KeyboardAction::FlyDown, down);
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-wheel-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-wheel-settings.ini");
     std::string error;
     REQUIRE(saveGameSettings(path, settings, error));
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);
@@ -176,7 +177,7 @@ TEST_CASE("extra mouse button bindings are polled and survive settings save and 
     GameSettings settings = GameSettings::createDefault();
     settings.keyboard.setBinding(KeyboardAction::DoubleSpeed, mouse5);
     settings.keyboard.setBinding(KeyboardAction::Jump, mouse4);
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-mouse-button-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-mouse-button-settings.ini");
     std::string error;
     REQUIRE(saveGameSettings(path, settings, error));
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);
@@ -188,7 +189,7 @@ TEST_CASE("extra mouse button bindings are polled and survive settings save and 
 
 TEST_CASE("invert mouse Y defaults off and persists menu changes")
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-invert-mouse-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-invert-mouse-settings.ini");
     std::string error;
     GameSettings settings = GameSettings::createDefault();
     CHECK_FALSE(settings.invertMouseY);
@@ -219,7 +220,7 @@ TEST_CASE("invert mouse Y defaults off and persists menu changes")
 
 TEST_CASE("repeated voice line interval defaults off, validates its steps and persists")
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-repeated-voice-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-repeated-voice-settings.ini");
     std::string error;
     GameSettings settings = GameSettings::createDefault();
     CHECK(settings.repeatedVoiceLineIntervalMs == 0);
@@ -252,7 +253,7 @@ TEST_CASE("repeated voice line interval defaults off, validates its steps and pe
 
 TEST_CASE("map music defaults to the world's rule, validates its modes and persists")
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-map-music-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-map-music-settings.ini");
     std::string error;
     GameSettings settings = GameSettings::createDefault();
     CHECK(settings.mapMusic == MapMusicMode::World);
@@ -279,7 +280,7 @@ TEST_CASE("pet damage numbers default on and persist separately from floating co
     CHECK(menuSettingValue(settings, "pet_combat_text") == "true");
     CHECK_FALSE(setMenuSettingValue(settings, "pet_combat_text", "invalid"));
     REQUIRE(setMenuSettingValue(settings, "pet_combat_text", "false"));
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-pet-text.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-pet-text.ini");
     std::string error;
     REQUIRE(saveGameSettings(path, settings, error));
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);
@@ -295,7 +296,7 @@ TEST_CASE("helmets default to the paperdoll and the jewelry view preference pers
     CHECK(menuSettingValue(settings, "hide_helmets") == "false");
     CHECK_FALSE(setMenuSettingValue(settings, "hide_helmets", "invalid"));
     REQUIRE(setMenuSettingValue(settings, "hide_helmets", "true"));
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-hide-helmets.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-hide-helmets.ini");
     std::string error;
     REQUIRE(saveGameSettings(path, settings, error));
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);
@@ -323,7 +324,7 @@ TEST_CASE("enemy health menu settings validate modes and preserve other options"
 
 TEST_CASE("enemy health settings migrate legacy toggles and roundtrip the replacement options")
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-enemy-bars-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-enemy-bars-settings.ini");
     std::string error;
     for (const char *panel : {"true", "false"})
     {
@@ -363,7 +364,7 @@ TEST_CASE("ambient occlusion is optional and its intensity validates and persist
     }
     CHECK(menuSettingValue(settings, "ambient_occlusion") == "true");
     CHECK(menuSettingValue(settings, "ambient_occlusion_strength") == "42");
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-ao-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-ao-settings.ini");
     std::string error;
     REQUIRE(saveGameSettings(path, settings, error));
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);
@@ -394,7 +395,7 @@ TEST_CASE("the quicksaves kept setting defaults to three, validates one to twent
         CHECK_FALSE(setMenuSettingValue(settings, "quicksave_slots", value));
     }
     CHECK(menuSettingValue(settings, "quicksave_slots") == "7");
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-quicksave-slots-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-quicksave-slots-settings.ini");
     std::string error;
     REQUIRE(saveGameSettings(path, settings, error));
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);
@@ -415,7 +416,7 @@ TEST_CASE("the field of view defaults to the originals' 60 degrees, validates 50
         CHECK_FALSE(setMenuSettingValue(settings, "field_of_view", value));
     }
     CHECK(menuSettingValue(settings, "field_of_view") == "75");
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-field-of-view-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-field-of-view-settings.ini");
     std::string error;
     REQUIRE(saveGameSettings(path, settings, error));
     std::optional<GameSettings> loaded = loadGameSettings(path, error);
@@ -435,7 +436,7 @@ TEST_CASE("the field of view defaults to the originals' 60 degrees, validates 50
 
 TEST_CASE("fast mode speed defaults to 2x, validates its steps and persists")
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-fast-mode-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-fast-mode-settings.ini");
     std::string error;
     GameSettings settings = GameSettings::createDefault();
     CHECK(settings.fastModeSpeed == 2.0f);
@@ -496,7 +497,7 @@ TEST_CASE("sharpening defaults to the desktop profile and its strength validates
         CHECK_FALSE(setMenuSettingValue(settings, "sharpening", value));
     }
     CHECK(menuSettingValue(settings, "sharpening") == "40");
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-sharpening-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-sharpening-settings.ini");
     std::string error;
     REQUIRE(saveGameSettings(path, settings, error));
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);
@@ -524,7 +525,7 @@ TEST_CASE("anti-aliasing defaults to 4x on desktop and its sample count validate
         CHECK_FALSE(setMenuSettingValue(settings, "antialiasing", value));
     }
     CHECK(menuSettingValue(settings, "antialiasing") == "4x");
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-antialiasing-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-antialiasing-settings.ini");
     std::string error;
     REQUIRE(saveGameSettings(path, settings, error));
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);
@@ -594,7 +595,7 @@ TEST_CASE("graphics quality presets match the default profile and report custom 
 
 TEST_CASE("party portrait frame defaults on and persists menu changes")
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-party-frame-settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-party-frame-settings.ini");
     std::string error;
     GameSettings settings = GameSettings::createDefault();
     CHECK(settings.partyFrame);
@@ -635,9 +636,27 @@ TEST_CASE("party portrait frame defaults on and persists menu changes")
     std::filesystem::remove(path);
 }
 
+TEST_CASE("Entrance markers default on and persist independently of quest markers")
+{
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-entrance-markers.ini");
+    std::string error;
+    GameSettings settings = GameSettings::createDefault();
+    CHECK(menuSettingValue(settings, "entrance_markers") == "true");
+    REQUIRE(setMenuSettingValue(settings, "entrance_markers", "false"));
+    CHECK_FALSE(setMenuSettingValue(settings, "entrance_markers", "invalid"));
+    REQUIRE(saveGameSettings(path, settings, error));
+    const std::optional<GameSettings> loaded = loadGameSettings(path, error);
+    std::filesystem::remove(path);
+    REQUIRE_MESSAGE(loaded.has_value(), error.c_str());
+    CHECK_FALSE(loaded->entranceMarkers);
+    CHECK(loaded->questMarkers);
+    REQUIRE(setMenuSettingValue(settings, "entrance_markers", "true"));
+    CHECK(settings.entranceMarkers);
+}
+
 TEST_CASE("The indoor minimap arrow colour defaults to white, saves and rejects unknown colours")
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_indoor_arrow_settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_indoor_arrow_settings.ini");
     std::string error;
     GameSettings settings = GameSettings::createDefault();
     CHECK(menuSettingValue(settings, "indoor_minimap_arrow") == "white");
@@ -785,7 +804,7 @@ TEST_CASE("HUD size: the groups follow the global size until given their own, wh
         CHECK_FALSE(setMenuSettingValue(settings, "party_bar_size", value));
     }
 
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_hud_size_settings.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_hud_size_settings.ini");
     std::string error;
     REQUIRE(saveGameSettings(path, settings, error));
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);

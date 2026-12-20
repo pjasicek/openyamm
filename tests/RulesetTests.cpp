@@ -516,6 +516,7 @@ TEST_CASE("Standard friendly fire defaults on and older saves keep each ruleset'
         {
             bytes.erase(bytes.begin() + std::ptrdiff_t(*it));
         }
+        SaveIndoorResetCarryCuts::eraseSummaryContentMods(bytes);
         const uint32_t version = 229;
         std::memcpy(bytes.data() + 8, &version, sizeof(version));
         const auto legacy = SaveSections::decodeGame(bytes, error);
@@ -742,6 +743,17 @@ size_t findValue(const std::vector<uint8_t> &bytes, const T &value)
 // Saves from version 175 end the summary block with the playthrough id and the time played up to the save (an empty
 // string and 0 in these saves); older ones keep the id before the statistics timeline, at the save's end. Moves the
 // id back and cuts the time, the first step for a save then stamped with an older version.
+// Saves before version 236 do not record content mods: cuts the numbers' count (none) that ends the save since
+// version 237 (SaveIndoorResetCarryCuts::erase already cut the mods' count that ends the summary).
+void eraseEmptyContentModRecord(std::vector<uint8_t> &bytes)
+{
+    REQUIRE(bytes.size() >= sizeof(uint32_t));
+    const size_t offset = bytes.size() - sizeof(uint32_t);
+    REQUIRE(std::all_of(bytes.begin() + static_cast<std::ptrdiff_t>(offset), bytes.end(),
+        [](uint8_t value) { return value == 0; }));
+    eraseBytes(bytes, offset, sizeof(uint32_t));
+}
+
 void moveSummaryPlaythroughToLegacyPlace(std::vector<uint8_t> &bytes)
 {
     constexpr size_t HeaderSize = 8 + sizeof(uint32_t);
@@ -1330,6 +1342,7 @@ TEST_CASE("saves written before rulesets load as the Standard ruleset")
     std::vector<uint8_t> bytes = readBytes(path);
     SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
+    eraseEmptyContentModRecord(bytes);
     moveSummaryPlaythroughToLegacyPlace(bytes);
     erasePlaythroughStatistics(bytes);
     eraseWorldCompletions(bytes, completionMarker);
@@ -1402,6 +1415,7 @@ TEST_CASE("the save list reads a save's summary alone, and older saves' summary 
     std::vector<uint8_t> bytes = readBytes(path);
     SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
+    eraseEmptyContentModRecord(bytes);
     moveSummaryPlaythroughToLegacyPlace(bytes);
     erasePlaythroughStatistics(bytes);
     eraseWorldCompletions(bytes, completionMarker);
@@ -1486,6 +1500,7 @@ TEST_CASE("saves before the Bow preference load with the bow on")
     std::vector<uint8_t> bytes = readBytes(path);
     SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
+    eraseEmptyContentModRecord(bytes);
     moveSummaryPlaythroughToLegacyPlace(bytes);
     constexpr size_t HeaderSize = 8 + sizeof(uint32_t);
     uint32_t summarySize = 0;
@@ -1534,6 +1549,7 @@ TEST_CASE("saves before the MM9 hirelings load with none")
     std::vector<uint8_t> bytes = readBytes(path);
     SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
+    eraseEmptyContentModRecord(bytes);
     moveSummaryPlaythroughToLegacyPlace(bytes);
     eraseMm9HirelingCount(bytes, completionMarker);
     erasePlaythroughStatistics(bytes);
@@ -1579,6 +1595,7 @@ TEST_CASE("saves before the MM9 formation load without member cells and with neu
     std::vector<uint8_t> bytes = readBytes(path);
     SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
+    eraseEmptyContentModRecord(bytes);
     moveSummaryPlaythroughToLegacyPlace(bytes);
     std::array<uint8_t, sizeof(cellMarker)> markerBytes = {};
     std::memcpy(markerBytes.data(), &cellMarker, sizeof(cellMarker));
@@ -2552,6 +2569,7 @@ TEST_CASE("saves of version 233 load their five members' buffs, and a party of s
     std::vector<uint8_t> bytes = SaveIndoorResetCarryCuts::serialize(save);
     const std::vector<size_t> cuts = SaveIndoorResetCarryCuts::sixthMemberBuffOffsets(save);
     bytes.erase(bytes.begin() + std::ptrdiff_t(cuts.front()), bytes.begin() + std::ptrdiff_t(cuts.back() + 1));
+    SaveIndoorResetCarryCuts::eraseSummaryContentMods(bytes);
     const uint32_t version = 233;
     std::memcpy(bytes.data() + 8, &version, sizeof(version));
     writeBytes(path, bytes);

@@ -3,6 +3,7 @@
 #include "engine/AssetFileSystem.h"
 #include "engine/TextTable.h"
 #include "game/StringUtils.h"
+#include "game/content/ContentModTableCatalog.h"
 
 #include <algorithm>
 #include <cctype>
@@ -266,6 +267,168 @@ bool appendWorldDecorationSpriteFrames(
     if (!spriteFrameTable.loadFromYaml(*contents, loadError, true))
     {
         errorMessage = path + ": " + loadError;
+        return false;
+    }
+
+    return true;
+}
+
+std::string contentModDecorationModelsPath(const std::string &kind)
+{
+    return kind == "indoor_decoration_models" ? "models/indoor_decorations.yml" : "models/decorations.yml";
+}
+
+uint32_t lastDecorationNumber(const std::vector<std::vector<std::string>> &rows)
+{
+    uint32_t last = 0;
+
+    for (const std::vector<std::string> &row : rows)
+    {
+        last = std::max(last, decorationNumber(row).value_or(0));
+    }
+
+    return last;
+}
+
+std::string contentModDecorationProblem(
+    const ContentModIdRange *pDecorations,
+    const ContentModIdRange *pSprites,
+    const std::string &modId,
+    uint32_t number,
+    uint32_t engineLastNumber,
+    const std::string &name,
+    const std::string &flags,
+    uint32_t spriteId,
+    bool spriteTaken)
+{
+    const std::string decoration = "decoration " + std::to_string(number) + " (" + name + ")";
+    const auto rangeText = [](const ContentModIdRange &range)
+    {
+        return std::to_string(range.begin) + "-" + std::to_string(range.end);
+    };
+
+    if (pDecorations == nullptr)
+    {
+        return decoration + ": the mod declares no idRanges decorations";
+    }
+
+    if (number < pDecorations->begin || number > pDecorations->end)
+    {
+        return decoration + " lies outside the mod's idRanges decorations " + rangeText(*pDecorations);
+    }
+
+    if (number <= engineLastNumber)
+    {
+        return decoration + ": a mod's decoration is numbered past the engine table's last row ("
+            + std::to_string(engineLastNumber) + ")";
+    }
+
+    const std::string prefix = modId + "_";
+
+    if (!toLowerCopy(name).starts_with(prefix) || name.size() == prefix.size())
+    {
+        return decoration + ": its name must start with " + prefix;
+    }
+
+    size_t begin = 0;
+    const std::string flagText = trimmedCell({flags}, 0);
+    const std::vector<std::string> &known = contentModDecorationFlags();
+
+    while (flagText != "0" && begin < flagText.size())
+    {
+        const size_t comma = std::min(flagText.find(',', begin), flagText.size());
+        const std::string flag = toLowerCopy(trimmedCell({flagText.substr(begin, comma - begin)}, 0));
+        begin = comma + 1;
+
+        if (std::none_of(known.begin(), known.end(),
+                [&flag](const std::string &word) { return toLowerCopy(word) == flag; }))
+        {
+            std::string list;
+
+            for (const std::string &word : known)
+            {
+                list += (list.empty() ? "" : ", ") + word;
+            }
+
+            return decoration + ": flag '" + flag + "' is no flag the game reads (0, or words from " + list + ")";
+        }
+    }
+
+    if (pSprites == nullptr)
+    {
+        return decoration + ": the mod declares no idRanges sprites for its sprite";
+    }
+
+    if (spriteId < pSprites->begin || spriteId > pSprites->end)
+    {
+        return decoration + ": sprite " + std::to_string(spriteId) + " lies outside the mod's idRanges sprites "
+            + rangeText(*pSprites);
+    }
+
+    if (spriteId < ContentModSpriteFirstId)
+    {
+        return decoration + ": a mod's sprite is numbered from " + std::to_string(ContentModSpriteFirstId)
+            + " up (the game's own sprites lie below)";
+    }
+
+    if (spriteTaken)
+    {
+        return decoration + ": sprite " + std::to_string(spriteId)
+            + " is another decoration's (each decoration needs a sprite of its own: its model is found through it)";
+    }
+
+    return {};
+}
+
+bool appendContentModDecorationSpriteFrames(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::vector<std::vector<std::string>> &rows,
+    SpriteFrameTable &spriteFrameTable,
+    std::string &errorMessage)
+{
+    errorMessage.clear();
+    const std::vector<Engine::PrivateModRoot> &mods = assetFileSystem.installedContentOptions().privateMods;
+
+    if (mods.empty())
+    {
+        return true;
+    }
+
+    std::string yaml = "sprites:\n";
+    bool any = false;
+
+    for (const std::vector<std::string> &row : rows)
+    {
+        const std::string name = toLowerCopy(trimmedCell(row, 1));
+        const std::string sprite = trimmedCell(row, 12);
+        const bool modRow = decorationNumber(row) && std::any_of(mods.begin(), mods.end(),
+            [&name](const Engine::PrivateModRoot &mod) { return name.starts_with(toLowerCopy(mod.id) + "_"); });
+
+        if (!modRow || sprite.empty() || sprite.size() > 5
+            || !std::all_of(sprite.begin(), sprite.end(),
+                [](unsigned char character) { return std::isdigit(character) != 0; }))
+        {
+            continue;
+        }
+
+        const uint32_t spriteId = uint32_t(std::stoul(sprite));
+
+        if (spriteId == 0 || spriteId > std::numeric_limits<uint16_t>::max()
+            || spriteFrameTable.getFrame(uint16_t(spriteId), 0) != nullptr)
+        {
+            continue;
+        }
+
+        yaml += "- sprite_id: " + std::to_string(spriteId) + "\n  sprite_name: " + name
+            + "\n  frames:\n  - {texture_name: pending, frame_length_raw: 0, flags: [First], scale: 1.0}\n";
+        any = true;
+    }
+
+    std::string loadError;
+
+    if (any && !spriteFrameTable.loadFromYaml(yaml, loadError, true))
+    {
+        errorMessage = "the content mods' decoration sprites: " + loadError;
         return false;
     }
 

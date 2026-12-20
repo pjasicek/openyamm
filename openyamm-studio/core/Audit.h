@@ -3,6 +3,8 @@
 #include "core/Coplanar.h"
 
 #include "core/MapLoad.h"
+#include "game/maps/DecorationGroundPlacement.h"
+#include "game/outdoor/OutdoorDecorationMeshCollision.h"
 
 #include <array>
 #include <filesystem>
@@ -24,6 +26,8 @@ namespace OpenYAMM::Studio
 struct SolveResult;
 // core/Project.h
 struct Project;
+// core/Reachability.h
+struct ReachabilityResult;
 
 struct AuditFinding
 {
@@ -34,6 +38,9 @@ struct AuditFinding
     std::string message;
     // How to fix it, in one sentence.
     std::string hint;
+    // The object it is about, when it is about one: a project id (`deco:brazier2`) or the map's own name for it
+    // (`decoration 12`, `actor 3`, `item 4`, `spawn 2`, `chest event 7`). Empty for findings about a place or a rule.
+    std::string object;
 };
 
 struct MapOverview
@@ -64,6 +71,8 @@ struct CoplanarSummary
 {
     size_t pairs = 0;
     size_t asOriginal = 0;
+    // Outdoors, of the others: how many a copied shipped model brought with it (core/OutdoorModelCopies.h).
+    size_t asShipped = 0;
     // The original the pairs were matched against; empty when there was none to match.
     std::string original;
 };
@@ -75,14 +84,18 @@ struct CoplanarSummary
 // Outdoors the models' faces, all models together (`outdoorParts`: the part of each face, from the build's
 // build.json, for the messages); `pOriginalPlaces` then from outdoorCoplanarPlaces. Outdoors also one
 // "faces.back_to_back" finding for each pair of faces in one plane facing opposite ways (findOutdoorBackToBackFaces),
-// a warning, or with `strict` an error.
+// a warning, or with `strict` an error. A pair of either kind that a model copied from a shipped map brought with it
+// (`modelCopies`: the map's copies, from its project's sketch or its <stem>.studio.yml; the shipped maps are read
+// from `assetRoot`) is "info" and names the shipped model: core/OutdoorModelCopies.h.
 std::vector<AuditFinding> auditCoplanarFaces(
     const LoadedMap &map,
     const std::vector<CoplanarPlace> *pOriginalPlaces,
     bool strict,
     CoplanarSummary &summary,
     const CoplanarNames &names = {},
-    const OutdoorFaceParts &outdoorParts = {});
+    const OutdoorFaceParts &outdoorParts = {},
+    const std::vector<OutdoorModelCopy> &modelCopies = {},
+    const std::filesystem::path &assetRoot = {});
 
 // Walkable tops where the party's eye lies in another sector's space than the game draws from (core/EyeSector.h): one
 // "geometry.eye_sector" warning for each such floor face.
@@ -316,4 +329,69 @@ std::vector<AuditFinding> auditChests(const LoadedMap &map);
 // numbers of objects.yml lifts with `trap: true`). `names`: a project's lock names.
 std::vector<AuditFinding> auditRides(const LoadedMap &map, const std::string &flowJson,
     const CoplanarNames &names = {}, const std::set<int> &traps = {});
+
+// What the map finishing checks read beside the map (devdocs/modding/MAP_FINISHING.md).
+// A decoration solid by its model's collision mesh (`collision: mesh`, outdoor maps): how its binding places the model,
+// and the mesh.
+struct FinishingMeshDecoration
+{
+    Game::DecorationGroundPlacement placement;
+    Game::DecorationCollisionMesh mesh;
+};
+
+struct FinishingData
+{
+    // The decoration rows with the world's (decoration_data.txt).
+    std::string decorationTableText;
+    // The decorations a project says hang (DressingFacts::hanging).
+    std::set<int> hanging;
+    // Outdoors: what each cell holds (core/OutdoorGround's outdoorCellKinds: 2 open water, 4 another liquid).
+    std::vector<uint8_t> cellKinds;
+    // exploreEventHandlers' output, for which things are chests.
+    std::string flowJson;
+    // The reach check's walk (`--reach`, indoors) and the solve (`--solve`, which follows teleports, levers and keys;
+    // taken over the walk when there is one); both null: the unreachable checks are not made.
+    const ReachabilityResult *pReach = nullptr;
+    const SolveResult *pSolved = nullptr;
+    // A project's decoration ids by entity number (ids.lock.yml `decorations`), for the findings' object.
+    std::map<int, std::string> decorationIds;
+    // Outdoors: the decorations solid by a collision mesh, by lower-case name. The rules take such a decoration by its
+    // placed mesh, as the game does: its walls join the map's, and it is no cylinder (finish.narrow, finish.overlap).
+    std::map<std::string, FinishingMeshDecoration> meshDecorations;
+};
+
+// The finishing pass of a built map (package MC, 2026-12-20: what a player walking a Studio map flags first). Every
+// finding names its object. The party's width is the game's (core/Walk.h WalkParty: radius 37, so 74). Props are the
+// blocking decorations as the dressing rules take them (not hanging, not markers).
+// - "finish.sunk": a drawn decoration or an item whose base lies under the floor or ground at its middle (a floor
+//   within 128 over it, nearer than any under it): a decoration more than 16 under, 96 for trees, rocks, plants and
+//   heaps (an error when the floor cuts off half its height and 24 or more of something else), an item more than 16
+//   (a warning: the game only ever lowers a resting item; a treasure spawn's item it lays on the floor). Outdoors the
+//   land counts anywhere between its native cell's lowest and highest corner: the game draws it smoothed.
+// - "finish.floating" (warning): an outdoor decoration more than 24 over a model's top under it or over the highest
+//   corner of the land's native cell under it (indoors
+//   auditLooks' thing.floating, outdoors props auditPropSupport's support.floating judge the rest). Items are not
+//   judged: the game drops a resting item onto its floor as the map loads.
+// - "finish.narrow" (warning): a prop in a passage (walls on both sides across it, the party's width to 400 apart
+//   there and 128 ahead or behind; open 96 past its radius both ways along) that, with the props beside it on that
+//   line, leaves no gap of the party's width between the walls. Doors are taken as open.
+// - "finish.fire_in_way" (warning): a standing fire or light (a brazier, a flambeaux, a campfire, a beacon, a
+//   candelabrum, a torch or lantern on a pole: not within 24 of a wall) in a hallway (a passage as finish.narrow
+//   reads one, at least twice as long as wide) or within 128 in front of a doorway's or a door's span (outdoors a
+//   house door's).
+// - "finish.overlap" (warning, outdoors; indoors auditPropOverlap's prop.overlap and prop.wall): two props whose
+//   collision cylinders are more than 8 into each other at one height, or a prop more than 8 into a model's wall.
+// - "finish.monster_in_geometry" (warning): a placed monster or a monster spawn point with no floor under or over it,
+//   or whose body reaches more than half its radius (and 16) into a wall. (One a little under its floor is no fault:
+//   the game stands monsters on the floor nearest them as the map fills.)
+// - "finish.monster_off_floor" (warning): a placed monster more than 64 over the floor under it, which the game stands
+//   it on unless it flies (a monster meant for a balcony placed beside it).
+// - "finish.unreachable" (warning, indoors with `pReach` or `pSolved`): a chest, an item, a treasure spawn, and
+//   without the solve a placed monster or a monster spawn point (the solve's own `reach.stranded` names those), in a
+//   sector neither the walk with every door open nor the solve reaches (with one of them, that one).
+// - "finish.slope" (warning, outdoors): a prop or an item standing on terrain too steep to walk (the game's
+//   outdoorTerrainSlopeTooHigh).
+// - "finish.water" (warning, outdoors): a prop, an item, a placed monster or a spawn point standing in water or another
+//   liquid (not on a model), but for water plants, boats and buoys.
+std::vector<AuditFinding> auditFinishing(const LoadedMap &map, const FinishingData &data);
 }

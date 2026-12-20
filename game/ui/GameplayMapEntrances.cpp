@@ -85,7 +85,8 @@ std::string gameplayJournalMapNoteDisplayText(const std::string &text)
 std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
     const CampaignState *pCampaign,
     const std::string &normalizedMapFileName,
-    const std::vector<GameplayKnownMapEntrance> &knownEntrances)
+    const std::vector<GameplayKnownMapEntrance> &knownEntrances,
+    bool showEntranceMarkers)
 {
     std::vector<GameplayJournalMapPin> pins;
 
@@ -94,6 +95,7 @@ std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
         for (const JournalMapNote &note : pCampaign->journalMapNotes())
         {
             if (note.mapFileName.empty()
+                || (!showEntranceMarkers && (isTransitionJournalMapNote(note.id) || isHouseJournalMapNote(note.id)))
                 || gameplayJournalNormalizeMapFileName(note.mapFileName) != normalizedMapFileName)
             {
                 continue;
@@ -129,6 +131,11 @@ std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
 
         std::sort(pins.begin(), pins.end(),
             [](const GameplayJournalMapPin &left, const GameplayJournalMapPin &right) { return left.id < right.id; });
+    }
+
+    if (!showEntranceMarkers)
+    {
+        return pins;
     }
 
     for (const GameplayKnownMapEntrance &entrance : knownEntrances)

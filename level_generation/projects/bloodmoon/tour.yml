@@ -1,0 +1,25 @@
+output_dir: "@OUTPUT@"
+exit: true
+settle_seconds: 0.6
+shots:
+  - {name: west, position: [-2944, 0, 0], yaw: 0, pitch: 0.06, commands: ["render hud off"]}
+  - {name: pool, position: [-2130, -340, 0], yaw: 0.65, pitch: -0.07}
+  - {name: chapel, position: [-1370, 845, 0], yaw: 2.19, pitch: 0.07}
+  - {name: court, position: [-904, -396, 0], yaw: 0.38, pitch: 0.11}
+  - {name: dome, position: [550, 630, 0], yaw: -2.29, pitch: 0.53}
+  - {name: pit, position: [0, -388, -512], yaw: 1.57, pitch: 0}
+  - {name: library, position: [-390, 1180, 0], yaw: 0.91, pitch: 0.02}
+  - {name: cells, position: [0, -1160, 0], yaw: -1.57, pitch: 0}
+  - {name: gallery, position: [1432, 1056, 160], yaw: -1.46, pitch: 0}
+  - {name: idol, position: [2360, 1432, 0], yaw: 1.02, pitch: 0.11}
+  - {name: sanctuary, position: [2120, 192, 0], yaw: 0, pitch: 0.07}
+  - {name: still, position: [3000, -1312, 0], yaw: -1.11, pitch: 0.02}
+  - {name: vault, position: [530, -2312, 0], yaw: -2.66, pitch: 0}
+  - {name: eye, position: [-2472, 1252, 0], yaw: 3.14159, pitch: 0.035}
+  - {name: guardian, position: [2392, 296, 0], yaw: -0.17, pitch: 0.06}
+  - {name: grate, position: [2232, -1620, 0], yaw: 1.36, pitch: -0.04}
+  - {name: cell, position: [336, -1872, 0], yaw: 0, pitch: -0.045}
+  - {name: exit, position: [-2360, 0, 0], yaw: 3.14159, pitch: 0.02}
+  - {name: eclipse, position: [938, 0, 112], yaw: 3.14159, pitch: 0.14}
+  - {name: rain, position: [-2080, 360, 0], yaw: -0.46, pitch: -0.11}
+  - {name: ring, position: [-944, 396, 0], yaw: -0.42, pitch: 0.18}

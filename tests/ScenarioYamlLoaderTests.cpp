@@ -1,6 +1,7 @@
 #include "doctest/doctest.h"
 
 #include "game/scenario/ScenarioYamlLoader.h"
+#include "tests/TestTempPath.h"
 
 #include <filesystem>
 #include <fstream>
@@ -12,7 +13,7 @@ namespace
 {
 ScenarioLoadResult loadScenarioText(const std::string &text)
 {
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-scenario-loader-test.yml";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-scenario-loader-test.yml");
     {
         std::ofstream output(path);
         output << "id: loader.test\nworld: mm8\nsteps:\n" << text;
@@ -59,7 +60,9 @@ TEST_CASE("scenario loader rejects an unknown step, step key or assert key, nami
 {
     const ScenarioLoadResult unknownStep = loadScenarioText("- assert: {map: d01.blv}\n- teleport_party: {x: 1}\n");
     REQUIRE(unknownStep.errors.size() == 1);
-    CHECK(anyErrorContains(unknownStep, "openyamm-scenario-loader-test.yml:5 step 2"));
+    const std::string fileName =
+        OpenYAMM::Tests::processTempPath("openyamm-scenario-loader-test.yml").filename().string();
+    CHECK(anyErrorContains(unknownStep, fileName + ":5 step 2"));
     CHECK(anyErrorContains(unknownStep, "unknown scenario step 'teleport_party'"));
 
     const ScenarioLoadResult unknownAssert = loadScenarioText("- assert: {homing_endz: {hit: party}}\n");

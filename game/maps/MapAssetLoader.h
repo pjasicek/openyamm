@@ -13,6 +13,7 @@
 #include "game/tables/MapStats.h"
 #include "game/tables/MonsterTable.h"
 #include "game/tables/ObjectTable.h"
+#include "game/maps/DecorationModelManifest.h"
 #include "game/outdoor/OutdoorCollisionData.h"
 #include "game/outdoor/OutdoorMapData.h"
 #include "game/outdoor/OutdoorWeatherProfile.h"
@@ -38,6 +39,7 @@
 namespace OpenYAMM::Game
 {
 class ActorModelManifest;
+struct ContentModMapAdditionSet;
 
 struct OutdoorBitmapTexture
 {
@@ -116,6 +118,9 @@ struct DecorationBillboardSet
     std::vector<DecorationBillboard> billboards;
     // Sprites a 3D model draws on this map (DecorationModelSet bindings): their textures are never loaded.
     std::unordered_set<uint16_t> modelSpriteIds;
+    // Outdoors, the bindings whose decorations are solid by their model's collision mesh (`collision: mesh`), read with
+    // the model bindings: the decoration collision set places their meshes.
+    std::vector<DecorationMeshCollisionBinding> meshCollisionBindings;
     // Indoors, by map light id: a torch decoration beside the light reaches at least as far and lights in its place
     // (resolveDuplicateTorchLights).
     std::vector<bool> mapLightsReplacedByDecorations;
@@ -245,6 +250,9 @@ struct MapCompanionLoadOptions
     std::vector<std::string> surfaceGlowWorlds;
     // The NPC tables that name the actor previews of actors with NPC ids (resolveMapDeltaActorName).
     ActorNpcNameTables actorNpcNames;
+    // The content mods' additions to this map (GameDataLoader::contentMapAdditions): entities, actors, chests and items
+    // after every shipped overlay, on an outdoor or an indoor map.
+    const std::vector<ContentModMapAdditionSet> *pContentAdditions = nullptr;
 };
 
 struct MapAssetBitmapPixelsResult
@@ -286,6 +294,9 @@ struct MapAssetInfo
     std::optional<MapDeltaData> outdoorMapDeltaData;
     std::optional<MapDeltaData> indoorMapDeltaData;
     std::optional<MapItemSourceData> itemSourceData;
+    // The number of the first chest the content mods' chest additions took (MapLootContainerSource::containerId), the
+    // others following in order: what their handlers open (contentModMapAdditionsLua).
+    uint32_t contentModFirstChest = 0;
     std::optional<OutdoorWeatherProfile> outdoorWeatherProfile;
     std::optional<ScriptedEventProgram> localEventProgram;
     std::optional<ScriptedEventProgram> globalEventProgram;
@@ -454,6 +465,19 @@ public:
         MapAssetLoadSharedCache *pSharedCache = nullptr,
         std::shared_ptr<const ActorModelManifest> pActorModels = {}
     ) const;
+    // A file of the map (its geometry or a file beside it): a map a content mod ships is read from that mod's folder
+    // only (maps/<file>), never from a game path; any other map as findAssetPath finds it in its world.
+    static std::optional<std::string> findMapFile(
+        const Engine::AssetFileSystem &assetFileSystem,
+        const MapStatsEntry &map,
+        const std::string &fileName
+    );
+    // The sector of an indoor map a content mod's addition at (x, y, z) stands in: one whose floor lies at or under
+    // the point; nullopt when it lies in none (outside the map, or in its walls).
+    static std::optional<int16_t> findContentModAdditionSector(const IndoorMapData &indoorMapData, int x, int y, int z);
+    // Whether the map has its scene file (<stem>.scene.yml), which holds its entities, actors and items. The content
+    // mods' additions are records of it: a map without one takes none (load fails when it is given any).
+    static bool hasSceneFile(const Engine::AssetFileSystem &assetFileSystem, const MapStatsEntry &map);
 
 private:
     static std::string toLower(const std::string &value);

@@ -214,7 +214,7 @@
           ]
         },
         "player_bit": {
-          "description": "The bit of the member who uses the thing is set: {not: {player_bit: 59}} lets each character do it once (the Forge's fire-resistance wall, event 91: IsPlayerBitSet(PlayerBit(59))). Set and cleared by the effects `player_bit` and `clear_player_bit`. Shipped maps use 1 to 99; a project's own from 10000 on.",
+          "description": "The bit of the member who uses the thing is set: {not: {player_bit: 59}} lets each character do it once (the Forge's fire-resistance wall, event 91: IsPlayerBitSet(PlayerBit(59))). Set and cleared by the effects `player_bit` and `clear_player_bit`. Shipped maps use 1 to 99; a project's own from 10000 on; a content mod's from its mod.yml idRanges player_bits (20000-65535).",
           "type": "integer",
           "minimum": 0,
           "maximum": 65535,

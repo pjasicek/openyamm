@@ -1,0 +1,15 @@
+# The Blood Moon Ghouls, one family (A, B and C from 20401, one past a multiple of three): the MM7 Ghast, Ghoul and
+# Revenant (monster_data.txt 454-456) a level stronger, with a little more health, armour and damage for the isle's
+# band (its Skeletons, Clerics of the Moon and Wights, levels 6-20). Drawn by models/actors.yml.
+- {number: 20401, name: Blood Moon Ghast, picture: Bloodmoon Ghoul A, level: 10, hp: 40, ac: 9, experience: 200,
+   treasure: 10%5D4, move: Med, ai_type: Aggress, hostility: 1, speed: 165, recovery: 110, preference: CP,
+   special_attack: Disease1, attack1_type: Phys, attack1_damage: 1D8+1, water_resistance: Imm, mind_resistance: Imm,
+   body_resistance: Imm, dark_resistance: 30}
+- {number: 20402, name: Blood Moon Ghoul, picture: Bloodmoon Ghoul B, level: 14, hp: 62, ac: 14, experience: 340,
+   treasure: 10%7D4, move: Med, ai_type: Aggress, hostility: 1, speed: 180, recovery: 100, preference: CP,
+   special_attack: Paralyze, attack1_type: Phys, attack1_damage: 2D7+3, water_resistance: Imm, mind_resistance: Imm,
+   body_resistance: Imm, dark_resistance: 30}
+- {number: 20403, name: Blood Moon Revenant, picture: Bloodmoon Ghoul C, level: 18, hp: 88, ac: 20, experience: 520,
+   treasure: 25%12D4, move: Med, ai_type: Suicide, hostility: 1, speed: 200, recovery: 90, preference: CP,
+   special_attack: Paralyze, attack1_type: Phys, attack1_damage: 3D7+5, water_resistance: Imm, mind_resistance: Imm,
+   body_resistance: Imm, dark_resistance: 30}

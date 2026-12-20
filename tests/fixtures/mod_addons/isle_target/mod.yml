@@ -1,0 +1,20 @@
+format: 2
+id: isle_target
+name: Isle Target
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+author: OpenYAMM registry tests
+description: A small test mod with two new maps, used by the registry's tests.
+worlds: [mm7]
+idRanges:
+  maps: {begin: 20010, end: 20019}
+  items: {begin: 23200, end: 23299}
+  npc_topics: {begin: 61200, end: 61249}
+  monster_names: {begin: 3001, end: 3009}
+tables:
+  - {table: map_stats, append: tables/maps.yml}
+  - {table: bolster_maps, append: tables/bolster_maps.yml}
+maps:
+  - {world: mm7, file: targetisle.odm, kind: new}
+  - {world: mm7, file: targetcave.blv, kind: new}

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/OutdoorPlaces.h"
+#include "game/maps/DecorationGroundPlacement.h"
 #include "game/outdoor/OutdoorMapData.h"
 
 #include <array>
@@ -20,12 +21,9 @@ public:
     {
         std::string model;
         std::string collisionModel;
-        double height = 0.0;
-        double heightJitter = 0.0;
-        bool randomYaw = true;
+        // height, height_jitter, yaw, yaw_offset, z_offset, as the game reads them.
+        Game::DecorationGroundPlacement placement;
         bool scatter = false;
-        double yawOffset = 0.0;
-        double zOffset = 0.0;
     };
     struct Shape
     {
@@ -34,8 +32,9 @@ public:
         double high = 0.0;
     };
 
+    // `mountRoot`: a mount whose staged content mods' bindings come after the game's (core/StagedMods.h).
     DecorationCollisionModels(const std::filesystem::path &assets, const std::string &world,
-        const std::string &mapStem, bool indoors);
+        const std::string &mapStem, bool indoors, const std::filesystem::path &mountRoot = {});
     std::vector<std::array<double, 3>> place(const std::string &name, double x, double y, double z,
         double facing, bool scattered, std::vector<std::string> &warnings);
 
@@ -47,9 +46,10 @@ private:
 
 // How far each named outdoor decoration bound to a 3D model on the ground (engine/models/decorations.yml, the world's
 // replacing an entry of its name) reaches from its middle as the game draws it: the farthest of the model's base-mesh
-// points across x or z, at the binding's height over the model's. Names without a readable model are left out.
+// points across x or z, at the binding's height over the model's. Names without a readable model are left out. The
+// content mods staged in `mountRoot` bind their own decorations after the game's (core/StagedMods.h).
 std::map<std::string, double> decorationDrawnReach(const std::filesystem::path &assetRoot, const std::string &world,
-    const std::string &mapStem, const std::vector<std::string> &names);
+    const std::string &mapStem, const std::vector<std::string> &names, const std::filesystem::path &mountRoot = {});
 
 // Collision for outdoor decorations the game draws as 3D models. The game keeps a decoration's native collision, an
 // upright cylinder of its decoration_data.txt radius and height (none at radius 0), so a long or hollow model (Xeen's
@@ -65,9 +65,10 @@ std::map<std::string, double> decorationDrawnReach(const std::filesystem::path &
 // rock or structures). Wall-mounted bindings keep their cylinder; a decoration that starts hidden gets none (it would
 // block where nothing shows).
 //
-// The models are named `collision:<structure id>`. `warnings` gets a binding whose model cannot be read.
+// The models are named `collision:<structure id>`. `warnings` gets a binding whose model cannot be read. The content
+// mods staged in `mountRoot` bind their own decorations after the game's (core/StagedMods.h).
 std::vector<Game::OutdoorBModel> raiseDecorationCollision(const std::filesystem::path &assetRoot,
     const std::string &world, const std::string &mapStem, const std::vector<OutdoorPlacedDecoration> &decorations,
     const std::vector<std::string> &ids, const std::vector<bool> &hidden, std::vector<std::string> &warnings,
-    const std::vector<OutdoorPlacedDecoration> &scatter = {});
+    const std::vector<OutdoorPlacedDecoration> &scatter = {}, const std::filesystem::path &mountRoot = {});
 }

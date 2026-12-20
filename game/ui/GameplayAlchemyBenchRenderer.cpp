@@ -32,7 +32,7 @@ constexpr uint32_t PowerListFillColor = 0xff1c1812u;
 std::string itemName(const ItemTable &itemTable, uint32_t itemId)
 {
     const ItemDefinition *pDefinition = itemTable.get(itemId);
-    return pDefinition != nullptr ? Engine::localize(pDefinition->name) : "";
+    return pDefinition != nullptr ? Engine::localizeRecord(pDefinition->name, "item", pDefinition->itemId, "name") : "";
 }
 
 std::string statusHeadline(const GameplayAlchemyBenchModel &model)

@@ -1,4 +1,5 @@
 #include "game/maps/OutdoorSceneYml.h"
+#include "engine/BoundedYaml.h"
 #include "game/maps/IndoorSceneYml.h"
 #include "game/maps/MistYml.h"
 
@@ -2089,7 +2090,7 @@ std::optional<OutdoorSceneData> OutdoorSceneYmlLoader::loadFromText(
 
     try
     {
-        rootNode = YAML::Load(yamlText);
+        rootNode = Engine::loadBoundedYaml(yamlText);
     }
     catch (const std::exception &exception)
     {
@@ -2826,7 +2827,7 @@ bool OutdoorSceneYmlLoader::applyOverlayFromText(
 
     try
     {
-        rootNode = YAML::Load(yamlText);
+        rootNode = Engine::loadBoundedYaml(yamlText);
     }
     catch (const std::exception &exception)
     {

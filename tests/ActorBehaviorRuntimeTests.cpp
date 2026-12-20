@@ -9,6 +9,7 @@
 
 #include "engine/AssetFileSystem.h"
 #include "engine/TextTable.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -551,7 +552,7 @@ TEST_CASE("actor behaviour snapshots round-trip through save files")
     save.outdoorWorldStates[save.mapFileName] = save.outdoorWorld;
     save.indoorSceneStates["6d19.blv"].worldRuntime.actorBehaviors.instances.push_back(instance);
 
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_actor_behaviour.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_actor_behaviour.oysav");
     std::string error;
     REQUIRE_MESSAGE(OpenYAMM::Game::saveGameDataToPath(path, save, error), error.c_str());
     const std::optional<OpenYAMM::Game::GameSaveData> restored = OpenYAMM::Game::loadGameDataFromPath(path, error);

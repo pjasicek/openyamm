@@ -1,0 +1,52 @@
+# A kill credit on a mod's own map (REVIEW_ENGINE 3.5): fc_trader (fixtures/content_two_mods, with the example mod it
+# requires) has a new indoor map, fc_den.blv, whose two guards are placed in actor group 7, and a kill_credits row
+# {map: fc_den.blv, group: 7, set_qbits: [141010]} compiled into the map's generated Lua as a kill hook. A guard killed
+# by no one in the party gives nothing; one killed by the party sets the journal QBit. Cleared again, neither a load nor
+# a second visit to the map replays the kill. An actor that a map addition puts on a shipped map with on_killed waits
+# for package Q (MapAssetLoader gives added actors no group yet).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_kill_credit.yml --scenario-no-color
+id: mods.content_kill_credit
+title: "Content mods: kill_credits on a mod's own map set the QBit when the party kills the group, once per kill"
+world: mm7
+mode: faithful
+tags: [mods, actors, quest]
+mods:
+  fixture: fixtures/content_two_mods
+  extra: [../../../examples/mods/bloodmoon_isle/mods/bloodmoon_isle]
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_trader 1.0.0: on, content mod"}
+  - load_map: {map: fc_den.blv}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: fc_den.blv, qbit_clear: [141010]}
+  - assert: {actor_count: {monster_id: 398, min: 2, max: 2}}
+
+  # Killed by a monster's blow, not the party's: no credit.
+  - damage_actor: {actor_index: 0, amount: 100000, by: monster}
+  - advance_runtime: {seconds: 2}
+  - assert:
+      actor_visible: {actor_index: 0, current_hp: 0}
+  - assert: {qbit_clear: [141010]}
+
+  # Killed by the party: the credit.
+  - damage_actor: {actor_index: 1, amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert:
+      actor_visible: {actor_index: 1, current_hp: 0}
+  - assert: {qbit_set: [141010]}
+
+  # Cleared, then saved, loaded and the map entered again: the dead guards give nothing more.
+  - setup_shortcut: {kind: set_qbit, id: 141010, value: false}
+  - assert: {qbit_clear: [141010]}
+  - save_game: {name: den_cleared}
+  - load_game: {name: den_cleared}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: fc_den.blv, qbit_clear: [141010]}
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - load_map: {map: fc_den.blv}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: fc_den.blv, qbit_clear: [141010]}

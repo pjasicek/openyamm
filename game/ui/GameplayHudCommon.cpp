@@ -1059,8 +1059,17 @@ bool GameplayHudCommon::loadCookedFaceSet(
     {
         set.pop_back();
     }
-    const std::optional<std::string> manifestPath = Engine::findAssetPathCaseInsensitive(assetFileSystem,
+    std::optional<std::string> manifestPath = Engine::findAssetPathCaseInsensitive(assetFileSystem,
         "Data/icons", "faces_" + set + ".yml", cache.directoryAssetPathsByPath, cache.assetPathByKey);
+    // A set no portrait of the game has may be a content mod's own (tools/cook_mod.py, in its assets/icons_x2/).
+    if (!set.empty() && !manifestPath)
+    {
+        const std::vector<std::string> modPaths = assetFileSystem.privateModIconPaths("faces_" + set + ".yml");
+        if (!modPaths.empty())
+        {
+            manifestPath = modPaths.front();
+        }
+    }
     if (set.empty() || !manifestPath)
     {
         return false;

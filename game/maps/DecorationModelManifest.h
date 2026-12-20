@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game/maps/DecorationGroundPlacement.h"
+
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -34,10 +36,35 @@ bool decorationModelEntries(const Engine::AssetFileSystem &assets, const std::st
 // The effective state overlays of a world.
 bool decorationOverlayEntries(const Engine::AssetFileSystem &assets, const std::string &worldId,
     std::vector<YAML::Node> &entries, std::string &error);
+// How a binding makes its decoration solid (`collision:`): the decoration's native cylinder (no key); `model`: Map Studio
+// raises a hidden copy of the model's triangles under it when it builds a map; `mesh`: the model's own collision mesh
+// (OutdoorDecorationMeshCollision.h), placed at map load on outdoor maps, with no cylinder.
+enum class DecorationModelCollision
+{
+    Cylinder,
+    Model,
+    Mesh,
+};
+
+// A binding's collision kind, checked (absent, model or mesh; mesh not with mount: wall or swing). False with the
+// reason (without the decoration's name). Its ground placement: decorationGroundPlacementOf.
+bool decorationModelCollisionOf(const YAML::Node &entry, DecorationModelCollision &collision, std::string &error);
+
+// A binding whose decoration is solid by its model's collision mesh (`collision: mesh`), on an outdoor map.
+struct DecorationMeshCollisionBinding
+{
+    // Lowercase.
+    std::string name;
+    std::string model;
+    DecorationGroundPlacement placement;
+};
+
 // Lowercase names of the decorations DecorationModelSet draws as models on this map, without loading the models: the
-// map loader skips their sprites. Absent manifests bind nothing.
+// map loader skips their sprites. Absent manifests bind nothing. pMeshCollision, on an outdoor map, gets the bindings
+// with `collision: mesh` (a binding whose fields fail the checks is left out: DecorationModelSet::load reports it).
 bool modelledDecorationNames(const Engine::AssetFileSystem &assets, const std::string &worldId,
-    const std::string &mapFile, std::vector<std::string> &names, std::string &error);
+    const std::string &mapFile, std::vector<std::string> &names, std::string &error,
+    std::vector<DecorationMeshCollisionBinding> *pMeshCollision = nullptr);
 // Lowercase decoration names that the map's event scripts (worlds/<world>/events/maps/<map>.lua and its overlays)
 // switch decorations to with SetSprite string literals: the models a map may show beyond its own placements.
 std::unordered_set<std::string> mapEventSpriteNames(const Engine::AssetFileSystem &assets, const std::string &worldId,

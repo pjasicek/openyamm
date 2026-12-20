@@ -1,0 +1,4 @@
+# The name a placed monster bears while it lives: the Revenant in the ossuary of the House of the Blood Moon
+# (studio/house/objects.yml, monster:revenant, `name: Abbot Corvin`). The dungeon's build finds the row by its name in
+# the mount's place_mon.txt, where pack.sh stages the mod's tables (oymap mod stage), and points the actor at 2001.
+- {number: 2001, name: Abbot Corvin}

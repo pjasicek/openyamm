@@ -531,6 +531,40 @@ struct Mm9PartyHireling
     float rulesSkillScale = 1.0f;
 };
 
+// A place an item is taken from (Party::planItemTake).
+enum class ItemTakeSource : uint8_t
+{
+    // The item on the cursor (Party::heldItemIdForQueries).
+    Held,
+    // A member's open bag (Character::inventory).
+    MemberBag,
+    // One of a member's other bags (MAW's multibag: CharacterRulesetState::storedBags).
+    MemberStoredBag,
+    // A shared pouch (Party::pouchItems): the party's, counted once.
+    Pouch,
+    // What a member wears or wields.
+    Equipment,
+};
+
+struct ItemTakeLocation
+{
+    ItemTakeSource source = ItemTakeSource::Held;
+    // MemberBag, MemberStoredBag, Equipment.
+    size_t memberIndex = 0;
+    // MemberStoredBag: the bag; Pouch: the ItemPouch; Equipment: the EquipmentSlot.
+    uint8_t index = 0;
+    uint32_t count = 0;
+};
+
+// The exact places `count` of an item come from, in the order they are taken (Party::planItemTake).
+struct ItemTakePlan
+{
+    uint32_t itemId = 0;
+    std::vector<ItemTakeLocation> locations;
+
+    bool takesHeldItem() const;
+};
+
 // The MM9 formation grid (MM9_HIRELINGS.md section 10): cells 0-8 row by row, 0-2 the front rank, 3-5 the middle,
 // 6-8 the rear.
 constexpr int32_t Mm9FormationCellCount = 9;
@@ -1091,6 +1125,14 @@ public:
     bool hasItemAnywhere(uint32_t objectDescriptionId) const;
     bool grantItemToMember(size_t memberIndex, uint32_t objectDescriptionId, uint32_t quantity = 1);
     bool removeItemFromMember(size_t memberIndex, uint32_t objectDescriptionId, uint32_t quantity = 1);
+    // Where `count` of the item would be taken from: the cursor, the members' bags, the shared pouches (once), then
+    // what the members wear. Not the items an event gave that wait for room (waitingGivenItems) or are still pending:
+    // they are not in the party's hands yet. None when the party has fewer. A check that uses the plan and a removal
+    // that applies it cannot disagree (a content mod's hand-in, evt._ContentHandIn).
+    std::optional<ItemTakePlan> planItemTake(uint32_t itemId, uint32_t count) const;
+    // Takes what the plan lists; false, changing nothing, when a place no longer holds it. The cursor's item is only
+    // cleared for queries: the caller takes it off the cursor (EventRuntimeState::takenHeldItemId).
+    bool applyItemTake(const ItemTakePlan &plan);
     bool takeItemFromMemberInventoryCell(size_t memberIndex, uint8_t gridX, uint8_t gridY, InventoryItem &item);
     // Into the member's open bag, else the first of their other bags with room (rulesets with several bags).
     bool tryAutoPlaceItemInMemberInventory(size_t memberIndex, const InventoryItem &item);

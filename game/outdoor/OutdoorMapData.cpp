@@ -496,6 +496,12 @@ std::optional<OutdoorMapData> OutdoorMapDataLoader::loadFromBytes(const std::vec
             return std::nullopt;
         }
 
+        // Counts are checked against the bytes left before anything that large is reserved.
+        if (!reader.canRead(offset, outdoorMapData.terrainNormalCount * 12))
+        {
+            return std::nullopt;
+        }
+
         outdoorMapData.normals.reserve(outdoorMapData.terrainNormalCount * 3);
 
         for (size_t normalIndex = 0; normalIndex < outdoorMapData.terrainNormalCount * 3; ++normalIndex)
@@ -556,6 +562,13 @@ std::optional<OutdoorMapData> OutdoorMapDataLoader::loadFromBytes(const std::vec
         }
 
         if (!reader.readInt32(headerOffset + 0x5c, bspNodeCount) || bspNodeCount < 0)
+        {
+            return std::nullopt;
+        }
+
+        if (!reader.canRead(offset, static_cast<size_t>(vertexCount) * BModelVertexSize
+                + static_cast<size_t>(faceCount) * (BModelFaceSize + BModelFaceFlagsSize + BModelTextureNameSize)
+                + static_cast<size_t>(bspNodeCount) * BModelBspNodeSize))
         {
             return std::nullopt;
         }

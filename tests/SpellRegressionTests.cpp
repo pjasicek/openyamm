@@ -17,6 +17,7 @@
 
 #include "tests/PartySpellTestHarness.h"
 #include "tests/RegressionGameData.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <array>
@@ -2876,7 +2877,7 @@ TEST_CASE("lloyds beacon preview data survives save round trip")
     saveData.party = party.snapshot();
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_lloyds_beacon_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_lloyds_beacon_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -3068,7 +3069,7 @@ TEST_CASE("indoor scene runtime state survives save round trip")
     saveData.indoorSceneStates[saveData.mapFileName] = snapshot;
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_indoor_scene_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_indoor_scene_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 
@@ -3215,7 +3216,7 @@ TEST_CASE("current save round trip does not infer consumed markers for hidden de
     saveData.outdoorWorld.mapActors[0].isInvisible = true;
 
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_hidden_dead_actor_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_hidden_dead_actor_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
 

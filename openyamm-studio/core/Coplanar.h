@@ -7,6 +7,7 @@
 #include <array>
 #include <cstdint>
 #include <map>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -109,6 +110,9 @@ struct OutdoorCoplanarPair
     std::array<double, 3> at = {};
     std::array<double, 3> normal = {};
     bool asOriginal = false;
+    // The shipped models a structure copied have the same pair themselves (markOutdoorPairsAsShipped): "<model> of
+    // <map>", as "Boat 201_S of out09.odm". Empty: not so.
+    std::string asShipped;
 };
 
 std::vector<OutdoorCoplanarPair> findOutdoorCoplanarFaces(const std::vector<Game::OutdoorBModel> &models);
@@ -131,6 +135,43 @@ size_t markOutdoorPairsAsOriginal(
     std::vector<OutdoorCoplanarPair> &pairs,
     const std::vector<CoplanarPlace> &originalPlaces);
 
+// A model of a built map that a `kind: model` structure copied from a shipped map (sketch.yml `from: {map, models}`;
+// core/OutdoorModelCopies.h reads them from a sketch and from an installed map's <stem>.studio.yml).
+struct OutdoorModelCopy
+{
+    // The copy's model in the built map: the structure's id.
+    std::string model;
+    // The shipped map and its world.
+    std::string world;
+    std::string map;
+    // `from.models` as written: a model's name there (every model of that name) or its number from 0.
+    std::vector<std::string> sources;
+};
+
+// Marks each pair (of `models`, the built map's) that a copied shipped model brought with it, and returns how many:
+// both faces lie in the copy's model (`copy.model`, the one model of that name), the model is still the shipped
+// models face for face (the faces of `copy.sources` in `sourceModels`, the shipped map's models, in the order taken;
+// each with the same corner count and texture and, within what a move and a `turn` round off, the same area), and
+// `sourcePairs` (the same kind of pairs of the shipped map: findOutdoorCoplanarFaces or findOutdoorBackToBackFaces
+// of `sourceModels`) has the pair between the same two shipped faces with the same overlap. So the shipped model's
+// own overlaps are found again wherever the copy stands and however it is turned, and nothing else is: a face of
+// another model, a second copy laid over the first, a copy whose faces were changed (`drop_overlaps`), a pair the
+// shipped map does not show. Pairs marked as the original's are left alone.
+size_t markOutdoorPairsAsShipped(
+    const std::vector<Game::OutdoorBModel> &models,
+    std::vector<OutdoorCoplanarPair> &pairs,
+    const OutdoorModelCopy &copy,
+    const std::vector<Game::OutdoorBModel> &sourceModels,
+    const std::vector<OutdoorCoplanarPair> &sourcePairs);
+
+// A shipped map's models and their own pairs, read for the copies taken from it (core/OutdoorModelCopies.h).
+struct OutdoorShippedModels
+{
+    std::vector<Game::OutdoorBModel> models;
+    std::vector<OutdoorCoplanarPair> coplanar;
+    std::vector<OutdoorCoplanarPair> backToBack;
+};
+
 // What an outdoor build reads of the shipped original it is measured against (the places where the original's own
 // faces lie in one plane), kept by a service per asset root, world and map so that a build does not open the asset
 // root and read the original again (S5_BROWSER_EDITOR.md 2.4.3).
@@ -138,6 +179,8 @@ struct OutdoorOriginals
 {
     // By "<asset root>|<world>|<map file>".
     std::map<std::string, std::vector<CoplanarPlace>> coplanarPlaces;
+    // The shipped maps models were copied from, by the same key; nothing for a map that could not be read.
+    std::map<std::string, std::optional<OutdoorShippedModels>> shippedModels;
 };
 
 // Per model, the part each face belongs to (empty: not known): "part:<id>" for a building's parts.

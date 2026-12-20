@@ -48,6 +48,9 @@ bool composeItemTableRows(
 // A keyColumn of RowNumberKeyColumn keys rows by their zero-based row number in the file instead of a cell; a patch
 // key past the last row adds rows up to it.
 inline constexpr size_t RowNumberKeyColumn = SIZE_MAX;
+// The headerRow of a table without a header: every row is a record, the first one too (the tables the mods alone fill,
+// such as hand_ins). Columns are then named by "#<index>" only.
+inline constexpr size_t NoHeaderRow = SIZE_MAX;
 
 bool applyTableCellOverrides(
     std::vector<std::vector<std::string>> &rows,

@@ -3291,10 +3291,11 @@ bool commitInMemory(
 class FileChecks : public TransactionChecks
 {
 public:
-    FileChecks(const Project &project, const std::filesystem::path &assetRoot)
+    FileChecks(const Project &project, const TransactionOptions &options)
         : m_project(project)
     {
-        m_options.assetRoot = assetRoot;
+        m_options.assetRoot = options.assetRoot;
+        m_options.mountRoot = options.mountRoot;
     }
 
     std::vector<ProjectIssue> before() override
@@ -3372,7 +3373,7 @@ bool commitOnFiles(const std::filesystem::path &projectRoot, const TransactionOp
         return false;
     }
 
-    FileChecks checks(memory.project, options.assetRoot);
+    FileChecks checks(memory.project, options);
     std::set<std::string> changed;
     return commitInMemory(projectRoot, memory, checks, options, work, result, changed);
 }
@@ -3890,7 +3891,7 @@ bool revertProject(
         return false;
     }
 
-    FileChecks checks(memory.project, options.assetRoot);
+    FileChecks checks(memory.project, options);
     std::set<std::string> changed;
     return revertInMemory(projectRoot, memory, checks, request, options, result, changed);
 }

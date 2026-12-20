@@ -1,0 +1,7 @@
+format: 2
+id: isle_target_de
+name: Isle Target (Deutsch)
+version: "1.0.0"
+api: "1.0"
+author: OpenYAMM registry tests
+translation_for: isle_target

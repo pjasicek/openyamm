@@ -1,0 +1,1241 @@
+format: 1
+start:
+  room: room:porch
+  at: [-2816, 0]
+  facing: e
+doors:
+  - id: door:court
+    opening: open:court
+    speed: 192
+    surface: {texture: td1, size: [512, 512], fit: true}
+  - id: door:dorm
+    opening: open:dorm
+    kind: hinged
+    leaves: 2
+    speed: 90
+    surface: {texture: t2d1, size: [128, 256], fit: true}
+  - id: door:eclipse
+    opening: open:eclipse
+    speed: 192
+    surface: {texture: td1, size: [512, 512], fit: true}
+  - id: door:idol
+    opening: open:idol
+    kind: hinged
+    leaves: 2
+    speed: 90
+    surface: {texture: t5d1, size: [128, 256], fit: true}
+  - id: door:library
+    opening: open:library
+    kind: hinged
+    leaves: 2
+    speed: 90
+    surface: {texture: t5d1, size: [128, 256], fit: true}
+  - id: door:treasury
+    opening: open:treasury
+    speed: 192
+    surface: {texture: t2s2b, size: [128, 256], fit: true}
+    secret: true
+    tile: true
+  - id: door:vestry
+    opening: open:vestry
+    kind: hinged
+    leaves: 2
+    speed: 90
+    surface: {texture: t5d1, size: [128, 256], fit: true}
+plates:
+  - id: plate:embers
+    room: room:vestry
+    at: [2304, -1104]
+    size: [304, 224]
+    surface: {texture: t5s1c, size: [128, 128], scale: 2}
+    secret: true
+floors:
+  - {id: floor:mirror, of: level:mirror, kind: water}
+sounds:
+  - {id: sound:drip, room: room:well, at: [0, 0], sound: drip03, radius: 1280, volume: 0.42, wait: [3, 8]}
+  - {id: sound:fountain, room: room:mirror, at: [-1696, 0], sound: 7fountain, radius: 1000, volume: 0.37}
+  - {id: sound:ossuary_hum, room: room:well, at: [0, 352], sound: bloodmoon_isle_moon_hum, radius: 1100, inner_radius: 300, volume: 0.45}
+lights:
+  - id: light:abyss
+    room: room:court
+    at: [0, 0]
+    height: 96
+    radius: 992
+    color: [184, 72, 97]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+  - id: light:ash
+    room: room:south_eye
+    at: [-2848, -1248]
+    height: 144
+    radius: 640
+    color: [255, 52, 36]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+  - id: light:ash_lit
+    room: room:court
+    at: [864, -400]
+    height: 416
+    radius: 496
+    color: [255, 52, 36]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+    on: false
+  - id: light:bay00
+    room: room:court
+    at: [-720, -860]
+    height: 312
+    radius: 640
+    color: [255, 52, 36]
+  - id: light:bay02
+    room: room:court
+    at: [-720, 860]
+    height: 312
+    radius: 640
+    color: [255, 52, 36]
+  - id: light:bay20
+    room: room:court
+    at: [720, -860]
+    height: 312
+    radius: 640
+    color: [255, 52, 36]
+  - id: light:bay22
+    room: room:court
+    at: [720, 860]
+    height: 312
+    radius: 640
+    color: [255, 52, 36]
+  - id: light:books1552
+    room: room:library
+    at: [752, 1616]
+    height: 208
+    radius: 736
+    color: [255, 166, 83]
+  - id: light:books48
+    room: room:library
+    at: [-752, 1616]
+    height: 208
+    radius: 736
+    color: [255, 166, 83]
+  - id: light:burn
+    room: room:vestry
+    at: [2304, -1104]
+    height: 96
+    radius: 416
+    color: [255, 52, 36]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+    on: false
+  - id: light:doorway
+    room: room:vestry
+    at: [2368, -1600]
+    height: 220
+    radius: 624
+    color: [255, 166, 83]
+  - id: light:dusk
+    room: room:court
+    at: [-824, 0]
+    height: 368
+    radius: 832
+    color: [194, 198, 255]
+  - id: light:elixir
+    room: room:laboratory
+    at: [3472, -2208]
+    height: 208
+    radius: 640
+    color: [255, 52, 36]
+  - id: light:glass0
+    room: room:porch
+    at: [-2688, -488]
+    height: 208
+    radius: 544
+    color: [255, 52, 36]
+  - id: light:glass2
+    room: room:porch
+    at: [-2688, 488]
+    height: 208
+    radius: 544
+    color: [255, 52, 36]
+  - id: light:idol0
+    room: room:idol
+    at: [2624, 2192]
+    height: 280
+    radius: 672
+    color: [255, 52, 36]
+  - id: light:idol2
+    room: room:idol
+    at: [3200, 2192]
+    height: 280
+    radius: 672
+    color: [255, 52, 36]
+  - id: light:moon
+    room: room:court
+    at: [0, 0]
+    height: 868
+    radius: 1216
+    color: [255, 52, 36]
+    pulse: {intensity: [0.58, 1], frequency: 0.15}
+  - id: light:moonlight0
+    room: room:nave
+    at: [2640, -416]
+    height: 384
+    radius: 720
+    color: [142, 150, 240]
+  - id: light:moonlight2
+    room: room:nave
+    at: [2640, 800]
+    height: 384
+    radius: 720
+    color: [142, 150, 240]
+  - id: light:north_altar
+    room: room:north
+    at: [-1696, 1632]
+    height: 312
+    radius: 768
+    color: [74, 164, 255]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+  - id: light:pact
+    room: room:nave
+    at: [3620, 192]
+    height: 312
+    radius: 864
+    color: [255, 52, 36]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+  - id: light:procession
+    room: room:dorm
+    at: [0, -1584]
+    height: 360
+    radius: 832
+    color: [255, 166, 83]
+  - id: light:rain
+    room: room:north_eye
+    at: [-2848, 1248]
+    height: 144
+    radius: 640
+    color: [74, 164, 255]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+  - id: light:rain_lit
+    room: room:court
+    at: [864, 400]
+    height: 416
+    radius: 496
+    color: [74, 164, 255]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+    on: false
+  - id: light:rainbow0
+    room: room:mirror
+    at: [-1696, -236]
+    height: 112
+    radius: 520
+    color: [74, 164, 255]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+  - id: light:rainbow2
+    room: room:mirror
+    at: [-1696, 236]
+    height: 112
+    radius: 520
+    color: [74, 164, 255]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+  - id: light:shelf
+    room: room:laboratory
+    at: [3216, -1200]
+    height: 260
+    radius: 704
+    color: [74, 164, 255]
+  - id: light:shrine
+    room: room:idol
+    at: [2912, 1872]
+    height: 324
+    radius: 800
+    color: [255, 166, 83]
+  - id: light:south_altar
+    room: room:south
+    at: [-1696, -1632]
+    height: 312
+    radius: 768
+    color: [255, 52, 36]
+    pulse: {intensity: [0.55, 1], frequency: 0.26}
+  - id: light:spire0
+    room: room:nave
+    at: [3424, -424]
+    height: 288
+    radius: 800
+    color: [255, 52, 36]
+  - id: light:spire2
+    room: room:nave
+    at: [3424, 808]
+    height: 288
+    radius: 800
+    color: [255, 52, 36]
+  - id: light:stair0
+    room: room:court
+    at: [960, -292]
+    height: 308
+    radius: 464
+    color: [255, 166, 83]
+  - id: light:stair2
+    room: room:court
+    at: [960, 292]
+    height: 308
+    radius: 464
+    color: [255, 166, 83]
+  - id: light:study
+    room: room:library
+    at: [0, 1648]
+    height: 240
+    radius: 832
+    color: [255, 166, 83]
+  - id: light:tithe
+    room: room:treasury
+    at: [0, -2496]
+    height: 272
+    radius: 832
+    color: [255, 166, 83]
+  - id: light:vault0
+    room: room:well
+    at: [-440, 48]
+    height: 128
+    radius: 560
+    color: [120, 64, 168]
+  - id: light:vault2
+    room: room:well
+    at: [440, 48]
+    height: 128
+    radius: 560
+    color: [120, 64, 168]
+  - id: light:walk0
+    room: room:walk
+    at: [1464, -804]
+    height: 256
+    radius: 656
+    color: [255, 52, 36]
+  - id: light:walk2
+    room: room:walk
+    at: [1464, 804]
+    height: 256
+    radius: 656
+    color: [255, 52, 36]
+  - id: light:welcome
+    room: room:porch
+    at: [-2760, 0]
+    height: 256
+    radius: 760
+    color: [255, 166, 83]
+  - id: light:zenith
+    room: room:nave
+    at: [2864, 192]
+    height: 568
+    radius: 1200
+    color: [255, 166, 83]
+switches:
+  - id: switch:ash
+    room: room:south_eye
+    kind: button
+    depth: 28
+    sides: {texture: t5s1c2, size: [128, 128], scale: 1.25}
+    wall: west
+    height: 144
+    size: [112, 112]
+    off: {texture: sgfire, size: [64, 64], fit: true}
+  - id: switch:rain
+    room: room:north_eye
+    kind: button
+    depth: 28
+    sides: {texture: t5s1c2, size: [128, 128], scale: 1.25}
+    wall: west
+    height: 144
+    size: [112, 112]
+    off: {texture: sgwater, size: [64, 64], fit: true}
+  - id: switch:vent
+    room: room:vestry
+    kind: lever
+    base: {texture: t5s1c2, size: [128, 128], scale: 1.25}
+    wall: east
+    along: 0.26
+    height: 144
+    off: {texture: 7t1books1, size: [128, 128]}
+chests:
+  - id: chest:alms
+    room: room:east_upper
+    at: [784, -1136]
+    treasure_level: 2
+    random_items: 2
+    gold: 100
+    trap_level: 0
+  - id: chest:burial
+    room: room:well
+    at: [0, -616]
+    treasure_level: 4
+    random_items: 3
+    gold: 420
+    items: [123]
+    trap_level: 4
+  - id: chest:distillates
+    room: room:laboratory
+    at: [3096, -928]
+    treasure_level: 4
+    random_items: 4
+    gold: 450
+    trap_level: 4
+  - id: chest:library_loot
+    room: room:library
+    at: [-966, 1616]
+    treasure_level: 3
+    random_items: 3
+    gold: 215
+    trap_level: 2
+  - id: chest:tithe
+    room: room:treasury
+    at: [0, -2664]
+    treasure_level: 5
+    random_items: 5
+    gold: 1650
+    items: [143, 29, 14002]
+    trap_level: 6
+spawns:
+  - id: spawn:attendants
+    room: room:library
+    at: [-376, 1872]
+    slot: 2
+    tier: a
+    radius: 96
+  - id: spawn:gaolers
+    room: room:vestry
+    at: [2208, -1280]
+    slot: 1
+    tier: c
+    radius: 96
+  - id: spawn:ghouls
+    room: room:idol
+    at: [3328, 1664]
+    slot: 3
+    tier: b
+    radius: 96
+    notes: A pack of Blood Moon Ghouls (slot 3) round the idol.
+  - id: spawn:north_dead
+    room: room:north
+    at: [-1960, 1248]
+    slot: 1
+    tier: b
+    radius: 96
+  - id: spawn:south_dead
+    room: room:south
+    at: [-1960, -1248]
+    slot: 1
+    tier: b
+    radius: 96
+monsters:
+  - id: monster:deacon
+    room: room:idol
+    monster: 215
+    at: [2640, 1872]
+    facing: s
+    hostile: true
+  - id: monster:distiller
+    room: room:laboratory
+    monster: 215
+    at: [3280, -2048]
+    facing: w
+    hostile: true
+  - id: monster:east_lower_watch
+    room: room:east_lower
+    monster: 398
+    at: [664, -1740]
+    facing: w
+    hostile: true
+  - id: monster:high_guard
+    room: room:walk
+    monster: 399
+    at: [1576, 528]
+    facing: s
+    hostile: true
+  - id: monster:horned
+    room: room:nave
+    monster: 220
+    at: [2848, 192]
+    facing: w
+    hostile: true
+    group: 61
+    hp: 360
+    leash: 1600
+  - id: monster:low_guard
+    room: room:walk
+    monster: 399
+    at: [1576, -528]
+    facing: n
+    hostile: true
+  - id: monster:north_cleric
+    room: room:north
+    monster: 214
+    at: [-1400, 1368]
+    facing: s
+    hostile: true
+  - id: monster:ossuary_ghoul
+    room: room:well
+    monster: Bloodmoon Ghoul A
+    at: [-320, -224]
+    facing: e
+    hostile: true
+  - id: monster:retainer0
+    room: room:nave
+    monster: 399
+    at: [3024, -192]
+    facing: w
+    hostile: true
+  - id: monster:retainer2
+    room: room:nave
+    monster: 399
+    at: [3024, 576]
+    facing: w
+    hostile: true
+  - id: monster:revenant
+    room: room:well
+    monster: Bloodmoon Ghoul C
+    at: [320, 192]
+    facing: w
+    hostile: true
+    group: 62
+    hp: 264
+    name: Abbot Corvin
+    notes: "The cult's first abbot, risen: the mod's Revenant boss (tables/placed_monster_names.yml 2001); scripts/revenant.lua observes its death by group 62."
+  - id: monster:scribe
+    room: room:library
+    monster: 215
+    at: [352, 1936]
+    facing: s
+    hostile: true
+  - id: monster:south_cleric
+    room: room:south
+    monster: 214
+    at: [-1400, -1368]
+    facing: n
+    hostile: true
+  - id: monster:west_lower_watch
+    room: room:west_lower
+    monster: 398
+    at: [-664, -1740]
+    facing: e
+    hostile: true
+items:
+  - id: item:ruby
+    room: room:laboratory
+    item: 203
+    at: [3656, -2144]
+  - id: item:tithe0
+    room: room:treasury
+    item: 183
+    at: [-472, -2456]
+  - id: item:tithe1
+    room: room:treasury
+    item: 184
+    at: [-272, -2456]
+  - id: item:tithe2
+    room: room:treasury
+    item: 185
+    at: [272, -2456]
+  - id: item:tithe3
+    room: room:treasury
+    item: 183
+    at: [472, -2456]
+decorations:
+  - id: deco:acolyte0
+    room: room:nave
+    decoration: dec02
+    at: [3440, -56]
+  - id: deco:acolyte2
+    room: room:nave
+    decoration: dec02
+    at: [3440, 440]
+  - id: deco:body
+    room: room:vestry
+    decoration: dec05
+    at: [2272, -2368]
+  - id: deco:bones0
+    room: room:well
+    decoration: dec05
+    at: [-504, 280]
+  - id: deco:bones2
+    room: room:well
+    decoration: dec05
+    at: [504, 280]
+  - id: deco:cage0
+    room: room:vestry
+    decoration: 7dec05
+    at: [2512, -2264]
+  - id: deco:cage1
+    room: room:vestry
+    decoration: 7dec06
+    at: [2512, -1992]
+  - id: deco:cage2
+    room: room:vestry
+    decoration: 7dec07
+    at: [2512, -1304]
+  - id: deco:cage3
+    room: room:vestry
+    decoration: 7dec05
+    at: [2512, -1032]
+  - id: deco:cask0
+    room: room:laboratory
+    decoration: 7dec32
+    at: [2880, -2240]
+  - id: deco:cask1
+    room: room:laboratory
+    decoration: 7dec32
+    at: [2880, -2048]
+  - id: deco:cask2
+    room: room:laboratory
+    decoration: 7dec32
+    at: [2880, -1152]
+  - id: deco:censor0
+    room: room:idol
+    decoration: dec02
+    at: [2704, 2064]
+  - id: deco:censor2
+    room: room:idol
+    decoration: dec02
+    at: [3120, 2064]
+  - id: deco:court_east0
+    room: room:court
+    decoration: torch07
+    wall: east
+    along: 0.25
+    height: 192
+  - id: deco:court_east1
+    room: room:court
+    decoration: torch07
+    wall: east
+    along: 0.75
+    height: 192
+  - id: deco:court_north0
+    room: room:court
+    decoration: torch01
+    wall: north
+    along: 0.35
+    height: 156
+  - id: deco:court_north1
+    room: room:court
+    decoration: torch01
+    wall: north
+    along: 0.65
+    height: 156
+  - id: deco:court_south0
+    room: room:court
+    decoration: torch01
+    wall: south
+    along: 0.35
+    height: 156
+  - id: deco:court_south1
+    room: room:court
+    decoration: torch01
+    wall: south
+    along: 0.65
+    height: 156
+  - id: deco:court_west0
+    room: room:court
+    decoration: torch07
+    wall: west
+    along: 0.25
+    height: 192
+  - id: deco:court_west1
+    room: room:court
+    decoration: torch07
+    wall: west
+    along: 0.75
+    height: 192
+  - id: deco:dorm_north0
+    room: room:dorm
+    decoration: torch01
+    wall: north
+    along: 0.17
+    height: 128
+  - id: deco:dorm_north1
+    room: room:dorm
+    decoration: torch01
+    wall: north
+    along: 0.83
+    height: 128
+  - id: deco:dorm_south0
+    room: room:dorm
+    decoration: torch07
+    wall: south
+    along: 0.18
+    height: 128
+  - id: deco:dorm_south1
+    room: room:dorm
+    decoration: torch07
+    wall: south
+    along: 0.82
+    height: 128
+  - id: deco:dust0
+    room: room:well
+    decoration: dec29
+    at: [-496, -368]
+  - id: deco:dust2
+    room: room:well
+    decoration: dec29
+    at: [496, -368]
+  - id: deco:east_lower_east0
+    room: room:east_lower
+    decoration: torch07
+    wall: east
+    along: 0.5
+    height: 168
+  - id: deco:east_upper_east0
+    room: room:east_upper
+    decoration: torch07
+    wall: east
+    along: 0.5
+    height: 168
+  - id: deco:east_upper_remains
+    room: room:east_upper
+    decoration: dec29
+    at: [696, -1192]
+  - id: deco:flame0
+    room: room:court
+    decoration: dec02
+    at: [936, -304]
+  - id: deco:flame2
+    room: room:court
+    decoration: dec02
+    at: [936, 304]
+  - id: deco:glass0
+    room: room:laboratory
+    decoration: dec32
+    at: [3104, -2320]
+  - id: deco:glass1
+    room: room:laboratory
+    decoration: 7dec46
+    at: [3216, -2320]
+  - id: deco:glass2
+    room: room:laboratory
+    decoration: dec35
+    at: [3328, -2320]
+  - id: deco:glass3
+    room: room:laboratory
+    decoration: dec02
+    at: [3440, -2320]
+  - id: deco:glass4
+    room: room:laboratory
+    decoration: dec39
+    at: [3552, -2320]
+  - id: deco:goblet
+    room: room:idol
+    decoration: 7dec46
+    at: [2912, 2216]
+  - id: deco:greeter0
+    room: room:porch
+    decoration: 7dec55
+    at: [-2592, -368]
+    facing: n
+  - id: deco:greeter2
+    room: room:porch
+    decoration: 7dec54
+    at: [-2592, 368]
+    facing: s
+  - id: deco:high_bones
+    room: room:high
+    decoration: dec29
+    at: [1336, 2164]
+  - id: deco:high_guard0
+    room: room:nave
+    decoration: 7dec55
+    at: [3680, -56]
+    facing: w
+  - id: deco:high_guard2
+    room: room:nave
+    decoration: 7dec55
+    at: [3680, 440]
+    facing: w
+  - id: deco:high_north0
+    room: room:high
+    decoration: torch01
+    wall: north
+    along: 0.5
+    height: 128
+  - id: deco:high_west0
+    room: room:high
+    decoration: torch07
+    wall: west
+    along: 0.25
+    height: 128
+  - id: deco:high_west1
+    room: room:high
+    decoration: torch07
+    wall: west
+    along: 0.75
+    height: 128
+  - id: deco:idol0
+    room: room:idol
+    decoration: 7dec54
+    at: [2608, 2272]
+    facing: s
+  - id: deco:idol2
+    room: room:idol
+    decoration: 7dec54
+    at: [3216, 2272]
+    facing: s
+  - id: deco:idol_east0
+    room: room:idol
+    decoration: torch07
+    wall: east
+    along: 0.22
+    height: 128
+  - id: deco:idol_east1
+    room: room:idol
+    decoration: torch07
+    wall: east
+    along: 0.78
+    height: 128
+  - id: deco:idol_south0
+    room: room:idol
+    decoration: torch01
+    wall: south
+    along: 0.32
+    height: 128
+  - id: deco:idol_south1
+    room: room:idol
+    decoration: torch01
+    wall: south
+    along: 0.68
+    height: 128
+  - id: deco:laboratory_east0
+    room: room:laboratory
+    decoration: torch05
+    wall: east
+    along: 0.33
+    height: 128
+  - id: deco:laboratory_east1
+    room: room:laboratory
+    decoration: torch05
+    wall: east
+    along: 0.67
+    height: 128
+  - id: deco:laboratory_north0
+    room: room:laboratory
+    decoration: torch01
+    wall: north
+    along: 0.5
+    height: 128
+  - id: deco:laboratory_south0
+    room: room:laboratory
+    decoration: torch01
+    wall: south
+    along: 0.5
+    height: 128
+  - id: deco:lamp
+    room: room:library
+    decoration: dec27
+    at: [0, 1648]
+    hangs: true
+  - id: deco:library_north0
+    room: room:library
+    decoration: torch07
+    wall: north
+    along: 0.13
+    height: 128
+  - id: deco:library_north1
+    room: room:library
+    decoration: torch07
+    wall: north
+    along: 0.87
+    height: 128
+  - id: deco:library_south0
+    room: room:library
+    decoration: torch01
+    wall: south
+    along: 0.32
+    height: 128
+  - id: deco:library_south1
+    room: room:library
+    decoration: torch01
+    wall: south
+    along: 0.68
+    height: 128
+  - id: deco:low_bones
+    room: room:low
+    decoration: dec29
+    at: [1336, -2164]
+  - id: deco:low_south0
+    room: room:low
+    decoration: torch01
+    wall: south
+    along: 0.5
+    height: 128
+  - id: deco:low_west0
+    room: room:low
+    decoration: torch07
+    wall: west
+    along: 0.25
+    height: 128
+  - id: deco:low_west1
+    room: room:low
+    decoration: torch07
+    wall: west
+    along: 0.75
+    height: 128
+  - id: deco:mirror_east0
+    room: room:mirror
+    decoration: torch01
+    wall: east
+    along: 0.23
+    height: 128
+  - id: deco:mirror_east1
+    room: room:mirror
+    decoration: torch01
+    wall: east
+    along: 0.77
+    height: 128
+  - id: deco:mirror_north0
+    room: room:mirror
+    decoration: torch05
+    wall: north
+    along: 0.27
+    height: 128
+  - id: deco:mirror_north1
+    room: room:mirror
+    decoration: torch05
+    wall: north
+    along: 0.73
+    height: 128
+  - id: deco:mirror_south0
+    room: room:mirror
+    decoration: torch05
+    wall: south
+    along: 0.27
+    height: 128
+  - id: deco:mirror_south1
+    room: room:mirror
+    decoration: torch05
+    wall: south
+    along: 0.73
+    height: 128
+  - id: deco:nave_east0
+    room: room:nave
+    decoration: torch07
+    wall: east
+    along: 0.36
+    height: 288
+  - id: deco:nave_east1
+    room: room:nave
+    decoration: torch07
+    wall: east
+    along: 0.64
+    height: 288
+  - id: deco:nave_north0
+    room: room:nave
+    decoration: torch07
+    wall: north
+    along: 0.32
+    height: 196
+  - id: deco:nave_north1
+    room: room:nave
+    decoration: torch07
+    wall: north
+    along: 0.68
+    height: 196
+  - id: deco:nave_south0
+    room: room:nave
+    decoration: torch07
+    wall: south
+    along: 0.32
+    height: 196
+  - id: deco:nave_south1
+    room: room:nave
+    decoration: torch07
+    wall: south
+    along: 0.68
+    height: 196
+  - id: deco:nave_west0
+    room: room:nave
+    decoration: torch07
+    wall: west
+    along: 0.36
+    height: 288
+  - id: deco:nave_west1
+    room: room:nave
+    decoration: torch07
+    wall: west
+    along: 0.64
+    height: 288
+  - id: deco:north_east0
+    room: room:north
+    decoration: torch01
+    wall: east
+    along: 0.34
+    height: 128
+  - id: deco:north_east1
+    room: room:north
+    decoration: torch01
+    wall: east
+    along: 0.66
+    height: 128
+  - id: deco:north_eye_west0
+    room: room:north_eye
+    decoration: torch05
+    wall: west
+    along: 0.15
+    height: 144
+  - id: deco:north_eye_west1
+    room: room:north_eye
+    decoration: torch05
+    wall: west
+    along: 0.85
+    height: 144
+  - id: deco:north_north0
+    room: room:north
+    decoration: torch05
+    wall: north
+    along: 0.22
+    height: 128
+  - id: deco:north_north1
+    room: room:north
+    decoration: torch05
+    wall: north
+    along: 0.78
+    height: 128
+  - id: deco:north_saint
+    room: room:north
+    decoration: 7dec54
+    at: [-1696, 1632]
+    facing: s
+  - id: deco:offering0
+    room: room:treasury
+    decoration: 7dec54
+    at: [-472, -2624]
+    facing: n
+  - id: deco:offering1
+    room: room:treasury
+    decoration: dec02
+    at: [-272, -2624]
+  - id: deco:offering2
+    room: room:treasury
+    decoration: dec02
+    at: [272, -2624]
+  - id: deco:offering3
+    room: room:treasury
+    decoration: 7dec54
+    at: [472, -2624]
+    facing: n
+  - id: deco:pact_skull
+    room: room:nave
+    decoration: 7dec20
+    at: [3672, 192]
+  - id: deco:porch_north0
+    room: room:porch
+    decoration: torch07
+    wall: north
+    along: 0.19
+    height: 128
+  - id: deco:porch_north1
+    room: room:porch
+    decoration: torch07
+    wall: north
+    along: 0.81
+    height: 128
+  - id: deco:porch_south0
+    room: room:porch
+    decoration: torch07
+    wall: south
+    along: 0.19
+    height: 128
+  - id: deco:porch_south1
+    room: room:porch
+    decoration: torch07
+    wall: south
+    along: 0.81
+    height: 128
+  - id: deco:porch_west0
+    room: room:porch
+    decoration: torch01
+    wall: west
+    along: 0.25
+    height: 128
+  - id: deco:porch_west1
+    room: room:porch
+    decoration: torch01
+    wall: west
+    along: 0.75
+    height: 128
+  - id: deco:reader
+    room: room:library
+    decoration: dec02
+    at: [176, 1648]
+  - id: deco:relic
+    room: room:library
+    decoration: 7dec20
+    at: [-168, 1660]
+  - id: deco:south_east0
+    room: room:south
+    decoration: torch01
+    wall: east
+    along: 0.34
+    height: 128
+  - id: deco:south_east1
+    room: room:south
+    decoration: torch01
+    wall: east
+    along: 0.66
+    height: 128
+  - id: deco:south_eye_west0
+    room: room:south_eye
+    decoration: torch07
+    wall: west
+    along: 0.15
+    height: 144
+  - id: deco:south_eye_west1
+    room: room:south_eye
+    decoration: torch07
+    wall: west
+    along: 0.85
+    height: 144
+  - id: deco:south_saint
+    room: room:south
+    decoration: 7dec55
+    at: [-1696, -1632]
+    facing: n
+  - id: deco:south_south0
+    room: room:south
+    decoration: torch07
+    wall: south
+    along: 0.22
+    height: 128
+  - id: deco:south_south1
+    room: room:south
+    decoration: torch07
+    wall: south
+    along: 0.78
+    height: 128
+  - id: deco:treasury_north0
+    room: room:treasury
+    decoration: torch01
+    wall: north
+    along: 0.17
+    height: 128
+  - id: deco:treasury_north1
+    room: room:treasury
+    decoration: torch01
+    wall: north
+    along: 0.83
+    height: 128
+  - id: deco:treasury_south0
+    room: room:treasury
+    decoration: torch01
+    wall: south
+    along: 0.17
+    height: 128
+  - id: deco:treasury_south1
+    room: room:treasury
+    decoration: torch01
+    wall: south
+    along: 0.83
+    height: 128
+  - id: deco:vestry_north0
+    room: room:vestry
+    decoration: torch01
+    wall: north
+    along: 0.14
+    height: 128
+  - id: deco:vestry_north1
+    room: room:vestry
+    decoration: torch01
+    wall: north
+    along: 0.86
+    height: 128
+  - id: deco:vestry_south0
+    room: room:vestry
+    decoration: torch01
+    wall: south
+    along: 0.5
+    height: 128
+  - id: deco:vestry_west0
+    room: room:vestry
+    decoration: torch07
+    wall: west
+    along: 0.24
+    height: 128
+  - id: deco:vestry_west1
+    room: room:vestry
+    decoration: torch07
+    wall: west
+    along: 0.76
+    height: 128
+  - id: deco:walk_east0
+    room: room:walk
+    decoration: torch01
+    wall: east
+    along: 0.15
+    height: 128
+  - id: deco:walk_east1
+    room: room:walk
+    decoration: torch01
+    wall: east
+    along: 0.39
+    height: 128
+  - id: deco:walk_east2
+    room: room:walk
+    decoration: torch01
+    wall: east
+    along: 0.61
+    height: 128
+  - id: deco:walk_east3
+    room: room:walk
+    decoration: torch01
+    wall: east
+    along: 0.85
+    height: 128
+  - id: deco:walk_west0
+    room: room:walk
+    decoration: torch07
+    wall: west
+    along: 0.32
+    height: 128
+  - id: deco:walk_west1
+    room: room:walk
+    decoration: torch07
+    wall: west
+    along: 0.68
+    height: 128
+  - id: deco:well_north0
+    room: room:well
+    decoration: torch05
+    wall: north
+    along: 0.32
+    height: 128
+  - id: deco:well_north1
+    room: room:well
+    decoration: torch05
+    wall: north
+    along: 0.68
+    height: 128
+  - id: deco:west_lower_west0
+    room: room:west_lower
+    decoration: torch07
+    wall: west
+    along: 0.5
+    height: 168
+  - id: deco:west_upper_remains
+    room: room:west_upper
+    decoration: dec29
+    at: [-696, -1192]
+  - id: deco:west_upper_west0
+    room: room:west_upper
+    decoration: torch07
+    wall: west
+    along: 0.5
+    height: 168
+  - id: deco:witness0
+    room: room:walk
+    decoration: 7dec55
+    at: [1280, -704]
+    facing: e
+  - id: deco:witness2
+    room: room:walk
+    decoration: 7dec55
+    at: [1280, 704]
+    facing: e
+exits:
+  - id: exit:island
+    room: room:porch
+    wall: west
+    size: [288, 288]
+    surface: {texture: td1, size: [512, 512], fit: true}
+    to: exit:isle
+relations:
+  - {of: [214, 215, 216], toward: party, relation: hostile}
+  - {of: [214, 215, 397, 398, 399, 421, 422], toward: 220, relation: friendly, both_ways: true}

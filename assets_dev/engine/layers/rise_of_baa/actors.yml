@@ -7735,8 +7735,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -7768,8 +7768,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -7801,8 +7801,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -7834,8 +7834,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -7867,8 +7867,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -7900,8 +7900,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -7933,8 +7933,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -7966,8 +7966,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -7999,8 +7999,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 2.072
-    run_stride_length: 2.4487
+    stride_length: 1.5367
+    run_stride_length: 2.0086
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -8842,8 +8842,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes:
@@ -8872,8 +8872,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes:
@@ -8902,8 +8902,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes:
@@ -8932,8 +8932,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes:
@@ -8962,8 +8962,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes:
@@ -8992,8 +8992,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes:
@@ -9022,8 +9022,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes:
@@ -9052,8 +9052,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes:
@@ -9082,8 +9082,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.5518
-    run_stride_length: 2.3081
+    stride_length: 1.33
+    run_stride_length: 1.9433333
     upper_body_root: Bip01 Spine1
     look:
       nodes:

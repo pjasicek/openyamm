@@ -18,17 +18,19 @@
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <set>
 #include <span>
 #include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 235;
+constexpr uint32_t SaveVersion = 237;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -453,6 +455,11 @@ constexpr uint32_t SaveVersionPartyOfSix = 234;
 constexpr size_t PartyOfFiveBuffRows = 5;
 // A Doomfall boss counts the uses of a power it has only so many times (ActorRulesetFacts::bossPowerUses).
 constexpr uint32_t SaveVersionBossPowerUses = 235;
+// The content mods (mod.yml format 2) a save was made with, and the numbers bound to their records.
+constexpr uint32_t SaveVersionContentMods = 236;
+// The content mods a save was made with are in its summary (GameSaveSummary::contentMods), for the Load screen; the
+// numbers bound to their records stay at the end. Saves of version 236 keep both at the end.
+constexpr uint32_t SaveVersionSummaryContentMods = 237;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -622,6 +629,37 @@ bool canReadSerializedElementCount(const BinaryReader &reader, uint64_t count)
     return count <= reader.remainingBytes();
 }
 
+// A container's count comes from the file: plain values must all be there (sizeof each), and room is made ahead only
+// for as many as the bytes can hold, at most SerializedReserveLimit of any larger kind (each element's own reads check
+// the rest). A forged count is then refused before the reader allocates more than the file could fill.
+constexpr uint64_t SerializedReserveLimit = 4096;
+
+template <typename T>
+bool canReadSerializedElements(const BinaryReader &reader, uint64_t count)
+{
+    if constexpr (std::is_arithmetic_v<T> || std::is_enum_v<T>)
+    {
+        return count <= reader.remainingBytes() / sizeof(T);
+    }
+    else
+    {
+        return canReadSerializedElementCount(reader, count);
+    }
+}
+
+template <typename T>
+size_t serializedReserveCount(uint64_t count)
+{
+    if constexpr (std::is_arithmetic_v<T> || std::is_enum_v<T>)
+    {
+        return static_cast<size_t>(count);
+    }
+    else
+    {
+        return static_cast<size_t>(std::min(count, SerializedReserveLimit));
+    }
+}
+
 template <typename T>
 requires(std::is_arithmetic_v<T>)
 void writeValue(BinaryWriter &writer, const T &value)
@@ -783,13 +821,13 @@ bool readValue(BinaryReader &reader, std::vector<T> &value)
         return false;
     }
 
-    if (!canReadSerializedElementCount(reader, size))
+    if (!canReadSerializedElements<T>(reader, size))
     {
         return false;
     }
 
     value.clear();
-    value.reserve(static_cast<size_t>(size));
+    value.reserve(serializedReserveCount<T>(size));
 
     for (uint64_t index = 0; index < size; ++index)
     {
@@ -858,7 +896,7 @@ bool readValue(BinaryReader &reader, std::unordered_map<K, V> &value)
     }
 
     value.clear();
-    value.reserve(static_cast<size_t>(size));
+    value.reserve(serializedReserveCount<std::pair<K, V>>(size));
 
     for (uint64_t index = 0; index < size; ++index)
     {
@@ -898,13 +936,13 @@ bool readValue(BinaryReader &reader, std::unordered_set<T> &value)
         return false;
     }
 
-    if (!canReadSerializedElementCount(reader, size))
+    if (!canReadSerializedElements<T>(reader, size))
     {
         return false;
     }
 
     value.clear();
-    value.reserve(static_cast<size_t>(size));
+    value.reserve(serializedReserveCount<T>(size));
 
     for (uint64_t index = 0; index < size; ++index)
     {
@@ -2698,7 +2736,9 @@ void writeValue(BinaryWriter &writer, const Party::Snapshot &value)
 
 bool readValue(BinaryReader &reader, Party::Snapshot &value)
 {
+    // The party's per-member state (characterBuffs) has room for MaxMembers: a save with more is refused.
     return readValue(reader, value.members)
+        && value.members.size() <= Party::MaxMembers
         && readValue(reader, value.adventurersInnMembers)
         && readValue(reader, value.activeMemberIndex)
         && readPartyBuffs(reader, value.partyBuffs)
@@ -6110,6 +6150,46 @@ bool readValue(BinaryReader &reader, RulesetSelection &value)
     return valid;
 }
 
+// The content mods of a save, in their order (ContentModSaveRecord::mods): at most SavedContentModLimit.
+void writeSavedContentMods(BinaryWriter &writer, const std::vector<SavedContentMod> &mods)
+{
+    writeValue(writer, static_cast<uint32_t>(mods.size()));
+
+    for (const SavedContentMod &mod : mods)
+    {
+        writeValue(writer, mod.id);
+        writeValue(writer, mod.version);
+        writeValue(writer, mod.apiMajor);
+        writeValue(writer, mod.apiMinor);
+        writeValue(writer, mod.saveSchema);
+        writeValue(writer, mod.fingerprint);
+    }
+}
+
+bool readSavedContentMods(BinaryReader &reader, std::vector<SavedContentMod> &mods)
+{
+    uint32_t modCount = 0;
+
+    if (!readValue(reader, modCount) || modCount > SavedContentModLimit)
+    {
+        return false;
+    }
+
+    mods.resize(modCount);
+
+    for (SavedContentMod &mod : mods)
+    {
+        if (!readValue(reader, mod.id) || !readValue(reader, mod.version) || !readValue(reader, mod.apiMajor)
+            || !readValue(reader, mod.apiMinor) || !readValue(reader, mod.saveSchema)
+            || !readValue(reader, mod.fingerprint))
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 bool readSummaryFields(BinaryReader &reader, GameSaveSummary &value)
 {
     if (!readValue(reader, value.mapFileName)
@@ -6127,7 +6207,65 @@ bool readSummaryFields(BinaryReader &reader, GameSaveSummary &value)
     }
 
     value.playthrough.emplace();
-    return readValue(reader, value.playthrough->id) && readValue(reader, value.playthrough->playedSeconds);
+
+    if (!readValue(reader, value.playthrough->id) || !readValue(reader, value.playthrough->playedSeconds))
+    {
+        return false;
+    }
+
+    return reader.version() < SaveVersionSummaryContentMods || readSavedContentMods(reader, value.contentMods);
+}
+
+// The content mods a save was made with (ContentModSaveRecord); read back only when it is one this game writes. From
+// version 237 the mods are in the summary and only the bound numbers are here.
+void writeContentModRecord(BinaryWriter &writer, const ContentModSaveRecord &record)
+{
+    writeValue(writer, static_cast<uint32_t>(record.assignments.size()));
+
+    for (const ContentIdAssignment &assignment : record.assignments)
+    {
+        writeValue(writer, assignment.domain);
+        writeValue(writer, assignment.key);
+        writeValue(writer, assignment.id);
+    }
+}
+
+// `record.mods` holds the summary's mods already in saves from version 237; older ones keep them here.
+bool readContentModRecord(BinaryReader &reader, ContentModSaveRecord &record)
+{
+    if (reader.version() < SaveVersionSummaryContentMods && !readSavedContentMods(reader, record.mods))
+    {
+        return false;
+    }
+
+    uint32_t assignmentCount = 0;
+
+    if (!readValue(reader, assignmentCount) || assignmentCount > SavedContentIdAssignmentLimit
+        || !canReadSerializedElementCount(reader, assignmentCount))
+    {
+        return false;
+    }
+
+    record.assignments.resize(assignmentCount);
+
+    for (ContentIdAssignment &assignment : record.assignments)
+    {
+        if (!readValue(reader, assignment.domain) || !readValue(reader, assignment.key)
+            || !readValue(reader, assignment.id))
+        {
+            return false;
+        }
+    }
+
+    const std::string problem = contentModSaveRecordProblem(record);
+
+    if (!problem.empty())
+    {
+        std::cerr << "Save: " << problem << '\n';
+        return false;
+    }
+
+    return true;
 }
 
 void writeValue(BinaryWriter &writer, const GameSaveData &value)
@@ -6140,6 +6278,7 @@ void writeValue(BinaryWriter &writer, const GameSaveData &value)
     writeValue(summary, value.previewBmp);
     writeValue(summary, value.playthroughId);
     writeValue(summary, value.playthroughPlayedSeconds);
+    writeSavedContentMods(summary, value.contentMods.mods);
     const uint32_t summaryByteCount = uint32_t(summary.bytes().size());
     writeValue(writer, summaryByteCount);
     writer.writeBytes(summary.bytes().data(), summary.bytes().size());
@@ -6173,6 +6312,7 @@ void writeValue(BinaryWriter &writer, const GameSaveData &value)
 
     writeValue(writer, value.playthroughTimeline);
     writeValue(writer, value.mapInstanceId);
+    writeContentModRecord(writer, value.contentMods);
 }
 
 // A MAW game's state; the party's part of it goes to the party.
@@ -6224,6 +6364,8 @@ bool readValue(BinaryReader &reader, GameSaveData &value)
             value.playthroughId = std::move(summary.playthrough->id);
             value.playthroughPlayedSeconds = summary.playthrough->playedSeconds;
         }
+
+        value.contentMods.mods = std::move(summary.contentMods);
     }
 
     const bool read = readValue(reader, value.currentSceneKind)
@@ -6258,7 +6400,8 @@ bool readValue(BinaryReader &reader, GameSaveData &value)
         && (reader.version() < SaveVersionPlaythroughStatistics || readValue(reader, value.playthroughTimeline))
         && (summaryFirst || readValue(reader, value.saveName))
         && (summaryFirst || readValue(reader, value.previewBmp))
-        && (reader.version() < SaveVersionMapInstances || readValue(reader, value.mapInstanceId));
+        && (reader.version() < SaveVersionMapInstances || readValue(reader, value.mapInstanceId))
+        && (reader.version() < SaveVersionContentMods || readContentModRecord(reader, value.contentMods));
     if (read && reader.version() < SaveVersionMapDoomfall)
     {
         // Before in-game changes, every map used the settings in the save summary.
@@ -6830,7 +6973,15 @@ void migrateLegacyMapJournalNotes(GameSaveData &data, uint32_t sourceSaveVersion
     }
 
     std::vector<JournalMapNote> &partyNotes = data.party.campaign.journalMapNotes;
-    const auto migrate = [&partyNotes](std::optional<EventRuntimeState> &state)
+    // Looked up by id and map rather than by a scan of the notes, so a save with many notes cannot stall the load.
+    std::set<std::pair<uint32_t, std::string>> knownNotes;
+
+    for (const JournalMapNote &note : partyNotes)
+    {
+        knownNotes.emplace(note.id, note.mapFileName);
+    }
+
+    const auto migrate = [&partyNotes, &knownNotes](std::optional<EventRuntimeState> &state)
     {
         if (!state)
         {
@@ -6840,13 +6991,9 @@ void migrateLegacyMapJournalNotes(GameSaveData &data, uint32_t sourceSaveVersion
         for (const auto &[noteId, legacyNote] : state->runtimeMapNotes)
         {
             const std::string mapFileName = toLowerCopy(legacyNote.mapFileName);
-            const bool alreadyMigrated = std::any_of(
-                partyNotes.begin(),
-                partyNotes.end(),
-                [&](const JournalMapNote &note) { return note.id == legacyNote.id && note.mapFileName == mapFileName; });
 
             // Notes without a map were never drawn, and the active map's state repeats the stored one.
-            if (!legacyNote.active || mapFileName.empty() || alreadyMigrated)
+            if (!legacyNote.active || mapFileName.empty() || !knownNotes.emplace(legacyNote.id, mapFileName).second)
             {
                 continue;
             }
@@ -7381,24 +7528,65 @@ bool decode(std::span<const uint8_t> bytes, GameplayCorpseViewState &value)
 }
 }
 
+std::string saveDataWriteProblem(const GameSaveData &data, uint64_t encodedByteCount)
+{
+    if (std::string problem = contentModSaveRecordProblem(data.contentMods); !problem.empty())
+    {
+        return "the save would not load again: " + problem;
+    }
+
+    if (encodedByteCount > SaveFileSizeLimit)
+    {
+        return "the save would not load again: it is larger than "
+            + std::to_string(SaveFileSizeLimit / (1024 * 1024)) + " MiB";
+    }
+
+    return {};
+}
+
 bool saveGameDataToPath(const std::filesystem::path &path, const GameSaveData &data, std::string &error)
 {
     const std::vector<uint8_t> bytes = encodeGameSaveData(data);
 
-    std::filesystem::create_directories(path.parent_path());
-    std::ofstream output(path, std::ios::binary);
-
-    if (!output)
+    // The reader's limits first: a save it would refuse is not written, and the file it would replace stays.
+    if (std::string problem = saveDataWriteProblem(data, bytes.size()); !problem.empty())
     {
-        error = "could not open save file for writing";
+        error = std::move(problem);
         return false;
     }
 
-    output.write(reinterpret_cast<const char *>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+    std::error_code fileError;
+    std::filesystem::create_directories(path.parent_path(), fileError);
+    std::filesystem::path written = path;
+    written += ".writing";
 
-    if (!output.good())
     {
-        error = "could not write save file";
+        std::ofstream output(written, std::ios::binary | std::ios::trunc);
+
+        if (!output)
+        {
+            error = "could not open save file for writing";
+            return false;
+        }
+
+        output.write(reinterpret_cast<const char *>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+        output.flush();
+
+        if (!output.good())
+        {
+            output.close();
+            std::filesystem::remove(written, fileError);
+            error = "could not write save file";
+            return false;
+        }
+    }
+
+    std::filesystem::rename(written, path, fileError);
+
+    if (fileError)
+    {
+        std::filesystem::remove(written, fileError);
+        error = "could not replace the save file";
         return false;
     }
 
@@ -7422,6 +7610,12 @@ std::optional<GameSaveData> loadGameDataFromPath(const std::filesystem::path &pa
     if (size <= 0)
     {
         error = "save file is empty";
+        return std::nullopt;
+    }
+
+    if (uint64_t(size) > SaveFileSizeLimit)
+    {
+        error = "save file is larger than " + std::to_string(SaveFileSizeLimit / (1024 * 1024)) + " MiB";
         return std::nullopt;
     }
 
@@ -7650,9 +7844,9 @@ std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(
         return std::nullopt;
     }
 
-    if (version < SaveVersionSummaryFirst)
+    // Older saves keep the summary behind the game state, and saves of version 236 their content mods.
+    if (version < SaveVersionSummaryFirst || version == SaveVersionContentMods)
     {
-        // Older saves keep the summary behind the game state.
         input.close();
         std::optional<GameSaveData> data = loadGameDataFromPath(path, error);
 
@@ -7668,6 +7862,7 @@ std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(
         summary.saveName = data->saveName;
         summary.previewBmp = data->previewBmp;
         summary.playthrough = savePlaythroughInfo(*data);
+        summary.contentMods = data->contentMods.mods;
 
         if (pWholeSave != nullptr)
         {
@@ -7681,7 +7876,8 @@ std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(
     std::error_code sizeError;
     const uintmax_t fileSize = std::filesystem::file_size(path, sizeError);
 
-    if (!headerReader.read(summaryByteCount) || sizeError || summaryByteCount > fileSize - header.size())
+    if (!headerReader.read(summaryByteCount) || sizeError || fileSize > SaveFileSizeLimit
+        || summaryByteCount > fileSize - header.size())
     {
         error = "save data is corrupted";
         return std::nullopt;
@@ -7692,17 +7888,141 @@ std::optional<GameSaveSummary> loadGameSaveSummaryFromPath(
     BinaryReader reader(summaryBytes);
     reader.setVersion(version);
     GameSaveSummary summary;
+    bool decoded = false;
 
-    if (static_cast<size_t>(input.gcount()) != summaryBytes.size()
-        || !readSummaryFields(reader, summary)
-        || reader.failed()
-        || reader.remainingBytes() != 0)
+    try
+    {
+        decoded = static_cast<size_t>(input.gcount()) == summaryBytes.size() && readSummaryFields(reader, summary);
+    }
+    catch (const std::exception &)
+    {
+        decoded = false;
+    }
+
+    if (!decoded || reader.failed() || reader.remainingBytes() != 0)
     {
         error = "save data is corrupted";
         return std::nullopt;
     }
 
     return summary;
+}
+
+std::optional<SaveContentModsSummary> loadSaveContentModsFromPath(
+    const std::filesystem::path &path,
+    std::string &error)
+{
+    std::ifstream input(path, std::ios::binary);
+    char magic[sizeof(SaveMagic)] = {};
+    uint32_t version = 0;
+
+    if (!input)
+    {
+        error = "save file not found";
+        return std::nullopt;
+    }
+
+    if (!input.read(magic, sizeof(magic)) || std::memcmp(magic, SaveMagic, sizeof(SaveMagic)) != 0
+        || !input.read(reinterpret_cast<char *>(&version), sizeof(version)))
+    {
+        error = "invalid save header";
+        return std::nullopt;
+    }
+
+    if (version > SaveVersion)
+    {
+        error = SaveFromNewerVersionError;
+        return std::nullopt;
+    }
+
+    // Saves from before content mods name none: nothing past the header is read.
+    if (version < SaveVersionContentMods)
+    {
+        return SaveContentModsSummary{};
+    }
+
+    // A current save's summary without its preview picture (about 500 KB): the fields before it, a seek over it, the
+    // fields after it.
+    constexpr size_t HeadLimit = 4096;
+    uint32_t summaryByteCount = 0;
+    std::error_code sizeError;
+    const uintmax_t fileSize = std::filesystem::file_size(path, sizeError);
+    const uintmax_t headerSize = sizeof(SaveMagic) + 2 * sizeof(uint32_t);
+
+    if (version != SaveVersionContentMods && input.read(reinterpret_cast<char *>(&summaryByteCount),
+            sizeof(summaryByteCount)) && !sizeError && fileSize <= SaveFileSizeLimit
+        && summaryByteCount <= fileSize - headerSize)
+    {
+        std::vector<uint8_t> head(std::min<size_t>(summaryByteCount, HeadLimit));
+        input.read(reinterpret_cast<char *>(head.data()), std::streamsize(head.size()));
+        BinaryReader reader(head);
+        reader.setVersion(version);
+        GameSaveSummary summary;
+        uint64_t previewSize = 0;
+        bool headRead = false;
+
+        try
+        {
+            headRead = size_t(input.gcount()) == head.size() && readValue(reader, summary.mapFileName)
+                && readValue(reader, summary.savedGameMinutes) && readValue(reader, summary.ruleset)
+                && readValue(reader, summary.saveName) && readValue(reader, previewSize) && !reader.failed();
+        }
+        catch (const std::exception &)
+        {
+            headRead = false;
+        }
+
+        if (headRead)
+        {
+            const uint64_t tailStart = uint64_t(head.size() - reader.remainingBytes()) + previewSize;
+
+            if (previewSize > summaryByteCount || tailStart > summaryByteCount)
+            {
+                error = "save data is corrupted";
+                return std::nullopt;
+            }
+
+            std::vector<uint8_t> tail(size_t(summaryByteCount - tailStart));
+            input.seekg(std::streamoff(headerSize + tailStart));
+            input.read(reinterpret_cast<char *>(tail.data()), std::streamsize(tail.size()));
+            BinaryReader tailReader(tail);
+            tailReader.setVersion(version);
+            SavePlaythroughInfo playthrough;
+            SaveContentModsSummary contentMods;
+            contentMods.saveName = std::move(summary.saveName);
+            bool decoded = false;
+
+            try
+            {
+                decoded = size_t(input.gcount()) == tail.size() && readValue(tailReader, playthrough.id)
+                    && readValue(tailReader, playthrough.playedSeconds)
+                    && readSavedContentMods(tailReader, contentMods.contentMods);
+            }
+            catch (const std::exception &)
+            {
+                decoded = false;
+            }
+
+            if (!decoded || tailReader.failed() || tailReader.remainingBytes() != 0)
+            {
+                error = "save data is corrupted";
+                return std::nullopt;
+            }
+
+            return contentMods;
+        }
+    }
+
+    // Version 236, or fields before the picture longer than the head: the summary as the Load screen reads it.
+    input.close();
+    std::optional<GameSaveSummary> summary = loadGameSaveSummaryFromPath(path, error);
+
+    if (!summary)
+    {
+        return std::nullopt;
+    }
+
+    return SaveContentModsSummary{std::move(summary->saveName), std::move(summary->contentMods)};
 }
 
 int compareSaveNamesNaturally(const std::string &left, const std::string &right)

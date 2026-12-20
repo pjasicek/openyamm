@@ -735,7 +735,7 @@ TEST_CASE("S6 M: a mod packed from two projects, installed merged, switched off 
     CHECK(table.size() > s6Read(S6Assets / "engine/data_tables/map_stats.txt").size());
 
     ModInstallResult off;
-    REQUIRE(setModEnabled("s6_test", false, mods, S6Assets, off, error));
+    REQUIRE(setModEnabled("s6_test", false, mods, S6Assets, "merged", off, error));
     CHECK_FALSE(std::filesystem::exists(mods / "worlds/mm6/maps/studio06.blv"));
     CHECK_FALSE(std::filesystem::exists(mods / "engine/data_tables/map_stats.txt"));
     JsonWriter list;
@@ -746,17 +746,20 @@ TEST_CASE("S6 M: a mod packed from two projects, installed merged, switched off 
     CHECK_FALSE(listed["merged"][0]["enabled"].as<bool>());
 
     ModInstallResult on;
-    REQUIRE(setModEnabled("s6_test", true, mods, S6Assets, on, error));
+    REQUIRE(setModEnabled("s6_test", true, mods, S6Assets, "merged", on, error));
     CHECK(std::filesystem::is_regular_file(mods / "worlds/mm6/maps/studio06.blv"));
     CHECK(s6Read(mods / "engine/data_tables/map_stats.txt") == table);
-    CHECK_FALSE(setModEnabled("nothing", false, mods, S6Assets, on, error));
+    CHECK_FALSE(setModEnabled("nothing", false, mods, S6Assets, "merged", on, error));
 
-    // Named: the folder under its id and the enabled list; the game does not read it yet (said).
+    // Named: the folder under its id through the game's installer, left off (said); enable switches it on.
     const std::filesystem::path named = root / "named" / "mods";
     ModInstallResult namedResult;
-    REQUIRE(installMod(packed.folder, named, S6Assets, "named", namedResult, error));
+    REQUIRE_MESSAGE(installMod(packed.folder, named, S6Assets, "named", namedResult, error), error);
     CHECK(std::filesystem::is_regular_file(named / "s6_test" / "mod.yml"));
-    CHECK(YAML::LoadFile((named / "enabled.yml").string())["enabled"][0].Scalar() == "s6_test");
+    CHECK_FALSE(std::filesystem::exists(named / "enabled.yml"));
     CHECK(namedResult.warnings.size() == 1);
+    ModInstallResult namedOn;
+    REQUIRE_MESSAGE(setModEnabled("s6_test", true, named, {}, "named", namedOn, error), error);
+    CHECK(YAML::LoadFile((named / "enabled.yml").string())["enabled"][0].Scalar() == "s6_test");
     std::filesystem::remove_all(root);
 }

@@ -20,6 +20,7 @@
 #include "game/tables/HouseTable.h"
 #include "game/StringUtils.h"
 #include "tests/RegressionGameData.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -429,7 +430,7 @@ TEST_CASE("save round trips keep technology skills and tech points, and leave ot
     saveData.mapFileName = "tech_skills_roundtrip.odm";
     saveData.party = party.snapshot();
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_technology_skill_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_technology_skill_roundtrip.oysav");
     std::string error;
     REQUIRE(saveGameDataToPath(savePath, saveData, error));
     const std::optional<GameSaveData> loaded = loadGameDataFromPath(savePath, error);

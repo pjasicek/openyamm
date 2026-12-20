@@ -1,0 +1,10 @@
+# The billboard columns name the game's wisp sprites (m529): they size the model and draw it when models are off.
+- {number: 20101, internal_name: Pit Wisp A, height: 160, radius: 60, hit_material: Ethereal,
+   sprite_standing: m529w, sprite_walking: m529w, sprite_attack_melee: m529a, sprite_attack_ranged: m529a,
+   sprite_hit: m529n, sprite_dying: m529d, sprite_dead: "null", sprite_bored: m529n}
+- {number: 20102, internal_name: Pit Wisp B, height: 160, radius: 60, hit_material: Ethereal,
+   sprite_standing: m529w, sprite_walking: m529w, sprite_attack_melee: m529a, sprite_attack_ranged: m529a,
+   sprite_hit: m529n, sprite_dying: m529d, sprite_dead: "null", sprite_bored: m529n}
+- {number: 20103, internal_name: Pit Wisp C, height: 160, radius: 60, hit_material: Ethereal,
+   sprite_standing: m529w, sprite_walking: m529w, sprite_attack_melee: m529a, sprite_attack_ranged: m529a,
+   sprite_hit: m529n, sprite_dying: m529d, sprite_dead: "null", sprite_bored: m529n}

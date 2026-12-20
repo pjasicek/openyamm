@@ -349,11 +349,18 @@ void SchemaSet::validateNode(
         }
 
         const YAML::Node additional = schema["additionalProperties"];
+        // propertyNames: only its pattern, which applies to every key as text (a key "12" is a name, not a number).
+        const YAML::Node keyPattern = schema["propertyNames"] ? schema["propertyNames"]["pattern"] : YAML::Node();
 
         for (YAML::const_iterator iterator = value.begin(); iterator != value.end(); ++iterator)
         {
             const std::string key = iterator->first.Scalar();
             const std::string childPath = joinPath(path, key);
+
+            if (keyPattern && !std::regex_search(key, std::regex(keyPattern.Scalar(), std::regex::ECMAScript)))
+            {
+                issues.push_back({childPath, "the name '" + key + "' does not match " + keyPattern.Scalar()});
+            }
 
             if (properties && properties[key])
             {

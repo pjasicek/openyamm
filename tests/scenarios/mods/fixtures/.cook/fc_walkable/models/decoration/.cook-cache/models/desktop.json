@@ -1,0 +1,108 @@
+{
+ "model:models/fc_bridge.glb": {
+  "inputs": {
+   "cooker": 1,
+   "geometry": {
+    "epsilon_scale": 0.0001,
+    "geometry_pass": "616cdc28df90de3f",
+    "max_back_copy_share": 0.25,
+    "max_ray_angle": 89.0,
+    "rays": 64
+   },
+   "profile": "desktop",
+   "rules": "6975e6785019d8aa6cee71c7ae970e2c91cce830ce7f3b15921b09ca6f3dfd04",
+   "scripts": "ae9bb9aa4d239110e605da6dd439501ef66726b591c7c666882756184b38ad31",
+   "sidecar": null,
+   "source": "57dc8d2320298f7cb4103114f51f1e3336d9a833c9b3fc1d02e3dd79474d450d"
+  },
+  "output": "2eb7f476f891685015742568a5be7ad3e452f92264f808c86ea273c401456a92",
+  "textures": [
+   {
+    "alpha": false,
+    "cutoff": 0,
+    "decision": [
+     "bc1",
+     4096,
+     0.0
+    ],
+    "key": "6da6adf8b4fed8f49889ddde4de00fe5",
+    "mips": true,
+    "name": "hwr1wall",
+    "png_sha256": "918be75943f6c0ad5f216741a7f1691a7e9605b57ecbc1101f4856850ea788a0",
+    "role": "colour",
+    "semantic": "srgb",
+    "size": [
+     512,
+     1024
+    ]
+   }
+  ]
+ },
+ "model:models/fc_gatehouse.glb": {
+  "inputs": {
+   "cooker": 1,
+   "geometry": {
+    "epsilon_scale": 0.0001,
+    "geometry_pass": "616cdc28df90de3f",
+    "max_back_copy_share": 0.25,
+    "max_ray_angle": 89.0,
+    "rays": 64
+   },
+   "profile": "desktop",
+   "rules": "6975e6785019d8aa6cee71c7ae970e2c91cce830ce7f3b15921b09ca6f3dfd04",
+   "scripts": "ae9bb9aa4d239110e605da6dd439501ef66726b591c7c666882756184b38ad31",
+   "sidecar": null,
+   "source": "e4d4e0acf2b6f567f5202bb1b5fdb6d3d35cb4a93e215c40eb392abc4353df1c"
+  },
+  "output": "5d5a6a93d4fc902ecba09839ee44b091e3b38601ffe52e810e24be3fa2af8b94",
+  "textures": [
+   {
+    "alpha": false,
+    "cutoff": 0,
+    "decision": [
+     "bc1",
+     4096,
+     0.0
+    ],
+    "key": "86316ee72a96af600d7f1baf9e08d8b8",
+    "mips": true,
+    "name": "wall",
+    "png_sha256": "2994c724b88df17508f3584303346c35f8b5ddf5b3cfa140d075122f715fb9a7",
+    "role": "colour",
+    "semantic": "srgb",
+    "size": [
+     512,
+     1024
+    ]
+   }
+  ]
+ },
+ "models/textures/6da6adf8b4fed8f49889ddde4de00fe5.oytex": {
+  "inputs": {
+   "codec": "bc1",
+   "cooker": 1,
+   "cutoff": 0,
+   "max_size": 4096,
+   "mips": true,
+   "png": "918be75943f6c0ad5f216741a7f1691a7e9605b57ecbc1101f4856850ea788a0",
+   "profile": "desktop",
+   "semantic": "srgb",
+   "sharpening": 0.0
+  },
+  "output": "7c31241e904272e6c781710d80fd16b29a931215cda635f8cbfecaa779d3866a"
+ },
+ "models/textures/86316ee72a96af600d7f1baf9e08d8b8.oytex": {
+  "inputs": {
+   "codec": "bc1",
+   "cooker": 1,
+   "cutoff": 0,
+   "max_size": 4096,
+   "mips": true,
+   "png": "2994c724b88df17508f3584303346c35f8b5ddf5b3cfa140d075122f715fb9a7",
+   "profile": "desktop",
+   "semantic": "srgb",
+   "sharpening": 0.0
+  },
+  "output": "a34c9054c5fd9334ee85fafe009fd69b45a1e10bd08a19fa5defb014a1617e7b"
+ }
+}

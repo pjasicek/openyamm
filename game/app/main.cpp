@@ -539,6 +539,15 @@ int runGame(int argc, char **argv, OpenYAMM::Engine::LogFile &logFile)
     }
 #endif
 
+    // A scenario file, and the fixtures its folder holds, are where the command named them from, not in the user data
+    // folder: a scenario run with a fresh --user-data folder (tests/scenarios/README.md, "Mods") still finds them.
+    if (arguments.size() >= 2
+        && (arguments[0] == "--headless-run-scenario" || arguments[0] == "--headless-validate-scenario"))
+    {
+        std::error_code error;
+        arguments[1] = std::filesystem::absolute(arguments[1], error).string();
+    }
+
     if (!enterUserDataDirectory(userDataRoot, installRoot))
     {
         return 2;

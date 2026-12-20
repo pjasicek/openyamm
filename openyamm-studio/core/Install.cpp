@@ -4,6 +4,7 @@
 #include "core/Json.h"
 #include "core/Ops.h"
 #include "core/OutdoorBuild.h"
+#include "core/OutdoorModelCopies.h"
 
 #include <algorithm>
 #include <charconv>
@@ -434,6 +435,17 @@ bool writeStudioMapFile(
 
                 text += "]\n";
             }
+        }
+
+        // An outdoor map's models copied from shipped maps, for the audit of the installed map.
+        const YAML::Node card = built.document("project.yml");
+
+        const YAML::Node kind = childOf(card, "kind");
+        const YAML::Node world = childOf(card, "world");
+
+        if (kind.IsScalar() && kind.Scalar() == "outdoor" && !childOf(card, "base").IsDefined() && world.IsScalar())
+        {
+            text += modelCopiesStudioText(sketchModelCopies(built.document("sketch.yml"), world.Scalar()));
         }
     }
 

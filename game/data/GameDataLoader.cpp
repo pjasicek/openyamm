@@ -6,15 +6,22 @@
 #include "game/arcomage/ArcomageLoader.h"
 #include "engine/ImageAssetLoader.h"
 #include "engine/TextTable.h"
+#include "engine/models/GltfModelLoader.h"
 #include "game/FaceEnums.h"
 #include "game/content/ContentManifest.h"
+#include "game/content/ContentModCharacters.h"
+#include "game/content/ContentModMaw.h"
+#include "game/content/ContentModMedia.h"
+#include "game/content/ContentModTableCatalog.h"
 #include "game/content/ContentTableComposer.h"
 #include "game/content/WorldDecorations.h"
 #include "game/events/EventRuntime.h"
 #include "game/gameplay/InteractiveDecorationRules.h"
 #include "game/maps/ActorModelManifest.h"
+#include "game/maps/DecorationModelManifest.h"
 #include "game/maps/MapBackFaceCulling.h"
 #include "game/maps/MapIdentity.h"
+#include "game/outdoor/OutdoorDecorationMeshCollision.h"
 #include "game/party/SpellSchool.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/MonsterRules.h"
@@ -22,6 +29,7 @@
 #include "game/StringUtils.h"
 
 #include <algorithm>
+#include <array>
 #include <charconv>
 #include <chrono>
 #include <cctype>
@@ -32,10 +40,14 @@
 #include <iostream>
 #include <optional>
 #include <random>
+#include <set>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <unordered_set>
 #include <vector>
+
+#include <yaml-cpp/yaml.h>
 
 namespace OpenYAMM::Game
 {
@@ -1195,6 +1207,2358 @@ void GameDataLoader::setNamedMods(std::vector<NamedModManifest> mods)
     m_mapAssetLoadSharedCache.decorationRows.reset();
 }
 
+namespace
+{
+// The mods' actor_models and actor_sounds files, each with the descriptors its mod adds (monster_descriptors).
+std::vector<ActorModelManifest::ModBindings> contentModActorModelBindings(const std::vector<ContentModManifest> &mods,
+    const ContentModTableProvenance *pDescriptors, const MonsterTable &monsters)
+{
+    std::vector<ActorModelManifest::ModBindings> bindings;
+
+    for (const ContentModManifest &mod : mods)
+    {
+        const ContentModBinding *pModels = mod.findBinding("actor_models");
+        const ContentModBinding *pSounds = mod.findBinding("actor_sounds");
+
+        if (pModels == nullptr && pSounds == nullptr)
+        {
+            continue;
+        }
+
+        ActorModelManifest::ModBindings binding;
+        binding.modId = mod.id;
+        binding.modelsPath = pModels != nullptr ? Engine::AssetFileSystem::privateModPath(mod.id, pModels->path)
+                                                : std::string();
+        binding.soundsPath = pSounds != nullptr ? Engine::AssetFileSystem::privateModPath(mod.id, pSounds->path)
+                                                : std::string();
+
+        for (size_t index = 0; pDescriptors != nullptr && index < pDescriptors->records.size(); ++index)
+        {
+            const ContentModRecordOrigin &origin = pDescriptors->records[index];
+            const std::optional<uint32_t> number = contentModMonsterNumber(origin.key);
+            const MonsterEntry *pMonster = number ? monsters.findById(int16_t(*number)) : nullptr;
+
+            if (origin.source.mod == mod.id && pMonster != nullptr)
+            {
+                binding.descriptors.push_back(pMonster->internalName);
+            }
+        }
+
+        bindings.push_back(std::move(binding));
+    }
+
+    return bindings;
+}
+}
+
+void GameDataLoader::setContentMods(std::vector<ContentModManifest> mods)
+{
+    m_contentMods = std::move(mods);
+    m_contentModProvenance.clear();
+    m_contentModProblems.clear();
+    m_contentModSaveRecord = {};
+    // The mods' monsters and their model bindings are read again with the next manifest, their decorations with the
+    // next map load.
+    m_pActorModelManifest.reset();
+    m_mapAssetLoadSharedCache.decorationRows.reset();
+
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        if (!mod.isTranslationAddOn())
+        {
+            m_contentModSaveRecord.mods.push_back(
+                {mod.id, mod.versionText, mod.apiMajor, mod.apiMinor, mod.saveSchema, mod.gameplayFingerprint});
+        }
+    }
+}
+
+const ContentModTableProvenance *GameDataLoader::contentModProvenance(const std::string &table) const
+{
+    const auto provenance = m_contentModProvenance.find(table);
+    return provenance != m_contentModProvenance.end() ? &provenance->second : nullptr;
+}
+
+const std::vector<std::string> &GameDataLoader::contentModProblems() const
+{
+    return m_contentModProblems;
+}
+
+const std::vector<ContentModManifest> &GameDataLoader::contentMods() const
+{
+    return m_contentMods;
+}
+
+const ContentModSaveRecord &GameDataLoader::contentModSaveRecord() const
+{
+    return m_contentModSaveRecord;
+}
+
+bool GameDataLoader::loadContentModHandIns()
+{
+    m_contentHandIns.clear();
+    m_contentTopicLines.clear();
+
+    // Every topic a mod adds gets its event in the global script (contentModTopicsLua).
+    for (const ContentModRecordOrigin &origin : m_contentModProvenance["npc_topics"].records)
+    {
+        const std::string prefix = "engine:npc_topic/";
+        const uint32_t topicId = static_cast<uint32_t>(std::stoul(origin.key.substr(prefix.size())));
+
+        if (const std::optional<NpcDialogTable::ResolvedTopic> topic = m_npcDialogTable.getTopicById(topicId))
+        {
+            // The answer is the npc_texts record's: its adder's, or a mod's that patched it.
+            m_contentTopicLines.push_back({origin.source.mod, topicId, topic->topic, topic->text, topic->textId,
+                topic->textId != 0 ? m_contentModProvenance["npc_texts"].fieldOwner(
+                    "engine:npc_text/" + std::to_string(topic->textId), "text") : std::string()});
+        }
+    }
+
+    const ContentModTableDescriptor *pDescriptor = findContentModTable("hand_ins");
+
+    if (pDescriptor == nullptr || !contentModsTouch("hand_ins"))
+    {
+        return true;
+    }
+
+    std::vector<std::vector<std::string>> rows;
+    std::string error;
+
+    if (!applyContentModTable(*pDescriptor, rows)
+        || !readContentModHandIns(rows, m_contentModProvenance["hand_ins"], m_contentHandIns, error))
+    {
+        if (!error.empty())
+        {
+            m_contentModProblems.push_back(error);
+            std::cerr << "Mods: " << error << '\n';
+        }
+
+        return false;
+    }
+
+    const ContentModTableProvenance &topics = m_contentModProvenance["npc_topics"];
+    std::vector<std::string> problems;
+
+    for (const ContentModHandIn &handIn : m_contentHandIns)
+    {
+        const std::string where = handIn.source.text() + ": hand-in of topic " + std::to_string(handIn.topic) + ": ";
+        const ContentModRecordOrigin *pTopic = topics.findRecord("engine:npc_topic/" + std::to_string(handIn.topic));
+
+        if (pTopic == nullptr || pTopic->source.mod != handIn.mod)
+        {
+            problems.push_back(where + "the topic is not one the mod adds (npc_topics): a hand-in answers its own "
+                "mod's topic");
+        }
+        else if (const std::optional<NpcDialogTable::ResolvedTopic> topic = m_npcDialogTable.getTopicById(handIn.topic);
+            topic && topic->textId != 0)
+        {
+            problems.push_back(where + "the topic has text " + std::to_string(topic->textId) + "; give it text 0, "
+                "the hand-in speaks (its text and not_ready_text)");
+        }
+
+        const auto modOf = [this](const std::string &id)
+        {
+            return std::find_if(m_contentMods.begin(), m_contentMods.end(),
+                [&id](const ContentModManifest &mod) { return mod.id == id; });
+        };
+        const ContentModTableProvenance &items = m_contentModProvenance["items"];
+
+        // An item of the game, or of a mod the one that named it reaches (the hand-in's mod, or the mod whose patch
+        // set the field): another mod's item is there only while that mod is on.
+        for (const auto &[itemId, namer] : {std::pair(handIn.consumeItem, handIn.ownerOf(handIn.consumeItemMod)),
+                 std::pair(handIn.rewardItem, handIn.ownerOf(handIn.rewardItemMod))})
+        {
+            const ContentModRecordOrigin *pItem =
+                itemId != 0 ? items.findRecord("engine:item/" + std::to_string(itemId)) : nullptr;
+            const auto namerMod = modOf(namer);
+
+            if (itemId != 0 && m_itemTable.get(itemId) == nullptr)
+            {
+                problems.push_back(where + "the game has no item " + std::to_string(itemId));
+            }
+            else if (pItem != nullptr && namerMod != m_contentMods.end() && !namerMod->reaches(pItem->source.mod))
+            {
+                problems.push_back(where + "item " + std::to_string(itemId) + " belongs to mod " + pItem->source.mod
+                    + ": add it to the requires of " + namer + " to name it");
+            }
+        }
+
+        // A mod changes only its own QBits; it may read anyone's.
+        const auto owner = modOf(handIn.mod);
+
+        for (const std::vector<uint32_t> *pChanged : {&handIn.setQBits, &handIn.clearQBits})
+        {
+            for (const uint32_t qbit : *pChanged)
+            {
+                const bool owned = owner != m_contentMods.end()
+                    && std::any_of(owner->idRanges.begin(), owner->idRanges.end(), [qbit](const ContentModIdRange &range)
+                        { return range.domain == "qbits" && qbit >= range.begin && qbit <= range.end; });
+
+                if (!owned)
+                {
+                    problems.push_back(where + "QBit " + std::to_string(qbit) + " is not inside the mod's idRanges "
+                        "qbits: a hand-in sets and clears only its own mod's QBits");
+                }
+            }
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+bool GameDataLoader::checkContentBolsterMaps(const Engine::AssetFileSystem &assetFileSystem)
+{
+    bool valid = true;
+
+    for (const ContentModRecordOrigin &origin : m_contentModProvenance["bolster_maps"].records)
+    {
+        const std::string prefix = "engine:bolster_map/";
+        const uint32_t mapId = static_cast<uint32_t>(std::stoul(origin.key.substr(prefix.size())));
+        const MapStatsEntry *pMap = m_mapStats.findById(mapId);
+
+        if (pMap == nullptr || pMap->contentOwner != origin.source.mod)
+        {
+            const std::string problem = origin.source.text() + ": bolster_maps " + std::to_string(mapId)
+                + ": the map is not one of the mod's own new maps (map_stats and maps: kind new)";
+            m_contentModProblems.push_back(problem);
+            std::cerr << "Mods: " << problem << '\n';
+            valid = false;
+        }
+    }
+
+    // Every new map of a mod belongs to a continent: a party defeated there wakes on the continent's death map, and
+    // the journal, news and MAW's levels follow it. Its own bolster_maps row names it; a map without one (releases
+    // packed before 2026-12-20 have none for their dungeons) is on its world's continent, the continent of the world's
+    // start map (contentModWorldContinent), as Map Studio's pack writes it. Refused only when neither says one.
+    m_contentMapWorldContinents.clear();
+    const std::vector<WorldManifest> *pWorlds = mountedWorldManifests(assetFileSystem);
+
+    for (const MapStatsEntry &map : m_mapStats.getEntries())
+    {
+        if (map.contentOwner.empty())
+        {
+            continue;
+        }
+
+        const MergedBolsterMapEntry *pRow = m_mergedBolsterMapTable.findById(static_cast<uint32_t>(map.id));
+        uint32_t continent = pRow != nullptr ? pRow->continent : 0;
+
+        if (continent == 0 && pWorlds != nullptr)
+        {
+            const auto world = std::find_if(pWorlds->begin(), pWorlds->end(), [&map](const WorldManifest &manifest)
+                { return normalizeWorldId(manifest.id) == normalizeWorldId(map.worldId); });
+            const MapStatsEntry *pStart =
+                world != pWorlds->end() ? m_mapStats.findByFileName(world->start.mapFileName) : nullptr;
+            const MergedBolsterMapEntry *pStartRow = pStart != nullptr && pStart->contentOwner.empty()
+                ? m_mergedBolsterMapTable.findById(static_cast<uint32_t>(pStart->id))
+                : nullptr;
+            continent = pStartRow != nullptr ? pStartRow->continent : 0;
+
+            if (continent != 0)
+            {
+                m_contentMapWorldContinents[static_cast<uint32_t>(map.id)] = continent;
+            }
+        }
+
+        const std::string problem = continent == 0
+            ? contentModMapWithoutContinentProblem(map.contentOwner, map.fileName, map.id)
+            : m_mergedContinentSettingTable.findById(continent) == nullptr
+            ? map.contentOwner + ": its new map " + map.fileName + " is on continent " + std::to_string(continent)
+                + ", which continent_settings has no row for"
+            : std::string();
+
+        if (!problem.empty())
+        {
+            m_contentModProblems.push_back(problem);
+            std::cerr << "Mods: " << problem << '\n';
+            valid = false;
+        }
+    }
+
+    return valid;
+}
+
+bool GameDataLoader::checkContentModCharacters(const Engine::AssetFileSystem &assetFileSystem)
+{
+    const bool recruits = std::any_of(m_contentHandIns.begin(), m_contentHandIns.end(),
+        [](const ContentModHandIn &handIn) { return handIn.recruit != 0; });
+
+    if (!contentModsTouch("character_data") && !contentModsTouch("roster") && !recruits)
+    {
+        return true;
+    }
+
+    // Only what the mods touch was kept: the full tables when either is asked for.
+    std::vector<std::vector<std::string>> characterRows = m_contentCharacterRows;
+    std::vector<std::vector<std::string>> rosterRows = m_contentRosterRows;
+
+    if ((characterRows.empty() && !loadTextTableRows(assetFileSystem, engineDataTablePath("character_data.txt"),
+            characterRows))
+        || (rosterRows.empty() && (!loadTextTableRows(assetFileSystem, engineDataTablePath("roster.txt"), rosterRows)
+            || !appendWorldTableRows(assetFileSystem, "roster", 0, rosterRows))))
+    {
+        return false;
+    }
+
+    // An icon of the mod's own: its PNG, or a portrait frame its face atlas lists (a release leaves those PNGs out).
+    const auto modIconExists = [&assetFileSystem](const std::string &mod, const std::string &icon)
+    {
+        const std::string modRoot = Engine::AssetFileSystem::privateModPath(mod, "");
+        const auto own = [&modRoot](const std::string &path) { return path.starts_with(modRoot); };
+        const std::vector<std::string> paths = assetFileSystem.privateModIconPaths(icon + ".png");
+        const std::string manifest = contentModFaceAtlasManifestName(icon);
+        const std::vector<std::string> atlases = manifest.empty() ? std::vector<std::string>()
+                                                                  : assetFileSystem.privateModIconPaths(manifest);
+        const auto atlas = std::find_if(atlases.begin(), atlases.end(), own);
+        const std::optional<std::string> text = atlas != atlases.end() ? assetFileSystem.readTextFile(*atlas)
+                                                                       : std::nullopt;
+        const std::vector<std::string> frames = text ? contentModFaceAtlasFrames(*text) : std::vector<std::string>();
+        return std::any_of(paths.begin(), paths.end(), own)
+            || std::find(frames.begin(), frames.end(), contentModPathKey(icon)) != frames.end();
+    };
+    std::vector<std::string> warnings;
+    std::vector<std::string> problems = contentModCharacterProblems(characterRows,
+        m_contentModProvenance["character_data"], rosterRows, m_contentModProvenance["roster"], m_contentHandIns,
+        modIconExists, warnings);
+    // A portrait of another mod is there only while that mod is on: the picture's writer requires it.
+    const std::vector<std::string> ownerProblems = contentModRosterPictureOwnerProblems(rosterRows,
+        m_contentModProvenance["roster"], m_contentModProvenance["character_data"],
+        [this](const std::string &writer, const std::string &owner)
+        {
+            const auto mod = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+                [&writer](const ContentModManifest &candidate) { return candidate.id == writer; });
+            return mod != m_contentMods.end() && mod->reaches(owner);
+        });
+    problems.insert(problems.end(), ownerProblems.begin(), ownerProblems.end());
+    m_contentCharacterRows.clear();
+    m_contentRosterRows.clear();
+
+    // An adventurer's class is one the game has (the roster names it as the class table does).
+    for (const ContentModRecordOrigin &record : m_contentModProvenance["roster"].records)
+    {
+        const std::optional<uint32_t> id = contentModRosterNumber(record.key);
+        const RosterEntry *pEntry = id ? m_rosterTable.get(*id) : nullptr;
+
+        if (pEntry != nullptr && !m_classSkillTable.hasClass(pEntry->className))
+        {
+            problems.push_back(record.source.text() + ": roster " + std::to_string(*id) + ": class '"
+                + pEntry->className + "' is no class of the game (class_multipliers.txt: Ranger, Cleric, ...)");
+        }
+    }
+
+    for (const std::string &warning : warnings)
+    {
+        std::cerr << "Mods: " << warning << '\n';
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+bool GameDataLoader::checkContentModAttachments(const Engine::AssetFileSystem &assetFileSystem)
+{
+    std::vector<std::string> problems;
+    // The keys of the game's own records of each table numbers are attached from, read once: the base table's rows and
+    // those the mounted worlds add to it (Xeen's destinations 401-499), as the composed table holds them.
+    std::map<std::string, std::set<std::string>> gameKeys;
+    const std::vector<WorldManifest> *pWorlds = mountedWorldManifests(assetFileSystem);
+    const auto gameRecords = [&assetFileSystem, &gameKeys, pWorlds](const std::string &table)
+        -> const std::set<std::string> &
+    {
+        auto found = gameKeys.find(table);
+
+        if (found == gameKeys.end())
+        {
+            std::set<std::string> keys;
+            const ContentModTableDescriptor *pValues = findContentModTable(table);
+            const auto addKeys = [&assetFileSystem, &keys, pValues](const std::string &path)
+            {
+                const std::optional<std::string> text = assetFileSystem.readTextFile(path);
+                const std::optional<Engine::TextTable> rows =
+                    text ? Engine::TextTable::parseTabSeparated(*text) : std::nullopt;
+
+                for (size_t rowIndex = 0; rows && rowIndex < rows->getRowCount(); ++rowIndex)
+                {
+                    if (const std::optional<ContentModRowIdentity> identity = pValues->identify(rows->getRow(rowIndex)))
+                    {
+                        keys.insert(identity->key);
+                    }
+                }
+            };
+
+            if (pValues != nullptr)
+            {
+                addKeys(pValues->sourcePath);
+            }
+
+            for (size_t worldIndex = 0; pValues != nullptr && pWorlds != nullptr && worldIndex < pWorlds->size();
+                 ++worldIndex)
+            {
+                const WorldManifest &world = (*pWorlds)[worldIndex];
+
+                for (const TableContributionDefinition &contribution : world.tableContributions)
+                {
+                    // Rows renumbered as they load (their own id columns) are not in the base table's layout.
+                    if (findContentModTableOfWorldFile(contribution.path) == pValues && contribution.sourceIdColumn == 0
+                        && contribution.canonicalIdColumn == 0)
+                    {
+                        addKeys("worlds/" + world.id + "/" + contribution.path);
+                    }
+                }
+            }
+
+            found = gameKeys.emplace(table, std::move(keys)).first;
+        }
+
+        return found->second;
+    };
+
+    for (const std::string &table : contentModTableNames())
+    {
+        const ContentModTableDescriptor *pDescriptor = findContentModTable(table);
+        const ContentModTableProvenance *pProvenance = contentModProvenance(table);
+
+        if (pDescriptor == nullptr || pProvenance == nullptr || pDescriptor->slotGroups.empty())
+        {
+            continue;
+        }
+
+        for (const ContentModFieldOrigin &origin : pProvenance->fields)
+        {
+            // An attached number: a field of a slot group that no patch wrote.
+            const ContentModSlotGroup *pGroup = origin.patched ? nullptr : pDescriptor->findSlotGroup(origin.field);
+
+            if (pGroup == nullptr || pGroup->valueTable.empty())
+            {
+                continue;
+            }
+
+            const std::string valueKey = pGroup->valueKeyPrefix + origin.value;
+            const ContentModTableProvenance *pValues = contentModProvenance(pGroup->valueTable);
+            const ContentModRecordOrigin *pValue = pValues != nullptr ? pValues->findRecord(valueKey) : nullptr;
+            const auto mod = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+                [&origin](const ContentModManifest &candidate) { return candidate.id == origin.source.mod; });
+
+            // A number no record has: the game's, the mod's own or a required mod's.
+            if (pValue == nullptr && !gameRecords(pGroup->valueTable).contains(valueKey))
+            {
+                problems.push_back(origin.source.text() + ": " + table + " " + origin.key + ": attaches "
+                    + pGroup->valueKind + " " + origin.value + ", which neither the game nor a mod that is on has (a "
+                    "mod's record needs that mod required)");
+            }
+            // Another mod's record is there only while that mod is on, which `requires` alone makes sure of.
+            else if (pValue != nullptr && mod != m_contentMods.end() && !mod->reaches(pValue->source.mod))
+            {
+                problems.push_back(origin.source.text() + ": " + table + " " + origin.key + ": attaches "
+                    + pGroup->valueKind + " " + origin.value + " of mod " + pValue->source.mod
+                    + ": add it to this mod's requires to attach it");
+            }
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+bool GameDataLoader::checkContentModReferences()
+{
+    std::vector<std::string> problems;
+    const auto reaches = [this](const std::string &writer, const std::string &owner)
+    {
+        const auto mod = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+            [&writer](const ContentModManifest &candidate) { return candidate.id == writer; });
+        return writer.empty() || (mod != m_contentMods.end() && mod->reaches(owner));
+    };
+    // The writer of a field as the table holds it: its last patch's source, else its record's; nullptr for a field of
+    // a game row that no mod wrote.
+    const auto writerOf = [](const ContentModTableProvenance &provenance, const std::string &key,
+                              const std::string &field) -> const ContentModSource *
+    {
+        const ContentModFieldOrigin *pField = provenance.findField(key, field);
+        const ContentModRecordOrigin *pRecord = provenance.findRecord(key);
+        return pField != nullptr ? &pField->source : pRecord != nullptr ? &pRecord->source : nullptr;
+    };
+    // The keys of the records a mod added or wrote a field of.
+    const auto touchedKeys = [](const ContentModTableProvenance &provenance)
+    {
+        std::set<std::string> keys;
+
+        for (const ContentModRecordOrigin &record : provenance.records)
+        {
+            keys.insert(record.key);
+        }
+
+        for (const ContentModFieldOrigin &field : provenance.fields)
+        {
+            keys.insert(field.key);
+        }
+
+        return keys;
+    };
+
+    // A topic's answer: a text of the game, of the topic's writer or of a mod it requires.
+    const ContentModTableProvenance *pTexts = contentModProvenance("npc_texts");
+
+    if (const ContentModTableProvenance *pTopics = contentModProvenance("npc_topics"))
+    {
+        const std::string prefix = "engine:npc_topic/";
+
+        for (const std::string &key : touchedKeys(*pTopics))
+        {
+            const ContentModSource *pWriter = writerOf(*pTopics, key, "text");
+            const std::optional<NpcDialogTable::ResolvedTopic> topic = pWriter != nullptr && key.starts_with(prefix)
+                ? m_npcDialogTable.getTopicById(static_cast<uint32_t>(std::stoul(key.substr(prefix.size()))))
+                : std::nullopt;
+
+            if (!topic || topic->textId == 0)
+            {
+                continue;
+            }
+
+            const std::string where = pWriter->text() + ": npc_topics " + key.substr(prefix.size()) + ": its text "
+                + std::to_string(topic->textId);
+            const ContentModRecordOrigin *pText = pTexts != nullptr
+                ? pTexts->findRecord("engine:npc_text/" + std::to_string(topic->textId)) : nullptr;
+
+            if (!m_npcDialogTable.getText(topic->textId))
+            {
+                problems.push_back(where + " is no npc_texts record of the game or of a mod that is on");
+            }
+            else if (pText != nullptr && !reaches(pWriter->mod, pText->source.mod))
+            {
+                problems.push_back(where + " belongs to mod " + pText->source.mod + ": add it to this mod's requires "
+                    "to answer with it");
+            }
+        }
+    }
+
+    // A transport location's map: a map the registry holds, of the game, of the location's writer or of a mod it
+    // requires (the trip arrives there).
+    if (const ContentModTableProvenance *pLocations = contentModProvenance("transport_locations"))
+    {
+        for (const std::string &key : touchedKeys(*pLocations))
+        {
+            const ContentModSource *pWriter = writerOf(*pLocations, key, "map");
+            const std::string prefix = "engine:transport_location/";
+            const std::string number = key.starts_with(prefix) ? key.substr(prefix.size()) : std::string();
+            const auto location = std::find_if(m_mergedTransportLocationTable.entries().begin(),
+                m_mergedTransportLocationTable.entries().end(), [&number](const MergedTransportLocationEntry &entry)
+                { return std::to_string(entry.id) == number; });
+
+            if (pWriter == nullptr || location == m_mergedTransportLocationTable.entries().end())
+            {
+                continue;
+            }
+
+            const std::string where = pWriter->text() + ": transport_locations " + number + ": its map "
+                + location->mapName;
+            const MapStatsEntry *pMap = m_mapStats.findByFileName(location->mapName);
+
+            if (pMap == nullptr)
+            {
+                problems.push_back(where + " is no map the game knows (a mod's map needs that mod on and required)");
+            }
+            else if (!reaches(pWriter->mod, pMap->contentOwner))
+            {
+                problems.push_back(where + " is a map of mod " + pMap->contentOwner + ": require that mod to travel "
+                    "there");
+            }
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+bool GameDataLoader::checkContentModHouses()
+{
+    const ContentModTableProvenance *pHouses = contentModProvenance("houses");
+
+    if (pHouses == nullptr)
+    {
+        return true;
+    }
+
+    // The sections of house_rules.txt a type's service reads by the house's rule id (HouseTable::applyHouseRules:
+    // type_index, else its map), and whether the service needs the row (a tavern without one has no Arcomage).
+    struct RuleSections
+    {
+        std::vector<std::string> sections;
+        bool required = true;
+    };
+    const auto sectionsOf = [](const std::string &type) -> std::optional<RuleSections>
+    {
+        static const std::array<std::pair<const char *, const char *>, 4> Shops = {{
+            {"Weapon Shop", "Weapon shops"}, {"Armor Shop", "Armor shops"}, {"Magic Shop", "Magic shops"},
+            {"Alchemist", "Alchem shops"}}};
+        static const std::array<const char *, 13> SpellbookTypes = {"Elemental Guild", "Light Guild", "Dark Guild",
+            "Self Guild", "Fire Guild", "Air Guild", "Water Guild", "Earth Guild", "Spirit Guild", "Mind Guild",
+            "Body Guild", "Arcane Guild", "Spell Shop"};
+
+        for (const auto &[shopType, section] : Shops)
+        {
+            if (type == shopType)
+            {
+                return RuleSections{{std::string(section) + " Standart", std::string(section) + " Special"}};
+            }
+        }
+
+        if (std::find(SpellbookTypes.begin(), SpellbookTypes.end(), type) != SpellbookTypes.end())
+        {
+            return RuleSections{{"Spellbook shops"}};
+        }
+
+        if (type == "Training")
+        {
+            return RuleSections{{"Training halls"}};
+        }
+
+        if (type == "Boats" || type == "Stables")
+        {
+            return RuleSections{{type}};
+        }
+
+        if (type == "Tavern")
+        {
+            return RuleSections{{"Arcomage in taverns"}, false};
+        }
+
+        return std::nullopt;
+    };
+    std::vector<std::string> problems;
+
+    for (const ContentModRecordOrigin &origin : pHouses->records)
+    {
+        const std::string prefix = "engine:house/";
+        const uint32_t houseId = static_cast<uint32_t>(std::stoul(origin.key.substr(prefix.size())));
+        const HouseEntry *pHouse = m_houseTable.get(houseId);
+        const std::optional<RuleSections> rules = pHouse != nullptr ? sectionsOf(pHouse->type) : std::nullopt;
+
+        if (!rules || (!rules->required && pHouse->typeIndex == 0))
+        {
+            continue;
+        }
+
+        const uint32_t ruleId = pHouse->typeIndex != 0 ? pHouse->typeIndex : pHouse->mapId;
+
+        for (const std::string &sectionName : rules->sections)
+        {
+            const auto section = std::find_if(m_mergedHouseRuleTable.sections().begin(),
+                m_mergedHouseRuleTable.sections().end(),
+                [&sectionName](const MergedHouseRuleSection &candidate) { return candidate.name == sectionName; });
+            const bool found = section != m_mergedHouseRuleTable.sections().end()
+                && std::any_of(section->numericRows.begin(), section->numericRows.end(),
+                    [ruleId](const std::vector<int32_t> &row)
+                    { return !row.empty() && row[0] == static_cast<int32_t>(ruleId); });
+
+            if (!found)
+            {
+                problems.push_back(origin.source.text() + ": house " + std::to_string(houseId) + " (" + pHouse->type
+                    + "): type_index " + std::to_string(pHouse->typeIndex) + " names no row of house_rules.txt's "
+                    + sectionName + " section; reuse a row of the game there for the house's service");
+            }
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+bool GameDataLoader::composeContentModItems(
+    std::vector<std::vector<std::string>> &itemRows,
+    std::vector<KeyedTableContributionRows> &effectContributions)
+{
+    // The cells of items.txt that ItemTable::load reads for these.
+    constexpr size_t PackageColumn = 17;
+    constexpr size_t ContentFlagsColumn = 20;
+    constexpr size_t EffectProfileColumn = 25;
+    const auto idOf = [](const std::string &key)
+    {
+        return static_cast<uint32_t>(std::stoul(key.substr(key.rfind('/') + 1)));
+    };
+    std::map<uint32_t, std::string> owners;
+
+    if (const ContentModTableProvenance *pItems = contentModProvenance("items"))
+    {
+        for (const ContentModRecordOrigin &origin : pItems->records)
+        {
+            owners.emplace(idOf(origin.key), origin.source.mod);
+        }
+    }
+
+    // Each mod's item_effects rows, composed on no rows of the game, become its contribution with its items range;
+    // the profile they share with their item is the game's to give.
+    std::map<uint32_t, std::string> profiles;
+    std::vector<std::string> problems;
+    const ContentModTableDescriptor *pEffects = findContentModTable("item_effects");
+
+    if (pEffects != nullptr && contentModsTouch("item_effects"))
+    {
+        std::vector<std::vector<std::string>> rows;
+
+        if (!applyContentModTable(*pEffects, rows))
+        {
+            return false;
+        }
+
+        const ContentModTableProvenance &provenance = m_contentModProvenance["item_effects"];
+        std::map<std::string, KeyedTableContributionRows> byMod;
+
+        for (std::vector<std::string> &row : rows)
+        {
+            const std::optional<ContentModRowIdentity> identity = pEffects->identify(row);
+            const ContentModRecordOrigin *pOrigin = identity ? provenance.findRecord(identity->key) : nullptr;
+
+            if (pOrigin == nullptr)
+            {
+                continue;
+            }
+
+            const std::string &mod = pOrigin->source.mod;
+            const uint32_t itemId = idOf(identity->key);
+            const auto owner = owners.find(itemId);
+            const auto manifest = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+                [&mod](const ContentModManifest &candidate) { return candidate.id == mod; });
+            const ContentModIdRange *pRange = manifest != m_contentMods.end() ? manifest->findIdRange("items")
+                                                                              : nullptr;
+
+            if (owner == owners.end() || owner->second != mod || pRange == nullptr)
+            {
+                problems.push_back(pOrigin->source.text() + ": item_effects " + std::to_string(itemId) + ": the item "
+                    "is not one the mod adds (items, inside its idRanges items): a mod gives bonuses to its own items");
+                continue;
+            }
+
+            row.resize(std::max(row.size(), ContentModItemEffectProfileColumn + 1));
+            row[ContentModItemEffectProfileColumn] = contentModItemEffectProfile(mod, itemId);
+            profiles[itemId] = row[ContentModItemEffectProfileColumn];
+            KeyedTableContributionRows &contribution = byMod[mod];
+            contribution.packageId = mod;
+            contribution.idRange = {"items", pRange->begin, pRange->end};
+            contribution.idColumn = ContentModItemEffectItemColumn;
+            contribution.rows.push_back(std::move(row));
+        }
+
+        for (auto &[mod, contribution] : byMod)
+        {
+            effectContributions.push_back(std::move(contribution));
+        }
+    }
+
+    // A mod's item is its mod's package, and placed only: random loot of mod items is step 8's "Generated loot", and
+    // no content flag opts in before then. No mod adds an item: the rows stay as the game ships them, unread.
+    for (std::vector<std::string> &row : itemRows)
+    {
+        if (owners.empty())
+        {
+            break;
+        }
+
+        const std::string idCell = row.empty() ? std::string() : trimCopy(row[0]);
+        const bool numbered = !idCell.empty() && idCell.size() <= 9
+            && std::all_of(idCell.begin(), idCell.end(), [](unsigned char c) { return std::isdigit(c) != 0; });
+
+        if (!numbered)
+        {
+            continue;
+        }
+
+        const uint32_t itemId = static_cast<uint32_t>(std::stoul(idCell));
+        const auto owner = owners.find(itemId);
+
+        if (owner == owners.end())
+        {
+            continue;
+        }
+
+        row.resize(std::max(row.size(), EffectProfileColumn + 1));
+        row[PackageColumn] = owner->second;
+        std::string &flags = row[ContentFlagsColumn];
+        bool noRandom = false;
+
+        for (size_t begin = 0; begin <= flags.size();)
+        {
+            const size_t bar = std::min(flags.find('|', begin), flags.size());
+            noRandom = noRandom || toLowerCopy(trimCopy(flags.substr(begin, bar - begin))) == "norandom";
+            begin = bar + 1;
+        }
+
+        if (!noRandom)
+        {
+            flags += flags.empty() ? "NoRandom" : "|NoRandom";
+        }
+
+        if (const auto profile = profiles.find(itemId); profile != profiles.end())
+        {
+            row[EffectProfileColumn] = profile->second;
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+bool GameDataLoader::checkContentMapActors()
+{
+    std::vector<std::string> problems;
+    // Which mod adds each monster a mod adds, by its number; the game's own are not listed.
+    std::map<uint32_t, std::string> monsterMods;
+
+    if (const ContentModTableProvenance *pStats = contentModProvenance("monster_stats"))
+    {
+        for (const ContentModRecordOrigin &record : pStats->records)
+        {
+            if (const std::optional<uint32_t> number = contentModMonsterNumber(record.key))
+            {
+                monsterMods.emplace(*number, record.source.mod);
+            }
+        }
+    }
+
+    for (auto &[mapFile, sets] : m_contentMapAdditions)
+    {
+        for (ContentModMapAdditionSet &set : sets)
+        {
+            const auto pMod = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+                [&set](const ContentModManifest &candidate) { return candidate.id == set.mod; });
+            set.actorMonsterIds.resize(set.additions.size());
+
+            for (size_t index = 0; index < set.additions.size() && index < set.monsterIds.size(); ++index)
+            {
+                const ContentModMapAddition &addition = set.additions[index];
+                const bool spawn = addition.kind == ContentModMapAdditionSpawn;
+
+                if (addition.kind != ContentModMapAdditionActor && !spawn)
+                {
+                    continue;
+                }
+
+                const std::string where = set.mod + " " + mapFile + " addition " + addition.id + " (line "
+                    + std::to_string(addition.line) + "): ";
+                // A picture names one monster; a spawn's family name its A, B and C (pictures "<family> A", ...).
+                const MonsterTable::MonsterStatsEntry *pStats = m_monsterTable.findStatsByPictureName(addition.monster);
+                const MonsterTable::MonsterStatsEntry *pFamily = pStats == nullptr && spawn
+                    ? m_monsterTable.findStatsByPictureName(addition.monster + " A")
+                    : nullptr;
+                std::vector<int16_t> tiers;
+
+                if (pStats != nullptr && m_monsterTable.findById(int16_t(pStats->id)) != nullptr)
+                {
+                    tiers = {int16_t(pStats->id)};
+                }
+                else if (pFamily != nullptr)
+                {
+                    for (int tier = 0; tier < 3; ++tier)
+                    {
+                        const int16_t id = int16_t(pFamily->id + tier);
+                        const MonsterTable::MonsterStatsEntry *pTier = m_monsterTable.findStatsById(id);
+
+                        if (pTier == nullptr || m_monsterTable.findById(id) == nullptr
+                            || pTier->pictureName != addition.monster + " " + char('A' + tier))
+                        {
+                            tiers.clear();
+                            break;
+                        }
+
+                        tiers.push_back(id);
+                    }
+                }
+
+                if (tiers.empty())
+                {
+                    problems.push_back(where + (spawn ? "no monster or family has the picture or name '"
+                        : "no monster of the game has the picture '") + addition.monster + "' (monster_data.txt"
+                        + (spawn ? "; a family is the pictures' name without the tier, \"Goblin\" for Goblin A, B "
+                            "and C)" : ")"));
+                    continue;
+                }
+
+                // A mod's monster: this mod's own or one of a mod it requires.
+                const auto owner = monsterMods.find(uint32_t(tiers.front()));
+
+                if (owner != monsterMods.end() && owner->second != set.mod
+                    && (pMod == m_contentMods.end()
+                        || std::none_of(pMod->requirements.begin(), pMod->requirements.end(),
+                            [&owner](const ContentModRequirement &requirement)
+                            {
+                                return requirement.id == owner->second;
+                            })))
+                {
+                    problems.push_back(where + "monster '" + addition.monster + "' is mod " + owner->second
+                        + "'s: require that mod to place it");
+                    continue;
+                }
+
+                set.monsterIds[index] = tiers.front();
+                std::vector<int16_t> &actors = set.actorMonsterIds[index];
+                actors.clear();
+
+                for (size_t point = 0; point < contentModAdditionPoints(addition).size(); ++point)
+                {
+                    actors.push_back(tiers.size() == 1
+                        ? tiers.front() : int16_t(tiers.front() + (contentModSpawnTier(set.mod, addition.id, point)
+                            - 'A')));
+                }
+            }
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    m_contentModProblems.insert(m_contentModProblems.end(), problems.begin(), problems.end());
+    return problems.empty();
+}
+
+bool GameDataLoader::checkContentMapItems()
+{
+    std::vector<std::string> problems;
+    const ContentModTableProvenance *pItems = contentModProvenance("items");
+
+    for (const auto &[mapFile, sets] : m_contentMapAdditions)
+    {
+        for (const ContentModMapAdditionSet &set : sets)
+        {
+            const auto pMod = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+                [&set](const ContentModManifest &candidate) { return candidate.id == set.mod; });
+
+            for (const ContentModMapAddition &addition : set.additions)
+            {
+                const std::string where = set.mod + " " + mapFile + " addition " + addition.id + " (line "
+                    + std::to_string(addition.line) + "): ";
+
+                for (const uint32_t itemId : addition.items)
+                {
+                    const ItemDefinition *pItem = m_itemTable.get(itemId);
+                    const ContentModRecordOrigin *pOrigin =
+                        pItems != nullptr ? pItems->findRecord("engine:item/" + std::to_string(itemId)) : nullptr;
+
+                    if (pItem == nullptr)
+                    {
+                        problems.push_back(where + "no item has the number " + std::to_string(itemId) + " (items.txt)");
+                    }
+                    else if (pOrigin != nullptr && pOrigin->source.mod != set.mod
+                        && (pMod == m_contentMods.end()
+                            || std::none_of(pMod->requirements.begin(), pMod->requirements.end(),
+                                [pOrigin](const ContentModRequirement &requirement)
+                                {
+                                    return requirement.id == pOrigin->source.mod;
+                                })))
+                    {
+                        problems.push_back(where + "item " + std::to_string(itemId) + " is mod " + pOrigin->source.mod
+                            + "'s: require that mod to place it");
+                    }
+                    else if (addition.kind == ContentModMapAdditionItem
+                        && !m_objectTable.findDescriptionIdByObjectId(int16_t(pItem->spriteIndex)))
+                    {
+                        problems.push_back(where + "item " + std::to_string(itemId) + " has no object to lie on the "
+                            "ground as (its items row's sprite names none of objects.txt)");
+                    }
+                }
+            }
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    m_contentModProblems.insert(m_contentModProblems.end(), problems.begin(), problems.end());
+    return problems.empty();
+}
+
+bool GameDataLoader::checkContentModMonsters(const Engine::AssetFileSystem &assetFileSystem)
+{
+    const ContentModTableProvenance *pStats = contentModProvenance("monster_stats");
+    const ContentModTableProvenance *pDescriptors = contentModProvenance("monster_descriptors");
+    const ContentModTableProvenance *pDrops = contentModProvenance("monster_drops");
+    const ContentModTableProvenance *pItems = contentModProvenance("items");
+    std::vector<std::string> problems;
+    const auto findMod = [this](const std::string &id) -> const ContentModManifest *
+    {
+        const auto mod = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+            [&id](const ContentModManifest &candidate) { return candidate.id == id; });
+        return mod != m_contentMods.end() ? &*mod : nullptr;
+    };
+    // The records of one of the two tables by number: the row's origin.
+    const auto byNumber = [](const ContentModTableProvenance *pProvenance)
+    {
+        std::map<uint32_t, const ContentModRecordOrigin *> records;
+
+        for (size_t index = 0; pProvenance != nullptr && index < pProvenance->records.size(); ++index)
+        {
+            if (const std::optional<uint32_t> number = contentModMonsterNumber(pProvenance->records[index].key))
+            {
+                records.emplace(*number, &pProvenance->records[index]);
+            }
+        }
+
+        return records;
+    };
+    const std::map<uint32_t, const ContentModRecordOrigin *> stats = byNumber(pStats);
+    const std::map<uint32_t, const ContentModRecordOrigin *> descriptors = byNumber(pDescriptors);
+    const auto where = [](const ContentModSource &source)
+    {
+        return source.mod + " " + source.file + ":" + std::to_string(source.line) + ": ";
+    };
+    // The tier letter of a picture ("Blood Ghoul B": 'B') and its family ("Blood Ghoul"); 0 for none.
+    const auto tierOf = [](const std::string &picture) -> std::pair<char, std::string>
+    {
+        if (picture.size() < 3 || picture[picture.size() - 2] != ' ' || picture.back() < 'A' || picture.back() > 'C')
+        {
+            return {0, {}};
+        }
+
+        return {picture.back(), picture.substr(0, picture.size() - 2)};
+    };
+    std::set<uint32_t> checkedFamilies;
+
+    for (const auto &[number, pOrigin] : descriptors)
+    {
+        if (!stats.contains(number))
+        {
+            problems.push_back(where(pOrigin->source) + "monster " + std::to_string(number) + " has a "
+                "monster_descriptors row and no monster_stats row: a mod adds both rows of a monster");
+        }
+    }
+
+    for (const auto &[number, pOrigin] : stats)
+    {
+        const std::string &modId = pOrigin->source.mod;
+        const std::string what = where(pOrigin->source) + "monster " + std::to_string(number) + ": ";
+        const auto descriptor = descriptors.find(number);
+
+        if (descriptor == descriptors.end() || descriptor->second->source.mod != modId)
+        {
+            problems.push_back(what + "the mod adds its monster_stats row and no monster_descriptors row: a mod adds "
+                "both rows of a monster, under one number");
+            continue;
+        }
+
+        const ContentModManifest *pMod = findMod(modId);
+        const ContentModIdRange *pRange = pMod != nullptr ? pMod->findIdRange("monsters") : nullptr;
+
+        if (pRange == nullptr || number < pRange->begin || number > pRange->end)
+        {
+            problems.push_back(what + (pRange == nullptr ? "a mod's monsters lie in its idRanges monsters, which it "
+                "does not declare" : "it lies outside the mod's idRanges monsters"));
+            continue;
+        }
+
+        const MonsterTable::MonsterStatsEntry *pEntry = m_monsterTable.findStatsById(int16_t(number));
+        const MonsterEntry *pDescriptor = m_monsterTable.findById(int16_t(number));
+
+        if (pEntry == nullptr || pDescriptor == nullptr)
+        {
+            problems.push_back(what + "the monster table did not read its rows");
+            continue;
+        }
+
+        if (pEntry->pictureName != pDescriptor->internalName)
+        {
+            problems.push_back(what + "its picture '" + pEntry->pictureName + "' and its descriptor's internal_name '"
+                + pDescriptor->internalName + "' differ: they are one name");
+        }
+
+        // A family is three numbers from one past a multiple of three (MonsterTable::relationIndexForMonsterId,
+        // GameplayMonsterSpawn's tiers): A, B and C of one name, all the mod's.
+        const uint32_t first = (number - 1) / 3 * 3 + 1;
+        const auto [tier, family] = tierOf(pEntry->pictureName);
+
+        if (tier != char('A' + (number - first)))
+        {
+            problems.push_back(what + "its picture '" + pEntry->pictureName + "' must end in ' "
+                + char('A' + (number - first)) + "': it is that tier of the family " + std::to_string(first) + "-"
+                + std::to_string(first + 2) + " (a family is A, B and C, its first number one past a multiple of "
+                "three)");
+        }
+        else if (checkedFamilies.insert(first).second)
+        {
+            for (uint32_t kin = first; kin < first + 3; ++kin)
+            {
+                const auto kinStats = stats.find(kin);
+                const MonsterTable::MonsterStatsEntry *pKin = m_monsterTable.findStatsById(int16_t(kin));
+
+                if (kinStats == stats.end() || kinStats->second->source.mod != modId || pKin == nullptr)
+                {
+                    problems.push_back(what + "its family " + family + " needs " + family + " "
+                        + char('A' + (kin - first)) + " as monster " + std::to_string(kin) + ", from the same mod: a "
+                        "family is A, B and C");
+                }
+                else if (tierOf(pKin->pictureName).second != family)
+                {
+                    problems.push_back(what + "monster " + std::to_string(kin) + " of its family is '"
+                        + pKin->pictureName + "', not " + family + ": a family's three monsters share one name");
+                }
+            }
+        }
+
+        for (const std::string &missile : {pEntry->attack1MissileType, pEntry->attack2MissileType})
+        {
+            if (!missile.empty() && missile != "0" && m_monsterProjectileTable.findByToken(missile) == nullptr)
+            {
+                problems.push_back(what + "the missile '" + missile + "' is no token of monster_projectiles.txt");
+            }
+        }
+    }
+
+    // A model draws every mod monster: no billboards. Checked on the mods' own binding files alone (the models load
+    // at preflight: checkContentModActorModels).
+    const std::vector<ActorModelManifest::ModBindings> bindings = contentModActorModelBindings(
+        m_contentMods, contentModProvenance("monster_descriptors"), m_monsterTable);
+
+    if (!bindings.empty() || !stats.empty())
+    {
+        ActorModelManifest manifest;
+        std::string error;
+
+        if (!manifest.load(assetFileSystem, {}, {}, m_monsterTable, error, bindings))
+        {
+            problems.push_back(error);
+        }
+        else
+        {
+            for (const auto &[number, pOrigin] : stats)
+            {
+                const MonsterEntry *pDescriptor = m_monsterTable.findById(int16_t(number));
+
+                if (pDescriptor != nullptr && !manifest.binds(pDescriptor->internalName))
+                {
+                    problems.push_back(where(pOrigin->source) + "monster " + std::to_string(number) + " '"
+                        + pDescriptor->internalName + "' has no model: bind it in the mod's actor_models file "
+                        "(mod.yml bindings), a mod's monsters are drawn by models");
+                }
+            }
+        }
+    }
+
+    // Drops: of a monster of the game, the mod's or a required mod's, and of an item that exists.
+    for (size_t index = 0; pDrops != nullptr && index < pDrops->records.size(); ++index)
+    {
+        const ContentModRecordOrigin &origin = pDrops->records[index];
+        const std::optional<std::pair<uint32_t, uint32_t>> key = contentModMonsterDropKey(origin.key);
+        const ContentModManifest *pMod = findMod(origin.source.mod);
+
+        if (!key || pMod == nullptr)
+        {
+            continue;
+        }
+
+        const std::string what = where(origin.source) + "monster_drops " + std::to_string(key->first) + "/"
+            + std::to_string(key->second) + ": ";
+        const auto monsterOwner = stats.find(key->first);
+        const std::string itemOwner = pItems != nullptr
+            ? [&]() -> std::string
+            {
+                const ContentModRecordOrigin *pItem = pItems->findRecord("engine:item/" + std::to_string(key->second));
+                return pItem != nullptr ? pItem->source.mod : std::string();
+            }()
+            : std::string();
+
+        if (m_monsterTable.findStatsById(int16_t(key->first)) == nullptr)
+        {
+            problems.push_back(what + "no monster has the number " + std::to_string(key->first));
+        }
+        else if (monsterOwner != stats.end() && monsterOwner->second->source.mod != pMod->id
+            && !pMod->requiresMod(monsterOwner->second->source.mod))
+        {
+            problems.push_back(what + "the monster belongs to mod " + monsterOwner->second->source.mod + ": add it "
+                "to this mod's requires to give its monster a drop");
+        }
+
+        if (m_itemTable.get(key->second) == nullptr)
+        {
+            problems.push_back(what + "no item has the number " + std::to_string(key->second));
+        }
+        else if (!itemOwner.empty() && itemOwner != pMod->id && !pMod->requiresMod(itemOwner))
+        {
+            problems.push_back(what + "the item belongs to mod " + itemOwner + ": add it to this mod's requires to "
+                "drop it");
+        }
+    }
+
+    // Encounters of a mod's map rows name families that exist (else the map would spawn nothing, silently).
+    const ContentModTableProvenance *pMaps = contentModProvenance("map_stats");
+    std::set<std::string> encounterSlots;
+
+    for (size_t index = 0; pMaps != nullptr && index < pMaps->records.size(); ++index)
+    {
+        for (const char *pSlot : {"encounter1", "encounter2", "encounter3"})
+        {
+            encounterSlots.insert(pMaps->records[index].key + "\n" + pSlot);
+        }
+    }
+
+    for (size_t index = 0; pMaps != nullptr && index < pMaps->fields.size(); ++index)
+    {
+        const std::string &field = pMaps->fields[index].field;
+
+        if (field.starts_with("encounter") && (field.ends_with("_picture") || field.ends_with("_monster")))
+        {
+            encounterSlots.insert(pMaps->fields[index].key + "\n" + field.substr(0, field.find('_')));
+        }
+    }
+
+    for (const std::string &slot : encounterSlots)
+    {
+        const std::string key = slot.substr(0, slot.find('\n'));
+        const std::string name = slot.substr(slot.find('\n') + 1);
+        const ContentModRecordOrigin *pRecord = pMaps->findRecord(key);
+        const MapStatsEntry *pMap = nullptr;
+
+        for (const MapStatsEntry &entry : m_mapStats.getEntries())
+        {
+            pMap = entry.canonicalId == key ? &entry : pMap;
+        }
+
+        if (pMap == nullptr)
+        {
+            continue;
+        }
+
+        const MapEncounterInfo &encounter = name == "encounter1" ? pMap->encounter1
+            : name == "encounter2" ? pMap->encounter2 : pMap->encounter3;
+        // As MapAssetLoader picks the family: the picture, else the monster. Its namer is whoever wrote that field
+        // (a patch), else the row's adder; a field of a game row no mod wrote names nothing of a mod's.
+        const bool fromPicture = !encounter.pictureName.empty();
+        const std::string family = trimCopy(fromPicture ? encounter.pictureName : encounter.monsterName);
+        const ContentModFieldOrigin *pField = pMaps->findField(key, name + (fromPicture ? "_picture" : "_monster"));
+        const ContentModSource source = pField != nullptr ? pField->source
+                                                          : pRecord != nullptr ? pRecord->source : ContentModSource();
+
+        if (family.empty() || family == "0")
+        {
+            continue;
+        }
+
+        const ContentModManifest *pNamer = findMod(source.mod);
+
+        for (const char tier : {'A', 'B', 'C'})
+        {
+            const MonsterTable::MonsterStatsEntry *pTier = m_monsterTable.findStatsByPictureName(family + " " + tier);
+
+            if (pTier == nullptr)
+            {
+                problems.push_back(where(source) + "map_stats " + key + ": " + name + " names the family '" + family
+                    + "', which has no monster '" + family + " " + tier + "' (monster_stats picture): an encounter "
+                    "needs A, B and C");
+                break;
+            }
+
+            // Another mod's family is there only while that mod is on: the mod that names it requires it.
+            const auto tierOwner = stats.find(uint32_t(pTier->id));
+
+            if (pNamer != nullptr && tierOwner != stats.end() && !pNamer->reaches(tierOwner->second->source.mod))
+            {
+                problems.push_back(where(source) + "map_stats " + key + ": " + name + " names the family '" + family
+                    + "' of mod " + tierOwner->second->source.mod + ": add it to this mod's requires to spawn its "
+                    "monsters");
+                break;
+            }
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+bool GameDataLoader::checkContentModActorModels(const Engine::AssetFileSystem &assetFileSystem)
+{
+    const std::vector<ActorModelManifest::ModBindings> bindings = contentModActorModelBindings(
+        m_contentMods, contentModProvenance("monster_descriptors"), m_monsterTable);
+
+    if (bindings.empty())
+    {
+        return true;
+    }
+
+    // Each mod binding's files (model and textures, skins, clips) before any map loads it: a map's load quits on a
+    // broken binding, a refused mod does not start.
+    ActorModelManifest manifest;
+    std::string error;
+
+    if (!manifest.load(assetFileSystem, {}, {}, m_monsterTable, error, bindings))
+    {
+        m_contentModProblems.push_back(error);
+        return false;
+    }
+
+    std::vector<std::string> problems;
+
+    for (const ActorModelManifest::ModBindings &binding : bindings)
+    {
+        for (const std::string &descriptor : binding.descriptors)
+        {
+            std::string bindingError;
+
+            if (manifest.binds(descriptor) && !manifest.checkBindingFiles(descriptor, bindingError))
+            {
+                problems.push_back(binding.modelsPath + ": " + descriptor + ": " + bindingError);
+            }
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+const std::vector<ContentModMapAdditionSet> &GameDataLoader::contentMapAdditions(const std::string &mapFileName) const
+{
+    static const std::vector<ContentModMapAdditionSet> None;
+    std::string key = mapFileName;
+    std::transform(key.begin(), key.end(), key.begin(),
+        [](unsigned char character) { return static_cast<char>(std::tolower(character)); });
+    const auto additions = m_contentMapAdditions.find(key);
+    return additions != m_contentMapAdditions.end() ? additions->second : None;
+}
+
+const std::vector<ContentModKillCredit> &GameDataLoader::contentKillCredits(const std::string &mapFileName) const
+{
+    static const std::vector<ContentModKillCredit> None;
+    const std::string key = toLowerCopy(mapFileName);
+    const auto credits = m_contentKillCredits.find(key);
+    return credits != m_contentKillCredits.end() ? credits->second : None;
+}
+
+const std::unordered_map<int, std::string> &GameDataLoader::contentModMusicPaths() const
+{
+    return m_contentModMusicPaths;
+}
+
+std::vector<std::string> GameDataLoader::contentModLoadingPictures(const std::string &mapFileName) const
+{
+    return contentModMapLoadingPictures(m_contentModLoadingPictures, mapFileName);
+}
+
+std::string GameDataLoader::contentModMapLua(const std::string &mapFileName) const
+{
+    // The chests the additions placed when the map loaded (MapAssetInfo::contentModFirstChest).
+    const uint32_t firstChest = m_selectedMap && toLowerCopy(m_selectedMap->map.fileName) == toLowerCopy(mapFileName)
+        ? m_selectedMap->contentModFirstChest
+        : 0;
+    return contentModMapAdditionsLua(contentMapAdditions(mapFileName), firstChest)
+        + contentModKillCreditsLua(contentKillCredits(mapFileName));
+}
+
+std::optional<std::string> GameDataLoader::composeMapLuaSource(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const MapStatsEntry &map,
+    const std::optional<std::string> &ownSource,
+    std::string &resolvedPath) const
+{
+    const std::string generated = contentModMapLua(map.fileName);
+
+    if (!ownSource && generated.empty())
+    {
+        return std::nullopt;
+    }
+
+    const std::string baseName = mapScriptBaseName(map.fileName);
+
+    if (!ownSource)
+    {
+        resolvedPath = baseName + ".lua";
+        return generated;
+    }
+
+    // A mod's own map's script runs as the mod's, in its environment (contentModMapScriptChunks), after the mods'
+    // additions and kill credits; a map of the game's runs its script with its overlays, then those.
+    const std::string own = !map.contentOwner.empty() ? std::string()
+        : appendLuaScriptOverlays(assetFileSystem, baseName, activeRulesetRoot(), *ownSource, resolvedPath,
+            activeScenarioRoot());
+    return own + generated;
+}
+
+bool GameDataLoader::loadContentKillCredits(std::vector<std::string> &problems)
+{
+    m_contentKillCredits.clear();
+    const ContentModTableDescriptor *pDescriptor = findContentModTable("kill_credits");
+
+    if (pDescriptor == nullptr || !contentModsTouch("kill_credits"))
+    {
+        return true;
+    }
+
+    std::vector<std::vector<std::string>> rows;
+
+    // A row that does not compose is reported by the composition.
+    if (!applyContentModTable(*pDescriptor, rows))
+    {
+        return false;
+    }
+
+    const ContentModTableProvenance &provenance = m_contentModProvenance["kill_credits"];
+    const auto numbers = [](const std::string &cell)
+    {
+        std::vector<uint32_t> values;
+        std::istringstream stream(cell);
+        uint32_t value = 0;
+
+        while (stream >> value)
+        {
+            values.push_back(value);
+        }
+
+        return values;
+    };
+
+    for (const std::vector<std::string> &row : rows)
+    {
+        const std::optional<ContentModRowIdentity> identity = pDescriptor->identify(row);
+        const ContentModRecordOrigin *pOrigin = identity ? provenance.findRecord(identity->key) : nullptr;
+
+        if (pOrigin == nullptr)
+        {
+            continue;
+        }
+
+        const std::string map = toLowerCopy(row[ContentModKillCreditMapColumn]);
+        const uint32_t group = static_cast<uint32_t>(std::stoul(row[ContentModKillCreditGroupColumn]));
+        const std::string where = pOrigin->source.text() + ": kill_credits " + map + " group " + std::to_string(group)
+            + ": ";
+        const MapStatsEntry *pMap = m_mapStats.findByFileName(map);
+
+        if (pMap == nullptr || pMap->contentOwner != pOrigin->source.mod)
+        {
+            problems.push_back(where + "the map is not one of the mod's own new maps (maps: kind new); on a map of "
+                "the game, give the added actor on_killed");
+            continue;
+        }
+
+        ContentModKillCredit credit;
+        credit.mod = pOrigin->source.mod;
+        credit.label = map + " group " + std::to_string(group);
+        credit.group = group;
+        credit.action.setQBits = numbers(row.size() > ContentModKillCreditSetColumn
+            ? row[ContentModKillCreditSetColumn] : std::string());
+        credit.action.clearQBits = numbers(row.size() > ContentModKillCreditClearColumn
+            ? row[ContentModKillCreditClearColumn] : std::string());
+
+        if (credit.action.setQBits.empty() && credit.action.clearQBits.empty())
+        {
+            problems.push_back(where + "it names no QBit to set or clear");
+            continue;
+        }
+
+        m_contentKillCredits[map].push_back(std::move(credit));
+    }
+
+    // A map's kill credits take the events after its additions' (one band, numbered once) and a group no added
+    // actor carries.
+    for (auto &[map, credits] : m_contentKillCredits)
+    {
+        uint32_t nextEvent = ContentModMapEventFirst;
+        std::set<uint32_t> addedGroups;
+
+        for (const ContentModMapAdditionSet &set : contentMapAdditions(map))
+        {
+            for (const uint16_t eventId : set.eventIds)
+            {
+                nextEvent = eventId != 0 ? std::max<uint32_t>(nextEvent, eventId + 1u) : nextEvent;
+            }
+
+            addedGroups.insert(set.groupIds.begin(), set.groupIds.end());
+        }
+
+        for (ContentModKillCredit &credit : credits)
+        {
+            const std::string where = credit.mod + " kill_credits " + credit.label + ": ";
+
+            if (addedGroups.contains(credit.group))
+            {
+                problems.push_back(where + "a mod that requires this one adds an actor with on_killed to the map, and "
+                    "the game gives it this group (from " + std::to_string(ContentModMapGroupFirst) + "); give the "
+                    "map's own actors a group below that");
+            }
+
+            if (nextEvent > ContentModMapEventLast)
+            {
+                problems.push_back(where + "the mods add more entrances and kill credits to the map than the game has "
+                    "event numbers for");
+                continue;
+            }
+
+            credit.eventId = static_cast<uint16_t>(nextEvent++);
+        }
+    }
+
+    return true;
+}
+
+bool GameDataLoader::checkContentMapEvents(const Engine::AssetFileSystem &assetFileSystem)
+{
+    // The events each map gives the mods, and to which mod.
+    std::map<std::string, std::vector<std::pair<uint16_t, std::string>>> givenEvents;
+
+    for (const auto &[map, sets] : m_contentMapAdditions)
+    {
+        for (const ContentModMapAdditionSet &set : sets)
+        {
+            for (const uint16_t eventId : set.eventIds)
+            {
+                if (eventId != 0)
+                {
+                    givenEvents[map].emplace_back(eventId, set.mod);
+                }
+            }
+        }
+    }
+
+    for (const auto &[map, credits] : m_contentKillCredits)
+    {
+        for (const ContentModKillCredit &credit : credits)
+        {
+            if (credit.eventId != 0)
+            {
+                givenEvents[map].emplace_back(credit.eventId, credit.mod);
+            }
+        }
+    }
+
+    std::string supportPath;
+    const std::optional<std::string> supportSource =
+        readFirstExistingText(assetFileSystem, buildLuaSupportPathCandidates(), supportPath);
+    // The mods' scripts, each on its own: one that does not load, or writes a QBit that is not the mod's, is refused
+    // before the game starts.
+    std::vector<std::string> problems = checkContentModScripts(assetFileSystem, m_contentMods, supportSource);
+
+    for (const auto &[mapFile, events] : givenEvents)
+    {
+        const MapStatsEntry *pMap = m_mapStats.findByFileName(mapFile);
+
+        if (pMap == nullptr)
+        {
+            continue;
+        }
+
+        // The map's own script as the map load reads it (sidecar scripts beside a working map's geometry aside).
+        const std::string baseName = mapScriptBaseName(pMap->fileName);
+        std::string resolvedPath;
+        std::optional<std::string> ownSource = readFirstExistingText(assetFileSystem,
+            pMap->contentOwner.empty() ? buildLuaScriptPathCandidates(baseName, false)
+                                       : std::vector<std::string>{Engine::AssetFileSystem::privateModPath(
+                                             pMap->contentOwner, contentModMapFilePath(baseName + ".lua"))},
+            resolvedPath);
+
+        if (!ownSource)
+        {
+            continue;
+        }
+
+        // A mod's own map's script runs as the mod's (mod Lua API).
+        const std::string own = !pMap->contentOwner.empty() ? std::string()
+            : appendLuaScriptOverlays(assetFileSystem, baseName, activeRulesetRoot(), *ownSource, resolvedPath,
+                activeScenarioRoot());
+        std::vector<std::string> chunkProblems;
+        const std::vector<ModLuaChunk> ownChunks = pMap->contentOwner.empty() ? std::vector<ModLuaChunk>()
+            : contentModMapScriptChunks(assetFileSystem, m_contentMods, pMap->fileName, pMap->contentOwner,
+                chunkProblems);
+        std::string worldCommonPath;
+        const std::optional<std::string> worldCommonSource = readExistingTexts(assetFileSystem,
+            buildLuaWorldCommonPathCandidates(assetFileSystem, pMap->worldId,
+                worldSharedScriptPaths(assetFileSystem, pMap->worldId)),
+            worldCommonPath);
+        std::string error;
+        const std::optional<ScriptedEventProgram> program = ScriptedEventProgram::loadFromLuaText(
+            prependLuaSupport(supportSource, worldCommonSource, own), "@" + resolvedPath, ScriptedEventScope::Map,
+            ownChunks, error, chunkProblems);
+
+        if (!program)
+        {
+            // A script of the game that does not load is not the mods' to answer for; a mod's own map's is.
+            if (!pMap->contentOwner.empty())
+            {
+                problems.push_back(pMap->contentOwner + " " + mapFile + ": the map's script does not load: " + error);
+            }
+
+            continue;
+        }
+
+        for (const auto &[eventId, mod] : events)
+        {
+            if (program->hasEvent(eventId))
+            {
+                problems.push_back(mod + " " + mapFile + ": the map's own script has event " + std::to_string(eventId)
+                    + ", which the game gives the content mods' entrances and kill credits on this map (events "
+                    + std::to_string(ContentModMapEventFirst) + "-" + std::to_string(ContentModMapEventLast)
+                    + " must stay free in a map's script)");
+            }
+        }
+    }
+
+    checkContentModPrograms(assetFileSystem, supportSource, problems);
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+void GameDataLoader::checkContentModPrograms(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::optional<std::string> &supportSource,
+    std::vector<std::string> &problems) const
+{
+    // A script the check of each script alone reported already is not named twice.
+    const auto addModErrors = [&problems](const std::vector<std::string> &modErrors, const std::string &program)
+    {
+        for (const std::string &modError : modErrors)
+        {
+            // "Mod <id>: <file>:<line>: ..." as the program reports it; "<id>: ..." as checkContentModScripts does.
+            const std::string problem = modError.starts_with("Mod ") ? modError.substr(4) : modError;
+
+            if (std::find(problems.begin(), problems.end(), problem) == problems.end())
+            {
+                problems.push_back(problem + " (beside every mod's script of " + program + ")");
+            }
+        }
+    };
+
+    // The global program as a map load builds it: the game's Global.lua with its overlays and the mods' topics and
+    // hand-ins, then every mod's global script in the enabled order.
+    std::vector<std::string> readProblems;
+    const std::vector<ModLuaChunk> globalChunks =
+        contentModGlobalScriptChunks(assetFileSystem, m_contentMods, readProblems);
+    const std::string topics = contentModTopicsLua(m_contentTopicLines, m_contentHandIns);
+    std::string globalPath;
+    const std::optional<std::string> globalSource =
+        readFirstExistingText(assetFileSystem, buildLuaScriptPathCandidates("Global", true), globalPath);
+    std::string worldCommonPath;
+    const std::optional<std::string> activeWorldCommon = readExistingTexts(assetFileSystem,
+        buildLuaWorldCommonPathCandidates(assetFileSystem, m_activeWorldId,
+            worldSharedScriptPaths(assetFileSystem, m_activeWorldId)),
+        worldCommonPath);
+
+    if (globalSource && (!globalChunks.empty() || !topics.empty()))
+    {
+        const std::string source = appendLuaGlobalScriptOverlays(assetFileSystem, activeRulesetRoot(), *globalSource,
+            globalPath, activeScenarioRoot()) + topics;
+        std::string error;
+        std::vector<std::string> modErrors;
+        const std::optional<ScriptedEventProgram> program = ScriptedEventProgram::loadFromLuaText(
+            prependLuaSupport(supportSource, activeWorldCommon, source), "@" + globalPath, ScriptedEventScope::Global,
+            globalChunks, error, modErrors);
+        addModErrors(modErrors, "the global program");
+
+        if (!program)
+        {
+            problems.push_back("the global script does not load with the mods' topics and hand-ins: " + error);
+        }
+    }
+
+    // Each map a mod's script, addition or kill credit is for, as its load builds it: the map's script, the
+    // generated events, and every mod's script for the map.
+    std::set<std::string> maps;
+
+    for (const auto &[map, sets] : m_contentMapAdditions)
+    {
+        maps.insert(toLowerCopy(map));
+    }
+
+    for (const auto &[map, credits] : m_contentKillCredits)
+    {
+        maps.insert(toLowerCopy(map));
+    }
+
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        for (const std::string &map : mod.scriptMaps)
+        {
+            if (!map.empty())
+            {
+                maps.insert(toLowerCopy(map));
+            }
+        }
+
+        for (const ContentModMapEntry &map : mod.maps)
+        {
+            if (map.kind == ContentModMapKindNew)
+            {
+                maps.insert(toLowerCopy(map.file));
+            }
+        }
+    }
+
+    for (const std::string &mapFile : maps)
+    {
+        const MapStatsEntry *pMap = m_mapStats.findByFileName(mapFile);
+
+        if (pMap == nullptr)
+        {
+            continue;
+        }
+
+        const std::string baseName = mapScriptBaseName(pMap->fileName);
+        std::string resolvedPath;
+        const std::optional<std::string> ownSource = readFirstExistingText(assetFileSystem,
+            pMap->contentOwner.empty() ? buildLuaScriptPathCandidates(baseName, false)
+                                       : std::vector<std::string>{Engine::AssetFileSystem::privateModPath(
+                                             pMap->contentOwner, contentModMapFilePath(baseName + ".lua"))},
+            resolvedPath);
+        const std::optional<std::string> source = composeMapLuaSource(assetFileSystem, *pMap, ownSource, resolvedPath);
+        const std::vector<ModLuaChunk> chunks =
+            contentModMapScriptChunks(assetFileSystem, m_contentMods, pMap->fileName, pMap->contentOwner, readProblems);
+
+        if (!source && chunks.empty())
+        {
+            continue;
+        }
+
+        if (!source)
+        {
+            resolvedPath = baseName + ".lua";
+        }
+
+        std::string worldCommonPathOfMap;
+        const std::optional<std::string> worldCommon = readExistingTexts(assetFileSystem,
+            buildLuaWorldCommonPathCandidates(assetFileSystem, pMap->worldId,
+                worldSharedScriptPaths(assetFileSystem, pMap->worldId)),
+            worldCommonPathOfMap);
+        std::string error;
+        std::vector<std::string> modErrors;
+        const std::optional<ScriptedEventProgram> program = ScriptedEventProgram::loadFromLuaText(
+            prependLuaSupport(supportSource, worldCommon, source.value_or(std::string())), "@" + resolvedPath,
+            ScriptedEventScope::Map, chunks, error, modErrors);
+        addModErrors(modErrors, mapFile);
+
+        if (!program)
+        {
+            problems.push_back(mapFile + ": the map's script does not load with the mods' additions and scripts: "
+                + error);
+        }
+    }
+}
+
+bool GameDataLoader::contentModsTouch(const std::string &table) const
+{
+    return std::any_of(m_contentMods.begin(), m_contentMods.end(),
+        [&table](const ContentModManifest &mod)
+        {
+            return std::any_of(mod.tables.begin(), mod.tables.end(),
+                [&table](const ContentModTableEntry &entry) { return entry.table == table; });
+        });
+}
+
+bool GameDataLoader::applyContentModTable(
+    const ContentModTableDescriptor &descriptor,
+    std::vector<std::vector<std::string>> &rows)
+{
+    m_contentModProvenance.erase(descriptor.table);
+    const std::vector<ContentModTableContribution> contributions =
+        contentModTableContributions(m_contentMods, descriptor.table);
+
+    if (contributions.empty())
+    {
+        return true;
+    }
+
+    ContentModTableProvenance provenance;
+    std::vector<ContentModDiagnostic> diagnostics;
+
+    if (!composeContentModTable(descriptor, contributions, rows, provenance, diagnostics))
+    {
+        // Under this ruleset and these worlds the mods do not compose: the selection is refused whole.
+        for (const ContentModDiagnostic &diagnostic : diagnostics)
+        {
+            m_contentModProblems.push_back(diagnostic.text());
+            std::cerr << "Mods: " << diagnostic.text() << '\n';
+        }
+
+        return false;
+    }
+
+    m_contentModProvenance.emplace(descriptor.table, std::move(provenance));
+    return true;
+}
+
+bool GameDataLoader::applyContentModTables(const std::string &sourcePath, std::vector<std::vector<std::string>> &rows)
+{
+    // map_stats needs the worlds' map files (loadMapStats), and the routes are sections of house_rules.txt
+    // (applyContentModRouteSections).
+    for (const std::string &table : contentModTableNames())
+    {
+        const ContentModTableDescriptor *pDescriptor = findContentModTable(table);
+
+        if (pDescriptor == nullptr || pDescriptor->sourcePath != sourcePath || table == "map_stats"
+            || table.ends_with("_routes") || !contentModsTouch(table))
+        {
+            continue;
+        }
+
+        if (!applyContentModTable(*pDescriptor, rows))
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool GameDataLoader::applyContentModRouteSections(std::vector<std::vector<std::string>> &rows)
+{
+    // house_rules.txt is sections, each a title row ("Boats  Loc1 ...") and numbered rows; a route table is composed
+    // on its own section's rows and put back.
+    const std::array<std::pair<const char *, const char *>, 2> Sections = {{
+        {"boat_routes", "Boats"},
+        {"stable_routes", "Stables"},
+    }};
+
+    for (const auto &[table, title] : Sections)
+    {
+        if (!contentModsTouch(table))
+        {
+            continue;
+        }
+
+        const auto isTitle = [](const std::vector<std::string> &row)
+        {
+            return !row.empty() && !row[0].empty()
+                && !std::all_of(row[0].begin(), row[0].end(), [](unsigned char c) { return std::isdigit(c) != 0; });
+        };
+        const auto begin = std::find_if(rows.begin(), rows.end(),
+            [title](const std::vector<std::string> &row) { return !row.empty() && trimCopy(row[0]) == title; });
+
+        if (begin == rows.end())
+        {
+            m_contentModProblems.push_back(std::string(table) + ": house_rules.txt has no " + title + " section");
+            return false;
+        }
+
+        const auto end = std::find_if(std::next(begin), rows.end(), isTitle);
+        std::vector<std::vector<std::string>> section(begin, end);
+
+        if (!applyContentModTable(*findContentModTable(table), section) || section.size() != size_t(end - begin))
+        {
+            return false;
+        }
+
+        std::copy(section.begin(), section.end(), begin);
+    }
+
+    return true;
+}
+
+bool GameDataLoader::bindContentModMaps(const Engine::AssetFileSystem &assetFileSystem)
+{
+    const ContentModTableProvenance *pProvenance = contentModProvenance("map_stats");
+    // Each mod's new maps by the key of the row that must add them: world.<world>.map.<stem>.
+    std::map<std::pair<std::string, std::string>, const ContentModMapEntry *> newMaps;
+    std::vector<std::string> problems;
+
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        for (const ContentModMapEntry &map : mod.maps)
+        {
+            if (map.kind == ContentModMapKindNew)
+            {
+                const std::string key = "world." + map.world + ".map." + map.file.substr(0, map.file.size() - 4);
+                newMaps.emplace(std::pair(mod.id, key), &map);
+            }
+        }
+    }
+
+    // A row a mod added names a map that mod ships.
+    if (pProvenance != nullptr)
+    {
+        for (const ContentModRecordOrigin &record : pProvenance->records)
+        {
+            if (!newMaps.contains(std::pair(record.source.mod, record.key)))
+            {
+                problems.push_back(record.source.text() + ": map_stats " + record.key + " adds a map its mod does not "
+                    "ship: declare the map under maps: with kind new and put its file under maps/");
+            }
+        }
+    }
+
+    // A map a mod ships has its row from that mod, and reads its files from that mod's folder.
+    for (const auto &[modAndKey, pMap] : newMaps)
+    {
+        const ContentModRecordOrigin *pRecord = pProvenance != nullptr ? pProvenance->findRecord(modAndKey.second)
+                                                                       : nullptr;
+        const MapStatsEntry *pEntry = m_mapStats.findByFileName(pMap->file);
+
+        if (pRecord == nullptr || pRecord->source.mod != modAndKey.first || pEntry == nullptr
+            || normalizeWorldId(pEntry->worldId) != normalizeWorldId(pMap->world))
+        {
+            problems.push_back(modAndKey.first + ": its new map " + pMap->file + " of world " + pMap->world
+                + " has no row: append one to map_stats in the same mod, with world " + pMap->world);
+            continue;
+        }
+
+        m_mapStats.setContentOwner(pMap->file, modAndKey.first);
+    }
+
+    // A script bound to a map runs only there: a map the registry holds, of the game, of the mod or of a mod it
+    // requires (another mod's map is there only while that mod is on). checkContentModPrograms builds its program.
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        for (size_t index = 0; index < mod.scripts.size() && index < mod.scriptMaps.size(); ++index)
+        {
+            const std::string &mapFile = mod.scriptMaps[index];
+
+            if (mapFile.empty())
+            {
+                continue;
+            }
+
+            const MapStatsEntry *pMap = m_mapStats.findByFileName(mapFile);
+            const std::string where = mod.id + " " + mod.scripts[index] + ": ";
+
+            if (pMap == nullptr)
+            {
+                problems.push_back(where + "it runs on " + mapFile + ", which is no map the game knows (a mod's map "
+                    "needs that mod on and required)");
+            }
+            else if (!mod.reaches(pMap->contentOwner))
+            {
+                problems.push_back(where + "it runs on " + mapFile + ", a map of mod " + pMap->contentOwner
+                    + ": require that mod to run a script there");
+            }
+        }
+    }
+
+    // The additions to maps a mod does not own (ContentModMapAdditions.h): each to a map of the game or of a mod it
+    // requires, on its terrain or in a sector of it, each decoration one of the game's or a reachable mod's, each
+    // entrance to a map the registry holds (an indoor one at a point in a sector), and each entrance, chest and kill
+    // hook an event number of the reserved band, given in the order of the mods and of their additions
+    // (numberContentModMapAdditions).
+    m_contentMapAdditions.clear();
+    std::optional<DecorationTable> decorations;
+    // The mods' sounds, read once when an ambient_sound addition names one.
+    std::optional<std::vector<ContentModSound>> modSounds;
+    // The indoor maps' geometry the additions stand in or lead to, each read once (nullopt: it could not be read).
+    std::map<std::string, std::optional<IndoorMapData>> indoorMaps;
+    const auto indoorGeometry = [&assetFileSystem, &indoorMaps](const MapStatsEntry &entry) -> const IndoorMapData *
+    {
+        auto found = indoorMaps.find(entry.fileName);
+
+        if (found == indoorMaps.end())
+        {
+            const std::optional<std::string> path = MapAssetLoader::findMapFile(assetFileSystem, entry, entry.fileName);
+            const std::optional<std::vector<uint8_t>> bytes =
+                path ? assetFileSystem.readBinaryFile(*path) : std::nullopt;
+            found = indoorMaps.emplace(entry.fileName,
+                bytes ? IndoorMapDataLoader().loadFromBytes(*bytes) : std::nullopt).first;
+        }
+
+        return found->second ? &*found->second : nullptr;
+    };
+
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        for (const ContentModMapEntry &map : mod.maps)
+        {
+            if (map.kind != ContentModMapKindOverlay)
+            {
+                continue;
+            }
+
+            const std::string where = mod.id + " " + map.operationsPath;
+            std::string error;
+            std::optional<std::vector<ContentModMapAddition>> additions =
+                parseContentModMapAdditions(map.operationsText, error);
+
+            if (!additions)
+            {
+                problems.push_back(where + ": " + error);
+                continue;
+            }
+
+            const MapStatsEntry *pTarget = m_mapStats.findByFileName(map.file);
+            const bool required = pTarget != nullptr && std::any_of(mod.requirements.begin(), mod.requirements.end(),
+                [pTarget](const ContentModRequirement &requirement) { return requirement.id == pTarget->contentOwner; });
+
+            if (pTarget == nullptr || normalizeWorldId(pTarget->worldId) != normalizeWorldId(map.world))
+            {
+                problems.push_back(where + ": it adds to " + map.file + " of world " + map.world + ", which is no "
+                    "map the game knows");
+                continue;
+            }
+
+            if (pTarget->contentOwner == mod.id)
+            {
+                problems.push_back(where + ": " + map.file + " is the mod's own map: build what it adds into the map");
+                continue;
+            }
+
+            if (!pTarget->contentOwner.empty() && !required)
+            {
+                problems.push_back(where + ": " + map.file + " is a map of mod " + pTarget->contentOwner + ": require "
+                    "that mod to add to it");
+                continue;
+            }
+
+            // Additions are records of the map's scene file: a map without one (a mod's map built with a legacy
+            // companion only) would load without them.
+            if (!MapAssetLoader::hasSceneFile(assetFileSystem, *pTarget))
+            {
+                const std::string stem = map.file.substr(0, map.file.size() - 4);
+                problems.push_back(where + ": " + map.file + " has no scene file (" + stem + ".scene.yml), which "
+                    "holds what a map's additions are added to: nothing can be added to this map");
+                continue;
+            }
+
+            const IndoorMapData *pIndoorTarget = nullptr;
+
+            if (map.file.ends_with(".blv"))
+            {
+                pIndoorTarget = indoorGeometry(*pTarget);
+
+                if (pIndoorTarget == nullptr)
+                {
+                    problems.push_back(where + ": the geometry of " + map.file + " could not be read");
+                    continue;
+                }
+            }
+
+            if (!decorations)
+            {
+                if (!ensureDecorationRows(assetFileSystem))
+                {
+                    problems.push_back(where + ": the decoration table could not be read");
+                    continue;
+                }
+
+                decorations.emplace();
+                decorations->loadRows(*m_mapAssetLoadSharedCache.decorationRows);
+            }
+
+            ContentModMapAdditionSet set;
+            set.mod = mod.id;
+            set.map = map.file;
+
+            for (const ContentModMapAddition &addition : *additions)
+            {
+                const std::string line = where + ":" + std::to_string(addition.line) + ": ";
+
+                // Where it stands: on an outdoor map's terrain, in a sector of an indoor map.
+                if (pIndoorTarget != nullptr && !addition.hasZ)
+                {
+                    problems.push_back(line + "an addition to an indoor map gives its height: at is [x, y, z]");
+                }
+                else
+                {
+                    for (const std::array<int, 2> &point : contentModAdditionPoints(addition))
+                    {
+                        const std::string place = "[" + std::to_string(point[0]) + ", " + std::to_string(point[1])
+                            + (addition.hasZ ? ", " + std::to_string(addition.z) : std::string()) + "]";
+
+                        if (pIndoorTarget == nullptr
+                            && (std::abs(point[0]) > ContentModOutdoorTerrainLimit
+                                || std::abs(point[1]) > ContentModOutdoorTerrainLimit))
+                        {
+                            problems.push_back(line + place + " lies outside the terrain: an outdoor map's x and y "
+                                "are from -" + std::to_string(ContentModOutdoorTerrainLimit) + " to "
+                                + std::to_string(ContentModOutdoorTerrainLimit));
+                            break;
+                        }
+
+                        if (pIndoorTarget != nullptr
+                            && !MapAssetLoader::findContentModAdditionSector(
+                                *pIndoorTarget, point[0], point[1], addition.z))
+                        {
+                            problems.push_back(line + place + " lies in no sector of " + map.file + ": an indoor "
+                                "addition stands on a floor of the map");
+                            break;
+                        }
+                    }
+                }
+
+                const std::optional<uint16_t> decorationId = addition.decoration.empty() ? std::optional<uint16_t>(0)
+                    : decorations->findIdByInternalName(addition.decoration);
+
+                // A content mod's decoration: this mod's own or one of a mod it requires.
+                const ContentModTableProvenance *pDecorationOrigins = contentModProvenance("decorations");
+                const ContentModRecordOrigin *pOrigin = decorationId && pDecorationOrigins != nullptr
+                    ? pDecorationOrigins->findRecord("engine:decoration/" + std::to_string(*decorationId + 1))
+                    : nullptr;
+                const bool reachable = pOrigin == nullptr || pOrigin->source.mod == mod.id
+                    || std::any_of(mod.requirements.begin(), mod.requirements.end(),
+                        [pOrigin](const ContentModRequirement &requirement)
+                        {
+                            return requirement.id == pOrigin->source.mod;
+                        });
+
+                if (!decorationId)
+                {
+                    problems.push_back(line + "no decoration of the game is named '" + addition.decoration
+                        + "', nor one of the mod's or of a mod it requires");
+                }
+                else if (!reachable)
+                {
+                    problems.push_back(line + "decoration '" + addition.decoration + "' is mod "
+                        + pOrigin->source.mod + "'s: require that mod to place it");
+                }
+
+                // An ambient sound: one of the mod's sounds (or of a mod it requires), or one of the game's.
+                if (addition.kind == ContentModMapAdditionAmbientSound)
+                {
+                    if (!modSounds)
+                    {
+                        modSounds.emplace();
+                        loadContentModSounds(assetFileSystem, *modSounds);
+                    }
+
+                    const auto modSound = std::find_if(modSounds->begin(), modSounds->end(),
+                        [&addition](const ContentModSound &sound) { return sound.name == addition.sound; });
+                    const std::optional<std::string> owner =
+                        modSound != modSounds->end() ? std::optional<std::string>(modSound->mod) : std::nullopt;
+                    const std::string problem = contentModAmbientSoundProblem(addition.sound, owner,
+                        owner && mod.reaches(*owner), assetFileSystem.exists("audio/" + addition.sound + ".wav"));
+
+                    if (!problem.empty())
+                    {
+                        problems.push_back(line + problem);
+                    }
+                }
+
+                set.decorationIds.push_back(decorationId.value_or(0));
+                set.monsterIds.push_back(0);
+                set.actorMonsterIds.emplace_back();
+
+                const MapStatsEntry *pDestination =
+                    addition.travel ? m_mapStats.findByFileName(addition.travel->map) : nullptr;
+
+                if (addition.travel && pDestination == nullptr)
+                {
+                    problems.push_back(line + "the entrance leads to " + addition.travel->map + ", which is no map "
+                        "the game knows (a mod's map needs that mod on and required)");
+                }
+                else if (pDestination != nullptr && !mod.reaches(pDestination->contentOwner))
+                {
+                    // Another mod's map is there only while that mod is on, which `requires` alone makes sure of.
+                    problems.push_back(line + "the entrance leads to " + addition.travel->map + ", a map of mod "
+                        + pDestination->contentOwner + ": require that mod to lead there");
+                }
+                else if (pDestination != nullptr && addition.travel->map.ends_with(".blv"))
+                {
+                    // An indoor destination: a point on a floor of that map, where the party arrives.
+                    const ContentModMapTravel &travel = *addition.travel;
+                    const IndoorMapData *pDestinationGeometry = indoorGeometry(*pDestination);
+
+                    if (pDestinationGeometry == nullptr)
+                    {
+                        problems.push_back(line + "the geometry of " + travel.map + " could not be read");
+                    }
+                    else if (!MapAssetLoader::findContentModAdditionSector(
+                                 *pDestinationGeometry, travel.x, travel.y, travel.z))
+                    {
+                        problems.push_back(line + "the entrance leads to [" + std::to_string(travel.x) + ", "
+                            + std::to_string(travel.y) + ", " + std::to_string(travel.z) + "], which lies in no "
+                            "sector of " + travel.map);
+                    }
+                }
+            }
+
+            set.additions = std::move(*additions);
+            m_contentMapAdditions[map.file].push_back(std::move(set));
+        }
+    }
+
+    for (auto &[mapFile, sets] : m_contentMapAdditions)
+    {
+        for (const std::string &problem : numberContentModMapAdditions(sets))
+        {
+            problems.push_back(mapFile + ": " + problem);
+        }
+    }
+
+    const bool creditsComposed = loadContentKillCredits(problems);
+    const bool mediaComposed = bindContentModMedia(assetFileSystem, problems);
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return creditsComposed && mediaComposed && problems.empty();
+}
+
+bool GameDataLoader::bindContentModMedia(
+    const Engine::AssetFileSystem &assetFileSystem,
+    std::vector<std::string> &problems)
+{
+    m_contentModMusicPaths.clear();
+    m_contentModLoadingPictures.clear();
+
+    if (m_contentMods.empty())
+    {
+        return true;
+    }
+
+    const auto findMod = [this](const std::string &modId) -> const ContentModManifest *
+    {
+        const auto found = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+            [&modId](const ContentModManifest &mod) { return mod.id == modId; });
+        return found != m_contentMods.end() ? &*found : nullptr;
+    };
+    // A mod's file by its lower case path inside the mod, as the folder spells it; empty when it has none.
+    const auto modFile = [&assetFileSystem](const std::string &modId, const std::string &loweredPath)
+    {
+        for (const std::string &file : assetFileSystem.privateModFiles(modId))
+        {
+            if (toLowerCopy(file) == loweredPath)
+            {
+                return file;
+            }
+        }
+
+        return std::string();
+    };
+    bool composed = true;
+    // The mods' tracks: the owner of each number.
+    std::unordered_map<uint32_t, std::string> trackOwners;
+
+    if (const ContentModTableDescriptor *pDescriptor = findContentModTable("music");
+        pDescriptor != nullptr && contentModsTouch("music"))
+    {
+        std::vector<std::vector<std::string>> rows;
+        composed = applyContentModTable(*pDescriptor, rows) && composed;
+
+        for (const ContentModMusicTrack &track : contentModMusicTracks(rows, m_contentModProvenance["music"]))
+        {
+            const ContentModManifest *pMod = findMod(track.mod);
+            const ContentModIdRange *pRange = pMod != nullptr ? pMod->findIdRange("music") : nullptr;
+            const std::string file = modFile(track.mod, contentModMusicFile(track.name));
+            const bool gameTrack = assetFileSystem.exists("Music/" + std::to_string(track.track) + ".mp3");
+            const std::string problem = contentModMusicProblem(pRange, track, !file.empty(), gameTrack);
+
+            if (!problem.empty())
+            {
+                problems.push_back(track.where + ": " + problem);
+                continue;
+            }
+
+            trackOwners[track.track] = track.mod;
+            m_contentModMusicPaths[static_cast<int>(track.track)] =
+                Engine::AssetFileSystem::privateModPath(track.mod, file);
+        }
+    }
+
+    // Each map that plays a mod's track is one of that mod's own maps, or of a mod that requires it.
+    for (const MapStatsEntry &entry : m_mapStats.getEntries())
+    {
+        if (entry.redbookTrack < static_cast<int>(ContentModMusicFirstTrack))
+        {
+            continue;
+        }
+
+        const uint32_t track = static_cast<uint32_t>(entry.redbookTrack);
+        const auto owner = trackOwners.find(track);
+        const std::string trackOwner = owner != trackOwners.end() ? owner->second : std::string();
+        const ContentModManifest *pMapMod = findMod(entry.contentOwner);
+        const bool mayUse = pMapMod != nullptr && (trackOwner == pMapMod->id || pMapMod->requiresMod(trackOwner));
+        const std::string problem =
+            contentModMapMusicProblem(entry.fileName, entry.contentOwner, track, trackOwner, mayUse);
+
+        if (!problem.empty())
+        {
+            problems.push_back(problem);
+        }
+    }
+
+    if (const ContentModTableDescriptor *pDescriptor = findContentModTable("loading_pictures");
+        pDescriptor != nullptr && contentModsTouch("loading_pictures"))
+    {
+        std::vector<std::vector<std::string>> rows;
+        composed = applyContentModTable(*pDescriptor, rows) && composed;
+        Engine::DirectoryAssetPathCache directories;
+        Engine::AssetPathLookupCache paths;
+
+        for (const ContentModLoadingPicture &picture :
+            Game::contentModLoadingPictures(rows, m_contentModProvenance["loading_pictures"]))
+        {
+            const std::string where = picture.where + ": loading_pictures " + picture.map + ": ";
+            const MapStatsEntry *pMap = m_mapStats.findByFileName(picture.map);
+
+            if (pMap == nullptr || pMap->contentOwner != picture.mod)
+            {
+                problems.push_back(where + "the map is not one of the mod's own new maps (maps: kind new)");
+                continue;
+            }
+
+            // As the loading screen finds it: the cooked page first, else the PNG.
+            const std::optional<std::string> found =
+                Engine::findCookedOrImageAssetPath(assetFileSystem, "Data/icons", picture.picture, directories, paths);
+            std::optional<std::string> iconOwner;
+
+            if (found)
+            {
+                const std::string prefix = found->starts_with("/") ? "/@mods/" : "@mods/";
+                const size_t end = found->find('/', prefix.size());
+                iconOwner = found->starts_with(prefix) && end != std::string::npos
+                    ? found->substr(prefix.size(), end - prefix.size()) : std::string();
+            }
+
+            const std::string problem = contentModPictureProblem(picture.mod, picture.picture, iconOwner);
+            std::vector<std::string> &pictures = m_contentModLoadingPictures[picture.map];
+
+            if (!problem.empty())
+            {
+                problems.push_back(where + problem);
+            }
+            else if (pictures.size() >= ContentModLoadingPicturesPerMap)
+            {
+                problems.push_back(where + "a map has at most " + std::to_string(ContentModLoadingPicturesPerMap)
+                    + " loading pictures");
+            }
+            else
+            {
+                pictures.push_back(picture.picture);
+            }
+        }
+    }
+
+    return composed;
+}
+
 const RulesetDefinition &GameDataLoader::activeRuleset() const
 {
     return m_activeRuleset;
@@ -1306,9 +3670,11 @@ bool GameDataLoader::ensureActorModelManifest(const Engine::AssetFileSystem &ass
     }
     std::shared_ptr<ActorModelManifest> pManifest = std::make_shared<ActorModelManifest>();
     std::string error;
+    const std::vector<ActorModelManifest::ModBindings> modBindings = contentModActorModelBindings(
+        m_contentMods, contentModProvenance("monster_descriptors"), m_monsterTable);
     const bool loaded = Engine::runPumped(progressPump, [&]()
     {
-        return pManifest->load(assetFileSystem, paths, activePath, m_monsterTable, error);
+        return pManifest->load(assetFileSystem, paths, activePath, m_monsterTable, error, modBindings);
     });
     if (!loaded)
     {
@@ -1362,6 +3728,8 @@ bool GameDataLoader::loadInternal(
     m_scriptBitmapDirectoryAssetPathsByPath.clear();
     m_scriptBitmapPathByKey.clear();
     m_scriptBitmapPixelsByKey.clear();
+    m_contentModProvenance.clear();
+    m_contentModProblems.clear();
 
     if (!loadLayers(assetFileSystem) || !loadClassRegistry(assetFileSystem))
     {
@@ -1373,7 +3741,7 @@ bool GameDataLoader::loadInternal(
         return false;
     }
 
-    if (!loadMonsterTable(assetFileSystem))
+    if (!loadMonsterTable(assetFileSystem) || !checkContentMapActors())
     {
         return false;
     }
@@ -1393,7 +3761,9 @@ bool GameDataLoader::loadInternal(
         return false;
     }
 
-    if (!loadItemTable(assetFileSystem))
+    // The mods' monsters are checked against the projectiles, the items their drops name and the maps' encounters;
+    // the items of their map additions against the items and objects.
+    if (!loadItemTable(assetFileSystem) || !checkContentModMonsters(assetFileSystem) || !checkContentMapItems())
     {
         return false;
     }
@@ -1488,7 +3858,7 @@ bool GameDataLoader::loadInternal(
         return false;
     }
 
-    if (!loadNpcDialogTable(assetFileSystem))
+    if (!loadNpcDialogTable(assetFileSystem) || !loadContentModHandIns())
     {
         return false;
     }
@@ -1503,14 +3873,15 @@ bool GameDataLoader::loadInternal(
         return false;
     }
 
-    if (!loadCharacterDollTable(assetFileSystem))
+    if (!loadCharacterDollTable(assetFileSystem) || !checkContentModCharacters(assetFileSystem))
     {
         return false;
     }
 
     m_npcDialogTable.resolveSpecialTopics(m_rosterTable);
 
-    if (!loadMergedBaseTables(assetFileSystem))
+    if (!loadMergedBaseTables(assetFileSystem) || !checkContentBolsterMaps(assetFileSystem)
+        || !checkContentModHouses() || !checkContentModAttachments(assetFileSystem) || !checkContentModReferences())
     {
         return false;
     }
@@ -1518,6 +3889,23 @@ bool GameDataLoader::loadInternal(
     if (!applyMergedRuntimeTables())
     {
         return false;
+    }
+
+    // The content mods under MAW, once the items, houses, routes and maps are known.
+    if (m_mawMapLevels && m_mawItemData)
+    {
+        std::vector<std::string> problems;
+
+        if (!applyContentModMaw(assetFileSystem, *m_mawMapLevels, *m_mawItemData, problems))
+        {
+            for (const std::string &problem : problems)
+            {
+                m_contentModProblems.push_back(problem);
+                std::cerr << "Mods: " << problem << '\n';
+            }
+
+            return false;
+        }
     }
 
     // The mounted worlds' map edges that lead to more than one map (tableContributions `edge_spans`, mode append).
@@ -1721,6 +4109,11 @@ size_t GameDataLoader::lastReleasedMapRenderSourcePixelBytes() const
 const MapStats &GameDataLoader::getMapStats() const
 {
     return m_mapStats;
+}
+
+const MapRegistry &GameDataLoader::getMapRegistry() const
+{
+    return m_mapRegistry;
 }
 
 const MonsterTable &GameDataLoader::getMonsterTable() const
@@ -2457,7 +4850,10 @@ const MergedContinentSettingEntry *GameDataLoader::findMergedContinentSettingsFo
 
     if (pBolsterMap == nullptr || pBolsterMap->continent == 0)
     {
-        return nullptr;
+        // A mod's new map without a row of its own is on its world's continent (checkContentBolsterMaps).
+        const auto derived = m_contentMapWorldContinents.find(static_cast<uint32_t>(map.id));
+        return derived != m_contentMapWorldContinents.end() ? m_mergedContinentSettingTable.findById(derived->second)
+                                                           : nullptr;
     }
 
     return m_mergedContinentSettingTable.findById(pBolsterMap->continent);
@@ -2625,8 +5021,7 @@ bool GameDataLoader::loadMapStats(const Engine::AssetFileSystem &assetFileSystem
     constexpr size_t MapStatsWorldIdColumn = 34;
 
     if (!applyActiveRulesetTable(assetFileSystem, mapStatsPath, rows)
-        || !appendWorldTableRows(assetFileSystem, "map_stats", MapStatsIdColumn, rows, MapStatsWorldIdColumn)
-        || !m_mapStats.loadFromRows(rows, DefaultWorldId))
+        || !appendWorldTableRows(assetFileSystem, "map_stats", MapStatsIdColumn, rows, MapStatsWorldIdColumn))
     {
         return false;
     }
@@ -2641,7 +5036,19 @@ bool GameDataLoader::loadMapStats(const Engine::AssetFileSystem &assetFileSystem
         }
     }
 
-    if (!m_mapStats.applyWorldOwnership(worldMapFiles))
+    // The content mods' maps and map fields, on the rows as the ruleset, the layers and the worlds left them: the
+    // typed reader below sees the result once. Their keys name a map as the registry will (its world by ownership).
+    if (contentModsTouch("map_stats") && !applyContentModTable(mapStatsModTable(worldMapFiles), rows))
+    {
+        return false;
+    }
+
+    if (!m_mapStats.loadFromRows(rows, DefaultWorldId))
+    {
+        return false;
+    }
+
+    if (!m_mapStats.applyWorldOwnership(worldMapFiles) || !bindContentModMaps(assetFileSystem))
     {
         return false;
     }
@@ -2694,6 +5101,222 @@ bool GameDataLoader::loadMapStats(const Engine::AssetFileSystem &assetFileSystem
 
     m_mapRegistry.initialize(m_mapStats.getEntries());
     return true;
+}
+
+bool GameDataLoader::loadPlacedMonsterNames(const Engine::AssetFileSystem &assetFileSystem)
+{
+    std::vector<std::vector<std::string>> placedMonsterRows;
+    const std::string placeMonPath = engineEnglishDataTablePath("place_mon.txt");
+
+    // A world adds its placed monsters' own names (the `place_mon` contribution, id domain `placed_monster_names`),
+    // then the content mods theirs, on the rows as the ruleset and the worlds left them.
+    if (!loadTextTableRows(assetFileSystem, placeMonPath, placedMonsterRows)
+        || !appendWorldTableRows(assetFileSystem, "place_mon", 0, placedMonsterRows)
+        || (contentModsTouch("placed_monster_names")
+            && !applyContentModTable(placedMonsterNamesModTable(), placedMonsterRows)))
+    {
+        return false;
+    }
+
+    if (!m_monsterTable.loadUniqueNamesFromRows(placedMonsterRows))
+    {
+        std::cerr << "Failed to parse placed monster names: " << placeMonPath << '\n';
+        return false;
+    }
+
+    return true;
+}
+
+bool GameDataLoader::loadContentModTables(const Engine::AssetFileSystem &assetFileSystem)
+{
+    // Every table a content mod can contribute to, through the function that loads it in play. A table none of the
+    // mods touches is not read.
+    // A mod that ships or adds to a map, or has a script bound to one, is checked against the registry too
+    // (bindContentModMaps), and each map's program with every mod's script for it (checkContentModPrograms).
+    const bool touchesMaps = std::any_of(m_contentMods.begin(), m_contentMods.end(),
+        [](const ContentModManifest &mod)
+        {
+            return !mod.maps.empty() || std::any_of(mod.scriptMaps.begin(), mod.scriptMaps.end(),
+                [](const std::string &map) { return !map.empty(); });
+        });
+    const auto touchesAny = [this](std::initializer_list<const char *> tables)
+    {
+        return std::any_of(tables.begin(), tables.end(), [this](const char *pTable) { return contentModsTouch(pTable); });
+    };
+
+    // Their decorations and decoration models (the decoration rows of the map loads) and their sounds (the sound
+    // catalog's) stand apart from the other tables.
+    const bool touchesDecorations = contentModsTouch("decorations")
+        || std::any_of(m_contentMods.begin(), m_contentMods.end(), [](const ContentModManifest &mod)
+            {
+                return mod.findBinding("decoration_models") != nullptr
+                    || mod.findBinding("indoor_decoration_models") != nullptr;
+            });
+    std::vector<ContentModSound> sounds;
+
+    if ((touchesDecorations
+            && !(ensureDecorationRows(assetFileSystem) && checkContentModDecorationModels(assetFileSystem)))
+        || !loadContentModSounds(assetFileSystem, sounds))
+    {
+        return false;
+    }
+
+    // The quest, dialogue, house, item and route tables are read in play after tables they check against (vendor
+    // stock against items, routes against houses): a mod that touches one is checked by the whole load of play.
+    // Once they are loaded, no map's own script may hold an event the game gives the mods there.
+    // So are the monster tables and bindings (their drops name items, their models load).
+    const bool touchesMonsters = std::any_of(m_contentMods.begin(), m_contentMods.end(),
+        [](const ContentModManifest &mod)
+        {
+            return std::any_of(mod.bindings.begin(), mod.bindings.end(), [](const ContentModBinding &binding)
+                {
+                    return binding.kind == "actor_models" || binding.kind == "actor_sounds"
+                        || binding.kind == "relations" || binding.kind == "modifiers" || binding.kind == "shields"
+                        || binding.kind == "maw_items" || binding.kind == "maw_balance"
+                        || binding.kind == "item_models";
+                });
+        });
+    // What the mods add to maps, by kind: chests and items name items, which the whole load checks.
+    const auto addsAny = [this](std::initializer_list<const char *> kinds)
+    {
+        return std::any_of(m_contentMapAdditions.begin(), m_contentMapAdditions.end(), [kinds](const auto &entry)
+            {
+                return std::any_of(entry.second.begin(), entry.second.end(),
+                    [kinds](const ContentModMapAdditionSet &set)
+                    {
+                        return std::any_of(set.additions.begin(), set.additions.end(),
+                            [kinds](const ContentModMapAddition &addition)
+                            {
+                                return std::any_of(kinds.begin(), kinds.end(),
+                                    [&addition](const char *pKind) { return addition.kind == pKind; });
+                            });
+                    });
+            });
+    };
+
+    // Their items and MAW files are checked under MAW too, whichever ruleset this is (checkContentModMaw).
+    const auto loadWhole = [this, &assetFileSystem]()
+    {
+        return loadCommonForGameplay(assetFileSystem) && checkContentMapEvents(assetFileSystem)
+            && checkContentModActorModels(assetFileSystem) && checkContentModMaw(assetFileSystem);
+    };
+
+    if (touchesMonsters || touchesAny({"quests", "npcs", "npc_topics", "npc_texts", "houses", "items",
+            "item_effects", "transport_locations", "hand_ins", "bolster_maps", "boat_routes", "stable_routes",
+            "monster_stats", "monster_descriptors", "monster_drops", "character_data", "roster"}))
+    {
+        return loadWhole();
+    }
+
+    if (!((!(touchesMaps || touchesAny({"map_stats", "kill_credits", "music", "loading_pictures"}))
+                || loadMapStats(assetFileSystem))
+            && (!contentModsTouch("placed_monster_names") || loadPlacedMonsterNames(assetFileSystem))))
+    {
+        return false;
+    }
+
+    // A new map of a mod is on its world's continent when no mod gives it a row (a mod that does takes the whole load
+    // above): checkContentBolsterMaps finds it in the game's tables, which the whole load reads.
+    if (std::any_of(m_mapStats.getEntries().begin(), m_mapStats.getEntries().end(),
+            [](const MapStatsEntry &map) { return !map.contentOwner.empty(); }))
+    {
+        return loadWhole();
+    }
+
+    // The map additions are known once the map registry is read (bindContentModMaps): chests and items name items,
+    // which the whole load checks (checkContentMapItems).
+    if (addsAny({ContentModMapAdditionChest, ContentModMapAdditionItem}))
+    {
+        return loadWhole();
+    }
+
+    // Actors and spawns added to maps name their monsters, which only the monster table knows. So do the encounters of
+    // the mods' map rows (checkContentModMonsters).
+    const bool needsMonsters =
+        addsAny({ContentModMapAdditionActor, ContentModMapAdditionSpawn}) || contentModsTouch("map_stats");
+    return (!needsMonsters
+               || (loadMonsterTable(assetFileSystem) && checkContentMapActors()
+                   && checkContentModMonsters(assetFileSystem)))
+        && checkContentMapEvents(assetFileSystem);
+}
+
+bool GameDataLoader::activateContentMods(
+    Engine::AssetFileSystem &assetFileSystem,
+    NamedModCatalog &catalog,
+    std::vector<SkyLibraryModText> &skyTexts,
+    std::string &refusal)
+{
+    skyTexts.clear();
+    refusal.clear();
+    setNamedMods(catalog.mountedManifests());
+    setContentMods(catalog.contentManifests());
+    std::vector<std::string> problems;
+    std::optional<std::vector<SkyLibraryModText>> texts;
+
+    if (preflightContentMods(assetFileSystem, m_activeRuleset, m_activeScenario, problems))
+    {
+        std::string skyProblem;
+        texts = readContentModSkyTexts(assetFileSystem, m_contentMods, skyProblem);
+
+        if (!texts)
+        {
+            problems.push_back(skyProblem);
+        }
+    }
+
+    if (texts)
+    {
+        skyTexts = std::move(*texts);
+        return true;
+    }
+
+    refusal = problems.empty() ? std::string("the mods' tables failed to load") : problems.front();
+    refuseContentModSelection(catalog, refusal);
+    std::cerr << "Mods: no content mod is on: " << refusal << '\n';
+    setContentMods({});
+    return assetFileSystem.setPrivateMods({});
+}
+
+bool GameDataLoader::preflightContentMods(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const RulesetDefinition &ruleset,
+    AdventureScenario scenario,
+    std::vector<std::string> &problems) const
+{
+    if (m_contentMods.empty())
+    {
+        return true;
+    }
+
+    // A loader of its own with this one's selection: what it loads is thrown away with it. Its selection is set
+    // field by field, because setActiveRuleset also renames the skills of the running game.
+    const std::unique_ptr<GameDataLoader> pCandidate = std::make_unique<GameDataLoader>();
+    pCandidate->m_activeWorldId = m_activeWorldId;
+    pCandidate->m_namedMods = m_namedMods;
+    pCandidate->m_contentMods = m_contentMods;
+    pCandidate->m_activeRuleset = ruleset;
+    pCandidate->m_activeScenario = scenario;
+
+    if (!pCandidate->loadLayers(assetFileSystem))
+    {
+        problems.push_back("the layers of " + ruleset.name + " could not be loaded");
+        return false;
+    }
+
+    if (pCandidate->loadContentModTables(assetFileSystem))
+    {
+        return true;
+    }
+
+    problems.insert(problems.end(), pCandidate->m_contentModProblems.begin(),
+        pCandidate->m_contentModProblems.end());
+
+    if (pCandidate->m_contentModProblems.empty())
+    {
+        problems.push_back("a table the mods contribute to could not be read under " + ruleset.name);
+    }
+
+    return false;
 }
 
 bool GameDataLoader::loadMonsterTable(const Engine::AssetFileSystem &assetFileSystem)
@@ -2789,8 +5412,11 @@ bool GameDataLoader::loadMonsterTable(const Engine::AssetFileSystem &assetFileSy
     std::vector<std::vector<std::string>> monsterDataRows;
     std::vector<std::vector<std::string>> monsterDescriptorRows;
 
+    // The content mods' monsters after the worlds' (monster_stats, monster_descriptors; checkContentModMonsters).
     if (!composeMonsterRows("monster_data", baseMonsterDataRows, monsterDataRows)
-        || !composeMonsterRows("monster_descriptors", baseMonsterDescriptorRows, monsterDescriptorRows))
+        || !composeMonsterRows("monster_descriptors", baseMonsterDescriptorRows, monsterDescriptorRows)
+        || !applyContentModTables(monsterDataPath, monsterDataRows)
+        || !applyContentModTables(monsterDescriptorPath, monsterDescriptorRows))
     {
         return false;
     }
@@ -2817,7 +5443,8 @@ bool GameDataLoader::loadMonsterTable(const Engine::AssetFileSystem &assetFileSy
 
     const std::string monsterDeathDropPath = dataTablePath("monster_death_drops.txt");
 
-    if (!loadTextTableRows(assetFileSystem, monsterDeathDropPath, monsterDeathDropRows))
+    if (!loadTextTableRows(assetFileSystem, monsterDeathDropPath, monsterDeathDropRows)
+        || !applyContentModTables(monsterDeathDropPath, monsterDeathDropRows))
     {
         return false;
     }
@@ -2828,20 +5455,8 @@ bool GameDataLoader::loadMonsterTable(const Engine::AssetFileSystem &assetFileSy
         return false;
     }
 
-    std::vector<std::vector<std::string>> placedMonsterRows;
-
-    const std::string placeMonPath = engineEnglishDataTablePath("place_mon.txt");
-
-    // A world adds its placed monsters' own names (the `place_mon` contribution, id domain `placed_monster_names`).
-    if (!loadTextTableRows(assetFileSystem, placeMonPath, placedMonsterRows)
-        || !appendWorldTableRows(assetFileSystem, "place_mon", 0, placedMonsterRows))
+    if (!loadPlacedMonsterNames(assetFileSystem))
     {
-        return false;
-    }
-
-    if (!m_monsterTable.loadUniqueNamesFromRows(placedMonsterRows))
-    {
-        std::cerr << "Failed to parse placed monster names: " << placeMonPath << '\n';
         return false;
     }
 
@@ -2867,12 +5482,20 @@ bool GameDataLoader::loadMonsterTable(const Engine::AssetFileSystem &assetFileSy
     m_monsterTable.shields().clear();
     m_monsterTable.modifiers().clear();
 
+    // One add-on file (kind relations, shields or modifiers) of a package whose monsters are [begin, end].
+    const auto loadAddOn = [&](const std::string &kind, const std::string &text, const std::string &owner,
+                               uint32_t begin, uint32_t end, std::string &addOnError)
+    {
+        return kind == "relations" ? m_monsterTable.relationAddOns().loadWorldYaml(text, owner, begin, end, addOnError)
+            : kind == "shields"    ? m_monsterTable.shields().loadWorldYaml(text, owner, begin, end, addOnError)
+                                   : m_monsterTable.modifiers().loadWorldYaml(text, owner, begin, end, addOnError);
+    };
     const auto loadAddOns = [&](const std::string &root, const std::string &owner,
                                 const ContentIdRangeDefinition *pMonsterRange)
     {
-        for (const char *pFileName : {"relations.yml", "shields.yml", "modifiers.yml"})
+        for (const char *pKind : {"relations", "shields", "modifiers"})
         {
-            const std::string addOnPath = root + pFileName;
+            const std::string addOnPath = root + pKind + ".yml";
 
             if (!assetFileSystem.exists(addOnPath))
             {
@@ -2888,17 +5511,7 @@ bool GameDataLoader::loadMonsterTable(const Engine::AssetFileSystem &assetFileSy
                 return false;
             }
 
-            const std::string fileName = pFileName;
-            const bool loaded = fileName == "relations.yml"
-                ? m_monsterTable.relationAddOns().loadWorldYaml(
-                    *text, owner, pMonsterRange->begin, pMonsterRange->end, addOnError)
-                : fileName == "shields.yml"
-                ? m_monsterTable.shields().loadWorldYaml(
-                    *text, owner, pMonsterRange->begin, pMonsterRange->end, addOnError)
-                : m_monsterTable.modifiers().loadWorldYaml(
-                    *text, owner, pMonsterRange->begin, pMonsterRange->end, addOnError);
-
-            if (!loaded)
+            if (!loadAddOn(pKind, *text, owner, pMonsterRange->begin, pMonsterRange->end, addOnError))
             {
                 std::cerr << "Failed to load " << addOnError << '\n';
                 return false;
@@ -2930,6 +5543,51 @@ bool GameDataLoader::loadMonsterTable(const Engine::AssetFileSystem &assetFileSy
         }
     }
 
+    // The content mods' add-ons (bindings relations, shields, modifiers), over the mod's own monsters range.
+    std::vector<std::string> addOnProblems;
+
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        for (const ContentModBinding &binding : mod.bindings)
+        {
+            if (binding.kind != "relations" && binding.kind != "shields" && binding.kind != "modifiers")
+            {
+                continue;
+            }
+
+            const ContentModIdRange *pRange = mod.findIdRange("monsters");
+            const std::optional<std::string> text =
+                assetFileSystem.readTextFile(Engine::AssetFileSystem::privateModPath(mod.id, binding.path));
+            std::string addOnError;
+
+            if (pRange == nullptr)
+            {
+                addOnProblems.push_back(mod.id + " " + binding.path + ": " + binding.kind + " name the mod's own "
+                    "monsters, which need idRanges monsters");
+            }
+            else if (!text)
+            {
+                addOnProblems.push_back(mod.id + " " + binding.path + ": the " + binding.kind + " file could not be "
+                    "read");
+            }
+            else if (!loadAddOn(binding.kind, *text, mod.id, pRange->begin, pRange->end, addOnError))
+            {
+                addOnProblems.push_back(mod.id + " " + binding.path + ": " + addOnError);
+            }
+        }
+    }
+
+    for (const std::string &problem : addOnProblems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    if (!addOnProblems.empty())
+    {
+        return false;
+    }
+
     std::vector<std::vector<std::string>> meleeHitMaterialRows;
     const std::string meleeHitMaterialPath = engineDataTablePath("melee_hit_materials.txt");
 
@@ -2953,7 +5611,8 @@ bool GameDataLoader::loadHouseTable(const Engine::AssetFileSystem &assetFileSyst
     const std::string sourcePath = dataTablePath("house_data.txt");
 
     if (!loadTextTableRows(assetFileSystem, sourcePath, rows)
-        || !appendWorldTableRows(assetFileSystem, "house_data", 0, rows))
+        || !appendWorldTableRows(assetFileSystem, "house_data", 0, rows)
+        || !applyContentModTables(sourcePath, rows))
     {
         return false;
     }
@@ -3200,7 +5859,8 @@ bool GameDataLoader::loadNpcDialogTable(const Engine::AssetFileSystem &assetFile
             assetFileSystem,
             {engineDataTablePath("npc_topic_text.txt")},
             textRows)
-        || !appendWorldTableRows(assetFileSystem, "npc_topic_text", 0, textRows))
+        || !appendWorldTableRows(assetFileSystem, "npc_topic_text", 0, textRows)
+        || !applyContentModTables(engineDataTablePath("npc_topic_text.txt"), textRows))
     {
         return false;
     }
@@ -3211,7 +5871,8 @@ bool GameDataLoader::loadNpcDialogTable(const Engine::AssetFileSystem &assetFile
             assetFileSystem,
             {engineDataTablePath("npc_topic.txt")},
             topicRows)
-        || !appendWorldTableRows(assetFileSystem, "npc_topic", 0, topicRows))
+        || !appendWorldTableRows(assetFileSystem, "npc_topic", 0, topicRows)
+        || !applyContentModTables(engineDataTablePath("npc_topic.txt"), topicRows))
     {
         return false;
     }
@@ -3222,7 +5883,8 @@ bool GameDataLoader::loadNpcDialogTable(const Engine::AssetFileSystem &assetFile
             assetFileSystem,
             {engineDataTablePath("npc.txt")},
             npcRows)
-        || !appendWorldTableRows(assetFileSystem, "npc", 0, npcRows))
+        || !appendWorldTableRows(assetFileSystem, "npc", 0, npcRows)
+        || !applyContentModTables(engineDataTablePath("npc.txt"), npcRows))
     {
         return false;
     }
@@ -3713,7 +6375,8 @@ bool GameDataLoader::loadJournalTables(const Engine::AssetFileSystem &assetFileS
         }
     }
 
-    if (!appendWorldTableRows(assetFileSystem, "quests", 0, questRows))
+    if (!appendWorldTableRows(assetFileSystem, "quests", 0, questRows)
+        || !applyContentModTables(engineEnglishDataTablePath("quests.txt"), questRows))
     {
         return false;
     }
@@ -3859,10 +6522,13 @@ bool GameDataLoader::loadRosterTable(const Engine::AssetFileSystem &assetFileSys
     const std::string rosterPath = engineDataTablePath("roster.txt");
 
     if (!loadTextTableRows(assetFileSystem, rosterPath, rows)
-        || !appendWorldTableRows(assetFileSystem, "roster", 0, rows))
+        || !appendWorldTableRows(assetFileSystem, "roster", 0, rows) || !applyContentModTables(rosterPath, rows))
     {
         return false;
     }
+
+    // The mods' adventurers are checked against their portraits (checkContentModCharacters).
+    m_contentRosterRows = contentModsTouch("roster") ? rows : std::vector<std::vector<std::string>>();
 
     if (!m_rosterTable.loadFromRows(rows, &m_classSkillTable))
     {
@@ -3884,6 +6550,15 @@ bool GameDataLoader::loadCharacterDollTable(const Engine::AssetFileSystem &asset
         std::cerr << "Failed to read character doll table: " << characterDataPath << '\n';
         return false;
     }
+
+    if (!applyContentModTables(characterDataPath, characterRows))
+    {
+        return false;
+    }
+
+    // The mods' portraits are checked against the game's rows (checkContentModCharacters).
+    m_contentCharacterRows =
+        contentModsTouch("character_data") ? characterRows : std::vector<std::vector<std::string>>();
 
     std::vector<std::vector<std::string>> dollTypeRows;
 
@@ -4183,7 +6858,8 @@ bool GameDataLoader::loadMergedBaseTables(const Engine::AssetFileSystem &assetFi
                 return false;
             }
 
-            if (!appendWorldTableRows(assetFileSystem, pContributionName, contributionIdColumn, rows))
+            if (!appendWorldTableRows(assetFileSystem, pContributionName, contributionIdColumn, rows)
+                || !applyContentModTables(tablePath, rows))
             {
                 return false;
             }
@@ -4648,10 +7324,32 @@ bool GameDataLoader::loadMergedBaseTables(const Engine::AssetFileSystem &assetFi
             "house_exits",
             m_mergedHouseExitTable,
             "House exits.txt")
-        && loadBaseTable(
-            "house_rules.txt",
-            m_mergedHouseRuleTable,
-            "House rules.txt")
+        && [&]() -> bool
+            {
+                // The routes content mods attach to boats and stables go into their sections first.
+                const std::string tablePath = engineDataTablePath("house_rules.txt");
+                std::vector<std::vector<std::string>> rows;
+
+                if (!loadTextTableRows(assetFileSystem, tablePath, rows))
+                {
+                    std::cerr << "Failed to read merged base table: " << tablePath << '\n';
+                    return false;
+                }
+
+                // A refused attachment has logged its own reason.
+                if (!applyContentModRouteSections(rows))
+                {
+                    return false;
+                }
+
+                if (!m_mergedHouseRuleTable.loadFromRows(rows))
+                {
+                    std::cerr << "Failed to parse merged base table: House rules.txt\n";
+                    return false;
+                }
+
+                return true;
+            }()
         && appendWorldHouseRuleRows(assetFileSystem)
         && loadBaseTable(
             "english/mm7_history.txt",
@@ -4686,29 +7384,11 @@ bool GameDataLoader::loadMergedBaseTables(const Engine::AssetFileSystem &assetFi
         && loadRulesetData(assetFileSystem);
 }
 
-bool GameDataLoader::loadRulesetData(const Engine::AssetFileSystem &assetFileSystem)
+bool GameDataLoader::loadMawMapAndItemData(const Engine::AssetFileSystem &assetFileSystem, MawMapLevels &mapLevels,
+    MawItemData &itemData)
 {
-    m_mawMapLevels.reset();
-    m_mawItemData.reset();
-    m_mawPromotionData.reset();
-    m_mawCraftingData.reset();
-    m_mawDimensionData.reset();
-    m_mawTextData.reset();
-    m_npcDialogTable.setExtraHouses({});
-
-    if (m_pMm9RudeDialogueTable)
-    {
-        m_pMm9RudeDialogueTable->clearRulesetRows();
-    }
-
-    if (m_activeRuleset.id != MawRulesetId)
-    {
-        return true;
-    }
-
-    const std::string path = rulesetPackageRoot(m_activeRuleset.id) + "data/map_levels.yml";
+    const std::string path = rulesetPackageRoot(MawRulesetId) + "data/map_levels.yml";
     const std::optional<std::string> text = assetFileSystem.readTextFile(path);
-    MawMapLevels mapLevels;
     std::string error;
 
     if (!text || !mapLevels.loadFromYaml(*text, error))
@@ -4717,9 +7397,8 @@ bool GameDataLoader::loadRulesetData(const Engine::AssetFileSystem &assetFileSys
         return false;
     }
 
-    const std::string itemPath = rulesetPackageRoot(m_activeRuleset.id) + "data/items.yml";
+    const std::string itemPath = rulesetPackageRoot(MawRulesetId) + "data/items.yml";
     const std::optional<std::string> itemText = assetFileSystem.readTextFile(itemPath);
-    MawItemData itemData;
 
     if (!itemText || !itemData.loadFromYaml(*itemText, error))
     {
@@ -4739,7 +7418,7 @@ bool GameDataLoader::loadRulesetData(const Engine::AssetFileSystem &assetFileSys
 
     for (const WorldManifest &manifest : mountedWorlds)
     {
-        const std::string worldRoot = rulesetPackageRoot(m_activeRuleset.id) + "worlds/" + manifest.id + "/";
+        const std::string worldRoot = rulesetPackageRoot(MawRulesetId) + "worlds/" + manifest.id + "/";
 
         if (const std::optional<std::string> balanceText = assetFileSystem.readTextFile(worldRoot + "balance.yml");
             balanceText && !mapLevels.loadWorldBalance(*balanceText, error))
@@ -4778,7 +7457,388 @@ bool GameDataLoader::loadRulesetData(const Engine::AssetFileSystem &assetFileSys
         }
     }
 
-    if (!loadRulesetMm9DialogueRows(assetFileSystem))
+    return true;
+}
+
+namespace
+{
+ContentModMawItem contentModMawItemOf(const ItemDefinition &definition)
+{
+    ContentModMawItem item;
+    item.itemId = definition.itemId;
+    item.name = definition.name;
+    item.equipStat = definition.equipStat;
+    item.skillGroup = definition.skillGroup;
+    item.mod1 = definition.mod1;
+    item.mod2 = definition.mod2;
+    item.value = definition.value;
+    item.artifact = definition.rarity == ItemRarity::Artifact;
+    item.relic = definition.rarity == ItemRarity::Relic;
+    return item;
+}
+
+// An item's item_effects bonuses that make an artifact's budget (as contentModMawBonusesFromEffectRow reads them).
+std::vector<ContentModMawBonus> contentModMawBonusesOf(const ItemContentEffect &effect)
+{
+    std::vector<ContentModMawBonus> bonuses;
+    const auto add = [&bonuses](const char *pName, int amount)
+    {
+        if (amount != 0)
+        {
+            bonuses.push_back({pName, amount, false});
+        }
+    };
+    add("Might", effect.might);
+    add("Intellect", effect.intellect);
+    add("Personality", effect.personality);
+    add("Endurance", effect.endurance);
+    add("Speed", effect.speed);
+    add("Accuracy", effect.accuracy);
+    add("Luck", effect.luck);
+    add("HP", effect.maxHealth);
+    add("SP", effect.maxSpellPoints);
+    add("ArmorClass", effect.armorClass);
+    add("FireResistance", effect.fireResistance + effect.allResistances);
+    add("AirResistance", effect.airResistance + effect.allResistances);
+    add("WaterResistance", effect.waterResistance + effect.allResistances);
+    add("EarthResistance", effect.earthResistance + effect.allResistances);
+    add("MindResistance", effect.mindResistance + effect.allResistances);
+    add("BodyResistance", effect.bodyResistance + effect.allResistances);
+    add("SpiritResistance", effect.spiritResistance);
+    std::vector<std::pair<std::string, int>> skills(effect.skillBonuses.begin(), effect.skillBonuses.end());
+    std::sort(skills.begin(), skills.end());
+
+    for (const auto &[skill, amount] : skills)
+    {
+        if (amount != 0)
+        {
+            bonuses.push_back({skill, amount, true});
+        }
+    }
+
+    return bonuses;
+}
+}
+
+bool GameDataLoader::applyContentModMaw(const Engine::AssetFileSystem &assetFileSystem, MawMapLevels &mapLevels,
+    MawItemData &itemData, std::vector<std::string> &problems)
+{
+    m_contentModMawReport.clear();
+    const size_t problemsBefore = problems.size();
+    std::set<std::string> modIds;
+
+    if (m_contentMods.empty())
+    {
+        return true;
+    }
+
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        if (mod.isTranslationAddOn())
+        {
+            continue;
+        }
+
+        modIds.insert(mod.id);
+        std::set<uint32_t> ownItems;
+
+        for (const ItemDefinition &definition : m_itemTable.entries())
+        {
+            if (definition.itemId != 0 && definition.packageId == mod.id)
+            {
+                ownItems.insert(definition.itemId);
+            }
+        }
+
+        // The monsters the mod adds: a number of its range that holds no monster of its own is no one's to level.
+        std::set<uint32_t> ownMonsters;
+
+        if (const ContentModTableProvenance *pStats = contentModProvenance("monster_stats"))
+        {
+            for (const ContentModRecordOrigin &record : pStats->records)
+            {
+                const std::optional<uint32_t> number = contentModMonsterNumber(record.key);
+
+                if (number && record.source.mod == mod.id)
+                {
+                    ownMonsters.insert(*number);
+                }
+            }
+        }
+
+        // The mod's own MAW files, read as a world's (MawItemData::loadWorldBases, MawMapLevels::loadWorldBalance).
+        for (const char *pKind : {"maw_items", "maw_balance"})
+        {
+            const ContentModBinding *pBinding = mod.findBinding(pKind);
+
+            if (pBinding == nullptr)
+            {
+                continue;
+            }
+
+            const std::string where = mod.id + " " + pBinding->path;
+            const std::optional<std::string> text =
+                assetFileSystem.readTextFile(Engine::AssetFileSystem::privateModPath(mod.id, pBinding->path));
+
+            if (!text)
+            {
+                problems.push_back(where + ": the " + std::string(pKind) + " file could not be read");
+                continue;
+            }
+
+            std::vector<uint32_t> ids;
+            std::vector<std::string> maps;
+            const std::vector<std::string> ownership = std::string(pKind) == "maw_items"
+                ? contentModMawItemProblems(where, *text, ownItems, ids)
+                : contentModMawBalanceProblems(mod, where, *text, ownMonsters, maps);
+            std::string error;
+
+            if (!ownership.empty())
+            {
+                problems.insert(problems.end(), ownership.begin(), ownership.end());
+            }
+            else if (std::string(pKind) == "maw_items" ? !itemData.loadWorldBases(*text, error)
+                                                       : !mapLevels.loadWorldBalance(*text, error))
+            {
+                problems.push_back(where + ": " + error);
+            }
+
+            for (const uint32_t id : ids)
+            {
+                m_contentModMawReport["item:" + std::to_string(id)] = "MAW: explicit";
+            }
+
+            for (const std::string &map : maps)
+            {
+                m_contentModMawReport["map:" + map] = "MAW: explicit";
+            }
+        }
+    }
+
+    if (problems.size() != problemsBefore)
+    {
+        return false;
+    }
+
+    // The mods' items no file gives: a base borrowed from the nearest shipped peer, or an artifact's budget.
+    std::vector<ContentModMawItem> bases;
+
+    for (const ItemDefinition &definition : m_itemTable.entries())
+    {
+        if (definition.itemId != 0 && definition.packageId == "engine"
+            && itemData.baseItem(definition.itemId) != nullptr)
+        {
+            bases.push_back(contentModMawItemOf(definition));
+        }
+    }
+
+    std::sort(bases.begin(), bases.end(),
+        [](const ContentModMawItem &left, const ContentModMawItem &right) { return left.itemId < right.itemId; });
+
+    for (const ItemDefinition &definition : m_itemTable.entries())
+    {
+        const uint32_t itemId = definition.itemId;
+
+        if (itemId == 0 || !modIds.contains(definition.packageId) || itemData.baseItem(itemId) != nullptr
+            || itemData.artifact(itemId) != nullptr)
+        {
+            continue;
+        }
+
+        const ContentModMawItemDerivation derivation = deriveContentModMawItem(
+            contentModMawItemOf(definition), contentModMawBonusesOf(definition.contentEffect), bases);
+        const ItemDefinition *pBorrowed = derivation.borrowedItemId != 0 ? m_itemTable.get(derivation.borrowedItemId)
+                                                                         : nullptr;
+        m_contentModMawReport["item:" + std::to_string(itemId)] =
+            contentModMawItemText(derivation, pBorrowed != nullptr ? pBorrowed->name : std::string());
+
+        if (!derivation.problem.empty())
+        {
+            problems.push_back(definition.packageId + ": " + derivation.problem);
+        }
+        else if (derivation.origin == ContentModMawItemOrigin::Borrowed)
+        {
+            itemData.addDerivedBase(itemId, *itemData.baseItem(derivation.borrowedItemId));
+        }
+        else if (derivation.origin == ContentModMawItemOrigin::DerivedArtifact)
+        {
+            itemData.addDerivedArtifact(derivation.artifact);
+        }
+    }
+
+    // The mods' new maps no file levels: the band of the map they are reached from.
+    std::vector<ContentModMawArrival> arrivals;
+    std::map<std::string, std::vector<std::string>> mapsByWorld;
+
+    for (const auto &[map, sets] : m_contentMapAdditions)
+    {
+        for (const ContentModMapAdditionSet &set : sets)
+        {
+            for (const ContentModMapAddition &addition : set.additions)
+            {
+                if (addition.travel)
+                {
+                    arrivals.push_back({map, addition.travel->map});
+                }
+            }
+        }
+    }
+
+    for (const auto &[houseId, house] : m_houseTable.entries())
+    {
+        const MapStatsEntry *pHouseMap = m_mapStats.findById(house.mapId);
+
+        if (pHouseMap == nullptr)
+        {
+            continue;
+        }
+
+        for (const HouseEntry::TransportRoute &route : house.transportRoutes)
+        {
+            arrivals.push_back({pHouseMap->fileName, route.mapFileName});
+        }
+
+        if (house.extraExit)
+        {
+            arrivals.push_back({pHouseMap->fileName, house.extraExit->destinationMapFileName});
+        }
+    }
+
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        for (const ContentModMapEntry &map : mod.maps)
+        {
+            if (map.kind != ContentModMapKindNew)
+            {
+                continue;
+            }
+
+            const std::string stem = map.file.substr(0, map.file.rfind('.'));
+            const std::optional<std::string> script = assetFileSystem.readTextFile(
+                Engine::AssetFileSystem::privateModPath(mod.id, contentModMapFilePath(stem + ".lua")));
+
+            for (const std::string &to : contentModScriptMapMoves(script.value_or(std::string())))
+            {
+                arrivals.push_back({map.file, to});
+            }
+
+            if (!mapLevels.lists(map.file))
+            {
+                mapsByWorld[map.world].push_back(map.file);
+            }
+        }
+    }
+
+    const std::vector<WorldManifest> *pWorlds = mountedWorldManifests(assetFileSystem);
+    const auto listed = [&mapLevels](const std::string &map) -> std::optional<ContentModMawMapLevel>
+    {
+        if (!mapLevels.lists(map))
+        {
+            return std::nullopt;
+        }
+
+        return ContentModMawMapLevel{mapLevels.band(map), mapLevels.madnessLevel(map)};
+    };
+
+    std::vector<ContentModMawMapDerivation> derivedMaps;
+
+    for (const auto &[world, maps] : mapsByWorld)
+    {
+        std::string starterMap;
+
+        for (size_t index = 0; pWorlds != nullptr && index < pWorlds->size(); ++index)
+        {
+            starterMap = (*pWorlds)[index].id == world ? (*pWorlds)[index].start.mapFileName : starterMap;
+        }
+
+        // All derived before any is added, so that each map's band comes from the maps leading to it, not the order.
+        for (const ContentModMawMapDerivation &derived : deriveContentModMawMaps(maps, listed, arrivals, starterMap))
+        {
+            m_contentModMawReport["map:" + derived.map] = contentModMawMapText(derived);
+            derivedMaps.push_back(derived);
+
+            if (derived.from.empty())
+            {
+                std::cerr << "Mods: under MAW, " << derived.map << " has no way in from a map MAW levels: it takes "
+                          << "the band of " << world << "'s start map, " << starterMap << '\n';
+            }
+        }
+    }
+
+    for (const ContentModMawMapDerivation &derived : derivedMaps)
+    {
+        mapLevels.addDerivedMap(derived.map, derived.level.band, derived.level.madnessLevel);
+    }
+
+    return problems.size() == problemsBefore;
+}
+
+bool GameDataLoader::checkContentModMaw(const Engine::AssetFileSystem &assetFileSystem)
+{
+    const bool needed = std::any_of(m_contentMods.begin(), m_contentMods.end(), [](const ContentModManifest &mod)
+        {
+            return mod.findBinding("maw_items") != nullptr || mod.findBinding("maw_balance") != nullptr;
+        }) || contentModsTouch("items");
+
+    if (!needed || m_mawItemData)
+    {
+        return true;
+    }
+
+    MawMapLevels mapLevels;
+    MawItemData itemData;
+    std::vector<std::string> problems;
+
+    if (!loadMawMapAndItemData(assetFileSystem, mapLevels, itemData))
+    {
+        problems.push_back("MAW's own data could not be read to check the mods under MAW");
+    }
+    else
+    {
+        applyContentModMaw(assetFileSystem, mapLevels, itemData, problems);
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem + " (under MAW)");
+        std::cerr << "Mods: " << problem << " (under MAW)\n";
+    }
+
+    return problems.empty();
+}
+
+const std::map<std::string, std::string> &GameDataLoader::contentModMawReport() const
+{
+    return m_contentModMawReport;
+}
+
+bool GameDataLoader::loadRulesetData(const Engine::AssetFileSystem &assetFileSystem)
+{
+    m_mawMapLevels.reset();
+    m_mawItemData.reset();
+    m_contentModMawReport.clear();
+    m_mawPromotionData.reset();
+    m_mawCraftingData.reset();
+    m_mawDimensionData.reset();
+    m_mawTextData.reset();
+    m_npcDialogTable.setExtraHouses({});
+
+    if (m_pMm9RudeDialogueTable)
+    {
+        m_pMm9RudeDialogueTable->clearRulesetRows();
+    }
+
+    if (m_activeRuleset.id != MawRulesetId)
+    {
+        return true;
+    }
+
+    MawMapLevels mapLevels;
+    MawItemData itemData;
+    std::string error;
+
+    // The content mods' MAW data follows once the runtime tables are applied (applyContentModMaw).
+    if (!loadMawMapAndItemData(assetFileSystem, mapLevels, itemData) || !loadRulesetMm9DialogueRows(assetFileSystem))
     {
         return false;
     }
@@ -4982,7 +8042,7 @@ bool GameDataLoader::applyMergedRuntimeTables()
         return false;
     }
 
-    if (!m_mapStats.applyMergedBolsterMaps(m_mergedBolsterMapTable))
+    if (!m_mapStats.applyMergedBolsterMaps(m_mergedBolsterMapTable, m_contentMapWorldContinents))
     {
         std::cerr << "Failed to apply merged bolster maps.\n";
         return false;
@@ -5421,6 +8481,16 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
 
     m_loadedContentPackageSchemas = {{"engine", 1}};
 
+    // A content mod's items are its package's (composeContentModItems): a save that holds one needs the mod at the
+    // save schema it was written with.
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        if (!mod.isTranslationAddOn())
+        {
+            m_loadedContentPackageSchemas[mod.id] = mod.saveSchema;
+        }
+    }
+
     for (const WorldManifest &manifest : mountedWorlds)
     {
         m_loadedContentPackageSchemas[manifest.id] = manifest.contentSchemaVersion;
@@ -5498,6 +8568,13 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
         return false;
     }
 
+    std::vector<KeyedTableContributionRows> itemEffectContributions;
+
+    if (!applyContentModTables(itemsPath, itemRows) || !composeContentModItems(itemRows, itemEffectContributions))
+    {
+        return false;
+    }
+
     std::vector<std::vector<std::string>> baseRandomItemRows;
 
     const std::string randomItemsPath = engineDataTablePath("random_items.txt");
@@ -5572,7 +8649,6 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
         }
     }
 
-    std::vector<KeyedTableContributionRows> itemEffectContributions;
     std::vector<std::vector<std::string>> itemSetRows;
     std::vector<std::vector<std::string>> workshopModRows;
     std::vector<std::vector<std::string>> itemAliasRows;
@@ -5646,14 +8722,30 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
 
     std::vector<std::vector<std::string>> itemEffectRows;
 
+    // A content mod's item_effects rows are a contribution like a world's; what fails with them is the mods' problem.
+    const auto refuseModEffects = [this, &compositionError]()
+    {
+        if (contentModsTouch("item_effects"))
+        {
+            m_contentModProblems.push_back("item_effects: " + compositionError);
+        }
+    };
+
     if (!composeKeyedAppendTableRows({}, itemEffectContributions, itemEffectRows, compositionError))
     {
         std::cerr << "Failed to compose item effect table: " << compositionError << '\n';
+        refuseModEffects();
         return false;
     }
 
-    if (!m_itemTable.loadContentEffectRows(itemEffectRows, compositionError)
-        || !m_itemTable.loadItemSetRows(itemSetRows, compositionError)
+    if (!m_itemTable.loadContentEffectRows(itemEffectRows, compositionError))
+    {
+        std::cerr << "Failed to parse contributed item effects: " << compositionError << '\n';
+        refuseModEffects();
+        return false;
+    }
+
+    if (!m_itemTable.loadItemSetRows(itemSetRows, compositionError)
         || !m_itemTable.loadWorkshopModRows(workshopModRows, compositionError)
         || !m_itemTable.loadImplantRows(implantRows, compositionError)
         || !m_itemTable.loadSourceAliasRows(itemAliasRows, compositionError))
@@ -5751,8 +8843,189 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
         }
     }
 
+    // The content mods' icons and models (devdocs/NAMED_MODS.md "Content mods").
+    if (!m_contentMods.empty() && !bindContentModItemArt(assetFileSystem, groundModels))
+    {
+        return false;
+    }
+
     m_itemTable.setGroundModels(groundModels);
     return true;
+}
+
+bool GameDataLoader::bindContentModItemArt(
+    const Engine::AssetFileSystem &assetFileSystem, ItemModelBindings &groundModels)
+{
+    static const std::string ItemModelsPath = "world_items/items.yml";
+    std::vector<std::string> problems;
+    Engine::DirectoryAssetPathCache directories;
+    Engine::AssetPathLookupCache paths;
+    // The mod whose private folder holds a path (@mods/<id>/...); empty for a file of the game.
+    const auto modOfPath = [](const std::string &path) -> std::string
+    {
+        const std::string prefix = path.starts_with("/") ? "/@mods/" : "@mods/";
+        const size_t end = path.find('/', prefix.size());
+        return path.starts_with(prefix) && end != std::string::npos ? path.substr(prefix.size(), end - prefix.size())
+                                                                    : std::string();
+    };
+    const auto mayUse = [](const ContentModManifest &mod, const std::string &other)
+    {
+        return other == mod.id || std::any_of(mod.requirements.begin(), mod.requirements.end(),
+            [&other](const ContentModRequirement &requirement) { return requirement.id == other; });
+    };
+
+    // The mods' icons: named for the mod, and no other icon has the name (the lookup finds the mod's own file).
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        for (const std::string &file : assetFileSystem.privateModFiles(mod.id))
+        {
+            const std::string lowered = toLowerCopy(file);
+            const bool icon = (lowered.starts_with("assets/icons/") || lowered.starts_with("assets/icons_x2/"))
+                && std::count(lowered.begin(), lowered.end(), '/') == 2;
+            const std::string name = std::filesystem::path(lowered).filename().string();
+
+            if (!icon || !name.ends_with(".png"))
+            {
+                continue;
+            }
+
+            const std::string stem = name.substr(0, name.size() - 4);
+            const std::optional<std::string> found =
+                Engine::findImageAssetPath(assetFileSystem, "Data/icons", stem, directories, paths);
+
+            if (!stem.starts_with(mod.id + "_"))
+            {
+                problems.push_back(mod.id + " " + file + ": a mod's icon is named for the mod: " + mod.id + "_"
+                    + stem + ".png");
+            }
+            else if (!found || modOfPath(*found) != mod.id)
+            {
+                const std::string owner = found ? modOfPath(*found) : std::string();
+                problems.push_back(mod.id + " " + file + ": " + (owner.empty() ? "the game" : "mod " + owner)
+                    + " has an icon named " + stem + ": a mod adds icons, it never replaces one");
+            }
+        }
+    }
+
+    // The mods' items: each drawn by an icon it may name.
+    const ContentModTableProvenance *pItems = contentModProvenance("items");
+    std::set<std::string> modIcons;
+
+    for (size_t index = 0; pItems != nullptr && index < pItems->records.size(); ++index)
+    {
+        const ContentModRecordOrigin &record = pItems->records[index];
+        static const std::string KeyPrefix = "engine:item/";
+        uint32_t itemId = 0;
+
+        if (!record.key.starts_with(KeyPrefix)
+            || std::from_chars(record.key.data() + KeyPrefix.size(), record.key.data() + record.key.size(), itemId)
+                .ec != std::errc())
+        {
+            continue;
+        }
+
+        const ItemDefinition *pItem = m_itemTable.get(itemId);
+        const auto pMod = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+            [&record](const ContentModManifest &candidate) { return candidate.id == record.source.mod; });
+
+        if (pItem == nullptr || pMod == m_contentMods.end())
+        {
+            continue;
+        }
+
+        const std::string where = record.source.text() + ": item " + std::to_string(itemId) + ": ";
+        const std::string owner = modOfPath(pItem->iconVirtualPath);
+
+        if (pItem->iconVirtualPath.empty())
+        {
+            problems.push_back(where + "its picture '" + pItem->iconName + "' is no icon of the game or of the mod: "
+                "ship it as assets/icons/" + toLowerCopy(pItem->iconName) + ".png");
+        }
+        else if (!owner.empty() && !mayUse(*pMod, owner))
+        {
+            problems.push_back(where + "its picture '" + pItem->iconName + "' is mod " + owner + "'s icon: require "
+                "that mod to use it");
+        }
+        else if (owner == pMod->id)
+        {
+            modIcons.insert(toLowerCopy(pItem->iconName));
+        }
+    }
+
+    // The mods' ground models: their own icons, each bound once, by models the mod may name.
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        const ContentModBinding *pBinding = mod.findBinding("item_models");
+
+        if (pBinding == nullptr)
+        {
+            continue;
+        }
+
+        if (pBinding->path != ItemModelsPath)
+        {
+            problems.push_back(mod.id + " mod.yml: the item_models binding is the file " + ItemModelsPath + ", not "
+                + pBinding->path);
+            continue;
+        }
+
+        const std::optional<std::string> text =
+            assetFileSystem.readTextFile(Engine::AssetFileSystem::privateModPath(mod.id, ItemModelsPath));
+        ItemModelBindings bindings;
+        std::string error;
+
+        if (!text || !parseItemModelBindings(*text, mod.id + " " + ItemModelsPath, bindings, error))
+        {
+            problems.push_back(text ? error : mod.id + " " + ItemModelsPath + ": the file could not be read");
+            continue;
+        }
+
+        for (auto &[icon, binding] : bindings)
+        {
+            const std::string where = mod.id + " " + ItemModelsPath + ": icon " + icon + ": ";
+            const std::optional<std::string> found =
+                Engine::findImageAssetPath(assetFileSystem, "Data/icons", icon, directories, paths);
+            const std::optional<std::string> model = resolveContentModAssetPath(mod.id, binding.model, error);
+
+            if (!found || modOfPath(*found) != mod.id)
+            {
+                problems.push_back(where + "a mod binds models to its own icons only (assets/icons/" + icon + ".png)");
+            }
+            else if (!model)
+            {
+                problems.push_back(where + error);
+            }
+            else if (!model->ends_with(".glb") || !assetFileSystem.exists(*model))
+            {
+                problems.push_back(where + "the model " + binding.model + " is no .glb file of the mod or the game");
+            }
+            else
+            {
+                ItemModelBinding modBinding = binding;
+                modBinding.model = *model;
+
+                if (!groundModels.emplace(icon, std::move(modBinding)).second)
+                {
+                    problems.push_back(where + "it is bound twice");
+                }
+            }
+        }
+    }
+
+    // A mod item drawn by its own icon and bound to no model lies on the ground as the loot satchel: plain, never the
+    // magenta cube of a missing binding.
+    for (const std::string &icon : modIcons)
+    {
+        groundModels.try_emplace(icon, lootBagModelBinding());
+    }
+
+    for (const std::string &problem : problems)
+    {
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    m_contentModProblems.insert(m_contentModProblems.end(), problems.begin(), problems.end());
+    return problems.empty();
 }
 
 bool GameDataLoader::loadItemEnchantTables(const Engine::AssetFileSystem &assetFileSystem)
@@ -6317,8 +9590,10 @@ bool GameDataLoader::ensureDecorationRows(const Engine::AssetFileSystem &assetFi
         return false;
     }
 
-    // The active ruleset and the named mods may edit the decoration table as any other engine table.
-    if (!applyActiveRulesetTable(assetFileSystem, engineDataTablePath("decoration_data.txt"), rows))
+    // The active ruleset and the named mods may edit the decoration table as any other engine table, and the content
+    // mods add their decorations after them.
+    if (!applyActiveRulesetTable(assetFileSystem, engineDataTablePath("decoration_data.txt"), rows)
+        || (contentModsTouch("decorations") && !composeContentModDecorations(assetFileSystem, rows)))
     {
         return false;
     }
@@ -6326,6 +9601,331 @@ bool GameDataLoader::ensureDecorationRows(const Engine::AssetFileSystem &assetFi
     sortDecorationRowsByNumber(rows);
     m_mapAssetLoadSharedCache.decorationRows = std::move(rows);
     return true;
+}
+
+const std::vector<std::vector<std::string>> &GameDataLoader::decorationRows() const
+{
+    static const std::vector<std::vector<std::string>> None;
+    return m_mapAssetLoadSharedCache.decorationRows ? *m_mapAssetLoadSharedCache.decorationRows : None;
+}
+
+bool GameDataLoader::composeContentModDecorations(
+    const Engine::AssetFileSystem &assetFileSystem,
+    std::vector<std::vector<std::string>> &rows)
+{
+    std::vector<std::vector<std::string>> engineRows;
+
+    if (!loadTextTableRows(assetFileSystem, EngineDecorationTablePath, engineRows))
+    {
+        return false;
+    }
+
+    // The sprite of every decoration of the game: a mod's decoration takes one of its own.
+    std::set<uint32_t> takenSprites;
+
+    for (const std::vector<std::string> &row : rows)
+    {
+        const std::string sprite = row.size() > ContentModDecorationSpriteColumn
+            ? trimCopy(row[ContentModDecorationSpriteColumn]) : std::string();
+
+        if (!sprite.empty() && sprite.size() <= 9 && std::all_of(sprite.begin(), sprite.end(),
+                [](unsigned char character) { return std::isdigit(character) != 0; }))
+        {
+            takenSprites.insert(uint32_t(std::stoul(sprite)));
+        }
+    }
+
+    takenSprites.erase(0);
+    const size_t gameRowCount = rows.size();
+
+    if (!applyContentModTable(decorationsModTable(), rows))
+    {
+        return false;
+    }
+
+    const uint32_t engineLastNumber = lastDecorationNumber(engineRows);
+    const ContentModTableProvenance *pProvenance = contentModProvenance("decorations");
+    std::vector<std::string> problems;
+
+    for (size_t index = 0; pProvenance != nullptr && index < pProvenance->records.size(); ++index)
+    {
+        const ContentModRecordOrigin &origin = pProvenance->records[index];
+        const std::optional<uint32_t> number = contentModDecorationNumber(origin.key);
+        const auto mod = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+            [&origin](const ContentModManifest &candidate) { return candidate.id == origin.source.mod; });
+        const auto row = std::find_if(rows.begin() + std::ptrdiff_t(gameRowCount), rows.end(),
+            [&number](const std::vector<std::string> &candidate)
+            {
+                return number && !candidate.empty() && trimCopy(candidate[0]) == std::to_string(*number);
+            });
+
+        if (!number || mod == m_contentMods.end() || row == rows.end())
+        {
+            continue;
+        }
+
+        const auto cell = [&row](size_t column)
+        {
+            return column < row->size() ? trimCopy((*row)[column]) : std::string();
+        };
+        const std::string sprite = cell(ContentModDecorationSpriteColumn);
+        const uint32_t spriteId = sprite.empty() || sprite.size() > 9 ? 0 : uint32_t(std::stoul(sprite));
+        const std::string problem = contentModDecorationProblem(mod->findIdRange("decorations"),
+            mod->findIdRange("sprites"), mod->id, *number, engineLastNumber, cell(ContentModDecorationNameColumn),
+            cell(ContentModDecorationFlagsColumn), spriteId, !takenSprites.insert(spriteId).second);
+
+        if (!problem.empty())
+        {
+            problems.push_back(origin.source.mod + " " + origin.source.file + ":" + std::to_string(origin.source.line)
+                + ": " + problem);
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+bool GameDataLoader::checkContentModDecorationModels(const Engine::AssetFileSystem &assetFileSystem)
+{
+    // The decorations each mod adds, by internal name (the rows ensureDecorationRows composed).
+    const ContentModTableProvenance *pProvenance = contentModProvenance("decorations");
+    std::map<std::string, std::string> modOfDecoration;
+
+    for (size_t index = 0; pProvenance != nullptr && index < pProvenance->records.size(); ++index)
+    {
+        const std::optional<uint32_t> number = contentModDecorationNumber(pProvenance->records[index].key);
+
+        for (const std::vector<std::string> &row : decorationRows())
+        {
+            if (number && row.size() > ContentModDecorationNameColumn && trimCopy(row[0]) == std::to_string(*number))
+            {
+                modOfDecoration[toLowerCopy(trimCopy(row[ContentModDecorationNameColumn]))] =
+                    pProvenance->records[index].source.mod;
+            }
+        }
+    }
+
+    std::vector<std::string> problems;
+
+    for (const ContentModManifest &mod : m_contentMods)
+    {
+        for (const ContentModBinding &binding : mod.bindings)
+        {
+            if (binding.kind != "decoration_models" && binding.kind != "indoor_decoration_models")
+            {
+                continue;
+            }
+
+            const std::string fixedPath = contentModDecorationModelsPath(binding.kind);
+
+            if (binding.path != fixedPath)
+            {
+                problems.push_back(mod.id + " mod.yml: the " + binding.kind + " binding is the file " + fixedPath
+                    + ", not " + binding.path);
+                continue;
+            }
+
+            const std::string path = Engine::AssetFileSystem::privateModPath(mod.id, fixedPath);
+            const std::optional<std::string> text = assetFileSystem.readTextFile(path);
+
+            if (!text)
+            {
+                problems.push_back(mod.id + " " + fixedPath + ": the file could not be read");
+                continue;
+            }
+
+            try
+            {
+                const YAML::Node document = YAML::Load(*text);
+
+                if (!document["decorations"] || !document["decorations"].IsSequence())
+                {
+                    problems.push_back(mod.id + " " + fixedPath + ": the file needs a decorations list");
+                    continue;
+                }
+
+                const Engine::GltfModelLoader loader;
+
+                for (const YAML::Node &entry : document["decorations"])
+                {
+                    const std::string name = toLowerCopy(entry["name"].as<std::string>(""));
+                    const std::string what = mod.id + " " + fixedPath + ": decoration '" + name + "': ";
+                    const auto owner = modOfDecoration.find(name);
+
+                    if (owner == modOfDecoration.end() || owner->second != mod.id)
+                    {
+                        problems.push_back(what + "a mod binds only the decorations it adds (its decorations table)");
+                        continue;
+                    }
+
+                    std::vector<std::string> modelPaths = {entry["model"].as<std::string>("")};
+
+                    for (const char *pKey : {"animated", "free_model"})
+                    {
+                        if (entry[pKey] && entry[pKey].IsScalar())
+                        {
+                            modelPaths.push_back(entry[pKey].as<std::string>());
+                        }
+                    }
+
+                    for (const YAML::Node &part : entry["parts"])
+                    {
+                        modelPaths.push_back(part.as<std::string>());
+                    }
+
+                    for (const std::string &modelPath : modelPaths)
+                    {
+                        std::string pathError;
+                        const std::optional<std::string> resolved =
+                            resolveContentModAssetPath(mod.id, modelPath, pathError);
+                        const Engine::ModelLoadResult loaded = resolved ? loader.load(assetFileSystem, *resolved)
+                                                                        : Engine::ModelLoadResult{};
+
+                        if (!resolved || !loaded)
+                        {
+                            problems.push_back(what + (resolved ? modelPath + ": " + loaded.error : pathError));
+                        }
+                    }
+
+                    if (!(entry["height"].as<float>(0.0f) > 0.0f))
+                    {
+                        problems.push_back(what + "it needs a height above 0 (the model's height in game units)");
+                    }
+
+                    // collision: mesh (outdoor maps): the model's cooked collision mesh, within the caps.
+                    DecorationModelCollision collision = DecorationModelCollision::Cylinder;
+                    std::string collisionError;
+
+                    if (!decorationModelCollisionOf(entry, collision, collisionError))
+                    {
+                        problems.push_back(what + collisionError);
+                    }
+                    else if (collision == DecorationModelCollision::Mesh
+                        && binding.kind == "indoor_decoration_models")
+                    {
+                        problems.push_back(what + "collision: mesh is for outdoor maps (decoration_models) only");
+                    }
+                    else if (collision == DecorationModelCollision::Mesh)
+                    {
+                        std::string pathError;
+                        const std::string modelPath = entry["model"].as<std::string>("");
+                        const std::optional<std::string> resolved =
+                            resolveContentModAssetPath(mod.id, modelPath, pathError);
+
+                        if (resolved && !readDecorationCollisionMesh(assetFileSystem, *resolved, collisionError))
+                        {
+                            problems.push_back(what + "collision: mesh: " + modelPath + ": " + collisionError);
+                        }
+                    }
+                }
+            }
+            catch (const YAML::Exception &exception)
+            {
+                problems.push_back(mod.id + " " + fixedPath + ": " + exception.what());
+            }
+        }
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    return problems.empty();
+}
+
+bool GameDataLoader::loadContentModSounds(
+    const Engine::AssetFileSystem &assetFileSystem,
+    std::vector<ContentModSound> &sounds)
+{
+    sounds.clear();
+
+    if (!contentModsTouch("sounds"))
+    {
+        return true;
+    }
+
+    // Composed over the engine's and the mounted worlds' sounds, so that a number or name any of them has is refused.
+    std::vector<std::vector<std::string>> rows;
+    std::vector<std::vector<std::string>> worldRows;
+    std::string error;
+
+    if (!loadTextTableRows(assetFileSystem, engineDataTablePath("sounds.txt"), rows)
+        || !loadWorldSoundRows(assetFileSystem, rows, worldRows, error))
+    {
+        m_contentModProblems.push_back("the game's sound tables did not load: " + error);
+        return false;
+    }
+
+    rows.insert(rows.end(), worldRows.begin(), worldRows.end());
+    const size_t gameRowCount = rows.size();
+
+    if (!applyContentModTable(soundsModTable(), rows))
+    {
+        return false;
+    }
+
+    const ContentModTableProvenance *pProvenance = contentModProvenance("sounds");
+    std::vector<std::string> problems;
+
+    for (size_t index = 0; pProvenance != nullptr && index < pProvenance->records.size(); ++index)
+    {
+        const ContentModRecordOrigin &origin = pProvenance->records[index];
+        const std::optional<uint32_t> number = contentModSoundNumber(origin.key);
+        const auto mod = std::find_if(m_contentMods.begin(), m_contentMods.end(),
+            [&origin](const ContentModManifest &candidate) { return candidate.id == origin.source.mod; });
+        const auto row = std::find_if(rows.begin() + std::ptrdiff_t(gameRowCount), rows.end(),
+            [&number](const std::vector<std::string> &candidate)
+            {
+                return number && candidate.size() > ContentModSoundNumberColumn
+                    && trimCopy(candidate[ContentModSoundNumberColumn]) == std::to_string(*number);
+            });
+
+        if (!number || mod == m_contentMods.end() || row == rows.end())
+        {
+            continue;
+        }
+
+        ContentModSound sound;
+        sound.mod = mod->id;
+        sound.soundId = *number;
+        sound.name = toLowerCopy(trimCopy((*row)[ContentModSoundNameColumn]));
+        sound.virtualPath = Engine::AssetFileSystem::privateModPath(mod->id, "assets/audio/" + sound.name + ".wav");
+        const std::string positional =
+            row->size() > ContentModSoundPositionalColumn ? (*row)[ContentModSoundPositionalColumn] : std::string();
+        sound.positional = toLowerCopy(trimCopy(positional)) == "3d";
+        const std::string problem = contentModSoundProblem(mod->findIdRange("sounds"), mod->id, sound.soundId,
+            sound.name, positional, assetFileSystem.exists(sound.virtualPath),
+            assetFileSystem.exists("audio/" + sound.name + ".wav"));
+
+        if (!problem.empty())
+        {
+            problems.push_back(origin.source.mod + " " + origin.source.file + ":" + std::to_string(origin.source.line)
+                + ": " + problem);
+            continue;
+        }
+
+        sounds.push_back(std::move(sound));
+    }
+
+    for (const std::string &problem : problems)
+    {
+        m_contentModProblems.push_back(problem);
+        std::cerr << "Mods: " << problem << '\n';
+    }
+
+    if (!problems.empty())
+    {
+        sounds.clear();
+    }
+
+    return problems.empty();
 }
 
 bool GameDataLoader::loadSelectedMap(
@@ -6388,7 +9988,10 @@ bool GameDataLoader::loadSelectedMap(
             .doomfallDensity = doomfallDensity,
             .surfaceMaterials = m_surfaceMaterials,
             .surfaceGlowWorlds = surfaceGlowWorlds,
-            .actorNpcNames = {&m_npcDialogTable, &m_mergedNpcProfessionTable}},
+            .actorNpcNames = {&m_npcDialogTable, &m_mergedNpcProfessionTable},
+            // No pointer for a map no mod adds to: its load does nothing for mods.
+            .pContentAdditions = contentModHasMapAdditions(contentMapAdditions(selectedMap->fileName))
+                ? &contentMapAdditions(selectedMap->fileName) : nullptr},
         progressPump,
         &m_mapAssetLoadSharedCache,
         m_pActorModelManifest);
@@ -6446,11 +10049,15 @@ bool GameDataLoader::loadSelectedMap(
         buildLuaWorldCommonPathCandidates(assetFileSystem, selectedMap->worldId,
             worldSharedScriptPaths(assetFileSystem, selectedMap->worldId)),
         resolvedWorldCommonLuaPath);
-    const std::vector<std::filesystem::path> localLuaSidecarCandidates =
-        buildLuaScriptSidecarPathCandidates(
+    // A map a content mod ships has its own script beside it in the mod's folder (maps/<stem>.lua) and nothing from a
+    // game path: no sidecar, no overlay.
+    const std::string &contentOwner = selectedMap->contentOwner;
+    const std::vector<std::filesystem::path> localLuaSidecarCandidates = contentOwner.empty()
+        ? buildLuaScriptSidecarPathCandidates(
             localScriptBaseName,
             assetFileSystem.resolvePhysicalPath(m_selectedMap->geometryPath),
-            m_selectedMap->scenePath ? assetFileSystem.resolvePhysicalPath(*m_selectedMap->scenePath) : std::nullopt);
+            m_selectedMap->scenePath ? assetFileSystem.resolvePhysicalPath(*m_selectedMap->scenePath) : std::nullopt)
+        : std::vector<std::filesystem::path>();
     timingLogger.stage("lua support sources resolved");
     if (progressPump)
     {
@@ -6466,28 +10073,43 @@ bool GameDataLoader::loadSelectedMap(
         {
             luaSource = readFirstExistingText(
                 assetFileSystem,
-                buildLuaScriptPathCandidates(localScriptBaseName, false),
+                contentOwner.empty() ? buildLuaScriptPathCandidates(localScriptBaseName, false)
+                                     : std::vector<std::string>{Engine::AssetFileSystem::privateModPath(
+                                           contentOwner, contentModMapFilePath(localScriptBaseName + ".lua"))},
                 resolvedLuaPath
             );
         }
 
-        if (luaSource)
+        std::optional<std::string> mapLuaSource =
+            composeMapLuaSource(assetFileSystem, *selectedMap, luaSource, resolvedLuaPath);
+        // Content mods' scripts for this map (mod Lua API): each in its mod's environment after the map's text.
+        std::vector<std::string> modScriptProblems;
+        const std::vector<ModLuaChunk> modChunks = contentModMapScriptChunks(
+            assetFileSystem, m_contentMods, selectedMap->fileName, contentOwner, modScriptProblems);
+
+        if (!mapLuaSource && !modChunks.empty())
+        {
+            mapLuaSource = std::string();
+            resolvedLuaPath = localScriptBaseName + ".lua";
+        }
+
+        if (mapLuaSource)
         {
             std::string error;
-            const std::string mapLuaSource = appendLuaScriptOverlays(
-                assetFileSystem,
-                localScriptBaseName,
-                activeRulesetRoot(),
-                *luaSource,
-                resolvedLuaPath,
-                activeScenarioRoot());
             const std::string combinedLuaSource =
-                prependLuaSupport(supportLuaSource, worldCommonLuaSource, mapLuaSource);
+                prependLuaSupport(supportLuaSource, worldCommonLuaSource, *mapLuaSource);
             std::optional<ScriptedEventProgram> program = ScriptedEventProgram::loadFromLuaText(
                 combinedLuaSource,
                 "@" + resolvedLuaPath,
                 ScriptedEventScope::Map,
-                error);
+                modChunks,
+                error,
+                modScriptProblems);
+
+            for (const std::string &problem : modScriptProblems)
+            {
+                std::cerr << "Mods: " << problem << '\n';
+            }
 
             if (!program)
             {
@@ -6524,14 +10146,26 @@ bool GameDataLoader::loadSelectedMap(
                     activeRulesetRoot(),
                     *luaSource,
                     resolvedLuaPath,
-                    activeScenarioRoot());
+                    activeScenarioRoot())
+                + contentModTopicsLua(m_contentTopicLines, m_contentHandIns);
             const std::string combinedLuaSource =
                 prependLuaSupport(supportLuaSource, worldCommonLuaSource, globalLuaSource);
+            // Content mods' global scripts (mod Lua API), each in its mod's environment after the game's.
+            std::vector<std::string> modScriptProblems;
+            const std::vector<ModLuaChunk> modChunks =
+                contentModGlobalScriptChunks(assetFileSystem, m_contentMods, modScriptProblems);
             std::optional<ScriptedEventProgram> program = ScriptedEventProgram::loadFromLuaText(
                 combinedLuaSource,
                 "@" + resolvedLuaPath,
                 ScriptedEventScope::Global,
-                error);
+                modChunks,
+                error,
+                modScriptProblems);
+
+            for (const std::string &problem : modScriptProblems)
+            {
+                std::cerr << "Mods: " << problem << '\n';
+            }
 
             if (!program)
             {

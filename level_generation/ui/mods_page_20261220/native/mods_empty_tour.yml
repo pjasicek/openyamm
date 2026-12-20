@@ -1,0 +1,9 @@
+# The Mods page with an empty mods folder: the "No mods yet" state and its link to the registry's website.
+# Run: TOUR=mods_empty_tour.yml run_tour.sh <scratch folder whose tour_mods/ is an empty folder>.
+output_dir: captures
+exit: true
+steps:
+  - wait: 4
+  - click: [1273, 665]       # Mods
+  - wait: 1.5
+  - capture: 15-empty

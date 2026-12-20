@@ -64,6 +64,26 @@ uint64_t missingLanguagePackBytes(const AssetPackIndex &index, const std::filesy
 
 // How the content of a release installation is mounted; changing the game's files is described in
 // packaging/MODDING.md.
+// A content mod's folder (mod.yml format 2, devdocs/plans/CONTENT_MODS.md), <modsRoot>/<id>/. It is private: it is
+// read only at the virtual folder AssetFileSystem::privateModPath gives it, where no game file is looked for, and only
+// these files of it are found.
+struct PrivateModRoot
+{
+    std::string id;
+    // The files its manifest declares, relative to its folder.
+    std::vector<std::string> files;
+    // Folders whose every file is an asset of its own (assets/, and its cooked Android overlay cooked/android/).
+    std::vector<std::string> directories;
+
+    bool operator==(const PrivateModRoot &other) const = default;
+};
+
+#if defined(__ANDROID__)
+inline constexpr bool DefaultContentModAndroidOverlay = true;
+#else
+inline constexpr bool DefaultContentModAndroidOverlay = false;
+#endif
+
 struct InstalledContentOptions
 {
     // <user data>/mods: its engine/ and worlds/<id>/ folders mount in front of the packs. Empty: no mods.
@@ -72,6 +92,13 @@ struct InstalledContentOptions
     // the ones before it and behind the loose engine/ and worlds/ folders. The game chooses them at its start
     // (Game::mountNamedMods); they mount over a release's packs and over a development root alike. Empty: none.
     std::vector<std::string> namedMods;
+    // The content mods that are on (format 2). None of them is ever one of namedMods: their folders are not mounted
+    // over the game's files. Empty: none.
+    std::vector<PrivateModRoot> privateMods;
+    // Whether a content mod's file is read from its cooked Android overlay (cooked/android/<path>, ModFileRules.h)
+    // when the mod has one there: in the Android build, whose GPUs sample ETC2/EAC/ASTC and not the desktop BC
+    // textures in assets/. Elsewhere the overlay is never read. Tests set it to check either platform's choice.
+    bool contentModAndroidOverlay = DefaultContentModAndroidOverlay;
     // [updates] keep_modified_packs: a pack whose size differs from the index is mounted anyway.
     bool acceptModifiedPacks = false;
     // The interface language (devdocs/LOCALIZATION.md), on every asset root: the fonts/, audio/ and videos/ folders of

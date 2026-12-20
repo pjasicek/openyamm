@@ -1,0 +1,8 @@
+# Additions to Bloodmoon Isle, the map of bloodmoon_isle (which this mod requires): a cask of goods east of the pier
+# road is the door of Dagny's Trading Post (house 2101, this mod's own).
+- id: trading_post
+  add: entrance
+  decoration: 7dec21
+  at: [1280, 7168, 225]
+  hint: "Dagny's Trading Post"
+  to: {house: 2101}

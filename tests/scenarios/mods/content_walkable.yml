@@ -1,0 +1,173 @@
+# Walkable decorations outdoors (devdocs/NAMED_MODS.md, "Content mods"; devdocs/modding/TEXTURES_AND_PROPS.md,
+# "Walkable decorations"): fixtures/content_walkable turns on fc_walkable, which places two decorations of its own on
+# the flat ground east of Harmondale, each bound with `collision: mesh` to its model's collision mesh (built by
+# fixtures/content_walkable/source/build_models.py). The gatehouse at (13000, -2700) is two towers (x 12500-12850 and
+# 13150-13500) and an arch 300 wide between them, its walls from y -2800 to -2600; the bridge at (14600, -4200) has a
+# deck 100 above the ground from y -4500 to -3900, ramps to y -4800 and -3600 and rails along its sides.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_walkable.yml --scenario-no-color
+id: mods.content_walkable
+title: "Content mods: the party walks through a decoration's arch and over its bridge; walls stop it, monsters and arrows"
+world: mm7
+mode: faithful
+tags: [mods, decorations, movement]
+mods:
+  fixture: fixtures/content_walkable
+steps:
+  - new_game_flow:
+      start_map: 7out02.odm
+      # A lone, unarmoured knight: the arrows below must not miss for armour.
+      party:
+        members:
+          - {name: Target, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_walkable 1.0.0: on, content mod"}
+  - clear_hostiles: {radius: 8000}
+  # Through the arch: nothing stops the party. The gatehouse's row has a cylinder of radius 500 round the arch's middle,
+  # which would stop it: a decoration solid by its mesh has none.
+  - movement_segment:
+      input: forward
+      seconds: 2
+      actor_collision: false
+      actor_ai: false
+      start: {map: 7out02.odm, x: 13000, y: -3300, z: 64, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: 7out02.odm, x: 13000, y: -1764, z: 64, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 4
+  # Into the east tower: its wall stops the party in front of it.
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: false
+      start: {map: 7out02.odm, x: 13320, y: -3300, z: 64, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: 7out02.odm, x: 13320, y: -2840, z: 64, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 4
+  # Up the bridge's ramp onto its deck: the party stands 100 above the ground.
+  - movement_segment:
+      input: forward
+      seconds: 1.1
+      actor_collision: false
+      actor_ai: false
+      start: {map: 7out02.odm, x: 14600, y: -5000, z: 64, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: 7out02.odm, x: 14600, y: -4200, z: 164, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 150
+      tolerance_z: 4
+  - assert: {party_position: {x: 14600, y: -4200, radius: 300, z_min: 160, z_max: 168}}
+  # After a save and a load the meshes are there again: the tower still stops the party.
+  - save_game: {name: walkable}
+  - load_game: {name: walkable}
+  - advance_runtime: {seconds: 0.5}
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: false
+      start: {map: 7out02.odm, x: 13320, y: -3300, z: 64, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: 7out02.odm, x: 13320, y: -2840, z: 64, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 4
+  # Hidden (its cog is its entity, 570: the map's 568 entities and the two of its dimensional travel overlay come
+  # first), the gatehouse drops its mesh: the party walks where the tower stood, also after a save and a load. Shown
+  # again, the tower stops it again. Through the gameplay update (actor_ai: true) and the geometry-only replay
+  # (actor_ai: false) alike: both refresh which decorations hide (OutdoorSceneRuntime::advanceFrame).
+  - console: {line: "lua evt.SetSprite(570, 0)"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {sprite_hidden: [570]}
+  - movement_segment:
+      input: forward
+      seconds: 2
+      actor_collision: false
+      actor_ai: false
+      start: {map: 7out02.odm, x: 13320, y: -3300, z: 64, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: 7out02.odm, x: 13320, y: -1764, z: 64, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 4
+  - movement_segment:
+      input: forward
+      seconds: 2
+      actor_collision: false
+      actor_ai: true
+      start: {map: 7out02.odm, x: 13320, y: -3300, z: 64, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: 7out02.odm, x: 13320, y: -1764, z: 64, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 4
+  - save_game: {name: walkable_hidden}
+  - load_game: {name: walkable_hidden}
+  - advance_runtime: {seconds: 0.5}
+  - movement_segment:
+      input: forward
+      seconds: 2
+      actor_collision: false
+      actor_ai: true
+      start: {map: 7out02.odm, x: 13320, y: -3300, z: 64, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: 7out02.odm, x: 13320, y: -1764, z: 64, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 4
+  - console: {line: "lua evt.SetSprite(570, 1)"}
+  - advance_runtime: {seconds: 0.2}
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: true
+      start: {map: 7out02.odm, x: 13320, y: -3300, z: 64, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: 7out02.odm, x: 13320, y: -2840, z: 64, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 4
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: false
+      start: {map: 7out02.odm, x: 13320, y: -3300, z: 64, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: 7out02.odm, x: 13320, y: -2840, z: 64, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 4
+  # Six arrows from behind the east tower hit the wall, not the party; from the open side they hit it (some may miss).
+  - set_pose: {map: 7out02.odm, x: 13320, y: -2200, z: 64, yaw_degrees: -90, pitch: 0}
+  - spawn_actor: {monster_id: 172, x: 13320, y: -3300, z: 64}
+  - console: {line: "actor immobile last on"}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 0.3}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 0.3}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 0.3}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 0.3}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 0.3}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 2}
+  - assert: {party_health: {full: true}}
+  - set_pose: {map: 7out02.odm, x: 13900, y: -2200, z: 64, yaw_degrees: -90, pitch: 0}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 0.3}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 0.3}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 0.3}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 0.3}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 0.3}
+  - fire_actor_projectile: {actor_index: last, damage: 3}
+  - advance_runtime: {seconds: 2}
+  - assert: {party_health: {full: false}}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  # A goblin behind the east tower comes round it (or through the arch) to the party on the other side.
+  - set_pose: {map: 7out02.odm, x: 13320, y: -2300, z: 64, yaw_degrees: -90, pitch: 0}
+  - spawn_actor: {monster_id: 271, x: 13320, y: -3100, z: 64}
+  - advance_runtime: {seconds: 12}
+  - assert: {actor_count: {monster_id: 271, near: [13320, -2300, 400], min: 1}}

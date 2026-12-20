@@ -1,0 +1,9 @@
+# The ring, once, to a party that broke the pact: 140002 is bloodmoon_isle's QBit (read, never changed); 141001 is
+# this mod's own.
+- topic: 61102
+  requires_qbits: [140002]
+  forbids_qbits: [141001]
+  reward_item: 14101
+  set_qbits: [141001]
+  text: The pact is broken, and the moon is only a moon. Take this ring with my thanks.
+  show: quest_state

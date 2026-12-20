@@ -182,9 +182,17 @@ bool readWorldTable(
     const std::string &world,
     const std::string &fileName,
     const std::string &tableName,
-    std::string &text)
+    std::string &text,
+    const std::filesystem::path &mountRoot)
 {
-    if (assetRoot.empty() || !readTextFile(assetRoot / "engine" / "data_tables" / fileName, text))
+    if (assetRoot.empty())
+    {
+        return false;
+    }
+
+    const bool fromMount = !mountRoot.empty() && readTextFile(mountRoot / "engine" / "data_tables" / fileName, text);
+
+    if (!fromMount && !readTextFile(assetRoot / "engine" / "data_tables" / fileName, text))
     {
         return false;
     }

@@ -4,6 +4,7 @@
 #include "game/outdoor/OutdoorGeometryUtils.h"
 #include "game/outdoor/OutdoorLightingRuntime.h"
 #include "game/app/GameSettings.h"
+#include "tests/TestTempPath.h"
 
 #include <doctest/doctest.h>
 
@@ -310,7 +311,7 @@ TEST_CASE("Terrain decoration authored New Sorpigal masks admit grass in every t
 TEST_CASE("Terrain decoration setting defaults off and survives saving settings")
 {
     CHECK_FALSE(GameSettings{}.terrainDecorations);
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-terrain-decoration-test.ini";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm-terrain-decoration-test.ini");
     GameSettings settings;
     settings.terrainDecorations = true;
     std::string error;
@@ -349,7 +350,7 @@ TEST_CASE("Terrain decoration culling retains visible bounds and rejects behind 
 
 TEST_CASE("Terrain decoration loader opts in per map and rejects malformed config")
 {
-    const std::filesystem::path root = std::filesystem::temp_directory_path() / "openyamm-terrain-decoration-config";
+    const std::filesystem::path root = OpenYAMM::Tests::processTempPath("openyamm-terrain-decoration-config");
     const std::filesystem::path directory = root / "assets_dev/worlds/mm6/terrain_decorations";
     std::filesystem::create_directories(directory);
     std::filesystem::create_directories(root / "assets_dev/engine");

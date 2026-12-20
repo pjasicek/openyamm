@@ -1,0 +1,104 @@
+# A content mod's Lua (devdocs/plans/MOD_LUA_API.md): fixtures/content_lua turns on fl_watch, whose mod.yml lists two
+# `scripts:`, a global one and one bound to Evenmorn Island (out09.odm), run in the mod's own environment. The map's
+# script observes map_enter: a status line, a saved count of the arrivals (mod.set, the named global
+# "mod:fl_watch:evenmorn_arrivals") and one per cause (arrivals_new_game, arrivals_travel, arrivals_load). The global
+# script observes monster_killed (a kill by the party sets the mod's own
+# QBit 142901, named first_blood by mod.yml aliases) and map_leave (QBit 142902).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_lua.yml --scenario-no-color
+id: mods.content_lua
+title: "Content mods: a mod's scripts observe arriving on a map, a kill and leaving, in the mod's own environment"
+world: mm7
+mode: faithful
+tags: [mods, events, quest]
+mods:
+  fixture: fixtures/content_lua
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fl_watch 1.0.0: on, content mod"}
+  - assert: {map: out09.odm, qbit_clear: [142901, 142902]}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:evenmorn_arrivals", value: 1}
+  # The arrival of a new game is the cause new_game, as from the New Game screen (review S5#7), not travel.
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:arrivals_new_game", value: 1}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:arrivals_travel", value: 0}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:arrivals_load", value: 0}
+
+  # A kill by a monster's blow is not the party's: the observer's filter (byParty = true) passes it by.
+  - damage_actor: {actor_index: 0, amount: 100000, by: monster}
+  - advance_runtime: {seconds: 2}
+  - assert:
+      actor_visible: {actor_index: 0, current_hp: 0}
+  - assert: {qbit_clear: [142901]}
+
+  # The party's kill: the mod's own QBit.
+  - damage_actor: {actor_index: 1, amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert:
+      actor_visible: {actor_index: 1, current_hp: 0}
+  - assert: {qbit_set: [142901], qbit_clear: [142902]}
+
+  # Leaving the island by a map move (load_map runs no leave events): map_leave; elsewhere the island's map script
+  # does not run.
+  - lua_event: {source: "evt.MoveToMap(0, 0, 0, 0, 0, 0, 0, 0, \"out02.odm\")"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: out02.odm, qbit_set: [142902]}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:evenmorn_arrivals", value: 1}
+
+  # Back on the island: the second arrival.
+  - lua_event: {source: "evt.MoveToMap(15616, 6390, 193, 1536, 0, 0, 0, 0, \"out09.odm\")"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: out09.odm}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:evenmorn_arrivals", value: 2}
+  # A map move is the cause travel.
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:arrivals_travel", value: 1}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:arrivals_new_game", value: 1}
+
+  # The count is saved: a save with two arrivals, a third arrival after it, then the save loaded. The load gives the
+  # saved count, and loading on the island is an arrival of its own (MOD_LUA_API.md: map_enter runs on a load too):
+  # three, not four; loaded again, three again (nothing carried over from the game left).
+  - save_game: {name: two_arrivals}
+  - lua_event: {source: "evt.MoveToMap(0, 0, 0, 0, 0, 0, 0, 0, \"out02.odm\")"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - lua_event: {source: "evt.MoveToMap(15616, 6390, 193, 1536, 0, 0, 0, 0, \"out09.odm\")"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:evenmorn_arrivals", value: 3}
+  - load_game: {name: two_arrivals}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: out09.odm, qbit_set: [142901, 142902]}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:evenmorn_arrivals", value: 3}
+  # The load's arrival is the cause load; the saved counts of the other causes are as saved (one each).
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:arrivals_load", value: 1}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:arrivals_travel", value: 1}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:arrivals_new_game", value: 1}
+  - load_game: {name: two_arrivals}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:evenmorn_arrivals", value: 3}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:arrivals_load", value: 1}
+  # A load elsewhere is no arrival on the island: saved on Out02, loaded, the count stays.
+  - lua_event: {source: "evt.MoveToMap(0, 0, 0, 0, 0, 0, 0, 0, \"out02.odm\")"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - save_game: {name: away}
+  - load_game: {name: away}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: out02.odm}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:evenmorn_arrivals", value: 3}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:arrivals_load", value: 1}

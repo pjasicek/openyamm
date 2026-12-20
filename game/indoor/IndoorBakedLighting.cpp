@@ -215,7 +215,10 @@ std::optional<IndoorBakedLighting> loadIndoorBakedLighting(
         return fail("invalid indoor lighting section offsets");
     }
 
-    // Pages: adjacent payloads in page order, the last ending at the file's end.
+    // Pages: adjacent payloads in page order, the last ending at the file's end. The renderer decodes them all: a
+    // small file of long runs must not decode to gigabytes (shipped bakes hold at most 11 million texels in all).
+    constexpr uint64_t MaxPagePixels = 128ull * 1024 * 1024;
+    uint64_t pagePixels = 0;
     uint64_t expectedPixelOffset = pixelOffset;
     result.pages.reserve(pageCount);
     for (uint32_t pageIndex = 0; pageIndex < pageCount; ++pageIndex)
@@ -229,6 +232,11 @@ std::optional<IndoorBakedLighting> loadIndoorBakedLighting(
         if (page.width == 0 || page.height == 0 || page.width > MaxPageSize || page.height > MaxPageSize)
         {
             return fail("invalid indoor lighting page dimensions");
+        }
+        pagePixels += uint64_t(page.width) * page.height;
+        if (pagePixels > MaxPagePixels)
+        {
+            return fail("indoor lighting pages are larger than a bake makes");
         }
         if (payloadOffset != expectedPixelOffset || payloadBytes == 0 || payloadBytes > bytes.size() - payloadOffset)
         {

@@ -1,0 +1,197 @@
+format: 0
+variables: [rain, ash, drank, safe]
+events:
+  - id: evt:alms
+    preset: chest
+    source: chest:alms
+    title: Chest
+  - id: evt:arrival
+    preset: text
+    trigger: load
+    text: "Two eyes watch the pool. Beyond them, something stirs beneath the floor."
+  - id: evt:ascent
+    preset: teleport
+    source: panel:ascent
+    title: Return to the rim
+    to: [0, 704, 0]
+    direction: 270
+  - id: evt:ash
+    preset: switch
+    source: switch:ash
+    title: Eye of Ash
+    condition: {not: {map_var: ash}}
+    locked_text: The eye is closed.
+    sets: {map_var: ash}
+    effects:
+      - lights_on: light:ash_lit
+      - lights_off: light:ash
+      - set_texture:
+          of: panel:ash_lens
+          to: sgfire
+      - shake:
+          strength: 0.3
+          seconds: 0.6
+    text: The Eye of Ash closes. A lock turns beyond the pool.
+  - id: evt:ash_lens
+    preset: text
+    source: panel:ash_lens
+    title: Seal of Ash
+    text: The seal answers to the south chapel.
+  - id: evt:burial
+    preset: chest
+    source: chest:burial
+    title: Chest
+  - id: evt:chalice
+    preset: script
+    source: platform:chalice
+    title: Drink from the chalice
+    condition: {not: {map_var: drank}}
+    sets: {map_var: drank}
+    effects:
+      - add:
+          var: HP
+          value: 75
+    else_effects:
+      - damage:
+          amount: 20
+          kind: poison
+          who: current
+      - text: Only bitter dregs remain.
+    text: The wine closes your wounds.
+  - id: evt:court
+    preset: door
+    source: door:court
+    action: open
+  - id: evt:death
+    preset: text
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 61}}
+    once: true
+    text: Break the pact at the high altar in the east.
+    seconds: 6
+  - id: evt:distillates
+    preset: chest
+    source: chest:distillates
+    title: Chest
+  - id: evt:dorm
+    preset: door
+    source: door:dorm
+    action: open
+  - id: evt:eclipse
+    preset: door
+    source: door:eclipse
+    title: Gate of the eclipse
+    condition: {all: [{map_var: rain}, {map_var: ash}]}
+    locked_text: Close both eyes in the chapels west of the pool.
+    action: open
+  - id: evt:embers
+    preset: script
+    source: plate:embers
+    trigger: step
+    condition: {not: {map_var: safe}}
+    once: true
+    effects:
+      - damage:
+          amount: 15
+          kind: fire
+      - shake:
+          strength: 0.65
+          seconds: 0.6
+      - lights_on: light:burn
+    text: "Fire leaps through the grate!"
+  - id: evt:idol
+    preset: door
+    source: door:idol
+    action: open
+  - id: evt:island
+    preset: exit
+    source: exit:island
+    title: Return to Evenmorn Island
+  - id: evt:ledger
+    preset: text
+    source: platform:ledger
+    title: Book of debts
+    text: "Four novices, four beds. The fifth slept under the moon. We lowered his share into the well. Touch the spirit on the north wall to rise again. The rest is sealed behind the dormitory until the horned one dies and his altar is broken."
+  - id: evt:library
+    preset: door
+    source: door:library
+    action: open
+  - id: evt:library_loot
+    preset: chest
+    source: chest:library_loot
+    title: Chest
+  - id: evt:mask
+    preset: text
+    source: panel:mask
+    title: Inscription
+    text: You may drink once. A second mouthful belongs to the dead.
+  - id: evt:pact
+    preset: switch
+    source: platform:pact
+    title: Break the pact
+    condition: {kills: {group: 61}}
+    locked_text: The horned one still lives.
+    opens: [door:treasury]
+    once: true
+    effects:
+      - shake:
+          strength: 1
+          seconds: 1.5
+      - lights_off: [light:pact, light:moon, light:abyss]
+      - set_texture:
+          of: platform:pact
+          to: c1fls1
+    text: The moon goes dark. A hidden door opens south of the four beds.
+    seconds: 8
+  - id: evt:rain
+    preset: switch
+    source: switch:rain
+    title: Eye of Rain
+    condition: {not: {map_var: rain}}
+    locked_text: The eye is closed.
+    sets: {map_var: rain}
+    effects:
+      - lights_on: light:rain_lit
+      - lights_off: light:rain
+      - set_texture:
+          of: panel:rain_lens
+          to: sgwater
+      - shake:
+          strength: 0.3
+          seconds: 0.6
+    text: The Eye of Rain closes. A lock turns beyond the pool.
+  - id: evt:rain_lens
+    preset: text
+    source: panel:rain_lens
+    title: Seal of Rain
+    text: The seal answers to the north chapel.
+  - id: evt:skull
+    preset: text
+    source: deco:pact_skull
+    title: The horned one
+    text: The pact is carved into the altar beneath the skull.
+  - id: evt:tithe
+    preset: chest
+    source: chest:tithe
+    title: Chest
+  - id: evt:treasury
+    preset: text
+    source: door:treasury
+    title: Sealed stone
+    text: The horned one holds the tithe. Break his altar to release it.
+  - id: evt:vent
+    preset: switch
+    source: switch:vent
+    title: Damper lever
+    condition: {not: {map_var: safe}}
+    locked_text: The vent is shut.
+    sets: {map_var: safe}
+    effects:
+      - lights_off: light:burn
+      - clear_secret: plate:embers
+    text: The grate in the passage falls cold.
+  - id: evt:vestry
+    preset: door
+    source: door:vestry
+    action: open

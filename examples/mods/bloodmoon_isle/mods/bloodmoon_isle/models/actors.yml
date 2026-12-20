@@ -1,0 +1,48 @@
+# The Blood Moon Ghouls (tables/monster_stats.yml 20401-20403): the game's MM7 Ghoul (worlds/mm7/models/actors.yml,
+# Ghoul A-C) on the mod's own copy of its model with three crimson skins (source/make_ghoul.py), cooked by
+# tools/install_model.py --mod --world mm7. Scale, clips and timing are the Ghoul's; the tiers differ in skin and,
+# for the boss-sized C, a little in scale.
+actors:
+- descriptor: Bloodmoon Ghoul A
+  model: assets/models/bloodmoon_ghoul.glb
+  scale: 114.5
+  yaw_offset: -1.570796327
+  skin: bloodmoon_a
+  animation: &ghoul_animation
+    cast: Attack
+    run: Running
+    stride_length: 1.741
+    run_stride_length: 1.8
+    sprint: Sprint
+    sprint_stride_length: 3.9194
+    upper_body_root: B_Spine
+    look:
+      nodes: [B_Neck, B_Head]
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    events:
+      attack_melee: {impact: 0.954}
+      attack_ranged: {impact: 0.954}
+  clips: &ghoul_clips
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+- descriptor: Bloodmoon Ghoul B
+  model: assets/models/bloodmoon_ghoul.glb
+  scale: 114.5
+  yaw_offset: -1.570796327
+  skin: bloodmoon_b
+  animation: *ghoul_animation
+  clips: *ghoul_clips
+- descriptor: Bloodmoon Ghoul C
+  model: assets/models/bloodmoon_ghoul.glb
+  scale: 120
+  yaw_offset: -1.570796327
+  skin: bloodmoon_c
+  animation: *ghoul_animation
+  clips: *ghoul_clips

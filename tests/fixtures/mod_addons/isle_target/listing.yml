@@ -1,0 +1,7 @@
+summary: "A small test isle with a cave, for the registry's tests."
+description: |
+  The registry's test mod. It declares two maps and a few id ranges, and nothing else.
+adds:
+  - "Target Isle, an outdoor map"
+tags: [map]
+preview: listing/preview.png

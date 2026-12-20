@@ -1,0 +1,12 @@
+# The bolster_maps rows of the mod's new maps: continent and weather (oymap mod pack --format 2).
+- number: 9674
+  note: Bloodmoon Isle
+  continent: 2
+  summons: x
+  weather: x
+  profs_max_rarity: 10
+- number: 9673
+  note: The House of the Blood Moon
+  continent: 2
+  bolster_kind: 0
+  spells: "-"

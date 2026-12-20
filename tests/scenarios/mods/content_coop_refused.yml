@@ -1,0 +1,86 @@
+# Co-op stays refused while a content mod is on (FINISH_PLAN "Settled with the user" 3; review_5 finding 9): hosting,
+# hosting through a lobby, a direct join, a join by a lobby's session code and a relayed join are each refused by
+# CoopSession::contentModsAllowCoop before any socket opens, with the sentence naming the first mod; after each the
+# game in progress plays on (no session, the map and its renamed town, a map event, the party's gold). The console
+# lines are the ones the Co-op screen's buttons run (GameApplication's host and join actions call the same guards).
+# fixtures/content_mods turns on fc_cellar and fc_warden (content_mod_maw_failure.yml).
+# A guest that joined (the harness's coop_join pairs the games in the process, past the guards) and then loads a save
+# its mods refuse stays in the session: GameApplication::quickLoadFromPath checks the save's mods before it leaves.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_coop_refused.yml --scenario-no-color
+id: mods.content_coop_refused
+title: "Content mods: hosting and every way of joining a co-op game is refused while a mod is on; the game plays on"
+world: mm6
+mode: faithful
+tags: [mods, coop]
+mods:
+  fixture: fixtures/content_mods
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 1234
+        food: 10
+        members:
+          - {name: Ana, class: Knight, level: 5, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_cellar 1.0.0: on, content mod"}
+
+  # Hosting, plain and through a lobby.
+  - console:
+      line: coop host
+      expect_refusal: "co-op cannot be played with content mods yet: switch fc_cellar off (mods disable fc_cellar)"
+  - console:
+      line: coop host 7700 lobby 127.0.0.1 Refused
+      expect_refusal: "co-op cannot be played with content mods yet: switch fc_cellar off"
+  - console: {line: coop net, expect_contains: "no network session"}
+  - assert: {map: oute3.odm, gold: 1234}
+
+  # A direct join by address.
+  - console:
+      line: coop join 127.0.0.1
+      expect_refusal: "co-op cannot be played with content mods yet: switch fc_cellar off"
+  - console: {line: coop net, expect_contains: "no network session"}
+
+  # A join through a lobby, by the session's code, and the same through the lobby's relay.
+  - console:
+      line: coop join code ABCD-EFGH 127.0.0.1
+      expect_refusal: "co-op cannot be played with content mods yet: switch fc_cellar off"
+  - console:
+      line: coop join relay ABCD-EFGH 127.0.0.1
+      expect_refusal: "co-op cannot be played with content mods yet: switch fc_cellar off"
+  - console: {line: coop net, expect_contains: "no network session"}
+
+  # The game in progress plays on: the mod's town name, a map event, a save and its load.
+  - assert: {map: oute3.odm, gold: 1234}
+  - console: {line: map, expect_contains: "name=\"New Sorpigal and Saltwatch\""}
+  - lua_event: {source: "evt.StatusText(\"still here\")"}
+  - play_lua: {source: "assert(string.find(status(), 'still here', 1, true), 'status: ' .. status())"}
+  - save_game: {name: after_refusals}
+  - load_game: {name: after_refusals}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: oute3.odm, gold: 1234}
+  - console: {line: mods, expect_contains: "fc_warden 1.0.0: on, content mod"}
+
+  # A guest paired by the harness (past the guards), loading a save of its own made without fc_warden: refused, and
+  # it stays joined in the host's game.
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: oute3.odm
+    game: guest
+  - console: {line: mods, expect_contains: "fc_warden 1.0.0: on, content mod"}
+    game: guest
+  - save_game: {name: guest_without_warden, content_mods: [fc_cellar]}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - console: {line: coop net, expect_contains: "joined as player 1"}
+    game: guest
+  - load_game:
+      name: guest_without_warden
+      expect_failure: true
+      expect_status: "This save was made without the mod First change, the warden"
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: coop net, expect_contains: "joined as player 1"}
+    game: guest
+  - console: {line: coop net, expect_contains: "1 connection(s)"}

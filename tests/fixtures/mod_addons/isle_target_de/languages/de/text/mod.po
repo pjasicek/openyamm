@@ -1,0 +1,14 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+#: tables/maps.yml:5
+msgctxt "map:targetisle.name"
+msgid "Target Isle"
+msgstr "Zielinsel"
+
+#: tables/maps.yml:9
+msgctxt "map:targetcave.name"
+msgid "Target Cave"
+msgstr "Zielhöhle"

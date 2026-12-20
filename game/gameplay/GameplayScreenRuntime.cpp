@@ -5498,6 +5498,11 @@ void GameplayScreenRuntime::renderPortraitFx(
 
 std::vector<GameplayKnownMapEntrance> GameplayScreenRuntime::knownMapEntrances() const
 {
+    if (!settingsSnapshot().entranceMarkers)
+    {
+        return {};
+    }
+
     const IGameplayWorldRuntime *pWorldRuntime = worldRuntime();
     GameplayMinimapState minimapState = {};
 

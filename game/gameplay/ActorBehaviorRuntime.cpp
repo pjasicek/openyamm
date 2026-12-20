@@ -2631,11 +2631,7 @@ bool ActorBehaviorRuntime::ensureLua()
 
     // Behaviours only use what the engine hands them: no file or chunk loading, and self:random() for randomness so
     // a fight replays identically from a save.
-    for (const char *pName : {"dofile", "loadfile", "load", "require"})
-    {
-        lua_pushnil(pLuaState);
-        lua_setglobal(pLuaState, pName);
-    }
+    lua.removeCodeLoading();
 
     lua_getglobal(pLuaState, LUA_MATHLIBNAME);
     lua_pushnil(pLuaState);

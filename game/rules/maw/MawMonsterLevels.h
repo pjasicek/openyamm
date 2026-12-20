@@ -24,6 +24,9 @@ public:
     // horizontal_starter, madness_start, madness_level, ranged_free, story_bands, story_empty), after map_levels.yml.
     // A map both list is an error.
     bool loadWorldBalance(const std::string &text, std::string &errorMessage);
+    // A content mod's new map that no file lists takes a band and Beyond Madness level derived from the maps leading
+    // to it (ContentModMaw.h). Nothing changes for a map already listed.
+    void addDerivedMap(const std::string &mapFileName, const std::array<double, 3> &band, int madnessLevel);
     // Low, mid and high B levels (some are halves); {1, 1, 1} for a map MAW does not list. A story band (a world's
     // balance file) replaces the map's band once its quest bit is reached: the last reached one listed wins.
     std::array<double, 3> band(const std::string &mapFileName) const;

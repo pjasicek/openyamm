@@ -203,7 +203,7 @@ std::string specialName(const CraftingContext &context, uint16_t specialId)
 std::string itemName(const CraftingContext &context, uint32_t itemId)
 {
     const ItemDefinition *pDefinition = context.pItemTable != nullptr ? context.pItemTable->get(itemId) : nullptr;
-    return pDefinition != nullptr ? Engine::localize(pDefinition->name) : Engine::tr("the item");
+    return pDefinition != nullptr ? ItemRuntime::localizedName(*pDefinition) : Engine::tr("the item");
 }
 
 CraftResult refuse(CraftResult result, std::string reason)
@@ -953,8 +953,9 @@ CraftResult MawCraftingRules::upgradeBaseType(
 
         for (const ItemDefinition &candidate : context.pItemTable->entries())
         {
+            // Never into an item that no drop makes (a content mod's quest reward, which borrows a base).
             if (!reachable(candidate) || candidate.equipStat != definition.equipStat
-                || canonicalSkillName(candidate.skillGroup) != skill)
+                || canonicalSkillName(candidate.skillGroup) != skill || candidate.hasContentFlag("NoRandom"))
             {
                 continue;
             }

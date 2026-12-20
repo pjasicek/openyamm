@@ -89,7 +89,7 @@ constexpr std::array<DebugEquipmentItem, 11> DebugGodLichEquipment = {{
     {&CharacterEquipment::ring2, &CharacterEquipmentRuntimeState::ring2, 535},         // Ring of Fusion
 }};
 
-constexpr std::array<const char *, 48> OrderedSkillNames = {{
+constexpr std::array<const char *, 47> OrderedSkillNames = {{
     "Staff",
     "Sword",
     "Dagger",
@@ -98,7 +98,6 @@ constexpr std::array<const char *, 48> OrderedSkillNames = {{
     "Bow",
     "Throwing",
     "Mace",
-    "Blaster",
     "Shield",
     "LeatherArmor",
     "ChainArmor",
@@ -1143,7 +1142,7 @@ void NewGameScreen::ensurePcNamesLoaded()
                 // In the interface language where the language has the name (issue #31): the party keeps it.
                 if (!name.empty() && name != "*end")
                 {
-                    m_pcNameColumns[columnIndex].push_back(Engine::localizeKnown(name));
+                    m_pcNameColumns[columnIndex].push_back(Engine::localizeKnown(name, "player name"));
                 }
             }
         }
@@ -1531,7 +1530,7 @@ std::vector<std::pair<std::string, uint32_t>> NewGameScreen::creationSkillMatrix
 
     for (const std::string &skill : allCanonicalSkillNames())
     {
-        if (isTaughtOnlySkill(skill))
+        if (skill == "Blaster" || isTaughtOnlySkill(skill))
         {
             continue;
         }

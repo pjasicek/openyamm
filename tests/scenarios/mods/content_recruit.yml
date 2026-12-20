@@ -1,0 +1,77 @@
+# A content mod's adventurers recruited by hand-ins (devdocs/modding/PCS_AND_PAPERDOLLS.md "A PC in a content mod"):
+# fc_recruit (fixtures/content_recruit) adds a portrait on the game's 7pc07 body with a face of its own (frame 01 only:
+# the other frames show it), two roster adventurers who wear it, two NPCs and a hand-in topic each with `recruit`.
+# Before its QBit the topic says its not-ready text; then the first hunter joins a party of five through the game's
+# recruit (the NPC leaves), the second finds the party full and waits at the Adventurer's Inn, as MM8's recruits do.
+# Asking again recruits no one twice. A save and a load keep the mod's adventurer with her class and face.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_recruit.yml --scenario-no-color
+id: mods.content_recruit
+title: "Content mods: a hand-in recruits a mod's adventurer into the party, or to the Adventurer's Inn when full"
+world: mm7
+mode: faithful
+tags: [mods, quest, party]
+mods:
+  fixture: fixtures/content_recruit
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+      party:
+        members:
+          - {name: Ariel, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+          - {name: Brom, class: Cleric, level: 1, skills: [{name: Mace, level: 1, mastery: 1}], equipment: {}}
+          - {name: Cela, class: Sorcerer, level: 1, skills: [{name: Staff, level: 1, mastery: 1}], equipment: {}}
+          - {name: Dain, class: Archer, level: 1, skills: [{name: Bow, level: 1, mastery: 1}], equipment: {}}
+          - {name: Eira, class: Druid, level: 1, skills: [{name: Staff, level: 1, mastery: 1}], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_recruit 1.0.0: on, content mod"}
+
+  # Before the QBit: the hand-in's not-ready text, and no one joins.
+  - lua_event: {source: "evt.SpeakNPC(7101)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "Join us"}}
+  - select_topic: {match_label: "Join us"}
+  - assert: {dialog: {active: true, text_contains: "Not yet."}}
+  - play_lua:
+      source: |
+        assert(not string.find(party(), "Ysolde"), party())
+
+  # The QBit set: Ysolde joins the party of five as its sixth member, with her class, and her NPC leaves.
+  - setup_shortcut: {kind: set_qbit, id: 143001, value: true}
+  - select_topic: {match_label: "Join us"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(string.find(party(), "Ysolde"), party())
+  - assert: {member_state: {member_index: 5, class: Ranger}}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+
+  # Maren finds the party full: she waits at the Adventurer's Inn, and the party stays six.
+  - lua_event: {source: "evt.SpeakNPC(7102)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Come along"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, text_contains: "Maren waits at the Adventurer's Inn."}}
+  - play_lua:
+      source: |
+        assert(not string.find(party(), "Maren"), party())
+  # Asked again, the hand-in waits: she is at the inn already.
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event: {source: "evt.SpeakNPC(7102)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Come along"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, text_contains: "Not yet."}}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+
+  # A save and a load keep the mod's adventurer.
+  - save_game: {name: recruited}
+  - load_game: {name: recruited}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(string.find(party(), "Ysolde"), party())
+  - assert: {member_state: {member_index: 5, class: Ranger}}

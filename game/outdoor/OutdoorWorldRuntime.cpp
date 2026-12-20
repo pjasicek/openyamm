@@ -46,6 +46,7 @@
 #include "game/events/EventProjectileSpells.h"
 #include "game/outdoor/OutdoorGameView.h"
 #include "game/tables/ItemTable.h"
+#include "game/outdoor/OutdoorDecorationMeshCollision.h"
 #include "game/outdoor/OutdoorGeometryUtils.h"
 #include "game/outdoor/OutdoorGameplayInputController.h"
 #include "game/outdoor/OutdoorInteractionController.h"
@@ -5375,9 +5376,11 @@ void OutdoorWorldRuntime::initialize(
     m_actorShields.bind(&monsterTable.shields(), &monsterTable);
     m_actorModifiers.bind(&monsterTable.modifiers());
     m_blinkDecorationColliders.clear();
+    m_decorationMeshFaces.clear();
     if (outdoorDecorationCollisionSet)
     {
         m_blinkDecorationColliders = outdoorDecorationCollisionSet->colliders;
+        m_decorationMeshFaces = outdoorDecorationCollisionSet->meshFaces;
     }
     m_decorationClearRules = outdoorDecorationCollisionSet
         ? outdoorDecorationCollisionSet->clearRules : std::vector<DecorationClearRule>{};
@@ -10381,6 +10384,12 @@ std::vector<bool> OutdoorWorldRuntime::hiddenDecorationEntities() const
 const std::vector<bool> &OutdoorWorldRuntime::refreshHiddenDecorationEntities()
 {
     m_hiddenDecorationEntities = hiddenDecorationEntities();
+
+    // A decoration's collision mesh goes with it: the path planner's map is built again when one comes or goes.
+    if (applyHiddenDecorationMeshFaces(m_outdoorFaces, m_firstDecorationMeshFace, m_hiddenDecorationEntities))
+    {
+        invalidateOutdoorPathMaps(false);
+    }
 
     if (m_outdoorMovementController)
     {
@@ -15870,6 +15879,10 @@ void OutdoorWorldRuntime::rebuildOutdoorFaceGeometryCache()
         }
     }
 
+    // The decorations' collision meshes after the BModels' faces, Untouchable while their decoration is hidden.
+    m_firstDecorationMeshFace = m_outdoorFaces.size();
+    m_outdoorFaces.insert(m_outdoorFaces.end(), m_decorationMeshFaces.begin(), m_decorationMeshFaces.end());
+    applyHiddenDecorationMeshFaces(m_outdoorFaces, m_firstDecorationMeshFace, m_hiddenDecorationEntities);
     buildOutdoorFaceSpatialIndex();
     invalidateOutdoorPathMaps(true);
 }
@@ -20461,7 +20474,8 @@ void OutdoorWorldRuntime::queueMonsterKilledEvent(size_t actorIndex, int16_t mon
 {
     if (m_monsterKilledHooksEnabled && monsterId > 0)
     {
-        m_pendingMonsterKilledEvents.push_back({uint32_t(actorIndex), uint32_t(monsterId), byParty});
+        const uint32_t group = actorIndex < m_mapActors.size() ? m_mapActors[actorIndex].group : 0;
+        m_pendingMonsterKilledEvents.push_back({uint32_t(actorIndex), uint32_t(monsterId), byParty, group});
     }
 }
 

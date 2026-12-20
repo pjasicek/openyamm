@@ -1,0 +1,9 @@
+- number: 9690
+  world: mm7
+  file: fc_pit.blv
+  name: The Wisp Pit
+  refill_days: 168
+  encounter1_picture: Pit Wisp
+  encounter1_chance: 100
+  encounter1_count: 1-2
+  environment: CAVE

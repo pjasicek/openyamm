@@ -39,6 +39,9 @@ struct OutdoorEventPlan
     std::string title;
     // The handler's lines of Lua; empty for an event that only has a title.
     std::vector<std::string> body;
+    // The house it enters (a door with `house`), 0 for none: the script declares it as the event's enter_house
+    // context action, which is how the game finds the map's house doors (the journal map's quest markers).
+    int house = 0;
 };
 
 // A chest of the map: the scene's chest record a chest event opens.

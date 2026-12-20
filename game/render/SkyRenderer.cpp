@@ -14,6 +14,7 @@
 #include <exception>
 #include <iostream>
 #include <optional>
+#include <utility>
 
 namespace OpenYAMM::Game
 {
@@ -194,7 +195,7 @@ bool SkyRenderer::initialize(const Engine::AssetFileSystem &assets)
     shutdown();
     m_pAssets = &assets;
     std::string error;
-    const std::optional<std::string> yaml = readSkyLibraryYaml(assets, error);
+    const std::optional<std::string> yaml = readSkyLibraryYaml(assets, error, m_contentModTexts);
 
     if (!yaml || !m_library.loadFromYaml(*yaml, error))
     {
@@ -239,6 +240,11 @@ bool SkyRenderer::initialize(const Engine::AssetFileSystem &assets)
     }
 
     return true;
+}
+
+void SkyRenderer::setContentModTexts(std::vector<SkyLibraryModText> texts)
+{
+    m_contentModTexts = std::move(texts);
 }
 
 void SkyRenderer::shutdown()

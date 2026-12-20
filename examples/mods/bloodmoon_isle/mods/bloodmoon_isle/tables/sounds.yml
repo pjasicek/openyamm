@@ -1,0 +1,9 @@
+# The mod's own sound: the Blood Moon Ghoul's howl (assets/audio/bloodmoon_isle_ghoul_howl.wav, made from the game's
+# ghoul alert by source/make_sound.sh), played where a ghoul stands while it idles (aware_sound in
+# tables/monster_descriptors.yml).
+- {number: 38001, name: bloodmoon_isle_ghoul_howl, positional: 3D}
+# Shore waves and the moon hum (made by source/make_audio.py): placed sounds of the isle (studio/isle/sketch.yml), the
+# ossuary under the dungeon's court (studio/house/objects.yml) and the altar on Evenmorn (maps/out09.yml, an
+# ambient_sound addition).
+- {number: 38002, name: bloodmoon_isle_surf, positional: 3D}
+- {number: 38003, name: bloodmoon_isle_moon_hum, positional: 3D}

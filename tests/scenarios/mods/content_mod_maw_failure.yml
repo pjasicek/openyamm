@@ -1,0 +1,93 @@
+# Content mods (format 2, devdocs/NAMED_MODS.md): fixtures/content_mods turns on fc_cellar (a new map row and the town
+# renamed in map_stats) and fc_warden (placed name 162, expected to be "Placeholder", which only Standard holds: MAW's
+# own patch names it "162"). Both play under Standard. A save of the MAW ruleset is refused before its ruleset switch
+# tears down the game in progress, twice in a row and after a world switch; a save made without one of the mods is
+# refused too. Each refusal is checked by its reason (load_game's expect_status), and the game in progress after it:
+# the party's gold and items as they were changed after the saves (not as saved), Standard still the ruleset, both mods
+# still on, the town still renamed by fc_cellar and a shipped house still opening. A save made with the same mods loads.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_mod_maw_failure.yml --scenario-no-color
+id: mods.content_mod_maw_failure
+title: "Content mods: a MAW save cannot be loaded while a mod that fails under MAW is on; the game in progress stays"
+world: mm6
+mode: faithful
+tags: [mods, rulesets, maw]
+mods:
+  fixture: fixtures/content_mods
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Ana, class: Knight, level: 5, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: map, expect_contains: "name=\"New Sorpigal and Saltwatch\""}
+  - console: {line: mods, expect_contains: "fc_cellar 1.0.0: on, content mod (First change, the cellar"}
+  - console: {line: mods, expect_contains: "fc_warden 1.0.0: on, content mod (First change, the warden"}
+  - assert: {gold: 1000, inventory_any_member: [{item_id: 101, count: 0}]}
+  - save_game: {name: with_mods}
+  - save_game: {name: maw_with_mods, as_ruleset: maw}
+  - save_game: {name: without_warden, content_mods: [fc_cellar]}
+  # The game in progress moves on after the saves: a refused load must leave it so, not as any save holds it.
+  - console: {line: "gold add 500"}
+  - grant_item: {item_id: 101, member_index: 0}
+  - assert: {gold: 1500, inventory_any_member: [{item_id: 101, count: 1}]}
+
+  # The MAW save: the mods are checked under MAW before the switch, and fc_warden's expectation fails there.
+  - load_game: {name: maw_with_mods, expect_failure: true, expect_status: "The mods that are on cannot be played with"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      map: oute3.odm
+      ruleset: {id: mmerge}
+      actor_visible: {actor_index: 0}
+  - assert: {gold: 1500, inventory_any_member: [{item_id: 101, count: 1}]}
+  - console: {line: map, expect_contains: "name=\"New Sorpigal and Saltwatch\""}
+  - console: {line: mods, expect_contains: "fc_cellar 1.0.0: on, content mod"}
+  - console: {line: mods, expect_contains: "fc_warden 1.0.0: on, content mod"}
+  # A second load of it, the same answer and the same game.
+  - load_game: {name: maw_with_mods, expect_failure: true, expect_status: "The mods that are on cannot be played with"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      map: oute3.odm
+      ruleset: {id: mmerge}
+  - assert: {gold: 1500}
+  # A save made without fc_warden: refused while it is on, before any of its numbers is read.
+  - load_game:
+      name: without_warden
+      expect_failure: true
+      expect_status: "This save was made without the mod First change, the warden"
+  - assert:
+      map: oute3.odm
+      ruleset: {id: mmerge}
+  - assert: {gold: 1500, inventory_any_member: [{item_id: 101, count: 1}]}
+  # The game still plays: a shipped house opens, and the mod's own map loads and leaves.
+  - lua_event: {source: "evt.EnterHouse(1583)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, house_dialog: true, source_id: 1583}}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: false}}
+  # fc_cellar's map_stats patch still names the town (its own map is a stub that never loads).
+  - console: {line: map, expect_contains: "name=\"New Sorpigal and Saltwatch\""}
+  # Across a world switch and back, the mods stay on and the MAW save stays refused.
+  - load_map: {map: 7out01.odm}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_warden 1.0.0: on"}
+  - load_game: {name: maw_with_mods, expect_failure: true, expect_status: "The mods that are on cannot be played with"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      map: 7out01.odm
+      ruleset: {id: mmerge}
+  - assert: {gold: 1500, inventory_any_member: [{item_id: 101, count: 1}]}
+  - load_map: {map: oute3.odm}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: map, expect_contains: "name=\"New Sorpigal and Saltwatch\""}
+  # The save made with these mods loads, as it was saved.
+  - load_game: {name: with_mods}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      map: oute3.odm
+      ruleset: {id: mmerge}
+  - assert: {gold: 1000, inventory_any_member: [{item_id: 101, count: 0}]}
+  - console: {line: map, expect_contains: "name=\"New Sorpigal and Saltwatch\""}

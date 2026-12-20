@@ -42,7 +42,7 @@ const KeyList AssertKeys = {
     "chest_opened", "actor_dialog_started", "pressure_plate_triggered", "dialogue_canceled", "dialog",
     "input_prompt", "new_game_party_member", "new_game_party_skill", "qbit_set", "qbit_clear", "ruleset",
     "mechanism", "gold", "food", "game_hour", "shown_hour", "music_track", "charges", "dimension_door", "combat_log",
-    "journal_map_note",
+    "journal_map_note", "quest_marker", "music_file", "loading_pictures", "music_playing",
     "quick_item_ring", "quick_item_popup", "implants_shown", "water", "ai_trace", "autonote", "teacher_ledger",
     "creation_offers", "sprite_hidden",
     "sprite_shown",
@@ -66,7 +66,8 @@ const std::vector<NestedKeys> AssertBlockKeys = {
     {"homing_ends", {"source_monster_id", "hit", "min_count", "max_count", "report"}},
     {"party_health", {"full"}},
     {"item_set_bonus", {"member_index", "set_id", "active"}},
-    {"actor_count", {"name", "monster_id", "boss", "shrunk", "hurt", "hostile", "visible", "near", "min", "max"}},
+    {"actor_count", {"name", "monster_id", "monster_ids", "not_monster_ids", "boss", "shrunk", "hurt", "hostile",
+        "visible", "near", "min", "max"}},
     {"buff", {"spell_id", "present", "member_index", "remaining_min", "remaining_max"}},
     {"turn_based", {"active", "stage", "front_member", "actor_index", "actor_queued", "actor_effect", "effect_min",
         "effect_max", "report", "pets_queued"}},
@@ -86,6 +87,8 @@ const std::vector<NestedKeys> AssertBlockKeys = {
     {"charges", {"started", "hits", "misses", "frenzies", "min_started", "min_hits", "min_misses", "min_frenzies",
         "detonations", "blasts", "cancels", "min_detonations", "min_blasts", "min_cancels"}},
     {"journal_map_note", {"map", "id", "text", "present"}},
+    {"quest_marker", {"npc", "house", "state", "map_door", "hand_ins"}},
+    {"music_playing", {"track", "file"}},
     {"autonote", {"id", "present"}},
     {"teacher_ledger", {"continent", "bought"}},
     {"creation_offers", {"race_id", "classes", "continent", "continent_offered"}},
@@ -190,7 +193,7 @@ const std::vector<StepKeys> &stepKeyTable()
             // recorded:
             "scene_kind", "monster_id", "delivery", "pos", "item_name", "quest_like", "method"}},
         {ScenarioStepKind::DamageActor, {"actor_index", "amount", "tier", "skip_dead", "all", "spare", "expect",
-            "monster_ids", "name", "by"}},
+            "monster_ids", "name", "by", "limit"}},
         {ScenarioStepKind::PartyAttack, {"actor_index", "member_index", "count", "conditions", "record", "ratio_to",
             "damage_ratio", "applied_ratio", "recovery_ratio", "min_hit_rate", "max_hit_rate", "min_average",
             "max_average", "report", "attack_spell", "min_weapon_attacks", "max_weapon_attacks", "player", "kill"}},
@@ -245,9 +248,9 @@ const std::vector<StepKeys> &stepKeyTable()
                 "health", "spell_points"}},
         {ScenarioStepKind::SaveCheckpoint, {"name"}},
         {ScenarioStepKind::LoadCheckpoint, {"name"}},
-        {ScenarioStepKind::SaveGame, {"name", "path", "required_package_schema", "rebuilt_maps", "expect_failure",
-            "block_with_directory"}},
-        {ScenarioStepKind::LoadGame, {"name", "path", "expect_failure"}},
+        {ScenarioStepKind::SaveGame, {"name", "path", "required_package_schema", "rebuilt_maps", "as_ruleset",
+            "content_mods", "expect_failure", "block_with_directory"}},
+        {ScenarioStepKind::LoadGame, {"name", "path", "expect_failure", "expect_status"}},
         {ScenarioStepKind::Note, {"text"}},
         {ScenarioStepKind::Todo, {}, true},
         {ScenarioStepKind::TraceObservation, {}, true},
@@ -928,7 +931,7 @@ ScenarioLoadResult ScenarioYamlLoader::load(const std::filesystem::path &path) c
         {
             mods.userData = modsNode["user_data"].as<bool>(false);
 
-            if (!mods.userData || modsNode["fixture"] || modsNode["enabled"])
+            if (!mods.userData || modsNode["fixture"] || modsNode["enabled"] || modsNode["extra"])
             {
                 result.errors.push_back(location + ": 'mods' takes user_data: true alone, or a fixture");
             }
@@ -940,6 +943,37 @@ ScenarioLoadResult ScenarioYamlLoader::load(const std::filesystem::path &path) c
         else
         {
             mods.fixture = path.parent_path() / modsNode["fixture"].as<std::string>();
+
+            if (const YAML::Node extraNode = modsNode["extra"])
+            {
+                if (!extraNode.IsSequence())
+                {
+                    result.errors.push_back(location + ": 'mods.extra' must be a list of mod folders");
+                }
+                else
+                {
+                    for (const YAML::Node &folderNode : extraNode)
+                    {
+                        // "a/b/" names the folder b as "a/b" does.
+                        std::filesystem::path folder =
+                            (path.parent_path() / folderNode.as<std::string>("")).lexically_normal();
+
+                        if (folder.filename().empty())
+                        {
+                            folder = folder.parent_path();
+                        }
+
+                        if (!folderNode.IsScalar() || !std::filesystem::is_directory(folder))
+                        {
+                            result.errors.push_back(location + ": 'mods.extra' has no mod folder " + folder.string());
+                        }
+                        else
+                        {
+                            mods.extraMods.push_back(folder);
+                        }
+                    }
+                }
+            }
 
             if (const YAML::Node enabledNode = modsNode["enabled"])
             {

@@ -2629,16 +2629,14 @@ int GameMechanics::resolveCharacterDisplayedActualPrimaryStat(
     const StandardItemEnchantTable *pStandardItemEnchantTable,
     const SpecialItemEnchantTable *pSpecialItemEnchantTable)
 {
-    // The stat-determining condition scales the stat's own value; the bonuses stay as they are.
-    const int baseValue = resolveCharacterPrimaryStatBaseValue(character, rawStatId);
-    return resolveCharacterDisplayedBasePrimaryStat(
-            character,
-            rawStatId,
-            pItemTable,
-            pStandardItemEnchantTable,
-            pSpecialItemEnchantTable)
-        - baseValue + baseValue * conditionStatPercent(character, rawStatId) / 100
-        + resolveCharacterPrimaryStatMagicalBonusValue(character, rawStatId);
+    // The character sheet's actual value: magicalBonuses already holds the equipped items' bonuses, so each bonus
+    // counts once (the originals' GetActualMight and the event variables ActualMight..ActualLuck).
+    const CharacterStatBonuses equippedItemBonuses = resolveEquippedItemStatBonuses(
+        character,
+        pItemTable,
+        pStandardItemEnchantTable,
+        pSpecialItemEnchantTable);
+    return resolveCharacterSheetActualPrimaryStatValue(character, rawStatId, equippedItemBonuses);
 }
 
 CharacterSheetSummary GameMechanics::buildCharacterSheetSummary(

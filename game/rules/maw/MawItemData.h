@@ -83,6 +83,10 @@ public:
     // `artifacts` as there, never dropped by MAW's list (`drop: 0`), with an optional `strength` and `own_effects`.
     // An id items.yml or another world already gives is an error.
     bool loadWorldBases(const std::string &text, std::string &errorMessage);
+    // A content mod's derived entries (ContentModMaw.h) for an item no file gives: the base of the shipped item it
+    // borrows, or an artifact (drop 0). False when the item has an entry already.
+    bool addDerivedBase(uint32_t itemId, const MawBaseItem &base);
+    bool addDerivedArtifact(const MawArtifact &artifact);
     const std::vector<MawArtifact> &artifacts() const;
     const MawArtifact *artifact(uint32_t itemId) const;
     // Null for anything but a base item MAW rolls.

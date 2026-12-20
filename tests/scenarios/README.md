@@ -155,9 +155,16 @@ the step passes only then; `assert: {food: N}` checks the party's food (`maw_sav
 `save_game: {name, rebuilt_maps: [6d01.blv, ...]}` rewrites the save as if those maps were rebuilt after it (their
 saved states record another layout identity), so loading it resets them (`release/rebuilt_map_save.yml`,
 [saved map states](../../devdocs/SAVED_MAP_STATE_IDENTITY.md)).
+`save_game: {name, as_ruleset: maw}` rewrites the save as one of that ruleset, and `save_game: {name, content_mods:
+[ids]}` keeps only those content mods in its record, as if it were made without the others; both are for loads the
+content mods must refuse (`mods/content_mod_maw_failure.yml`, [content mods](../../devdocs/NAMED_MODS.md)).
 `assert: {game_hour: N}` checks the clock's hour of the day, 0-23 (`mm7/stone_city_inn_rest.yml`).
 `assert: {music_track: N}` checks the track the map plays for the party where it stands: its world.yml
 `musicAreas` area's (with their `qbit`/`until_qbit`), else the map's own; battle music aside (`GameApplication::musicTrackAt`).
+`assert: {music_file: PATH}` checks the file that track plays from: a content mod's own
+(`@mods/<id>/assets/music/<name>.mp3`, its `music` table) or `Music/<number>.mp3`. `assert: {loading_pictures: [NAME,
+...]}` checks the loading pictures entering the current map shows, in order: a content mod's own map's
+`loading_pictures` rows, else its world's and continent's pages (`mods/bloodmoon_isle.yml`).
 `quick_load: {save, expect: loaded | warned, expect_status}` presses the quick load key (F10) once with a scenario save
 as the quicksave, from a scratch working folder so the real `saves/quicksave.oysav` is never read
 (`maw_quick_load_warning.yml`).
@@ -297,6 +304,152 @@ queued for floating text on the current map since the last such check and consum
 `wait_until: {until: {<assert>}, timeout_runtime_seconds}` runs the game in quarter seconds until the assert holds (at
 most the timeout, 30 s by default), then checks it once more as an `assert` step: a wait for a condition instead of a
 fixed time (`summoner/pets_standard_party.yml`'s Defend fight, whose length the pets' numbers decide).
+
+## Mods (2026-12-20)
+
+A scenario plays the game's own content: no mods and no language pack, whatever the user data's `mods/` folder holds.
+
+Run a mod scenario with a fresh user data folder of its own (review S5#8, since 2026-12-20): `--user-data <new empty
+folder>` before `--headless-run-scenario`. Without it the run's user data is the working folder: the game's start
+migrates the shared save slots in its `saves/`, a registry install or a restore uses that `saves/`, and its
+`settings.ini` (Quest markers, Immortal and the rest) is read. With it, the scenario file and the fixtures beside it
+are still found where the command named them (the game makes the scenario path absolute before it enters the user data
+folder), the development assets are the build's, and the settings are the defaults. The checks
+`devdocs/plans/modding_finish/scripts/mod_scenarios.sh` and `one_scenario.sh` give each run its own folder under their
+output folder:
+
+```sh
+tools/heavy.sh 6 timeout 600 ./build/game/openyamm --user-data "$(mktemp -d)" \
+    --headless-run-scenario tests/scenarios/mods/bloodmoon_isle.yml --scenario-no-color
+```
+
+A scenario's new game (`new_game_flow`) loads its first map as the New Game screen does
+(`GameApplication::loadNewGameSessionMap`): its load events and a mod's `map_enter` observers see the cause
+`new_game`; a map move gives `travel` and a load `load` (`mods/content_lua.yml` counts each).
+The root key `mods:` (beside `id`, `world`, `mode`) gives it a mods folder, as the game reads one ([named and content
+mods](../../devdocs/NAMED_MODS.md)): `enabled.yml` and one folder per mod (`<id>/mod.yml`, format 1 or 2).
+
+- `mods: {fixture: <folder>}`: the folder, relative to the scenario file, is copied into a folder of the run
+  (`openyamm_scenario_mods/<id>-<random>` in the temporary folder, removed when the run ends, however it ends), so a
+  `mods enable` or `mods disable` in the run changes only the copy. A fixture that cannot be copied fails the run.
+- `extra: [<folder>, ...]` beside `fixture`: mod folders elsewhere in the repository, each relative to the scenario
+  file like the fixture (`../../../examples/mods/bloodmoon_isle/mods/bloodmoon_isle`), copied into the run's folder
+  beside the fixture's own mods under its folder name. A fixture uses it instead of a link to a mod kept elsewhere:
+  the mod folder reader and the installer refuse links, and Windows checkouts break them. A missing folder fails the
+  scenario's loading; one whose name the fixture already has fails the run (`mods/content_two_mods.yml`).
+- `enabled: [ids]` beside `fixture`: written as the copy's `enabled.yml` in place of the fixture's; `enabled: []`
+  turns every mod off (`mods/named_mod_off.yml`).
+- `mods: {user_data: true}` (alone, no `fixture`, `extra` or `enabled`): the user data's own `mods/` folder (`--user-data
+  <folder>` gives `<folder>/mods`, else the working folder's `mods/`), not copied. `tools/run_game.py --mods` uses it
+  for its preparation run ([Desktop game runs](../../tools/RUN_GAME.md), "Mods").
+
+The game mounts the mods at the start of the run, as at a game start: the steps cannot switch one on. What it made of
+the folder is in the output (`Mods: <id> <version> is on (<name>)`, `is refused: <reason>`, `enabled.yml lists <id>,
+which is not installed`) and in the console's `mods` line, which needs no setting in a scenario:
+
+- `console: {line: mods, expect_contains: "<id> <version>: on, content mod"}` for a format 2 mod that is on
+  (`<id> <version>: on (<name>)` for a format 1 mod); the other states read `<id>: refused, <reason>`,
+  `<id>: off`, `<id>: listed in enabled.yml but not installed`, and after a switch in the run `off from the next
+  start` or `off; listed for the next start` (`mods/named_mod_on.yml`).
+- `console: {line: mods enable <id>}` and `mods disable <id>` write the copy's `enabled.yml` for the next start; the
+  mods of this start stay.
+- `{scenario_dir}` in a console line is the scenario file's folder, so a folder the line names does not depend on the
+  run's user data folder: `mods registry fixture {scenario_dir}/../../fixtures/mod_registry/site <key>`
+  (`mods/registry_install.yml`).
+
+Saves with mods: `save_game: {name}` then `load_game: {name}` round-trips the mods' state (a content mod's records and
+its items in the packs). For loads the mods must refuse, `save_game: {name, content_mods: [ids]}` keeps only those mods
+in the save's record (a save made without the others), `save_game: {name, as_ruleset: maw}` rewrites it as a MAW save
+(its load checks the mods under MAW before switching), and `load_game: {name, expect_failure: true}` passes only when
+the load is refused and the game in progress stays (`mods/content_mod_maw_failure.yml`). `expect_status: "<text>"`
+beside it (since 2026-12-20, RT) names the refusal: the load must be refused with that text in its status line (the
+player's sentence, "This save was made without the mod ..."), so a damaged save or another failure does not pass for
+the refusal meant; the output has a `LOAD REFUSED <name>: ...` line with the reason. Check the game in progress after a
+refusal with values changed after the save (gold, an item), so that a partial load would show.
+
+What a mod adds is checked with ordinary steps; those the mod scenarios lean on:
+
+- `assert: {qbit_set: [ids], qbit_clear: [ids]}`: quest bits on and off (a mod's own QBits from its declared range).
+- `assert: {inventory_any_member: [{item_id, count | min_count}]}`: `count` exactly that many across the party's packs,
+  `min_count` at least, neither at least one; `assert: {held_item: {active, item_id}}`: the item on the cursor.
+- `assert: {dialog: {active, house_dialog, source_id, action_label_present: "<label>", action_label_absent:
+  "<label>", text_contains}}`: the open dialogue, an action offered or not offered by its exact label (a topic shown
+  only after a quest is taken).
+- `assert: {quest_marker: {npc | house, state: none | in_progress | ready, map_door, hand_ins: [{npc, qbit, state}]}}`:
+  the hand-in `?` of an NPC or a house's door ([quest markers](../../devdocs/QUEST_MARKERS.md); a mod's `hand_ins`
+  generate it), as the game draws it: read from the session's marker cache, which the frames refresh (since
+  2026-12-20, review S5#10; let a frame run, `advance_runtime: {seconds: 0.1}`, after a topic changed it). A house's
+  state is its door marker's; an NPC's is the marker over its placed actors and its records in the door markers.
+  `hand_ins` lists exactly the door's records (an NPC's: its own), in order, as the journal map's hover shows them.
+  Scenarios draw the markers whatever the local Quest markers setting.
+- `play_lua`'s `journal_quest(qbit)` returns the journal line of that QBit as the journal shows it (nil when hidden).
+- `assert: {music_playing: {track, file}}`: the music the audio system streams once three seconds of its fades have
+  run (the last map's track out, this one's in), by track number and file; `music_track` and `music_file` are only the
+  map's choice. `mods/bloodmoon_isle.yml` checks the mod's track on its isle and Evenmorn's own after the return.
+- `play_lua`'s `initiative("member", index)` and `initiative("actor"[, index])`: the initiative of that entry of the
+  turn-based queue (the first actor's without an index; nil when not queued), and `action("attack")`,
+  `action("pass")` press the keys: a fight played through the turn queue (`mods/content_turn_based.yml`).
+- `press_interact: {pose: {map, x, y, z, yaw_degrees, pitch_degrees}, expect: {kind: event_target, name: "<text>"}}`:
+  the Use key from that pose must pick a clickable face or decoration whose hover text is `name` (a map addition's
+  entrance), and runs its event; `expect: {kind: none}` passes when nothing is picked.
+- `select_topic: {match_label: "<text>"}` picks a dialogue line by its text; `select_topic: {kind:
+  map_transition_confirm, action_id: 0}` answers an entrance's "Enter ...?" prompt with its confirm line (action 0;
+  `kind` names it for the reader).
+- `execute_event: {id}` runs a map event (a content mod's map additions take the events from 62000 in `enabled.yml`
+  order), `lua_event: {source: "evt.EnterHouse(489)"}` runs Lua as a map event, `advance_runtime: {seconds,
+  present_dialogs: true, follow_map_move: true}` opens the dialogue and carries out the map move the event asked for,
+  `load_map: {map}` goes to a map (a mod's new map by its file name), and `play_lua`'s `loot_chest(event_id)`,
+  `take(item_id)`, `pack_items()`, `item_count(item_id)`, `remember`/`recall` play a hand-in as a player does.
+- `console: {line: coop shop, expect_contains: "stock of <house>: <n> things"}` lists the open shop's stock and
+  `coop shop buy <slot>` buys from it; both work in single player too, with no co-op session (a mod's shop, its
+  stock saved: `mods/content_two_mods.yml`).
+- `assert: {runtime_event_variable: {id, member_index, value | min}}` reads an event variable as the scripts'
+  `evt.Cmp` does (`id: 39` is ActualMight: a worn item's bonus counts once).
+- `play_lua`'s `shop_slot(slot)` returns the item id on that slot of the open stock screen (0 when empty) and the price
+  a click on it charges, so a purchase is checked by its item and exact gold (`gold()`, `item_count()`), a refused one
+  by nothing changing (`mods/content_two_mods.yml`).
+- `assert: {actor_count: {monster_ids: [ids], not_monster_ids: [ids], near, min, max}}`: living actors of any of those
+  monster rows (a mod family's tiers), or of none of them; with `near` and `max: 0` it shows that only the family
+  stands at a spawn point (`mods/bloodmoon_isle.yml`).
+- `damage_actor: {all: true, monster_ids, name, limit: <n>}` hurts at most `n` of the actors it selects, the first by
+  index: one actor of a spawn, to check that a kill credit waits for the last one (`mods/content_map_operations.yml`).
+
+A short one, a mod's new boat route and its quest topic:
+
+```yaml
+id: mods.my_mod_route
+world: mm7
+mode: faithful
+tags: [mods]
+mods:
+  fixture: fixtures/my_mods        # enabled.yml + my_mod/mod.yml
+steps:
+  - new_game_flow: {start_map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "my_mod 1.0.0: on, content mod"}
+  - lua_event: {source: "evt.EnterHouse(489)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "to My Isle"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: myisle.odm}
+  - save_game: {name: arrived}
+  - load_game: {name: arrived}
+  - assert: {map: myisle.odm}
+```
+
+The full example is `mods/bloodmoon_isle.yml`: the example content mod (`examples/mods/bloodmoon_isle/mods`, as its
+fixture) played from Evenmorn's boat and a map addition's brazier to the quest's hand-in, with markers, a chest in the
+mod's dungeon, a save and a load. The others: `mods/content_map_additions.yml` (two mods add to one shipped map),
+`mods/content_mod_maw_failure.yml` (refused loads), `mods/named_mod_on.yml` and `named_mod_off.yml` (format 1 mods,
+a refused and a missing one), and the two-mod milestone on `fixtures/content_two_mods` (`fc_trader`, which requires the
+example, copied in by `extra`): `mods/content_two_mods.yml` (a mod's shop, NPC and hand-in on the other mod's map, a
+ring's `item_effects` on the sheet and in ActualMight, saves with and without the second mod),
+`content_two_mods_order.yml` and `content_two_mods_required_off.yml` (a required mod listed after its dependant, or
+off: the dependant refused) and `content_kill_credit.yml` (`kill_credits` on a mod's own map, once per kill). Run
+them each through `tools/heavy.sh 6` with a fresh user data folder: `./build/game/openyamm --user-data "$(mktemp -d)"
+--headless-run-scenario tests/scenarios/mods/<name>.yml --scenario-no-color`, or all of them with
+`devdocs/plans/modding_finish/scripts/mod_scenarios.sh`. `mods/content_journal_lines.yml` fails on purpose until a
+known bug is fixed (a mod's journal lines show before their QBit is set; its header says where).
 
 ## A party down fails a playthrough step (D-82, 2026-11-21)
 

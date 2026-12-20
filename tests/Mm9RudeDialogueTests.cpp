@@ -20,6 +20,7 @@
 #include "game/ui/GameplayUiController.h"
 #include "game/ui/GameplayOverlayTypes.h"
 #include "tests/PartySpellTestHarness.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <array>
@@ -2062,7 +2063,7 @@ TEST_CASE("MM9 world data loads transitions trainers and source monster gameplay
         vendorPackageError));
     CHECK(vendorPackageError.find("missing vendor definition 30053") != std::string::npos);
     const std::filesystem::path vendorSavePath =
-        std::filesystem::temp_directory_path() / "openyamm_mm9_vendor_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_mm9_vendor_roundtrip.oysav");
     std::string vendorSaveError;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(vendorSavePath, vendorSave, vendorSaveError));
     const std::optional<OpenYAMM::Game::GameSaveData> loadedVendorSave =
@@ -2475,7 +2476,7 @@ TEST_CASE("MM9 world quest overlay augments the shared journal without replacing
     CHECK(contentError.find("missing content package 'mm9'") != std::string::npos);
 
     const std::filesystem::path contentSavePath =
-        std::filesystem::temp_directory_path() / "openyamm_mm9_item_content_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_mm9_item_content_roundtrip.oysav");
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(contentSavePath, contentSave, contentError));
     const std::optional<OpenYAMM::Game::GameSaveData> loadedContentSave =
         OpenYAMM::Game::loadGameDataFromPath(contentSavePath, contentError);

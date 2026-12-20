@@ -2948,7 +2948,7 @@ GameplayActionController::PartyUpkeepResult GameplayActionController::executePar
 
                     if (missingPotion.empty() && pDefinition != nullptr)
                     {
-                        missingPotion = Engine::localize(pDefinition->name);
+                        missingPotion = Engine::localizeRecord(pDefinition->name, "item", pDefinition->itemId, "name");
                     }
 
                     continue;

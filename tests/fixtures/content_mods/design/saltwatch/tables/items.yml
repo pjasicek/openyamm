@@ -1,0 +1,17 @@
+- id: tide_ring
+  base: ring
+  name: Ring of the Ebb
+  rarity: relic
+  value: 8000
+  icon: saltwatch_ring
+  ground_model: saltwatch_ring
+  distribution: placed_only
+  effects:
+    water_resistance: 30
+    might: -5
+- id: warden_seal
+  base: quest_item
+  name: Warden's Seal
+  icon: saltwatch_seal
+  ground_model: saltwatch_seal
+  distribution: placed_only

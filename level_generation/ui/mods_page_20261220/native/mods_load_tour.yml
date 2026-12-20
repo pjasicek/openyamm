@@ -1,0 +1,24 @@
+# The Load screen and the title menu when mods differ (package P): a save made with Bloodmoon Isle and the lantern,
+# loaded where the lantern is off. Then the lantern is turned on in Mods: the title menu marks Mods and asks to
+# restart before Load Game. Run: run_load_tour.sh <scratch folder> <save from run_tour.sh>.
+output_dir: captures
+exit: true
+steps:
+  - wait: 4
+  - click: [1273, 560]       # Load Game
+  - wait: 1.5
+  - capture: 10-load-greyed
+  - key: Escape
+  - wait: 1
+  - click: [1273, 665]       # Mods
+  - wait: 1.5
+  - capture: 11-lantern-off
+  - click: [615, 464]        # row 3 (the lantern, off): On
+  - wait: 1
+  - capture: 12-lantern-on
+  - click: [230, 801]        # Back
+  - wait: 1
+  - capture: 13-title-restart-mark
+  - click: [1273, 560]       # Load Game: asks to restart first
+  - wait: 1
+  - capture: 14-restart-question

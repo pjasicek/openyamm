@@ -17,6 +17,7 @@
 #include "game/tables/ItemTable.h"
 #include "game/tables/MapStats.h"
 #include "game/tables/MonsterTable.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -289,7 +290,7 @@ TEST_CASE("MAW Cryptic bosses fight with a hidden other affix, kept by a save")
     save.hasOutdoorRuntimeState = true;
     save.outdoorWorld.mapActors.push_back(actor);
     save.outdoorWorldStates[save.mapFileName] = save.outdoorWorld;
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_cryptic_boss.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_cryptic_boss.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error.c_str());
     const std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);

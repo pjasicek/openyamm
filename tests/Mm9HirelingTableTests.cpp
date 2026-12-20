@@ -9,6 +9,7 @@
 #include "game/mm9/Mm9HirelingTable.h"
 #include "game/party/Party.h"
 #include "game/tables/ItemTable.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -308,7 +309,7 @@ TEST_CASE("MM9 hirelings survive a save round trip")
     saveData.mapFileName = "mm9_hireling_roundtrip.odm";
     saveData.party = party.snapshot();
     const std::filesystem::path savePath =
-        std::filesystem::temp_directory_path() / "openyamm_mm9_hireling_roundtrip.oysav";
+        OpenYAMM::Tests::processTempPath("openyamm_mm9_hireling_roundtrip.oysav");
     std::string error;
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(savePath, saveData, error));
     const std::optional<OpenYAMM::Game::GameSaveData> loaded = OpenYAMM::Game::loadGameDataFromPath(savePath, error);

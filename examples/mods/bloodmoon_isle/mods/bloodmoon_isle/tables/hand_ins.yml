@@ -1,0 +1,35 @@
+# What Sister Vela's two quest topics do. The engine checks a whole hand-in before it changes anything, then applies
+# it at once (evt._ContentHandIn): no Lua is needed for a quest like this one.
+
+# Taking the quest: offered until it is taken; sets the quest's QBit, which shows its journal line.
+- topic: 61002
+  forbids_qbits: [140001, 140002]
+  set_qbits: [140001]
+  text: |-
+    The cult keeps its seal in the treasury at the bottom of their house, past the well and the library.
+    Bring me the Blood Moon Seal and I will reward you with a blade of moonsilver.
+  show: quest_state
+
+# Handing in the seal: offered while the quest is taken; takes the seal, gives the reward and closes the quest.
+- topic: 61003
+  requires_qbits: [140001]
+  forbids_qbits: [140002]
+  consume_item: 14002
+  reward_item: 14001
+  reward_gold: 1000
+  reward_experience: 5000
+  set_qbits: [140002]
+  clear_qbits: [140001]
+  text: |-
+    The seal! Feel how it beats... no longer. The pact is broken.
+    Take this blade, and my thanks.
+  not_ready_text: The seal lies in the treasury under the House of the Blood Moon. Bring it to me.
+  show: quest_state
+
+# Ysolde joins once the pact is broken (roster.yml 7001): into the party, or to the Adventurer's Inn when it is full,
+# as the game's recruits do. The topic waits while she is with the party or at the inn.
+- topic: 61005
+  requires_qbits: [140002]
+  recruit: 7001
+  text: The moon is only a moon again. My bow is yours.
+  not_ready_text: Not while the moon is red. Break the cult's pact, and I will follow you anywhere.

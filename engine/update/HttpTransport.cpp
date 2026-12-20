@@ -31,6 +31,19 @@ std::wstring widened(const std::string &text)
     return wide;
 }
 
+std::string narrowed(const std::wstring &text)
+{
+    if (text.empty())
+    {
+        return {};
+    }
+
+    const int length = WideCharToMultiByte(CP_UTF8, 0, text.data(), int(text.size()), nullptr, 0, nullptr, nullptr);
+    std::string narrow(size_t(length), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, text.data(), int(text.size()), narrow.data(), length, nullptr, nullptr);
+    return narrow;
+}
+
 std::string lastErrorText(const char *pWhat)
 {
     return std::string(pWhat) + " failed (error " + std::to_string(GetLastError()) + ")";
@@ -74,6 +87,19 @@ public:
 
     int get(const std::string &url, uint64_t offset, const Sink &sink, std::string &error) override
     {
+        return request(url, offset, sink, nullptr, error);
+    }
+
+    int getWithoutRedirects(const std::string &url, const Sink &sink, std::string &redirect,
+                            std::string &error) override
+    {
+        return request(url, 0, sink, &redirect, error);
+    }
+
+private:
+    // pRedirect set: redirects are not followed, and a 3xx answer's Location goes there.
+    int request(const std::string &url, uint64_t offset, const Sink &sink, std::string *pRedirect, std::string &error)
+    {
         if (m_session.get() == nullptr)
         {
             error = lastErrorText("WinHttpOpen");
@@ -115,6 +141,19 @@ public:
             return 0;
         }
 
+        if (pRedirect != nullptr)
+        {
+            DWORD feature = WINHTTP_DISABLE_REDIRECTS;
+
+            if (!WinHttpSetOption(request.get(), WINHTTP_OPTION_DISABLE_FEATURE, &feature, sizeof(feature)))
+            {
+                error = lastErrorText("WinHttpSetOption");
+                return 0;
+            }
+
+            pRedirect->clear();
+        }
+
         std::wstring headers;
 
         if (offset > 0)
@@ -138,6 +177,27 @@ public:
         {
             error = lastErrorText("WinHttpQueryHeaders");
             return 0;
+        }
+
+        if (pRedirect != nullptr && status >= 300 && status < 400)
+        {
+            DWORD locationSize = 0;
+            WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_LOCATION, WINHTTP_HEADER_NAME_BY_INDEX,
+                                WINHTTP_NO_OUTPUT_BUFFER, &locationSize, WINHTTP_NO_HEADER_INDEX);
+            std::wstring location(locationSize / sizeof(wchar_t), L'\0');
+
+            if (locationSize == 0
+                || !WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_LOCATION, WINHTTP_HEADER_NAME_BY_INDEX,
+                                        location.data(), &locationSize, WINHTTP_NO_HEADER_INDEX))
+            {
+                error = "HTTP " + std::to_string(status) + " without a Location for " + url;
+                return int(status);
+            }
+
+            location.resize(locationSize / sizeof(wchar_t));
+            *pRedirect = narrowed(location);
+            error = "HTTP " + std::to_string(status) + " for " + url;
+            return int(status);
         }
 
         if (status != 200 && status != 206)
@@ -179,7 +239,6 @@ public:
         return int(status);
     }
 
-private:
     static HINTERNET openSession()
     {
         // Automatic proxy discovery needs Windows 8.1; the default proxy setting works everywhere.
@@ -228,6 +287,7 @@ constexpr int CurlOptionMaxRedirects = 68;
 constexpr int CurlOptionConnectTimeout = 78;
 constexpr int CurlOptionNoSignal = 99;
 constexpr int CurlInfoResponseCode = 0x200002;
+constexpr int CurlInfoRedirectUrl = 0x10001f;
 constexpr long CurlGlobalDefault = 3;
 constexpr size_t CurlErrorSize = 256;
 
@@ -331,6 +391,20 @@ class CurlTransport final : public HttpTransport
 public:
     int get(const std::string &url, uint64_t offset, const Sink &sink, std::string &error) override
     {
+        return request(url, offset, sink, nullptr, error);
+    }
+
+    int getWithoutRedirects(const std::string &url, const Sink &sink, std::string &redirect,
+                            std::string &error) override
+    {
+        return request(url, 0, sink, &redirect, error);
+    }
+
+private:
+    // pRedirect set: redirects are not followed, and a 3xx answer's Location goes there.
+    static int request(const std::string &url, uint64_t offset, const Sink &sink, std::string *pRedirect,
+                       std::string &error)
+    {
         const CurlLibrary &library = curlLibrary();
 
         if (library.pEasyInit == nullptr)
@@ -360,7 +434,7 @@ public:
         library.pEasySetopt(pHandle, CurlOptionWriteData, &transfer);
         library.pEasySetopt(pHandle, CurlOptionErrorBuffer, errorBuffer.data());
         library.pEasySetopt(pHandle, CurlOptionUserAgent, "OpenYAMM");
-        library.pEasySetopt(pHandle, CurlOptionFollowLocation, 1L);
+        library.pEasySetopt(pHandle, CurlOptionFollowLocation, pRedirect != nullptr ? 0L : 1L);
         library.pEasySetopt(pHandle, CurlOptionMaxRedirects, 5L);
         library.pEasySetopt(pHandle, CurlOptionNoSignal, 1L);
         library.pEasySetopt(pHandle, CurlOptionConnectTimeout, 15L);
@@ -380,12 +454,26 @@ public:
             library.pEasyGetinfo(pHandle, CurlInfoResponseCode, &transfer.status);
         }
 
+        std::string location;
+
+        if (pRedirect != nullptr && transfer.status >= 300 && transfer.status < 400)
+        {
+            const char *pLocation = nullptr;
+            library.pEasyGetinfo(pHandle, CurlInfoRedirectUrl, &pLocation);
+            location = pLocation != nullptr ? pLocation : "";
+        }
+
         library.pEasyCleanup(pHandle);
 
         if (transfer.cancelled)
         {
             error = "cancelled";
             return 0;
+        }
+
+        if (pRedirect != nullptr)
+        {
+            *pRedirect = location;
         }
 
         if (transfer.status != 0 && transfer.status != 200 && transfer.status != 206)
@@ -417,4 +505,11 @@ std::unique_ptr<HttpTransport> createPlatformHttpTransport()
     return nullptr;
 }
 #endif
+
+int HttpTransport::getWithoutRedirects(const std::string &, const Sink &, std::string &redirect, std::string &error)
+{
+    redirect.clear();
+    error = "this transport cannot refuse redirects";
+    return 0;
+}
 }

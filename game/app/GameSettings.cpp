@@ -1370,6 +1370,11 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gameplay", "entrance_markers"))
+    {
+        parseBoolValue(*value, settings.entranceMarkers);
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "gameplay", "map_style"))
     {
         if (*value == "painted" || *value == "lines")
@@ -3006,6 +3011,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("workbench_keep_mixed_potions", boolValue(settings.workbenchKeepMixedPotions));
     serializer.add("upkeep_auto_brew", boolValue(settings.upkeepAutoBrew));
     serializer.add("quest_markers", boolValue(settings.questMarkers));
+    serializer.add("entrance_markers", boolValue(settings.entranceMarkers));
     serializer.add("map_style", settings.paintedMaps ? "painted" : "lines");
     serializer.add("indoor_minimap_arrow", settings.indoorMinimapArrow);
     serializer.add("save_list_order", settings.saveListNewestFirst ? "newest" : "name");

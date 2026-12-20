@@ -10,6 +10,7 @@
 #include "game/tables/SpriteTables.h"
 
 #include "tests/RegressionGameData.h"
+#include "tests/TestTempPath.h"
 
 #include <cctype>
 #include <filesystem>
@@ -230,7 +231,7 @@ TEST_CASE("sprite frame table resolves authored attack contact frames and sound 
 TEST_CASE("settings debug startup options round trip")
 {
     const std::filesystem::path path =
-        std::filesystem::temp_directory_path() / "openyamm_debug_god_lich_settings.ini";
+        OpenYAMM::Tests::processTempPath("openyamm_debug_god_lich_settings.ini");
 
     OpenYAMM::Game::GameSettings settings = OpenYAMM::Game::GameSettings::createDefault();
     CHECK_FALSE(settings.spriteOutline);
@@ -492,7 +493,7 @@ TEST_CASE("settings defaults follow the shipped desktop profile when a file omit
     CHECK_EQ(OpenYAMM::Game::GameSettings::createDefault().blasterMinimumRecoveryTicks, 0);
 
     const std::filesystem::path path =
-        std::filesystem::temp_directory_path() / "openyamm_default_bolster_settings.ini";
+        OpenYAMM::Tests::processTempPath("openyamm_default_bolster_settings.ini");
 
     {
         std::ofstream output(path);
@@ -531,7 +532,7 @@ TEST_CASE("settings defaults follow the shipped desktop profile when a file omit
 TEST_CASE("gameplay trace writes only when settings-backed sink is enabled")
 {
     const std::filesystem::path path =
-        std::filesystem::temp_directory_path() / "openyamm_gameplay_trace_test.log";
+        OpenYAMM::Tests::processTempPath("openyamm_gameplay_trace_test.log");
     std::filesystem::remove(path);
 
     OpenYAMM::Game::configureGameplayDebugTrace(false, path.string(), false);
@@ -555,7 +556,7 @@ TEST_CASE("gameplay trace writes only when settings-backed sink is enabled")
 TEST_CASE("combat trace writes only when settings-backed sink is enabled")
 {
     const std::filesystem::path path =
-        std::filesystem::temp_directory_path() / "openyamm_combat_trace_test.log";
+        OpenYAMM::Tests::processTempPath("openyamm_combat_trace_test.log");
     std::filesystem::remove(path);
 
     OpenYAMM::Game::configureGameplayCombatTrace(false, path.string(), false);
@@ -579,7 +580,7 @@ TEST_CASE("combat trace writes only when settings-backed sink is enabled")
 TEST_CASE("settings parse blaster combat feature knobs")
 {
     const std::filesystem::path path =
-        std::filesystem::temp_directory_path() / "openyamm_blaster_feature_settings.ini";
+        OpenYAMM::Tests::processTempPath("openyamm_blaster_feature_settings.ini");
 
     {
         std::ofstream output(path);

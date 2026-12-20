@@ -168,6 +168,27 @@ party (`testparty mid newclasses hell`) or replaces the current game's party (`t
 +legendary`); `testparty` lists the stages, parties and kits of `assets_dev/engine/rulesets/maw/debug/test_parties.yml`,
 whose header explains them. A tour's `console:` step can run it at launch.
 
+## Mods
+
+The game reads its mods from `<user data>/mods` (the folder of `enabled.yml` and one folder per mod; there is no
+setting for it), and an isolated run's user data is its own folder. `--mods <folder>` copies a mods folder there,
+so the run plays with it: the preparation's new game (its scenario takes `mods: {user_data: true}`) and the game
+itself. The copy is the run's: the console's `mods enable` and `mods disable` change its `enabled.yml`, never the
+source's. Give the folder that holds `enabled.yml`, not a mod's own folder (the wrapper refuses one with `mod.yml`).
+
+```bash
+./tools/run_game.sh --isolated bloodmoon --world mm7 --map out09.odm \
+  --mods "$PWD/examples/mods/bloodmoon_isle/mods" --set video.vsync=true --set debug.console=true --seconds 0
+```
+
+`game.log` in the run folder says what the game made of the folder, one `Mods:` line each: `Mods: bloodmoon_isle
+1.0.0 is on (Bloodmoon Isle)`, or `is refused: <reason>`, `is installed and off (not in enabled.yml)`, `enabled.yml
+lists <id>, which is not installed`. With the console on (`--set debug.console=true`; the game binary has no `--set`,
+it reads `[debug] console=true` from `settings.ini`), `mods` lists each mod and its state in the console (not in
+the log). The preparation's `prepare.log` holds the same `Mods:` lines for the new game. A plain run (`run_game.sh` without `--isolated`) reads the repository root's
+`mods/` folder, or `<folder>/mods` with the game's `--user-data <folder>`. Headless checks of mods are scenarios
+with a `mods:` key ([scenario README](../tests/scenarios/README.md), "Mods").
+
 ## Menu checks with isolated saves
 
 `--menu` starts the isolated game at its title screen. Without `--map` or `--save`, it starts with an empty private

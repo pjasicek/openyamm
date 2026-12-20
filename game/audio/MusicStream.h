@@ -7,11 +7,17 @@
 #include <cstdint>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <thread>
 #include <vector>
 
 namespace OpenYAMM::Game
 {
+// Decodes up to maxFrames frames of 48 kHz stereo from an encoded track, as a MusicStream plays it: the frames
+// decoded, or nullopt when the track does not open or decodes to an error. For checks and the fuzz target.
+std::optional<uint64_t> decodeMusicTrack(const std::vector<uint8_t> &bytes, MusicContainer container,
+    uint64_t maxFrames);
+
 // A music track decoded while it plays: a worker thread keeps a two-second buffer ahead of the mixer, so a track costs
 // its encoded bytes plus 768 KB instead of its whole decoded length (about 160 MB for seven minutes of 48 kHz stereo
 // floats). The samples are the same as decoding the whole file, and each loop starts over exactly.
@@ -20,7 +26,8 @@ class MusicStream final : public Engine::AudioStreamSource
 public:
     // Decodes the encoded track (any audio FFmpeg reads) from its start. A repeating track plays again after
     // playback.repeatGapSeconds of silence; one that does not repeat finishes after its single pass.
-    explicit MusicStream(std::shared_ptr<const std::vector<uint8_t>> pEncodedTrack, MusicPlayback playback = {});
+    explicit MusicStream(std::shared_ptr<const std::vector<uint8_t>> pEncodedTrack, MusicPlayback playback = {},
+        MusicContainer container = MusicContainer::Probe);
     ~MusicStream() override;
 
     MusicStream(const MusicStream &) = delete;
@@ -36,6 +43,7 @@ private:
     bool writeFrames(const float *pSamples, uint32_t frameCount);
 
     std::shared_ptr<const std::vector<uint8_t>> m_pEncodedTrack;
+    MusicContainer m_container = MusicContainer::Probe;
     bool m_repeat = true;
     uint32_t m_loopGapFrames = 0;
     std::vector<float> m_buffer;

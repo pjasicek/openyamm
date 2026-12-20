@@ -557,6 +557,10 @@ All of this is `recalculateMonsterTable()` (`M:416-665`), run for all 651 rows o
 [data/monster_scaling.yml](data/monster_scaling.yml): `base` = the row's MONSTERS.txt level, `LB` = its family's B
 level, `X` = the map band value assigned to a native family, `mean` = mean of the map's low/mid/high.
 
+A content mod's new map without a band of its own takes the band of the map leading to it, and its unlisted items a
+borrowed base or a derived artifact budget ([RULESETS_MAW.md](../modding/RULESETS_MAW.md),
+`game/content/ContentModMaw.h`).
+
 ### 7.1 Shared inputs
 
 - **Party bolster** = `getPartyLevel() - 4` (levels banked on the other continents,

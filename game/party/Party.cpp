@@ -789,9 +789,10 @@ std::optional<uint32_t> tryParsePictureIdFromPortraitTextureName(const std::stri
 
     const std::string normalized = toLowerCopy(portraitTextureName);
 
+    // PC<two digits>-: a wider number (PC7001-01, a content mod's row) is not this pattern's.
     if (normalized[0] != 'p' || normalized[1] != 'c'
         || !std::isdigit(static_cast<unsigned char>(normalized[2]))
-        || !std::isdigit(static_cast<unsigned char>(normalized[3])))
+        || !std::isdigit(static_cast<unsigned char>(normalized[3])) || normalized[4] != '-')
     {
         return std::nullopt;
     }
@@ -5665,6 +5666,8 @@ bool Party::recruitRosterMember(const RosterEntry &rosterEntry)
     }
 
     m_members.push_back(buildCharacterFromRosterEntry(rosterEntry, m_pClassMultiplierTable));
+    // The portrait's own face, sex and race, as at the Adventurer's Inn (a content mod's face prefix included).
+    applyCharacterIdentityFromDollTable(m_members.back(), m_pCharacterDollTable);
     initializePortraitRuntimeState(m_members.back());
     grantRosterInventoryToCharacter(
         m_members.back(),
@@ -7258,6 +7261,169 @@ bool Party::removeItemFromMember(size_t memberIndex, uint32_t objectDescriptionI
         if (!removedEquipped)
         {
             return false;
+        }
+    }
+
+    m_lastStatus = Engine::trNoop("item removed");
+    return true;
+}
+
+bool ItemTakePlan::takesHeldItem() const
+{
+    return std::any_of(locations.begin(), locations.end(),
+        [](const ItemTakeLocation &location) { return location.source == ItemTakeSource::Held; });
+}
+
+namespace
+{
+// How many of the item a bag's or a pouch's items hold, as removeOneFrom takes them (a stack of 0 is one).
+uint32_t takeableCount(const std::vector<InventoryItem> &items, uint32_t itemId)
+{
+    uint32_t count = 0;
+
+    for (const InventoryItem &item : items)
+    {
+        if (item.objectDescriptionId == itemId)
+        {
+            count += std::max<uint32_t>(1, item.quantity);
+        }
+    }
+
+    return count;
+}
+}
+
+std::optional<ItemTakePlan> Party::planItemTake(uint32_t itemId, uint32_t count) const
+{
+    if (itemId == 0)
+    {
+        return std::nullopt;
+    }
+
+    ItemTakePlan plan;
+    plan.itemId = itemId;
+    uint32_t remaining = count;
+    const auto take = [&plan, &remaining](ItemTakeSource source, size_t memberIndex, uint8_t index, uint32_t held)
+    {
+        const uint32_t taken = std::min(held, remaining);
+
+        if (taken > 0)
+        {
+            plan.locations.push_back({source, memberIndex, index, taken});
+            remaining -= taken;
+        }
+    };
+
+    take(ItemTakeSource::Held, 0, 0, m_heldItemIdForQueries == itemId ? 1 : 0);
+
+    for (size_t memberIndex = 0; memberIndex < m_members.size(); ++memberIndex)
+    {
+        const Character &member = m_members[memberIndex];
+        take(ItemTakeSource::MemberBag, memberIndex, 0, takeableCount(member.inventory, itemId));
+
+        for (const auto &[bag, items] : member.rulesetState.storedBags)
+        {
+            take(ItemTakeSource::MemberStoredBag, memberIndex, bag, takeableCount(items, itemId));
+        }
+    }
+
+    const std::array<const std::vector<InventoryItem> *, ItemPouchCount> pouches = pouchStorages();
+
+    for (size_t pouch = 0; pouch < pouches.size(); ++pouch)
+    {
+        take(ItemTakeSource::Pouch, 0, uint8_t(pouch), takeableCount(*pouches[pouch], itemId));
+    }
+
+    for (size_t memberIndex = 0; memberIndex < m_members.size(); ++memberIndex)
+    {
+        for (uint8_t slot = 0; slot <= uint8_t(EquipmentSlot::Ring6); ++slot)
+        {
+            const bool worn =
+                ::OpenYAMM::Game::equippedItemId(m_members[memberIndex].equipment, EquipmentSlot(slot)) == itemId;
+            take(ItemTakeSource::Equipment, memberIndex, slot, worn ? 1 : 0);
+        }
+    }
+
+    if (remaining > 0)
+    {
+        return std::nullopt;
+    }
+
+    return plan;
+}
+
+bool Party::applyItemTake(const ItemTakePlan &plan)
+{
+    const std::array<std::vector<InventoryItem> *, ItemPouchCount> pouches = pouchStorages();
+    const auto items = [this, &pouches](const ItemTakeLocation &location) -> std::vector<InventoryItem> *
+    {
+        Character *pMember = member(location.memberIndex);
+
+        switch (location.source)
+        {
+            case ItemTakeSource::MemberBag:
+                return pMember != nullptr ? &pMember->inventory : nullptr;
+            case ItemTakeSource::MemberStoredBag:
+            {
+                if (pMember == nullptr)
+                {
+                    return nullptr;
+                }
+
+                const auto bag = pMember->rulesetState.storedBags.find(location.index);
+                return bag != pMember->rulesetState.storedBags.end() ? &bag->second : nullptr;
+            }
+            case ItemTakeSource::Pouch:
+                return location.index < pouches.size() ? pouches[location.index] : nullptr;
+            case ItemTakeSource::Held:
+            case ItemTakeSource::Equipment:
+                break;
+        }
+
+        return nullptr;
+    };
+    const auto holds = [this, &plan, &items](const ItemTakeLocation &location)
+    {
+        if (location.source == ItemTakeSource::Held)
+        {
+            return location.count == 1 && m_heldItemIdForQueries == plan.itemId;
+        }
+
+        if (location.source == ItemTakeSource::Equipment)
+        {
+            const Character *pMember = member(location.memberIndex);
+            return location.count == 1 && pMember != nullptr && location.index <= uint8_t(EquipmentSlot::Ring6)
+                && ::OpenYAMM::Game::equippedItemId(pMember->equipment, EquipmentSlot(location.index)) == plan.itemId;
+        }
+
+        const std::vector<InventoryItem> *pItems = items(location);
+        return pItems != nullptr && takeableCount(*pItems, plan.itemId) >= location.count;
+    };
+
+    if (plan.itemId == 0 || !std::all_of(plan.locations.begin(), plan.locations.end(), holds))
+    {
+        return false;
+    }
+
+    for (const ItemTakeLocation &location : plan.locations)
+    {
+        if (location.source == ItemTakeSource::Held)
+        {
+            clearHeldItemForQueries();
+        }
+        else if (location.source == ItemTakeSource::Equipment)
+        {
+            InventoryItem removedItem = {};
+            takeEquippedItemFromMember(location.memberIndex, EquipmentSlot(location.index), removedItem);
+        }
+        else
+        {
+            std::vector<InventoryItem> &stored = *items(location);
+
+            for (uint32_t taken = 0; taken < location.count; ++taken)
+            {
+                removeOneFrom(stored, plan.itemId);
+            }
         }
     }
 

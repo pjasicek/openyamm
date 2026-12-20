@@ -227,6 +227,8 @@ Worlds and content
   (`rulesets/maw/maps/<stem>_zz_maw.scene.yml`): rerun `tools/maw/mm9_pack_reserve.py` after an MM9 map is
   reconverted (`mm9_balance.py --check` says which)
 - World of Xeen: [Xeen agent guide](devdocs/xeen/AGENT_GUIDE.md)
+- Making a content mod (also a modder's agent on a cold start): start at [the modding root](devdocs/modding/README.md);
+  it covers layout, tools, art routes, testing, release and submission
 - Hesper (Kreegan hive planet, Map Studio): [Hesper](devdocs/hesper/README.md), [handoff](devdocs/hesper/HANDOFF.md)
 - Legends of Might and Magic dungeons: [LoMM content](devdocs/lomm/README.md)
 - Kreegan campaign for MM6 (play the devils; design only, nothing built): [Mandate of the Hive](devdocs/kreegan/README.md)

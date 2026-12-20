@@ -62,7 +62,7 @@ oymap install <project> --root <scratch asset root>                      copy a 
 oymap ground <map.blv> --ground <ground.yml> --world <w> --assets <asset root> --out <folder> [--stem <stem>]
       [--world-materials <world.yml>] [--exclude <faces file>]      an open-air map's ground weights outside a project
 oymap edit <project> --ops <file|-> [--dry-run] [--expect <rev>] [--allow-issues] [--author <a>] [--label <l>] [--json]
-                                                                         one transaction
+      [--assets <asset root>] [--mount <folder>]                         one transaction
 oymap status <project> [--json]                                          source revision, lock hash, outside edits, history
 oymap record <project> --author agent:<name> [--label <what>]            name the author of edits made outside the tool
 oymap lock prune <project> [--dry-run]                                   drop the lock's entries of ids the project lacks

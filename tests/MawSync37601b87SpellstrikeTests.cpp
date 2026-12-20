@@ -19,6 +19,7 @@
 #include "game/tables/SpellTable.h"
 #include "tests/RegressionGameData.h"
 #include "tests/SaveIndoorResetCarryCuts.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <bit>
@@ -187,7 +188,7 @@ std::vector<uint8_t> readBytes(const std::filesystem::path &path)
 std::vector<uint8_t> savedBytes(const GameSaveData &save, const std::string &name)
 {
     const std::filesystem::path path =
-        std::filesystem::temp_directory_path() / ("openyamm_spellstrike_" + name + ".oysav");
+        OpenYAMM::Tests::processTempPath("openyamm_spellstrike_" + name + ".oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error);
     std::vector<uint8_t> bytes = readBytes(path);
@@ -263,7 +264,7 @@ std::vector<size_t> timeStopOffsets(const GameSaveData &save, const std::vector<
 std::optional<GameSaveData> loadBytes(const std::vector<uint8_t> &bytes, const std::string &name)
 {
     const std::filesystem::path path =
-        std::filesystem::temp_directory_path() / ("openyamm_spellstrike_" + name + ".oysav");
+        OpenYAMM::Tests::processTempPath("openyamm_spellstrike_" + name + ".oysav");
     {
         std::ofstream file(path, std::ios::binary);
         file.write(reinterpret_cast<const char *>(bytes.data()), std::streamsize(bytes.size()));

@@ -1,0 +1,23 @@
+{
+  "world": "mm7",
+  "map": "bloodmoonisle.odm",
+  "azimuth": 150,
+  "elevation": 35,
+  "samples": 64,
+  "sun_energy": 3.0,
+  "sky_energy": 0.35,
+  "units_per_texel": 32,
+  "building_page_size": 1024,
+  "terrain_size": 1024,
+  "decoration_shadows": true,
+  "preview_position": [
+    0,
+    9000,
+    2000
+  ],
+  "preview_target": [
+    0,
+    -1500,
+    400
+  ]
+}

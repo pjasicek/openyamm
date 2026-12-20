@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenYAMM Paperdoll Fitting Bench</title>
+<link rel="stylesheet" href="bench.css">
+</head>
+<body>
+<div class="wrap">
+<section>
+  <h1>Paperdoll Fitting Bench</h1>
+  <p class="lede">Check that new equipment art for the OpenYAMM character screen fits each body before it goes into
+  the game, and get the position row for the item table. Everything runs in your browser; nothing is uploaded.</p>
+  <p><a href="openyamm_paperdolls.zip">Download the reference pack</a> (bodies, masks and a fitted example for each
+  body, 18 MB) to paint against.</p>
+</section>
+<section id="bench-section">
+  
+  <p>Drop your equipment art here to check that it fits before it goes into the game. The bench stacks the layers
+  exactly as the game does, so what you see is what the character screen shows. Drag the art (or use the arrow keys)
+  until it sits right, and the bench writes the offsets row for our table.</p>
+  <p class="stagecap">Name your files with the suffix and you can drop a whole set at once: <code>myarmor_v1.png</code>,
+  <code>myarmor_v1a.png</code> … <code>myarmor_v5a.png</code>. Pick the slot first. A file without a suffix goes to the body and pose selected below.</p>
+  <div class="banner" id="taint" hidden>The checks cannot read pixels because this page was opened straight from a file.
+    Browsers forbid that. Serve the folder instead, for example <code>python3 -m http.server</code> inside it, then open
+    <code>http://localhost:8000/</code>. Dragging and the preview still work.</div>
+  <div class="bench">
+    <div class="stagebox">
+      <canvas id="stage" width="350" height="756" tabindex="0" aria-label="Paperdoll preview. Drag the equipment or use arrow keys to move it."></canvas>
+      <div class="inline">
+        <label>Zoom <select id="zoom"><option value="1">1×</option><option value="1.5" selected>1.5×</option><option value="2">2×</option></select></label>
+      </div>
+      <p class="stagecap" id="stagecap"></p>
+    </div>
+    <div class="ctl">
+      <div class="group"><p class="rowlabel">Body</p><div class="seg" id="seg-doll"></div>
+        <div class="inline" id="bodypick" hidden><label>Portrait <select id="bodyvar"></select></label>
+          <span class="stagecap">Every portrait of this body wears the same file at the same X and Y: check the fit on each.</span></div></div>
+      <div class="group"><p class="rowlabel">Right hand</p><div class="seg" id="seg-pose">
+        <button type="button" data-v="weapon">Holding a weapon</button><button type="button" data-v="empty">Empty</button></div></div>
+      <div class="group"><p class="rowlabel">Slot</p><div class="seg" id="seg-slot"></div>
+        <div class="inline"><label><input type="checkbox" id="showall"> Show all uploaded items together</label>
+          <span class="stagecap">Draws every slot you have art for, in the game's order. Dragging still moves only the selected slot.</span></div></div>
+      <div class="group"><p class="rowlabel">File this view needs</p><p class="expect" id="expect"></p></div>
+
+      <label id="drop" for="file">
+        <strong>Drop art here or choose files</strong>
+        <span class="stagecap">PNG with transparency. One file or a whole set.</span>
+        <input type="file" id="file" accept="image/png,image/bmp,image/gif,image/webp" multiple hidden>
+      </label>
+      <div class="inline">
+        <label>Art scale <select id="artscale"><option value="2" selected>2× (350 × 756 canvas)</option><option value="1">1× (original 175 × 378)</option></select></label>
+        <label><input type="checkbox" id="keyout" checked> Preview with magenta / cyan background removed</label>
+      </div>
+
+      <div class="group"><p class="rowlabel">Position (game pixels, as in the table)</p>
+        <div class="inline">
+          <label>X <input type="number" id="ox" step="1"></label>
+          <label>Y <input type="number" id="oy" step="1"></label>
+          <button type="button" class="btn primary" id="autofit">Snap to reference shape</button>
+          <button type="button" class="btn" id="resetpos">Use reference position</button>
+          <button type="button" class="btn" id="clearart">Remove this art</button>
+        </div>
+        <p class="stagecap">Each body has one position for its weapon and empty-hand images, so both poses must line up at the same X and Y.</p>
+      </div>
+
+      <div class="group"><p class="rowlabel">Show</p>
+        <div class="inline">
+          <label><input type="checkbox" id="ov-bg" checked> Background</label>
+          <label><input type="checkbox" id="ov-ref" checked> Reference item (ghost)</label>
+          <label><input type="checkbox" id="ov-feet" checked> Feet zone</label>
+          <label><input type="checkbox" id="ov-lines"> Armor length lines</label>
+          <label>Armor length <select id="profile">
+            <option value="full_harness">Full harness (no limit)</option><option value="thigh_length">Thigh length</option>
+            <option value="hip_length">Hip length</option><option value="short_torso">Short torso</option></select></label>
+        </div>
+      </div>
+
+      <div class="group"><p class="rowlabel">Checks</p><ul class="checks" id="checks"></ul></div>
+
+      <div class="group"><p class="rowlabel">This item on every body</p>
+        <div class="tablebox"><table id="fittable"><thead><tr><th>Body</th><th>Files</th><th>X</th><th>Y</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="group"><p class="rowlabel">Table row</p>
+        <div class="inline">
+          <label>Row id <input type="number" id="rowid" value="31"></label>
+          <label>Item id <input type="number" id="itemid" value="" placeholder="ask us"></label>
+          <label>Name <input type="text" id="itemname" value="My Armor"></label>
+        </div>
+        <textarea id="rowout" readonly rows="2" aria-label="Table row"></textarea>
+        <div class="inline">
+          <button type="button" class="btn primary" id="copyrow">Copy row</button>
+          <button type="button" class="btn" id="savepng" hidden>Save cleaned PNG</button>
+          <span class="stagecap" id="copymsg" aria-live="polite"></span>
+        </div>
+        <p class="stagecap">Paste the row into <code>complex_item_pictures.txt</code> (tab separated:
+          row id, item id, name, slot, then X and Y for each body v1 to v5, then 0 0 for the dragon).
+          Bodies with no art yet are written as 0 0.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>Holding a weapon or not</h2>
+  <p>The right arm has two poses. When the character holds a weapon in the right hand, the arm is drawn with a closed
+  fist around the grip. With nothing in that hand, the arm hangs with an open hand. The arm moves enough between the two
+  that a sleeve fitted to one pose does not fit the other.</p>
+  <p>So <b>body armor needs two images per body shape</b>: <code>v1</code> for the weapon pose and <code>v1a</code> for the
+  empty hand (the extra <code>a</code> means "empty right hand"). That is 10 images per armor. The other slots do not
+  touch the right arm and need one image per shape.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Slot</th><th>Images per item</th><th>File suffixes</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Armor</td><td>10</td><td class="mono">v1 v1a v2 v2a v3 v3a v4 v4a v5 v5a</td><td>Weapon pose and empty-hand pose for every shape</td></tr>
+      <tr><td>Helm</td><td>4</td><td class="mono">v1 v2 v4 v5</td><td>Minotaurs cannot wear helmets (horns)</td></tr>
+      <tr><td>Boots</td><td>4</td><td class="mono">v1 v2 v4 v5</td><td>Minotaurs cannot wear boots (hooves)</td></tr>
+      <tr><td>Belt</td><td>5</td><td class="mono">v1 v2 v3 v4 v5</td><td>All shapes</td></tr>
+      <tr><td>Cloak</td><td>3</td><td class="mono">v1a v2a v5a</td><td>Drawn behind the body; minotaur and troll borrow the human male cloak</td></tr>
+    </tbody>
+  </table></div>
+
+</section>
+<section>
+  <h2>Armor lengths and feet</h2>
+  <p>Body armor never covers feet: boots, sandals, bare feet and hooves stay visible on every body, even under full
+  plate. The red zone on the bench shows where that is.</p>
+  <h3>Armor lengths</h3>
+  <p>Not all armor covers the same amount of body. Each armor is assigned one length, and nothing of it may go below that
+  line. Values are the y pixel (from the top, 1× scale) where the armor must end.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Length</th><th>Looks like</th><th>v1 male</th><th>v2 female</th><th>v3 minotaur</th><th>v4 troll</th><th>v5 dwarf</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:#ffdc00"></span>Short torso</td><td>Vest, cuirass, short mail shirt</td><td>210</td><td>190</td><td>220</td><td>210</td><td>220</td></tr>
+      <tr><td><span class="sw" style="background:#00c8ff"></span>Hip length</td><td>Jerkin, tabard, mail to the hips</td><td>260</td><td>220</td><td>270</td><td>270</td><td>270</td></tr>
+      <tr><td><span class="sw" style="background:#78ff78"></span>Thigh length</td><td>Hauberk, long coat with split skirt</td><td>285</td><td>260</td><td>300</td><td>300</td><td>300</td></tr>
+      <tr><td>Full harness</td><td>Complete plate with leg pieces</td><td colspan="5">No line; only the feet mask applies</td></tr>
+    </tbody>
+  </table></div>
+  
+</section>
+<section>
+  <h2>Canvas and coordinates</h2>
+  <p>The doll area is <b>175 × 378</b> pixels in the original game. Every image here is shown at <b>2×</b>
+  (<b>350 × 756</b>), the resolution OpenYAMM draws at today. Item images are cut-outs placed by their top-left corner; the X and Y in the table are in original 1× pixels.</p>
+
+</section>
+</div>
+<script src="bench_data.js"></script>
+<script src="bench.js"></script>
+</body>
+</html>

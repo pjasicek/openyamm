@@ -75,7 +75,8 @@ std::string gameplayJournalMapNoteDisplayText(const std::string &text);
 std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
     const CampaignState *pCampaign,
     const std::string &normalizedMapFileName,
-    const std::vector<GameplayKnownMapEntrance> &knownEntrances);
+    const std::vector<GameplayKnownMapEntrance> &knownEntrances,
+    bool showEntranceMarkers = true);
 
 const GameplayJournalMapPin *findGameplayJournalMapPin(const std::vector<GameplayJournalMapPin> &pins, uint32_t id);
 }

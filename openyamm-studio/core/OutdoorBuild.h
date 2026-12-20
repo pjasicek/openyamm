@@ -115,6 +115,10 @@ struct OutdoorWeatherRow
 
 OutdoorWeatherRow outdoorWeatherRow(const Project &project);
 
+// The continent of a world's own maps, its row of continent_settings.txt (mm8 1, mm7 2, mm6 3, mm9 5); 0 for a world
+// without one of its own.
+int worldContinent(const std::string &world);
+
 // Writes the project's row of bolster_maps.txt in `tablesDirectory` (replaced by rename), reading the reference
 // map's number from the map_stats.txt beside it. `changes` gets a line that says what the row holds. Does nothing
 // for a project that gets no row.

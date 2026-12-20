@@ -17,6 +17,7 @@
 #include "core/OutdoorGround.h"
 #include "core/OutdoorInteractive.h"
 #include "core/OutdoorLowering.h"
+#include "core/OutdoorModelCopies.h"
 #include "core/Preview.h"
 #include "core/Metrics.h"
 #include "core/Project.h"
@@ -29,17 +30,22 @@
 #include "engine/ImageAssetLoader.h"
 #include "game/maps/TerrainTileData.h"
 
+#include <yaml-cpp/yaml.h>
+
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <map>
 #include <random>
 #include <set>
+#include <span>
 #include <sstream>
 #include <iterator>
 
@@ -102,6 +108,9 @@ struct OpenedTarget
     std::string identityShape;
     // D-91: the project's cave mouths that lead nowhere (DressingFacts::blindMouths).
     std::vector<std::string> blindMouths;
+    // Outdoors: the models copied from shipped maps as they are (core/OutdoorModelCopies.h), from the project's sketch
+    // or an installed map's <stem>.studio.yml.
+    std::vector<OutdoorModelCopy> modelCopies;
 };
 
 bool openTarget(
@@ -719,6 +728,14 @@ PreviewFolders &previewFolders()
     return folders;
 }
 
+// Each preview mount openTarget put in front, with the mount the command named behind it (empty: none). A second
+// project opened by the same command is built against the command's mount, not the first one's preview.
+std::map<std::filesystem::path, std::filesystem::path> &previewMountBases()
+{
+    static std::map<std::filesystem::path, std::filesystem::path> bases;
+    return bases;
+}
+
 // Opens what a reading command was pointed at. A map file name is read from the asset root (and its mount). A
 // project folder is built into a private folder first and read from there as the game would read it, so a project
 // can be audited, solved, rendered and measured without installing it; for an overlay project that is its base
@@ -751,27 +768,97 @@ bool openTarget(
             target = path.filename().string();
         }
 
-        // An installed map's <stem>.studio.yml (oymap install) carries what its project said of it.
-        const std::filesystem::path studioFile = (path.has_parent_path() ? path.parent_path()
-            : assetRoot / "worlds" / world / "maps") / (std::filesystem::path(target).stem().string() + ".studio.yml");
+        if (!session.open(assetRoot, world, errorMessage))
+        {
+            return false;
+        }
 
-        if (std::filesystem::is_regular_file(studioFile, error))
+        // A map given by its path in a content mod's folder (<mod>/maps/<file>) runs with that mod's scripts, and the
+        // mods it requires, as the game runs it.
+        if (path.has_parent_path())
+        {
+            std::vector<std::string> modWarnings;
+            const std::vector<StagedContentMod> mods = contentModsOfMapFile(path, modWarnings);
+            session.addContentMods(mods, modWarnings);
+        }
+
+        // An installed map's <stem>.studio.yml (oymap install) carries what its project said of it: beside a map
+        // given by its path, else read as the map is, from the mount in front of the asset root.
+        const std::string studioName = std::filesystem::path(target).stem().string() + ".studio.yml";
+        std::optional<std::string> studioText;
+
+        if (path.has_parent_path())
+        {
+            const std::filesystem::path studioFile = path.parent_path() / studioName;
+
+            if (std::filesystem::is_regular_file(studioFile, error))
+            {
+                std::ifstream stream(studioFile, std::ios::binary);
+                studioText = std::string(std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>());
+            }
+        }
+        else
+        {
+            studioText = session.files().readTextFile("Data/games/" + studioName);
+        }
+
+        if (studioText)
         {
             try
             {
-                const DressingFacts facts = studioFileDressingFacts(YAML::LoadFile(studioFile.string()));
+                const YAML::Node studio = YAML::Load(*studioText);
+                const DressingFacts facts = studioFileDressingFacts(studio);
                 opened.hangingDecorations = facts.hanging;
                 opened.storerooms = facts.storerooms;
                 opened.trapDoors = facts.traps;
                 opened.identityShape = facts.identityShape;
                 opened.blindMouths = facts.blindMouths;
+                opened.modelCopies = studioFileModelCopies(studio);
             }
             catch (const YAML::Exception &)
             {
             }
         }
 
-        return session.open(assetRoot, world, errorMessage);
+        // A content mod's map carries its copies alone in <stem>.model_copies.yml (core/OutdoorModelCopies.h), read
+        // from the same place: only its `model_copies`, each checked face by face against the shipped model.
+        const std::string copiesName = std::filesystem::path(target).stem().string() + ModelCopiesFileSuffix;
+        std::optional<std::string> copiesText;
+
+        if (path.has_parent_path())
+        {
+            const std::filesystem::path copiesFile = path.parent_path() / copiesName;
+
+            if (std::filesystem::is_regular_file(copiesFile, error))
+            {
+                std::ifstream stream(copiesFile, std::ios::binary);
+                copiesText = std::string(std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>());
+            }
+        }
+        else
+        {
+            copiesText = session.files().readTextFile("Data/games/" + copiesName);
+        }
+
+        if (copiesText)
+        {
+            try
+            {
+                for (const OutdoorModelCopy &copy : studioFileModelCopies(YAML::Load(*copiesText)))
+                {
+                    if (std::none_of(opened.modelCopies.begin(), opened.modelCopies.end(),
+                            [&copy](const OutdoorModelCopy &known) { return known.model == copy.model; }))
+                    {
+                        opened.modelCopies.push_back(copy);
+                    }
+                }
+            }
+            catch (const YAML::Exception &)
+            {
+            }
+        }
+
+        return true;
     }
 
     // Reading must not change what is read: the build writes ids.lock.yml into its project, so a copy is built.
@@ -824,8 +911,30 @@ bool openTarget(
         return false;
     }
 
+    // The command's --mount (a staged content mod's records, the maps installed there): the project is built against
+    // it as `oymap build --mount` builds it (a mod's sound names, monsters, entrances), and the preview mount starts as
+    // a copy of it, so that the map is read with what the mount holds.
+    const std::filesystem::path current = AssetSession::extraMountRoot();
+    const auto base = previewMountBases().find(current);
+    const std::filesystem::path commandMount = base != previewMountBases().end() ? base->second : current;
+    const std::filesystem::path previewMount = work / "mount";
+    std::filesystem::remove_all(previewMount, error);
+
+    if (!commandMount.empty())
+    {
+        std::filesystem::copy(commandMount, previewMount, std::filesystem::copy_options::recursive, error);
+
+        if (error)
+        {
+            errorMessage = "could not copy the mount " + commandMount.string() + " to " + previewMount.string() + ": "
+                + error.message();
+            return false;
+        }
+    }
+
     BuildOptions options;
     options.assetRoot = assetRoot;
+    options.mountRoot = commandMount;
     options.outputDirectory = work / "build";
     BuildResult result;
 
@@ -846,7 +955,7 @@ bool openTarget(
     std::vector<std::string> installed;
 
     if (!installBuildIntoMount(
-            project, options.outputDirectory, work / "mount", assetRoot, installed, errorMessage, true))
+            project, options.outputDirectory, previewMount, assetRoot, installed, errorMessage, true))
     {
         return false;
     }
@@ -891,9 +1000,15 @@ bool openTarget(
             opened.identityShape = facts.identityShape;
             opened.blindMouths = facts.blindMouths;
         }
+
+        if (outdoor)
+        {
+            opened.modelCopies = sketchModelCopies(project.document("sketch.yml"), world);
+        }
     }
 
-    AssetSession::setExtraMount(work / "mount");
+    previewMountBases()[previewMount] = commandMount;
+    AssetSession::setExtraMount(previewMount);
 
     if (!session.open(assetRoot, world, errorMessage))
     {
@@ -1036,6 +1151,60 @@ struct AuditOutcome
     // order taken from it.
     std::optional<SolveOutcome> solve;
 };
+
+// The outdoor decorations solid by their model's collision mesh (`collision: mesh` in the engine's or the world's
+// models/decorations.yml; a world's entry replaces the engine's), with their placements and meshes, for the finishing
+// rules. A binding whose model or mesh cannot be read is left out (the game refuses it at load).
+std::map<std::string, FinishingMeshDecoration> finishingMeshDecorations(
+    const std::filesystem::path &assetRoot, const std::string &world)
+{
+    std::map<std::string, FinishingMeshDecoration> decorations;
+
+    for (const std::filesystem::path &folder : {assetRoot / "engine" / "models", assetRoot / "worlds" / world / "models"})
+    {
+        std::string text;
+
+        if (!readTextFile(folder / "decorations.yml", text))
+        {
+            continue;
+        }
+
+        try
+        {
+            for (const YAML::Node &entry : YAML::Load(text)["decorations"])
+            {
+                std::string name = entry["name"].as<std::string>("");
+                std::transform(name.begin(), name.end(), name.begin(),
+                    [](unsigned char character) { return char(std::tolower(character)); });
+                decorations.erase(name);
+                FinishingMeshDecoration decoration;
+                std::string error;
+                std::string bytes;
+
+                if (entry["collision"].as<std::string>("") != "mesh"
+                    || !Game::decorationGroundPlacementOf(entry, decoration.placement, error)
+                    || !readTextFile(assetRoot / entry["model"].as<std::string>(""), bytes))
+                {
+                    continue;
+                }
+
+                std::optional<Game::DecorationCollisionMesh> mesh = Game::readDecorationCollisionMesh(
+                    std::span<const uint8_t>(reinterpret_cast<const uint8_t *>(bytes.data()), bytes.size()), error);
+
+                if (mesh)
+                {
+                    decoration.mesh = std::move(*mesh);
+                    decorations[name] = std::move(decoration);
+                }
+            }
+        }
+        catch (const YAML::Exception &)
+        {
+        }
+    }
+
+    return decorations;
+}
 
 // What the texture checks read of a map: the logical size of every texture its faces (and models' faces) lay, as the
 // game resolves it, and the engine's and the world's texture_classes.yml.
@@ -1209,33 +1378,35 @@ bool auditTarget(const AuditRequest &request, AuditOutcome &outcome, ReadFailure
     findings = auditWiring(map);
     CoplanarSummary &coplanar = outcome.coplanar;
     coplanar.original = originalPlaces ? originalName : std::string();
-    const std::vector<AuditFinding> coplanarFindings = auditCoplanarFaces(
-        map, originalPlaces ? &*originalPlaces : nullptr, request.strict, coplanar, opened.objectNames, outdoorParts);
+    const std::vector<AuditFinding> coplanarFindings = auditCoplanarFaces(map,
+        originalPlaces ? &*originalPlaces : nullptr, request.strict, coplanar, opened.objectNames, outdoorParts,
+        opened.modelCopies, assetRoot);
     findings.insert(findings.end(), coplanarFindings.begin(), coplanarFindings.end());
     const std::vector<AuditFinding> eyeFindings = auditEyeSectors(map);
     findings.insert(findings.end(), eyeFindings.begin(), eyeFindings.end());
-    // The engine's decoration rows and the world's own (its decorations range).
+    // The engine's decoration rows and the world's own (its decorations range), a staged content mod's in the mount.
     std::string decorationTable;
-    readWorldTable(assetRoot, map.world, "decoration_data.txt", "decorations", decorationTable);
+    readWorldTable(assetRoot, map.world, "decoration_data.txt", "decorations", decorationTable,
+        AssetSession::extraMountRoot());
     const std::vector<AuditFinding> lookFindings = auditLooks(map, decorationTable, opened.hangingDecorations);
     findings.insert(findings.end(), lookFindings.begin(), lookFindings.end());
+    // Outdoors, what each cell holds (roads for the dressing, water for the finishing checks).
+    std::vector<uint8_t> cellKinds;
+
+    if (map.outdoor && (request.dressing || map.world == "xeen"))
+    {
+        const std::optional<std::vector<Game::TerrainTileDescriptor>> tiles =
+            Game::loadTerrainTileDescriptors(session.files(), *map.outdoor);
+
+        if (tiles)
+        {
+            cellKinds = outdoorCellKinds(*map.outdoor, *tiles);
+        }
+    }
+
     // The dressing rules hold for the worlds built to them (decision D-7.2: Xeen); other maps on request.
     if (request.dressing || map.world == "xeen")
     {
-        // Outdoors, which cells are roads.
-        std::vector<uint8_t> cellKinds;
-
-        if (map.outdoor)
-        {
-            const std::optional<std::vector<Game::TerrainTileDescriptor>> tiles =
-                Game::loadTerrainTileDescriptors(session.files(), *map.outdoor);
-
-            if (tiles)
-            {
-                cellKinds = outdoorCellKinds(*map.outdoor, *tiles);
-            }
-        }
-
         const std::vector<AuditFinding> dressingFindings =
             auditDressing(map, decorationTable, opened.hangingDecorations, opened.storerooms, cellKinds);
         findings.insert(findings.end(), dressingFindings.begin(), dressingFindings.end());
@@ -1368,6 +1539,40 @@ bool auditTarget(const AuditRequest &request, AuditOutcome &outcome, ReadFailure
         // How the chests stand and where (D-99).
         const std::vector<AuditFinding> chestFindings = auditChests(map);
         findings.insert(findings.end(), chestFindings.begin(), chestFindings.end());
+        // The finishing pass (devdocs/modding/MAP_FINISHING.md): sunk and floating things, narrowed passages, fires
+        // in the way, monsters in geometry, what the party does not reach, slopes and water.
+        FinishingData finishing;
+        finishing.decorationTableText = decorationTable;
+        finishing.hanging = opened.hangingDecorations;
+        finishing.cellKinds = cellKinds;
+        finishing.flowJson = flowRead ? flowJson : std::string();
+        finishing.pReach = reach.ran ? &reach : nullptr;
+        finishing.pSolved = outcome.solve ? &outcome.solve->solved : nullptr;
+
+        if (map.outdoor)
+        {
+            finishing.meshDecorations = finishingMeshDecorations(assetRoot, map.world);
+        }
+
+        // The decorations' ids by entity number, from the lock the audit's own build wrote into its copy (the
+        // project's own lock is older than its latest edits).
+        const std::filesystem::path builtLock = opened.previewFolder / "project" / "ids.lock.yml";
+
+        if (givenProject && std::filesystem::is_regular_file(builtLock, projectError))
+        {
+            const YAML::Node decorationIds = YAML::LoadFile(builtLock.string())["decorations"];
+
+            if (decorationIds && decorationIds.IsMap())
+            {
+                for (const std::pair<YAML::Node, YAML::Node> entry : decorationIds)
+                {
+                    finishing.decorationIds[entry.second.as<int>()] = entry.first.Scalar();
+                }
+            }
+        }
+
+        const std::vector<AuditFinding> finishFindings = auditFinishing(map, finishing);
+        findings.insert(findings.end(), finishFindings.begin(), finishFindings.end());
     }
 
     // A cave or a mine shaped as one (D-89).
@@ -1432,7 +1637,14 @@ void writeAuditOutcome(JsonWriter &writer, const AuditOutcome &outcome)
     writer.beginObject();
     writer.field("pairs", static_cast<uint64_t>(coplanar.pairs));
     writer.field("as_original", static_cast<uint64_t>(coplanar.asOriginal));
-    writer.field("new", static_cast<uint64_t>(coplanar.pairs - coplanar.asOriginal));
+
+    // Outdoors, the pairs that models copied from a shipped map brought with them (none: left out).
+    if (coplanar.asShipped > 0)
+    {
+        writer.field("as_shipped", static_cast<uint64_t>(coplanar.asShipped));
+    }
+
+    writer.field("new", static_cast<uint64_t>(coplanar.pairs - coplanar.asOriginal - coplanar.asShipped));
     writer.field("original", coplanar.original);
     writer.endObject();
     writer.key("reachability");
@@ -1489,6 +1701,12 @@ void writeAuditOutcome(JsonWriter &writer, const AuditOutcome &outcome)
         writer.field("severity", finding.severity);
         writer.field("message", finding.message);
         writer.field("hint", finding.hint);
+
+        if (!finding.object.empty())
+        {
+            writer.field("object", finding.object);
+        }
+
         writer.endObject();
     }
 
@@ -2026,7 +2244,9 @@ int runAudit(const std::vector<std::string> &rawArguments)
     std::cout << "faces in one plane: " << coplanar.pairs << " pairs, "
               << (coplanar.original.empty() ? std::string("no original to match")
                      : std::to_string(coplanar.asOriginal) + " as the original (" + coplanar.original + ")")
-              << ", " << coplanar.pairs - coplanar.asOriginal << " new\n";
+              << (coplanar.asShipped == 0 ? std::string()
+                     : ", " + std::to_string(coplanar.asShipped) + " as the shipped models a structure copies")
+              << ", " << coplanar.pairs - coplanar.asOriginal - coplanar.asShipped << " new\n";
 
     if (reach.ran)
     {
@@ -3797,7 +4017,7 @@ int runEdit(const std::vector<std::string> &rawArguments)
     TransactionOptions options;
     options.dryRun = takeFlag(arguments, "--dry-run");
     options.allowNewIssues = takeFlag(arguments, "--allow-issues");
-    options.assetRoot = takeAssetRoot(arguments);
+    options.assetRoot = takeAssetRoot(arguments, &options.mountRoot);
     takeOption(arguments, "--expect", options.expectRevision);
     takeOption(arguments, "--author", options.author);
     takeOption(arguments, "--label", options.label);
@@ -3808,8 +4028,8 @@ int runEdit(const std::vector<std::string> &rawArguments)
     if (!takeOption(arguments, "--ops", opsPath) || arguments.size() != 1)
     {
         std::cerr << "usage: oymap edit <project> --ops <file.json|file.yml|-> [--dry-run] [--expect <revision>] "
-                     "[--rebase] [--allow-issues] [--assets <asset root>] [--author <user|agent:name>] "
-                     "[--label <text>] [--merge-key <text>] [--json]\n"
+                     "[--rebase] [--allow-issues] [--assets <asset root>] [--mount <folder>] "
+                     "[--author <user|agent:name>] [--label <text>] [--merge-key <text>] [--json]\n"
                      "The file is a list of operations, applied as one transaction:\n"
                      "  {op: add, to: <collection>, value: {id: <kind>:<name>, ...}}   (or op: <singular>.add; without "
                      "an id the core gives one)\n"
@@ -4214,19 +4434,47 @@ int runMod(const std::vector<std::string> &rawArguments)
     takeOption(arguments, "--version", request.version);
     takeOption(arguments, "--author", request.author);
     takeOption(arguments, "--description", request.description);
+    std::string format;
+    takeOption(arguments, "--format", format);
     std::string maps;
     std::string world;
     std::string mod;
     takeOption(arguments, "--maps", maps);
     takeOption(arguments, "--world", world);
     takeOption(arguments, "--mod", mod);
-    const std::vector<std::string>::iterator buildFlag = std::find(arguments.begin(), arguments.end(), "--build");
+    std::string builds;
+    std::string mount;
+    std::string rollback;
+    std::string scenario;
+    takeOption(arguments, "--builds", builds);
+    takeOption(arguments, "--mount", mount);
+    takeOption(arguments, "--rollback", rollback);
+    takeOption(arguments, "--scenario", scenario);
+    std::string dir;
+    std::string core;
+    takeOption(arguments, "--dir", dir);
+    takeOption(arguments, "--core", core);
+    // --allocations <file>: the registry's allocation list, downloaded by the modder (ModAllocationsUrl).
+    std::string allocations;
+    std::string domainList;
+    takeOption(arguments, "--allocations", allocations);
+    takeOption(arguments, "--domains", domainList);
+    std::vector<std::string> domains;
 
-    if (buildFlag != arguments.end())
+    for (std::istringstream stream(domainList); std::getline(stream, domainList, ',');)
     {
-        request.build = true;
-        arguments.erase(buildFlag);
+        if (!domainList.empty())
+        {
+            domains.push_back(domainList);
+        }
     }
+
+    request.builds = builds;
+    request.mount = mount;
+    request.build = takeFlag(arguments, "--build");
+    request.replace = takeFlag(arguments, "--replace");
+    const bool json = takeFlag(arguments, "--json");
+    const bool dryRun = takeFlag(arguments, "--dry-run");
 
     const std::string action = arguments.empty() ? std::string() : arguments.front();
     std::string errorMessage;
@@ -4282,6 +4530,18 @@ int runMod(const std::vector<std::string> &rawArguments)
 
     if (action == "pack" && arguments.size() >= 2 && !out.empty() && !assets.empty())
     {
+        // --format 2: a content mod (mod.yml format 2); its version is MAJOR.MINOR.PATCH (1.0.0 unless given).
+        if (format == "2")
+        {
+            request.format = 2;
+            request.version = request.version == "1.0" ? "1.0.0" : request.version;
+        }
+        else if (!format.empty() && format != "1")
+        {
+            std::cerr << "oymap mod pack: --format is 1 or 2\n";
+            return 2;
+        }
+
         request.out = out;
         request.assetRoot = assets;
 
@@ -4311,13 +4571,16 @@ int runMod(const std::vector<std::string> &rawArguments)
         return 0;
     }
 
-    if ((action == "install" || action == "enable" || action == "disable") && arguments.size() == 2 && !mods.empty()
-        && (!assets.empty() || layout == "named"))
+    const bool rollingBack = action == "install" && !rollback.empty() && arguments.size() == 1;
+
+    if ((action == "install" || action == "enable" || action == "disable") && (arguments.size() == 2 || rollingBack)
+        && !mods.empty() && (!assets.empty() || layout == "named" || rollingBack))
     {
         ModInstallResult result;
-        const bool done = action == "install"
-            ? installMod(arguments[1], mods, assets, layout, result, errorMessage)
-            : setModEnabled(arguments[1], action == "enable", mods, assets, result, errorMessage);
+        const bool done = rollingBack ? rollbackMod(rollback, mods, result, errorMessage)
+            : action == "install"     ? installMod(arguments[1], mods, assets, layout, result, errorMessage)
+                                      : setModEnabled(arguments[1], action == "enable", mods, assets, layout, result,
+                                            errorMessage);
 
         if (!done)
         {
@@ -4325,9 +4588,24 @@ int runMod(const std::vector<std::string> &rawArguments)
             return 1;
         }
 
+        std::string verb = "installed ";
+
+        if (rollingBack)
+        {
+            verb = "restored ";
+        }
+        else if (action != "install" && layout == "named")
+        {
+            verb = "updated ";
+        }
+        else if (action == "disable")
+        {
+            verb = "removed ";
+        }
+
         for (const std::string &file : result.files)
         {
-            std::cout << (action == "disable" ? "removed " : "installed ") << file << "\n";
+            std::cout << verb << file << "\n";
         }
 
         for (const std::string &table : result.tables)
@@ -4353,14 +4631,284 @@ int runMod(const std::vector<std::string> &rawArguments)
         return 0;
     }
 
-    std::cerr << "usage: oymap mod pack <project>... --id <mod> --out <folder> --assets <asset root> [--name <n>] "
-                 "[--version <v>] [--author <a>] [--description <d>] [--maps <first>-<last>] [--build]\n"
+    if (action == "check" && arguments.size() == 2 && !assets.empty())
+    {
+        ModCheckRequest checkRequest;
+        checkRequest.modFolder = arguments[1];
+        checkRequest.assetRoot = assets;
+        checkRequest.modsRoot = mods;
+        checkRequest.allocations = allocations;
+        ModCheckReport report;
+
+        if (!checkContentMod(checkRequest, report, errorMessage))
+        {
+            std::cerr << "oymap mod check: " << errorMessage << "\n";
+            return 1;
+        }
+
+        // The game opens a relative scenario path from its user data folder: the command names it absolutely.
+        std::error_code pathError;
+        const std::string scenarioPath = scenario.empty() ? std::string()
+            : std::filesystem::absolute(scenario, pathError).lexically_normal().generic_string();
+
+        // A refused mod would not go on in the game: its scenario waits until the check is clean (one written for it
+        // would test a selection the game does not make).
+        if (!scenario.empty() && report.clean()
+            && !writeModCheckScenario(report, checkRequest.modFolder, mods, scenario, errorMessage))
+        {
+            std::cerr << "oymap mod check: " << errorMessage << "\n";
+            return 1;
+        }
+
+        const std::string gameCheck = !scenario.empty() && !report.clean()
+            ? std::string("the scenario is written once the check is clean")
+            : "./build/game/openyamm --headless-run-scenario "
+                + (scenario.empty() ? std::string("<scenario>") : scenarioPath) + " --scenario-no-color";
+
+        if (json)
+        {
+            JsonWriter writer(true);
+            writer.beginObject();
+            writeModCheckReport(report, writer);
+            writer.field("game_check", gameCheck);
+            writer.endObject();
+            std::cout << writer.take() << "\n";
+            return report.clean() ? 0 : 1;
+        }
+
+        std::cout << report.id << " " << report.version << ": " << (report.clean() ? "clean" : "refused") << "\n";
+
+        for (const std::string &required : report.requiredMods)
+        {
+            std::cout << "requires " << required << "\n";
+        }
+
+        for (const ModCheckContribution &contribution : report.contributions)
+        {
+            std::cout << "table " << contribution.table << " " << contribution.operation << " " << contribution.file
+                      << ": " << contribution.records << " record(s), " << contribution.fields << " field(s)\n";
+        }
+
+        for (const std::string &owned : report.owns)
+        {
+            std::cout << "owns " << owned << "\n";
+        }
+
+        for (const ModCheckMap &map : report.maps)
+        {
+            std::cout << "map " << map.world << "/" << map.file << " " << map.kind
+                      << (map.kind == "overlay" ? " (" + std::to_string(map.additions) + " addition(s))" : "") << "\n";
+        }
+
+        for (const std::string &line : report.maw)
+        {
+            std::cout << line << "\n";
+        }
+
+        for (const std::string &language : report.languages)
+        {
+            std::cout << "translation " << language << "\n";
+        }
+
+        for (const std::string &problem : report.problems)
+        {
+            std::cout << "problem: " << problem << "\n";
+        }
+
+        for (const std::string &conflict : report.conflicts)
+        {
+            std::cout << "conflict: " << conflict << "\n";
+        }
+
+        for (const std::string &warning : report.warnings)
+        {
+            std::cout << "warning: " << warning << "\n";
+        }
+
+        for (const std::string &note : report.notes)
+        {
+            std::cout << "note: " << note << "\n";
+        }
+
+        std::cout << (scenario.empty() ? "game check: write its scenario with --scenario <file> "
+                                         "(tests/scenarios/mods/check_template.yml is an example), then run "
+                                       : "game check: ")
+                  << gameCheck << "\n";
+        return report.clean() ? 0 : 1;
+    }
+
+    if (action == "stage" && arguments.size() == 2 && !assets.empty() && !mount.empty())
+    {
+        std::vector<std::string> tables;
+        std::vector<std::string> warnings;
+
+        if (!stageContentMod(arguments[1], assets, mount, tables, warnings, errorMessage, mods))
+        {
+            std::cerr << "oymap mod stage: " << errorMessage << "\n";
+            return 1;
+        }
+
+        for (const std::string &table : tables)
+        {
+            std::cout << "staged " << table << "\n";
+        }
+
+        for (const std::string &warning : warnings)
+        {
+            std::cout << "warning: " << warning << "\n";
+        }
+
+        return 0;
+    }
+
+    if (action == "pot" && arguments.size() == 2 && !assets.empty())
+    {
+        std::string pot;
+        std::vector<std::string> warnings;
+
+        if (!contentModPot(arguments[1], assets, pot, warnings, errorMessage, mods))
+        {
+            std::cerr << "oymap mod pot: " << errorMessage << "\n";
+            return 1;
+        }
+
+        for (const std::string &warning : warnings)
+        {
+            std::cerr << "warning: " << warning << "\n";
+        }
+
+        if (out.empty())
+        {
+            std::cout << pot;
+            return 0;
+        }
+
+        if (!writeTextFileAtomically(out, pot, errorMessage))
+        {
+            std::cerr << "oymap mod pot: " << errorMessage << "\n";
+            return 1;
+        }
+
+        std::cout << "wrote " << out << "\n";
+        return 0;
+    }
+
+    if (action == "new" && arguments.size() == 2 && !world.empty())
+    {
+        ModScaffoldRequest scaffold;
+        scaffold.id = arguments[1];
+        scaffold.world = world;
+        scaffold.folder = dir.empty() ? std::filesystem::current_path() / scaffold.id : std::filesystem::path(dir);
+        scaffold.assetRoot =
+            assets.empty() ? std::filesystem::path(OPENYAMM_DEV_ASSETS_DIR) : std::filesystem::path(assets);
+        scaffold.modsRoot = mods;
+        scaffold.corePath = core;
+        scaffold.name = request.name;
+        scaffold.author = request.author;
+        scaffold.domains = domains;
+        scaffold.allocations = allocations;
+        ModScaffoldResult result;
+
+        if (!scaffoldMod(scaffold, result, errorMessage))
+        {
+            std::cerr << "oymap mod new: " << errorMessage << "\n";
+            return 1;
+        }
+
+        for (const std::string &file : result.files)
+        {
+            std::cout << "wrote " << (scaffold.folder / file).generic_string() << "\n";
+        }
+
+        for (const ModIdBlock &block : result.blocks)
+        {
+            std::cout << "owns " << block.domain << " " << block.begin << "-" << block.end << "\n";
+        }
+
+        for (const std::string &note : result.notes)
+        {
+            std::cout << "note: " << note << "\n";
+        }
+
+        std::cout << "the files name the OpenYAMM checkout as " << result.corePath
+                  << " from the mod's folder; next: devdocs/modding/README.md, \"The flow\"\n";
+        return 0;
+    }
+
+    // oymap mod ids <mod folder> <domain>...: a block for each domain mod.yml does not declare yet.
+    if (action == "ids" && arguments.size() >= 3)
+    {
+        ModIdsRequest idsRequest;
+        idsRequest.modFolder = arguments[1];
+        idsRequest.assetRoot =
+            assets.empty() ? std::filesystem::path(OPENYAMM_DEV_ASSETS_DIR) : std::filesystem::path(assets);
+        idsRequest.modsRoot = mods;
+        idsRequest.domains.assign(arguments.begin() + 2, arguments.end());
+        idsRequest.allocations = allocations;
+        idsRequest.dryRun = dryRun;
+        ModIdsResult result;
+
+        if (!addModIdRanges(idsRequest, result, errorMessage))
+        {
+            std::cerr << "oymap mod ids: " << errorMessage << "\n";
+            return 1;
+        }
+
+        for (const ModIdBlock &block : result.blocks)
+        {
+            std::cout << (idsRequest.dryRun ? "would add " : "added ") << block.domain << " " << block.begin << "-"
+                      << block.end << "\n";
+        }
+
+        for (const std::string &note : result.notes)
+        {
+            std::cout << "note: " << note << "\n";
+        }
+
+        return 0;
+    }
+
+    if (action == "zip" && arguments.size() == 2)
+    {
+        ModZipResult result;
+
+        if (!zipMod(arguments[1], out, result, errorMessage))
+        {
+            std::cerr << "oymap mod zip: " << errorMessage << "\n";
+            return 1;
+        }
+
+        std::cout << "wrote " << result.file.generic_string() << ": " << result.bytes << " bytes, " << result.fileCount
+                  << " files, sha256 " << result.sha256 << "\n";
+
+        for (const std::string &warning : result.warnings)
+        {
+            std::cout << "warning: " << warning << "\n";
+        }
+
+        return 0;
+    }
+
+    std::cerr << "usage: oymap mod new <id> --world <mm6|mm7|mm8> [--dir <folder>] [--name <n>] [--author <a>] "
+                 "[--assets <asset root>] [--mods <mods folder>] [--core <core path as the files name it>] "
+                 "[--domains <domain>,...] [--allocations <file>]\n"
+                 "       oymap mod ids <mod folder> <domain>... [--assets <asset root>] [--mods <mods folder>] "
+                 "[--allocations <file>] [--dry-run]\n"
+                 "       oymap mod zip <mod folder> [--out <file.zip | folder>]\n"
+                 "       oymap mod pack <project>... --id <mod> --out <folder> --assets <asset root> [--name <n>] "
+                 "[--version <v>] [--author <a>] [--description <d>] [--maps <first>-<last>] [--build] [--format 2] "
+                 "[--builds <folder>] [--mount <folder>] [--replace]\n"
                  "       oymap mod map-number --world <w> --assets <asset root> [--mods <mods folder>] [--mod <id>] "
                  "[<project>...]\n"
-                 "       oymap mod install <mod folder> --mods <mods folder> --assets <asset root> "
-                 "[--layout merged|named]\n"
-                 "       oymap mod disable|enable <id> --mods <mods folder> --assets <asset root>\n"
-                 "       oymap mod list --mods <mods folder>\n";
+                 "       oymap mod install <mod folder or .zip> --mods <mods folder> --layout named\n"
+                 "       oymap mod install <mod folder> --mods <mods folder> --assets <asset root> [--layout merged]\n"
+                 "       oymap mod install --rollback <id> --mods <mods folder>\n"
+                 "       oymap mod disable|enable <id> --mods <mods folder> (--layout named | --assets <asset root>)\n"
+                 "       oymap mod list --mods <mods folder>\n"
+                 "       oymap mod check <mod folder> --assets <asset root> [--mods <mods folder>] [--json] "
+                 "[--scenario <file>] [--allocations <file>]\n"
+                 "       oymap mod stage <mod folder> --assets <asset root> --mount <folder> [--mods <mods folder>]\n"
+                 "       oymap mod pot <mod folder> --assets <asset root> [--out <file.pot>] [--mods <mods folder>]\n";
     return 2;
 }
 }

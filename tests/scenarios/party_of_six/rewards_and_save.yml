@@ -38,4 +38,22 @@ steps:
   - load_game: party_of_six
   - assert:
       member_state: {member_index: 5, class: PriestLight, skill: Mace}
+  # With a sixth member, 6 selects her without also opening the first follower's dialogue.
+  - setup_shortcut: {kind: hire_follower, id: 798}
+  - press_action: {action: select_member, member_index: 0}
   - press_action: {action: select_member, member_index: 5}
+  - assert: {dialog: {active: false}}
+  # The same key also triggers the bound follower action in live play.
+  - press_action: {action: follower_1}
+  - assert: {dialog: {active: false}}
+  # With six members the default bindings on 7-9 address followers 1-3.
+  - setup_shortcut: {kind: hire_follower, id: 799}
+  - setup_shortcut: {kind: hire_follower, id: 800}
+  - press_action: {action: follower_2}
+  - assert: {dialog: {active: true, source_id: 798}}
+  - press_action: {action: cancel_dialog}
+  - press_action: {action: follower_3}
+  - assert: {dialog: {active: true, source_id: 799}}
+  - press_action: {action: cancel_dialog}
+  - press_action: {action: follower_4}
+  - assert: {dialog: {active: true, source_id: 800}}

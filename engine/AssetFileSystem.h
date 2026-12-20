@@ -9,6 +9,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -91,6 +92,25 @@ public:
     // Mounts these named mods (InstalledContentOptions::namedMods) in place of the current ones: everything is mounted
     // again, as by a world switch. The same list mounts nothing again.
     bool setNamedMods(const std::vector<std::string> &modIds);
+    // Mounts these content mods' private folders (InstalledContentOptions::privateMods) in place of the current ones:
+    // everything is mounted again. False, with the mounts as they were, when a folder holds engine/ or worlds/, or a
+    // declared file is no path inside it, a link, missing, or declared twice (compared without case).
+    bool setPrivateMods(const std::vector<PrivateModRoot> &mods);
+    // The virtual path of a content mod's file: the only place its folder is read at. A file its manifest did not
+    // declare does not exist there, and no alias, scale tier or other package is tried for it.
+    static std::string privateModPath(const std::string &modId, const std::string &relativePath);
+    // The files of a mounted content mod, relative to its folder, sorted; empty for a mod that is not mounted. Its
+    // cooked Android overlay's files (cooked/android/...) are among them on every platform.
+    std::vector<std::string> privateModFiles(const std::string &modId) const;
+    // A mounted content mod's file as its folder holds it: never the cooked overlay file a read of its private path
+    // takes in its place on Android (InstalledContentOptions::contentModAndroidOverlay). What a save's fingerprint
+    // covers, the same on every platform. Nothing for a file the mod does not serve.
+    std::optional<std::vector<uint8_t>> readPrivateModFile(const std::string &modId,
+        const std::string &relativePath) const;
+    // The mounted content mods' icon files named `fileName` (with its extension, case ignored), directly in a mod's
+    // assets/icons_x2/ or assets/icons/: their private paths, the first mod's first, a mod's icons_x2 file before its
+    // icons one. The icon lookup (ImageAssetPaths.cpp) takes them only for a name no icon of the game has.
+    std::vector<std::string> privateModIconPaths(const std::string &fileName) const;
     const InstalledContentOptions &installedContentOptions() const;
     bool mountDevelopmentRoot(const std::filesystem::path &assetRoot);
     bool exists(const std::string &virtualPath) const;
@@ -133,6 +153,8 @@ private:
         // A language's pack: in front of the packs whose files it replaces, but it does not decide which package an
         // unqualified request searches first (the active world's base packs do).
         bool languagePack = false;
+        // A content mod's private folder: no unqualified request searches it.
+        bool privateMod = false;
     };
 
     bool isInitialized() const;
@@ -149,6 +171,9 @@ private:
     // The named mods (InstalledContentOptions::namedMods) in their order: in a release each one's engine/ and
     // worlds/<id>/ as mountMods mounts the loose folders, on a development root each one as an extra mount.
     bool mountNamedMods(bool packagedRoot);
+    // The content mods' folders (InstalledContentOptions::privateMods), each at its private virtual folder, with the
+    // files that may be read there (m_privateModFiles).
+    bool mountPrivateMods();
     // Logs the files of package folders (a folder and its package: engine, worlds/<id>) as mods bring them, each line
     // after `logPrefix`, at most `loggedFileBudget` lines (lowered by the count logged), and drops the folders without
     // files; the number of files.
@@ -174,7 +199,8 @@ private:
         const std::string &mountPoint,
         bool appendToPath,
         const std::string &packageMountPoint = {},
-        bool languagePack = false
+        bool languagePack = false,
+        bool privateMod = false
     );
     void recordSearchMount(SearchMount searchMount, bool appendToPath);
     bool validateMergedIconRoots(const std::filesystem::path &assetRoot) const;
@@ -202,6 +228,8 @@ private:
         const char *pPackageDirectoryName
     );
     bool loadIconPackagePolicy();
+    // A read stream of a path resolveVirtualPathCandidates gave (no further lookup).
+    std::unique_ptr<AssetReadStream> openResolvedReadStream(const std::string &resolvedPath) const;
     std::string resolveVirtualPath(const std::string &virtualPath) const;
     std::vector<std::string> resolveVirtualPathCandidates(const std::string &virtualPath) const;
     // Removes worlds/<id>/... paths of the worlds in m_unmountedWorldIds (nothing when there are none).
@@ -230,6 +258,14 @@ private:
     // Package-owned icon roots override user scale preferences after a content migration.
     std::vector<std::pair<std::string, AssetScaleTier>> m_iconPackages;
     std::vector<SearchMount> m_searchMounts;
+    // The files of the mounted content mods: the lower case virtual path to the path as its mod spells it.
+    std::unordered_map<std::string, std::string> m_privateModFiles;
+    // With InstalledContentOptions::contentModAndroidOverlay: the lower case virtual path of a mod's file that has a
+    // cooked Android counterpart (cooked/android/<path>) to that counterpart's path as its mod spells it. A read of
+    // the file takes the counterpart; empty on desktop.
+    std::unordered_map<std::string, std::string> m_privateModOverlay;
+    // The content mods' icons: the lower case file name to its private paths (privateModIconPaths).
+    std::unordered_map<std::string, std::vector<std::string>> m_privateModIcons;
     bool m_androidApkAssetRoot;
     bool m_languagePacksMissing = false;
     std::vector<std::pair<std::string, uint64_t>> m_missingLanguageBytes;

@@ -1,0 +1,11 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+msgctxt "item:warden_seal.name"
+msgid "Warden's Seal"
+msgstr "Strážcova pečeť"
+
+msgid "Make room in your pack for the ring."
+msgstr "Udělej si v batohu místo na prsten."

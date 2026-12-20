@@ -1,0 +1,32 @@
+# content_two_mods.yml's fixture with enabled.yml in the wrong order: fc_trader listed before bloodmoon_isle, which it
+# requires. fc_trader is refused (move the required mod first); bloodmoon_isle alone is on and plays as before.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/content_two_mods_order.yml --scenario-no-color
+id: mods.content_two_mods_order
+title: "Content mods: a mod listed before the mod it requires is refused; the required mod plays alone"
+world: mm7
+mode: faithful
+tags: [mods]
+mods:
+  fixture: fixtures/content_two_mods
+  extra: [../../../examples/mods/bloodmoon_isle/mods/bloodmoon_isle]
+  enabled: [fc_trader, bloodmoon_isle]
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod (Bloodmoon Isle)"}
+  - console:
+      line: mods
+      expect_contains: "fc_trader: refused, it requires bloodmoon_isle 1.0.1, which enabled.yml lists after it: move
+        bloodmoon_isle before fc_trader; listed for the next start"
+  # The example's brazier still rows the party over; the trading post's cask is not on its isle.
+  - press_interact:
+      pose: {map: out09.odm, x: 8700, y: -3176, z: 32, yaw_degrees: 0, pitch_degrees: 0}
+      expect: {kind: event_target, name: "Light the signal brazier: a rowboat to Bloodmoon Isle"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: bloodmoonisle.odm}
+  - press_interact:
+      pose: {map: bloodmoonisle.odm, x: 1280, y: 6900, z: 241, yaw_degrees: 90, pitch_degrees: -30}
+      expect: {kind: none}
+  - assert: {map: bloodmoonisle.odm}

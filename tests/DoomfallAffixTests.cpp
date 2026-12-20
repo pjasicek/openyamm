@@ -12,6 +12,7 @@
 #include "game/rules/MonsterRules.h"
 #include "game/rules/RandomStreams.h"
 #include "tests/PartySpellTestHarness.h"
+#include "tests/TestTempPath.h"
 
 #include <algorithm>
 #include <cmath>
@@ -468,7 +469,7 @@ TEST_CASE("a save keeps a Doomfall boss's affix and how often it used its power"
     save.hasOutdoorRuntimeState = true;
     save.outdoorWorld.mapActors.push_back(actor);
     save.outdoorWorldStates[save.mapFileName] = save.outdoorWorld;
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm_doomfall_boss.oysav";
+    const std::filesystem::path path = OpenYAMM::Tests::processTempPath("openyamm_doomfall_boss.oysav");
     std::string error;
     REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error);
     const std::optional<GameSaveData> restored = loadGameDataFromPath(path, error);

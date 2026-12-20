@@ -1,0 +1,3 @@
+# Evenmorn Island's boat, Sacred Sails (house 489, boat 11 among the boats), sails to 47 and 46. Attach puts the
+# isle into a place of its schedule that only repeated a destination; its other routes stay.
+- {target: engine:boat/11, destinations: 900}

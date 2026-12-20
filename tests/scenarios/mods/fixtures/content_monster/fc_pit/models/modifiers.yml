@@ -1,0 +1,3 @@
+schema: openyamm.monsterModifiers.v1
+monsters:
+  20103: [never_staggers]

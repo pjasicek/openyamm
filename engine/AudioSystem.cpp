@@ -26,6 +26,76 @@ SDL_AudioSpec buildOutputSpec()
     return spec;
 }
 
+// Converts SDL's decoded clip; the caller frees pClipData.
+bool convertWavClip(
+    const SDL_AudioSpec &clipSpec,
+    const Uint8 *pClipData,
+    Uint32 clipDataLength,
+    const SDL_AudioSpec &outputSpec,
+    std::vector<float> &samples,
+    std::string &errorMessage)
+{
+    if (pClipData == nullptr || clipDataLength == 0)
+    {
+        errorMessage = "decodes to no samples (broken or truncated WAV)";
+        return false;
+    }
+
+    // The converted length follows from the clip's: refused before anything that large is made.
+    const uint64_t frameBytes = uint64_t(SDL_AUDIO_FRAMESIZE(clipSpec));
+
+    if (clipSpec.freq < 1000 || clipSpec.freq > 384000 || clipSpec.channels < 1 || clipSpec.channels > 8
+        || frameBytes == 0)
+    {
+        errorMessage = "has a sample rate or channel count no sound has";
+        return false;
+    }
+
+    if (clipDataLength / frameBytes > uint64_t(WavClipMaxSeconds) * uint64_t(clipSpec.freq))
+    {
+        errorMessage = "is longer than " + std::to_string(WavClipMaxSeconds) + " seconds";
+        return false;
+    }
+
+    SDL_AudioStream *pConversionStream = SDL_CreateAudioStream(&clipSpec, &outputSpec);
+
+    if (pConversionStream == nullptr)
+    {
+        errorMessage = std::string("SDL_CreateAudioStream failed: ") + SDL_GetError();
+        return false;
+    }
+
+    if (!SDL_PutAudioStreamData(pConversionStream, pClipData, static_cast<int>(clipDataLength))
+        || !SDL_FlushAudioStream(pConversionStream))
+    {
+        errorMessage = std::string("audio conversion queue failed: ") + SDL_GetError();
+        SDL_DestroyAudioStream(pConversionStream);
+        return false;
+    }
+
+    const int convertedBytes = SDL_GetAudioStreamAvailable(pConversionStream);
+
+    if (convertedBytes <= 0)
+    {
+        errorMessage = "converts to no samples";
+        SDL_DestroyAudioStream(pConversionStream);
+        return false;
+    }
+
+    samples.assign(static_cast<size_t>(convertedBytes) / sizeof(float), 0.0f);
+    const int bytesRead = SDL_GetAudioStreamData(pConversionStream, samples.data(), convertedBytes);
+    SDL_DestroyAudioStream(pConversionStream);
+
+    if (bytesRead != convertedBytes)
+    {
+        errorMessage = std::string("SDL_GetAudioStreamData failed: ") + SDL_GetError();
+        samples.clear();
+        return false;
+    }
+
+    return true;
+}
+
 SDL_AudioStream *openPlaybackStream(const SDL_AudioSpec &spec)
 {
     SDL_AudioStream *pStream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, nullptr, nullptr);
@@ -76,6 +146,36 @@ bool switchToDummyAudioDriver()
 
     return true;
 }
+}
+
+bool decodeWavClip(
+    std::span<const uint8_t> bytes,
+    const SDL_AudioSpec &outputSpec,
+    std::vector<float> &samples,
+    std::string &errorMessage)
+{
+    samples.clear();
+    SDL_IOStream *pIoStream = bytes.empty() ? nullptr : SDL_IOFromConstMem(bytes.data(), bytes.size());
+
+    if (pIoStream == nullptr)
+    {
+        errorMessage = bytes.empty() ? "is empty" : std::string("SDL_IOFromConstMem failed: ") + SDL_GetError();
+        return false;
+    }
+
+    SDL_AudioSpec clipSpec = {};
+    Uint8 *pClipData = nullptr;
+    Uint32 clipDataLength = 0;
+
+    if (!SDL_LoadWAV_IO(pIoStream, true, &clipSpec, &pClipData, &clipDataLength))
+    {
+        errorMessage = std::string("SDL_LoadWAV_IO failed: ") + SDL_GetError();
+        return false;
+    }
+
+    const bool converted = convertWavClip(clipSpec, pClipData, clipDataLength, outputSpec, samples, errorMessage);
+    SDL_free(pClipData);
+    return converted;
 }
 
 AudioSystem::AudioSystem()
@@ -389,70 +489,14 @@ std::shared_ptr<AudioSystem::AudioClip> AudioSystem::loadClip(const std::string 
         return nullptr;
     }
 
-    SDL_IOStream *pIoStream = SDL_IOFromConstMem(clipBytes->data(), clipBytes->size());
+    std::vector<float> convertedSamples;
+    std::string decodeError;
 
-    if (pIoStream == nullptr)
+    if (!decodeWavClip(*clipBytes, m_outputSpec, convertedSamples, decodeError))
     {
-        std::cerr << "AudioSystem: SDL_IOFromConstMem failed for " << virtualPath << ": " << SDL_GetError() << '\n';
-        return nullptr;
-    }
-
-    SDL_AudioSpec clipSpec = {};
-    Uint8 *pClipData = nullptr;
-    Uint32 clipDataLength = 0;
-
-    if (!SDL_LoadWAV_IO(pIoStream, true, &clipSpec, &pClipData, &clipDataLength))
-    {
-        std::cerr << "AudioSystem: SDL_LoadWAV_IO failed for " << virtualPath << ": " << SDL_GetError() << '\n';
-        return nullptr;
-    }
-
-    if (pClipData == nullptr || clipDataLength == 0)
-    {
-        // An empty clip is a data error: warn once and remember it, so each later play stays silent.
-        std::cerr << "AudioSystem: " << virtualPath << " decodes to no samples (broken or truncated WAV); skipped\n";
-        SDL_free(pClipData);
+        // A broken clip is a data error: warn once and remember it, so each later play stays silent.
+        std::cerr << "AudioSystem: " << virtualPath << " " << decodeError << "; skipped\n";
         m_clipCache[virtualPath] = nullptr;
-        return nullptr;
-    }
-
-    SDL_AudioStream *pConversionStream = SDL_CreateAudioStream(&clipSpec, &m_outputSpec);
-
-    if (pConversionStream == nullptr)
-    {
-        std::cerr << "AudioSystem: SDL_CreateAudioStream failed for " << virtualPath << ": " << SDL_GetError() << '\n';
-        SDL_free(pClipData);
-        return nullptr;
-    }
-
-    if (!SDL_PutAudioStreamData(pConversionStream, pClipData, static_cast<int>(clipDataLength))
-        || !SDL_FlushAudioStream(pConversionStream))
-    {
-        std::cerr << "AudioSystem: audio conversion queue failed for " << virtualPath << ": " << SDL_GetError()
-                  << '\n';
-        SDL_DestroyAudioStream(pConversionStream);
-        SDL_free(pClipData);
-        return nullptr;
-    }
-
-    const int convertedBytes = SDL_GetAudioStreamAvailable(pConversionStream);
-
-    if (convertedBytes <= 0)
-    {
-        SDL_DestroyAudioStream(pConversionStream);
-        SDL_free(pClipData);
-        return nullptr;
-    }
-
-    std::vector<float> convertedSamples(static_cast<size_t>(convertedBytes) / sizeof(float));
-    const int bytesRead = SDL_GetAudioStreamData(pConversionStream, convertedSamples.data(), convertedBytes);
-    SDL_DestroyAudioStream(pConversionStream);
-    SDL_free(pClipData);
-
-    if (bytesRead != convertedBytes)
-    {
-        std::cerr << "AudioSystem: SDL_GetAudioStreamData failed for " << virtualPath << ": " << SDL_GetError()
-                  << '\n';
         return nullptr;
     }
 

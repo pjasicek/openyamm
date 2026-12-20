@@ -1,5 +1,6 @@
 #include "game/app/GameSession.h"
 #include "game/StringUtils.h"
+#include "game/content/ContentModSelection.h"
 
 #include "engine/Localization.h"
 #include "game/audio/SoundIds.h"
@@ -3786,6 +3787,12 @@ std::optional<GameSaveData> GameSession::buildSaveData() const
     saveData.playthroughId = m_playthroughStatistics.playthroughId();
     saveData.playthroughTimeline = m_playthroughStatistics.serializedTimeline();
     saveData.playthroughPlayedSeconds = m_playthroughStatistics.timeline().playedSeconds;
+    // The content mods the game is played with (devdocs/NAMED_MODS.md): every save, quick, automatic or a host's
+    // snapshot, is built here.
+    if (m_pDataRepository != nullptr && m_pDataRepository->isBound())
+    {
+        saveData.contentMods = m_pDataRepository->contentModSaveRecord();
+    }
 
     if (m_outdoorPartyState && m_currentOutdoorWorldState)
     {
