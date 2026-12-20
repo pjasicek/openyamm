@@ -153,7 +153,7 @@ constexpr uint32_t SaveVersionProgressionMasteries = 111;
 // read and dropped (the Workbench reaches every member's bags).
 constexpr uint32_t SaveVersionMawAlchemist = 112;
 constexpr uint32_t SaveVersionMawAlchemistRetired = 180;
-// MAW's challenge modes (devdocs/maw/PHASE9_SCOPE.md): the food Road to Insanity holds back, Beyond Madness's boss pity,
+// MAW's challenge modes (docs/maw/PHASE9_SCOPE.md): the food Road to Insanity holds back, Beyond Madness's boss pity,
 // the special attacks the Doom modes gave monsters.
 constexpr uint32_t SaveVersionMawChallengeModes = 113;
 // MAW games keep the maps cleared since their last refill (older saves take every completed map).
@@ -298,7 +298,7 @@ constexpr uint32_t SaveVersionIndoorArmageddon = 170;
 // A sprite object's key (MapDeltaSpriteObject::objectKey); older saves have none and the indoor runtime assigns them.
 constexpr uint32_t SaveVersionSpriteObjectKeys = 171;
 // Saves 172 to 177 hold the retired per-game "Loot from other worlds" choice after the ruleset options; it is read and
-// dropped (the Gameplay setting GameSettings::mm9LootInOlderWorlds replaced it, devdocs/LOOT_POOL.md).
+// dropped (the Gameplay setting GameSettings::mm9LootInOlderWorlds replaced it, docs/LOOT_POOL.md).
 constexpr uint32_t SaveVersionOtherWorldsLoot = 172;
 constexpr uint32_t SaveVersionOtherWorldsLootRetired = 178;
 // An MM9 placement's idle clip (Mm9AiPlacement::idleClip, scene mm9_ai.idle_clip); an older save's placements are
@@ -345,7 +345,7 @@ constexpr uint32_t SaveVersionWideTalentRanks = 190;
 // An upkeep order may be a potion (BattleOrder::potionItemId, bottleRule, stockDrinks, brewPower); older saves have
 // spells only.
 constexpr uint32_t SaveVersionPotionUpkeep = 191;
-// The solo archetypes (devdocs/solo_action/ARCHETYPES_BUILD.md): one talent path a character (migrateTalentPaths),
+// The solo archetypes (docs/solo_action/ARCHETYPES_BUILD.md): one talent path a character (migrateTalentPaths),
 // Shield Wall and Resolve gone, the Arms path's rage in the talent state (where Shield Wall's seconds were), Expose
 // Weakness on a monster's ruleset facts, a monster missile's firing distance (Vanguard) and the monsters' "cannot shoot or cast"
 // and "movement slowed" timers.
@@ -366,7 +366,7 @@ constexpr uint32_t SaveVersionRegeneratingDamage = 201;
 constexpr uint32_t SaveVersionLootPouch = 202;
 // The original facing of an outdoor runtime spawn, retained independently of its combat heading.
 constexpr uint32_t SaveVersionOutdoorSpawnYaw = 203;
-// Hesper's Implants (devdocs/hesper/IMPLANTS_SPEC.md 2): six implant sockets by ImplantSocket; versions 134-203 saved
+// Hesper's Implants (docs/hesper/IMPLANTS_SPEC.md 2): six implant sockets by ImplantSocket; versions 134-203 saved
 // four positional sockets, which are read and dropped (their ids now name other Hesper items). And the party buff
 // LavaWalk (after FleetFoot); older saves have one party buff fewer.
 constexpr uint32_t SaveVersionImplantSockets = 204;
@@ -401,7 +401,7 @@ constexpr uint32_t SaveVersionSpellCooldowns = 212;
 // 211 and 212 wrote.
 constexpr uint32_t SaveVersionTimeStopRealTimeOnly = 213;
 // An indoor map state records its revealed automap lines by their end points and how many of its actors the map placed,
-// which a reset hands to the rebuilt map (devdocs/SAVED_MAP_STATE_IDENTITY.md).
+// which a reset hands to the rebuilt map (docs/SAVED_MAP_STATE_IDENTITY.md).
 constexpr uint32_t SaveVersionIndoorResetCarry = 214;
 // Saves 215 to 217 end the ruleset selection with the layers the game chose (the Summoner class first); it is read and
 // dropped (SaveVersionLayersRetired).

@@ -1,4 +1,4 @@
-# The Summoning spells under Standard, in a party outdoors (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md):
+# The Summoning spells under Standard, in a party outdoors (docs/plans/summoner_implementation/PHASE3_SPELLS.md):
 # the pet spells are refused without a pet and Bulwark without a Beast; Spirit Link moves a share of the caster's damage
 # to the Beast, Mend Ally heals it, Ward Ally and Empower Ally run out; Bulwark taunts a soldier into attacking the
 # Beast; Swap trades the places of the party and the Beast; Sacrifice Ally bursts a Beast on a soldier; Conjure Swarm's

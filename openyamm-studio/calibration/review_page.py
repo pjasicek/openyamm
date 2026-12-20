@@ -179,7 +179,7 @@ def main():
     images.mkdir(parents=True, exist_ok=True)
     sections = []
     for key, world, map_file, name, where in DUNGEONS:
-        brief = repo / 'devdocs/map_studio/briefs' / key / 'L3'
+        brief = repo / 'docs/map_studio/briefs' / key / 'L3'
         for view in ('plan', 'iso'):
             run('render', map_file, '--world', world, '--assets', assets, '--out', images / f'{key}.original.{view}.png',
                 '--view', view, '--size', 1100, '--no-labels')
@@ -273,7 +273,7 @@ def main():
                 ('studio_s4d/ingame_final_h/diff/06-fort-from-south.png', 'The hill fort, the original\'s broken ring of walls'),
                 ('studio_cal/mm7_7out02/ingame_worst_f/diff/08-region-H8.png', 'A weak place (picture from before the sky was fixed): the rugged rim of the map, outside where the party walks'))),
             ):
-        project = repo / 'devdocs/map_studio/briefs' / key / 'L4'
+        project = repo / 'docs/map_studio/briefs' / key / 'L4'
         if not (project / 'project.yml').exists():
             continue
         folder = repo / 'output/studio_compare' / key
@@ -310,7 +310,7 @@ def main():
     round_rows = ''
     for key, world, map_file, name in COMPARED:
         project = repo / 'output/studio_temple/project' if key == 'mm7_7d06' else \
-            repo / 'devdocs/map_studio/briefs' / key / 'L4'
+            repo / 'docs/map_studio/briefs' / key / 'L4'
         if not (project / 'project.yml').exists():
             continue
         folder = repo / 'output/studio_compare' / key
@@ -349,7 +349,7 @@ def main():
             shutil.copy(source, images / f'moving.{stem}.png')
             moving += (f'<figure><img src="img/moving.{stem}.png" alt=""><figcaption>{html.escape(caption)}'
                        '</figcaption></figure>')
-    # A new dungeon built from its written brief, with no original (devdocs/xeen/briefs/xd01/L4).
+    # A new dungeon built from its written brief, with no original (docs/xeen/briefs/xd01/L4).
     xeen = ''
     second_shots = repo / 'output/studio_cal/xd01/shots2'
     xeen_shots = repo / 'output/studio_cal/xd01/shots3'
@@ -407,7 +407,7 @@ def main():
                 shutil.copy(source, images / f'xd01.{source.name}')
                 xeen += (f'<figure><img src="img/xd01.{source.name}" alt=""><figcaption>'
                          f'{html.escape(caption.strip().strip(chr(34)))}</figcaption></figure>')
-    # The second new dungeon from its brief (devdocs/xeen/briefs/xd02/L4).
+    # The second new dungeon from its brief (docs/xeen/briefs/xd02/L4).
     xeen2 = ''
     xd02_first = repo / 'output/studio_cal/xd02/shots'
     xd02_shots = repo / 'output/studio_cal/xd02/shots2'
@@ -450,7 +450,7 @@ def main():
                 shutil.copy(source, images / f'xd02.{source.name}')
                 xeen2 += (f'<figure><img src="img/xd02.{source.name}" alt=""><figcaption>'
                           f'{html.escape(caption.strip().strip(chr(34)))}</figcaption></figure>')
-    # The third new dungeon from its brief (devdocs/xeen/briefs/xd03/L4).
+    # The third new dungeon from its brief (docs/xeen/briefs/xd03/L4).
     xeen3 = ''
     xd03_shots = repo / 'output/studio_cal/xd03/shots'
     if (xd03_shots / 'captions.yml').exists():

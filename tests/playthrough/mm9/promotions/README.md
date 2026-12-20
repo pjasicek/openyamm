@@ -26,7 +26,7 @@ Block E's branch starts from `00_after_krohn.oysav`, a copy of the main run's `6
 ## What is checked
 
 The class lines are `MM9.Promotions` in `assets_dev/worlds/mm9/events/common/mm9_common.lua`
-(devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And Classes"): each quest promotes every member whose class is a
+(docs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And Classes"): each quest promotes every member whose class is a
 "from" of its row, at once, and pays its experience and gold whoever it promotes; once done, the promoter keeps
 "Promote our eligible characters." (`assets_dev/worlds/mm9/dialogue/promotions.yml`), which promotes those eligible
 now, without rewards.

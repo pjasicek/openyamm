@@ -44,7 +44,7 @@ review/, tours, scripts). Review page: `output/hesper_hive/ES/review/index.html`
   `tests/TechnologySkillTests.cpp`; scenarios `tests/es_shield_no_flinch.yml` (new; fails on the old binary at its
   first no-flinch assert), `tests/web_of_worlds.yml` and `tests/slice_route.yml` click (581, 19);
   `tools/gen_campaign.py` rerun (one line of `campaign_route.yml` changed).
-- Docs: `devdocs/ENERGY_SHIELDS_AND_RELATIONS.md` (rules, Hesper's flat data, meters, checks), `devdocs/hesper/README.md`.
+- Docs: `docs/ENERGY_SHIELDS_AND_RELATIONS.md` (rules, Hesper's flat data, meters, checks), `docs/hesper/README.md`.
 
 ## Kept as they are (for the orchestrator to ask the user)
 

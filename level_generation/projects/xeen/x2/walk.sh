@@ -3,7 +3,7 @@
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
 cd "$OYR"
-K=$1; N=${2:-1}; T=${3:-$PWD/devdocs/xeen/briefs/$K/L4/playtest.yml}
+K=$1; N=${2:-1}; T=${3:-$PWD/docs/xeen/briefs/$K/L4/playtest.yml}
 C=$PWD/output/studio_cal/x2
 STAMP=$(date +%s%N)
 U=$C/run/user_${K}_${N}_$STAMP

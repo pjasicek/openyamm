@@ -7,7 +7,7 @@
 namespace OpenYAMM::Game
 {
 // listing.yml: how a content mod presents itself on the Mods screen and in the mod registry
-// (openyamm-studio/schema/listing.schema.json, devdocs/plans/MOD_REGISTRY.md section 1). It lies beside mod.yml, its
+// (openyamm-studio/schema/listing.schema.json, docs/plans/MOD_REGISTRY.md section 1). It lies beside mod.yml, its
 // images in the mod's listing/ folder. Name, version, author and worlds stay in mod.yml.
 inline constexpr const char *ContentModListingFileName = "listing.yml";
 

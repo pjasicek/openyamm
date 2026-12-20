@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MAW in the World of Xeen: check the single source of Xeen's MAW numbers and derive what is made from it.
 
-assets_dev/engine/rulesets/maw/worlds/xeen/balance.yml is the only file edited by hand (devdocs/maw/XEEN_SUPPORT.md).
+assets_dev/engine/rulesets/maw/worlds/xeen/balance.yml is the only file edited by hand (docs/maw/XEEN_SUPPORT.md).
 This tool
   - checks it against Xeen's maps, monsters and quest bits: every Xeen map listed with a band in order, madness
     levels, natives naming Xeen families, story bands on Xeen quest bits, exclusions naming Xeen monsters, and the
@@ -53,7 +53,7 @@ GEM_GEAR = {12540: (4, 1.10), 12541: (5, 1.10), 12542: (5, 1.10), 12543: (6, 1.1
 RUNG_BY_TIER = {1: 1, 2: 2.25, 3: 3.5, 4: 4.75, 5: 5.375, 6: 6}
 
 # The suggested band's middle by the Standard party level of the map (MAW's MM7 stages as MM9's acts were put on
-# them: devdocs/maw/MM9_BALANCE_DESIGN.md section 2; MM9 act 1 at party 6 sits at 6-9, its clans at 33 at 24-36,
+# them: docs/maw/MM9_BALANCE_DESIGN.md section 2; MM9 act 1 at party 6 sits at 6-9, its clans at 33 at 24-36,
 # its finale at 64 at 75-95). Linear between the points.
 CURVE = [(1, 3), (6, 7), (12, 11), (17, 15), (25, 22), (33, 30), (40, 40), (45, 47), (51, 57), (58, 70), (64, 85),
          (70, 95)]

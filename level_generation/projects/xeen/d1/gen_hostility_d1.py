@@ -20,5 +20,5 @@ spec = {'title': 'D1 Castleview Vale',
 text = ns['scenario']('d1', spec)
 text = text.replace('world: mm7', 'world: xeen').replace('written by output/studio_cal/hostility/gen_hostility_tests.py',
                                                          'written by output/studio_cal/d1/tools/gen_hostility_d1.py')
-open(f'{R}/devdocs/xeen/briefs/d1/L4/playtest_hostility.yml', 'w').write(text)
+open(f'{R}/docs/xeen/briefs/d1/L4/playtest_hostility.yml', 'w').write(text)
 print('wrote playtest_hostility.yml')

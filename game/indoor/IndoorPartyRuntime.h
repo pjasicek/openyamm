@@ -65,14 +65,14 @@ public:
     // The sector the party's eye stands in where it is now, looked up afresh; movementState().eyeSectorId is the one
     // the view is drawn from and must follow it. None outside every room.
     std::optional<int16_t> eyeSectorHere() const;
-    // Fly Up/Fly Down while on a ladder: +1, -1 or 0 (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, "Ladders").
+    // Fly Up/Fly Down while on a ladder: +1, -1 or 0 (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, "Ladders").
     void setLadderVerticalInput(int verticalInput);
     bool climbingLadder() const;
     // A special jump (the event Jump, a MAW Puller's hit) waits for its first step or still carries the party.
     bool specialJumpActive() const;
     // A dash (requestDash) still carries the party.
     bool dashActive() const;
-    // Swimming (scene `water_volumes`, devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the look direction and the
+    // Swimming (scene `water_volumes`, docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the look direction and the
     // movement keys for the next update; ignored on a map without water volumes.
     void setSwimInput(const IndoorSwimInput &input);
     IndoorSwimState swimState() const

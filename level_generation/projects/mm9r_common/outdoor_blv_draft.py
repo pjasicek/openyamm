@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Draft facts for a new MM9 outdoor-as-BLV project (devdocs/mm9_rework/OUTDOOR_BLV_ALL.md): the terrain models' LT extent
+Draft facts for a new MM9 outdoor-as-BLV project (docs/mm9_rework/OUTDOOR_BLV_ALL.md): the terrain models' LT extent
 and the `offset` that centres it (native = LT * 2.56 - offset, inside +-25 600), the monster classes the runtime tables
 resolve, the terrain models and the movable models (doors) with their suggested rules.
 
@@ -62,7 +62,7 @@ def write_overrides(world, name: str, display_name: str, exclude: set, offset, c
     stem = name.lower()
     replacements = monster_replacements()
     monsters = Counter(o.name for o in world.objects if resolve_mm9_monster_replacement(o, replacements) is not None)
-    lines = [f"# {display_name} as a BLV open to the sky (devdocs/mm9_rework/OUTDOOR_BLV_ALL.md; template: Sturmford).",
+    lines = [f"# {display_name} as a BLV open to the sky (docs/mm9_rework/OUTDOOR_BLV_ALL.md; template: Sturmford).",
              "# First draft by ../mm9r_common/outdoor_blv_draft.py --overrides; read by the shared converter.",
              "map:", f"  stem: {stem}", f"  display_name: {display_name}",
              f"  starts: [{', '.join(old_starts(stem))}]   # the old map's party_start_points order",

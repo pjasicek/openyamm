@@ -1,5 +1,5 @@
 // The path jail (S5_BROWSER_EDITOR.md 2.12): a browser names a project only by its key, the folder's path relative
-// to the repository (devdocs/map_studio/briefs/mm6_cd2/L4), or `root<n>/<path>` for a configured root outside the
+// to the repository (docs/map_studio/briefs/mm6_cd2/L4), or `root<n>/<path>` for a configured root outside the
 // repository. The host maps a key to a folder that must lie, after resolving links, under one of the roots and hold a
 // project.yml; anything else is refused before the core sees it.
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';

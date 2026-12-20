@@ -1,4 +1,4 @@
-# Arcane school (devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md section 4): cast, impact and Time Stop sounds.
+# Arcane school (docs/plans/SPELLBOOK_EXPANSION_STUDY.md section 4): cast, impact and Time Stop sounds.
 # Magic Arrow keeps MM6's own 35magicarrow01/03. Prompts describe sounds only (no games, films or artists).
 # Estimate: about 27 s of audio x 3 takes x 40 credits per second = about 3,300 credits; budget 4,000.
 schema: openyamm.elevenlabs.jobs.v1

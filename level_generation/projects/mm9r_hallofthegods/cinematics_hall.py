@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Hall of the Gods' MM9 cutscene as an in-engine cinematic (devdocs/mm9_rework/MM9_CUTSCENES.md, mm9r_common/cutscenes.py):
+Hall of the Gods' MM9 cutscene as an in-engine cinematic (docs/mm9_rework/MM9_CUTSCENES.md, mm9r_common/cutscenes.py):
 gods_epilogue, WinMan.scr ScriptParams Part2 (:Init on load with key 109 and without the Writ of Fate, 394) with
 WG_Scene7Cam1.scr and the actors' WG_NPC334.scr (Hanndl), WG_NPC335.scr (Krohn), WG_NPC336.scr (Skraelos0). Built here
 for convert.py (map_script: the Lua block and the installed hallofthegods.cinematics.yml) and cinematics_pilot.py.

@@ -1,6 +1,6 @@
 # MM9 Fish (`mm9_fish`) reduction: candidate b38 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 106 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 106 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Leases `mm9reduce:fish` and `mm9:fish` (owner fish-reduce-20261105, both released;
 the stale `claude-mouse-fish` lease had been released by the orchestrator). Source: the installed
 `assets_source/worlds/mm9/models/mm9_fish.glb` (sha256 33dd3d4006b2, identical to `../mm9_fish_claude/export/mm9_fish.glb`, the

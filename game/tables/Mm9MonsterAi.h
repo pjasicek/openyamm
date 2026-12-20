@@ -13,7 +13,7 @@ class Node;
 
 namespace OpenYAMM::Game
 {
-// MM9 monster AI data (devdocs/mm9_rework/monster_ai/PROFILE.md). Generated per MONSTERS.txt row (the `mm9_ai` monster
+// MM9 monster AI data (docs/mm9_rework/monster_ai/PROFILE.md). Generated per MONSTERS.txt row (the `mm9_ai` monster
 // modifier) and per placed actor (the scene actor's `mm9_ai` map, written by the MM9 map converters). Distances and
 // speeds are in our units: MM9's LithTech units x 2.56. The walkers read it from phase 2 (MM9_MONSTER_AI_PLAN.md).
 

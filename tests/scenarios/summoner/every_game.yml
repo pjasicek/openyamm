@@ -1,4 +1,4 @@
-# Every game has the Summoner layer, with no choice at new game (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md
+# Every game has the Summoner layer, with no choice at new game (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md
 # phase 0): under Standard and MAW the game adds a Summoner, and a Sorcerer plays as before (no Summoning spells, the
 # Wizard promotion).
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/every_game.yml --scenario-no-color

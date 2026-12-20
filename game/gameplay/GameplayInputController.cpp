@@ -532,7 +532,7 @@ void GameplayInputController::handleStandardUiHotkeys(
         GameplayLootSummaryRenderer::close(context);
     }
 
-    // MAW's keys (devdocs/maw/GAPS.md §11 D.18), listed in the key bindings of a MAW game only; Gather Loot is every
+    // MAW's keys (docs/maw/GAPS.md §11 D.18), listed in the key bindings of a MAW game only; Gather Loot is every
     // ruleset's (a cleared map's loot-all).
     if (Party *pParty = context.party(); gameplayIdle && pParty != nullptr && pWorldRuntime != nullptr)
     {
@@ -1085,7 +1085,7 @@ GameplaySharedInputFrameResult GameplayInputController::updateSharedGameplayInpu
             }
         }
 
-        // A solo run's action bar (devdocs/solo_action/HUD.md): keys 1-0 use the active member's slot. A spell casts
+        // A solo run's action bar (docs/solo_action/HUD.md): keys 1-0 use the active member's slot. A spell casts
         // through the quick spell's path (its hold, repeat, recovery and attack fallback), a potion or scroll kind is
         // used as a quick item slot is, the weapon slot attacks. A left click on a key acts as that key held while the
         // button stays down.
@@ -1311,7 +1311,7 @@ GameplaySharedInputFrameResult GameplayInputController::updateSharedGameplayInpu
         }
     }
 
-    // The Upkeep key (devdocs/BATTLE_ORDERS.md "Upkeep"): a ready member casts the first due spell of their list.
+    // The Upkeep key (docs/BATTLE_ORDERS.md "Upkeep"): a ready member casts the first due spell of their list.
     if (config.processQuickCast)
     {
         const bool turnBased = context.turnBasedCombatRuntime().active();

@@ -1,4 +1,4 @@
-# Q-C2 Barok's Pendant; pays promotion T1-B (QUESTS 2.1, 3.1). Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md.
+# Q-C2 Barok's Pendant; pays promotion T1-B (QUESTS 2.1, 3.1). Owner: A3. Format: docs/xeen/formats/QUESTS_FORMAT.md.
 # The source's reward is the Enchant Item spell; OpenYAMM has no event that teaches a spell, so Barok gives its book.
 id: Q-C2
 title: Barok's Pendant

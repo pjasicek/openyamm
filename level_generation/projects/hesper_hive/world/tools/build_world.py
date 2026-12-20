@@ -211,7 +211,7 @@ def build_monsters(ctx):
             bolster.add([row_id, name, kinds[0] if kinds else '', ','.join(extra), '', '', '', 0, True, False,
                          False, False, False, False], origin=where)
         # Every boss row is a `boss` (lane KX: the skull beside its health bar, MAW's crowd-control rules under
-        # Standard; devdocs/MONSTER_MODIFIERS.md).
+        # Standard; docs/MONSTER_MODIFIERS.md).
         row_modifiers = (['boss'] if boss else []) + list(settings.get('modifiers') or [])
         if row_modifiers:
             modifiers[row_id] = row_modifiers
@@ -294,7 +294,7 @@ def build_monsters(ctx):
                                  f"{'' if immune_wanted else 'not '}be fire-immune (H-37: hive families are, unless "
                                  '`burnable`; meteors hurt the rest)')
 
-    # Factions and relations (devdocs/ENERGY_SHIELDS_AND_RELATIONS.md).
+    # Factions and relations (docs/ENERGY_SHIELDS_AND_RELATIONS.md).
     factions = {}
     for faction, members in (source.get('factions') or {}).items():
         ids = []

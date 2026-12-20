@@ -1,5 +1,5 @@
 # What drinking or applying each potion does in the Standard ruleset, keyed by item id (potion_settings.txt maps
-# potion ids to item ids). A ruleset replaces this whole file (devdocs/maw/data/potion_effects.yml drafts MAW's).
+# potion ids to item ids). A ruleset replaces this whole file (docs/maw/data/potion_effects.yml drafts MAW's).
 #
 # rules:
 #   duration: {per_power_minutes: N, solo_hours: S}   timed buffs last N game minutes per point of potion power, and

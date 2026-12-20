@@ -1,6 +1,6 @@
 # Xeen map generators
 
-The scripts that write the Map Studio projects of the World of Xeen maps (`devdocs/xeen/briefs/<map>/L1`–`L4`). Each
+The scripts that write the Map Studio projects of the World of Xeen maps (`docs/xeen/briefs/<map>/L1`–`L4`). Each
 map's project files are the output of its generator here: change the generator and regenerate, never the written
 files (the exceptions, maps whose project files are the source, are listed below). Moved here from the git-ignored
 `output/studio_cal/<map>/tools/` on 2026-11-22; the old folders are symlinks to these, so older commands in notes and
@@ -47,7 +47,7 @@ read the header of each before running it.
 
 **history/** (XD-01 to XD-05 only): the first-pass generators and the one-off scripted edits that made these maps
 (`pass2/edit_p2*.py`, `pass3/edit_p3.py`, `a7_move.py`, `a7_dressing/batch*.py`, ...). They are a record: the project
-files in `devdocs/xeen/briefs/<map>/` are the source, and these scripts must not be rerun (their paths into
+files in `docs/xeen/briefs/<map>/` are the source, and these scripts must not be rerun (their paths into
 `output/studio_cal/` are the old ones).
 
 Work output never goes here. Builds, scratch roots, shots, logs and bakes stay in the git-ignored
@@ -214,7 +214,7 @@ at its source for every map of its kind, with a check that keeps it fixed, never
    `dd10a/mine.py`), or the same idiom repeated in each map's generator (the outdoor `kit.py` copies, the
    `geo.py`/`dress.py` dungeons).
 2. Change it there, then regenerate every map that uses it: `regen.py --check all` first (to see which maps still
-   reproduce), then `regen.py <maps>`, and review `git diff devdocs/xeen/briefs/` (only your change should appear).
+   reproduce), then `regen.py <maps>`, and review `git diff docs/xeen/briefs/` (only your change should appear).
 3. Add the check: an `oymap audit` rule (A1), a check in `tools/xeen/` (check_exits, check_drops, door_check,
    wall_check, check_open_sky ...), or a refusal in the generator.
 4. Rebuild, install and bake the changed maps (lanes/README.md "Memory": every build through `tools/heavy.sh 8`,
@@ -233,7 +233,7 @@ at its source for every map of its kind, with a check that keeps it fixed, never
   install `tools/xeen/key_npcs.py --write` and `check_actor_heights.py`.
 - Dressing (indoor maps): `common/dressing/check_dressing.py <L4> <built map json>` (formats/DRESSING.md).
 - Indoor maps after a rebuild: `python3 tools/maw/xeen_pack_reserve.py <stem>` and `tools/maw/xeen_balance.py --check`.
-- The map's playtests (`devdocs/xeen/briefs/<map>/L4/playtest*.yml`) as headless scenarios through
+- The map's playtests (`docs/xeen/briefs/<map>/L4/playtest*.yml`) as headless scenarios through
   `tools/heavy.sh 6` (the map's `four.sh` here runs them), and `tools/lighting/stale_bakes.py`
   after an install.
 
@@ -248,7 +248,7 @@ Outdoor maps (D1-D6, X1-X7; profile `level_generation/projects/xeen/<map>/bake_p
 `v.sh` / `vw.sh` built it:
 
 ```
-level_generation/projects/xeen/common/install/a6_install_baked.sh xeen_<map> devdocs/xeen/briefs/<map>/L4 \
+level_generation/projects/xeen/common/install/a6_install_baked.sh xeen_<map> docs/xeen/briefs/<map>/L4 \
     output/studio_cal/<map>/build level_generation/projects/xeen/<map>/bake_profile.json
 ```
 

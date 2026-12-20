@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Props and chests of the Xeen maps: what they stand on, what they look like, what they stand in front of.
 
-Families F3 and F6 of the user's play feedback (devdocs/xeen/reviews/USER_FEEDBACK_20261121.md), checked over the
+Families F3 and F6 of the user's play feedback (docs/xeen/reviews/USER_FEEDBACK_20261121.md), checked over the
 installed (or built) maps as the game reads them:
 
   support.overhang   error    part of a floor prop's footprint has no ground or floor within 24 under its base

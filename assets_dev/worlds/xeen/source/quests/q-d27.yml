@@ -22,7 +22,7 @@ maps: [D5, D6, D7]
 level: 42
 block: 107
 after: []
-source: "QUESTS Q-D27; D-49 (devdocs/xeen/briefs/d5/L1/D49_DECISION.md); D-58; dark/aaze0006:2-9, aaze0010:11-14, aaze0014:15-18, aaze0031:41, aaze0093:11-14, aazex105:11-14, aaze0099:0-7"
+source: "QUESTS Q-D27; D-49 (docs/xeen/briefs/d5/L1/D49_DECISION.md); D-58; dark/aaze0006:2-9, aaze0010:11-14, aaze0014:15-18, aaze0031:41, aaze0093:11-14, aazex105:11-14, aaze0099:0-7"
 
 qbits:
   d5_hills: {id: 113540, map: D5, note: "D5's lamp in the ruined hill shrine (western hills, poi:lamp_doom): its genie is freed"}

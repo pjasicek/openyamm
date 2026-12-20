@@ -10,7 +10,7 @@ from prepare_scenery import polygon_distance
 from review_fortifications import rectangle
 
 PROJECT = Path(__file__).resolve().parent
-sys.path.insert(0, str(PROJECT.parents[2]/'util'))
+sys.path.insert(0, str(PROJECT.parents[2]/'tools/mm_export'))
 from map_export import parse_odm_file
 
 

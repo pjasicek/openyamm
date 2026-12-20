@@ -122,7 +122,7 @@ on a fixed 800x600 canvas and multiplies it by `min(viewport / 800x600)`.
 - **Choices are lost.** At most six choices are drawn and clickable: `std::min(actions.size(), 6)` in the renderer
   and again in `GameplayOverlayInputController.cpp` (around line 3836). Bjarni's eight rows lose "We have a peace
   treaty..." and the **exit row "Sorry to bother you."** The design doc's "three per page with previous/next"
-  (`devdocs/mm9/MM9_RUDE_DIALOGUE.md`) was never built.
+  (`docs/mm9/MM9_RUDE_DIALOGUE.md`) was never built.
 - **The body is clipped.** It stops at the topic line, which leaves 4 lines. The line advance is 12 px for a 15 px
   font, so lines nearly touch.
 - **The party basebar is hidden.** The 540x192 panel at y 408-600 of the canvas sits on top of it, although the

@@ -3,7 +3,7 @@
 MM9 `FRE.abc` with skin `Fre.dtx`, `MONSTERS.txt` row **256 Fre** (BaseName PeasantFemale, NPCbase.scr, IsMonster 0, Move 0). One DAT
 object in the rebuilt maps: `Fre` in `hallofthegods` (NPC337.scr: her voice and the Golden Honk quest reward; DAT Scale 1.6). The same
 map has a statue prop on `Fre.ABC` with the `Fresculpt` skin (a decoration, not this job; converted for reference into
-`source/mm9_sculpt/`). Built under `devdocs/mm9_rework/overnight/FINISH_BRIEF_20261104.md` (Job 4) as a **variant of a built body**.
+`source/mm9_sculpt/`). Built under `docs/mm9_rework/overnight/FINISH_BRIEF_20261104.md` (Job 4) as a **variant of a built body**.
 
 | Item | Value |
 |---|---|

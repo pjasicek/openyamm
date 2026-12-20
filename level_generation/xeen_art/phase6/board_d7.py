@@ -6,7 +6,7 @@ sub-agent, 2026-11-21; after X9's board_x9.py).
     board_d7.py        level_generation/xeen_art/phase6/d7/board_d7.png (3000 px wide), board_d7_small.jpg and
                        board_d7.html (the same content, images beside it)
 
-Figures come from d7/measure.json and d7/falls.json; the text is the short form of devdocs/xeen/briefs/d7/L1/NOTES.md.
+Figures come from d7/measure.json and d7/falls.json; the text is the short form of docs/xeen/briefs/d7/L1/NOTES.md.
 """
 import html
 import json
@@ -156,7 +156,7 @@ def board():
     y += 56
     d.text((pad, y), "A6 sub-agent, 2026-11-21. Act V-VI sky map over the whole Darkside (party 55-58): a ring of cloud "
                      "road with the four element corners (to P1-P4), Olympus on its marble cloud (M31), the Megadragon "
-                     "off a dead-end road. Brief: devdocs/xeen/briefs/d7/L1 (validate: no issues).",
+                     "off a dead-end road. Brief: docs/xeen/briefs/d7/L1 (validate: no issues).",
            font=font(21), fill=DIM)
     y += 46
     img.paste(plan_s, (pad, y))
@@ -253,7 +253,7 @@ def page(f, rows, hooks, corners, fall_rows, requests, questions):
         'padding:4px 6px;text-align:left;vertical-align:top}th{background:var(--card)}.wrap{overflow-x:auto}'
         'p.cap{color:var(--dim)}</style></head><body><main>',
         '<h1>D7 The Skyroads: phase 6 L1 review</h1>',
-        '<p>A6 sub-agent, 2026-11-21. Brief: <code>devdocs/xeen/briefs/d7/L1</code> (oymap validate: no issues). '
+        '<p>A6 sub-agent, 2026-11-21. Brief: <code>docs/xeen/briefs/d7/L1</code> (oymap validate: no issues). '
         'The plan is drawn on every question\'s default.</p>',
         '<h2>MU-3 plan</h2><a href="plan_d7_2x.png"><img src="plan_d7.png" alt="D7 plan"></a>',
         '<p class="cap">SVG: <a href="plan_d7.svg">plan_d7.svg</a>, Olympus: <a href="plan_olympus.svg">plan_olympus.svg</a></p>',
@@ -272,7 +272,7 @@ def page(f, rows, hooks, corners, fall_rows, requests, questions):
                                                            fall_rows) + '</div>',
         '<h2>Requests to other lanes</h2><ul>' + ''.join(f'<li>{e(r)}</li>' for r in requests) + '</ul>',
         '<h2>DECIDE</h2><div class="wrap">' + table(['Question', 'Options', 'Default', 'Depends'], questions) + '</div>',
-        '<p class="cap">Full notes: devdocs/xeen/briefs/d7/L1/NOTES.md; measured figures: measure.json, falls.json.</p>',
+        '<p class="cap">Full notes: docs/xeen/briefs/d7/L1/NOTES.md; measured figures: measure.json, falls.json.</p>',
         '</main></body></html>']
     (HERE / 'board_d7.html').write_text('\n'.join(parts))
 

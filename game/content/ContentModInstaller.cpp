@@ -1387,7 +1387,7 @@ std::optional<std::vector<std::string>> parseEnabledModList(const std::string &y
 std::string formatEnabledModList(const std::vector<std::string> &ids)
 {
     std::string text = "# The named mods that are on, in the order they mount: a later one in front "
-                       "(devdocs/NAMED_MODS.md).\nformat: 1\nenabled: [";
+                       "(docs/NAMED_MODS.md).\nformat: 1\nenabled: [";
 
     for (size_t index = 0; index < ids.size(); ++index)
     {

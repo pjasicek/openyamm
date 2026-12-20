@@ -1910,7 +1910,7 @@ elements:
         interactive: true
         asset:
           default: obsidian_reading_surface
-        notes: Hesper's implants overlay beside the jewelry one (devdocs/hesper/IMPLANTS_SPEC.md 3.1); opened by
+        notes: Hesper's implants overlay beside the jewelry one (docs/hesper/IMPLANTS_SPEC.md 3.1); opened by
           CharacterImplantsButton, drawn only for a character with the Implants skill or an implant.
         children:
         - id: CharacterDollImplantsBody

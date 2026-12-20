@@ -1,6 +1,6 @@
 # Xeen model remake, part C (agent `xr-rebind-c`, 2026-12-01)
 
-R12, R11, T4, the Mad Dwarf's cloak and T3 of [MODEL_REMAKE_PLAN.md](../../../../devdocs/xeen/MODEL_REMAKE_PLAN.md)
+R12, R11, T4, the Mad Dwarf's cloak and T3 of [MODEL_REMAKE_PLAN.md](../../../../docs/xeen/MODEL_REMAKE_PLAN.md)
 §3–§4, under the run's [brief](../../xeen_model_audit_20261130/REMAKE_BRIEF.md). Every body is an installed model; the
 helm and shield are Xeen copies of installed ground-item models, and the two capes are built here (no installed
 cape fits, see below). **Meshy credits: 0.**

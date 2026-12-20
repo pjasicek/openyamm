@@ -1,5 +1,5 @@
 """
-Ground treasure (devdocs/mm9_rework/GROUND_TREASURE_PLAN.md): MM6-MM8 treasure markers, type-2 spawns that roll a
+Ground treasure (docs/mm9_rework/GROUND_TREASURE_PLAN.md): MM6-MM8 treasure markers, type-2 spawns that roll a
 random item of their level on the map's first visit and after a refill, placed on every converted map listed in
 tools/mm9_import_discovery/mm9_ground_treasure.py COUNTS. build.py runs it after pack growth on the written scene and
 writes the markers into the scene's `spawns`, so every reconversion places them again; nothing is hand-edited.

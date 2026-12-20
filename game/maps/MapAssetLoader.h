@@ -65,7 +65,7 @@ struct OutdoorBitmapTexture
     std::vector<uint8_t> pixels;
     // A cooked world surface texture (GPU blocks with its mip chain) replaces pixels; see loadCookedSurfaceTexture.
     std::shared_ptr<const Engine::CookedTexture> cookedTexture;
-    // Its surface material maps (devdocs/SURFACE_MATERIALS_PLAN.md), cooked beside it: the normal map (tangent-space
+    // Its surface material maps (docs/SURFACE_MATERIALS_PLAN.md), cooked beside it: the normal map (tangent-space
     // x and y, glow) and the detail map (occlusion, roughness, metal, height). Both or neither, but for the normal map
     // alone of a glowing texture in a world whose glow is content (MapCompanionLoadOptions::surfaceGlowWorlds).
     std::shared_ptr<const Engine::CookedTexture> materialNormal;

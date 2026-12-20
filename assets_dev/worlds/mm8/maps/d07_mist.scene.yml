@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "d07.blv"
-# Smuggler's Cove: a grey-blue mist over the water (floors at 128) (devdocs/MIST.md).
+# Smuggler's Cove: a grey-blue mist over the water (floors at 128) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [150, 164, 176]

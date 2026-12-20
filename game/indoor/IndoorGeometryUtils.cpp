@@ -1911,7 +1911,7 @@ IndoorFloorSample sampleIndoorFloor(
     float bestScore = -std::numeric_limits<float>::infinity();
     // The cache's sector face grid narrows a sector's floor and portal lists to the faces whose bounds may hold the
     // point, in list order, so the same floor wins: a region's open air in one sector (an MM9 outdoor map, 25 000
-    // floors) made every floor query test them all (devdocs/mm9_rework/BLV_GEOMETRY_COSTS.md, E2).
+    // floors) made every floor query test them all (docs/mm9_rework/BLV_GEOMETRY_COSTS.md, E2).
     const IndoorSectorFaceGrid *pFaceGrid = pGeometryCache != nullptr ? pGeometryCache->sectorFaceGrid() : nullptr;
     const bool useFaceGrid = pFaceGrid != nullptr && !pFaceGrid->empty() && std::isfinite(x) && std::isfinite(y);
 

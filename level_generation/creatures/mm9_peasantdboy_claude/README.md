@@ -1,6 +1,6 @@
 # MM9 dwarf boy (PeasantDboy1) — 3D actor, 2026-11-02
 
-Overnight batch (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`, `VARIANTS_BRIEF.md`): MM9 `MONSTERS.txt` rows naming
+Overnight batch (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`, `VARIANTS_BRIEF.md`): MM9 `MONSTERS.txt` rows naming
 `PeasantDboy1.ABC`: **67 Commoner Child** "Peasant Dwarf Child A" (skin DWARFBOY1) and **68 Townsfolk Child** "Peasant Dwarf
 Child B" (skin DWARFBOY2), both NPCbase.scr, BaseName PeasantBoy, Scale 1. Two skins = two tiers of one new body. Route: the
 approved MM9 humanoid route (MM9 skeleton and MM9 clips, Meshy Smart Topology + 4K retextures on our UVs, MPFB five-finger

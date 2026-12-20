@@ -1,5 +1,5 @@
 # Tier skins of the solo run's first-person weapon templates (game/render/HeldWeapons.h, HeldSkinRules;
-# devdocs/solo_action/WEAPONS.md "Tier skins (2026-11-14)"). A template engine/view_model/w_<name>.glb is drawn as
+# docs/solo_action/WEAPONS.md "Tier skins (2026-11-14)"). A template engine/view_model/w_<name>.glb is drawn as
 # w_<name>_t<tier>.glb when that file exists, else as itself.
 schema: openyamm.heldTiers.v1
 # held.yml kinds drawn with the view model's templates (swords, short swords, daggers, greatswords, axes, maces and
@@ -8,7 +8,7 @@ schema: openyamm.heldTiers.v1
 # `viewmodel weapons ours` holds our ground model for every kind with a grip.
 template_kinds: [sword, shortsword, dagger, greatsword, axe, greataxe, mace, hammer, staff, bow, shield, spear, trident,
   polearm, poleaxe, club, crossbow, wand, blaster, blaster_rifle, blaster_shotgun, blaster_cannon]
-# held.yml kinds with a template of their own instead of their skill group's (devdocs/solo_action/WEAPONS.md "New
+# held.yml kinds with a template of their own instead of their skill group's (docs/solo_action/WEAPONS.md "New
 # templates (2026-11-14)"): our own models, built in level_generation/props/items_claude/view_model_weapons_20261114.
 # max_tier caps the skin tier (clubs: every club is valued below the mid band, so the club has only low and mid
 # skins, the mid one for enchanted clubs).

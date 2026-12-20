@@ -1601,7 +1601,7 @@ IndoorLightingFrame IndoorLightingRuntime::buildFrame(const IndoorLightingFrameI
                     return;
                 }
 
-                // MM9's open-air lights follow the sun (devdocs/INDOOR_OPEN_SKY.md "Daylight"), gone at night.
+                // MM9's open-air lights follow the sun (docs/INDOOR_OPEN_SKY.md "Daylight"), gone at night.
                 const bool openAir = source.kind == IndoorRenderLightKind::Static && input.pMapData != nullptr
                     && indoorOpenAirLight(input.pMapData->daylight, source.sourceLightId);
                 const float intensity = openAir ? source.intensity * input.openAirLightScale : source.intensity;

@@ -45,7 +45,7 @@ struct NetPeerStats
     uint32_t sendWindowPercent = 100;
 };
 
-// What the game needs from a network library (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Transport,
+// What the game needs from a network library (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Transport,
 // lobby and relay"): messages on channels, reliable or newest-wins, between a host and the games that joined it.
 // LoopbackTransport joins two games in one process; EnetTransport carries the same over UDP.
 class INetTransport

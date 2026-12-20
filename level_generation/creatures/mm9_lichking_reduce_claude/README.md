@@ -1,7 +1,7 @@
 # MM9 Lich King (`mm9_lichking`) reduction: candidate f2 r55 ready for review (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and the standing
-[townsfolk agent brief](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 6 of
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and the standing
+[townsfolk agent brief](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 6 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md) (prio 3 unique boss; user 2026-11-05 "do all"). Lease `mm9reduce:lichking` (owner
 lichking-reduce-20261105, released at hand-off); the creature's own `mm9:lichking` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_lichking.glb` (sha256 63b5d59578bb, identical to `../mm9_lichking_claude/export/`), copied to

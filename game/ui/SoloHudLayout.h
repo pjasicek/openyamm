@@ -9,7 +9,7 @@
 
 namespace OpenYAMM::Game
 {
-// The solo run's HUD geometry (devdocs/solo_action/HUD.md), in layout units of the 480-high reference (1.875 screen
+// The solo run's HUD geometry (docs/solo_action/HUD.md), in layout units of the 480-high reference (1.875 screen
 // pixels at 1600 x 900). Pure: the renderer places it on resolved layout elements, the tests check it alone.
 struct SoloHudRect
 {

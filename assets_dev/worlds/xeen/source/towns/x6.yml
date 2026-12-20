@@ -1,6 +1,6 @@
 # X6 Desert of the Sphinx (Act IV, a wilderness map; MAPS X6, WORLD_DESIGN 3.3 and 5.1). Owner: A4.
-# Format: devdocs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
-# Built (A5's L4 project `devdocs/xeen/briefs/x6/L4`, installed 2026-11-20 19:40): every door as drawn (its DOORS.md);
+# Format: docs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
+# Built (A5's L4 project `docs/xeen/briefs/x6/L4`, installed 2026-11-20 19:40): every door as drawn (its DOORS.md);
 # the arrivals are A5's points, Z the installed terrain.
 # Sphinx Wells, the hamlet (WORLD_DESIGN 5.1 "Hamlets"; MAPS X6 "a caravan stop (tavern, stables)"): a caravan stop at
 #   the desert's wells with a tavern, the caravan yard and two houses. Its caravans run to Asp's Travel Pit and to

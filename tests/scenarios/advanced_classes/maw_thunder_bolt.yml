@@ -1,4 +1,4 @@
-# Thunder Bolt under MAW (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Jarl's Runes page: Thunder Bolt
+# Thunder Bolt under MAW (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Jarl's Runes page: Thunder Bolt
 # replaces Fire Rune"): in a party the chosen monster takes the hammer and its stun (crowd control's group 3: the
 # first stun whole); in a solo run the hammer goes at the monster along the aim. 10 Runic Power, cooldown 6 s, 5 s at
 # Grandmaster.

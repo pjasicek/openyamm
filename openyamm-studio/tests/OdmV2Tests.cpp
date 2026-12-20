@@ -1,4 +1,4 @@
-// ODM v2 in the studio (core/OutdoorGrid, devdocs/hesper DECISIONS.md H-33): a project of another terrain side builds
+// ODM v2 in the studio (core/OutdoorGrid, docs/hesper DECISIONS.md H-33): a project of another terrain side builds
 // an OpenYAMM ODM v2 map the game reads back, its rim lies outside the larger walked square, things past the classic
 // frame keep their coordinates and texels, and the party walks there.
 #include "core/OutdoorBuild.h"

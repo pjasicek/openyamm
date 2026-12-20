@@ -27,7 +27,7 @@ alone is read-only; an instruction to correct or ingest a supplied asset authori
 On resume, continue the previously authorized production work; a prior audit-only request does not authorize repairs.
 
 Outside modder: `anim_library/` and the Meshy budgets and accounts below are the project's own, not in your checkout;
-take donor clips from MM9 and shipped models as [Monsters for a content mod](../../../devdocs/modding/MONSTERS.md)
+take donor clips from MM9 and shipped models as [Monsters for a content mod](../../../docs/modding/MONSTERS.md)
 ("Donor animations") describes, and spend only your own Meshy credits.
 
 ## Default production workflow (Codex and Claude)
@@ -115,7 +115,7 @@ agent visual review and user artistic acceptance separate, bound to the selected
   user-operated handoff supplies concrete files/settings and the exact return needed. Check current official
   documentation for route-specific options and prices before submitting. Diagnose failures and reconcile uncertain
   submissions before further paid requests; never silently regenerate a recorded job.
-- Check the [local animation library](../../../anim_library/README.md) before obtaining clips. Choose and preview
+- Check the [local animation library](../../../level_generation/creatures/ANIM_LIBRARY.md) before obtaining clips. Choose and preview
   humanoid source motions before modelling; use `meshy_anim_library.py check` before any paid library action and
   ingest each paid result. Preserve source rates and record adapted clips under runtime role names.
 - Before interactive Blender authoring, follow

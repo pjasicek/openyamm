@@ -453,7 +453,7 @@ struct OutdoorBuildingPlan
 };
 
 // What the texture classes say of a door picture (texture_classes.yml, written by tools/xeen/texture_classes.py;
-// devdocs/xeen/formats/DOORS.md): its door role, its size in texels and a wing's twin.
+// docs/xeen/formats/DOORS.md): its door role, its size in texels and a wing's twin.
 struct OutdoorDoorPicture
 {
     // single, wing, pair or tile.

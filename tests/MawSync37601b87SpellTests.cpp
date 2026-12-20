@@ -1,4 +1,4 @@
-// The spell rows of the MAW 37601b87 sync (devdocs/maw/UPSTREAM_SYNC_37601b87.md): Focused Ascension (F1-F7), Mass
+// The spell rows of the MAW 37601b87 sync (docs/maw/UPSTREAM_SYNC_37601b87.md): Focused Ascension (F1-F7), Mass
 // Distortion's real level and Austerity rework (C2, C3), Austerity's Shared Life (C5) and Fire Spike's oldest spike
 // (C1); the outdoor map case is in MawSync37601b87SpellRuntimeTests.cpp.
 #include "doctest/doctest.h"

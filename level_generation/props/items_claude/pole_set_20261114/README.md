@@ -2,7 +2,7 @@
 
 Spears, tridents, halberds and poleaxes held with both hands with their own clips: carried low at the right hip with
 the head up and right of the crosshair, jabbed along the view, swept across it and chopped down through it. Engine side
-and rules: devdocs/solo_action/WEAPONS.md "Pole set (2026-11-14)". Before this, poles played the two-handed (claymore)
+and rules: docs/solo_action/WEAPONS.md "Pole set (2026-11-14)". Before this, poles played the two-handed (claymore)
 clips, which hold a pole upright: at idle only the shaft was on screen and the head above the frame, and in the swings
 the head was small or off screen, so the tier skins' heads (where each tier's ornament is) were never seen.
 

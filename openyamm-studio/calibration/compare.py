@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compares a rebuilt map's metrics with the original's (devdocs/map_studio/CALIBRATION.md).
+"""Compares a rebuilt map's metrics with the original's (docs/map_studio/CALIBRATION.md).
 
   compare.py <rebuilt: project folder or metrics.json> <original metrics.json> [--assets <root>] [--json]
 

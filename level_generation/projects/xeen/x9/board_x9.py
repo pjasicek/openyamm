@@ -131,7 +131,7 @@ def main():
                      'geometry yet.', font=font(22), fill=DIM)
     plan = Image.open(HERE / 'plan_x9.png').convert('RGB')
     pw, ph = paste_fit(board, plan, (20, 110, 1180, 1140))
-    d.text((24, 110 + ph + 8), 'MU-3 plan, to scale (devdocs/xeen/briefs/x9/L1/plan.yml; cells of 512, north up)',
+    d.text((24, 110 + ph + 8), 'MU-3 plan, to scale (docs/xeen/briefs/x9/L1/plan.yml; cells of 512, north up)',
            font=font(20, True), fill=GOLD)
     legend = ('Legend: white clouds (walkable, floor in brackets); striped brown rope bridges with rim-to-rim '
               'lengths; stone bands the Xeen road and the aviary stair; dashed pale squares the unseen way; discs '

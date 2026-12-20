@@ -24,7 +24,7 @@ Studio like the dungeons, and it is a map of its own, not part of the Lock.
 - **Sizes.** 33,536 by 26,880 over all; the courts are 8,960 by 8,192 and the Skylight court 13,312 across. From
   the gate to the glass is 11 s at a run, to any of the three doors under 35 s. No travel aid is needed.
 - **The look down is easier here than outdoors.** Indoors a translucent platform is solid, walkable and drawn after
-  the models behind it (`devdocs/INDOOR_TRANSLUCENT_FACES.md`), a model can light itself, and there is no far clip
+  the models behind it (`docs/INDOOR_TRANSLUCENT_FACES.md`), a model can light itself, and there is no far clip
   or haze to fight. The glass is eight wedge platforms over a sunk level that holds the miniature. The first pass's
   outdoor version needed a translucent structure nobody had used and a view distance of 1.6.
 - **It is proven in size.** Studio's open-air maps for Xeen are larger: D7 is one room 65,280 by 45,056; XD-17's
@@ -186,7 +186,7 @@ Where a room's note names no light, it is lit as its tile set (lane T's glowing 
 
 ## Can Map Studio build it?
 
-`devdocs/map_studio/HANDOFF.md` is dated 2026-11-15 and behind the code, so this was checked against the schemas in
+`docs/map_studio/HANDOFF.md` is dated 2026-11-15 and behind the code, so this was checked against the schemas in
 `openyamm-studio/schema/`, the engine and what Hesper's `gen.py` scripts already build.
 
 | Kore needs | State | Where it is shown |
@@ -200,8 +200,8 @@ Where a room's note names no light, it is lit as its tile set (lane T's glowing 
 | Sliding walls and floors | exists | `movers` with `travel`; a mover stays inside one room; one that travels more than 1,024 is lit per vertex, not baked |
 | Ladders | exists | `objects.yml` `ladders`; monsters never climb |
 | Open sky | exists | a surface with `sky: true` and `open_sky` in `atmosphere.yml`; Hesper D05 and D10 to D14 |
-| Glass walls and panes with rooms behind them | exists | `translucent` on a surface; the pane stays solid and the rooms behind are drawn (`devdocs/INDOOR_TRANSLUCENT_FACES.md`) |
-| Glass floors over a view | to prove | a translucent platform is solid and walkable and the models under it show through (`devdocs/INDOOR_TRANSLUCENT_FACES.md`); nobody has built the pair |
+| Glass walls and panes with rooms behind them | exists | `translucent` on a surface; the pane stays solid and the rooms behind are drawn (`docs/INDOOR_TRANSLUCENT_FACES.md`) |
+| Glass floors over a view | to prove | a translucent platform is solid and walkable and the models under it show through (`docs/INDOOR_TRANSLUCENT_FACES.md`); nobody has built the pair |
 | Open courts and view rooms 8,000 to 16,000 across | exists | Xeen's D7 is one Studio room 65,280 by 45,056; XD-17's valley is 20,448 by 17,848 |
 | See-through water, slowing honey | exists | `liquids.yml` `opacity` and `wade_speed`, indoor faces only |
 | Water to swim and dive in | exists | `objects.yml` `water` volumes (`breakables.md`, K-13) |
@@ -333,13 +333,13 @@ Set piece: A moon first, then a ship. The party arrives looking over the Limb, w
 
 | The set piece needs | State | Where it comes from |
 | --- | --- | --- |
-| Open-sky courts this large | exists | Studio's open-air BLVs for Xeen: D7 Skyroads is one room 65,280 by 45,056; XD-17's valley is 20,448 by 17,848 (devdocs/xeen/briefs/xd17/L4) |
-| Glass to walk on over the miniature | to prove in slice 1 | a translucent platform is solid and walkable, and decoration models in a pit below it show through (devdocs/INDOOR_TRANSLUCENT_FACES.md). Nobody has built this pair yet: ENGINE_WORK.md W-3 |
+| Open-sky courts this large | exists | Studio's open-air BLVs for Xeen: D7 Skyroads is one room 65,280 by 45,056; XD-17's valley is 20,448 by 17,848 (docs/xeen/briefs/xd17/L4) |
+| Glass to walk on over the miniature | to prove in slice 1 | a translucent platform is solid and walkable, and decoration models in a pit below it show through (docs/INDOOR_TRANSLUCENT_FACES.md). Nobody has built this pair yet: ENGINE_WORK.md W-3 |
 | A miniature that lights itself | exists | model materials have an emissive factor and texture (game/shaders/fs_model.sc) |
 | Black sky, and stars under the Limb | exists | `open_sky` with a preset that has `below_horizon: sky` (Xeen's xeen_skyroads); the Limb is a room of sky surfaces beyond an open side, with a sloping floor (`floor_points`); the aurora is the theme's `rim_glow` |
 | An open side nobody falls from | exists | a parapet and an unseen wall (`visible: false`), Hesper's H-113 |
 | Held night | engine work | ENGINE_WORK.md W-1, on the indoor runtime |
-| Falling air-snow | exists | `open_sky.weather: snow` (devdocs/INDOOR_OPEN_SKY.md, Weather) |
+| Falling air-snow | exists | `open_sky.weather: snow` (docs/INDOOR_OPEN_SKY.md, Weather) |
 | Outdoor spell rules | exists | `openAirMaps: [kr_rind.blv]` in Kore's world.yml |
 | A pool to dive in | exists | objects.yml `water` (a volume with `top` and `bottom`) |
 | Leaks that throw the party | map Lua | `evt.Jump` and `evt.PushParty` work indoors (game/indoor/IndoorWorldRuntime.cpp:16699); MM9's knockbacks use them |
@@ -382,7 +382,7 @@ Set piece: The lift ride: frost turns to moss on the way down, and the doors ope
 | The set piece needs | State | Where it comes from |
 | --- | --- | --- |
 | Lift, travel 3,072 | exists | Studio `lifts`; Hesper D13 `lift:sinew` travels 1,536 at speed 256. Twice that travel is untested: check in slice 1 |
-| Glass wall onto a vista room | to prove in slice 1 | translucent surface set in an opening: devdocs/INDOOR_TRANSLUCENT_FACES.md (rooms behind a pane are drawn). ENGINE_WORK.md W-3 |
+| Glass wall onto a vista room | to prove in slice 1 | translucent surface set in an opening: docs/INDOOR_TRANSLUCENT_FACES.md (rooms behind a pane are drawn). ENGINE_WORK.md W-3 |
 | Sliding scan bars | exists | Studio `movers` with `travel` and `auto_return_seconds` |
 | Open sky with a held hour | engine work | ENGINE_WORK.md W-1 |
 
@@ -430,9 +430,9 @@ Set piece: A tube cracks in the middle of a fight and the first griffin comes ou
 
 | The set piece needs | State | Where it comes from |
 | --- | --- | --- |
-| Breakable tubes | exists | decoration destructibles with `on_destroyed`: devdocs/INDOOR_DESTRUCTIBLES.md |
+| Breakable tubes | exists | decoration destructibles with `on_destroyed`: docs/INDOOR_DESTRUCTIBLES.md |
 | Sliding shelf walls | exists | Studio `movers`; Hesper D05 `mover:pyre_gate` is 768 x 48 x 1,088 and travels 1,104. A mover stays inside one room |
-| Glass tubes | exists | translucent surfaces: devdocs/INDOOR_TRANSLUCENT_FACES.md |
+| Glass tubes | exists | translucent surfaces: docs/INDOOR_TRANSLUCENT_FACES.md |
 
 Boss room: The Archivist's stack, clear floor 3,840 x 3,584, ceiling 1,792. Four sliding shelf walls moved by the boss's script, a ceiling rail with the Archivist fixed under its east end, four drawer banks with an index lamp each (destructibles, 400).
 
@@ -478,9 +478,9 @@ Set piece: The climb up the fin beside a wall of ice with the aurora moving behi
 
 | The set piece needs | State | Where it comes from |
 | --- | --- | --- |
-| Indoor open sky, held at night | engine work | devdocs/INDOOR_OPEN_SKY.md; the held hour is ENGINE_WORK.md W-1 |
+| Indoor open sky, held at night | engine work | docs/INDOOR_OPEN_SKY.md; the held hour is ENGINE_WORK.md W-1 |
 | Ice wall | exists | translucent surface over a sky face |
-| Turning impellers | Studio work | the engine spins movers (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md); Studio writes only turns by degrees. ENGINE_WORK.md W-6 |
+| Turning impellers | Studio work | the engine spins movers (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md); Studio writes only turns by degrees. ENGINE_WORK.md W-6 |
 | Coolant that hurts | map Lua | liquid faces and a 2 s position poll, as Hesper's D10 ichor |
 | Breakable couplings | exists | destructible platforms or decorations |
 | Ladder | exists | objects.yml `ladders`; Hesper D07 |
@@ -523,8 +523,8 @@ Set piece: Every minute the spray pipes fill the Palm house with mist to the kne
 
 | The set piece needs | State | Where it comes from |
 | --- | --- | --- |
-| Glass roofs with the sky above | exists | sky faces behind translucent ribs: devdocs/INDOOR_OPEN_SKY.md |
-| Mist on a timer | exists | atmosphere.yml `mist` and `evt.SetMist(amount, seconds)` from a timer event: devdocs/MIST.md. It scales all the map's mist at once, so mist is placed only in the Palm house |
+| Glass roofs with the sky above | exists | sky faces behind translucent ribs: docs/INDOOR_OPEN_SKY.md |
+| Mist on a timer | exists | atmosphere.yml `mist` and `evt.SetMist(amount, seconds)` from a timer event: docs/MIST.md. It scales all the map's mist at once, so mist is placed only in the Palm house |
 | See-through pool | exists | liquids.yml `opacity` below 1, indoor faces |
 | Held morning sky | engine work | ENGINE_WORK.md W-1 |
 
@@ -572,7 +572,7 @@ Set piece: The Gardeners are smoking the hive when the party arrives. Light a sm
 | --- | --- | --- |
 | Honey that slows | exists | a shallow liquid with `wade_speed` on indoor faces: game/tables/LiquidTable.cpp:190, game/indoor/IndoorPartyRuntime.cpp:537 |
 | Wax walls lit from behind | exists | translucent surfaces with glow maps |
-| Three sides in one room | exists | relations.yml: devdocs/ENERGY_SHIELDS_AND_RELATIONS.md (lane C) |
+| Three sides in one room | exists | relations.yml: docs/ENERGY_SHIELDS_AND_RELATIONS.md (lane C) |
 | Smokers | map Lua | a click event, a 15 game minute timer, `evt.SetMonsterRelation` or a group bit (lane C) |
 
 Boss room: Royal cell, clear floor 4,096 x 4,730, ceiling 1,792. Flat sides west and east, the gate in the west one; six wall cells that open (destructibles, 500 each), honey ring 512 wide round the wall; no smoker here.
@@ -804,7 +804,7 @@ Set piece: Three valves drain three cisterns in turn. Each one drained shows wha
 | The set piece needs | State | Where it comes from |
 | --- | --- | --- |
 | See-through water | exists | liquids.yml `opacity`, indoor faces |
-| Water to swim and dive in | exists | objects.yml `water` volumes: swimming, diving, 15 s of breath (devdocs/INDOOR_OPEN_SKY.md, Swimming) |
+| Water to swim and dive in | exists | objects.yml `water` volumes: swimming, diving, 15 s of breath (docs/INDOOR_OPEN_SKY.md, Swimming) |
 | A water level that falls and rises | Studio work | the engine moves a volume's surface with a door mover (`mover_door_id`, game/maps/IndoorSceneYml.cpp:1428; MM9's Verhoffin Ruins); Studio's `water` has no key for it: ENGINE_WORK.md W-7. Without it the valves open sluice doors under water and the cisterns stay full |
 | Doors under the waterline | exists | Studio `doors` opened by the valve events (wiring.yml) |
 | Light through grates | exists | baked indoor lighting and pulsing lights |
@@ -944,7 +944,7 @@ Set piece: The Harvest Warden starts the engine. The drum turns, the belts run, 
 | --- | --- | --- |
 | The turning drum | Studio work | spin: ENGINE_WORK.md W-6. Its damage is a Lua zone poll |
 | Running belts | exists | scrolling textures for the look; `evt.PushParty` from a 1 s poll for the pull |
-| Shaking floor | exists | `evt.CameraShake`: devdocs/mm9_rework/MM9_CUTSCENES.md |
+| Shaking floor | exists | `evt.CameraShake`: docs/mm9_rework/MM9_CUTSCENES.md |
 | Grate floors | exists | alpha-cut textures on platforms |
 | Sky in the windows | exists | sky faces behind translucent panes |
 
@@ -1051,7 +1051,7 @@ Set piece: The calendar is a brass orrery of four rings. Each Almanac frees one 
 | Orrery rings that turn without end | Studio work | spin: ENGINE_WORK.md W-6. With today's Studio each ring turns a fixed angle when its Almanac is set |
 | The decks through the bridge's panes | to prove in slice 1 | ENGINE_WORK.md W-3 |
 | Bloom nodes to cut | exists | decoration destructibles (lane C's boss rule) |
-| The year turning | engine work | the held hour is released by the ending's QBit: ENGINE_WORK.md W-1; the cinematic is devdocs/mm9_rework/MM9_CUTSCENES.md |
+| The year turning | engine work | the held hour is released by the ending's QBit: ENGINE_WORK.md W-1; the cinematic is docs/mm9_rework/MM9_CUTSCENES.md |
 
 Boss room: The bridge, clear floor 5,632 x 4,608, ceiling 2,560. The tree off centre, six bloom nodes on the walls (destructibles, 900 each), three panes, room for seed pods to land.
 

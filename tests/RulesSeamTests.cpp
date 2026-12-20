@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-// Table-reading fixes made before a ruleset patches the engine tables (devdocs/maw/HANDOFF.md, phase 2).
+// Table-reading fixes made before a ruleset patches the engine tables (docs/maw/HANDOFF.md, phase 2).
 namespace
 {
 std::vector<std::string> monsterRow(int id, const std::string &experience, const std::string &preference)

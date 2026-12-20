@@ -5,7 +5,7 @@
 # (Nadia's onyx necklace: m16.necklace) and the hoard; the bone slide, the midden, the drowned cellar, the grate's bolt
 # and the ladder up into the east drain; Valio pays with his chest; the gate shaft's bones (a purse); up the hatch.
 # Nadia: Necklace (the key to Ellinger's tower: M16 done, M17's door).
-# Routes: devdocs/xeen/briefs/dd01/L4/playtest.yml, playtest_exit_hatch.yml; d1/L4 (the hatch, event 145; Nadia's door).
+# Routes: docs/xeen/briefs/dd01/L4/playtest.yml, playtest_exit_hatch.yml; d1/L4 (the hatch, event 145; Nadia's door).
 # Quest logic: source/quests/m16.yml, q-d5.yml.
 #   python3 tests/playthrough/xeen/run.py 45
 id: xeen.playthrough.45_castleview_sewer

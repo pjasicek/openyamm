@@ -1,6 +1,6 @@
 # MM9 Bjarni Thorvaldssen (`mm9_bjarni`) see-through linings: candidate v5 ready for review (2026-11-05; not installed; lease released)
 
-Brief: [LINING_BRIEF_20261105.md](../../../devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md) (user 2026-11-05: line the four worst
+Brief: [LINING_BRIEF_20261105.md](../../../docs/mm9_rework/overnight/LINING_BRIEF_20261105.md) (user 2026-11-05: line the four worst
 bodies of the 2026-11-02 sweep). Lease `mm9lining:bjarni` (owner bjarni-lining-20261105); `mm9:bjarni` and `mm9reduce:bjarni` were free.
 Source: the installed `assets_source/worlds/mm9/models/mm9_bjarni.glb` (sha256 ef96e332ec88, the reduced b60 of
 `../mm9_bjarni_reduce_claude/`), copied to `before/` (rollback). No Meshy, no repaint, no new texture, no engine/game edits. **Not installed.**

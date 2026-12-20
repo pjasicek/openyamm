@@ -37,7 +37,7 @@ rules:
            (QBits and saved globals, re-applied on map load as Hesper.keepDead does)'
 
 # K-30. Every deck trigger of this lane that asks where a party is goes through ONE helper, so the co-op fix
-# (devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md CO-111, the per-party test) is made in one place. No deck script of this
+# (docs/plans/MULTIPLAYER_OPEN_ITEMS.md CO-111, the per-party test) is made in one place. No deck script of this
 # lane calls evt.GetPartyPosition itself. The other deck triggers are events somebody set off: a broken structure
 # or row, a click, and (with W-9) a trigger volume. tools/derive.py lists the callers in TOTALS.md and refuses a
 # deck group with `reveal`, `ambush`, `wakes`, `when` or `young` that no caller class covers.

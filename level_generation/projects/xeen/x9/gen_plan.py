@@ -85,7 +85,7 @@ def project(level):
                                   'how': 'wiring evt:fall_check (a one-second timer) and evt:fall_floor (the safety '
                                          'floor at -6000)'}
     p['notes'] = (f'Xeen design brief, level {level}: X9 Clouds of Xeen, an open-air BLV of walkable clouds over Lake '
-                  'Darzog (devdocs/INDOOR_OPEN_SKY.md), built with the studio (profile region) as X8 Cloudreach: one '
+                  'Darzog (docs/INDOOR_OPEN_SKY.md), built with the studio (profile region) as X8 Cloudreach: one '
                   'room open to the sky with the clouds, bridges, the unseen way, Slick\'s carnival and Castle Xeen\'s '
                   'shell hanging in it. Act V, party 46-48; map_stats 9107 (A2\'s row; the block here is the '
                   'studio\'s copy), music 21, treasure 5, sky xeencloud. Placed: Rocs 11561, Griffins 11562, Cloud '

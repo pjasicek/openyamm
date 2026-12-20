@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Xeen towns: turns assets_dev/worlds/xeen/source/towns/*.yml into the world's house, NPC and transport table rows.
 
-Owner: lane A4 (devdocs/xeen/lanes/A4.md). The format of the town files is devdocs/xeen/formats/TOWNS_FORMAT.md.
+Owner: lane A4 (docs/xeen/lanes/A4.md). The format of the town files is docs/xeen/formats/TOWNS_FORMAT.md.
 
     python3 -I tools/xeen/gen_towns.py --out <dir>      # write the tables into <dir> (a scratch folder)
     python3 -I tools/xeen/gen_towns.py --print          # list what each table would get
@@ -10,7 +10,7 @@ Owner: lane A4 (devdocs/xeen/lanes/A4.md). The format of the town files is devdo
 A2's driver (tools/xeen/build_world.py) calls generate() and writes the tables into the world's data_tables/; it can
 pass the topic ids A3's generator gives each NPC (topics_by_npc), which fill the NPC's topic slots after its teacher
 topics. Every table is written in the engine's own column format (assets_dev/engine/data_tables/), with only the
-world's rows (devdocs/xeen/lanes/TABLES.md): house_data, house_animations, house_movies and house_exits (headers only
+world's rows (docs/xeen/lanes/TABLES.md): house_data, house_animations, house_movies and house_exits (headers only
 so far), npc, npc_greet, transport_index, transport_locations, roster (roster.yml), continent_settings and new_game_continents.yml
 (continents.yml), town_portal_switch (town_portal.yml) and mirrors.yml (the mirror network, for the world's Lua).
 """
@@ -836,7 +836,7 @@ class Generator:
         }
 
 
-# Header rows of each table and its world.yml id domain (devdocs/xeen/lanes/TABLES.md), for build().
+# Header rows of each table and its world.yml id domain (docs/xeen/lanes/TABLES.md), for build().
 TABLE_DOMAINS = {
     'house_data.txt': 'houses', 'house_animations.txt': 'houses', 'house_movies.txt': 'houses',
     'house_exits.txt': 'maps', 'npc.txt': 'npcs', 'npc_greet.txt': 'npcs', 'transport_index.txt': 'houses',

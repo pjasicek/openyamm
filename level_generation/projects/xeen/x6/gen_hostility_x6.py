@@ -21,5 +21,5 @@ spec['pose'] = [3072, 0, 2600]
 text = ns['scenario']('x6', spec)
 text = text.replace('world: mm7', 'world: xeen').replace('written by output/studio_cal/hostility/gen_hostility_tests.py',
                                                          'written by output/studio_cal/x6/tools/gen_hostility_x6.py')
-open(f'{R}/devdocs/xeen/briefs/x6/L4/playtest_hostility.yml', 'w').write(text)
+open(f'{R}/docs/xeen/briefs/x6/L4/playtest_hostility.yml', 'w').write(text)
 print('wrote playtest_hostility.yml')

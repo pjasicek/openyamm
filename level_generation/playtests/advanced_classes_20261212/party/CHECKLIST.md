@@ -150,7 +150,7 @@ Party: Bjorn (Barbarian line), Sigrun (Jarl line), Aela (Marksman line) and Kate
    `level_generation/ui/fury_runes_pages_20261211/`), Arcane's and Summoning's all paint the school's English name
    on the banner, and no language pack replaces any of them (only zh-cn's Arcomage `sprites.pcx`). Fury's and
    Runes' banners follow the same rule; a translated banner would be a language-pack image for every school
-   (`devdocs/LOCALIZATION.md`, "Text painted into images"), not a change to these two.
+   (`docs/LOCALIZATION.md`, "Text painted into images"), not a change to these two.
 6. **German skill names with a stray space** (was OPEN 4): `assets_dev/languages/de/text/engine.po`, the
    `Perception` and `Armsmaster` entries (imported from the GR MMMerge translation, the one text every class's
    skill list uses) now read "Wahrnehmung" and "Waffenmeister". A scan of every skill name in the de catalogue found

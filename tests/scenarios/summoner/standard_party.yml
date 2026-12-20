@@ -1,4 +1,4 @@
-# The Summoner layer under Standard, in a party (devdocs/plans/summoner_implementation/PHASE1_FOUNDATION.md): a
+# The Summoner layer under Standard, in a party (docs/plans/summoner_implementation/PHASE1_FOUNDATION.md): a
 # Summoner knows the Summoning spells of its mastery, a cast is refused cleanly, the Sorcerer line's promotion makes
 # it a Conjurer (never a Lich), the game adds a Summoner, and a save loads over another new game.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/standard_party.yml --scenario-no-color

@@ -1,6 +1,6 @@
 # D4 Lakeside and Blackfang: Lakeside, the coven-ruled lakeshore town (WORLD_DESIGN 5.2; MAPS D4). Owner: A4.
-# Format: devdocs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
-# Built (A6's L4 project `devdocs/xeen/briefs/d4/L4`, installed 2026-11-20 21:29 with its bake): every door as drawn;
+# Format: docs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
+# Built (A6's L4 project `docs/xeen/briefs/d4/L4`, installed 2026-11-20 21:29 with its bake): every door as drawn;
 # the arrivals are A6's points from the sketch's entrance cells (NOTES "Doors and arrivals for the other lanes").
 # Cursed until Q-D22 (the Coven, Naomi the prisoner; A3's q-d22.done): before it only the guild works (its door asks
 # the coven's riddle, A3's hook), the ferry to the Isle of Lost Souls (DD-12) runs (D-12.1: from day one, daily) and

@@ -1,8 +1,8 @@
 # Arcane school sounds, v2 (2026-12-08)
 
 The redo of the Arcane sounds after the user's first play ("thin", "no substance", "should be ARCANE"; Time Stop
-"literally epic"): [feedback and lanes](../../../devdocs/plans/arcane_implementation/FEEDBACK_20261208.md), lane S.
-Plan: [ARCANE_IMPLEMENTATION.md](../../../devdocs/plans/ARCANE_IMPLEMENTATION.md), phase 4. The v1 set
+"literally epic"): [feedback and lanes](../../../docs/plans/arcane_implementation/FEEDBACK_20261208.md), lane S.
+Plan: [ARCANE_IMPLEMENTATION.md](../../../docs/plans/ARCANE_IMPLEMENTATION.md), phase 4. The v1 set
 (`../arcane_school_20261207/`) is kept untouched; its `install.py` is superseded.
 
 ## Time Stop sync moments (for lane V's visuals)

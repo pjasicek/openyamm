@@ -51,7 +51,7 @@ TIMER_CEREMONY = 154                # HonkLeader.scr's ceremony, checked every 3
 CEREMONIES = ((6 * 60 + 15, 7 * 60 + 15), (18 * 60 + 15, 19 * 60 + 15))
 PLATFORMS = ("PlatformMarker0", "PlatformMarker1", "PlatformMarker2")       # spObjects (PlatformMarker3 is not in the DAT)
 QUEST_KEY, ON_QUEST_TAKEN, OFF_QUEST_TAKEN, HONK_KEY = 343, 344, 345, 7000
-# The routines (scene mm9_ai.routines) the ceremony timer switches (devdocs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md
+# The routines (scene mm9_ai.routines) the ceremony timer switches (docs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md
 # section 4 item 9). HonkFollower.scr: at RingGong it walks its CeremonyMarker list (ListTraverse.inc, first to last),
 # faces the pulpit (FaceObject hPodium) and plays hattack1, fidget1 or fidget2 at random (spAnims 1-3) until
 # EndCeremony, then walks the list back. HonkLeader.scr: from the first follower's arrival (FollowerReady) it paces

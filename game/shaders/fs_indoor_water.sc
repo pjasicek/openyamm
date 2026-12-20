@@ -9,7 +9,7 @@ uniform vec4 u_indoorLightPositions[12];
 uniform vec4 u_indoorLightColors[12];
 uniform vec4 u_indoorLightParams;
 #if INDOOR_FOG
-// A map with scene fog (devdocs/INDOOR_FOG.md). rgb: fog colour; x, y: near and far distance.
+// A map with scene fog (docs/INDOOR_FOG.md). rgb: fog colour; x, y: near and far distance.
 uniform vec4 u_fogColor;
 uniform vec4 u_fogDistances;
 // The map's mist (scene `mist`, mist.sh) lies over the fogged colour.

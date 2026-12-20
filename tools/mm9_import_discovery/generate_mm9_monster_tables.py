@@ -26,7 +26,7 @@ OPENYAMM_MONSTER_RECOVERY_SCALE = 2.133333333333333
 MM9_GAME_SECOND_SECONDS = 0.033
 # Fly 0 in MONSTERS.txt, but Banshee.scr flies them through FlyRange.inc (FlyVelocity 250).
 SCRIPT_FLYING_SOURCES = {162, 163, 164}
-# MM9's AISwimFly swimmers (devdocs/mm9_rework/MM9_WATER_SWIMMING_RE.md section 6): the Jellyspore family, Sea Monster
+# MM9's AISwimFly swimmers (docs/mm9_rework/MM9_WATER_SWIMMING_RE.md section 6): the Jellyspore family, Sea Monster
 # Male and Female, Fish. Their Fly cell takes "S" ("YS" for the flying spores): on a map with scene water volumes one
 # that starts in the water swims in it, bound to it (game/tables/MonsterTable.h MonsterStatsEntry::swims).
 SWIMMER_SOURCES = {168, 169, 170, 177, 178, 227}
@@ -66,7 +66,7 @@ PROJECTILE_TOKENS = {
     "Skull": "MM9Skull", "Spell": "0", "Stone": "Rock", "YellowThingy": "Elec",
 }
 
-# MM8 wander classes for MM9's Move column. MM9's AI never reads Move (devdocs/mm9_rework/monster_ai/
+# MM8 wander classes for MM9's Move column. MM9's AI never reads Move (docs/mm9_rework/monster_ai/
 # MM9_AI_DATA_AND_SCRIPTS.md section 1): an MM9 monster moves as its script and velocities say, and the MM9 loops wander
 # by the placement, not by this class. It only sizes the wander of the MM8 idle (allies, charmed actors). Move 0 (every
 # named NPC, animal and turret) has no class: one that has a velocity wanders the shortest; Stationary is only a row
@@ -90,7 +90,7 @@ ELEMENTAL_PROJECTILE_DAMAGE_TYPES = {
     "Redline": "Fire", "RingOfFire": "Fire", "Stone": "Earth", "YellowThingy": "Air",
 }
 
-# MM9 spell id -> the MM6-MM8 spell a monster casts instead (devdocs/mm9_rework/MM9_SPELL_MAPPING.md section 3).
+# MM9 spell id -> the MM6-MM8 spell a monster casts instead (docs/mm9_rework/MM9_SPELL_MAPPING.md section 3).
 SPELL_NAMES = {
     1: "Bless",
     2: "Lightning Bolt",       # Chain Lightning: same damage, no chain
@@ -434,7 +434,7 @@ def source_movement_velocities(row: list[str]) -> tuple[int, int, int]:
 
 def recovery_ticks(row: list[str]) -> str:
     # MONSTERS.txt Recovery counts MM9 game seconds, and MM9's game clock advances one second every 33 ms of real time
-    # (object.lto 0x10055c10; devdocs/mm9_rework/monster_ai/MM9_AI_NATIVE_RE.md section 7.2.1): 30 is 0.99 s. The
+    # (object.lto 0x10055c10; docs/mm9_rework/monster_ai/MM9_AI_NATIVE_RE.md section 7.2.1): 30 is 0.99 s. The
     # scripts' RecoveryTime stat reads it x 0.1 (3.0 s), 3 times the real length. Rows that never attack may leave it
     # empty (mouse, evil mouse).
     seconds = float(source_value(row, "recovery") or "0") * MM9_GAME_SECOND_SECONDS
@@ -621,7 +621,7 @@ def build_data_row(
     ]
 
 
-# MM9's own monster bodies (mm9_monster_bodies.py, devdocs/mm9_rework/MM9_MONSTER_COLLISION_RE.md): the listed rows'
+# MM9's own monster bodies (mm9_monster_bodies.py, docs/mm9_rework/MM9_MONSTER_COLLISION_RE.md): the listed rows'
 # Height, Radius and ToHitRadius replace the values copied from the legacy descriptor row.
 BODY_OVERRIDE_COLUMNS = {"Height": 2, "Radius": 3, "ToHitRadius": 5}
 
@@ -650,7 +650,7 @@ def apply_body_overrides(descriptor_rows: list[list[str]], overrides: dict[int, 
             by_id[row_id][column] = value
 
 
-# MM9's own sounds (generate_mm9_monster_sounds.py, devdocs/mm9_rework/MM9_MONSTER_SOUNDS.md): AttackSoundId,
+# MM9's own sounds (generate_mm9_monster_sounds.py, docs/mm9_rework/MM9_MONSTER_SOUNDS.md): AttackSoundId,
 # DeathSoundId, WinceSoundId and AwareSoundId of every MM9 row, ids of the world's sounds table (0: MM9 has none there),
 # in place of the legacy descriptor's MM6-MM8 sounds.
 SOUND_SLOT_COLUMNS = {"attack_sound_id": 7, "death_sound_id": 8, "wince_sound_id": 9, "fidget_sound_id": 10}
@@ -768,7 +768,7 @@ def generate_tables(
         descriptor_row[1] = pictures[source_number]
         generated_descriptors.append(descriptor_row)
 
-    # MM9's rows on our rules (mm9_monster_balance.py, devdocs/mm9_rework/BALANCE_PLAN.md sections 3.2-3.3).
+    # MM9's rows on our rules (mm9_monster_balance.py, docs/mm9_rework/BALANCE_PLAN.md sections 3.2-3.3).
     balance_monster_rows(generated_data, data_rows)
 
     if body_overrides_path is not None:

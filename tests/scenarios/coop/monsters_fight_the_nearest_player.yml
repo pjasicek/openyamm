@@ -6,7 +6,7 @@ tags: [coop, regression]
 steps:
   - note:
       text: >-
-        devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Two players as built". A second player's party
+        docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Two players as built". A second player's party
         stands 700 units from the local one, and three Pirates (181, hostile, a blow of 5D2) appear beside it. Each
         monster deals with the nearest party that can act, so the blows land on the second party and the local
         one is not touched. The second player's own blow goes through the command front as that player.

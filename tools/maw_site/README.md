@@ -48,9 +48,9 @@ https://jasicek.net/openyamm/maw-guide/ redirects there, keeping its route), pub
 ## Known limits
 
 - Chedian (MM9) became MAW's fourth continent on 2026-11-09; its bands come from `balance.yml`, whose first pass may
-  still move. Its rules for the guide are in `devdocs/maw/MM9_BALANCE_DESIGN.md` section 9 (density, promotions:
+  still move. Its rules for the guide are in `docs/maw/MM9_BALANCE_DESIGN.md` section 9 (density, promotions:
   MAW's `promotions.yml` `mm9` and `mid` bits against MM9's done keys).
-- Xeen became MAW's fifth world on 2026-11-21 (`devdocs/maw/XEEN_SUPPORT.md`); its bands come from Xeen's
+- Xeen became MAW's fifth world on 2026-11-21 (`docs/maw/XEEN_SUPPORT.md`); its bands come from Xeen's
   `balance.yml` (version 2, 2026-11-21). Without `output/xeen_site` the guide builds without Xeen. Xeen's maps have no
   Monsters, Loot or Crowding bars yet (`tools/maw/mm9_balance.py` counts MM6–MM9 only). MAW's Xeen people (the Seers,
   town-hall bounties) and Vertigo's pedestal are described by hand in `content/xeen.html`.

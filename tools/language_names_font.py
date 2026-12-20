@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the font the Settings language list draws its names with (menu_language_names, devdocs/LOCALIZATION.md):
+"""Builds the font the Settings language list draws its names with (menu_language_names, docs/LOCALIZATION.md):
 every language pack's native name (Čeština, Русский, 简体中文 ...) must show whatever the interface language is, and
 the interface faces of one language lack the others' letters (Fondamento has no Č, Cyrillic or CJK).
 

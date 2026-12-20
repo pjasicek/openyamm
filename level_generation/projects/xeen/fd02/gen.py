@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""FD-02 Southern Sphinx: writes the L1-L4 project folders of devdocs/xeen/briefs/fd02 from the plan below.
+"""FD-02 Southern Sphinx: writes the L1-L4 project folders of docs/xeen/briefs/fd02 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same), L3 (plan and the shell rooms.yml)
 
 Rerun after every change here; never hand-edit the written files (diff L4 against L4/.oymap/last first).
 Written by lane A7's sub-agent for FD-02 (seventeenth session, 2026-11-21) after DD-24's gen.py, on D-57
-(devdocs/xeen/mockups/act6_a7_decisions.md), which wins over act6_graphs/fd02.graph.yml.
+(docs/xeen/mockups/act6_a7_decisions.md), which wins over act6_graphs/fd02.graph.yml.
 
 Frame: x east, y north, z up. The half-buried sphinx faces east on X6's west rim: the two leaves in its breast (east
 wall of the breast steps, z 0) open on eight steps down west into the body (z -256): the hall of embalming, the two death
@@ -23,7 +23,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/fd02'
+BRIEF = R / 'docs/xeen/briefs/fd02'
 
 
 def S(t, w, h, **kw):

@@ -11,7 +11,7 @@ The armour ladder (`armour`, DECISIONS U-20, 2026-12-01) and the second delivery
 (tools/xeen/armour_art.py installs icons_x2/xeen_item_<id>*.png and source/item_dolls.yml), each normal row World:xeen
 with its own random_items weights; every other new item still wears an engine item's look.
 random_items.txt holds the spellbooks' weights (MM8's) and the armour ladder's.
-Spellbooks: every world has its own book of each spell (devdocs/LOOT_POOL.md; a book is World:-flagged, and a guild sells
+Spellbooks: every world has its own book of each spell (docs/LOOT_POOL.md; a book is World:-flagged, and a guild sells
 and random loot drops only its own world's, ItemTable::spellbookItemIdForSpell). Xeen had none, so every Xeen guild's
 shelf was empty (feedback F7, 2026-11-21). `spellbooks` copies MM8's 99 books (the books Xeen's maps place, D-2.2)
 under id_base + spell id: name, price, picture, ground object, description and random-treasure weights; no new art

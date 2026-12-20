@@ -5,7 +5,7 @@
 
 namespace OpenYAMM::Game
 {
-// Item state that only a ruleset uses (MAW: devdocs/maw/HANDOFF.md §3.7). Standard items leave it empty, and saves
+// Item state that only a ruleset uses (MAW: docs/maw/HANDOFF.md §3.7). Standard items leave it empty, and saves
 // store it only for items that have it.
 struct ItemRulesetFields
 {

@@ -1,7 +1,7 @@
 # MM9 Annud Redeye (`mm9_annud`, row 54 Shopkeeper, PeasantM6 body) reduction: candidate b r60 ready for review (2026-11-05; lease released)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; prio-3
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; prio-3
 unique, user 2026-11-05 "do all"), ledger row 70 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:annud` (owner
 annud-reduce-20261105); the creature's own `mm9:annud` / `mm9:annud_redeye` leases were free (no lease file). Source: the installed
 `assets_source/worlds/mm9/models/mm9_annud.glb` (sha256 2091b0bd0fcd), copied to `before/` (the rollback source). No Meshy, no

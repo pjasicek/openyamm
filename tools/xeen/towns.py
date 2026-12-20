@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the Xeen town files (lane A4; devdocs/xeen/formats/TOWNS_FORMAT.md section 5).
+"""Checks the Xeen town files (lane A4; docs/xeen/formats/TOWNS_FORMAT.md section 5).
 
     python3 -I tools/xeen/towns.py            # report; exit 1 on an error
     python3 -I tools/xeen/towns.py --strict   # missing portraits are errors too
@@ -38,7 +38,7 @@ import villagers  # noqa: E402
 import town_fit_check  # noqa: E402
 
 REPO = gen_towns.REPO
-BRIEFS = REPO / 'devdocs' / 'xeen' / 'briefs'
+BRIEFS = REPO / 'docs' / 'xeen' / 'briefs'
 ICONS = gen_towns.WORLD / 'icons_x2'
 WORLD_YML = gen_towns.WORLD / 'world.yml'
 PLAN = gen_towns.TOWNS / 'teachers_plan.yml'

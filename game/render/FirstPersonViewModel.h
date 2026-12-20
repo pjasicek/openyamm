@@ -53,7 +53,7 @@ public:
         Blaster,
         BlasterRifle,
         // A dragon's clawed forelegs: their own model (engine/view_model/dragon_forelegs.glb, claws* clips), no weapon
-        // or shield. Rakes right and left, the fifth blow a bite, the breath at range (devdocs/solo_action/DRAGON.md).
+        // or shield. Rakes right and left, the fifth blow a bite, the breath at range (docs/solo_action/DRAGON.md).
         Claws,
         // A pole weapon (held.yml kind spear, trident, polearm or poleaxe) in both hands, low with its head in view:
         // the pole* clips baked into the arms (level_generation/props/items_claude/pole_set_20261114). Arms without

@@ -1,4 +1,4 @@
-# Drangheim as a BLV open to the sky (devdocs/mm9_rework/OUTDOOR_BLV_ALL.md; template: Sturmford).
+# Drangheim as a BLV open to the sky (docs/mm9_rework/OUTDOOR_BLV_ALL.md; template: Sturmford).
 # First draft by ../mm9r_common/outdoor_blv_draft.py --overrides; read by the shared converter.
 map:
   stem: drangheim
@@ -57,7 +57,7 @@ terrain:
 ladders:
   Ladder5: {facing_lt: [0, 1], surface_lt: 431, top_exit_lt: [-2616, 928, 490]}   # the rope (WorldObject5) up to DPSecretExit
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

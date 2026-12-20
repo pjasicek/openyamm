@@ -1,5 +1,5 @@
 // MAW's later boss affixes (Unstoppable, Berserker, Cryptic, Skilled) and Dragon Fear's Dragon Ability durations
-// (devdocs/maw/UPSTREAM_SYNC_8fbb48d1.md §2, S1).
+// (docs/maw/UPSTREAM_SYNC_8fbb48d1.md §2, S1).
 #include "doctest/doctest.h"
 #include "game/maps/SaveGame.h"
 #include "game/outdoor/OutdoorWorldRuntime.h"

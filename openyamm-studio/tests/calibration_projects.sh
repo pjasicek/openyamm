@@ -7,12 +7,12 @@ calibration_projects()
     local assets="$1" xeen="$2" repo project name
     repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-    for project in "$repo"/devdocs/map_studio/briefs/*/L4; do
+    for project in "$repo"/docs/map_studio/briefs/*/L4; do
         name="$(basename "$(dirname "$project")")"
         echo "$name $project $assets"
     done
 
-    for project in "$repo"/devdocs/xeen/briefs/*/L4; do
+    for project in "$repo"/docs/xeen/briefs/*/L4; do
         name="$(basename "$(dirname "$project")")"
         echo "$name $project $xeen"
     done

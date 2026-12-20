@@ -21,7 +21,7 @@ import geo as G  # noqa: E402
 import places_l2 as L  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEF = ROOT / 'devdocs/xeen/briefs/xd17'
+BRIEF = ROOT / 'docs/xeen/briefs/xd17'
 WORLD = ROOT / 'assets_dev/worlds/xeen'
 
 # Textures (all shipped; no new ones): the valley floor's three ground layers and the rest.
@@ -978,7 +978,7 @@ def project(level):
     p = load('L1', 'project.yml')
     p['map_stats']['bolster'] = 'LowerToEqual'
     p['map_stats']['treasure_level'] = 0   # maps.yml's "-" (D-50: no chests; row 9120 writes 0)
-    p['notes'] = (f"Xeen design brief, level {level}: XD-17 Shangri-La, an open-air BLV (devdocs/INDOOR_OPEN_SKY.md; "
+    p['notes'] = (f"Xeen design brief, level {level}: XD-17 Shangri-La, an open-air BLV (docs/INDOOR_OPEN_SKY.md; "
                   "X8's studio route, profile region) with its valley floor drawn as terrain (Map Studio S8b). Act V's "
                   "hidden town (Q-C26): five services and ten residences (A4's towns/xd17.yml, houses 4351-4365), no "
                   "monsters; Lacey (11915) and Stumpy (11916) peaceful and not counted (D-50). map_stats 9120 (A2's "

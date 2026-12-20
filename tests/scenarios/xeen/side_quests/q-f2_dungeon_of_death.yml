@@ -14,7 +14,7 @@
 # The crossword's plaques and the gongs are clicked from their halls (the runner's click() reaches a map's event
 # directly, as hooks_fd04.yml does); the party walks into each hall. Every walk clears 3,000 around it: the dungeon's
 # undead eradicate with a touch, which Immortal does not stop (D-82), so they are fought before they reach the party.
-# Routes: devdocs/xeen/briefs/fd04/L4/rooms.yml (rooms, floors z -1,024 / -1,792 / -2,560, openings; the walk is the
+# Routes: docs/xeen/briefs/fd04/L4/rooms.yml (rooms, floors z -1,024 / -1,792 / -2,560, openings; the walk is the
 # monsters' path map's), tests/scenarios/xeen/hooks_fd04.yml (events, answers, texts).
 # Quest logic: source/quests/q-f2.yml. tools/xeen/quest_stub/opt_finale.yml is the stub's run of the same hooks.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-f2_dungeon_of_death.yml --scenario-no-color

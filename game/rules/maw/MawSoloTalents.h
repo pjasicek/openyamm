@@ -8,7 +8,7 @@ namespace OpenYAMM::Game
 struct Character;
 class Party;
 
-// The talents' effects inside MAW's rules (devdocs/solo_action/TALENTS.md, tree v2: TALENT_TREE_V2_BUILD.md). Every
+// The talents' effects inside MAW's rules (docs/solo_action/TALENTS.md, tree v2: TALENT_TREE_V2_BUILD.md). Every
 // function is a no-op for a character with no talents; the callers check that the game is a solo run
 // (MawRules::options().soloRun) first.
 namespace MawSoloTalents
@@ -90,7 +90,7 @@ bool takeAreaManaLeech(Character &member);
 bool nextSpellFree(const Character &caster);
 // A damaging cast spends an armed surge (its damage window opens).
 void spendSurge(Character &caster);
-// The Command path (devdocs/hotn/CLASSES.md "Solo: the Command path"). The pet code is shared by every ruleset and
+// The Command path (docs/hotn/CLASSES.md "Solo: the Command path"). The pet code is shared by every ruleset and
 // mode: it asks commandTalentsApply first (a MAW solo run), then these numbers (each none without the talent).
 bool commandTalentsApply(const Party &party);
 // The bond meter: a hit one of the member's pets landed or took fills it (only on the Command path), at most the

@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-L4 = Path(_REPO_ROOT + '/devdocs/xeen/briefs/fd02/L4')
+L4 = Path(_REPO_ROOT + '/docs/xeen/briefs/fd02/L4')
 lock = yaml.safe_load((L4 / 'ids.lock.yml').read_text())
 E = lock['events']
 D = lock['doors']

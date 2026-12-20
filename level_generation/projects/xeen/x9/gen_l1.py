@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """X9 Clouds of Xeen: writes the L1 brief (plan.yml, project.yml) from design.py (A5, 2026-11-20).
 
-    gen_l1.py [--with-census]       devdocs/xeen/briefs/x9/L1/{plan,project}.yml
+    gen_l1.py [--with-census]       docs/xeen/briefs/x9/L1/{plan,project}.yml
 
 --with-census fills plan.yml's `totals` from render_x9.py's mockups/figures.json. The shape follows X8 Cloudreach's
-L1 (devdocs/xeen/briefs/x8/L1): an open-air BLV region, islands as spaces with `at` (the middle, map units) and
+L1 (docs/xeen/briefs/x8/L1): an open-air BLV region, islands as spaces with `at` (the middle, map units) and
 `extent`. Point positions are in each point's `notes` ("at (x, y)"), since the plan has no point coordinates at L1.
 """
 import pathlib  # noqa: E402
@@ -19,7 +19,7 @@ import design as D
 import geom as G
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEF = ROOT / 'devdocs/xeen/briefs/x9/L1'
+BRIEF = ROOT / 'docs/xeen/briefs/x9/L1'
 MOCK = pathlib.Path(_REPO_ROOT, 'output/studio_cal/x9') / 'mockups'
 
 
@@ -353,7 +353,7 @@ def project():
             'fall_through': {'below': -1000, 'to': 'fall:x2', 'landing': Flow(list(D.FALL_LANDING_X2['at'])) },
         },
         'notes': ("X9 Clouds of Xeen, MU-3 plan for the phase 5 review (A5, 2026-11-20): an open-air BLV region "
-                  "(devdocs/INDOOR_OPEN_SKY.md; X8 Cloudreach's route, briefs/x8/L4/NOTES.md) of walkable clouds "
+                  "(docs/INDOOR_OPEN_SKY.md; X8 Cloudreach's route, briefs/x8/L4/NOTES.md) of walkable clouds "
                   "above X2. Islands are plan spaces with `at` (map units, the middle) and `extent`. The drawing and "
                   "review board: output/studio_cal/x9/mockups/."),
     }

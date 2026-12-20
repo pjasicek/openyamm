@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Discord triage: copy the OpenYAMM Discord server into a local cache and keep the triage ledger of reported bugs,
-feature requests and feedback (OY-<n> items). The procedure is in devdocs/discord_triage/README.md.
+feature requests and feedback (OY-<n> items). The procedure is in docs/discord_triage/README.md.
 
   fetch                 download new messages of every channel and public thread (and their images) into the cache
   new [--channel C]     print the messages after the ledger checkpoint, the ones a check still has to process
@@ -30,7 +30,7 @@ import urllib.request
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-LEDGER_DIR = ROOT / 'devdocs' / 'discord_triage'
+LEDGER_DIR = ROOT / 'docs' / 'discord_triage'
 LEDGER = LEDGER_DIR / 'ledger.yml'
 STATE = LEDGER_DIR / 'state.yml'
 STATUS_MD = LEDGER_DIR / 'STATUS.md'

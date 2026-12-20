@@ -1501,7 +1501,7 @@ size_t indoorPlacedActorCount(const MapAssetInfo &mapAssetInfo)
 }
 
 // What the party keeps of a map whose saved state is reset because the map was rebuilt since
-// (devdocs/SAVED_MAP_STATE_IDENTITY.md): the explored map and the monsters it killed, found on the new map by what a
+// (docs/SAVED_MAP_STATE_IDENTITY.md): the explored map and the monsters it killed, found on the new map by what a
 // rebuild does not move. Killed monsters stay dead only while the map's refill is not due.
 struct MapProgressCarry
 {
@@ -1780,7 +1780,7 @@ bool mapReactsToMonsterDeaths(const MapAssetInfo &mapAssetInfo)
 }
 
 // A map's saved state from another layout of the map (rebuilt since the save, game/maps/MapLayoutIdentity.h) is
-// judged before the map is built (devdocs/SAVED_MAP_STATE_IDENTITY.md): kept when the map only gained BModels after
+// judged before the map is built (docs/SAVED_MAP_STATE_IDENTITY.md): kept when the map only gained BModels after
 // its last one (outdoorMapOnlyGainedBModels), else reset, as its doors, mechanisms, actors and the rest are laid out
 // for the old geometry. A reset hands the party's progress there to carry. It logs one line for each such map.
 // Returns the status notice for a reset map, empty when its state is kept.
@@ -3442,7 +3442,7 @@ GameApplication::GameApplication(const Engine::ApplicationConfig &config)
           [this](int width, int height, float mouseWheelDelta, float deltaSeconds)
           {
               renderFrame(width, height, mouseWheelDelta, deltaSeconds);
-              // The frame's HUD is drawn here, once, in the order it was submitted (devdocs/HUD_RENDERING.md).
+              // The frame's HUD is drawn here, once, in the order it was submitted (docs/HUD_RENDERING.md).
               m_gameSession.gameplayUiRuntime().flushHudDrawList();
               drawLoadingOverlay();
               updateScreenshotCaptureFrame();
@@ -7696,7 +7696,7 @@ void GameApplication::registerDebugConsoleCommands()
 
     m_debugConsole.registerCommand({
         .name = "talent",
-        .description = "A MAW solo run's talents (devdocs/solo_action/TALENTS.md): set a rank, forget them, list them.",
+        .description = "A MAW solo run's talents (docs/solo_action/TALENTS.md): set a rank, forget them, list them.",
         .usage = "talent <id> <rank> | talent learn <id> | talent reset | talent list | talent page | talent use <id>"
                  " | talent clearbar | talent stacks <onslaught stacks> | talent rage <amount> | talent bond <amount>",
         .callback = [this, commandResult, activeParty](const DebugConsole::CommandContext &context)
@@ -7886,7 +7886,7 @@ void GameApplication::registerDebugConsoleCommands()
         {
             const std::vector<std::string> &args = context.args;
             // viewmodel equip <main> <off> [bow]: put items straight into the active member's hands (and bow slot),
-            // skipping the equip rules (captures of dual wielding and crossbows, devdocs/solo_action/WEAPONS.md); 0
+            // skipping the equip rules (captures of dual wielding and crossbows, docs/solo_action/WEAPONS.md); 0
             // empties a hand. With nothing in the main hand the member draws the bow.
             if ((args.size() == 3 || args.size() == 4) && args[0] == "equip")
             {
@@ -8475,7 +8475,7 @@ void GameApplication::registerDebugConsoleCommands()
 
     m_debugConsole.registerCommand({
         .name = "destructible",
-        .description = "Damage or destroy a scene destructible (devdocs/INDOOR_DESTRUCTIBLES.md) by its id.",
+        .description = "Damage or destroy a scene destructible (docs/INDOOR_DESTRUCTIBLES.md) by its id.",
         .usage = "destructible <id> destroy | destructible <id> damage <amount> | destructible <id> state",
         .callback = [this, commandResult](const DebugConsole::CommandContext &context)
         {
@@ -12238,7 +12238,7 @@ void GameApplication::finishPendingInputPrompt(bool accepted)
     size_t matchedAnswerIndex = 0;
     const std::vector<std::string> answers = resolvePendingInputAnswers(prompt);
 
-    // An answer counts in English and in the interface language (devdocs/LOCALIZATION.md).
+    // An answer counts in English and in the interface language (docs/LOCALIZATION.md).
     const std::string answerContext = Engine::mapTextContext(pRuntimeState->mapFileName);
 
     for (size_t answerIndex = 0; answerIndex < answers.size(); ++answerIndex)
@@ -12458,8 +12458,8 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
     GameplayScreenRuntime::ViewModelLink &link = screenRuntime.viewModelLink();
     // Only a solo run (or the [debug] solo_hud preview) shows arms, and only with arms to show; otherwise attacks land
     // at once as in every party game.
-    // Without [debug] view_model_path, the engine's arms (engine/view_model; devdocs/solo_action/README.md). A dragon
-    // shows its own clawed forelegs, always the engine's (devdocs/solo_action/DRAGON.md).
+    // Without [debug] view_model_path, the engine's arms (engine/view_model; docs/solo_action/README.md). A dragon
+    // shows its own clawed forelegs, always the engine's (docs/solo_action/DRAGON.md).
     Party *pParty = world.party();
     const Character *pMember = pParty != nullptr ? pParty->activeMember() : nullptr;
     const bool dragon = pMember != nullptr && boundGameRules().classes.isDragon(*pMember);
@@ -12513,7 +12513,7 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
         const ItemDefinition *pBow = pMember->equipment.bow != 0 && !pMember->equipmentRuntime.bow.broken
             ? pItemTable->get(pMember->equipment.bow) : nullptr;
         const bool twoHanded = pMainHand != nullptr && boundGameRules().items.wield(*pMember, *pMainHand).twoHanded;
-        // A weapon in each hand is the dual kit (devdocs/solo_action/WEAPONS.md "Dual wielding"); a two-handed item
+        // A weapon in each hand is the dual kit (docs/solo_action/WEAPONS.md "Dual wielding"); a two-handed item
         // held in one hand (a MAW Minotaur's axe) keeps its larger template.
         kit = FirstPersonViewModel::kitForHands(pMainHand != nullptr ? pMainHand->skillGroup : std::string(), twoHanded,
             pMainHand != nullptr && pMainHand->equipStat == "Weapon2",
@@ -12522,7 +12522,7 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
         // Spears, tridents, polearms and poleaxes have their own two-handed set (WEAPONS.md "Pole set").
         kit = FirstPersonViewModel::kitForHeldKind(kit,
             pMainHand != nullptr ? viewModel.heldKind(toLowerCopy(pMainHand->iconName)) : std::string());
-        // Our own ground models in the hands where held.yml grips them (devdocs/solo_action/WEAPONS.md).
+        // Our own ground models in the hands where held.yml grips them (docs/solo_action/WEAPONS.md).
         const auto holdOurs = [pItemTable](uint32_t itemId, const ItemDefinition *pItem, std::string &model,
                                   std::string &icon)
         {
@@ -12558,7 +12558,7 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
         link.bowSelected = link.bowSelected && pBow != nullptr;
         if (pBow != nullptr && (pMainHand == nullptr || link.bowSelected))
         {
-            // A crossbow has its own two-handed set (devdocs/solo_action/WEAPONS.md "Crossbow set").
+            // A crossbow has its own two-handed set (docs/solo_action/WEAPONS.md "Crossbow set").
             kit = FirstPersonViewModel::kitForBow(viewModel.heldKind(toLowerCopy(pBow->iconName)));
             holdOurs(pMember->equipment.bow, pBow, kit.heldModel, kit.heldIcon);
             kit.weaponTier = skinTier(pBow, pMember->equipmentRuntime.bow);
@@ -12875,7 +12875,7 @@ bool GameApplication::loadGameData(Engine::AssetFileSystem &assetFileSystem)
                   << (saves.complete() ? std::string() : " (none: " + saves.incompleteReason() + ")") << '\n';
     }
 
-    // The named mods, chosen once per start (devdocs/NAMED_MODS.md): mounted before anything is read from the assets.
+    // The named mods, chosen once per start (docs/NAMED_MODS.md): mounted before anything is read from the assets.
     if (!mountNamedMods(assetFileSystem, m_namedModCatalog))
     {
         return false;
@@ -14914,7 +14914,7 @@ bool GameApplication::logFramePerformanceDiagnostics(uint32_t currentTick)
             ? diagnostics.totalNanoseconds - measuredNanoseconds
             : 0;
 
-    // What the HUD drew per frame (devdocs/HUD_RENDERING.md): a HUD change that adds draws shows here.
+    // What the HUD drew per frame (docs/HUD_RENDERING.md): a HUD change that adds draws shows here.
     const GameplayUiRuntime::HudDrawListStats hudStats = m_gameSession.gameplayUiRuntime().hudDrawListStats();
     const uint64_t frames = std::max<uint64_t>(diagnostics.frames, 1);
     std::cout << "[GameFramePerf]"
@@ -17137,7 +17137,7 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
     };
 
     // The content mods first, before any item, NPC or map number of the save is read: their records and numbers are
-    // only those of the mods it was made with (devdocs/NAMED_MODS.md).
+    // only those of the mods it was made with (docs/NAMED_MODS.md).
     m_lastLoadRefusal.clear();
     std::string playerText;
 
@@ -17153,7 +17153,7 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
     }
 
     // The party's map must exist: a map a named mod brought is gone while the mod is off. Refused here, before the
-    // game in progress changes (devdocs/NAMED_MODS.md).
+    // game in progress changes (docs/NAMED_MODS.md).
     if (m_gameDataLoader.getMapStats().findByFileName(saveData->mapFileName) == nullptr)
     {
         std::cerr << "Load refused: the save's map " << saveData->mapFileName << " is not installed\n";
@@ -17422,7 +17422,7 @@ bool GameApplication::applyRulesetOptions(const RulesetOptions &options, std::st
             {{"ruleset", m_gameDataLoader.activeRuleset().name}});
         return false;
     }
-    // A party of one may become a solo run (devdocs/solo_action/README.md, "Converting a game"); a solo run stays one.
+    // A party of one may become a solo run (docs/solo_action/README.md, "Converting a game"); a solo run stays one.
     const bool becomesSolo = options.soloRun && !current.options.soloRun;
     // The party in play is the scene's own copy while a map is loaded; the session keeps its own.
     std::optional<Party> &sessionParty = m_gameSession.partyState();
@@ -19093,7 +19093,7 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
 
     IGameplayWorldRuntime *pWorldRuntime = m_gameSession.activeWorldRuntime();
 
-    // Placed ambient sounds play only while a map runs (devdocs/AMBIENT_SOUNDS.md).
+    // Placed ambient sounds play only while a map runs (docs/AMBIENT_SOUNDS.md).
     if (pWorldRuntime == nullptr || m_pMapSceneRuntime == nullptr || !selectedMap)
     {
         m_worldAmbientSounds.stopAll(m_gameAudioSystem);

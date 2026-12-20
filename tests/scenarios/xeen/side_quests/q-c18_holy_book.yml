@@ -2,7 +2,7 @@
 # Rivercity) lost the book in the Troll Forest; it lies in the snow beside a torn pack by the troll warren on X5, a
 # ground item since D-90 (c) (A6, X5 2026-11-22; q-c18.book is a map_gives record, event 108 unused). The party travels there and back overland (PLAYBOOK.md §2: outdoors the party may be placed
 # and travel), takes the book and brings it to Tito, who pays. His Spirit teaching then opens (A4's teacher gate).
-# Quest logic: source/quests/q-c18.yml; X5 events: devdocs/xeen/briefs/x5/L4/sketch.yml (thing:holy_book).
+# Quest logic: source/quests/q-c18.yml; X5 events: docs/xeen/briefs/x5/L4/sketch.yml (thing:holy_book).
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-c18_holy_book.yml --scenario-no-color
 id: xeen.side_quests.q-c18
 title: "Xeen Q-C18: the Holy Book of Elvenkind back to Tito"

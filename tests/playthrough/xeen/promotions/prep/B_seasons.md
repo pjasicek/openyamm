@@ -9,7 +9,7 @@ Autumn Druid's "The turning year": later members, unpaid).
   (-12210, 5154, 1376) facing north (A5's X4 playtest); a one-person residence opens her talk. Scarab: started 112200.
 - The eyrie: thing:xd26_eyrie (X4 event 118), placed at (-9216, 11208, 1824) facing north (x4/DOORS.md); arrival in
   XD-26 at (1344, -1000, 0).
-- XD-26 route: A7's `devdocs/xeen/briefs/xd26/L4/playtest.yml` without its optional loops (ledge_w, the hidden ledge,
+- XD-26 route: A7's `docs/xeen/briefs/xd26/L4/playtest.yml` without its optional loops (ledge_w, the hidden ledge,
   the strongboxes): shaft floor, ladder `ledge_low`, the low ledge west, the rock ramp to z 1024, the bridge east to
   (2500, 1536), the fence's door (event 1, door 5), the winch (event 13: hoist_winched 110880, door 5 closed = hoist
   down), the hoist (event 16) up to z 1536, ladder `roost`, the great nest (event 9, hook q-c10.scarab: 12312,

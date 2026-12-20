@@ -1,16 +1,16 @@
-// INDOOR_TRANSLUCENT: a translucent face (devdocs/INDOOR_TRANSLUCENT_FACES.md), alpha-blended after the opaque
+// INDOOR_TRANSLUCENT: a translucent face (docs/INDOOR_TRANSLUCENT_FACES.md), alpha-blended after the opaque
 // scene: its lit colour times the tint, at the texture's alpha times the opacity.
-// INDOOR_BAKED: a face of a map with baked lighting (devdocs/INDOOR_BAKED_LIGHTING.md) takes its static light from
+// INDOOR_BAKED: a face of a map with baked lighting (docs/INDOOR_BAKED_LIGHTING.md) takes its static light from
 // its lightmap page instead of the vertex bake and room ambient; the dynamic lights add on top as before.
-// INDOOR_FOG: a map with scene fog (devdocs/INDOOR_FOG.md): the finished colour fades into the fog colour between two
+// INDOOR_FOG: a map with scene fog (docs/INDOOR_FOG.md): the finished colour fades into the fog colour between two
 // distances from the eye; sky faces stay clear. Only those maps load these programs. u_indoorFogMode selects MM9's
 // fog (scene `model: lithtech`): the distance is the view depth, and the texture and the light fade separately.
-// u_indoorDaylight: the scene daylight (devdocs/INDOOR_OPEN_SKY.md), taken by the faces whose v_faceInfo.z is 1
+// u_indoorDaylight: the scene daylight (docs/INDOOR_OPEN_SKY.md), taken by the faces whose v_faceInfo.z is 1
 // (a face in a sector open to the sky); zero on every other map, where it adds nothing. A lightmapped face takes it
 // from its lightmap's daylight page instead (INDOOR_BAKED, u_indoorBakedDaylight).
 // v_gradientU, v_gradientV: the face's texture gradients for surface materials (SURFACE_MATERIALS,
 // surface_material.sh); the vertex shaders always pass them, and bgfx links only matching varyings.
-// INDOOR_TERRAIN: the terrain faces of an open-air BLV (IndoorTerrainMaterials, devdocs/INDOOR_OPEN_SKY.md "Terrain"):
+// INDOOR_TERRAIN: the terrain faces of an open-air BLV (IndoorTerrainMaterials, docs/INDOOR_OPEN_SKY.md "Terrain"):
 // blended library ground materials (terrain_material_layers.sh) by world position instead of the face texture, lit
 // with the smooth ground normal the vertices carry in a_tangent (v_gradientU); v_texcoord0 = (steepness, meadow).
 // INDOOR_DEPTH_ONLY: the terrain's depth pre-pass, which writes no colour.
@@ -35,7 +35,7 @@ SAMPLER2D(s_texColor, 0);
 #if INDOOR_BAKED
 // RGBM4 lighting in the renderer's units (the texture colour's multiplier).
 SAMPLER2D(s_texLightmap, 1);
-// A version 2 bake's daylight share of the same page (devdocs/INDOOR_BAKED_LIGHTING.md "Daylight pages").
+// A version 2 bake's daylight share of the same page (docs/INDOOR_BAKED_LIGHTING.md "Daylight pages").
 SAMPLER2D(s_texDaylightmap, 2);
 // [0].rgb: the bake's ambient level, w = 1 when s_texDaylightmap holds the page's daylight; [1].rgb, [2].rgb: the
 // scales of its ambient and sun shares this hour (1 at noon) on faces open to the sky (indoorBakedDaylightScale).
@@ -64,7 +64,7 @@ uniform vec4 u_fogColor;
 uniform vec4 u_fogDistances;
 // x = 1: the distance is the view depth; y = 1: the light fades into u_indoorFogLight.rgb apart from the texture.
 // u_skyFog (sky_common.sh): zero (flat fog, unchanged) except with an open sky's outdoor view
-// (devdocs/INDOOR_OPEN_SKY.md "Outdoor view"), where the sky's haze and its colour in each direction are added as on
+// (docs/INDOOR_OPEN_SKY.md "Outdoor view"), where the sky's haze and its colour in each direction are added as on
 // an outdoor map's faces.
 uniform vec4 u_indoorFogMode;
 uniform vec4 u_indoorFogLight;
@@ -81,7 +81,7 @@ float indoorFaceFacing(vec3 normal, vec3 toLight)
 }
 
 // The vertex bake of the static lights: rgb, of which 1 - a is the open air's lights' share (MM9's lights over its
-// regions, devdocs/INDOOR_OPEN_SKY.md "Daylight"), which follows the hour; a is 1 on every other map.
+// regions, docs/INDOOR_OPEN_SKY.md "Daylight"), which follows the hour; a is 1 on every other map.
 vec3 indoorVertexLight(vec4 color)
 {
     return color.rgb * (1.0 - (1.0 - color.a) * (1.0 - u_indoorDaylight[0].w));
@@ -354,7 +354,7 @@ void main()
     vec4 textureColor = texture2D(s_texColor, texcoord);
 
     // A face of the scene's `opaque_faces`: its texture's alpha is no cut-out (MM9's window glass without its
-    // Translucent flag, devdocs/INDOOR_TRANSLUCENT_FACES.md).
+    // Translucent flag, docs/INDOOR_TRANSLUCENT_FACES.md).
     if (faceFlags > 1.5)
     {
         textureColor.a = 1.0;

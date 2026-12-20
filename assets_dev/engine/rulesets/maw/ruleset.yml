@@ -1,4 +1,4 @@
-# The MAW ruleset (devdocs/maw/HANDOFF.md): behaviour of MAW commit ef23ee17, reimplemented for OpenYAMM.
+# The MAW ruleset (docs/maw/HANDOFF.md): behaviour of MAW commit ef23ee17, reimplemented for OpenYAMM.
 # Tables below engine/data_tables/ are changed by the patches listed under `tables` (RulesetDefinition.h describes the
 # override and replace formats); the engine tables themselves stay the Standard ruleset.
 id: maw
@@ -16,7 +16,7 @@ credits:
   - With thanks to GrayFace and Rodril
 contentSchemaVersion: 1
 # The worlds MAW plays in: its four continents, Jadame, Antagarich, Enroth and Chedian (MM9: the user, 2026-11-09;
-# devdocs/maw/MM9_SUPPORT.md), and the World of Xeen, its fifth (both faces; devdocs/maw/XEEN_SUPPORT.md). A world left
+# docs/maw/MM9_SUPPORT.md), and the World of Xeen, its fifth (both faces; docs/maw/XEEN_SUPPORT.md). A world left
 # out here is greyed out at a new game and has no dimension door portal.
 worlds: [mm6, mm7, mm8, mm9, xeen, hesper]
 # The player's guide, linked from the Rules panel and the journal's Progress tab.
@@ -35,7 +35,7 @@ options:
   defaultDifficulty: maw
   progressions: [free, horizontal]
   defaultProgression: free
-  # Phase 9 (devdocs/maw/PHASE9_SCOPE.md): the modes are offered while their rules are completed. MAW's randomizer is
+  # Phase 9 (docs/maw/PHASE9_SCOPE.md): the modes are offered while their rules are completed. MAW's randomizer is
   # not ported (DEVIATIONS 138).
   challengeModes: [none, doom, road_to_insanity, beyond_madness, austerity]
   randomizer: false
@@ -44,8 +44,8 @@ options:
 skillNames:
   Learning: Ascension
 # The new-game Rules panel. Monster HP and damage are relative to MAW for a level-100 party
-# (devdocs/maw/data/difficulty.yml relative_to_maw.level_100); groups are monster group sizes, loot the rarity weight
-# bonus. Normal uses MAW's otherwise unreachable difficulty index 2 (devdocs/maw/DEVIATIONS.md item 1).
+# (docs/maw/data/difficulty.yml relative_to_maw.level_100); groups are monster group sizes, loot the rarity weight
+# bonus. Normal uses MAW's otherwise unreachable difficulty index 2 (docs/maw/DEVIATIONS.md item 1).
 rulesPanel:
   title: MAW Rules
   subtitle: Might and Magic rebalance
@@ -185,7 +185,7 @@ tables:
   # descriptions; free class selection at creation; what each potion does (potion_effects.yml); the crafting
   # materials' rows (1041-1070), the top reagents' power (MAW's 30, gray 45) and the
   # potions' descriptions.
-  # The blaster ladders (devdocs/hotn/CLASSES.md "Keeping a found blaster up to date"): MAW's own rows, their bases in
+  # The blaster ladders (docs/hotn/CLASSES.md "Keeping a found blaster up to date"): MAW's own rows, their bases in
   # data/items.yml; never sold (NoShop); the Emerald of Power climbs them.
   - table: items.txt
     mode: override
@@ -257,7 +257,7 @@ tables:
     append: content/quests_maw.txt
     keyColumn: 0
     headerRow: 0
-  # MAW's own monster names (map content, devdocs/maw/MAPS_CONTENT.md): the Naga Empress (d18), the Temple of Baa's
+  # MAW's own monster names (map content, docs/maw/MAPS_CONTENT.md): the Naga Empress (d18), the Temple of Baa's
   # clergy (d04) and the Goblin King and his Lieutenant (7d29, 7out02).
   - table: english/place_mon.txt
     mode: override
@@ -299,7 +299,7 @@ tables:
     table: data_tables/new_game_continents.yml
     mode: replace
     path: worlds/xeen/new_game_continents.yml
-  # Xeen's Seers (devdocs/maw/XEEN_SUPPORT.md section 7): the skill reset (10010, 10011) and Dimensional Maps (10040)
+  # Xeen's Seers (docs/maw/XEEN_SUPPORT.md section 7): the skill reset (10010, 10011) and Dimensional Maps (10040)
   # on Zephyra, Castle Burlock's Court Magician (X4, npc 4312), and Madame Oorla in Castleview (D1, npc 4921), in
   # their free topic slots 2-4 (Global_maw.lua's DimensionMapsSlots names slot 4).
   - world: xeen

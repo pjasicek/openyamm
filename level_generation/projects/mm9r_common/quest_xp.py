@@ -1,4 +1,4 @@
-"""The MM9 quest XP caps for the rework converters (devdocs/mm9_rework/BALANCE_PLAN.md section 3.1).
+"""The MM9 quest XP caps for the rework converters (docs/mm9_rework/BALANCE_PLAN.md section 3.1).
 
 Every experience award a rework converter writes goes through `balanced_experience` (or `experience_lua` /
 `experience_note` for the Lua text), which looks the original MM9 amount up in

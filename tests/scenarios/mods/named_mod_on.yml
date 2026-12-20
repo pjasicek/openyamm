@@ -1,4 +1,4 @@
-# Named mods (devdocs/NAMED_MODS.md): the fixture's mods folder (fixtures/mods, copied into the run's folder) lists
+# Named mods (docs/NAMED_MODS.md): the fixture's mods folder (fixtures/mods, copied into the run's folder) lists
 # g3_goblinwatch, g3_clash and g3_missing in enabled.yml. g3_goblinwatch mounts: its map_stats.txt cell renames
 # Goblinwatch and its script overlay adds event 990. g3_clash declares monster ids inside MM9's range and is refused;
 # g3_missing is not installed. The console switch writes the copy's enabled.yml for the next start.

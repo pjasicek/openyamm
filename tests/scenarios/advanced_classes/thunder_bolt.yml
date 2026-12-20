@@ -1,4 +1,4 @@
-# Thunder Bolt under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Jarl's Runes page: Thunder Bolt
+# Thunder Bolt under Standard (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Jarl's Runes page: Thunder Bolt
 # replaces Fire Rune"): the Expert Runes ability. 10 Runic Power (15 before phase 7), cooldown 6 s; a hammer thrown
 # at one hostile monster within 1536 (none there: refused, nothing paid); it strikes for (100 + s) % of a blow and
 # stuns 1 s, with its launch (47204) and impact (47207) sounds. Its order is skipped while the attack's target is out

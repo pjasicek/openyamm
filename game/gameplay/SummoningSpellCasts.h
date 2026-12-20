@@ -14,7 +14,7 @@ class MonsterTable;
 class Party;
 
 // A cast of one of the Summoning school's spells beyond the two summons (Ward Ally 145 to Greater Summoning 154;
-// devdocs/plans/SUMMONER_IMPLEMENTATION.md phase 3): what PartySpellSystem::castSpell gives it. The numbers are
+// docs/plans/SUMMONER_IMPLEMENTATION.md phase 3): what PartySpellSystem::castSpell gives it. The numbers are
 // SummoningSpellRules.h's; the pets are the party's records (Party::summonedPets) and their bodies the world's.
 struct SummoningSpellCast
 {

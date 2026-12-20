@@ -1,7 +1,7 @@
 """Paired real-map views for the materials beyond Emerald Island, including underwater Shoals."""
 import argparse,json,subprocess,sys
 from common import *
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_odm_file
 
 def main():

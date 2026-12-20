@@ -11,7 +11,7 @@
 namespace OpenYAMM::Game
 {
 // The ground of an open-air BLV's terrain faces (scene `terrain`) as a smooth surface for its blended materials
-// (devdocs/INDOOR_OPEN_SKY.md "Terrain"). MM9 lit each polygon flat; here a point's normal averages the terrain
+// (docs/INDOOR_OPEN_SKY.md "Terrain"). MM9 lit each polygon flat; here a point's normal averages the terrain
 // triangles around it with a falloff over a fixed reach, so it is the same on both sides of every edge and the
 // shading runs on across them, except where two faces meet at a crease sharper than the limit (a cliff's foot).
 class IndoorTerrainSurface

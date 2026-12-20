@@ -20,8 +20,8 @@
 #include <string>
 #include <vector>
 
-// The mod registry's Browse tab (RG3 of devdocs/plans/modding_finish/FINISH_PLAN.md, design in
-// devdocs/plans/MOD_REGISTRY.md): the signed index, its parsing, the download rules, compatibility, sorting, and an
+// The mod registry's Browse tab (RG3 of docs/plans/modding_finish/FINISH_PLAN.md, design in
+// docs/plans/MOD_REGISTRY.md): the signed index, its parsing, the download rules, compatibility, sorting, and an
 // install from the local fixture registry in tests/fixtures/mod_registry (written by its make_fixture.py).
 namespace
 {

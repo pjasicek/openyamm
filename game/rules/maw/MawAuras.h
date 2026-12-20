@@ -8,7 +8,7 @@ namespace OpenYAMM::Game
 struct Character;
 struct CharacterSkill;
 
-// MAW's buff rework (devdocs/maw/CLASSES_SPELLS_SPEC.md §3, data/buff_auras.yml): buff spells are party-wide auras
+// MAW's buff rework (docs/maw/CLASSES_SPELLS_SPEC.md §3, data/buff_auras.yml): buff spells are party-wide auras
 // toggled by their caster, who reserves part of the mana pool while holding them. Pure.
 
 struct MawAura

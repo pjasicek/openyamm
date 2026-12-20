@@ -147,7 +147,7 @@ public:
     const SkyPresetLibrary *skyPresetLibrary() const;
     // Terrain square for the Enhanced map-edge fog and the sea past it, for the current camera height.
     SkySurroundings skySurroundings() const;
-    // What the map's mist takes of the hour's and the weather's ambient light, 1 at a clear noon (devdocs/MIST.md).
+    // What the map's mist takes of the hour's and the weather's ambient light, 1 at a clear noon (docs/MIST.md).
     std::array<float, 3> mistLight() const;
     // Baked sun/sky light colours (u_bakedLighting), hue-tinted by the Enhanced sky when it is active.
     std::array<std::array<float, 4>, 2> bakedLightingColors(
@@ -362,7 +362,7 @@ private:
         std::vector<bgfx::TextureHandle> frameTextureHandles;
         int32_t arrayIndex = -1;
         uint16_t arrayLayer = 0;
-        // Surface material maps of a single-frame texture (devdocs/SURFACE_MATERIALS_PLAN.md): a layer of the size
+        // Surface material maps of a single-frame texture (docs/SURFACE_MATERIALS_PLAN.md): a layer of the size
         // array's material arrays (-1: none), or 2D textures beside a 2D frame.
         int32_t materialLayer = -1;
         bgfx::TextureHandle materialNormal = BGFX_INVALID_HANDLE;

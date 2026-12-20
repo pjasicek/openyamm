@@ -114,7 +114,7 @@ public:
     const std::vector<QuestHandIn> *questHandIns(uint16_t eventId) const;
 
 private:
-    // A title, hint or target name of an event in the interface language (devdocs/LOCALIZATION.md): a mod's event
+    // A title, hint or target name of an event in the interface language (docs/LOCALIZATION.md): a mod's event
     // through the mod's own catalogue.
     std::string localizedText(uint16_t eventId, const std::string &english) const;
     static bool populateMetadataFromLua(

@@ -439,7 +439,7 @@ skip_user_portals: [TrapDoorPortal, WGPortal2]
 ladders:
   Ladder7: {facing_lt: [0, -1], surface_lt: -1147, top_exit_lt: [-880, -904, -1027]}   # the pit's north wall: off onto the rim behind
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

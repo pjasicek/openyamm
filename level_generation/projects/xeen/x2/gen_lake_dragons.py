@@ -21,7 +21,7 @@ sys.argv = sys.argv[:1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen  # noqa: E402
 
-L4 = R / 'devdocs/xeen/briefs/x2/L4'
+L4 = R / 'docs/xeen/briefs/x2/L4'
 LOCK = yaml.safe_load(open(L4 / 'ids.lock.yml'))
 EV = dict(LOCK.get('events', {}))
 DRAGON = 11640

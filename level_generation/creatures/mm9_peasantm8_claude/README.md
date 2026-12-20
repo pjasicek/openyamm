@@ -3,7 +3,7 @@
 MM9 `PEASANTM8.abc` + `PEASANTM8A.dtx`, the only `MONSTERS.txt` row naming it: **55 Shopkeeper** "Peasant Human2 MaleC B"
 (NPCbase.scr, PeasantMale library). DAT class `ShopkeeperHuman2MaleB`, 30 placements (Arslegard, Drangheim, Frosgard,
 Guberland, Lindisfarne, Sturmford, Thjorgard and Thronheim cities, one in Guberland). Skins `PEASANTM8B/C.dtx` exist but no
-row uses them: not built. Batch: `devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md` (shared-mesh variants; no new body). Owner
+row uses them: not built. Batch: `docs/mm9_rework/overnight/VARIANTS_BRIEF.md` (shared-mesh variants; no new body). Owner
 peasantm8-agent. Progress, master hashes and Meshy receipts: `creature_3d_progress.json`.
 
 **Same mesh as ForadDarre.** `meshcmp.py peasantm8:foraddarre` (re-run): head p90 1.0 cm (max 1.5), torso 0.8 (max 3.4 at the

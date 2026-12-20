@@ -77,7 +77,7 @@ constexpr uint32_t ThrowingDaggerProjectileObjectId = 307;
 constexpr uint32_t ThrowingAxeProjectileObjectId = 309;
 constexpr uint32_t BlasterProjectileObjectId = 555;
 
-// A pet order heard as it is given (devdocs/plans/SUMMONER_IMPLEMENTATION.md phase 6): the interface's tick, Recall's
+// A pet order heard as it is given (docs/plans/SUMMONER_IMPLEMENTATION.md phase 6): the interface's tick, Recall's
 // own call, and for Attack the first living pet's own attack cry (its monster's), where it stands. A refused order
 // (no pets, no target, Recall cooling down) makes no sound beyond its status line.
 void acknowledgePetCommand(
@@ -1175,7 +1175,7 @@ std::optional<std::string> soloPressOrderSpell(GameplayScreenRuntime &runtime, G
     return GameplayActionController::attackOrderSpell(config, targetActorIndex);
 }
 
-// A solo run's talent blow (devdocs/solo_action/TALENTS.md): a set target, a share of the damage, an extra blow without
+// A solo run's talent blow (docs/solo_action/TALENTS.md): a set target, a share of the damage, an extra blow without
 // sound or recovery, a shot.
 std::vector<size_t> collectTalentTargets(IGameplayWorldRuntime &world, const GameplayPartyAttackFrameInput &attackInput,
     float reach, float arcDegrees, size_t maxCount);
@@ -3316,7 +3316,7 @@ GameplayInteractionController::updateWorldInteractionFrame(
     };
 
     // A solo dragon whose target is out of claw reach breathes at once, as a party dragon does: no swing and no
-    // inhale (devdocs/solo_action/DRAGON.md). Battle orders casting a spell now show that cast instead, as below.
+    // inhale (docs/solo_action/DRAGON.md). Battle orders casting a spell now show that cast instead, as below.
     const auto soloDragonBreathesNow = [&]() -> bool
     {
         const Party *pParty = pWorldRuntime != nullptr ? pWorldRuntime->party() : nullptr;
@@ -3475,7 +3475,7 @@ GameplayInteractionController::updateWorldInteractionFrame(
         viewModel.blowDirection.reset();
     }
 
-    // A solo run's talent from the action bar (devdocs/solo_action/TALENTS.md).
+    // A solo run's talent from the action bar (docs/solo_action/TALENTS.md).
     if (overlayInteractionState.soloTalentRequested)
     {
         const uint32_t talentIndex = *overlayInteractionState.soloTalentRequested;

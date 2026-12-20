@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MU-3 plan drawing and MU-4 blockout views for D2 Sprite Forest and Ogre Pass (A6, phase 3), from its studio brief.
 
-    d2_render.py        # reads devdocs/xeen/briefs/d2/L1/{plan,sketch,project}.yml
+    d2_render.py        # reads docs/xeen/briefs/d2/L1/{plan,sketch,project}.yml
 
 Writes into phase3/d2/: colour.png (the land the plan implies, for the drawings only), plan_d2.svg (+ plan_d2.png),
 blockout_<view>.png (Codex's composition reference). Reuses phase2/plan_render.py (its SVG plan) without editing it;

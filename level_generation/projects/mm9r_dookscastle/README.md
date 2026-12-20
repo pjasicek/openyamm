@@ -39,7 +39,7 @@ python3 level_generation/projects/mm9r_common/dungeon/sheet.py <project>/review/
   at -1504 (ClearWater0), the rope bridges -1406 to -1148.
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): unchanged: the lake (`ClearWater0`, SurfaceAlpha 0.9 x Ocean4, no alpha) is a
+  docs/INDOOR_TRANSLUCENT_FACES.md)): unchanged: the lake (`ClearWater0`, SurfaceAlpha 0.9 x Ocean4, no alpha) is a
   wading face with no bed built under it, so it stays opaque.
 - DAT: 4368 source polygons (PhysicsBSP and the world objects), 4208 merged; 125 faces dropped as having no air in
   front: the outside of the castle and the caves (56), the tops of the bridges' iron rods in the cavern roof (59,

@@ -2,8 +2,8 @@
 
 Co-op checks over a real network between this PC and a second one. The scripts here start one game on each, drive
 both with menu-input tours and bring the results back. The design is in
-[the architecture](../../devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md); what is still open is in
-[the open items](../../devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md).
+[the architecture](../../docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md); what is still open is in
+[the open items](../../docs/plans/MULTIPLAYER_OPEN_ITEMS.md).
 
 ## The second PC
 

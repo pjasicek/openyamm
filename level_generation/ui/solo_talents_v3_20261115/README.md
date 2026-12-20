@@ -2,8 +2,8 @@
 
 Design only: a bigger talent tree for the MAW solo run, its point budget, what every node does, and how the result
 stands against a party of five. Asked for by the user after the solo simulation was fixed
-([direction](../../../devdocs/solo_action/POWER_CURVE_DIRECTION.md) §7,
-[curve results](../../../devdocs/maw/solo_sim/CURVE_RESULTS.md)). Nothing here is in the game.
+([direction](../../../docs/solo_action/POWER_CURVE_DIRECTION.md) §7,
+[curve results](../../../docs/maw/solo_sim/CURVE_RESULTS.md)). Nothing here is in the game.
 
 Viewer (every mockup live, its notes and captures): `viewer.html`, published privately at
 <https://claude.ai/artifact/BAHdNVgqL1aTPqvLiD4fFs>. Republish it with the files of this folder (the three

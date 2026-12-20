@@ -1,4 +1,4 @@
-# Content mods (format 2, devdocs/NAMED_MODS.md): fixtures/content_mods turns on fc_cellar (a new map row and the town
+# Content mods (format 2, docs/NAMED_MODS.md): fixtures/content_mods turns on fc_cellar (a new map row and the town
 # renamed in map_stats) and fc_warden (placed name 162, expected to be "Placeholder", which only Standard holds: MAW's
 # own patch names it "162"). Both play under Standard. A save of the MAW ruleset is refused before its ruleset switch
 # tears down the game in progress, twice in a row and after a world switch; a save made without one of the mods is

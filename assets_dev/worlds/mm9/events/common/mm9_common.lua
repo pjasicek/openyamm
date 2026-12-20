@@ -1,7 +1,7 @@
 MM9 = MM9 or {}
 MM9.ItemIds = MM9.ItemIds or {}
 
--- MM9's promotion quests on our MMerge class lines (devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And Classes",
+-- MM9's promotion quests on our MMerge class lines (docs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And Classes",
 -- the user's decision 2026-11-05): each quest promotes the lines of its theme, a first-tier quest a base class to its
 -- first promotion, a second-tier one a first promotion to its second; MM9 is a wildcard world (every line, Jadame's
 -- racial classes too). Keys: canonical class names (ClassSkillTable, compared case- and space-blind).
@@ -239,7 +239,7 @@ function MM9.actorAlive(actorIndex)
 end
 
 -- MM9's object lifecycle for script messages (Trigger <object>, <message>; a DAT object's TargetName/MessageName, its
--- death and damage triggers), devdocs/mm9_rework/scr_audit/README.md "Implicit engine semantics": a dead or dying AI
+-- death and damage triggers), docs/mm9_rework/scr_audit/README.md "Implicit engine semantics": a dead or dying AI
 -- drops every message (object.lto 0x10019e90; only RESURRECT reaches one waiting for resurrection, which the rework
 -- does not have), and so does a removed object; a destroyed destructible keeps its script and takes every message.
 -- `actorIndex` is the receiver's map actor (nil for a receiver that is no actor: the message is delivered). A dropped
@@ -264,7 +264,7 @@ function MM9.setActorPosition(actorIndex, sourceX, sourceY, sourceZ)
     evt.SetMapActorPosition(actorIndex, sourceX * scale, sourceZ * scale, sourceY * scale)
 end
 
--- MM9's DoClientFX <actor>, <effect> (devdocs/mm9_rework/scr_audit/client_fx.md): the MM9 effect (an mm9:* world
+-- MM9's DoClientFX <actor>, <effect> (docs/mm9_rework/scr_audit/client_fx.md): the MM9 effect (an mm9:* world
 -- effect) where the map actor stands, `up` units above its feet (the dots' hands at the chest). A spawned creature
 -- takes its effect through evt.SummonMonstersById's `effect`.
 function MM9.clientFx(actorIndex, effect, scale, up)
@@ -347,7 +347,7 @@ function MM9.givePromotion(rawPromotion, rawCharacter)
 end
 
 -- MM9's bonus props: the use handlers of object.lto's WellMMIX, Cauldron, Cookpot and Clover classes (Rizin,
--- devdocs/mm9_rework/MM9_BONUS_PROPS_RE.md), placed by the converter's shared rule (dungeon/objects.py bonus_lines).
+-- docs/mm9_rework/MM9_BONUS_PROPS_RE.md), placed by the converter's shared rule (dungeon/objects.py bonus_lines).
 -- `index` is the prop's DAT index: its uses are kept in map variables. MM9 gives the selected character what is not
 -- the party's; here the current member. MM9's timed bonuses (BonusSeconds) become the MM6-MM8 temporary event bonuses,
 -- which last until the party rests.

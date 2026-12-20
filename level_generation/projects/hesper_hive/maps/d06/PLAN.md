@@ -44,7 +44,7 @@ the ceiling.
 | `nerve` | `hh_skin` | band 64 `hh_chitgir` | `hh_fleshfl` | `hh_fleshwl` | `hh_iris` / `hh_chitgir` |
 | `membrane` | `hh_skin` | none | `hh_fleshfl` | `hh_fleshcm` | `hh_iris` / `hh_chitgir` |
 
-Mist (scene `mist`, devdocs/MIST.md): a green acid volume over the Salivary Gland's pool and the Stomach's bile
+Mist (scene `mist`, docs/MIST.md): a green acid volume over the Salivary Gland's pool and the Stomach's bile
 (top 96 over it), a faint maroon ground mist in the Lung.
 
 K2's paintings (`concept/kreegfall_art/d06/`) set the mix: polished triangle-tiled chitin walkways (`hh_chitfl`)

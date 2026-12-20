@@ -16,7 +16,7 @@ parser.add_argument('--version',default='terrain_v2')
 parser.add_argument('--source',action='store_true',help='Inspect authored tile arrays before compiling; no native claim.')
 args=parser.parse_args()
 OUT=PROJECT/'review'/args.version
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_odm_file
 
 

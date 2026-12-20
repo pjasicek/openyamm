@@ -3,7 +3,7 @@
 MM9 `PEASANTM4.abc` + `PEASANTM4A.dtx`, the only `MONSTERS.txt` row naming it: **49 Prisoner** "Peasant Human1 MaleD A"
 (NPCbase.scr, PeasantMale library). DAT class `PrisonerHumanMaleA`, 7 placements (Drangheim, Drangheim Prison, Sturmford City:
 NPC90.scr = Ivsar, DrangheimPrisoner.scr). Skin `PEASANTM4B.dtx` exists but no row uses it: not built. Batch:
-`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md` (shared-mesh variants). Owner m45-agent. Receipts: `creature_3d_progress.json`.
+`docs/mm9_rework/overnight/VARIANTS_BRIEF.md` (shared-mesh variants). Owner m45-agent. Receipts: `creature_3d_progress.json`.
 
 **Route: variant on PeasantM8 (= Forad's approved body), torso reshaped.** `mm9_meshcmp.py peasantm4:peasantm8,foraddarre,...`
 (re-run): M4 has PeasantM8's and Forad's exact skeleton binds (bind diff 0.00 cm; PeasantM1/M2/M3/Markel differ by 18-19 cm).

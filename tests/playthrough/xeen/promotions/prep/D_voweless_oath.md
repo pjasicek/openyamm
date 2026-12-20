@@ -20,7 +20,7 @@ edge (desert road) -> D5 arrival about (20992, -8192). Each edge: `walk_to ... e
 - D5 door: thing:bosco_door, event 85 (`evt.MoveToMap(2048, 0, 0, 1024, ..., "xeen_dd25.blv")`), the party placed
   on the terrace at (-410, 9062, 2688) facing west; `click(85)`.
 - Arrival (2048, 0, 0); the arrival line once (117680).
-- Route (A8's `devdocs/xeen/briefs/dd25/L4/playtest.yml`): (1600, 0) -> (1280, 600) -> (1280, 1100) -> (128, 1100) ->
+- Route (A8's `docs/xeen/briefs/dd25/L4/playtest.yml`): (1600, 0) -> (1280, 600) -> (1280, 1100) -> (128, 1100) ->
   (128, 500) -> (-800, 400) -> (-1600, 0, 64) -> (-1820, 0, 128), throne hall leaves `open_door(12, 1)` (doors 1, 2)
   -> (-2400, 0, 128) -> (-3250, 0, 224) -> (-3380, -288, 224); the King's Hall event 8 opens Bosco (5401).
 - Bosco, topic "Chalice": first "Here is the key to their tower ... Chlc" (sets started 113340, key 113341, autonote

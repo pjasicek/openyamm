@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- The New World Computing hideout opens up to MAW difficulty, or to a party whose first hero has reached level 255
 -- (§3.1); Doom and the modes after it close it for good (Maps/outb3.lua:56-67).

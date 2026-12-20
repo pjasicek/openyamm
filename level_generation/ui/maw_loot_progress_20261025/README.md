@@ -1,6 +1,6 @@
 # Loot filter and progress: study, 25 October 2026
 
-Browser study for two of MAW's H.6 pieces ([GAPS](../../../devdocs/maw/GAPS.md) H.6, §11 D.16: "each with its own
+Browser study for two of MAW's H.6 pieces ([GAPS](../../../docs/maw/GAPS.md) H.6, §11 D.16: "each with its own
 study"). Potion quick-slots have their own study (`maw_potion_radial_20261025/`). Nothing here is wired into the
 game.
 

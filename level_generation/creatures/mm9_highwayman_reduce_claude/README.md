@@ -1,6 +1,6 @@
 # MM9 Highwayman (`mm9_highwayman`, Cutpurse / Burglar / Bandit) reduction: candidate m4 r57 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 28 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:highwayman` (owner highwayman-reduce-20261104).
 Source: the installed `assets_source/worlds/mm9/models/mm9_highwayman.glb` (sha256 1923e3d405f8, identical to
 `../mm9_highwayman_claude/export/mm9_highwayman.glb`), copied to `before/` (the rollback source). No Meshy, no credits, no

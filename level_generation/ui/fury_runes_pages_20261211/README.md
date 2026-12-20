@@ -2,8 +2,8 @@
 
 The Barbarian's Fury page (Cleave, Second Wind, Frenzy; spell rows 155-157) and the Jarl's Runes page (Thunder Rune,
 Thunder Bolt, Thunderclap; 158-160; Thunder Bolt replaced Fire Rune, see below) of the advanced_classes layer, advanced classes phase 6a
-([plan](../../../devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md); design in
-[CLASSES.md](../../../devdocs/hotn/CLASSES.md), "The Fury page" and "The Runes page"). Phase 3 had installed copies
+([plan](../../../docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md); design in
+[CLASSES.md](../../../docs/hotn/CLASSES.md), "The Fury page" and "The Runes page"). Phase 3 had installed copies
 of Summoning's and Arcane's art (the Runes page showed Summoning's wolves under an "ARCANE" banner); this study paints
 both pages and their left-column tabs the way [the Summoning page](../summoning_school_20261211/README.md) and
 [the Summoning tab](../spellbook_left_tabs_20261211/README.md) were made. Review page and captures:
@@ -63,7 +63,7 @@ as Summoning's spells do.
 
 In a MAW solo run the Fury page shows **Terrify** (spell 161, Novice) in Cleave's slot and **Whirlwind** (162,
 Master) in Frenzy's slot; Second Wind and the page `sbfu000` stay (it bakes only the medallion and its banner, nothing
-slot-specific). Design: [plan](../../../devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md), "The Barbarian's solo
+slot-specific). Design: [plan](../../../docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md), "The Barbarian's solo
 page". Terrify: the medallion's barbarian roaring, axe and sword held low, a dark red shockwave ring on the ground, a
 goblin, a ratman and a wolf fleeing. Whirlwind: the same barbarian spinning, axe and sword out at waist height,
 red and ash-grey trails circling him, two goblins and a ratman struck away.
@@ -92,7 +92,7 @@ Which picture a slot shows is the game's choice.
 
 ## Runes page: Thunder Bolt replaces Fire Rune (2026-12-11)
 
-Design: [plan](../../../devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md), "The Jarl's Runes page: Thunder Bolt
+Design: [plan](../../../docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md), "The Jarl's Runes page: Thunder Bolt
 replaces Fire Rune". The page now reads Thunder Rune (Novice, under the medallion), Thunder Bolt (Expert, right page
 top), Thunderclap (Master, right page bottom); Fire Rune's masters and raw takes stay as the record.
 

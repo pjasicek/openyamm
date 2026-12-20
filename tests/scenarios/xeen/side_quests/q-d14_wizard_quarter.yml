@@ -7,8 +7,8 @@
 # the HQ, the court and the gate (DD-19 event 23). Astra: Xenoc and Morgana (done 113281, autonote 4541, 10,000 XP per
 # member, the Rogue a Spy); again, her thanks. Xenoc (actor 49) and Morgana (actor 30) are killed through the damage
 # path (the party is immortal), their escorts by clear_hostiles. The Guild of Night opens.
-# Routes: devdocs/xeen/briefs/d3/L4/playtest.yml (Astra's door, the gate, the quarter's houses),
-# devdocs/xeen/briefs/dd19/L4/playtest.yml (the walk), playtest_exit.yml (the gate). Quest logic: source/quests/q-d14.yml.
+# Routes: docs/xeen/briefs/d3/L4/playtest.yml (Astra's door, the gate, the quarter's houses),
+# docs/xeen/briefs/dd19/L4/playtest.yml (the walk), playtest_exit.yml (the gate). Quest logic: source/quests/q-d14.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d14_wizard_quarter.yml --scenario-no-color
 id: xeen.side_quests.q-d14
 title: "Xeen Q-D14: Astra's wizard quarter; Xenoc and Morgana defeated, the Rogue a Spy"

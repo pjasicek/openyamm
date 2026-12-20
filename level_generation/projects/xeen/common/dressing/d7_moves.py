@@ -1,6 +1,6 @@
 import pathlib
 """A7, D-7: dressing moves on XD-01, XD-02, XD-04, XD-05 (props off the walking lines and against walls)."""
-B = str(pathlib.Path(__file__).resolve().parents[5]) + '/devdocs/xeen/briefs/'
+B = str(pathlib.Path(__file__).resolve().parents[5]) + '/docs/xeen/briefs/'
 def move(key, ident, old, new, f='objects.yml'):
     p = B + key + '/L4/' + f
     s = open(p).read()

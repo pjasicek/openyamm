@@ -5,7 +5,7 @@ import os, re, tempfile
 from pathlib import Path
 A = Path('assets_dev/worlds/mm9/models/actors.yml')
 BLOCK = '''# >>> mm9_ghost_claude
-# MM9 Ghost family (level_generation/creatures/mm9_ghost_claude): see-through by user decision (devdocs/mm9_rework/PLAN.md): four blended primitives (body, two arms, head) on the original GHOST.abc
+# MM9 Ghost family (level_generation/creatures/mm9_ghost_claude): see-through by user decision (docs/mm9_rework/PLAN.md): four blended primitives (body, two arms, head) on the original GHOST.abc
 # skeleton, MM9's own clips. The head is a separate piece that flies free of the body, as in MM9. Rows: Shadow L33 (GHOST1), Apparition L44 (GHOST2), Specter L55 (GHOST3). Scale 180 = 100 x MONSTERS.txt
 # Scale 1.8. Events = MM9 clip events: Rattack 0.400 s (HattackAir1), RangeAttack 0.292 s (RAttack1, right hand leads). MM9 has no death clip: Death is authored (a whirl up to nothing), Dead is empty.
 - descriptor: MM9 Ghost A

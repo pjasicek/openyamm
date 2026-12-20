@@ -7,8 +7,8 @@ are the hireling study's revision 2 renders, `../mm9_hirelings_20261106/images/R
 
 The user asked for MM9's formations (2026-11-06): a button under the minimap, MM9 world only, opening a formation
 builder, a 3 × 3 grid onto which the members are dragged. MM9's own screen and rules are in
-`devdocs/mm9/MM9_HIRELINGS.md` section 10 (art `INTERFACESCREENS/FORMATION/`, `PARTYORDERCOORDS.txt`); the
-implementation is phase 10 of `devdocs/mm9/MM9_HIRELINGS_PLAN.md`.
+`docs/mm9/MM9_HIRELINGS.md` section 10 (art `INTERFACESCREENS/FORMATION/`, `PARTYORDERCOORDS.txt`); the
+implementation is phase 10 of `docs/mm9/MM9_HIRELINGS_PLAN.md`.
 
 - **Panel:** the basebar's Obsidian panel (the same frame pieces and stone), centred, the game dimmed behind it; title
   "Party Formation"; Fondamento for the title, the rank names and the Cancel / Accept buttons

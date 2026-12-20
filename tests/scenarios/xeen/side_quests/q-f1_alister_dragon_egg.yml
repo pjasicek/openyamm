@@ -12,7 +12,7 @@
 # party: IN FI NI TY), the Mind of the Dragon's ball (Intellect under 60: the burn), the first Dragon Power Crystal
 # (3,000 to the clicking member once), the Eye of the Dragon: a wrong answer ("Die fools!"), then "Infinity": done
 # 114021, 8,000 XP each, the Elder Staff 12505.
-# Routes: devdocs/xeen/briefs/x7/L4/playtest.yml (the crag, the gate), devdocs/xeen/briefs/fd04/L4/rooms.yml (the
+# Routes: docs/xeen/briefs/x7/L4/playtest.yml (the crag, the gate), docs/xeen/briefs/fd04/L4/rooms.yml (the
 # floors, ramps and openings; the walk is the monsters' path map's), objects.yml (the things), playtest_alister.yml;
 # tests/scenarios/xeen/hooks_x9_dragon_clouds.yml (X9's things). Quest logic: source/quests/q-f1.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-f1_alister_dragon_egg.yml --scenario-no-color

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-26 Olympus Sewer's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd26/<level>.
+"""Writes DD-26 Olympus Sewer's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd26/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act6_graphs/dd26.graph.yml with decider D-65,
+L1: plan.yml (the graph docs/xeen/mockups/act6_graphs/dd26.graph.yml with decider D-65,
 mockups/act6_a8_decisions.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml, wiring.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd26'
+BR = R / 'docs/xeen/briefs/dd26'
 
 
 class D(yaml.SafeDumper):
@@ -57,7 +57,7 @@ NOTES_PROJECT = (
     "Unlimited, A4's house 4815, npc 5614), four drains with the note's pieces TR, IB, BL, ES, and the tribble door "
     "(a typed password, TRIBBLES or TRIBBLE) into the offering vault. Side quest Q-D28 Cyrano's Tribble (A3: the sale "
     "at 25,000 gold, D-65 Q58). Size S (MAPS.md section 0, D-65): 6-15 sectors, 7-20 M units squared, doors 3-8, "
-    "levels 55-62, party 56-60, treasure 6, music 44. Graph devdocs/xeen/mockups/act6_graphs/dd26.graph.yml with "
+    "levels 55-62, party 56-60, treasure 6, music 44. Graph docs/xeen/mockups/act6_graphs/dd26.graph.yml with "
     "decider D-65 (mockups/act6_a8_decisions.md, which wins): Lesser Water Elemental 11625 55 x16 and Water Elemental "
     "11710 62 x4, kill XP 75,056 for the party, 18.76k per member; walkways at least 256 wide and ceilings at least "
     "320 over them for the Water Elemental's body (radius 100, 202 high; D-65 change 3); every door, grate, drain and "
@@ -218,7 +218,7 @@ def plan(level):
             {'kind': 'walk-in house door (a residence)', 'count': 1},
         ],
         'totals': {'chests': 2, 'doors': 4, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act6_graphs/dd26.graph.yml; D-65 (mockups/act6_a8_decisions.md) wins where they differ: the scroll on the stair's wall (change 1), the tribble door's prompt with no message before it (change 2), walkways >= 256 and ceilings >= 320 for the Water Elemental (change 3), Cyrano a residence in towns/dd26.yml (4815/5614, change 4). Doors: the den's plank pair, the spillway's and the outfall's grates, the tribble door's bronze pair (4; the graph's fifth, a vault grille behind the bronze pair, is left out: the pair alone keeps the vault). The channels sunk 128 slope up at their ends; the cistern's basin sinks 256.",
+        'notes': "Graph: docs/xeen/mockups/act6_graphs/dd26.graph.yml; D-65 (mockups/act6_a8_decisions.md) wins where they differ: the scroll on the stair's wall (change 1), the tribble door's prompt with no message before it (change 2), walkways >= 256 and ceilings >= 320 for the Water Elemental (change 3), Cyrano a residence in towns/dd26.yml (4815/5614, change 4). Doors: the den's plank pair, the spillway's and the outfall's grates, the tribble door's bronze pair (4; the graph's fifth, a vault grille behind the bronze pair, is left out: the pair alone keeps the vault). The channels sunk 128 slope up at their ends; the cistern's basin sinks 256.",
     }
 
 

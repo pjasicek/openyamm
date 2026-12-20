@@ -6,7 +6,7 @@
 # north ledge (a ground item since D-90, picked up); out by the front door (event 35). Luna in her grove (actor
 # 32): Statuettes three times (each statuette back on the altar: 3,000 experience each and an item), then The altar
 # (done; nobody to promote, the party's classes kept); the later topic The altar's light (T2-LATER) is not offered.
-# Quest logic: source/quests/q-d20.yml. Routes: main 63 (edges, DD-05 L1), devdocs/xeen/briefs/d1/L4/playtest.yml.
+# Quest logic: source/quests/q-d20.yml. Routes: main 63 (edges, DD-05 L1), docs/xeen/briefs/d1/L4/playtest.yml.
 #   python3 tests/playthrough/xeen/promotions/run.py 85
 id: xeen.promotions.85_luna_statuettes
 title: "Xeen promotions 85: Luna's Statuettes (Q-D20), nobody promoted"

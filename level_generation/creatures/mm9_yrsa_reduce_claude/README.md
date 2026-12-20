@@ -1,7 +1,7 @@
 # Yrsa the Troll (`mm9_yrsa.glb`) reduction: kept (no useful gain), 2026-11-05
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact;
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact;
 uniques reduced on the user's "do all", 2026-11-05), ledger row 68 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease
 `mm9reduce:yrsa` (owner yrsa-reduce-20261105, released at the end); the creature's own `mm9:yrsa` lease was free. Source: the
 installed `assets_source/worlds/mm9/models/mm9_yrsa.glb` (sha256 5f601016b26f, = `../mm9_yrsa_claude/v2/export/mm9_yrsa.glb`),

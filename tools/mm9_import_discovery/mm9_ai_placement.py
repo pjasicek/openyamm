@@ -1,7 +1,7 @@
 """The MM9 AI settings of a placed actor (the scene actor's `mm9_ai` map), from its DAT object's properties and its
 placement script (`ScriptName` / `ScriptParams`). Shared by the MM9 map converters: the BLV builds
 (level_generation/projects/mm9r_common/dungeon/content.py `Content.actor`) and the ODM transcoder
-(transcode_mm9_dat_to_odm.py). Field reference: devdocs/mm9_rework/monster_ai/PROFILE.md.
+(transcode_mm9_dat_to_odm.py). Field reference: docs/mm9_rework/monster_ai/PROFILE.md.
 
 Distances are written in our units (LithTech units x 2.56); points in the map's native frame (the caller's `native`).
 Sources: the placed-object properties (MM9_AI_DATA_AND_SCRIPTS.md section 1, MM9_AI_NATIVE_RE.md sections 5, 9, 11)
@@ -190,7 +190,7 @@ def townsperson_walks(placement: dict) -> bool:
     (NPCBase.inc BaseWanderStartup: an aimless walk, meeting and chatting with other townsfolk, or its marker path)
     with no script of its own. A scripted one waits for its script (Sturmford City's Hatlati walks only on
     NPC48.scr's Wander message; Frosgard City's NPC181-199.scr walkers) and one MM9 gives no wander stands
-    (devdocs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md sections 2.2-2.3). placement: the actor's mm9_ai."""
+    (docs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md sections 2.2-2.3). placement: the actor's mm9_ai."""
     return placement.get('wander') in ('aimless', 'path') and not placement.get('script')
 
 

@@ -1,4 +1,4 @@
-// An overlay project's scene things (view.overlay, devdocs/map_studio/S6_PLAN.md item O) for the Overlay panel: what
+// An overlay project's scene things (view.overlay, docs/map_studio/S6_PLAN.md item O) for the Overlay panel: what
 // the project does to the base map's pulsing lights, ambient sounds, destructibles, water volumes, spawn points and
 // ladders (and the monsters and floor items it adds, S8a),
 // grouped as the panel lists them (the project's own changes first, the base map's untouched things counted).

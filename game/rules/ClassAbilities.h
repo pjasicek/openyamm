@@ -18,7 +18,7 @@ class ItemTable;
 class SkillRules;
 enum class SkillMastery;
 
-// The class ability pages (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 3; devdocs/hotn/CLASSES.md "The Runes
+// The class ability pages (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 3; docs/hotn/CLASSES.md "The Runes
 // page", "The Fury page"): the Barbarian's Fury (Cleave, Second Wind, Frenzy; in a MAW solo run Terrify, Second Wind,
 // Whirlwind) and the Jarl's Runes (Thunder Rune, Thunder Bolt, Thunderclap). Each is a spell row (155-162, SpellIds.h)
 // known from its skill's mastery alone (SpellSchool.h masteryKnownSpell), cast through the shared spell path

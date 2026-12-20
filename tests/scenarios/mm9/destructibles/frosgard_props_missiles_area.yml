@@ -1,5 +1,5 @@
 # Missiles strike destructible props, and area impacts damage every standing destructible in their radius
-# (devdocs/INDOOR_DESTRUCTIBLES.md). On Frosgard City an event Fire Bolt at the powder barrel (DestructableProp0,
+# (docs/INDOOR_DESTRUCTIBLES.md). On Frosgard City an event Fire Bolt at the powder barrel (DestructableProp0,
 # destructible 607) breaks it (before: the bolt flew through it); an event Fireball bursting on the floor beside
 # DestructableProp1 (45) breaks it by its blast without touching it, and one bursting between the two breakable
 # walls DestructableBrush12/13 (7, 8) breaks both.

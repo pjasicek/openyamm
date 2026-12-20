@@ -1,4 +1,4 @@
-// S8a (devdocs/map_studio/S8_PLAN.md): overlay projects that write what the game's G1, G2 and G5 read: ladders in a
+// S8a (docs/map_studio/S8_PLAN.md): overlay projects that write what the game's G1, G2 and G5 read: ladders in a
 // scene overlay (the base list with changes, removals and additions), monsters and floor items appended after the base
 // map's (their actor numbers following the base scene's), and cinematics overlays merged by name.
 #include "doctest/doctest.h"

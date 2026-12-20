@@ -123,7 +123,7 @@ Sheets (viewer shots unless noted): `review/sheet_mm9_vs_ours.png` (MM9 is a Ble
 
 ## Dropped-clip pass, 2026-10-31 (run 2, 0 credits)
 
-`scripts/roles_clan_extra.json`: DeadStatic (`static_die1`) and Dead2 (`static_die2`), MM9's static corpse poses as 1 s holds, through finger_keys, half_keys, skirt_keys (two-key clips not eased) and a floor ground-loop, grafted onto the installed export with `claude_shared/graft_clips.py`. Bound `dead_static`, `dead2` (also on MM9 110 Town Guard). Hands 0.4 cm, sword 0, shield 0.5 cm, floor 0. Numbers, strips: `review/clips_restore/`; summary `devdocs/mm9_rework/overnight/status/clips_groupA.md`.
+`scripts/roles_clan_extra.json`: DeadStatic (`static_die1`) and Dead2 (`static_die2`), MM9's static corpse poses as 1 s holds, through finger_keys, half_keys, skirt_keys (two-key clips not eased) and a floor ground-loop, grafted onto the installed export with `claude_shared/graft_clips.py`. Bound `dead_static`, `dead2` (also on MM9 110 Town Guard). Hands 0.4 cm, sword 0, shield 0.5 cm, floor 0. Numbers, strips: `review/clips_restore/`; summary `docs/mm9_rework/overnight/status/clips_groupA.md`.
 
 User artistic acceptance: "clan soldier - good" (2026-10-31)
 

@@ -150,7 +150,7 @@ Kept by lane E's worker (PLAN.md rule 20). Newest first in each section.
   direct sun 0.53, the same after a save and a load and after a refill (800 days away; the map variable reset, both
   stay broken, no event ran again); the thin pane never shaded the land (0.53 beside it); the box ran its event on each
   of two walks in. Bake log: `LAND SHADE GROUP [2] 5 faces`, `THIN DESTRUCTIBLE FACES 5`.
-  - Not done: a guest (a two-game scenario; CO-228 in `devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md`, the co-op lane's);
+  - Not done: a guest (a two-game scenario; CO-228 in `docs/plans/MULTIPLAYER_OPEN_ITEMS.md`, the co-op lane's);
     the inspect title on the deck (the scene carries it, Studio's test checks it, part 1's runtime case shows it; no
     desktop capture on the deck).
 - **W-9 part 3, Map Studio (for lane O): PUBLISHED 2026-12-05 19:10** (`oymap` `5551d0c8...`).
@@ -224,7 +224,7 @@ Kept by lane E's worker (PLAN.md rule 20). Newest first in each section.
     indoors), `thin` (read by the bake, part 4). Blows, missiles and blasts break it (the existing outdoor path); it
     stays broken over a save and a load and **over a refill** (outdoor destructible state is now kept through a
     refill; no shipped scene has outdoor destructibles). An outdoor scene overlay may carry `destructibles` and
-    `trigger_volumes` (each replaces the base scene's). Doc: `devdocs/INDOOR_DESTRUCTIBLES.md` "Outdoor maps".
+    `trigger_volumes` (each replaces the base scene's). Doc: `docs/INDOOR_DESTRUCTIBLES.md` "Outdoor maps".
   - **W-9 part 2 (free once published):** classic maps take `trigger_volumes`; a new output
     `{action: event, event: <map event>}` (no target) runs the event each time the party walks in.
     `OutdoorWorldRuntime::partyInsideTriggerVolume` is the one test of "the party is inside" (for CO-111).
@@ -236,7 +236,7 @@ Kept by lane E's worker (PLAN.md rule 20). Newest first in each section.
     variable reset, the sign did not, its event did not run again), the volume ran its event on each walk in
     (log `output/kore/E/engine_runs/w9_outdoor_destructible.1796490956.log`).
   - Not done: a fixture deck built by Studio (part 3), the bake (part 4), a two-game scenario; a guest's debris
-    outdoors is CO-228 in `devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md`.
+    outdoors is CO-228 in `docs/plans/MULTIPLAYER_OPEN_ITEMS.md`.
   - **`evt.SetMapActorHp` outdoors** (orchestrator, for lane W): as indoors, the living actor's hit points become hp
     within 1 and its maximum. Runtime `tests/MonsterModifierWorldTests.cpp` "outdoors evt.SetMapActorHp sets ...";
     lane W's `kore/tests/w1_mister_fight_out.yml` passes with this binary on the Kore root
@@ -722,7 +722,7 @@ Kept by lane E's worker (PLAN.md rule 20). Newest first in each section.
   `game/maps/SaveGame.cpp` (version 207), `game/content/ContentManifest.{h,cpp}`, `game/data/GameDataLoader.{h,cpp}`,
   `game/app/GameApplication.cpp`, `game/tables/MonsterModifiers.{h,cpp}`, `game/tables/MonsterShields.{h,cpp}`,
   `game/gameplay/GameplayActorModifiers.{h,cpp}`, `game/gameplay/GameplayMonsterSpawn.h`,
-  `game/indoor/IndoorWorldRuntime.{h,cpp}`, `game/outdoor/OutdoorWorldRuntime.{h,cpp}`, `devdocs/MONSTER_MODIFIERS.md`;
+  `game/indoor/IndoorWorldRuntime.{h,cpp}`, `game/outdoor/OutdoorWorldRuntime.{h,cpp}`, `docs/MONSTER_MODIFIERS.md`;
   Studio `openyamm-studio/core/OutdoorGround.cpp`, `schema/sketch.schema.json`, `README.md`; tests
   `tests/HouseDialogueRegressionTests.cpp`, `EventScriptingTests.cpp`, `CinematicRuntimeTests.cpp`,
   `ContentManifestTests.cpp`, `MonsterModifierTests.cpp`, `MonsterModifierWorldTests.cpp`, `EnergyShieldTests.cpp`,
@@ -736,8 +736,8 @@ Kept by lane E's worker (PLAN.md rule 20). Newest first in each section.
   `game/outdoor/OutdoorGameView.cpp`, `game/app/GameApplication.cpp` (outdoor refill: destructibles; both refills:
   kept chests), `game/events/EventRuntime.{h,cpp}` (`voiceQueueBusy`, `evt.VoiceQueueBusy`),
   `game/gameplay/VoiceLineQueue.{h,cpp}`, `game/gameplay/GameplayScreenRuntime.cpp`, `game/maps/MapItemSourceData.h`,
-  `game/maps/MapItemSourceYml.cpp`, `tools/l10n.py`, `devdocs/INDOOR_DESTRUCTIBLES.md`,
-  `devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md` (CO-228); Studio `schema/objects.schema.json`, `core/IndoorLowering.{h,cpp}`,
+  `game/maps/MapItemSourceYml.cpp`, `tools/l10n.py`, `docs/INDOOR_DESTRUCTIBLES.md`,
+  `docs/plans/MULTIPLAYER_OPEN_ITEMS.md` (CO-228); Studio `schema/objects.schema.json`, `core/IndoorLowering.{h,cpp}`,
   `core/IndoorBuild.cpp`, `core/EventFlow.cpp`, `schema/rpc/contract/expected/tool_methods.json`, `README.md`; tests
   `tests/WebOfWorldsTests.cpp`, `tests/MonsterModifierWorldTests.cpp`, `tests/OutdoorClassicMechanismTests.cpp`,
   `tests/VoiceLineQueueTests.cpp`, `tests/MapItemSourceTests.cpp`, `openyamm-studio/tests/CoreTests.cpp`; lane E's own
@@ -753,7 +753,7 @@ Kept by lane E's worker (PLAN.md rule 20). Newest first in each section.
   (flake `clouds`), `game/gameplay/ActorBehaviorRuntime.{h,cpp}`, `game/indoor/IndoorWorldRuntime.cpp`,
   `game/outdoor/OutdoorWorldRuntime.cpp` (E-3), `game/render/SkyPresets.{h,cpp}`, `game/render/SkyState.cpp`
   (`moon_phase`); engine data `assets_dev/engine/behaviors/behavior.lua` (the handler name `onChargeEnd`, written by
-  rename); docs `devdocs/MONSTER_MODIFIERS.md`, `devdocs/ACTOR_SCRIPTING_INVESTIGATION.md`; tests
+  rename); docs `docs/MONSTER_MODIFIERS.md`, `docs/ACTOR_SCRIPTING_INVESTIGATION.md`; tests
   `tests/WeatherModelTests.cpp`, `tests/ActorBehaviorRuntimeTests.cpp`, `tests/MonsterModifierWorldTests.cpp`,
   `tests/SkyStateTests.cpp`; lane E's own `kore/tests/engine/` (w9_deck/, w9_deck.yml, e4_*, k24_*,
   run_engine_scenarios.sh).

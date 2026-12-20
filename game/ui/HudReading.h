@@ -8,7 +8,7 @@ namespace OpenYAMM::Game
 {
 // A fact the HUD shows that is costly to work out (it walks the map's actors or the party's bags) and harmless to
 // show a moment late: worked out again when its subject changes or when the reading is older than its age limit,
-// not on every frame (devdocs/HUD_RENDERING.md, "Facts that are costly to work out").
+// not on every frame (docs/HUD_RENDERING.md, "Facts that are costly to work out").
 //
 // The age limit bounds how old a shown value can be by construction. Nothing has to tell the HUD that the fact
 // changed, so no writer anywhere in the game can forget to.

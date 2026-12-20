@@ -16,7 +16,7 @@
 #include <thread>
 #include <vector>
 
-// The test review of the content mods, second round (devdocs/plans/modding_finish/reviews_astra_2/review_5.md section
+// The test review of the content mods, second round (docs/plans/modding_finish/reviews_astra_2/review_5.md section
 // 3 "Approach", package RT2): the save writer's failed replacements and the map loader's worker before a world switch.
 namespace
 {

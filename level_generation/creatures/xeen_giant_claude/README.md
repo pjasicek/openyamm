@@ -5,7 +5,7 @@ Darkside of Xeen image 22 (`reference/mm4_5_world_of_xeen/unpacked/sprites/dark/
 teeth, a big black beard over the upper chest, a pot belly, grey iron bands on the upper arms, brown leather hand wraps,
 baggy magenta trousers torn below the knees, bare feet, and a bloody iron hook in each fist. Its attack drives the hooks
 down at the party (`att` frames 1-2). Built by agent `xn-giant` for
-[MODEL_REMAKE_PLAN.md](../../../devdocs/xeen/MODEL_REMAKE_PLAN.md) N5 with the
+[MODEL_REMAKE_PLAN.md](../../../docs/xeen/MODEL_REMAKE_PLAN.md) N5 with the
 [humanoid playbook](../CLAUDE_HUMANOID_NPC_PLAYBOOK.md) default route, the sorceress's way (`../xeen_sorc_claude/`, whose
 scripts were copied and adapted). It replaces MM8's cyclops for Giant B/C/E/F. Cyclops A/D stay on MM8's cyclops.
 This is technical completion only: the user has not reviewed it yet. A polish pass the same day tightened the fists

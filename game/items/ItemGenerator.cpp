@@ -40,7 +40,7 @@ bool needsPotionPower(const InventoryItem &item, const ItemTable &itemTable)
     return pItemDefinition != nullptr && pItemDefinition->hasPotionPower && item.standardEnchantPower == 0;
 }
 
-// Weapons, armour and jewellery: the items a shop takes from its world's own pool (devdocs/LOOT_POOL.md).
+// Weapons, armour and jewellery: the items a shop takes from its world's own pool (docs/LOOT_POOL.md).
 // Potions, scrolls, books, reagents, gems and wands come from the merged base in every world.
 bool isPooledEquipment(const ItemDefinition &entry)
 {

@@ -6,7 +6,7 @@
 #   game/render/HeldWeapons.h / .cpp           heldWeaponMatrix, heldSkinTier, heldSkinFile
 #   assets_dev/engine/world_items/held.yml       one row per inventory icon: kind, grip, length (334 rows, measured)
 #   assets_dev/engine/world_items/held_tiers.yml which kinds draw a template, the kinds' own templates, the tier rule
-#   devdocs/solo_action/WEAPONS.md               the record of those decisions
+#   docs/solo_action/WEAPONS.md               the record of those decisions
 # If this file and those sources disagree, those sources are right.
 schema: openyamm.playerBodyWeapons.plan.v1
 status: planned

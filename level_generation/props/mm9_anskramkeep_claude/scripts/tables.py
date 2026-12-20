@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The keep props' decoration variants (one per prop and placement scale) -> work/decorations_plan.json, and the rows
-they need in the MM9 world's decoration contribution (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md), printed (default) or
+they need in the MM9 world's decoration contribution (docs/WORLD_DECORATION_CONTRIBUTIONS.md), printed (default) or
 appended with --apply, in the formats the isle props project's tables.py writes:
   - worlds/mm9/data_tables/decoration_data.txt: one row each, next free numbers of the world range (world.yml idRanges
     decorations 2001-2999; an entity's decoration_list_id is the number minus 1). Collision: MM9 Solid props get radius

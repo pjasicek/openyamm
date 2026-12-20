@@ -43,7 +43,7 @@ struct MonsterModifierInfo
 };
 
 // The modifiers a world's modifiers.yml may give its monsters, with their parameters and defaults
-// (devdocs/MONSTER_MODIFIERS.md).
+// (docs/MONSTER_MODIFIERS.md).
 const std::vector<MonsterModifierInfo> &monsterModifierCatalogue();
 const MonsterModifierInfo *findMonsterModifierInfo(const std::string &name);
 
@@ -251,7 +251,7 @@ struct MissileSpawnModifier
     int maxAlive = 4;
 };
 
-// reposition (an OpenYAMM addition, devdocs/MONSTER_MODIFIERS.md): a monster that holds its place to shoot or cast
+// reposition (an OpenYAMM addition, docs/MONSTER_MODIFIERS.md): a monster that holds its place to shoot or cast
 // (today an MM9 ranged holder) moves to see its target again and steps back from a rush. With its target unseen for
 // lostSightSeconds it asks the world for a spot within leashRadius of its post, from which it sees the target: up to
 // candidates spots on two rings (half and all of searchDistance) around it, nearest first, testing at most
@@ -282,7 +282,7 @@ struct MonsterModifierSet
     bool anchored = false;
     bool indoorMeteorShower = false;
     // boss: a boss (the skull beside its health bar; under Standard rules MAW's crowd-control durations and
-    // diminishing returns, devdocs/MONSTER_MODIFIERS.md).
+    // diminishing returns, docs/MONSTER_MODIFIERS.md).
     bool boss = false;
     std::optional<KitesPartyModifier> kitesParty;
     std::optional<BlinkModifier> blink;
@@ -299,7 +299,7 @@ struct MonsterModifierSet
     std::optional<RepositionModifier> reposition;
     // wander: how far from its place it wanders, over its row's movement type.
     std::optional<float> wanderRadius;
-    // mm9_ai: the MM9 AI profile of an MM9 row (devdocs/mm9_rework/monster_ai/PROFILE.md); generated, data only.
+    // mm9_ai: the MM9 AI profile of an MM9 row (docs/mm9_rework/monster_ai/PROFILE.md); generated, data only.
     std::optional<Mm9AiProfile> mm9Ai;
     // The modifier names in file order (console, logs).
     std::vector<std::string> names;

@@ -24,7 +24,7 @@
 
 using namespace OpenYAMM::Game;
 
-// MAW's challenge modes (devdocs/maw/PHASE9_SCOPE.md), by scope id.
+// MAW's challenge modes (docs/maw/PHASE9_SCOPE.md), by scope id.
 namespace
 {
 MawItemData installedItemData()

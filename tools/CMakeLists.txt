@@ -34,7 +34,7 @@ add_executable(mm9_compile_indoor_source mm9_compile_indoor_source_main.cpp)
 target_link_libraries(mm9_compile_indoor_source PRIVATE openyamm_core_compile)
 
 # MM9 balance probe: engine-built reference parties against each chapter's monster packs
-# (devdocs/mm9_rework/BALANCE_PLAN.md section 4). Read-only.
+# (docs/mm9_rework/BALANCE_PLAN.md section 4). Read-only.
 add_executable(openyamm_balance_probe balance_probe_main.cpp)
 target_include_directories(openyamm_balance_probe PRIVATE
     ${CMAKE_SOURCE_DIR} ${OPENYAMM_BGFX_FETCH_SOURCE_DIR}/3rdparty)

@@ -414,7 +414,7 @@ def slash_recipe(suffix, size, opacity, glow, heavy):
 
 
 # The claw rake: three thinner arcs side by side across the blow (local +Y), each a step behind the one before, as
-# three talons drawn through the contact point. Dragons' claws and bite (devdocs/solo_action/DRAGON.md).
+# three talons drawn through the contact point. Dragons' claws and bite (docs/solo_action/DRAGON.md).
 RAKE_STREAKS = 3
 RAKE_SIZE = 0.62
 RAKE_SPACING = 0.16      # between neighbouring streaks, as a fraction of the arc's logical height

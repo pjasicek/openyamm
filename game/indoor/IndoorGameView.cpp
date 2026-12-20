@@ -2143,7 +2143,7 @@ void IndoorGameView::updateActorInspectOverlayState(int width, int height, const
 
     if (!pick.has_value())
     {
-        // No actor: a map object with an inspect title under the cursor (a Ward Heart, devdocs/INDOOR_DESTRUCTIBLES.md).
+        // No actor: a map object with an inspect title under the cursor (a Ward Heart, docs/INDOOR_DESTRUCTIBLES.md).
         IndoorWorldRuntime &worldRuntime = m_pIndoorSceneRuntime->worldRuntime();
         const GameplayWorldPickRequest pickRequest = worldRuntime.buildWorldPickRequest(
             GameplayWorldPickRequestInput{

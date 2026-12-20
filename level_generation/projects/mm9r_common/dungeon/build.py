@@ -319,7 +319,7 @@ class Build:
     def actor_barriers(self) -> list:
         """MM9's AIBarrier brushes (invisible volumes along ledges, bridges and pits that block only its AI) as faces
         of the room nearest each: invisible and untouchable, listed in the scene's `actor_barriers`, where only the
-        monsters' movement treats them as walls (devdocs/INDOOR_OPEN_SKY.md "Monster barriers"). They stay out of the
+        monsters' movement treats them as walls (docs/INDOOR_OPEN_SKY.md "Monster barriers"). They stay out of the
         air, room and floor passes."""
         barriers = []
         if not self.plan["barriers"]:
@@ -545,7 +545,7 @@ class Build:
             scene["ladders"] = ladders
         scene["loot_containers"] = []
         # MM9 baked its lights with shadows: a light lights no face it stands behind (a house's lights not its outer
-        # walls, where their reach crosses its doorway; devdocs/INDOOR_OPEN_SKY.md "Static lights", 2026-11-04)
+        # walls, where their reach crosses its doorway; docs/INDOOR_OPEN_SKY.md "Static lights", 2026-11-04)
         scene["static_lights"] = {"sides": "front"}
         translucent = self.translucent_faces(doors)
         opaque = self.opaque_faces()
@@ -558,7 +558,7 @@ class Build:
                                for face in group["face_ids"])
         if barrier_faces:
             scene["actor_barriers"] = {"faces": barrier_faces}
-        # MM9's monsters walk off ledges of any height after their target (devdocs/mm9_rework/MM9_MONSTER_JUMP_RE.md);
+        # MM9's monsters walk off ledges of any height after their target (docs/mm9_rework/MM9_MONSTER_JUMP_RE.md);
         # its AIBarrier brushes, above, are what keeps them off the edges its designers meant
         scene["actor_movement"] = {"drops": "follow"}
         # Rooms are 16 LT (41 unit) voxels: a floor, jamb or wall near a doorway may be the room's across it, and the
@@ -578,7 +578,7 @@ class Build:
         model_lighting = self.source.model_lighting()
         if model_lighting:
             scene["model_lighting"] = model_lighting
-        # MM9's breakable walls and props (dungeon/destructibles.py, devdocs/INDOOR_DESTRUCTIBLES.md)
+        # MM9's breakable walls and props (dungeon/destructibles.py, docs/INDOOR_DESTRUCTIBLES.md)
         breakable = destructibles.scene_entries(self, scene)
         if breakable:
             scene["destructibles"] = breakable
@@ -593,13 +593,13 @@ class Build:
             scene["world_items"] = self.content.world_items
             self.stats["world_items"] = len(self.content.world_items)
         perception.scene_faces(self, scene)
-        # MM9's GlowingLights (dungeon/lights.py, devdocs/INDOOR_PULSING_LIGHTS.md)
+        # MM9's GlowingLights (dungeon/lights.py, docs/INDOOR_PULSING_LIGHTS.md)
         pulsing = pulsing_lights(self.source, self.project)
         # and its PerceptionLights, switched by the shared Lua (objects.shared_lines)
         pulsing += self.perception_light_entries
         if pulsing:
             scene["pulsing_lights"] = pulsing
-        # MM9's AmbientSounds (dungeon/ambient.py, devdocs/AMBIENT_SOUNDS.md)
+        # MM9's AmbientSounds (dungeon/ambient.py, docs/AMBIENT_SOUNDS.md)
         sounds = ambient.ambient_sounds(self.source, self.project, self.stats)
         # the fires', torches' and braziers' own sounds (after the map's hooks and objects.place_fires placed them)
         sounds += ambient.fire_sounds(self, self.stats)
@@ -629,7 +629,7 @@ class Build:
             self.stats["opaque_faces"] = len(scene["opaque_faces"])
 
     def opaque_faces(self) -> list[int]:
-        """The scene's `opaque_faces` (devdocs/INDOOR_TRANSLUCENT_FACES.md "Opaque faces"): the compiled faces of the
+        """The scene's `opaque_faces` (docs/INDOOR_TRANSLUCENT_FACES.md "Opaque faces"): the compiled faces of the
         TRIGGER_opaque_ nodes, MM9 surfaces without the Translucent flag whose texture has a graded alpha (rooms.Glass)."""
         groups = yaml.safe_load((self.runtime / f"{self.project.stem}.faces.yml").read_text()) or []
         faces = sorted(face for group in groups if group["source_node"].startswith("TRIGGER_opaque_")
@@ -638,7 +638,7 @@ class Build:
         return faces
 
     def translucent_faces(self, doors: list) -> list[dict]:
-        """The scene's `translucent_faces` (devdocs/INDOOR_TRANSLUCENT_FACES.md): the compiled faces of the static
+        """The scene's `translucent_faces` (docs/INDOOR_TRANSLUCENT_FACES.md): the compiled faces of the static
         glass nodes (faces.yml) and of the movers' glass parts (their doors' faces), one entry per glass kind."""
         faces = defaultdict(list)
         groups = yaml.safe_load((self.runtime / f"{self.project.stem}.faces.yml").read_text()) or []

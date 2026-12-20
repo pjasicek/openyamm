@@ -1,4 +1,4 @@
-// S5b1 exit test 2, the mixed test (S5_BROWSER_EDITOR.md 6.4, F6): an agent-made map (devdocs/xeen/briefs/xd01/L4,
+// S5b1 exit test 2, the mixed test (S5_BROWSER_EDITOR.md 6.4, F6): an agent-made map (docs/xeen/briefs/xd01/L4,
 // copied to a scratch folder) finished by hand in the real app: a room's corner moved with the Select tool, a wall's
 // surface from the Library, two lights, a chest's contents, a light renamed, a decoration deleted. Then an agent
 // works through the core (`oymap call edit.apply`, author agent:mixed): it adds objects and changes one object the
@@ -13,7 +13,7 @@ import { repo, sleep, stampFolder, startRun, studio } from './exit_common.mjs';
 
 const out = process.env.S5_SHOTS ?? join(repo, 'output', 's5b1_shots', 'exit');
 const runRoot = stampFolder('mixed', process.env.S5_RUNS ?? 's5b1');
-const source = join(repo, 'devdocs', 'xeen', 'briefs', 'xd01', 'L4');
+const source = join(repo, 'docs', 'xeen', 'briefs', 'xd01', 'L4');
 const folder = join(runRoot, 'xd01_l4');
 cpSync(source, folder, { recursive: true, filter: (path) => !path.includes('/.oymap') && !path.includes('/build') });
 const run = await startRun({ out, prefix: 'mixed', roots: [runRoot] });

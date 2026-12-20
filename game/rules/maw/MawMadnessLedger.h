@@ -7,7 +7,7 @@
 namespace OpenYAMM::Game
 {
 // Beyond Madness's death count (zzMaw-Monsters.lua:2289-2534, Damage.lua:1567-1573), kept outside the save so loading
-// cannot undo a death (devdocs/maw/PHASE9_SCOPE.md P9.M8, Q4). A monster's hit marks the run pending; it clears five
+// cannot undo a death (docs/maw/PHASE9_SCOPE.md P9.M8, Q4). A monster's hit marks the run pending; it clears five
 // game minutes after the last hit (about 30 game seconds once no enemy is near), on leaving the map and on the party's
 // death, which counts one. A run still pending when a save is loaded counts a death: the player reloaded mid-fight.
 // The ledger is a plain text file, one line per run: "<run id> <deaths> <pending 0|1>".

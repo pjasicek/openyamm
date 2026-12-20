@@ -65,7 +65,7 @@ constexpr float LeashPullDistance = 128.0f;
 // A traverse eases out of its turn: within traverse rate x this of its goal it closes the rest exponentially.
 constexpr float TacticTraverseEaseSeconds = 0.1f;
 // Skirmishers (ActorTacticsFacts::skirmish): MM9's BaseMelee and BaseEvade scripts
-// (devdocs/mm9_rework/MM9_ACTOR_ANIMATION_BLENDING_RE.md); MM9 distances x 2.56.
+// (docs/mm9_rework/MM9_ACTOR_ANIMATION_BLENDING_RE.md); MM9 distances x 2.56.
 // A strafe attack runs 45 degrees off the line to the target, at half speed until the blow lands.
 constexpr float SkirmishStrafeAttackAngleRadians = Pi / 4.0f;
 constexpr float SkirmishStrafeWindupSpeedShare = 0.5f;
@@ -1456,7 +1456,7 @@ float attackAnimationSecondsForAbility(
 }
 
 // Action time left when the attack applies. MM8 applies every attack when its sprite animation has played
-// (re_mm8/ACTOR_ATTACK_TIMING.md); an attack sprite with an authored contact frame applies it as that frame appears
+// (docs/reverse_engineering/ACTOR_ATTACK_TIMING.md); an attack sprite with an authored contact frame applies it as that frame appears
 // and the action runs on to the end of the animation.
 float attackImpactLeadSecondsForAbility(
     const ActorAiFacts &actor,
@@ -7387,7 +7387,7 @@ bool AI_Mm9Chat(ActorAiCommandContext &ai, bool socializes, std::optional<Gamepl
     return false;
 }
 
-// Its routine (Mm9AiRoutine: MM9's scripted work and scenes, devdocs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md
+// Its routine (Mm9AiRoutine: MM9's scripted work and scenes, docs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md
 // section 4 item 9) while it holds no target: its steps in turn, round and round, in place of its wander. A clip step
 // stands without fidgets (MM9's LoopAnim and PlayAnim), a wait stands idle, a walk it cannot make (it may not move, or
 // 40 s pass) is given up. Returns where a walk heads.

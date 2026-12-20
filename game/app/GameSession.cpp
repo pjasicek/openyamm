@@ -239,7 +239,7 @@ GameSession::GameSession()
     m_pStandardRules = std::make_unique<StandardRules>(m_ruleset.options.preferences);
     m_gameplayUiController.bindExternalState(&m_gameplayScreenState.uiState());
     m_turnBasedCombatRuntime.seedRandom(std::random_device{}());
-    // Under the user data root, beside the saves (devdocs/PLAYTHROUGH_STATISTICS_PLAN.md).
+    // Under the user data root, beside the saves (docs/PLAYTHROUGH_STATISTICS_PLAN.md).
     m_playthroughStatistics.setDirectory(std::filesystem::path("saves") / "playthroughs");
 }
 
@@ -3787,7 +3787,7 @@ std::optional<GameSaveData> GameSession::buildSaveData() const
     saveData.playthroughId = m_playthroughStatistics.playthroughId();
     saveData.playthroughTimeline = m_playthroughStatistics.serializedTimeline();
     saveData.playthroughPlayedSeconds = m_playthroughStatistics.timeline().playedSeconds;
-    // The content mods the game is played with (devdocs/NAMED_MODS.md): every save, quick, automatic or a host's
+    // The content mods the game is played with (docs/NAMED_MODS.md): every save, quick, automatic or a host's
     // snapshot, is built here.
     if (m_pDataRepository != nullptr && m_pDataRepository->isBound())
     {

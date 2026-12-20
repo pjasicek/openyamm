@@ -32,7 +32,7 @@ dungeon exits of the maps rebuilt under D-142 (check_arrivals.D142_EXITS; the ot
 the floor); town arrivals 2,000. WARN when an edge arrival or the start has no fight within D-15's 8,192 (not for a
 start that shares its point with a town arrival, D-158), and for every spawn marker whose centre stands within 1,024
 of a road, lane or path's centreline (the sketch's `roads`, D-157; --sketch, default the map's
-devdocs/xeen/briefs/<key>/L4/sketch.yml).
+docs/xeen/briefs/<key>/L4/sketch.yml).
 """
 import json
 import math
@@ -284,7 +284,7 @@ def main():
         for dd, n, w in waived:
             print('    KEPT %6.0f %s (%s)' % (dd, n, w))
     key = stem[5:] if stem.startswith('xeen_') else stem
-    sketch = sketch or ROOT / 'devdocs/xeen/briefs' / key / 'L4/sketch.yml'
+    sketch = sketch or ROOT / 'docs/xeen/briefs' / key / 'L4/sketch.yml'
     if sketch.exists():
         roads = check_arrivals.sketch_roads(str(sketch))
         for s, link, d in check_arrivals.road_setbacks(scene, roads):

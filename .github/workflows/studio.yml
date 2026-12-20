@@ -1,4 +1,4 @@
-# Map Studio (openyamm-studio/, devdocs/map_studio/PLAN.md): builds the studio's core and command line natively and
+# Map Studio (openyamm-studio/, docs/map_studio/PLAN.md): builds the studio's core and command line natively and
 # to WebAssembly, runs its unit tests, builds the slice project with both and requires the same bytes from both.
 # The studio links the shared core (core/: game and engine sources and core/compile/), so a change to those sources
 # runs this too: a failure here after such a change is fixed in the core's source lists (core/CMakeLists.txt), never

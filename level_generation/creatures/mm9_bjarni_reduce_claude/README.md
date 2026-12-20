@@ -1,7 +1,7 @@
 # MM9 Bjarni Thorvaldssen (`mm9_bjarni`, unique NPC, ledger row 78) reduction: candidate b r60 ready for review (2026-11-05; lease released)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio 3; user 2026-11-05 "do all": uniques
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio 3; user 2026-11-05 "do all": uniques
 reduced too, face exact), row 78 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:bjarni` (owner bjarni-reduce-20261105);
 the creature's own `mm9:bjarni` lease was free (empty lock, no lease file). Source: the installed `assets_source/worlds/mm9/models/mm9_bjarni.glb`
 (sha256 e51870d1339e, identical to `../mm9_bjarni_claude/export/mm9_bj.glb`), copied to `before/` (rollback). No Meshy, no credits, no repaint,

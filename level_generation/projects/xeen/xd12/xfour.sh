@@ -4,7 +4,7 @@
 # starts on X2 (installed) and runs without --map.
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/xd12; L=$R/devdocs/xeen/briefs/xd12/L4
+R=$OYR; X=$R/output/studio_cal/xd12; L=$R/docs/xeen/briefs/xd12/L4
 N=${N:-4}; TESTS=${TESTS:-"playtest playtest_b playtest_hostility playtest_way_in playtest_fall"}
 S=$(date +%H%M%S); mkdir -p $X/xrun/four_$S; cd $X/xrun/four_$S
 for n in $(seq 1 $N); do for t in $TESTS; do

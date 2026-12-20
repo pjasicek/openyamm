@@ -1,4 +1,4 @@
-# The multiplayer transport spike (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, slice A).
+# The multiplayer transport spike (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, slice A).
 # A project of its own, not part of the game build:
 #   cmake -S tools/net_spike -B build-netspike -G Ninja && cmake --build build-netspike
 cmake_minimum_required(VERSION 3.24)

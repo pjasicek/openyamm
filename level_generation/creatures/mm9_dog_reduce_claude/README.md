@@ -1,7 +1,7 @@
 # MM9 Dog (`mm9_dog`) reduction: kept (no useful gain), 2026-11-05
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 91 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 91 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:dog` (owner dog-reduce-20261105, released); `mm9:dog` was free.
 Source: the installed `assets_source/worlds/mm9/models/mm9_dog.glb` (sha256 d637b29e125a, identical to
 `../mm9_dog_claude/export/mm9_dog.glb`), copied to `before/`. `../mm9_dog_claude/` was only read. No Meshy, no credits.

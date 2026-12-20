@@ -108,7 +108,7 @@ lich graft has them), dwarf and minotaur proportions. Those come from route B's 
 
 ## Installed skins (2026-12-12)
 
-The [solo arms](../../devdocs/solo_action/README.md#installed-skins-2026-12-12) now use five material variants on
+The [solo arms](../../docs/solo_action/README.md#installed-skins-2026-12-12) now use five material variants on
 the current animated source. The prototype GLBs here are historical. Reinstalling one would lose newer clips.
 Both animation installers run `scripts/apply_arm_skins.py` on the fresh human bake before installation. It takes
 the variants from `assets_source/engine/view_model/arms.glb` and checks that the original UVs still match.

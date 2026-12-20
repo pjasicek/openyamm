@@ -10,7 +10,7 @@
 # You may not pass!", shut), then "tribbles": "Correct! You may pass." (117805), both leaves open; the offering vault's
 # chest. Out by the marble stair (event 10, the entrance window) to D7's grate. No experience (D-65 Q60).
 # D7 is an open-air sky map where the party is placed (segment 75, hooks_d7.yml); DD-26 is walked.
-# Routes: tests/scenarios/xeen/hooks_dd26.yml, devdocs/xeen/briefs/dd26/L4/playtest.yml. Quest logic:
+# Routes: tests/scenarios/xeen/hooks_dd26.yml, docs/xeen/briefs/dd26/L4/playtest.yml. Quest logic:
 # source/quests/q-d28.yml, Xeen.tribbleDoor in events/common/xeen_common.lua.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d28_cyranos_tribble.yml --scenario-no-color
 id: xeen.side_quests.q-d28

@@ -1,4 +1,4 @@
-# Hjordisa the Hag gives back a lost quest item (devdocs/mm9_rework/PLACED_ITEMS_PLAN.md section 4,
+# Hjordisa the Hag gives back a lost quest item (docs/mm9_rework/PLACED_ITEMS_PLAN.md section 4,
 # worlds/mm9/dialogue/lost_items.yml). The party owned Ragnheid's herbs (item 372) and lost them: her first page offers
 # "We've lost something." and gives them back, once. Handed in by a script (MM9.takeItem), they are not lost: she has
 # nothing to give.

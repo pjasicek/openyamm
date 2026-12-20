@@ -12,7 +12,7 @@ enum class QuickItemBottleRule : uint8_t
     Strongest,
 };
 
-// One of a character's quick item slots (the potion radial, devdocs/maw/GAPS.md H.6): a kind of potion or scroll, by
+// One of a character's quick item slots (the potion radial, docs/maw/GAPS.md H.6): a kind of potion or scroll, by
 // item id. Using it takes the first matching item from the character's bags; the slot keeps its kind when none is left.
 struct QuickItemSlot
 {

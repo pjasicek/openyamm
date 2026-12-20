@@ -88,7 +88,7 @@ class Monsters:
     # Engine data the rows borrow --------------------------------------------------------------------------------
 
     def _world_sounds(self):
-        """Sound name -> id from the world's audio/sounds.txt (lane AU's table; devdocs/xeen/AUDIO.md)."""
+        """Sound name -> id from the world's audio/sounds.txt (lane AU's table; docs/xeen/AUDIO.md)."""
         return self._sounds_table(xeenlib.WORLD / 'audio' / 'sounds.txt')
 
     @staticmethod
@@ -609,11 +609,11 @@ def build(ctx):
                                                'relation': relation_name(feud['relation'], f'{SOURCE} feuds')})
     ctx.text('relations.yml',
              '# Each family is a faction (a party hit on one alerts its kin) with its relation to the party. Xeen\n'
-             '# monsters leave each other alone unless source/monsters.yml lists a feud (devdocs/'
+             '# monsters leave each other alone unless source/monsters.yml lists a feud (docs/'
              'ENERGY_SHIELDS_AND_RELATIONS.md).\n' + xeenlib.dump_yaml(relations),
              [f'source/{SOURCE}'])
     ctx.text('modifiers.yml',
-             '# Boss and signature-monster behaviour (devdocs/MONSTER_MODIFIERS.md).\n'
+             '# Boss and signature-monster behaviour (docs/MONSTER_MODIFIERS.md).\n'
              + xeenlib.dump_yaml({'schema': 'openyamm.monsterModifiers.v1',
                                   'monsters': {row_id: entries for row_id, entries in sorted(modifiers.items())}}),
              [f'source/{SOURCE}'])

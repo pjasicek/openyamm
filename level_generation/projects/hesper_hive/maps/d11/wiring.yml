@@ -313,7 +313,7 @@ events:
           strength: 0.5
           seconds: 1
       - text: "The Gatekeeper roars, and the dead gate flickers faster behind him."
-    notes: "TODO(V-W): his row could carry `frenzy: {health_below: 0.5}` (devdocs/MONSTER_MODIFIERS.md) for the haste; monsters.yml is V-W's."
+    notes: "TODO(V-W): his row could carry `frenzy: {health_below: 0.5}` (docs/MONSTER_MODIFIERS.md) for the haste; monsters.yml is V-W's."
   - id: evt:hold
     preset: door
     source: door:hold

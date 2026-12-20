@@ -71,7 +71,7 @@ enum class HouseActionId : uint32_t
     // A tavern's Ledger of Teachers topic (TrainerDirectory.h): its description and the purchase.
     OpenTeacherLedgerMenu,
     BuyTeacherLedger,
-    // A training hall forgets the active member's talents (a MAW solo run's respec, devdocs/solo_action/TALENTS.md).
+    // A training hall forgets the active member's talents (a MAW solo run's respec, docs/solo_action/TALENTS.md).
     TrainingResetTalents,
     // Train the active member every level its experience pays for, one Train per level.
     TrainingTrainActiveMemberToMax,

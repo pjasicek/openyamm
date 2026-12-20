@@ -6,7 +6,7 @@ No other workers. No git operations, no install, no edits in assets_source, asse
 
 ## Read first
 
-Read AGENTS.md, CLAUDE.md, devdocs/agents/ASSET_GENERATION.md and the creature guides CLAUDE_ASTRA_BLENDER_ROUTE.md,
+Read AGENTS.md, CLAUDE.md, docs/agents/ASSET_GENERATION.md and the creature guides CLAUDE_ASTRA_BLENDER_ROUTE.md,
 CLAUDE_HUMANOID_NPC_PLAYBOOK.md (G1–7), CLAUDE_CREATURE_TEXTURES.md and claude_shared/TEXTURE_QUALITY_PASS.md.
 Use ../mm6_pman_astra/ for face, five digits, shoes and head turn fixes, ../mm7_m352_astra/ for the MM9 civilian rig,
 motion, 9-way variants and gates, ../mm6_gua_astra/BRIEF.md for general gates and working rules. Adapt their scripts.

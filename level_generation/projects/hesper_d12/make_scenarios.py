@@ -10,7 +10,7 @@ report = json.loads((P / 'd12_build.json').read_text())
 groups = report['actor_groups']
 # Ssekh's Fang, Mraal's Cleaver and Xith's Sight spawn before the Court Seal.
 court_seal_index = len(json.loads((P / 'runtime/hes_d12.scene.yml').read_text())['initial_state']['sprite_objects']) + 3
-sys.path.insert(0,str(P.parents[2]/'util'))
+sys.path.insert(0,str(P.parents[2]/'tools/mm_export'))
 from map_export import parse_blv_file
 native=parse_blv_file(P/'runtime/hes_d12.blv')['payload']
 

@@ -8,8 +8,8 @@
 # home, m39's topic); out to X4; west off X4's edge to the Desert of the Sphinx (X6), south off X6's edge to Winterkill
 # Tundra (X5); Halon's Workshop (X5 event 43, house 4274): Water clock: the rock for the Widget (12315, Q-C14 done
 # 112282, 12,000 each). Ends on X5 outside the workshop.
-# Routes: segment 85 (the edges, D1's pyramid), 83 (Castle Burlock), devdocs/xeen/briefs/x7/L4/playtest.yml (the
-# causeway), devdocs/xeen/briefs/x5/L4/playtest.yml (Halon's yard), tests/scenarios/xeen/side_quests/
+# Routes: segment 85 (the edges, D1's pyramid), 83 (Castle Burlock), docs/xeen/briefs/x7/L4/playtest.yml (the
+# causeway), docs/xeen/briefs/x5/L4/playtest.yml (Halon's yard), tests/scenarios/xeen/side_quests/
 # q-c14_lava_for_the_clock.yml. Quest logic: source/quests/q-c14.yml, m39.yml (King Burlock's topic).
 #   python3 tests/playthrough/xeen/run.py 96
 id: xeen.playthrough.96_lava_for_the_clock

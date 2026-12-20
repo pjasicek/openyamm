@@ -1,6 +1,6 @@
 # MM9 PeasantM1 (`mm9_peasantm1`, the human townsman) see-through linings: candidate ready for review (2026-11-05)
 
-Brief: [LINING_BRIEF_20261105.md](../../../devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md) (user approval 2026-11-05, PeasantM1 row).
+Brief: [LINING_BRIEF_20261105.md](../../../docs/mm9_rework/overnight/LINING_BRIEF_20261105.md) (user approval 2026-11-05, PeasantM1 row).
 Lease `mm9lining:peasantm1` (owner peasantm1-lining-20261105, released); `mm9:peasantm1` and `mm9reduce:peasantm1` were free. Source: the installed
 (reduced e80, ledger row 89) `assets_source/worlds/mm9/models/mm9_peasantm1.glb`, sha256 cbbe883e31bf (= `../mm9_peasantm1_reduce_claude/export/mm9_peasantm1_e80.glb`),
 copied to `before/` (rollback). No Meshy, no repaint, no new texture. **Not installed.** `../mm9_peasantm1_claude/`, `../mm9_peasantm1_reduce_claude/`,

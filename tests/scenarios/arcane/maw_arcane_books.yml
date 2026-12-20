@@ -1,4 +1,4 @@
-# The Arcane school's foundation under MAW (devdocs/plans/arcane_implementation/PHASE1_FOUNDATION.md): MAW's tables
+# The Arcane school's foundation under MAW (docs/plans/arcane_implementation/PHASE1_FOUNDATION.md): MAW's tables
 # load with the Arcane rows (spells_patch, class_skills_arcane_patch), a Sorcerer and a Shaman learn Magic
 # Arrow from the MM8 book, and an Arcane cast they cannot make (Arcane Missiles with no target, Time Stop without the
 # spell points) is refused cleanly.

@@ -43,7 +43,7 @@ import numpy as np
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'util'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/mm_export'))
 import xeenlib  # noqa: E402
 
 REPO = xeenlib.ROOT
@@ -52,7 +52,7 @@ TOWNS = xeenlib.SOURCE / 'towns'
 DATA = TOWNS / 'villagers.yml'
 SPOTS = TOWNS / 'villagers_spots.yml'
 MAPS = WORLD / 'maps'
-BRIEFS = REPO / 'devdocs' / 'xeen' / 'briefs'
+BRIEFS = REPO / 'docs' / 'xeen' / 'briefs'
 OYMAP = REPO / 'openyamm-studio' / 'build-xeen' / 'oymap'
 
 REACH = 1536          # a settlement: the land within this of one of its house doors (town_feel's TOWN_REACH)

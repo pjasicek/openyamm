@@ -70,7 +70,7 @@ local function quest() MM9.playSound("sounds/events/quest.wav") end
 local function show(a, on) evt.SetMonsterBit(a, ActorAttribute.Invisible, on and 0 or 1) end
 local function reward(key, xp, gold) MM9.giveKey(key); if xp > 0 then MM9.giveExperience(xp) end; if gold > 0 then MM9.giveGold(gold) end; quest() end
 -- GivePromo <class>: every eligible member at once (MM9.promoteParty: the quest -> class-line table; MM9's
--- per-character keys are not used: devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And Classes")
+-- per-character keys are not used: docs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And Classes")
 local function promote(class, first) MM9.promoteParty(class) end
 
 -- MM9's locked doors (Locked 1, MoveDist 0, no key): the 69 linear doors of the facades and upper rooms.

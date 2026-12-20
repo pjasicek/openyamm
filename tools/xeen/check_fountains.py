@@ -82,7 +82,7 @@ def main():
     for path in maps:
         found += check(path, a.assets, ids)
     if not a.maps:
-        for f in sorted(glob.glob(f'{R}/devdocs/xeen/briefs/*/L4/*.yml')):
+        for f in sorted(glob.glob(f'{R}/docs/xeen/briefs/*/L4/*.yml')):
             if os.path.exists(os.path.join(os.path.dirname(f), 'rooms.yml')):
                 continue                                   # a dungeon: read from its BLV above
             text = open(f, encoding='utf-8').read()

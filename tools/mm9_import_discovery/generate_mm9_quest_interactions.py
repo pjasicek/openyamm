@@ -682,7 +682,7 @@ def key_deal_review_text(review: dict[str, Any]) -> str:
         "Each entry is a dialogue on a placed NPC that grants MM9 quest keys the journal does not use, where some key is",
         "tested outside that dialogue and its NPC script: a step of a deal that may deserve a quest marker. Review each",
         "against its dialogue and scripts; author real deals as `key_interactions` in",
-        "`tools/mm9_import_discovery/mm9_quest_interaction_overrides.yml` (devdocs/mm9/MM9_NPC_QUEST_MARKERS_GOAL.md).",
+        "`tools/mm9_import_discovery/mm9_quest_interaction_overrides.yml` (docs/mm9/MM9_NPC_QUEST_MARKERS_GOAL.md).",
         "Literal keys only: keys a script computes are not seen.",
         "",
         f"- Placed dialogues granting non-journal keys: {counts['placed_dialogues_granting_keys']}",
@@ -994,7 +994,7 @@ def main() -> int:
     parser.add_argument(
         "--key-deal-review",
         type=Path,
-        default=Path("devdocs/mm9_rework/MM9_KEY_DEAL_CANDIDATES.md"),
+        default=Path("docs/mm9_rework/MM9_KEY_DEAL_CANDIDATES.md"),
         help="the review list of journal-less key deals (candidates for key_interactions)",
     )
     parser.add_argument("--check", action="store_true")

@@ -1,7 +1,7 @@
 # Class info: traits on Choose Class and the in-game class view, 2026-12-11
 
 The user's request of 2026-12-11 for the advanced classes
-([plan](../../../devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md), "Class info"): show the class traits on party
+([plan](../../../docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md), "Class info"): show the class traits on party
 creation's Choose Class, and show the same view in game to check a character's class again, by holding the right
 button on the character screen's name and class.
 

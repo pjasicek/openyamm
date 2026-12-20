@@ -1,4 +1,4 @@
-# AU's outdoor bed for D4 (devdocs/xeen/AUDIO.md "Outdoor beds", session 3), read by the map's gen.py.
+# AU's outdoor bed for D4 (docs/xeen/AUDIO.md "Outdoor beds", session 3), read by the map's gen.py.
 # Session 13: AU's D-48 regeneration (pan: false on beds), from level_generation/sounds/xeen_20261120/review/beds/d4.yml.
 sounds:
   - {id: sound:bed_snow_1, at: [25, 27], sound: xeen_amb_tundra, radius: 11000, inner_radius: 4500, volume: 0.35, pan: false}

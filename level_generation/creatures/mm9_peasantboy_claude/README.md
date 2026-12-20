@@ -1,6 +1,6 @@
 # MM9 human boy family (PeasantBoy1 / PeasantBoy2 / PeasantBoy1e) — 3D actors, 2026-11-02
 
-Variants batch (`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`): ONE new Meshy body on the full MM9 humanoid route for the
+Variants batch (`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`): ONE new Meshy body on the full MM9 humanoid route for the
 three MM9 boy models, which share one mesh (`meshcmp.py`: Boy1 vs Boy2 body 0.3 cm, head up to 4.0 cm on 5 % of head vertices;
 Boy1 vs Boy1e body identical + the 14-vertex ear piece `Boy_1a`; PEASANTCHILDBOY = Boy1 + `Boy_1a`). Progress, hashes and
 Meshy receipts: `creature_3d_progress.json`. The dwarf boy (PeasantDBoy1, rows 67/68) is a different mesh and not here.

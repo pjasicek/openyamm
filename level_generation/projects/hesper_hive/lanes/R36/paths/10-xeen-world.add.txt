@@ -403,7 +403,7 @@ assets_dev/worlds/xeen/terrain_materials/xeen_d3_weights1.png
 assets_dev/worlds/xeen/terrain_materials/xeen_d4_weights0.png
 assets_dev/worlds/xeen/terrain_materials/xeen_d6_weights0.png
 assets_dev/worlds/xeen/world.yml
-devdocs/maw/XEEN_SUPPORT.md
+docs/maw/XEEN_SUPPORT.md
 tests/playthrough/xeen/19_the_deed.yml
 tests/scenarios/xeen/d2_great_tree_roots_walk.yml
 tests/scenarios/xeen/d3_stalls_sell_their_names.yml

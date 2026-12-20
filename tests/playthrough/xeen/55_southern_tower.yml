@@ -8,7 +8,7 @@
 # "Inner circle" is not asked), the ledger; down the getaway chute and out by the front door. Thaddeus again (Southern
 # Tower: done, 5,000 experience, 1,500 gold). West to Castleview Vale: Ellinger takes five more Energy Disks (M19
 # stage 2), and Castle Kalindra's Cloud Stairs are open: up to the second floor and its upper stair's mist.
-# Routes: devdocs/xeen/briefs/dd06/L4/playtest.yml, playtest_exit.yml; d2/L4/playtest.yml (the tower door, D2 event 20;
+# Routes: docs/xeen/briefs/dd06/L4/playtest.yml, playtest_exit.yml; d2/L4/playtest.yml (the tower door, D2 event 20;
 # the D2-D3 edge); d3/L4/playtest.yml (Thaddeus's hut); dd02/L4/playtest.yml (the lift); dd03/L4/playtest.yml (stage 2).
 # Quest logic: source/quests/q-d19.yml, m19.yml.
 #   python3 tests/playthrough/xeen/run.py 55

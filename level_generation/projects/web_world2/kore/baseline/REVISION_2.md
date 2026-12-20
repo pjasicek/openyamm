@@ -21,14 +21,14 @@ against code and data and name the file that shows a thing).
   drains it; a saw arm; a paddle), its project `level_generation/projects/mm9r_verhoffinruins/` (README: "the busts
   fall through the ceiling", play-test note "3 skeletons just appear"), and `mm9r_ruinedtemple`. Kore's maps are
   Map Studio maps, not MM9 conversions: say for each mechanism how a Studio map does it.
-- **Destructibles**: `devdocs/INDOOR_DESTRUCTIBLES.md` (indoor faces and props with `destroyed_event` and
+- **Destructibles**: `docs/INDOOR_DESTRUCTIBLES.md` (indoor faces and props with `destroyed_event` and
   `damaged_event`, hit points, what stands on a broken face falls; outdoor `OutdoorDestructible` BModels with scene
   `destructibles` and `binding`), `openyamm-studio/README.md` "Destructibles", and how Hesper uses them (Ward Hearts,
   vents, anchor horns, crumbling ledges: `level_generation/projects/hesper_hive/maps/`).
-- **Swimming**: `devdocs/INDOOR_OPEN_SKY.md` "Swimming" (`water_volumes`: swimming, diving, 15 seconds of breath,
-  currents, a volume whose surface follows a mover), `devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`. Check what
+- **Swimming**: `docs/INDOOR_OPEN_SKY.md` "Swimming" (`water_volumes`: swimming, diving, 15 seconds of breath,
+  currents, a volume whose surface follows a mover), `docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`. Check what
   an outdoor map's water can and cannot do.
-- **Open-sky indoor maps**: `devdocs/INDOOR_OPEN_SKY.md` (sky, daylight, terrain, weather, party movement) and
+- **Open-sky indoor maps**: `docs/INDOOR_OPEN_SKY.md` (sky, daylight, terrain, weather, party movement) and
   `level_generation/terrain/MEADOW.md` "Open-air BLVs", for the Rind's new form.
 
 ## Lane W (first)

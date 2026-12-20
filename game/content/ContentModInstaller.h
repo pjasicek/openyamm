@@ -15,7 +15,7 @@
 
 namespace OpenYAMM::Game
 {
-// A mods folder on disk (devdocs/NAMED_MODS.md), shared by the game, its Mods page and Map Studio (`oymap mod
+// A mods folder on disk (docs/NAMED_MODS.md), shared by the game, its Mods page and Map Studio (`oymap mod
 // install`, `mod check`): how a content mod's folder is read, the enabled list, and the installer that brings a mod
 // folder or ZIP into the mods folder. The installer checks everything before anything is published, publishes by
 // renames only and never changes enabled.yml: a new mod stays off, an update keeps its state.

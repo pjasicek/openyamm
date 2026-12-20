@@ -27,7 +27,7 @@ The plan is L1's (planes_design.py with D-58 applied); this file turns it into t
 S's pieces (the statue of Air, the sleeper and couch, the test's pedestal, the basket) are spots by name, blocked (C7:
 no stand-ins).
 
-    python3 level_generation/projects/xeen/p2/gen.py      # writes devdocs/xeen/briefs/p2/L2, L3, L4
+    python3 level_generation/projects/xeen/p2/gen.py      # writes docs/xeen/briefs/p2/L2, L3, L4
 """
 import math
 import os
@@ -46,7 +46,7 @@ sys.path.insert(0, str(ROOT / 'level_generation/projects/xeen/common/planes'))
 import pieces as PC  # noqa: E402
 import spans as SP  # noqa: E402
 
-BRIEF = ROOT / 'devdocs/xeen/briefs/p2'
+BRIEF = ROOT / 'docs/xeen/briefs/p2'
 WORLD = ROOT / 'assets_dev/worlds/xeen'
 PL = PG.Plane('p2')
 D = PL.d
@@ -809,7 +809,7 @@ def objects():
     items[0]['notes'] = "The basket's find: Air Resistance (257)."
     return {
         'format': 1, 'start': start,
-        # AU's plane bed (devdocs/xeen/AUDIO.md session 5, "The lines to paste"; D-48 `pan: false`)
+        # AU's plane bed (docs/xeen/AUDIO.md session 5, "The lines to paste"; D-48 `pan: false`)
         'sounds': [{'id': 'sound:plane_bed', 'room': 'room:air', 'at': [0, 0], 'height': 512, 'sound': 'xeen_amb_plane_air', 'radius': 16000, 'inner_radius': 11000, 'volume': 0.4, 'pan': False}],
         'arrivals': [{'entrance': 'entrance:d7_fall', 'room': 'room:air', 'at': ipt(arr['at']), 'floor_height': 0,
                       'facing': arr['face'], 'notes': "The drop from D7's north-east corner (Xeen.toPlane('air')); "
@@ -944,7 +944,7 @@ def project(level):
             n.pop('arrival_hint', None)
             n['notes'] = n['notes'] + " Sealed until xeen_d7.blv is installed and names entrance:p2_return."
     p['new'] = False
-    p['notes'] = (f"Xeen design brief, level {level}: P2 Plane of Air of Xeen, an open-air BLV (devdocs/"
+    p['notes'] = (f"Xeen design brief, level {level}: P2 Plane of Air of Xeen, an open-air BLV (docs/"
                   "INDOOR_OPEN_SKY.md; X9's and P5's route) built with the studio (profile region): one room of open "
                   "sky (plane_air) with six floating islands, bridges and the Stair of Wind. map_stats 9116 (A2's row), "
                   "music 9, treasure 6; Air rows 11624, 11700-11702; hooks: A3's m38.*_air, planes.storm, "

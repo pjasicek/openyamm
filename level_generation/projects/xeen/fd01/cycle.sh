@@ -1,7 +1,7 @@
 #!/bin/bash
 # DD-26: generate (gen.py), fmt, validate, build to output/studio_cal/fd01/build, install into the scratch root, audit
 # (--reach --solve), record. LEVELS="L1 L2 L3 L4" regenerates the earlier levels too; INSTALL=0 stops after the build.
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; X=$R/output/studio_cal/fd01; B=$R/devdocs/xeen/briefs/fd01
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; X=$R/output/studio_cal/fd01; B=$R/docs/xeen/briefs/fd01
 L=$B/L4; ROOT=${ROOT:-$X/root}
 cd $R
 python3 level_generation/projects/xeen/fd01/gen.py ${LEVELS:-L4} || exit 1

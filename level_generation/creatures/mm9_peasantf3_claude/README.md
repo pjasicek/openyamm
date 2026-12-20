@@ -3,7 +3,7 @@
 MM9 `PEASANTF3.abc` with skins `PeasantF3a` and `PeasantF3b`. `MONSTERS.txt` rows on this model: **40** Shopkeeper "Peasant Human2
 FemaleC A" (F3a; DAT class `ShopkeeperHuman2FemaleA`, 8 objects: NPC181.scr, NPC182.scr, Shopkeeper.scr, retainer.scr, 4 with the row's
 NPCbase.scr) and **35** Prisoner "Peasant Human1 FemaleD A" (F3b; no DAT placement in the rebuilt maps). Built as a shared-mesh variant
-(`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`): the approved PeasantF1 body, rig, weights and clips (`../mm9_peasantf1_claude/`, read
+(`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`): the approved PeasantF1 body, rig, weights and clips (`../mm9_peasantf1_claude/`, read
 only; this project started as a copy of its sources) with F3's veil and braids added and its own paint. Own GLB `mm9_peasantf3.glb`,
 tiers `pf3_a` (row 40) and `pf3_b` (row 35).
 

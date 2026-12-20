@@ -1,4 +1,4 @@
-# The Marksman's damage under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 5; class_weapons.yml
+# The Marksman's damage under Standard (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 5; class_weapons.yml
 # shot_passives): her arrows and her blaster's shots carry Precision and an Elemental infusion to the monster they
 # strike (the world's party missile path: request, flight, impact, status line); no wand fits her hand.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/marksman_passives_standard.yml --scenario-no-color

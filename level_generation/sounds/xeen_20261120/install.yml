@@ -4,7 +4,7 @@
 # tier set at +4..7. Events from 62500, ambience beds from 62800.
 # The range: 62000-63999, not ROADMAP 4's 70000-79999: a monster descriptor's sound columns are 16-bit
 # (game/tables/MonsterTable.h soundSampleIds, attackSoundId), so 70000 would wrap to 4464. Pending the orchestrator's
-# world.yml idRanges.sounds change (devdocs/xeen/AUDIO.md, Requests).
+# world.yml idRanges.sounds change (docs/xeen/AUDIO.md, Requests).
 sounds:
   xeen_toad_attack: 62000
   xeen_toad_death: 62001
@@ -260,7 +260,7 @@ sounds:
   xeen_snakeman_c_death: 62235
   xeen_snakeman_c_wince: 62236
   xeen_snakeman_c_fidget: 62237
-  # session 7 (2026-12-02): the remade models' own sets (devdocs/xeen/AUDIO.md "Session 7")
+  # session 7 (2026-12-02): the remade models' own sets (docs/xeen/AUDIO.md "Session 7")
   xeen_annihilator_attack: 62240
   xeen_annihilator_death: 62241
   xeen_annihilator_wince: 62242

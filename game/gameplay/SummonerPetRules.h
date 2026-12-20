@@ -15,7 +15,7 @@ struct GameplayActorTargetPolicyState;
 // What the party tells a pet's body each frame (SummonerPetRuntime -> IGameplayWorldRuntime::updatePetBody): the
 // party's order, the actor the party sent its pets at, where the summoner stands, where the pet stays, and the
 // distances of pets.yml for the map (indoors or outdoors). The world keeps them on the actor (not saved); the pets'
-// step in both worlds (applySummonerPets) reads them (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: behaviour").
+// step in both worlds (applySummonerPets) reads them (docs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: behaviour").
 struct PetActorOrders
 {
     PetMode mode = PetMode::Defend;

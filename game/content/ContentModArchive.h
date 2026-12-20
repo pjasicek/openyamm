@@ -15,7 +15,7 @@
 
 namespace OpenYAMM::Game
 {
-// The releases saves need (devdocs/NAMED_MODS.md, "Content mods", saves): a save loads only with the content mods it
+// The releases saves need (docs/NAMED_MODS.md, "Content mods", saves): a save loads only with the content mods it
 // was made with, at their versions and bytes, in their order. The installer keeps one earlier folder per mod
 // (.previous); every release some save still names is kept besides in <mods>/.archive/<id>/<version>-<fingerprint
 // prefix>/ when an update, removal or restore pushes it out of .previous, and pruned at the next start once no save

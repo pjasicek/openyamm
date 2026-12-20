@@ -98,7 +98,7 @@ a clip changes nothing in game). Two things must hold:
   default 1.55 x slides its feet while chasing.
 - **The stride suits the game's speeds.** A monster wanders at its `monster_data.txt` speed, pursues at twice that
   and flees at twice that (`PursueMoveSpeedMultiplier`, `FleeMoveSpeedMultiplier`, as the original:
-  `re_mm8/CREATURE_MOVEMENT.md`; pursuit was 1.75 from 2026-10-22 until commit 40b7e8c47, and the stride pass and
+  `docs/reverse_engineering/CREATURE_MOVEMENT.md`; pursuit was 1.75 from 2026-10-22 until commit 40b7e8c47, and the stride pass and
   walk-as-run rule below were measured with it). The audits take a Wimp (AI type, peasants: it only flees) at the
   flight speed. So the walk should suit the wandering speed and the run the chasing one.
 - **MAW's fast melee monsters need a sprint.** Under the MAW ruleset a hostile melee monster faster than 150 moves at

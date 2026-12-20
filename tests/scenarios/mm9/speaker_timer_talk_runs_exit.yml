@@ -1,4 +1,4 @@
-# A talk a map timer opens names its speaker (2026-11-08, devdocs/mm9_rework/MM9_SPEAKERLESS_TALKS.md): Yrsa's
+# A talk a map timer opens names its speaker (2026-11-08, docs/mm9_rework/MM9_SPEAKERLESS_TALKS.md): Yrsa's
 # greeting after the war council (thronheimcity.lua timer 36040, ARG_Yrsa.scr :OnAppear) opened RUDE 1 without her
 # actor, so closing it skipped her exit (50230): no key 185 (quest done) and she stayed in the hall.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/speaker_timer_talk_runs_exit.yml --scenario-no-color

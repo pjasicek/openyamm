@@ -61,7 +61,7 @@ constexpr uint16_t MainViewId = 1;
 constexpr float Pi = 3.14159265358979323846f;
 constexpr float CameraVerticalFovDegrees = 60.0f;
 // Far end of the clustered light grid's depth slices; lights fade out over its last 15 %.
-// Surface materials of bmodel faces (devdocs/SURFACE_MATERIALS_PLAN.md): the distance at which their parallax has
+// Surface materials of bmodel faces (docs/SURFACE_MATERIALS_PLAN.md): the distance at which their parallax has
 // faded out, and the strengths of their highlights and sky reflection.
 constexpr float SurfaceParallaxDistance = 1600.0f;
 constexpr float SurfaceHighlightStrength = 1.0f;
@@ -6208,7 +6208,7 @@ void OutdoorRenderer::renderWorldPasses(OutdoorGameView &view, uint16_t viewWidt
         OutdoorBillboardRenderer::renderFxSegmentProjectiles(view, transparentView, pViewMatrix);
         if (view.m_gameSettings.mist && view.m_gameSettings.mistWisps && view.m_pOutdoorMapData->mist.enabled())
         {
-            // The mist's wisps near the eye (devdocs/MIST.md "Wisps").
+            // The mist's wisps near the eye (docs/MIST.md "Wisps").
             view.m_mistWisps.update(view.m_pOutdoorMapData->mist, {cameraPosition.x, cameraPosition.y, cameraPosition.z},
                 view.m_elapsedTime, view.mistLight(), view.m_worldFxSystem.particles());
         }

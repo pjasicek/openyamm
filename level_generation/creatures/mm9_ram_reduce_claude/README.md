@@ -1,7 +1,7 @@
 # MM9 Ram (`mm9_ram`) reduction: candidate b55 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 80 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 80 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:ram` (owner ram-reduce-20261105); the creature's own
 `mm9:ram` lease was free. Source: the installed `assets_source/worlds/mm9/models/mm9_ram.glb` (sha256 8e07f14b96b1, identical
 to `../mm9_ram_claude/export/mm9_ram.glb`), copied to `before/` (the rollback source). No Meshy, no credits, no repaint.

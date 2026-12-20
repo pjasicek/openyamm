@@ -1,6 +1,6 @@
 # DD-03 Castle Kalindra: the Queen's castle, out of phase, restored in four stages of 5 Energy Disks (QUESTS 4.2).
-# Owner: A4. Format: devdocs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
-# Built (A8's L4 project `devdocs/xeen/briefs/dd03/L4`, installed 2026-11-20 19:45): every door as drawn (its NOTES and
+# Owner: A4. Format: docs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
+# Built (A8's L4 project `docs/xeen/briefs/dd03/L4`, installed 2026-11-20 19:45): every door as drawn (its NOTES and
 # wiring): each oak house door is two wings, the left carrying the door id, the right a `panel:<id>_r` (also_doors);
 # the throne is `platform:kalindra_throne`, the mirror a framed glass panel `panel:kalindra_mirror`.
 # Stages (A3's Xeen.Stages.kalindra): m19.stage1 (5 disks) gate, throne room, Gem and Errol;

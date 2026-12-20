@@ -1,6 +1,6 @@
 # MM9 Nobleman (`mm9_nobleman`, Baron / Viscount / Count) reduction: candidate d52 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 53 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:nobleman` (owner nobleman-reduce-20261104); the
 creature's own `mm9:nobleman` lease was free. Source: the installed `assets_source/worlds/mm9/models/mm9_nobleman.glb` (sha256
 f820e51d08fc, identical to `../mm9_nobleman_claude/export/mm9_nobleman.glb`), copied to `before/` (the rollback source). No Meshy, no

@@ -1,7 +1,7 @@
 # Barbarian, Jarl and Marksman class pictures (2026-12-11)
 
-Advanced classes phase 6a ([plan](../../../devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md), design in
-[CLASSES.md](../../../devdocs/hotn/CLASSES.md)). Phase 1 installed the Knight's picture as the Barbarian's and the
+Advanced classes phase 6a ([plan](../../../docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md), design in
+[CLASSES.md](../../../docs/hotn/CLASSES.md)). Phase 1 installed the Knight's picture as the Barbarian's and the
 Jarl's stand-in and the Archer's as the Marksman's; this study paints their own, the way
 [the Summoner's](../summoner_presentation_20261211/class_picture/README.md) was made:
 `assets_dev/engine/hud_x2/menus/classes/barbarian.png`, `jarl.png`, `marksman.png` (128 x 128 RGBA, 0644), drawn on

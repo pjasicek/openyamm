@@ -34,7 +34,7 @@ to Kreegfall through the Brimstone Gap, ending with the Hive Queen and the plane
     number of repeats); no partial or stretched tiles at ends, corners or around openings;
   - special pieces sit on the tile grid: their edges fall on texel/tile boundaries of the neighbouring texture, the
     surrounding courses, plates, panel lines and rivets continue through the jambs and over the lintel (slice 1's door
-    fits, devdocs/hesper/HANDOFF.md "Doors, wall fittings and terrain"), and the piece shows whole, never cropped;
+    fits, docs/hesper/HANDOFF.md "Doors, wall fittings and terrain"), and the piece shows whole, never cropped;
   - joins between different textures meet on a structural line (a girder, a band, a frame), never mid-pattern;
   - texture phase is continuous across adjoining faces (wall, jamb, sill, vault), as in slice 1's 138-join check;
   - checked: `tests/texture_joins.py` (or an extension of it) over every map you build, plus a close-up capture of every

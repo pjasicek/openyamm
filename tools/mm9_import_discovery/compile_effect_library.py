@@ -13,7 +13,7 @@ import yaml
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPOSITORY_ROOT / "re_mm8" / "mm9_vfx"))
+sys.path.insert(0, str(REPOSITORY_ROOT / "docs/reverse_engineering" / "mm9_vfx"))
 
 from inspect_assets import read_fxf  # noqa: E402
 from convert_abc_model import read_abc  # noqa: E402
@@ -35,7 +35,7 @@ NATIVE_ADDITIVE = {"blend": "additive", "additive_texture_alpha": False}
 # The body node a component follows in MM9 (UpdatePos 2-9: hands, feet, head, tail or user nodes; 0 fixed, 1 the
 # parent). OpenYAMM effects have no body anchors: an anchored component carries its node as `body_anchor` and emits at
 # the effect's origin (`anchor_fallback: origin`), which the caller places (an actor's hand socket, the shooter, the
-# apprentice's chest for the dots, the dragon's snout for its smoke; devdocs/mm9_rework/scr_audit/client_fx.md).
+# apprentice's chest for the dots, the dragon's snout for its smoke; docs/mm9_rework/scr_audit/client_fx.md).
 BODY_ANCHORS = {
     2: "left_hand",
     3: "right_hand",
@@ -311,7 +311,7 @@ def hardcoded_melee_blood_effect(bindings: dict[str, dict]) -> dict:
     return {
         "id": "mm9:melee_blood",
         "source_name": "hardcoded melee-contact flesh selector",
-        "source_evidence": "re_mm8/mm9_vfx/MELEE_HIT_EFFECTS.md",
+        "source_evidence": "docs/reverse_engineering/mm9_vfx/MELEE_HIT_EFFECTS.md",
         "duration_seconds": 1.0,
         "compatibility_profile": "mm9_native_60hz",
         "support": "supported_approximation",
@@ -392,7 +392,7 @@ EXPLOSION_SPHERE_DIAMETER = 132.0
 def hardcoded_sparks_explosion_effect(bindings: dict[str, dict]) -> dict:
     """Compile the verified non-FXF projectile explosion "Sparks" (Lightning, ScreamingSkull) into the shared schema.
 
-    re_mm8/mm9_vfx/README.md, "Projectile explosions": the base explosion sphere, then a LithTech particle system of
+    docs/reverse_engineering/mm9_vfx/README.md, "Projectile explosions": the base explosion sphere, then a LithTech particle system of
     20 sparks with BlurredWhiteStar's texture: velocities in a box of +-300 across and 7.5..300 along the surface
     normal, gravity 650, grey 128..255, the whole system fading out over 1 second. OpenYAMM approximates the box with
     point emission (+-300 on every axis) plus its mean forward speed as wind, the random grey with its mean, and the
@@ -404,7 +404,7 @@ def hardcoded_sparks_explosion_effect(bindings: dict[str, dict]) -> dict:
     return {
         "id": "mm9:explosion_sparks",
         "source_name": "hardcoded projectile explosion Sparks (PROJECTILE.txt)",
-        "source_evidence": "re_mm8/mm9_vfx/README.md",
+        "source_evidence": "docs/reverse_engineering/mm9_vfx/README.md",
         "duration_seconds": 1.1,
         "compatibility_profile": "mm9_native_60hz",
         "support": "supported_approximation",

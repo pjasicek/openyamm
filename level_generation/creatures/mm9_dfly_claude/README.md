@@ -2,7 +2,7 @@
 
 The serpentine MM9 dragonfly (long S-curved snake body, four wings, no legs; `mm9/extracted/MODELS/MODELS/DRAGONFLY.abc`)
 for the MM9 world: Dragonfly Mite (9075, skin DRAGONFLY1), Dragonfly (9076, DRAGONFLY2), Fire Dragonfly (9077,
-DRAGONFLY3). First pilot of the MM9 rig-reuse route (`devdocs/mm9_rework/PLAN.md`, "Creatures and NPCs";
+DRAGONFLY3). First pilot of the MM9 rig-reuse route (`docs/mm9_rework/PLAN.md`, "Creatures and NPCs";
 `CHECKS.md` section 3): a new HD Meshy mesh weighted to the original MM9 skeleton, the MM9 clips played with only the
 listed fixes. Progress, hashes and receipts: `creature_3d_progress.json`.
 

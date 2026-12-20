@@ -226,7 +226,7 @@ Lane W's conformed fights, checked against `bosses.md` and `placement.yml`:
 
 Read: `REVISION_2.md`, K-11 to K-14, lane W's `REVIEW.md` ("Revision 2"), `CHANGES.md` R-1 to R-14,
 `breakables.yml` and `breakables.md`, the changed `dungeons.yml` (R00 and D09), `outdoor.yml` and
-`environment.yml`; MM9's `verhoffinruins.lua`; `devdocs/INDOOR_OPEN_SKY.md` "Swimming";
+`environment.yml`; MM9's `verhoffinruins.lua`; `docs/INDOOR_OPEN_SKY.md` "Swimming";
 `openyamm-studio/README.md` for `hidden` and `show_actors`. Lane W went first; lane S goes after this lane.
 Sections 3.3 and 6 above are superseded where they speak of ice shelves, icicles and the outdoor Rind.
 

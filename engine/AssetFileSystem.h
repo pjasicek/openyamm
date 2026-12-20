@@ -186,7 +186,7 @@ private:
     // A folder laid out like a development asset root, mounted in front of it (the extra mount, a named mod).
     bool mountDevelopmentOverlayRoot(const std::filesystem::path &overlayRoot);
     // The player's language packs at languages/, and the active pack's fonts, sounds, voices and videos in front of
-    // the game's (devdocs/LOCALIZATION.md). A pack replaces nothing else.
+    // the game's (docs/LOCALIZATION.md). A pack replaces nothing else.
     bool mountLanguagePack(bool packagedRoot);
     // Mounts the content packs of an index: the active world's in front, then the engine's and the other worlds'.
     bool mountContentPacks(

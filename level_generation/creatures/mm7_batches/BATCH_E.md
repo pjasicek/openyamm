@@ -32,7 +32,7 @@ per-tier colour ramps from the MM7 palettes, separate 1K head set) and
 Behemoth is a hunched, clawed, horned beast, not MM8's Juggernaut: do not reuse mm8_m608. Study its native walk and attack frames and choose the route the creature-to-3d skill prescribes (humanoid playbook with the mm6_gob2_claude/ non-human-body route if it walks upright with two working arms, otherwise the quadruped playbook). Griffin flies: match the native flight posture. Manticore has a scorpion tail; Spider has eight legs (give each leg its own chain and keep the feet planted). Write each anatomy decision into that model's project README.
 
 Finish one model completely (all clips, gates, textures, LODs, exports, viewer check) before starting the next. Before
-any paid Meshy animation, check the animation library first (`anim_library/README.md`) and ingest every paid result.
+any paid Meshy animation, check the animation library first (`level_generation/creatures/ANIM_LIBRARY.md`) and ingest every paid result.
 
 ## Do not install: keep everything in the projects
 

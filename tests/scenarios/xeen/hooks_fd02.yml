@@ -8,7 +8,7 @@
 #   then the stair's line; the door stands open after a save and load.
 # - The embalming table (once, 118119: the two red draughts, Might Boosts 240), then its after-line; the alcove's
 #   illusion (once); the Throne of Legends.
-# Places: the stand points of `oymap things` (devdocs/xeen/briefs/fd02/L4/), A7's playtests there.
+# Places: the stand points of `oymap things` (docs/xeen/briefs/fd02/L4/), A7's playtests there.
 # Quest logic: source/quests/m40.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/hooks_fd02.yml --scenario-no-color
 id: xeen.hooks_fd02

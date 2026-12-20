@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "d26.blv"
-# The Crypt of Korbu: a grey-violet floor mist on the lower floors (floors at -972, -384) (devdocs/MIST.md).
+# The Crypt of Korbu: a grey-violet floor mist on the lower floors (floors at -972, -384) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [146, 140, 160]

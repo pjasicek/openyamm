@@ -175,7 +175,7 @@ def reserve(stem: str, entry: dict) -> tuple[dict | None, str]:
 def write(stem: str, pack_reserve: dict) -> Path:
     return core.write(stem, pack_reserve, [
         f"# MAW's pack reserve for MM9's {stem} (tools/maw/mm9_pack_reserve.py writes this file; do not edit): copies of",
-        "# its packs' members for MAW's denser difficulties, by rising from_factor (devdocs/maw/MM9_BALANCE_DESIGN.md)."])
+        "# its packs' members for MAW's denser difficulties, by rising from_factor (docs/maw/MM9_BALANCE_DESIGN.md)."])
 
 
 def main(argv=None) -> int:

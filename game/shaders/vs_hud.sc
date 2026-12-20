@@ -3,7 +3,7 @@ $output v_texcoord0, v_color0, v_screenspace
 
 #include "common.sh"
 
-// The HUD draw list's one program (devdocs/HUD_RENDERING.md): screen pixels in a_position.xy, the vertex's alpha
+// The HUD draw list's one program (docs/HUD_RENDERING.md): screen pixels in a_position.xy, the vertex's alpha
 // cut in a_position.z.
 void main()
 {

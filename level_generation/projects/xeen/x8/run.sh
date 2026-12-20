@@ -3,7 +3,7 @@
 # ASSETS defaults to the scratch root; TESTS the list.
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/x8; L=$R/devdocs/xeen/briefs/x8/L4
+R=$OYR; X=$R/output/studio_cal/x8; L=$R/docs/xeen/briefs/x8/L4
 N=${N:-1}; TESTS=${TESTS:-"playtest_fall playtest_fall_east playtest_fall_west playtest_hostility playtest"}; ASSETS=${ASSETS:-$X/root}
 S=$(date +%H%M%S); mkdir -p $X/xrun/run_$S; cd $X/xrun/run_$S
 for n in $(seq 1 $N); do for t in $TESTS; do

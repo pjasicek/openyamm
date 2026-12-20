@@ -31,7 +31,7 @@ output/hesper_hive/KTdev/ first).
   lays from their own corner (a flight's step sides and treads, a beam's raking stretches, stacked blocks, wall pieces
   split by an outline corner) then continue one picture. Without the key nothing changes (classic maps identical).
   Map Studio rule (MAP1_PLAN): built only in build-hesper (21:45, 22:18); oymap_tests 550/550 pass; classic output
-  byte-identical: the classic MM6-MM8 brief projects devdocs/map_studio/briefs/{mm6_6d01,mm7_7d23,mm8_d20}/L4 built
+  byte-identical: the classic MM6-MM8 brief projects docs/map_studio/briefs/{mm6_6d01,mm7_7d23,mm8_d20}/L4 built
   with build-xeen's oymap (12:48, without the change) and with build-hesper's: cal6d01.blv, cal7d23.blv,
   calib_mm8_d20.blv identical byte for byte; tests/build_map_parity.sh with build-hesper's oymap: hes_out1-4
   identical (its out01 fixtures fail "source fingerprint stale" before any build, unrelated). openyamm-d2: SendMessage

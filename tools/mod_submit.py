@@ -40,7 +40,7 @@ ID_PATTERN = re.compile(r"^[a-z][a-z0-9_]{0,47}$")
 VERSION_PATTERN = re.compile(r"^[0-9]+(\.[0-9]+){0,2}$")
 
 # A translation add-on (mod.yml `translation_for`), as the registry checks one (tools/registry_lib.py there,
-# devdocs/plans/MOD_REGISTRY.md "Translation add-ons"): its manifest, its catalogues and, optionally, its listing.
+# docs/plans/MOD_REGISTRY.md "Translation add-ons"): its manifest, its catalogues and, optionally, its listing.
 LANGUAGE_CATALOGUE = re.compile(r"^languages/[A-Za-z][A-Za-z0-9_-]{0,15}/text/mod\.po$")
 ADDON_LISTING_PICTURE = re.compile(r"^listing/[a-z0-9][a-z0-9_-]{0,63}\.png$")
 ADDON_FORBIDDEN_KEYS = ("save_schema", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",

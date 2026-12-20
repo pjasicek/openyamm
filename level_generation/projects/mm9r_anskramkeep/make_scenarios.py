@@ -291,7 +291,7 @@ def scripted_scenario(floors) -> dict:
 
 
 def rotating_scenario() -> dict:
-    """MM9's swinging doors, the first pivot trap, its ladder and hatch (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md)."""
+    """MM9's swinging doors, the first pivot trap, its ladder and hatch (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md)."""
     movers = json.loads((PROJECT / "work/doors.json").read_text())
     doors = {m["node"][5:]: m["door_id"] for m in movers}
     event_of = {m["node"][5:]: m["event"] for m in movers}

@@ -1,7 +1,7 @@
 """
 Drangheim (the region) map Lua: its scripted objects as native handlers, each citing its .scr (mm9/extracted/SCRIPTS/
 SCRIPTS). Loaded by ../mm9r_common/outdoor_blv.py `map_script` after the shared doors, chests and ForadWorld.scr
-(devdocs/mm9_rework/REGIONS_FINISH.md step 2). RUDE exits are event 50000 + the DAT object index (game/mm9/
+(docs/mm9_rework/REGIONS_FINISH.md step 2). RUDE exits are event 50000 + the DAT object index (game/mm9/
 Mm9RudeDialogue.h).
 
 - The Yobboe chieftain's promotion quest (key 128; NPC91-93.scr): Hring's plough (item 371), Ragnheid's herbs (372)

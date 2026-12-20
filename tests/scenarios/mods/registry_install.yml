@@ -1,4 +1,4 @@
-# The mod registry (devdocs/plans/MOD_REGISTRY.md) read from a local signed fixture, no network: the index is signed
+# The mod registry (docs/plans/MOD_REGISTRY.md) read from a local signed fixture, no network: the index is signed
 # with a test key that only `mods registry fixture` trusts (the game trusts the registry's key slot 3 alone). Its
 # rg_bad_hash release does not match its checksum and is refused before anything is written, rg_newer_api needs a newer
 # game, and rg_fixture downloads (its mirror URL is missing, so from the GitHub URL), installs and stays off.

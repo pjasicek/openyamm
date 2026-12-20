@@ -1,6 +1,6 @@
 #!/bin/bash
 # XD-14: generate, fmt, validate, build, install into the scratch root, audit (--reach --solve).
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/devdocs/xeen/briefs/xd14/L4
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/docs/xeen/briefs/xd14/L4
 X=$R/output/studio_cal/xd14; ROOT=$X/root
 cd $R
 python3 level_generation/projects/xeen/xd14/gen.py || exit 1

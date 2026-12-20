@@ -8,7 +8,7 @@
 # done stays clear; A3's relay of 2026-11-21, q-d10's first state), Sheewana: Home. Sharla's deck: the treehouse chest
 # (q-d10.treehouse: two Energy Disks, "someone murdered the lot of them"), again (empty).
 # Outdoors the party is placed (PLAYBOOK §2); the edges are walked into, DD-09 walked. Routes:
-# devdocs/xeen/briefs/dd09/L4/playtest.yml, d2/L4/playtest.yml (the robbery and the chest), the chain's segments 43
+# docs/xeen/briefs/dd09/L4/playtest.yml, d2/L4/playtest.yml (the robbery and the chest), the chain's segments 43
 # and 49. Quest logic: source/quests/q-d10.yml (and q-d9.yml). Prep: prep/q-d10.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d10_sheewana_robbery
 id: xeen.side_quests.q-d10.robbery

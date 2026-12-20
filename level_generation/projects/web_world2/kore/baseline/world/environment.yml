@@ -83,7 +83,7 @@ hazards:
     numbers: {period_s: 60, warning_s: 2, lasts_s: 20, mist_top: 96}
     built: "atmosphere.yml mist (one layer, thinning over 96) and evt.SetMist(1, 4) / evt.SetMist(0, 4) from a timer event. It scales all the map's mist together, so the Glasshouse has mist nowhere else"
     state: exists
-    rule: "devdocs/MIST.md"
+    rule: "docs/MIST.md"
   - id: flour_dust
     name: Flour dust
     where: "D08, the Dust loft"
@@ -110,7 +110,7 @@ hazards:
     numbers: {hp: 40, width: 640, height: 640}
     built: "Destructible panels, translucent"
     state: exists
-    rule: "devdocs/INDOOR_DESTRUCTIBLES.md"
+    rule: "docs/INDOOR_DESTRUCTIBLES.md"
   - id: flare
     name: The lamp's flare
     where: "D13: the Rail gantries and the Lamp approach"

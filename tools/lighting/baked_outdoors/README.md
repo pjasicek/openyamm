@@ -5,7 +5,7 @@ are version 5, retaining the original surface/sprite illumination and adding exp
 and direct-only receiver pages for animated mesh shadows. Hesper's three outdoor bakes also have their lamps
 beside them ([Lamps](#lamps-decoration-lights-beside-the-bake)). See [the binary contract](FORMAT.md).
 This retains native geometry, textures, collision,
-events and animated sprites. See [the implementation plan](../../../docs/BAKED_OUTDOOR_LIGHTING_IMPLEMENTATION.md)
+events and animated sprites. See [the implementation plan](../../../docs/local/BAKED_OUTDOOR_LIGHTING_IMPLEMENTATION.md)
 and [validation status](STATUS.md) for completed checks and remaining acceptance work.
 
 **Current focus: desktop New Sorpigal and Ravenshore.** Both installed bakes include the collinear-face fix
@@ -68,7 +68,7 @@ faces are hidden.
 - A hide group is the cogs one straight run of the script's statements hides together (`land_shade.hide_groups`:
   cogs hidden in exactly the same runs, only those whose faces stand at load). Faces hidden at load are not charted
   and never cast.
-- Outdoor destructibles (the scene's `destructibles`, Kore W-9, devdocs/INDOOR_DESTRUCTIBLES.md "Outdoor maps") count
+- Outdoor destructibles (the scene's `destructibles`, Kore W-9, docs/INDOOR_DESTRUCTIBLES.md "Outdoor maps") count
   as runs too: a breakable that is not `thin` hides every face of its models when it breaks, so the cogs of its
   standing faces are one run (`land_shade.destructible_runs`) and its shade leaves with it. Every such face needs a
   cog, and none of its cogs may lie on another model's faces (Map Studio's `destructible` gives each structure its
@@ -246,7 +246,7 @@ including the sky-only probe fallback. Raw probe caches remain valid when tuning
 these also save the active settings file. File edits are read on launch. Sky strength also scales night fill.
 These controls do not recolor the visible sky texture or fog. Sun direction and changes to occlusion or
 directional environment illumination still require rebaking. See the
-[tavern comparison handoff](../../../docs/TAVERN_LIGHTING_MATCH_IMPLEMENTATION.md) for the experiment.
+[tavern comparison handoff](../../../docs/local/TAVERN_LIGHTING_MATCH_IMPLEMENTATION.md) for the experiment.
 
 Pages use linear byte textures with the existing Lightmap sampler profile, clamped edges and **no mipmaps**.
 Do not generate generic atlas mips: they would mix neighboring charts and incorrectly filter RGBM.

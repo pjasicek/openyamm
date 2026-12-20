@@ -8,7 +8,7 @@
 # Owner: A3. Format: QUESTS_FORMAT.md section 5.
 map: D7
 block: 166
-source: "D-58 (devdocs/xeen/briefs/d7/L1/D58_DECISION.md D-4, D-6, Q2, Q3, Q5); D7's L1 NOTES and plan.yml; dark/aaze0089-0099, aazex100-112"
+source: "D-58 (docs/xeen/briefs/d7/L1/D58_DECISION.md D-4, D-6, Q2, Q3, Q5); D7's L1 NOTES and plan.yml; dark/aaze0089-0099, aazex100-112"
 
 qbits:
   riddle_smoke: {id: 116260, map: D7, note: "the Smoke merchant's riddle solved (Xeen.merchantRiddle)"}

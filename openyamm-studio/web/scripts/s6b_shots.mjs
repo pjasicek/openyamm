@@ -18,7 +18,7 @@ cpSync(join(studio, 'examples', 's6_loft'), join(runFolder, 'projects', 'loft'),
 const mods = join(runFolder, 'mods');
 mkdirSync(mods, { recursive: true });
 // (The host takes its roots as one list, comma-separated.)
-const run = await startRun({ out, prefix: 's6b', roots: [[join(repo, 'devdocs', 'map_studio', 'briefs'), join(repo, 'devdocs', 'xeen', 'briefs'),
+const run = await startRun({ out, prefix: 's6b', roots: [[join(repo, 'docs', 'map_studio', 'briefs'), join(repo, 'docs', 'xeen', 'briefs'),
     join(runFolder, 'projects')].join(',')], hostArgs: ['--mods', mods] });
 const { page, check } = run;
 

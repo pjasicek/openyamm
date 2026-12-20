@@ -84,7 +84,7 @@ public:
     static void assignSpecialItemEnchants(InventoryItem &item, const ItemDefinition &itemDefinition);
     // Whether a shop of a world drawing from `worldPools` (ItemTable::lootPoolsForWorld) may stock the item: weapons,
     // armour, jewellery, artifacts and relics only from those pools, everything else from anywhere. Random loot keeps
-    // to them on maps that draw on the merged MM6-MM8 base (devdocs/LOOT_POOL.md). No pools allow everything.
+    // to them on maps that draw on the merged MM6-MM8 base (docs/LOOT_POOL.md). No pools allow everything.
     static bool shopPoolAllows(const ItemDefinition &entry, const std::vector<std::string> &worldPools);
     // Whether random loot or a shop of the world may give the item while the Gameplay setting "MM6-MM8 loot from its
     // own game only" is on (Party::ownGameLoot): the merged base's weapons, armour, jewellery and rare items only from

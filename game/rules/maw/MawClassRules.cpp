@@ -44,7 +44,7 @@ std::pair<int, int> skillAndMastery(const Character &character, const char *pSki
     return {level, mastery >= 4 ? 5 : mastery};
 }
 
-// MAW's races (devdocs/maw/data/race_bonuses.yml); Dragon is mawIsDragon's.
+// MAW's races (docs/maw/data/race_bonuses.yml); Dragon is mawIsDragon's.
 enum Race : uint32_t
 {
     Human = 0,
@@ -185,7 +185,7 @@ double MawClassRules::promotionFactor(const ClassMultiplierEntry &entry) const
 {
     // Two or three worlds' promotions completed make the kind's final classes Elder or Ultimate (CL:62-108); four
     // (Chedian's too) make them Supreme, x1.75 (ours, the user 2026-11-09: DEVIATIONS 183). Xeen is a fifth world: any
-    // four of the five make Supreme, and the fifth adds nothing (devdocs/maw/XEEN_SUPPORT.md).
+    // four of the five make Supreme, and the fifth adds nothing (docs/maw/XEEN_SUPPORT.md).
     const int worlds = entry.promotionStep == 2 ? std::min(m_rules.promotionWorlds(entry.classKind), 4) : 0;
     return worlds >= 2 ? 0.75 + 0.25 * worlds : 1.0;
 }
@@ -1365,7 +1365,7 @@ std::vector<uint32_t> MawClassRules::mercenaryClassKinds(uint32_t continentId, s
     }
 
     // The layers' class lines (the Summoner, the Barbarian, the Jarl, the Marksman) where the continent offers them,
-    // as Standard's mercenaries (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "MAW mercenaries").
+    // as Standard's mercenaries (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "MAW mercenaries").
     const std::map<uint32_t, uint32_t> &layerLines = registeredClassPromotionLines();
 
     for (uint32_t kind : offeredKinds)

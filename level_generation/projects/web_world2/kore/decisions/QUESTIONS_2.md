@@ -52,7 +52,7 @@ been built, baked or measured (`world/CHANGES.md` revision 2, `world/outdoor.md`
 - C: Stay at 160 for slice 1 and measure one larger test map before deciding for the second deck.
 
 **Q4. Swimming outdoors.** Swimmable, diveable water exists only on indoor maps; outdoor scenes take no water
-volumes and outdoor swimming was declined once before (`devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`). All three
+volumes and outdoor swimming was declined once before (`docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`). All three
 places the party dives are indoors (the Thawed's pool on the Rind, the Glasshouse's lily tank, the Sunken Terraces).
 The Lilymere and the Sluice on Firstleaf and the paddies on Lastleaf are shallow.
 - A: Leave it: diving is an indoor thing on Kore.

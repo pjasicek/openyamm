@@ -5375,7 +5375,7 @@ std::vector<const IndoorFaceGeometryData *> IndoorMovementController::collectSwe
     {
         // Only the faces the grid finds near the move, widened by the body's radius, instead of every face of the
         // sectors: a region's open air is one sector of 27 000 faces, and every monster's move tested them all
-        // (devdocs/mm9_rework/BLV_GEOMETRY_COSTS.md, E2). In face order; the cylinder faces after, with their mask.
+        // (docs/mm9_rework/BLV_GEOMETRY_COSTS.md, E2). In face order; the cylinder faces after, with their mask.
         std::vector<size_t> nearFaces;
         collectIndoorSegmentFaceCandidates(*m_pIndoorMapData, geometryCache, collisionSectorIds,
             {startX, startY, startFootZ}, {startX + movementX, startY + movementY, startFootZ + movementZ},

@@ -18,7 +18,7 @@ S's pieces (the statue and plaque, the sleeper and couch, the pedestal, the dais
 column) are spots by name, blocked (C7: no stand-ins). D7 is not installed: the way up is sealed with a line until
 xeen_d7.blv is in the world and lists entrance:p1_return (P1_D7_LIVE=1 forces it; D4's dungeon_live pattern).
 
-    python3 level_generation/projects/xeen/p1/gen.py      # writes devdocs/xeen/briefs/p1/L2, L3, L4
+    python3 level_generation/projects/xeen/p1/gen.py      # writes docs/xeen/briefs/p1/L2, L3, L4
 """
 import copy
 import math
@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / 'level_generation/projects/xeen/common/planes'))
 import pieces as PC  # noqa: E402
 import spans as SP  # noqa: E402
 
-BRIEF = ROOT / 'devdocs/xeen/briefs/p1'
+BRIEF = ROOT / 'docs/xeen/briefs/p1'
 WORLD = ROOT / 'assets_dev/worlds/xeen'
 PL = PG.Plane('p1')
 D = PL.d
@@ -1643,7 +1643,7 @@ def objects():
                       "mirrored), swinging into the hall; shut until qbit 111764 (m38.test_fire_passed).")}
     return {
         'format': 1, 'start': start,
-        # AU's plane bed (devdocs/xeen/AUDIO.md session 5, "The lines to paste"; D-48 `pan: false`)
+        # AU's plane bed (docs/xeen/AUDIO.md session 5, "The lines to paste"; D-48 `pan: false`)
         'sounds': [{'id': 'sound:plane_bed', 'room': 'room:crater', 'at': [-256, 0], 'height': 512, 'sound': 'xeen_amb_plane_fire', 'radius': 12000, 'inner_radius': 8000, 'volume': 0.4, 'pan': False}],
         'arrivals': [{'entrance': 'entrance:d7_fall', 'room': 'room:crater', 'at': ipt(arr['at']), 'floor_height': 0,
                       'facing': arr['face'], 'notes': "The drop from D7's north-west corner (Xeen.toPlane('fire'))."}],
@@ -1780,7 +1780,7 @@ def project(level):
             n.pop('arrival_hint', None)
             n['notes'] = n['notes'] + " Sealed until xeen_d7.blv is installed and names entrance:p1_return."
     p['new'] = False     # the arrival's word is D7's corner ('You step off.'), m38.corner_fire
-    p['notes'] = (f"Xeen design brief, level {level}: P1 Plane of Fire of Xeen, an open-air BLV (devdocs/"
+    p['notes'] = (f"Xeen design brief, level {level}: P1 Plane of Fire of Xeen, an open-air BLV (docs/"
                   "INDOOR_OPEN_SKY.md; X9's and P5's route) built with the studio (profile region): the crater room "
                   "(lava floor, ragged cliffs, open sky plane_fire) and the Sleeper's Hall behind its gate. map_stats "
                   "9115 (A2's row, landed 2026-11-21), music 10, treasure 6; Fire rows 11620-11623 and Lava Golem "

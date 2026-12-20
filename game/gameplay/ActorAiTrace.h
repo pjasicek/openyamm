@@ -16,7 +16,7 @@
 
 namespace OpenYAMM::Game
 {
-// The decision trace (devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "The decision trace",
+// The decision trace (docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "The decision trace",
 // tests/scenarios/mm9/ai/README.md): what the AI decided (ActorStateUpdate::decision) and the changes the world sees (spawn, motion state, target,
 // damage, death), as log lines, a per-actor ring for the GUI overlay and a list the scenario asserts read. A world
 // runtime feeds it only while one is bound (an AI arena); unbound it costs nothing.

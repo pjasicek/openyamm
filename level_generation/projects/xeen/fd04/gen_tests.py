@@ -28,7 +28,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-L4 = R / 'devdocs/xeen/briefs/fd04/L4'
+L4 = R / 'docs/xeen/briefs/fd04/L4'
 SCENE = R / 'output/studio_cal/fd04/root/worlds/xeen/maps/xeen_fd04.scene.yml'
 ids = yaml.safe_load((L4 / 'ids.lock.yml').read_text())
 E, D, LT = ids['events'], ids['doors'], ids['lights']

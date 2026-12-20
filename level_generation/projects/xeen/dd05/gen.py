@@ -1,4 +1,4 @@
-"""DD-05 Western Tower of Mok: writes the Map Studio briefs L1 to L4 (devdocs/xeen/briefs/dd05/L*) from one place.
+"""DD-05 Western Tower of Mok: writes the Map Studio briefs L1 to L4 (docs/xeen/briefs/dd05/L*) from one place.
 
 gen.py [L1 L2 L3 L4]   (default: all four). Lane A8 (agent:xeen-a8-dd05), phase 4, decider D-42.
 Plan frame: x east, y north; four floors 640 apart (L1 0, L2 640, L3 1280, L4 1920; the chapel rises into the cone).
@@ -16,7 +16,7 @@ import sys
 import yaml
 
 R = _REPO_ROOT
-OUT = R + '/devdocs/xeen/briefs/dd05'
+OUT = R + '/docs/xeen/briefs/dd05'
 
 
 class Flow(list):
@@ -966,7 +966,7 @@ PROJECT = {
     'qbits': QBITS,
     'items': ITEMS,
     'notes': "Xeen design brief, DD-05 Western Tower of Mok (D1; Q-D6 The Heretics of Mok, Q-D20's Pegasus), class "
-             "M, built from the MU-6 graph (devdocs/xeen/mockups/act4_graphs/dd05.graph.yml) with decider D-42 "
+             "M, built from the MU-6 graph (docs/xeen/mockups/act4_graphs/dd05.graph.yml) with decider D-42 "
              "(mockups/act4_a8_decisions.md), which wins. Party 35-39, band 25-45, 45 placed monsters: heretics "
              "11220 Mok Heretic 25 (22), 11221 Heretic Priest 35 (11), 11222 Heretic Lord 45 (3), the Cult Leader "
              "11223 (45, hp x3); Mok's golems 11581 Stone Golem 26 (5), 11582 Iron Golem 40 (3); Humble 11910 and "

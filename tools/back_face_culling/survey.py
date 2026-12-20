@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The gate for world.yml backFaceCulling (devdocs/BACK_FACE_CULLING.md): which faces culling would hide.
+"""The gate for world.yml backFaceCulling (docs/BACK_FACE_CULLING.md): which faces culling would hide.
 
     tools/back_face_culling/survey.py --output output/back_face_culling_survey [--world mm6 ...] [--map out01.odm ...]
 

@@ -11,8 +11,8 @@
 # Act IV, after m20.started), its own promotion quest, not played here.
 # Enemies are cleared within 480 only and the doors are clicked by hand below the top storey: the storeys stand 512
 # apart, and a larger radius (open_door's 1500 included) kills the Clan Master through the ceilings.
-# Routes: devdocs/xeen/briefs/x5/L4/playtest.yml (the monastery 4270, the pagoda door 61),
-# devdocs/xeen/briefs/xd22/L4/playtest.yml (the walk). Quest logic: source/quests/q-c4.yml.
+# Routes: docs/xeen/briefs/x5/L4/playtest.yml (the monastery 4270, the pagoda door 61),
+# docs/xeen/briefs/xd22/L4/playtest.yml (the walk). Quest logic: source/quests/q-c4.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-c4_ninja_pagoda.yml --scenario-no-color
 id: xeen.side_quests.q-c4
 title: "Xeen Q-C4: Kai Wu's pagoda cleared of the Ninja clan; Monks become Initiates"

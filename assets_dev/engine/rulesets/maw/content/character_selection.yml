@@ -1,4 +1,4 @@
-# MAW (devdocs/maw/SKILLS_SPELLS_ALCHEMY.md §0): free selection is always on, so every portrait, the Lich and Zombie
+# MAW (docs/maw/SKILLS_SPELLS_ALCHEMY.md §0): free selection is always on, so every portrait, the Lich and Zombie
 # ones included, may take the first step of any class kind, the Peasant and the four new class lines included, on
 # every continent, which no longer turns Clerics into Priests or Sorcerers into Necromancers
 # (MenuChooseCharacter.lua:167-195, 424). Only the race classes stay with their race: the Dark Elf, Dragon, Minotaur

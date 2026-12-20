@@ -38,7 +38,7 @@ three decks (a ship-wide hunt) and the fight itself is a duel. Reward: Hierarch'
 
 ### Against the Supreme Temple of Baa and the MM6 Hive
 
-Measured from `assets_dev/worlds/mm6/maps/hive.blv` with `util/map_export.py`'s `parse_blv_file` (floor area: the
+Measured from `assets_dev/worlds/mm6/maps/hive.blv` with `tools/mm_export/map_export.py`'s `parse_blv_file` (floor area: the
 non-portal floor faces, facet type 3, per sector, as K3 measured Baa):
 
 | | Baa (6t6) | MM6 Hive (`hive.blv`) | Hive-Ship (plan) |
@@ -105,7 +105,7 @@ calm and busy flesh panels between ribs.
 
 Liquids (art/liquids_hesper.yml): `hh_ichor` (the pits, vats, channels: 10 Fire every 2 s to the party; the Kreegan
 are fire-immune), `hh_bile` (Digestion Sac: 10 Body every 2 s), `hh_tar` (Ballast Gut: 12 Body every 2 s), the black
-ichor of the pool. Mist (devdocs/MIST.md): a low red mist over the atrium's pits, green over the Digestion Sac.
+ichor of the pool. Mist (docs/MIST.md): a low red mist over the atrium's pits, green over the Digestion Sac.
 The atrium and the Shell Crack need `open_sky` in the map's `atmosphere.yml` (as the Hall's Brood Court).
 
 ## Rooms

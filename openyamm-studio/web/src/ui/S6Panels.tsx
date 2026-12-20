@@ -1,4 +1,4 @@
-// The drawer's Cinematics and Overlay panels (devdocs/map_studio/S6_PLAN.md items C and O).
+// The drawer's Cinematics and Overlay panels (docs/map_studio/S6_PLAN.md items C and O).
 // Cinematics: wiring.yml `cinematics` as a timeline (shots back to back, cues at their seconds) with a scrubber that
 // says where the camera is then, as the game moves it (model/cinematics.ts). Overlay: an overlay project's scene
 // things on its base map (view.overlay): what the project adds, changes and removes, on a small plan; in Author mode

@@ -1,5 +1,5 @@
 # Every Summoning spell a guest casts (145-154) works with the guest as the owner
-# (devdocs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 2): the guest's trial cast allows it by its own
+# (docs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 2): the guest's trial cast allows it by its own
 # records, the host carries it out on the guest's pets and party, and the records reach the guest's game. Swap moves
 # the guest's own party (not the host's); Sacrifice bursts the guest's pet on a soldier and readies its summon.
 # tests/scenarios/coop/run.sh runs it with and without COOP_LINE; alone:

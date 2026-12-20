@@ -10,7 +10,7 @@ from mathutils import Matrix, Vector
 P=Path(__file__).resolve().parents[1]
 PROJECT = P.parents[1]/'projects/hesper_out1'
 ROOT = PROJECT.parents[2]
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 
 RECIPE = json.loads((ROOT / 'level_generation/minimaps/approved_recipe.json').read_text())

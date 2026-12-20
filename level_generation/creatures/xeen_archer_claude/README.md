@@ -1,6 +1,6 @@
 # Xeen Evil Archer (Evil Archer / Evil Ranger / Elite Ranger), N1, 2026-12-01
 
-N1 of [MODEL_REMAKE_PLAN.md](../../../devdocs/xeen/MODEL_REMAKE_PLAN.md) §2, agent `xn-archer`
+N1 of [MODEL_REMAKE_PLAN.md](../../../docs/xeen/MODEL_REMAKE_PLAN.md) §2, agent `xn-archer`
 ([brief](../xeen_model_audit_20261130/REMAKE_BRIEF.md)). A new human male bowman for the Evil rangers A–C (monsters
 11130–11132, descriptors `Xeen Ranger A/B/C`), which wore MM6's female archer (`xeen_arc1`) until now. Barbarian
 Archer D/E (`Xeen Barbarian D/E`) stay on `xeen_arc1` (Xeen's barbarians are women); their rows are untouched.

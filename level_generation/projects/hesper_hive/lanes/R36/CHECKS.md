@@ -81,6 +81,6 @@ tree's blob, everything else written from the blob, every write a rename), built
 
 - `tools/net_spike/` (ask list): tracked docs link to its README; never committed since 2026-11-19.
 - The language packs (`.po`) are not updated (templates only); CO-214's and Hesper's new texts show in English.
-- `devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md` CO-220 (the failing mm6 mmmerge test) can be closed: the test was stale,
+- `docs/plans/MULTIPLAYER_OPEN_ITEMS.md` CO-220 (the failing mm6 mmmerge test) can be closed: the test was stale,
   fixed in commit 05.
 - assets_source `9d3bd6fa8a` is 2,614 MiB on disk, over GitHub's 2 GB push limit in one push: PUSH_PLAN.md step 1.

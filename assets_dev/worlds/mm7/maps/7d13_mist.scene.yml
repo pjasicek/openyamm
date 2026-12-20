@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "7d13.blv"
-# Zokarr's Tomb: a grey floor mist in the tomb (floors at -608) (devdocs/MIST.md).
+# Zokarr's Tomb: a grey floor mist in the tomb (floors at -608) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [150, 154, 152]

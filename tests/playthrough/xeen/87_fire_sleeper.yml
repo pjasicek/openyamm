@@ -13,9 +13,9 @@
 # bridge through the Sleeper's Gate into the hall; the Fire Sleeper on his couch (m38.sleeper_fire: awake, 111760, the
 # award Awakened the Fire Sleeper 412, 10,500 each); the return dais rises: "Step onto the dais and return to the
 # Skyroads?" Yes, back to D7's entrance:p1_return by the Fire Corner's Rest Stop. Ends on D7.
-# Routes: segment 85 (X1's pyramid), 21 and 35 (the X3 and X5 edges), devdocs/xeen/briefs/x2/L4/sketch.yml (X2's east
-# road), devdocs/xeen/briefs/d1/L4/sketch.yml (thing:grove_rope), devdocs/xeen/briefs/d7/L4/plan.yml (the west road)
-# and playtest_corner.yml, tests/scenarios/xeen/hooks_d7.yml (the Fire Corner), devdocs/xeen/briefs/p1/L4/playtest*.yml.
+# Routes: segment 85 (X1's pyramid), 21 and 35 (the X3 and X5 edges), docs/xeen/briefs/x2/L4/sketch.yml (X2's east
+# road), docs/xeen/briefs/d1/L4/sketch.yml (thing:grove_rope), docs/xeen/briefs/d7/L4/plan.yml (the west road)
+# and playtest_corner.yml, tests/scenarios/xeen/hooks_d7.yml (the Fire Corner), docs/xeen/briefs/p1/L4/playtest*.yml.
 # Quest logic: source/quests/m30.yml (grove_rope), m38.yml.
 #   python3 tests/playthrough/xeen/run.py 87
 id: xeen.playthrough.87_fire_sleeper

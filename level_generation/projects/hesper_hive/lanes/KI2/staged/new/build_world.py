@@ -565,7 +565,7 @@ def build_monsters(ctx):
                                  f"{'' if immune_wanted else 'not '}be fire-immune (H-37: hive families are, unless "
                                  '`burnable`; meteors hurt the rest)')
 
-    # Factions and relations (devdocs/ENERGY_SHIELDS_AND_RELATIONS.md).
+    # Factions and relations (docs/ENERGY_SHIELDS_AND_RELATIONS.md).
     factions = {}
     for faction, members in (source.get('factions') or {}).items():
         ids = []

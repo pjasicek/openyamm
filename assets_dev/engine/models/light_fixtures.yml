@@ -1,4 +1,4 @@
-# How each light fixture is held, for `oymap audit`'s light checks (lights.*; devdocs/xeen/formats/LIGHTS.md). The
+# How each light fixture is held, for `oymap audit`'s light checks (lights.*; docs/xeen/formats/LIGHTS.md). The
 # game does not read this file. A decoration not listed takes its mount from its model binding (indoor_decorations.yml:
 # `swing` hangs from the ceiling, `mount: wall` is on a wall), else from its row's hint in decoration_data.txt
 # (chandeliers hang; sconces and torches are on walls; braziers, candles, fires and beacons stand; glows float). List

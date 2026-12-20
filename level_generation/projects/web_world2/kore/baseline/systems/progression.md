@@ -255,7 +255,7 @@ Kore has no shop, temple or inn, so two things must never strand a party.
 - **Where it refuses (K-22).** Wherever a Town Portal would be refused now, by the ruleset or by the map, the gate
   refuses too. MAW refuses Town Portal while enemies are near in its harder settings
   (`MonsterRules::teleportBlockedNearEnemies` and `teleportBlockedText`, asked at
-  `game/party/PartySpellSystem.cpp:1905`; `devdocs/maw/COMBAT.md`, "No Lloyd/Town Portal near enemies"), and a map
+  `game/party/PartySpellSystem.cpp:1905`; `docs/maw/COMBAT.md`, "No Lloyd/Town Portal near enemies"), and a map
   may forbid it (`worldRuntime.allowsTownPortal()`, `:1882`). Lua cannot ask either today: S-13 adds the question.
   The refusal shows the rules' own words when they give any, otherwise `The gate will not open while something is
   hunting you.` Until S-13 the library refuses whenever the enemy detector is not green

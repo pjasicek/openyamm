@@ -17,7 +17,7 @@ enum class SkillMastery;
 // (paralysis): a duration is shortened by the share of the last 20 seconds the target spent under the group's
 // control, 0 once it is immune, and recorded; a boss holds half of what is recorded. MAW's rules keep one for every
 // monster; under Standard rules each world keeps one for its monsters with the boss modifier (MonsterModifierSet::boss,
-// devdocs/MONSTER_MODIFIERS.md). Runtime only.
+// docs/MONSTER_MODIFIERS.md). Runtime only.
 class CrowdControlDiminishingReturns
 {
 public:

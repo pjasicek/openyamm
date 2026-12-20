@@ -5,7 +5,7 @@ The region as a BLV open to the sky: `convert.py` (the shared `../mm9r_common/ou
 
 ## Cinematics
 
-`battlefield_sven` (yorwick.cinematics.yml; devdocs/mm9_rework/MM9_CUTSCENES.md): Svenspeech.scr's battlefield speech.
+`battlefield_sven` (yorwick.cinematics.yml; docs/mm9_rework/MM9_CUTSCENES.md): Svenspeech.scr's battlefield speech.
 `regionlua.py scenes()` builds it and the conversion writes both its Lua and its yml (`extend`, `cutscenes.install`).
 
 - Trigger: the map's load (Svenspeech.scr :Init) with key 95 and not 97 calls `MM9Cinematic.start("battlefield_sven")`.

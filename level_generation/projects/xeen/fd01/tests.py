@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes FD-01's playtests into devdocs/xeen/briefs/fd01/L4 from the generator's geometry and the L4's ids.lock.yml
+"""Writes FD-01's playtests into docs/xeen/briefs/fd01/L4 from the generator's geometry and the L4's ids.lock.yml
 (event and door numbers), so a renumbering rewrites them. Run after `gen.py L4` and a build (cycle.sh)."""
 import sys
 from pathlib import Path
@@ -336,7 +336,7 @@ entrance:fd01_stair (-6656, 4608, 2208) facing 1536.""",
 
 
 def in_test():
-    d6 = yaml.safe_load((gen.R / 'devdocs/xeen/briefs/d6/L4/ids.lock.yml').read_text())
+    d6 = yaml.safe_load((gen.R / 'docs/xeen/briefs/d6/L4/ids.lock.yml').read_text())
     stair = d6['events']['evt:thing:fd01_stair']
     s = [{'new_game_flow': {'start_map': 'xeen_d6.odm', 'party': PARTY}},
          {'setup_shortcut': {'kind': 'immortal', 'value': True}}, adv(2), lua("close()"),
@@ -344,7 +344,7 @@ def in_test():
          {'lua_event': {'source': 'evt.MoveToMap(-6656, 4608, 2208, 1536, 0, 0, 0, 0, "xeen_d6.odm")'}},
          adv(2, dialogs=True, follow=True), lua("for i = 1, 3 do if not close() then break end wait(0.5) end"),
          {'assert': {'map': 'xeen_d6.odm'}},
-         {'note': f"D6's thing:fd01_stair is D6's event {stair} (devdocs/xeen/briefs/d6/L4/ids.lock.yml); m39.depths_door "
+         {'note': f"D6's thing:fd01_stair is D6's event {stair} (docs/xeen/briefs/d6/L4/ids.lock.yml); m39.depths_door "
                   "(the Cube), then the stair's entrance window (F16; D6's own walk test does the same), OK, and the move to "
                   "entrance:d6_stair."},
          # The window came with F16's entrance windows (the hatch's `screen:` text 5062); this test still closed it as a

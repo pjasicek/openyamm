@@ -1,4 +1,4 @@
-"""DD-02 Ellinger's Tower: writes the Map Studio briefs L1 to L4 (devdocs/xeen/briefs/dd02/L*) from one place.
+"""DD-02 Ellinger's Tower: writes the Map Studio briefs L1 to L4 (docs/xeen/briefs/dd02/L*) from one place.
 
 gen.py [L1 L2 L3 L4]   (default: all four). Lane A8 (agent:xeen-a8-dd02), phase 3, decider D-26.
 Plan frame: x east, y north; floors 480 apart (ground 0, the gauntlet 480, the library 960, the tapestry floor 1440,
@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), '..
 from outdoor_arrival import named_arrival  # noqa: E402
 
 R = _REPO_ROOT
-OUT = R + '/devdocs/xeen/briefs/dd02'
+OUT = R + '/docs/xeen/briefs/dd02'
 
 
 class Flow(list):
@@ -943,7 +943,7 @@ PROJECT = {
                  "facing east (0)."}],
     'qbits': QBITS,
     'notes': "Xeen design brief, DD-02 Ellinger's Tower (D1; M17-M19, M26), class M, built from the MU-6 graph "
-             "(devdocs/xeen/mockups/act3_graphs/dd02.graph.yml) with decider D-26 (mockups/act3_a8_decisions_a.md). "
+             "(docs/xeen/mockups/act3_graphs/dd02.graph.yml) with decider D-26 (mockups/act3_a8_decisions_a.md). "
              "Party 20-22, band 14-24, 50 placed monsters on the world's rows (night bats 11311-11312, gargoyles "
              "11540-11541, constructs 11600-11601; no spawn points, encounter chance 0), treasure 2 (the boot "
              "closet's chest 3), music 34. Quest bits M17's (111340-111342), M18's started (111360), M26's stage4 "

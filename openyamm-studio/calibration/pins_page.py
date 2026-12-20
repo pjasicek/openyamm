@@ -8,7 +8,7 @@ resolved, accepted, declined. Open pins first. This is where the user reads the 
 
     python3 openyamm-studio/calibration/pins_page.py [--oymap <binary>] [--project <folder>]... [--out <folder>]
 
-Without --project the projects are found under devdocs/map_studio/briefs, devdocs/xeen/briefs and output/studio_cal
+Without --project the projects are found under docs/map_studio/briefs, docs/xeen/briefs and output/studio_cal
 (those with a review/pins.yml). The pictures are copied beside the page (pins_img/), so the page is one folder of
 static files that reads nothing from the network.
 """
@@ -22,7 +22,7 @@ from pathlib import Path
 
 studio = Path(__file__).resolve().parents[1]
 repo = studio.parent
-ROOTS = ['devdocs/map_studio/briefs', 'devdocs/xeen/briefs', 'output/studio_cal']
+ROOTS = ['docs/map_studio/briefs', 'docs/xeen/briefs', 'output/studio_cal']
 SKIP = {'.oymap', 'build', 'node_modules', '.git', 'renders', 'shots', 'compare', 'ingame', 'mount', 'root', 'run'}
 STATUS_ORDER = {'open': 0, 'claimed': 1, 'resolved': 2, 'declined': 3, 'accepted': 4}
 

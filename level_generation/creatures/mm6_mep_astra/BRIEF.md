@@ -6,7 +6,7 @@ No other workers, git changes outside P, installs, game launches, or payments be
 
 ## Read first
 
-Read AGENTS.md, devdocs/agents/ASSET_GENERATION.md, the Astra Blender route, humanoid playbook G1–7,
+Read AGENTS.md, docs/agents/ASSET_GENERATION.md, the Astra Blender route, humanoid playbook G1–7,
 texture playbook and texture quality pass §0. See sibling mm6_pman_astra (male head and limb loops),
 mm6_pmn2_astra (MM9 retarget, staff, beard), mm6_cle_astra (wrist check), mm6_gua_astra/BRIEF.md for
 the shared stages. Adapt their scripts. Review mm6_mep_{texpass_claude,reduce_claude,codex} and

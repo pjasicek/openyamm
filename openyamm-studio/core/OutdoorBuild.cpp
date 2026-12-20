@@ -3592,7 +3592,7 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
         if (mist.IsDefined() && !Game::parseSceneMistNode(mist, parsedMist, mistError))
         {
             result.issues.push_back({"atmosphere.yml", "mist", "the game refuses this mist: " + mistError
-                + " (devdocs/MIST.md)", "atmosphere"});
+                + " (docs/MIST.md)", "atmosphere"});
             return false;
         }
     }

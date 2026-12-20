@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "mdk01.blv"
-# Barrow VII: a pale grey floor mist (floors at -448) (devdocs/MIST.md).
+# Barrow VII: a pale grey floor mist (floors at -448) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [170, 172, 170]

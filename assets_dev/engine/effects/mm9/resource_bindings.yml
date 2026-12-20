@@ -6,12 +6,12 @@ source:
   sha256: 468cbe2265fac31539b30c09f203517cca2900f4be6ad9dcea548019d02879bf
 supplementalSources:
   hardcodedMeleeContact:
-    evidence: re_mm8/mm9_vfx/MELEE_HIT_EFFECTS.md
+    evidence: docs/reverse_engineering/mm9_vfx/MELEE_HIT_EFFECTS.md
     sprites:
     - sprites/bloodhit1.spr
     - sprites/bloodspray1.spr
   hardcodedProjectileExplosion:
-    evidence: re_mm8/mm9_vfx/README.md
+    evidence: docs/reverse_engineering/mm9_vfx/README.md
     sprites:
     - sprites/weapons/explosion1.spr
 rules:

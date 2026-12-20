@@ -5,7 +5,7 @@ Penance in `regionlua.py`.
 
 ## Cinematics
 
-`afterworld_guilt` (afterworld.cinematics.yml; devdocs/mm9_rework/MM9_CUTSCENES.md): SixFires.inc :Guilt.
+`afterworld_guilt` (afterworld.cinematics.yml; docs/mm9_rework/MM9_CUTSCENES.md): SixFires.inc :Guilt.
 `regionlua.py scenes()` builds it and the conversion writes both its Lua and its yml (`extend`, `cutscenes.install`).
 
 - Trigger: Skraelos' dialogue exit (NPC336.scr :OnRude, event 50094) with key 380 and not 381 calls

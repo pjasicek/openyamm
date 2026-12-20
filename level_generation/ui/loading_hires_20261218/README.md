@@ -33,7 +33,7 @@ because the x2 icon tier halves them.
   units. The original moved it back and forth on a timer (LOADINGBOAT-LEFT is the exact mirror, unused here); deciders
   (2, agreed) ruled one trip, left to right, driven by progress, like MM6's fireball.
 - Xeen: MM6's page and layers, repeated in `worlds/xeen/world.yml` (deciders (2), agreed; D-256 in
-  `devdocs/xeen/DECISIONS.md`).
+  `docs/xeen/DECISIONS.md`).
 
 ## Install and cook
 

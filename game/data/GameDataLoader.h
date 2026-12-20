@@ -114,10 +114,10 @@ public:
     std::vector<uint32_t> layerObjectiveQBits() const;
     const RulesetDefinition &activeRuleset() const;
     // The named mods that are on, in their order (mountNamedMods): their table rows apply after the ruleset's on
-    // every load (devdocs/NAMED_MODS.md). None until set.
+    // every load (docs/NAMED_MODS.md). None until set.
     void setNamedMods(std::vector<NamedModManifest> mods);
     // The content mods that are on (format 2), in their order: each table they contribute to is composed right before
-    // its typed reader, after the ruleset's, the layers' and the worlds' rows (devdocs/plans/CONTENT_MODS.md). A
+    // its typed reader, after the ruleset's, the layers' and the worlds' rows (docs/plans/CONTENT_MODS.md). A
     // contribution that does not apply fails the load: no table is played with half of a mod. None until set.
     void setContentMods(std::vector<ContentModManifest> mods);
     // What the content mods added to and changed in a table at the last load (its logical name, as map_stats); null

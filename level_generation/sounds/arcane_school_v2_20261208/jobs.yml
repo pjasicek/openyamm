@@ -1,4 +1,4 @@
-# Arcane school v2 (devdocs/plans/arcane_implementation/FEEDBACK_20261208.md, lane S): the ElevenLabs takes that
+# Arcane school v2 (docs/plans/arcane_implementation/FEEDBACK_20261208.md, lane S): the ElevenLabs takes that
 # mix.py layers with its own synthesis (sub drops, the family's glass chord, bowed swells, reversed tails, a shared
 # hall) into the installed sounds. These are layers, not the installed files: each job is one ingredient, named by the
 # sound it serves (fw_ = Force Wave ...) or `fam_` for the family layers several sounds share.

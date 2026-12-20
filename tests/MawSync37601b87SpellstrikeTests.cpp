@@ -1,4 +1,4 @@
-// Austerity's Spellstrike of the MAW 37601b87 sync (devdocs/maw/UPSTREAM_SYNC_37601b87.md: S1-S7, P3; MAW
+// Austerity's Spellstrike of the MAW 37601b87 sync (docs/maw/UPSTREAM_SYNC_37601b87.md: S1-S7, P3; MAW
 // Modules/MawCore/Spellstrike.lua, 620334fa, 61a16bab, ce16e7a7, e3713aa9, fc6125c9): who has it, the divisor, the
 // weapon part of offensive spells, the channeled heal, the hit lines, the Skill Points text, the H key's hold-back of
 // auto-mastery and its save field (version 208).

@@ -5,7 +5,7 @@
 
 namespace OpenYAMM::Game
 {
-// A map's model lighting (scene `model_lighting`, devdocs/INDOOR_MODEL_LIGHTING.md): MM9's lighting of its .abc
+// A map's model lighting (scene `model_lighting`, docs/INDOOR_MODEL_LIGHTING.md): MM9's lighting of its .abc
 // models for the map's decorations (3D models and sprites) and actors, instead of the room ambient and BLV light the
 // native maps use. Disabled on every map without the scene block, which then renders exactly as before.
 //

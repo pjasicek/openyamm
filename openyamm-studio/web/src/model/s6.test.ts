@@ -1,4 +1,4 @@
-// S6 (devdocs/map_studio/S6_PLAN.md): the Cinematics panel's timeline and camera (items C) and the Overlay panel's
+// S6 (docs/map_studio/S6_PLAN.md): the Cinematics panel's timeline and camera (items C) and the Overlay panel's
 // grouping and frame (item O).
 import { describe, expect, it } from 'vitest';
 import { cameraAt, cueKind, readCinematics, timelineOf } from './cinematics.ts';

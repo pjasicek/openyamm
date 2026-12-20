@@ -7,7 +7,7 @@
 
 namespace OpenYAMM::Game
 {
-// What one slot of the solo run's action bar holds (devdocs/solo_action/HUD.md "Action bar"). Saved per character;
+// What one slot of the solo run's action bar holds (docs/solo_action/HUD.md "Action bar"). Saved per character;
 // only a solo run shows and uses the bar.
 enum class ActionBarSlotKind : uint8_t
 {
@@ -21,9 +21,9 @@ enum class ActionBarSlotKind : uint8_t
     Weapon,
     // A special skill (talent) of a MAW solo run: `id` is its index in the talent table (game/rules/SoloTalents.h).
     Talent,
-    // The Upkeep key's action (devdocs/BATTLE_ORDERS.md "Upkeep"): held, it casts and drinks what is due.
+    // The Upkeep key's action (docs/BATTLE_ORDERS.md "Upkeep"): held, it casts and drinks what is due.
     Upkeep,
-    // A Summoner's pet order (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pet commands"): `id` is the order in
+    // A Summoner's pet order (docs/plans/SUMMONER_IMPLEMENTATION.md, "Pet commands"): `id` is the order in
     // PetCommand's order (0 Attack, 1 Defend, 2 Stay, 3 Follow, 4 Recall), given as its key gives it.
     PetCommand,
 };

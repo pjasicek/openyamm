@@ -5,7 +5,7 @@ OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the reposi
 cd "$OYR"
 W=level_generation/projects/xeen/d2/walk.sh
 L=output/studio_cal/a6/locks/game2.lock
-P=$OYR/devdocs/xeen/briefs/d2/L4
+P=$OYR/docs/xeen/briefs/d2/L4
 flock $L $W $P/playtest.yml walk_i1.log
 flock $L $W $P/playtest.yml walk_i2.log
 flock $L $W $P/playtest_hostility.yml host_i1.log

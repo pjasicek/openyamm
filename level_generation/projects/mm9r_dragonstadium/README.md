@@ -96,7 +96,7 @@ destructible), and their `ExplodeDamage` 100 in a 200 LT radius and the falling 
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `bake.py` = the shared `../mm9r_common/dungeon/lighting.py` + MM9's sun. Profile
 `tools/lighting/baked_indoors/profiles/mm9_dragonstadium.yml`: 128 samples, 1 bounce (MM9's lightmaps hold no bounce),
@@ -114,7 +114,7 @@ output/mm9_rework/assets_dev --check` does not list the map.
 - **No pillar shadows (shared tool change, opt-in).** MM9's pillars are world models, which cast no shadow in its
   lightmaps; a baked shadow would also stay on the floor after a pillar breaks. `tools/lighting/bake_indoor.py` takes a
   new profile key `shadowless_faces` (face indices whose bake material is transparent to shadow rays; empty by default,
-  so every other profile bakes as before; documented in `devdocs/INDOOR_BAKED_LIGHTING.md`). `convert.py`
+  so every other profile bakes as before; documented in `docs/INDOOR_BAKED_LIGHTING.md`). `convert.py`
   `write_shadowless` rewrites the list after each build. With pillar shadows the floor's centre came out at 0.50 of
   MM9's 0.79.
 - **Light colours.** The three tunnel lights are written as colour x BrightScale 0.15 (MM9's weight); the tunnels'
@@ -146,7 +146,7 @@ past MM9 at 1.07, 1.09). The arena room's sector minimum light level 18 (the map
 `ARENA_LEVEL`, revert with `None`) raises the bake's ambient floor there by x1.18.
 
 **MM9's walls are dark, not ours alone.** The rock texture (`ROUGLU1WPL`, rough_cliff_t) averages luma 72.4; MM9 draws
-texture x lightmap x1 (`devdocs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`), so its bowl walls render at 72.4 x 0.196 = 14
+texture x lightmap x1 (`docs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`), so its bowl walls render at 72.4 x 0.196 = 14
 and its tunnel walls at 12-13. Ours render at 15.0-16.0 (wall crops of views b03, b06, a01, a04). The capture shows the
 same walls at 79-92, brighter than the texture itself: the old import under the outdoor renderer, which the brief rules
 out as a target. MM9's player light (`PlayerLightOn` 1) brightens the rock round the party in the real game and is not
@@ -156,7 +156,7 @@ need wall lightmaps over x1 (fullbright and more): not offered as an alternative
 Mixed zones (`hue_zones.py`, `../mm9r_common/hue_vs_lightmaps.py`; ours / MM9) after the change: arena floor 1.07,
 entrance tunnel 1.02, side tunnel 0.96, floor centre under the opening 0.79 (both clipped at x1; its box takes in some
 shade on our side), floor west / east of it 0.90 / 1.37 (the sunlit patch's edges fall differently in the boxes).
-No real MM9 screenshot of this map exists (`devdocs/mm9_rework/overnight/real_mm9/`).
+No real MM9 screenshot of this map exists (`docs/mm9_rework/overnight/real_mm9/`).
 
 Screen brightness of the 26 tour views (centre crop, mean RGB): **MM9 original capture 74.5, native unbaked 27.6,
 baked v02 22.1, baked v03 23.8** (0.32 of the capture; information only). Darkest baked views: the tunnels 13.0-16.3;
@@ -210,7 +210,7 @@ same, so it is the indoor collision against leaning walls, not the pillars' trig
 ## Package and shared changes
 
 - `tools/lighting/bake_indoor.py`: opt-in profile key `shadowless_faces` (above), with its doc in
-  `devdocs/INDOOR_BAKED_LIGHTING.md`. No converter change.
+  `docs/INDOOR_BAKED_LIGHTING.md`. No converter change.
 - `assets_dev/worlds/mm9`: decoration row 2452 `mm9_skeletonlayingprop_x150` (sprite 26253, indoor binding) under the
   decorations lock.
 

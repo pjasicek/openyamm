@@ -4,7 +4,7 @@
 # Usage: tour.sh <tour.yml> <run name>
 R="$(cd "$(dirname "$(readlink -f "$0")")/../../../../../.." && pwd)"
 O=$R/openyamm-studio/build/oymap
-L=$R/devdocs/xeen/briefs/xd02/L4
+L=$R/docs/xeen/briefs/xd02/L4
 X=$R/output/studio_cal/xd02
 T=$X/texpass
 cd $R

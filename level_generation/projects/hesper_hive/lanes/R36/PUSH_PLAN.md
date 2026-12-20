@@ -7,7 +7,7 @@
   the "ask" item, committed since the user asked for all the work). 37 ahead of origin/main: HR's 20 and 17 for 3.6.
   Every commit's tree matched split.json. The user is the sole author; no trailer.
 - **Left out:** settings.ini and its copies, root scratch files, lock and pid files, `.package_files`,
-  `devdocs/xeen/run.sh`, `design/`, the old `level_generation/projects/hesper/`, `test_emissive_transfer.py`, build
+  `docs/xeen/run.sh`, `design/`, the old `level_generation/projects/hesper/`, `test_emissive_transfer.py`, build
   trees, `third_party/`, HR's generated path lists and this folder.
 - In step 5 below, push `0fabb9b8f8` (main's HEAD) instead of the pointer commit.
 

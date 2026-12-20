@@ -3,6 +3,8 @@
 /assets_cooked/** -filter !diff !merge !text
 # Cooked sprite atlas test fixtures: their pages hash the manifest bytes.
 /tests/fixtures/sprite_atlas/** -filter !diff !merge !text
+# Example mods: a save fingerprints the mod's bytes, so no line-ending conversion.
+/examples/mods/** -text
 
 # Unified patch context prefixes precede the upstream file's indentation.
 *.patch whitespace=-space-before-tab

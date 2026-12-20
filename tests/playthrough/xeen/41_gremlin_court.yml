@@ -3,7 +3,7 @@
 # through his throne (We come in peace; The Mayor's demand: his guards turn); the three guards fall; Submit or die
 # (court_peace, court_won); out by the tiny door. In Castleview's Town Hall Mayor Snarfblad pays (Q-D1 done) and hands
 # over Gettlewaithe's gift: three Energy Disks (M18).
-# Routes: devdocs/xeen/briefs/dd04/L4/playtest.yml (the court, its doors, the exit), d1/L4/playtest.yml (the Town Hall).
+# Routes: docs/xeen/briefs/dd04/L4/playtest.yml (the court, its doors, the exit), d1/L4/playtest.yml (the Town Hall).
 # Quest logic: source/quests/q-d1.yml.
 #   python3 tests/playthrough/xeen/run.py 41
 id: xeen.playthrough.41_gremlin_court

@@ -2,7 +2,7 @@ format_version: 1
 kind: "outdoor_scene_overlay"
 source:
   geometry_file: "out09.odm"
-# Evenmorn Island: a grey-white mist on the low islands (devdocs/MIST.md).
+# Evenmorn Island: a grey-white mist on the low islands (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [190, 194, 196]

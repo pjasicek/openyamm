@@ -8,7 +8,7 @@
 # then opens his cell (house 4500). Reger: The word before the Queen's castle rises: refused ("Masters, though, ready
 # not yet are you"; no promotion). The story precondition: M20 started (Dimitri, segment 59), set by console. Reger:
 # The word (done: 9,000 XP each; the Initiate a Master, the others kept), again ("Pleased to see you").
-# Outdoors and in towns the party is placed (PLAYBOOK §2). Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (the sign,
+# Outdoors and in towns the party is placed (PLAYBOOK §2). Routes: docs/xeen/briefs/d1/L4/playtest.yml (the sign,
 # the four cells, Reger's door). Quest logic: source/quests/q-d3.yml. Prep: prep/q-d3.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d3_
 id: xeen.side_quests.q-d3

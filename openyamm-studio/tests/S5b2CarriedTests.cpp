@@ -1,4 +1,4 @@
-// What S5b1 carried to S5b2 (devdocs/map_studio/S5.md "S5b1 part two and S5b1 exit"; S5_BROWSER_EDITOR.md 3.5, 3.10,
+// What S5b1 carried to S5b2 (docs/map_studio/S5.md "S5b1 part two and S5b1 exit"; S5_BROWSER_EDITOR.md 3.5, 3.10,
 // 3.12): check.validate's fixes beyond the first five kinds, geometry among them (an outline that runs clockwise or
 // repeats a point, a path's repeated point, a height point given twice, an opening wider than its wall, a thing outside
 // its room, a missing id with one obvious target, a word on the wrong kind in the sketch), each applied making its

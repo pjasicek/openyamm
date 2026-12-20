@@ -1,6 +1,6 @@
 # Xeen side quests
 
-One standalone headless scenario per Xeen side quest: the 54 of [QUESTS.md](../../../../devdocs/xeen/QUESTS.md) §2
+One standalone headless scenario per Xeen side quest: the 54 of [QUESTS.md](../../../../docs/xeen/QUESTS.md) §2
 (Q-C1-Q-C26 Cloudside, Q-D1-Q-D28 Darkside), the two optional finale quests Q-F1 and Q-F2 (§2.3), and our own
 optional quests (X1-TAM Oslo's son, X8-SKY Cloudreach, the obelisks). Promotions that a side quest pays (T1-B, T1-C,
 T1-D, T1-E, the Light and Dark tier-2 quests, the racial ones) are asserted here as the quest's reward; the full
@@ -16,7 +16,7 @@ commented with the story step each stands for), and plays the quest from its giv
 - outdoors and in towns the party may be placed (`set_pose`) beside each person, house, prop or exit; exits are still
   entered by walking into them and confirming their prompt;
 - dungeons are walked (`walk_to`, ladders with `climb`), never placed in; the routes come from the map lanes'
-  `devdocs/xeen/briefs/<map>/L4/playtest.yml` and the main chain's segments;
+  `docs/xeen/briefs/<map>/L4/playtest.yml` and the main chain's segments;
 - talk is by the line a player reads (`select_topic: {match_label: ...}`); items on the ground are picked up
   (`pick_up`), chests looted with Take All;
 - every workaround is a logged `ISSUE` (a game problem the run steps around) or `BLOCKER` (one it cannot pass without

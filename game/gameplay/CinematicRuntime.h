@@ -12,7 +12,7 @@
 
 namespace OpenYAMM::Game
 {
-// In-engine cinematics (devdocs/mm9_rework/MM9_CUTSCENES.md): a map's <stem>.cinematics.yml names cinematics, each
+// In-engine cinematics (docs/mm9_rework/MM9_CUTSCENES.md): a map's <stem>.cinematics.yml names cinematics, each
 // a sequence of camera shots and a list of timed cues (fades, sounds, subtitles, map events, actor steps, camera
 // shake). Lua starts one with evt.PlayCinematic(id[, doneEventId]); while it plays the camera is the cinematic's, the
 // party takes no input and the gameplay HUD is hidden; Escape, Space or Return skips a skippable one. Shared by every

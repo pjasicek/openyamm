@@ -1,10 +1,10 @@
 # Solo-mode Dragon: first-person forelegs (2026-11-13/14)
 
-The Dragon's view model for the solo action mode ([devdocs/solo_action/DRAGON.md](../../devdocs/solo_action/DRAGON.md)):
+The Dragon's view model for the solo action mode ([docs/solo_action/DRAGON.md](../../docs/solo_action/DRAGON.md)):
 two clawed forelegs of our own (Codex masters, a Meshy mesh), rigged and animated here in Blender, exported in the
 node and clip contract of `game/render/FirstPersonViewModel`. Installed on 2026-11-14 as
 `assets_dev/engine/view_model/dragon_forelegs.glb` (with its text keys), which a dragon in a solo run draws
-([DRAGON.md](../../devdocs/solo_action/DRAGON.md) "Built in the engine").
+([DRAGON.md](../../docs/solo_action/DRAGON.md) "Built in the engine").
 
 ## Pipeline
 

@@ -1,6 +1,6 @@
 # Held weapons probe, 13 November 2026
 
-Probe for [devdocs/solo_action/WEAPONS.md](../../devdocs/solo_action/WEAPONS.md): can our ground-item weapon models
+Probe for [docs/solo_action/WEAPONS.md](../../docs/solo_action/WEAPONS.md): can our ground-item weapon models
 be held in the first-person arms?
 
 - `scripts/align_held.py`: Blender script turning `assets_source/engine/world_items/models/item_<icon>.glb` into a

@@ -1,4 +1,4 @@
-# Xeen items (owner: A2, devdocs/xeen/lanes/A2.md). tools/xeen/gen_items.py writes data_tables/items.txt,
+# Xeen items (owner: A2, docs/xeen/lanes/A2.md). tools/xeen/gen_items.py writes data_tables/items.txt,
 # item_effects.txt, item_sets.txt and complex_item_pictures.txt from this file (random_items.txt: the spellbooks' weights).
 #
 # Every row copies an engine item (`like: <engine item id>`: equip slot, skill, sprite, paper-doll placement, icon) and
@@ -223,7 +223,7 @@ books:
                            notes: "Eerie the Cartographer's guide to Cloudside, one volume of two."}
 
 # Spellbooks (12901-12999 = id_base + spell id): Xeen's own book of each of the 99 spells, as every world has
-# (devdocs/LOOT_POOL.md: a book sells and drops only in its world). Copies of MM8's books 400-498 (the books Xeen's maps
+# (docs/LOOT_POOL.md: a book sells and drops only in its world). Copies of MM8's books 400-498 (the books Xeen's maps
 # place, D-2.2): name, price, picture, ground object, description and random-treasure weights; World:xeen, no new art
 # (U-1). Without them every Xeen guild's shelf was empty (feedback F7, 2026-11-21).
 spellbooks: {id_base: 12900, like_first: 400}

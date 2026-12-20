@@ -5,7 +5,7 @@ two-lobed fluke over its edge, on a low plinth (160 x 160 x 40 of 230) with a pl
 as a cap with strands swept back over the crown and falling down her back. She sits sideways (torso turned 60 degrees),
 leans on her left hand and turns her head to the front: the model's front (glTF +Z) is her face, so the map's
 `facing`/`turn` is the way she looks and the plaque faces the other way (the land side on D4). No Meshy, no paid
-service: decision [D-201](../../../devdocs/xeen/reviews/D201_D207_DECISION.md).
+service: decision [D-201](../../../docs/xeen/reviews/D201_D207_DECISION.md).
 
 ## Recipe (MM7 dec94's, `../mm7_3d/dressing/`, imported read only)
 

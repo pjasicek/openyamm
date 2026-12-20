@@ -12,7 +12,7 @@ namespace OpenYAMM::Game
 class MawRules;
 struct MawAuraSource;
 
-// MAW's spell costs, cast times and heals (devdocs/maw/CLASSES_SPELLS_SPEC.md §1-2): Ascension (the Learning skill)
+// MAW's spell costs, cast times and heals (docs/maw/CLASSES_SPELLS_SPEC.md §1-2): Ascension (the Learning skill)
 // makes damage, healing and crowd-control spells dearer and slower, its mastery and the caster's Personality make
 // them cheaper; heals follow MAW's heal table.
 class MawSpellRules : public SpellRules

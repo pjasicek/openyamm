@@ -11,7 +11,7 @@ namespace OpenYAMM::Game
 class GameplayScreenRuntime;
 struct GameplayInputFrame;
 
-// The solo action bar's slot selector (devdocs/solo_action/HUD.md "Slot selector"): Ctrl and a bar key, or a Ctrl
+// The solo action bar's slot selector (docs/solo_action/HUD.md "Slot selector"): Ctrl and a bar key, or a Ctrl
 // click on a slot, opens a window beside the bar listing what the member can put on that key: known spells, learned
 // active talents, the potions and scrolls carried and the weapon actions, with a search field and category tabs.
 // A click puts the chosen thing on the key (moving it from another key); the game is paused while it is open, and

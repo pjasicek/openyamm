@@ -326,7 +326,7 @@ private:
         std::vector<uint8_t> floorFaceTopsSolidStates;
         IndoorFaceGeometryCache geometryCache;
         // Narrows floor queries to the faces near a point (attached to geometryCache by refreshRuntimeGeometryCache):
-        // a region's open air is one sector of 25 000 floors (devdocs/mm9_rework/BLV_GEOMETRY_COSTS.md, E2).
+        // a region's open air is one sector of 25 000 floors (docs/mm9_rework/BLV_GEOMETRY_COSTS.md, E2).
         IndoorSectorFaceGrid sectorFaceGrid;
         // Each face's place in its sectors' floor, wall and ceiling lists (sector, position): the grid's candidates
         // are taken in the order the sector lists give, so ties between equally near faces go the same way.

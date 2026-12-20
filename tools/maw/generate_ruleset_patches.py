@@ -6,7 +6,7 @@ MAW changed becomes one line of an override patch against OpenYAMM's engine tabl
 fixes in cells MAW leaves alone survive. A cell that MAW changed and that OpenYAMM had already changed is a conflict:
 it is left out and reported. Rows only MAW has go to an append file, enabled per table once a phase implements what
 they need. Whole-file replacements are copied as they are. The result is assets_dev/engine/rulesets/maw/patches/, the
-`tables:` list at the end of its ruleset.yml and patches/REPORT.md. See devdocs/maw/HANDOFF.md section 3.4.
+`tables:` list at the end of its ruleset.yml and patches/REPORT.md. See docs/maw/HANDOFF.md section 3.4.
 
 Usage: tools/maw/generate_ruleset_patches.py [--maw DIR] [--base DIR]
 """

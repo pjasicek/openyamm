@@ -104,7 +104,7 @@ VOLUME_MARGIN = {"Trigger1": 100}
 # Tree from the tunnel had to jump into the cell, its only way out (the spiral leads down to the shaft). One invisible
 # half step on the tunnel side (top at 12 LT, 20 LT deep: city/hooks.py's half steps), as Guberland City's stage step.
 CELL_STEP_LT = {"x": (32.0, 160.0), "z": (2352.0, 2372.0), "low": -1144.0, "top": -1132.0}
-# MM9's camera quakes and dust (EarthQuake and Fire objects; devdocs/mm9_rework/MM9_CUTSCENES.md section 5) as
+# MM9's camera quakes and dust (EarthQuake and Fire objects; docs/mm9_rework/MM9_CUTSCENES.md section 5) as
 # evt.CameraShake and the mm9:smoke effect in the handlers of what sets them off. TriggerCaveIn0/1 shake QuakeObject0/2
 # at once. The relay triggers MM9 parks above the roof, DBEffectsTrigger0-2 (never touched), turn their DustObject on
 # and shake their DBQuakeObject when TriggerHostile0 fires (0: DB_Crypt0's death or the party at the shaft's foot, once)

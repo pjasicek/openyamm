@@ -40,7 +40,7 @@ PROPS = PROJECT / "props.json"
 POOL = "water:pool"                 # overrides.yml textures: MM9's Water115.spr, first frame (WATEQOBX0Z)
 
 # --- Water (README "Water"). Swimming (the shared rule, `water.swimming`; 2026-11-06,
-# devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md):
+# docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md):
 # MM9's 12 water volumes are the scene's `water_volumes` (the shared build, ../mm9r_common/dungeon/water.py); every
 # surface below is non-solid at its volume's top, the party swims down the pools' shafts and through the flooded tunnels
 # as in MM9, and the dives (DIVES) are not built. With overrides.yml `map: {swim: false}` (the build before swimming)

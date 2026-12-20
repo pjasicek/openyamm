@@ -3,7 +3,7 @@
 # ASSETS defaults to the scratch root; the lane lead reruns from assets_dev with ASSETS=$PWD/assets_dev.
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/dd04; L=$R/devdocs/xeen/briefs/dd04/L4
+R=$OYR; X=$R/output/studio_cal/dd04; L=$R/docs/xeen/briefs/dd04/L4
 ASSETS=${ASSETS:-$X/root}; N=${N:-4}; TESTS=${TESTS:-"playtest playtest_kill playtest_hostility playtest_exit"}
 S=$(date +%H%M%S); mkdir -p $X/run/four_$S; cd $X/run/four_$S
 for n in $(seq 1 $N); do for t in $TESTS; do

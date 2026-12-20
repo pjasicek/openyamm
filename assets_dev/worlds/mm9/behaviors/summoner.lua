@@ -1,4 +1,4 @@
--- MM9's summoners (devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"), by their placement's script; the
+-- MM9's summoners (docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"), by their placement's script; the
 -- placement's summon class and points come from the scene's mm9_ai (the converters resolve the spawn locations):
 --
 --   summoner.scr (the Lich Lab's Power Lich; SpawnMgr.scr, SpawnLoc.scr): fights on BaseMelee. Its map trigger

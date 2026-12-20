@@ -259,7 +259,7 @@ Hook for each: the map event that already shows the narration (its line is in th
 
 ## 7. The Lantern: character notes for writers
 
-**What it is now** (the only current design; `devdocs/hesper/README.md:21`, the concept page `concept/site/index.html` "Follower · the Lantern", `concept/README.md:5`):
+**What it is now** (the only current design; `docs/hesper/README.md:21`, the concept page `concept/site/index.html` "Follower · the Lantern", `concept/README.md:5`):
 
 - An **Ancient seeker AI**, seen as a small drone of cold blue light: the only cool colour on the planet. The Ancients' colour is `#a9d6ff`, used only for the Gate, the Lantern and the Derelict.
 - It joins as a follower when the party first lands on Hesper (Gate Mesa, Kreegfall), sits in the followers panel and takes **no combat role**. It joins again on every Hesper map load and is removed when the party leaves (on_leave 64103; H-15 first kept it at home). Its topics only answer on Hesper.
@@ -274,7 +274,7 @@ Hook for each: the map event that already shows the narration (its line is in th
 - The Ancients built the **Web of Worlds**; its breaking is the Silence, which the Kreegan raids caused. The Ancients have tried to rebuild the Web many times, and the Kreegans always destroy it, so the Ancients concluded that the Kreegans must be wiped out (Escaton). That is the Lantern's purpose on Hesper: an Ancient machine doing exactly that, with the party as the means.
 - Hesper's hive shows Ancient machinery taken over by the Kreegans (the Derelict "an Ancient ship the hive is eating", Ancient armoury and blasters, the relay pylons, the Archive's Ancient grafts).
 
-**Not current**: `design/kreegan_world/STORY.md` and the rest of `LORE.md` ("Ours") are the dropped Landfall campaign (`devdocs/hesper/README.md` "What was dropped"): the Pilot, Aster, the Voice, the Hesperians, the Undervault and towns do not exist in this Hesper and the Lantern must not mention them. `MAP1_PLAN.md` and `MAP2_PLAN.md` say nothing about the Lantern's character. Retired names to avoid: Cinder Reach (now Kreegfall, H-45); relics and the Pyre Crown (H-102); implant masteries and the Lantern as a teacher (H-91).
+**Not current**: `design/kreegan_world/STORY.md` and the rest of `LORE.md` ("Ours") are the dropped Landfall campaign (`docs/hesper/README.md` "What was dropped"): the Pilot, Aster, the Voice, the Hesperians, the Undervault and towns do not exist in this Hesper and the Lantern must not mention them. `MAP1_PLAN.md` and `MAP2_PLAN.md` say nothing about the Lantern's character. Retired names to avoid: Cinder Reach (now Kreegfall, H-45); relics and the Pyre Crown (H-102); implant masteries and the Lantern as a teacher (H-91).
 
 ## Files
 

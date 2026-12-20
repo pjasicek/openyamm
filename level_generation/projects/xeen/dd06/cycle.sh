@@ -1,6 +1,6 @@
 #!/bin/bash
 # DD-06: regenerate, fmt, validate, build, install into the scratch root, audit --reach --solve (agent:xeen-a7-dd06)
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/devdocs/xeen/briefs/dd06/L4; X=$R/output/studio_cal/dd06
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/docs/xeen/briefs/dd06/L4; X=$R/output/studio_cal/dd06
 ROOT=$X/root
 cd $R
 python3 level_generation/projects/xeen/dd06/gen.py || exit 1

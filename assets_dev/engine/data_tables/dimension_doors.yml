@@ -1,6 +1,6 @@
 # Dimension Door's screen (the spell and the towns' dimensional travel pedestals, evt.OpenDimensionDoor): one door per
 # continent, left to right in the new-game screen's order. A mounted world adds its own doors (and screens) through
-# world.yml tableContributions `dimension_doors` (devdocs/xeen/lanes/TABLES.md).
+# world.yml tableContributions `dimension_doors` (docs/xeen/lanes/TABLES.md).
 #
 # screens: one per door count. The screen shown is the one with the fewest places that has a place for every door.
 #   backdrop: the picture (640x480); places, left to right: where the lit door is drawn (picture) and the area the

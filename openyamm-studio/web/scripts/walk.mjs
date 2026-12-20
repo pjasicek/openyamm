@@ -100,10 +100,10 @@ const percentiles = (values) =>
 const projects = [
     { name: 'shapes', key: 'openyamm-studio/examples/shapes_gallery', camera: { eye: [1500, 1664, 416], yaw: 0, pitch: -0.05 },
         door: 'door:closet', play: { commands: ['tp 2300 1664 256 3.1416 -5'], seconds: 6 } },
-    { name: 'darkmoor', key: 'devdocs/map_studio/briefs/mm6_cd2/L4' },
-    { name: 'harmondale', key: 'devdocs/map_studio/briefs/mm7_7out02/L4', camera: { eye: [-2000, 3000, 1400], yaw: 0.5, pitch: -0.1 },
+    { name: 'darkmoor', key: 'docs/map_studio/briefs/mm6_cd2/L4' },
+    { name: 'harmondale', key: 'docs/map_studio/briefs/mm7_7out02/L4', camera: { eye: [-2000, 3000, 1400], yaw: 0.5, pitch: -0.1 },
         play: { seconds: 6 } },
-    { name: 'xd02', key: 'devdocs/xeen/briefs/xd02/L4' },
+    { name: 'xd02', key: 'docs/xeen/briefs/xd02/L4' },
 ];
 
 for (const project of projects)

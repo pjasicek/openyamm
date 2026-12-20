@@ -7,7 +7,7 @@ studies, repairing demonstrated omissions rather than automatically rebuilding t
 
 ## Select motion before modelling
 
-For humanoids, read the [animation library](../../../../anim_library/README.md), choose clips by their actual
+For humanoids, read the [animation library](../../../../level_generation/creatures/ANIM_LIBRARY.md), choose clips by their actual
 motion, preview them on the source mannequin and extract joint extremes (G1). Use these poses to test the fitted
 rig. Record the native action's intent, equipment, gameplay timing and required roles, then the selected source
 clips and planned adaptations. Do not require frame-by-frame reconstruction before a library-based production

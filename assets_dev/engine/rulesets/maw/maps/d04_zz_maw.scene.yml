@@ -1,4 +1,4 @@
-# MAW (devdocs/maw/MAPS_CONTENT.md §2.3): the clergy of the Temple of Baa carry their ranks as names (place_mon 211-214,
+# MAW (docs/maw/MAPS_CONTENT.md §2.3): the clergy of the Temple of Baa carry their ranks as names (place_mon 211-214,
 # rulesets/maw/content/place_mon_names.txt). MAW's raised health is left to its monster rules.
 format_version: 1
 kind: indoor_scene_overlay

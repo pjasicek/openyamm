@@ -1,6 +1,6 @@
 # Potion quick-slots — study, 25 October 2026
 
-Browser study for MAW H.6's potion quick-slots ([GAPS](../../../devdocs/maw/GAPS.md) H.6, §11 D.16: "every piece
+Browser study for MAW H.6's potion quick-slots ([GAPS](../../../docs/maw/GAPS.md) H.6, §11 D.16: "every piece
 gets a browser mockup in the approved Obsidian style and the user's approval before native work"). It follows the
 user's idea: six potion slots per character, opened from a small round button at each portrait or by holding a key
 for the active member, filled from the character's inventory filtered to what they can drink, and drunk with a click

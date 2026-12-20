@@ -7,7 +7,7 @@
 # scarab_found; again "The chest is empty."), and out by the sky crack (event 12) onto Gargoyle Peak. Carlawna: Scarab
 # (done, started cleared, the Scarab taken, 9,000 XP each, an item; Cleric -> Priest, Druid -> Great Druid; then "The
 # spell is finished"); no Ordination (nobody left to ordain). Outdoors the party is placed (PLAYBOOK §2); the eyrie is
-# walked. Routes: devdocs/xeen/briefs/x4/L4/playtest.yml (Carlawna, the eyrie path), xd26/L4/playtest.yml,
+# walked. Routes: docs/xeen/briefs/x4/L4/playtest.yml (Carlawna, the eyrie path), xd26/L4/playtest.yml,
 # xd26/L4/playtest_exit.yml. Quest logic: source/quests/q-c10.yml, t1-c.yml. Prep: prep/q-c10.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-c10_
 id: xeen.side_quests.q-c10

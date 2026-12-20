@@ -5,7 +5,7 @@ export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: sil
 set -e
 R=$OYR
 O=$R/openyamm-studio/build/oymap
-L=$R/devdocs/xeen/briefs/xd01/L4
+L=$R/docs/xeen/briefs/xd01/L4
 X=$R/output/studio_cal/xd01
 cd $R
 $O fmt $L >/dev/null

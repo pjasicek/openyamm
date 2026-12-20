@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hostility pass (2026-11-16): writes each Xeen map's `playtest_hostility.yml` (devdocs/xeen/briefs/<key>/L4; X2's into
+"""Hostility pass (2026-11-16): writes each Xeen map's `playtest_hostility.yml` (docs/xeen/briefs/<key>/L4; X2's into
 output/studio_cal/hostility/scenarios/, X2's brief being reshaped by another agent). Each scenario enters the map with
 the party of the map's own playtest.yml and checks, after the map's entry events have run:
 - every kind of the map's slots and placed foes is hostile to the party (none peaceful), a slot-only kind and a placed
@@ -60,7 +60,7 @@ SPECS = {
 
 
 def scenario(key, spec):
-    playtest = yaml.safe_load(open(f'{R}/devdocs/xeen/briefs/{key}/L4/playtest.yml'))
+    playtest = yaml.safe_load(open(f'{R}/docs/xeen/briefs/{key}/L4/playtest.yml'))
     entry = next(step for step in playtest['steps'] if 'new_game_flow' in step)
     steps = [entry, {'setup_shortcut': {'kind': 'immortal', 'value': True}},
              {'note': 'The map entry events run (the build\'s evt:studio_relations sets the map\'s relations).'},
@@ -92,7 +92,7 @@ def scenario(key, spec):
     for kind in spec['peaceful']:
         steps.append({'assert': {'actor_count': {'monster_id': kind, 'hurt': True, 'max': 0}}})
     head = (f"# Hostility check of {spec['title']} (written by output/studio_cal/hostility/gen_hostility_tests.py; "
-            "devdocs/xeen/ACT2_BUILD.md, \"Hostility pass\"):\n# its foes hostile to the party, its peaceful ones "
+            "docs/xeen/ACT2_BUILD.md, \"Hostility pass\"):\n# its foes hostile to the party, its peaceful ones "
             "peaceful, its kinds not fighting each other.\n")
     return head + yaml.safe_dump({'id': f'xeen.{key}.l4.hostility',
                                   'title': f"{spec['title']}: foes hostile to the party, no fights among them",
@@ -102,7 +102,7 @@ def scenario(key, spec):
 
 for key in sys.argv[1:] or SPECS:
     folder = (f'{R}/output/studio_cal/hostility/scenarios' if key == 'x2'
-              else f'{R}/devdocs/xeen/briefs/{key}/L4')
+              else f'{R}/docs/xeen/briefs/{key}/L4')
     path = os.path.join(folder, 'playtest_hostility.yml' if key != 'x2' else 'x2_playtest_hostility.yml')
     open(path, 'w').write(scenario(key, SPECS[key]))
     print(path)

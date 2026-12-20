@@ -20,8 +20,8 @@
 #include <utility>
 #include <vector>
 
-// A content mod's music, loading pictures and ambient sound additions (devdocs/modding/AUDIO.md,
-// devdocs/plans/modding_finish/FINISH_PLAN.md package MA): the music and loading_pictures tables, each refusal of
+// A content mod's music, loading pictures and ambient sound additions (docs/modding/AUDIO.md,
+// docs/plans/modding_finish/FINISH_PLAN.md package MA): the music and loading_pictures tables, each refusal of
 // ContentModMedia.h, the ambient_sound addition, the MP3-only decoder a mod's track reaches and its file rule.
 namespace
 {

@@ -169,7 +169,7 @@ models:
 # Relations: the Hesper ids lie past the relation table (hostile.txt); their relations are relations.yml (staged as
 # worlds/hesper/relations.yml) and their energy shields shields.yml with the design's monster_hesper.txt.
 # `tactics` (optional): the monster's declarative combat tactics, written to the world's worlds/hesper/behaviors.yml
-# (engine: ActorBehaviorCatalog, devdocs/ACTOR_SCRIPTING_INVESTIGATION.md, Tactics). traverse_degrees_per_second and
+# (engine: ActorBehaviorCatalog, docs/ACTOR_SCRIPTING_INVESTIGATION.md, Tactics). traverse_degrees_per_second and
 # fire_within_degrees: turn to the target at that rate, keep on it between shots and fire once on it; post: an actor
 # the map places `immobile` holds that spot (no wandering; back to it and its facing after a fight) but leaves it to
 # fight within `leash`; ranged_band: [min, max] edge distances it shoots from, backing off inside, closing in beyond

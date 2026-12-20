@@ -147,7 +147,7 @@ def project(level):
     p['qbits'] = {'explorer': 115020, 'nest_1': 115021, 'nest_2': 115022, 'nest_3': 115023,
                   'm4_done': 110047}
     p['notes'] = (f'Xeen design brief, level {level}: X8 Cloudreach, the open-air BLV of walkable cloud islands '
-                  'over Cloudside (devdocs/INDOOR_OPEN_SKY.md), built with the studio (profile region): one '
+                  'over Cloudside (docs/INDOOR_OPEN_SKY.md), built with the studio (profile region): one '
                   'room open to the sky with the islands, bridges and causeways hanging in it. Act II, party '
                   '18-20; map_stats 9106 (A2\'s row from source/map_rows.yml; the block here is the studio\'s '
                   'copy), music 25, treasure 3, sky xeencloud. Monsters placed: Harpies 11520-11522, Flying '

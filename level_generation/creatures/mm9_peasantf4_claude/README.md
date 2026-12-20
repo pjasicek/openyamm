@@ -3,7 +3,7 @@
 MM9 `PEASANTF4.abc` with skins `PeasantF4a` and `PeasantF4b`. `MONSTERS.txt` rows on this model: **30** Commoner "Peasant Human1 FemaleA B"
 (F4a; DAT class `CommonerHumanFemaleB`, 5 objects, one with NPC187.scr = Hungerda Atlidotir's voice), **37** Commoner "Peasant Human2
 FemaleA B" (F4a; `CommonerHuman2FemaleB`, 2 objects) and **42** Prisoner "Peasant Human2 FemaleD A" (F4b; no DAT placement in the rebuilt
-maps). Built as a shared-mesh variant (`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`) on the approved, frozen PeasantF1
+maps). Built as a shared-mesh variant (`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`) on the approved, frozen PeasantF1
 (`../mm9_peasantf1_claude/`, read only; its sources copied here through `../mm9_peasantf3_claude/`, the sibling variant on the same body).
 Own GLB `mm9_peasantf4.glb`, tiers `pf4_a` (rows 30, 37) and `pf4_b` (row 42).
 

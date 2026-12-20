@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT / "util"))
+sys.path.insert(0, str(ROOT / "tools/mm_export"))
 sys.path.insert(0, str(PROJECT / "tools"))
 sys.path.insert(0, str(PROJECT / "models"))
 import map_export as odm  # noqa: E402

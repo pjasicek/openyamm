@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MM9_BALANCE_DESIGN.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MM9_BALANCE_DESIGN.md): loaded after the world's events, for MAW games only.
 
 -- The prison's alarm (key 5006, the map's alarm(): the bell, the guards turned) calls the garrison: guards of every
 -- rank come out at the posts farthest from the party, never within 1500 of it, so the party is not swarmed where it

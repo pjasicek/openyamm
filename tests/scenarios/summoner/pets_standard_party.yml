@@ -1,4 +1,4 @@
-# A Summoner's pets under Standard, in a party (devdocs/plans/summoner_implementation/PHASE2_PETS.md): Summon Beast
+# A Summoner's pets under Standard, in a party (docs/plans/summoner_implementation/PHASE2_PETS.md): Summon Beast
 # outdoors, the Beast follows the party across 50 m, fights a monster that fights the party on Defend, stays where it
 # stands on Stay, keeps out on Follow and is beside the party at once on a Recall, which then waits for its cooldown;
 # a Fiend at Expert joins the Beast; a Grandmaster keeps two; the

@@ -1,4 +1,4 @@
-# MM9's object lifecycle (devdocs/mm9_rework/scr_audit/README.md "Implicit engine semantics"): a dead AI takes no
+# MM9's object lifecycle (docs/mm9_rework/scr_audit/README.md "Implicit engine semantics"): a dead AI takes no
 # message. TriggerStarters makes the LichSummoner (actor 19) summon two Skeletoids (Isle_Summoner.scr); the Lich is
 # killed, then the Skeletoids: their OnDeath 'spawn' (Isle_SpawnCreature.scr :OnDeath) reaches a corpse and nothing
 # more comes. Isle.LichGone (the map Lua's own end of the Lich) is cleared after the kill, so only the shared rule

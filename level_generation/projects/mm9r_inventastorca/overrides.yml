@@ -158,7 +158,7 @@ rect_portals:
 textures:
   "Sprites\\Water\\Ocean3.spr": {alias: OCEA8LH6KA, width: 128, height: 128}
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

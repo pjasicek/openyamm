@@ -1,4 +1,4 @@
-"""Lane A5 (2026-11-21): AU's outdoor beds (devdocs/xeen/AUDIO.md "Outdoor beds", copied into <map>.yml here) merged
+"""Lane A5 (2026-11-21): AU's outdoor beds (docs/xeen/AUDIO.md "Outdoor beds", copied into <map>.yml here) merged
 into a map's L3/L4 sketch `sounds` by its generator's dump(); a sound the generator writes itself (X6's sand-falls)
 keeps its own entry (same id wins)."""
 import os

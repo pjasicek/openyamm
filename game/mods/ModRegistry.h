@@ -12,7 +12,7 @@
 
 namespace OpenYAMM::Game
 {
-// The mod registry as the Mods screen's Browse tab reads it (devdocs/plans/MOD_REGISTRY.md): a signed index.json
+// The mod registry as the Mods screen's Browse tab reads it (docs/plans/MOD_REGISTRY.md): a signed index.json
 // (format 1, the registry repository's schema/index.schema.json) with its index.json.sig, and an unsigned
 // comments.json beside it. Everything here is pure: parsing, the signature, the URL rules, compatibility and sorting.
 // ModRegistryClient.h fetches, caches and installs.

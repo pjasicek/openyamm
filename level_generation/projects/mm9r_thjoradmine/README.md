@@ -116,12 +116,12 @@ respawn on death.
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 Profile `tools/lighting/baked_indoors/profiles/mm9_thjoradmine.yml`: 128 samples, 3 bounces, `direct_scale` 1.05,
 `bounce_scale` 4, `ambient_scale` 0.5, `max_lighting` 1; one emitter, the flooded cavern's water (`WATE27JPCX`, display
 0.6 of a pale teal, strength 0.05: MM9 draws its water surfaces unlit). No bake-only lights (no floor point over four),
-no DirLights, no LIGHTDEFS textures. Sector minimum light 20; `map: {model_lighting: true}` (devdocs/INDOOR_MODEL_LIGHTING.md:
+no DirLights, no LIGHTDEFS textures. Sector minimum light 20; `map: {model_lighting: true}` (docs/INDOOR_MODEL_LIGHTING.md:
 ambient 40 40 40 from the DAT's `AmbientLight`, ModelAdd 30) lights the props and actors MM9's way, so the
 sector-minimum-31 workaround is not used. Bake about 14 min through `bake_slot.sh`; `stale_bakes.py --assets
 output/mm9_rework/assets_dev --check` does not list the map.
@@ -239,7 +239,7 @@ overlights others; model lighting keeps every prop within x0.72-1.17 of the capt
 ## Cinematics (2026-11-06)
 
 `ebora_free` (`thjoradmine.cinematics.yml`, built by `convert.py` `ebora_scenes`, installed by its `__main__` through
-`../mm9r_common/cutscenes.py`; devdocs/mm9_rework/MM9_CUTSCENES.md): EboraMines.scr `:FreeAtLast`, started by
+`../mm9r_common/cutscenes.py`; docs/mm9_rework/MM9_CUTSCENES.md): EboraMines.scr `:FreeAtLast`, started by
 `freeEbora()` (the tenth block of hard rock, or Ebora hurt) with `MM9Cinematic.start("ebora_free")`. 13 s of fixed
 waits, one shot: EboraCam at its DAT pose snapped to face Ebora (EboraCam1.scr `FaceObject Ebora 0`), fov 73.7.
 Cues: Ebora turns to the camera (`FaceObject EboraCam 180`: 0.47 s), clips `Fidget2` at 0, `Taunt` at 3 with the

@@ -14,11 +14,11 @@ namespace OpenYAMM::Game
 struct Character;
 class Party;
 
-// The special skills (talents) of an augmented solo run under MAW (devdocs/solo_action/TALENTS.md): the table read
+// The special skills (talents) of an augmented solo run under MAW (docs/solo_action/TALENTS.md): the table read
 // from engine data_tables/talents.yml, the point economy and the locks. The talents' effects live in the MAW rules
 // (passives) and in game/gameplay/SoloTalentActions (actives); nothing here changes a rule by itself.
-// What a tree trains (talent tree v2, devdocs/solo_action/TALENT_TREE_V2_BUILD.md): weapon fighting, the bow (never a
-// dragon's breath), spells, and the few talents of any tree. Command (the Summoner's path, devdocs/hotn/CLASSES.md
+// What a tree trains (talent tree v2, docs/solo_action/TALENT_TREE_V2_BUILD.md): weapon fighting, the bow (never a
+// dragon's breath), spells, and the few talents of any tree. Command (the Summoner's path, docs/hotn/CLASSES.md
 // "Solo: the Command path") trains the pets, for a hero with the Summoning skill.
 enum class TalentTree : uint8_t
 {
@@ -97,7 +97,7 @@ struct TalentDefinition
     float fullDistance = 0.0f;
 };
 
-// The Arms path's rage bar (`rage` in talents.yml; devdocs/solo_action/ARCHETYPES_RESEARCH.md §3.5).
+// The Arms path's rage bar (`rage` in talents.yml; docs/solo_action/ARCHETYPES_RESEARCH.md §3.5).
 struct SoloRageRules
 {
     float maximum = 0.0f;
@@ -135,7 +135,7 @@ public:
     const std::vector<TalentDefinition> &keystones() const;
     const TalentDefinition *findKeystone(std::string_view id) const;
     const std::vector<uint32_t> &keystoneLevels() const;
-    // The solo run's early monster cut (`early_monster_cut`, devdocs/solo_action/POWER_CURVE_DIRECTION.md §8): what a
+    // The solo run's early monster cut (`early_monster_cut`, docs/solo_action/POWER_CURVE_DIRECTION.md §8): what a
     // monster's damage is divided by, and a solo's damage on monsters multiplied by, at a character level. Linear
     // between the table's points, the first value below them and 1 past the last; 1 when the table has none.
     double earlyMonsterCut(double level) const;

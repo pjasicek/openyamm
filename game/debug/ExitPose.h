@@ -6,7 +6,7 @@
 namespace OpenYAMM::Game
 {
 // Where the party stood when the game closed ([debug] exit_pose_path, a launch directive): written on exit so that
-// the Map Studio, which started the game with Play here, moves its camera there (devdocs/map_studio/
+// the Map Studio, which started the game with Play here, moves its camera there (docs/map_studio/
 // S5_BROWSER_EDITOR.md 2.10, D13). The pose is the one the console's `loc` prints, in the same units, with the map
 // and its world.
 struct ExitPose

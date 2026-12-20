@@ -1,4 +1,4 @@
-"""Focused solo builds against MAW's expected character (devdocs/solo_action/BALANCE_AND_TALENTS.md section 3.7).
+"""Focused solo builds against MAW's expected character (docs/solo_action/BALANCE_AND_TALENTS.md section 3.7).
 
 Each build: the solo's level from five times the bank's experience, its skill points spent on 2-4 core skills first
 (MAW's raise cost s per level, racial +3 + 10 %), Alchemy for buff potions (a party of one gets Alchemy's mastery at

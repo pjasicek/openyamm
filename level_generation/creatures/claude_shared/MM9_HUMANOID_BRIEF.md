@@ -36,7 +36,7 @@ have a world descriptor: check before adding anything to `mm9_npc_actor_rows.tsv
 - **Ranged and spell clips:** carry MM9's events to sockets and contact times (see `charge-sockets` in `actors.yml`).
 - **Sharp textures from the start:** `uv_atlas.py`, Meshy 4K downsampled once, gentle grade, `texture_quality.py` targets. If a
   fresh paint drifts from the MM9 look, see the look-matching notes in `TEXTURE_QUALITY_PASS.md`.
-- Check `devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md`: glow masks, skin alpha and animated skins are match or gain.
+- Check `docs/mm9_rework/MM9_VISUAL_PROPERTIES.md`: glow masks, skin alpha and animated skins are match or gain.
 
 ## Budget and limits
 - Meshy: up to 40 credits per body without asking, 60 for a pair sharing one agent, only through `tools/creature_meshy.py`.

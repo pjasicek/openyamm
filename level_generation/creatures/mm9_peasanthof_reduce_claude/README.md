@@ -1,7 +1,7 @@
 # MM9 half-orc townswomen PeasantHOF1 / PeasantHOF2 reduction: kept, no useful gain (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
-[REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger rows 111 and 112 of
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
+[REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger rows 111 and 112 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasanthof` (owner peasanthof-reduce-20261105, released); the
 creature's `mm9:peasanthof` lease was free. Sources: the installed `assets_source/worlds/mm9/models/mm9_peasanthof{1,2}.glb`
 (sha256 bb2ae72942e4, 9529ff1936da; identical to `../mm9_peasanthof_claude/export/`), copied to `before/`. No Meshy, no credits,

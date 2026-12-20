@@ -40,7 +40,7 @@ packages:
       # The first-person view model (from 2.4): arms, dragon forelegs and held weapon and shield tiers with their
       # textures (2.4: 408 MB desktop, 134 MB android).
       view_model:        {buckets: {desktop: 7, android: 3}, group: model}
-      # The optional rulesets (engine/rulesets/<id>, devdocs/maw/HANDOFF.md): small text and YAML, one pack. They
+      # The optional rulesets (engine/rulesets/<id>, docs/maw/HANDOFF.md): small text and YAML, one pack. They
       # live in the engine package because releases up to 1.10 accept only /engine and /worlds/<id> mounts.
       rulesets:          {buckets: 1}
       layers:            {buckets: 1}
@@ -92,7 +92,7 @@ packages:
       textures_x4:       {buckets: {desktop: 9, android: 1}}
       textures_x2:       {buckets: {desktop: 1, android: 3}}
       surface_materials_x4: {buckets: {desktop: 14, android: 1}}
-  # The World of Xeen (devdocs/xeen, lane P 2026-11-22): depends on engine, mm6, mm7 and mm8 (D-44), so with
+  # The World of Xeen (docs/xeen, lane P 2026-11-22): depends on engine, mm6, mm7 and mm8 (D-44), so with
   # share_model_textures its models ship only the textures those packages lack. Its audio (IMA ADPCM, about 19 MB)
   # rides in its own pack as MM9's does; the generated tables and the sky presets stay in the core pack. Its models
   # (about 390 MB desktop after sharing) keep the worlds' ten buckets.

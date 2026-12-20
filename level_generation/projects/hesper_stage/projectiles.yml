@@ -3,7 +3,7 @@
 #
 # stage.py writes from this file
 #   - worlds/hesper/monster_projectiles.yml: each token, its object, impact object and shield tier (the engine reads it
-#     beside world.yml: GameDataLoader::loadMonsterProjectileTable; devdocs/PROJECTILE_VFX_ALL_PROPOSAL.md section 12);
+#     beside world.yml: GameDataLoader::loadMonsterProjectileTable; docs/PROJECTILE_VFX_ALL_PROPOSAL.md section 12);
 #   - worlds/hesper/data_tables/object_descriptors.txt: one object row per missile (the world's object_descriptors
 #     contribution, world.yml objects range below), a copy of MM's laser object 555 with its own name and speed;
 #   - worlds/hesper/effects/projectile_library.yml: the flight and impact effects (projectile_effects.py next to this

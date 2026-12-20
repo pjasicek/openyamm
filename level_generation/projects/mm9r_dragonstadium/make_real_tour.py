@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The view of the user's real MM9 screenshot of Dragon Stadium (devdocs/mm9_rework/overnight/real_mm9/
+"""The view of the user's real MM9 screenshot of Dragon Stadium (docs/mm9_rework/overnight/real_mm9/
 dragonstadium_real_1_floor.png): facing SW (MM9's N is +z LT) over the bowl's floor with BonePile Prop1 and Prop0 left
 of centre (solved from their screen positions at a 90 degree view), pitched down to the shot's horizon. As a tour in LT
 units (make_tour.py's format); the _alt views are neighbouring poses.

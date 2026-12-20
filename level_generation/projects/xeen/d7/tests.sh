@@ -3,7 +3,7 @@
 # ASSETS: the asset root (absolute; default the scratch root); TESTS: the list.
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/d7; L=$R/devdocs/xeen/briefs/d7/L4
+R=$OYR; X=$R/output/studio_cal/d7; L=$R/docs/xeen/briefs/d7/L4
 N=${N:-1}
 TESTS=${TESTS:-"playtest_hostility playtest_corner playtest_megadragon playtest_doors playtest_fall_ab12 playtest_fall_cd12 playtest_fall_ef12 playtest_fall_ab34 playtest_fall_cd34 playtest_fall_ef34 playtest"}
 ASSETS=${ASSETS:-$X/root/assets_dev}

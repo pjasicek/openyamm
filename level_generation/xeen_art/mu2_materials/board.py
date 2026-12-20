@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MU-2 material boards (devdocs/xeen/PRODUCTION.md §4): per Xeen surface map the proposed ground materials (the
+"""MU-2 material boards (docs/xeen/PRODUCTION.md §4): per Xeen surface map the proposed ground materials (the
 engine's terrain material library), the dressing (shipped decorations, from the reference maps' own counts in
 dressing.json) and in-game views of the shipped reference maps (capture.py), with Xeen's native surface and wall
 sprites beside them as references only. Writes board_mu2.png and choices.yml (the same choices as data for the map

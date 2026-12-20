@@ -26,11 +26,11 @@ painting.
 4. Hesper: `hesper/CALIBRATION.md` whole; `hesper/lanes/T.md`, `V-T.md`, `K2.md`, `K5.md`, `KT.md`, `V-DL.md`;
    `hesper/art/textures/INDEX.md`, `terrain/INDEX.md`, `sky/INDEX.md`, `ui/INDEX.md`; the scripts in
    `hesper/art/tools/`.
-5. The pipelines: `level_generation/textures_xeen/README.md`, `devdocs/SURFACE_MATERIALS_PLAN.md`,
-   `devdocs/INDOOR_TRANSLUCENT_FACES.md`, `level_generation/terrain/materials/README.md`,
+5. The pipelines: `level_generation/textures_xeen/README.md`, `docs/SURFACE_MATERIALS_PLAN.md`,
+   `docs/INDOOR_TRANSLUCENT_FACES.md`, `level_generation/terrain/materials/README.md`,
    `level_generation/terrain/MEADOW.md`, `GRASS_LOD.md`, `level_generation/lighting/SKY_RENDERING.md`,
-   `WEATHER_PLAN.md`, `devdocs/INDOOR_OPEN_SKY.md`, `devdocs/agents/UI_DESIGN_BASELINE.md`,
-   `devdocs/agents/ASSET_GENERATION.md`, `devdocs/agents/GAME_RUNS.md`.
+   `WEATHER_PLAN.md`, `docs/INDOOR_OPEN_SKY.md`, `docs/agents/UI_DESIGN_BASELINE.md`,
+   `docs/agents/ASSET_GENERATION.md`, `docs/agents/GAME_RUNS.md`.
 
 ## 3. What you own, and what you never touch
 

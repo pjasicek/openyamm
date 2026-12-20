@@ -1,5 +1,5 @@
 # D5 Desert of Doom and the Great Pyramid: the people placed outdoors (MAPS D5). Owner: A4.
-# Format: devdocs/xeen/formats/TOWNS_FORMAT.md. Built (A6's install of 2026-11-21 01:24): no house, no arrival; no town
+# Format: docs/xeen/formats/TOWNS_FORMAT.md. Built (A6's install of 2026-11-21 01:24): no house, no arrival; no town
 # (Bosco's Hall is its own BLV, dd25.yml, sharing this map's id block; D5's `thing:bosco_door` at `entrance:dd25_door`,
 # cell (63, 46), is sealed with a message until A8 builds DD-25). Gurodel the giant king (Q-D16) is A3's. The dragon hermit
 # moved to X7's south slope (D-5.2, x7.yml); his id 5451 is retired.

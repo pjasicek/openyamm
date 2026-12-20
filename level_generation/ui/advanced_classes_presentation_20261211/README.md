@@ -1,7 +1,7 @@
 # Advanced classes presentation (phase 6a), 2026-12-11
 
 Captures and the review page for phase 6a of the advanced classes
-([plan](../../../devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md)): the Fury and Runes spellbook pages, the class
+([plan](../../../docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md)): the Fury and Runes spellbook pages, the class
 pictures on party creation, and the texts that name the Barbarian's and the Jarl's bar where SP stood. The art itself
 is made in two studies:
 

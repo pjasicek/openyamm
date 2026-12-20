@@ -176,9 +176,9 @@ struct OutdoorSceneData
     OutdoorSceneLighting lighting = {};
     OutdoorSceneRendering rendering = {};
     OutdoorSceneMovement movement = {};
-    // Scene `mist` (devdocs/MIST.md).
+    // Scene `mist` (docs/MIST.md).
     MapMist mist;
-    // Scene `ambient_sounds` (devdocs/AMBIENT_SOUNDS.md).
+    // Scene `ambient_sounds` (docs/AMBIENT_SOUNDS.md).
     std::vector<WorldAmbientSound> ambientSounds;
     std::vector<OutdoorSceneTerrainAttributeOverride> terrainAttributeOverrides;
     std::vector<OutdoorSceneTerrainFootstepSoundOverride> terrainFootstepSoundOverrides;
@@ -198,7 +198,7 @@ struct OutdoorSceneData
     std::vector<OutdoorSceneInteractiveFace> interactiveFaces;
     std::vector<OutdoorScenePerceptionFace> perceptionFaces;
     // `bmodel_faces.translucent_faces`: (bmodel, face) drawn blended by their texture's alpha
-    // (OutdoorBModelFace::translucent; devdocs/INDOOR_TRANSLUCENT_FACES.md, Outdoor). An overlay's entries add.
+    // (OutdoorBModelFace::translucent; docs/INDOOR_TRANSLUCENT_FACES.md, Outdoor). An overlay's entries add.
     std::vector<std::pair<size_t, size_t>> translucentFaces;
     std::vector<OutdoorBModelMechanism> mechanisms;
     std::vector<OutdoorDestructible> destructibles;

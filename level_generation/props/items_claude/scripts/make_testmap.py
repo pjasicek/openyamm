@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-sys.path.insert(0, os.path.join(REPO, 'util'))
+sys.path.insert(0, os.path.join(REPO, 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 
 MAP = os.path.join(REPO, 'assets_dev', 'worlds', 'mm7', 'maps', 'out10.odm')

@@ -88,7 +88,7 @@ portals:
   - {name: northeast_arc, axis: z, point: [790, 80, 2440], span: 150}            # the arc rising to the upper floor
 exits: {}
 # No `glass`: the skylight glass (window_03: leaded panes, alpha 0-255, brush Alpha 1) stays opaque. Tried as
-# translucent faces (2026-10-30, devdocs/INDOOR_TRANSLUCENT_FACES.md): 8 of its 20 faces have the sky faces behind them,
+# translucent faces (2026-10-30, docs/INDOOR_TRANSLUCENT_FACES.md): 8 of its 20 faces have the sky faces behind them,
 # the rest nothing; through the panes the shaft showed holes (black) and a clear cloud texture where MM9 shows frosted
 # glass, at the same brightness (123.9 / 123.9). The opaque panes are the profile's sky emitters.
 # MM9 source textures without an alias in the old import: the skylights' sky markers (MM9 draws its sky box through
@@ -102,7 +102,7 @@ plan_levels:
   main: [-60, 200]
   upper: [200, 700]
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

@@ -2,7 +2,7 @@
 
 The props of MM9's eleven outdoor regions (Sturmford, Thjorgard, Thronheim, Drangheim, Guberland, Frosgard,
 Lindisfarne, Yorwick, Mountain Pass, Boot Camp, Afterworld), rebuilt as BLVs open to the sky
-(devdocs/mm9_rework/OUTDOOR_BLV_ALL.md), as decorations: step 3 of devdocs/mm9_rework/DECORATIONS_AND_GRASS.md. The Isle of
+(docs/mm9_rework/OUTDOOR_BLV_ALL.md), as decorations: step 3 of docs/mm9_rework/DECORATIONS_AND_GRASS.md. The Isle of
 Ashes keeps its pilot's props.json.
 
 ## What is placed
@@ -33,7 +33,7 @@ Ashes keeps its pilot's props.json.
   vertical; the old import's bakes fit their tilt (0.5-0.7 units; the other pitch sign 8.8). Their skins are redrawn by
   ../mm9_skins_x4/skins.py like every MM9 prop's.
 
-## Added 2026-11-05 (the props audit, devdocs/mm9_rework/checks/props_audit_20261105.md)
+## Added 2026-11-05 (the props audit, docs/mm9_rework/checks/props_audit_20261105.md)
 
 - **Every prop class** (inventory.py CLASSES): besides Prop and CandleProp, the braziers and torches, the chests
   (kind chest: 19 region chests had loot and click events but no decoration, so they could not be opened), stat

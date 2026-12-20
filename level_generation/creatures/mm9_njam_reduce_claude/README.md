@@ -1,7 +1,7 @@
 # MM9 Njam the Meddler (`mm9_njam`) reduction: candidate b r50 ready for review (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
-[REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (relaxed keep set, face exact;
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
+[REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (relaxed keep set, face exact;
 prio-3 unique, user 2026-11-05 "do all"), ledger row 52 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:njam`
 (owner njam-reduce-20261105); the creature's own `mm9:njam` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_njam.glb` (sha256 82618f64547f, identical to `../mm9_njam_claude/export/mm9_njam.glb`), copied

@@ -1,7 +1,7 @@
 # MM9 PeasantDM2 old dwarf (`mm9_peasantdm2`, row 47) reduction: candidate c3 r50 ready for review (2026-11-05; lease released)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep set,
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep set,
 face exact), ledger row 47 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantdm2` (owner
 peasantdm2-reduce-20261105); the creature's own `mm9:peasantdm2` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantdm2.glb` (sha256 dec7348e99ad, identical to `../mm9_peasantdm2_claude/export/mm9_pdm2.glb`, r7),

@@ -118,7 +118,7 @@ WorldInfo `AmbientLight` 15/25/35 shows wherever no light reaches (the tunnels' 
 north-east chamber 6-7). The bake's ambient floor was grey: matching the level left the tunnels orange (B/R 0.6-0.75),
 matching the hue doubled the level. `tools/lighting/bake_indoor.py` now takes an opt-in profile key `ambient_colour`
 (an RGB factor on the ambient floor and the fallback actor ambient; default white, so every other profile bakes as
-before; documented in `devdocs/INDOOR_BAKED_LIGHTING.md`). Here MM9's colour normalised to luminance 1.
+before; documented in `docs/INDOOR_BAKED_LIGHTING.md`). Here MM9's colour normalised to luminance 1.
 
 Calibration (AGENT_BRIEF, Brightness: against MM9's own DAT lightmaps; `calib_lightmaps.py` recomposes and runs
 `../mm9r_common/hue_vs_lightmaps.py` over `hue_zones.py`; `work/calib_lightmaps_final.txt`). Lightmap luminance ours /

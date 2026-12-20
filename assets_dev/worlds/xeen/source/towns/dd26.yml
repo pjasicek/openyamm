@@ -1,5 +1,5 @@
 # DD-26 Olympus Sewer: Cyrano Jones' Pets Unlimited, the closed den in the middle of the drains' ring under Olympus
-# (D-65 Q57; MAPS D7; source dark/aaze0038). Owner: A4. Format: devdocs/xeen/formats/TOWNS_FORMAT.md.
+# (D-65 Q57; MAPS D7; source dark/aaze0038). Owner: A4. Format: docs/xeen/formats/TOWNS_FORMAT.md.
 # Built 2026-11-21 (A4, 15th session) on A8's L4: the counter's door `door:pets_unlimited` (a panel in the den's north
 # wall), event `evt:pets_unlimited` (12) enters 4815; ids fixed by D-65. A walk-in den with Cyrano's counter as the
 # house door ("Pets Unlimited", :19, over the counter; "Cyrano sells the password.", :12,

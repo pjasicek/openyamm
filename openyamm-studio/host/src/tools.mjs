@@ -1,4 +1,4 @@
-// The MCP tools of Map Studio (devdocs/map_studio/PLAN.md section 8): thin calls into the oymap core. Workflow-level,
+// The MCP tools of Map Studio (docs/map_studio/PLAN.md section 8): thin calls into the oymap core. Workflow-level,
 // not one per command: open, look, edit, check, build, play. Results are short JSON with ids an agent can use in the
 // next call; long lists are cut with a count of what was left out.
 //
@@ -236,7 +236,7 @@ export function registerTools(server, context) {
     });
   });
 
-  // The MCP App viewer (devdocs/map_studio/S6_PLAN.md item A): one page that draws map_view's structured result,
+  // The MCP App viewer (docs/map_studio/S6_PLAN.md item A): one page that draws map_view's structured result,
   // for clients that show MCP Apps (Claude Desktop, claude.ai, VS Code, Cursor); others read the text.
   server.registerResource('map-viewer', VIEWER_URI, {
     title: 'Map Studio viewer',

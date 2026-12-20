@@ -1,7 +1,7 @@
 # MM6 (Enroth) Arcane guild survey
 
 This survey is for the Arcane magic guilds in New Sorpigal (`oute3.odm`, map 151) and Free Haven (`outc2.odm`, map 144),
-and for the houses of the Arcane teachers. Decisions: [study section 9](../../../../../devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md).
+and for the houses of the Arcane teachers. Decisions: [study section 9](../../../../../docs/plans/SPELLBOOK_EXPANSION_STUDY.md).
 The machine-readable results are in [sites.yml](sites.yml). The pictures are in `pictures/`. The scripts that produced
 everything are in `tools/`, and their raw output is in `data/`. Nothing outside this folder was changed.
 

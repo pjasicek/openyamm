@@ -111,7 +111,7 @@ glass:
   steel_ladder_rungs.dtx: {opacity: 1.0, tint: [1.0, 1.0, 1.0], two_sided: true}
   torchflame2.spr: {opacity: 0.6, tint: [1.0, 1.0, 1.0], two_sided: true}
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

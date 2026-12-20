@@ -14,7 +14,7 @@ namespace OpenYAMM::Game
 {
 struct IndoorVertex;
 
-// MM9's deep water (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md, MM9_WATER_SWIMMING_RE.md): water volumes the party
+// MM9's deep water (docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md, MM9_WATER_SWIMMING_RE.md): water volumes the party
 // swims and dives in, with breath and drowning. Opt-in per map through the scene's `water_volumes`; a map without them
 // (every MM6-MM8 map) runs none of this. Everything here is pure: map data in, numbers out.
 

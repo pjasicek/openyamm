@@ -22,7 +22,7 @@ enum class MawAffixKind : uint8_t
     Reduction,
 };
 
-// The 33 affixes by number (devdocs/maw/data/dimension_affixes.yml).
+// The 33 affixes by number (docs/maw/data/dimension_affixes.yml).
 enum class MawMapAffix : uint8_t
 {
     MonsterDamage = 1,

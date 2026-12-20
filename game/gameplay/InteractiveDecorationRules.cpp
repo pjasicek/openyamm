@@ -374,7 +374,7 @@ bool toggleIndoorDecorationLight(
 namespace
 {
 // Which list names the campfires. Saves before SaveVersionMMergeCampfireDecorVars numbered the decoration states with
-// the legacy one (devdocs/plans/discord_bugfixes_20261025/C_map_events.md section 5).
+// the legacy one (docs/plans/discord_bugfixes_20261025/C_map_events.md section 5).
 enum class CampFireKeys
 {
     MMerge,

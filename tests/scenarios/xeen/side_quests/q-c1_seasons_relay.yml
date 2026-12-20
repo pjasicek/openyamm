@@ -9,7 +9,7 @@
 # the natural age), and again. Outdoors the party is placed beside each druid (tests/playthrough/PLAYBOOK.md section 2).
 # No journal assert form exists: the started bit (which shows the journal line until done, quests.txt's forbidden) and
 # done are asserted.
-# Routes: devdocs/xeen/briefs/x6/L4/playtest.yml (the Summer Druid), x4/L4/playtest.yml (Autumn),
+# Routes: docs/xeen/briefs/x6/L4/playtest.yml (the Summer Druid), x4/L4/playtest.yml (Autumn),
 # x5/L4/playtest.yml (Winter); the Spring Druid stands in X1's scene (actor 77). Quest logic: source/quests/q-c1.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-c1_seasons_relay.yml --scenario-no-color
 id: xeen.side_quests.q-c1

@@ -71,7 +71,7 @@ def main():
     parser.add_argument('--out')
     parser.add_argument('--install', action='store_true')
     args = parser.parse_args()
-    sketch = yaml.safe_load(open(os.path.join(REPO, 'devdocs/xeen/briefs', args.key, 'L4/sketch.yml')))
+    sketch = yaml.safe_load(open(os.path.join(REPO, 'docs/xeen/briefs', args.key, 'L4/sketch.yml')))
     polygons = rim.void_polygons(sketch)
     if not polygons:
         print('%s: no void' % args.key)

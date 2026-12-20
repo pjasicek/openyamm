@@ -7,7 +7,7 @@
 
 namespace OpenYAMM::Game
 {
-// The hive mind (devdocs/kreegan/HIVE_MIND.md): a layer's hive_mind.yml (engine/layers/<id>/hive_mind.yml). The
+// The hive mind (docs/kreegan/HIVE_MIND.md): a layer's hive_mind.yml (engine/layers/<id>/hive_mind.yml). The
 // minds who teach skills, ranks and spells, the Queen who trains levels up to a limit that rises with the cities
 // purged, and the directives (quests) reported on the screen or handed in to the Secretary. Empty when no loaded
 // layer has the file: then nothing of the hive mind is shown.

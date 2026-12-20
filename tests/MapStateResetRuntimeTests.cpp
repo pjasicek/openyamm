@@ -6,7 +6,7 @@
 
 using namespace OpenYAMM::Game;
 
-// GameSession's half of devdocs/SAVED_MAP_STATE_IDENTITY.md; the identity itself is in MapLayoutIdentityTests.cpp.
+// GameSession's half of docs/SAVED_MAP_STATE_IDENTITY.md; the identity itself is in MapLayoutIdentityTests.cpp.
 TEST_CASE("a map's state is stamped with its layout, and resetting it keeps the party")
 {
     GameDataLoader loader;

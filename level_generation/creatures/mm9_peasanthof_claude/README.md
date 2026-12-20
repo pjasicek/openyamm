@@ -1,6 +1,6 @@
 # MM9 half-orc townswomen PeasantHOF1 / PeasantHOF2 (mm9_peasanthof1, mm9_peasanthof2) — 3D actors, 2026-11-02
 
-Townsfolk / variants batch (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`, `VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` rows:
+Townsfolk / variants batch (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`, `VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` rows:
 **61 Commoner** "Peasant Half-Orc Female A" (PeasantHOF1, skin HOF1a; DAT `CommonerHalfOrcFemaleA`, 5 placed: Arslegard City 2,
 Sturmford City 1, Thronheim City 2), **62 Town** (HOF1, skin HOF1a; not placed), **63 Shopkeeper** (HOF1, skin HOF1b, an older
 woman; DAT `ShopKeeperHalfOrcFemaleA`, 4 placed in Guberland City: shopkeeper.scr, NPC141.scr, none), **64 Prisoner**

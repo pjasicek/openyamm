@@ -1,6 +1,6 @@
 # Playthrough statistics: mockups
 
-7 November 2026 · implemented in the game the same day (`game/ui/GameplayStatisticsScreen.cpp`). Engine plan: [devdocs/PLAYTHROUGH_STATISTICS_PLAN.md](../../../devdocs/PLAYTHROUGH_STATISTICS_PLAN.md).
+7 November 2026 · implemented in the game the same day (`game/ui/GameplayStatisticsScreen.cpp`). Engine plan: [docs/PLAYTHROUGH_STATISTICS_PLAN.md](../../../docs/PLAYTHROUGH_STATISTICS_PLAN.md).
 
 The mockups are in [index.html](index.html). Open the file directly or serve the repository root. On the live Overview,
 hold the right mouse button on a line and a breakdown opens; release it and the breakdown closes.

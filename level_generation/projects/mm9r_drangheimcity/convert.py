@@ -65,7 +65,7 @@ PEACEFUL_ALLY = (352 - 1) // 3 + 1   # monster type of row 352 (Peasant Human1 F
 # from the ground floor (576) to the loft (744) beyond that wall; the climber faces south-west. top_exit_lt: where the
 # party stands after climbing off (on the walkway at 920, on the loft at 744).
 # TowerLadder1 leans (its top 170 LT on from its foot): the engine climbs it along the line from foot to top, out from
-# under the walkway's landing that overhangs its foot (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, "Leaning
+# under the walkway's landing that overhangs its foot (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, "Leaning
 # ladders"). It rises through a slot in the walkway; the top exit is on the walkway beside its top, and `grab_at_top`
 # takes a party walking from there toward the top back down (the only way down for one arriving by the window).
 # `grab_at_top` (optional) defaults to the shared `grabs_at_top`, as for the ladders of overrides.yml.

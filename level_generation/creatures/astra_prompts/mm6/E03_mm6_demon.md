@@ -19,7 +19,7 @@ This session does this one character and nothing else, with one Codex session.
 ## The character
 
 - **Today:** Good, and other work depends on it.
-- **Watch:** Project notes say the Kreegan castes of Hesper and the Kreegan campaign reuse this body. Ask the user before replacing it, and check `devdocs/hesper/README.md` and `devdocs/kreegan/README.md`.
+- **Watch:** Project notes say the Kreegan castes of Hesper and the Kreegan campaign reuse this body. Ask the user before replacing it, and check `docs/hesper/README.md` and `docs/kreegan/README.md`.
 - **Closest finished example:** `level_generation/creatures/mm6_gua_astra/`.
 - **In the game:** can spawn on 5 maps (Devil Outpost, Snergle's Iron Mines, Supreme Temple of Baa, Sweet Water, The Hive); 1 placed by hand on 1 map.
 

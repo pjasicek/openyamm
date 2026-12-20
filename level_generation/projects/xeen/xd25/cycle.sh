@@ -1,6 +1,6 @@
 #!/bin/bash
 # XD-25: regenerate, fmt, validate, build, install into the scratch root, audit --reach --solve (agent:xeen-a7-xd25)
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/devdocs/xeen/briefs/xd25/L4; X=$R/output/studio_cal/xd25
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/docs/xeen/briefs/xd25/L4; X=$R/output/studio_cal/xd25
 ROOT=$X/root
 cd $R
 python3 level_generation/projects/xeen/xd25/gen.py || exit 1

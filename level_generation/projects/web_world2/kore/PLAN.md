@@ -27,7 +27,7 @@ budgets, settle what they cannot (with deciders), judge each gate, and show the 
 5. `lanes/<lane>.md` for the eight lanes, with their companion files (section 6).
 6. `views/README.md`: the intended views (K-34), 89 paintings of every deck and dungeon drawn from the baseline,
    each from a camera the game can stand at. They are what every map is built to and judged against.
-7. Hesper, the precedent: `devdocs/hesper/README.md`, `HANDOFF.md`, and
+7. Hesper, the precedent: `docs/hesper/README.md`, `HANDOFF.md`, and
    `level_generation/projects/hesper_hive/MAP1_PLAN.md` and `MAP2_PLAN.md` (how a plan like this one ran, and what
    went wrong).
 8. The published page, to see what the user has seen: https://claude.ai/artifact/FnyHKCkBfnbZ8TCvJgmK9Z
@@ -82,7 +82,7 @@ Put these in front of every worker (the start prompt in section 9 does it by poi
    something else. Never run a C++ build beside a large map conversion.
 4. **Stopping processes**: never kill a parent or grandparent, never a PID you have not just checked with
    `ps -o pid,ppid,cmd -p <pid>`; only your own worker PIDs, preferably the one you saved at launch, or `timeout`.
-5. **Game runs** as `devdocs/agents/GAME_RUNS.md` says: `./tools/run_game.sh --isolated <unique name>`, minimized,
+5. **Game runs** as `docs/agents/GAME_RUNS.md` says: `./tools/run_game.sh --isolated <unique name>`, minimized,
    waiting on your own PID. Never put `--set` before `--headless-run-scenario`. Frame-rate measurements need a
    quiet machine: ask the orchestrator for the slot.
 6. **Binaries**: every lane runs the game, `oymap` and `openyamm_model_texture_cook` that lane E publishes in

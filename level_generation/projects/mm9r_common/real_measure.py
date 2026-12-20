@@ -4,7 +4,7 @@ The 2026-10-31 measurement of the user's real MM9 screenshots against our curren
 per real shot, our capture at the same view (each map's make_real_tour.py, desktop run at unlimited view distance),
 both measured by real_shots.py (same view box, thirds, extra boxes), joined with MM9's own prediction of the view
 (real_context.py: DAT texture x DAT lightmap x1, the lights near the eye, WorldInfo). Writes
-devdocs/mm9_rework/overnight/real_mm9/measurements/measurements.json and the sheets <map>_real_vs_ours.jpg (real | ours
+docs/mm9_rework/overnight/real_mm9/measurements/measurements.json and the sheets <map>_real_vs_ours.jpg (real | ours
 | alternatives) next to the shots. Read only towards the maps.
 
     python3 level_generation/projects/mm9r_common/real_measure.py

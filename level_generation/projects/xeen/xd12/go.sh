@@ -5,7 +5,7 @@ OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the reposi
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
 R=$OYR
 O=$R/openyamm-studio/build/oymap
-L=$R/devdocs/xeen/briefs/xd12/L4
+L=$R/docs/xeen/briefs/xd12/L4
 X=$R/output/studio_cal/xd12
 A=$R/output/studio_play/xeen_root
 cd $R

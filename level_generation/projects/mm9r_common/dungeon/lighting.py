@@ -1,5 +1,5 @@
 """
-Baked indoor lighting of a built dungeon (devdocs/INDOOR_BAKED_LIGHTING.md): tools/lighting/bake_indoor.py with the
+Baked indoor lighting of a built dungeon (docs/INDOOR_BAKED_LIGHTING.md): tools/lighting/bake_indoor.py with the
 map's profile (tools/lighting/baked_indoors/profiles/mm9_<stem>.yml), passes in output/mm9_rework/bakes/<stem>, the
 sidecar pair installed through review_root.install(). The bake belongs to the BLV it was made from: bake again after
 every convert.py that changes the map (the game ignores a stale bake and logs it).
@@ -15,7 +15,7 @@ preprocessor (tools/PreProcessor/LightMapMaker.cpp CalcLightSample: the quartic 
 by default: a map's calibration changes with them.
 
 Texture lights: a DTX with a `LIGHTDEFS` section (`center x y radius r g b`) has MM9's preprocessor attach a light to
-every surface using the texture (devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md finding 1: the Lich Lab's teal pod and
+every surface using the texture (docs/mm9_rework/MM9_VISUAL_PROPERTIES.md finding 1: the Lich Lab's teal pod and
 crown glass, YANMIRSOLIDICE1). Each built model (brush) with such a texture adds one bake-only point light of that
 colour and radius at the centre of its polygons with it. A profile's `texture_lights: {per_polygon: true, scale: s,
 offset_lt: d}` adds one per polygon instead, `d` LT in front of it at `s` of full strength: closer to MM9, whose lights

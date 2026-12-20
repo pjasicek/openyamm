@@ -1090,7 +1090,7 @@ RegisterMonsterDamageHook(196, "Ebora hurt", handlers[196])
 RegisterMonsterKilledHook(197, "Spawn killed", handlers[197])
 
 
--- MM9 cutscenes as in-engine cinematics (devdocs/mm9_rework/MM9_CUTSCENES.md; mm9r_common/cutscenes.py).
+-- MM9 cutscenes as in-engine cinematics (docs/mm9_rework/MM9_CUTSCENES.md; mm9r_common/cutscenes.py).
 MM9Cinematic = MM9Cinematic or { steps = {}, play = {} }
 
 function MM9Cinematic.runStep(id, index)

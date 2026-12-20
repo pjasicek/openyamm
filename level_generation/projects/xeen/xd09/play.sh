@@ -3,7 +3,7 @@
 # the fourth argument: "none" for no --map, as the way-in test from X5 needs); one game at a time, waits on its PID
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/xd09; L=$R/devdocs/xeen/briefs/xd09/L4
+R=$OYR; X=$R/output/studio_cal/xd09; L=$R/docs/xeen/briefs/xd09/L4
 M=${4:-xeen_xd09.blv}; MAP=(--map $M); [ "$M" = none ] && MAP=()
 mkdir -p $X/run/world; cd $X/run/world; S=$(date +%H%M%S)
 for n in $(seq 1 ${3:-1}); do

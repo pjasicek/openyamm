@@ -1,7 +1,7 @@
 # MM9 PeasantDM3 (`mm9_peasantdm3`, dwarf with long hair, rows 11/12) reduction: candidate d r55 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk, face exact), ledger
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk, face exact), ledger
 row 54 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantdm3` (owner peasantdm3-reduce-20261105); the creature's
 `mm9:peasantdm3` lease was free. Source: installed `assets_source/worlds/mm9/models/mm9_peasantdm3.glb` (sha256 561040214e77, identical to
 `../mm9_peasantdm3_claude/export/mm9_pdm3.glb`), copied to `before/` (rollback). No Meshy, no credits, no repaint. **Not installed.**

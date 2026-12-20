@@ -115,7 +115,7 @@ h="$PWD/studio/house"
 
 The dungeon's bake lives in this folder's `bake/`: `bloodmoon.lighting` and its recipe `bloodmoon.bake.json`, made
 with `lighting.json` (world, map, texel size, samples, bounces, light size, ambient, the stained glass emitter; every
-field: `devdocs/INDOOR_BAKED_LIGHTING.md`, "Bake"). `pack.sh` checks the hashes the bake recorded (the packed
+field: `docs/INDOOR_BAKED_LIGHTING.md`, "Bake"). `pack.sh` checks the hashes the bake recorded (the packed
 `bloodmoon.blv` and `.scene.yml`, the recipe, every texture) and copies it into the mod's `maps/`, or, when one
 changed, takes it out of `maps/` (the game does not load an indoor bake of other geometry), names the changed files,
 prints the bake command and exits with status 1. To bake again after changing rooms, textures or lights (Blender

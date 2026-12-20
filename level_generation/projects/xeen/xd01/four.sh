@@ -4,7 +4,7 @@ OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the reposi
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
 R=$OYR
 X=$R/output/studio_cal/xd01
-L=$R/devdocs/xeen/briefs/xd01/L4
+L=$R/docs/xeen/briefs/xd01/L4
 cd $X/run2
 for n in 1 2 3 4; do
   for t in playtest playtest_perception; do

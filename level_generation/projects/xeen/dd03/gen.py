@@ -1,4 +1,4 @@
-"""DD-03 Castle Kalindra (staged): writes the Map Studio briefs L1 to L4 (devdocs/xeen/briefs/dd03/L*) from one place.
+"""DD-03 Castle Kalindra (staged): writes the Map Studio briefs L1 to L4 (docs/xeen/briefs/dd03/L*) from one place.
 
 gen.py [L1 L2 L3 L4]   (default: all four). Lane A8 (agent:xeen-a8-dd03), phase 3, decider D-26.
 Plan frame: x east, y north. Floors: the dungeon -640 (Scraps' kennel -1152), the ground floor 0, the second floor 640,
@@ -20,7 +20,7 @@ import sys
 import yaml
 
 R = _REPO_ROOT
-OUT = R + '/devdocs/xeen/briefs/dd03'
+OUT = R + '/docs/xeen/briefs/dd03'
 
 
 class Flow(list):
@@ -1071,7 +1071,7 @@ PROJECT = {
         'notes': "D1 installed (A6). D1's gate (event 123) lands at this map's start: (-1600, 0, 0) facing east (0)."}],
     'qbits': QBITS,
     'notes': "Xeen design brief, DD-03 Castle Kalindra (staged; D1; M19, M24, M26, M27, T2-A), class M, from the MU-6 "
-             "graph (devdocs/xeen/mockups/act3_graphs/dd03.graph.yml) with decider D-26 "
+             "graph (docs/xeen/mockups/act3_graphs/dd03.graph.yml) with decider D-26 "
              "(mockups/act3_a8_decisions_a.md). Party 30-40, levels 26-45, Scraps 70 optional; 54 placed monsters "
              "on the world's rows (spirits 11261-11263, Lich 11280, Bone Dragon 11670, vampires 11290-11291; Scraps "
              "11673), no spawn points, encounter chance 0; treasure 4 (the kennel's hoard 5); music 29. Stages by "

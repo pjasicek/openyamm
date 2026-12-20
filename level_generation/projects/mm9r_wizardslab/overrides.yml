@@ -1,7 +1,7 @@
 # Explicit conversion choices for MM9's Wizard's Lab (convert.py reads this through the shared converter
 # ../mm9r_common/dungeon and the city module ../mm9r_common/city; a rerun keeps them). Rules and keys:
 # ../mm9r_common/DUNGEON_PLAYBOOK.md and ../mm9r_common/CITY_PLAYBOOK.md. Built like the cities (user, 2026-11-04,
-# devdocs/mm9_rework/REGIONS_FINISH.md step 3): CityHooks, the open sky behind MM9's sky faces, daylight; no terrain
+# docs/mm9_rework/REGIONS_FINISH.md step 3): CityHooks, the open sky behind MM9's sky faces, daylight; no terrain
 # block and no street structure (README "The sky, daylight and no terrain").
 map:
   stem: wizardslab
@@ -175,7 +175,7 @@ city:
   daylight: false                     # MM9: AmbientLight 35 and no StaticSunLight; night at every hour
   sky_preset: night_stars             # MM9's starfield sky box (user, 2026-11-05)
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

@@ -1742,7 +1742,7 @@ with tempfile.TemporaryDirectory(prefix='hes-out1-') as directory:
     shutil.copy2(temp / MAP, TREE / 'maps' / MAP)
 shutil.copy2(SOURCE / 'hes_out1.scene.yml', TREE / 'maps/hes_out1.scene.yml')
 
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 native = parse_odm_file(TREE / 'maps' / MAP)['payload']
 assert bytes(native['height_map']) == height_bytes.tobytes()

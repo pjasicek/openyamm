@@ -19,7 +19,7 @@
 
 using namespace OpenYAMM::Game;
 
-// The boss and detonate modifiers (devdocs/MONSTER_MODIFIERS.md): parsing, the detonation's timing in real time and
+// The boss and detonate modifiers (docs/MONSTER_MODIFIERS.md): parsing, the detonation's timing in real time and
 // turn-based play, and the Standard rules' diminishing returns on bosses.
 
 namespace

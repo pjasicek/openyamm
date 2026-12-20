@@ -204,7 +204,7 @@ def svg(plan, lines, scale=8):
 
 def main():
     import yaml
-    plan = yaml.safe_load((pr.ROOT / 'devdocs/xeen/briefs/x8/L1/plan.yml').read_text())
+    plan = yaml.safe_load((pr.ROOT / 'docs/xeen/briefs/x8/L1/plan.yml').read_text())
     HERE.mkdir(exist_ok=True)
     height, island, lines = build(plan)
     img = colour(height, island)

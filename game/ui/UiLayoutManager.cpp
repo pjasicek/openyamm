@@ -493,7 +493,7 @@ bool UiLayoutManager::loadLayoutText(const std::string &sourceName, const std::s
                 {
                     element.fontName = yamlStringOrEmpty(textNode, "font");
                     // In the interface language; a control too narrow for the usual translation can have its own
-                    // (context ui:<element id>, devdocs/LOCALIZATION.md).
+                    // (context ui:<element id>, docs/LOCALIZATION.md).
                     element.labelText = Engine::localize(yamlStringOrEmpty(textNode, "value"), "ui:" + element.id);
                     const std::string textColor = yamlStringOrEmpty(textNode, "color");
 

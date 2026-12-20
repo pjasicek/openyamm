@@ -25,7 +25,7 @@ TIMING = ROOT / "assets_dev/engine/rendering/sprite_attack_timing.yml"
 TIMING_HEADER = """# Attack timing of monster attack sprites.
 # contact_frame: the 0-based frame that first shows the blow, the missile leaving or the spell's release; the game
 #   applies the attack as that frame appears and the action still lasts the whole animation. Without it the attack
-#   applies when the animation has played, as MM8 does (re_mm8/ACTOR_ATTACK_TIMING.md).
+#   applies when the animation has played, as MM8 does (docs/reverse_engineering/ACTOR_ATTACK_TIMING.md).
 # sound_delay: seconds after the attack starts that its attack sound plays; without it the sound plays as it starts.
 # Picked in level_generation/creatures/timing_review/ and written by its apply_decisions.py.
 """

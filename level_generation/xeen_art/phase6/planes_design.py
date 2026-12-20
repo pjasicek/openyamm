@@ -7,7 +7,7 @@ sub-agent, session 15, 2026-11-21). One family: every plane has the same skeleto
     plus the way up at the arrival (always open), 27 placed hostiles in 10 groups of 2-3, two side places with a
     chest and a device, and the source's nine hazard cells as the plane's own hazard.
 
-planes_geom.py measures it, planes_render.py draws it, planes_brief.py writes devdocs/xeen/briefs/pN/L1/ from it,
+planes_geom.py measures it, planes_render.py draws it, planes_brief.py writes docs/xeen/briefs/pN/L1/ from it,
 planes_concepts.py paints it, board_planes.py boards a pair. Units are map units (512 a cell), x east, y north, the
 room's middle at (0, 0); floors are heights over the arrival (0). Nothing here is read by the game or the studio.
 
@@ -158,7 +158,7 @@ COMMON_REQUESTS = [
     ('O', "openAirMaps for P1-P4 at install; MAPS §0 and §3's P rows as D-58's ROWS AND NUMBERS."),
 ]
 
-# D-58 (devdocs/xeen/briefs/d7/L1/D58_DECISION.md, 2026-11-21): the answers to the common questions.
+# D-58 (docs/xeen/briefs/d7/L1/D58_DECISION.md, 2026-11-21): the answers to the common questions.
 COMMON_DECISIONS = {
     'C1': "(a) One compact open-air BLV per plane, 26 x 26 cells, about 44-51 M walkable; Dungeon S for textures "
           "(cap 30, at most 4 new).",
@@ -829,7 +829,7 @@ P4 = dict(
                       "above it); under water breath lasts 15 s, then drowning; no falling damage into water; steps "
                       "rise out of the water along every walk and terrace; the outer sea's edge volumes push "
                       "swimmers back toward the temple with a constant inward current of 256 (D-58 P4 Q1)."),
-             rule=("MM9's water rules (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md, already in the engine): "
+             rule=("MM9's water rules (docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md, already in the engine): "
                    "surface swimming free, breath 15 s under, drowning 1/6 of maximum HP every 2 s; steps out "
                    "along every walk and terrace; the walls of the Whirlpool Court and the Grotto stand 192-256 out of the "
                    "water with no steps, so the test cannot be bypassed (P-2); past the stacks, edge volumes each "
@@ -963,7 +963,7 @@ P4 = dict(
                       "(b) MM6-MM8's rule: deep water drowns without Water Walk (the outdoor tiles' damage); the "
                       "party keeps to the walks.",
                       "(c) The sea as decoration under invisible walls: walks only."],
-             evidence="devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md (done: swim, dive, breath, drowning, current; "
+             evidence="docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md (done: swim, dive, breath, drowning, current; "
                       "open: Water Walk on a volume). The source's plane is all water and walkable.",
              default='(a)', depends="L2 water volumes; A1 only if Water Walk should lift the party onto the sea."),
         dict(id='Q2', title='Diving',

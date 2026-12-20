@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "d28.blv"
-# Tomb of Lord Brinne: a pale grey floor mist (floors at 384) (devdocs/MIST.md).
+# Tomb of Lord Brinne: a pale grey floor mist (floors at 384) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [170, 172, 170]

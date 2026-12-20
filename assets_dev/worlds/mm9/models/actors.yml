@@ -6,10 +6,10 @@
 # Bite 0.649 s (HAttackair1), rangeattack 0.673 s (Rattack1), released from the mouth.
 # MM9 is a 3D game: its models' clips are its monsters' attack timing. An attack lasts its clip and applies at the
 # clip's impact key (animation.events), as MM9 plays it; the rows' stand-in MM6-MM8 sprites time nothing
-# (devdocs/mm9_rework/MM9_ANIMATION_AUDIT.md P1, game/maps/ActorModelManifest.h).
+# (docs/mm9_rework/MM9_ANIMATION_AUDIT.md P1, game/maps/ActorModelManifest.h).
 attack_timing: clip
 # A fidget picks among the binding's `fidget` and its script clips fidget<n> and search<n>, as MM9 picks among a model's
-# Fidget* and Search* clips (devdocs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md, game/maps/ActorModelManifest.h).
+# Fidget* and Search* clips (docs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md, game/maps/ActorModelManifest.h).
 fidget_variants: true
 # MM9 plays the walk while its AI walks and the run while it runs (WalkTo, RunTo), not the clip that suits the speed:
 # a townsperson strolling at MM9's WalkVelocity walks. A clip that would crawl or scurry outside its rate window gives way
@@ -2821,7 +2821,7 @@ actors:
     prop_fidget2: PropFidget2
   skin: honkf_b
 # >>> mm9_ghost_claude
-# MM9 Ghost family (level_generation/creatures/mm9_ghost_claude): see-through by user decision (devdocs/mm9_rework/PLAN.md): four blended primitives (body, two arms, head) on the original GHOST.abc
+# MM9 Ghost family (level_generation/creatures/mm9_ghost_claude): see-through by user decision (docs/mm9_rework/PLAN.md): four blended primitives (body, two arms, head) on the original GHOST.abc
 # skeleton, MM9's own clips. The head is a separate piece that flies free of the body, as in MM9. Rows: Shadow L33 (GHOST1), Apparition L44 (GHOST2), Specter L55 (GHOST3). Scale 180 = 100 x MONSTERS.txt
 # Scale 1.8. Events = MM9 clip events: Rattack 0.400 s (HattackAir1), RangeAttack 0.292 s (RAttack1, right hand leads). MM9 has no death clip: Death is authored (a whirl up to nothing), Dead is empty.
 - descriptor: MM9 Ghost A
@@ -3323,7 +3323,7 @@ actors:
   skin: skel_r
 # <<< mm9_skeleton_claude
 # >>> mm9_banshee_claude
-# MM9 Banshee family (level_generation/creatures/mm9_banshee_claude): see-through by user decision (devdocs/mm9_rework/PLAN.md): ten blended primitives (torso, dress, two arms, cape, two wings, head, two hair sides) on the original BANSHEE.abc
+# MM9 Banshee family (level_generation/creatures/mm9_banshee_claude): see-through by user decision (docs/mm9_rework/PLAN.md): ten blended primitives (torso, dress, two arms, cape, two wings, head, two hair sides) on the original BANSHEE.abc
 # skeleton, MM9's own clips (jaw folded to one hinge). Rows: Fright L35 (woman), Dread L55 (rotting skull), Terror L65 (green-eyed skull). Scale 100 = MONSTERS.txt Scale 1. Events = MM9 clip events: Lattack 0.269 s (HattackAir1), rangeAttack 0.588 s (RattackAir1), 0.444 s (RattackAir2), from the RangeAttack socket on her left hand (Zhand). True handedness: Zhand01 is her right.
 # No hand effect and no glow, as in MM9: her clips' DoFX 1 names FX1 (0-based, object.lto 0x1001af90), which her rows leave empty
 # (their only effect, FX0 redyeldots, never plays); MM9 has no light there.

@@ -1,6 +1,6 @@
 # MM9 Evil Sorcerer (`mm9_evilsorcerer`, tiers es_a / es_b / es_c) LOD0 reduction (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 26 of
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 26 of
 "MM9 reduction" in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md), prio 1 (monster: the prio-1 relaxed keep set applies).
 Lease `mm9reduce:evilsorcerer` (evilsorcerer-reduce-20261104). Route: [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md)
 default route, no-retexture branch. No Meshy, no credits. **Status: fix-pass candidate h r47 ready for review, not installed (f r75 was installed and rolled back).**

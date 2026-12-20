@@ -2,7 +2,7 @@
 """X5 Winterkill Tundra: writes the L4 project (project.yml, plan.yml, sketch.yml, atmosphere.yml) and the L2 and L3
 briefs beside it (L1 is the approved mock-up of 2026-11-20 and stays as it is).
 
-The design is the approved L1 (devdocs/xeen/briefs/x5/L1, board level_generation/xeen_art/phase2/x5/) with the
+The design is the approved L1 (docs/xeen/briefs/x5/L1, board level_generation/xeen_art/phase2/x5/) with the
 decider's changes: D-6.1 (the Frostspine carried south as a cliffed spur to the rim, no crossing; XD-10's south mouth
 on its west face; no Thickbark bridge; the river open through the gorge and 1,000 past it; no barbarian marker near the
 pass descent or the monastery foot; the crest broken into peaks with the pass notch at 1,700), D-6.3 (the frozen mere
@@ -26,7 +26,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import kit as K
 
-BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'devdocs/xeen/briefs/x5'
+BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'docs/xeen/briefs/x5'
 OUT = os.path.join(BRIEFS, 'L4')
 STEM = 'xeen_x5'
 XEEN_SOURCE = os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../../../assets_dev/worlds/xeen/source')
@@ -203,7 +203,7 @@ def d142_enforce(areas):
     sys.path.insert(0, _REPO_ROOT + '/level_generation/projects/xeen/common')
     import d142
     sys.path.pop(0)
-    l4 = _REPO_ROOT + '/devdocs/xeen/briefs/x5/L4/sketch.yml'
+    l4 = _REPO_ROOT + '/docs/xeen/briefs/x5/L4/sketch.yml'
     keep = [[[25, 30], [52, 30], [52, 50], [37, 54], [25, 52]], [[62, 25], [78, 25], [78, 44], [62, 44]],
             [[27, 58], [33, 58], [33, 64], [27, 64]], [[40, 78], [50, 78], [50, 85], [40, 85]],
             [[78, 40], [88, 40], [88, 52], [78, 52]], [[100, 54], [112, 54], [112, 62], [100, 62]],
@@ -979,7 +979,7 @@ def build():
        'textures': {'top': 'cnb', 'wall': 'cnb'}, 'title': 'Winterkill square',
        'notes': "The square's paving under the snow."})
     def ring(at, sound):
-        # AU's gongs (devdocs/xeen/AUDIO.md), at the gong board's centre: the square's paving + 160
+        # AU's gongs (docs/xeen/AUDIO.md), at the gong board's centre: the square's paving + 160
         x, y = (at[0] - 64) * 512, (64 - at[1]) * 512
         return {'lua': 'evt.PlaySoundName("%s", %d, %d, %d)' % (sound, x, y, GONG_Z)}
     def gong(gid, at, effects, title, condition=None, else_effects=None):
@@ -1597,7 +1597,7 @@ def build():
             yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True, width=120)
     dump(OUT, 'project.yml', project)
     dump(OUT, 'plan.yml', plan)
-    # AU's outdoor bed (E9, merge point 20; devdocs/xeen/AUDIO.md "Outdoor beds"): the scene's ambient_sounds
+    # AU's outdoor bed (E9, merge point 20; docs/xeen/AUDIO.md "Outdoor beds"): the scene's ambient_sounds
     sketch['sounds'] = (sketch.get('sounds') or []) + yaml.safe_load(open(os.path.join(os.path.dirname(
         os.path.realpath(__file__)), '../common/beds/x5.yml')))['sounds']
     # F2/F8 (s32): cave mouths into hills as wide as their mouth + rim; F16/D-90: each dungeon door's trans row

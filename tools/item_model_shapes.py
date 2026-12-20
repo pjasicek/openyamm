@@ -9,7 +9,7 @@ where models are never loaded (GROUND_ITEMS_3D_BEHAVIOUR.md section 3).
 Reads the runtime copies under assets_dev (or --assets, a stage), the models the game loads. Re-run after installing or
 replacing a model; --check only reports bindings whose bounds are missing or stale.
 
-A content mod's ground models (devdocs/NAMED_MODS.md, "Content mods"): --mod <the mod's folder> writes the bounds into
+A content mod's ground models (docs/NAMED_MODS.md, "Content mods"): --mod <the mod's folder> writes the bounds into
 its world_items/items.yml, reading an `assets/...` model from the mod's folder and an `engine/...` or `worlds/...` one
 from --assets, as the game resolves them.
 """

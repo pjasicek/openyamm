@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Open containers with no inside: the decoration models the Xeen maps place, checked for surfaces seen from behind.
 
-Family F39 of the user's play feedback (devdocs/xeen/reviews/PLAYER_FEEDBACK_20261123.md): XD-02's cook cauldron
+Family F39 of the user's play feedback (docs/xeen/reviews/PLAYER_FEEDBACK_20261123.md): XD-02's cook cauldron
 (cauld00, engine/models/mm6_deco_cauldron_pot.glb) showed the floor through its rim, because the brew disc under the
 rim faced down and the renderer culls the back faces of single-sided materials. The same fault hides the inside of
 any open shell: a pot, barrel, bucket, well, trough or chest whose inner wall or contents were never modelled, or

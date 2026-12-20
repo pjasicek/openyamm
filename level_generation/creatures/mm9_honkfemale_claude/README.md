@@ -167,7 +167,7 @@ Open, seen in those shots: a skin-coloured sliver on the far inner edge of the r
 
 ## Dropped-clip pass, 2026-10-31 (run 2, 0 credits)
 
-`v2/scripts/extra_clips.sh honkf source/mm9/honkf1.glb`: the same 12 clips (arm_offset 8.5, `hand_rest_honkf_extra.txt`, wrist_fix, floor, `clip_relax_honkf_extra.txt`, mirror), grafted with `claude_shared/graft_clips.py`. Bound as script clips. Robe gate 0 in all 12; Cower hands at the face 5.1 cm. Numbers, strips: `review/clips_restore/`; summary `devdocs/mm9_rework/overnight/status/clips_groupA.md`.
+`v2/scripts/extra_clips.sh honkf source/mm9/honkf1.glb`: the same 12 clips (arm_offset 8.5, `hand_rest_honkf_extra.txt`, wrist_fix, floor, `clip_relax_honkf_extra.txt`, mirror), grafted with `claude_shared/graft_clips.py`. Bound as script clips. Robe gate 0 in all 12; Cower hands at the face 5.1 cm. Numbers, strips: `review/clips_restore/`; summary `docs/mm9_rework/overnight/status/clips_groupA.md`.
 
 
 **LOD0 reduced post-install on 2026-11-04 by `level_generation/creatures/mm9_honkf_reduce_claude/`** (ledger: `level_generation/creatures/REDUCTION_LEDGER.md`, "MM9 reduction"). A rebuild from this project must re-run that reduction, or it silently restores the heavier mesh. Rollback source: `level_generation/creatures/mm9_honkf_reduce_claude/before/`.

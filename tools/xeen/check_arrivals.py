@@ -146,7 +146,7 @@ class World:
                 sorted(glob.glob(os.path.join(self.xeen, 'events', 'common', '*.lua'))):
             self.luas[path] = open(path, encoding='utf-8', errors='replace').read()
         self.sources = {}
-        patterns = ['devdocs/xeen/briefs/*/L4/*.yml', 'devdocs/xeen/briefs/*/*.md', 'devdocs/xeen/briefs/*/*.yml',
+        patterns = ['docs/xeen/briefs/*/L4/*.yml', 'docs/xeen/briefs/*/*.md', 'docs/xeen/briefs/*/*.yml',
                     'level_generation/projects/xeen/**/*.py', 'output/studio_cal/*/tools/gen.py']
         for pattern in patterns:
             for path in glob.glob(os.path.join(ROOT, pattern), recursive=True):

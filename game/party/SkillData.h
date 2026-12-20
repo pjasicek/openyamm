@@ -51,10 +51,10 @@ constexpr uint32_t ArcaneMagicSkillId = 49;
 // give it a cap, so no other class is offered it.
 constexpr uint32_t SummoningSkillId = 50;
 // Fury (the Barbarian's) and Runes (the Jarl's), the class ability pages of the advanced_classes layer
-// (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md). Only that layer's class tables give them a cap.
+// (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md). Only that layer's class tables give them a cap.
 constexpr uint32_t FurySkillId = 51;
 constexpr uint32_t RunesSkillId = 52;
-// The four Kreegan schools of the Mandate of the Hive scenario (devdocs/kreegan/CLASSES_AND_MAGIC.md; spells
+// The four Kreegan schools of the Mandate of the Hive scenario (docs/kreegan/CLASSES_AND_MAGIC.md; spells
 // 171-214). Only the scenario layer's class tables give them a cap, so no other class is offered them.
 constexpr uint32_t HellfireSkillId = 53;
 constexpr uint32_t VoidSkillId = 54;

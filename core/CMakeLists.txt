@@ -1,4 +1,4 @@
-# The shared core (devdocs/map_studio/S7_PLAN.md): the code the game, its tests and tools, and Map Studio share. One
+# The shared core (docs/map_studio/S7_PLAN.md): the code the game, its tests and tools, and Map Studio share. One
 # source list, compiled once per build tree.
 #
 #   openyamm_core          asset files, text, scripts, the map formats, scene files, tables, movement, collision and

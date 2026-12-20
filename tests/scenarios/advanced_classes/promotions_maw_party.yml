@@ -1,5 +1,5 @@
-# MAW's promotions and the masteries they gate, in a party (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md,
-# "Promotions and mastery"; devdocs/maw/HANDOFF.md): under MAW Antagarich's promoters still give the first step
+# MAW's promotions and the masteries they gate, in a party (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md,
+# "Promotions and mastery"; docs/maw/HANDOFF.md): under MAW Antagarich's promoters still give the first step
 # (Frederick Org's Cavaliers, Steagal Snick's Warrior Mages) and a finished last-step quest of the line a new class
 # follows makes it its last step at once (MawClassRules::updatePromotions). Each step lifts the caps of the skills
 # that rise without a teacher (Fury, Runes, Cover and Mana Shield at 6, 12, 20 in horizontal mode).

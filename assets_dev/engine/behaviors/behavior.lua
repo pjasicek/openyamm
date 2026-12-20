@@ -14,7 +14,7 @@
 --   onWardExpired(self, s, wardId)
 --   onPerformDone(self, s, clip)
 --   onDeath(self, s)
---   An MM9 monster's loop (devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md phase 5; worlds/mm9/behaviors/):
+--   An MM9 monster's loop (docs/mm9_rework/MM9_MONSTER_AI_PLAN.md phase 5; worlds/mm9/behaviors/):
 --   onTargetChanged(self, s, target)  the target its loop holds changed (nil: none); target as self:target()
 --   onAttackDone(self, s)            an attack ended
 --   onHit(self, s, attacker)         it was hit (attacker as a target)

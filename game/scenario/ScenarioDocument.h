@@ -102,7 +102,7 @@ struct ScenarioStep
     bool onGuestGame = false;
 };
 
-// A scenario's `mods` (devdocs/NAMED_MODS.md): the named mods it plays with. Other scenarios play none.
+// A scenario's `mods` (docs/NAMED_MODS.md): the named mods it plays with. Other scenarios play none.
 struct ScenarioMods
 {
     // `fixture`: a mods folder beside the scenario, copied into the run's folder, so a `mods enable` or `mods disable`

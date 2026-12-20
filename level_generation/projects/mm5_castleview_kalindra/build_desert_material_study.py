@@ -94,7 +94,7 @@ def build():
         subprocess.run([str(ROOT/'openyamm-studio/build/oymap'),'build-map',str((source/'mm5_sw.map.yml').resolve()),
                         '--asset-root',str(assets),'--world','mm5'],
                        stdout=log,stderr=subprocess.STDOUT,check=True)
-    sys.path.insert(0,str(ROOT/'util'))
+    sys.path.insert(0,str(ROOT/'tools/mm_export'))
     from map_export import parse_odm_file
     old = parse_odm_file(baseline)['payload']
     new = parse_odm_file(source/'mm5_sw.odm')['payload']

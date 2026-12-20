@@ -6,7 +6,7 @@ tags: [coop, regression]
 steps:
   - note:
       text: >-
-        "Map travel" in devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md: a trip to another map waits for
+        "Map travel" in docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md: a trip to another map waits for
         the other players, and nothing is paid and no day passes before they agree. With other players in the
         world the coaches leave on every day of the week. The local player buys the two days' ride from
         Ravenshore to Alvar for 50 gold. Refused by player 1, nobody paid and it is still the first day. Bought

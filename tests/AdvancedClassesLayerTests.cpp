@@ -18,7 +18,7 @@
 #include <string>
 #include <vector>
 
-// The advanced classes' foundation (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 1): the class registry
+// The advanced classes' foundation (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 1): the class registry
 // read from class_extra.txt keeps every class id and name, and the advanced_classes layer adds the Barbarian, Jarl
 // and Marksman lines, skills 51 (Fury) and 52 (Runes), their caps under Standard and MAW, creation and promotions.
 namespace

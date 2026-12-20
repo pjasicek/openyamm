@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ysolde the moon hunter's 56 portrait frames for the Bloodmoon Isle example mod.
 
-The route of the repository's PC portraits (devdocs/modding/PCS_AND_PAPERDOLLS.md, "A new PC on an existing doll"),
+The route of the repository's PC portraits (docs/modding/PCS_AND_PAPERDOLLS.md, "A new PC on an existing doll"),
 cut down to what runs on a clean checkout: one Codex identity master, two Codex sheets of 28 slots drawn over a
 shipped template family, and an extraction that registers every cell to the template frame with one head scale.
 

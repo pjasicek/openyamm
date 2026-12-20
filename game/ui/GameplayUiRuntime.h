@@ -375,7 +375,7 @@ public:
     void submitHudQuadBatch(
         std::span<const GameplayHudBatchQuad> quads,
         TextureFilterProfile filterProfile = TextureFilterProfile::Ui) const;
-    // Draws what the HUD functions above have collected since the last flush (devdocs/HUD_RENDERING.md). Called
+    // Draws what the HUD functions above have collected since the last flush (docs/HUD_RENDERING.md). Called
     // before every frame is presented, and before anything else draws into the HUD view.
     void flushHudDrawList() const;
     // What the HUD view has drawn since the game started, for the performance log's per-frame averages.

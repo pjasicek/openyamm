@@ -1,15 +1,8 @@
 /build/
-/build-vulkan/
-/build-gprof/
-/build-prof/
-/build-windows-cross/
-/build-flatpak-release/
+# Every local build tree (build-asan, build-maw-*, build-release35 ...) and its logs.
+/build-*/
 /build_release/
-/build-rehearsal/
-/build-bgfxdebug/
-/build-release-host/
-/build-netspike*/
-/build-xeen/
+/build-*.log
 /out/
 /.idea/
 /.vscode/
@@ -19,7 +12,8 @@
 __pycache__/
 /tools/upscaling/.mm6-x4-state/
 *.pyc
-/docs/
+# Local notes beside the docs, never published.
+/docs/local/
 /_codex/
 /reference/
 /saves/
@@ -59,9 +53,13 @@ __pycache__/
 /mm9/
 
 # Generation projects: level_generation/.gitignore tracks only their docs, scripts and small hand-written data.
-# Local animation source library (humanoid set, Mixamo and Meshy clips); only its README is tracked.
-/anim_library/*
-!/anim_library/README.md
+# Local animation source library (humanoid set, Mixamo and Meshy clips), described by
+# level_generation/creatures/ANIM_LIBRARY.md.
+/anim_library/
+# Local links from the old layout (devdocs, re_mm8, util) for sessions that still use those paths.
+/devdocs
+/re_mm8
+/util
 # Generated equipment catalogs, previews, reports and browser test outputs.
 /tools/paperdoll_review/catalog.js
 /tools/paperdoll_review/native_manifest.json

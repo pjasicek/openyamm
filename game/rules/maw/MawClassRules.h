@@ -15,7 +15,7 @@ class ClassSkillTable;
 class ItemTable;
 class MawRules;
 
-// MAW's classes (devdocs/maw/CLASSES_SPELLS_SPEC.md §5): HP and SP from MAW's stat effects, with Personality adding to
+// MAW's classes (docs/maw/CLASSES_SPELLS_SPEC.md §5): HP and SP from MAW's stat effects, with Personality adding to
 // every class's mana and Elder and Ultimate promotions raising the per-level gains; fixed spell point pools for
 // Death Knights, Dragons and the Assassin line.
 class MawClassRules : public ClassRules

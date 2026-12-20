@@ -9,7 +9,7 @@
 
 namespace OpenYAMM::Studio
 {
-// A surface's `translucent` (the scene's `translucent_faces`, devdocs/INDOOR_TRANSLUCENT_FACES.md): drawn blended
+// A surface's `translucent` (the scene's `translucent_faces`, docs/INDOOR_TRANSLUCENT_FACES.md): drawn blended
 // over what lies behind, still a solid face.
 struct GlbFaceTranslucency
 {

@@ -2,7 +2,7 @@
 
 Made 2026-11-13 at the user's go-ahead for the textures listed in each dungeon's L4 NOTES.md ("Textures to
 generate"). 31 generated textures (37 names: the gong is also cut into its six slab strips). The lists per dungeon,
-with where each went, are in `devdocs/xeen/briefs/xd0N/L4/NOTES.md`, "Generated textures".
+with where each went, are in `docs/xeen/briefs/xd0N/L4/NOTES.md`, "Generated textures".
 
 ## How they were made
 

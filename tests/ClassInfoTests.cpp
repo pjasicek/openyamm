@@ -21,7 +21,7 @@
 #include <unordered_map>
 #include <vector>
 
-// The class info of the user's request of 2026-12-11 (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Class info"):
+// The class info of the user's request of 2026-12-11 (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Class info"):
 // the layer classes' traits with their numbers from the rule tables, per ruleset, and where the character screen's
 // class view opens.
 namespace

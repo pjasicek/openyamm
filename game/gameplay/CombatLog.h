@@ -61,7 +61,7 @@ struct CombatLogEntry
     uint32_t rarityColor = 0;
 };
 
-// The combat log (devdocs/maw/GAPS.md H.3): the last hits of play, for the docked log panel. It records only while the
+// The combat log (docs/maw/GAPS.md H.3): the last hits of play, for the docked log panel. It records only while the
 // player has it on (the combat_log setting): the damage rules then hand it each hit's stages (CombatRules), and the
 // places that resolve the hit add the entry, which takes the stages of the matching hit. Off, nothing is kept.
 class CombatLog

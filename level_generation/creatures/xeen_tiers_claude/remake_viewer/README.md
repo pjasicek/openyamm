@@ -1,6 +1,6 @@
 # Xeen model remake viewer
 
-One page for every Xeen model installed by the 2026-12-01 remake (devdocs/xeen/MODEL_REMAKE_PLAN.md §8). It shows:
+One page for every Xeen model installed by the 2026-12-01 remake (docs/xeen/MODEL_REMAKE_PLAN.md §8). It shows:
 - the new bodies, rebind copies, reskins and attachments, plus the older attachments those monsters wear;
 - each monster bound to a model, with its skin and attachments;
 - skins (KHR_materials_variants), clips, LOD1–3 and the shadow LODs;

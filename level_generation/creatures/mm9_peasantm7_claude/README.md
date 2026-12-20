@@ -1,6 +1,6 @@
 # MM9 PeasantM7 human townsman (mm9_peasantm7) — 3D actor, 2026-11-01
 
-Townsfolk batch (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`). MM9 `MONSTERS.txt` rows naming `PeasantM7.abc`:
+Townsfolk batch (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`). MM9 `MONSTERS.txt` rows naming `PeasantM7.abc`:
 **51 Commoner** "Peasant Human2 MaleA B", skin PEASANTM7B, DAT class `CommonerHuman2MaleB` (20 placed objects), and
 **53 Town** "Peasant Human2 MaleB B", skin PEASANTM7A, DAT class `TownHuman2MaleB` (4). Skins PEASANTM7C/D belong to the
 other model `PeasantM7d.abc` (rows 25, 27) and are not this body. Built on the Annud/PeasantM1 route: Meshy body fitted to

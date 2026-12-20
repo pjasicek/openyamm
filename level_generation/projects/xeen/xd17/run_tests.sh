@@ -3,7 +3,7 @@
 # ASSETS (absolute) defaults to the stage; TESTS the list.
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/xd17; L=$R/devdocs/xeen/briefs/xd17/L4
+R=$OYR; X=$R/output/studio_cal/xd17; L=$R/docs/xeen/briefs/xd17/L4
 N=${N:-1}; TESTS=${TESTS:-"playtest playtest_exit_xd16 playtest_exit_x7 playtest_hostility"}; ASSETS=${ASSETS:-$X/stage/assets_dev}
 S=$(date +%H%M%S); mkdir -p $X/xrun/run_$S; cd $X/xrun/run_$S
 for n in $(seq 1 $N); do for t in $TESTS; do

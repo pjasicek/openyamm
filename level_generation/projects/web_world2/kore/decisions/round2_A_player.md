@@ -38,5 +38,5 @@ Why: The Cold Stacks hang off the Rind, so this can be the first griffin a playe
 Condition: The second pair moves in flight and in the dive; if it can only be rigid, two wings.
 
 Q10:
-1. Turn-based play: the baseline never names it, and veterans fight hard rooms in it. Ruling: slice 1 plays D01's drop and the Hatch Warden in turn-based mode (`devdocs/TURN_BASED_COMBAT_AUDIT.md`); any tell, free window, flood or breath count that fails there is restated.
+1. Turn-based play: the baseline never names it, and veterans fight hard rooms in it. Ruling: slice 1 plays D01's drop and the Hatch Warden in turn-based mode (`docs/TURN_BASED_COMBAT_AUDIT.md`); any tell, free window, flood or breath count that fails there is restated.
 2. Which things break: the Lantern's rule is "what is cracked breaks" (`break_rule`), but hedge panels, panes, hatches, logs and fence panels are not cracked. Ruling: one shared mark on everything the party can break, and nothing unmarked breaks; otherwise players miss most of the 329 or hack at every wall.

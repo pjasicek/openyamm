@@ -4,7 +4,7 @@
 set -e
 R="$(cd "$(dirname "$(readlink -f "$0")")/../../../../../.." && pwd)"
 O=$R/openyamm-studio/build/oymap
-L=$R/devdocs/xeen/briefs/xd01/L4
+L=$R/docs/xeen/briefs/xd01/L4
 X=$R/output/studio_cal/xd01/pass3
 cd $R
 $O fmt $L >/dev/null

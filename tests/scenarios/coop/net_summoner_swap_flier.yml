@@ -1,5 +1,5 @@
 # A guest who swaps with a flying pet while it flies stays in the air
-# (devdocs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 2; CLASSES.md "Flying and water"): the host
+# (docs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 2; CLASSES.md "Flying and water"): the host
 # carries the Swap out for the guest, and the guest's own game puts its party at the Griffin's place still flying, as
 # the host's own party would be (summoner/flying_swap.yml). Before, the move order landed it on the ground.
 # tests/scenarios/coop/run.sh runs it with and without COOP_LINE; alone:

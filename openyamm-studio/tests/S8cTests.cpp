@@ -1,4 +1,4 @@
-// S8c (devdocs/map_studio/S8_PLAN.md): the indoor code list's items 20 to 22 (rounds/NEXT_CODE_BATCH.md), from the
+// S8c (docs/map_studio/S8_PLAN.md): the indoor code list's items 20 to 22 (rounds/NEXT_CODE_BATCH.md), from the
 // user's walks through XD-02 and XD-05 and the Hive's and the Lab's rounds, and the parts of items 16 to 19 left open.
 #include "doctest/doctest.h"
 

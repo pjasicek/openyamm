@@ -2,7 +2,7 @@
 # A5 (2026-11-20): X7 in the Xeen world. Generate L2-L4 (tools/gen.py; L1 is the approved plan, untouched), fmt,
 # validate, build into build_w, measure, dressing check, audit. Install only through level_generation/projects/xeen/common/install/a5_install_baked.sh
 # (and only once `oymap validate` takes `tile_set: lavtyl` and A2's map_stats row 9105 exists):
-#   bash level_generation/projects/xeen/common/install/a5_install_baked.sh xeen_x7 devdocs/xeen/briefs/x7/L4 output/studio_cal/x7/build_w \
+#   bash level_generation/projects/xeen/common/install/a5_install_baked.sh xeen_x7 docs/xeen/briefs/x7/L4 output/studio_cal/x7/build_w \
 #       level_generation/projects/xeen/x7/bake_profile.json
 # While the oymap refuses `lavtyl` (A1's lava set is in the tile table but not yet in the studio binary), the build and
 # its checks run on a scratch copy of L4 whose lava bodies lose `tile_set` (plain water): output/studio_cal/x7/l4_check.
@@ -10,7 +10,7 @@
 set -e
 cd "$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"
 O=openyamm-studio/build-xeen/oymap
-B=devdocs/xeen/briefs/x7
+B=docs/xeen/briefs/x7
 P=$B/L4
 C=output/studio_cal/x7
 CAP="systemd-run --user --scope -q -p MemoryMax=8G"

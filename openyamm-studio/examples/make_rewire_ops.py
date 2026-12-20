@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the operations of the two S2 acceptance rewires (devdocs/map_studio/S2.md), the way an agent does it: read
+"""Writes the operations of the two S2 acceptance rewires (docs/map_studio/S2.md), the way an agent does it: read
 what the base map's handlers do (`oymap flow`), state it as wiring presets, apply with `oymap edit`.
 
   goblinwatch_vault   events 19 to 34 (the sixteen lettered keys): switch presets (doors opened and closed, the

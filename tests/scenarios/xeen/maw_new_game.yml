@@ -1,4 +1,4 @@
-# MAW in the World of Xeen (devdocs/maw/XEEN_SUPPORT.md): a MAW game starts in Vertigo, Xeen's level bank is the
+# MAW in the World of Xeen (docs/maw/XEEN_SUPPORT.md): a MAW game starts in Vertigo, Xeen's level bank is the
 # fifth and survives a save, and Xeen's promotion quests promote MAW's four new class lines: the first tier (Seasons
 # Relay, Crusade, Barok's Pendant) to their middle step, the tier-2 quests of their themes to their final classes.
 #   ./build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/maw_new_game.yml --scenario-no-color

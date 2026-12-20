@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Localization tool (devdocs/LOCALIZATION.md): extract the game's English texts, update the languages' .po files,
+"""Localization tool (docs/LOCALIZATION.md): extract the game's English texts, update the languages' .po files,
 report and check them, and import existing translations. Run by hand before a release.
 
   extract                 write assets_dev/languages/templates/<domain>.pot from every text source

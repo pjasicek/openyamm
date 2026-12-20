@@ -49,7 +49,7 @@ def check(key, assets: Path, cache: Path):
     stem = 'xeen_' + key
     findings = []
     warnings = []
-    sketch = yaml.safe_load((ROOT / 'devdocs' / 'xeen' / 'briefs' / key / 'L4' / 'sketch.yml').read_text())
+    sketch = yaml.safe_load((ROOT / 'docs' / 'xeen' / 'briefs' / key / 'L4' / 'sketch.yml').read_text())
     lua = (assets / 'worlds' / 'xeen' / 'events' / 'maps' / (stem + '.lua')).read_text()
     data = check_faces.export_map(assets / 'worlds' / 'xeen' / 'maps' / (stem + '.odm'), assets, cache)
     terrain = check_faces.Terrain(data)

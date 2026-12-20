@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-L4 = Path(_REPO_ROOT + '/devdocs/xeen/briefs/xd15/L4')
+L4 = Path(_REPO_ROOT + '/docs/xeen/briefs/xd15/L4')
 ids = yaml.safe_load((L4 / 'ids.lock.yml').read_text())
 EV, DR, CH, MV = ids['events'], ids['doors'], ids['containers'], ids['map_vars']
 

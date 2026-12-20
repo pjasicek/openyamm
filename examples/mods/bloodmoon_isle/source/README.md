@@ -8,8 +8,8 @@ loading picture is framed from a capture of the isle in the game. The one genera
 portrait frames, has its own route in `examples/mods/bloodmoon_isle/source/portraits/` of the OpenYAMM repository
 (README.md there: Codex image generation over the game's `7pc07` frames; it runs inside that repository and is not
 copied to the demo repository). Copy a script to reuse or tweak
-shipped art the same way ([MONSTERS.md](../../../../devdocs/modding/MONSTERS.md) and
-[TEXTURES_AND_PROPS.md](../../../../devdocs/modding/TEXTURES_AND_PROPS.md) describe the routes).
+shipped art the same way ([MONSTERS.md](../../../../docs/modding/MONSTERS.md) and
+[TEXTURES_AND_PROPS.md](../../../../docs/modding/TEXTURES_AND_PROPS.md) describe the routes).
 
 ```
 bash examples/mods/bloodmoon_isle/source/build.sh

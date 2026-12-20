@@ -601,7 +601,7 @@ std::string writeSceneText(
     }
 
     // Ground mist and fog volumes as atmosphere.yml gives them, the scene's `mist` block as the game reads it
-    // (devdocs/MIST.md; the lowering has checked it with the game's parser).
+    // (docs/MIST.md; the lowering has checked it with the game's parser).
     if (project.has("atmosphere.yml"))
     {
         if (const YAML::Node mist = childOf(project.document("atmosphere.yml"), "mist"); mist.IsDefined()
@@ -622,7 +622,7 @@ std::string writeSceneText(
             }
         }
 
-        // The least room ambient (devdocs/INDOOR_BAKED_LIGHTING.md "Ambient floor"), as given.
+        // The least room ambient (docs/INDOOR_BAKED_LIGHTING.md "Ambient floor"), as given.
         if (const YAML::Node floor = childOf(project.document("atmosphere.yml"), "ambient_floor"); floor.IsDefined())
         {
             scene["ambient_floor"] = YAML::Clone(floor);
@@ -771,7 +771,7 @@ std::string writeSceneText(
             return closed;
         };
 
-        // A hinged leaf is the engine's rotating mover (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md): no slide,
+        // A hinged leaf is the engine's rotating mover (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md): no slide,
         // the travel in tenths of a degree, and the hinge line.
         for (const LoweredDoor &loweredDoor : lowered.doors)
         {

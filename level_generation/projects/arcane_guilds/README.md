@@ -1,7 +1,7 @@
 # Arcane guilds: buildings, textures, sites and teacher houses
 
 The guild buildings and teacher houses of the tenth magic school, Arcane. Design and decisions:
-[spellbook expansion study](../../../devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md), section 4 (the school) and
+[spellbook expansion study](../../../docs/plans/SPELLBOOK_EXPANSION_STUDY.md), section 4 (the school) and
 section 9 (guilds, books, teachers). Not for release 3.12; built for a later release.
 
 ## Decisions (user, 2026-12-07)
@@ -153,4 +153,4 @@ mode (roofs) uses the whole edit with its edges pulled together. Outputs per wor
 ## Saves
 
 Appending BModels changes each town's layout identity: a save's state of these five maps resets at the next entry
-([Saved map states](../../../devdocs/SAVED_MAP_STATE_IDENTITY.md)). Release notes must say so.
+([Saved map states](../../../docs/SAVED_MAP_STATE_IDENTITY.md)). Release notes must say so.

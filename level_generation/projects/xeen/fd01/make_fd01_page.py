@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble devdocs/xeen/mockups/act6_fd01_graph_a8.md from act6_graphs/notes_fd01.md and fd01.graph.yml
+"""Assemble docs/xeen/mockups/act6_fd01_graph_a8.md from act6_graphs/notes_fd01.md and fd01.graph.yml
 (lane A8, session 16; a copy of a8_s13/make_act6_page.py with Q numbers from Q63 on, after A8's DD-26 page's Q56-Q62).
 Usage: make_fd01_page.py
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-M = Path(_REPO_ROOT + '/devdocs/xeen/mockups')
+M = Path(_REPO_ROOT + '/docs/xeen/mockups')
 G = M / 'act6_graphs'
 ALL = ['fd01']
 Q0 = 62   # A8's Act V pages hold Q1-Q55, the DD-26 page Q56-Q62
@@ -121,7 +121,7 @@ kind; a gate's label names the state that opens it (orange dashed lines: the lev
 label: the skull door, which reads the Cube). Blue pills are exits.
 
 **Files:** [act6_graphs/](act6_graphs/): `fd01.graph.yml`, `fd01.svg`, `notes_fd01.md`. Redraw with
-`python3 devdocs/xeen/mockups/act6_graphs/render_graphs.py fd01` (no overlap printed); PNG
+`python3 docs/xeen/mockups/act6_graphs/render_graphs.py fd01` (no overlap printed); PNG
 `output/studio_cal/fd01/png/fd01.png` (headless Chrome, looked at). The source read: `output/studio_cal/fd01/`
 (`maze0052_ascii.txt`, `maze0052_evt.txt`, `tools/ascii_maze.py`, `tools/regions.py`). This page is assembled by
 `output/studio_cal/fd01/tools/make_fd01_page.py` from the notes file.

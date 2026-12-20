@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-L4 = Path(_REPO_ROOT + '/devdocs/xeen/briefs/dd21/L4')
+L4 = Path(_REPO_ROOT + '/docs/xeen/briefs/dd21/L4')
 
 
 def heart_stop_lua():

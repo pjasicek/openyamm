@@ -1,9 +1,9 @@
 # Solo run: Talents page for talent tree v2. Study, 14 November 2026
 
 Design only. These are two layouts of the Talents page for the proposed
-[talent tree v2](../../../devdocs/maw/solo_sim/proposals/TALENT_TREE_V2.md): new rows, a shared Bloodthirst row,
+[talent tree v2](../../../docs/maw/solo_sim/proposals/TALENT_TREE_V2.md): new rows, a shared Bloodthirst row,
 five keystone slots and the innate Lone Discipline. The three trees are **Arms**, **Archery** and **Arcana**. Both build on the page that exists now
-([TALENTS.md](../../../devdocs/solo_action/TALENTS.md), Stage 4: layout A from
+([TALENTS.md](../../../docs/solo_action/TALENTS.md), Stage 4: layout A from
 [the first study](../solo_talents_20261113/README.md)) and use the approved
 [Carved Obsidian overlays](../obsidian_overlays_20260928/README.md).
 

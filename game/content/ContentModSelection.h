@@ -17,7 +17,7 @@ namespace OpenYAMM::Game
 {
 struct ModLuaApi;
 
-// The selection of content mods (mod.yml format 2) a game plays (devdocs/plans/MODDING_IMPLEMENTATION.md, "ID
+// The selection of content mods (mod.yml format 2) a game plays (docs/plans/MODDING_IMPLEMENTATION.md, "ID
 // ownership" and step 2): which of the enabled mods are on together, and which numbers each owns. Reading a mods
 // folder (readNamedModCatalog) only discovers; this decides, against the worlds that are mounted and every number
 // the game, its worlds, rulesets, layers and overlay mods keep for themselves. Shared by the game and Map Studio.

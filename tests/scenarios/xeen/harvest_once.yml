@@ -3,7 +3,7 @@
 # A hook with `harvest: <n>` (source/quests/q-c21.yml phirna_plant: 1) gives n at each calling map event, then shows
 # its else line until the map refills (XeenQuests.hook in events/common/xeen_common.lua: a named map variable per spot,
 # `xeen.harvest.<hook>.<event>`; a refill clears map variables, the MM6-MM8 rule). X1's Phirna plants (events 255 and
-# 256, devdocs/xeen/briefs/x1/L4/ids.lock.yml): dug once, the root thrown away, dug again: nothing; a second plant
+# 256, docs/xeen/briefs/x1/L4/ids.lock.yml): dug once, the root thrown away, dug again: nothing; a second plant
 # gives its root while the party carries one; a save and load keeps both plants dug; 673 days later (X1's refill is
 # 672 days, map_stats) the plants have grown back.
 #   build/game/openyamm --headless-run-scenario tests/scenarios/xeen/harvest_once.yml --scenario-no-color

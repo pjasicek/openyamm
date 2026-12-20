@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[4]
 DATA = Path(__file__).resolve().parents[1] / 'data'
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_blv_file  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tours import newell, seg_dist  # noqa: E402

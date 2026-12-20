@@ -4,7 +4,7 @@
 # the furnace tower's lever B (the upper bar), the King's Gate, his guard, the King himself (clan_king_slain), his key
 # from his corpse, the hoard door, the shaft lever (escape_shaft_open), the cage up to the shaft head and out onto
 # X1's hilltop. Mayor Gunther then pays: M3 done, the Red Dwarf Badge of Courage.
-# Route: devdocs/xeen/briefs/xd03/L4/playtest.yml. Quest logic: source/quests/m3.yml.
+# Route: docs/xeen/briefs/xd03/L4/playtest.yml. Quest logic: source/quests/m3.yml.
 #   python3 tests/playthrough/xeen/run.py 07
 id: xeen.playthrough.07_deep_mine
 title: "Xeen playthrough 07: the Deep Mine walked to the Clan King, out by his shaft, and Gunther's badge"

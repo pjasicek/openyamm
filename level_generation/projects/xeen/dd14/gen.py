@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-14 Castle Blackfang's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd14/<level>.
+"""Writes DD-14 Castle Blackfang's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd14/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act4_graphs/dd14.graph.yml with decider D-42,
+L1: plan.yml (the graph docs/xeen/mockups/act4_graphs/dd14.graph.yml with decider D-42,
 mockups/act4_a8_decisions.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml, wiring.yml and atmosphere.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd14'
+BR = R / 'docs/xeen/briefs/dd14'
 
 
 class D(yaml.SafeDumper):
@@ -57,7 +57,7 @@ NOTES_PROJECT = (
     "M27 (A3's hooks m27.landing, m27.blackfang, m27.dungeon_stair, m27.queen_cell, m27.ambrose_return, m27.fly_out; "
     "M25's flight ends here). Size M (large: 70 monsters; MAPS.md section 0, D-42): 20-45 sectors, 30-90 M units "
     "squared, levels 38-58, Count Blackfang 70, party 39-42, treasure 4 (hoard 5), music 3. Graph "
-    "devdocs/xeen/mockups/act4_graphs/dd14.graph.yml with decider D-42 (mockups/act4_a8_decisions.md, which wins): "
+    "docs/xeen/mockups/act4_graphs/dd14.graph.yml with decider D-42 (mockups/act4_a8_decisions.md, which wins): "
     "the griffin both ways (entrance:d4_griffin from D4's gate, entrance:d6_griffin from D6's m25.flight, one spot on "
     "the landing; Ambrose 5512 on the landing from m25.done, the question aaze0045:1 and m27.fly_out to D4's "
     "entrance:dd14_griffin); Royal Vampire 58 (11295) as the Count's three guards; the gargoyles on the walls; "
@@ -361,7 +361,7 @@ def plan(level):
             {'kind': 'fire plate', 'count': 4}, {'kind': 'talking figure (Ambrose, the Queen)', 'count': 2},
         ],
         'totals': {'chests': 5, 'doors': 13, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act4_graphs/dd14.graph.yml; D-42 (mockups/act4_a8_decisions.md) wins where they differ: both griffin arrivals on one spot of the landing, Ambrose waits there; the Royal Vampires; the gargoyles on the walls; the octopods stationary; the source's refusal at the stair; the roof trapdoor bolted. Changes from the graph (A8 L2): the towers' stair feet (sw_stair2, se_stair2) are the lower storeys of the two-storey stair towers, the dungeon stair's foot (dstair_foot) the lower floor of the dungeon stair, and the courtyard stair has its gate at its head (the bar on the stair's side). Floors 640 apart: the dungeon -640, the ground floor 0, the upper floor 640, the walls 1280. All 70 monsters placed.",
+        'notes': "Graph: docs/xeen/mockups/act4_graphs/dd14.graph.yml; D-42 (mockups/act4_a8_decisions.md) wins where they differ: both griffin arrivals on one spot of the landing, Ambrose waits there; the Royal Vampires; the gargoyles on the walls; the octopods stationary; the source's refusal at the stair; the roof trapdoor bolted. Changes from the graph (A8 L2): the towers' stair feet (sw_stair2, se_stair2) are the lower storeys of the two-storey stair towers, the dungeon stair's foot (dstair_foot) the lower floor of the dungeon stair, and the courtyard stair has its gate at its head (the bar on the stair's side). Floors 640 apart: the dungeon -640, the ground floor 0, the upper floor 640, the walls 1280. All 70 monsters placed.",
     }
 
 

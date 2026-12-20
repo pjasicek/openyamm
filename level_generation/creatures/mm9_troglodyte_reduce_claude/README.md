@@ -1,6 +1,6 @@
 # MM9 Troglodyte (`mm9_troglodyte`, Troglodyte / Wren / Gnoll) reduction: candidate d55 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 46 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:troglodyte` (owner troglodyte-reduce-20261104).
 Source: the installed `assets_source/worlds/mm9/models/mm9_troglodyte.glb` (sha256 40b9d4b824d7, identical to
 `../mm9_troglodyte_claude/export/mm9_troglodyte.glb`), copied to `before/` (the rollback source). No Meshy, no credits, no

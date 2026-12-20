@@ -13,7 +13,7 @@
 # Count Du Monay 4205): "The Count" thanks the party; "Nosferatu" (show: done and a Vampire) is not offered, and nobody's
 # class changes (README check 3).
 # Quest logic: source/quests/q-c7.yml. Routes: tests/scenarios/xeen/side_quests/q-c7_count_of_nightshadow.yml,
-# devdocs/xeen/briefs/x3/L4/playtest.yml, xd24/L4/playtest.yml. Prep: prep/F_racial.md.
+# docs/xeen/briefs/x3/L4/playtest.yml, xd24/L4/playtest.yml. Prep: prep/F_racial.md.
 #   python3 tests/playthrough/xeen/promotions/run.py 61
 id: xeen.promotions.61_nightshadow_count
 title: "Xeen promotions 61: the Count of Nightshadow (Q-C7), nobody a Vampire"

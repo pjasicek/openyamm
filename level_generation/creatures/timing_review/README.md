@@ -30,7 +30,7 @@ the game plays and what the current markers describe), the monster tables and th
   sprite frame table; spells use the ranged one). The attack sound plays when it starts. The game applies it (the
   blow lands, the missile or spell is released) when the sprite's **contact frame** appears, picked here and stored in
   `assets_dev/engine/rendering/sprite_attack_timing.yml`; a sprite without one applies it when the whole animation
-  has played, as MM8 does (`re_mm8/ACTOR_ATTACK_TIMING.md`), unless the clip's `impact` marker falls within the
+  has played, as MM8 does (`docs/reverse_engineering/ACTOR_ATTACK_TIMING.md`), unless the clip's `impact` marker falls within the
   action: then the game applies it at the marker (since 2026-11-04, any world; MM9's manifest, `attack_timing: clip`,
   times the whole action by the clip). The monster recovery (`Rec` in `monster_data.txt`) is a timer from the
   attack's start.

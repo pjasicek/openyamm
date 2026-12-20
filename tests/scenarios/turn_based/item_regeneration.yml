@@ -6,7 +6,7 @@ tags: [turn_based, regression]
 steps:
   - note:
       text: >-
-        TB-2 in devdocs/TURN_BASED_COMBAT_AUDIT.md. A completed turn advances the clock 213/256 game minutes, and
+        TB-2 in docs/TURN_BASED_COMBAT_AUDIT.md. A completed turn advances the clock 213/256 game minutes, and
         GameplayController::advanceTurnBasedGameMinutes runs the party's timed states for it (buffs, Meditation) and,
         since the fix, the per-second regeneration (Party::updateRegeneration: of Mana, of Regeneration, Plenty, ...),
         as OpenEnroth does once per turn (NextTurn -> _494035_timed_effects -> RegeneratePartyHealthMana). Before, it

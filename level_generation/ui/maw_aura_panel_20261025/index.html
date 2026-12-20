@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aura Panel Study</title>
 <!--
-  Browser study for MAW's aura panel (devdocs/maw/GAPS.md H.6, §11 D.16): which auras each member holds, what they
+  Browser study for MAW's aura panel (docs/maw/GAPS.md H.6, §11 D.16): which auras each member holds, what they
   reserve, how strong they are, who they help, and releasing or moving them. Three options drawn over 1600x900 native
   captures with the Carved Obsidian art. Numbers follow our formulas (game/rules/maw/MawAuras.cpp, MawSpellRules.cpp).
   Nothing here is wired into the game.
@@ -206,7 +206,7 @@ const school = id => Math.floor((id - 1) / 11);
 const fmt = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d).replace(/\.0+$/, '');
 const num = v => Math.round(v).toLocaleString('en-US');
 
-// Every MAW aura (devdocs/maw/data/buff_auras.yml): cost, utility (flat points), skill cap.
+// Every MAW aura (docs/maw/data/buff_auras.yml): cost, utility (flat points), skill cap.
 const Auras = {
   1: ['Torch Light', 5, 1], 3: ['Fire Resistance', 60], 4: ['Fire Aura', 90], 5: ['Haste', 120], 8: ['Immolation', 40],
   12: ['Wizard Eye', 5, 1], 14: ['Air Resistance', 60], 17: ['Shield', 75],

@@ -28,7 +28,7 @@
 #include <string>
 #include <vector>
 
-// The solo Command path (devdocs/plans/summoner_implementation/PHASE4_COMMAND.md): the fourth path in the shipped
+// The solo Command path (docs/plans/summoner_implementation/PHASE4_COMMAND.md): the fourth path in the shipped
 // table, its offer and lock, each talent's number on the pets, the bond meter, Last Stand and its saved cooldown, Twin
 // Bond's cap, and the pets' spots out of the crosshair's line.
 namespace

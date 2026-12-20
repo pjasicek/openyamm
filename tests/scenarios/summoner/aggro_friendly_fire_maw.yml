@@ -1,4 +1,4 @@
-# The party's own attacks and the Summoner's pets under MAW (devdocs/hotn/CLASSES.md "Monsters and pets", "Friendly
+# The party's own attacks and the Summoner's pets under MAW (docs/hotn/CLASSES.md "Monsters and pets", "Friendly
 # fire"): with the friendly-fire preference off (MAW's default) a blow on the Beast does nothing, as under Standard
 # (aggro_friendly_fire.yml, which also sends missiles and a blast past a pet); with it on, the blow lands and the Beast
 # stays the party's: still a pet, on its orders, turned on no one.

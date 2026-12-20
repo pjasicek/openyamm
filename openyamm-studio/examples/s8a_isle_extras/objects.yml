@@ -18,4 +18,4 @@ scene:
     - id: item:s8a_sword
       position: [1450, 3450, 995]
       item: 1
-notes: "S8a's overlay example (devdocs/map_studio/S8_PLAN.md): a ladder, a monster, a floor item and a cinematic added to the Isle of Ashes, and its shipped book_sinking replaced. Build with --assets; it writes isleofashes_s8a_extras.scene.yml, .cinematics.yml and .lua. Played headless by playtest.yml."
+notes: "S8a's overlay example (docs/map_studio/S8_PLAN.md): a ladder, a monster, a floor item and a cinematic added to the Isle of Ashes, and its shipped book_sinking replaced. Build with --assets; it writes isleofashes_s8a_extras.scene.yml, .cinematics.yml and .lua. Played headless by playtest.yml."

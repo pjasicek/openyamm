@@ -20,7 +20,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_blv_file  # noqa: E402
 
 MAPS = ROOT / 'output/mm9_rework/assets_dev/worlds/mm9/maps'

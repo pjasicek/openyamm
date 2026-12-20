@@ -1,6 +1,6 @@
 # MM9 peasant girls (`mm9_peasantgirl` = Girl2 / Girl3, `mm9_peasantgirl1e` = Girl1e) reduction: candidate b r60 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: the relaxed
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: the relaxed
 prio-1 keep set, face exact; one agent per GLB family, the shared body reduced once and the variants re-derived from that cut), ledger
 rows 15 (elf) and 20 (human) of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantgirl` (owner
 peasantgirl-reduce-20261104); the creature's own `mm9:peasantgirl` lease was free. Sources: the installed

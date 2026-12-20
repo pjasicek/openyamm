@@ -6,7 +6,7 @@
 # the Chalice (chalice_taken 113345, item 12525). Down and out by the gate; Bosco: Chalice (done 113343, started
 # cleared, award 457 for every member, 2 Energy Disks, 5,000 gold, 14,000 XP per member, nobody promoted), and again.
 # Routes: tests/playthrough/xeen/promotions/35_voweless_oath.yml and its prep D_voweless_oath.md (read only);
-# devdocs/xeen/briefs/dd25/L4/playtest.yml, dd08/L4/playtest.yml. Quest logic: source/quests/q-d17.yml.
+# docs/xeen/briefs/dd25/L4/playtest.yml, dd08/L4/playtest.yml. Quest logic: source/quests/q-d17.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d17_chalice_of_protection.yml --scenario-no-color
 id: xeen.side_quests.q-d17
 title: "Xeen Q-D17: the Chalice of Protection brought to Bosco"

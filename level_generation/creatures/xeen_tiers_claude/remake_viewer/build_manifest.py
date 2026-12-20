@@ -22,7 +22,7 @@ SRC = 'assets_source/worlds/xeen/models'
 TABLES = 'assets_dev/worlds/xeen/data_tables'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Which remake item each model belongs to (devdocs/xeen/MODEL_REMAKE_PLAN.md section 8).
+# Which remake item each model belongs to (docs/xeen/MODEL_REMAKE_PLAN.md section 8).
 GROUPS = [
     ('New models', ['xeen_archer', 'xeen_orc', 'xeen_annihilator', 'xeen_demonhead', 'xeen_giant', 'xeen_ninja',
                     'xeen_hornet', 'xeen_ogre', 'xeen_jester', 'xeen_beholderbat']),

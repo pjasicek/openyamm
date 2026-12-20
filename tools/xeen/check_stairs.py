@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """F83 (2026-11-27, DD-21 p1 "this needs more space", DD-15 p1 "maybe close this"): the room round each indoor flight.
 
-    python3 tools/xeen/check_stairs.py                 # every Xeen indoor project (devdocs/xeen/briefs/*/L4)
+    python3 tools/xeen/check_stairs.py                 # every Xeen indoor project (docs/xeen/briefs/*/L4)
     python3 tools/xeen/check_stairs.py --maps dd15,dd21
 
 Reads each L4 `rooms.yml` (the studio's flights: `from`, `to`, `width`, `sides`, `open_below`) and reports:
@@ -203,7 +203,7 @@ def main():
     args = ap.parse_args()
     want = {m.replace('xeen_', '') for m in args.maps.split(',') if m}
     found = []
-    for path in sorted(glob.glob(os.path.join(REPO, 'devdocs/xeen/briefs/*/L4/rooms.yml'))):
+    for path in sorted(glob.glob(os.path.join(REPO, 'docs/xeen/briefs/*/L4/rooms.yml'))):
         key = path.split('/')[-3]
         if want and key not in want:
             continue

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "listing.yml: how a content mod presents itself (devdocs/plans/MOD_REGISTRY.md, section 1)",
+  "title": "listing.yml: how a content mod presents itself (docs/plans/MOD_REGISTRY.md, section 1)",
   "description": "A mod's listing lies beside its mod.yml, with its images in the listing/ folder. The game shows it on the Mods screen and the mod registry (github.com/pjasicek/openyamm-mods) shows it on its website and in index.json, so a mod looks the same however it was installed. Name, version, author, worlds, requires and api stay in mod.yml; the listing does not repeat them. Text is plain text: no Markdown, no HTML. Images are PNG files under listing/, 16:9; the registry re-encodes them before anyone downloads them. This file is the source of truth; the registry carries a copy that its CI compares with this one.",
   "type": "object",
   "required": [

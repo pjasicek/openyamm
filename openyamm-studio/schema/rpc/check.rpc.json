@@ -171,19 +171,19 @@
             "type": "boolean"
           },
           "dressing": {
-            "description": "Also the props' dressing rules (devdocs/xeen/formats/DRESSING.md) on a map of any world; a Xeen map always has them.",
+            "description": "Also the props' dressing rules (docs/xeen/formats/DRESSING.md) on a map of any world; a Xeen map always has them.",
             "type": "boolean"
           },
           "lights": {
-            "description": "Also the light fixtures' mounts (devdocs/xeen/formats/LIGHTS.md) on an indoor map of any world; a Xeen map always has them.",
+            "description": "Also the light fixtures' mounts (docs/xeen/formats/LIGHTS.md) on an indoor map of any world; a Xeen map always has them.",
             "type": "boolean"
           },
           "doors": {
-            "description": "Also the door leaves' pictures (devdocs/xeen/formats/DOORS.md: tiled, half wings, unmirrored pairs) on a map of any world; a Xeen map always has them.",
+            "description": "Also the door leaves' pictures (docs/xeen/formats/DOORS.md: tiled, half wings, unmirrored pairs) on a map of any world; a Xeen map always has them.",
             "type": "boolean"
           },
           "textures": {
-            "description": "Also the pictures' fit (devdocs/xeen/formats/TEXTURE_FIT.md: pictures meant once repeated or cut, bands tiled up a face, seams, unlike borders and walls) on a map of any world; a Xeen map always has it.",
+            "description": "Also the pictures' fit (docs/xeen/formats/TEXTURE_FIT.md: pictures meant once repeated or cut, bands tiled up a face, seams, unlike borders and walls) on a map of any world; a Xeen map always has it.",
             "type": "boolean"
           }
         },

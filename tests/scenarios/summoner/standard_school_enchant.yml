@@ -1,4 +1,4 @@
-# A ring "of Summoning" (special 75, devdocs/plans/summoner_implementation/FOLLOWUP_SCHOOL_ENCHANTS.md) under
+# A ring "of Summoning" (special 75, docs/plans/summoner_implementation/FOLLOWUP_SCHOOL_ENCHANTS.md) under
 # Standard: half the trained Summoning as a bonus (8 + 4), and the Beast already out takes the higher skill's numbers
 # at the pet runtime's next check (each second).
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/standard_school_enchant.yml --scenario-no-color

@@ -1,4 +1,4 @@
-# AI arena: the reposition modifier (an OpenYAMM addition, devdocs/MONSTER_MODIFIERS.md) on an Evil Sorcerer (9157,
+# AI arena: the reposition modifier (an OpenYAMM addition, docs/MONSTER_MODIFIERS.md) on an Evil Sorcerer (9157,
 # EvilSorcerer.scr: a ranged holder). The east pen's doors (3, 4) open at once; the sorcerer, posted at (600, -600),
 # casts at the party in the pit, then the party walks into the pen and stops just past where the pen's west wall hides
 # it (out of sight; it still hears it). 2 s later the sorcerer looks for a spot within its 1 024 leash that sees where it

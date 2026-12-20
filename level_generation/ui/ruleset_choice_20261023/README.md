@@ -1,6 +1,6 @@
 # Ruleset choice — mockup, 23 October 2026
 
-Browser mockup for MAW phase 1 ([handoff](../../../devdocs/maw/HANDOFF.md)): the Standard/MAW switch on
+Browser mockup for MAW phase 1 ([handoff](../../../docs/maw/HANDOFF.md)): the Standard/MAW switch on
 **Choose Starting Continent** and the **MAW Rules** panel. The user approved this revision on 2026-10-23 and it is
 integrated natively.
 
@@ -23,7 +23,7 @@ gives the captures in [previews/](previews/).
   footer is one scrolling body, so later options can be added below; it uses the shared menu scrollbar
   (`MenuDesignScreen::scrollViewport`: wheel, drag, page on a track click, hidden while everything fits).
   - Difficulty is a selectable table: monster HP and damage relative to MAW for a level-100 party
-    (`devdocs/maw/data/difficulty.yml`), group sizes, loot bonus, and the selected level's special rules below.
+    (`docs/maw/data/difficulty.yml`), group sizes, loot bonus, and the selected level's special rules below.
   - Progression is a two-tab switch with its rule and the mastery thresholds that follow from it.
   - Challenge mode (None, Doom, Road to Insanity, Beyond Madness, Austerity) and the randomizer are live controls with
     a description of the chosen mode. A challenge mode keeps the difficulty for the whole adventure; Beyond Madness
@@ -34,4 +34,4 @@ gives the captures in [previews/](previews/).
   no randomizer, homing on, friendly fire off, loot filter off (`MenuExtraSettings.lua` `BeforeLoadMap`,
   `zz_Maw-initialize.lua` `mawSettings`). Restore Defaults returns to them.
 - `?view=rules&difficulty=hell&challenge=madness&randomizer=1&scroll=bottom` sets any state for a capture.
-- Normal uses MAW's unreachable difficulty index 2 (deviation 1 in `devdocs/maw/DEVIATIONS.md`, pending approval).
+- Normal uses MAW's unreachable difficulty index 2 (deviation 1 in `docs/maw/DEVIATIONS.md`, pending approval).

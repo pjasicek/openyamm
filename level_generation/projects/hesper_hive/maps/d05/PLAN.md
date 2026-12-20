@@ -20,7 +20,7 @@ learned in the Archive).
 
 ### Against the Supreme Temple of Baa
 
-Measured from `assets_dev/worlds/mm6/maps/6t6.blv` (`util/map_export.py`'s `parse_blv_file`; floor area from the
+Measured from `assets_dev/worlds/mm6/maps/6t6.blv` (`tools/mm_export/map_export.py`'s `parse_blv_file`; floor area from the
 floor faces of each sector):
 
 | | Baa (6t6) | Hall of Sins L (plan) | of which the wings (29-69) |
@@ -406,7 +406,7 @@ switch that sets `pyres` to 4).
    blue light flares red for 3 s (the warning), then a Brood Stalker bursts from its husk (`evt:harvest`, lane W's
    `Hesper.harvesterHarvest()`: pick the cradle, pulse its light, summon `HH Brood C` there, group 81). No intact
    cradle, no adds.
-3. **Grafts.** At two thirds and one third of his hit points (W/K10: an actor behaviour, devdocs/ACTOR_SCRIPTING) he
+3. **Grafts.** At two thirds and one third of his hit points (W/K10: an actor behaviour, docs/ACTOR_SCRIPTING) he
    tears the implant from an intact cradle and drives it into himself: the cradle goes dark and breaks, text "The
    Sin-Harvester tears an implant from a cradle and grafts it into his own flesh." Graft 1: he blinks (the `blink`
    modifier). Graft 2: haste and regeneration. With no intact cradle left: "He reaches for a cradle, but none is

@@ -41,7 +41,7 @@ for (x,y),a in fixed.items():
 catalogue=json.loads((P.parent/'mm6_new_sorpigal/catalogue.json').read_text())
 ids={t['name']:t['raw_tile_ids'][0] for t in catalogue['tiles']}
 source=ROOT/catalogue['source_map']
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 import map_export
 native=map_export.parse_odm_file(source)['payload']
 data=bytearray(source.read_bytes())

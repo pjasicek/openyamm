@@ -1,7 +1,7 @@
 """
 Sturmford (the region) map Lua: its scripted objects as native handlers, each citing its .scr (mm9/extracted/SCRIPTS/
 SCRIPTS). Loaded by ../mm9r_common/outdoor_blv.py `map_script` after the shared doors, chests and ForadWorld.scr
-(devdocs/mm9_rework/REGIONS_FINISH.md step 2; the behaviour spec of every script is work/scr_spec.md).
+(docs/mm9_rework/REGIONS_FINISH.md step 2; the behaviour spec of every script is work/scr_spec.md).
 
 - Hatch1 and Hatch2 (DoorLock.scr "596"), Anskram Keep's tower hatches: they open only while the party carries
   item 596 (the shared keyed doors).

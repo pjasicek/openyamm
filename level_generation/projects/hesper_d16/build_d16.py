@@ -45,7 +45,7 @@ chests=[dict(name='T1 Master locker',random=True,gold=18000),
 report=build(PROJECT,'hes_d16.blv',{'BOSS_INDEX':str(boss),'CROWN_DOOR_BINDING':crown_arrival('d16_door'),
              'CROWN_HATCH_BINDING':crown_arrival('d16_hatch'),'ARC_LIGHT_BINDINGS':','.join(str(-i) for i in arc_indices),
              'COUPLING_BINDINGS':lua_points(semantic['couplings'])},arrival='blast_door',chests=chests,actors=actors)
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_blv_file
 native=parse_blv_file(PROJECT/'runtime/hes_d16.blv')['payload']
 for index,pos in zip(arc_indices,semantic['arc_light_positions']):

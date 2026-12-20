@@ -246,7 +246,7 @@ def chests():
 SOUND_SPOTS = [(-21845, 11264), (0, 11264), (21845, 11264), (-21845, -11264), (0, -11264), (21845, -11264)]
 
 
-# AU's session 5 lines (devdocs/xeen/AUDIO.md "The lines to paste", D7): the four corner tips carry their plane's bed
+# AU's session 5 lines (docs/xeen/AUDIO.md "The lines to paste", D7): the four corner tips carry their plane's bed
 # as a panned point sound (D-58), the Megadragon's sleep on the roost (A3 switches it off on its kill and on every load
 # after), cloud dragons calling far off. (id, at, height, sound, radius, inner, volume, extra, notes)
 AU_SOUNDS = [

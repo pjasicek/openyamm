@@ -11,7 +11,7 @@ Unchanged files produce an unchanged pack, so an update downloads only the packs
 - A pack's identity (content_id) is its logical content, independent of the compressor's output bytes.
 - A language pack's text ships in the engine package (languages/<id>/, always installed); its fonts, sounds and videos
   become optional packs with a "language" field, mounted over the game's folders of the same name while that is the
-  interface language and downloaded only for a language the player chose (devdocs/LOCALIZATION.md).
+  interface language and downloaded only for a language the player chose (docs/LOCALIZATION.md).
 """
 
 import hashlib

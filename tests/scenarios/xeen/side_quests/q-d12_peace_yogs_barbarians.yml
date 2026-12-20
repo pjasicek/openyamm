@@ -4,7 +4,7 @@
 # Gurodel that Yog sent you"). The Sardaj stay friendly. The giants' side of the friendship (D5's People stay friendly
 # unless 113242 or 113244 is set, relations.yml) is Q-D16's map and is not visited. The war route is
 # q-d12_war_yogs_barbarians.yml.
-# Outdoors the party is placed (PLAYBOOK §2). Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (Yog, the tents), the
+# Outdoors the party is placed (PLAYBOOK §2). Routes: docs/xeen/briefs/d1/L4/playtest.yml (Yog, the tents), the
 # chain's segment 39. Quest logic: source/quests/q-d12.yml. Prep: prep/q-d12.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d12_peace
 id: xeen.side_quests.q-d12.peace

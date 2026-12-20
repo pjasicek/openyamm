@@ -14,7 +14,7 @@ class MawRules;
 struct MapKillProgress;
 struct MawDimensionRun;
 
-// MAW's monsters (devdocs/maw/data/monster_scaling.yml): MMMerge's bolster is off; a monster's level follows the map's
+// MAW's monsters (docs/maw/data/monster_scaling.yml): MMMerge's bolster is off; a monster's level follows the map's
 // band, the progression mode and the banks, and its HP, damage, armour and experience are sized by the balance model
 // against a character of its family's B-tier level. Resolved per spawn into the actor's ruleset facts; the shared
 // monster table is never rewritten.
@@ -27,13 +27,13 @@ public:
         const GameplayBolsterRuntimeContext &context,
         const MonsterTable::MonsterStatsEntry &stats,
         const MonsterEntry *pMonsterEntry) const override;
-    // Bosses (devdocs/maw/data/bosses.yml): from MAW difficulty up, ceil((monsters - 30) / 150) of the map's hostile,
+    // Bosses (docs/maw/data/bosses.yml): from MAW difficulty up, ceil((monsters - 30) / 150) of the map's hostile,
     // unnamed C-tier monsters (/ 60 from Doom), each with an affix and its HP and damage multipliers; then the Doom
     // modes' special attacks.
     bool placeMapMonsters(
         const GameplayBolsterRuntimeContext &context,
         std::vector<MapMonsterPlacement> &monsters) const override;
-    // Monster density (devdocs/maw/data/difficulty.yml density_rules), raised on a dimension map.
+    // Monster density (docs/maw/data/difficulty.yml density_rules), raised on a dimension map.
     void adjustMapEncounters(MapStatsEntry &map) const override;
     // A dimension map's families replace the map's own.
     void enterMap(MapStatsEntry &map, MonsterTable &monsterTable) const override;
@@ -120,7 +120,7 @@ public:
     std::optional<std::pair<OpenBounty, std::string>> bountyElsewhere(
         const std::vector<OpenBounty> &openBounties) const override;
     // Every monster may drop an item, more often with its level and tier; the grade follows the family's base level
-    // and the map's band, bosses always drop one; gold grows with the level (devdocs/maw/ITEMS.md §1.2). Rolled from
+    // and the map's band, bosses always drop one; gold grows with the level (docs/maw/ITEMS.md §1.2). Rolled from
     // a stream keyed by the map visit and the actor, so a kill always drops the same loot.
     CorpseLoot corpseLoot(const CorpseLootContext &context) const override;
     // Four in five death drops are cancelled (events.MonsterDropItem), and of those left four in five again for Wasp
@@ -136,7 +136,7 @@ public:
     bool teleportBlockedNearEnemies() const override;
     // Beyond Madness's Town Portal: "Madness is not a place for cowards" (SP:3728-3735).
     std::string teleportBlockedText(bool townPortal) const override;
-    // The open rift (devdocs/maw/DIMENSION_INSTANCES_PLAN.md). Out of it: Town Portal leads where it says; a
+    // The open rift (docs/maw/DIMENSION_INSTANCES_PLAN.md). Out of it: Town Portal leads where it says; a
     // dungeon's way outdoors leads back to where the party entered the rift from; a way into another dungeon, a map's
     // edge and travel by stable, ship or coach are closed. Lloyd's Beacon does not work inside.
     std::vector<std::pair<std::string, std::string>> liveMapInstances() const override;

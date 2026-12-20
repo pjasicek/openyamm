@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sturmford City props' decoration variants (one per prop model and placement scale) -> work/decorations_plan.json,
-and the rows they need in the MM9 world's decoration contribution (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
+and the rows they need in the MM9 world's decoration contribution (docs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
 (dry run) or appended with --apply (Hall of the Gods' tables.py, itself Yanmir's Fort's and Lindisfarne Monastery's,
 in the isle and Anskram formats):
   - worlds/mm9/data_tables/decoration_data.txt: one row each, the next free numbers of the world range (world.yml
@@ -45,7 +45,7 @@ ENGINE_BINDINGS = REPO / 'assets_dev/engine/models/indoor_decorations.yml'
 SEAT_OFFSETS_PATH = props_table.HERE / 'work/seat_offsets.json'
 SEAT_OFFSETS = json.loads(SEAT_OFFSETS_PATH.read_text()) if SEAT_OFFSETS_PATH.exists() else {}
 SPRITE_RANGE = (24801, 24999)
-SPRITE_RANGE2 = (26001, 26999)     # devdocs/WORLD_DECORATION_CONTRIBUTIONS.md: the first block is full
+SPRITE_RANGE2 = (26001, 26999)     # docs/WORLD_DECORATION_CONTRIBUTIONS.md: the first block is full
 # Hints of the props built here; a reused prop's new row takes its owner's row's hint (hint()).
 HINTS = {'barrelbeet': 'wooden barrel', 'barstool1': 'stool', 'bedmediumplain': 'bed', 'beetrack': 'drying rack',
          'bjarnisitting': 'Bjarni', 'bowl04': 'bowl', 'broom': 'broom', 'candelabra': 'candelabra',

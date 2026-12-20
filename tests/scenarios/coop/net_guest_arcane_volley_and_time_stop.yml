@@ -6,7 +6,7 @@ tags: [coop, arcane, spells]
 steps:
   - note:
       text: >-
-        Arcane phase 2B (devdocs/plans/ARCANE_IMPLEMENTATION.md). A guest's volley is fired by the host's game,
+        Arcane phase 2B (docs/plans/ARCANE_IMPLEMENTATION.md). A guest's volley is fired by the host's game,
         missile by missile, under the guest's player id (PlayerCommands::queueMissileVolley): the guest Lich's
         Grandmaster volley of skill 4 at Regnan Pirate Warrior (189 HP) strikes it seven times. (The host casts with
         the guest's character as it knows it, so the skill is the party's own, not set by the step.) The Lich's Time

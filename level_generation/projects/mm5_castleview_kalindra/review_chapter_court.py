@@ -10,7 +10,7 @@ from review_environment import edge_samples
 from review_fortifications import distance
 
 PROJECT = Path(__file__).resolve().parent
-sys.path.insert(0, str(PROJECT.parents[2]/'util'))
+sys.path.insert(0, str(PROJECT.parents[2]/'tools/mm_export'))
 from map_export import parse_odm_file
 
 

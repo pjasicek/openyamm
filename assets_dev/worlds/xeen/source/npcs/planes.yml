@@ -7,7 +7,7 @@
 # Owner: A3. Format: QUESTS_FORMAT.md section 5.
 map: P1
 block: 165
-source: "D-58 (devdocs/xeen/briefs/d7/L1/D58_DECISION.md P1 Q2, P2 Q2, P3 Q2, P4); the planes' L1 NOTES (POIs, hazards)"
+source: "D-58 (docs/xeen/briefs/d7/L1/D58_DECISION.md P1 Q2, P2 Q2, P3 Q2, P4); the planes' L1 NOTES (POIs, hazards)"
 
 hooks:
   vent:

@@ -1,4 +1,4 @@
--- The Dragon King (MM9 Dragon.scr, row 212; devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5").
+-- The Dragon King (MM9 Dragon.scr, row 212; docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5").
 --
 -- He never moves. His MM9 loop holds and faces a target (FaceObject at 180 degrees a second) and attacks only when
 -- this script says: under 200 LT a wing buffet (21 in 101: no damage, a push) or the breath, under 230 LT the breath,

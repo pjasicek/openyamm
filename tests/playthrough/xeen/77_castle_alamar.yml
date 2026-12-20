@@ -1,7 +1,7 @@
 # Xeen playthrough, segment 77: Castle Alamar (D6, DD-17), M33 Castle Alamar done.
 # On D6's crust outside Corak's pod with the Soul Box (Corak inside, 12364). Castle Alamar's gate on the mesa (D6 event
 # 33, m33.castle_door: Yes) into DD-17's gatehall; the box hums (m33.arrival: inside 111660). DD-17 walked along A8's
-# critical path (devdocs/xeen/briefs/dd17/L4/playtest.yml; rooms.yml for the doors between): L1, the works: the
+# critical path (docs/xeen/briefs/dd17/L4/playtest.yml; rooms.yml for the doors between): L1, the works: the
 # gatehall's and the Hall of Order's blast doors; west, the fire belt north to the Fire Head (Yes: its field drops),
 # out by its maintenance door to the west return; the water belt to the Water Head, out the same way; east, the air
 # belt and the Air Head, the earth belt and the Earth Head, out by the east return. Up the stair hall (the Hall of

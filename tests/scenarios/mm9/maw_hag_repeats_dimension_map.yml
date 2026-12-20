@@ -1,5 +1,5 @@
 # MAW in MM9: Hjordisa the Hag (RUDE 132, Guberland) repeats an unfinished Dimensional Maps quest map, as the Oracle,
-# Judge Grey and the Seer do (devdocs/maw/DEVIATIONS.md 197). The party has left the rift's map here, so the Hag goes
+# Judge Grey and the Seer do (docs/maw/DEVIATIONS.md 197). The party has left the rift's map here, so the Hag goes
 # by what it last saw there; rulesets/maw_dimension_map_repeat.yml asks on the rift's own map.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/maw_hag_repeats_dimension_map.yml
 id: mm9.maw_hag_repeats_dimension_map

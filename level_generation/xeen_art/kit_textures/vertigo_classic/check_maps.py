@@ -27,7 +27,7 @@ KIT_WALLS = ('xvwall', 'xvswall', 'xvtwall')     # the house, stone and tower ki
 
 def kit_doors(key):
     """(area, centre cell, door side cell) of the kit buildings with a known door wall, largest first."""
-    sketch = yaml.safe_load((ROOT / f'devdocs/xeen/briefs/{key}/L4/sketch.yml').read_text())
+    sketch = yaml.safe_load((ROOT / f'docs/xeen/briefs/{key}/L4/sketch.yml').read_text())
     found = []
     for district in sketch.get('districts') or []:
         for plot in district.get('plots') or []:

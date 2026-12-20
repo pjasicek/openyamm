@@ -120,7 +120,7 @@ SendDelay, ActivationCount, messages 1-10), `SHOOTER`, `DAMAGE`, `TOUCH`, and on
 | MM9 | Native |
 | --- | --- |
 | Door / RotatingDoor messages `open`, `close`, `toggle`, `lock`, `unlock` | a locked door ignores open and close (from messages and clicks: the timer lever's lock holds its axe trap); Open/CloseTriggers go out when the door has finished moving; a door that is not Sticky closes CloseWaitTime after it opened unless locked then; the DoubleDoorName partner moves with it |
-| Trigger messages `on`, `off`, `trigger`; touches | `on` enables and resets the count, `off` disables, `trigger` fires an enabled trigger (resets the count); a touch fires an enabled trigger with no activation pending and under its ActivationCount, on entry; SendDelay delays the messages (devdocs/mm9/MM9_DAT_TRIGGER_RUNTIME_GOAL.md semantics) |
+| Trigger messages `on`, `off`, `trigger`; touches | `on` enables and resets the count, `off` disables, `trigger` fires an enabled trigger (resets the count); a touch fires an enabled trigger with no activation pending and under its ActivationCount, on entry; SendDelay delays the messages (docs/mm9/MM9_DAT_TRIGGER_RUNTIME_GOAL.md semantics) |
 | Shooter `on`, `off` | a fire bolt at once and one every ShootInterval |
 | DamageBrush `on`, `off` | the knockback box above |
 | RotatingBrush `on`, `off` (saws) | recorded (the saws do not spin) |
@@ -140,7 +140,7 @@ about 0.17 s headless).
   to the floor under it, and the sink-in teleport is unchanged. Sheet: `review/liquid/before_after_p1.jpg`.
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): the flooded pool room is see-through (`ClearWater0`: SurfaceAlpha 0.3 x
+  docs/INDOOR_TRANSLUCENT_FACES.md)): the flooded pool room is see-through (`ClearWater0`: SurfaceAlpha 0.3 x
   Water115.spr 0.42 = 0.12, `lqw115o12`, 16 faces): mostly clear, its ripples drawn light (MM9's real capture of the
   room shows the same caustic network). Sheet `review/liquid/see_through.jpg`.
 
@@ -177,7 +177,7 @@ about 0.17 s headless).
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_dungeonofsecrets.yml`: 64 samples,
 3 bounces, **direct 2.2, bounce 1.0, ambient 0.45**, `dirlights: true` (DirLight0 over the entrance stair),
@@ -220,7 +220,7 @@ three skymarker faces, which MM9's lightmaps count dark and ours at their displa
 walls read like the hub's. Hue: ours a little cooler than MM9 throughout (B/R +0.02-0.06); the pool room bluer (1.74
 against 1.19: its blue fills).
 
-No real MM9 screenshot of this map exists (`devdocs/mm9_rework/overnight/real_mm9/`). Screen means against the "MM9
+No real MM9 screenshot of this map exists (`docs/mm9_rework/overnight/real_mm9/`). Screen means against the "MM9
 original" capture (information only, `work/brightness_v02.txt`, 43 views, centre crop): capture 80.7, native unbaked
 47.3, **native baked 38.7 (x0.48)**; the capture is the old import drawn fullbright by our outdoor renderer. No baked
 view is under luma 12 (darkest: the axe door 3 view 14.0, the pool room 15.6-15.9).

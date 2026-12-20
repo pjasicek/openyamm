@@ -6,7 +6,7 @@
 # the Robber Boss and his ring of keys, his chest, the ledger, the catch, the dart slabs, the iron door and the
 # strongbox (the tiara), the fence's chest, back west and out by the quay door. Outdoors the party is placed (PLAYBOOK
 # §2). Routes: tests/scenarios/xeen/side_quests/q-c2_baroks_pendant.yml, q-c17_faery_wand.yml,
-# devdocs/xeen/briefs/xd21/L4/playtest.yml. Quest logic: source/quests/q-c2.yml, t1-b.yml, q-c17.yml,
+# docs/xeen/briefs/xd21/L4/playtest.yml. Quest logic: source/quests/q-c2.yml, t1-b.yml, q-c17.yml,
 # q-c13.yml, q-c3.yml. Q-C13's route: tests/scenarios/xeen/side_quests/q-c13_lake_beasts.yml.
 #   python3 tests/playthrough/xeen/run.py 17
 id: xeen.playthrough.17_rivercity

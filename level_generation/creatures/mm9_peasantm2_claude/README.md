@@ -6,7 +6,7 @@ MM9's most common townsfolk body (`PEASANTM2.abc`, 45-joint PeasantMale skeleton
 blond elf with pointed ears, rows 24 Town Elf MaleB A and 26 Shopkeeper Elf MaleC A): not tiers of this body, so not built here.
 Built on the approved MM9 humanoid route (MM9 skeleton, MM9 clips, grafted five-finger hands, a separate head set), with
 `mm9_njam_claude`'s scripts as the template (same PeasantMale skeleton) and `mm9_nobleman_claude`'s tier approach. Batch brief:
-`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`. Status log: `devdocs/mm9_rework/overnight/status/townsfolk_peasantm2.md`.
+`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`. Status log: `docs/mm9_rework/overnight/status/townsfolk_peasantm2.md`.
 
 | Item | Value |
 |---|---|

@@ -1,7 +1,7 @@
 # MM9 Cow (`mm9_cow`, Cow / Brown Cow) reduction: ready for review, 2026-11-05
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 71 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 71 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:cow` (owner cow-reduce-20261105); `mm9:cow` was free.
 Source: the installed `assets_source/worlds/mm9/models/mm9_cow.glb` (sha256 c4f66a1c0477, identical to
 `../mm9_cow_claude/export/mm9_cow.glb`), copied to `before/` (rollback). `../mm9_cow_claude/` was only read. No Meshy, no credits.

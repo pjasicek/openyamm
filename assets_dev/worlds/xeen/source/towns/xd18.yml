@@ -1,6 +1,6 @@
 # XD-18 Dragon Cave on Mount Firestone (X7): the Dragon Tax Office at the cave's mouth, before the first dragon
 # (D-5.2): Scaldrith teaches the Dragon Grandmaster (place dragon_cave); Q-C25 grants the Great Wyrm promotion here
-# (A3). Owner: A4. Format: devdocs/xeen/formats/TOWNS_FORMAT.md. Built (A7's L4 of 2026-11-21, briefs/xd18/L4):
+# (A3). Owner: A4. Format: docs/xeen/formats/TOWNS_FORMAT.md. Built (A7's L4 of 2026-11-21, briefs/xd18/L4):
 # the office's double door, left leaf `door:tax_office` (evt:office) and right leaf `panel:tax_office_r`
 # (evt:office_r), both enter 4852; no arrival (the cave is entered from X7's mouth, the map lanes' points). Shares the
 # dungeons' id block with xd02.yml and fd04.yml.

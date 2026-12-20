@@ -5,7 +5,7 @@
 # the trapped walk round the outer wall, "Who do you seek?" (Ellinger, Madame Oorla's word), Ellinger with the Dragon
 # Pharaoh's orb (Alamar: M17 done, the disks, M18), the Book o' Boots and his list, the boot closet; the lift down
 # (it runs now that he has spoken) and out of the front door; the runaway chest in the south-west, standing still.
-# Routes: devdocs/xeen/briefs/dd02/L4/playtest.yml, playtest_exit.yml; d1/L4 (the tower door, event 102; the chest, 165).
+# Routes: docs/xeen/briefs/dd02/L4/playtest.yml, playtest_exit.yml; d1/L4 (the tower door, event 102; the chest, 165).
 # Quest logic: source/quests/m17.yml, m18.yml.
 #   python3 tests/playthrough/xeen/run.py 47
 id: xeen.playthrough.47_ellingers_tower

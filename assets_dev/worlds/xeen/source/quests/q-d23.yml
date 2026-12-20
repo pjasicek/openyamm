@@ -18,7 +18,7 @@ maps: [D6, DD-21]
 level: 45
 block: 103
 after: [q-d22.done]
-source: "QUESTS Q-D23, 3.2; dark/aaze0035:25-29; aaze0036:4-9; dark/aazex122:24; D-62 Q41-Q45 (devdocs/xeen/mockups/act5_a8_decisions_b.md)"
+source: "QUESTS Q-D23, 3.2; dark/aaze0035:25-29; aaze0036:4-9; dark/aazex122:24; D-62 Q41-Q45 (docs/xeen/mockups/act5_a8_decisions_b.md)"
 
 qbits:
   beaten: {id: 113460, note: "DD-21's fall timer (Sandro's one fight, A8) calls the sandro hook, which sets it when the party has no heart yet",

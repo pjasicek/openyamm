@@ -1,7 +1,7 @@
 # Kira the Cold (`mm9_kira.glb`) reduction: candidate c2 r45 ready for review (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
-[REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (relaxed keep set, face exact;
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
+[REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (relaxed keep set, face exact;
 uniques reduced on the user's "do all", 2026-11-05), ledger row 1 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease
 `mm9reduce:kira` (owner kira-reduce-20261105); the creature's own `mm9:kira` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_kira.glb` (sha256 0afc4ec2a1e9, identical to `before/mm9_kira.glb`, the rollback source).

@@ -34,8 +34,8 @@ To start a new session, give it: "Read `level_generation/creatures/rise_of_baa/H
    - **V:** new parts on a base's rig;
    - **R:** a new paint on a base's mesh;
    - **T:** colour tiers on a base, with a region mask and ramps, 0 credits.
-4. The game side: [devdocs/hotn/RISE_OF_BAA.md](../../../devdocs/hotn/RISE_OF_BAA.md) and
-   [MODELS_3D.md](../../../devdocs/hotn/MODELS_3D.md) (the family table and where models live).
+4. The game side: [docs/hotn/RISE_OF_BAA.md](../../../docs/hotn/RISE_OF_BAA.md) and
+   [MODELS_3D.md](../../../docs/hotn/MODELS_3D.md) (the family table and where models live).
 
 ## 2. Where things are
 
@@ -271,7 +271,7 @@ Lanes and where their build scripts live, when a family's README points at share
   - A fix that changes these models' clips, clip names, sockets, scale or height can break the Summoner. Tell that
     session, or the user, and rerun the validation, which does check these four.
   - The bear's draft block carries `monster_ids: [949]` for the record; the live binding is the Summoner's.
-- **The Rise of Baa layer (H3, `devdocs/hotn/`)** has not been built. It will turn `bindings_draft.yml` into its own
+- **The Rise of Baa layer (H3, `docs/hotn/`)** has not been built. It will turn `bindings_draft.yml` into its own
   `actors.yml`, add the monster rows (656-913) and the sound table. Notes for it:
   - **Spell-casting rows:** a row with a spell (Spl column) needs `animation.cast`, or the validator refuses it.
   - **Taken ids and names:** don't reuse the Summoner's ids or descriptor names. Engine rows 901-906 (custom crusaders

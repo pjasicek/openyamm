@@ -1,6 +1,6 @@
 # MM9 PeasantF2 (`mm9_peasantf2`, woman with braid; rows 31, 32, 38, 39) reduction: candidate f r45 ready for review (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk, relaxed
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk, relaxed
 keep set), ledger row 9 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantf2` (owner
 peasantf2-reduce-20261104); the creature's own `mm9:peasantf2` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantf2.glb` (r24, sha256 1834cf185349), copied to `before/` (the rollback source). No Meshy,

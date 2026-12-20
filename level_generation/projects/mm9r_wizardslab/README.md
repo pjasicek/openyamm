@@ -4,7 +4,7 @@ MM9's Wizard's Lab (Yorwick's floating laboratory: the lab floor with the halls,
 cell block and the sea monsters' pool under it, the cloud room with Robinssen's prison, the super eye's chamber, and
 the summoning tower whose top is open to the sky; six colour teleporters link them) converted from its DAT world into
 a native **indoor map (BLV) open to the sky**, built like the MM9 cities (the user, 2026-11-04,
-[REGIONS_FINISH.md](../../../devdocs/mm9_rework/REGIONS_FINISH.md) step 3). It replaces the old ODM import
+[REGIONS_FINISH.md](../../../docs/mm9_rework/REGIONS_FINISH.md) step 3). It replaces the old ODM import
 (`assets_dev/worlds/mm9/maps/wizardslab.odm`, a terrain-less outdoor map). Shared route:
 [CITY_PLAYBOOK.md](../mm9r_common/CITY_PLAYBOOK.md) on top of [DUNGEON_PLAYBOOK.md](../mm9r_common/DUNGEON_PLAYBOOK.md).
 
@@ -147,7 +147,7 @@ hook 281, scripted props 330+, the cinematic 36000-36008, Robinssen 50044 / 5304
 ## Cinematics
 
 `summoning` (worlds/mm9/maps/wizardslab.cinematics.yml, built by `citylua.cinematic_scenes`, installed by convert.py;
-devdocs/mm9_rework/MM9_CUTSCENES.md): WizardLabCamera.scr + CutScene.inc on CameraSummon, started where MM9's
+docs/mm9_rework/MM9_CUTSCENES.md): WizardLabCamera.scr + CutScene.inc on CameraSummon, started where MM9's
 DestinationPurple sends 'next' (the poll's `startRitual()` calls `MM9Cinematic.start("summoning")`). 21.5 s:
 
 - fade out at once, 2 s (:SoftExit), fade in over 2 s; shots MarkerLocation0 (0-10 s, from the start behind the

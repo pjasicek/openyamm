@@ -17,7 +17,7 @@
 #include <string>
 #include <vector>
 
-// MM9 hirelings in combat (devdocs/mm9/MM9_HIRELINGS_PLAN.md phases 3-5): shared rules, actions, monster targeting.
+// MM9 hirelings in combat (docs/mm9/MM9_HIRELINGS_PLAN.md phases 3-5): shared rules, actions, monster targeting.
 namespace
 {
 using OpenYAMM::Game::Character;

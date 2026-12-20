@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-08 Tomb of a Thousand Terrors: writes the project files of devdocs/xeen/briefs/xd08/L1..L4 (lane A7, sub-agent
+"""XD-08 Tomb of a Thousand Terrors: writes the project files of docs/xeen/briefs/xd08/L1..L4 (lane A7, sub-agent
 xeen-a7-xd08). Route copied from level_generation/projects/xeen/xd07/gen.py.
 
     python3 level_generation/projects/xeen/xd08/gen.py            all four levels
@@ -15,7 +15,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEFS = ROOT / 'devdocs/xeen/briefs/xd08'
+BRIEFS = ROOT / 'docs/xeen/briefs/xd08'
 
 
 class Flow(list):
@@ -766,13 +766,13 @@ def project_yml(level):
             'arrival_hint': "On X3 (Lifeforce Lagoon) in front of the tomb's barrow door (X3 thing:tomb, its face at "
                             "about y -10240), facing away from it, north.",
             'direction': 90,
-            'notes': "X3 installed (A5, devdocs/xeen/briefs/x3/DOORS.md): arrival -15360, -9830, 1146 facing north. X3's "
+            'notes': "X3 installed (A5, docs/xeen/briefs/x3/DOORS.md): arrival -15360, -9830, 1146 facing north. X3's "
                      "door (m10.tomb_door, the Stone of a Thousand Terrors 12304) brings the party to this map's start "
                      "inside the tomb door (0, 384, 0, facing north)."}],
         'qbits': dict(sorted(QBITS.items())),
         'items': dict(ITEMS),
         'notes': "Xeen design brief, level %s: XD-08 Tomb of a Thousand Terrors, on X3 (Lifeforce Lagoon), Act II, "
-                 "class M (MU-6 graph devdocs/xeen/mockups/act2_graphs/xd08.graph.yml, decisions D-4 XD-08). Story M10: "
+                 "class M (MU-6 graph docs/xeen/mockups/act2_graphs/xd08.graph.yml, decisions D-4 XD-08). Story M10: "
                  "five King's Megacredits 12192 in the great coffin (m10.tomb_vault), behind a Might check of 30; the "
                  "barracks chest's first opening gives two Might Boosts (240) of power 10 (D-22.2). Map card 9124, music 20, treasure 2 (hoard 3); slots 1 "
                  "Xeen Zombie (Grave Ghoul 18 c), 2 Xeen Spirit (Polter-Fool 18 a, Tomb Guard 26 b; Tomb Terror 40 "

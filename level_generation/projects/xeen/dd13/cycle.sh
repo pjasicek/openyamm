@@ -1,6 +1,6 @@
 #!/bin/bash
 # DD-13: regenerate, fmt, validate, build, install into the scratch root, audit --reach --solve (agent:xeen-a7-dd13)
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/devdocs/xeen/briefs/dd13/L4; X=$R/output/studio_cal/dd13
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/docs/xeen/briefs/dd13/L4; X=$R/output/studio_cal/dd13
 ROOT=$X/root
 cd $R
 python3 level_generation/projects/xeen/dd13/gen.py || exit 1

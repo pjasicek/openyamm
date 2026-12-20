@@ -11,7 +11,7 @@
 #include <string>
 #include <vector>
 
-// The MM9 formation builder (devdocs/mm9/MM9_HIRELINGS_PLAN.md phase 10): MM9's grid rules, the party's whole
+// The MM9 formation builder (docs/mm9/MM9_HIRELINGS_PLAN.md phase 10): MM9's grid rules, the party's whole
 // arrangement and the accepted design's geometry (level_generation/ui/mm9_formation_20261106).
 namespace
 {

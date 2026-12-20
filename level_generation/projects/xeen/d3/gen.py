@@ -2,7 +2,7 @@
 """D3 Sandcaster and the Aging Forest: writes the L2, L3 and L4 briefs from the approved L1 plan (A5, 2026-11-20,
 seventh session; X4's gen.py the model).
 
-    gen.py [briefs folder]      (default devdocs/xeen/briefs/d3)
+    gen.py [briefs folder]      (default docs/xeen/briefs/d3)
 
 L1 is the MU-3 plan with D-28 (gen_l1.py writes it; run.sh draws it); L2 the specification (the plan without the
 sketch); L3 the plan with the full sketch; L4 the same, built and installed (ids.lock.yml beside it after a build). The
@@ -27,7 +27,7 @@ import land as LD            # noqa: E402
 import places as P           # noqa: E402
 import scatter as SC         # noqa: E402
 
-BRIEFS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(P.ROOT, 'devdocs/xeen/briefs/d3')
+BRIEFS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(P.ROOT, 'docs/xeen/briefs/d3')
 
 # the D4 crossing (D-28 (6)): D4 continues these north-edge spans and heights (units along the edge, x for north)
 NORTH_SPANS = [([0, 24], 'ridge', '2,600-3,400', 'the last Gemstone crags'),

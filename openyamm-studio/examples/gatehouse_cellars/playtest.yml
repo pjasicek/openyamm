@@ -1,4 +1,4 @@
-# The slice's acceptance walk (devdocs/map_studio/PLAN.md, milestone S0): from the arrival to the strong room chest,
+# The slice's acceptance walk (docs/map_studio/PLAN.md, milestone S0): from the arrival to the strong room chest,
 # using every mechanism of the map as a player would. Build and install the project into a scratch asset root, then:
 #   build/game/openyamm --asset-root <scratch root> --headless-run-scenario <this file>
 # (run it from a private working folder; openyamm-studio/tests/run_slice.sh does all of it).

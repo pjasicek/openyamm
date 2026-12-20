@@ -6,7 +6,7 @@ floors).
     python3 level_generation/projects/xeen/common/gen_flyers_test.py <map key> [--build DIR] --judge <scenario log>
 
 Reads the map's fresh build (default output/studio_cal/<key>/build: xeen_<key>.blv and .scene.yml) and writes
-devdocs/xeen/briefs/<key>/L4/playtest_flyers.yml: for every group of placed flyers (monster_data's Fly column Y; by
+docs/xeen/briefs/<key>/L4/playtest_flyers.yml: for every group of placed flyers (monster_data's Fly column Y; by
 the scene's group number) an immortal party that does not attack stands on a floor about 1,500 from the group for
 40 s, then on a floor 6,000 or more away for 40 s. Each second every flyer of the group must be alive and reports
 where it is (`actor_visible.report_state`: an ACTOR line in the run's log). After the 40 s away every flyer must be
@@ -166,7 +166,7 @@ def main():
         if a.get('attributes', 0) & 0x00010000:        # hidden at the start: staged by a script
             continue
         groups.setdefault((int(a.get('group') or 0), mid), []).append(a)
-    target = os.path.join(ROOT, 'devdocs', 'xeen', 'briefs', key, 'L4', 'playtest_flyers.yml')
+    target = os.path.join(ROOT, 'docs', 'xeen', 'briefs', key, 'L4', 'playtest_flyers.yml')
     if args.judge:
         return judge(key, args.judge, floors, groups, world)
     if not groups:

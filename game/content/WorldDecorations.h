@@ -17,7 +17,7 @@ class AssetFileSystem;
 
 namespace OpenYAMM::Game
 {
-// The decoration table a world sees (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md): the engine's decoration_data.txt,
+// The decoration table a world sees (docs/WORLD_DECORATION_CONTRIBUTIONS.md): the engine's decoration_data.txt,
 // then the rows the active world adds through world.yml (tableContributions: table decorations, mode append, in its
 // idRanges decorations). A row's '#' is its decoration number, a map entity's decoration_list_id plus one.
 inline constexpr const char *EngineDecorationTablePath = "engine/data_tables/decoration_data.txt";

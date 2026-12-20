@@ -1,7 +1,7 @@
 # MM9 hireling rail: native captures (2026-11-06)
 
 Engine-native screenshots of the rail of [revision 2](../README.md#revision-2-current-2026-11-06), as built in
-phase 6 of `devdocs/mm9/MM9_HIRELINGS_PLAN.md`. Five-member party (`obsidian_curved_portraits_20260929/native/fixtures/
+phase 6 of `docs/mm9/MM9_HIRELINGS_PLAN.md`. Five-member party (`obsidian_curved_portraits_20260929/native/fixtures/
 five.oysav`) in Sturmford City of the MM9 review root; hirelings added with the debug console's `hireling` command.
 
 | Image | Content |

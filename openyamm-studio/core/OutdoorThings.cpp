@@ -7523,7 +7523,7 @@ private:
     }
 
     // sketch.yml `sounds` (E9: the beds of wind, sea and birds, X6's sand-falls): the scene's ambient sounds, read as
-    // objects.yml's indoors (devdocs/AMBIENT_SOUNDS.md): `at` in cells, `height` over the ground (default 64),
+    // objects.yml's indoors (docs/AMBIENT_SOUNDS.md): `at` in cells, `height` over the ground (default 64),
     // `radius` and `inner_radius` in game units, `volume`, `loop`, `wait`, `day_only`, `night_only`, `on`.
     void raiseSounds(const YAML::Node &sounds)
     {

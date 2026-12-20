@@ -37,7 +37,7 @@ before_o, before_a = set(bpy.data.objects), set(bpy.data.actions)
 RUN_FBX = Path(__file__).resolve().parents[4] / 'anim_library/mixamo/Standard Run.fbx'
 if not RUN_FBX.is_file():
     sys.exit(f'{RUN_FBX} not found: anim_library/ is our private animation library, not in the repository. Use donor '
-             'clips from MM9 or shipped models instead: devdocs/modding/MONSTERS.md, "Donor animations".')
+             'clips from MM9 or shipped models instead: docs/modding/MONSTERS.md, "Donor animations".')
 bpy.ops.import_scene.fbx(filepath=str(RUN_FBX))
 srcarm = next(o for o in set(bpy.data.objects) - before_o if o.type == 'ARMATURE')
 hips = next(b.name for b in srcarm.data.bones if b.name.endswith('Hips'))

@@ -8,7 +8,7 @@
 # setup (SetPlayerClass, as the class table; the party has no druid): Leafpoint promotes him an Arch Druid, pays 3,000
 # each and sets done; the other three are kept (Crusader, Wizard and Ranger Lord: no crossing, D-74 2). Asked again:
 # Thickbark's new ring, nothing paid. The party's classes are put back.
-# Quest logic: source/quests/t2-leafpoint.yml. Pose: devdocs/xeen/briefs/d4/L4/playtest.yml ("Leafpoint in his grove").
+# Quest logic: source/quests/t2-leafpoint.yml. Pose: docs/xeen/briefs/d4/L4/playtest.yml ("Leafpoint in his grove").
 #   python3 tests/playthrough/xeen/promotions/run.py 51
 id: xeen.promotions.51_leafpoint
 title: "Xeen promotions 51: Leafpoint's Grove (T2-LEAFPOINT), a Great Druid an Arch Druid"

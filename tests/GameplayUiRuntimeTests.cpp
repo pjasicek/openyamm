@@ -204,7 +204,7 @@ TEST_CASE("dimensional travel shows a portal per continent with a column of the 
         {"Chedian", "bootcamp.blv", 480, 498, 92},
         {nullptr, nullptr, 0, 0, 0},
     }};
-    // devdocs/xeen/lanes/TABLES.md, "Dimension Door".
+    // docs/xeen/lanes/TABLES.md, "Dimension Door".
     const std::array<ExpectedDestination, 5> fiveDoorScreen = {{
         {"Xeen", "xeen_x1.odm", 0, 17, 100},
         {"Enroth", "oute3.odm", 128, 146, 99},

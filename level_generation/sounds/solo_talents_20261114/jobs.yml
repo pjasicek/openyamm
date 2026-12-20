@@ -1,5 +1,5 @@
 schema: openyamm.elevenlabs.jobs.v1
-# MAW solo run talent sounds (devdocs/solo_action/TALENT_TREE_V2_BUILD.md), user request 2026-11-14: Charge and Cleave
+# MAW solo run talent sounds (docs/solo_action/TALENT_TREE_V2_BUILD.md), user request 2026-11-14: Charge and Cleave
 # in the style of a classic fantasy MMO warrior's, and Cheat Death. Installed into assets_dev/engine/audio/solo_talents/.
 budget: 3000
 defaults: {kind: sfx, model: eleven_text_to_sound_v2, prompt_influence: 0.5, variants: 3,

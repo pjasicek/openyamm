@@ -1,4 +1,4 @@
-# Content mods add to a shipped map (devdocs/NAMED_MODS.md, "Content mods"): fixtures/content_map_additions turns on
+# Content mods add to a shipped map (docs/NAMED_MODS.md, "Content mods"): fixtures/content_map_additions turns on
 # fc_ferry (a campfire on Evenmorn Island that ferries the party to Harmondale, a brazier and a goblin) and
 # fc_signpost (a second campfire to the Emerald Isle). In the order of enabled.yml the entrances take the map events
 # 62000 and 62001.

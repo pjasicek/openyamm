@@ -1,7 +1,7 @@
 # Xeen playthrough, segment 29: Newcastle's keep (X3, X4, XD-07), M11. Over X3's north edge into Burlock Savannah;
 # the castle walked to Emerson (Keep with five Megacredits: m11.keep); out by the castle door, over X4's south edge
 # back into Lifeforce Lagoon; Ebenezer (Workers: the Golem Stone), a night's rest and food.
-# Outdoors the party is placed. Routes: devdocs/xeen/briefs/x3/L4/playtest.yml, x2/L4/playtest.yml, x4/L4/playtest.yml
+# Outdoors the party is placed. Routes: docs/xeen/briefs/x3/L4/playtest.yml, x2/L4/playtest.yml, x4/L4/playtest.yml
 # (the edges), xd07/L4/playtest.yml. Quest logic: source/quests/m11.yml, m9.yml (Ebenezer's Workers).
 #   python3 tests/playthrough/xeen/run.py 29
 id: xeen.playthrough.29_the_keep

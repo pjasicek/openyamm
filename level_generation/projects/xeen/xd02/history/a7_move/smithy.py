@@ -4,7 +4,7 @@ _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[6])  # the repository 
 # Lane A7 (2026-11-20, orchestrator's request from A4): the Red Dwarf Smithy's door in the adit mouth (house 4851,
 # towns/xd02.yml), barred until m3.done (111061).
 import sys
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd02/L4'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd02/L4'
 def rep(path, old, new):
     t = open(path).read()
     if t.count(old) != 1:

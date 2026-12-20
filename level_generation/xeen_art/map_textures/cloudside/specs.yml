@@ -1,5 +1,5 @@
 # Cloudside map and dungeon textures made by A6 (2026-11-20, session 11): the river-gorge panorama for XD-27's gorge
-# (A8's request in devdocs/xeen/briefs/xd27/L4/NOTES.md, "For A6"), reusable in any indoor gorge or river view.
+# (A8's request in docs/xeen/briefs/xd27/L4/NOTES.md, "For A6"), reusable in any indoor gorge or river view.
 # Made with level_generation/textures_xeen/xtex.py --project level_generation/xeen_art/map_textures/cloudside;
 # registered in assets_dev/worlds/xeen/source/textures.yml. Same format as level_generation/textures_xeen/specs.yml.
 # pics/7plansky1.png is MM7's sky (assets_source/worlds/mm7/textures_x4), the roof XD-27 lays over the gorge.

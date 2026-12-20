@@ -16,7 +16,7 @@ import yaml
 
 PROJECT = Path(__file__).resolve().parent
 ROOT = PROJECT.parents[2]
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 
 native = parse_odm_file(PROJECT / 'runtime/worlds/hesper/maps/hes_out1.odm')['payload']

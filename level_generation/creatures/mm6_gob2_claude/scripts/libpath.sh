@@ -4,8 +4,8 @@
 OY_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && git rev-parse --show-toplevel)" || return 1
 oy_no_library() {
     echo "libpath.sh: $1. It is part of our private animation library, which is not in the repository" >&2
-    echo "(only $OY_ROOT/anim_library/README.md is)." >&2
-    echo "Use donor clips from MM9 or shipped models instead: devdocs/modding/MONSTERS.md, \"Donor animations\"." >&2
+    echo "(only $OY_ROOT/level_generation/creatures/ANIM_LIBRARY.md is)." >&2
+    echo "Use donor clips from MM9 or shipped models instead: docs/modding/MONSTERS.md, \"Donor animations\"." >&2
 }
 # Folder of the RPG humanoid set inside anim_library/ (renamed more than once; found by content).
 L=""

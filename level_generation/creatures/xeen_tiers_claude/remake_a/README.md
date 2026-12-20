@@ -1,6 +1,6 @@
 # Xeen model remake, rebinds R1–R6 (agent `xr-rebind-a`, 2026-12-01)
 
-Rebinds R2, R1, R3, R4, R5 and R6 of [MODEL_REMAKE_PLAN.md](../../../../devdocs/xeen/MODEL_REMAKE_PLAN.md) §3, by the
+Rebinds R2, R1, R3, R4, R5 and R6 of [MODEL_REMAKE_PLAN.md](../../../../docs/xeen/MODEL_REMAKE_PLAN.md) §3, by the
 `xeen_tiers_claude` route (a Xeen copy of an installed model with new ramp skins; no new mesh). No Meshy credits.
 
 ## What was built

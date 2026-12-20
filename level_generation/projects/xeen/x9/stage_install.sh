@@ -18,7 +18,7 @@ for f in ('maps/xeen_x9.blv', 'maps/xeen_x9.scene.yml', 'maps/xeen_x9.studio.yml
     if os.path.exists(p):
         os.remove(p)
 PY
-openyamm-studio/build-xeen/oymap install devdocs/xeen/briefs/x9/L4 --root $S --build $X/build | tee $X/stage_install.log
+openyamm-studio/build-xeen/oymap install docs/xeen/briefs/x9/L4 --root $S --build $X/build | tee $X/stage_install.log
 openyamm-studio/build-xeen/oymap audit xeen_x9.blv --world xeen --assets $S > $X/audit_stage.txt 2>&1
 grep -E "^error" $X/audit_stage.txt && echo "audit errors" 
 N=${N:-2} ASSETS=$PWD/$S bash $OYR/level_generation/projects/xeen/x9/run_tests.sh | tee $X/stage_tests.log

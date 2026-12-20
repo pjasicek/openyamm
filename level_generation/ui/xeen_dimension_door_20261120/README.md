@@ -1,6 +1,6 @@
 # Dimension Door with five doors (Xeen, 2026-11-20)
 
-Lane A4 (`devdocs/xeen/lanes/A4.md`). The four-portal screen of
+Lane A4 (`docs/xeen/lanes/A4.md`). The four-portal screen of
 [the MM9 world menu study](../mm9_world_menu_study_20261106/README.md) (`tpglobal4`) redrawn with five portals for
 Jadame, Enroth, Antagarich, Chedian and Xeen, in the same grey-sepia painted style.
 

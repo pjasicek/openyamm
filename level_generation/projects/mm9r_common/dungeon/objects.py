@@ -228,7 +228,7 @@ BONUS_HINTS = {"WellMMIX": ("Well", "Drink"), "Cauldron": ("Cauldron", "Drink"),
 
 def bonus_call(build, name: str) -> str:
     """The Lua that uses an MM9 bonus prop by its DAT name (for a map that keeps the prop's own click event): its
-    class's use (object.lto, devdocs/mm9_rework/MM9_BONUS_PROPS_RE.md) through the world's MM9.useWell / useCauldron /
+    class's use (object.lto, docs/mm9_rework/MM9_BONUS_PROPS_RE.md) through the world's MM9.useWell / useCauldron /
     useCookpot / useClover (worlds/mm9/events/common/mm9_common.lua), with the DAT values."""
     o = build.source.by_name[name.lower()]
     index, p = o["index"], o["properties"]
@@ -326,7 +326,7 @@ def weather_triggers(build) -> list[dict]:
     """MM9's WeatherMan switched by touch Triggers (Frosgard's pass, Trigger1-4: thick Fog0 on the way in, the clear
     Fog1 on the way out): each Trigger (PlayerTriggerable, StartOn) that sends On or Off to a WeatherMan. Its On
     fades to the WeatherMan's FogOn state, Off to its FogOff state, each over that state's TransitionTime
-    (devdocs/INDOOR_FOG.md "Fog from Lua"). [{name, index, low, high, switches: [(weatherman index, on)]}]."""
+    (docs/INDOOR_FOG.md "Fog from Lua"). [{name, index, low, high, switches: [(weatherman index, on)]}]."""
     weathermen = {o["name"].lower(): o for o in build.source.objects if o["class"] == "WeatherMan"}
     out = []
     for o in build.source.objects:

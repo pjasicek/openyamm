@@ -28,7 +28,7 @@
 #include <string>
 #include <vector>
 
-// The class weapon rules (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 4): the advanced_classes layer's
+// The class weapon rules (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 4): the advanced_classes layer's
 // class_weapons.yml read by the shared item rules, the melee rows and recovery, the Knight-only items and the Jarl's
 // knockback numbers.
 namespace

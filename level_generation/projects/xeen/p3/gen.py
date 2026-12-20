@@ -21,7 +21,7 @@ The plan is L1's (planes_design.py with D-58 applied); this file turns it into t
 S's pieces (the statue, the sleeper and couch, the pedestal, the dais model, the way-up effect) are spots by name,
 blocked (C7: no stand-ins); the plinth, the dais disc and the way-up ring are geometry.
 
-    python3 level_generation/projects/xeen/p3/gen.py      # writes devdocs/xeen/briefs/p3/L2, L3, L4
+    python3 level_generation/projects/xeen/p3/gen.py      # writes docs/xeen/briefs/p3/L2, L3, L4
 """
 import math
 import os
@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT / 'level_generation/projects/xeen/common/planes'))
 import pieces as PC  # noqa: E402
 import spans as SP  # noqa: E402
 
-BRIEF = ROOT / 'devdocs/xeen/briefs/p3'
+BRIEF = ROOT / 'docs/xeen/briefs/p3'
 WORLD = ROOT / 'assets_dev/worlds/xeen'
 PL = PG.Plane('p3')
 D = PL.d
@@ -1318,7 +1318,7 @@ def objects():
     PC.leash_flyers(monsters)     # D-217: every placed flyer leashed (none of the earth rows flies today)
     return {
         'format': 1, 'start': start,
-        # AU's plane bed (devdocs/xeen/AUDIO.md session 5, "The lines to paste"; D-48 `pan: false`)
+        # AU's plane bed (docs/xeen/AUDIO.md session 5, "The lines to paste"; D-48 `pan: false`)
         'sounds': [{'id': 'sound:plane_bed', 'room': 'room:bowl', 'at': [-128, 0], 'height': 512, 'sound': 'xeen_amb_plane_earth', 'radius': 12000, 'inner_radius': 8000, 'volume': 0.9, 'pan': False}],
         'arrivals': [{'entrance': 'entrance:d7_fall', 'room': 'room:bowl', 'at': ipt(arr['at']), 'floor_height': 0,
                       'facing': arr['face'], 'notes': "The drop from D7's south-east corner (Xeen.toPlane('earth'))."}],
@@ -1450,7 +1450,7 @@ def project(level):
             n.pop('arrival_hint', None)
             n['notes'] = n['notes'] + " Sealed until xeen_d7.blv is installed and names entrance:p3_return."
     p['new'] = False
-    p['notes'] = (f"Xeen design brief, level {level}: P3 Plane of Earth of Xeen, an open-air BLV (devdocs/"
+    p['notes'] = (f"Xeen design brief, level {level}: P3 Plane of Earth of Xeen, an open-air BLV (docs/"
                   "INDOOR_OPEN_SKY.md; X9's and P5's route) built with the studio (profile region): one room, a bowl "
                   "of rock open to the xeen_plane_earth sky, its terraces stepping down to the Anvil and the Sleeper's "
                   "Hollow. map_stats 9117 (A2's row), music 3, treasure 6; Earth rows 11626, 11720-11722; hooks: A3's "

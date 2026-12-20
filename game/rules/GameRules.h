@@ -14,7 +14,7 @@ namespace OpenYAMM::Game
 {
 class Party;
 
-// The rules of one ruleset, one object per rules area that differs in code (devdocs/maw/HANDOFF.md §3.5); areas that
+// The rules of one ruleset, one object per rules area that differs in code (docs/maw/HANDOFF.md §3.5); areas that
 // only differ in numbers read the ruleset's tables instead. The party carries the active set: Standard until the
 // session installs a ruleset's.
 struct GameRules

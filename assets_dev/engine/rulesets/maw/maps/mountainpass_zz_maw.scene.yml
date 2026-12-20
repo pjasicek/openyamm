@@ -1,5 +1,5 @@
 # MAW's pack reserve for MM9's mountainpass (tools/maw/mm9_pack_reserve.py writes this file; do not edit): copies of
-# its packs' members for MAW's denser difficulties, by rising from_factor (devdocs/maw/MM9_BALANCE_DESIGN.md).
+# its packs' members for MAW's denser difficulties, by rising from_factor (docs/maw/MM9_BALANCE_DESIGN.md).
 format_version: 1
 kind: indoor_scene_overlay
 initial_state:

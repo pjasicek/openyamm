@@ -8,7 +8,7 @@ import yaml
 
 PROJECTS = Path(__file__).resolve().parents[3] / "projects"
 ROOT = PROJECTS.parent.parent
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_blv_file
 
 

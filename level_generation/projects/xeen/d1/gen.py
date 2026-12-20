@@ -2,7 +2,7 @@
 """D1 Castleview Vale: writes the L4 project (project.yml, plan.yml, sketch.yml, atmosphere.yml) and the L2 and L3
 briefs beside it (L1 is the approved mock-up of 2026-11-20 and stays as it is).
 
-The design is the approved L1 (devdocs/xeen/briefs/d1/L1, board level_generation/xeen_art/phase3/d1/) with the
+The design is the approved L1 (docs/xeen/briefs/d1/L1, board level_generation/xeen_art/phase3/d1/) with the
 decider's changes of D-23: POIs by the D-15/D-20 census at or under 55 (the heretic's pack at the rope, the reed bottle
 in the wreck, Lyle's bench by the mirror, the falls a view with no click); two gates on m14.gate / m14.gate_open (the
 north gatehouse and the small Queen's Gate in the south-west wall onto the Kalindra road); from inside, before
@@ -29,7 +29,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import kit as K
 
-BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'devdocs/xeen/briefs/d1'
+BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'docs/xeen/briefs/d1'
 OUT = os.path.join(BRIEFS, 'L4')
 STEM = 'xeen_d1'
 XEEN = os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../../../assets_dev/worlds/xeen')
@@ -2102,7 +2102,7 @@ def build():
             yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True, width=120)
     dump(OUT, 'project.yml', project)
     dump(OUT, 'plan.yml', plan)
-    # AU's outdoor bed (E9, merge point 20; devdocs/xeen/AUDIO.md "Outdoor beds"): the scene's ambient_sounds
+    # AU's outdoor bed (E9, merge point 20; docs/xeen/AUDIO.md "Outdoor beds"): the scene's ambient_sounds
     sketch['sounds'] = (sketch.get('sounds') or []) + yaml.safe_load(open(os.path.join(os.path.dirname(
         os.path.realpath(__file__)), '../common/beds/d1.yml')))['sounds']
     # F2 (2026-11-21): wing door pictures (t06a03/t06b03, t09a03a) hung as double doors, never alone

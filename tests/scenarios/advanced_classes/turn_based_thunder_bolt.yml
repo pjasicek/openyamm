@@ -1,4 +1,4 @@
-# Thunder Bolt in turn-based combat (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Jarl's Runes page: Thunder
+# Thunder Bolt in turn-based combat (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Jarl's Runes page: Thunder
 # Bolt replaces Fire Rune"): with a bar short of Thunder Rune's 35, the Jarl's orders throw the hammer at the monster
 # in reach as the turn's action; it strikes and stuns, its cooldown runs by the turns' time.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/turn_based_thunder_bolt.yml --scenario-no-color

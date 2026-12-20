@@ -1,6 +1,6 @@
 -- MMMerge map supplement: Gharik's Forge lava wall.
 
--- The lever also clears the lava wall in front of door 53 and puts it back on the next pull (devdocs/maw/
+-- The lever also clears the lava wall in front of door 53 and puts it back on the next pull (docs/maw/
 -- MAPS_CONTENT.md §3.1). The wall face has cog 1 from ../../maps/6d18_1.scene.yml.
 local LavaWallCog = 1
 

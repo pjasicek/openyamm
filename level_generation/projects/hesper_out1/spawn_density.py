@@ -25,7 +25,7 @@ from PIL import Image, ImageDraw
 PROJECT = Path(__file__).resolve().parent
 ROOT = PROJECT.parents[2]
 DEV = ROOT / 'assets_dev'
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 
 OUT = PROJECT / 'review/spawn_density'

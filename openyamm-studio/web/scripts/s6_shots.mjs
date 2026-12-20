@@ -1,4 +1,4 @@
-// S6 screenshots (devdocs/map_studio/S6_PLAN.md): the MCP App viewer (host/src/viewer.html) inside a stand-in host
+// S6 screenshots (docs/map_studio/S6_PLAN.md): the MCP App viewer (host/src/viewer.html) inside a stand-in host
 // page that answers its bridge with map_view's structured result, for a new map and for an overlay of an MM9 region;
 // light and dark.
 //   node web/scripts/s6_shots.mjs [--out <folder>] [--oymap <oymap>] [--overlay <overlay project>]

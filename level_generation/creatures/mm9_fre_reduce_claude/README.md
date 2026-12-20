@@ -1,7 +1,7 @@
 # MM9 Fre (`mm9_fre`, row 256, the goddess; one skin) reduction: candidate c r50 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 113 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 113 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md) (prio 3 unique; user approved r78 on 2026-11-05, then "do all"). Lease `mm9reduce:fre`
 (owner fre-reduce-20261105); the creature's own `mm9:fre` lease was free. Source: the installed `assets_source/worlds/mm9/models/mm9_fre.glb`
 (r78, sha256 4b30f56d7f7e, = `../mm9_fre_claude/export/`), copied to `before/` (the rollback source). No Meshy, no credits, no repaint.

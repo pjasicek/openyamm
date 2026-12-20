@@ -751,7 +751,7 @@ settings:
   max: 9
   unit: / 9
   desc: Spoken character reactions and dialogue. Zero mutes.
-# [audio] map_music: whether a map's song repeats (MapMusicMode; world.yml music repeat, re_mm8/MUSIC.md).
+# [audio] map_music: whether a map's song repeats (MapMusicMode; world.yml music repeat, docs/reverse_engineering/MUSIC.md).
 - id: map_music
   section: audio
   group: Music
@@ -839,7 +839,7 @@ settings:
   - [bag, Open bag]
   desc: 'Number keys on the inventory page and in shops and chests; Shift with a number does the other. A party of one opens bags.'
   game_ruleset: maw
-# The gamepad ([gamepad] in settings.ini; devdocs/GAMEPAD.md), on desktop and Android. Its buttons are on the Keyboard
+# The gamepad ([gamepad] in settings.ini; docs/GAMEPAD.md), on desktop and Android. Its buttons are on the Keyboard
 # tab's Gamepad list.
 - id: gamepad
   section: controls
@@ -1250,7 +1250,7 @@ bindings:
   name: Action bar slot 10
   group: Solo run
   context: solo_bar
-# MAW's keys (devdocs/maw/GAPS.md §11 D.18): listed only in a MAW game's pause menu. `context` is the page a key acts
+# MAW's keys (docs/maw/GAPS.md §11 D.18): listed only in a MAW game's pause menu. `context` is the page a key acts
 # on; keys of different contexts may share a key.
 - id: unstuck
   name: Get unstuck

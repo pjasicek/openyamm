@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import places_l2 as L  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / 'devdocs/xeen/briefs/xd17/L4'
+OUT = ROOT / 'docs/xeen/briefs/xd17/L4'
 M = 'xeen_xd17.blv'
 TOWN = yaml.safe_load(open(ROOT / 'assets_dev/worlds/xeen/source/towns/xd17.yml'))
 HOUSES = {h['id']: h for h in TOWN['houses']}

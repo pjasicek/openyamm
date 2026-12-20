@@ -1,4 +1,4 @@
-# The class weapon rules on the paperdoll (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 4; class_weapons.yml):
+# The class weapon rules on the paperdoll (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 4; class_weapons.yml):
 # a Barbarian wears a two-handed sword and a two-handed axe, one in each hand; a Jarl a mace in each hand and no shield;
 # a Marksman no melee weapon nor shield, and a blaster puts the bow in the packs (and back). A Knight's off hand takes
 # no two-hander. Supreme Plate (Knights only) fits the Jarl (the Barbarian wears no plate); a Paladin is told whose it is.

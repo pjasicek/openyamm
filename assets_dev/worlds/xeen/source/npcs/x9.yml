@@ -5,7 +5,7 @@
 # Format: QUESTS_FORMAT.md section 5.
 map: X9
 block: 164
-source: "D-50 (devdocs/xeen/briefs/x9/L1/D50_DECISION.md Q5, changes 3, 4); xeen/aaze0027:0, :6-9, :33, :44"
+source: "D-50 (docs/xeen/briefs/x9/L1/D50_DECISION.md Q5, changes 3, 4); xeen/aaze0027:0, :6-9, :33, :44"
 
 qbits:
   nest_sw: {id: 116220, note: "the roc nest on the south-west cloud destroyed (nest_sw); the map hides it on load once set"}

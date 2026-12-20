@@ -47,7 +47,7 @@ struct MawArtifactBonuses
     std::vector<std::pair<std::string, int>> skills;
 };
 
-// MAW's items (devdocs/maw/ITEMS.md §1, data/loot.yml): every enchantable drop rolls a rarity with bad-luck
+// MAW's items (docs/maw/ITEMS.md §1, data/loot.yml): every enchantable drop rolls a rarity with bad-luck
 // protection, an item power from its drop level, up to two base enchantments and a special, and Legendary and
 // Celestial items a legendary affix; 0.5 % of drops become an artifact. Weapon damage and armour follow the item
 // power, enchantments are read through MAW's transforms, and items need a character level.
@@ -175,7 +175,7 @@ public:
     bool rollsFixedShopStock() const override;
     // A dimension map (zzMaw-Maps.lua UseMouseItem) opens a rift: an instance of its map with three random families,
     // denser by its affixes and at its power's level, and the party goes to its entrance. Ours
-    // (devdocs/maw/DIMENSION_INSTANCES_PLAN.md): one rift at a time, and the dimensional portal the party gets with
+    // (docs/maw/DIMENSION_INSTANCES_PLAN.md): one rift at a time, and the dimensional portal the party gets with
     // it leads into the rift from outside and back to where the party came from inside.
     std::optional<TravelItemUse> planTravelItem(
         const Party &party, const InventoryItem &item, const TravelItemOrigin &from) const override;

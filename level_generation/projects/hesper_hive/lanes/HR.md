@@ -101,7 +101,7 @@ every Android profile texture present. Indexes kept: `HR/logs/final_{desktop,and
    engine's, each limited to that world (an entry naming another world is refused); no file, no change. A doctest in
    the liquid tests. The bake's reader (`tools/lighting/bake_assets.py` ~line 90) reads the same file and records it as
    a dependency only when it exists, so MM6-MM9 and Xeen bakes keep their recorded sources (no Xeen bake goes stale).
-   Documented in `devdocs/WORLD_DECORATION_CONTRIBUTIONS.md`'s sibling section or the liquids file header. Build
+   Documented in `docs/WORLD_DECORATION_CONTRIBUTIONS.md`'s sibling section or the liquids file header. Build
    `build-hesper` (`heavy.sh 24`, `locks/build.lock`, copy-and-rename binary install as lane ES did). Hesper's 12
    bakes that recorded the private liquids.yml are re-baked in step 6.
 2. **Shared tool fixes:** terrain cook sources (`assets_source/engine/terrain_materials/hh_*`) and dedupe of rows over
@@ -162,7 +162,7 @@ Still the user's call at commit: `assets_dev/worlds/hesper` (~2.3 GB, plain git 
 8. **assets_source** (submodule, its own commit, then the pointer): `worlds/hesper/textures_x4/` (60 masters),
    `engine/terrain_materials/hh_*` (4), the fix lanes' model sources.
 9. **Hesper project and guides**: `level_generation/projects/hesper_hive/` (run `level_generation/update_gitignore.py`
-   first: 0 files tracked today), `devdocs/hesper/` (untracked), `devdocs/WORLD_DECORATION_CONTRIBUTIONS.md`,
+   first: 0 files tracked today), `docs/hesper/` (untracked), `docs/WORLD_DECORATION_CONTRIBUTIONS.md`,
    `tests/scenarios/implants_hidden_without_hesper.yml`.
 
 ## Open

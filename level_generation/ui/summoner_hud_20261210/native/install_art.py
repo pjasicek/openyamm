@@ -1,4 +1,4 @@
-"""Install the pet HUD's art (devdocs/plans/summoner_implementation/PHASE5_HUD.md) as Obsidian HUD sources.
+"""Install the pet HUD's art (docs/plans/summoner_implementation/PHASE5_HUD.md) as Obsidian HUD sources.
 
 The accepted G4 pieces (art/g4/*.png, true alpha, 4.5 px per HUD unit) go to assets_source/engine/icons_x2 as
 obsidian_pet_<name>.png, unchanged; the pets' faces are cut from the installed pets' HD masters (the crops of

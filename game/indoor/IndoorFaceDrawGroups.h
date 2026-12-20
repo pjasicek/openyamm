@@ -9,7 +9,7 @@
 
 namespace OpenYAMM::Game
 {
-// The BLV face draws (devdocs/INDOOR_FACE_DRAW_GROUPS.md). A face batch holds one sector's faces of one texture; the
+// The BLV face draws (docs/INDOOR_FACE_DRAW_GROUPS.md). A face batch holds one sector's faces of one texture; the
 // batches with the same draw state (texture, lightmap page, liquid colour) form a draw group whose vertices and
 // indices share one buffer, so the main view draws a group's visible batches with few draw calls. The sectors, which
 // the dynamic lights' portal reach tests, and whether a face takes the scene daylight are per vertex. A translucent face is a group of its own: those draw

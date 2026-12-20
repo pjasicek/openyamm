@@ -354,7 +354,7 @@ project = {
     'neighbours': [
         {'id': 'exit:x2_hills', 'to': 'xeen_x2.odm', 'kind': 'door', 'arrival': [-20992, 17155, 1248], 'direction': 270,
          'arrival_hint': "On X2, in front of the ogre lair's cave mouth in the bluff west of the north river (X2 door:xd27 at (-20992, 17555, 1216), cells [23, 29.71]), facing south, away from it.",
-         'notes': "X2's final outside arrival for door:xd27 (devdocs/xeen/briefs/x2/DOORS.md, X2 finished). X2's door:xd27 lands at this map's start: (0, 448, 0), facing north."},
+         'notes': "X2's final outside arrival for door:xd27 (docs/xeen/briefs/x2/DOORS.md, X2 finished). X2's door:xd27 lands at this map's start: (0, 448, 0), facing north."},
     ],
     'qbits': {'ogre_lair_destroyed': 110340, 'ogre_boulders_dumped': 110341, 'arrived_once': 110342},
     'items': {'larder_key': 12170},

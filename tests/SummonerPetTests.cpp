@@ -33,7 +33,7 @@
 #include <unordered_map>
 #include <vector>
 
-// The Summoner's pets (devdocs/plans/summoner_implementation/PHASE2_PETS.md): their numbers under Standard and MAW,
+// The Summoner's pets (docs/plans/summoner_implementation/PHASE2_PETS.md): their numbers under Standard and MAW,
 // the caps and dismissal, the party's commands, whom they fight (modes and the threat rule), the saved record and the
 // experience of their kills.
 namespace

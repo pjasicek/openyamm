@@ -119,7 +119,7 @@ Test without a conversion: `python3 level_generation/projects/mm9r_hallofthegods
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_hallofthegods.yml`: **direct 0.55,
 ambient 1.5, bounce 1 (x1.0), sky_scale 0.2**, 128 samples, `dirlights: true` (MM9's 31 DirLights), `max_lighting: 1`
@@ -130,7 +130,7 @@ an emitter (`bake_indoor.py`): it shows the bright sky through its leading. `sta
 
 ## Brightness
 
-**Lightmap-matched** (no real MM9 screenshot of this map exists; `devdocs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`: walls are
+**Lightmap-matched** (no real MM9 screenshot of this map exists; `docs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`: walls are
 texture x lightmap x1). The scales are a least-squares fit of the three bake passes (direct, ambient, sky; each
 recomposed alone, `work/zone_passes.txt`) to MM9's DAT lightmap luminance per zone (`hue_zones.py`). Ours / MM9 per zone
 (`work/zone_ratio_final.txt`): porch 0.465 / 0.580 **x0.80**, west hall x1.00, stair x1.01, throne hall 0.432 / 0.351
@@ -205,7 +205,7 @@ Flames: looked at from the side in game by the props project (`game01`, `game02`
   not a surface). Sheet: `review/liquid/before_after_p1.jpg`.
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): the pool stays opaque: its brush (`WorldObject42`) has no Translucent bit, so
+  docs/INDOOR_TRANSLUCENT_FACES.md)): the pool stays opaque: its brush (`WorldObject42`) has no Translucent bit, so
   MM9 draws it opaque. Sheet `review/liquid/see_through.jpg` (unchanged).
 
 - **The end-game cinema** is the cinematic `gods_epilogue` (Cinematics); MM9's score screen is the world's completion

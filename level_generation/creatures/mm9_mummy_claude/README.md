@@ -168,7 +168,7 @@ Sheets (viewer shots, second pass build): `review/mm9_vs_ours.png` (MM9 mirrored
 
 ## Dropped-clip pass, 2026-10-31 (run 2, 0 credits)
 
-`scripts/roles_mummy_extra.json`: Backpedal, BackpedalRun, Coffin2 (lying in the coffin, held pose), Death2 (`die2`), Dead2, through arm_clear (Coffin2 only, 22 deg cap: crossed hands 6.0 -> 0.7 cm), copy_anim, band_sim (Backpedal* loop; Dead2 holds Death2's end; Coffin2's band settles and holds), half_keys, floor (ground-death Death2/Dead2, Coffin2 grounded), mirror, grafted with `claude_shared/graft_clips.py`. Bound `coffin2`, `death2`, `dead2`, `backpedal`, `backpedal_run`. Band through torso: Death2 2.1 cm, 18 of 66 frames. Numbers, strips: `review/clips_restore/`; summary `devdocs/mm9_rework/overnight/status/clips_groupA.md`.
+`scripts/roles_mummy_extra.json`: Backpedal, BackpedalRun, Coffin2 (lying in the coffin, held pose), Death2 (`die2`), Dead2, through arm_clear (Coffin2 only, 22 deg cap: crossed hands 6.0 -> 0.7 cm), copy_anim, band_sim (Backpedal* loop; Dead2 holds Death2's end; Coffin2's band settles and holds), half_keys, floor (ground-death Death2/Dead2, Coffin2 grounded), mirror, grafted with `claude_shared/graft_clips.py`. Bound `coffin2`, `death2`, `dead2`, `backpedal`, `backpedal_run`. Band through torso: Death2 2.1 cm, 18 of 66 frames. Numbers, strips: `review/clips_restore/`; summary `docs/mm9_rework/overnight/status/clips_groupA.md`.
 
 User artistic acceptance: "mummy - ok" (2026-10-31)
 

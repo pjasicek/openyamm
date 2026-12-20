@@ -59,7 +59,7 @@ struct MapKillProgress
     int levelledMonsters = 0;
 };
 
-// How experience is earned and what training needs (devdocs/maw/HANDOFF.md §3.5). This class is the Standard
+// How experience is earned and what training needs (docs/maw/HANDOFF.md §3.5). This class is the Standard
 // MMMerge rules; a ruleset that changes them derives from it and overrides only what differs. The party holds the
 // active one.
 class ExperienceRules

@@ -1,5 +1,5 @@
 # The world's continent_settings rows (one per face: world.yml continents 6 and 7) and its new-game card. Owner: A4.
-# tools/xeen/gen_towns.py writes them in the engine's columns (devdocs/xeen/lanes/TABLES.md).
+# tools/xeen/gen_towns.py writes them in the engine's columns (docs/xeen/lanes/TABLES.md).
 #
 # start: the face's start (continent_settings "Death map 1"): an arrival of a town file. The engine starts a new game
 #   there (when the start map is the world's start map) and wakes a party that dies on the start map there.

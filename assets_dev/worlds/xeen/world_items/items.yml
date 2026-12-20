@@ -2,7 +2,7 @@
 # engine's engine/world_items/items.yml (GameDataLoader; an icon bound in both fails). Only the xeen_item_* icons;
 # two of them reuse an engine model. Written by level_generation/props/items_xeen_claude/scripts/install_xeen.py;
 # bounds by tools/item_model_shapes.py. length: world units of the model's longest horizontal side; see
-# devdocs/GROUND_ITEMS_3D_PLAN.md.
+# docs/GROUND_ITEMS_3D_PLAN.md.
 schema: openyamm.itemModels.v1
 items:
   - {icon: xeen_item_12192, model: worlds/xeen/world_items/models/item_xeen_12192.glb, length: 39.6, bounds: [-19.8, -19.8, 0, 19.8, 19.8, 4.8]}   # King's Megacredit

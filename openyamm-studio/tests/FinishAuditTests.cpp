@@ -1,4 +1,4 @@
-// The map finishing checks (core/Audit.h auditFinishing; devdocs/modding/MAP_FINISHING.md): each rule on a small map
+// The map finishing checks (core/Audit.h auditFinishing; docs/modding/MAP_FINISHING.md): each rule on a small map
 // built here, once where it must fire and once where it must not.
 #include "core/Audit.h"
 #include "core/Reachability.h"

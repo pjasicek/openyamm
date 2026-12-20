@@ -19,7 +19,7 @@
 #include <string>
 #include <vector>
 
-// The modder's tools (devdocs/modding/README.md): `oymap mod new` lays out a mod repository with numbers clear of the
+// The modder's tools (docs/modding/README.md): `oymap mod new` lays out a mod repository with numbers clear of the
 // game's, and `oymap mod zip` makes a release ZIP whose bytes depend only on the mod's files and which the game's own
 // installer reads back.
 namespace
@@ -254,7 +254,7 @@ TEST_CASE("mod release: mod new lays out a repository whose mod checks clean, wi
 
     // The scratch folder shares only the root with the checkout: the files name the checkout by its absolute path.
     CHECK(result.corePath == std::filesystem::weakly_canonical(Repository).generic_string());
-    CHECK(readFile(request.folder / "AGENTS.md").find(result.corePath + "/devdocs/modding/README.md")
+    CHECK(readFile(request.folder / "AGENTS.md").find(result.corePath + "/docs/modding/README.md")
         != std::string::npos);
     CHECK(readFile(request.folder / "tests" / "harbour_tales.yml").find("start_map: 7out01.odm") != std::string::npos);
     CHECK(readFile(request.folder / "mods" / "enabled.yml") == "format: 1\nenabled: [harbour_tales]\n");

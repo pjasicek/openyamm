@@ -1,4 +1,4 @@
-# A content mod's own decoration and sound (devdocs/NAMED_MODS.md, "Content mods"): fixtures/content_deco_sound turns
+# A content mod's own decoration and sound (docs/NAMED_MODS.md, "Content mods"): fixtures/content_deco_sound turns
 # on fc_shrine, a new map (a copy of the Arena's geometry) whose entity 26 places the mod's decoration fc_shrine_statue
 # (decorations row 5101, sprite 30101 from the mod's own range), drawn by the mod's model under assets/ (a copy of the
 # game's dwarf statue, bound in models/indoor_decorations.yml). Touching it runs the map's event 1, which plays the mod's

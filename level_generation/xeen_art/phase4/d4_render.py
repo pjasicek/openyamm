@@ -5,7 +5,7 @@
     d4_render.py [--no-blockout]   -> phase4/d4/{colour.png, plan_d4.svg, blockout_<view>.png, measure.json,
                                        edge_d3.json}
 
-Reads the brief devdocs/xeen/briefs/d4/L1/{plan,sketch,project}.yml and, for the edge match, D3's installed
+Reads the brief docs/xeen/briefs/d4/L1/{plan,sketch,project}.yml and, for the edge match, D3's installed
 heightmap (assets_dev/worlds/xeen/maps/xeen_d3.odm, read only). Reuses phase2/plan_render.py (the SVG plan) and
 phase3/d2_render.py (the amber blockout) without editing them. The land drawn here is the drawing's model of the
 sketch, not the studio's build. Nothing here is read by the game or the studio.

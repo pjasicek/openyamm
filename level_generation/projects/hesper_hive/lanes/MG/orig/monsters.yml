@@ -947,7 +947,7 @@ factions:
   wild: [ashkites, gloamers, gloamers2]
 party_relation: long
 
-# Energy shield grades the rows use (devdocs/ENERGY_SHIELDS_AND_RELATIONS.md); the world declares no global rules.
+# Energy shield grades the rows use (docs/ENERGY_SHIELDS_AND_RELATIONS.md); the world declares no global rules.
 shield_grades:
   Ward:
     rates: {physical: 0.0, classic_blaster: 0.0, kreegan_energy: 0.0, spell: 0.0}

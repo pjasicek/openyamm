@@ -1,8 +1,8 @@
 AGENTS.md
-devdocs/INDOOR_DESTRUCTIBLES.md
-devdocs/plans/MULTIPLAYER_EVENT_SWEEP.md
-devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md
-devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md
+docs/INDOOR_DESTRUCTIBLES.md
+docs/plans/MULTIPLAYER_EVENT_SWEEP.md
+docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md
+docs/plans/MULTIPLAYER_OPEN_ITEMS.md
 game/app/GameApplication.cpp
 game/coop/CoopCharacter.cpp
 game/coop/CoopCharacter.h

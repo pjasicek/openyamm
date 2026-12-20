@@ -1,6 +1,6 @@
 # Xeen model remake, part B: rebinds and skins (agent `xr-rebind-b`, 2026-12-01)
 
-R7–R10 and T1–T2 of [MODEL_REMAKE_PLAN.md](../../../../devdocs/xeen/MODEL_REMAKE_PLAN.md) §3–§4, under the run's
+R7–R10 and T1–T2 of [MODEL_REMAKE_PLAN.md](../../../../docs/xeen/MODEL_REMAKE_PLAN.md) §3–§4, under the run's
 [brief](../../xeen_model_audit_20261130/REMAKE_BRIEF.md). No Meshy: every change is a Xeen copy of an installed body
 with new `KHR_materials_variants` skins (the lane-S route of [../README.md](../README.md)), installed with
 `tools/install_model.py --world xeen` and bound with targeted edits of `actors.yml`. **Meshy credits: 0.**

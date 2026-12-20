@@ -490,7 +490,7 @@ TEST_CASE("named mods: a development root mounts the mods that are on, checked a
     std::filesystem::remove_all(root);
 }
 
-// Content mods: mod.yml format 2 (devdocs/plans/MODDING_IMPLEMENTATION.md, step 1).
+// Content mods: mod.yml format 2 (docs/plans/MODDING_IMPLEMENTATION.md, step 1).
 namespace
 {
 using namespace OpenYAMM::Tests;

@@ -26,7 +26,7 @@ What it counts, per installed map (`<stem>.scene.yml`):
   the traps (X5's east pocket in Act II), and so do a map's `act_rows`, placed or from a marker (X7's south orcs in
   Act I);
 - spawn markers: outdoors the scene's `spawns` (index 1-3 a slot whose tier follows the slot's Dif, 4-12 a fixed
-  tier); indoors the map project's objects.yml `spawns` (devdocs/xeen/briefs/<key>/L4/; slot and tier; `kind: item`
+  tier); indoors the map project's objects.yml `spawns` (docs/xeen/briefs/<key>/L4/; slot and tier; `kind: item`
   spawns left out), as the BLV's
   spawn points are not read here. A marker brings the middle of its slot's group range (map_stats).
 - monster rows from the engine tables, MM9's and the world's generated ones (data_tables/monster_data.txt); map_stats
@@ -157,7 +157,7 @@ def friendly_rows():
 
 def act_levels():
     """Act -> highest party level on leaving any of its maps (MAPS.md section 0), in act order."""
-    text = (xeenlib.ROOT / 'devdocs' / 'xeen' / 'MAPS.md').read_text(encoding='utf-8')
+    text = (xeenlib.ROOT / 'docs' / 'xeen' / 'MAPS.md').read_text(encoding='utf-8')
     section = text.split('## 0.', 1)[1].split('\n## ', 1)[0]
     top = {}
     for line in section.splitlines():
@@ -197,7 +197,7 @@ def map_stats_rows():
 
 def targets():
     """MAPS.md section 0: per row (one map or a group), act, monster count and kill XP per member."""
-    text = (xeenlib.ROOT / 'devdocs' / 'xeen' / 'MAPS.md').read_text(encoding='utf-8')
+    text = (xeenlib.ROOT / 'docs' / 'xeen' / 'MAPS.md').read_text(encoding='utf-8')
     section = text.split('## 0.', 1)[1].split('\n## ', 1)[0]
     result = []
     for line in section.splitlines():
@@ -251,7 +251,7 @@ def eval_times(text):
 
 
 def project_spawns(key):
-    path = xeenlib.ROOT / 'devdocs' / 'xeen' / 'briefs' / key.lower().replace('-', '') / 'L4' / 'objects.yml'
+    path = xeenlib.ROOT / 'docs' / 'xeen' / 'briefs' / key.lower().replace('-', '') / 'L4' / 'objects.yml'
     if not path.exists():
         return None
     data = xeenlib.load_yaml(path) or {}
@@ -494,7 +494,7 @@ def xp_choices_by_act():
 
 def quest_budgets():
     """QUESTS.md: the act quest budgets per member ("I 16.5k, II 83k, ...")."""
-    text = ' '.join((xeenlib.ROOT / 'devdocs' / 'xeen' / 'QUESTS.md').read_text(encoding='utf-8').split())
+    text = ' '.join((xeenlib.ROOT / 'docs' / 'xeen' / 'QUESTS.md').read_text(encoding='utf-8').split())
     match = re.search(r'budgets per member: (.*?)\(MAPS', text)
     if not match:
         return {}

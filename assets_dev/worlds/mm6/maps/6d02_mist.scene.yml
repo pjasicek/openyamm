@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "6d02.blv"
-# Abandoned Temple: a grey floor mist in the deep caves (floors at -1682, -2201) (devdocs/MIST.md).
+# Abandoned Temple: a grey floor mist in the deep caves (floors at -1682, -2201) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [150, 154, 152]

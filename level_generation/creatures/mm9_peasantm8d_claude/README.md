@@ -2,7 +2,7 @@
 
 MM9 `PEASANTM8D.abc` + `PEASANTM8D.dtx`, the only `MONSTERS.txt` row naming it: **23 Commoner** "Peasant Elf MaleA B"
 (NPCbase.scr, PeasantMale library; DAT class `CommonerElfMaleB`, 8 placements in Arslegard City, Yorwick, Lindisfarne and
-Thjorgard City, all with an empty ScriptName, so NPCbase.scr). Batch: `devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`
+Thjorgard City, all with an empty ScriptName, so NPCbase.scr). Batch: `docs/mm9_rework/overnight/VARIANTS_BRIEF.md`
 (shared-mesh variants; no new body). Owner variants-b. Progress and Meshy receipts: `creature_3d_progress.json`.
 
 **Same mesh as ForadDarre** (re-run of the orchestrator's comparison, `meshcmp.py peasantm8d:foraddarre`): torso, arms and legs

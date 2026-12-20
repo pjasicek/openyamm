@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dungeon campfires (D-104; F74 of devdocs/xeen/reviews/PLAYER_FEEDBACK_20261126.md, the engine agent's survey): an
+"""Dungeon campfires (D-104; F74 of docs/xeen/reviews/PLAYER_FEEDBACK_20261126.md, the engine agent's survey): an
 open fire a party would sit at (a camp's cookfire, a den's fire, a hall's hearth) feeds the party once and gives a
 character with Perception a small ring, as the outdoor campfires do (common/wild.py CAMPFIRE_LUA, MM8 Global 285/286
 "Camp Fire", MM7's campfire ring). Braziers, forges, a study's grate and XD-04's stoking pots are fixtures: no click.
@@ -61,7 +61,7 @@ MARK = 'a ring in the ashes'   # a phrase of CAMPFIRE_LUA, counted in the instal
 
 
 def l4(key):
-    return os.path.join(REPO, 'devdocs', 'xeen', 'briefs', key, 'L4')
+    return os.path.join(REPO, 'docs', 'xeen', 'briefs', key, 'L4')
 
 
 def title_of(deco):
@@ -125,7 +125,7 @@ def apply(key):
 def check():
     errors = []
     listed = 0
-    for key in sorted(os.listdir(os.path.join(REPO, 'devdocs', 'xeen', 'briefs'))):
+    for key in sorted(os.listdir(os.path.join(REPO, 'docs', 'xeen', 'briefs'))):
         objects_path = os.path.join(l4(key), 'objects.yml')
         if not os.path.exists(objects_path) or not os.path.exists(os.path.join(l4(key), 'wiring.yml')):
             continue

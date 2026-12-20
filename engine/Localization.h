@@ -10,7 +10,7 @@
 #include <unordered_map>
 #include <vector>
 
-// The interface language (devdocs/LOCALIZATION.md). English is the key and the default: with no language active, every
+// The interface language (docs/LOCALIZATION.md). English is the key and the default: with no language active, every
 // function here returns its English unchanged. A language pack is languages/<id>/ in the mounted assets: language.yml,
 // its translations in text/*.po, and optionally engine/ and worlds/<id>/ folders laid out like the game's whose fonts/,
 // audio/ and videos/ mount over the English ones (AssetFileSystem::mountLanguagePack).

@@ -5,7 +5,7 @@
 
 namespace OpenYAMM::Game::Coop
 {
-// What two games of a co-op session say to each other (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "What
+// What two games of a co-op session say to each other (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "What
 // travels over the network"). Every message starts with its Message byte; the fields follow one by one
 // (Engine::ByteWriter). Larger pieces of state travel as blocks in the save's own encoding (SaveSections.h), which is
 // why both games must be the same build: the admission compares ProtocolVersion and the save version.

@@ -1,4 +1,4 @@
-# The Summoner class (devdocs/plans/SUMMONER_IMPLEMENTATION.md; devdocs/hotn/CLASSES.md "The Summoner"): a layer every
+# The Summoner class (docs/plans/SUMMONER_IMPLEMENTATION.md; docs/hotn/CLASSES.md "The Summoner"): a layer every
 # game plays with, under any ruleset (no Rules panel choice; the user, 2026-12-11). Its tables use ruleset.yml's patch
 # format and apply after the active ruleset's; a patch under rulesets/<ruleset id>/ applies only under that ruleset. The class columns copy
 # the Sorcerer line's where CLASSES.md says "as the Sorcerer".

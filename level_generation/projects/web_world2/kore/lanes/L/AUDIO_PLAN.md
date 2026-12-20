@@ -96,7 +96,7 @@ integrated loudness, applies the gain to its `target_lufs` with the true peak he
 ## 4. Ambience: twelve beds and ten placed loops
 
 Beds are 15 s seamless loops (`loop: true`, `channels: 1`, crossfade 1.2 s, `loop_rms_db: -23`), placed by the map
-lanes as wide `ambient_sounds` (`devdocs/AMBIENT_SOUNDS.md`); the after-ending beds are switched by QBit 121060 (a
+lanes as wide `ambient_sounds` (`docs/AMBIENT_SOUNDS.md`); the after-ending beds are switched by QBit 121060 (a
 scene's `start_on: false` and the deck clock, lane W). Placed loops are 8 s (crossfade 0.6 s, `loop_rms_db: -20`),
 placed where the thing stands. Ids from lane W's bed block: beds 64400 to 64411, placed loops 64420 to 64429. Takes:
 one each, two for the Rind's and Firstleaf's beds (the user hears a choice at G1), a second elsewhere only after a

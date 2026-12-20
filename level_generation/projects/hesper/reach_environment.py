@@ -191,7 +191,7 @@ def reach_ground(repo, archive, world, sketch):
         axis=2,
     )
     assert np.median(weights.sum(axis=2)) >= 250, "The relief map lost its ground material weights"
-    sys.path.insert(0, str(repo / "util"))
+    sys.path.insert(0, str(repo / "tools/mm_export"))
     from map_export import parse_odm_file
 
     heights = parse_odm_file(world / "maps/hex_reach.odm")["payload"]["height_map"]

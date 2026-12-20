@@ -1,4 +1,4 @@
-# A1's world regression (devdocs/xeen/lanes/A1.md): MM8 starts, changes map, saves and loads back, and Town Portal
+# A1's world regression (docs/xeen/lanes/A1.md): MM8 starts, changes map, saves and loads back, and Town Portal
 # opens its window. Cast from a scroll, so no member needs the mana.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/worlds/mm8_roundtrip.yml
 id: worlds.mm8_roundtrip

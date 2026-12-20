@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MM9 ground treasure (devdocs/mm9_rework/GROUND_TREASURE_PLAN.md): how many MM6-MM8 treasure markers each rebuilt map
+"""MM9 ground treasure (docs/mm9_rework/GROUND_TREASURE_PLAN.md): how many MM6-MM8 treasure markers each rebuilt map
 gets and what they roll. The rework converters place them (level_generation/projects/mm9r_common/dungeon/treasure.py)
 and write them into the map's scene `spawns`, so every reconversion places them again.
 

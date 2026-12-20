@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-16 Volcano Cave: writes the project files of devdocs/xeen/briefs/xd16/L1..L4 (lane A7 phase 5, sub-agent
+"""XD-16 Volcano Cave: writes the project files of docs/xeen/briefs/xd16/L1..L4 (lane A7 phase 5, sub-agent
 agent:xeen-a7-xd16). Route after level_generation/projects/xeen/xd15/gen.py.
 
     python3 level_generation/projects/xeen/xd16/gen.py            all four levels
@@ -22,7 +22,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEFS = ROOT / 'devdocs/xeen/briefs/xd16'
+BRIEFS = ROOT / 'docs/xeen/briefs/xd16'
 
 
 class Flow(list):
@@ -872,7 +872,7 @@ def project_yml(level):
                      "cool passage (4864, -18176, -1280) facing north."}],
         'qbits': dict(sorted(QBITS.items())),
         'notes': f"Xeen design brief, level {level}: XD-16 Volcano Cave, on X7 (Mount Firestone), Act V, class M "
-                 "(MU-6 graph devdocs/xeen/mockups/act5_graphs/xd16.graph.yml, decider D-47 in "
+                 "(MU-6 graph docs/xeen/mockups/act5_graphs/xd16.graph.yml, decider D-47 in "
                  "mockups/act5_a7_decisions.md). Q-C26: the demon and devil skulls (A3's q-c26.demon_skull, "
                  "devil_skull; the second sets done 112522), the four lever stones and slabs (q-c26.lever, "
                  "lever_down), the way's rock and the cool passage (q-c26.way). Monsters, all placed and hostile in "
@@ -1068,7 +1068,7 @@ def plan_yml(level):
                    'doors': 7, 'fixed_actors': 0, 'floor_area_munits2': round(floor_area() / 1e6)},
         'notes': "Class M (MAPS: 20-45 sectors, 30-90 M units², 45-75 monsters, 3-7 chests, 6-16 doors); 40 monsters "
                  "under M's 45 by MAPS §0's own count (D-47 Q1). From the MU-6 graph "
-                 "devdocs/xeen/mockups/act5_graphs/xd16.graph.yml and D-47 (five trap chests with a tell and one real; "
+                 "docs/xeen/mockups/act5_graphs/xd16.graph.yml and D-47 (five trap chests with a tell and one real; "
                  "four one-way lever slabs; the way's rock opening in the same visit; lava banked so a party walks "
                  "out; stairs walked, no signs). The devil skull's island is part of the fire lake's room (the lake a "
                  "sunken level round it); the gate run is five short rooms between its four slabs.",

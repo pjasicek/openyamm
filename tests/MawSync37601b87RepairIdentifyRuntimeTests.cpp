@@ -1,4 +1,4 @@
-// The MAW 37601b87 sync's Austerity repair and identify rolls on a live world (devdocs/maw/UPSTREAM_SYNC_37601b87.md:
+// The MAW 37601b87 sync's Austerity repair and identify rolls on a live world (docs/maw/UPSTREAM_SYNC_37601b87.md:
 // E4): the regeneration tick rolls once per elapsed 5-minute tick. The rules-only cases are in
 // MawSync37601b87RepairIdentifyTests.cpp.
 #include "doctest/doctest.h"

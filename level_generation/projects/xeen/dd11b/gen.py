@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DD-11B Troll Holes, second pocket: writes the L1-L4 project folders of devdocs/xeen/briefs/dd11b.
+"""DD-11B Troll Holes, second pocket: writes the L1-L4 project folders of docs/xeen/briefs/dd11b.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt, atmosphere.yml
   gen.py --levels   L1 (plan, project, diagram), L2 (the same at L2), L3 (plan and the shell rooms.yml)
@@ -19,7 +19,7 @@ sys.path.insert(0, _REPO_ROOT + '/level_generation/projects/xeen/dd11')
 from lib import (R, S, DIRT, DIRTFLR, HIDE, STRAW, BARK, BONES, POLES, DAYLIGHT, WATER, SKY, THEMES, ROUGH, rect,  # noqa
                  octo, blob, nest, heap, write, chest, light, TROLL_LIGHT, DAY_LIGHT, map_stats, ATMOSPHERE)
 
-BRIEF = R / 'devdocs/xeen/briefs/dd11b'
+BRIEF = R / 'docs/xeen/briefs/dd11b'
 JUICE = {'texture': 'wtrtyl', 'liquid': 'water'}
 
 themes = THEMES + [
@@ -190,7 +190,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': len(PLAN_SPACES), 'sectors': len(PLAN_SPACES), 'monsters_about': 20, 'chests': 2,
                    'doors': 3, 'loops': 1, 'floor_area_munits2': 10},
-        'notes': "Size S (at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph devdocs/xeen/mockups/act3_graphs/dd11b.graph.yml and D-25 (Troll Juice +2 Endurance, the second letter kept as a paraphrase, the burrow's exit preset). The clay slide is a drop (a hole in the gallery's floor onto the vat rim, which lies under it).",
+        'notes': "Size S (at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph docs/xeen/mockups/act3_graphs/dd11b.graph.yml and D-25 (Troll Juice +2 Endurance, the second letter kept as a paraphrase, the burrow's exit preset). The clay slide is a drop (a hole in the gallery's floor onto the vat rim, which lies under it).",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}

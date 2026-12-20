@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "util"))
+sys.path.insert(0, str(ROOT / "tools/mm_export"))
 from map_export import parse_blv_file, parse_odm_file
 
 WORLDS = ("mm6", "mm7", "mm8")

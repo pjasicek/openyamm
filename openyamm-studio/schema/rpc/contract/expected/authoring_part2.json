@@ -34,7 +34,7 @@
       "migrated": [
        "ceiling_level_sides"
       ],
-      "notes": "The S3 test dungeon (devdocs/map_studio/S3.md): one of every room shape the build learned in S3, joined so a walk goes through all of them. An L-shaped hall with a pillar and a dais, a bent corridor drawn as a path, a flight of eight steps up to a gallery, a closet behind a hinged door, and a ramp down into a cave whose outline bends inward."
+      "notes": "The S3 test dungeon (docs/map_studio/S3.md): one of every room shape the build learned in S3, joined so a walk goes through all of them. An L-shaped hall with a pillar and a dais, a bent corridor drawn as a path, a flight of eight steps up to a gallery, a closet behind a hinged door, and a ramp down into a cave whose outline bends inward."
      }
     },
     "rooms.yml": {
@@ -15720,7 +15720,7 @@
       "migrated": [
        "ceiling_level_sides"
       ],
-      "notes": "The S3 test dungeon (devdocs/map_studio/S3.md): one of every room shape the build learned in S3, joined so a walk goes through all of them. An L-shaped hall with a pillar and a dais, a bent corridor drawn as a path, a flight of eight steps up to a gallery, a closet behind a hinged door, and a ramp down into a cave whose outline bends inward.",
+      "notes": "The S3 test dungeon (docs/map_studio/S3.md): one of every room shape the build learned in S3, joined so a walk goes through all of them. An L-shaped hall with a pillar and a dais, a bent corridor drawn as a path, a flight of eight steps up to a gallery, a closet behind a hinged door, and a ramp down into a cave whose outline bends inward.",
       "edited_by_hand": {
        "since": "$TODAY",
        "revision": "$REV1"

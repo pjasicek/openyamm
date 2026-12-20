@@ -26,7 +26,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 STUDY_ROOT = ROOT / 'level_generation'
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_blv_file, parse_odm_file
 
 FLAGS = {'secret': 2, 'invisible': 0x2000, 'animated': 0x4000,

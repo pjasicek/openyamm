@@ -2,7 +2,7 @@
 import pathlib  # noqa: E402
 _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[6])  # the repository root
 import sys
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd01/L4/'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd01/L4/'
 
 def swap(text, old, new, count):
     n = text.count(old)

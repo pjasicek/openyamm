@@ -3,7 +3,7 @@
 # --map xeen_xd27.blv (the lair as the initial map); playtest_in starts on X2 (--map xeen_x2.odm).
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/xd27; L=$R/devdocs/xeen/briefs/xd27/L4
+R=$OYR; X=$R/output/studio_cal/xd27; L=$R/docs/xeen/briefs/xd27/L4
 N=${N:-4}; TESTS=${TESTS:-"playtest playtest_fall playtest_hostility playtest_in"}
 S=$(date +%H%M%S); mkdir -p $X/xrun/four_$S; cd $X/xrun/four_$S
 for n in $(seq 1 $N); do for t in $TESTS; do

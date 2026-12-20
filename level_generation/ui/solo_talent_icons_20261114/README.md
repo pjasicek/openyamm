@@ -3,7 +3,7 @@
 Status: **approved by the user (2026-11-14)** and installed (`assets_dev/engine/icons_x2/talent_<id>.png`, `talents.yml`).
 
 Icons of their own for the 19 talents and 2 keystones of the MAW solo run's talent tree v2
-(`assets_dev/engine/data_tables/talents.yml`, design `devdocs/solo_action/TALENT_TREE_V2_BUILD.md`), replacing the
+(`assets_dev/engine/data_tables/talents.yml`, design `docs/solo_action/TALENT_TREE_V2_BUILD.md`), replacing the
 borrowed item and spell icons. Status: **installed** (see [Install](#install)). Viewer: [viewer.html](viewer.html)
 (self-contained; every icon by tree at 40 and 128 px with its effect).
 
@@ -102,7 +102,7 @@ table that day; their masters and runtime copies stay here, unused.
 Manathirst added the same day (`run_batch.sh h "19"`, one generation, no retry; 29,147 Codex tokens) and installed
 the same way.
 
-2026-11-18, the solo archetypes (`devdocs/solo_action/ARCHETYPES_BUILD.md`): fifteen icons for the talents that
+2026-11-18, the solo archetypes (`docs/solo_action/ARCHETYPES_BUILD.md`): fifteen icons for the talents that
 came with the paths (`run_batch.sh i "5, 20, 21, 22"`, `j "23, 24, 13, 29"`, `k "25, 26, 27, 28"`, `l "30, 31, 32"`
 in parallel) and installed the same way; they replace the stand-ins the build shipped with (spell icons and the
 unused Shield Wall, Resolve, Weapon Training, Marksman, Attunement and Pinning Shot icons, whose files stay). One

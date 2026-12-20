@@ -10,7 +10,7 @@
 
 namespace OpenYAMM::Game
 {
-// Content mods, `format: 2` of mod.yml (devdocs/plans/CONTENT_MODS.md, MODDING_IMPLEMENTATION.md): a mod adds records
+// Content mods, `format: 2` of mod.yml (docs/plans/CONTENT_MODS.md, MODDING_IMPLEMENTATION.md): a mod adds records
 // with their own identity, attaches children to existing records and patches published fields. Its folder is private:
 // nothing in it shadows a game file, and only the files its manifest declares are read. This header is the envelope,
 // shared by the game and Map Studio (core/CMakeLists.txt); format 1 stays in NamedMods.h.

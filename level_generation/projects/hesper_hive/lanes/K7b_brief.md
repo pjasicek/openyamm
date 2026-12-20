@@ -14,7 +14,7 @@ project's `README.md` and `creature_3d_progress.json` current at every step so a
   `claude_shared/TEXTURE_QUALITY_PASS.md` (uv_atlas.py defaults, 4K paint downsampled once, gentle grade,
   gutter_fill.py last, measured targets), `LOD_PLAYBOOK.md` (far LODs via `lod_repair_claude/`),
   `level_generation/GAME_ASSET_MODELLING_GUIDELINES.md`, `tools/CREATURE_REVIEW.md`, `claude_shared/floor/README.md`,
-  `devdocs/ENERGY_SHIELDS_AND_RELATIONS.md` and `devdocs/ACTOR_SCRIPTING_INVESTIGATION.md` (Script API) where relevant.
+  `docs/ENERGY_SHIELDS_AND_RELATIONS.md` and `docs/ACTOR_SCRIPTING_INVESTIGATION.md` (Script API) where relevant.
 - Slice-1 Hesper creature projects for conventions and reusable scripts: `level_generation/creatures/hh_cinderling_claude/`
   and `hh_pyregog_claude/` (new bodies; `lanes/C1.md` "Rebuilding from the retained paint and rig" lists the final
   paint/material/LOD/install chain), `hh_hound_claude/` and `hh_kreegan_claude/` (H-4 rework of old bodies: re-UV, one new

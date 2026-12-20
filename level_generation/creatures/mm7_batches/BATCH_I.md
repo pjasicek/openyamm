@@ -39,7 +39,7 @@ the native set lacks. Golem is a rigid, heavy humanoid: use the humanoid playboo
 each anatomy decision into the project README.
 
 Finish one model completely (all clips, gates, textures, LODs, exports, viewer check) before starting the next. Before
-any paid Meshy animation, check the animation library first (`anim_library/README.md`) and ingest every paid result.
+any paid Meshy animation, check the animation library first (`level_generation/creatures/ANIM_LIBRARY.md`) and ingest every paid result.
 
 ## Do not install: keep everything in the projects
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 # DD-24: generate, validate and build against the scratch root (it holds the two new textures), install into the
 # root, audit. Usage: cycle.sh
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/devdocs/xeen/briefs/dd24/L4
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/docs/xeen/briefs/dd24/L4
 X=$R/output/studio_cal/dd24; ROOT=$X/root
 cd $R
 python3 level_generation/projects/xeen/dd24/gen.py >/dev/null || exit 1

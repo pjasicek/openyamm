@@ -19,4 +19,4 @@ neighbours:
     notes: "Arrives where Goblinwatch's own exit door does, until the cellars get a door of their own on the surface."
 items:
   vault_key: 2177
-notes: "The vertical slice of milestone S0 (devdocs/map_studio/PLAN.md section 12): the first map written as a Map Studio project and built by oymap. Plain on purpose. It exists to exercise the project format end to end: rooms, openings, a click door, a lever-operated gate, a keyed door, chests, spawns, lights and an exit."
+notes: "The vertical slice of milestone S0 (docs/map_studio/PLAN.md section 12): the first map written as a Map Studio project and built by oymap. Plain on purpose. It exists to exercise the project format end to end: rooms, openings, a click door, a lever-operated gate, a keyed door, chests, spawns, lights and an exit."

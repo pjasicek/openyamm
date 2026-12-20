@@ -291,7 +291,7 @@ TEST_CASE("held weapon tiers: kinds with a template of their own, clubs capped a
         "t", bad, error));
 
     // The engine's table: every new template and its skins up to its max_tier (all four without one) are installed
-    // (devdocs/solo_action/WEAPONS.md "New templates (2026-11-14)").
+    // (docs/solo_action/WEAPONS.md "New templates (2026-11-14)").
     std::ifstream file(std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/world_items/held_tiers.yml");
     REQUIRE(file);
     std::stringstream text;

@@ -10,8 +10,8 @@
 # gold paid; then "You are already a grandmaster in this skill."). The skulls may be smashed in either order (the hooks
 # are symmetric); the devil skull goes first here, as in the map's playtest. Outdoors and in Shangri-La the party is
 # placed (tests/playthrough/PLAYBOOK.md section 2); XD-16 is walked.
-# Routes: devdocs/xeen/briefs/x7/L4/playtest.yml (the cave mouth 38), devdocs/xeen/briefs/xd16/L4/playtest.yml and
-# playtest_way.yml (the walk, the way's end 33), devdocs/xeen/briefs/xd17/L4/playtest.yml (Elona's door). Quest logic:
+# Routes: docs/xeen/briefs/x7/L4/playtest.yml (the cave mouth 38), docs/xeen/briefs/xd16/L4/playtest.yml and
+# playtest_way.yml (the walk, the way's end 33), docs/xeen/briefs/xd17/L4/playtest.yml (Elona's door). Quest logic:
 # source/quests/q-c26.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-c26_shangri_la.yml --scenario-no-color
 id: xeen.side_quests.q-c26

@@ -1,4 +1,4 @@
-# Hand-drafted (MM9 object lifecycle, devdocs/mm9_rework/scr_audit/README.md "Implicit engine semantics"); actor ids
+# Hand-drafted (MM9 object lifecycle, docs/mm9_rework/scr_audit/README.md "Implicit engine semantics"); actor ids
 # from the R3 build (work/content.json): recheck them after a reconversion.
 id: mm9r.chasmofthedead_lifecycle
 title: Chasm of the Dead (native BLV) - a mummy killed in its coffin takes no awaken, and its chain of fourteen stays

@@ -1,7 +1,7 @@
 # MM6 3D monster provenance: patterns (2026-11-11)
 
 Companion to `provenance_mm6.csv` (59 models bound under `worlds/mm6/`). Paths below are relative to
-`level_generation/creatures/` unless they start with `devdocs/`. The CSV has an extra `shared_passes` column (far-LOD
+`level_generation/creatures/` unless they start with `docs/`. The CSV has an extra `shared_passes` column (far-LOD
 repair, material pass, texture-pass queue). Shared facts: every MM6 body except aie1, fie1, qfi, rea, sor1 and wel got
 the 2026-10-22 far-LOD rebuild (`lod_repair_claude/work/install_list.txt`). **No MM6 model has had the 4K texture
 quality pass.** 27 are queued in it: 15 in group A, 12 in group B, plus demon/nobl/rea marked "not a retexture first"
@@ -40,7 +40,7 @@ quality pass.** 27 are queued in it: 15 in group A, 12 in group B, plus demon/no
     "Installed" line is stale (the bound GLB is `mm6_pfem.glb`).
 - **ttn:** no README says "warped left hand". It records "hands are rigid open hands (no finger chains)" (`mm6_ttn1_claude/README.md:101`, rig at :15).
   - The hook Attack was removed on 2026-10-21, and melee now plays Cast (`mm6_ttn_reduce_claude/README.md:81-84`).
-  - The report is Discord OY-27 (2026-10-24, open): "hands look messy in the attack animation" (`devdocs/discord_triage/STATUS.md:146`). The fix proposed there is finger chains or a closed fist (`devdocs/discord_triage/INVESTIGATION_2026-11-07.md:41`).
+  - The report is Discord OY-27 (2026-10-24, open): "hands look messy in the attack animation" (`docs/discord_triage/STATUS.md:146`). The fix proposed there is finger chains or a closed fist (`docs/discord_triage/INVESTIGATION_2026-11-07.md:41`).
 - **wwf:** "hands are rigid open claws (no finger chains)" (`mm6_wfigt1_claude/README.md:89`), and its status is still "placeholder quality, awaiting user review" (:8).
 - **cle:** "I want the hands re-done - both look plain bad" (`mm6_cle_claude/README.md:139`), then MPFB hands.
 - **lzd:** bow hand turned outward, not fixed (`mm6_lzd_reduce_claude/README.md:80,86`; `REDUCTION_LEDGER.md:53`).
@@ -72,6 +72,6 @@ quality pass.** 27 are queued in it: 15 in group A, 12 in group B, plus demon/no
 - **nobl, rea:** UV stretch p90 8.25 and 7.9 (`claude_shared/texpass_mm678/HANDOFF.md:69`); nobl was "good enough
   accepted" (`mm6_nobl_reduce_claude/README.md:101`).
 - Fidgets cut short by the native length: spi1, bld, ske, rob1, ckt (`CLIP_TIMING_AUDIT_20261010.md:75-76`). Discord
-  OY-28 (fmp): head-follow aims too high (`devdocs/discord_triage/INVESTIGATION_2026-11-07.md:42`).
+  OY-28 (fmp): head-follow aims too high (`docs/discord_triage/INVESTIGATION_2026-11-07.md:42`).
 - Nothing open recorded for pman_v2, bh, med, drag (apart from the texture-pass queue). Most models went through the
   2026-10-13/14 `*_reduce_claude` pass (`REDUCTION_LEDGER.md:9-57`; figc's body unreduced by the user's choice, :29).

@@ -6,6 +6,6 @@ ASSETS=${1:-assets_dev}
 OY=$PWD/openyamm-studio/build-xeen/oymap
 systemd-run --user --scope -q -p MemoryMax=8G python3 level_generation/projects/xeen/xd17/gen.py > /dev/null
 for L in L2 L3 L4; do
-  $OY fmt devdocs/xeen/briefs/xd17/$L > /dev/null
-  echo "== validate $L"; $OY validate devdocs/xeen/briefs/xd17/$L --assets $ASSETS 2>&1 | cut -c1-500 | tail -40
+  $OY fmt docs/xeen/briefs/xd17/$L > /dev/null
+  echo "== validate $L"; $OY validate docs/xeen/briefs/xd17/$L --assets $ASSETS 2>&1 | cut -c1-500 | tail -40
 done

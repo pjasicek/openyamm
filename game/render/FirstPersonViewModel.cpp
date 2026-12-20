@@ -779,7 +779,7 @@ std::optional<std::array<float, 2>> FirstPersonViewModel::nodeScreenPoint(uint32
 void FirstPersonViewModel::startTalent(
     const std::string &talent, const Kit &kit, float recoverySeconds, uint32_t repeats, float repeatRate)
 {
-    // Each talent borrows a clip of the set (devdocs/solo_action/TALENTS.md): Cleave a sideways power attack,
+    // Each talent borrows a clip of the set (docs/solo_action/TALENTS.md): Cleave a sideways power attack,
     // Whirlwind a spin, Charge the forward lunge, Volley the bow shot, the rest a cast.
     constexpr float TalentRate = 1.6f;
     constexpr float WhirlwindRate = 2.4f;
@@ -974,7 +974,7 @@ std::optional<FirstPersonViewModel::ClipInfo> FirstPersonViewModel::castClip(boo
 
 uint8_t FirstPersonViewModel::castHands(const std::string &clipName)
 {
-    // Measured on the clips (devdocs/solo_action/README.md "Casting"): the *alt clips cast from the right hand, the
+    // Measured on the clips (docs/solo_action/README.md "Casting"): the *alt clips cast from the right hand, the
     // one-handed ones from the left with the weapon hand still, the bare-handed self and touch casts with both; a
     // dragon breathes from the mouth.
     if (clipName == "clawsbreath")
@@ -1394,7 +1394,7 @@ FirstPersonViewModel::Output FirstPersonViewModel::update(const Input &input)
         }
         else if (kit.set == WeaponSet::Claws)
         {
-            // A dragon's breath leaves at once with no inhale (devdocs/solo_action/DRAGON.md): the forelegs show
+            // A dragon's breath leaves at once with no inhale (docs/solo_action/DRAGON.md): the forelegs show
             // nothing more.
         }
         else if (shot && !shooting)

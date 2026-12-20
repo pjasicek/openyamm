@@ -26,7 +26,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'output/xeen_review/scale'))
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from heatmaps import terrain_rows, tile_flags  # noqa: E402
 from map_export import parse_odm_file  # noqa: E402
@@ -35,7 +35,7 @@ import kit as K  # noqa: E402
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 B = Path(args[0]) if args else ROOT / 'output/studio_cal/x6/build_w'
-P = Path(args[1]) if len(args) > 1 else ROOT / 'devdocs/xeen/briefs/x6/L4'
+P = Path(args[1]) if len(args) > 1 else ROOT / 'docs/xeen/briefs/x6/L4'
 SETS = {'the yard gate': ('thing:yard_gate_',), "the Sphinx's door and the hoard mound (L1: one spot)": ('thing:northern_sphinx', 'thing:cloud_hoard')}
 NOT_POI = ()
 LANDMARKS = ('thing:northern_sphinx', 'thing:southern_sphinx', 'thing:castle_basenji', 'thing:caravanserai',

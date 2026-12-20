@@ -1,4 +1,4 @@
-// S5b1, the core of indoor authoring (devdocs/map_studio/S5_BROWSER_EDITOR.md 6.4): keys of format 1 and keyed
+// S5b1, the core of indoor authoring (docs/map_studio/S5_BROWSER_EDITOR.md 6.4): keys of format 1 and keyed
 // patches, ids given by the core, rename (references, the lock and the pins follow; its undo is the opposite rename),
 // the append-only history (undo, redo and revert as entries, object by object; the snapshot restore as the oracle),
 // merging of repeated edits, rebase, two writers, and the hand-edit mark.

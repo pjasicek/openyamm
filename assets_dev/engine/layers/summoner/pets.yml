@@ -100,7 +100,7 @@ champion: {beast: 81, fiend: 957}
 # every Summoner after the first adds that share of one (1, no rule, when left out).
 # MAW's anchor (its expected character) grows faster with level than a hero's own HP and damage, so MAW's pets take a
 # smaller share of it as the level rises; Standard's (the median monster of the level) outgrows a Grandmaster's own
-# defence past level 30. Calibration: devdocs/maw/solo_sim/SUMMONER_RESULTS.md (phase 7 and v2, 2026-12-11): MAW's
+# defence past level 30. Calibration: docs/maw/solo_sim/SUMMONER_RESULTS.md (phase 7 and v2, 2026-12-11): MAW's
 # Fiend at 0.45 of the anchor's damage (Standard 0.8: it never draws a monster, so in a MAW party it was faster and
 # safer than the Sorcerer it replaced), and two Summoners at 0.7 each, three at 0.6.
 rulesets:

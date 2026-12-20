@@ -31,7 +31,7 @@ SKIPPED_MAPS = {"greatgate"}
 
 
 # MM9 picks a floor image by the player object's height, which is its body centre: the player model's
-# static_model half height is 33 LT (devdocs/mm9_rework/MM9_PLAYER_SLOPE_RE.md). The catalog's bands are party foot
+# static_model half height is 33 LT (docs/mm9_rework/MM9_PLAYER_SLOPE_RE.md). The catalog's bands are party foot
 # heights, so the thresholds are lowered by that much.
 PLAYER_HALF_HEIGHT_LT = 33.0
 

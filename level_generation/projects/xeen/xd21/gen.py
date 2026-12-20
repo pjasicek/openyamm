@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """XD-21 Rivercity Robbers' Den, L4 (and L3's rooms.yml): writes rooms.yml, objects.yml, wiring.yml and project.yml
-of devdocs/xeen/briefs/xd21/L4 from the plan below. Rerun after every change here (v.sh); never hand-edit the
+of docs/xeen/briefs/xd21/L4 from the plan below. Rerun after every change here (v.sh); never hand-edit the
 written files while this generator is in use.
 
 Frame: x east, y north, z up; the quay door (the X2 exit) in the south wall at y 0; heights from the quay cellar's
@@ -15,7 +15,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/xd21'
+BRIEF = R / 'docs/xeen/briefs/xd21'
 SHELL_ONLY = '--l3' in sys.argv          # L3: rooms.yml only (the shell), into L3
 L4 = BRIEF / ('L3' if SHELL_ONLY else 'L4')
 
@@ -340,7 +340,7 @@ objects['chests'] = [
      'trap_level': 3, 'notes': "The gang's strongbox: the gang's takings (the map's hoard, one level up; trapped) and Princess Roxanne's tiara, an ordinary chest item (F15, 2026-11-21: quest items are looted, MM6-MM8 style; A3's q-c3.vault map_gives it)."},
 ]
 
-# Xeen rows (A2, devdocs/xeen/lanes/A2.md "Rows for the map lanes"; NOTES.md "Rebase, phase 0"): slot 1 Outlaws
+# Xeen rows (A2, docs/xeen/lanes/A2.md "Rows for the map lanes"; NOTES.md "Rebase, phase 0"): slot 1 Outlaws
 # (Xeen Outlaw: A Rogue 11110 level 12, B Thief 11111 level 18), slot 2 Evil rangers (Xeen Ranger: B Evil Ranger 11131
 # level 12, the robbers' crossbowmen where they shoot across the race). Every marker carries its tier. One of the
 # dicing room's two markers went at the rebase (kill experience inside 15 % of MAPS 0).
@@ -596,12 +596,12 @@ project = {
     'neighbours': [
         {'id': 'door:xd21', 'to': 'xeen_x2.odm', 'kind': 'door', 'arrival': [1280, 4172, 640], 'direction': 90,
          'arrival_hint': "On Rivercity's south quay under the great bridge's south end, in front of the den's door in the quay's retaining wall, facing away from it (north, toward the river).",
-         'notes': "X2 (Rivercity): the final outside arrival of devdocs/xeen/briefs/x2/DOORS.md (door at 1280, 3772, 640 in the south quay's wall; arrival X 1280, Y 4172, Z 640, facing north)."},
+         'notes': "X2 (Rivercity): the final outside arrival of docs/xeen/briefs/x2/DOORS.md (door at 1280, 3772, 640 in the south quay's wall; arrival X 1280, Y 4172, Z 640, facing north)."},
     ],
     'qbits': {'tiara_recovered': 110300, 'robber_boss_slain': 110301, 'robbers_den_found': 110302,
               'robbers_vault_opened': 110303, 'arrived_once': 110304},
     'items': {'roxannes_tiara': 12150, 'ring_of_keys': 12151},
-    'notes': "Xeen design brief, level L4: the Robbers' Den under Rivercity's great bridge (Q-C3 Princess Roxanne's tiara, promotion T1-E), a playable map (NOTES.md), installed in the Xeen world (assets_dev/worlds/xeen/maps). Monsters are the world's rows (A2): slot 1 Outlaws (Xeen Outlaw: Rogue 11110 at tier a, Thief 11111 at the lieutenants' marker), slot 2 Evil rangers (Xeen Ranger, Evil Ranger 11131 at tier b); the Robber Boss is the boss row 11113, his bodyguards Thieves 11111. The map_stats row 9137 is the world's (A2's source/map_rows.yml); this card matches it. Items: roxannes_tiara 12150, ring_of_keys 12151. Quest bits 110300-110303 (Q-C3's names); A3's hooks q-c3.arrival, q-c3.boss and q-c3.vault (which gives the tiara) are called from lua effects, q-c3.secret_door and q-c3.vault_door have no call and the map sets their bits. Music: dungeon track 18. The one neighbour is X2's door:xd21 (devdocs/xeen/briefs/x2/DOORS.md, final arrival).",
+    'notes': "Xeen design brief, level L4: the Robbers' Den under Rivercity's great bridge (Q-C3 Princess Roxanne's tiara, promotion T1-E), a playable map (NOTES.md), installed in the Xeen world (assets_dev/worlds/xeen/maps). Monsters are the world's rows (A2): slot 1 Outlaws (Xeen Outlaw: Rogue 11110 at tier a, Thief 11111 at the lieutenants' marker), slot 2 Evil rangers (Xeen Ranger, Evil Ranger 11131 at tier b); the Robber Boss is the boss row 11113, his bodyguards Thieves 11111. The map_stats row 9137 is the world's (A2's source/map_rows.yml); this card matches it. Items: roxannes_tiara 12150, ring_of_keys 12151. Quest bits 110300-110303 (Q-C3's names); A3's hooks q-c3.arrival, q-c3.boss and q-c3.vault (which gives the tiara) are called from lua effects, q-c3.secret_door and q-c3.vault_door have no call and the map sets their bits. Music: dungeon track 18. The one neighbour is X2's door:xd21 (docs/xeen/briefs/x2/DOORS.md, final arrival).",
 }
 
 L4.mkdir(parents=True, exist_ok=True)

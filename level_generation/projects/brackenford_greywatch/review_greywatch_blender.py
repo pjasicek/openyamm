@@ -10,7 +10,7 @@ ROOT=Path('/home/pjasicek/github/OpenYAMM')
 PROJECT=ROOT/'level_generation/projects/brackenford_greywatch'
 REVIEW=PROJECT/'review'
 REVIEW.mkdir(exist_ok=True)
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_blv_file
 native=parse_blv_file(PROJECT/'runtime/worlds/mm8/maps/lg02.blv')['payload']
 scene=bpy.data.scenes.new('Greywatch native review')

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add a looping `spin` clip to a decoration model with one rigid mesh node (devdocs/ANIMATED_DECORATIONS.md, "a
+"""Add a looping `spin` clip to a decoration model with one rigid mesh node (docs/ANIMATED_DECORATIONS.md, "a
 binding model with clips"; the binding's `idle: spin`): one whole turn about an axis through a pivot, in glTF axes.
 No Blender. Uses the shared GLB helper of claude_shared/floor (imported, not copied).
 Usage: add_spin.py <model.glb> <pivot x y z (glTF)> <axis x y z (glTF)> [seconds 4.0]"""

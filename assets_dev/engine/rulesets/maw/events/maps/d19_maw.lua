@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- The guild's inner door: Dyson Leyland need not be in the party once he has offered to join (his topic slot 3 is the
 -- roster join event 634, offered when the Brazier or Skeleton Transformer quest is taken) (Maps/d19.lua:3-25).

@@ -7,7 +7,7 @@
 # War (the save loaded): Your hall (war); the great doors; at the threshold the People's challenge (war_threshold,
 # once: war_announced); the People hostile; up the stair fighting; the throne: two Energy Disks and 14,000 experience,
 # then only blood; the hoard opens. Out of the hall by its doors to D5's hold.
-# Routes: devdocs/xeen/briefs/d5/L4/playtest.yml (the hold lane, Gurodel, the doors), dd24/L4/playtest.yml.
+# Routes: docs/xeen/briefs/d5/L4/playtest.yml (the hold lane, Gurodel, the doors), dd24/L4/playtest.yml.
 # Quest logic: source/quests/q-d16.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d16_gurodels_giants.yml --scenario-no-color
 id: xeen.side_quests.q-d16

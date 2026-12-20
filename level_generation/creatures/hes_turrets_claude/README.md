@@ -125,7 +125,7 @@ walls and 9 m towers, so aiming down matters most). The pennant pitches with the
 
 The user's review: the idle "movement" turned one way, reset to the start and did it again (the Standing clip's ±25°
 head scan looping by reset). The models are unchanged; the behaviour is now engine tactics
-(`devdocs/ACTOR_SCRIPTING_INVESTIGATION.md`, Tactics: `scan`, `lead_seconds`; data in `hesper_stage/monsters.yml`):
+(`docs/ACTOR_SCRIPTING_INVESTIGATION.md`, Tactics: `scan`, `lead_seconds`; data in `hesper_stage/monsters.yml`):
 
 - **Idle:** the whole actor turns (the mount stays): an eased ping-pong sweep around its placement facing, random
   turnaround headings, the odd stop part-way, short random pauses, slight barrel pitch changes, each turret on its own

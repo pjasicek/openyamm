@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 PROJECT = Path(__file__).resolve().parent
-REAL = PROJECT.parents[2] / "devdocs/mm9_rework/overnight/real_mm9"
+REAL = PROJECT.parents[2] / "docs/mm9_rework/overnight/real_mm9"
 TILE = (640, 460)
 
 

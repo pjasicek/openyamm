@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dark Passageway's ice statues (DarkP_RaisingSwitch.scr, DarkP_BridgeReset.scr, DarkP_CanyonSwitch.scr) drawn by
 the installed MM9 creature models, in ice: each statue decoration's `animated` copy
-(assets_source/worlds/mm9/models/mm9_deco_<statue>_anim.glb, devdocs/ANIMATED_DECORATIONS.md) becomes its creature's
+(assets_source/worlds/mm9/models/mm9_deco_<statue>_anim.glb, docs/ANIMATED_DECORATIONS.md) becomes its creature's
 model (assets_source/worlds/mm9/models/mm9_<creature>.glb) instead of MM9's low-poly mesh (prop_skins.py):
 
   1. the creature at rest in its `Standing` pose's first frame (MM9's statues stand in `stand`), fitted onto the

@@ -7,8 +7,8 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-L1 = R / 'devdocs/xeen/briefs/xd27/L1'
-L2 = R / 'devdocs/xeen/briefs/xd27/L2'
+L1 = R / 'docs/xeen/briefs/xd27/L1'
+L2 = R / 'docs/xeen/briefs/xd27/L2'
 plan = yaml.safe_load((L1 / 'plan.yml').read_text())
 proj = yaml.safe_load((L1 / 'project.yml').read_text())
 plan['level'] = 'L2'

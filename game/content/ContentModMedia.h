@@ -14,7 +14,7 @@
 
 namespace OpenYAMM::Game
 {
-// A content mod's music and loading pictures (devdocs/modding/AUDIO.md, MAPS.md "Loading pictures"): the rows of its
+// A content mod's music and loading pictures (docs/modding/AUDIO.md, MAPS.md "Loading pictures"): the rows of its
 // music and loading_pictures tables (ContentModTableCatalog.h), checked by the game's loader
 // (GameDataLoader::bindContentModMedia) and `oymap mod check` with the functions below.
 

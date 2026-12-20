@@ -144,7 +144,7 @@ stalk and its legs, two legs left the bell in AttackMelee, one leg root stood of
 
 ## Binding: a swimmer (2026-11-04)
 
-The engine swims since 2026-11-02 (`devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`): the row's Fly cell is `YS`
+The engine swims since 2026-11-02 (`docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`): the row's Fly cell is `YS`
 (`generate_mm9_monster_tables.py` SWIMMER_SOURCES), so a spore that starts in a scene water volume flies in it, bound
 to it (its body box's centre kept between bed and surface), and flies elsewhere.
 

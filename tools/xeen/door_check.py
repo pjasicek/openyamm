@@ -761,7 +761,7 @@ def main():
         key = Path(stem).stem
         built = Path(stem) if stem.endswith(".odm") else None
         lua = built.with_suffix(".lua") if built else args.root / "worlds" / "xeen" / "events" / "maps" / f"{key}.lua"
-        sketch_path = ROOT / "devdocs" / "xeen" / "briefs" / key.replace("xeen_", "") / "L4" / "sketch.yml"
+        sketch_path = ROOT / "docs" / "xeen" / "briefs" / key.replace("xeen_", "") / "L4" / "sketch.yml"
         sketch = yaml.safe_load(sketch_path.read_text()) if sketch_path.exists() else None
         table = []
         building_rules(key, data, groups, args.root, sketch, lua.read_text() if lua.exists() else "", errors, table)

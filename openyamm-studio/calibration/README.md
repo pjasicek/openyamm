@@ -1,6 +1,6 @@
 # Calibration data
 
-See devdocs/map_studio/CALIBRATION.md. `originals/` holds the comparison metrics of the four calibration maps as
+See docs/map_studio/CALIBRATION.md. `originals/` holds the comparison metrics of the four calibration maps as
 shipped (`oymap metrics <map> --world <w> --assets assets_dev --reach`), the numbers a build is compared with.
 **Evaluator only:** a builder must not read this folder, the briefs' prose headers or the original maps.
 

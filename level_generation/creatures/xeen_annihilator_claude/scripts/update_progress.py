@@ -8,7 +8,7 @@ p = ROOT / 'creature_3d_progress.json'
 d = json.loads(p.read_text())
 sha = lambda f: hashlib.sha256(Path(f).read_bytes()).hexdigest()
 d['scope'] = ('complete production (model-remake run 2026-12-01, agent xn-annihilator): N3 of '
-              'devdocs/xeen/MODEL_REMAKE_PLAN.md, the Annihilator, descriptor Xeen Robot B, skin annihilator_a')
+              'docs/xeen/MODEL_REMAKE_PLAN.md, the Annihilator, descriptor Xeen Robot B, skin annihilator_a')
 d['references_hd'] = {f.name: sha(f) for f in sorted((ROOT / 'references_hd').glob('0*.png'))}
 d['references_hd']['gate'] = ('Claude gate 2026-12-01 (references_hd/selected_views_review.png): identity and palette of '
                               'Darkside image 2, two pauldrons, two six-barrel gatling forearms, four legs with blade '

@@ -50,7 +50,7 @@ import numpy as np
 from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'util'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/mm_export'))
 
 import balance  # noqa: E402
 import xeenlib  # noqa: E402

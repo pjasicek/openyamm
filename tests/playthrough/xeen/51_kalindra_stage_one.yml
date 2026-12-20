@@ -3,7 +3,7 @@
 # back in the world). Out to Castleview Vale; Castle Kalindra's gate on its rise now opens: the first arrival in the
 # half-restored castle (m19.first_entry), the entrance hall, the throne room's thievery safes (m19.safes: two Energy
 # Disks, then the safes as chests); out by the gate.
-# Routes: devdocs/xeen/briefs/dd02/L4/playtest.yml (the lift), dd03/L4/playtest.yml (stage 1), playtest_exit.yml.
+# Routes: docs/xeen/briefs/dd02/L4/playtest.yml (the lift), dd03/L4/playtest.yml (stage 1), playtest_exit.yml.
 # Quest logic: source/quests/m19.yml.
 #   python3 tests/playthrough/xeen/run.py 51
 id: xeen.playthrough.51_kalindra_stage_one

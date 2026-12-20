@@ -81,7 +81,7 @@ python3 level_generation/projects/mm9r_common/hue_vs_lightmaps.py level_generati
 
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): unchanged: the cavern's and the well's surfaces (SurfaceAlpha 0.85 x Ocean3,
+  docs/INDOOR_TRANSLUCENT_FACES.md)): unchanged: the cavern's and the well's surfaces (SurfaceAlpha 0.85 x Ocean3,
   no alpha) are wading faces with no floor of their room under them (`BlueWater2` is not built), so they stay opaque.
 
 ## Scripted objects (`worlds/mm9/events/maps/inventastorca.lua`, written by `convert.py`)
@@ -104,7 +104,7 @@ python3 level_generation/projects/mm9r_common/hue_vs_lightmaps.py level_generati
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `bake.py` runs the shared `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_inventastorca.yml`
 and adds the cave shaft's lights to its extra lights: one 4096 page, 71 + 13 bake-only lights + MM9's 185 `DirLight`s

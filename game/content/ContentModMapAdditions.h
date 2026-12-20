@@ -9,7 +9,7 @@
 namespace OpenYAMM::Game
 {
 // Named additions a content mod makes to a map it does not own (mod.yml `maps:` with kind overlay and an operations
-// file; devdocs/NAMED_MODS.md "Content mods"), an outdoor or an indoor map. Each is the mod's own child of the map, by
+// file; docs/NAMED_MODS.md "Content mods"), an outdoor or an indoor map. Each is the mod's own child of the map, by
 // a key of its own: nothing of the map is replaced, and no number of the map's is taken. The file is a list:
 //
 //   - id: crimson_boat          the addition's key in the mod, unique per map
@@ -34,7 +34,7 @@ namespace OpenYAMM::Game
 //                               ambient_sound: how far it is heard (64-16384, required)
 //     sound: bloodmoon_isle_surf   ambient_sound: a sound by name, the mod's own (its sounds table) or the game's
 //                               (a file under audio/, as Map Studio's `sounds` name it); the keys below are
-//                               ambient_sound's, as a scene's ambient_sounds (devdocs/AMBIENT_SOUNDS.md)
+//                               ambient_sound's, as a scene's ambient_sounds (docs/AMBIENT_SOUNDS.md)
 //     inner_radius: 400         within this it is at full volume (0 to below radius, default 0)
 //     volume: 0.8               from 0 to 1 (default 1)
 //     loop: true                false: once each time the party comes within reach (default true)
@@ -44,7 +44,7 @@ namespace OpenYAMM::Game
 // A decoration that gives light (a brazier, a torch) is the addition's light. An addition to an indoor map gives z,
 // and its point (each of a spawn's) must lie in a sector of the map. An ambient_sound at [x, y] on an outdoor map is
 // ContentModAmbientSoundHeight over the ground; it changes no saved state (sounds are not part of the map's layout
-// identity, devdocs/SAVED_MAP_STATE_IDENTITY.md), so a save made before the mod keeps the map's state.
+// identity, docs/SAVED_MAP_STATE_IDENTITY.md), so a save made before the mod keeps the map's state.
 
 struct ContentModMapTravel
 {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wiring rules of the Xeen dungeon projects (devdocs/xeen/briefs/<map>/L4), from the player's pins 2026-11-24.
+"""Wiring rules of the Xeen dungeon projects (docs/xeen/briefs/<map>/L4), from the player's pins 2026-11-24.
 
   hide.panel_wall    error    (F46) an event hides a wall panel that is not a covering panel (`cover: true`): the
                               panel is the wall itself, so hiding it opens a hole onto the void (XD-27's sail).
@@ -52,7 +52,7 @@ import sys
 import yaml
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BRIEFS = f'{R}/devdocs/xeen/briefs'
+BRIEFS = f'{R}/docs/xeen/briefs'
 GOAL = re.compile(r'\b(destroy|burn)\b[^?]*\?\s*$', re.IGNORECASE)
 # D-121 (2026-11-24, the decider on F47): the questions that stay, each a real choice with a cost or a consequence.
 # Every other destroy question is a click (XD-23's fire pit, XD-16's skulls, FD-04's three lesser shrines and the Lord

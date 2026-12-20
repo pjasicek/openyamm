@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-12 dressing check against the walking lines (devdocs/xeen/formats/DRESSING.md), after XD-27's walk_lines.py.
+"""XD-12 dressing check against the walking lines (docs/xeen/formats/DRESSING.md), after XD-27's walk_lines.py.
 
 A floor prop's centre must stand at least its radius + 64 from the line between two openings of its room (and never on
 it); a piece of furniture (a platform 32 or more high) at least 64 from the line. The lines join every pair of a room's

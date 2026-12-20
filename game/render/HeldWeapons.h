@@ -17,7 +17,7 @@ class AssetFileSystem;
 namespace OpenYAMM::Game
 {
 // How a ground item model (engine/world_items/items.yml) is held by the solo run's first-person arms
-// (devdocs/solo_action/WEAPONS.md "Grip alignment"). A ground model lies flat: its longest side along glTF X or Z,
+// (docs/solo_action/WEAPONS.md "Grip alignment"). A ground model lies flat: its longest side along glTF X or Z,
 // its thinnest along Y. The table (engine/world_items/held.yml, written by
 // level_generation/solo_action_weapons_20261113/scripts/make_held_table.py, hand corrections kept in that script)
 // says which horizontal axis is the shaft, which end is the head, which side the edge faces, where the hand grips
@@ -86,7 +86,7 @@ struct HeldKindTemplate
 };
 
 // Tier skins of the view model's weapon templates (engine/world_items/held_tiers.yml, schema
-// openyamm.heldTiers.v1; devdocs/solo_action/WEAPONS.md "Tier skins"): which held kinds the templates draw, and
+// openyamm.heldTiers.v1; docs/solo_action/WEAPONS.md "Tier skins"): which held kinds the templates draw, and
 // which skin tier an item gets. A template w_<name>.glb has its skins beside it as w_<name>_t<tier>.glb.
 struct HeldSkinRules
 {

@@ -8,7 +8,7 @@ from author_props import ground_at, polygon_distance
 from author_route_placeholders import ATTRIBUTES, ROUTES
 
 PROJECT = Path(__file__).resolve().parent
-sys.path.insert(0, str(PROJECT.parents[2]/'util'))
+sys.path.insert(0, str(PROJECT.parents[2]/'tools/mm_export'))
 from map_export import parse_odm_file
 
 

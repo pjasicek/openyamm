@@ -10,7 +10,7 @@ Clips, robe, hands and body paint are unchanged, except that the jacket's collar
 - **Detached audit: confused, not real.** Hands and cuffs are not detached. Measured on the final build: hand to sleeve within 5.0 mm in every frame (`wrist_gate.py`), jacket to robe within 2.4 mm in every living clip. On a copy with one sliver triangle joining jacket and robe and nothing else changed (`audit_weld_test.py`, `review/gates/detached_welded.txt`) the audit flags only the head. The flags came from the unwelded waist breaking its chain to the body. Left unwelded: a weld would add a double layer at the belt or need a retopology of the jacket hem.
 
 Monster rows Shadow L33 (`MONSTERS.txt` 138, descriptor `MM9 Ghost A`, GHOST1), Apparition L44 (139, `MM9 Ghost B`, GHOST2), Specter L55 (140, `MM9 Ghost C`, GHOST3), `GHOST.abc`, 58 joints, 12 clips, no death clip.
-See-through by user decision (`devdocs/mm9_rework/PLAN.md`). Built on the approved MM9 humanoid route ([brief](../claude_shared/MM9_HUMANOID_BRIEF.md)): MM9 skeleton and clips, never Mixamo. Progress and receipts: `creature_3d_progress.json`.
+See-through by user decision (`docs/mm9_rework/PLAN.md`). Built on the approved MM9 humanoid route ([brief](../claude_shared/MM9_HUMANOID_BRIEF.md)): MM9 skeleton and clips, never Mixamo. Progress and receipts: `creature_3d_progress.json`.
 
 | Item | Value |
 |---|---|

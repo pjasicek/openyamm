@@ -699,7 +699,7 @@ bool GameplayScreenRuntime::mobileFlightControlsAvailable() const
     const IGameplayWorldRuntime *pWorldRuntime = worldRuntime();
     const Party *pParty = pWorldRuntime != nullptr ? pWorldRuntime->party() : nullptr;
 
-    // On a ladder, or swimming in deep water (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md "Controls").
+    // On a ladder, or swimming in deep water (docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md "Controls").
     if (pWorldRuntime != nullptr && (pWorldRuntime->partyClimbingLadder() || pWorldRuntime->partySwimming()))
     {
         return true;
@@ -4657,7 +4657,7 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
         rect->width = width;
         return rect;
     }
-    // A solo run (the user's left-bar layout, devdocs/solo_action/HUD.md): the unit frame in the top-left corner, the
+    // A solo run (the user's left-bar layout, docs/solo_action/HUD.md): the unit frame in the top-left corner, the
     // action bar a column under it, the minimap cluster top right as in a party game, MAW's channel in the unit
     // frame's bottom band. The party frame is not drawn; its rect stays a one-member frame at the bottom
     // centre for what still measures from it (the potion popups' scale, the breath meter, an MM9 talk).

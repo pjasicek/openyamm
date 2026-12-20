@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The MM9 balance rules (mm9_item_balance.py, mm9_monster_balance.py, mm9_vendor_balance.py;
-devdocs/mm9_rework/BALANCE_PLAN.md section 3)."""
+docs/mm9_rework/BALANCE_PLAN.md section 3)."""
 from __future__ import annotations
 
 import sys

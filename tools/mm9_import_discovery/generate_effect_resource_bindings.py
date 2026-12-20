@@ -10,7 +10,7 @@ import yaml
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPOSITORY_ROOT / "re_mm8" / "mm9_vfx"))
+sys.path.insert(0, str(REPOSITORY_ROOT / "docs/reverse_engineering" / "mm9_vfx"))
 
 from inspect_assets import asset_index, read_dtx_header, read_fxf, read_sprite  # noqa: E402
 
@@ -20,7 +20,7 @@ HARD_CODED_EFFECT_SPRITES = (
     "sprites/bloodspray1.spr",
 )
 # The projectile explosion "Sparks" (PROJECTILE.txt): cshell's base explosion skins its sphere with one of these
-# (re_mm8/mm9_vfx/README.md, "Projectile explosions"); its spark shower uses weapons/blurredwhitestar's texture.
+# (docs/reverse_engineering/mm9_vfx/README.md, "Projectile explosions"); its spark shower uses weapons/blurredwhitestar's texture.
 HARD_CODED_EXPLOSION_SPRITES = (
     "sprites/weapons/explosion1.spr",
 )
@@ -154,11 +154,11 @@ def generate_bindings(original_root: Path) -> dict:
         "source": fingerprint(fxf_path),
         "supplementalSources": {
             "hardcodedMeleeContact": {
-                "evidence": "re_mm8/mm9_vfx/MELEE_HIT_EFFECTS.md",
+                "evidence": "docs/reverse_engineering/mm9_vfx/MELEE_HIT_EFFECTS.md",
                 "sprites": list(HARD_CODED_EFFECT_SPRITES),
             },
             "hardcodedProjectileExplosion": {
-                "evidence": "re_mm8/mm9_vfx/README.md",
+                "evidence": "docs/reverse_engineering/mm9_vfx/README.md",
                 "sprites": list(HARD_CODED_EXPLOSION_SPRITES),
             },
         },

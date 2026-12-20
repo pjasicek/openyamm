@@ -1,7 +1,7 @@
 # MM9 peasant boys (`mm9_peasantboy` = Boy1 / Boy2 / Boy1e) reduction: candidate b r60 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep set,
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep set,
 face exact), ledger row 49 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantboy` (owner
 peasantboy-reduce-20261105); the creature's own `mm9:peasantboy` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantboy.glb` (sha256 05c721131969, identical to `../mm9_peasantboy_claude/export/mm9_pboy.glb`),

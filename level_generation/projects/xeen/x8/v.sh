@@ -7,8 +7,8 @@ OY=$PWD/openyamm-studio/build-xeen/oymap
 python3 level_generation/projects/xeen/x8/gen.py > /dev/null
 python3 level_generation/projects/xeen/x8/gen_plan.py > /dev/null
 python3 level_generation/projects/xeen/x8/gen_objects.py
-cp devdocs/xeen/briefs/x8/L4/atmosphere.yml devdocs/xeen/briefs/x8/L3/
+cp docs/xeen/briefs/x8/L4/atmosphere.yml docs/xeen/briefs/x8/L3/
 for L in L2 L3 L4; do
-  $OY fmt devdocs/xeen/briefs/x8/$L > /dev/null
-  echo "== validate $L"; $OY validate devdocs/xeen/briefs/x8/$L --assets $ASSETS 2>&1 | cut -c1-400 | tail -25
+  $OY fmt docs/xeen/briefs/x8/$L > /dev/null
+  echo "== validate $L"; $OY validate docs/xeen/briefs/x8/$L --assets $ASSETS 2>&1 | cut -c1-400 | tail -25
 done

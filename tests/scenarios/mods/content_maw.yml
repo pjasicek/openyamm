@@ -1,4 +1,4 @@
-# The example content mod (examples/mods/bloodmoon_isle) under the MAW ruleset (devdocs/modding/RULESETS_MAW.md):
+# The example content mod (examples/mods/bloodmoon_isle) under the MAW ruleset (docs/modding/RULESETS_MAW.md):
 # the isle has no band of its own, so it takes Evenmorn Island's (24/27/30, the map its boat and signal brazier leave
 # from), and its dungeon the isle's; the Moonsilver Blade scales as a MAW sword (a borrowed base, or the explicit
 # entry the mod gives it). `ruleset mod <item id> [item power] | <map>` prints where MAW's data comes from.

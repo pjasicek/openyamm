@@ -10,12 +10,12 @@
 namespace OpenYAMM::Game
 {
 // The rules a game is played by: the Standard MMerge rules or an optional ruleset package such as MAW
-// (devdocs/maw/HANDOFF.md §3.1). Chosen at new game and carried by the save.
+// (docs/maw/HANDOFF.md §3.1). Chosen at new game and carried by the save.
 inline constexpr const char *StandardRulesetId = "mmerge";
 inline constexpr const char *MawRulesetId = "maw";
-// The layers (devdocs/GAME_MODES.md): content packages (engine/layers/<id>/layer.yml) every game plays with, under
+// The layers (docs/GAME_MODES.md): content packages (engine/layers/<id>/layer.yml) every game plays with, under
 // every ruleset (no choice; the user, 2026-12-11). The Summoner class is the first; the Barbarian, the Jarl and the
-// Marksman are the second (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md).
+// Marksman are the second (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md).
 inline constexpr const char *AdvancedClassesLayerId = "advanced_classes";
 inline constexpr const char *SummonerLayerId = "summoner";
 
@@ -24,7 +24,7 @@ enum class AdventureScenario : uint8_t
 {
     Original = 0,
     RiseOfBaa = 1,
-    // Mandate of the Hive (devdocs/kreegan/): MM6 played as Kreegans, on Enroth only.
+    // Mandate of the Hive (docs/kreegan/): MM6 played as Kreegans, on Enroth only.
     Kreegan = 2,
 };
 
@@ -205,7 +205,7 @@ struct RulesetOptions
     // Fixed at new game, like the randomizer.
     RulesetChallengeMode challengeMode = RulesetChallengeMode::None;
     bool randomizer = false;
-    // The augmented solo run (devdocs/solo_action/README.md): a party of one played in first person with the solo HUD
+    // The augmented solo run (docs/solo_action/README.md): a party of one played in first person with the solo HUD
     // and, under MAW, the talents. Chosen at new game, fixed for the adventure. It changes no rule of the ruleset:
     // presentation and the solo-only additions read it.
     bool soloRun = false;

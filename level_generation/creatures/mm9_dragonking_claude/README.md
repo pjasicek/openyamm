@@ -205,7 +205,7 @@ follows MM9's own vertical motion, and the wing tips touch the floor only at tha
 MM9's `dragon.scr` has a fireball (`rAttack1`, far targets), a flame-thrower breath (`Rattack2`/`Rattack3`, targets
 within 230), a wing attack that pushes (`WingAttack`) and a hand attack whose clip the model lacks. Its MONSTERS.txt row
 lists attack 1 `DragonFireBolt`, a redundant attack 2 and the authored third attack `DragonBreath2`;
-`devdocs/mm9/MM9_MONSTER_LEGACY_SPRITE_MAPPING.md` folds the breath into OpenYAMM attack 2 (two direct attacks), and the
+`docs/mm9/MM9_MONSTER_LEGACY_SPRITE_MAPPING.md` folds the breath into OpenYAMM attack 2 (two direct attacks), and the
 monster row casts Incinerate (90 %) and Dark Grasp (10 %). The engine plays one clip per role (both attacks carry a
 missile, so both play `attack_ranged`; spells play `cast`):
 

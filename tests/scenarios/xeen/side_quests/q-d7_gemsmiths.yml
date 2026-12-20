@@ -7,7 +7,7 @@
 # logged CONVENTION); Ruby work: the rocks and gems taken, a random Crimson piece (12651-12653, D-255). Simon the same
 # with four gems: a Verdant Sovereign piece (12654-12656). Linus again with no rocks left: the offer line once more (repeatable). The God of
 # Minerals' refill is q-d7_god_of_minerals.yml. Outdoors the party is placed (PLAYBOOK §2); the mine is walked.
-# Routes: tests/playthrough/xeen/53_gemstone_mines.yml, devdocs/xeen/briefs/dd10a/L4/playtest.yml, d1/L4/playtest.yml.
+# Routes: tests/playthrough/xeen/53_gemstone_mines.yml, docs/xeen/briefs/dd10a/L4/playtest.yml, d1/L4/playtest.yml.
 # Quest logic: source/quests/q-d7.yml. Prep: prep/q-d7.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d7_gem
 id: xeen.side_quests.q-d7.gemsmiths

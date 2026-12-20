@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D6 The Forbidden Zone: the L1 brief (MU-3) in Map Studio's schema, written from the data below (A6, phase 5).
 
-    d6_brief.py        -> devdocs/xeen/briefs/d6/L1/{project,plan,sketch,atmosphere}.yml
+    d6_brief.py        -> docs/xeen/briefs/d6/L1/{project,plan,sketch,atmosphere}.yml
                           (then `oymap fmt` and `oymap validate ... --assets assets_dev`)
 
 Edit this script, not the YAML. NOTES.md beside the brief is written by hand. Cells [x, y]: x east, y south, 512 units
@@ -17,7 +17,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OUT = ROOT / 'devdocs/xeen/briefs/d6/L1'
+OUT = ROOT / 'docs/xeen/briefs/d6/L1'
 
 RIM_NORTH_Y = 24          # the north rim (D5's and D4's north rim also y 24)
 RIM_WEST_X = 24           # the west rim (D1's west rim also x 24)

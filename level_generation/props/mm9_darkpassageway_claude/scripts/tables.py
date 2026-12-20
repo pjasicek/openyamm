@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dark Passageway props' decoration variants (one per prop model and placement scale) -> work/decorations_plan.json,
-and the rows they need in the MM9 world's decoration contribution (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
+and the rows they need in the MM9 world's decoration contribution (docs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
 (dry run) or appended with --apply (Yanmir's Fort's tables.py, itself Lindisfarne Monastery's, in the isle and Anskram
 formats):
   - worlds/mm9/data_tables/decoration_data.txt: one row each, the next free numbers of the world range (world.yml
@@ -40,7 +40,7 @@ ENGINE_DECORATIONS = REPO / 'assets_dev/engine/data_tables/decoration_data.txt'
 ENGINE_SPRITES = REPO / 'assets_dev/engine/rendering/sprite_frame_data_common.yml'
 ENGINE_BINDINGS = REPO / 'assets_dev/engine/models/indoor_decorations.yml'
 SPRITE_RANGE = (24801, 24999)
-SPRITE_RANGE2 = (26001, 26999)     # devdocs/WORLD_DECORATION_CONTRIBUTIONS.md: the first block is full
+SPRITE_RANGE2 = (26001, 26999)     # docs/WORLD_DECORATION_CONTRIBUTIONS.md: the first block is full
 HINTS = {'clawtorch': 'torch', 'clawtorchlit': 'torch', 'crystal': 'crystal', 'runestone': 'rune stone', 'bush03': 'bush', 'bush05': 'bush',
          'tree01b': 'tree', 'tree02': 'tree', 'tree05': 'tree', 'tree06': 'tree', 'iceskeleton': 'ice statue',
          'icezombie': 'ice statue', 'icelich': 'ice statue', 'icebanshee': 'ice statue', 'iceterror': 'ice statue',

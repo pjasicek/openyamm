@@ -28,9 +28,9 @@ map's short name: `p0`, `rind`, `d01` to `d14`. Paths are from the repository ro
    `bosses.md` (each "Room: as built"), `BODIES.md`. `kore/baseline/systems/BUILD_ORDER.md`.
 6. `openyamm-studio/README.md` ("Commands", "A project", "Destructibles", "Translucent surfaces", "Ground for
    open-air maps"), and `output/kore/bin/oymap schema rooms` (also `objects`, `wiring`, `atmosphere`).
-7. `devdocs/INDOOR_DESTRUCTIBLES.md`, `INDOOR_OPEN_SKY.md` (with "Swimming"), `INDOOR_TRANSLUCENT_FACES.md`,
+7. `docs/INDOOR_DESTRUCTIBLES.md`, `INDOOR_OPEN_SKY.md` (with "Swimming"), `INDOOR_TRANSLUCENT_FACES.md`,
    `INDOOR_BAKED_LIGHTING.md`, `INDOOR_ROTATING_MOVERS_AND_LADDERS.md`, `INDOOR_PULSING_LIGHTS.md`,
-   `INDOOR_FOG.md`, `MIST.md`, `ANIMATED_DECORATIONS.md`, `devdocs/agents/GAME_RUNS.md`.
+   `INDOOR_FOG.md`, `MIST.md`, `ANIMATED_DECORATIONS.md`, `docs/agents/GAME_RUNS.md`.
 8. Hesper, which did this job: `hesper_hive/maps/common.py`, `kit.py`, `bake.py`, `plan_draw.py`; `maps/d09/`
    (`PLAN.md`, `plan.py`, `gen.py`), `maps/d13/playtest_gen.py`; lanes `KD.md`, `KD2.md`, `K3.md`, `K5.md`,
    `V-D1.md`, `V-D2.md`, `VD3.md`; `CALIBRATION.md`; `maps/LOOK_BACKLOG.md`.

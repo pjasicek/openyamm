@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """XD-06 Temple of Yak, L4: writes rooms.yml, objects.yml, wiring.yml and project.yml of
-devdocs/xeen/briefs/xd06/L4 (and the L3 shell: rooms.yml without objects, devdocs/xeen/briefs/xd06/L3/rooms.yml).
+docs/xeen/briefs/xd06/L4 (and the L3 shell: rooms.yml without objects, docs/xeen/briefs/xd06/L3/rooms.yml).
 Rerun after every change here; never hand-edit the written files while this generator is in use (NOTES.md says when
 it is retired). x east, y north, heights from the porch floor (0); the undercroft at -768."""
 import pathlib  # noqa: E402
@@ -12,8 +12,8 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-L4 = R / 'devdocs/xeen/briefs/xd06/L4'
-L3 = R / 'devdocs/xeen/briefs/xd06/L3'
+L4 = R / 'docs/xeen/briefs/xd06/L4'
+L3 = R / 'docs/xeen/briefs/xd06/L3'
 
 
 def S(t, w, h, **kw):
@@ -663,11 +663,11 @@ project = {
     'neighbours': [
         {'id': 'door:x2_woods', 'to': 'xeen_x2.odm', 'kind': 'door', 'arrival': [-1024, -17840, 1053], 'direction': 90,
          'arrival_hint': "In the fairy woods' dark south end on X2, 400 in front of the Temple of Yak's door (X2 door:xd06, click face at -1024, -18240, 1088, cells [62, 99.63]), facing away from it, north.",
-         'notes': "X2 (Rivercity and Lake Darzog): the outside arrival from devdocs/xeen/briefs/x2/DOORS.md (final values from X2's built map, 2026-11-16). X2's door needs the Yak Stone (qbit 110101)."},
+         'notes': "X2 (Rivercity and Lake Darzog): the outside arrival from docs/xeen/briefs/x2/DOORS.md (final values from X2's built map, 2026-11-16). X2's door needs the Yak Stone (qbit 110101)."},
     ],
     'qbits': {'elixir_found': 110400, 'yak_master_slain': 110401, 'treasury_opened': 110402, 'arrived_once': 110403},
     'items': {'elixir': 12191, 'megacredit': 12192},
-    'notes': "Xeen design brief, level L4: the Temple of Yak built with the studio's words, a playable map (NOTES.md), installed in the Xeen world (assets_dev/worlds/xeen/maps). Story step M10 (King's Megacredits for Newcastle) and Q-C12 (Mirabeth's Elixir of Restoration): devdocs/xeen/QUESTS.md, source/quests/m10.yml and q-c12.yml. Monsters are the world's rows (A2): slot 1 Cultists (Xeen Cultist: Cleric of Yak 11210 at tier a, Yak Priest 11211 at b, Yak Elder 11212 at c), slot 2 Skeletons (Xeen Skeleton: Spirit Bones 11241 at b, Skeleton Lord 11242 at c), slot 3 Rotting dead (Xeen Zombie: Grave Ghoul 11252 at c, in the lich crypt); the three placed Yak Elders are 11212, the Yak Master the boss row 11213. The map_stats row 9139 is the world's (A2's source/map_rows.yml); this card matches it. Items: the Elixir of Restoration 12191, the King's Megacredit 12192. Quest bits 110400-110402 (M10's and Q-C12's names; the map's range 110400-110469). Music: track 28. door:x2_woods leads to X2 at DOORS.md's final arrival (-1024, -17840, 1053, facing north).",
+    'notes': "Xeen design brief, level L4: the Temple of Yak built with the studio's words, a playable map (NOTES.md), installed in the Xeen world (assets_dev/worlds/xeen/maps). Story step M10 (King's Megacredits for Newcastle) and Q-C12 (Mirabeth's Elixir of Restoration): docs/xeen/QUESTS.md, source/quests/m10.yml and q-c12.yml. Monsters are the world's rows (A2): slot 1 Cultists (Xeen Cultist: Cleric of Yak 11210 at tier a, Yak Priest 11211 at b, Yak Elder 11212 at c), slot 2 Skeletons (Xeen Skeleton: Spirit Bones 11241 at b, Skeleton Lord 11242 at c), slot 3 Rotting dead (Xeen Zombie: Grave Ghoul 11252 at c, in the lich crypt); the three placed Yak Elders are 11212, the Yak Master the boss row 11213. The map_stats row 9139 is the world's (A2's source/map_rows.yml); this card matches it. Items: the Elixir of Restoration 12191, the King's Megacredit 12192. Quest bits 110400-110402 (M10's and Q-C12's names; the map's range 110400-110469). Music: track 28. door:x2_woods leads to X2 at DOORS.md's final arrival (-1024, -17840, 1053, facing north).",
 }
 
 if __name__ == '__main__':

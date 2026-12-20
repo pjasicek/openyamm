@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "d19.blv"
-# The Necromancers' Guild (devdocs/MIST.md): a low green mist over the floor of the lower halls (floors at -832 and
+# The Necromancers' Guild (docs/MIST.md): a low green mist over the floor of the lower halls (floors at -832 and
 # below).
 mist:
   layer:

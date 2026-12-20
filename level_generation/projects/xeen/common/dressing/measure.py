@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure prop dressing in a BLV export (oymap export --out x.json): lane A7, devdocs/xeen/formats/DRESSING.md.
+"""Measure prop dressing in a BLV export (oymap export --out x.json): lane A7, docs/xeen/formats/DRESSING.md.
 
 For each floor prop (barrels, casks, sacks, crates, heaps, bones, rocks): its sector, the 2D distance to the nearest
 solid wall of that height, to the nearest portal (walls only) and door face; groups (props of one kind within LINK of

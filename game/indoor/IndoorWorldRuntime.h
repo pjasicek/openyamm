@@ -425,7 +425,7 @@ public:
     bool applyPartyAttackMeleeEntityDamage(size_t entityIndex, int damage) override;
     bool isPartyAttackMeleeEntityTarget(size_t entityIndex) const override;
     // Ward links: the actors' shield links with a beam and the destructibles with a ward_link, to each living
-    // visible actor of their group while they stand (devdocs/INDOOR_DESTRUCTIBLES.md "Ward sources").
+    // visible actor of their group while they stand (docs/INDOOR_DESTRUCTIBLES.md "Ward sources").
     void wardLinks(std::vector<GameplayWardLink> &links) const override;
     std::vector<std::string> actorWardSourceNames(size_t actorIndex) const override;
     bool worldObjectInspectState(const GameplayWorldHit &hit, GameplayWorldObjectInspectState &state) const override;
@@ -934,7 +934,7 @@ public:
     void adoptPendingIndoorPathMap();
     void waitForPendingIndoorPathMap() const;
     // The live actors whose bodies reach into a box, and moving one of them (the rotating movers' body rules,
-    // devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
+    // docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
     void collectMoverActorBodies(
         const bx::Vec3 &minimum,
         const bx::Vec3 &maximum,
@@ -1444,7 +1444,7 @@ private:
     // Up to a few unaware hostile actors near this one, which they can see, become aware of the party.
     void wakeIndoorActorNeighbours(size_t actorIndex);
     void initializeMm9Barrels();
-    // Scene destructibles (devdocs/INDOOR_DESTRUCTIBLES.md): their saved state, a destroyed one's faces and prop gone.
+    // Scene destructibles (docs/INDOOR_DESTRUCTIBLES.md): their saved state, a destroyed one's faces and prop gone.
     void initializeIndoorDestructibles();
     const IndoorDestructible *indoorDestructible(uint32_t id) const;
     const IndoorDestructible *indoorDestructibleOfFace(size_t faceIndex) const;

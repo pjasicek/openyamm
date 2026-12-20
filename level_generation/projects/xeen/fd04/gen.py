@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""FD-04 Dragon Tower and the Dungeon of Death: writes the L1-L4 project folders of devdocs/xeen/briefs/fd04.
+"""FD-04 Dragon Tower and the Dungeon of Death: writes the L1-L4 project folders of docs/xeen/briefs/fd04.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, atmosphere.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same), L3 (plan and the shell rooms.yml)
 
 Rerun after every change here; never hand-edit the written files (diff L4 against L4/.oymap/last first).
 Written by lane A7's FD-04 sub-agent (seventeenth session, 2026-11-21) after FD-03's gen.py, on D-57
-(devdocs/xeen/mockups/act6_a7_decisions.md) and output/studio_cal/a7/phase6_maps.md.
+(docs/xeen/mockups/act6_a7_decisions.md) and output/studio_cal/a7/phase6_maps.md.
 
 Frame: x east, y north, z up; z 0 is the gate hall's floor (X7's crag top 2,600). The tower: four floors 1,280 apart
 (z 0, 1280, 2560, 3840) inside a square of 3,072 (|x|, |y| <= 1536), and round it a ring 288 wide (centre 1744) where
@@ -24,7 +24,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/fd04'
+BRIEF = R / 'docs/xeen/briefs/fd04'
 
 # Shipped decorations S is to supply (D-57 Q27, RELAYS S): the lizard in Alister's alcove and the nest's eggs. None
 # until S names their rows; then set the names and rerun: the lizard is placed hidden and shown with Alister's going,

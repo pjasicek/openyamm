@@ -21,7 +21,7 @@ monster's path planner (2-unit floor samples) to fall through. 13 804 faces, 21 
 
 Update 2026-11-10 (the monks' chores): every monk stood and fidgeted, and the monk's `Fidget2` is its "who's there?"
 voice, so it sounded across the monastery. MM9's scripts loop a clip whenever a monk stands, and a looped script clip
-never fidgets ([ambient animation](../../../devdocs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md) section 4, item
+never fidgets ([ambient animation](../../../docs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md) section 4, item
 8). `convert.py` now gives each monk its scene `mm9_ai.idle_clip` (`MONK_IDLE_CLIPS`): `MonkGuardBasic.scr` type 0
 `standing`, 1 `hoe`, 2 `sweep`, 3 `hammer`, 4 `wash`, and `ThjoradMonk.scr` its first parameter (`pray`, `hammer`).
 After the bells, Brother Kennet prays too (`evt.PlayActorClip` in `praying()`), and hostility clears the prayers.
@@ -135,7 +135,7 @@ MM6-MM8 script calls it (grep of `assets_dev/engine` and the MM6-MM8 worlds). Th
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_lindisfarnemonastery.yml`:
 **direct 0.42, bounce 6, ambient 0.5, sky_scale 0.03**, 128 samples, `dirlights: true` (MM9's 264 DirLights), `max_lighting: 1`
@@ -145,7 +145,7 @@ the bake keeps its own floor with `ambient_scale`. `stale_bakes.py --check` does
 
 ## Brightness
 
-**Lightmap-matched** (no real MM9 screenshot of this map exists; `devdocs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`: MM9 draws
+**Lightmap-matched** (no real MM9 screenshot of this map exists; `docs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`: MM9 draws
 walls as texture x lightmap x1). Lightmap texel luminance, ours / MM9's DAT lightmaps per zone (`hue_zones.py`,
 `work/zone_ratio_final.txt`; measured with the sky faces at a neutral 0.3, since MM9's skymarker faces carry no lightmap
 and our sky emitter's own faces at 1.1 would count as wall): narthex 0.40/0.36 **x1.12**, west tower x1.09, east tower

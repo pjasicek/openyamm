@@ -1,4 +1,4 @@
-# A guest's Summoner pet in a co-op session (devdocs/plans/summoner_implementation/PHASE2_PETS.md): the host casts the
+# A guest's Summoner pet in a co-op session (docs/plans/summoner_implementation/PHASE2_PETS.md): the host casts the
 # guest's Summon Beast with the guest as its owner, keeps the record in the guest's party and runs the body; the
 # record reaches the guest's game with the character's state; the guest's pet commands travel to the host
 # (ReplicaWorldCalls::petOrder), and the pet fights for the guest. tests/scenarios/coop/run.sh runs it with and

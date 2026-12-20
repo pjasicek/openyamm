@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MM9 shop balance (devdocs/mm9_rework/BALANCE_PLAN.md section 3.5): shop stock on MM6-MM8 scales.
+"""MM9 shop balance (docs/mm9_rework/BALANCE_PLAN.md section 3.5): shop stock on MM6-MM8 scales.
 
 generate_mm9_vendors.py keeps MM9's shops, profiles, prices and restock pages; for the equipment shops this module
 replaces MM9's item levels and enchants:

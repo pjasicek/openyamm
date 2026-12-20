@@ -283,7 +283,7 @@ maps:
     bolster: {rain: false}   # D-220: an open-air BLV has no rain or snow
     # placed: Lesser Water Elemental 11625, Water Elemental 11710, Tidal Terror 11711, Great Octopods 11471 x 5 (swimmers);
     # the test: Sleeper's Guardian of Water 11712 and two Tidal Terrors
-  # D-57 (A7's Act VI graphs, devdocs/xeen/mockups/act6_a7_decisions.md): written before install so A7 can test from a
+  # D-57 (A7's Act VI graphs, docs/xeen/mockups/act6_a7_decisions.md): written before install so A7 can test from a
   # scratch root. Rest encounters 0 on all four (no slot rolls in-band tiers that fit the rooms, D-43); every monster
   # is placed (the new tiers D/E cannot come from a slot), so no slots until A7's L4 sends some. Lock, trap and
   # perception from treasure 6 (20/10/20) until A7's L4.
@@ -292,7 +292,7 @@ maps:
     encounter_chance: 0   # Q5 (b): Dif 5 rolls Water/Acid/Fire, 487 tall, into 288-384 rooms
     environment: CAVE     # MM8 d17's rock (Q6)
     # placed: Acid 66 x 9, Fire 75 x 17, Frost 85 x 14, the Dragon King 11645 (D-57 Q1); music 13 from maps.yml
-  # D-69 (A8's FD-01 graph, devdocs/xeen/mockups/act6_fd01_decisions.md): written before install. Rest encounters 0
+  # D-69 (A8's FD-01 graph, docs/xeen/mockups/act6_fd01_decisions.md): written before install. Rest encounters 0
   # (Q71: the robots' slot rolls Patrol 50 at Dif 0, under the band, D-57's rule); every robot placed, no slots.
   # Treasure 6 and music 50 from maps.yml; lock, trap and perception the treasure level's (20/10/20) until A8's L4.
   FD-01:
@@ -677,7 +677,7 @@ maps:
     slots:   # D-52 (1): every monster placed; rests from the vampires only, at the highest Dif
       # Gnome Vampire 32 in ~10 % of rests accepted, D-52 (no tier range per slot; Dif 5 is the highest)
       - {family: vampires, tier: 5, count: [2, 3], weight: 100}
-  # D-61 (A8's Act V graphs DD-15, DD-17, DD-08, devdocs/xeen/mockups/act5_a8_decisions.md): written before install so A8
+  # D-61 (A8's Act V graphs DD-15, DD-17, DD-08, docs/xeen/mockups/act5_a8_decisions.md): written before install so A8
   # can test from a scratch root. Rest encounters 10 % from one hostile in-band slot each, at the Dif whose tier mix is
   # closest to the placed one; treasure 5 and music from maps.yml.
   DD-15:
@@ -712,7 +712,7 @@ maps:
       # friendly after the oath (113344). Placed: Slayer Knight 11150 x 33, Death Knight 11151 x 12 (31.14k); four
       # Voweless Knight figures 11925 peaceful, not counted. Groups of 1-2 (the decision names no size)
       - {family: dark_knights, tier: 0, count: [1, 2], weight: 100}
-  # D-62 (A8's graphs DD-25, DD-21, DD-10C, DD-22, devdocs/xeen/mockups/act5_a8_decisions_b.md): written before install
+  # D-62 (A8's graphs DD-25, DD-21, DD-10C, DD-22, docs/xeen/mockups/act5_a8_decisions_b.md): written before install
   # so A8 can test from a scratch root. Rest encounters 10 % from one hostile in-band slot at Dif 0 (no tier C can roll);
   # DD-25 none. Treasure and music from maps.yml; lock, trap and perception the treasure level's unless A8's card says.
   DD-25:
@@ -745,7 +745,7 @@ maps:
     slots:   # Q55: Patrols only (Dif 1+ can roll the Autobot 75); none placed by the slot. Placed: Patrol 11610 x 14,
       # Annihilator 11611 x 6 (17.20k). Groups of 1-2 (the decision names no size)
       - {family: robots, tier: 0, count: [1, 2], weight: 100}
-  # D-65 (A8's DD-26 graph, devdocs/xeen/mockups/act6_a8_decisions.md): written before install so A8 can test from a
+  # D-65 (A8's DD-26 graph, docs/xeen/mockups/act6_a8_decisions.md): written before install so A8 can test from a
   # scratch root. Treasure 6 and music 44 from maps.yml; lock, trap and perception the treasure level's (20/10/20).
   DD-26:
     row_before_install: true

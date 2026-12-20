@@ -125,7 +125,7 @@ The user: "implement it into the game both mmmerge and maw, make maw passive tha
   `MawClassRules.cpp` race 11 with Spear +3 (+1 per 10 levels) and a race note; the passive in
   `MawItemRules::wield`: a spear in each hand from Expert in Spear, a halberd one-handed from Master;
   `GameMechanics::resolveCharacterEquipPlan` lets a second spear into the off hand when the rules allow it (a shield or
-  sword beside a spear still needs Spear Master). `tools/maw_site/classes.py` and `devdocs/maw/data/race_bonuses.yml`
+  sword beside a spear still needs Spear Master). `tools/maw_site/classes.py` and `docs/maw/data/race_bonuses.yml`
   know the race.
 - Co-op: `CoopBodies.cpp` gives race 11 MM8's lizardman models (a lizardwoman too).
 - Tests: `MawClassTests` (wield rules), `InventoryEquipRegressionTests` (two spears, shield refused below Master),

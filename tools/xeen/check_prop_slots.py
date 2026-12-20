@@ -222,7 +222,7 @@ class Sources:
         self.world = world
         self.stem = stem
         self.key = stem.removeprefix('xeen_')
-        self.sketch = arrivals.load_yaml(str(ROOT / 'devdocs' / 'xeen' / 'briefs' / self.key / 'L4' / 'sketch.yml'))
+        self.sketch = arrivals.load_yaml(str(ROOT / 'docs' / 'xeen' / 'briefs' / self.key / 'L4' / 'sketch.yml'))
 
     def indoor(self, prop) -> str:
         lines = self.world.find_sources(int(round(prop['x'])), int(round(prop['y'])), [self.stem])

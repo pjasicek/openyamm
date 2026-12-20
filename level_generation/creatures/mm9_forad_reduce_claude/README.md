@@ -1,7 +1,7 @@
 # MM9 Forad Darre (`mm9_forad`, row 69) reduction: candidate c60 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; user
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; user
 2026-11-05 "do all": prio-3 uniques reduced too), ledger row 69 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease
 `mm9reduce:forad`: first owner forad-reduce-20261105 (session died during the a60 see-through gate), released after checking no
 process worked on it and claimed again by forad-reduce2-20261105, which continued from these files (ladders a and b were not redone).

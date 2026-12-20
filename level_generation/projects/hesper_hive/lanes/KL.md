@@ -83,7 +83,7 @@ fires a plain orb); run the three scenarios on the Hesper root and `--test-case=
   treasure) goes through `ItemGenerator::generateRandomInventoryItem` (game/items/ItemGenerator.cpp) with the map's
   world (`request.worldId` = `MapStatsEntry::worldId`: CorpseLootRuntime, ChestRuntime, TreasureRuntime, EventRuntime).
 - Base items are weighted by treasure level 1-6 from `random_items.txt`; a world adds weights for its own ids with a
-  `random_items` table contribution (GameDataLoader.cpp ~4865; MM9 and Xeen do it; devdocs/LOOT_POOL.md "World
+  `random_items` table contribution (GameDataLoader.cpp ~4865; MM9 and Xeen do it; docs/LOOT_POOL.md "World
   random-treasure weights"). Without it a world's items never roll.
 - `World:<id>` in an item's content flags (ItemTable.cpp ~731, `ItemDefinition::availableInWorld`) is checked by the
   random-loot filter and by shops: such an item rolls only on that world's maps, never in MM6-MM8, MM9 or Xeen, whatever
@@ -100,7 +100,7 @@ fires a plain orb); run the three scenarios on the Hesper root and `--test-case=
 ## 2. The Blaster Shotgun 2201 today
 
 - Engine row 2201 (`assets_dev/engine/data_tables/items.txt:2204`, package `engine`, flag `ScatterBlaster`): **it
-  drops nowhere**. No `random_items` row (all weights 0, devdocs/maw/ITEMS_DATA.md), no chest, scene, shop, Lua or
+  drops nowhere**. No `random_items` row (all weights 0, docs/maw/ITEMS_DATA.md), no chest, scene, shop, Lua or
   Xeen/MAW reference (grep of assets_dev, the worlds' scenes, scripts and MAW; the scene hits for 2201 are face, sprite
   and vertex ids). Only the console and `tests/InventoryEquipRegressionTests.cpp:911` touch it. MAW has no row for it
   (its blasters 866/867/1666/1667 are fixed "artifact" rows), so under MAW it keeps table damage.

@@ -1,6 +1,6 @@
 # MM9 Bjarni Thorvaldssen, Jarl of Sturmford (mm9_bjarni) — 3D actor, 2026-11-02
 
-Townsfolk batch wave 3 (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`), unique humanoid. MM9 `MONSTERS.txt` row **246
+Townsfolk batch wave 3 (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`), unique humanoid. MM9 `MONSTERS.txt` row **246
 "Bjarni Thorvaldssen"**: `Bjarni.abc` + `bjarni.dtx`, NPCbase.scr, Scale 1, BaseName **PeasantMale**. Only this row names the
 model. Built on the Annud/PeasantM7 route: Meshy body fitted to BJARNI.abc's own skeleton (the 45-joint PeasantMale biped,
 names and rest rotations unchanged), MM9 clips only (PeasantMale library + BJARNI.abc's own clips), MPFB five-finger hands, a
@@ -141,4 +141,4 @@ placements of DAT class `BjarniThorvaldssen` should use 9246. No transcoder or m
 **LOD0 reduced post-install on 2026-11-05 by `level_generation/creatures/mm9_bjarni_reduce_claude/`** (ledger: `level_generation/creatures/REDUCTION_LEDGER.md`, "MM9 reduction"). A rebuild from this project must re-run that reduction, or it silently restores the heavier mesh. Rollback source: `level_generation/creatures/mm9_bjarni_reduce_claude/before/`.
 
 
-**See-through linings added post-install on 2026-11-05 by `level_generation/creatures/mm9_bjarni_lining_claude/`** (brief `devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md`; LOD0 6,841 -> 8,359, faces appended to the reduced mesh; yoke lined with reversed copies on its own UVs). A rebuild from this project must re-run the reduction and then the lining pass. Rollback source: `level_generation/creatures/mm9_bjarni_lining_claude/before/`.
+**See-through linings added post-install on 2026-11-05 by `level_generation/creatures/mm9_bjarni_lining_claude/`** (brief `docs/mm9_rework/overnight/LINING_BRIEF_20261105.md`; LOD0 6,841 -> 8,359, faces appended to the reduced mesh; yoke lined with reversed copies on its own UVs). A rebuild from this project must re-run the reduction and then the lining pass. Rollback source: `level_generation/creatures/mm9_bjarni_lining_claude/before/`.

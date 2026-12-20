@@ -3,7 +3,7 @@
 # MAP_<test> overrides --map (the way-in tests start on X5).
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/xd10; L=$R/devdocs/xeen/briefs/xd10/L4
+R=$OYR; X=$R/output/studio_cal/xd10; L=$R/docs/xeen/briefs/xd10/L4
 N=${N:-4}; TESTS=${TESTS:-"playtest playtest_hostility playtest_exit_north playtest_exit_south playtest_in_north playtest_in_south"}
 S=$(date +%H%M%S); mkdir -p $X/run/four_$S; cd $X/run/four_$S
 for n in $(seq 1 $N); do for t in $TESTS; do

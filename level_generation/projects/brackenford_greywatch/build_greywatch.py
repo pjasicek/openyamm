@@ -45,7 +45,7 @@ for node_index in gltf['scenes'][gltf.get('scene',0)]['nodes']:
     visit(node_index)
 sectors={name[5:]:index+1 for index,name in enumerate(room_nodes)}
 assert len(sectors)==len(metadata['rooms'])
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_blv_file
 native=parse_blv_file(OUTPUT/'maps/lg02.blv')['payload']
 decoration_source=json.loads((SOURCE/'lg02.decorations.json').read_text())['records']

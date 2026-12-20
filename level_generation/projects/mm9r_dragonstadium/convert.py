@@ -321,7 +321,7 @@ class DragonStadium(dungeon.Hooks):
     def write_shadowless(self, build, blv) -> None:
         """The pillar levels' BLV faces (cogs PILLAR_COG..+20) into the bake profile's `shadowless_faces`: MM9's pillars
         are world models, which cast no shadow in its lightmaps, and a broken level must leave none behind
-        (devdocs/INDOOR_BAKED_LIGHTING.md). Face indices change with the BLV, so every build rewrites the list."""
+        (docs/INDOOR_BAKED_LIGHTING.md). Face indices change with the BLV, so every build rewrites the list."""
         params = blv["face_params"]
         cogs = {PILLAR_COG + k for k in range(len(PILLARS) * 7)}
         faces = sorted(f["index"] for f in blv["faces"]
@@ -340,7 +340,7 @@ class DragonStadium(dungeon.Hooks):
     def object_light_stand_in(self, build, scene) -> None:
         """MM9 lights every object in the arena with ObjectLight0 (white, BrightScale 0.8, radius 3 500 LT, objects only,
         FastLightObjects: linear 1 - d/r into a model's base light), which the model lighting does not reproduce
-        (devdocs/INDOOR_MODEL_LIGHTING.md). Its mean over the map's placed objects (props, chests, the Dragon King) at
+        (docs/INDOOR_MODEL_LIGHTING.md). Its mean over the map's placed objects (props, chests, the Dragon King) at
         MM9's full colour goes into the block's ambient, on top of WorldInfo's AmbientLight."""
         o = build.source.properties(OBJECT_LIGHT)
         centre = np.array(o["Pos"], float)

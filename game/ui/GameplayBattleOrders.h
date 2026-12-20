@@ -16,7 +16,7 @@ struct SpellEntry;
 struct Character;
 struct GameplayInputFrame;
 
-// The Battle Orders window (devdocs/BATTLE_ORDERS.md; the chosen study level_generation/ui/combat_orders_20261108,
+// The Battle Orders window (docs/BATTLE_ORDERS.md; the chosen study level_generation/ui/combat_orders_20261108,
 // layout A): each member's attack orders with their conditions, the fallback, the upkeep list (the spells and potions
 // the Upkeep key keeps up, with the potions' stock and the auto-brew tick) and the quick keys (Quick Cast, Quick Spell 1-4), over the open spellbook. Opened by the spellbook's
 // Battle Orders button or the Battle Orders key (which opens the book with it). Also the spellbook's short spell

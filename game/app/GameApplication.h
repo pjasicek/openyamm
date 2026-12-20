@@ -458,7 +458,7 @@ private:
     ActorModelPreview m_actorModelPreview;
     ActorModelPreview m_actorTalkPortrait{ActorPortraitKind::Talk};
     FirstPersonViewModel m_firstPersonViewModel;
-    // A dragon member's clawed forelegs (devdocs/solo_action/DRAGON.md), and whether they were the last shown (none:
+    // A dragon member's clawed forelegs (docs/solo_action/DRAGON.md), and whether they were the last shown (none:
     // nothing shown yet).
     FirstPersonViewModel m_dragonViewModel;
     std::optional<bool> m_dragonViewModelShown;

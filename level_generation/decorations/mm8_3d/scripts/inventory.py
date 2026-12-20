@@ -19,7 +19,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parents[1]
 REPO = HERE.parents[2]
 ASSETS = REPO / 'assets_dev'
-sys.path.insert(0, str(REPO / 'util'))
+sys.path.insert(0, str(REPO / 'tools/mm_export'))
 from map_export import parse_blv_file, parse_odm_file  # noqa: E402
 
 LEGACY = ASSETS / '_legacy/sprites_original'

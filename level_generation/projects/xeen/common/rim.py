@@ -5,7 +5,7 @@ every outdoor gen.py calls on its finished sketch) does three things:
 
 - **The void.** The sea that stood for the stars under the rim (`water:sky` / `water:rim_sea` at level 0, and X6's
   level-0 cove) becomes the sketch's `void`: cells the game does not draw, the stars below the horizon through them
-  (devdocs/xeen/reviews/WORLD_RIM_VOID_20261123.md section 3). Only once the studio reads `void` (its sketch schema
+  (docs/xeen/reviews/WORLD_RIM_VOID_20261123.md section 3). Only once the studio reads `void` (its sketch schema
   lists the key); until then the sea stays and the rest still applies.
 - **The hull.** Along every edge between the land and the void, the Ancients' hull stands on the land's edge (D-109):
   `xeen_hull4` (2,048 wide) and `xeen_hull1` (512) pieces end to end, a `xeen_hullc` corner piece at every land corner

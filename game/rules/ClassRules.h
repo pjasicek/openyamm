@@ -38,7 +38,7 @@ struct FollowerHireRefusal
     std::string message;
 };
 
-// What a character's class gives beyond its tables (devdocs/maw/HANDOFF.md phase 6): maximum HP and SP and the
+// What a character's class gives beyond its tables (docs/maw/HANDOFF.md phase 6): maximum HP and SP and the
 // class's own bonuses. This class is the Standard MMMerge rules; a ruleset with its own classes derives from it.
 class ClassRules
 {

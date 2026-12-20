@@ -1,5 +1,5 @@
 # Q-C12 Mirabeth's Elixir (QUESTS 2.1; gives the Yak Stone that M10 needs). Owner: A3.
-# Format: devdocs/xeen/formats/QUESTS_FORMAT.md. XD-06's and X2's bits are the built maps'. Reward as the source:
+# Format: docs/xeen/formats/QUESTS_FORMAT.md. XD-06's and X2's bits are the built maps'. Reward as the source:
 # +5 Personality (permanent), with MM6-MM8-sized experience.
 id: Q-C12
 title: Mirabeth's Elixir

@@ -1,7 +1,7 @@
 # MM9 Wyrdes Morgan and Verdandi (`mm9_wyrde`, tiers wy_young / wy_mature) reduction: candidate c55 ready for review (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
-[REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (relaxed keep set, face exact;
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
+[REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (relaxed keep set, face exact;
 prio-3 unique, reduced on the user's "do all" of 2026-11-05), ledger row 10 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease
 `mm9reduce:wyrde` (owner wyrde-reduce-20261105); the creature's own `mm9:wyrde` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_wyrde.glb` (r16, sha256 f56f8f2407e6, = `../mm9_wyrde_claude/export/`), copied to `before/`

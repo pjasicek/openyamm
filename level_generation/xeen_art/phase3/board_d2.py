@@ -38,7 +38,7 @@ to Sandcaster climbs over it at <b>Ogre Pass</b> between Graalg's two timber for
 <b>Sprite Forest</b> runs to the world's rim: glowing caps, the <b>great tree of Bark</b> (DD-09) at its heart with
 Nibbler's hollow at its roots, Sharla's treehouse village beside it, troll country with three holes (DD-11A-C), and the
 Glimmerbrook falling off the edge into the stars. East of the spur, the <b>Southern Tower</b> (DD-06) stands in darker
-woods. Source: <code>devdocs/xeen/briefs/d2/L1/</code> (project, plan, sketch: Map Studio's schema,
+woods. Source: <code>docs/xeen/briefs/d2/L1/</code> (project, plan, sketch: Map Studio's schema,
 <code>oymap validate</code> and <code>oymap call check.validate</code> clean).</div>
 <div class="grid">
 <div>

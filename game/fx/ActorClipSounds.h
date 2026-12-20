@@ -18,7 +18,7 @@ struct ModelAsset;
 namespace OpenYAMM::Game
 {
 // Sounds keyed to the clips of an actor's 3D model (a world's models/actor_sounds.yml, next to its actors.yml). Might
-// and Magic IX keys every creature sound to an animation of its model (devdocs/mm9_rework/MM9_MONSTER_SOUNDS.md): the
+// and Magic IX keys every creature sound to an animation of its model (docs/mm9_rework/MM9_MONSTER_SOUNDS.md): the
 // attack grunt and weapon swish, the wince, the death scream and the body's fall, footsteps, wing flaps, idle chatter.
 // An event may also shake the camera (MM9's BigEQ, SmallEQ and SmallerEQ keys: a giant's step, a dragon landing).
 struct ActorClipSoundShake

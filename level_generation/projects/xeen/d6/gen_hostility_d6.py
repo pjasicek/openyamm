@@ -69,7 +69,7 @@ steps += [{'assert': {'actor_visible': {'actor_index': i, 'hidden': True}}} for 
 count(11104, True, lo=9)
 doc = {'id': 'xeen.d6.l4.hostility', 'title': 'D6 The Forbidden Zone: camps, lava dwellers, robots and Ambrose by state',
        'world': 'xeen', 'mode': 'faithful', 'steps': steps}
-with open(f'{R}/devdocs/xeen/briefs/d6/L4/playtest_hostility.yml', 'w') as f:
+with open(f'{R}/docs/xeen/briefs/d6/L4/playtest_hostility.yml', 'w') as f:
     f.write('# Hostility check of D6 (written by output/studio_cal/d6/tools/gen_hostility_d6.py).\n')
     yaml.safe_dump(doc, f, sort_keys=False, width=120)
 print('wrote playtest_hostility.yml', len(steps))

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// oymap host (devdocs/map_studio/PLAN.md section 8, S5_BROWSER_EDITOR.md 2.2): the MCP server and the browser
+// oymap host (docs/map_studio/PLAN.md section 8, S5_BROWSER_EDITOR.md 2.2): the MCP server and the browser
 // editor's local host over `oymap serve`.
 //   node src/host.mjs mcp    [options]   MCP over standard input and output (for Claude Code, Codex and others)
 //   node src/host.mjs studio [options]   the web app, its byte routes, the request list over WebSocket and the MCP
@@ -42,7 +42,7 @@ export function readOptions(argv) {
     game: path.join(repo, 'build/game/openyamm'),
     mount: path.join(repo, 'output/studio_host/mount'),
     port: 8765,
-    roots: ['devdocs/map_studio/briefs', 'devdocs/xeen/briefs', 'openyamm-studio/examples'].map((root) => path.join(repo, root)),
+    roots: ['docs/map_studio/briefs', 'docs/xeen/briefs', 'openyamm-studio/examples'].map((root) => path.join(repo, root)),
     web: path.join(studio, 'web/dist'),
     token: null,
     inbox: path.join(repo, 'pins_inbox'),

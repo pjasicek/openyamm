@@ -629,7 +629,7 @@ float updatePortraitHealthTrail(GameplayPortraitMeterState &meter, float health,
         * std::max(0.0f, 1.0f - (nowTicks - meter.damagedTicks) / 96.0f);
 }
 
-// The MM9 hirelings at the right screen edge (devdocs/mm9/MM9_HIRELINGS_PLAN.md phase 6; the study
+// The MM9 hirelings at the right screen edge (docs/mm9/MM9_HIRELINGS_PLAN.md phase 6; the study
 // level_generation/ui/mm9_hirelings_20261106, revision 2): the basebar's panel around one slot per hireling, each the
 // animated face in the party's ellipse and rim, the party's HP arc on the left (no mana), the aggro diamond with its
 // recovery ring and the personal-buff medallion; greyed while it cannot act (a dead hireling keeps its face), the

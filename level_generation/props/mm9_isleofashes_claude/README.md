@@ -1,7 +1,7 @@
 # MM9 Isle of Ashes props as 3D decorations (2026-10-29)
 
 The props of MM9's Isle of Ashes, converted from their original LithTech ABC models into OpenYAMM 3D decorations for
-the remade map ([MM9 rework plan](../../../devdocs/mm9_rework/PLAN.md), Geometry route step 3;
+the remade map ([MM9 rework plan](../../../docs/mm9_rework/PLAN.md), Geometry route step 3;
 [map project](../../projects/mm9r_isleofashes/README.md)). The terrain and the buildings are another session's work.
 No paid services: textures are the MM9 skins enlarged x4 with Lanczos (a stopgap: the Codex x4 pass replaces them; props built
 before 2026-10-30 used Real-ESRGAN), the flames the shared
@@ -15,7 +15,7 @@ CC0 Unity Labs flipbook (`../../decorations/mm6_dungeons_3d/textures/FLAMES.md`)
 - `non_props.json`: the objects that are not decorations here (chests, doors, destructible walls, effects, helpers).
 - `../../projects/mm9r_isleofashes/review/props_sheet.png`: contact sheet (LOD0 front, three-quarter, side,
   behind-above, below; LOD1 and LOD2 three-quarter; back faces culled as in the engine).
-- The decorations are MM9 world content (`../../../devdocs/WORLD_DECORATION_CONTRIBUTIONS.md`): rows 2001-2017 in
+- The decorations are MM9 world content (`../../../docs/WORLD_DECORATION_CONTRIBUTIONS.md`): rows 2001-2017 in
   `assets_dev/worlds/mm9/data_tables/decoration_data.txt` (decoration_list_id 2000-2016), sprites 24801-24817 in
   `worlds/mm9/rendering/sprite_frame_data_world_decorations.yml`, bindings in `worlds/mm9/models/decorations.yml`;
   `scripts/tables.py` prints new ones and `--apply` appends them.
@@ -141,7 +141,7 @@ objects on this map.
 
 Appending the rows to the engine table (674-690) would have broken Hesper's stage, which asserts that the engine
 table ends at 673. The rows are therefore MM9 world content in the world's own range 2001-2999
-(`../../../devdocs/WORLD_DECORATION_CONTRIBUTIONS.md`); the engine merges them after its rows while MM9 is the active
+(`../../../docs/WORLD_DECORATION_CONTRIBUTIONS.md`); the engine merges them after its rows while MM9 is the active
 world. `props.json` still carries the older provisional ids (`decoration_list_id`, from `placements.py`); the isle
 conversion resolves every prop by name from the merged table, so the map stores 2000-2016.
 

@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-// YAML a mod ships (devdocs/modding/SECURITY.md). yaml-cpp stops nesting at 500 levels itself, but an alias shares
+// YAML a mod ships (docs/modding/SECURITY.md). yaml-cpp stops nesting at 500 levels itself, but an alias shares
 // its node: a few kilobytes of anchors that alias anchors read as billions of nodes once a reader walks them (the
 // "billion laughs"). loadBoundedYaml refuses a document that expands past a budget no hand-written file reaches.
 namespace OpenYAMM::Engine

@@ -26,7 +26,7 @@
 #include <utility>
 #include <vector>
 
-// The engine review of the content mods (devdocs/plans/modding_finish/reviews_astra/review_1.md and review_4.md,
+// The engine review of the content mods (docs/plans/modding_finish/reviews_astra/review_1.md and review_4.md,
 // package EF-B): one regression case or more per finding.
 namespace
 {

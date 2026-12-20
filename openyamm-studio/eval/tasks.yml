@@ -1,4 +1,4 @@
-# Map Studio agent evaluation, version 1 (devdocs/map_studio/PLAN.md section 11, "Agent evaluation").
+# Map Studio agent evaluation, version 1 (docs/map_studio/PLAN.md section 11, "Agent evaluation").
 # Each task is given to a fresh agent that knows nothing of the studio and may use only the MCP tools (through an
 # MCP connection, or `node openyamm-studio/host/src/call.mjs`): no reading of the studio's sources, examples or
 # tests, of the game's Lua, or of other agents' work. `check` decides; the agent's own report does not.

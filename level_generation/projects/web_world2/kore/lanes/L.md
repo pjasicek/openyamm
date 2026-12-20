@@ -21,7 +21,7 @@ Kore's music, ambience and sounds, inside four splits of the ElevenLabs cap.
    (section 10); `baseline/combat/AMBUSH_TABLE.md`, `bosses.md`; `baseline/world/environment.md`.
 5. Tools: `tools/audio/README.md`; in `level_generation/sounds/`: `hh_vo/` (voice), `hh_map2/gen_jobs.py` (music,
    beds, creatures), `hh_h101/make.py` (music levels), `hh_sd/` (a sound timed to a clip).
-6. `hesper_hive/lanes/AU.md`, `V-AU.md`, `MU.md`, `SD.md`; `devdocs/AMBIENT_SOUNDS.md`; `hesper_hive/SPENDING.md`
+6. `hesper_hive/lanes/AU.md`, `V-AU.md`, `MU.md`, `SD.md`; `docs/AMBIENT_SOUNDS.md`; `hesper_hive/SPENDING.md`
    (rates); `hesper_hive/tests/vo_lantern_lines.yml`; `game/gameplay/VoiceLineQueue.h`; `lanes/W_INVENTORY.md` D, E.
 
 ## 3. What you own, and what you never touch

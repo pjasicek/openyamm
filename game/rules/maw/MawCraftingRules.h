@@ -11,7 +11,7 @@ namespace OpenYAMM::Game
 class MawRules;
 struct ItemDefinition;
 
-// MAW's crafting (devdocs/maw/CRAFTING.md §3-4, rulesets/maw/data/crafting.yml) with the Workbench's fixes
+// MAW's crafting (docs/maw/CRAFTING.md §3-4, rulesets/maw/data/crafting.yml) with the Workbench's fixes
 // (CRAFTING_BENCH_DESIGN.md §12): every random choice comes from the item's craft stream, so a preview is exact;
 // failures say why; levels are checked against the item's owner.
 class MawCraftingRules : public CraftingRules

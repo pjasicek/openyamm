@@ -21,7 +21,7 @@
 #include <vector>
 
 // Install, lifecycle, save and Mods page fixes of the content mods (package EF-A of
-// devdocs/plans/modding_finish/FINISH_PLAN.md, from the reviews in modding_finish/reviews_astra/): a restart after
+// docs/plans/modding_finish/FINISH_PLAN.md, from the reviews in modding_finish/reviews_astra/): a restart after
 // every replacement of a mod that is on (R1#1), the save writer held to the reader's limits (R1#2), every declared
 // file checked before an install publishes (R1#9), interrupted publications recovered (R1#10, R2#9, R5#3), install
 // messages that say the state a mod keeps (R2#8), listings in translation add-ons (R2#2, R4#4) and the Browse tab's

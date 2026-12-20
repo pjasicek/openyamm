@@ -2,21 +2,21 @@
 """Writes assets_dev/worlds/mm9/modifiers.yml: an `mm9_ai` profile for every MM9 monster row of the runtime tables,
 and the `skirmisher` modifier for every one whose MONSTERS.txt script builds on BaseMelee.inc.
 
-mm9_ai (devdocs/mm9_rework/monster_ai/PROFILE.md): the row's MM9 AI archetype, from its native class and its default
-script's include chain (devdocs/mm9_rework/monster_ai/MM9_AI_DATA_AND_SCRIPTS.md, MM9_AI_NATIVE_RE.md), its ranged
+mm9_ai (docs/mm9_rework/monster_ai/PROFILE.md): the row's MM9 AI archetype, from its native class and its default
+script's include chain (docs/mm9_rework/monster_ai/MM9_AI_DATA_AND_SCRIPTS.md, MM9_AI_NATIVE_RE.md), its ranged
 add-on, its reach, sweep, alert radius and speeds in our units (LithTech units x 2.56), its wince rule, whether it
 resurrects, and the per-family hooks of its script (read by the MM9 loops, MM9_MONSTER_AI_PLAN.md phases 2-4).
 
 relations.yml (phase 4b): MM9's one default-script faction, the town guards (PoliceMan.inc) against every AIBase row.
 
 skirmisher: MM9's BaseMelee AI keeps a monster moving while it attacks, runs strafe attacks and evades after a strike
-(devdocs/mm9_rework/MM9_ACTOR_ANIMATION_BLENDING_RE.md), with its Strafe Attack Pct and Evade Chance, and the length of
+(docs/mm9_rework/MM9_ACTOR_ANIMATION_BLENDING_RE.md), with its Strafe Attack Pct and Evade Chance, and the length of
 its model's Taunt clip when its actors.yml binding plays a `taunt` script clip.
 
-spell_conditions (devdocs/MONSTER_MODIFIERS.md): the condition each cast MM9 debuff leaves on a struck party member
-(devdocs/mm9_rework/MM9_SPELL_MAPPING.md).
+spell_conditions (docs/MONSTER_MODIFIERS.md): the condition each cast MM9 debuff leaves on a struck party member
+(docs/mm9_rework/MM9_SPELL_MAPPING.md).
 
-reposition (devdocs/MONSTER_MODIFIERS.md; an OpenYAMM addition, not MM9): the Evil Sorcerer rows (REPOSITION_ROWS) walk
+reposition (docs/MONSTER_MODIFIERS.md; an OpenYAMM addition, not MM9): the Evil Sorcerer rows (REPOSITION_ROWS) walk
 to see a target they lost and back off from a rush.
 
 Our runtime monster id is 9000 + the MM9 row number.
@@ -49,7 +49,7 @@ DEFAULT_STRAFE = 0.8
 DEFAULT_EVADE = 0.4
 
 # The rows whose native class is not AIBase (object.lto's ClassDefs: the C++ constructor each class id calls,
-# re_mm8/work/mm9_ai/class_ids.txt and devdocs/mm9_rework/monster_ai/MM9_AI_NATIVE_RE.md section 2; the class id is
+# docs/reverse_engineering/work/mm9_ai/class_ids.txt and docs/mm9_rework/monster_ai/MM9_AI_NATIVE_RE.md section 2; the class id is
 # the MONSTERS.txt row). AISwimFly flies or swims whatever the Fly column says; Lobber derives from it; NOEFly walks.
 AISWIMFLY_ROWS = frozenset({75, 76, 77, 87, 88, 89, 93, 94, 95, 138, 139, 140, 159, 160, 161, 162, 163, 164,
                             168, 169, 170, 177, 178, 227, 228, 229, 230})
@@ -61,7 +61,7 @@ LOBBER_POD_COOLDOWN = (5.0, 10.0)
 # Pods a Lobber launches in all (ruling Q1 of pin archive p11: MM9's script never waited, so its Lobbers lobbed without
 # end; the engine now runs the 5-10 s wait above and stops a Lobber after this many).
 LOBBER_POD_TOTAL = 10
-# Scripts whose rows are a boss (devdocs/mm9_rework/MM9_MONSTER_AI.md "What is genuinely per-monster").
+# Scripts whose rows are a boss (docs/mm9_rework/MM9_MONSTER_AI.md "What is genuinely per-monster").
 BOSS_SCRIPTS = frozenset({'dragon.scr', 'yanmirbase.scr'})
 # Scripts with no base loop that never move (the Magic Mine's script is missing from SCRIPTS.REZ; its velocities are 0).
 TURRET_SCRIPTS = frozenset({'lobber.scr', 'dragon.scr', 'magicmine.scr'})
@@ -77,7 +77,7 @@ DEATH_SPAWN_SCRIPTS = {'lesserdemon.scr': 242}              # LESSERDEMON.scr:18
 HANGING_SCRIPTS = frozenset({'flyingicky.scr'})
 AIRBORNE_ROWS = frozenset({87})
 # The guards' friends (PoliceMan.inc PoliceManInit: AddFriend Player, Cat, NPC, Animal, GuardBase; AddEnemy AIBase):
-# the rows whose native class derives from NPC, Animal or Cat (re_mm8/work/mm9_ai/class_ids.txt, actor_classes.txt);
+# the rows whose native class derives from NPC, Animal or Cat (docs/reverse_engineering/work/mm9_ai/class_ids.txt, actor_classes.txt);
 # the mice (299, 300) have no ClassDef and count as animals. GuardBase: the four Town Guard rows. Every other row's
 # class is an AIBase: a guard's enemy, and (IsFriend asks both sides) the guard is its enemy.
 GUARD_FRIEND_ROWS = frozenset(list(range(1, 75)) + [246, 247, 248, 249, 250, 251, 252, 254, 255, 256, 257, 258, 259,
@@ -87,7 +87,7 @@ GUARD_BASE_ROWS = frozenset({107, 108, 109, 110})
 # DRAGON.scr:1158 "Dragons hate everyone": AddEnemy AIBase, every AI class (the guards' friends too: NPC, Animal and Cat
 # derive from AIBase). The Dragon King's row (212).
 HATE_ALL_ROWS = frozenset({212})
-# The reposition modifier (an OpenYAMM addition, not MM9; devdocs/MONSTER_MODIFIERS.md, MM9_MONSTER_AI_PLAN.md
+# The reposition modifier (an OpenYAMM addition, not MM9; docs/MONSTER_MODIFIERS.md, MM9_MONSTER_AI_PLAN.md
 # "Repositioning casters"): the Evil Apprentice, Evil Sorcerer and Evil Grand Sorcerer (EvilSorcerer.scr, the ranged
 # holder rows) walk to see a target they lost and back off from a rush, with the modifier's defaults. Placements that
 # are holders by their own RangeAttackType 2 keep MM9's holder.
@@ -113,7 +113,7 @@ EVADE_SECONDS = {'lobberpod.scr': (1.8, 2.2)}
 RANGED_WEAPON_TYPES = frozenset({'bow', 'crossbow', 'throw', 'wand', 'staff', 'scroll'})
 ATTACH_PROP = re.compile(r'^\s*AttachProp\s+"?([^",\s]+)', re.IGNORECASE | re.MULTILINE)
 
-# Whether a script runs an AI loop (devdocs/mm9_rework/monster_ai/PROFILE.md "Placement scripts"). A base include only
+# Whether a script runs an AI loop (docs/mm9_rework/monster_ai/PROFILE.md "Placement scripts"). A base include only
 # brings the labels: the loop runs once a file of the script's own (the script or a hostility include, not the base
 # library that defines the init) calls its init (gosub or goto). A fight loop: BaseInit (BaseMelee.inc, the walkers'
 # BaseCrawl), BaseCrawlInit, BaseFlyInit, BaseSwimInit; a loop that only moves (townsfolk, animals, set pieces that
@@ -276,7 +276,7 @@ def float_or_zero(value: str) -> float:
 
 
 def missile_blast_items(row: list[str], blasts: dict[str, float]) -> list[str]:
-    """missile_blast (devdocs/MONSTER_MODIFIERS.md): the burst radius of the row's attack missiles, as the table
+    """missile_blast (docs/MONSTER_MODIFIERS.md): the burst radius of the row's attack missiles, as the table
     generator fills its Attack1 and Attack2 missiles (MM9_PROJECTILES_RE.md: every victim in the radius takes the
     attack whole; no falloff)."""
     if len(row) != tables.SOURCE_COLUMN_COUNT:
@@ -492,7 +492,7 @@ def mm9_ai_profile(row: list[str], header: dict[str, int], chain: frozenset, bod
 
 
 def hit_condition_items(row: list[str], header: dict[str, int], durations: dict[int, list[str]]) -> list[str]:
-    """spell_conditions (devdocs/MONSTER_MODIFIERS.md): the condition each cast MM9 debuff leaves (Curse: cursed, Dark
+    """spell_conditions (docs/MONSTER_MODIFIERS.md): the condition each cast MM9 debuff leaves (Curse: cursed, Dark
     Grasp: weak, Fear: afraid, Paralyze: paralyzed; MM9_SPELL_MAPPING.md), and how long it lasts: SPELL.txt's duration
     for the cast's mastery and skills (the cell's `Spell,Mastery,e1,e2`), in game minutes."""
     if len(row) != tables.SOURCE_COLUMN_COUNT:
@@ -696,17 +696,17 @@ def render(entries: list[tuple[int, list[str], str]]) -> str:
 
     lines = [
         '# Generated by tools/mm9_import_discovery/generate_mm9_monster_modifiers.py from MM9 MONSTERS.txt; do not edit.',
-        "# mm9_ai: the row's MM9 AI profile (devdocs/mm9_rework/monster_ai/PROFILE.md): archetype from its native",
+        "# mm9_ai: the row's MM9 AI profile (docs/mm9_rework/monster_ai/PROFILE.md): archetype from its native",
         '# class and default script, ranged add-on, reach, sweep, alert radius and speeds in our units (LithTech',
         '# x 2.56), wince rule, resurrecter, family hooks and the MM9 model clips the AI layers need (cower, raise_seconds,',
         '# resurrect_spell_seconds and its DoResurrection key).',
-        "# skirmisher: MM9's BaseMelee footwork (devdocs/mm9_rework/MM9_ACTOR_ANIMATION_BLENDING_RE.md) for every",
+        "# skirmisher: MM9's BaseMelee footwork (docs/mm9_rework/MM9_ACTOR_ANIMATION_BLENDING_RE.md) for every",
         '# monster whose MM9 script builds on BaseMelee.inc; chances from its Strafe Attack Pct and Evade Chance, the',
         "# taunt from its MM9 model's Taunt clip when its actors.yml binding plays a `taunt` script clip.",
         "# spell_conditions: the condition its cast MM9 debuff leaves (Curse cursed, Dark Grasp weak, Fear afraid,",
-        "# Paralyze paralyzed; devdocs/mm9_rework/MM9_SPELL_MAPPING.md).",
+        "# Paralyze paralyzed; docs/mm9_rework/MM9_SPELL_MAPPING.md).",
         "# reposition: an OpenYAMM addition (not MM9) for the Evil Sorcerer rows: they walk to see a target they lost",
-        "# and back off from a rush (devdocs/MONSTER_MODIFIERS.md).",
+        "# and back off from a rush (docs/MONSTER_MODIFIERS.md).",
         'schema: openyamm.monsterModifiers.v1',
         'monsters:',
     ]
@@ -732,7 +732,7 @@ def id_ranges(ids: list[int]) -> str:
 
 
 def render_relations(entries: list[tuple[int, list[str], str]]) -> str:
-    """worlds/mm9/relations.yml (devdocs/ENERGY_SHIELDS_AND_RELATIONS.md): MM9's default relation makes every monster
+    """worlds/mm9/relations.yml (docs/ENERGY_SHIELDS_AND_RELATIONS.md): MM9's default relation makes every monster
     a friend of every other (IsFriend 0x10018130: friendly unless one is the Player), which the engine table already
     gives rows outside it; the one faction a default script sets is the town guards' (PoliceMan.inc AddEnemy AIBase),
     so the guards and the AIBase rows are at war both ways. The Dragon King (Dragon.scr AddEnemy AIBase) hates the
@@ -744,7 +744,7 @@ def render_relations(entries: list[tuple[int, list[str], str]]) -> str:
     monsters = [i for i in ids if i - RUNTIME_ID_BASE not in GUARD_BASE_ROWS | GUARD_FRIEND_ROWS | HATE_ALL_ROWS]
     return '\n'.join([
         '# Generated by tools/mm9_import_discovery/generate_mm9_monster_modifiers.py from MM9 MONSTERS.txt and the',
-        "# native class table; do not edit. MM9's factions (devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md phase 4b): monsters",
+        "# native class table; do not edit. MM9's factions (docs/mm9_rework/MM9_MONSTER_AI_PLAN.md phase 4b): monsters",
         '# are friends of each other unless a script sets hate; the town guards (PoliceMan.inc) hate every AIBase class but',
         '# their friends (townsfolk, animals, cats, guards). Map scripts set the rest (evt.SetMonsterRelation).',
         'schema: openyamm.monsterRelations.v1',

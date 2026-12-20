@@ -36,7 +36,7 @@ struct MapWorldItemGrant
     uint32_t quantity = 1;
 };
 
-// A world item placed in a map by its scene (`world_items`, MM9's pickable props; devdocs/mm9_rework/PLACED_ITEMS_PLAN.md):
+// A world item placed in a map by its scene (`world_items`, MM9's pickable props; docs/mm9_rework/PLACED_ITEMS_PLAN.md):
 // picked up as any world item, then recorded as taken in the map state (MapDeltaData::takenWorldItems), its setQBits
 // set and its pickupEvent run. Shown only while the party has every requiredQBits and none of forbiddenQBits; taken
 // only while it has every pickupQBits (shown but refused before: no sparkle, a click does nothing).

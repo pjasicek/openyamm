@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Refreshes the example's own repository (github.com/pjasicek/openyamm-mod-bloodmoon-isle, a GitHub template) from
 # this folder, the example's source of truth, so that it shows exactly the layout of a modder's mod repository
-# (devdocs/modding/README.md, "The two repositories"):
+# (docs/modding/README.md, "The two repositories"):
 #   - AGENTS.md, CLAUDE.md, .gitignore, .gitattributes, pack.sh and bake.sh as `oymap mod new` writes them, pack.sh
 #     listing studio/isle and studio/house in build order (it cooks the mod's art and stages the mod first), bake.sh
 #     baking either (`bash bake.sh isle|house`; this folder's own bake.sh works only inside the core and is not

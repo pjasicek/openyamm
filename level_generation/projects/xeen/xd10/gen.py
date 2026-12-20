@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes XD-10 Cave of Illusion's project folders: `gen.py L1` writes devdocs/xeen/briefs/xd10/L1.
+"""Writes XD-10 Cave of Illusion's project folders: `gen.py L1` writes docs/xeen/briefs/xd10/L1.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act2_graphs/xd10.graph.yml and decider D-4), project.yml, diagram.txt.
+L1: plan.yml (the graph docs/xeen/mockups/act2_graphs/xd10.graph.yml and decider D-4), project.yml, diagram.txt.
 L2-L4 (positions, rooms.yml, objects/wiring) are the next steps (L4/NOTES.md, "Next steps").
 """
 import pathlib  # noqa: E402
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/xd10'
+BR = R / 'docs/xeen/briefs/xd10'
 
 
 class D(yaml.SafeDumper):
@@ -43,7 +43,7 @@ NOTES_PROJECT = (
     "Xeen design brief for a new map (no original): XD-10 Cave of Illusion, story step M12 (QUESTS.md; "
     "source/quests/m12.yml): a talking skull at the cave's bottom sells the Enchanted Key to the Tower of High Magic "
     "for gems. Size M (MAPS.md section 0): 20-45 sectors, 30-90 M units squared, 50 monsters at levels 18-28, party "
-    "17-19, treasure 3. Graph devdocs/xeen/mockups/act2_graphs/xd10.graph.yml with decider D-4's decisions "
+    "17-19, treasure 3. Graph docs/xeen/mockups/act2_graphs/xd10.graph.yml with decider D-4's decisions "
     "(mockups/act2_dungeon_decisions.md, which wins). Rows (A2): slot 1 Magic constructs (Xeen Construct: tier a "
     "Flying Feet 11600, tier b Guardian 11601), slot 2 Elemental golems (Xeen Elemental Golem: tier b Water Golem "
     "11591); every monster is placed (30 Flying Feet, 12 Guardians, 8 Water Golems, 33,424 kill XP, 8.36k per "
@@ -278,7 +278,7 @@ def plan(level):
             {'kind': 'once-per-character skull', 'count': 5},
         ],
         'totals': {'chests': 5, 'doors': 8, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act2_graphs/xd10.graph.yml; D-4 (mockups/act2_dungeon_decisions.md) wins where they differ: mirages as door faces opened by a click or a step, the drain as one water mover with stone sluice gates, Might 30 with potions, D-4's gem prices. Floors at 0, -640, -1280. Three connectors (the ice stair, the reservoir steps, the gallery stair) carry the stair links. All 50 monsters placed (exact counts); the reservoir's six start hidden under the water and show when the party first walks onto the drained bed.",
+        'notes': "Graph: docs/xeen/mockups/act2_graphs/xd10.graph.yml; D-4 (mockups/act2_dungeon_decisions.md) wins where they differ: mirages as door faces opened by a click or a step, the drain as one water mover with stone sluice gates, Might 30 with potions, D-4's gem prices. Floors at 0, -640, -1280. Three connectors (the ice stair, the reservoir steps, the gallery stair) carry the stair links. All 50 monsters placed (exact counts); the reservoir's six start hidden under the water and show when the party first walks onto the drained bed.",
     }
 
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes the planes' L1 briefs from planes_design.py and the measures of planes_render.py (A6's planes sub-agent,
-2026-11-21): devdocs/xeen/briefs/<key>/L1/{project,plan,atmosphere}.yml and NOTES.md, in the studio's schema as X9's
+2026-11-21): docs/xeen/briefs/<key>/L1/{project,plan,atmosphere}.yml and NOTES.md, in the studio's schema as X9's
 and P5's L1 (an open-air BLV region, spaces with `at` and `extent`, point positions in each point's notes).
 
     planes_brief.py p1 [p2 ...]          (run planes_render.py first: it writes planes/<key>/measure.json)
@@ -291,7 +291,7 @@ def project(pl, f):
         'qbits': {f'm38_{el}': D.SLEEPER_QBITS[el], test_qbit(d): D.TEST_QBITS[el]},
         'rules': {'no_fly': True, 'weather': 'none'},
         'notes': (f"{d['code']} {d['name']}, MU-3 plan for the phase 6 review (A6's planes sub-agent, 2026-11-21): an "
-                  f"open-air BLV region (devdocs/INDOOR_OPEN_SKY.md; X9's and P5's route), {d['form']}. Spaces are "
+                  f"open-air BLV region (docs/INDOOR_OPEN_SKY.md; X9's and P5's route), {d['form']}. Spaces are "
                   "plan spaces with `at` (map units, the middle) and `extent`. Drawings and board: "
                   "level_generation/xeen_art/phase6/planes/."),
     }
@@ -334,7 +334,7 @@ def notes(pl, f):
     L.append(f"# {d['code']} {d['name']}: L1 plan (MU-3, MU-4), approved with changes (D-58)\n")
     pair = next(k for k, v in D.PAIRS.items() if d['key'] in v)
     L.append(f"A6's planes sub-agent, 2026-11-21. A plan only: no geometry. Decider D-58 "
-             f"(`devdocs/xeen/briefs/d7/L1/D58_DECISION.md`) approved the board "
+             f"(`docs/xeen/briefs/d7/L1/D58_DECISION.md`) approved the board "
              f"(`level_generation/xeen_art/phase6/planes/board_{pair}.png`) with changes; the sixteenth session applied "
              "them to the design data and rewrote this folder (\"D-58 applied\" below). Where this plan and D-58 "
              "differ, D-58 wins.\n")
@@ -496,7 +496,7 @@ def notes(pl, f):
             L.append(q_block(q) + f"\n   - **Decided (D-58):** {D.COMMON_DECISIONS[q['id']]}")
         L.append('')
     else:
-        L.append("The common questions C1-C8 are in P1's NOTES (`devdocs/xeen/briefs/p1/L1/NOTES.md`); D-58 took "
+        L.append("The common questions C1-C8 are in P1's NOTES (`docs/xeen/briefs/p1/L1/NOTES.md`); D-58 took "
                  "the drawn default on each (C6 (b)).\n")
     L.append(f'{d["code"]}\'s own:\n')
     for q in d['questions']:
@@ -607,7 +607,7 @@ def main():
     for key in args.keys:
         pl = G.Plane(key)
         f = json.loads((MEASURES / key / 'measure.json').read_text())
-        brief = ROOT / 'devdocs/xeen/briefs' / key / 'L1'
+        brief = ROOT / 'docs/xeen/briefs' / key / 'L1'
         brief.mkdir(parents=True, exist_ok=True)
         dump(plan(pl, f), brief / 'plan.yml')
         dump(project(pl, f), brief / 'project.yml')

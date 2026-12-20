@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- The Endless Arena's waves (zzMaw_Arena.lua, MAPS_CONTENT.md §4.7). A level is three monster families; each comes in
 -- six waves, from many weak monsters to one C-tier boss, the next when the last is down or after a while. Corpses

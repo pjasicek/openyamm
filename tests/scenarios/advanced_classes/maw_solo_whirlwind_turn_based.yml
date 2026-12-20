@@ -1,4 +1,4 @@
-# The Barbarian's Whirlwind in turn-based combat (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's
+# The Barbarian's Whirlwind in turn-based combat (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's
 # solo page"): his battle orders cast it at a full bar with a monster in reach; it is one action, every spin lands at
 # once (one roll each on every monster around), he does not move, and the turn passes with his melee recovery.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_solo_whirlwind_turn_based.yml --scenario-no-color

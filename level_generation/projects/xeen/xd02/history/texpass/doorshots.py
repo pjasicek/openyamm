@@ -1,7 +1,7 @@
 # doorshots.py <scene.yml> <out_dir> <tour.yml>: two views of each door (both sides), and chests from above-front.
 import yaml, sys, math
 scene = yaml.safe_load(open(sys.argv[1]))
-ids = yaml.safe_load(open('devdocs/xeen/briefs/xd02/L4/ids.lock.yml'))
+ids = yaml.safe_load(open('docs/xeen/briefs/xd02/L4/ids.lock.yml'))
 names = {v: k for k, v in ids.get('doors', ids).items()} if isinstance(ids.get('doors'), dict) else {}
 def find(node):
     if isinstance(node, dict):

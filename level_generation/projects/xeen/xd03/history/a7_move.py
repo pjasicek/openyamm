@@ -4,7 +4,7 @@ _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[5])  # the repository 
 # Lane A7, "into the world" for XD-03 (2026-11-20): MM7 stand-in rows -> Xeen rows.
 import sys; sys.path.insert(0, _REPO_ROOT + '/output/studio_cal/a7')
 from movelib import *
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd03/L4'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd03/L4'
 o = open(L + '/objects.yml').read()
 for i in range(1, 6):
     o = set_monster(o, f'monster:barracks_{i}', 229, 11050)
@@ -45,7 +45,7 @@ p = sub1(r'\{monster: Troglodyte, ', '{monster: Xeen Mole, ', p)
 p = sub1(r'^  clan_king_key: 2108$', '  clan_king_key: 12021', p)
 p = sub1(r'^notes: .*$',
          'notes: "Xeen design brief, level L4: L3\'s plan redrawn with the studio\'s words of 2026-11-13, surfaces, objects '
-         'and wiring; a playable map (NOTES.md). Story step M3, second half (devdocs/xeen/QUESTS.md, A3\'s quests/m3.yml): '
+         'and wiring; a playable map (NOTES.md). Story step M3, second half (docs/xeen/QUESTS.md, A3\'s quests/m3.yml): '
          'kill the Clan King. World of Xeen since 2026-11-20 (lane A7): slot 1 Xeen Mad Dwarf (Mad Dwarf 11050 7, Clan '
          'Sergeant 11051 10, Clan Guard 11052 12; the spawn points fix the tier), slot 2 Xeen Spider (its spawn points at '
          'b, Cave Spider 11321 10; out of rest encounters, whose a and c tiers are under and over the band 6-12), slot 3 '

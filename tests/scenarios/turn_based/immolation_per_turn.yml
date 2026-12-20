@@ -6,7 +6,7 @@ tags: [turn_based, regression]
 steps:
   - note:
       text: >-
-        TB-12 in devdocs/TURN_BASED_COMBAT_AUDIT.md. The original burns the Immolation aura from the timed effects every
+        TB-12 in docs/TURN_BASED_COMBAT_AUDIT.md. The original burns the Immolation aura from the timed effects every
         five game minutes, and in turn-based play the clock advances only 213 ticks (0.832 game minutes) per completed
         turn, so the aura burns once every six or seven turns. OpenYAMM burned it every ten seconds of wall-clock time,
         also while a member chose an action, so a party could stand in a doorway and let the aura burn every monster in

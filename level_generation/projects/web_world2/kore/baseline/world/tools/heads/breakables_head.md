@@ -24,7 +24,7 @@ waits in them. The numbers are in `breakables.yml`; the tables below "Totals" ar
 
 ## K-12: what the engine and Map Studio do
 
-**Indoors** (`devdocs/INDOOR_DESTRUCTIBLES.md`, `openyamm-studio/README.md` "Destructibles"). A destructible is
+**Indoors** (`docs/INDOOR_DESTRUCTIBLES.md`, `openyamm-studio/README.md` "Destructibles"). A destructible is
 declared in `objects.yml` `of` a platform, a level, a wall panel, a plate, a floor or ceiling region, a door or a
 decoration, with `hp`, `material`, `on_destroyed`, `on_damaged`, `trigger_only`, `title`. Hesper uses all of it:
 `{id: destructible:b2, of: platform:b2, hp: 400, material: stone, on_destroyed: evt:b2_fell}` (D09's crumbling
@@ -129,7 +129,7 @@ ceiling, 768 to 1,280 (492). No room was made smaller to fit one.
 
 ## K-13: swimming and diving
 
-The rules are the engine's (`game/indoor/IndoorWater.h`; `devdocs/INDOOR_OPEN_SKY.md`, "Swimming"):
+The rules are the engine's (`game/indoor/IndoorWater.h`; `docs/INDOOR_OPEN_SKY.md`, "Swimming"):
 
 | Rule | Number |
 | --- | --- |

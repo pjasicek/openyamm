@@ -138,7 +138,7 @@ no jump input); the gaps (beam to next pole about 136 LT) are within a running j
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_traininghall.yml`: 64 samples,
 3 bounces, **direct 0.9, bounce 6, ambient 0.6, sky_scale 0.4**, `dirlights: true` (16 DirLights), `max_lighting: 1`
@@ -171,7 +171,7 @@ Per zone (`hue_zones.py`, `../mm9r_common/hue_vs_lightmaps.py`, `work/hue.txt`),
 | lower cross corridor | 0.95 | 0.67 / 0.69 |
 | caves | 0.91 | 1.11 / 1.09 |
 
-No real MM9 screenshot of this map exists (`devdocs/mm9_rework/overnight/real_mm9/`). Screen means against the "MM9
+No real MM9 screenshot of this map exists (`docs/mm9_rework/overnight/real_mm9/`). Screen means against the "MM9
 original" capture (information only, `work/brightness_v02.txt`, 37 views, centre crop): capture 47.5, native unbaked
 50.9, **native baked 42.0 (x0.88)**; the capture is the old import in our outdoor renderer, brighter and greyer than MM9.
 Views under x0.8 of the capture: r03 roof hole (0.63, looking down into the dark lobby), c04 east stair (0.78),
@@ -248,7 +248,7 @@ seam of the cave floor's triangles: it is placed 8 LT east, on the floor.
   DirLights under it are raised over it for the bake.
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): the lobby pool (`BlueWater1`: 0.5 x Ocean4.spr (no alpha) = 0.5, `lqoc4o50`)
+  docs/INDOOR_TRANSLUCENT_FACES.md)): the lobby pool (`BlueWater1`: 0.5 x Ocean4.spr (no alpha) = 0.5, `lqoc4o50`)
   and the pole room (`BlueWater0`: 0.9 x Ocean.spr = 0.9, `lqw123o90`, coloured as MM9's Ocean.spr rather than
   water123, which MM9 never draws there: the volume is invisible) are see-through. Sheet
   `review/liquid/see_through.jpg`.

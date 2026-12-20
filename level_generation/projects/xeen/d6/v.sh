@@ -4,7 +4,7 @@
 set -e
 cd "$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"
 O=openyamm-studio/build-xeen/oymap
-B=devdocs/xeen/briefs/d6
+B=docs/xeen/briefs/d6
 P=$B/L4
 C=output/studio_cal/d6
 mkdir -p $C/run

@@ -1,4 +1,4 @@
-# A Summoner's walking pet when the party crosses deep water (devdocs/plans/summoner_implementation/PHASE_FLYING.md,
+# A Summoner's walking pet when the party crosses deep water (docs/plans/summoner_implementation/PHASE_FLYING.md,
 # CLASSES.md "Flying and water"): on New Sorpigal's island the party flies west over the river that cuts the west of the
 # island off (about 800 wide, its land bridge 10,000 to the south), the walking Beast waits on the east bank while the
 # party is over the water and catches up once it lands across (no way round within 4 s); Water Walk counts as flying:

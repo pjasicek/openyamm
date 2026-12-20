@@ -242,7 +242,7 @@ w('')
 
 w('## 7. The Lantern: character notes for writers')
 w('')
-w('**What it is now** (the only current design; `devdocs/hesper/README.md:21`, the concept page '
+w('**What it is now** (the only current design; `docs/hesper/README.md:21`, the concept page '
   '`concept/site/index.html` "Follower · the Lantern", `concept/README.md:5`):')
 w('')
 w('- An **Ancient seeker AI**, seen as a small drone of cold blue light: the only cool colour on the planet. The '
@@ -278,7 +278,7 @@ w('- Hesper\'s hive shows Ancient machinery taken over by the Kreegans (the Dere
   'eating", Ancient armoury and blasters, the relay pylons, the Archive\'s Ancient grafts).')
 w('')
 w('**Not current**: `design/kreegan_world/STORY.md` and the rest of `LORE.md` ("Ours") are the dropped Landfall '
-  'campaign (`devdocs/hesper/README.md` "What was dropped"): the Pilot, Aster, the Voice, the Hesperians, the '
+  'campaign (`docs/hesper/README.md` "What was dropped"): the Pilot, Aster, the Voice, the Hesperians, the '
   'Undervault and towns do not exist in this Hesper and the Lantern must not mention them. `MAP1_PLAN.md` and '
   '`MAP2_PLAN.md` say nothing about the Lantern\'s character. Retired names to avoid: Cinder Reach (now Kreegfall, '
   'H-45); relics and the Pyre Crown (H-102); implant masteries and the Lantern as a teacher (H-91).')

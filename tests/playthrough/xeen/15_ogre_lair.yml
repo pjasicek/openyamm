@@ -4,7 +4,7 @@
 # bone den, the feast cave, the bar lifted from inside, the quarry, the boulder chute, the Chieftain and his throwers
 # on the ledge, the rack tipped, the lair broken from the Chieftain's seat, out by the gate. Nystor pays 1,500 gold.
 # Outdoors the party is placed (PLAYBOOK §2). Route: tests/scenarios/xeen/side_quests/q-c23_ogre_boulders.yml
-# (devdocs/xeen/briefs/xd27/L4/playtest.yml). Quest logic: source/quests/q-c23.yml.
+# (docs/xeen/briefs/xd27/L4/playtest.yml). Quest logic: source/quests/q-c23.yml.
 #   python3 tests/playthrough/xeen/run.py 15
 id: xeen.playthrough.15_ogre_lair
 title: "Xeen playthrough 15: by coach to Rivercity; the Ogre Lair broken for Captain Nystor"

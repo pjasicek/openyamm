@@ -93,7 +93,7 @@ public:
 
     bool initialize(const Engine::AssetFileSystem &assets, std::vector<WaterSurfaceGeometry> geometry,
         std::span<const std::vector<uint8_t>> coverageMasks = {}, bool indoor = false);
-    // The map's scene fog (devdocs/INDOOR_FOG.md), before an indoor initialize; a map without it never calls this.
+    // The map's scene fog (docs/INDOOR_FOG.md), before an indoor initialize; a map without it never calls this.
     void setIndoorFog(const IndoorFog &fog);
     bool updateGeometry(std::vector<WaterSurfaceGeometry> geometry, bool buildings = false);
     void shutdown();

@@ -168,7 +168,7 @@ def build(pair):
                  '&rarr; the return dais to D7; the way up at the arrival is always open. 27 placed in 10 groups of 2-3 '
                  'plus the test\'s 3; the source\'s nine hazard squares; small M by floor. Plans drawn on the proposed '
                  'defaults of the open questions. Briefs: '
-                 + ', '.join(f'<code>devdocs/xeen/briefs/{k}/L1/</code>' for k in keys)
+                 + ', '.join(f'<code>docs/xeen/briefs/{k}/L1/</code>' for k in keys)
                  + ' (oymap fmt, fmt --check, validate: clean).'
                  + '</div>')
     parts.append(LEGEND)

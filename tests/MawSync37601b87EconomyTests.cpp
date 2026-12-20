@@ -32,7 +32,7 @@
 
 using namespace OpenYAMM::Game;
 
-// The economy, progression and item rows of the MAW 37601b87 sync (devdocs/maw/UPSTREAM_SYNC_37601b87.md: E1-E3,
+// The economy, progression and item rows of the MAW 37601b87 sync (docs/maw/UPSTREAM_SYNC_37601b87.md: E1-E3,
 // P1, P2, P4, C6, I3, I4, I6, I7).
 namespace
 {

@@ -19,7 +19,7 @@ class Party;
 class RandomStream;
 enum class CombatDamageType;
 
-// Doomfall's boss affixes (devdocs/hotn/MUTATORS.md), which Standard's bosses roll; MAW's bosses roll MawBossAffix.
+// Doomfall's boss affixes (docs/hotn/MUTATORS.md), which Standard's bosses roll; MAW's bosses roll MawBossAffix.
 // Both are stored in ActorRulesetFacts::bossAffix and saved, so the two ranges never meet and no value changes.
 enum class DoomfallAffix : uint8_t
 {

@@ -54,7 +54,7 @@ struct CaveShapeTargets
 
 CaveShapeTargets caveShapeTargets();
 
-// The comparison metrics of devdocs/map_studio/CALIBRATION.md, computed the same way for an original map and for a
+// The comparison metrics of docs/map_studio/CALIBRATION.md, computed the same way for an original map and for a
 // build: structure, scale, mechanisms, density, palette and play. Written as one JSON object of numbers and short
 // lists; a calibration round compares two of them.
 void writeMetricsJson(const LoadedMap &map, const MetricsOptions &options, JsonWriter &writer);

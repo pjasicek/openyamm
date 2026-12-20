@@ -5,7 +5,7 @@
 # handle_found); again: "Rubble, and nothing green in it." Overland to D1: Vespar: Emerald handle (done: the handle
 # for the Sandcaster Pass 12335 and Vespar's Staff 12528, 5,000 XP each), and again. Overland to D3: the south gate
 # now swings open and the party walks in. Outdoors the party is placed (tests/playthrough/PLAYBOOK.md section 2).
-# Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (Vespar's House), devdocs/xeen/briefs/d3/L4/playtest.yml (the south
+# Routes: docs/xeen/briefs/d1/L4/playtest.yml (Vespar's House), docs/xeen/briefs/d3/L4/playtest.yml (the south
 # gate 188, the ruin 135). Quest logic: source/quests/q-d8.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d8_vespars_staff.yml --scenario-no-color
 id: xeen.side_quests.q-d8

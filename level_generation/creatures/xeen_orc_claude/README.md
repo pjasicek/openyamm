@@ -1,6 +1,6 @@
 # Xeen Orc (Orcs A-C, Drum-Master, Orc warband A-D, Shaalth), 2026-12-01
 
-N2 of [MODEL_REMAKE_PLAN.md](../../../devdocs/xeen/MODEL_REMAKE_PLAN.md), agent `xn-orc`. Clouds of Xeen image 6 (the Orc:
+N2 of [MODEL_REMAKE_PLAN.md](../../../docs/xeen/MODEL_REMAKE_PLAN.md), agent `xn-orc`. Clouds of Xeen image 6 (the Orc:
 squat, pig-snouted, steel skullcap, teal leotard, slouched boots, spear and round shield); Darkside images 40 (Orc Guard:
 dark skin, brown leather, sword) and 43 (Orc Shaman: horned skull helm, blue robe and gloves, crystal staff) set the
 tiers. One body replaces both goblin bodies these families had (`xeen_m246` and, for the shaman, `xeen_gob2` skin

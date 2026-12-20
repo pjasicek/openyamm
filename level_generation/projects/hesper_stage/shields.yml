@@ -1,5 +1,5 @@
 # Hesper's energy shields (design/kreegan_world/COMBAT.md, "Shields: batter them down first"), staged by stage.py as
-# the world's worlds/hesper/shields.yml (engine: devdocs/ENERGY_SHIELDS_AND_RELATIONS.md). stage.py adds `monsters`:
+# the world's worlds/hesper/shields.yml (engine: docs/ENERGY_SHIELDS_AND_RELATIONS.md). stage.py adds `monsters`:
 # one entry per staged monster (monsters.yml) from the design's draft table design/kreegan_world/data/monster_hesper.txt
 # (shield, shield_grade, shield_regen_delay_s). A monster with grade None gets an empty entry: no shield, but its body
 # is exposed (energy weapons x exposed_energy_multiplier), as every Hesper monster's is.

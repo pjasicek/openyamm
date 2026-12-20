@@ -1,6 +1,6 @@
 # MM9 Nosferatu (`mm9_nosferatu.glb`) triangle reduction, 2026-11-04
 
-Batch row 37 of the MM9 reduction ([brief](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md),
+Batch row 37 of the MM9 reduction ([brief](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md),
 [ledger](../REDUCTION_LEDGER.md)), prio 1 monster (47 placed on 17 maps). No-retexture branch of the
 [retopology playbook](../RETOPOLOGY_PLAYBOOK.md): textures, tiers, variants, clips, skin, sockets and nodes are the installed
 file's bytes (`scripts/same_clips.py`); only geometry changes. No credits. Lease `mm9reduce:nosferatu`

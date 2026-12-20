@@ -31,7 +31,7 @@ struct SkillTooltipText
 };
 
 // A character's attack, damage, armour class and resistance as rules that compute them from items and skills
-// themselves see them (MAW's itemStats, devdocs/maw/COMBAT_SPEC.md §3). Attacks and damage are final; the armour class
+// themselves see them (MAW's itemStats, docs/maw/COMBAT_SPEC.md §3). Attacks and damage are final; the armour class
 // is the items' and skills' part (buffs and enchantments add theirs); resistances add to the items'.
 struct CharacterCombatRows
 {
@@ -88,7 +88,7 @@ struct SkillRaiseCost
     std::vector<std::string> sharedWith;
 };
 
-// How skills are raised and taught (devdocs/maw/HANDOFF.md §3.5): the point cost of a raise, masteries granted without
+// How skills are raised and taught (docs/maw/HANDOFF.md §3.5): the point cost of a raise, masteries granted without
 // a teacher, and a teacher's requirement and price. This class is the Standard MMMerge rules; a ruleset that handles
 // skills differently derives from it.
 class SkillRules
@@ -148,7 +148,7 @@ public:
         int standardCost) const;
 
     // The highest mastery the character may reach in the skill, given its class's cap. Standard: the class cap. MAW's
-    // solo run: Lone Discipline lifts Bodybuilding (devdocs/solo_action/TALENT_TREE_V2_BUILD.md).
+    // solo run: Lone Discipline lifts Bodybuilding (docs/solo_action/TALENT_TREE_V2_BUILD.md).
     virtual SkillMastery masteryCap(const Character &character, const std::string &canonicalSkill, SkillMastery classCap) const;
     // The same for what a promotion can reach, given the highest promoted class's cap (the skill popup's
     // "after a promotion"). Standard: that cap.

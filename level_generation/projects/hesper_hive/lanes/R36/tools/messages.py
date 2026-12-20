@@ -29,7 +29,7 @@ def add(key, title, body):
 add('engine', "Engine fixes from Xeen's fifth pin archive: walkers round decorations and wall fixtures, water "
     "reflections by height, the HUD item under the pointer, a world's house rules; MAW's free saves and Spirit Lash",
     '''\
-The engine side of a player's fifth pin archive (devdocs/xeen/reviews/PLAYER_FEEDBACK_20261127.md, F78-F86, decisions
+The engine side of a player's fifth pin archive (docs/xeen/reviews/PLAYER_FEEDBACK_20261127.md, F78-F86, decisions
 D-201-D-213). Shared gameplay code: every world gets these.
 - D-208 (indoor): an actor whose slide along a wall is held by a decoration or a sprite object at the wall (a torch,
   a sconce) steps round it at its own damped speed (IndoorMovementController::roundColliderDetour); before, a Water
@@ -50,7 +50,7 @@ D-201-D-213). Shared gameplay code: every world gets these.
 - D3 p12: a world may contribute house_rules rows (GameDataLoader::appendWorldHouseRuleRows, append mode in its
   declared id range; MergedHouseRuleTable::appendWorldRows skips '#' rows and finds the header wherever it is);
   MergedBaseTablesTests.
-- MAW (devdocs/maw/DEVIATIONS.md 206, 207): saving is free on a map with no monster that counts for its clear, slain
+- MAW (docs/maw/DEVIATIONS.md 206, 207): saving is free on a map with no monster that counts for its clear, slain
   or alive (MonsterRules::saveFoodCost takes nothingToClear; Xeen's indoor towns charged food for ever); Master
   Spirit Lash reaches 1152, half again the base 768 (384 made it shorter than Expert). Scenarios
   dd25_save_free_in_town, dd06_spirit_lash_reach.
@@ -73,7 +73,7 @@ add('coop', "Co-op: monsters hold their target, the quest pouch no longer double
     "broken walls and hidden faces reach guests, guests' recovery and solo HUD",
     '''\
 Seven reports of two MM9 co-op players (Discord, 2026-11-27), each reproduced as a two-game scenario on the kind of
-map they play and fixed, then an independent review of the fixes (devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md CO-192 to
+map they play and fixed, then an independent review of the fixes (docs/plans/MULTIPLAYER_OPEN_ITEMS.md CO-192 to
 CO-222). Co-op ProtocolVersion 24.
 - CO-192: a monster hurt by two players keeps the player it fights until another hits it from much nearer or holds
   it long enough (monsterTargetCandidates, actorPartyTarget, monsterBlowTakesHold, MonsterHoldBreakDistance); before,
@@ -109,7 +109,7 @@ add('maw-mm9', "MAW: MM9's artifact, relic and set weapons get MAW damage and ke
     '''\
 Discord, 2026-11-27: under MAW Black's Heart hit for 1 and Everstrike loosed no arrow. MAW takes a weapon's damage
 only from a base or an artifact row, and MM9's artifact, relic and set weapons had neither (decided by a design
-decider session, devdocs/maw/MM9_BALANCE_DESIGN.md section 7):
+decider session, docs/maw/MM9_BALANCE_DESIGN.md section 7):
 - the 24 artifacts and relics (10175-10199) are world artifact rows in worlds/mm9/item_bases.yml (drop 0, weapon
   base, rung 6, the item's dice, strength 1.10 or 1.15 for relics), the set weapons 10219, 10224, 10229 and 10234
   rows at rung 3.5, and the Wooden Sword a base;
@@ -160,7 +160,7 @@ MM6:
 add('studio', "Map Studio: covered contact faces of solid blocks are not built, door leaves inside their frames, "
     "Yes/No question buttons, bridge kerb ends, buttress fronts, scatter clear of clicked decorations",
     '''\
-Map Studio work of Xeen's fifth pin archive (devdocs/xeen/DECISIONS.md D-208-D-213, F83, RQ-2, RQ-3, P7). Every world's
+Map Studio work of Xeen's fifth pin archive (docs/xeen/DECISIONS.md D-208-D-213, F83, RQ-2, RQ-3, P7). Every world's
 map changes at its next build.
 - D-213: faces of solid blocks covered by another block's face are not built (core/ContactFaces, dropCoveredContactFaces
   at the end of lowering; contactFaces and contactFaceArea in the build result and the audit; Coplanar's projection
@@ -181,7 +181,7 @@ add('mm9-hall', "MM9 Training Hall: the pole room's beams push the party into th
 Discord, 2026-11-27: the Training Hall's traps stopped on the player instead of pushing. The converter gave every
 sliding MM9 door `bodies: hold`; the three Pushers now say `bodies: push` (mm9r_traininghall/overrides.yml, a rule's
 `bodies` in mm9r_common/dungeon/movers.py). traininghall.scene.yml rebuilt by its converter, its lightmap transfer
-again (traininghall.lighting). devdocs/agents/MM9_GENERATED_MAP_FILES.md: install built files by rename (hard links)
+again (traininghall.lighting). docs/agents/MM9_GENERATED_MAP_FILES.md: install built files by rename (hard links)
 and re-transfer a lit map's lighting after a scene change. Scenario tests/scenarios/mm9/traininghall_pushers_push.yml.
 
 Changelog:
@@ -214,7 +214,7 @@ Changelog: none
 add('xeen-tools', "Xeen tools: door, face, stair, prompt, click, cliff and town-fit checks in regressions.sh; "
     "the mermaid and bronze Gorgon projects; texture classes of the doors",
     '''\
-The checks and generators of Xeen's fifth pin archive (devdocs/xeen/ORCHESTRATOR_SESSION4.md):
+The checks and generators of Xeen's fifth pin archive (docs/xeen/ORCHESTRATOR_SESSION4.md):
 - tools/xeen/regressions.sh runs the round's scenarios and new gates: heaps.py --check, check_empty_prompts,
   check_door_leaves, check_faces --indoor with per-map counts, check_deco_facing, check_pale_floors, check_stairs,
   deco_figures, door_check's new rules, town_fit_check (on_snow, in_building, ramp, trench, foot_gap,
@@ -232,7 +232,7 @@ Changelog: none
 add('xeen-world', "Xeen: a player's fifth pin archive (F78-F86): every outdoor map and 59 dungeons rebuilt, single "
     "doors on town houses, the mermaid statue, bronze Gorgons, mirrors that say their state",
     '''\
-A player's fifth pin archive (62 pins on the Darkside, devdocs/xeen/reviews/PLAYER_FEEDBACK_20261127.md): 59 resolved,
+A player's fifth pin archive (62 pins on the Darkside, docs/xeen/reviews/PLAYER_FEEDBACK_20261127.md): 59 resolved,
 DD-09 p1/p3/p4 answered (decisions D-201-D-213).
 - Maps rebuilt, installed and re-baked on the new Map Studio: every outdoor map (D1-D6, X1-X5, X7; D7 and P2-P4
   open-air) and 59 dungeons (DD-02-DD-26, FD-01-FD-04, P1, XD-01-XD-16, XD-18-XD-27): door leaves inside their frames,
@@ -244,7 +244,7 @@ DD-09 p1/p3/p4 answered (decisions D-201-D-213).
 - D-207: Sandcaster's mirror says each state (asleep with Ellinger's hint, awake and alone, travel).
 - D3 p12: the stalls sell what their names say (world.yml house_rules, data_tables/house_rules.txt).
 - MAW: Leafpoint lets MAW's Shaman and Sekhem count for the Light path (Xeen.PromotionQualifiers;
-  devdocs/maw/XEEN_SUPPORT.md; scenario maw_shaman_leafpoint).
+  docs/maw/XEEN_SUPPORT.md; scenario maw_shaman_leafpoint).
 - NPC texts, quest hooks and the Lua of D3, D5-D7, DD-01, DD-09, DD-19 and others; terrain weights of D1-D4 and D6;
   MAW's pack reserve of DD-21. Android cooks of the two new models' textures.
 - Scenarios: d2_great_tree_roots_walk, d3_stalls_sell_their_names, d5_d6_pin_clicks, darlene_sells_water_walk,
@@ -261,7 +261,7 @@ MAW:
 
 add('xeen-docs', "Xeen records: the fifth pin archive's reviews, decisions D-201-D-213, lane notes and briefs",
     '''\
-devdocs/xeen: STATUS.md, DECISIONS.md (D-201-D-213), ORCHESTRATOR_SESSION4.md (the round), the player feedback and
+docs/xeen: STATUS.md, DECISIONS.md (D-201-D-213), ORCHESTRATOR_SESSION4.md (the round), the player feedback and
 decider briefs and decisions in reviews/ (D201_D207, D203 with its panel, D208, D209_D210, D211_D212, D213), lanes
 A1, A5-A8 and S, formats TEXTURE_FIT and TOWNS_FORMAT, and every rebuilt map's brief (L3 sketches and wiring, L4
 playtests and review notes).

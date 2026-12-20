@@ -6,7 +6,7 @@
 the generic story runtime (`story.lua`, the generated `Isle.*` tables, the compiled RUDE hooks) is gone, so
 `convert.py` exits at its start. The notes below describe the pilot as it was.
 
-The pipeline pilot of the [MM9 rework](../../../devdocs/mm9_rework/README.md): MM9's Isle of Ashes converted from its
+The pipeline pilot of the [MM9 rework](../../../docs/mm9_rework/README.md): MM9's Isle of Ashes converted from its
 original DAT world into a native ODM. Built into the isolated review root `output/mm9_rework/assets_dev`
 ([`../mm9r_common/review_root.py`](../mm9r_common/review_root.py)); `assets_dev` is not written.
 
@@ -70,7 +70,7 @@ weights with `tools/terrain_materials.py weights --assets`.
   Trail walk (`make_trail_walk.py`): Yrsa's hut up the valley and round the north-east mountain, 31 of 32 segments
   pass; the last clips a steep cell's corner and passes walked round it. Terrain only.
 - Party: the review copy of `worlds/mm9/world.yml` drops MM9's `partyMovement` (eye 152), so the engine defaults
-  apply (eye 176, radius 37, height 192): see the [checks](../../../devdocs/mm9_rework/CHECKS.md).
+  apply (eye 176, radius 37, height 192): see the [checks](../../../docs/mm9_rework/CHECKS.md).
 
 ## Status (2026-10-29)
 
@@ -96,7 +96,7 @@ had terrain through its floor). Floors MM9 buries are left alone.
 
 Doors (2026-10-29): the bunker's pair (BunkerDoor1/2, DAT 498/499) and Yrsa's hut door (RotatingDoor8, DAT 769) are
 BModels of their own (faces kept, not merged) and rotating-door mechanisms on the classic scene
-([classic mechanisms](../../../devdocs/mm9/MM9_ODM_BMODEL_WORLD_GOAL.md#mechanisms-on-classic-odm-scenes)), with MM9's
+([classic mechanisms](../../../docs/mm9/MM9_ODM_BMODEL_WORLD_GOAL.md#mechanisms-on-classic-odm-scenes)), with MM9's
 pivots, angles, times and sounds from the old scene moved into this frame (`story.py` `mechanisms()`). The bunker
 stays locked without the Turret Key (`DoorLock.scr 568 1`, below); the hut door toggles (MM9 closes it again after 5 s:
 not reproduced). The light bake treats doors as closed.

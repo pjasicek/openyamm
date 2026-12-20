@@ -1,7 +1,7 @@
 # Xeen promotion playthrough 25, block C (tier 2, Dark): T2-CLAN The Clan's Return (XD-22's cellar), Initiate -> Ninja.
 # From 21 (X5 at Kai Wu's Monastery; Q-C4 done: the clan master dead, the clan's survivors back in the pagoda's cellar
 # under Shinobu). The pagoda's north door (X5 event 61) into XD-22; the entry hall, the shrine hall, the open hatch and
-# down the cellar ladder (A7's playtest, devdocs/xeen/briefs/xd22/L4/playtest.yml). Shinobu (actor 24): The clan with
+# down the cellar ladder (A7's playtest, docs/xeen/briefs/xd22/L4/playtest.yml). Shinobu (actor 24): The clan with
 # nobody of the clan's way: her killers' line. One member is given the Initiate class by a logged test setup
 # (SetPlayerClass, as the class table: the party has no Monk): The clan says not yet (the gate is the Queen's castle
 # rising, m20.started, D-12.2). The gate is Act IV's main story on the Darkside (main 57, Megan's key) and this block

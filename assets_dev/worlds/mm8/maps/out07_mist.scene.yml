@@ -2,7 +2,7 @@ format_version: 1
 kind: "outdoor_scene_overlay"
 source:
   geometry_file: "out07.odm"
-# Murmurwoods: a soft green forest haze on its three ground heights (devdocs/MIST.md).
+# Murmurwoods: a soft green forest haze on its three ground heights (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [150, 172, 150]

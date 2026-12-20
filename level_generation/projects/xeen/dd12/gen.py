@@ -1,4 +1,4 @@
-"""DD-12 Dungeon of Lost Souls: writes the Map Studio briefs L1 to L4 (devdocs/xeen/briefs/dd12/L*) from one place.
+"""DD-12 Dungeon of Lost Souls: writes the Map Studio briefs L1 to L4 (docs/xeen/briefs/dd12/L*) from one place.
 
 gen.py [L1 L2 L3 L4]   (default: all four). Lane A8 (agent:xeen-a8-dd12), phase 4, decider D-42.
 Plan frame: x east, y north, z 0 on L1's floor (the ruined tower's base). Five floors going down 640 apart (L1 0,
@@ -21,7 +21,7 @@ import sys
 import yaml
 
 R = _REPO_ROOT
-OUT = R + '/devdocs/xeen/briefs/dd12'
+OUT = R + '/docs/xeen/briefs/dd12'
 
 
 class Flow(list):
@@ -1383,7 +1383,7 @@ PROJECT = {
     'items': ITEMS,
     'notes': "Xeen design brief, DD-12 Dungeon of Lost Souls (D4's Isle of Lost Souls; Story M24 The Songbird of "
              "Serenity, Q-D25 The Minotaur's Labyrinth), class M, built from the MU-6 graph "
-             "(devdocs/xeen/mockups/act4_graphs/dd12.graph.yml) with decider D-42 (mockups/act4_a8_decisions.md), "
+             "(docs/xeen/mockups/act4_graphs/dd12.graph.yml) with decider D-42 (mockups/act4_a8_decisions.md), "
              "which wins. Party 37-39; 45 placed monsters of the minotaur family (D-42 (1)): 11090 Minotaur 38 (30), "
              "11091 Gorgon 45 (12), 11092 Minotaur Lord 55 (3). Kill XP 95,145 for the party, 23.79k per member. "
              "Rest encounters 10 % from the minotaurs only (D-42). Treasure 4 (the Reserve's hoard 5), music 20. "

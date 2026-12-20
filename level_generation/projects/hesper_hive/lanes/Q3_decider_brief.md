@@ -51,7 +51,7 @@ Read:
 Decide:
 - whether to profile and fix now or after the release;
 - what to measure (perf, the worker spin, per-system timings) and on what quiet-machine setup (memory note "Shared
-  build measurements", `tools/PERF_PROFILING.md`, `devdocs/agents/GAME_RUNS.md`);
+  build measurements", `tools/PERF_PROFILING.md`, `docs/agents/GAME_RUNS.md`);
 - which optimizations to make: skipping pathfinding for Stationary, idle or far actors; a worker idle policy
   (sleep, not spin); others you find;
 - how to verify no AI behaviour changes, MM6-MM8 included.

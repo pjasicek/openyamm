@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dungeon.source import ROOT, Project  # noqa: E402
 
 # From the surface pose (the eye point 1 over the surface, the feet 134 under it) the surface jump (704 up, gravity
-# 1280) lifts the feet about 193: 59 over the surface (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md §2).
+# 1280) lifts the feet about 193: 59 over the surface (docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md §2).
 SURFACE_JUMP_REACH = 59.0
 REACH = 40.0                # a floor this far past a volume's outline is beside it (about a party radius)
 

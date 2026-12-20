@@ -50,7 +50,7 @@ rows = ['%d\t0\t%s\t9104\t-\t%s' % (h['id'], TYPE[h['kind']], h['name']) for h i
 with open(os.path.join(out, 'worlds/xeen/data_tables/house_data.txt'), 'w', encoding='latin-1') as f:
     f.write(text.rstrip('\n') + '\n' + '\n'.join(rows) + '\n')
 # X6's map_stats row as project.yml says it (A2 writes the real one: map_rows.yml D3 has no slots yet)
-pr = yaml.safe_load(open(os.path.join(ROOT, 'devdocs/xeen/briefs/x6/L4/project.yml')))
+pr = yaml.safe_load(open(os.path.join(ROOT, 'docs/xeen/briefs/x6/L4/project.yml')))
 m, sl = pr['map_stats'], pr['map_stats']['slots']
 ROW = '\t'.join(str(v) for v in [
     m['id'], pr['name'], 'xeen_x6.odm', 0, 0, m['treasure_level'], m['refill_days'], 0, 0, m['lock_difficulty'],

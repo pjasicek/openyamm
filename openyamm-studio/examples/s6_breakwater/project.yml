@@ -11,4 +11,4 @@ map_stats:
   reference: 6d01.blv
   encounter_chance: 0
   treasure_level: 1
-notes: "S6's test map (devdocs/map_studio/S6_PLAN.md): a barricade of boards across the store's doorway and a barrel that break, a pool to swim in with a ladder out, and a short cinematic on arrival. Plain on purpose."
+notes: "S6's test map (docs/map_studio/S6_PLAN.md): a barricade of boards across the store's doorway and a barrel that break, a pool to swim in with a ladder out, and a short cinematic on arrival. Plain on purpose."

@@ -1,6 +1,6 @@
 # MM8 (Jadame) survey: Arcane guild in Ravenshore, Arcane teachers, MM9 elemental teachers
 
-Surveyed 2026-12-07 for [the spellbook expansion study, section 9](../../../../../devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md).
+Surveyed 2026-12-07 for [the spellbook expansion study, section 9](../../../../../docs/plans/SPELLBOOK_EXPANSION_STUDY.md).
 Read-only on game assets. Data: [sites.yml](sites.yml). Pictures: [pictures/](pictures/). Scripts that produced the
 numbers are in `work/` (`sites.py` site search and plan, `guild_faces.py`, `teachers.py`, `houses.py`, `doors.py`,
 `tour.yml`/`tour2.yml` captures); they read `oymap export` JSON of the maps (`work/<map>.json`, regenerate with
@@ -116,7 +116,7 @@ are MMMerge's Enroth (MM6) teachers, in houses 1227, 1228, 1473 on maps 146-151 
 ## MM9 elemental teachers
 
 MM9 has one "Elemental" skill; OpenYAMM splits it, so its trainers teach Fire, Air, Water and Earth each as its own
-lesson ([MM9 RUDE/SCR integration, Skills And Mastery](../../../../../devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md)).
+lesson ([MM9 RUDE/SCR integration, Skills And Mastery](../../../../../docs/mm9/MM9_RUDE_SCR_INTEGRATION.md)).
 
 | NPC | RUDE id | Map | Position | Masteries | Rows (`skill_trainers.txt`) | Actor |
 |---|---|---|---|---|---|---|

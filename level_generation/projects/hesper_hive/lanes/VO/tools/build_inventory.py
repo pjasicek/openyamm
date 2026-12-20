@@ -596,7 +596,7 @@ FINDINGS = [
 ]
 
 LORE = {
-    'current_design': ['devdocs/hesper/README.md:21 ("One guide. The Lantern, an Ancient seeker AI, joins as a '
+    'current_design': ['docs/hesper/README.md:21 ("One guide. The Lantern, an Ancient seeker AI, joins as a '
                        'follower and issues Directives")',
                        'level_generation/projects/hesper_hive/concept/site/index.html (card "Follower · the Lantern")',
                        'level_generation/projects/hesper_hive/concept/README.md:5',

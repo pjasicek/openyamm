@@ -160,10 +160,10 @@ struct Character
     std::array<std::string, ExtraQuickSpellSlotCount> extraQuickSpellNames;
     // The potion radial's six slots (QuickItemSlots): a kind of potion or scroll each.
     std::array<QuickItemSlot, QuickItemSlotCount> quickItemSlots = {};
-    // The solo run's action bar (devdocs/solo_action/HUD.md): spells, potion or scroll kinds, the weapon attack, later
+    // The solo run's action bar (docs/solo_action/HUD.md): spells, potion or scroll kinds, the weapon attack, later
     // special skills. Saved; party games keep it empty and never read it.
     std::array<ActionBarSlot, ActionBarSlotCount> actionBar = {};
-    // The special skills (talents) learned in a MAW solo run, by talent id: their ranks (devdocs/solo_action/TALENTS.md).
+    // The special skills (talents) learned in a MAW solo run, by talent id: their ranks (docs/solo_action/TALENTS.md).
     // Saved; empty in every other game. Two bytes: Conditioning has no last rank.
     std::unordered_map<std::string, uint16_t> talentRanks;
     // Their cooldowns and timed effects. Not saved.
@@ -354,7 +354,7 @@ struct Character
 };
 
 // A new solo run's first action bar: the weapon attack on 1, then the spells the character knows in book order on
-// 2-0 (devdocs/solo_action/HUD.md). Slots already set stay.
+// 2-0 (docs/solo_action/HUD.md). Slots already set stay.
 void prefillSoloActionBar(Character &member);
 class Party;
 // The skill a new solo run's character starts with (the user, 2026-11-19), where its ruleset lets its class learn it
@@ -505,7 +505,7 @@ struct CharacterBuffState
     }
 };
 
-// An MM9 hireling with the party (devdocs/mm9/MM9_HIRELINGS_PLAN.md). Kept apart from Party::members(), so MM6-MM8
+// An MM9 hireling with the party (docs/mm9/MM9_HIRELINGS_PLAN.md). Kept apart from Party::members(), so MM6-MM8
 // code never sees hirelings; the systems that include them opt in.
 struct Mm9PartyHireling
 {
@@ -732,7 +732,7 @@ public:
     // speed-ups.
     float movementMultiplier() const;
     const GameRules &rules() const;
-    // The session's playthrough statistics (devdocs/PLAYTHROUGH_STATISTICS_PLAN.md). A copy of the party does not
+    // The session's playthrough statistics (docs/PLAYTHROUGH_STATISTICS_PLAN.md). A copy of the party does not
     // carry it, so trial copies never record; assigning another party's state keeps this party's binding.
     void setStatistics(PlaythroughStatistics *pStatistics);
     PlaythroughStatistics *statistics() const;
@@ -928,7 +928,7 @@ public:
     // What the hirelings along give (mm9PartyHirelingPassives): +20 % found gold (Edina), +10 % experience
     // (Cleirach), identify and repair that never fail, skill bonuses for the members who have the skill.
     Mm9HirelingPassives mm9HirelingPassives() const;
-    // Combatants (MM9 hirelings, devdocs/mm9/MM9_HIRELINGS_PLAN.md phases 3-5): the members (0 .. memberCount() - 1),
+    // Combatants (MM9 hirelings, docs/mm9/MM9_HIRELINGS_PLAN.md phases 3-5): the members (0 .. memberCount() - 1),
     // then the hirelings in hiring order. Without hirelings (every MM6-MM8 party) they are exactly the members. The
     // damage, condition, heal, buff and recovery calls below take combatant indices; member() and members() stay the
     // player characters only.
@@ -948,7 +948,7 @@ public:
     // The combatants who take turns and act (0 .. actingCombatantCount() - 1): every combatant, or only the members in
     // a solo run, whose MM9 hirelings come along but never act (setSoloRun).
     size_t actingCombatantCount() const;
-    // A solo run (RulesetOptions::soloRun, devdocs/solo_action/README.md), set by the session like the rules: a party
+    // A solo run (RulesetOptions::soloRun, docs/solo_action/README.md), set by the session like the rules: a party
     // of one that nobody joins, with hirelings who take no combat actions. Not saved.
     void setSoloRun(bool soloRun);
     bool soloRun() const;
@@ -959,7 +959,7 @@ public:
     // A hireling's recovery after its attack or spell: the row's recovery_seconds less what haste takes off a
     // member's attack (attackRecoveryReductionTicks), at least a melee blow's minimum.
     static float hirelingRecoverySeconds(const Character &hireling, float rowRecoverySeconds);
-    // MM9's formation (world.yml formations; devdocs/mm9/MM9_HIRELINGS.md section 10). Each member and hireling has a
+    // MM9's formation (world.yml formations; docs/mm9/MM9_HIRELINGS.md section 10). Each member and hireling has a
     // cell 0-8; new ones take the lowest free cell. With formation targeting on (the MM9 world), a monster's blow picks
     // its victim by rank: front 70 %, middle 20 %, rear 10 %, then a cell of that rank. Off (MM6-MM8), monsters choose
     // among the members as before and the cells are unused.

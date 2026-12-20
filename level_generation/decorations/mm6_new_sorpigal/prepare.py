@@ -13,7 +13,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-sys.path.insert(0, str(REPO / 'util'))
+sys.path.insert(0, str(REPO / 'tools/mm_export'))
 from map_export import parse_odm_file
 
 

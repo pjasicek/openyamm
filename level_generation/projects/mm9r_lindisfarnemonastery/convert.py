@@ -80,7 +80,7 @@ BODIES = {"models\\monk.abc": (11, 36), "models\\peasantmale.abc": (12, 34)}
 THJORAD_MARKERS = {"ThjoradMonk1": "Thjorad3", "ThjoradMonk2": "Thjorad2", "ThjoradMonk3": "Thjorad1",
                    "ThjoradMonk4": "Thjorad0"}                             # ThjoradMonk.scr ScriptParams p1
 # The clip a monk loops whenever it stands (scene mm9_ai.idle_clip), never fidgeting: MM9's LoopAnim holds its animator
-# in the script state, whose think has no fidget (devdocs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md section 2.1).
+# in the script state, whose think has no fidget (docs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md section 2.1).
 # MonkGuardBasic.scr by its type p0: the prayer (0) waits between walks in a looped stand (BaseWanderStart:
 # LoopAnim sPauseName), the hoe (1) and broom (2) monks hoe and sweep at each stop (BaseWanderStopTick), the hammer (3)
 # and wash (4) monks stay at their work (StartWork); a chatting monk (-1) loops nothing and fidgets. ThjoradMonk.scr

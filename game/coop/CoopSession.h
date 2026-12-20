@@ -40,7 +40,7 @@ class GameApplication;
 class GameSession;
 struct HeldSkinRules;
 
-// A co-op session between games (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The replica as built").
+// A co-op session between games (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The replica as built").
 // One game hosts: it runs the world for everyone, takes each other game's character as a guest player
 // (GameSession::GuestPlayer) and sends every guest's game what it needs to show the world. A game that joined is a
 // replica (GameSession::coopReplica): it loads the map from the state the host sends, shows what the host tells it
@@ -317,7 +317,7 @@ public:
 
 private:
     // False with the reason while a content mod (mod.yml format 2) is on: co-op does not yet carry their bindings and
-    // fingerprints (devdocs/plans/MODDING_IMPLEMENTATION.md, release criteria), so it is refused, not risked.
+    // fingerprints (docs/plans/MODDING_IMPLEMENTATION.md, release criteria), so it is refused, not risked.
     bool contentModsAllowCoop(std::string &error) const;
 
     enum class Role : uint8_t

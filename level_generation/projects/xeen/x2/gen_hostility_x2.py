@@ -17,5 +17,5 @@ spec['pair'] = [11130, 11060, 11531, 11640]
 text = ns['scenario']('x2', spec)
 text = text.replace('world: mm7', 'world: xeen').replace('written by output/studio_cal/hostility/gen_hostility_tests.py',
                                                          'written by output/studio_cal/x2/tools/gen_hostility_x2.py')
-open(f'{R}/devdocs/xeen/briefs/x2/L4/playtest_hostility.yml', 'w').write(text)
+open(f'{R}/docs/xeen/briefs/x2/L4/playtest_hostility.yml', 'w').write(text)
 print('wrote playtest_hostility.yml')

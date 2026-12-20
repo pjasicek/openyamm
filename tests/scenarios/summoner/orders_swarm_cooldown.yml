@@ -1,4 +1,4 @@
-# A Summoning spell with a cooldown in the battle orders (devdocs/BATTLE_ORDERS.md; the shared fix of the advanced
+# A Summoning spell with a cooldown in the battle orders (docs/BATTLE_ORDERS.md; the shared fix of the advanced
 # classes' phase 3): Conjure Swarm above a damage spell casts the swarm once, then, while it cools down, the order is
 # passed over and Attack casts the damage spell below it instead of failing on the cooldown.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/orders_swarm_cooldown.yml --scenario-no-color

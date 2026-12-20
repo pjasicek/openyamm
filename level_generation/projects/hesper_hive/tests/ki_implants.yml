@@ -1,5 +1,5 @@
 # KI2 update (H-91): no masteries (Implants 1 opens every socket, the Lantern teaches nothing, no evt.MasteryRequiredLevel); 11404 is the Mana Gland (max SP share) instead of the Rage Gland (Might).
-# Lane KI: Implants on Hesper (devdocs/hesper/IMPLANTS_SPEC.md 8): the Archive of the Eaten teaches the skill and hands
+# Lane KI: Implants on Hesper (docs/hesper/IMPLANTS_SPEC.md 8): the Archive of the Eaten teaches the skill and hands
 # out the first four implants; a member without the skill has every socket closed, a wrong socket refuses; a fitted
 # implant's per-level share follows the skill; it all survives a save and load.
 id: hesper.ki_implants

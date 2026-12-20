@@ -457,7 +457,7 @@ struct LoweredEvent
     std::vector<int> hookActors;
 };
 
-// A ladder of objects.yml `ladders`: the scene's climbable strip (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
+// A ladder of objects.yml `ladders`: the scene's climbable strip (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
 struct LoweredLadder
 {
     std::string name;
@@ -472,7 +472,7 @@ struct LoweredLadder
     bool grabInAir = false;
 };
 
-// A light of objects.yml with `pulse`: the scene's pulsing light (devdocs/INDOOR_PULSING_LIGHTS.md) instead of a
+// A light of objects.yml with `pulse`: the scene's pulsing light (docs/INDOOR_PULSING_LIGHTS.md) instead of a
 // light record of the map.
 struct LoweredPulsingLight
 {
@@ -485,7 +485,7 @@ struct LoweredPulsingLight
     bool startOn = true;
 };
 
-// A sound of objects.yml `sounds`: the scene's placed ambient sound (devdocs/AMBIENT_SOUNDS.md).
+// A sound of objects.yml `sounds`: the scene's placed ambient sound (docs/AMBIENT_SOUNDS.md).
 // The sound names a placed sound may give for a world (the game's audio folders of the world and the engine, in the
 // asset root and the mount; lower case, with and without `.wav`); empty when none is there.
 std::set<std::string> knownWorldSoundNames(

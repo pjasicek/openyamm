@@ -1,5 +1,5 @@
 # X3 Lifeforce Lagoon: Nightshadow, Ebenezer's camp, the Newcastle site and the lagoon (Act II). Owner: A4.
-# Format: devdocs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
+# Format: docs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
 # Built (A5, installed 2026-11-20): the doors are the ones the L4 sketch draws (briefs/x3/L4/sketch.yml); NPC topics in
 # source/npcs/x3.yml (A3).
 #

@@ -37,7 +37,7 @@ command to retry just those entries without repeating the successful maps.
   Fixed sun direction; daytime intensity fades at night. Local torch/spell lights remain additive.
 - Runtime sun/sky RGB and strength multipliers in `[video]` settings, with the selected sky preset and live
   `config get|set` console access. Both surfaces and sprite probes use the same factors without rebaking.
-  See the [tavern handoff](../../../docs/TAVERN_LIGHTING_MATCH_IMPLEMENTATION.md) for usage and limits.
+  See the [tavern handoff](../../../docs/local/TAVERN_LIGHTING_MATCH_IMPLEMENTATION.md) for usage and limits.
 - ClassicOdm static building batches preserve lightmap UVs and split by material **and atlas page**.
   Animated textures and event face overrides still use the existing resolution path.
 - Cached actor probe interpolation with geometry visibility checks. Grass receives terrain illumination.

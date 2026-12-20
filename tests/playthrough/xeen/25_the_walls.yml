@@ -2,7 +2,7 @@
 # road and over its edge into Burlock Savannah; the castle walked to Emerson (Walls with five Megacredits: M9 walls;
 # Keep: M11 started); out by the castle door, over X4's south edge into Lifeforce Lagoon;
 # Ebenezer at the site (Workers: the Stone of a Thousand Terrors), a night's rest and food; Mirabeth on her rock
-# (Elixir: Q-C12 done, +5 Personality). Outdoors the party is placed. Routes: devdocs/xeen/briefs/x2/L4/playtest.yml
+# (Elixir: Q-C12 done, +5 Personality). Outdoors the party is placed. Routes: docs/xeen/briefs/x2/L4/playtest.yml
 # (the edges), x4/L4/playtest.yml (the south edge), xd07/L4/playtest.yml. Quest logic: source/quests/m9.yml, m11.yml, q-c12.yml.
 #   python3 tests/playthrough/xeen/run.py 25
 id: xeen.playthrough.25_the_walls

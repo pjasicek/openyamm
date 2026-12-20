@@ -32,7 +32,7 @@ per-tier colour ramps from the MM7 palettes, separate 1K head set) and
 The three Fighter families probably share a body under different armour: build the first fully, then reuse your own rig, skeleton and clip set for the next ones where the native frames allow it, with a separate mesh and texture set per family. Bows, swords and other held weapons are separate attachment GLBs.
 
 Finish one model completely (all clips, gates, textures, LODs, exports, viewer check) before starting the next. Before
-any paid Meshy animation, check the animation library first (`anim_library/README.md`) and ingest every paid result.
+any paid Meshy animation, check the animation library first (`level_generation/creatures/ANIM_LIBRARY.md`) and ingest every paid result.
 
 ## Do not install: keep everything in the projects
 

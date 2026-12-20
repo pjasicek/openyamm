@@ -31,7 +31,7 @@ subprocess.run([str(ROOT / 'build/tools/mm9_compile_indoor_source'), str(SOURCE 
                 str(SOURCE / 'hes_undervault.faces.yml')], check=True)
 metadata = json.loads((SOURCE / 'hes_undervault.geometry.yml').read_text())
 semantic = json.loads((SOURCE / 'hes_undervault.semantic.json').read_text())
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_blv_file  # noqa: E402
 native = parse_blv_file(RUNTIME / MAP)['payload']
 bound = {f['face_param']['cog_triggered'] for f in native['faces'] if f['face_param']['cog_triggered']}

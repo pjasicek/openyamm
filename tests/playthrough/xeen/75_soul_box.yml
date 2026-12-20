@@ -5,7 +5,7 @@
 # the fall onto D6's entrance:d7_fall before the Necropolis' gate, the way down a player takes (the boats only sail
 # up). D6: Corak's hatch on the crust into DD-16, the powered pod to the bridge; Corak: Soul Box (he hides in it: the
 # Soul Box with Corak 12364, M32 done 111640, 4,000 each, he leaves the pod); out by the hatch to D6's crust.
-# Routes: devdocs/xeen/briefs/d7/L4 (rooms.yml's vault, playtest_fall_ab12.yml), segment 71 (DD-16).
+# Routes: docs/xeen/briefs/d7/L4 (rooms.yml's vault, playtest_fall_ab12.yml), segment 71 (DD-16).
 # Quest logic: source/quests/m31.yml, m32.yml.
 #   python3 tests/playthrough/xeen/run.py 75
 id: xeen.playthrough.75_soul_box

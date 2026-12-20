@@ -3,7 +3,7 @@
 # Usage: TESTS="playtest playtest_hostility" N=4 four.sh
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; L=$R/devdocs/xeen/briefs/xd25/L4; ROOT=${ROOT:-$R/output/studio_cal/xd25/root}
+R=$OYR; L=$R/docs/xeen/briefs/xd25/L4; ROOT=${ROOT:-$R/output/studio_cal/xd25/root}
 N=${N:-4}; OUT=$R/output/studio_cal/xd25/run; BIN=$R/build-xeen/game/openyamm; TESTS=${TESTS:-playtest}
 mkdir -p $OUT; cd $OUT
 for n in $(seq 1 $N); do for t in $TESTS; do

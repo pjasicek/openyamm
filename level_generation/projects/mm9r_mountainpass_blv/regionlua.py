@@ -1,7 +1,7 @@
 """
 Mountain Pass map Lua: its scripted objects as native handlers, each citing its .scr (mm9/extracted/SCRIPTS/SCRIPTS;
 behaviour spec: work/scr_spec.md). Loaded by ../mm9r_common/outdoor_blv.py `map_script` after the shared doors, chests
-and ForadWorld.scr (devdocs/mm9_rework/REGIONS_FINISH.md step 2).
+and ForadWorld.scr (docs/mm9_rework/REGIONS_FINISH.md step 2).
 
 - Crossing the pass (MountainPass.scr on the ScriptObject "Mountain"): Trigger0 near the Thjorgard end and Trigger1
   near the Thronheim end each send "Use" once (then switch themselves off); the second one counted rewards the

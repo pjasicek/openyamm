@@ -6,7 +6,7 @@ party-inventory screens stay as they are; only the view opened by Buy Standard /
 **Status 2026-11-05: the user chose A, the ledger; it is implemented natively** for every MM9 vendor (vendors.txt
 `buy_view` `Ledger`), and since 2026-11-06 a restock is MM9's 15 rolls per range in one merchant list behind a single
 Buy, instead of Standard and Special pages padded to shelf sizes. See "Buy view: the ledger" in
-[MM9_VENDOR_SHOP_INTEGRATION_GOAL.md](../../../devdocs/mm9/MM9_VENDOR_SHOP_INTEGRATION_GOAL.md). The other views
+[MM9_VENDOR_SHOP_INTEGRATION_GOAL.md](../../../docs/mm9/MM9_VENDOR_SHOP_INTEGRATION_GOAL.md). The other views
 remain here as the record of the comparison.
 
 Open [index.html](index.html) (or the published artifact). Regenerate its data and assets with

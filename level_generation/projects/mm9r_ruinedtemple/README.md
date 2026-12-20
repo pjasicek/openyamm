@@ -120,7 +120,7 @@ All of MM9's Trigger volumes are boxes polled four times a second (any part of t
 ## Camera shake (2026-11-06)
 
 MM9's EarthQuake and dust objects as `evt.CameraShake` and an `mm9:smoke` puff in the handlers of what sets them off
-(`convert.py` `effects_lua`, the rule of devdocs/mm9_rework/MM9_CUTSCENES.md section 5: intensity
+(`convert.py` `effects_lua`, the rule of docs/mm9_rework/MM9_CUTSCENES.md section 5: intensity
 min(ShakeAmount, 12) / 12, seconds QuakeDuration + min(ShakeAmount, 12) / DecayRate, felt within OuterRadius of the
 object; InnerDamage is 0 everywhere). No cinematic: the temple has no camera.
 
@@ -138,7 +138,7 @@ writes the installed Lua with these changes into the scratch root `output/mm9_re
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `../mm9r_common/dungeon/lighting.py` bakes `ruinedtemple.lighting` / `.bake.json` from the 65 BLV lights and the 2 over the
 cap (profile `tools/lighting/baked_indoors/profiles/mm9_ruinedtemple.yml`: 64 samples, 3 bounces, **direct 5.0, bounce 3,
@@ -146,7 +146,7 @@ ambient 0.55, sky 1.2**, `max_lighting` 1; emitters: the sky faces and the skyli
 page, 2 543 charts, about 2 minutes of Cycles. `stale_bakes.py --check` does not list the map.
 
 **Reference: MM9's DAT lightmaps (the user's decision, 2026-10-30), for brightness and hue, dark rooms staying dark.**
-MM9 draws walls as texture x lightmap x1 (`devdocs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`). The old-import capture is not a
+MM9 draws walls as texture x lightmap x1 (`docs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`). The old-import capture is not a
 brightness reference (on Verhoffin Ruins it measured 94 where real MM9 shows 62); no real MM9 shot of this map exists.
 Per zone (`hue_zones.py`, `../mm9r_common/hue_vs_lightmaps.py` -> `work/hue.txt`, `tools/lightmap_ratio.py` ->
 `work/lightmap_ratio.txt`): texel luminance ours / MM9, and B/R, G/R MM9 / ours:
@@ -214,7 +214,7 @@ prop crop luma as a ratio of the old-import capture, which draws props nearly un
 | podium box | 0.58 | 0.79 | 0.55 | **0.57** |
 | sarcophagus (crypt lid, a mover face) | 0.88 | **0.59** | 0.88 | **0.86** |
 
-Kept: **`map: {model_lighting: {light_scale: 4.0}}`** (devdocs/INDOOR_MODEL_LIGHTING.md; scene only, the BLV and bake are
+Kept: **`map: {model_lighting: {light_scale: 4.0}}`** (docs/INDOOR_MODEL_LIGHTING.md; scene only, the BLV and bake are
 unchanged by it): world ambient 50 / 50 / 70 (the DAT's `AmbientLight`) + ModelAdd 30 + the BLV lights. Sector minimum
 light 31 lifts the props as much but darkens the vertex-lit movers (the crypt lid 0.88 -> 0.59), so the old path stays
 off. `light_scale` 4: MM9 lights models at full colour without BrightScale, while the BLV colours carry BrightScale and

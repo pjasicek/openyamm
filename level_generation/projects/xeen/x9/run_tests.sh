@@ -3,7 +3,7 @@
 # ASSETS: the asset root (absolute; default assets_dev); TESTS: the list.
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/x9; L=$R/devdocs/xeen/briefs/x9/L4
+R=$OYR; X=$R/output/studio_cal/x9; L=$R/docs/xeen/briefs/x9/L4
 N=${N:-1}; TESTS=${TESTS:-"playtest_fall_south playtest_fall_chain playtest_fall_xeendom playtest_hostility playtest_castle_gone playtest_dragon_clouds playtest_tonic playtest"}
 ASSETS=${ASSETS:-$R/assets_dev}
 S=$(date +%H%M%S); mkdir -p $X/xrun/run_$S; cd $X/xrun/run_$S

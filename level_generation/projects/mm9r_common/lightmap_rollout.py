@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Review captures and sheets of the MM9 lightmap transfer rollout (devdocs/mm9_rework/MM9_LIGHTMAP_TRANSFER.md, "Rollout").
+Review captures and sheets of the MM9 lightmap transfer rollout (docs/mm9_rework/MM9_LIGHTMAP_TRANSFER.md, "Rollout").
 
     python3 level_generation/projects/mm9r_common/lightmap_rollout.py capture <stem> before|transfer [--kind real|review]
     python3 level_generation/projects/mm9r_common/lightmap_rollout.py sheet <stem>

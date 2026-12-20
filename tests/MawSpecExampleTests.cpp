@@ -20,7 +20,7 @@
 
 using namespace OpenYAMM::Game;
 
-// The worked examples of devdocs/maw/COMBAT_SPEC.md §11 and CRAFTING.md §6.1 through the rules' real code: the
+// The worked examples of docs/maw/COMBAT_SPEC.md §11 and CRAFTING.md §6.1 through the rules' real code: the
 // character sheet, the spell, enchantment and aura paths and the kill drops (MawCombatFormulaTests.cpp checks the
 // formulas alone).
 namespace

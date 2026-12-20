@@ -11,8 +11,8 @@
 # (entrance:d7_roof; m33.roof_arrival with the Soul Box). DD-17's roof hatch (event 47, q-d26.alamar_hatch) now opens
 # from below: the entrance window, OK, back on the roof (entrance:dd17_roof). A reload keeps the Megadragon
 # hidden.
-# Routes: tests/scenarios/xeen/hooks_d7.yml (the roost, the hatch, the hoard), devdocs/xeen/briefs/d7/L4/
-# playtest_megadragon.yml, devdocs/xeen/briefs/dd17/L4/playtest_hatch.yml. Quest logic: source/quests/q-d26.yml
+# Routes: tests/scenarios/xeen/hooks_d7.yml (the roost, the hatch, the hoard), docs/xeen/briefs/d7/L4/
+# playtest_megadragon.yml, docs/xeen/briefs/dd17/L4/playtest_hatch.yml. Quest logic: source/quests/q-d26.yml
 # (m33.yml for the roof arrival).
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d26_megadragon.yml --scenario-no-color
 id: xeen.side_quests.q-d26

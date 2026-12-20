@@ -20,7 +20,7 @@ So the installed model is preset `waterfall_xd17`: a **cascade** that slides dow
   900 to 1,400 below the lip, and every strand runs into the pool.
 - Two spray veils sit 40 and 80 off the rock. A foam ring and two mist cones stand at the foot, on the pool.
 - `scripts/fit_xd17.py` places the model as the game will. It triangulates `room:valley`'s floor points from
-  `devdocs/xeen/briefs/xd17/L4/rooms.yml` and lifts every core and veil vertex that sits within 16 / 34 / 56 of the
+  `docs/xeen/briefs/xd17/L4/rooms.yml` and lifts every core and veil vertex that sits within 16 / 34 / 56 of the
   rock (413 of 1,323 core vertices, at most 121). The pool's ellipse is left out, because the water goes under it.
 - Then it moves the origin to the foot point.
 

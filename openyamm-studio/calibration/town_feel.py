@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Town feel: the figures of devdocs/map_studio/TOWN_FEEL.md measured on any outdoor map, each printed against the
+"""Town feel: the figures of docs/map_studio/TOWN_FEEL.md measured on any outdoor map, each printed against the
 range of the shipped MM6-MM8 towns and flagged when outside it.
 
     town_feel.py <map.odm> --world <w> [--assets <root>] [--town <x0,y0,x1,y1>] [--json]

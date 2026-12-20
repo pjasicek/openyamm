@@ -1,7 +1,7 @@
 # Held sword retexture pilot (2026-11-14)
 
 Four of our own sword ground models, re-textured with Meshy so they hold up in the solo run's first-person hand
-(`devdocs/solo_action/WEAPONS.md`, "Held weapons in the game"). Geometry, scale and orientation are the installed ones:
+(`docs/solo_action/WEAPONS.md`, "Held weapons in the game"). Geometry, scale and orientation are the installed ones:
 only the UVs and the maps changed, `tools/item_model_shapes.py --check` reports all bounds current and `held.yml` is
 untouched.
 

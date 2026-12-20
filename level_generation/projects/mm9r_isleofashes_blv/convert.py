@@ -18,7 +18,7 @@ monsters are placed first, from the old import's records (../mm9r_isleofashes/st
 bunker and hut doors are this BLV's doors (their clicks are the scripts' Use events), the fort walls the cinema
 breaks are faces carrying their DAT object index as cog, and the book, lectern and boat carry the scripts' events.
 The cinema itself is isleofashes.cinematics.yml (story.py `Story.cinematics`, the shared emitter
-../mm9r_common/cinematics.py; devdocs/mm9_rework/MM9_CUTSCENES.md).
+../mm9r_common/cinematics.py; docs/mm9_rework/MM9_CUTSCENES.md).
 """
 
 from __future__ import annotations

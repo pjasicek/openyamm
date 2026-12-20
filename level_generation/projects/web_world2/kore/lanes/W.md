@@ -29,9 +29,9 @@ library both planets share and give it the way home (K-22), changing nothing els
    `tools/derive.py`; `world/environment.yml`, `breakables.yml`, `SLICE_0.md`.
 4. Hesper, which did this job first: `hesper/build.py`, `hesper/world/` (`world.yml`, `source/*.yml`,
    `tools/build_world.py`, `events/common/hesper_common.lua`); `hesper/lanes/W.md`, `V-W.md`, `K10.md`, `KB.md`;
-   `hesper/tests/` (inventory F names the files to copy from); `devdocs/hesper/README.md`, `HANDOFF.md`.
-5. `tests/scenarios/README.md`, `devdocs/LOCALIZATION.md` ("Lua text", the tool), `devdocs/maw/MM9_SUPPORT.md`,
-   `devdocs/WORLD_DECORATION_CONTRIBUTIONS.md`, `openyamm-studio/README.md`.
+   `hesper/tests/` (inventory F names the files to copy from); `docs/hesper/README.md`, `HANDOFF.md`.
+5. `tests/scenarios/README.md`, `docs/LOCALIZATION.md` ("Lua text", the tool), `docs/maw/MM9_SUPPORT.md`,
+   `docs/WORLD_DECORATION_CONTRIBUTIONS.md`, `openyamm-studio/README.md`.
 
 ## 3. What you own, and what you never touch
 

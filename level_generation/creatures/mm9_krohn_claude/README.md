@@ -1,11 +1,11 @@
 # MM9 Krohn (mm9_krohn) — 3D actor, 2026-11-04
 
-Finishing brief job 3 (`devdocs/mm9_rework/overnight/FINISH_BRIEF_20261104.md`), rules from `RUN2_COMMON.md`, `TOWNSFOLK_BRIEF.md`,
+Finishing brief job 3 (`docs/mm9_rework/overnight/FINISH_BRIEF_20261104.md`), rules from `RUN2_COMMON.md`, `TOWNSFOLK_BRIEF.md`,
 `VARIANTS_BRIEF.md`. MM9 `MONSTERS.txt` row **255 "Krohn"** (`Krohn.abc`, skins `Krohn.dtx` + `KrohnSword.dtx` + `KrohnSpear.dtx`,
 NPCbase.scr, BaseName PeasantMale, Scale 1, IsMonster 0, Hostility 1); the only row naming the model, one skin, no tiers. Built on the
 approved MM9 humanoid route (MM9 skeleton and MM9 clips, Meshy Smart Topology + 4K retextures on our UVs, MPFB five-finger hands, a
 separate head set), with the glaive and the scabbarded sword built from MM9's own weapon pieces. Receipts, hashes:
-`creature_3d_progress.json`. Status: `devdocs/mm9_rework/overnight/status/townsfolk_krohn.md`.
+`creature_3d_progress.json`. Status: `docs/mm9_rework/overnight/status/townsfolk_krohn.md`.
 
 | Item | Value |
 |---|---|

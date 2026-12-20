@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Chests that refuse (F92, DD-04 p2 "it says the chair is empty, but i cannot loot the chest", the player's pins
-2026-11-30): every chest event with a `condition` in the Xeen dungeon projects (devdocs/xeen/briefs/<map>/L4/wiring.yml)
+2026-11-30): every chest event with a `condition` in the Xeen dungeon projects (docs/xeen/briefs/<map>/L4/wiring.yml)
 against what it says when it stays shut.
 
   chest.silent         error  a conditional chest that says nothing when refused: no `else_effects`, no `locked_text`,
@@ -26,7 +26,7 @@ import sys
 import yaml
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BRIEFS = f'{R}/devdocs/xeen/briefs'
+BRIEFS = f'{R}/docs/xeen/briefs'
 QUESTS = f'{R}/assets_dev/worlds/xeen/source/quests'
 HOOK_CALL = re.compile(r'^XeenQuests\.hook\("([^"]+)"\)$')
 # (map key, event id): why its one refusal line stays true

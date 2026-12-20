@@ -255,7 +255,7 @@ std::optional<MeleeContactEffectPlacement> placeMeleeBlow(
     std::uniform_real_distribution<float> variation(-1.0f, 1.0f);
 
     MeleeContactEffectInput input;
-    // A dragon (who holds no weapon) rakes with its claws (devdocs/solo_action/DRAGON.md).
+    // A dragon (who holds no weapon) rakes with its claws (docs/solo_action/DRAGON.md).
     input.weaponClass = gameRulesFor(config.pParty).classes.isDragon(attacker)
         ? MeleeWeaponClass::Claw
         : meleeWeaponClassForSkill(canonicalSkillName(pWeapon != nullptr ? pWeapon->skillGroup : "Unarmed"));
@@ -1352,7 +1352,7 @@ bool castableOrderSpell(
     return config.pWorldRuntime == nullptr || PartySpellSystem::worldAllowsSpell(party, *config.pWorldRuntime, spellId);
 }
 
-// An MM9 hireling's turn (devdocs/mm9/MM9_HIRELINGS.md 9.2): it acts from the party's position at the creature under
+// An MM9 hireling's turn (docs/mm9/MM9_HIRELINGS.md 9.2): it acts from the party's position at the creature under
 // the crosshair. A blow or shot rolls the row's dice with the monster attack rules (Mm9HirelingCombat; its numbers are
 // a MONSTERS row) and lands through the party's own melee and missile paths, so monster resistances, kills and
 // experience stay with them. A caster's spell goes through PartySpellSystem::castSpell as a wand's does, at the row's
@@ -1603,7 +1603,7 @@ AttackOrderFacts attackOrderFacts(
         facts.target = chooseFallbackRangedTarget(config);
 
         // A standing destructible under the crosshair wins over a fallback hostile out of blow reach: the shot flies
-        // at the crosshair (devdocs/INDOOR_DESTRUCTIBLES.md "Aiming").
+        // at the crosshair (docs/INDOOR_DESTRUCTIBLES.md "Aiming").
         if (facts.target
             && GameplayActionController::crosshairDestructibleOverridesFallback(
                 facts.bModelTargetHit || facts.entityTargetHit,
@@ -2919,7 +2919,7 @@ GameplayActionController::PartyUpkeepResult GameplayActionController::executePar
 
         for (const BattleOrder &order : member.upkeepOrders)
         {
-            // A potion (devdocs/BATTLE_ORDERS.md "Potions"): the bottle its rule picks from the member's bags first,
+            // A potion (docs/BATTLE_ORDERS.md "Potions"): the bottle its rule picks from the member's bags first,
             // drunk when one of its timed effects is due at that bottle's power.
             if (order.enabled && order.kind == BattleOrderKind::Potion)
             {

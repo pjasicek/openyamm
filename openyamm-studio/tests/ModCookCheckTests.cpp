@@ -18,7 +18,7 @@
 #include <string>
 #include <vector>
 
-// The cook check of `oymap mod check` and `oymap mod zip` (tools/cook_mod.py; devdocs/modding/TEXTURES_AND_PROPS.md
+// The cook check of `oymap mod check` and `oymap mod zip` (tools/cook_mod.py; docs/modding/TEXTURES_AND_PROPS.md
 // "Cooking"): a half cook and a stale Android overlay are refused and no release ZIP is made of them; PNG art is
 // noted with its cost and never refused.
 namespace

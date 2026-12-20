@@ -5,7 +5,7 @@ namespace OpenYAMM::Game
 class GameplayScreenRuntime;
 struct GameplayInputFrame;
 
-// The MM9 formation builder (devdocs/mm9/MM9_HIRELINGS_PLAN.md phase 10; the accepted design
+// The MM9 formation builder (docs/mm9/MM9_HIRELINGS_PLAN.md phase 10; the accepted design
 // level_generation/ui/mm9_formation_20261106, laid out by mm9_formation.yml): MM9's 3 x 3 grid of the members and
 // hirelings over the dimmed, paused game. A face is dragged onto an empty cell (no swaps); pointing at one shows the
 // name; Accept applies the arrangement unless someone stands behind an empty cell (the refusal is said in the

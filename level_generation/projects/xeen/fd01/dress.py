@@ -21,7 +21,7 @@ ARRIVAL_AT = [0, 0]                      # entrance:d6_stair, facing west
 ROOF_AT = [-7744, 7168]                  # entrance:d7_roof at the shaft's foot, facing east to the shaft door
 ROOF_NEAR = 640                          # the D7 arrival line fires only with the party this near ROOF_AT
 
-L4 = Path(_REPO_ROOT + '/devdocs/xeen/briefs/fd01/L4')
+L4 = Path(_REPO_ROOT + '/docs/xeen/briefs/fd01/L4')
 
 
 def R(r):

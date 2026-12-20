@@ -2,7 +2,7 @@
 
 MM9 `PEASANTM5.abc`, two `MONSTERS.txt` rows: **46 Town** "Peasant Human1 MaleB B" (`PEASANTM5B.dtx`) and **48 Shopkeeper**
 "Peasant Human1 MaleC B" (`PEASANTM5A.dtx`), both NPCbase.scr, PeasantMale library. No DAT placement of their classes
-(`TownHumanMaleB`, `ShopkeeperHumanMaleB`) was found in the rebuilt maps. Batch: `devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`.
+(`TownHumanMaleB`, `ShopkeeperHumanMaleB`) was found in the rebuilt maps. Batch: `docs/mm9_rework/overnight/VARIANTS_BRIEF.md`.
 Owner m45-agent. Receipts: `creature_3d_progress.json`.
 
 **Route: variant on Markel (approved, frozen), head and ornaments reshaped.** `mm9_meshcmp.py peasantm5:markel,...` (re-run): M5 has

@@ -1,5 +1,5 @@
 /NAME	ID	TYPE	3D	COMMENTS
-/MM9 monster and NPC sounds (generate_mm9_monster_sounds.py; devdocs/mm9_rework/MM9_MONSTER_SOUNDS.md).
+/MM9 monster and NPC sounds (generate_mm9_monster_sounds.py; docs/mm9_rework/MM9_MONSTER_SOUNDS.md).
 /Names are paths under the world's audio folder; ids are the world.yml sounds range.
 animsounds/banshee/dieair1	50000	swap	0
 animsounds/banshee/fly	50001	swap	0

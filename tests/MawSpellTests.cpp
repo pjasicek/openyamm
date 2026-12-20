@@ -39,7 +39,7 @@ std::string withoutColor(std::string text)
 }
 }
 
-// The tables of devdocs/maw/CLASSES_SPELLS_SPEC.md §1-4.
+// The tables of docs/maw/CLASSES_SPELLS_SPEC.md §1-4.
 TEST_CASE("MAW Fire Bolt matches upstream damage, mana and recovery across Ascension ranks")
 {
     struct Step

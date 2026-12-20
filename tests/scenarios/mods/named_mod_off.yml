@@ -1,4 +1,4 @@
-# Named mods (devdocs/NAMED_MODS.md): the same fixture as named_mod_on.yml with an empty enabled list, so no named mod
+# Named mods (docs/NAMED_MODS.md): the same fixture as named_mod_on.yml with an empty enabled list, so no named mod
 # is on: Goblinwatch keeps its name and the mods are listed as off. Nothing of the folder is mounted.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/named_mod_off.yml --scenario-no-color
 id: mods.named_mod_off

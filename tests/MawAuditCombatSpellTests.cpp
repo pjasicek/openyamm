@@ -1,4 +1,4 @@
-// The combat and spell fixes of the MAW audit of 2026-10-24 (devdocs/maw/AUDIT_20261024_PLAN.md, stream 2): one test
+// The combat and spell fixes of the MAW audit of 2026-10-24 (docs/maw/AUDIT_20261024_PLAN.md, stream 2): one test
 // per audit id.
 #include "doctest/doctest.h"
 #include "game/gameplay/GameplayProjectileService.h"

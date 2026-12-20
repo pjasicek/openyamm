@@ -144,7 +144,7 @@ the south shore (A4's 15 doors and the mirror; Naomi in the stocks; the guild's 
 water <b>Castle Blackfang</b> crowns a black crag in a storm of bats; its gate at the crag's foot never opens. The Snow
 River comes down its rapids from a snowfield at the north rim; <b>Magic Mountain</b> (the wizards' camp, the gargoyles
 and DD-23, Ector's woodpile) rises over the <b>Forest of Peril</b> in the west. The lake falls over the east rim.
-Source: <code>devdocs/xeen/briefs/d4/L1/</code> (project, plan, sketch in Map Studio's schema, NOTES.md;
+Source: <code>docs/xeen/briefs/d4/L1/</code> (project, plan, sketch in Map Studio's schema, NOTES.md;
 <code>oymap validate</code> clean).</div>
 <div class="grid">
 <div>

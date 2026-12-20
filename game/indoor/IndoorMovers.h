@@ -13,7 +13,7 @@
 
 namespace OpenYAMM::Game
 {
-// Rotating movers, MM9 door behaviours and ladders: the pure part (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
+// Rotating movers, MM9 door behaviours and ladders: the pure part (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
 
 // p' = R (p - pivot) + pivot + translation.
 struct IndoorRigidMotion

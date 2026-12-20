@@ -15,7 +15,7 @@ maps: [D7, DD-17, FD-01]
 level: 60
 block: 106
 after: [m30.done]
-source: "QUESTS Q-D26; D-58 (devdocs/xeen/briefs/d7/L1/D58_DECISION.md D-3, D-5, Q8); D-61 Q14 (the hatch into FD-01 after M33); dark/aaze0089:4-5, aaze0090:0"
+source: "QUESTS Q-D26; D-58 (docs/xeen/briefs/d7/L1/D58_DECISION.md D-3, D-5, Q8); D-61 Q14 (the hatch into FD-01 after M33); dark/aaze0089:4-5, aaze0090:0"
 
 qbits:
   slain: {id: 113520, map: D7, note: "the Megadragon is dead: D7's load event keeps its group hidden on every load after (D-58 D-3)"}

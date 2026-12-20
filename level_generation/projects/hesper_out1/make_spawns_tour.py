@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 PROJECT = Path(__file__).resolve().parent
-sys.path.insert(0, str(PROJECT.parents[2] / 'util'))
+sys.path.insert(0, str(PROJECT.parents[2] / 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 
 output = sys.argv[1]

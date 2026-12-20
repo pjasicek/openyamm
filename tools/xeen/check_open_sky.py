@@ -133,11 +133,11 @@ def survey(blv, key):
     if not sky:
         return []
     lock = {}
-    lp = f'{R}/devdocs/xeen/briefs/{key}/L4/ids.lock.yml'
+    lp = f'{R}/docs/xeen/briefs/{key}/L4/ids.lock.yml'
     if os.path.exists(lp):
         lock = {v: k for k, v in ((yaml.safe_load(open(lp)) or {}).get('sectors') or {}).items()}
     rooms = {}
-    rp = f'{R}/devdocs/xeen/briefs/{key}/L4/rooms.yml'
+    rp = f'{R}/docs/xeen/briefs/{key}/L4/rooms.yml'
     if os.path.exists(rp):
         rooms = {r['id']: r for r in (yaml.safe_load(open(rp)) or {}).get('rooms') or []}
     by_sector = {}

@@ -7,8 +7,8 @@
 # ("Under the throne: crumbs"). Out through the roused court by the tiny door (event 13, OK). Snarfblad: Gremlins (done:
 # 5,000 XP each, 2,500 gold, the Castleview Pass); no "Gettlewaithe's gift" (it needs the peace). The peace route is
 # q-d1_gremlin_court.yml.
-# Outdoors and in towns the party is placed (PLAYBOOK §2). Routes: devdocs/xeen/briefs/d1/L4/playtest.yml,
-# devdocs/xeen/briefs/dd04/L4/playtest_kill.yml. Quest logic: source/quests/q-d1.yml. Prep: prep/q-d1.md.
+# Outdoors and in towns the party is placed (PLAYBOOK §2). Routes: docs/xeen/briefs/d1/L4/playtest.yml,
+# docs/xeen/briefs/dd04/L4/playtest_kill.yml. Quest logic: source/quests/q-d1.yml. Prep: prep/q-d1.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d1_gremlin_court_fight
 id: xeen.side_quests.q-d1.fight
 title: "Xeen Q-D1 (fight): Gettlewaithe killed, his treasury's three Energy Disks, Snarfblad pays without a gift"

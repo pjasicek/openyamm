@@ -1,7 +1,7 @@
 # MM9 Markel the Great (`mm9_markel`, unique NPC, ledger row 76) reduction: candidate b2 r60 ready for review (2026-11-05; lease released)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio 3; user 2026-11-05 "do all": uniques
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio 3; user 2026-11-05 "do all": uniques
 reduced too, face exact), row 76 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:markel` (owner markel-reduce-20261105);
 the creature's own `mm9:markel` lease was free. Source: the installed `assets_source/worlds/mm9/models/mm9_markel.glb` (sha256 be0bcbda7dd0,
 identical to `../mm9_markel_claude/export/mm9_mk.glb`), copied to `before/` (rollback). No Meshy, no credits, no repaint. **Not installed.**

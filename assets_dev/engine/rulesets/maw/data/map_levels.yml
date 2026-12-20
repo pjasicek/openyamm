@@ -1,8 +1,8 @@
 # Monster level bands of the MAW ruleset by map file (MAW ef23ee17, zzMaw-Monsters.lua mapLevels 963-1592),
 # horizontal starter maps and Beyond Madness levels. low/mid/high: the B-tier level the 1st/2nd/3rd native monster
-# family (sorted by base B level) is pinned to; see devdocs/maw/BALANCE_MODEL.md section 7. Generated from
-# devdocs/maw/data/map_levels.yml; two maps use the band MAW meant rather than the one a duplicate key gave them
-# (devdocs/maw/DEVIATIONS.md item 7).
+# family (sorted by base B level) is pinned to; see docs/maw/BALANCE_MODEL.md section 7. Generated from
+# docs/maw/data/map_levels.yml; two maps use the band MAW meant rather than the one a duplicate key gave them
+# (docs/maw/DEVIATIONS.md item 7).
 
 bands:
   out01.odm: [3, 4, 4]
@@ -211,7 +211,7 @@ bands:
   7nwc.blv: [1, 1, 1]
 
 # From Hell up MAW gives walking melee-only monsters outdoors a ranged attack, except on these starting maps
-# (zzMaw-Monsters.lua:633-658; devdocs/maw/data/difficulty.yml melee_monsters_gain_ranged_attack). A world's balance
+# (zzMaw-Monsters.lua:633-658; docs/maw/data/difficulty.yml melee_monsters_gain_ranged_attack). A world's balance
 # file marks its own (`ranged_free`).
 ranged_free_maps: [out01.odm, out02.odm, 7out01.odm, 7out02.odm, oute3.odm, outd3.odm]
 

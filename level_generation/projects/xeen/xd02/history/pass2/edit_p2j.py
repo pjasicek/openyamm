@@ -8,7 +8,7 @@ _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[6])  # the repository 
 import math, sys
 sys.path.insert(0, _REPO_ROOT + '/output/studio_cal/xd02/pass2')
 import yio
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd02/L4/'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd02/L4/'
 R = yio.load(L + 'rooms.yml'); O = yio.load(L + 'objects.yml'); W = yio.load(L + 'wiring.yml')
 room = lambda rid: next(r for r in R['rooms'] if r['id'] == rid)
 obj = lambda col, oid: next(o for o in O[col] if o['id'] == oid)

@@ -1,4 +1,4 @@
-// S8g (devdocs/map_studio/S8_PLAN.md): the studio defects the Xeen map agents of Act II hit (devdocs/xeen/ACT2_BUILD.md,
+// S8g (docs/map_studio/S8_PLAN.md): the studio defects the Xeen map agents of Act II hit (docs/xeen/ACT2_BUILD.md,
 // the maps' NOTES.md): sounds of the engine's audio, `--mount` for validate and build, two wiring events of one id, a
 // wall's own surface over the room's bands, rules.no_spells, an indoor map's bolster row, and installs into one mount
 // that keep each other's table rows. The travel table's arrival words are tested beside the other travel tests

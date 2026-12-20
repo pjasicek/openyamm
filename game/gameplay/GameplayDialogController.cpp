@@ -888,7 +888,7 @@ bool tryAddRuntimeMapNote(
 
     JournalMapNote note = {};
     note.id = noteId;
-    // Saved: English, as every stored text (devdocs/LOCALIZATION.md).
+    // Saved: English, as every stored text (docs/LOCALIZATION.md).
     note.text = displaySkillName(teacherTopic.skillName) + " - " + masteryDisplayName(teacherTopic.targetMastery);
     note.mapFileName = noteMapFileName;
     note.listedWithTrainerNotes = !teacherHasAutonote;
@@ -2278,7 +2278,7 @@ EventDialogContent buildMm9RudeContent(
     return content;
 }
 
-// The MM9 hirelings' RUDE services (devdocs/mm9/MM9_HIRELINGS_PLAN.md phase 7): -10 hire, -11 dismiss and -15 the
+// The MM9 hirelings' RUDE services (docs/mm9/MM9_HIRELINGS_PLAN.md phase 7): -10 hire, -11 dismiss and -15 the
 // hireling's own service, for the dialogue's RUDE id.
 GameplayDialogController::Result executeMm9HirelingRudeRow(
     GameplayDialogController::Context &context,
@@ -5048,7 +5048,7 @@ GameplayDialogController::PresentPendingDialogResult GameplayDialogController::p
             JournalMapNote note = {};
             note.id = noteId;
             note.mapFileName = noteMapFileName;
-            // Saved: English, as every stored text (devdocs/LOCALIZATION.md).
+            // Saved: English, as every stored text (docs/LOCALIZATION.md).
             note.text = pPendingHouseEntry->name;
 
             if (originalContext.mapNoteSourcePoint)

@@ -1,6 +1,6 @@
 # MM9 Thrall (`mm9_thrall`, Field Thrall / Thrall / Thrall Master) reduction: candidate h65 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 63 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:thrall` (owner thrall-reduce-20261104); the
 creature's own `mm9:thrall` lease was free. Source: the installed `assets_source/worlds/mm9/models/mm9_thrall.glb` (sha256
 f01a6779a95f, identical to `../mm9_thrall_claude/export/mm9_thrall.glb`), copied to `before/` (the rollback source). No Meshy, no

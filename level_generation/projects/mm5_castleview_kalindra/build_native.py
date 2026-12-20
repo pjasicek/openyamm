@@ -236,7 +236,7 @@ def build(stage):
     for name in ['mm5_sw.odm','mm5_sw.scene.yml']:
         (world_root/'maps').mkdir(exist_ok=True)
         shutil.copy2(RUNTIME/'maps'/name,world_root/'maps'/name)
-    sys.path.insert(0,str(ROOT/'util'))
+    sys.path.insert(0,str(ROOT/'tools/mm_export'))
     from map_export import parse_odm_file
     native = parse_odm_file(RUNTIME/'maps/mm5_sw.odm')['payload']
     for key in ['height_map','tile_map','attribute_map']:

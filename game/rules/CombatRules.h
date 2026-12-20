@@ -347,7 +347,7 @@ struct PartyHitStatus
     const Character *pAttacker = nullptr;
 };
 
-// How damage is resolved (devdocs/maw/HANDOFF.md §3.5-3.6). This class builds the Standard MMMerge stages; a ruleset
+// How damage is resolved (docs/maw/HANDOFF.md §3.5-3.6). This class builds the Standard MMMerge stages; a ruleset
 // that changes combat derives from it and builds its own lists. Each hit is written stage by stage to the combat
 // trace when that is enabled.
 class CombatRules
@@ -467,7 +467,7 @@ public:
     // Whether the party's hits hurt peaceful actors. Standard defaults to on, MAW to off.
     virtual bool harmsFriendlyActors() const;
     // Whether the party's blows, missiles and spells hurt a Summoner's pets (MAW's friendly-fire preference); when not,
-    // its missiles and blasts pass them by. Standard: never (devdocs/hotn/CLASSES.md "Monsters and pets").
+    // its missiles and blasts pass them by. Standard: never (docs/hotn/CLASSES.md "Monsters and pets").
     virtual bool harmsPets() const;
     // Swapper bosses trade places with another monster before the party's hit lands.
     virtual bool deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorIndex) const;

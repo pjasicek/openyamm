@@ -1,4 +1,4 @@
-# Scene overlays may add actors and floor items to a shipped map (G5 of devdocs/map_studio/S6_PLAN.md). Needs the test
+# Scene overlays may add actors and floor items to a shipped map (G5 of docs/map_studio/S6_PLAN.md). Needs the test
 # mount (run.sh in this folder passes --extra-mount mount): 6d02_scenetest.scene.yml adds an immobile actor at
 # (-29280, -10496) and an Iron Longsword (item 1) to the Abandoned Temple, after its own actor and items, on top of the
 # shipped 6d02_mist overlay.

@@ -37,7 +37,7 @@ sides, and the boot shafts from behind: where r71 escaped), `review/sheet_face_b
 # Earlier candidate (rolled back): r71, MeshLab ladder
 
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster,
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster,
 relaxed keep set), ledger row 21. Lease `mm9reduce:dwarf` (owner dwarf-reduce-20261104). No-retexture branch of
 [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md) on the installed r18 (`assets_source/worlds/mm9/models/mm9_dwarf.glb`,
 sha256 2bc9e109af9f, copied to `before/`, the rollback source). The creature project `../mm9_dwarf_claude/` was only read.

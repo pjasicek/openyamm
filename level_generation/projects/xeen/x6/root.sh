@@ -14,7 +14,7 @@ if [ -e $R ]; then echo "$R exists: remove it first"; exit 1; fi
 cp -al assets_dev $R
 for f in maps/xeen_x6.odm maps/xeen_x6.scene.yml maps/xeen_x6.studio.yml maps/xeen_x6.lighting maps/xeen_x6.bake.json \
          events/maps/xeen_x6.lua; do rm -f "$R/worlds/xeen/$f"; done
-openyamm-studio/build-xeen/oymap install devdocs/xeen/briefs/x6/L4 --build $C/build_w --root $R > $C/run/root_install.log 2>&1
+openyamm-studio/build-xeen/oymap install docs/xeen/briefs/x6/L4 --build $C/build_w --root $R > $C/run/root_install.log 2>&1
 python3 $OYR/level_generation/projects/xeen/x6/root_tables.py $R
 python3 tools/terrain_materials.py weights --world xeen --map xeen_x6.odm --assets $R > $C/run/root_weights.log 2>&1
 echo "root: $R"

@@ -15,7 +15,7 @@ namespace OpenYAMM::Game
 enum class CombatDamageType;
 
 // The MM9 world's hirelings (worlds/mm9/data_tables/hirelings.txt, written by
-// tools/mm9_import_discovery/generate_mm9_hirelings.py; devdocs/mm9/MM9_HIRELINGS_PLAN.md).
+// tools/mm9_import_discovery/generate_mm9_hirelings.py; docs/mm9/MM9_HIRELINGS_PLAN.md).
 enum class Mm9HirelingKind : uint8_t
 {
     // A paid retainer: at most two at a time.

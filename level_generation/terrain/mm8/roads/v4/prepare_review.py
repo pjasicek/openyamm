@@ -7,7 +7,7 @@ from common import *
 import json
 import configparser
 import shutil
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file
 
 stage = STAGE / 'road_edges_v4'

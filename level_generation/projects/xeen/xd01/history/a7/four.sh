@@ -3,7 +3,7 @@
 # four.sh [runs] [test ...]   e.g. four.sh 1 playtest
 R="$(cd "$(dirname "$(readlink -f "$0")")/../../../../../.." && pwd)"
 ROOT=$R/output/studio_cal/a7/root_tower
-L=$R/devdocs/xeen/briefs/xd01/L4
+L=$R/docs/xeen/briefs/xd01/L4
 N=${1:-4}; shift
 TESTS=${@:-playtest playtest_perception playtest_hostility}
 cd $R/output/studio_cal/xd01/run

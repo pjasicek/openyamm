@@ -13,7 +13,7 @@
 
 namespace OpenYAMM::Game
 {
-// What a ruleset keeps per character (devdocs/maw/HANDOFF.md §3.9); empty under Standard, and saves store it only for
+// What a ruleset keeps per character (docs/maw/HANDOFF.md §3.9); empty under Standard, and saves store it only for
 // characters that have it.
 // What a potion left on its drinker for a while (potion_effects.yml immunity, skill_bonus, aura_buff, regeneration):
 // the key is the condition, the skill id or the aura's spell id; the amount the bonus levels, the potion power or the

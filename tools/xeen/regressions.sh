@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A1's regression set at a Xeen merge point (devdocs/xeen/lanes/A1.md): the unit and runtime tests, MM6-MM9 start,
+# A1's regression set at a Xeen merge point (docs/xeen/lanes/A1.md): the unit and runtime tests, MM6-MM9 start,
 # map change, save, load and Town Portal, and the release scenarios, on the Xeen build tree. Two scenarios at a time.
 #   tools/xeen/regressions.sh [game binary] [unit test binary]
 # Prints one line per check and the failed ones' logs; exits non-zero when any fails. Logs stay in the folder printed
@@ -22,7 +22,7 @@ scenarios=(
     tests/scenarios/xeen/d4_same_map_ferry.yml
     tests/scenarios/xeen/d6_ambrose_flight.yml
     tests/scenarios/xeen/dd12_plate_after_load.yml
-    devdocs/xeen/briefs/x2/L4/playtest_lake_dragons_leash.yml
+    docs/xeen/briefs/x2/L4/playtest_lake_dragons_leash.yml
     tests/scenarios/xeen/x2_fall_damage.yml
     tests/scenarios/xeen/dd17_belt_forward_held.yml
     tests/scenarios/equip_carried_item.yml
@@ -347,7 +347,7 @@ run_flyers()
     local key="$1"
     mkdir -p "$logs/flyers_$key"
     if timeout 1500 "$game" --user-data "$logs/flyers_$key" --world xeen --map "xeen_$key.blv" \
-            --headless-run-scenario "$root/devdocs/xeen/briefs/$key/L4/playtest_flyers.yml" --scenario-no-color \
+            --headless-run-scenario "$root/docs/xeen/briefs/$key/L4/playtest_flyers.yml" --scenario-no-color \
             > "$logs/flyers_$key.log" 2>&1 \
         && python3 "$root/level_generation/projects/xeen/common/gen_flyers_test.py" "$key" --installed \
             --export "$logs/flyers_${key}_export.json" --judge "$logs/flyers_$key.log" > "$logs/flyers_${key}_judge.log" 2>&1; then

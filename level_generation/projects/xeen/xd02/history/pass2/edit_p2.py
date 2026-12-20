@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, _REPO_ROOT + '/output/studio_cal/xd02/pass2')
 import yio
 
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd02/L4/'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd02/L4/'
 R = yio.load(L + 'rooms.yml')
 O = yio.load(L + 'objects.yml')
 W = yio.load(L + 'wiring.yml')

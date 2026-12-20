@@ -104,7 +104,7 @@ KICK_SECONDS = 3.232               # Wakeup2's AtKick key (ZOMBIE.abc; the Rotte
 COFFIN_BED_LT = 35                  # a mummy lies this far above its coffin's base (five DAT heights; the other
                                     # three are MoveToFloor, which settles them on the coffin's bed)
 # MM9's translucent surfaces other than water, as translucent faces: source texture -> (alias, opacity): brush Alpha
-# (the webs' 0.7), the texture's alpha on top (devdocs/INDOOR_TRANSLUCENT_FACES.md). Soft edges need the blend: a BLV
+# (the webs' 0.7), the texture's alpha on top (docs/INDOOR_TRANSLUCENT_FACES.md). Soft edges need the blend: a BLV
 # face only discards fully transparent texels.
 TRANSLUCENT = {"WEB32N735S": 0.7, "XEENF0606E": 1.0, "STEEKFFKSJ": 1.0, "GRIL2FJ7QI": 1.0, "GRILF0RNTM": 1.0,
                "CHAIFV6LUO": 1.0}

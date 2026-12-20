@@ -327,7 +327,7 @@ RegisterEvent(902, "Shared objects", handlers[902])
 RegisterMonsterKilledHook(97, "Guaire killed", handlers[97])
 
 
--- MM9 cutscenes as in-engine cinematics (devdocs/mm9_rework/MM9_CUTSCENES.md; mm9r_common/cutscenes.py).
+-- MM9 cutscenes as in-engine cinematics (docs/mm9_rework/MM9_CUTSCENES.md; mm9r_common/cutscenes.py).
 MM9Cinematic = MM9Cinematic or { steps = {}, play = {} }
 
 function MM9Cinematic.runStep(id, index)

@@ -1,6 +1,6 @@
 # MM9 Ghost (`mm9_ghost.glb`, Shadow / Apparition / Specter) triangle reduction, 2026-11-04
 
-Batch row 50 of the MM9 reduction ([brief](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md),
+Batch row 50 of the MM9 reduction ([brief](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md),
 [ledger](../REDUCTION_LEDGER.md)), prio 1 monster (relaxed keep set). No-retexture branch of the
 [retopology playbook](../RETOPOLOGY_PLAYBOOK.md): textures, tiers, variants, clips, skin, sockets and nodes are the installed
 file's bytes (`splice.py` reports nothing different outside the meshes); only geometry changes. No credits.

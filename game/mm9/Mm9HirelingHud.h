@@ -12,7 +12,7 @@ enum class CombatDamageType;
 struct Mm9HirelingAttack;
 struct Mm9HirelingSpell;
 
-// The MM9 hireling rail's geometry and inspection text (devdocs/mm9/MM9_HIRELINGS_PLAN.md phase 6; the design study
+// The MM9 hireling rail's geometry and inspection text (docs/mm9/MM9_HIRELINGS_PLAN.md phase 6; the design study
 // level_generation/ui/mm9_hirelings_20261106, revision 2). The rail itself is laid out in gameplay.yml
 // (Mm9HirelingRail and its Mm9Hireling1-3 slots) and drawn by GameplayHirelingRail.
 struct Mm9HirelingRailRect

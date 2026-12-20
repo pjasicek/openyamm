@@ -2,7 +2,7 @@
 # hut and at the cave mouth, tests/playthrough/PLAYBOOK.md §2); the Orc Caves walked as in playthrough segment 11: the
 # palisade gate, the signal drum, the cookfire cave, Tam in the pit, the ladder, the spirit drum, the Drum-Master and
 # the great drum, out by the bat chimney and the upper ledge. Oslo pays; his Drums topic opens.
-# Route: devdocs/xeen/briefs/xd05/L4/playtest.yml. Quest logic: source/quests/x1-tam.yml.
+# Route: docs/xeen/briefs/xd05/L4/playtest.yml. Quest logic: source/quests/x1-tam.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/x1-tam_oslos_son.yml
 id: xeen.side_quests.x1-tam
 title: "Xeen X1-TAM: Oslo's son Tam freed from the Orc Caves"

@@ -11,8 +11,8 @@ class Party;
 struct Mm9Hireling;
 struct Mm9HirelingPassives;
 
-// The MM9 hirelings' dialogue services, wages and passives (devdocs/mm9/MM9_HIRELINGS_PLAN.md phases 7-8;
-// research devdocs/mm9/MM9_HIRELINGS.md sections 1.2, 2, 4 and 5).
+// The MM9 hirelings' dialogue services, wages and passives (docs/mm9/MM9_HIRELINGS_PLAN.md phases 7-8;
+// research docs/mm9/MM9_HIRELINGS.md sections 1.2, 2, 4 and 5).
 
 enum class Mm9HireOutcome : uint8_t
 {

@@ -13,7 +13,7 @@ P = math.pi
 R = _REPO_ROOT
 X = R + '/output/studio_cal/dd05'
 E = 160
-ROOMS = yaml.safe_load(open(R + '/devdocs/xeen/briefs/dd05/L4/rooms.yml'))['rooms']
+ROOMS = yaml.safe_load(open(R + '/docs/xeen/briefs/dd05/L4/rooms.yml'))['rooms']
 DOORS = [f'lua evt.SetDoorState({n}, DoorAction.Open)' for n in range(1, 14)]
 # Stairs: (room, rising toward 'north' or 'south', floor at the foot)
 STAIRS = {'east_stair2': 'north', 'south_stair2': 'north', 'outer_stair3': 'north', 'west_stair3': 'north',

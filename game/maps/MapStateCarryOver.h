@@ -10,7 +10,7 @@
 namespace OpenYAMM::Game
 {
 // What the party keeps of a map whose saved state is reset because the map was rebuilt since the save
-// (devdocs/SAVED_MAP_STATE_IDENTITY.md): the explored automap and the monsters it killed, matched by what a rebuild
+// (docs/SAVED_MAP_STATE_IDENTITY.md): the explored automap and the monsters it killed, matched by what a rebuild
 // does not move instead of by index.
 
 // The indoor automap lines the party revealed (visibleOutlines, one bit per outline), each as a key of its two end

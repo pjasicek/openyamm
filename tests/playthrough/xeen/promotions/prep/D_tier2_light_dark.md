@@ -7,7 +7,7 @@
 - Castle Kalindra: D1 event 254 at (-9728, -3072, 1664); DD-03 arrival (-1600, 0); the walk up to the Captain's
   Quarters is main 59's (Cloud Stairs at (-1536, 1600..3200)); Dimitri: event 21 (house 4502), topic "The dungeon"
   (states: done + promotable, done, liches_slain, started, first).
-- The dungeon: A8's `devdocs/xeen/briefs/dd03/L4/playtest.yml` stage-3 route: the throne room crossed straight
+- The dungeon: A8's `docs/xeen/briefs/dd03/L4/playtest.yml` stage-3 route: the throne room crossed straight
   (`plan: false`; the planner sticks in its north-east), the closet door (event 13, door 7), the armory, the south
   wing (event 9, door 1), the dungeon stair (door 9, open at stage 3) down to z -640, the ledger (event 40,
   t2-a.cells: "Vexor the Black"), the cell block's door (event 12, door 6), the five liches (group 31) killed; the

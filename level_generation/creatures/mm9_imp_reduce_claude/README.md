@@ -1,6 +1,6 @@
 # MM9 Imp (`mm9_imp`, Imply / Imp / Imp Elder) reduction: candidate p80, -13.3 % (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 79 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:imp` (owner imp-reduce-20261104); the creature's
 own `mm9:imp` lease was free. Source: the installed `assets_source/worlds/mm9/models/mm9_imp.glb` (sha256 82117ae94fca, identical
 to `../mm9_imp_claude/export/mm9_imp.glb`), copied to `before/` (the rollback source). The attachments (`mm9_imp_trident`,

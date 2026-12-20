@@ -1,7 +1,7 @@
 # Advanced classes effects (phase 6b), 2026-12-11
 
 The looks of the Barbarian's Fury and the Jarl's Runes
-([plan](../../../devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md), phase 6b; [CLASSES.md](../../../devdocs/hotn/CLASSES.md)).
+([plan](../../../docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md), phase 6b; [CLASSES.md](../../../docs/hotn/CLASSES.md)).
 The sounds are in [`../../sounds/advanced_classes_20261211/`](../../sounds/advanced_classes_20261211/README.md). Page
 art, icons and class pictures are phase 6a, in
 [`../advanced_classes_presentation_20261211/`](../advanced_classes_presentation_20261211/README.md).

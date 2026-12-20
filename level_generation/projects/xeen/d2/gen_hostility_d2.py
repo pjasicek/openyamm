@@ -51,7 +51,7 @@ count(11538, True, lo=3)
 count(11537, False, hi=0)
 doc = {'id': 'xeen.d2.l4.hostility', 'title': 'D2 Sprite Forest and Ogre Pass: the ogres by Q-D11, the village at peace',
        'world': 'xeen', 'mode': 'faithful', 'steps': steps}
-with open(f'{R}/devdocs/xeen/briefs/d2/L4/playtest_hostility.yml', 'w') as f:
+with open(f'{R}/docs/xeen/briefs/d2/L4/playtest_hostility.yml', 'w') as f:
     f.write('# Hostility check of D2 (written by output/studio_cal/d2/tools/gen_hostility_d2.py): load, friends, a '
             'burned fort.\n')
     yaml.safe_dump(doc, f, sort_keys=False, width=120)

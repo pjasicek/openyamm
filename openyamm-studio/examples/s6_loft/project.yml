@@ -9,4 +9,4 @@ map_stats:
   reference: 6d01.blv
   encounter_chance: 0
   treasure_level: 1
-notes: "S6's second run (devdocs/map_studio/S6_PLAN.md item L): a hall with a loft along its north wall, reached by a ladder that leans against the loft's edge (objects.yml ladders `top_at`). Its scenario climbs it in the game."
+notes: "S6's second run (docs/map_studio/S6_PLAN.md item L): a hall with a loft along its north wall, reached by a ladder that leans against the loft's edge (objects.yml ladders `top_at`). Its scenario climbs it in the game."

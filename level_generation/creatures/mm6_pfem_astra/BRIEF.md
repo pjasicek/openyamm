@@ -40,7 +40,7 @@ Your folder: `level_generation/creatures/mm6_pfem_astra/` (call it `<P>`). Write
   front … back, `pfemwa*` walk, `pfemat*` attack, `pfemfi*` fidget, `pfemde*` death),
   `native_variants/*_786|787|788.png` (the three dress tiers; palettes `assets_dev/worlds/mm6/textures/pal786.act`
   etc. — confirm ids per the playbook, quick start step 1).
-- **Animation sources** (`anim_library/README.md`; index tool
+- **Animation sources** (`level_generation/creatures/ANIM_LIBRARY.md`; index tool
   `level_generation/creatures/claude_shared/anim_library/build_anim_index.py find --role ... --style female`):
   the purchased humanoid set (`anim_library/humanoid_set/`, `Relax` set has civilian idle/walk/talk), Mixamo
   (`anim_library/mixamo/`), stored Meshy clips (`anim_library/meshy/`), and MM9's own female townsfolk library

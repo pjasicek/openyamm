@@ -1,6 +1,6 @@
 # MM9 Sven Svenssen, Jarl of Arslegard (mm9_sven) — 3D actor, 2026-11-02
 
-Townsfolk batch wave 3 (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`), unique humanoid. MM9 `MONSTERS.txt` row **249 "Sven
+Townsfolk batch wave 3 (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`), unique humanoid. MM9 `MONSTERS.txt` row **249 "Sven
 Svenssen"** (`Sven.abc`, skin `sven.dtx`, NPCbase.scr, BaseName PeasantMale, **Scale 1.25**) is the only row naming SVEN.abc or
 SVEN_ARG.abc. Route: the PeasantM7 / PeasantDM1 chain (Meshy body fitted to the original MM9 skeleton, MM9's own clips, MPFB
 five-finger hands, a separate head set, sharp textures from the start) plus a Codex face repaint by landmarks (PeasantM1 route).
@@ -163,4 +163,4 @@ under him. No transcoder or map change here.
 User artistic acceptance: not recorded.
 
 
-**See-through linings added post-install on 2026-11-05 by `level_generation/creatures/mm9_sven_lining_claude/`** (brief `devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md`; LOD0 8,405 -> 9,860, faces appended to the installed mesh). A rebuild from this project must re-run the lining pass (`level_generation/creatures/mm9_sven_lining_claude/scripts/build.sh`). Rollback source: `level_generation/creatures/mm9_sven_lining_claude/before/`.
+**See-through linings added post-install on 2026-11-05 by `level_generation/creatures/mm9_sven_lining_claude/`** (brief `docs/mm9_rework/overnight/LINING_BRIEF_20261105.md`; LOD0 8,405 -> 9,860, faces appended to the installed mesh). A rebuild from this project must re-run the lining pass (`level_generation/creatures/mm9_sven_lining_claude/scripts/build.sh`). Rollback source: `level_generation/creatures/mm9_sven_lining_claude/before/`.

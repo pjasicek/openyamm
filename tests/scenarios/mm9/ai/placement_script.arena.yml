@@ -1,5 +1,5 @@
 # AI arena: the placement's ScriptName wins over its row's (MM9_MONSTER_AI_PLAN.md "Which ScriptName wins",
-# devdocs/mm9_rework/monster_ai/PROFILE.md "Placement scripts"). Two Ghasts (9174; row script baserange.scr: BaseMelee
+# docs/mm9_rework/monster_ai/PROFILE.md "Placement scripts"). Two Ghasts (9174; row script baserange.scr: BaseMelee
 # with Range.inc, Fear N2 at every shot, Att% 0). Monster 0 has no placement script: it casts Fear at its shot checks
 # while it closes in. Monster 1 is placed as Lich Lab places its Ghast: KingKong.scr (BaseMelee without Range.inc),
 # caged until its trigger (the event at 1 s), with the profile override the converters write for it (ranged: none).

@@ -46,7 +46,7 @@ def build(project, map_file, placeholders, arrival, chests=(), actors=()):
     metadata = json.loads((source / f'{stem}.geometry.yml').read_text())
     semantic = json.loads((source / f'{stem}.semantic.json').read_text())
     doors = yaml.safe_load((source / f'{stem}.doors.yml').read_text()) or []
-    sys.path.insert(0, str(ROOT / 'util'))
+    sys.path.insert(0, str(ROOT / 'tools/mm_export'))
     from map_export import parse_blv_file
     native = parse_blv_file(runtime / map_file)['payload']
     bound = {f['face_param']['cog_triggered'] for f in native['faces'] if f['face_param']['cog_triggered']}

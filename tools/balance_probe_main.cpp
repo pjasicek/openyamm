@@ -1,4 +1,4 @@
-// MM9 balance probe (devdocs/mm9_rework/BALANCE_PLAN.md section 4): reference parties built through the engine fight
+// MM9 balance probe (docs/mm9_rework/BALANCE_PLAN.md section 4): reference parties built through the engine fight
 // the monster packs of each MM9 chapter and each MM7 stage, with the engine's own attack, spell, hit and resistance
 // rules. Read-only; reads the pack mixes written by balance_prototypes/probe_input.py and writes one result row per
 // group.

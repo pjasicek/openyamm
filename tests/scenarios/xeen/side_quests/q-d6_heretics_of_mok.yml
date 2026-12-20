@@ -8,8 +8,8 @@
 # autonote 4461); out by it (entrance's OK) to D1. Dreyfus: Heretics (done, 9,000 XP each, 3,000 gold, the award;
 # Crusader -> Hero, Priest -> Priest of Light; the Knight and the Sorcerer stay), The clerics (both spared). The
 # tower's front door from outside now goes straight in (the next click).
-# Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (the temple 4455, the door 118, the rope 121),
-# devdocs/xeen/briefs/dd05/L4/playtest.yml (the walk). Quest logic: source/quests/q-d6.yml.
+# Routes: docs/xeen/briefs/d1/L4/playtest.yml (the temple 4455, the door 118, the rope 121),
+# docs/xeen/briefs/dd05/L4/playtest.yml (the walk). Quest logic: source/quests/q-d6.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d6_heretics_of_mok.yml --scenario-no-color
 id: xeen.side_quests.q-d6
 title: "Xeen Q-D6: the heretics' rope into the Western Tower, its key, the front door and Dreyfus's promotions"

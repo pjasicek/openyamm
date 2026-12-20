@@ -1,4 +1,4 @@
-# MAW deviation 219 (devdocs/maw/DEVIATIONS.md): White Cap's tower guards (group 39, made friendly by
+# MAW deviation 219 (docs/maw/DEVIATIONS.md): White Cap's tower guards (group 39, made friendly by
 # outc1_mmmerge.lua) are Fire Archers as in Standard. Their spawns are slot M3 at tier C; MAW's map_stats moves
 # BArcher to M2 and puts Ogre in M3, which made the guards melee Ogre Chieftains (issue 122). The same points now
 # take M2 at tier C (index 11); the map's hostile spawns keep MAW's monsters.

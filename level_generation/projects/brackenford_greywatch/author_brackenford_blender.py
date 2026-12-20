@@ -568,7 +568,7 @@ import importlib
 import build_outdoor_content
 importlib.reload(build_outdoor_content)
 content=build_outdoor_content.build(samples=height.ravel().tolist(),semantics=semantics)
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_odm_file
 reference_models=parse_odm_file(ROOT/'assets_dev/worlds/mm8/maps/out02.odm')['payload']['bmodels']
 for prop in content['landmarks']:

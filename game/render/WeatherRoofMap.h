@@ -8,7 +8,7 @@ namespace OpenYAMM::Game
 {
 // Seen from the sky, the height of the highest surface over each cell of a map: rain and snow fall only above it (a
 // roof, a bridge, the terrain over a tunnel), and a camera below it is under cover. Built once per map from its
-// surfaces (devdocs/INDOOR_OPEN_SKY.md "Weather"); the weather shader hides drops below it.
+// surfaces (docs/INDOOR_OPEN_SKY.md "Weather"); the weather shader hides drops below it.
 class WeatherRoofMap
 {
 public:

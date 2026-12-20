@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Generate the MM9 world's hireling table (worlds/mm9/data_tables/hirelings.txt).
 
-One row per MM9 hireling: the thirteen paid retainers and the two story companions (devdocs/mm9/MM9_HIRELINGS.md,
+One row per MM9 hireling: the thirteen paid retainers and the two story companions (docs/mm9/MM9_HIRELINGS.md,
 the research, and MM9_HIRELINGS_PLAN.md, the implementation). Identity, prices, services and passives are MM9's
 hard-coded values (the research's sections 1, 4 and 5, from cshell.dll and object.lto); the combat values come from
 each one's MONSTERS.txt row through the monster importer's own conversions (generate_mm9_monster_tables.py: damage
 types, projectiles, resistances on the MM6-MM8 schools, the mapped monster spells), so a hireling's numbers read as an
-imported MM9 monster's. The MM9 balance work (devdocs/mm9_rework/BALANCE_PLAN.md) may revise them later.
+imported MM9 monster's. The MM9 balance work (docs/mm9_rework/BALANCE_PLAN.md) may revise them later.
 
     python3 tools/mm9_import_discovery/generate_mm9_hirelings.py [--output PATH]
 """

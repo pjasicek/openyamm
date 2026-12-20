@@ -2,7 +2,7 @@
 
 Task: FIX_PROMPTS "Hesper item ground models". Every Hesper item lying on the ground draws a borrowed MM ground model
 today (`ground:` in `level_generation/projects/hesper_stage/items.yml`). This project gives each Hesper icon its own,
-following [GROUND_ITEMS_3D_PLAN.md](../../../devdocs/GROUND_ITEMS_3D_PLAN.md) and the
+following [GROUND_ITEMS_3D_PLAN.md](../../../docs/GROUND_ITEMS_3D_PLAN.md) and the
 [3D ground item playbook](../items_claude/GROUND_ITEM_3D_PLAYBOOK.md).
 
 **Status (2026-10-24): done.** 129 models, one per Hesper icon with an item, installed through the stage: every

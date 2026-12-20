@@ -8,7 +8,7 @@
 # promotes him unpaid. On through gate 5, the Songbird's cage (the lift needs it open) and the aviary's lift up to
 # L1, out by the double door to the Isle.
 # Routes: tests/playthrough/xeen/57_lost_souls.yml (the Isle's door, the DD-12 walk, the lift and the exit),
-# devdocs/xeen/briefs/dd12/L4/playtest.yml. Quest logic: source/quests/q-d25.yml (m24.yml for the gates and the door).
+# docs/xeen/briefs/dd12/L4/playtest.yml. Quest logic: source/quests/q-d25.yml (m24.yml for the gates and the door).
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d25_minotaurs_labyrinth.yml --scenario-no-color
 id: xeen.side_quests.q-d25
 title: "Xeen Q-D25: the Soul Maze's horned throne: two Minotaur Lords, and a later Minotaur unpaid"

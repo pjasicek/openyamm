@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The MM9 actor completeness audit (devdocs/mm9_rework/MM9_ACTOR_COMPLETENESS.md): every character-like DAT object of
+The MM9 actor completeness audit (docs/mm9_rework/MM9_ACTOR_COMPLETENESS.md): every character-like DAT object of
 the 44 rebuilt maps against what the rework places, and every RUDE dialogue against what opens it.
 
     python3 level_generation/projects/mm9r_common/actor_completeness.py            # summary, MISSING list, RUDE gaps

@@ -10,7 +10,7 @@
 
 namespace OpenYAMM::Game
 {
-// A map's layout identity (devdocs/SAVED_MAP_STATE_IDENTITY.md): a hash of what its saved state is laid out against,
+// A map's layout identity (docs/SAVED_MAP_STATE_IDENTITY.md): a hash of what its saved state is laid out against,
 // computed from the loaded map (MapAssetInfo::layoutIdentity) and recorded with the map's state in a save. Geometry
 // (vertex positions, faces with their vertex lists, flags and event cogs, sectors, outlines), doors and movers,
 // destructibles, decorations, spawns, outdoor mechanisms and the counts of placed actors, chests and floor items.

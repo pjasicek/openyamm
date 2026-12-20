@@ -20,7 +20,7 @@ class MawRules;
 class Party;
 struct Character;
 
-// MAW's trainer hints (TrainerHint.lua, devdocs/maw/UPSTREAM_SYNC_8fbb48d1.md §7): who teaches the next mastery of a
+// MAW's trainer hints (TrainerHint.lua, docs/maw/UPSTREAM_SYNC_8fbb48d1.md §7): who teaches the next mastery of a
 // skill and where, appended to the skill popup while the "Trainer hints" preference is on. The teachers and their
 // ranking are the shared TrainerDirectory's; a hint names only teachers the party knows (trainerKnown: the teacher's
 // note, or the continent's Ledger of Teachers). The texts here are pure.

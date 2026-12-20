@@ -1003,7 +1003,7 @@ def point_in(poly, x, y) -> bool:
 
 def project_of(stem: str) -> Path | None:
     key = stem.replace('xeen_', '')
-    path = ROOT / 'devdocs' / 'xeen' / 'briefs' / key / 'L4'
+    path = ROOT / 'docs' / 'xeen' / 'briefs' / key / 'L4'
     if path.exists():
         return path
     return None

@@ -12,7 +12,7 @@ struct Character;
 struct CharacterAttackResult;
 class ItemTable;
 
-// The class bars (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2; devdocs/hotn/CLASSES.md "Rage instead of
+// The class bars (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2; docs/hotn/CLASSES.md "Rage instead of
 // SP", "Runic Power instead of SP"): a class line whose bar takes the place of spell points. Such a class has no SP
 // pool at all (GameMechanics::calculateEffectiveCharacterMaxSpellPoints is 0, so no item, stat, potion, regeneration
 // or Meditation gives any); its bar fills in fights and drains after them, and the HUD draws it where the SP bar is,

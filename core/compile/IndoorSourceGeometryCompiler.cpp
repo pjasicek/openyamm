@@ -1365,7 +1365,7 @@ bool compileMechanismModel(
 
     // A mechanism's extra room (at most one): its faces belong also to that room, as the room behind them, so they
     // are drawn and collide from it too (a rotating mover's swing enters it; a door standing between two rooms is
-    // seen from both). A rotating mover (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md): its faces keep the sector
+    // seen from both). A rotating mover (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md): its faces keep the sector
     // list of their stored pose but take facet type 0, their kind following the current normal. Its direction is
     // zero and its travel in tenths of a degree, so the rest is an ordinary door.
     const bool rotatingMover = toLowerCopy(trimCopy(pMechanismMetadata->kind)) == "rotating";

@@ -2,7 +2,7 @@
 
 The ClassicOdm renderer loads version-3 `.lighting` sidecars. New Sorpigal and Ravenshore have
 generated data in their world `maps/` directories. This retains native geometry, textures, collision,
-events and animated sprites. See [the implementation plan](../../../docs/BAKED_OUTDOOR_LIGHTING_IMPLEMENTATION.md)
+events and animated sprites. See [the implementation plan](../../../docs/local/BAKED_OUTDOOR_LIGHTING_IMPLEMENTATION.md)
 and [validation status](STATUS.md) for completed checks and remaining acceptance work.
 
 **Current focus: desktop New Sorpigal and Ravenshore.** Both installed bakes include the collinear-face fix.
@@ -209,7 +209,7 @@ including the sky-only probe fallback. Raw probe caches remain valid when tuning
 these also save the active settings file. File edits are read on launch. Sky strength also scales night fill.
 These controls do not recolor the visible sky texture or fog. Sun direction and changes to occlusion or
 directional environment illumination still require rebaking. See the
-[tavern comparison handoff](../../../docs/TAVERN_LIGHTING_MATCH_IMPLEMENTATION.md) for the experiment.
+[tavern comparison handoff](../../../docs/local/TAVERN_LIGHTING_MATCH_IMPLEMENTATION.md) for the experiment.
 
 Pages use linear byte textures with the existing Lightmap sampler profile, clamped edges and **no mipmaps**.
 Do not generate generic atlas mips: they would mix neighboring charts and incorrectly filter RGBM.

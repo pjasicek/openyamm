@@ -60,7 +60,7 @@ inline bool skirmishBackpedals(ActorSkirmishPhase phase, float secondsLeft, floa
             || (phase == ActorSkirmishPhase::Evade && secondsLeft > 0.5f * evadeSeconds));
 }
 
-// What the AI decided this step, for the decision trace (ActorAiTrace, devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md
+// What the AI decided this step, for the decision trace (ActorAiTrace, docs/mm9_rework/MM9_MONSTER_AI_PLAN.md
 // "The decision trace"). Set only where a decision is taken; the world ignores it unless tracing is on. New behaviours
 // add their kinds at the end and a name in actorAiDecisionName (ActorAiTrace.cpp).
 enum class ActorAiDecisionKind : uint8_t
@@ -892,7 +892,7 @@ struct ActorAttackTiming
 
 // The timing of an attack from its sprite (the native action's length and its authored contact frame, 0 without one:
 // rendering/sprite_attack_timing.yml) and from the actor's 3D model clip (the clip's length, 0 unknown, and its impact
-// key, negative without one: actors.yml animation.events), in any world (devdocs/mm9_rework/MM9_ANIMATION_AUDIT.md P1):
+// key, negative without one: actors.yml animation.events), in any world (docs/mm9_rework/MM9_ANIMATION_AUDIT.md P1):
 // an authored contact frame wins; without one the clip's key applies the attack, within the sprite's action. A model
 // whose clips are its monster's native timing (clipsTimeAttacks: MM9's models, whose rows carry stand-in sprites)
 // lasts its clip and applies at its key, as MM9 plays an attack (MM9_AI_NATIVE_RE.md section 7.3).

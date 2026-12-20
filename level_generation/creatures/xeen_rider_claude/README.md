@@ -1,6 +1,6 @@
 # Ghost Rider (Xeen Spirit D, row 11263): N12 gate and the see-through knight (xn-rider, 2026-12-01)
 
-D-243 (`devdocs/xeen/DECISIONS.md`, `reviews/D243_DECISION.md`): build a mounted knight (X29, the Jouster) for the
+D-243 (`docs/xeen/DECISIONS.md`, `reviews/D243_DECISION.md`): build a mounted knight (X29, the Jouster) for the
 Ghost Rider only if a long horse body passes a DD-03 corridor check at the row's collision radius of 57; otherwise a
 see-through copy of the Burlock knight `xeen_kni` on foot. **The gate failed, so the fallback was built. Meshy credits
 spent: 0.**
@@ -22,7 +22,7 @@ Where it stands (`xeen_dd03.scene.yml`, `xeen_x5.scene.yml`; row 11263: height 1
 | DD-03 | 50–53, group 3, visible | x 1664, 2560, 3456, 4352 at y −1216, z 0 | **South Wing: a corridor 384 wide, 3,840 long**, ceiling 512 |
 | X5 Winterkill | 94–109, group 42, hidden (third ghost wave) | around (−13000, 11000), z ≈ 1000 | outdoors, no walls |
 
-Routes out of those rooms (`devdocs/xeen/briefs/dd03/L4/rooms.yml`): South Wing → throne room (arch 384), armory
+Routes out of those rooms (`docs/xeen/briefs/dd03/L4/rooms.yml`): South Wing → throne room (arch 384), armory
 (door 256), dungeon stair head (320). Sleeping Chambers → phase gallery (arch 384, a corridor 512 wide), residences
 (door 256, a corridor 384 wide).
 

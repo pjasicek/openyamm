@@ -1,4 +1,4 @@
-# The class abilities in turn-based combat (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): two Warlords'
+# The class abilities in turn-based combat (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): two Warlords'
 # default orders in one turn: Thunderclap from 40, Thunder Rune below it; the rune's time and the cooldowns run by
 # each turn's world time.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/turn_based_abilities.yml --scenario-no-color

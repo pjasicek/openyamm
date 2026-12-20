@@ -1,6 +1,6 @@
 # MM9 half-orc shopkeeper PeasantHOM2 (tier phom2_a of mm9_phom1) — 3D actor, 2026-11-02
 
-Variants batch (`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` row **59 Shopkeeper** "Peasant Half-Orc
+Variants batch (`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` row **59 Shopkeeper** "Peasant Half-Orc
 Male C" names `PeasantHOM2.ABC` with skin `PeasantHOM2a`. The mesh comparison (`meshcmp.py peasanthom1:peasanthom2`, re-run
 2026-11-02) gives head 0.0 cm, torso max 0.1, arms 3 % over 1.5 cm (max 2.0), legs 0: **PeasantHOM2 is PeasantHOM1's mesh**,
 so this is a new tier of the approved `mm9_phom1.glb` (`../mm9_peasanthom1_claude/`, rows 57/58/60), not a new body.

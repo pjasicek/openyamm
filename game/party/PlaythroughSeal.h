@@ -6,7 +6,7 @@
 
 namespace OpenYAMM::Game
 {
-// Sealed playthrough statistics (devdocs/PLAYTHROUGH_STATISTICS_PLAN.md, "Sealed files"): the YAML text encrypted and
+// Sealed playthrough statistics (docs/PLAYTHROUGH_STATISTICS_PLAN.md, "Sealed files"): the YAML text encrypted and
 // authenticated with XChaCha20-Poly1305 (Monocypher's crypto_aead_lock). The header (format, key version, playthrough
 // id and which copy) is authenticated too, so neither the text nor the header can be edited, and a timeline cannot be
 // passed off as a lifetime or as another playthrough's.

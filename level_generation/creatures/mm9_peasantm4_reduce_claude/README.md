@@ -1,7 +1,7 @@
 # MM9 PeasantM4 (`mm9_peasantm4`, the old prisoner, row 92) reduction: candidate c r50 (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
 set, face exact), ledger row 92 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantm4` (owner
 peasantm4-reduce-20261105); the creature's own `mm9:peasantm4` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantm4.glb` (sha256 647521a7d859, identical to `../mm9_peasantm4_claude/v2/export/mm9_pm4.glb`),

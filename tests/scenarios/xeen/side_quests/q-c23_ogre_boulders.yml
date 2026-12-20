@@ -5,7 +5,7 @@
 # Chieftain and his throwers killed on the throwing ledge, the boulder rack tipped into the river, back to the
 # Chieftain's seat in the feast cave and the lair broken (q-c23.chieftain), out by the gate and the mouth to X2.
 # Nystor pays; his upriver route then opens (route 407).
-# Route: devdocs/xeen/briefs/xd27/L4/playtest.yml. Quest logic: source/quests/q-c23.yml.
+# Route: docs/xeen/briefs/xd27/L4/playtest.yml. Quest logic: source/quests/q-c23.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-c23_ogre_boulders.yml --scenario-no-color
 id: xeen.side_quests.q-c23
 title: "Xeen Q-C23: the Ogre Lair broken for Captain Nystor"

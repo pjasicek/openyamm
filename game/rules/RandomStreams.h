@@ -6,7 +6,7 @@
 
 namespace OpenYAMM::Game
 {
-// Named, reproducible random streams (devdocs/maw/RANDOMS.md §7.2). A stream is a key built from the save's root
+// Named, reproducible random streams (docs/maw/RANDOMS.md §7.2). A stream is a key built from the save's root
 // seed, a domain and stable ids (map, actor spawn id, chest and slot, house and refresh count); draw n is a mix of the
 // key and n, so only a reused stream needs its counter saved. Combat and cosmetics stay on plain randomness.
 // The values are stored in saves through the keys they produce; never renumber them.

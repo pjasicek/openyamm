@@ -1,4 +1,4 @@
-"""MM9's pickable props as the scene's world items (devdocs/mm9_rework/PLACED_ITEMS_PLAN.md).
+"""MM9's pickable props as the scene's world items (docs/mm9_rework/PLACED_ITEMS_PLAN.md).
 
 MM9 placed its pickable items as Props whose script gives the item and removes the prop: givetake.scr, bootgive.scr,
 skillbook.scr, orb.scr and one script per quest item. Content.props places these as `world_items` instead of

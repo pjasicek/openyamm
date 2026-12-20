@@ -1,4 +1,4 @@
-# The solo Command path (devdocs/plans/summoner_implementation/PHASE4_COMMAND.md): a MAW solo hero with the Summoning
+# The solo Command path (docs/plans/summoner_implementation/PHASE4_COMMAND.md): a MAW solo hero with the Summoning
 # skill takes it, which closes the other three paths and gives the bond meter; Pack Leader's ranks raise the pet's HP
 # (its numbers are taken when it is called).
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/command_path.yml --scenario-no-color

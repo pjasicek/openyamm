@@ -244,7 +244,7 @@ def read_bake(data):
 
 def lamp_file(data, native, lights, changing=(), dependencies=None):
     """The <map>.lamps of a bake (data: its <map>.lighting bytes) holding the lamps among these lights, and how many
-    it holds and leaves out. native: the map's parsed ODM payload (util/map_export.py); lights: the game's decoration
+    it holds and leaves out. native: the map's parsed ODM payload (tools/mm_export/map_export.py); lights: the game's decoration
     lights (exported_lights); changing: the entities of decorations that do not stand as placed for good
     (bake_decorations.py changing_models); dependencies: {name: hash} of the sources to record (stale_bakes.py).
 
@@ -334,7 +334,7 @@ def main():
     from bake_assets import dependency_file
     from bake_decorations import export_cards
     from stale_bakes import CACHE, source_hash
-    sys.path.insert(0, str(ROOT / 'util'))
+    sys.path.insert(0, str(ROOT / 'tools/mm_export'))
     from map_export import parse_odm_file
 
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])

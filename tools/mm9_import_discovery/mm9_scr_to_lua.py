@@ -30,7 +30,7 @@ QuestXpProfile = dict[tuple[str, str, int], int]
 @lru_cache(maxsize=None)
 def load_quest_xp_profile(path: Path = QUEST_XP_PROFILE_PATH) -> QuestXpProfile:
     """The balanced amount of each original GiveExp, by (script file, routine, original amount), all lower case
-    (devdocs/mm9_rework/BALANCE_PLAN.md section 5.4)."""
+    (docs/mm9_rework/BALANCE_PLAN.md section 5.4)."""
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     profile: QuestXpProfile = {}
     for award in data.get("awards") or []:

@@ -105,7 +105,7 @@ def marker_points(build) -> dict:
 
 def promotion(lines: list, title: str, done: int, needed: int, xp: int, gold: int, promo: str, keys: tuple) -> None:
     # every eligible member at once (MM9.promoteParty: the quest -> class-line table); MM9's per-character keys
-    # (`keys`) are not used (devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And Classes")
+    # (`keys`) are not used (docs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And Classes")
     lines += [f"    if not has({done}) and has({needed}) then",
               f"        reward({done}, {balanced_experience(xp, done)}, {gold}){experience_note(xp, done)}",
               f"        MM9.promoteParty(\"{promo}\")",

@@ -11,7 +11,7 @@ The house pictures of the Arcane guilds, one per world, made 2026-12-08:
    track (`out/<name>.ogv`, and the 460 x 344 still `out/<name>.png`).
 
 Installed as `assets_dev/worlds/<world>/videos/Houses/<name>.ogv` by phase 5 of the
-[Arcane implementation](../../../../devdocs/plans/ARCANE_IMPLEMENTATION.md).
+[Arcane implementation](../../../../docs/plans/ARCANE_IMPLEMENTATION.md).
 
 ## Animating a still house picture
 

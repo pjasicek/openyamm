@@ -9,7 +9,7 @@ namespace OpenYAMM::Game
 {
 struct IndoorMapData;
 
-// Scene `daylight` (devdocs/INDOOR_OPEN_SKY.md "Daylight"): the sun and sky light of an indoor map open to the sky (an
+// Scene `daylight` (docs/INDOOR_OPEN_SKY.md "Daylight"): the sun and sky light of an indoor map open to the sky (an
 // MM9 city as a BLV) on its sectors open to the sky, by the game's time of day. Colours 0..1 (the scene's 0..255 /
 // 255).
 // Disabled on every map without the block: its faces, models and sprites light exactly as before.
@@ -70,7 +70,7 @@ float indoorDaylightRoomLight(const IndoorDaylightLight &light);
 // model takes the sun by direction (IndoorRenderer: decorations and creatures in sectors open to the sky).
 float indoorDaylightModelAmbient(const IndoorDaylightLight &light);
 
-// How a lightmap's daylight page (IndoorBakedLighting::daylightPages, devdocs/INDOOR_BAKED_LIGHTING.md "Daylight
+// How a lightmap's daylight page (IndoorBakedLighting::daylightPages, docs/INDOOR_BAKED_LIGHTING.md "Daylight
 // pages": the open air's light at noon, MM9's AmbientLight and StaticSunLight with their shadows) follows the time of
 // day on the faces of the sectors open to the sky. Per channel, a texel's light up to ambientLevel (the bake's
 // ambient: the scene's ambient_rgb) is the sky's and takes ambientScale, the rest is the sun's and takes sunScale.
@@ -90,7 +90,7 @@ IndoorBakedDaylightScale indoorBakedDaylightScale(const IndoorDaylight &daylight
 // A daylight page texel under the scales (what fs_indoor_textured_lit.sc adds to the lightmap's static page).
 std::array<float, 3> indoorBakedDaylightTexel(const IndoorBakedDaylightScale &scale, const std::array<float, 3> &texel);
 
-// The open air's lights (devdocs/INDOOR_OPEN_SKY.md "Daylight", open-air lights): MM9 lit its regions' vertex-lit
+// The open air's lights (docs/INDOOR_OPEN_SKY.md "Daylight", open-air lights): MM9 lit its regions' vertex-lit
 // terrain and cliffs, and some city squares, with huge white or sun-coloured Light objects high over the land (radius
 // 750 LT and up: 1 920-14 080 native units); its lamps, lanterns and coloured glows reach at most 700 LT (1 792).
 // Survey of the 12 regions and 7 cities, 2026-11-07. On a map with daylight, a map light at least this wide is one.

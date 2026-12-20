@@ -205,7 +205,7 @@ companion into a commentator.
 5. **"Cinder Reach" leftovers.** hh_lantern_pods and hh_lantern_ashjaw say "Cinder Reach" and must be re-recorded.
    directive.beachhead's "the crucible under the crater" is also from Cinder Reach (the Imp Crucible is in Ashgate).
    The three map.cinder.* lines are in a retired map. hh_lantern_high_pyre is the H-102 cut. Internal keys
-   (`cinder_purged`, region key `cinder`) are not player-visible and can stay. `devdocs/hesper/README.md` still
+   (`cinder_purged`, region key `cinder`) are not player-visible and can stay. `docs/hesper/README.md` still
    describes slice 1 as "Cinder Reach"; outside this lane.
 6. **Volume channel.** All `Hesper.say` clips play in the Ui group on the sound-effects volume; only the Web greeting
    uses the voice volume. Every Lantern clip should play as Speech (a voice flag on `Hesper.say`, or a separate

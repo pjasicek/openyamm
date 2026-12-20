@@ -7,7 +7,7 @@
 # household (q-c7.draco: done, 10,000 XP), the sarcophagus's rhyme, the hoard, up the Count's stair and out by the
 # coffin. Back on the square: the well cures and lends Personality, Du Monay's "The Count" thanks the party, and his
 # "Nosferatu" promotes the Vampire. Outdoors the party is placed (PLAYBOOK.md section 2).
-# Routes: devdocs/xeen/briefs/x3/L4/playtest.yml (Nightshadow's square, Du Monay Manor), xd24/L4/playtest.yml.
+# Routes: docs/xeen/briefs/x3/L4/playtest.yml (Nightshadow's square, Du Monay Manor), xd24/L4/playtest.yml.
 # Quest logic: source/quests/q-c7.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-c7_count_of_nightshadow.yml --scenario-no-color
 id: xeen.side_quests.q-c7

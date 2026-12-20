@@ -141,7 +141,7 @@ public:
     void setMapDoomfall(const DoomfallOptions &options);
     // The current game shares its combat preferences across its parties.
     const GameRules *rulesetGameRules() const;
-    // A co-op session (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Co-op rules"): the world belongs to
+    // A co-op session (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Co-op rules"): the world belongs to
     // several players, so nothing this game shows may stop it. Its own screens (inventory, spellbook, journal,
     // dialogue, a chest, the game menu) hold this game's input only; the right button's inspect pause and a spell
     // waiting for its target no longer pause either. A property of the running session: not saved, not cleared with
@@ -166,7 +166,7 @@ public:
 
     // A co-op session's other players (PlayerId 1 and up). Each has a party of its own, bound to the session's
     // campaign, and a place in the loaded map. Nothing connects them to another game yet: the scenario runner places
-    // and drives them (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Two players as built").
+    // and drives them (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Two players as built").
     struct GuestPlayer
     {
         PlayerId id = LocalPlayer;
@@ -630,7 +630,7 @@ public:
 
     // The layout identity of the map whose runtime is being built (MapAssetInfo::layoutIdentity) and, indoors, how
     // many actors it places itself (its scene's; a fill adds the spawn points' after them): the capture functions
-    // stamp them on that map's state (devdocs/SAVED_MAP_STATE_IDENTITY.md).
+    // stamp them on that map's state (docs/SAVED_MAP_STATE_IDENTITY.md).
     void setCurrentMapLayoutIdentity(uint64_t identity, uint32_t indoorPlacedActorCount = 0);
     // Drops a map's saved state (doors, mechanisms, actors, chests, items on the ground, map and decoration
     // variables, timers): the map starts from its initial state when it is next built. With partyInside (a save made
@@ -639,7 +639,7 @@ public:
     // In a map instance (mapInstanceId) the current map's state is the instance's: only that one goes.
     void discardMapState(const std::string &mapFileName, bool partyInside);
 
-    // The playthrough's statistics (devdocs/PLAYTHROUGH_STATISTICS_PLAN.md); they outlive clear(), since a load of the
+    // The playthrough's statistics (docs/PLAYTHROUGH_STATISTICS_PLAN.md); they outlive clear(), since a load of the
     // same playthrough continues them.
     PlaythroughStatistics &playthroughStatistics();
     const PlaythroughStatistics &playthroughStatistics() const;

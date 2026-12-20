@@ -9,7 +9,7 @@ namespace OpenYAMM::Game
 {
 // Pins from the game's debug console (`pin <text>`): one YAML file per pin in pins format 1, with the game's own
 // screenshot of the same name beside it, written into an inbox folder that the Map Studio imports
-// (devdocs/map_studio/S5_BROWSER_EDITOR.md 2.10 and 3.13).
+// (docs/map_studio/S5_BROWSER_EDITOR.md 2.10 and 3.13).
 
 // What the Map Studio's install writes beside a map it installed (`<stem>.studio.yml`): the project the map was built
 // from, the source revision and the id lock's hash. The game copies them into each pin made on that map.

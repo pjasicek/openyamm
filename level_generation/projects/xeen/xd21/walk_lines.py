@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-21 dressing check against the walking lines (devdocs/xeen/formats/DRESSING.md: a floor prop at least its radius
+"""XD-21 dressing check against the walking lines (docs/xeen/formats/DRESSING.md: a floor prop at least its radius
 + 64 from the straight line between two openings of its room; containers also against the walls, clear of door faces
 and portals). After level_generation/projects/xeen/xd27/walk_lines.py, with XD-21's own lines: the rooms' openings (the
 portal centres of the built blv, `oymap export`), the start and the quay door, and what the party walks to (the worn

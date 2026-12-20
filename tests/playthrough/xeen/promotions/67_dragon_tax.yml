@@ -14,7 +14,7 @@
 # the mouth (event 11, OK) to X7. Not played: the cave's dragons and library (volumes 2-5, The Art of Taxation,
 # level 60+; A3-side's standalone plays them) and the Dragon King's hoard (the map's).
 # Quest logic: source/quests/q-c25.yml. Routes: tests/scenarios/xeen/side_quests/q-c25_dragon_tax.yml (prep/q-c25.md),
-# devdocs/xeen/briefs/x7/L4/playtest.yml, xd18/L4/playtest.yml. Prep: prep/F_racial.md.
+# docs/xeen/briefs/x7/L4/playtest.yml, xd18/L4/playtest.yml. Prep: prep/F_racial.md.
 #   python3 tests/playthrough/xeen/promotions/run.py 67
 id: xeen.promotions.67_dragon_tax
 title: "Xeen promotions 67: the Dragon Tax (Q-C25), Dragon Lore and a Great Wyrm by a test setup"

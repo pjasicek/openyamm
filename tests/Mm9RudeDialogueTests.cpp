@@ -2161,7 +2161,7 @@ TEST_CASE("MM9 world data loads transitions trainers and source monster gameplay
     // Half its MM9 RunVel (150 x 2.56): the shared AI's doubled pursuit runs at MM9's speed.
     CHECK_EQ(pTroglodyte->speed, 192);
     // MM9's Recovery 30 is 0.99 s (59 ticks of 1/60 s); the balance gives levels 1-20 75 ticks (1.25 s,
-    // mm9_monster_balance.py, devdocs/mm9_rework/BALANCE_PLAN.md section 3.2).
+    // mm9_monster_balance.py, docs/mm9_rework/BALANCE_PLAN.md section 3.2).
     CHECK_EQ(pTroglodyte->recovery, 75);
     // Fighting people: no immunity, the level 11-20 base of 5 in every school.
     CHECK_EQ(pTroglodyte->fireResistance, 5);
@@ -2601,7 +2601,7 @@ TEST_CASE("MM9 black chests roll MM9's own artifacts and level-6 drops mix every
     for (uint32_t seed = 1; seed <= Rolls; ++seed)
     {
         // A black chest's level-7 slot (ChestRuntime.cpp): an artifact or relic of MM9's own, the only world its
-        // World:mm9 flag allows (devdocs/LOOT_POOL.md, BALANCE_PLAN.md 3.8).
+        // World:mm9 flag allows (docs/LOOT_POOL.md, BALANCE_PLAN.md 3.8).
         std::mt19937 chestRng(seed);
         const std::optional<OpenYAMM::Game::InventoryItem> chestItem =
             OpenYAMM::Game::ItemGenerator::generateRandomInventoryItem(

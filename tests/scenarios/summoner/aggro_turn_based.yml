@@ -1,4 +1,4 @@
-# Whom monsters fight among the party and its pets in turn-based combat (devdocs/hotn/CLASSES.md "Monsters and pets"):
+# Whom monsters fight among the party and its pets in turn-based combat (docs/hotn/CLASSES.md "Monsters and pets"):
 # the same rule as in real time. A minotaur held just ahead of the party, inside the taunt of the Grandmaster's Beast
 # following behind, takes the Beast; the Beast queues after its summoner; the Beast slain, the minotaur takes the party
 # on its next turn and no pet stays in the queue. The pet's place in the queue: pets_turn_based.yml.

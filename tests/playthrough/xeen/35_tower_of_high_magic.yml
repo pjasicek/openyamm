@@ -4,7 +4,7 @@
 # Head Sorceress and her Librarian's Key, the quarters' chest, the Librarian's door, the library, the cabinet of
 # Mysteries of Light, the Archmage's chest (m13.skeleton_key: the Skeleton Key), the observatory's box, the roof, the
 # cages down to the ground floor and out by the enchanted door.
-# Routes: devdocs/xeen/briefs/x5/L4/playtest.yml (the east edge), xd11/L4/playtest.yml, playtest_in.yml,
+# Routes: docs/xeen/briefs/x5/L4/playtest.yml (the east edge), xd11/L4/playtest.yml, playtest_in.yml,
 # playtest_exit_x3.yml. Quest logic: source/quests/m13.yml.
 #   python3 tests/playthrough/xeen/run.py 35
 id: xeen.playthrough.35_tower_of_high_magic

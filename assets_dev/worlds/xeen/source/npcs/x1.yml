@@ -1,6 +1,6 @@
 # X1 Vertigo Meadows: the topics of the people A4 placed (source/towns/x1.yml) that belong to no quest, and X1's
 # signs and small devices with original text (CHANGES_FOR_BUILT_MAPS X1-11). Quest topics are in source/quests/.
-# Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md section 5. Original lines: devdocs/xeen/ORIGINAL_LINES.md.
+# Owner: A3. Format: docs/xeen/formats/QUESTS_FORMAT.md section 5. Original lines: docs/xeen/ORIGINAL_LINES.md.
 map: X1
 block: 150
 source: "xeen/aaze0028 (Vertigo), xeen/aaze0019, xeen/aaze0023, xeen/aaze0024 (the meadows)"

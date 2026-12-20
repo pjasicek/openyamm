@@ -1,14 +1,14 @@
 """
 The Afterworld map Lua: Skraelos' Six Fires of Penance as native handlers, each citing its .scr (mm9/extracted/SCRIPTS/
 SCRIPTS; behaviour spec: work/scr_spec.md). Loaded by ../mm9r_common/outdoor_blv.py `map_script` after the shared
-doors, chests and ForadWorld.scr (devdocs/mm9_rework/REGIONS_FINISH.md step 2). RUDE exits are event 50000 + the DAT
+doors, chests and ForadWorld.scr (docs/mm9_rework/REGIONS_FINISH.md step 2). RUDE exits are event 50000 + the DAT
 object index, a click before the dialogue 53000 + index, found-player events 56000 + index (game/mm9/Mm9RudeDialogue.h).
 
 Skraelos (NPC336.scr "Afterworld" with SixFires.inc and SvenShowTake.inc; RUDE 336) runs the six fires on his
 dialogue's exit, by the keys its rows give (Hall of the Gods' NPC336 sends the party here with key 379):
 - Guilt (key 380): MM9 flies a camera over the battlefield (Camera9, AfterWorldCam1.scr); its arrival sends "Done":
   key 381, the quest sound, a 2 s fade out, and he greets the party again (key 379, his dialogue): the cinematic
-  afterworld_guilt (afterworld.cinematics.yml, `scenes()` here; devdocs/mm9_rework/MM9_CUTSCENES.md).
+  afterworld_guilt (afterworld.cinematics.yml, `scenes()` here; docs/mm9_rework/MM9_CUTSCENES.md).
 - Confession (key 382): the six fallen heroes (Bjarni, Kira, Markel, Sigmund, Sven, Tryggva; hidden until now) stand
   in the Afterworld and their dialogues take the confessions (keys 501-506); a click on Skraelos with all six gives
   key 383 and 52 000 experience; the next exit sends the heroes away.
@@ -37,7 +37,7 @@ uses), the posed dead on the battlefield (Propanim.scr, left out on purpose; Sve
 shows them at Absolution), the clan soldiers and hordes of SixFires.inc :Spawn and :GoodGuys (no caller: dead code)
 and the 5 s pause before the Questioner. The stages' spawns are carried (SPAWNS): Retribution's twelve Horde Leaders
 and Warriors at BadGuys0/1 with Forad, Absolution's and every Rebirth exit's Zombie, Ghast and five Frights at
-BadGuys0/1 and GoodGuys0 (2026-11-06, devdocs/mm9_rework/MM9_ACTOR_COMPLETENESS.md).
+BadGuys0/1 and GoodGuys0 (2026-11-06, docs/mm9_rework/MM9_ACTOR_COMPLETENESS.md).
 
 ExitTrigger1 is off until Rebirth (key 390): the map var Mm9ExitDisabled105, which the engine's exit triggers read.
 Forad Darre (ForadDarre0, hostile row 9252: overrides.yml monster_classes and mm9_monster_legacy_replacements.tsv

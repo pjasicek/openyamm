@@ -8,7 +8,7 @@
 # Kalindra stand under the pavilion; its done event: the ceremony text once (m42.ceremony, 111841). Prince Roland "The
 # wedding" and Queen Kalindra "One world" under the pavilion; the shrine after: its else line, nothing paid. The story
 # chain's end: a new game to the ending.
-# Routes: devdocs/xeen/briefs/p5/L4/plan.yml (the ring, link:road_1-7, link:causeway), playtest_ending_played.yml,
+# Routes: docs/xeen/briefs/p5/L4/plan.yml (the ring, link:road_1-7, link:causeway), playtest_ending_played.yml,
 # tests/scenarios/xeen/hooks_p5.yml. Quest logic: source/quests/m42.yml.
 #   python3 tests/playthrough/xeen/run.py 99
 id: xeen.playthrough.99_unification

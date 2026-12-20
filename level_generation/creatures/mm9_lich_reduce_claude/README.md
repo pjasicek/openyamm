@@ -1,6 +1,6 @@
 # MM9 Lich (`mm9_lich.glb`, Lich / Power Lich) triangle reduction, 2026-11-04
 
-Batch row 62 of the MM9 reduction ([brief](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md),
+Batch row 62 of the MM9 reduction ([brief](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md),
 [ledger](../REDUCTION_LEDGER.md)), prio 1 monster (relaxed keep set). No-retexture branch of the
 [retopology playbook](../RETOPOLOGY_PLAYBOOK.md): textures, tiers, variants, clips, skin, nodes and images are the installed
 bytes (`scripts/same_clips.py`); only index buffers change, every vertex is an installed vertex. No credits.

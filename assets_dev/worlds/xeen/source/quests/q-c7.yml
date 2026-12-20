@@ -1,5 +1,5 @@
 # Q-C7 The Count of Nightshadow (QUESTS 2.1; racial promotion Vampire -> Nosferatu, QUESTS 3.2). Owner: A3.
-# Format: devdocs/xeen/formats/QUESTS_FORMAT.md. Nightshadow is a vampire town on X3; its crypt is XD-24 (Act III, party
+# Format: docs/xeen/formats/QUESTS_FORMAT.md. Nightshadow is a vampire town on X3; its crypt is XD-24 (Act III, party
 # 25-29), so the quest is Act III. The town's signs give the rhyme and the clues; three sundials set to nine and the
 # coffin opened at night (Xeen.isNight, time-of-day gate) open the stair to the crypt, where Count Draco waits. A4's
 # Nightshadow houses open on `done` (Xeen.Stages.nightshadow). Count Du Monay (4205), the guildmaster, is the town's

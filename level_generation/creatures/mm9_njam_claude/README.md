@@ -4,7 +4,7 @@ MM9's trickster god in human form, queue item 27: Njam the Meddler L200 (`MONSTE
 skin NJAM.dtx, MONSTERS Scale 1.5, `baserange.scr`); body `NJAM.abc`, 45 nodes. Humanoid by the ABC (`Bip01` biped without a Pelvis,
 two finger chains per hand, a `Ponytail1`, six two-segment coat-skirt hinges): built on the approved Yrsa route (MM9 skeleton, MM9
 clips, grafted five-finger hands, a separate head set), with `mm9_nobleman_claude`'s scripts as the template. One skin, no tiers.
-Bare hands. Progress, hashes and Meshy receipts: `creature_3d_progress.json`. Status log: `devdocs/mm9_rework/overnight/status/monster_njam.md`.
+Bare hands. Progress, hashes and Meshy receipts: `creature_3d_progress.json`. Status log: `docs/mm9_rework/overnight/status/monster_njam.md`.
 
 | Item | Value |
 |---|---|

@@ -12,7 +12,7 @@ job and will look at checkpoints (below); between checkpoints, decide yourself a
    unit = 0.39 per native unit; door leaves show half of a double-door picture). The engine gap it describes (the 1×
    fallback drawn 4× too dense) **is fixed** since commit `f6bed391c` (`MapAssetLoader.cpp` uses the loaded file's
    tier); confirm once in game on a map without x4 files and correct that README line.
-3. `devdocs/mm9_rework/STATUS.md` and `devdocs/mm9_rework/README.md` for where the rework stands.
+3. `docs/mm9_rework/STATUS.md` and `docs/mm9_rework/README.md` for where the rework stands.
 
 ## The user's three requirements (blocking, not nice-to-have)
 1. **No seams in tiled surfaces.** Nearly every MM9 texture repeats on both axes and is mapped in world space on a
@@ -219,7 +219,7 @@ lindisfarnemonastery-00, frosgard-01, yorwick-02, wizardslab-03), generated with
 - The Isle of Ashes pilot root (`output/mm9_rework/isleofashes_blv_root`) is a separate hard-linked copy: after
   `tex.py install --world mm9`, link the new `worlds/mm9/textures_x4`/`textures_x2` files into it.
 - In game the isle's ground showed MM9's own flaws once sharp (per-polygon mapping, flat light, no blending); its
-  ground faces now draw blended terrain materials (devdocs/INDOOR_OPEN_SKY.md "Terrain"), so the x4 masters of
+  ground faces now draw blended terrain materials (docs/INDOOR_OPEN_SKY.md "Terrain"), so the x4 masters of
   terrain textures matter only where a map keeps them textured. Measured on the isle's cliffs (before the terrain
   path): the x4 frames came out about 0.67 of the native's brightness, where the dungeons and cities measured
   0.95-1.13; not investigated further (those faces no longer draw their texture).

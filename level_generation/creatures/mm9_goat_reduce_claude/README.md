@@ -1,7 +1,7 @@
 # MM9 Goat (`mm9_goat`) reduction: kept (no useful gain), 2026-11-05
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 83 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 83 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:goat` (owner goat-reduce-20261105, released); `mm9:goat` was
 free. Source: the installed `assets_source/worlds/mm9/models/mm9_goat.glb` (sha256 89e690994931, identical to
 `../mm9_goat_claude/export/mm9_goat.glb`), copied to `before/`. `../mm9_goat_claude/` was only read. No Meshy, no credits.

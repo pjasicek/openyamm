@@ -5,7 +5,7 @@
 # A3. Format: QUESTS_FORMAT.md section 5.
 map: D5
 block: 162
-source: "D-49 (devdocs/xeen/briefs/d5/L1/D49_DECISION.md Q2, Q5, Q8); dark/aaze0009:1-5, aaze0010:15-18, aaze0013:7-12, aaze0014:20"
+source: "D-49 (docs/xeen/briefs/d5/L1/D49_DECISION.md Q2, Q5, Q8); dark/aaze0009:1-5, aaze0010:15-18, aaze0013:7-12, aaze0014:20"
 
 qbits:
   lair_destroyed: {id: 116180, note: "the cyclopes' lair in the Quivering Forest torn apart (lair); the map shows it wrecked on every load once set"}

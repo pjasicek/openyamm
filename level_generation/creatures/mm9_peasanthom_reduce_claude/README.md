@@ -1,7 +1,7 @@
 # MM9 half-orc townsman PeasantHOM1 + HOM2 (`mm9_phom1.glb`, ledger row 84) reduction: candidate c r50 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep set,
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep set,
 face exact), ledger row 84 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasanthom` (owner
 peasanthom-reduce-20261105); the creature leases `mm9:peasanthom1` and `mm9:peasanthom2` were free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_phom1.glb` (sha256 d79023f04c98), copied to `before/` (the rollback source). No Meshy, no credits,

@@ -3,7 +3,7 @@
 import pathlib  # noqa: E402
 _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[6])  # the repository root
 import re, sys
-lock = sys.argv[2] if len(sys.argv) > 2 else _REPO_ROOT + '/devdocs/xeen/briefs/xd02/L4/ids.lock.yml'
+lock = sys.argv[2] if len(sys.argv) > 2 else _REPO_ROOT + '/docs/xeen/briefs/xd02/L4/ids.lock.yml'
 names = {}
 sec = False
 for l in open(lock):

@@ -24,7 +24,7 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
-BRIEFS = REPO / 'devdocs' / 'xeen' / 'briefs'
+BRIEFS = REPO / 'docs' / 'xeen' / 'briefs'
 TOWNS = REPO / 'assets_dev' / 'worlds' / 'xeen' / 'source' / 'towns'
 
 GUILD_SIGNS = {'fire': 'sgfire', 'air': 'sgair', 'water': 'sgwater', 'earth': 'sgearth', 'spirit': 'sgspirit',

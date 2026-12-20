@@ -7,7 +7,7 @@ flared rock-and-cloud roots under it. Bridges and causeways are hanging slabs (`
 along their line (`facing`), rope bridges with rope rails (raking beams). Positions follow L2's plan.yml (D-6.2: the
 long bridge's spans 3,500-4,000).
 
-    python3 level_generation/projects/xeen/x8/gen.py            # writes devdocs/xeen/briefs/x8/L3 and L4 (not their NOTES)
+    python3 level_generation/projects/xeen/x8/gen.py            # writes docs/xeen/briefs/x8/L3 and L4 (not their NOTES)
 """
 import math
 import random
@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEF = ROOT / 'devdocs/xeen/briefs/x8'
+BRIEF = ROOT / 'docs/xeen/briefs/x8'
 
 FLOOR = -6000          # the safety floor (a fall that the poll misses ends here, and runs the same fall)
 CEIL = 6000

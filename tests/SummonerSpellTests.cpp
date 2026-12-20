@@ -27,7 +27,7 @@
 #include <string>
 #include <vector>
 
-// The Summoning spells beyond the two summons (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): their numbers
+// The Summoning spells beyond the two summons (docs/plans/summoner_implementation/PHASE3_SPELLS.md): their numbers
 // under Standard and MAW, the timed pets (Conjure Swarm, Greater Summoning), the records' wards, Empower and Spirit
 // Link, the refusals, Bulwark, Swap and Sacrifice Ally on a world, the saved state and the co-op merge.
 namespace

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Terrain materials for an outdoor BLV (devdocs/INDOOR_OPEN_SKY.md "Terrain"): the ground faces of a remade MM9 region
+Terrain materials for an outdoor BLV (docs/INDOOR_OPEN_SKY.md "Terrain"): the ground faces of a remade MM9 region
 are drawn from blended library ground materials (the outdoor maps' terrain style) instead of MM9's textures, which
 MM9 mapped per polygon (the patterns break at a third of the cliff edges) and never blended.
 
@@ -44,7 +44,7 @@ from scipy import ndimage
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "util"))
+sys.path.insert(0, str(ROOT / "tools/mm_export"))
 import review_root  # noqa: E402
 from map_export import parse_blv_file  # noqa: E402
 
@@ -382,7 +382,7 @@ def install(project: Path) -> str:
     scene["terrain"] = {"materials": f"{name}.yml", "textures": sorted(textures)}
     if excluded:
         scene["terrain"]["exclude_faces"] = excluded
-    # Grass tufts over the grass layers (devdocs/INDOOR_OPEN_SKY.md "Terrain"): New Sorpigal's meadow by default
+    # Grass tufts over the grass layers (docs/INDOOR_OPEN_SKY.md "Terrain"): New Sorpigal's meadow by default
     # (region_grass), `terrain: {grass: <decoration file path> | none}` in overrides.yml to choose or leave them out
     # (whatever the player's terrain decoration setting). Without the default, its generated file goes.
     grass = overrides["terrain"].get("grass") or region_grass(stem)

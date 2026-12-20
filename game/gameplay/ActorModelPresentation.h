@@ -120,7 +120,7 @@ inline ActorModelGait actorModelGait(float speed, const std::array<float, 3> &cl
 }
 
 // The gait of a model whose manifest says `gait: intent` (MM9's): MM9 plays the walk while its AI walks and the run
-// while it runs (WalkTo, RunTo: devdocs/mm9_rework/MM9_ANIMATION_AUDIT.md A5), whatever the speed, so a townsperson
+// while it runs (WalkTo, RunTo: docs/mm9_rework/MM9_ANIMATION_AUDIT.md A5), whatever the speed, so a townsperson
 // strolling at its walking speed never jogs a slow run. The AI picks the walk or, hurrying, the run or sprint that suits
 // the speed better. That clip plays when it fits: its misfit (actorModelGaitMisfit) at most the cap's, a rate within
 // [1 / sqrt(maxRate), maxRate] of authored (maxRate 0: any rate), the clip playing now with an 8 % margin. Otherwise the
@@ -155,7 +155,7 @@ inline ActorModelGait actorModelIntendedGait(float speed, const std::array<float
     return fits(best) || speed < clipSpeeds[size_t(intended)] ? best : intended;
 }
 
-// An attack's legs are decided when it starts, as MM9's animator does (devdocs/mm9_rework/MM9_ANIMATION_AUDIT.md A1):
+// An attack's legs are decided when it starts, as MM9's animator does (docs/mm9_rework/MM9_ANIMATION_AUDIT.md A1):
 // an actor that moves plays its gait under the attack (the upper-body layer, MM9's `Top` track), one that stands plays
 // the attack with its whole body. AIs move and stop an attacker from one step to the next (MM9's loops call RunTo and
 // Stop every tick), so following every step would restart the blend between the two poses several times a second.

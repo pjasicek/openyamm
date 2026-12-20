@@ -53,7 +53,7 @@ public:
         // captured; 0 in saves before version 160. Entering a map of another layout resets its state.
         uint64_t mapLayoutIdentity = 0;
         DoomfallOptions doomfall;
-        // What a reset hands to the rebuilt map (devdocs/SAVED_MAP_STATE_IDENTITY.md), from version 214: the automap
+        // What a reset hands to the rebuilt map (docs/SAVED_MAP_STATE_IDENTITY.md), from version 214: the automap
         // lines it revealed, by their end points (revealedIndoorOutlineKeys), and how many of its actors the map
         // placed itself (the spawn points' follow), stamped by GameSession with the identity; unknown in older saves.
         static constexpr uint32_t UnknownPlacedActorCount = 0xffffffffu;
@@ -178,7 +178,7 @@ private:
     void updateMechanismAudio(
         const std::unordered_map<uint32_t, RuntimeMechanismState> &previousMechanisms,
         float deltaMilliseconds);
-    // Rotating movers and MM9 door behaviours (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md), per mechanism step.
+    // Rotating movers and MM9 door behaviours (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md), per mechanism step.
     bool hasPendingMoverWork() const;
     void chooseMoverOpenAwayDirections();
     void advanceMoverAutoClose(float stepMilliseconds);

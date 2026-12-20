@@ -1,5 +1,5 @@
 # M10 The King's Megacredits (QUESTS M10): three sources, 15 needed over M9, M11 and M22. Owner: A3.
-# Format: devdocs/xeen/formats/QUESTS_FORMAT.md. Counts (A8's Act II graphs): Temple of Yak 6 (built: the strongbox 5,
+# Format: docs/xeen/formats/QUESTS_FORMAT.md. Counts (A8's Act II graphs): Temple of Yak 6 (built: the strongbox 5,
 # the Yak Master 1), Tomb 5, Golem Dungeon 5 = 16 for 15. Order: Yak -> walls (Stone of a Thousand Terrors) -> Tomb ->
 # keep (Golem Stone) -> Golem Dungeon. The map lanes place the coins (`map_gives`); the hooks set the bits.
 id: M10

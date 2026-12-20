@@ -6,7 +6,7 @@ tags: [rulesets, maw, solo, combat]
 steps:
   - note:
       text: >-
-        Rage (talents.yml `rage`; devdocs/solo_action/ARCHETYPES_RESEARCH.md §3.5): a melee blow that hits gives for
+        Rage (talents.yml `rage`; docs/solo_action/ARCHETYPES_RESEARCH.md §3.5): a melee blow that hits gives for
         its recovery and for the share of the monster's bar it took. Heroic Strike (rage_cost 100) is refused on a bar
         that is not full, strikes on a full one and empties it. Three immobile Mercenary Captains stand in reach; the
         Knight is immortal, so the fight does not end.

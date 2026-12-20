@@ -39,7 +39,7 @@ rigid parts, so prefer rigid binding over skin weights). Match each native fligh
 hover or flight height, and write the flying decision into each project README.
 
 Finish one model completely (all clips, gates, textures, LODs, exports, viewer check) before starting the next. Before
-any paid Meshy animation, check the animation library first (`anim_library/README.md`) and ingest every paid result.
+any paid Meshy animation, check the animation library first (`level_generation/creatures/ANIM_LIBRARY.md`) and ingest every paid result.
 
 ## Do not install: keep everything in the projects
 

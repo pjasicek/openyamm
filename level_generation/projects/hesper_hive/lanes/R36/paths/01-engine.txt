@@ -1,4 +1,4 @@
-devdocs/maw/DEVIATIONS.md	whole
+docs/maw/DEVIATIONS.md	whole
 game/app/GameApplication.cpp	hunks of engine
 game/data/GameDataLoader.cpp	whole
 game/data/GameDataLoader.h	whole

@@ -1,4 +1,4 @@
-# Frosgard as a BLV open to the sky (devdocs/mm9_rework/OUTDOOR_BLV_ALL.md; template: Sturmford).
+# Frosgard as a BLV open to the sky (docs/mm9_rework/OUTDOOR_BLV_ALL.md; template: Sturmford).
 # First draft by ../mm9r_common/outdoor_blv_draft.py --overrides; read by the shared converter.
 map:
   stem: frosgard
@@ -56,7 +56,7 @@ terrain:
     frosmountain3: rock
   slope: cliff
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

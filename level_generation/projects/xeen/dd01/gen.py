@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-01 Castleview Sewer's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd01/<level>.
+"""Writes DD-01 Castleview Sewer's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd01/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act3_graphs/dd01.graph.yml with decider D-26,
+L1: plan.yml (the graph docs/xeen/mockups/act3_graphs/dd01.graph.yml with decider D-26,
 mockups/act3_a8_decisions_a.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml and wiring.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd01'
+BR = R / 'docs/xeen/briefs/dd01'
 
 
 class D(yaml.SafeDumper):
@@ -55,7 +55,7 @@ NOTES_PROJECT = (
     "(Nadia's onyx necklace in the rats' nest, A3's hook m16.necklace) and side quest Q-D5 (Valio and Rooka the Rat "
     "Queen: hooks q-d5.rooka, q-d5.valio_chest, q-d5.valio_angry). Size M (MAPS.md section 0): 20-45 sectors, 30-90 M "
     "units squared, 50 monsters at levels 10-20, Rooka the Rat Queen 24, party 18-20, treasure 2 (hoard 3). Graph "
-    "devdocs/xeen/mockups/act3_graphs/dd01.graph.yml with decider D-26 (mockups/act3_a8_decisions_a.md, which wins): "
+    "docs/xeen/mockups/act3_graphs/dd01.graph.yml with decider D-26 (mockups/act3_a8_decisions_a.md, which wins): "
     "one working hatch, four ladders to grates bolted from above, the outfall a two-way exit once its bar is lifted, "
     "the sluice's lever drains the flooded culvert (a sinking water mover), the cellar's floor grate bolted from "
     "below, Dire Rats 11393 for the Bat Queens. Rows (A2): rats 11390 (Dire Rat 11393, 21), night bats 11310 "
@@ -301,7 +301,7 @@ def plan(level):
             {'kind': 'bolted shaft ladder', 'count': 4}, {'kind': 'once-per-character liquid', 'count': 2},
         ],
         'totals': {'chests': 5, 'doors': 7, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act3_graphs/dd01.graph.yml; D-26 (mockups/act3_a8_decisions_a.md) wins where they differ: Dire Rats for the Bat Queens, the cellar's way up a floor grate bolted from below, no monster below the culvert's high-water line (the culvert's four rats wait in the nest above it), Felix with the sluice hint, the outfall and the street grates on D1. Floors at 0 (the drains) and -512 (the deep culverts; the nest at -224 above the culvert's high water, the midden and cellar at -480). All 50 monsters placed (exact counts); Valio's monster (11193) placed hidden, shown when he is angered.",
+        'notes': "Graph: docs/xeen/mockups/act3_graphs/dd01.graph.yml; D-26 (mockups/act3_a8_decisions_a.md) wins where they differ: Dire Rats for the Bat Queens, the cellar's way up a floor grate bolted from below, no monster below the culvert's high-water line (the culvert's four rats wait in the nest above it), Felix with the sluice hint, the outfall and the street grates on D1. Floors at 0 (the drains) and -512 (the deep culverts; the nest at -224 above the culvert's high water, the midden and cellar at -480). All 50 monsters placed (exact counts); Valio's monster (11193) placed hidden, shown when he is angered.",
     }
 
 

@@ -1,7 +1,7 @@
 # Xeen bat storm (D-36), 2026-11-20
 
 Lane S (session 5). A storm of bats circling over Castle Blackfang (D4; A6 places two copies). One skinned
-decoration model with one seamless loop (`devdocs/ANIMATED_DECORATIONS.md`, the `animated:` kind), made from the
+decoration model with one seamless loop (`docs/ANIMATED_DECORATIONS.md`, the `animated:` kind), made from the
 installed Xeen bat `xeen_bat.glb` (the MM6 bat with Xeen tiers). No Meshy.
 
 ## Deliverables

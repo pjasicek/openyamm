@@ -9,8 +9,8 @@
 # Sleeper on his couch (m38.sleeper_air: awake, 111761, the award Awakened the Air Sleeper 413, 10,500 each); the
 # return dais rises: "Step onto the dais and return to the Skyroads?" Yes, back to D7's entrance:p2_return by the Air
 # Corner's Rest Stop. Ends on D7. Earth (P3) and Water (P4) are the next segments.
-# Routes: devdocs/xeen/briefs/d7/L4/plan.yml (the north road), tests/scenarios/xeen/hooks_d7.yml (the north toll, the
-# Fire Corner's tip mirrored for the Air Corner's), devdocs/xeen/briefs/p2/L4/playtest*.yml.
+# Routes: docs/xeen/briefs/d7/L4/plan.yml (the north road), tests/scenarios/xeen/hooks_d7.yml (the north toll, the
+# Fire Corner's tip mirrored for the Air Corner's), docs/xeen/briefs/p2/L4/playtest*.yml.
 # Quest logic: source/npcs/d7.yml (the tolls), source/quests/m38.yml.
 #   python3 tests/playthrough/xeen/run.py 89
 id: xeen.playthrough.89_air_sleeper

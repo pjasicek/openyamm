@@ -6,7 +6,7 @@
 # storage and its hourglasses, the cells, the dials and the Soul Waters, the Reserve, the Soul Maze and the horned
 # throne (Q-D25), the aviary: the Songbird (m24.songbird: bird_freed). The lift up to L1 and out by the double door to
 # the Isle; Tern's ferry back to Lakeside's jetty. Segment 59 takes the Songbird to Dimitri.
-# Routes: devdocs/xeen/briefs/dd03/L4/playtest.yml (stage 2), d1/L4, d2/L4, d3/L4 (the edges, as segment 55),
+# Routes: docs/xeen/briefs/dd03/L4/playtest.yml (stage 2), d1/L4, d2/L4, d3/L4 (the edges, as segment 55),
 # d4/L4/playtest.yml (the Isle, Lakeside Yachts, the D3 edge), dd12/L4/playtest.yml, playtest_exit.yml.
 # Quest logic: source/quests/m20.yml, m24.yml, q-d25.yml.
 #   python3 tests/playthrough/xeen/run.py 57

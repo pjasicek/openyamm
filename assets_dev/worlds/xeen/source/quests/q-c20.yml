@@ -1,4 +1,4 @@
-# Q-C20 The Bone Whistle (QUESTS 2.1). Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md.
+# Q-C20 The Bone Whistle (QUESTS 2.1). Owner: A3. Format: docs/xeen/formats/QUESTS_FORMAT.md.
 # The source's statues teach Cure Poison and Cure Disease; OpenYAMM has no event that teaches a spell, so each
 # statue gives the spell's book once (ours).
 id: Q-C20

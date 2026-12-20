@@ -47,7 +47,7 @@ vec3 gradeColor(vec3 color)
 }
 
 #if TIME_STOP
-// Time Stop's screen (fs_cinematic_grading_time_stop, devdocs/plans/ARCANE_IMPLEMENTATION.md phase 4; the numbers
+// Time Stop's screen (fs_cinematic_grading_time_stop, docs/plans/ARCANE_IMPLEMENTATION.md phase 4; the numbers
 // come from TimeStopScreenTimeline). Points in screen units: x 0..aspect from the left, y 0..1 from the top.
 #include "time_stop.sh"
 

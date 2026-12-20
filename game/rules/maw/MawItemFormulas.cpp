@@ -174,7 +174,7 @@ std::array<double, 8> mawLongRunRarityShares(int lootTier, int difficulty, bool 
     const std::array<double, 4> bands = mawRarityBands(lootTier, difficulty, boss);
     const double multiplier = mawRarityUpgradeMultiplier(lootTier, difficulty, boss);
     // The cascade checks Celestial, then Legendary, then Primordial, then Ancient; each counter only sees the rolls the
-    // earlier ones left (devdocs/maw/RANDOMS.md §5.1).
+    // earlier ones left (docs/maw/RANDOMS.md §5.1).
     const double celestial = 1 / expectedPityWait(MawCelestialChance, multiplier);
     const double legendary = (1 - celestial) / expectedPityWait(MawLegendaryChance, multiplier);
     const double primordial = (1 - celestial - legendary) / expectedPityWait(MawPrimordialChance, multiplier);

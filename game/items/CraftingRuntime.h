@@ -86,7 +86,7 @@ struct CraftingTables
     std::string worldId;
 };
 
-// The Workbench's crafting over the party's items (devdocs/maw/CRAFTING_BENCH_DESIGN.md §6): materials are counted
+// The Workbench's crafting over the party's items (docs/maw/CRAFTING_BENCH_DESIGN.md §6): materials are counted
 // across every member's bags, targets may be worn, and every step is the rules' CraftingRules::craft on copies.
 class CraftingRuntime
 {

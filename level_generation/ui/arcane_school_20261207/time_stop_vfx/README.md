@@ -1,7 +1,7 @@
 # Time Stop: creation and shatter (lane V, 2026-12-08)
 
-The screen effect of the Arcane spell Time Stop (plan: `devdocs/plans/ARCANE_IMPLEMENTATION.md` phase 4; the user's
-feedback: `devdocs/plans/arcane_implementation/FEEDBACK_20261208.md` lane V). Engine code:
+The screen effect of the Arcane spell Time Stop (plan: `docs/plans/ARCANE_IMPLEMENTATION.md` phase 4; the user's
+feedback: `docs/plans/arcane_implementation/FEEDBACK_20261208.md` lane V). Engine code:
 `game/fx/TimeStopScreenEffect.{h,cpp}` (timeline, fracture, shatter geometry), `game/render/CinematicGrading.cpp`
 (the world's screen pass and its Time Stop variant), shaders `fs_cinematic_grading.sc` (`TIME_STOP=1`),
 `vs_time_stop_shard.sc`, `fs_time_stop_shard.sc`, `time_stop.sh`; `GameplayFxService` (sounds, the dial).

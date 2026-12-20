@@ -114,7 +114,7 @@ struct TravelItemUse
     bool consumed = true;
 };
 
-// How random items are rolled, what they give and what they are worth (devdocs/maw/HANDOFF.md §3.5). This class is the
+// How random items are rolled, what they give and what they are worth (docs/maw/HANDOFF.md §3.5). This class is the
 // Standard MMMerge rules; a ruleset that handles items differently derives from it.
 class ItemRules
 {

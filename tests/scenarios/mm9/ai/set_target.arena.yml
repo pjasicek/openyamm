@@ -1,4 +1,4 @@
-# AI arena: evt.SetActorTarget (devdocs/ACTOR_SCRIPTING_INVESTIGATION.md "Script API"; scr_audit monsters_ai.md gap 6).
+# AI arena: evt.SetActorTarget (docs/ACTOR_SCRIPTING_INVESTIGATION.md "Script API"; scr_audit monsters_ai.md gap 6).
 # Monster 0, a Grey Wolf caged (dormant until a trigger) facing away from the party with hearing 50, notices nothing
 # until the 3 s event wakes it and sets it on the party (DP_CAGEMONSTER.scr: BaseInit with the party as target).
 # Monster 1, a Grey Wolf, and monster 2, a Horde Grunt, stand as friends (MM9's default) until the 3 s event sets the

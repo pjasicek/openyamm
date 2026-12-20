@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-21 Necropolis Sewer's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd21/<level>.
+"""Writes DD-21 Necropolis Sewer's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd21/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act5_graphs/dd21.graph.yml with decider D-62,
+L1: plan.yml (the graph docs/xeen/mockups/act5_graphs/dd21.graph.yml with decider D-62,
 mockups/act5_a8_decisions_b.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml, wiring.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd21'
+BR = R / 'docs/xeen/briefs/dd21'
 
 
 class D(yaml.SafeDumper):
@@ -59,7 +59,7 @@ NOTES_PROJECT = (
     "-512, the lowest culvert at -896. Side quest Q-D23 Sandro's Heart (A3's hooks q-d23.sandro, q-d23.heart, "
     "q-d23.release, q-d23.ritual; Promo Lich / Priest of Dark). Size S (MAPS.md section 0, D-62): at most 15 sectors "
     "and 20 M units squared, doors 3-8, levels 40-62, Sandro 65, party 49-52, treasure 5, music 11. Graph "
-    "devdocs/xeen/mockups/act5_graphs/dd21.graph.yml with decider D-62 (mockups/act5_a8_decisions_b.md, which wins): "
+    "docs/xeen/mockups/act5_graphs/dd21.graph.yml with decider D-62 (mockups/act5_a8_decisions_b.md, which wins): "
     "15 + Sandro (Cinder Roach 11363 40 x10, two hidden in the Dead Food barrel; Greater Lich 11281 50 x3; Ghost "
     "Mummy 11273 62 x2; Sandro 11283 65 once), kill XP 42,803 for the party, 10.70k per member; Sandro falls once "
     "and rises as the peaceful, unkillable row 11926 by his bier (map qbit 117727 sandro_fell), released with his "
@@ -251,7 +251,7 @@ def plan(level):
             {'kind': 'barrel pried by Might shows hidden monsters, then a gift once per character', 'count': 1},
         ],
         'totals': {'chests': 3, 'doors': 8, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act5_graphs/dd21.graph.yml; D-62 (mockups/act5_a8_decisions_b.md) wins where they differ: Cinder Roach 11363 (placed only); the risen Sandro row 11926 keyed on sandro_fell 117727; the Dead Food roaches shown once by the pry; rests from the pyramid mummies at Dif 0. Changes from the graph (A8 L2): the landing and the heart culvert are two-storey rooms that carry the stairs (their heads at 0 and -512); the culverts are L-shaped (south, then in to the outfall). All 15 monsters and Sandro placed; doors: the crypt's pair (two leaves), the grille, the vault's stone door, the cellar's and the sluice room's iron doors, the sluice gate; the grille pair at the stair's top is two exit faces.",
+        'notes': "Graph: docs/xeen/mockups/act5_graphs/dd21.graph.yml; D-62 (mockups/act5_a8_decisions_b.md) wins where they differ: Cinder Roach 11363 (placed only); the risen Sandro row 11926 keyed on sandro_fell 117727; the Dead Food roaches shown once by the pry; rests from the pyramid mummies at Dif 0. Changes from the graph (A8 L2): the landing and the heart culvert are two-storey rooms that carry the stairs (their heads at 0 and -512); the culverts are L-shaped (south, then in to the outfall). All 15 monsters and Sandro placed; doors: the crypt's pair (two leaves), the grille, the vault's stone door, the cellar's and the sluice room's iron doors, the sluice gate; the grille pair at the stair's top is two exit faces.",
     }
 
 

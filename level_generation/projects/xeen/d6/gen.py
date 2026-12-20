@@ -31,7 +31,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import kit as K  # noqa: E402
 
-BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'devdocs/xeen/briefs/d6'
+BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'docs/xeen/briefs/d6'
 OUT = os.path.join(BRIEFS, 'L4')
 STEM = 'xeen_d6'
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../../..'))
@@ -266,7 +266,7 @@ LEDGE_RUN = ([[42, 96.9], [50, 96.9], [50, 97.1], [42, 97.1]], 2688, 0,
 
 
 def _d1_row():
-    sys.path.insert(0, os.path.join(REPO, 'util'))
+    sys.path.insert(0, os.path.join(REPO, 'tools/mm_export'))
     from map_export import parse_odm_file
     d = parse_odm_file(Path(os.path.join(WORLD, 'maps/xeen_d1.odm')))
     hm = d['payload']['height_map']

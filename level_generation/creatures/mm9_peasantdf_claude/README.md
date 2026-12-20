@@ -1,6 +1,6 @@
 # MM9 dwarf townswomen PeasantDF1-4 (mm9_peasantdf1..4) — 3D actors, 2026-11-02
 
-Variants batch (`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`, `TOWNSFOLK_BRIEF.md`). MM9 `MONSTERS.txt` rows on the four
+Variants batch (`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`, `TOWNSFOLK_BRIEF.md`). MM9 `MONSTERS.txt` rows on the four
 dwarf-woman models: 1 Commoner DF1a, 5 Shopkeeper DF1b, 2 Commoner DF2b, 4 Town DF3a, 7 Prisoner DF3b, 3 Town DF4b,
 6 Shopkeeper DF4a. Placed DAT objects (`scripts/dat_objects.py` of DM2 with `DwarfFemale`): CommonerDwarfFemaleA 6 (row 1),
 CommonerDwarfFemaleB 2 (row 2), ShopKeeperDwarfFemaleB 2 (row 6), TownDwarfFemaleB 1 (row 4); rows 3, 5, 7 are unplaced.

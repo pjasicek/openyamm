@@ -1,4 +1,4 @@
-"""DD-04 The Gremlin Court: writes the Map Studio briefs L1 to L4 (devdocs/xeen/briefs/dd04/L*) from one place.
+"""DD-04 The Gremlin Court: writes the Map Studio briefs L1 to L4 (docs/xeen/briefs/dd04/L*) from one place.
 
 gen.py [L1 L2 L3 L4]   (default: all four). Lane A8 (agent:xeen-a8-dd04), phase 3, decider D-26.
 Plan frame: x east, y north, the tiny door's sill at y 0; heights from the arrival floor (0). The upper floor (the
@@ -12,7 +12,7 @@ import sys
 import yaml
 
 R = _REPO_ROOT
-OUT = R + '/devdocs/xeen/briefs/dd04'
+OUT = R + '/docs/xeen/briefs/dd04'
 
 
 class Flow(list):
@@ -628,7 +628,7 @@ PROJECT = {
     'qbits': QBITS,
     'items': {'energy_disk': ENERGY_DISK},
     'notes': "Xeen design brief, DD-04 The Gremlin Court (D1; Q-D1), class S, built from the MU-6 graph "
-             "(devdocs/xeen/mockups/act3_graphs/dd04.graph.yml) with decider D-26 (mockups/act3_a8_decisions_a.md). "
+             "(docs/xeen/mockups/act3_graphs/dd04.graph.yml) with decider D-26 (mockups/act3_a8_decisions_a.md). "
              "Party 19-20, band 14-22, Gettlewaithe 24 (A2's boss row 11023), 28 placed monsters on A2's rows "
              "11023-11027 (no spawn points: the slot repeats D1's family for the map card only, encounter chance "
              "0), treasure 2 (the court's treasury one level up), music 2. Quest bits: Q-D1's (113021, "

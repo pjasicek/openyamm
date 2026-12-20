@@ -1,4 +1,4 @@
-// S5b2 (devdocs/map_studio/S5_BROWSER_EDITOR.md 6.4, 3.8, 3.18, 2.4.2, 2.4.3): the outdoor lowering's read record
+// S5b2 (docs/map_studio/S5_BROWSER_EDITOR.md 6.4, 3.8, 3.18, 2.4.2, 2.4.3): the outdoor lowering's read record
 // (one shared childOf/textOf, "word X was never read on this object"), the kind check on the sketch's structures, the
 // land kept up to the peaks (byte-identical to a fresh lowering, keyed by the land words), the land made by hand
 // (strokes as differences, smoothed areas, bounded patches, the hand-made mark), the test D15 asked for (an agent

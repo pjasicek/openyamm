@@ -1,4 +1,4 @@
-# Frenzy (devdocs/hotn/CLASSES.md "The Fury page"; ADVANCED_CLASSES_IMPLEMENTATION.md phase 3): the rage spent becomes
+# Frenzy (docs/hotn/CLASSES.md "The Fury page"; ADVANCED_CLASSES_IMPLEMENTATION.md phase 3): the rage spent becomes
 # its timer and drains over its time, nothing fills or drains it otherwise meanwhile, and a save keeps it running (the
 # kills' extra seconds and the frozen damage bonus: tests/ClassAbilitiesTests.cpp).
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/frenzy_timer.yml --scenario-no-color

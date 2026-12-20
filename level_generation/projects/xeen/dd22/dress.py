@@ -18,7 +18,7 @@ DIMRED = [200, 70, 55]
 TEAL = [110, 190, 190]
 
 ARRIVAL_AT = [0, -832]
-L4 = Path(_REPO_ROOT + '/devdocs/xeen/briefs/dd22/L4')
+L4 = Path(_REPO_ROOT + '/docs/xeen/briefs/dd22/L4')
 
 
 def R(r):

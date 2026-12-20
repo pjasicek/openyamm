@@ -1564,7 +1564,7 @@ def wave_front(count, spread, from_radius, to_radius, height, start, end, colors
 
 
 def arcane_school_effects():
-    """The Arcane school (devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md section 4): violet and lilac with pale cyan and a
+    """The Arcane school (docs/plans/SPELLBOOK_EXPANSION_STUDY.md section 4): violet and lilac with pale cyan and a
     white core, in crisp geometry (rune circles, sigils, faceted shards, bars of light). Effects whose direction
     matters (Force Wave, Mana Storm) point along their local +X; spawn them with the party's yaw. Not bound to any
     spell yet: the spells are a study."""
@@ -2016,7 +2016,7 @@ FRENZY_RED = (255, 40, 28)
 
 
 def summoner_effects():
-    """The Summoner's looks (devdocs/plans/summoner_implementation/PHASE6_PRESENTATION.md;
+    """The Summoner's looks (docs/plans/summoner_implementation/PHASE6_PRESENTATION.md;
     level_generation/ui/summoner_presentation_20261211/): a pet stepping out of its summoning circle and fading away
     (bound as creature_summon and creature_dismiss by summon spell in spell_auras.yml: a Beast amber and teal, a Fiend
     red and ember, a Swarm minion small and quick, a Greater Summoning champion large), the buffs on the pets (Ward Ally
@@ -2286,7 +2286,7 @@ STORM_DEEP = (70, 90, 230)
 
 
 def advanced_class_effects():
-    """The Barbarian's and the Jarl's looks (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b;
+    """The Barbarian's and the Jarl's looks (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b;
     level_generation/ui/advanced_classes_effects_20261211/): the casts of the Fury and Runes abilities in front of
     the party (spell_auras.yml party_buff, Second Wind's heal), Thunderclap's cone along +X (projectiles.yml
     runes_thunderclap, spawned with the caster's yaw at its feet), Thunder Rune's lightning jumping from the struck

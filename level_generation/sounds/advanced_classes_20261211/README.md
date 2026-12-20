@@ -1,6 +1,6 @@
 # Advanced classes sounds (2026-12-11)
 
-Phase 6b of the advanced classes ([plan](../../../devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md)). Until phase 3
+Phase 6b of the advanced classes ([plan](../../../docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md)). Until phase 3
 the Barbarian's Fury and the Jarl's Runes used other spells' cast sounds; these are their own. There are also three
 sounds that play on blows. Made with ElevenLabs sound effects through `tools/run_elevenlabs.sh` (`jobs.yml`, three
 takes each, `ledger.json`): 27 requests. 354 credits were charged, which is 1,284 committed at the docs rate, of the

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MAW's density in the World of Xeen: each indoor map's pack reserve (devdocs/maw/XEEN_SUPPORT.md section 4).
+"""MAW's density in the World of Xeen: each indoor map's pack reserve (docs/maw/XEEN_SUPPORT.md section 4).
 
 Most of Xeen's 69 indoor maps place every monster as a scene actor (Map Studio's builds, no spawn points), so MAW's
 group sizes cannot grow them. As MM9's (tools/maw/mm9_pack_reserve.py), each gets a MAW overlay,
@@ -228,7 +228,7 @@ def reserve(stem: str) -> tuple[dict | None, str]:
 def write(stem: str, pack_reserve: dict) -> Path:
     return core.write(stem, pack_reserve, [
         f"# MAW's pack reserve for Xeen's {stem} ({MARKER}; do not edit): copies of its",
-        "# monsters for MAW's denser difficulties, by rising from_factor (devdocs/maw/XEEN_SUPPORT.md section 4)."])
+        "# monsters for MAW's denser difficulties, by rising from_factor (docs/maw/XEEN_SUPPORT.md section 4)."])
 
 
 def indoor_stems() -> list[str]:

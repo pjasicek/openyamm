@@ -2719,7 +2719,7 @@ void OutdoorGameView::render(int width, int height, const GameplayInputFrame &in
         return;
     }
 
-    // A playing cinematic draws the frame from its camera (devdocs/mm9_rework/MM9_CUTSCENES.md): its eye, angles and
+    // A playing cinematic draws the frame from its camera (docs/mm9_rework/MM9_CUTSCENES.md): its eye, angles and
     // field of view stand in for the party's for this render and are put back at its end; the party keeps its own.
     const CinematicRuntime &cinematic = m_gameSession.cinematicRuntime();
     m_viewVerticalFovDegrees = static_cast<float>(m_gameSettings.fieldOfViewDegrees);
@@ -4893,7 +4893,7 @@ void OutdoorGameView::updateActorInspectOverlayState(int width, int height, cons
 
     if (worldHit.kind != GameplayWorldHitKind::Actor || !worldHit.actor)
     {
-        // No actor: a destructible with an inspect title under the cursor (devdocs/INDOOR_DESTRUCTIBLES.md, as indoors).
+        // No actor: a destructible with an inspect title under the cursor (docs/INDOOR_DESTRUCTIBLES.md, as indoors).
         GameplayWorldObjectInspectState objectState = {};
 
         if (m_pOutdoorWorldRuntime->worldObjectInspectState(worldHit, objectState))

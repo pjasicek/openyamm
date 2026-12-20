@@ -1,6 +1,6 @@
 # MM9 Rooster (`mm9_rooster`) reduction: kept (no useful gain), 2026-11-05
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 95 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 95 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:rooster` (owner rooster-reduce-20261105, released); `mm9:rooster`
 was free. Source: the installed `assets_source/worlds/mm9/models/mm9_rooster.glb` (sha256 59c9bfcaf209, identical to
 `../mm9_rooster_claude/export/mm9_rooster.glb`), copied to `before/`. `../mm9_rooster_claude/` was only read. No Meshy, no credits.

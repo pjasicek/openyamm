@@ -10,7 +10,7 @@ that, `dat_lightmaps.py` (ZONES). A zone is a box in MM9's own units, (x0, y0, z
 
 Frame (the converter's, DUNGEON_PLAYBOOK): native = (LT.x, LT.z, LT.y) * 2.56 - offset. The native side takes the
 bake's scene (`output/mm9_rework/bakes/<stem>/scene.json`, native face points) and the sidecar in the review root
-(`<map>.lighting`, devdocs/INDOOR_BAKED_LIGHTING.md). A native face belongs to a zone when its centre, converted back to
+(`<map>.lighting`, docs/INDOOR_BAKED_LIGHTING.md). A native face belongs to a zone when its centre, converted back to
 MM9 units, lies in the box; a DAT polygon when its centre does. Texels are weighted by the polygon's or face's area per
 texel, so a coarse and a fine lightmap count by surface and not by sample count.
 

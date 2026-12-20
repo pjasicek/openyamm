@@ -38,7 +38,7 @@ and Ghost float with no legs (a smoke tail and a tattered robe): no foot plantin
 treat the tail or robe as a soft chain. Write each anatomy decision into the project README.
 
 Finish one model completely (all clips, gates, textures, LODs, exports, viewer check) before starting the next. Before
-any paid Meshy animation, check the animation library first (`anim_library/README.md`) and ingest every paid result.
+any paid Meshy animation, check the animation library first (`level_generation/creatures/ANIM_LIBRARY.md`) and ingest every paid result.
 
 ## Do not install: keep everything in the projects
 

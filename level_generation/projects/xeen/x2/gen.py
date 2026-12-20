@@ -2,9 +2,9 @@
 """X2 Rivercity and Lake Darzog: writes the L4 project (project.yml, plan.yml, sketch.yml, atmosphere.yml) and the
 L1, L2 and L3 briefs beside it (each a whole project folder: L1 the plan, L2 the specification, L3 with the sketch).
 
-The design is devdocs/xeen/MAPS.md "X2 Rivercity and Lake Darzog", WORLD_DESIGN.md 3-5, QUESTS.md (M5-M13, Q-C2,
-Q-C3, Q-C12, Q-C13, Q-C17-Q-C19, Q-C23) and devdocs/xeen/ACT2_BUILD.md. Every number is a design value (no original
-exists); measured ranges come from devdocs/map_studio/TOWN_FEEL.md and OUTDOOR_REBUILD_PROCEDURE.md. The project files
+The design is docs/xeen/MAPS.md "X2 Rivercity and Lake Darzog", WORLD_DESIGN.md 3-5, QUESTS.md (M5-M13, Q-C2,
+Q-C3, Q-C12, Q-C13, Q-C17-Q-C19, Q-C23) and docs/xeen/ACT2_BUILD.md. Every number is a design value (no original
+exists); measured ranges come from docs/map_studio/TOWN_FEEL.md and OUTDOOR_REBUILD_PROCEDURE.md. The project files
 are this script's output: edit here and run ../v.sh, never the files.
 Coordinates: terrain cells [x, y], x east, y south from the north-west corner; X = (x - 64) * 512, Y = (64 - y) * 512.
 """
@@ -22,11 +22,11 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import kit as K
 
-BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'devdocs/xeen/briefs/x2'
+BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'docs/xeen/briefs/x2'
 
 # ---------------------------------------------------------------------------------------------------------------
 # The Xeen world (A5, 2026-11-20): one switch, as X1's. IN_WORLD = True: `world: xeen`, A2's rows and items, A4's
-# houses (devdocs/xeen/lanes/A4.md "House ids for the map lanes"), A3's hooks (XeenQuests.hook); False rebuilds the
+# houses (docs/xeen/lanes/A4.md "House ids for the map lanes"), A3's hooks (XeenQuests.hook); False rebuilds the
 # MM7 stand-in of 2026-11-16.
 IN_WORLD = True
 # The west and north edges (A5, fourth session): True once X3 / X4 are installed in assets_dev/worlds/xeen/maps; each
@@ -170,7 +170,7 @@ def d142_enforce(areas):
     sys.path.insert(0, os.path.join(root, 'level_generation', 'projects', 'xeen', 'common'))
     import d142
     sys.path.pop(0)
-    l4 = os.path.join(root, 'devdocs', 'xeen', 'briefs', 'x2', 'L4', 'sketch.yml')
+    l4 = os.path.join(root, 'docs', 'xeen', 'briefs', 'x2', 'L4', 'sketch.yml')
     keep = [[[46, 30], [87, 30], [87, 70], [46, 70]], [[24, 51], [38, 51], [38, 65], [24, 65]]]
     base = d142.standard_ok(l4, height, keep_off=keep, wet=lambda x, y: in_lake((x, y)))
     town = [d[2] for d in doors_out if K.inside(d[2], TOWN_POLY)]
@@ -766,7 +766,7 @@ def build():
         'items': XEEN_ITEMS if IN_WORLD else {'skeleton_key': 1461},
         'rules': {'weather': 'world default', 'respawn': 'entrance:party_start',
                   'town_portal_anchor': 'entrance:party_start'},
-        'notes': ("X2 Rivercity and Lake Darzog, the Cloudside hub, a new map with no original (devdocs/xeen/MAPS.md). "
+        'notes': ("X2 Rivercity and Lake Darzog, the Cloudside hub, a new map with no original (docs/xeen/MAPS.md). "
                   "Built and played as an MM7 map (world: mm7) until worlds/xeen exists, as X1 is. Stand-ins: slot 1 "
                   "Killer sprites is MM7's Will o' Wisp family (Dancing Light 15; the dark south end's Wisps 23), "
                   "slot 2 Evil rangers the Archer family (Archer 9, the camps' Bowmen 19), slot 3 Ogres the Ogre "

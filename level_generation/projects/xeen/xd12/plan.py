@@ -357,7 +357,7 @@ def project(level):
             {'id': 'exit:lake_island', 'to': 'xeen_x2.odm' if built else 'X2', 'kind': 'door',
              'arrival_hint': "On Lake Darzog's wooded island in X2, in front of the tower door on the keep's east side, facing the jetty (east).",
              'condition': {'item': 'skeleton_key'},
-             'notes': "X2's door:xd12 (devdocs/xeen/briefs/x2/DOORS.md): the tower door opens from outside only to the Skeleton Key (M13); from inside it always opens. A fall from the keep also lands here."},
+             'notes': "X2's door:xd12 (docs/xeen/briefs/x2/DOORS.md): the tower door opens from outside only to the Skeleton Key (M13); from inside it always opens. A fall from the keep also lands here."},
         ],
         # arrived_once (2026-11-20, D-7 touch-up): the arrival window on the first arrival only (A3 to register in m21.yml)
         'qbits': dict(QBITS, arrived_once=110503) if built else QBITS,
@@ -383,7 +383,7 @@ def project(level):
              'condition': {'qbit': 'crodo_freed'},
              'arrival_hint': "On the Clouds of Xeen (X9), at the foot of the cloud stair that rises from Darzog's roof.",
              'notes': "X9 is not built: a placeholder exit."})
-    p['notes'] = ("Xeen design brief, level %s, for a new map (no original). Story step M21 (devdocs/xeen/QUESTS.md). "
+    p['notes'] = ("Xeen design brief, level %s, for a new map (no original). Story step M21 (docs/xeen/QUESTS.md). "
                   "Size L (MAPS.md section 0 and Dungeons): 50-75 sectors, 120-200 M units squared, about 70-80 monsters "
                   "plus the boss; monster levels 30 to 48, Darzog 55; Tres 4 (chests at 4, Darzog's hoard at 5). Ids: "
                   "map_stats 9140, qbits 110500-110599, items 12230-12299 (ACT2_BUILD.md)." % level)
@@ -549,4 +549,4 @@ if __name__ == '__main__':
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import shell  # noqa: F401
     lv = sys.argv[1]
-    write(lv, Path(_REPO_ROOT + '/devdocs/xeen/briefs/xd12') / lv)
+    write(lv, Path(_REPO_ROOT + '/docs/xeen/briefs/xd12') / lv)

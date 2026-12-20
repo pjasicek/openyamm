@@ -6,7 +6,7 @@
 # (D-74: a member made a Cavalier by a logged test setup, standing for one recruited after the oath): oath_again
 # promotes him, unpaid. Down and out; Bosco after the oath turns the party away (nothing paid, done 113343 clear).
 # Routes: tests/playthrough/xeen/promotions/35_voweless_oath.yml and its prep D_voweless_oath.md (read only);
-# devdocs/xeen/briefs/dd25/L4/playtest.yml, dd08/L4/playtest.yml. Quest logic: source/quests/q-d17.yml.
+# docs/xeen/briefs/dd25/L4/playtest.yml, dd08/L4/playtest.yml. Quest logic: source/quests/q-d17.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d17_chalice_of_protection_voweless.yml --scenario-no-color
 id: xeen.side_quests.q-d17.voweless
 title: "Xeen Q-D17: the Chalice of Protection given back to the Voweless Knights; the oath"

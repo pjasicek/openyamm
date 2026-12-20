@@ -1,6 +1,6 @@
 # D1 Castleview Vale: Castleview, the Darkside hub, and the vale (Act III). Owner: A4.
-# Format: devdocs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
-# Built (A6's L4 project `devdocs/xeen/briefs/d1/L4`): every door as drawn; the arrivals are the sketch's entrance
+# Format: docs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
+# Built (A6's L4 project `docs/xeen/briefs/d1/L4`): every door as drawn; the arrivals are the sketch's entrance
 # points (cell -> world units), Z the installed terrain or floor under them. A3 writes the topics in source/npcs/d1.yml.
 #
 # Castleview (WORLD_DESIGN 5.2): the hub, every service, the second Adventurer's Inn, 27 houses. The pass at the gate

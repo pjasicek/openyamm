@@ -11,11 +11,11 @@ section, "Rulings K-15 to K-30", is the current state of every item.
 
 | Id | What | Size | Why | Fallback (for E-1 and E-3 a note only: both are in) |
 | --- | --- | --- | --- | --- |
-| E-1 | **A monster where a missile lands.** A modifier `missile_spawn: {attack1: <monster id>, max_alive: 4}`: when that row's missile strikes, an actor of that id is placed at the impact point | S | **In (K-20, slice 1).** The Sower's pod roots where it lands: both Sower families carry the modifier (`monsters.yml`). Both world runtimes already place an MM9 Lobber's pod through `ActorSpawnRequest` (devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md, "Turrets"); this is the same request from the projectile's impact. The Husbandman's Seed Pods do not use it: they are no attack of its row, and its script places them with `self:summonAt` where its lobs land | Note only: `sower.lua` would have summoned the pod beside the Sower with `self:summon` |
+| E-1 | **A monster where a missile lands.** A modifier `missile_spawn: {attack1: <monster id>, max_alive: 4}`: when that row's missile strikes, an actor of that id is placed at the impact point | S | **In (K-20, slice 1).** The Sower's pod roots where it lands: both Sower families carry the modifier (`monsters.yml`). Both world runtimes already place an MM9 Lobber's pod through `ActorSpawnRequest` (docs/mm9_rework/MM9_MONSTER_AI_PLAN.md, "Turrets"); this is the same request from the projectile's impact. The Husbandman's Seed Pods do not use it: they are no attack of its row, and its script places them with `self:summonAt` where its lobs land | Note only: `sower.lua` would have summoned the pod beside the Sower with `self:summon` |
 | E-2 | *Withdrawn (second pass).* A party slow | - | Lane W found that a script cannot slow the party and took Speed at the honey tap instead (its W-5, "only if lane C asks"). Lane C does not ask: the Mister's spray leaves `Weak` | - |
 | E-3 | **`onChargeEnd(self, s, hit)`** for actor scripts: the end of a `charge` modifier's dash and whether it hit | S | **In (K-20).** The First Bull's pillars, Old Share's hulks and fuel cells: the script must know that a charge missed and where it stopped | Note only: the script would have watched `self:position()` every 0.1 s for a fast move that stops beside a pillar |
 | E-4 | **A test, not code:** the `mm9_ai` flier loop on a non-MM9 row, on an outdoor map | S | Pruners, damselflies and gleaners use it ("clip and retreat"). The modifier is in the general catalogue (`MonsterModifiers.cpp` line 310) and the loop is in the shared AI, but only MM9's rows use it today and MM9's maps are indoor | The native melee flyer: it comes down and stays in melee. Less character, same fairness |
-| E-5 | **A world's own projectile effect bindings.** Today object bindings are read only from `engine/effects/projectiles.yml`; Hesper's build appends its `objects` block there (devdocs/PROJECTILE_VFX_ALL_PROPOSAL.md section 12, "a packaged world would want a world-level binding file (not done)") | S | Two worlds appending to one engine file is fragile | Kore's build appends its block the same way, after Hesper's |
+| E-5 | **A world's own projectile effect bindings.** Today object bindings are read only from `engine/effects/projectiles.yml`; Hesper's build appends its `objects` block there (docs/PROJECTILE_VFX_ALL_PROPOSAL.md section 12, "a packaged world would want a world-level binding file (not done)") | S | Two worlds appending to one engine file is fragile | Kore's build appends its block the same way, after Hesper's |
 | E-6 | **A test, not code:** `evt.AttachActorItem` and `evt.DetachActorItem` on a body that is not MM9's | S | The Seven-Crowned's crests fall and regrow | The crests stay on; a blood effect at the head's socket and the Lantern's line carry it |
 
 Not asked for, on purpose: experience for kills the party only watched; a killer's id in the kill hook; the
@@ -38,7 +38,7 @@ runs); a monster charge against another monster; per-head hit zones.
 | Telegraphed script strikes that hurt party and monsters | `evt.FireMissile` with a world token, `evt.DamagePlayer`, `evt.SpawnWorldEffect`, `evt.CameraShake` (Hesper's meteors and lightning) |
 | Shield links and wards that need a source | `shields.yml` `link`, `requires_link`, `shield_fraction` |
 | A burst when a monster dies | Monster table Special `explode,<dice>,<type>` (`MonsterTable.cpp` line 1184) |
-| Destructibles that run an event when broken | `devdocs/INDOOR_DESTRUCTIBLES.md` `destroyed_event`; `evt.IsDestructibleDestroyed`, `evt.DestroyDestructible` |
+| Destructibles that run an event when broken | `docs/INDOOR_DESTRUCTIBLES.md` `destroyed_event`; `evt.IsDestructibleDestroyed`, `evt.DestroyDestructible` |
 | Fleet Foot for a whole world | `fleetFoot: true` (`ContentManifest.cpp`, `GameSession.cpp`) |
 | Bolster for a late party | `bolster_maps.txt` `LowerToEqual` |
 
@@ -61,7 +61,7 @@ runs); a monster charge against another monster; per-head hit zones.
   `fixtures` and `banks`, abilities.md section 7) and act through the kill hook, as Hesper's pods do. Indoors the
   same things are lane W's decoration destructibles with `on_destroyed`.
 - **A hanging fixture** is a row with `fly: Y` and `anchored`: the modifier holds a body at its placed coordinates
-  (devdocs/MONSTER_MODIFIERS.md). Hesper has no hanging actor yet, so the first one is worth a look in slice 1.
+  (docs/MONSTER_MODIFIERS.md). Hesper has no hanging actor yet, so the first one is worth a look in slice 1.
 - **Kore's package needs the engine and MM6 to MM8 only** (ruling 7). Every body is a `kr_*.glb` of Kore's own;
   every `borrow` is an engine row; `mm9_ai` is engine code. `tools/derive.py` refuses a row without its own file.
 
@@ -92,7 +92,7 @@ from things that exist; what they wait on is lane W's list (W-7, W-9, W-10) and 
 
 | Id | What | Size | Why | Without it |
 | --- | --- | --- | --- | --- |
-| E-7 | **A test, not code:** a swimmer row of a world that is not MM9 (`S` or `YS` in the Fly cell) in a Studio map's water volume. Two things to see: a koi stays in its pool, and the Seven-Crowned, with `S`, holds at the surface of its well with its necks out when its target stands on the shelf | S | Koi, the Thawed and the Seven-Crowned are swimmers since revision 2. The rule is the engine's (`MonsterStatsEntry::swims`; devdocs/INDOOR_OPEN_SKY.md "Swimming") and only MM9's rows use it today | Koi fly low on a leash (`koi.lua`), as they do outdoors; the hydra is a walker on the shelf and its well is scenery |
+| E-7 | **A test, not code:** a swimmer row of a world that is not MM9 (`S` or `YS` in the Fly cell) in a Studio map's water volume. Two things to see: a koi stays in its pool, and the Seven-Crowned, with `S`, holds at the surface of its well with its necks out when its target stands on the shelf | S | Koi, the Thawed and the Seven-Crowned are swimmers since revision 2. The rule is the engine's (`MonsterStatsEntry::swims`; docs/INDOOR_OPEN_SKY.md "Swimming") and only MM9's rows use it today | Koi fly low on a leash (`koi.lua`), as they do outdoors; the hydra is a walker on the shelf and its well is scenery |
 | E-8 | **A test, not code:** a fixture row that is an unseen box (no faces, a collision cylinder, a name and a health bar) can be targeted and broken by blows, missiles and spells | S | Lane W's deck structures have such rows as stand-ins until W-9 (eleven kinds since K-15) | The box gets a plain model of the thing (a slab of hedge, a plate) |
 | E-3 | `onChargeEnd` (first pass) gains a second use: Old Share ending a charge on a fuel cell | S | The script breaks the cell (`evt.KillMapActor`) and stalls the Tiller | Position polling, as for the Bull's pillars |
 
@@ -101,12 +101,12 @@ Checked for revision 2, exists, no work:
 | Need | Where it is |
 | --- | --- |
 | Monsters that start out of sight, cannot be hit and do nothing until shown | Studio `actors[].hidden: true` with a `group`; effect `show_actors` (openyamm-studio/README.md; Hesper D05's wiring shows group 55 from a plate). The engine's Invisible bit: `GameplayActorAiSystem.cpp` |
-| A slab, wall or pane that breaks on an event or on the party's blows and runs an event | devdocs/INDOOR_DESTRUCTIBLES.md; Verhoffin Ruins breaks its ceiling slabs with `evt.DestroyDestructible` and shows groups 10 and 11 (`verhoffinruins.lua` line 297) |
+| A slab, wall or pane that breaks on an event or on the party's blows and runs an event | docs/INDOOR_DESTRUCTIBLES.md; Verhoffin Ruins breaks its ceiling slabs with `evt.DestroyDestructible` and shows groups 10 and 11 (`verhoffinruins.lua` line 297) |
 | "Three free seconds" for a wall broken first | The destructible's `on_destroyed` calls an event: `show_actors`, then a 3 s `timer` whose `lua` effect is `evt.SetMonGroupBit(group, Hostile, 1)` |
 | Occupants seen waiting behind bars | Since K-20: `dormant: true` (lane W's W-10) and `evt.WakeGroup`. Before it: placed not hostile and immobile, woken by a `lua` effect |
-| Swimming, breath, no bows under water, missiles through the surface, walkers on the bed at half speed | devdocs/INDOOR_OPEN_SKY.md "Swimming"; `game/indoor/IndoorWater.h` |
+| Swimming, breath, no bows under water, missiles through the surface, walkers on the bed at half speed | docs/INDOOR_OPEN_SKY.md "Swimming"; `game/indoor/IndoorWater.h` |
 | A swimmer whose water is drained dies | The valve's event: `evt.KillMapActor` for the living actors of that pool's group. A script's kill pays no XP (`killedByParty` stays false) and leaves the corpse |
-| Monsters and missiles on an indoor map that is open to the sky | devdocs/INDOOR_OPEN_SKY.md; MM9's regions are such maps |
+| Monsters and missiles on an indoor map that is open to the sky | docs/INDOOR_OPEN_SKY.md; MM9's regions are such maps |
 
 Depends on lane W's items: **W-7** (water tied to a mover) for the siphon's rising water and for cisterns that fall
 rather than step; **W-9** (outdoor destructibles), after which this lane drops its stand-in rows for lane W's
@@ -144,9 +144,9 @@ Checked for the rulings, exists, no work:
 | Need | Where it is |
 | --- | --- |
 | What Armageddon does to a monster | 50 + skill to every actor on the map, as a party attack of the Spell tier, no resistance roll: `OutdoorWorldRuntime::resolveArmageddonDetonation`, `armageddonMonsterDamage` (`game/gameplay/ArmageddonSpell.cpp`). No map restriction forbids one spell (`game/maps/MapRuntimeRestrictions.h`), so the guard is the row's shield |
-| Turn-based time | A completed turn is 213 ticks, 1.66 s of the clock; timers follow the clock; floor triggers fire on the step; movers and physics run on frame time; breath runs down by the turn: `devdocs/TURN_BASED_COMBAT_AUDIT.md` TB-13 to TB-15, `TurnBasedCombatRuntime.cpp`, `IndoorPartyRuntime::advanceTurnBasedHazards` |
-| Wind-ups in turn-based mode | `charge` and `detonate` wait for the actor's next grant (`devdocs/MONSTER_MODIFIERS.md`, "Behaviour") |
-| MAW's formulas | `resolveMawMonsterLevels` (`MawMonsterLevels.cpp`), `resolveMonsterByRules` (`MawMonsterRules.cpp` lines 560 to 712), `rewardMapProgress` and `eventExperience` (`MawExperienceRules.cpp`), the health curve in `devdocs/maw/data/balance_golden.csv` |
+| Turn-based time | A completed turn is 213 ticks, 1.66 s of the clock; timers follow the clock; floor triggers fire on the step; movers and physics run on frame time; breath runs down by the turn: `docs/TURN_BASED_COMBAT_AUDIT.md` TB-13 to TB-15, `TurnBasedCombatRuntime.cpp`, `IndoorPartyRuntime::advanceTurnBasedHazards` |
+| Wind-ups in turn-based mode | `charge` and `detonate` wait for the actor's next grant (`docs/MONSTER_MODIFIERS.md`, "Behaviour") |
+| MAW's formulas | `resolveMawMonsterLevels` (`MawMonsterLevels.cpp`), `resolveMonsterByRules` (`MawMonsterRules.cpp` lines 560 to 712), `rewardMapProgress` and `eventExperience` (`MawExperienceRules.cpp`), the health curve in `docs/maw/data/balance_golden.csv` |
 
 One thing to watch, not yet a work item: **the Heliostat's beam in turn-based mode.** Its tell is a 2.4 s attack
 clip with the hit at 2.0 s, and the turn engine resolves a monster's action within one second

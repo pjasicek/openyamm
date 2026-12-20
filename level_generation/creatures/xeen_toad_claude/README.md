@@ -88,7 +88,7 @@ witch's height), B/C `scale_reference: Xeen Toad A`; `yaw_offset -pi/2`; `cast: 
 
 ### 2026-11-24, D-118 repair (F57, X1 p22 "this looks strange"; agent `xeen-toad-repair`, no Meshy)
 
-Faults (`devdocs/xeen/reviews/PLAYER_FEEDBACK_20261124.md` F57): mid-attack the lips parted onto black slits and the
+Faults (`docs/xeen/reviews/PLAYER_FEEDBACK_20261124.md` F57): mid-attack the lips parted onto black slits and the
 reared head filled the view; the hop takeoffs threw the thigh lobes up over the back, torn; a turquoise peg stood out
 of the dead toad's throat. Repair in scripts, mesh, UV layout and paint unchanged:
 

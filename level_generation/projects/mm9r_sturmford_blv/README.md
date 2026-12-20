@@ -52,7 +52,7 @@ MM8's Ravenshore (`out02.odm`, 143 placed monsters and 59 spawn points) the same
 | Paths active (max) | - | 84 | 78 | - |
 
 The first run spent the time in two full scans of the one sector per query: floor sampling and the collision sweep's
-candidates (devdocs/mm9_rework/BLV_GEOMETRY_COSTS.md, "The grid for floor queries and collision sweeps"). With the
+candidates (docs/mm9_rework/BLV_GEOMETRY_COSTS.md, "The grid for floor queries and collision sweeps"). With the
 sector face grid used there too, the indoor AI keeps its cap of 48 active monsters within 10 240 units and the cost no
 longer grows with the sector. The 40-second screenshot shows thralls and a basilisk round the party, attacking.
 

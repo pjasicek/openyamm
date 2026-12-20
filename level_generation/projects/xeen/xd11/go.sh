@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build XD-11's L4 from the generator, install it into assets_dev (the map's four files) and record.
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/devdocs/xeen/briefs/xd11/L4; X=$R/output/studio_cal/xd11
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/docs/xeen/briefs/xd11/L4; X=$R/output/studio_cal/xd11
 cd $R
 python3 level_generation/projects/xeen/xd11/gen.py L4 || exit 1
 $O fmt $L >/dev/null

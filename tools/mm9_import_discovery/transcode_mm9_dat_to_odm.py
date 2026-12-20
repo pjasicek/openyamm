@@ -4572,7 +4572,7 @@ def mm9_npc_rude_id(values: dict[str, Any]) -> int:
 
 def mm9_ai_actor_line(values: dict[str, Any], dat_world: DatWorld, scale: float, cache: dict,
                       row: int | None = None) -> list[str]:
-    """The actor's `mm9_ai` map (mm9_ai_placement.py; devdocs/mm9_rework/monster_ai/PROFILE.md) as one YAML flow
+    """The actor's `mm9_ai` map (mm9_ai_placement.py; docs/mm9_rework/monster_ai/PROFILE.md) as one YAML flow
     line, for a placed object with MM9 AI properties; none otherwise. row: its MONSTERS.txt row."""
     if "SightDistance" not in values and "HearingDistance" not in values:
         return []

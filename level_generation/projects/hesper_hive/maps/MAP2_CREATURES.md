@@ -91,7 +91,7 @@ One line each: what must tell the boss apart from its family and from the other 
   the Seneschal and the Chamberlain (Court Nobles holding D12's two court levers), Mother of the Deep (Brood D, D14).
 - **Shield grade `Standard`** for the Lancers' and Nobles' energy shields (D11, D12): opt-in in Hesper's own
   shields.yml only (H-76); only Ward and Light exist today.
-- **Behaviours (K10, devdocs/ACTOR_SCRIPTING):** the Matriarch's perch hops, telegraphed breath and
+- **Behaviours (K10, docs/ACTOR_SCRIPTING):** the Matriarch's perch hops, telegraphed breath and
   `Hesper.matriarchScream()` (D09); the Hierarch's shield link radius covering the whole ship (his four conduits are in remote rooms on every deck, H-74), a
   falter at 1/3 health and a cap of 4 summoned Nobles (D13); the Hive Queen's phases (link shield raised at 70 %,
   enrage), `Hesper.queenDead()` (D14).

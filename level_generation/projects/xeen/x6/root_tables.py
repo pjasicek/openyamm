@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.realpath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '../../../..'))
 d = os.path.join(R, 'worlds/xeen/data_tables')
 assert os.path.realpath(R).startswith(os.path.join(ROOT, 'output/studio_cal/x6/'))
-pr = yaml.safe_load(open(os.path.join(ROOT, 'devdocs/xeen/briefs/x6/L4/project.yml')))
+pr = yaml.safe_load(open(os.path.join(ROOT, 'docs/xeen/briefs/x6/L4/project.yml')))
 ms = pr['map_stats']
 sl = ms['slots']
 ROW = '\t'.join(str(v) for v in [

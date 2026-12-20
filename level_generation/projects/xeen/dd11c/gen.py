@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DD-11C Troll Holes, third pocket (Hobstadt's hall): writes the L1-L4 project folders of devdocs/xeen/briefs/dd11c.
+"""DD-11C Troll Holes, third pocket (Hobstadt's hall): writes the L1-L4 project folders of docs/xeen/briefs/dd11c.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt, atmosphere.yml
   gen.py --levels   L1 (plan, project, diagram), L2 (the same at L2), L3 (plan and the shell rooms.yml)
@@ -19,7 +19,7 @@ sys.path.insert(0, _REPO_ROOT + '/level_generation/projects/xeen/dd11')
 from lib import (R, S, DIRT, DIRTFLR, HIDE, STRAW, BARK, BONES, POLES, DAYLIGHT, WATER, SKY, THEMES, ROUGH, rect,  # noqa
                  octo, blob, nest, heap, write, chest, light, TROLL_LIGHT, DAY_LIGHT, map_stats, ATMOSPHERE)
 
-BRIEF = R / 'devdocs/xeen/briefs/dd11c'
+BRIEF = R / 'docs/xeen/briefs/dd11c'
 ROCK = S('t66cave', 128, 256)
 
 themes = THEMES + [
@@ -206,7 +206,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': len(PLAN_SPACES), 'sectors': len(PLAN_SPACES), 'monsters_about': 21, 'chests': 3,
                    'doors': 3, 'loops': 1, 'floor_area_munits2': 12},
-        'notes': "Size S (at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph devdocs/xeen/mockups/act3_graphs/dd11c.graph.yml and D-25 (Hobstadt's court a peaceful row of its own, 11075, faction hobstadt; the trolls' stair's exit preset). The cold slope is a room of its own; the bone run is the bone stair.",
+        'notes': "Size S (at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph docs/xeen/mockups/act3_graphs/dd11c.graph.yml and D-25 (Hobstadt's court a peaceful row of its own, 11075, faction hobstadt; the trolls' stair's exit preset). The cold slope is a room of its own; the bone run is the bone stair.",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}

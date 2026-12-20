@@ -2,7 +2,7 @@
 # edge and over it into Lifeforce Lagoon; Ebenezer in his tent at the Newcastle site (Newcastle, Buy the deed: M8 for
 # 12,000 gold); Mirabeth on her rock in the lagoon (Elixir: Q-C12 started, the Yak Stone that opens the Temple of Yak).
 # Outdoors the party is placed beside each person and walks the edge (PLAYBOOK §2).
-# Routes: devdocs/xeen/briefs/x2/L4/playtest.yml (the west edge), x3/L4/playtest.yml (Ebenezer's tent, event 73).
+# Routes: docs/xeen/briefs/x2/L4/playtest.yml (the west edge), x3/L4/playtest.yml (Ebenezer's tent, event 73).
 # Quest logic: source/quests/m8.yml, q-c12.yml.
 #   python3 tests/playthrough/xeen/run.py 19
 id: xeen.playthrough.19_the_deed

@@ -1,4 +1,4 @@
-# Hesper's Implants (devdocs/hesper/IMPLANTS_SPEC.md) exist only while a mounted world provides the `implants` table.
+# Hesper's Implants (docs/hesper/IMPLANTS_SPEC.md) exist only while a mounted world provides the `implants` table.
 # On a root without a planet the character screen offers no implants button or overlay, and neither the console nor a
 # script can teach the skill. Since Hesper is in assets_dev (2026-11-27), run it on a view of assets_dev without
 # worlds/hesper: level_generation/projects/hesper_hive/tests/run_without_hesper.sh [game binary].

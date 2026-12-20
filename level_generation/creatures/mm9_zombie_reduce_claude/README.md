@@ -1,6 +1,6 @@
 # MM9 Zombie (`mm9_zombie`, Rotter / Dripper / Zombie) reduction: candidate i r55 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster,
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster,
 relaxed keep set), ledger row 51 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:zombie` (owner
 zombie-reduce-20261104). Source: the installed `assets_source/worlds/mm9/models/mm9_zombie.glb` (sha256 cabff291d0b6, identical
 to `../mm9_zombie_claude/export/mm9_zombie.glb`), copied to `before/` (the rollback source). No Meshy, no credits, no repaint.

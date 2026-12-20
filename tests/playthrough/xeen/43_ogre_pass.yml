@@ -2,7 +2,7 @@
 # caravans (Ogres: started); the wild melon patch in Castleview Vale's southern meadows (3 Monga melons); east over
 # the edge into Sprite Forest; Nibbler's Hollow (Monga melons: the Bark key); Graalg at his parley fire (Bow low,
 # slave!; Energy disks: 2, the pass is safe); back west to Castleview and Kramer (Ogres: Q-D11 done).
-# Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (Kramer's door, the east edge), d2/L4/playtest.yml (Nibbler, Graalg).
+# Routes: docs/xeen/briefs/d1/L4/playtest.yml (Kramer's door, the east edge), d2/L4/playtest.yml (Nibbler, Graalg).
 # Quest logic: source/quests/q-d11.yml, q-d9.yml.
 #   python3 tests/playthrough/xeen/run.py 43
 id: xeen.playthrough.43_ogre_pass

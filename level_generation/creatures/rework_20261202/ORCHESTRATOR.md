@@ -18,7 +18,7 @@ the procedure for each model, and what to bring back. Read it fully, then the do
 
 ## 2. Read first, in this order
 
-1. `AGENTS.md`, then [Asset generation](../../../devdocs/agents/ASSET_GENERATION.md).
+1. `AGENTS.md`, then [Asset generation](../../../docs/agents/ASSET_GENERATION.md).
 2. [Model batch orchestration](../MODEL_BATCH_ORCHESTRATION.md): workers, limits, spending, the reduction route,
    acceptance and Xeen rules. This brief assumes it.
 3. [The 2026-11-11 audit README](../audit_mm678_20261111/README.md) (findings, method, fix-pass results) and
@@ -44,9 +44,9 @@ the procedure for each model, and what to bring back. Read it fully, then the do
      [MM9_ANIMAL_BRIEF.md](../claude_shared/MM9_ANIMAL_BRIEF.md),
      [MM9_TEXTURE_PASS_BRIEF.md](../claude_shared/MM9_TEXTURE_PASS_BRIEF.md);
    - `.agents/skills/creature-to-3d/SKILL.md`: scope, spending and resume rules;
-   - [anim_library/README.md](../../../anim_library/README.md): check it before buying any clip.
-7. For Xeen items only: `devdocs/xeen/AGENT_GUIDE.md`, `devdocs/xeen/MODEL_REMAKE_PLAN.md` §8,
-   `devdocs/xeen/DECISIONS.md` (D-243, D-244).
+   - [level_generation/creatures/ANIM_LIBRARY.md](../ANIM_LIBRARY.md): check it before buying any clip.
+7. For Xeen items only: `docs/xeen/AGENT_GUIDE.md`, `docs/xeen/MODEL_REMAKE_PLAN.md` §8,
+   `docs/xeen/DECISIONS.md` (D-243, D-244).
 
 ## 3. Where things stand (2026-12-02)
 
@@ -129,7 +129,7 @@ the procedure for each model, and what to bring back. Read it fully, then the do
 
 MM9 donor ABCs are in `mm9/extracted/MODELS/MODELS/` (read with `tools/mm9_import_discovery/convert_abc_model.py`).
 LoMM's are in `reference/legends_of_mm/Data/MODELS.REZ` (extract with `tools/mm9_import_discovery/extract_rez.py`;
-the LoMM README is `devdocs/lomm/README.md`). Copy scripts from the reference projects named below, never edit them
+the LoMM README is `docs/lomm/README.md`). Copy scripts from the reference projects named below, never edit them
 in place.
 
 **Targets** (motion ratio against MM9 ≥ 0.9 for the attack; no region more than 12 % bad beyond Standing; arm and
@@ -227,7 +227,7 @@ These are QUEUE.md §5:
 - an outdoor mounted knight for X4's jousters;
 - polish: the archer's cape, the giant's fist, the Clouds ogre's jaw, the jester's check pattern.
 
-Write a decider brief like `devdocs/xeen/reviews/DECIDER_BRIEF_20261201b.md` (three deciders, one convergence
+Write a decider brief like `docs/xeen/reviews/DECIDER_BRIEF_20261201b.md` (three deciders, one convergence
 round), record the result as the next D-n in `DECISIONS.md`, then build. Do not force map rebuilds.
 
 ## 6. Gates where the user decides

@@ -13,7 +13,7 @@ Repo `/home/pjasicek/github/OpenYAMM`. Read `AGENTS.md` first (heavy jobs, killi
 
 - `level_generation/creatures/RETOPOLOGY_PLAYBOOK.md`, "Default route" in full. That includes "No part to rebuild: skip
   the retexture", the weld-only-identical-weights rule, the coincident-seam rule and every later section that applies.
-- `devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md`. This is the most complete statement of the route:
+- `docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md`. This is the most complete statement of the route:
   - the relaxed keep set for monsters;
   - `mpqem.py` for cloth that curves in motion;
   - the Highwayman's texture guard for clothed humanoids;

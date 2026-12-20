@@ -1,4 +1,4 @@
-# The release key that seals the playthrough statistics (devdocs/PLAYTHROUGH_STATISTICS_PLAN.md, "Sealed files").
+# The release key that seals the playthrough statistics (docs/PLAYTHROUGH_STATISTICS_PLAN.md, "Sealed files").
 #
 # Neither the key nor how a release build assembles it is in the repository. A release build compiles in a private
 # C++ source that defines

@@ -1,7 +1,7 @@
 # MM9 PeasantM8 (`mm9_peasantm8`, the balding shopkeeper, row 93) reduction: candidate d r55 ready for review (2026-11-05; lease released)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
 set, face exact), ledger row 93 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantm8` (owner
 peasantm8-reduce-20261105); the creature's own `mm9:peasantm8` lease was free (no lease file). Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantm8.glb` (sha256 d4cf7649b69d, identical to `../mm9_peasantm8_claude/v2/export/mm9_pm8.glb`),

@@ -114,7 +114,7 @@ const Command Commands[] = {
         "need, added to mod.yml. stage: the mod's tables composed into a mount, so its own "
         "maps build with its records. pot: its translation template (record texts, addition hints, literal "
         "_ModText/tr texts of its Lua, never run). map-number: a free map number from the mod's or the world's range. "
-        "new: a mod repository laid out for a modder (devdocs/modding/README.md), with number blocks only for "
+        "new: a mod repository laid out for a modder (docs/modding/README.md), with number blocks only for "
         "--domains. zip: the release ZIP, its bytes a function of the mod's files alone, after the installer's and "
         "the listing's checks, at most the registry's 512 MiB",
         OpenYAMM::Studio::runMod},

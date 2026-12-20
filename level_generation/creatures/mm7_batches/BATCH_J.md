@@ -39,7 +39,7 @@ project README. Peasants flee rather than fight: check the native attack/fidget 
 first body, reuse your own rig and clip set for the others where the proportions allow.
 
 Finish one model completely (all clips, gates, textures, LODs, exports, viewer check) before starting the next. Before
-any paid Meshy animation, check the animation library first (`anim_library/README.md`) and ingest every paid result.
+any paid Meshy animation, check the animation library first (`level_generation/creatures/ANIM_LIBRARY.md`) and ingest every paid result.
 
 ## Do not install: keep everything in the projects
 

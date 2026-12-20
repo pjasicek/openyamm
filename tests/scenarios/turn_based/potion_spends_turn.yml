@@ -6,7 +6,7 @@ tags: [turn_based, regression]
 steps:
   - note:
       text: >-
-        TB-3 in devdocs/TURN_BASED_COMBAT_AUDIT.md. OpenEnroth (Character::useItem) gives a drink 100 ticks and calls
+        TB-3 in docs/TURN_BASED_COMBAT_AUDIT.md. OpenEnroth (Character::useItem) gives a drink 100 ticks and calls
         ApplyPlayerAction in turn-based mode, so the queue moves on. OpenYAMM's drink only set real-time recovery
         (InventoryItemUseRuntime), which the turn engine clears on the front member, so the member kept the turn and
         could drink again. The drink is now the ready member's action.

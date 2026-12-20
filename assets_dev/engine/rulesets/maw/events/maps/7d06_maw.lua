@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- Skeleton warriors wait in the lower hall on the first visit (§3.2).
 RegisterMapOnLoadEvent(60001, "MAW skeletons", function()

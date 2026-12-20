@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Arslegard City's camera cinemas (devdocs/mm9_rework/MM9_CUTSCENES.md): the Great Gate scenes of FateMan.scr and
+Arslegard City's camera cinemas (docs/mm9_rework/MM9_CUTSCENES.md): the Great Gate scenes of FateMan.scr and
 WritMan.scr as the cinematics `gate_fate` and `gate_writ` (worlds/mm9/maps/arslegardcity.cinematics.yml), built from
 the DAT cameras and the scripts' timeline. One function, `scenes()`, serves the converter (citylua.map_script appends
 the scenes' Lua, convert.py installs the yml) and the test without a conversion (cinematics_pilot.py).

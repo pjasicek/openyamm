@@ -7,7 +7,7 @@ draws them (sRGB texel x lighting, clamped at 1), sampled over every lightmapped
 
 Columns: rendered mean luma (0-255, Rec. 709 on the sRGB result), its 90th percentile, the clipped share (a channel at
 1, before any torch), the mean lighting value and the mean texture luma. `--textures N` lists each map's N brightest
-textures by area. `--check` fails on a map whose mean is over MEAN_LIMIT (devdocs/INDOOR_BAKED_LIGHTING.md, "Brightness
+textures by area. `--check` fails on a map whose mean is over MEAN_LIMIT (docs/INDOOR_BAKED_LIGHTING.md, "Brightness
 check"; decision D-100 of the Xeen world): the Torch Light adds up to about 0.76 x the texture on the walls nearest
 the party, so a bake that already draws near white leaves the torch nothing but clipping (F23, The Sphinx).
 

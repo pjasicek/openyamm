@@ -292,7 +292,7 @@ public:
         size_t casterIndex,
         uint32_t spellId,
         const SpellTable *pSpellTable);
-    // Upkeep (devdocs/BATTLE_ORDERS.md): the spells a member's upkeep list takes. The party buffs but Invisibility
+    // Upkeep (docs/BATTLE_ORDERS.md): the spells a member's upkeep list takes. The party buffs but Invisibility
     // (any other cast ends it), the buffs on members (Bless, Preservation, Regeneration, Hammerhands, Pain Reflection,
     // Glamour, Mistform), the heals, cures and revivals of hasQuickCastCharacterTarget, Power Cure and Awaken.
     static bool isUpkeepSpell(uint32_t spellId);

@@ -289,7 +289,7 @@ def scene_overrides(native, scene):
 
 def check_map(assets, world, map_name):
     """The black open faces of an installed bake, with the model names."""
-    sys.path.insert(0, str(ROOT / 'util'))
+    sys.path.insert(0, str(ROOT / 'tools/mm_export'))
     from map_export import parse_odm_file
     import yaml
     source = assets / 'worlds' / world / 'maps' / map_name

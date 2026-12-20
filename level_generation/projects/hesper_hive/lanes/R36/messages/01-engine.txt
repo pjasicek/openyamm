@@ -1,6 +1,6 @@
 Engine fixes from Xeen's fifth pin archive: walkers round decorations and wall fixtures, water reflections by height, the HUD item under the pointer, a world's house rules; MAW's free saves and Spirit Lash
 
-The engine side of a player's fifth pin archive (devdocs/xeen/reviews/PLAYER_FEEDBACK_20261127.md, F78-F86, decisions
+The engine side of a player's fifth pin archive (docs/xeen/reviews/PLAYER_FEEDBACK_20261127.md, F78-F86, decisions
 D-201-D-213). Shared gameplay code: every world gets these.
 - D-208 (indoor): an actor whose slide along a wall is held by a decoration or a sprite object at the wall (a torch,
   a sconce) steps round it at its own damped speed (IndoorMovementController::roundColliderDetour); before, a Water
@@ -21,7 +21,7 @@ D-201-D-213). Shared gameplay code: every world gets these.
 - D3 p12: a world may contribute house_rules rows (GameDataLoader::appendWorldHouseRuleRows, append mode in its
   declared id range; MergedHouseRuleTable::appendWorldRows skips '#' rows and finds the header wherever it is);
   MergedBaseTablesTests.
-- MAW (devdocs/maw/DEVIATIONS.md 206, 207): saving is free on a map with no monster that counts for its clear, slain
+- MAW (docs/maw/DEVIATIONS.md 206, 207): saving is free on a map with no monster that counts for its clear, slain
   or alive (MonsterRules::saveFoodCost takes nothingToClear; Xeen's indoor towns charged food for ever); Master
   Spirit Lash reaches 1152, half again the base 768 (384 made it shorter than Expert). Scenarios
   dd25_save_free_in_town, dd06_spirit_lash_reach.

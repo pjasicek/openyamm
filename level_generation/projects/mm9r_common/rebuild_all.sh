@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild MM9 maps into their review roots, as the final rebuild did (devdocs/mm9_rework/FINAL_REBUILD_WORK.md R1):
+# Rebuild MM9 maps into their review roots, as the final rebuild did (docs/mm9_rework/FINAL_REBUILD_WORK.md R1):
 # per map convert.py, then its lighting base (dungeon/lighting.py --layout-only) and MM9's lightmaps over it
 # (lightmap_transfer.py --install). The twelve open-air maps (the regions, Afterworld, Boot Camp) build into
 # output/mm9_rework/isleofashes_blv_root, the rest into output/mm9_rework/assets_dev. Up to JOBS maps at once, each

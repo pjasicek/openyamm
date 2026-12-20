@@ -31,7 +31,7 @@ from scipy import ndimage
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "util"))
+sys.path.insert(0, str(ROOT / "tools/mm_export"))
 import terrain_blend  # noqa: E402
 from map_export import parse_blv_file  # noqa: E402
 

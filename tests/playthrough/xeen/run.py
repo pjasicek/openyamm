@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Xeen playthrough chain (devdocs/xeen/ROADMAP.md section 5.10, tests/playthrough/PLAYBOOK.md): runs the
+"""The Xeen playthrough chain (docs/xeen/ROADMAP.md section 5.10, tests/playthrough/PLAYBOOK.md): runs the
 segments NN_*.yml of this folder in order with the Xeen build (build-xeen/game/openyamm). The first segment starts a
 new Xeen game; each segment ends by saving a checkpoint (output/playthrough/xeen/checkpoints/) that the next one
 loads. Writes each segment's log to output/playthrough/xeen/logs/ and the evidence (what the party did, where it
@@ -24,7 +24,7 @@ member's conditions) and fails the segment when a member is Dead, Eradicated, Pe
 (the game's defeat list, Party::hasActableMember). The report lists those lines in a PARTY section.
 
 A checkpoint that holds a map's state from before that map's last rebuild makes the game reset the map when the party
-enters it (devdocs/SAVED_MAP_STATE_IDENTITY.md): its doors, monsters and map variables start fresh, though the quest
+enters it (docs/SAVED_MAP_STATE_IDENTITY.md): its doors, monsters and map variables start fresh, though the quest
 bits that the chain set there stay. The chain does not expect that, and a later step may fail for it (A1, 2026-11-22:
 the reload runs of 83 and 85 started from reload checkpoints older than the XD-12 and DD-15 rebuilds). The runner
 prints a STALE line for each segment whose log shows such a reset, and the report lists them in a STALE section:

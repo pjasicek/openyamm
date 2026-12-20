@@ -12,7 +12,7 @@
 
 namespace OpenYAMM::Game
 {
-// A co-op player's character in a file of its own (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The
+// A co-op player's character in a file of its own (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The
 // character file"): it is carried into any host's world, and what it gained there is written back. It belongs to no
 // world: its quests and journal are each world's own and are not in it.
 struct CharacterFile

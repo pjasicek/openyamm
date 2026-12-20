@@ -5,7 +5,7 @@ open-air sector, `outdoor_blv.py`, pilots `../mm9r_isleofashes_blv/` and `../mm9
 this and measured cheaper. **Decided (user, 2026-11-02): MM9's outdoor maps are built as BLVs; this ODM route is
 superseded** and kept as a record.
 
-The route of the [MM9 rework](../../../devdocs/mm9_rework/PLAN.md) from an MM9 DAT wilderness map to a native
+The route of the [MM9 rework](../../../docs/mm9_rework/PLAN.md) from an MM9 DAT wilderness map to a native
 OpenYAMM outdoor map: a 128 × 128 height grid of 512-unit cells (heights in steps of 32, at most 8 160) with MM6–MM8
 tiles and our terrain materials, plus BModels for the structures. The pilot converter is
 [`../mm9r_isleofashes/convert.py`](../mm9r_isleofashes/convert.py) (record:

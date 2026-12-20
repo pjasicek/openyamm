@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes FD-01 Alamar Depths' project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/fd01/<level>.
+"""Writes FD-01 Alamar Depths' project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/fd01/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act6_graphs/fd01.graph.yml with decider D-69,
+L1: plan.yml (the graph docs/xeen/mockups/act6_graphs/fd01.graph.yml with decider D-69,
 mockups/act6_fd01_decisions.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml, wiring.yml, atmosphere.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/fd01'
+BR = R / 'docs/xeen/briefs/fd01'
 
 
 class D(yaml.SafeDumper):
@@ -59,7 +59,7 @@ NOTES_PROJECT = (
     "dungeon) as one BLV under the ruin of Castle Alamar on D6, the main level at z 0 and Roland's stasis vault a lift "
     "(768) below. Story M39 Prince Roland (A3's m39 hooks), Q-F1's Key to the Dragon Tower (12376, the map's find) and "
     "Q-D26's way up to D7 (q-d26.depths_hatch). Class M: 20-45 sectors, 30-90 M units squared, 6-16 doors, 3-7 "
-    "chests; party 58-61. Graph devdocs/xeen/mockups/act6_graphs/fd01.graph.yml with decider D-69 "
+    "chests; party 58-61. Graph docs/xeen/mockups/act6_graphs/fd01.graph.yml with decider D-69 "
     "(mockups/act6_fd01_decisions.md, which wins): Annihilator 11611 62 x28 and Autobot 11612 75 x6, 34, kill XP "
     "163,242 for the party, 40.81k per member (D-57 Q7's exception: 34 under M's 45). Rest encounters 0 (Q71: A2's "
     "row 9179, encounter 0, treasure 6; no slots). Map qbits 117840-117846; map_stats 9179, music 50.")
@@ -277,7 +277,7 @@ def plan(level):
             {'kind': 'a find once (the key box)', 'count': 1},
         ],
         'totals': {'chests': 4, 'doors': 11, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act6_graphs/fd01.graph.yml; D-69 (mockups/act6_fd01_decisions.md) wins where they differ: lever tells and bulkhead slabs (change 1), the coffin with a sliding lid under the field (2), the vault pair as one swdoorb split (3), the solid swdoorc grate by side (4), q-d26.depths_hatch up to D7's entrance:fd01_roof (5, Q67), the teal statue (8), the niches left out (9), swall4/swall2 walls (Q72 b). The south, west and north galleries are two rooms each (rooms.yml `space`).",
+        'notes': "Graph: docs/xeen/mockups/act6_graphs/fd01.graph.yml; D-69 (mockups/act6_fd01_decisions.md) wins where they differ: lever tells and bulkhead slabs (change 1), the coffin with a sliding lid under the field (2), the vault pair as one swdoorb split (3), the solid swdoorc grate by side (4), q-d26.depths_hatch up to D7's entrance:fd01_roof (5, Q67), the teal statue (8), the niches left out (9), swall4/swall2 walls (Q72 b). The south, west and north galleries are two rooms each (rooms.yml `space`).",
     }
 
 

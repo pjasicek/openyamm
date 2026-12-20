@@ -1,10 +1,10 @@
 # MM9 PeasantF6, the elf townswoman with a braid (mm9_peasantf6) — 3D actor variant, 2026-11-02
 
-Variants batch (`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` rows naming `PEASANTF6.abc` (only these two):
+Variants batch (`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` rows naming `PEASANTF6.abc` (only these two):
 **17 Town** "Peasant Elf FemaleB A" (skin PEASANTF6A, DAT class `TownElfFemaleA`, 7 objects) and **19 Shopkeeper** "Peasant Elf
 FemaleC A" (skin PEASANTF6B, DAT class `ShopkeeperElfFemaleA`, 5 objects). Two skins = two tiers of one model. Scripts on the objects:
 NPCbase.scr, shopkeeper.scr, retainer.scr, Pledge.scr, NPC50.scr (ScriptParams empty: no library clip) -> PeasantF5's clip set.
-Status log: `devdocs/mm9_rework/overnight/status/variants_peasantf6.md`. Lease identity `mm9:peasantf6`.
+Status log: `docs/mm9_rework/overnight/status/variants_peasantf6.md`. Lease identity `mm9:peasantf6`.
 
 ## Decision: variant route on PeasantF5 (frozen, user-approved)
 `scripts/abc_compare.py PEASANTF6.abc PEASANTF5.abc`: **identical skeletons** (all 73 bind matrices equal, max diff 0.0), similar topology

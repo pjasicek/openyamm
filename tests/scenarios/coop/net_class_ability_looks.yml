@@ -1,4 +1,4 @@
-# Thunderclap's cone shows in both games, once (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b): a guest
+# Thunderclap's cone shows in both games, once (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b): a guest
 # Jarl's cast is tried in its own game without a look (its replica's dry run) and cast for real by the host, whose
 # cone is shared as the Summoners' area looks are; the host's own Thunderclap shows in the guest's game too. The cast
 # sound is the caster's alone. tests/scenarios/coop/run.sh runs it with and without COOP_LINE; alone:

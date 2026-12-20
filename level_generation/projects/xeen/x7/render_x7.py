@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """X7's MU-3 drawing, MU-4 blockouts and measured figures, from the L1 brief (A5, 2026-11-20).
 
-    render_x7.py        reads devdocs/xeen/briefs/x7/L1/{plan,sketch,project}.yml
+    render_x7.py        reads docs/xeen/briefs/x7/L1/{plan,sketch,project}.yml
 
 Writes into output/studio_cal/x7/mockups/:
   height.npy, colour.png     the land the sketch implies (for the drawings only; the studio builds its own)
@@ -29,7 +29,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEF = ROOT / 'devdocs/xeen/briefs/x7/L1'
+BRIEF = ROOT / 'docs/xeen/briefs/x7/L1'
 OUT = pathlib.Path(_REPO_ROOT, 'output/studio_cal/x7') / 'mockups'
 RES = 6
 N = 128

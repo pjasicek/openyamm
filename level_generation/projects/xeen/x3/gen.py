@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """X3 Lifeforce Lagoon: writes the L2, L3 and L4 briefs (each a whole project folder) from the approved L1 plan
-(tools/gen_l1.py, run first by ../vw.sh) and the decisions D-11.1, D-11.3, D-11.4 and D-11.6 (devdocs/xeen/DECISIONS.md).
+(tools/gen_l1.py, run first by ../vw.sh) and the decisions D-11.1, D-11.3, D-11.4 and D-11.6 (docs/xeen/DECISIONS.md).
 L2: the plan without a sketch; L3: the plan with the full sketch; L4: L3 and atmosphere (ids.lock.yml is the build's).
-The design: devdocs/xeen/MAPS.md X3, the L1 board (output/studio_cal/x3/mockups/board_x3.png), A4's town file
+The design: docs/xeen/MAPS.md X3, the L1 board (output/studio_cal/x3/mockups/board_x3.png), A4's town file
 (assets_dev/worlds/xeen/source/towns/x3.yml) and A3's hooks (data_tables/quest_hooks.yml, map X3).
 Coordinates: terrain cells [x, y], x east, y south from the north-west corner; X = (x - 64) * 512, Y = (64 - y) * 512.
 Edit here and run ../vw.sh, never the project files.
@@ -23,7 +23,7 @@ import kit as K
 import gen_l1 as G
 
 ROOT = os.path.abspath(os.path.join(HERE, '../../../..'))
-BRIEFS = os.path.join(ROOT, 'devdocs/xeen/briefs/x3')
+BRIEFS = os.path.join(ROOT, 'docs/xeen/briefs/x3')
 STEM = 'xeen_x3'
 
 # A3's hooks on X3 (data_tables/quest_hooks.yml); hook() refuses a name that is not there
@@ -370,7 +370,7 @@ MIRABETH = (85.6, 81.0)
 MIRABETH_GROUP = 4
 WORKER_GROUP = 51
 SPRING = (74, 93.5)
-WELL_SOUND = 'evt.PlaySoundName("xeen_well_drink")'   # AU's sounds (devdocs/xeen/AUDIO.md), tenth session
+WELL_SOUND = 'evt.PlaySoundName("xeen_well_drink")'   # AU's sounds (docs/xeen/AUDIO.md), tenth session
 SPRING_BIT = 11280           # player bit, once per character (requested of A3's registry)
 MARSH_BIT = 11281
 RANGER_CAMP = (27.5, 34)
@@ -991,7 +991,7 @@ def build():
         'notes': ("Cloudside's skies by the world's weather. A low swamp mist on the lagoon and the fens everywhere, "
                   "and a thick fog volume over Nightshadow's hollow (the curse). After q-c7.done the sketch's load "
                   "event evt:nightshadow_dawn lifts the whole mist (evt.SetMist(0); the script share is one for all "
-                  "layers, devdocs/MIST.md) and sets the overcast sky (evt.SetOutdoorSky(\"sky15\")), D-11.1."),
+                  "layers, docs/MIST.md) and sets the overcast sky (evt.SetOutdoorSky(\"sky15\")), D-11.1."),
         'mist': {
             'layer': {'color_rgb': [150, 160, 150], 'base_height': 900, 'falloff_height': 130, 'visibility': 5200,
                       'max_opacity': 0.7, 'noise': 0.45, 'noise_size': 2200, 'drift': [12, 5]},

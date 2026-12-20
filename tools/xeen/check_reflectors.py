@@ -40,7 +40,7 @@ def cell_to_world(at):
 
 def check(stem, element, assets):
     key = stem.split('_', 1)[1]
-    project = ROOT / 'devdocs/xeen/briefs' / key / 'L4'
+    project = ROOT / 'docs/xeen/briefs' / key / 'L4'
     errors = []
 
     def err(rule, text):

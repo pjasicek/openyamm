@@ -89,7 +89,7 @@ async function freePort()
 function projectsOf()
 {
     const list = [];
-    for (const [briefs, root] of [[join(repo, 'devdocs', 'map_studio', 'briefs'), assetsDev], [join(repo, 'devdocs', 'xeen', 'briefs'), xeenRoot]])
+    for (const [briefs, root] of [[join(repo, 'docs', 'map_studio', 'briefs'), assetsDev], [join(repo, 'docs', 'xeen', 'briefs'), xeenRoot]])
     {
         for (const name of readdirSync(briefs).sort())
         {
@@ -504,7 +504,7 @@ async function partBudgets(browser, which, url, entry)
         const target = join(out, 'budget_copies', name);
         if (!existsSync(target))
         {
-            cpSync(join(repo, 'devdocs', 'map_studio', 'briefs', name, 'L4'), target, { recursive: true, filter: (path) => !['build', '.oymap'].includes(basename(path)) || path.endsWith('/L4') });
+            cpSync(join(repo, 'docs', 'map_studio', 'briefs', name, 'L4'), target, { recursive: true, filter: (path) => !['build', '.oymap'].includes(basename(path)) || path.endsWith('/L4') });
         }
         return target;
     };
@@ -714,7 +714,7 @@ async function partFirstOpen(browser, which, url, entry)
     const copy = join(out, 'budget_copies', 'mm6_cd2');
     if (!existsSync(copy))
     {
-        cpSync(join(repo, 'devdocs', 'map_studio', 'briefs', 'mm6_cd2', 'L4'), copy, { recursive: true, filter: (path) => !['build', '.oymap'].includes(basename(path)) || path.endsWith('/L4') });
+        cpSync(join(repo, 'docs', 'map_studio', 'briefs', 'mm6_cd2', 'L4'), copy, { recursive: true, filter: (path) => !['build', '.oymap'].includes(basename(path)) || path.endsWith('/L4') });
     }
     entry.firstopen = { core_ms: coreMs, core_download: (await Promise.all(downloads)).filter(Boolean) };
     entry.firstopen.assets = await openAssets(page, firstOpenAssets === 'install' ? install : assetsDev);
@@ -749,7 +749,7 @@ async function partRevisit(browser, which, url, entry)
     const copy = join(out, 'budget_copies', 'mm6_cd2');
     if (!existsSync(copy))
     {
-        cpSync(join(repo, 'devdocs', 'map_studio', 'briefs', 'mm6_cd2', 'L4'), copy, { recursive: true, filter: (path) => !['build', '.oymap'].includes(basename(path)) || path.endsWith('/L4') });
+        cpSync(join(repo, 'docs', 'map_studio', 'briefs', 'mm6_cd2', 'L4'), copy, { recursive: true, filter: (path) => !['build', '.oymap'].includes(basename(path)) || path.endsWith('/L4') });
     }
     entry.revisit = {};
     for (const visit of ['first_visit', 'second_visit', 'third_visit'])

@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 
 source, out = Path(sys.argv[1]), Path(sys.argv[2])
 title = sys.argv[3] if len(sys.argv) > 3 else source.name

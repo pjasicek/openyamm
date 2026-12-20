@@ -13,7 +13,7 @@ project. No paid services, no Meshy, no Codex: every model is MM9's own mesh wit
 - Rows **2174-2214** in `assets_dev/worlds/mm9/data_tables/decoration_data.txt`, bindings in
   `worlds/mm9/models/indoor_decorations.yml`, appended under `mm9r_common/locks/mm9_decorations.lock`. The MM9 sprite
   block 24801-24999 filled up during this project: the rows continue at sprite 26001
-  (`devdocs/WORLD_DECORATION_CONTRIBUTIONS.md`, `SPRITE_RANGE2` in `scripts/tables.py`).
+  (`docs/WORLD_DECORATION_CONTRIBUTIONS.md`, `SPRITE_RANGE2` in `scripts/tables.py`).
 - `../../projects/mm9r_drangheimprison/props.json`: 261 placements, each checked against the old map's baked BModel:
   median 0.5 units, worst 0.81 except `Prop18` (the rusty axe, 9.5: below); 64 objects the old map did not bake stand on the floor under them.
 

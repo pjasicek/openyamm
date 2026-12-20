@@ -102,7 +102,7 @@ native event citing its .scr.
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_tasaracademy.yml`: 64 samples,
 **direct 0.9, bounce 1.0, ambient 0.9, sky_scale 0.05**, `dirlights: true` (MM9's 4 DirLights over the arena and the
@@ -139,7 +139,7 @@ only 50 LT. The first draft (direct 0.7, bounce 6, ambient 0.6, sky 0.4, Verhoff
 0.73-0.91: the bounce off the warm plaster and wood) and the arena x2 (the skylight); bounce 1 and sky 0.05 bring every
 zone within 0.89-1.21 of MM9 and its hue within 0.08. The first profile is `work/profile_v1.yml`; a sweep is
 `work/recompose.sh key=value ...` (edits the profile, recomposes in seconds, prints the ratios). No real MM9 screenshot
-of this map exists in `devdocs/mm9_rework/overnight/real_mm9/`. MM9 adds its flickering candle and brazier lights on
+of this map exists in `docs/mm9_rework/overnight/real_mm9/`. MM9 adds its flickering candle and brazier lights on
 top at run time (the brief: real shots come out 1.1-1.37x the lightmaps in rooms with them); ours carry them in the
 bake and as BLV lights.
 
@@ -249,7 +249,7 @@ corridor and attacks.
 - The perception hints at Perception 10 in a desktop capture (the tour party shows them; the scenario checks the map
   variable at Perception 1 and 10).
 - The sparring fight itself (only that the relation is set and the trigger fires) and combat AI beyond the reach probes.
-- Real MM9 screenshots of this map (none exist in `devdocs/mm9_rework/overnight/real_mm9/`).
+- Real MM9 screenshots of this map (none exist in `docs/mm9_rework/overnight/real_mm9/`).
 - The stray 2 cm ball mesh the props agent found in reused models (`mm9_deco_bookflat`, `mm9_deco_book`, props README).
 
 ## Rebuild 2026-10-31: invisible ramp bottoms

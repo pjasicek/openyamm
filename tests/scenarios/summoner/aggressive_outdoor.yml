@@ -1,4 +1,4 @@
-# The pets' Aggressive stance outdoors (devdocs/hotn/CLASSES.md "How the pet behaves"; the user, 2026-12-12), under
+# The pets' Aggressive stance outdoors (docs/hotn/CLASSES.md "How the pet behaves"; the user, 2026-12-12), under
 # Standard with a Grandmaster's Beast and Fiend. A bandit provoked 3000 ahead and held there fights the party's side (it
 # takes the Beast, the nearest of the party and its pets): in Defend the pets leave it alone (it is past 1536, Defend's
 # "near"); the Defend key twice is Aggressive and Defend again, pet_aggressive sets Aggressive (again: no change); in

@@ -16,7 +16,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
 COMMON = Path(__file__).resolve().parents[1]
-for extra in (ROOT / "tools/mm9_import_discovery", COMMON, ROOT / "util"):
+for extra in (ROOT / "tools/mm9_import_discovery", COMMON, ROOT / "tools/mm_export"):
     if str(extra) not in sys.path:
         sys.path.insert(0, str(extra))
 
@@ -187,7 +187,7 @@ class Source:
         return count
 
     def fog(self) -> dict | None:
-        """The scene's `fog` (devdocs/INDOOR_FOG.md): MM9's map-wide fog, from WorldProperties `EnableFog`, else a `Fog`
+        """The scene's `fog` (docs/INDOOR_FOG.md): MM9's map-wide fog, from WorldProperties `EnableFog`, else a `Fog`
         object that starts on (a point controller, no brush: map-wide until something switches it, which only
         `WeatherMan` does). Linear near to far, LT distances x 2.56. overrides.yml `map: {fog: false}` leaves it out;
         `map: {fog: lithtech}` (opt-in, the cities) adds MM9's own fog model (`model: lithtech`: view depth, MM9's two
@@ -217,7 +217,7 @@ class Source:
 
     def sky_fogged(self, p: dict) -> bool:
         """Whether MM9 draws its sky box wholly in the fog colour under the fog state `p` (overrides.yml
-        `map: {sky_fog: true}`, devdocs/INDOOR_FOG.md "The sky in fog"). With fog on, d3d.ren fogs the sky box's
+        `map: {sky_fog: true}`, docs/INDOOR_FOG.md "The sky in fog"). With fog on, d3d.ren fogs the sky box's
         vertices by their depth in sky space from SkyFogNearZ (0x100092b0, the sky pass 0x10016d0c); MM9's client copies
         the state's SkyFogNearZ into both SkyFogNearZ and SkyFogFarZ (cshell.dll 0x10083433), and no binary reads
         WorldProperties `SkyFog`. The box (DemoSkyWorldModel SkyDims, the sky camera within InnerPercent of its
@@ -266,7 +266,7 @@ class Source:
         return None
 
     def daylight(self) -> dict:
-        """The scene's `daylight` (devdocs/INDOOR_OPEN_SKY.md "Daylight", city `daylight: true`) from MM9's own data:
+        """The scene's `daylight` (docs/INDOOR_OPEN_SKY.md "Daylight", city `daylight: true`) from MM9's own data:
         `ambient_rgb` the WorldInfo string's AmbientLight (MM9's lightmaps hold exactly it in shade: Thjorgard City 82,
         Sturmford City 66 on 50 % of their street texels), `sun_rgb` the StaticSunLight's InnerColor x BrightScale (the
         lightmaps saturate at 255 where it falls; white when a map has none), `day_scale_rgb` / `night_scale_rgb` the
@@ -295,7 +295,7 @@ class Source:
         return block
 
     def model_lighting(self) -> dict | None:
-        """The scene's `model_lighting` (devdocs/INDOOR_MODEL_LIGHTING.md): MM9's lighting of its models for the
+        """The scene's `model_lighting` (docs/INDOOR_MODEL_LIGHTING.md): MM9's lighting of its models for the
         decorations and actors, opt-in by overrides.yml `map: {model_lighting: true}` (or a map of `light_scale` and
         `add` to override). `ambient` is the WorldInfo string's `AmbientLight r g b` (0 0 0 when absent, as MM9's light
         table), `add` MM9's ModelAdd 30 30 30 (autoexec.cfg). Off by default."""

@@ -408,7 +408,7 @@ def city_portals(build) -> list[dict]:
     return kept + tops
 
 
-# --- Merged top portals (`merged_top_portals: true`, 2026-11-01; devdocs/mm9_rework/CITY_STREET_COST.md proposal 3) --
+# --- Merged top portals (`merged_top_portals: true`, 2026-11-01; docs/mm9_rework/CITY_STREET_COST.md proposal 3) --
 #
 # The rectangles above follow the footprint cell by cell: a 45-degree street becomes a staircase of thin rectangles
 # (Thjorgard City 1 373, Thronheim 890), each a portal link of the roof room, and the renderer enters the roof room

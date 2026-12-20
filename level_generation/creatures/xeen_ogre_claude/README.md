@@ -5,7 +5,7 @@ Clouds of Xeen image 32 (`native/xeen_mon_*.png`, `xeen_att_*.png`, extracted by
 sitting straight on its shoulders, grey-blue eyes, a cheek-to-cheek grin with red lips, teeth and lower fangs, a shaggy
 black fur tunic over a round body, long thin brown arms with yellow claws, thin bowed legs and long flat frog feet with
 three yellow-clawed toes. Its attack flexes, roars with a huge fanged mouth and lunges with spread claws (`att` 1-3).
-Built by agent `xn-ogre` for D-243 / [MODEL_REMAKE_PLAN.md](../../../devdocs/xeen/MODEL_REMAKE_PLAN.md) (the Clouds ogres
+Built by agent `xn-ogre` for D-243 / [MODEL_REMAKE_PLAN.md](../../../docs/xeen/MODEL_REMAKE_PLAN.md) (the Clouds ogres
 get a new model; the Darkside rows stay on `xeen_ogr` with D42 skins, `xeen_tiers_claude/remake_d/`). Humanoid playbook
 default route on the giant's scripts (`../xeen_giant_claude/`), the orc's skin/tunic rules (`../xeen_orc_claude/`).
 Technical completion only: the user has not reviewed it.

@@ -8,7 +8,7 @@ the second of MM9's seven cities, after the [Sturmford City pilot](../mm9r_sturm
   palace terrace.
 - **Recipe:** the shared converter ([DUNGEON_PLAYBOOK.md](../mm9r_common/DUNGEON_PLAYBOOK.md)) and its city extension
   ([CITY_PLAYBOOK.md](../mm9r_common/CITY_PLAYBOOK.md)).
-- **Brief:** [CITIES_ROLLOUT.md](../../../devdocs/mm9_rework/CITIES_ROLLOUT.md).
+- **Brief:** [CITIES_ROLLOUT.md](../../../docs/mm9_rework/CITIES_ROLLOUT.md).
 - **Install:** the review root `output/mm9_rework/assets_dev`.
 - **Props:** [`../../props/mm9_thjorgardcity_claude/`](../../props/mm9_thjorgardcity_claude/README.md).
 
@@ -61,7 +61,7 @@ as Sturmford's: its `worlds/mm6-8/models/actors.yml` are the committed ones, and
 - **Faces per sector: max 3 579, median 95.** The max is the open air over the town's roofs (sector 86). Before the cut
   over the north wall, that room also held the hillside and the palace exterior: 5 327 faces. Sturmford's max is 997;
   MM9 dungeons reach 4 800. The per-sector face grid of 2026-10-31 carries it
-  ([BLV_GEOMETRY_COSTS.md](../../../devdocs/mm9_rework/BLV_GEOMETRY_COSTS.md)).
+  ([BLV_GEOMETRY_COSTS.md](../../../docs/mm9_rework/BLV_GEOMETRY_COSTS.md)).
 - **Voxels:** 16 LT, 476 x 126 x 769 = 46 M cells, 13.4 M air. The geometry pass takes 40 s; peak about 2 GB.
 
 ## Structure: sectors and portals
@@ -84,14 +84,14 @@ as Sturmford's: its `worlds/mm6-8/models/actors.yml` are the committed ones, and
 - **One hand cut in the north gate.** The gate is the wall's only opening below the line.
 - **The plain cover's 1 373 rectangles came from the diagonal streets** (their 16-LT staircase edges; Sturmford has
   244). They cost the portal traversal: up to 256 nodes and 148 544 portal link tests per visibility build, the cap hit
-  at 3 of 12 street poses ([CITY_STREET_COST.md](../../../devdocs/mm9_rework/CITY_STREET_COST.md)).
+  at 3 of 12 street poses ([CITY_STREET_COST.md](../../../docs/mm9_rework/CITY_STREET_COST.md)).
 - **Merged top portals (`merged_top_portals: true`, 2026-11-01; CITY_PLAYBOOK "The open air" step 3).** 139 convex
   top portals (at most 9 corners; rebuilt with the final converter on 2026-11-01 evening; the afternoon build predated the sky-face rule) instead: **1 470 -> 237 portal faces, 27 911 -> 26 678 faces,
   37 979 -> 34 479 vertices**; only the portal faces change. On the 22 street poses of the v03 tour (before: the
   2026-10-31 build, `output/mm9_rework/portals_1101/thjorgard/before_oldtex`; after: `.../after`): traversal nodes median
   73 -> 32, max 256 -> 60 (**cap hits 3 -> 0**); portal link tests median 24 218 -> 1 339, max 148 544 -> 3 066. Sectors
   drawn equal except s03 (10 -> 11) and s05 (5 -> 7), both at the cap before. All 36 views compared in 16 x 16 blocks:
-  no hole, only the new x4 textures (`devdocs/mm9_rework/city_street_cost/portal_counts.py`). Scenarios doors_exits,
+  no hole, only the new x4 textures (`docs/mm9_rework/city_street_cost/portal_counts.py`). Scenarios doors_exits,
   shops, scripted pass. With the merged face draws (INDOOR_FACE_DRAW_GROUPS.md) the street views draw 108-157 world
   draws for 159-440 batches (CITY_STREET_COST.md "Proposal 2: result").
 
@@ -129,10 +129,10 @@ as Sturmford's: its `worlds/mm6-8/models/actors.yml` are the committed ones, and
   0.6-0.8 (101 are at 1.0). Rebuilt; the street views barely change (`review/bs_compare_1200.jpg`, `_2330.jpg`: old
   ODM | before | after). Scenarios rerun: doors_exits, shops, scripted pass.
 - **Sky in fog (not set):** by MM9's data this city's sky is grey by day (`Fog0` SkyFogNearZ 0 covers the sky box)
-  and clear at night (`Fog1`); `map: {sky_fog: true}` would carry it (devdocs/INDOOR_FOG.md "The sky in fog"). Left
+  and clear at night (`Fog1`); `map: {sky_fog: true}` would carry it (docs/INDOOR_FOG.md "The sky in fog"). Left
   off: it would change the accepted noon look; the orchestrator's call.
 - **Fog by the daylight (2026-11-01):** the rebuild writes scene fog `follow_daylight: true` (shared converter, cities
-  with daylight and fog; devdocs/INDOOR_FOG.md "Fog by the daylight"). The grey day fog now darkens with the daylight
+  with daylight and fog; docs/INDOOR_FOG.md "Fog by the daylight"). The grey day fog now darkens with the daylight
   through the evening; at 23:30 MM9's black `Fog1` rules as before. BLV byte-identical; 12:00 and 23:30 old binary |
   new on three views: noon identical, 23:30 within 1-2 % of pixels (people, stars):
   `review/fog_night_1101_compare.jpg`. Scenarios rerun: doors_exits, shops, scripted pass.

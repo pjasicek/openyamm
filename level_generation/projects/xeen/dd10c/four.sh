@@ -4,7 +4,7 @@
 # Each run keeps its user-data folder ud_<test>_<n> beside its log (delete the run folder when done).
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/dd10c; L=$R/devdocs/xeen/briefs/dd10c/L4
+R=$OYR; X=$R/output/studio_cal/dd10c; L=$R/docs/xeen/briefs/dd10c/L4
 ASSETS=${ASSETS:-$X/root}
 N=${N:-4}; TESTS=${TESTS:-"playtest playtest_exit playtest_hostility"}
 S=$(date +%H%M%S); mkdir -p $X/run/four_$S; cd $X/run/four_$S

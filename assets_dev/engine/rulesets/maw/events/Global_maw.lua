@@ -1,4 +1,4 @@
--- MAW's skill reset (devdocs/maw/TRAINERS_SKILLS.md §4.5): the Oracle, Judge Grey and the Seer explain it, and reset
+-- MAW's skill reset (docs/maw/TRAINERS_SKILLS.md §4.5): the Oracle, Judge Grey and the Seer explain it, and reset
 -- the active character's skills for 1000 gold per level. Masteries come back on their own as the skills grow again.
 
 RegisterGlobalEvent(10010, "Skill reset", function()
@@ -14,7 +14,7 @@ RegisterGlobalEvent(10011, "Reset skills", function()
     evt.SetMessage(status)
 end)
 
--- MAW's quest changes (devdocs/maw/MAPS_CONTENT.md §4.1, GLOBAL.lua).
+-- MAW's quest changes (docs/maw/MAPS_CONTENT.md §4.1, GLOBAL.lua).
 
 -- Black potion quests take the reagents of every world: red, blue and yellow of MM8, MM7 and MM6.
 local MawReagents = {

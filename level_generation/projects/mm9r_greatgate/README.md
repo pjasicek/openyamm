@@ -24,7 +24,7 @@ does not fit the BLV dungeon route of `../mm9r_common/DUNGEON_PLAYBOOK.md`. Noth
   with letterbox and fades.
 - **The two script objects** (inventory's "2"): `Loseman` (`LOSEMAN.scr`) and `Fateman` (`FATEMAN.scr`).
 - `StartPoint0` on the bridge end, no `ExitTrigger`, no monsters, chests, props or items
-  (`devdocs/mm9/MM9_PICKABLE_ITEM_CLASSIFICATION.md`, Great Gate).
+  (`docs/mm9/MM9_PICKABLE_ITEM_CLASSIFICATION.md`, Great Gate).
 
 ## How MM9 uses it
 

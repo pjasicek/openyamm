@@ -5,7 +5,7 @@
 # Every game run goes through the session's lock and slot wrapper (FLOCK= empty to skip the lock).
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/dd21; L=$R/devdocs/xeen/briefs/dd21/L4
+R=$OYR; X=$R/output/studio_cal/dd21; L=$R/docs/xeen/briefs/dd21/L4
 ASSETS=${ASSETS:-$X/root}
 N=${N:-4}; TESTS=${TESTS:-"playtest playtest_heart_first playtest_reload playtest_deadfood playtest_hostility"}
 LOCK=${LOCK-$R/output/studio_cal/a8_s13/game.lock}; SLOT=$R/level_generation/projects/xeen/common/run/game_slot.sh

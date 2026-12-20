@@ -597,7 +597,7 @@ RegisterMonsterKilledHook(280, "Wizard's Lab deaths", handlers[280])
 RegisterMonsterDamageHook(281, "The summoners", handlers[281])
 
 
--- MM9 cutscenes as in-engine cinematics (devdocs/mm9_rework/MM9_CUTSCENES.md; mm9r_common/cutscenes.py).
+-- MM9 cutscenes as in-engine cinematics (docs/mm9_rework/MM9_CUTSCENES.md; mm9r_common/cutscenes.py).
 MM9Cinematic = MM9Cinematic or { steps = {}, play = {} }
 
 function MM9Cinematic.runStep(id, index)

@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- The wine rack gives MAW's potions (Cure Disease, Heroism, Bless, Cure Weakness, Might Boost) instead of the MM7
 -- reagents, with the same odds (§3.2).

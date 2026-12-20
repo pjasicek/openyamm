@@ -5,8 +5,8 @@
 # heart taken, the Priest still a Priest). Out by the stair to D6. Master Morbius (5506), D-74 items 5-6: after the
 # release his Sandro topic promotes the Priest to a Priest of Dark, unpaid (no experience, no gold), then says Sandro
 # is at rest. Outdoors and in Necropolis the party is placed (PLAYBOOK.md section 2).
-# Routes: tests/playthrough/xeen/promotions/89_sandros_heart.yml (D6), devdocs/xeen/briefs/dd21/L4/playtest.yml (the
-# walk). Quest logic: source/quests/q-d23.yml; decision devdocs/xeen/reviews/D74_DECISION.md sections 5-6.
+# Routes: tests/playthrough/xeen/promotions/89_sandros_heart.yml (D6), docs/xeen/briefs/dd21/L4/playtest.yml (the
+# walk). Quest logic: source/quests/q-d23.yml; decision docs/xeen/reviews/D74_DECISION.md sections 5-6.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d23_sandros_heart_release.yml --scenario-no-color
 id: xeen.side_quests.q-d23.release
 title: "Xeen Q-D23: Sandro's heart returned without the ritual; Morbius makes the Priest a Priest of Dark, unpaid"

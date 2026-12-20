@@ -2,7 +2,7 @@
 specials, hybrids) at a test stage attacks the same durable C-tier native 40 times (weapon), casters also with an attack
 spell; then the effect of a Champion's Potion (Haste, Heroism, Bless) and of buff scrolls on the melee member, a second
 two-handed axe in the Minotaur's off hand and a two-handed sword for the Seraph. A measurement for
-devdocs/solo_action/BALANCE_AND_TALENTS.md §3.7; model/parse_classes.py reads the output. Run from the repository root."""
+docs/solo_action/BALANCE_AND_TALENTS.md §3.7; model/parse_classes.py reads the output. Run from the repository root."""
 import os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
 OUT = ROOT + '/tests/scenarios/solo_balance/'
@@ -26,7 +26,7 @@ for stage, (mapfile, target, power) in STAGES.items():
     L = ['id: solo_balance.classes_' + stage,
          f'title: "Solo balance - every test-party class at the {stage} stage against one durable target"',
          'world: mm8', 'mode: faithful', 'tags: [solo_balance, maw, measurement]',
-         '# A measurement for devdocs/solo_action/BALANCE_AND_TALENTS.md section 3.7, not a regression test. Generated',
+         '# A measurement for docs/solo_action/BALANCE_AND_TALENTS.md section 3.7, not a regression test. Generated',
          '# by model/gen_classes.py; model/parse_classes.py reads the CONSOLE and "party_attack report" lines.',
          'steps:', '  - new_game_flow:', '      start_map: out01.odm',
          '      ruleset: {id: maw, difficulty: nightmare, progression: horizontal}']

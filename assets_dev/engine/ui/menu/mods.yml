@@ -135,7 +135,7 @@ elements:
       align_y: middle
       scale: 0.43333
       pad_x: 0.0
-    notes: 'The mod registry''s tab (devdocs/plans/MOD_REGISTRY.md): nothing is fetched until the player presses Check
+    notes: 'The mod registry''s tab (docs/plans/MOD_REGISTRY.md): nothing is fetched until the player presses Check
       for mods.'
   - id: ModsCount
     anchor: top_left

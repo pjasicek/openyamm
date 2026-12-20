@@ -3,6 +3,6 @@
 set -e
 cd "$(dirname "$0")/../../.."
 python3 level_generation/projects/xeen/x3/gen_l1.py
-openyamm-studio/build-xeen/oymap fmt devdocs/xeen/briefs/x3/L1
-openyamm-studio/build-xeen/oymap validate devdocs/xeen/briefs/x3/L1 --assets assets_dev
+openyamm-studio/build-xeen/oymap fmt docs/xeen/briefs/x3/L1
+openyamm-studio/build-xeen/oymap validate docs/xeen/briefs/x3/L1 --assets assets_dev
 python3 level_generation/projects/xeen/x3/render.py

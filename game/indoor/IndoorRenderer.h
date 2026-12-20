@@ -251,7 +251,7 @@ private:
     void setBillboardFog();
     // The face and blood splat fog uniforms, for the fog programs.
     void setFaceFog();
-    // This frame's daylight (scene daylight, devdocs/INDOOR_OPEN_SKY.md) and fog (its night state), by the game time.
+    // This frame's daylight (scene daylight, docs/INDOOR_OPEN_SKY.md) and fog (its night state), by the game time.
     void updateFrameDaylightAndFog();
     // evt.SetFog / evt.ClearFog over this frame's fog, faded in over the script's seconds.
     void applyScriptedFog();
@@ -384,12 +384,12 @@ private:
         bool lavaTinted = false;
         // Its faces take the scene daylight: vertex-lit faces of a sector open to the sky (a lightmap has it).
         bool daylit = false;
-        // A batch of lightmapped faces (devdocs/INDOOR_BAKED_LIGHTING.md): its page of the map's baked lighting and
+        // A batch of lightmapped faces (docs/INDOOR_BAKED_LIGHTING.md): its page of the map's baked lighting and
         // each vertex's coordinate on it (its group's second vertex stream, kept only while building); -1 for
         // vertex-lit faces.
         int32_t lightmapPage = -1;
         std::vector<std::array<float, 2>> lightmapUvs;
-        // A translucent face (IndoorMapData::translucentFaces, devdocs/INDOOR_TRANSLUCENT_FACES.md): one face per
+        // A translucent face (IndoorMapData::translucentFaces, docs/INDOOR_TRANSLUCENT_FACES.md): one face per
         // batch, drawn back to front after the opaque scene; its plane normal decides a single-sided face's side.
         bool translucent = false;
         IndoorFaceTranslucency translucency = {};
@@ -413,7 +413,7 @@ private:
         std::vector<bgfx::TextureHandle> frameTextureHandles;
         std::vector<uint32_t> frameLengthTicks;
         uint32_t animationLengthTicks = 0;
-        // Surface material maps of a single-frame texture (devdocs/SURFACE_MATERIALS_PLAN.md), owned by its
+        // Surface material maps of a single-frame texture (docs/SURFACE_MATERIALS_PLAN.md), owned by its
         // IndoorTextureHandle; invalid when it has none.
         bgfx::TextureHandle materialNormal = BGFX_INVALID_HANDLE;
         bgfx::TextureHandle materialDetail = BGFX_INVALID_HANDLE;
@@ -973,7 +973,7 @@ private:
     // The map's maps are normal maps alone, loaded for their glow (D-55, MapCompanionLoadOptions::surfaceGlowWorlds):
     // the material program handles hold the glow variants (fs_indoor_textured_{lit,baked}_glow{,_fog}).
     bool m_surfaceGlowOnly = false;
-    // Scene terrain (IndoorMapData::terrain, devdocs/INDOOR_OPEN_SKY.md "Terrain"): its blended ground materials,
+    // Scene terrain (IndoorMapData::terrain, docs/INDOOR_OPEN_SKY.md "Terrain"): its blended ground materials,
     // smooth surface and programs, and per face of the map nonzero for a terrain face; empty for every other map.
     TerrainMaterialSet m_terrainMaterials;
     IndoorTerrainSurface m_terrainSurface;
@@ -1035,7 +1035,7 @@ private:
     std::array<bgfx::ProgramHandle, 4> m_indoorTranslucentGlowProgramHandles = {{
         BGFX_INVALID_HANDLE, BGFX_INVALID_HANDLE, BGFX_INVALID_HANDLE, BGFX_INVALID_HANDLE}};
     bgfx::UniformHandle m_indoorTranslucencyUniformHandle = BGFX_INVALID_HANDLE;
-    // Scene fog (IndoorMapData::fog, devdocs/INDOOR_FOG.md) and, only for a map that has it, the fog variants of the
+    // Scene fog (IndoorMapData::fog, docs/INDOOR_FOG.md) and, only for a map that has it, the fog variants of the
     // face programs: vertex-lit plain, materials, translucent, then baked plain, materials, translucent.
     IndoorFog m_fog;
     // The fog drawn this frame: m_fog, or its mix into the night state by the sky's night (updateFrameDaylightAndFog).
@@ -1050,7 +1050,7 @@ private:
     // The face programs' fog mode and the light's fog colour (MM9's fog), created only for a map with fog.
     bgfx::UniformHandle m_indoorFogModeUniformHandle = BGFX_INVALID_HANDLE;
     bgfx::UniformHandle m_indoorFogLightUniformHandle = BGFX_INVALID_HANDLE;
-    // Scene daylight (IndoorMapData::daylight, devdocs/INDOOR_OPEN_SKY.md "Daylight") and its value this frame; the
+    // Scene daylight (IndoorMapData::daylight, docs/INDOOR_OPEN_SKY.md "Daylight") and its value this frame; the
     // face programs' u_indoorDaylight, zero on every face without it.
     IndoorDaylight m_daylight;
     IndoorDaylightLight m_frameDaylight;
@@ -1064,10 +1064,10 @@ private:
     std::array<bgfx::ProgramHandle, 6> m_indoorFogProgramHandles = {{
         BGFX_INVALID_HANDLE, BGFX_INVALID_HANDLE, BGFX_INVALID_HANDLE,
         BGFX_INVALID_HANDLE, BGFX_INVALID_HANDLE, BGFX_INVALID_HANDLE}};
-    // Scene model lighting (IndoorMapData::modelLighting, devdocs/INDOOR_MODEL_LIGHTING.md): MM9's lighting of
+    // Scene model lighting (IndoorMapData::modelLighting, docs/INDOOR_MODEL_LIGHTING.md): MM9's lighting of
     // decorations and actors; disabled, they keep the room ambient and BLV light.
     IndoorModelLighting m_modelLighting;
-    // Scene open sky (IndoorMapData::openSky, devdocs/INDOOR_OPEN_SKY.md): the map's sky faces are not drawn and the
+    // Scene open sky (IndoorMapData::openSky, docs/INDOOR_OPEN_SKY.md): the map's sky faces are not drawn and the
     // Enhanced outdoor sky shows behind the scene where they are; unused (never initialized) by every other map.
     IndoorOpenSky m_openSky;
     SkyRenderer m_skyRenderer;
@@ -1076,13 +1076,13 @@ private:
     IndoorOpenSkyWeather m_openSkyWeather;
     GameAudioSystem *m_pWeatherAudio = nullptr;
     std::vector<uint8_t> m_openSkySectors;
-    // The outdoor view (m_openSky.outdoorView, devdocs/INDOOR_OPEN_SKY.md "Outdoor view"): this frame's view distance
+    // The outdoor view (m_openSky.outdoorView, docs/INDOOR_OPEN_SKY.md "Outdoor view"): this frame's view distance
     // (0 without it) and the sky's fog uniform the faces, models and billboards fade into (last frame's sky).
     float m_outdoorViewDistance = 0.0f;
     // The indoor hole view ([debug] indoor_hole_view, tools/indoor_hole_sweep.py) has replaced the open sky and fog.
     bool m_holeViewApplied = false;
     SkyFogUniformValues m_outdoorSkyFog = {};
-    // The scene's mist (devdocs/MIST.md) and this frame's u_skyFog without a sky: flat fog and the mist, which the
+    // The scene's mist (docs/MIST.md) and this frame's u_skyFog without a sky: flat fog and the mist, which the
     // outdoor view's m_outdoorSkyFog carries too.
     MapMist m_mist;
     MistWisps m_mistWisps;

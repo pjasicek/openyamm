@@ -31,7 +31,7 @@ The plan is L1's (planes_design.py with D-58 applied); this file turns it into t
 S's pieces (the statue of Water, the sleeper and couch, the test's pedestal, the bell) are spots by name, blocked (C7:
 no stand-ins).
 
-    python3 level_generation/projects/xeen/p4/gen.py      # writes devdocs/xeen/briefs/p4/L2, L3, L4
+    python3 level_generation/projects/xeen/p4/gen.py      # writes docs/xeen/briefs/p4/L2, L3, L4
 """
 import math
 import os
@@ -50,7 +50,7 @@ sys.path.insert(0, str(ROOT / 'level_generation/projects/xeen/common/planes'))
 import pieces as PC  # noqa: E402
 import spans as SP  # noqa: E402
 
-BRIEF = ROOT / 'devdocs/xeen/briefs/p4'
+BRIEF = ROOT / 'docs/xeen/briefs/p4'
 WORLD = ROOT / 'assets_dev/worlds/xeen'
 PL = PG.Plane('p4')
 D = PL.d
@@ -1022,7 +1022,7 @@ def objects():
     items[0]['notes'] = "The log's find: Water Resistance (258), on the stern deck."
     return {
         'format': 1, 'start': start,
-        # AU's plane bed (devdocs/xeen/AUDIO.md session 5, "The lines to paste"; D-48 `pan: false`)
+        # AU's plane bed (docs/xeen/AUDIO.md session 5, "The lines to paste"; D-48 `pan: false`)
         'sounds': [{'id': 'sound:plane_bed', 'room': 'room:sea', 'at': [0, 0], 'height': 1100, 'sound': 'xeen_amb_plane_water', 'radius': 12000, 'inner_radius': 8000, 'volume': 0.45, 'pan': False}],
         'arrivals': [{'entrance': 'entrance:d7_fall', 'room': 'room:sea', 'at': ipt(arr['at']), 'floor_height': 0,
                       'facing': arr['face'], 'notes': "The drop from D7's south-west corner (Xeen.toPlane('water'))."}],
@@ -1132,7 +1132,7 @@ def project(level):
             n.pop('arrival_hint', None)
             n['notes'] = n['notes'] + " Sealed until xeen_d7.blv is installed and names entrance:p4_return."
     p['new'] = False
-    p['notes'] = (f"Xeen design brief, level {level}: P4 Plane of Water of Xeen, an open-air BLV (devdocs/"
+    p['notes'] = (f"Xeen design brief, level {level}: P4 Plane of Water of Xeen, an open-air BLV (docs/"
                   "INDOOR_OPEN_SKY.md; X9's and P5's route) built with the studio (profile region): one room of open "
                   "sky (xeen_plane_water) over a sea of MM9 water volumes with a drowned temple standing out of it. "
                   "map_stats 9118 (A2's row), music 7, treasure 6; Water rows 11625, 11710-11712, Great Octopod 11471; "

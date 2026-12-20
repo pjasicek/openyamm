@@ -204,7 +204,7 @@ portals:
   - {name: south_corridor_b, axis: z, point: [1008, -1650, -2300], span: 200}
   - {name: south_corridor_c, axis: z, point: [1008, -1650, -1200], span: 200}
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

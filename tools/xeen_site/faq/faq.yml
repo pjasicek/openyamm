@@ -1,5 +1,5 @@
 # The Xeen guide's FAQ (tools/xeen_site/build_site.py; format as tools/mm9_site/faq/faq.yml): `[text](#route)` links.
-# Facts from the world package (source/quests, source/towns, events/common/xeen_common.lua) and devdocs/xeen/QUESTS.md.
+# Facts from the world package (source/quests, source/towns, events/common/xeen_common.lua) and docs/xeen/QUESTS.md.
 questions:
   - id: two-sides
     short: The two sides

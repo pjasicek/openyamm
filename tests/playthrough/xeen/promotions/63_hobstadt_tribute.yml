@@ -14,8 +14,8 @@
 # Troll, then member 2; the party's classes kept and put back): "Sacrifice one" promotes the first Troll (the
 # no-trial state: trial set, nothing paid), says "Hobstadt has his War Troll" with nobody left, and promotes the second
 # Troll by D-74's new state ("Another troll?"). Out by the burrow's sod hatch (event 12) to D2.
-# Quest logic: source/quests/q-d13.yml; devdocs/xeen/reviews/D74_DECISION.md point 3. Routes:
-# devdocs/xeen/briefs/d2/L4/playtest.yml (the holes), dd11a/L4/playtest.yml, dd11c/L4/playtest.yml. Prep: prep/F_racial.md.
+# Quest logic: source/quests/q-d13.yml; docs/xeen/reviews/D74_DECISION.md point 3. Routes:
+# docs/xeen/briefs/d2/L4/playtest.yml (the holes), dd11a/L4/playtest.yml, dd11c/L4/playtest.yml. Prep: prep/F_racial.md.
 #   python3 tests/playthrough/xeen/promotions/run.py 63
 id: xeen.promotions.63_hobstadt_tribute
 title: "Xeen promotions 63: Hobstadt's tribute (Q-D13), nobody a Troll; Sacrifice one for later Trolls"

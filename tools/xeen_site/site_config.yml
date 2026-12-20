@@ -106,7 +106,7 @@ promotions:
 # Quest files that are not quests (systems the guide does not list).
 skip_quests: [world]
 
-# The main story's acts (devdocs/xeen/QUESTS.md section 1): the chapters; their titles win over the story files'.
+# The main story's acts (docs/xeen/QUESTS.md section 1): the chapters; their titles win over the story files'.
 chapters:
   - {id: 1, name: "Act I: Vermin"}
   - {id: 2, name: "Act II: The King's Crusaders"}

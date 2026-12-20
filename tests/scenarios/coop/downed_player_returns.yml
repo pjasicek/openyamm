@@ -6,7 +6,7 @@ tags: [coop, regression]
 steps:
   - note:
       text: >-
-        "A downed player" in devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md. The local party is struck
+        "A downed player" in docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md. The local party is struck
         down while player 1 stands: the game is not lost and the map stays. After ten seconds the local party
         returns: on its feet where the players arrived, with its gold (since 2026-11-21 a return costs none). The
         same for player 1 afterwards.

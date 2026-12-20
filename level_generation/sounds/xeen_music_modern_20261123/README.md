@@ -3,7 +3,7 @@
 The user asked whether the original Might and Magic IV/V music could sound modern instead of 16-bit. These
 renders play every note of the game's own songs (`reference/mm4_5_world_of_xeen/unpacked/music/*/*.m`, all 55)
 with sampled instruments in place of the AdLib FM chip. Since U-13 (2026-11-23) eight of them are Xeen's themes
-92001–92008 (`devdocs/xeen/MUSIC.md` lists which).
+92001–92008 (`docs/xeen/MUSIC.md` lists which).
 
 ## How
 

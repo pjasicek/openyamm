@@ -8,7 +8,7 @@
 # Q-D19's key (a CONVENTION prerequisite); DD-07's L2 cabinet (event 31: the Golden Griffin, griffin_found 113403);
 # back down and out. Overland to D1: Luna: the Dragon and the Griffin back (3,000 XP and a T5 item each), all three on
 # the altar; The altar (done 113407, the Warrior Mage a Master Archer, nothing else); Statuettes again.
-# Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (Luna), q-d6_heretics_of_mok.yml (DD-05's front door and L1),
+# Routes: docs/xeen/briefs/d1/L4/playtest.yml (Luna), q-d6_heretics_of_mok.yml (DD-05's front door and L1),
 # q-d22_the_coven.yml and briefs/dd20/L4/playtest.yml (the trapdoor, the sewer), q-d18_jewel_of_ages.yml (DD-07).
 # Quest logic: source/quests/q-d20.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d20_lunas_statuettes.yml --scenario-no-color

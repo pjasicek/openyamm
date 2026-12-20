@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MM9's own DAT lightmaps as the static light of a rebuilt MM9 dungeon (devdocs/mm9_rework/MM9_LIGHTMAP_TRANSFER.md).
+MM9's own DAT lightmaps as the static light of a rebuilt MM9 dungeon (docs/mm9_rework/MM9_LIGHTMAP_TRANSFER.md).
 One command per map:
 
     python3 level_generation/projects/mm9r_common/lightmap_transfer.py level_generation/projects/mm9r_<map> --install
@@ -27,7 +27,7 @@ default 20 where the WorldInfo string has none) for every polygon: the stored si
 of every map, and the rest fit no single other grid.
 
 **Encoding** `display` (default): stored value = byte / 255, our shader's `texture * lighting` then shows exactly MM9's
-`texture * lightmap` (devdocs/mm9_rework/MM9_LIGHTING_GLOBAL_MODEL.md). `linear` ((byte/255)^2.2) is for comparison.
+`texture * lightmap` (docs/mm9_rework/MM9_LIGHTING_GLOBAL_MODEL.md). `linear` ((byte/255)^2.2) is for comparison.
 
 **World models** (doors, movers, destructible brushes) use their own lightmaps in the same frame: LithTech's preprocessor
 lights them in world space (`CLightMapMaker::SetupWorldModels` leaves `m_bUsingTransform` false), and their stored values
@@ -54,7 +54,7 @@ every texel, the stand-in for a player light. MM9's PlayerLightOn is a grey ligh
 
 **Daylight pages** (a map whose scene has a `daylight` block: the cities and regions open to the sky; display
 encoding). MM9's lightmaps hold its AmbientLight, its StaticSunLight (with shadows) and its lamps in one value, which
-showed noon at midnight in our streets. The sidecar is then version 2 (devdocs/INDOOR_BAKED_LIGHTING.md "Daylight
+showed noon at midnight in our streets. The sidecar is then version 2 (docs/INDOOR_BAKED_LIGHTING.md "Daylight
 pages"): per page, the open air's share D and the rest (lamps, interiors), V = rest + D. Per texel and channel, the lamps
 are predicted as MM9's preprocessor lights them, unshadowed (LithTech LightMapMaker CalcLightSample: Light and DirLight
 colour x BrightScale, the quartic window, N.L, a DirLight's cone; on MM9's own shaded faces the prediction matches the
@@ -374,7 +374,7 @@ def lt_forward(rotation) -> np.ndarray:
 # MM9's lights over the open land (radius 750 LT and up: the regions' huge white or sun-coloured Lights that stand in
 # for the sun on their terrain and structures, a few city squares'); its lamps reach at most 700 LT (survey of the 12
 # regions and 7 cities, 2026-11-07). Their light is the open air's (D), so it goes with the sun at night; the engine
-# treats the same lights in the vertex light alike (IndoorOpenAirLightMinRadius, devdocs/INDOOR_OPEN_SKY.md
+# treats the same lights in the vertex light alike (IndoorOpenAirLightMinRadius, docs/INDOOR_OPEN_SKY.md
 # "Open-air lights").
 OPEN_AIR_LIGHT_RADIUS_LT = 750.0
 

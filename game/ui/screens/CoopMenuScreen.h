@@ -9,7 +9,7 @@
 
 namespace OpenYAMM::Game
 {
-// The Multiplayer screen of the game menu (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The screens as
+// The Multiplayer screen of the game menu (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The screens as
 // built"): hosting the game in progress, with or without a lobby; joining another game with one click on a game
 // found (the local network's by themselves, a lobby's once its address is known), or by a code or an address, with
 // the game's own character or a character file; and, while in a session, who plays, the code or address to give

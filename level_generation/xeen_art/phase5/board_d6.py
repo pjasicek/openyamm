@@ -149,7 +149,7 @@ energy fields on its approach; after M33 a ruin with the sealed stair to FD-01. 
 the Burning Channel into <b>Corak's lava lake</b>, where Escape Pod 1 (DD-16) stands nose-up; <b>Sheltem's pod</b>
 (DD-22, sealed) lies in the <b>Ancient field</b> to the north-east. <b>Necropolis</b> (A4's 12 doors and the mirror,
 the pass-gate, DD-21's stair) sits walled under the east ridge by the border pass to D5. The long mountain road from
-Castleview tops <b>Griffin Pass</b>, Ambrose's camp. Source: <code>devdocs/xeen/briefs/d6/L1/</code> (project, plan,
+Castleview tops <b>Griffin Pass</b>, Ambrose's camp. Source: <code>docs/xeen/briefs/d6/L1/</code> (project, plan,
 sketch, atmosphere in Map Studio's schema, NOTES.md; <code>oymap validate</code> clean).</div>
 <div class="grid">
 <div>

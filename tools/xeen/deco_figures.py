@@ -29,7 +29,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-BRIEFS = ROOT / 'devdocs' / 'xeen' / 'briefs'
+BRIEFS = ROOT / 'docs' / 'xeen' / 'briefs'
 MAPS = ROOT / 'assets_dev' / 'worlds' / 'xeen' / 'maps'
 TABLE = Path(__file__).with_suffix('.yml')
 TEXT_KEYS = ('title', 'text', 'status', 'question', 'message', 'answer', 'prompt')

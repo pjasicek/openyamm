@@ -20,7 +20,7 @@
 #include <string>
 #include <vector>
 
-// The releases saves need (package VR of devdocs/plans/modding_finish/FINISH_PLAN.md, review R4#3): every release a
+// The releases saves need (package VR of docs/plans/modding_finish/FINISH_PLAN.md, review R4#3): every release a
 // save names is kept in mods/.archive when an update, removal or restore pushes it out of .previous, pruned when no
 // save names it, and restored for a save from there (or from the mod registry by exact version and fingerprint).
 namespace

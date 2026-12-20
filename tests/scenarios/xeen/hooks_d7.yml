@@ -20,8 +20,8 @@
 #   reload hides the dragon, and so does the refill.
 # - The Fire Corner: "What do you seek?", "Fire" moves the party onto P1's Cinder Shelf; P1's heat column (clicked) brings it
 #   back to D7's entrance:p1_return.
-# Places: devdocs/xeen/briefs/d7/L4/plan.yml (pois), playtest.yml, playtest_corner.yml, playtest_megadragon.yml;
-# P1's exit:way_up in devdocs/xeen/briefs/p1/L4/objects.yml.
+# Places: docs/xeen/briefs/d7/L4/plan.yml (pois), playtest.yml, playtest_corner.yml, playtest_megadragon.yml;
+# P1's exit:way_up in docs/xeen/briefs/p1/L4/objects.yml.
 # Quest logic: source/npcs/d7.yml, source/quests/q-d26.yml, q-d27.yml, m38.yml; Xeen.toll, Xeen.merchantRiddle,
 # Xeen.genieLamp, Xeen.anyMemberLacks, Xeen.giveEachOnce, Xeen.toPlane in events/common/xeen_common.lua.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/hooks_d7.yml --scenario-no-color

@@ -1,4 +1,4 @@
-# The Marksman shoots at point-blank range (devdocs/hotn/CLASSES.md "Weapons and the drawback"; class_weapons.yml
+# The Marksman shoots at point-blank range (docs/hotn/CLASSES.md "Weapons and the drawback"; class_weapons.yml
 # prefer_bow): in party play a monster 230 away, within a blow's reach, takes an arrow from the Marksman where the
 # Archer beside it swings its sword; in turn-based combat the Marksman's turn shoots too.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/marksman_point_blank.yml --scenario-no-color

@@ -5,7 +5,7 @@ _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[6])  # the repository 
 import sys, copy
 sys.path.insert(0, _REPO_ROOT + '/output/studio_cal/xd03/pass2')
 import yio
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd03/L4/'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd03/L4/'
 rooms = yio.load(L + 'rooms.yml'); objects = yio.load(L + 'objects.yml'); wiring = yio.load(L + 'wiring.yml')
 r = next(r for r in rooms['rooms'] if r['id'] == 'room:sentry_lookout')
 r['outline'] = [[6528, 2432], [6848, 2432], [6848, 2816], [6528, 2816]]

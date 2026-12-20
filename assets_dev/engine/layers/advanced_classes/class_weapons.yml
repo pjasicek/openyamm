@@ -1,4 +1,4 @@
-# The class weapon rules (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 4; devdocs/hotn/CLASSES.md "Two
+# The class weapon rules (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 4; docs/hotn/CLASSES.md "Two
 # maces", "Knockback on every blow", "A two-handed weapon in each hand", "Weapons and the drawback"; phase 5: "The two
 # passives", "Blasters under MAW"), read by game/rules/ClassWeapons.cpp. The same under every ruleset, party or solo,
 # but for maw_ keys, which only MAW reads. Starting points for calibration (phase 7).

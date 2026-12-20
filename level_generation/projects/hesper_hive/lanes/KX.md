@@ -61,7 +61,7 @@ Engine (shared code, opt-in from a world's modifiers.yml; nothing changes for a 
   `GameplayActorModifiers::bossCrowdControl`, `applyBossBlowCrowdControl` (both runtimes' melee effects).
 - Scenarios: `detonate_actor` step, `charges` assert keys `detonations`, `blasts`, `cancels` (+ `min_`); console
   `actor detonate <index|last>`.
-- Doc: devdocs/MONSTER_MODIFIERS.md (catalogue rows, "Detonate.", "Boss.", checks).
+- Doc: docs/MONSTER_MODIFIERS.md (catalogue rows, "Detonate.", "Boss.", checks).
 
 Data (Hesper): `world/tools/build_world.py` gives every boss row `boss` and applies a row's `size` (collision height
 and radius, and its binding's model scale); `world/source/monsters.yml`: detonate on two bosses, tier sizes.

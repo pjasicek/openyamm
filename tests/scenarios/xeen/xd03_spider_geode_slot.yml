@@ -4,7 +4,7 @@
 # deco:geode_glow_2 (crystl0 at [1089, 1564]), both radius 52: 116 clear between their cylinders, under the body. A
 # spider whose way leads through it stands wedged at the slot's mouth (1122, 1671), touching both, turn after turn and
 # out of its reach of the party (2026-12-17 game: both spiders there, 528 from this party).
-# Fix (data, devdocs/xeen/briefs/xd03/L4/objects.yml, deco:geode_glow_2): [1089, 1564] -> [1080, 1546] (136 clear,
+# Fix (data, docs/xeen/briefs/xd03/L4/objects.yml, deco:geode_glow_2): [1089, 1564] -> [1080, 1546] (136 clear,
 # tools/xeen/check_prop_slots.py slot.props). Two spiders from the marker west of the grotto (slot 8, [600, 2000]) in
 # turn-based mode, as the player: after 12 turns each stands within 430 of the party (past the mouth). Fails on the
 # installed map of 2026-12-17.

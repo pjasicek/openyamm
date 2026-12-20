@@ -1,4 +1,4 @@
-# The pet HUD's order buttons (devdocs/plans/summoner_implementation/PHASE5_HUD.md): a click on each button of the
+# The pet HUD's order buttons (docs/plans/summoner_implementation/PHASE5_HUD.md): a click on each button of the
 # basebar's compartment gives its order as its key does (pet_hud_click clicks the button's middle and fails unless the
 # click gives the order), in the compass and in the grid. pet_hud_orders_solo.yml checks a solo run's row.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/pet_hud_orders.yml --scenario-no-color

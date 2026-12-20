@@ -8,7 +8,7 @@
 # (done: 4,000 XP each, 1,500 gold), Bounty (1,000 XP each, 1,000 gold; the Hunter rises a Bounty Hunter, the others
 # kept), again: Bounty gone. The peace route is q-d11_peace_graalgs_ogres.yml.
 # Outdoors and in towns the party is placed (PLAYBOOK §2); the forts are walked. Routes:
-# devdocs/xeen/briefs/dd13/L4/playtest.yml (the east fort, the strongbox), the promotions chain's segment 47 (both
+# docs/xeen/briefs/dd13/L4/playtest.yml (the east fort, the strongbox), the promotions chain's segment 47 (both
 # forts' gates and pits). Quest logic: source/quests/q-d11.yml. Prep: prep/q-d11.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d11_forts
 id: xeen.side_quests.q-d11.forts

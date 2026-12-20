@@ -4,7 +4,7 @@
 d8fec1775720). Round 2 (12,580, MeshLab cut) was installed and rolled back by the orchestrator: the UV audit found 94 LOD0 faces
 off the painted charts (broken leg flowers, dark hip slivers; `review/uv_audit/closeups.png`). Rounds 1-2 below for the record.
 
-Brief: `devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md` (no-retexture branch of the retopology playbook). Lease
+Brief: `docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md` (no-retexture branch of the retopology playbook). Lease
 `mm9reduce:ebora`. Source and rollback copy: `before/mm9_ebora.glb` (sha 5a8a356830dd, = installed). **Nothing installed.**
 
 ## Round 1 (strict keep set): kept (no useful gain)

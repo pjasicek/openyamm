@@ -1,6 +1,6 @@
 #!/bin/bash
 # Three programs on this PC: the lobby service, a game that hosts through it and a game that joins by the session's
-# code (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The lobby as built"). The joining game first lists
+# code (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The lobby as built"). The joining game first lists
 # what it can find (the host on the local network and the lobby's session), then joins by the code.
 #   tools/coop_two_windows/run_lobby.sh [relay]
 # With `relay` the joining game takes the lobby's relay and no direct path.

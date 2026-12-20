@@ -11,7 +11,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import maps  # noqa: E402
-sys.path.insert(0, str(maps.ROOT / 'util'))
+sys.path.insert(0, str(maps.ROOT / 'tools/mm_export'))
 import map_export  # noqa: E402
 
 

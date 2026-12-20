@@ -5,7 +5,7 @@ import os, re, tempfile
 from pathlib import Path
 A = Path('assets_dev/worlds/mm9/models/actors.yml')
 BLOCK = '''# >>> mm9_banshee_claude
-# MM9 Banshee family (level_generation/creatures/mm9_banshee_claude): see-through by user decision (devdocs/mm9_rework/PLAN.md): ten blended primitives (torso, dress, two arms, cape, two wings, head, two hair sides) on the original BANSHEE.abc
+# MM9 Banshee family (level_generation/creatures/mm9_banshee_claude): see-through by user decision (docs/mm9_rework/PLAN.md): ten blended primitives (torso, dress, two arms, cape, two wings, head, two hair sides) on the original BANSHEE.abc
 # skeleton, MM9's own clips (jaw folded to one hinge). Rows: Fright L35 (woman), Dread L55 (rotting skull), Terror L65 (green-eyed skull). Scale 100 = MONSTERS.txt Scale 1. Events = MM9 clip events: Lattack 0.269 s (HattackAir1), rangeAttack 0.588 s (RattackAir1), 0.444 s (RattackAir2), from the RangeAttack socket on her left hand (Zhand). True handedness: Zhand01 is her right.
 # No hand effect and no glow, as in MM9: her clips' DoFX 1 names FX1 (0-based, object.lto 0x1001af90), which her rows leave empty
 # (their only effect, FX0 redyeldots, never plays); MM9 has no light there.

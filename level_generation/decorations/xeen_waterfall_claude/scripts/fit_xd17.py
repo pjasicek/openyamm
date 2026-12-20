@@ -4,7 +4,7 @@
 The built model has its origin at the lip (the notch's crest point) and follows the measured centre-line profile.
 This script places it as the game will (origin at the cliff-foot point FOOT, facing FACING with the binding's
 yaw_offset -90 deg, so glTF +Z pours along FACING and glTF +X lies to the left of it), triangulates the valley
-floor's points from A5's L4 (devdocs/xeen/briefs/xd17/L4/rooms.yml, room:valley) and lifts every vertex of the core
+floor's points from A5's L4 (docs/xeen/briefs/xd17/L4/rooms.yml, room:valley) and lifts every vertex of the core
 and the spray veils that lies less than its layer's clearance above the rock. Foam and mist are left alone (they
 stand on the pool). Then it shifts every vertex so the origin is the foot point (z 0, the floor there).
 
@@ -36,7 +36,7 @@ bin_off = 20 + json_len
 bin_len = struct.unpack_from('<I', raw, bin_off)[0]
 binary = bytearray(raw[bin_off + 8:bin_off + 8 + bin_len])
 
-rooms = yaml.safe_load(open(REPO / 'devdocs/xeen/briefs/xd17/L4/rooms.yml'))['rooms']
+rooms = yaml.safe_load(open(REPO / 'docs/xeen/briefs/xd17/L4/rooms.yml'))['rooms']
 valley = next(r for r in rooms if r['id'] == 'room:valley')
 pts = np.array(valley['floor_points'], dtype=float)
 tri = Delaunay(pts[:, :2])

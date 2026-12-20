@@ -1,5 +1,5 @@
 /NAME	ID	TYPE	3D	COMMENTS
-/MM9 player-character voices (generate_mm9_pc_voices.py; devdocs/mm9_rework/MM9_PC_VOICES.md).
+/MM9 player-character voices (generate_mm9_pc_voices.py; docs/mm9_rework/MM9_PC_VOICES.md).
 voices/pc/angryfemale/angryf01e	55000	swap	0
 voices/pc/angryfemale/angryf01a	55001	swap	0
 voices/pc/angryfemale/angryf02b	55003	swap	0

@@ -167,7 +167,7 @@ def objects():
              'sound': 'whistling wind', 'radius': 9000, 'inner_radius': 3000, 'volume': 0.35},
             {'id': 'sound:wind_high', 'room': 'room:air', 'at': at('queens_eyrie', 0, 0), 'height': 256,
              'sound': 'whistling wind', 'radius': 6000, 'inner_radius': 2000, 'volume': 0.35},
-            # AU (2026-11-20, devdocs/xeen/AUDIO.md): the open-air bed over the middle, gusts with a wait beside the
+            # AU (2026-11-20, docs/xeen/AUDIO.md): the open-air bed over the middle, gusts with a wait beside the
             # shipped wind at both ends
             {'id': 'sound:sky_bed', 'room': 'room:air', 'at': at('half_way', 0, 0), 'height': 256,
              'sound': 'xeen_amb_sky', 'radius': 14000, 'inner_radius': 7000, 'volume': 0.4, 'pan': False},

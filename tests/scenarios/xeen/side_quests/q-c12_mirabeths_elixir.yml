@@ -9,7 +9,7 @@
 # Personality each; then "never been happier"). Over the east edge and back: her rock is empty (X3's onLoad event 122
 # hides her group). Outdoors the party is placed (PLAYBOOK §2); the temple is walked.
 # Routes: tests/playthrough/xeen/19_the_deed.yml, 23_temple_of_yak.yml, 25_the_walls.yml;
-# devdocs/xeen/briefs/x2/L4/playtest.yml (the west edge), x3/L4/playtest.yml (the east edge), xd06/L4/playtest.yml.
+# docs/xeen/briefs/x2/L4/playtest.yml (the west edge), x3/L4/playtest.yml (the east edge), xd06/L4/playtest.yml.
 # Quest logic: source/quests/q-c12.yml (and m10.yml for the temple's hooks). Prep: prep/q-c12.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-c12_
 id: xeen.side_quests.q-c12

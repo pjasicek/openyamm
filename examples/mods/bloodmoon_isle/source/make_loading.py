@@ -8,7 +8,7 @@ y 1377-1419 of 1920 x 1440: the 640 x 480 reference slot times three). Own work,
 
 Writes mods/bloodmoon_isle/assets/icons_x2/bloodmoon_isle_loading.png (1920 x 1440), which tables/loading_pictures.yml
 names for both of the mod's maps; tools/cook_mod.py cooks it (bloodmoon_isle_loading.oytex beside it and in the
-Android overlay). The capture was taken with a screenshot tour (devdocs/agents/GAME_RUNS.md): the isle from the
+Android overlay). The capture was taken with a screenshot tour (docs/agents/GAME_RUNS.md): the isle from the
 north-west at dusk, `commands: ["render hud off", "time set 19:40"]`, at 1920 x 1440. Needs python3 with NumPy and
 Pillow.
 """

@@ -1,6 +1,6 @@
 # Lantern voice: draft B (round 1, 2026-11-28)
 
-Writer B, working from `inventory.md` / `inventory.json`, `world/source/directives.yml`, `devdocs/hesper/README.md`,
+Writer B, working from `inventory.md` / `inventory.json`, `world/source/directives.yml`, `docs/hesper/README.md`,
 the concept page (`concept/site/index.html`), `design/kreegan_world/LORE.md` "Canon", `world/source/monsters.yml` and
 the map narration in the JSON.
 
@@ -242,7 +242,7 @@ and several of my lines answer them.
    the job texts in `level_generation/sounds/hh_slice1/jobs.yml` (both lines), the comment `cinder_purged: 120051 #
    Burn the Pods: Cinder Reach` in `world/source/directives.yml`, the three `map.cinder.*` status lines of the retired
    map (harmless only if `hh_cinder` no longer ships), and the concept page's OPTIONAL row ("hunts Cinder Reach") and
-   `devdocs/hesper/README.md`'s slice-1 line. None of my lines names Cinder Reach, the Pyre Crown, relics or masteries.
+   `docs/hesper/README.md`'s slice-1 line. None of my lines names Cinder Reach, the Pyre Crown, relics or masteries.
 2. **Overlaps.**
    - a. Boss-death narration on the 2 s map timer overwrites the Lantern for 13 bosses. My lines fold the map line's
      news in (hoard, Tail Vault, reliquary, racks, Archive, reactor cage, Grounding Rod, treasury) for D01, D04, D05

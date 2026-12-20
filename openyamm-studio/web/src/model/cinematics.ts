@@ -1,4 +1,4 @@
-// wiring.yml `cinematics` (devdocs/map_studio/S6_PLAN.md item C) for the Cinematics panel: the timeline (shots one
+// wiring.yml `cinematics` (docs/map_studio/S6_PLAN.md item C) for the Cinematics panel: the timeline (shots one
 // after another, cues at their seconds, each lasting what the game makes it last) and the camera at a moment, as the
 // game's runtime moves it (game/gameplay/CinematicRuntime.cpp: a moving shot's keys eased by smoothstep or linearly; a
 // spline shot is shown as smooth here). Places that name objects are resolved by the caller (the layout's things).

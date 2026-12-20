@@ -1,7 +1,7 @@
 """
 Boot Camp (MM9's tutorial island, Ravensford) map Lua: its scripted objects as native handlers, each citing its .scr
 (mm9/extracted/SCRIPTS/SCRIPTS; behaviour spec: work/scr_spec.md). Loaded by ../mm9r_common/outdoor_blv.py `map_script`
-after the shared doors, chests and ForadWorld.scr (devdocs/mm9_rework/REGIONS_FINISH.md step 2). RUDE exits are event
+after the shared doors, chests and ForadWorld.scr (docs/mm9_rework/REGIONS_FINISH.md step 2). RUDE exits are event
 50000 + the DAT object index, found-player events 56000 + index (game/mm9/Mm9RudeDialogue.h).
 
 - The tutorial scrolls (Givetake.scr "<item> 1" on Prop4-7 and Prop35-38: Spells, Skills, Classes, Notes, Shopkeepers,

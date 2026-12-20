@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "7d26.blv"
-# The Pit: a thin grey mist on the city floor (floors at 64) (devdocs/MIST.md).
+# The Pit: a thin grey mist on the city floor (floors at 64) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [130, 140, 150]

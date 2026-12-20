@@ -21,7 +21,7 @@ keep exact provenance and their project-local exports, ready to install together
 Re-run the complete gate, inspect its full report, fix new regressions and keep before/after numbers. Keep
 prior all-clip exact hand-contact, >0.9 attack energy, atlas, deformation, native timings, correct sword and
 arrows and staged regressions. Use the existing private staged game assets for actual engine screenshots showing
-A, B and C; verify the process mounts this candidate. Follow devdocs/agents/GAME_RUNS.md. Inspect screenshots
+A, B and C; verify the process mounts this candidate. Follow docs/agents/GAME_RUNS.md. Inspect screenshots
 and the refreshed same-camera comparison for each tier and Standing/Walking/Attack/Hit, confirm the viewer
 check succeeds. Keep the README/reproduction path, per-check outcomes and review images with candidate hash.
 Report any unresolved failures honestly; one review round includes iterating on its corrections.

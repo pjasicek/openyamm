@@ -136,7 +136,7 @@ rig.
 
 `reference/legends_of_mm/Data/MODELS.REZ` (593 resources) was extracted to a scratch folder with `extract_rez.py`. It
 holds 580 ABC files; 46 are top-level characters and creatures, plus 9 in `PLAYER/`. All but FISH parse with
-`read_abc`, matching `devdocs/lomm/README.md`. The HD skins in `Data/SKINS/*.DTX` are 1.39 MB each, about 512² with
+`read_abc`, matching `docs/lomm/README.md`. The HD skins in `Data/SKINS/*.DTX` are 1.39 MB each, about 512² with
 mips (`DRAGONRED.DTX` is 5.6 MB, about 1024²). The meshes are low-poly (215–1,307 triangles), so as with MM9 only the
 skeleton, the clips and the skin colours would be reused.
 

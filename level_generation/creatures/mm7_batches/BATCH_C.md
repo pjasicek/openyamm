@@ -32,7 +32,7 @@ per-tier colour ramps from the MM7 palettes, separate 1K head set) and
 Body proportions vary a lot in this batch (slim elves, short dwarf, giant Titan): fit every rig to its own native frames, not to the previous model. The Titan is large in game: check its in-game height against the monster descriptor height and record it. Spears, bows and axes are separate attachment GLBs.
 
 Finish one model completely (all clips, gates, textures, LODs, exports, viewer check) before starting the next. Before
-any paid Meshy animation, check the animation library first (`anim_library/README.md`) and ingest every paid result.
+any paid Meshy animation, check the animation library first (`level_generation/creatures/ANIM_LIBRARY.md`) and ingest every paid result.
 
 ## Do not install: keep everything in the projects
 

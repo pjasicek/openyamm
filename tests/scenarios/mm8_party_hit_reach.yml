@@ -1,5 +1,5 @@
 # The party's shots and targeted spells reach 5120 from the party in every ruleset, indoors and outdoors (the user,
-# 2026-11-09; GameplayActorService::partyHitReach, re_mm8/PARTY_HIT_AGGRO.md): the yellow alert range, as far as
+# 2026-11-09; GameplayActorService::partyHitReach, docs/reverse_engineering/PARTY_HIT_AGGRO.md): the yellow alert range, as far as
 # monsters shoot at the party and as turn-based combat keeps shots. Standard used to reach 8192 outdoors and had no
 # limit indoors. A Minotaur Battleleader (861 HP) on Ravenshore's flat south shore: from 5600 Slow is refused and a
 # Fire Bolt vanishes before it; from about 4950 both land. In d12.blv (Slow needs no line of sight there): a

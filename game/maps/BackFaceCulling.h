@@ -10,7 +10,7 @@
 namespace OpenYAMM::Game
 {
 // world.yml backFaceCulling: which BModel and BLV faces the renderers draw from their front side only
-// (devdocs/BACK_FACE_CULLING.md). The original MM6-MM8 engines drew every face from its front only, and some content
+// (docs/BACK_FACE_CULLING.md). The original MM6-MM8 engines drew every face from its front only, and some content
 // relies on it: The Windling's bulwarks (MM8 out01) are two faces back to back in one plane with different textures,
 // which z-fight when both sides are drawn. Decided once per map load; the draw groups carry the result.
 enum class BackFaceCulling : uint8_t

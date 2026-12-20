@@ -12,7 +12,7 @@
 
 namespace OpenYAMM::Game
 {
-// The tables format 2 mods can contribute to: one descriptor per logical table (devdocs/plans/MOD_TABLES.md), the
+// The tables format 2 mods can contribute to: one descriptor per logical table (docs/plans/MOD_TABLES.md), the
 // source of what the game composes, what Map Studio checks and what the reference lists. A table without a descriptor
 // here has no public write contract.
 
@@ -126,7 +126,7 @@ inline constexpr size_t ContentModDecorationSpriteColumn = 12;
 const std::vector<std::string> &contentModDecorationFlags();
 std::optional<uint32_t> contentModDecorationNumber(const std::string &key);
 
-// The adventurers (devdocs/modding/PCS_AND_PAPERDOLLS.md): character_data over character_data.txt, a portrait by
+// The adventurers (docs/modding/PCS_AND_PAPERDOLLS.md): character_data over character_data.txt, a portrait by
 // number ("engine:character/7001") inside the mod's idRanges characters, on an existing doll type (0-5) with the
 // doll's layers reused and the face frames found through the icon lookup; roster over roster.txt, an adventurer by
 // number ("engine:roster/7001") inside idRanges roster, whose picture is a character_data number minus one. Append and

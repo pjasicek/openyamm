@@ -17,7 +17,7 @@ namespace OpenYAMM::Game
 class GameplayScreenRuntime;
 class IGameplayWorldRuntime;
 
-// An AI arena (tests/scenarios/mm9/ai/README.md, devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "The arena"): a map with
+// An AI arena (tests/scenarios/mm9/ai/README.md, docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "The arena"): a map with
 // its placed actors removed, only the arena's monsters spawned, the party placed, and the AI decision trace on. The
 // same file plays in the game window (debug.ai_arena_path, console `arena`) and headless (scenario step ai_arena).
 struct AiArenaMonster

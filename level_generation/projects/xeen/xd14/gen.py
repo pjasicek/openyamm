@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-14 Castle Basenji: writes the L1-L4 project folders of devdocs/xeen/briefs/xd14 from the plan below.
+"""XD-14 Castle Basenji: writes the L1-L4 project folders of docs/xeen/briefs/xd14 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt, atmosphere.yml
   gen.py --levels   L1 (plan, project, diagram), L2 (the same), L3 (plan, project and the shell rooms.yml)
@@ -23,7 +23,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/xd14'
+BRIEF = R / 'docs/xeen/briefs/xd14'
 
 
 def S(t, w, h, **kw):
@@ -912,7 +912,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': len(PLAN_SPACES), 'sectors': len(PLAN_SPACES), 'monsters_about': 45, 'chests': 4,
                    'doors': len(doors), 'loops': 4, 'floor_area_munits2': round(AREA / 1e6, 1)},
-        'notes': "Size M (MAPS: 20-45 sectors, 30-90 M units², 45-75 monsters, 3-7 chests, 6-16 doors). From the MU-6 graph devdocs/xeen/mockups/act4_graphs/xd14.graph.yml with D-39 (mockups/act4_a7_decisions.md: 16 Cult Acolytes 11197, the Basenji Cult Leader 11198, the Trapped Peasant 11233 freed by q-c8.peasant_freed, scrolls once per character and curses on the reader, the dormitory door barred from inside, the interior larger than the shell). The gate is the gatehouse's south wall (two exit wings, each its own picture); the two tower stairs and the keep stair are rooms of their own (straight flights); the battlement walk runs over the gate between the towers (not over the hall, which is open to its high beamed ceiling); the cult's wing stands over the gatehouse.",
+        'notes': "Size M (MAPS: 20-45 sectors, 30-90 M units², 45-75 monsters, 3-7 chests, 6-16 doors). From the MU-6 graph docs/xeen/mockups/act4_graphs/xd14.graph.yml with D-39 (mockups/act4_a7_decisions.md: 16 Cult Acolytes 11197, the Basenji Cult Leader 11198, the Trapped Peasant 11233 freed by q-c8.peasant_freed, scrolls once per character and curses on the reader, the dormitory door barred from inside, the interior larger than the shell). The gate is the gatehouse's south wall (two exit wings, each its own picture); the two tower stairs and the keep stair are rooms of their own (straight flights); the battlement walk runs over the gate between the towers (not over the hall, which is open to its high beamed ceiling); the cult's wing stands over the gatehouse.",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}

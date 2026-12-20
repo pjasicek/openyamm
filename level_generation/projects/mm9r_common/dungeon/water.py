@@ -1,5 +1,5 @@
 """
-MM9's liquid volumes as the scene's `water_volumes` (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md §1): the engine
+MM9's liquid volumes as the scene's `water_volumes` (docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md §1): the engine
 swims, dives and drowns the party in them and binds swimmers to them. One shared rule for every map (the user,
 2026-11-06: MM9's volumes are the authority): every volume becomes the scene's water, swum where it is deep enough
 and waded where it is not; `swimming(project)` is the switch, on unless overrides.yml says `map: {swim: false}` (an

@@ -1,6 +1,6 @@
 # MM9 Skeleton Warrior / Master (`mm9_skelwar`, tiers skelwar_b / skelwar_c) LOD0 reduction (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 56 of
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 56 of
 "MM9 reduction" in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md), prio 1 (monster, relaxed keep set). Lease `mm9reduce:skelwar`
 (skelwar-reduce-20261104). Route: [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md) no-retexture branch, organised per rigid
 piece as `../mm9_skeleton_reduce_claude/` (whose scripts this project copies). No Meshy, no credits. `../mm9_skeletonwarrior_claude/`

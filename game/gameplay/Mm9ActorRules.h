@@ -6,7 +6,7 @@
 
 namespace OpenYAMM::Game
 {
-// MM9's walker rules (devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md phase 2) as pure functions: the crawler loop of
+// MM9's walker rules (docs/mm9_rework/MM9_MONSTER_AI_PLAN.md phase 2) as pure functions: the crawler loop of
 // BaseCrawl.inc, Range.inc's shots, BaseRun.inc's flight and the native perception, wince and ShouldRunAway of
 // object.lto (monster_ai/MM9_AI_DATA_AND_SCRIPTS.md section 3, monster_ai/MM9_AI_NATIVE_RE.md). Times are seconds,
 // distances ours (MM9's LithTech units x 2.56). The AI (GameplayActorAiSystem) and both world runtimes use them.

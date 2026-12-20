@@ -301,7 +301,7 @@ TEST_CASE("MM7's elf portraits and its humans added by MMerge belong to Antagari
     }
 }
 
-// A mounted world's continent with a card (devdocs/xeen/lanes/TABLES.md, new-game continents): on the screen and
+// A mounted world's continent with a card (docs/xeen/lanes/TABLES.md, new-game continents): on the screen and
 // chosen. Runs where the git-ignored Xeen world is installed in assets_dev.
 TEST_CASE("the new-game screen offers a mounted world's own continent card")
 {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Props inside props or walls, and pick-ups hidden in them, on the Xeen indoor maps.
 
-Family F40 of the player feedback (devdocs/xeen/reviews/PLAYER_FEEDBACK_20261124.md): a trash heap, a crate and a
+Family F40 of the player feedback (docs/xeen/reviews/PLAYER_FEEDBACK_20261124.md): a trash heap, a crate and a
 barrel inside one another, an item the party cannot pick up under a trash heap, a bucket half inside the cave wall, a
 spider stuck between a crystal and a stalagmite. Checked over the installed BLV maps as the game draws them:
 
@@ -324,7 +324,7 @@ def floor_height(faces: Faces, x, y, z):
 
 def l4_names(stem: str) -> list:
     """(id, x, y) of the L4 brief's items and treasure spawns, to name a scene item by its position."""
-    path = ROOT / 'devdocs' / 'xeen' / 'briefs' / stem.removeprefix('xeen_') / 'L4' / 'objects.yml'
+    path = ROOT / 'docs' / 'xeen' / 'briefs' / stem.removeprefix('xeen_') / 'L4' / 'objects.yml'
     if not path.exists():
         return []
     data = yaml.load(path.read_text(), Loader=YAML_LOADER) or {}

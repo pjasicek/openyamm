@@ -16,7 +16,7 @@ namespace OpenYAMM::Game
 class MonsterTable;
 enum class CombatDamageType;
 
-// A Summoner's pet (devdocs/plans/SUMMONER_IMPLEMENTATION.md, phase 2): the party keeps the record, the world the body
+// A Summoner's pet (docs/plans/SUMMONER_IMPLEMENTATION.md, phase 2): the party keeps the record, the world the body
 // (an allied monster spawned beside the summoner on a cast and for every living pet when a map loads:
 // SummonerPetRuntime). Saved with the party, but for the ids of the world the party stands in (its body, its focus),
 // which a load or a map change starts again from none.

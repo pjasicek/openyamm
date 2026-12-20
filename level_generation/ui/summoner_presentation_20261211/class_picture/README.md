@@ -1,6 +1,6 @@
 # Summoner class picture (2026-12-11)
 
-Summoner phase 6, item 4 ([brief](../../../../devdocs/plans/summoner_implementation/PHASE6_PRESENTATION.md)). Phase 1
+Summoner phase 6, item 4 ([brief](../../../../docs/plans/summoner_implementation/PHASE6_PRESENTATION.md)). Phase 1
 installed the sorcerer's picture as the Summoner's stand-in; this study paints its own:
 `assets_dev/engine/hud_x2/menus/classes/summoner.png` (128 x 128 RGBA, 0644), drawn on party creation (Choose Class
 grid, beside the class name, the class box and the party slot; `classIconTextureName` in

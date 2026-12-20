@@ -95,7 +95,7 @@ Worst bad-surface share in a bound clip beyond the same region in Standing (`mot
 
 ## 5. Xeen (optional; design calls go to deciders first)
 
-The 2026-12-01 remake ([MODEL_REMAKE_PLAN.md](../../../../devdocs/xeen/MODEL_REMAKE_PLAN.md) §8) covered every
+The 2026-12-01 remake ([MODEL_REMAKE_PLAN.md](../../../../docs/xeen/MODEL_REMAKE_PLAN.md) §8) covered every
 family whose body was wrong. What remains:
 - **Gremlins** (on the MM6 goblin `xeen_gob2` with Gettlewaithe): §5 keeps them ("remake only if a player points
   it out"). Xeen's gremlins are spindlier imps. A new model needs a decider's yes first.

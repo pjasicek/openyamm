@@ -1,4 +1,4 @@
-// Doomfall's boss affixes under the Standard rules (game/rules/DoomfallAffixes.h, devdocs/hotn/MUTATORS.md).
+// Doomfall's boss affixes under the Standard rules (game/rules/DoomfallAffixes.h, docs/hotn/MUTATORS.md).
 #include "doctest/doctest.h"
 #include "game/gameplay/ActorNameText.h"
 #include "game/gameplay/GameplayMonsterSpawn.h"

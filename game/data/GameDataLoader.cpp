@@ -8843,7 +8843,7 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
         }
     }
 
-    // The content mods' icons and models (devdocs/NAMED_MODS.md "Content mods").
+    // The content mods' icons and models (docs/NAMED_MODS.md "Content mods").
     if (!m_contentMods.empty() && !bindContentModItemArt(assetFileSystem, groundModels))
     {
         return false;

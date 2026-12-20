@@ -1,4 +1,4 @@
-# The launch directives behind the Map Studio's Play here (devdocs/map_studio/S5_BROWSER_EDITOR.md 2.10, D13):
+# The launch directives behind the Map Studio's Play here (docs/map_studio/S5_BROWSER_EDITOR.md 2.10, D13):
 # debug.startup_console_file runs a file of console commands once the first map has loaded (the studio's file puts
 # the party at its camera: `tp x y z yaw-radians pitch-degrees`), and debug.exit_pose_path writes where the party
 # stands when the game closes (the pose `loc` prints, with the map and world), which the studio's camera follows.

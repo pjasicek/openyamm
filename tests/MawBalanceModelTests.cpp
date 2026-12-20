@@ -55,7 +55,7 @@ bool close(double actual, double expected)
 
 TEST_CASE("MAW balance model matches the golden output of MAW's own code")
 {
-    std::ifstream input(std::filesystem::path(OPENYAMM_SOURCE_DIR) / "devdocs/maw/data/balance_golden.csv");
+    std::ifstream input(std::filesystem::path(OPENYAMM_SOURCE_DIR) / "docs/maw/data/balance_golden.csv");
     REQUIRE(input.good());
     std::string line;
     std::getline(input, line);
@@ -163,7 +163,7 @@ TEST_CASE("MAW's challenge modes play the balance model of difficulty.yml at lev
     using OpenYAMM::Game::RulesetChallengeMode;
     using OpenYAMM::Game::RulesetDifficulty;
     using OpenYAMM::Game::RulesetOptions;
-    const std::filesystem::path data = std::filesystem::path(OPENYAMM_SOURCE_DIR) / "devdocs/maw/data";
+    const std::filesystem::path data = std::filesystem::path(OPENYAMM_SOURCE_DIR) / "docs/maw/data";
     const YAML::Node difficulties = YAML::LoadFile((data / "difficulty.yml").string());
     REQUIRE(difficulties["difficulties"]);
 

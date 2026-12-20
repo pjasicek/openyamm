@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D4 Lakeside and Blackfang: the L1 brief (MU-3) in Map Studio's schema, written from the data below (A6, phase 4).
 
-    d4_brief.py        -> devdocs/xeen/briefs/d4/L1/{project,plan,sketch}.yml (then `oymap fmt` and `oymap validate`)
+    d4_brief.py        -> docs/xeen/briefs/d4/L1/{project,plan,sketch}.yml (then `oymap fmt` and `oymap validate`)
 
 Edit this script, not the YAML. NOTES.md beside the brief is written by hand. Cells [x, y]: x east, y south, 512 units
 each; heights in map units above the stars below the rim (0). Nothing here is read by the game.
@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / 'devdocs/xeen/briefs/d4/L1'
+OUT = ROOT / 'docs/xeen/briefs/d4/L1'
 
 LAKE_LEVEL = 1056
 RIM_NORTH_Y = 24          # the north rim's cliff (the world's edge), as D2/D3's south rim at y 104-106

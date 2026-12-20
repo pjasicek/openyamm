@@ -14,7 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 PROJECTS = ROOT / 'level_generation/projects'
 STAGE = ROOT / 'output/hesper_stage/assets_editor_dev/worlds/hesper'
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_blv_file
 
 

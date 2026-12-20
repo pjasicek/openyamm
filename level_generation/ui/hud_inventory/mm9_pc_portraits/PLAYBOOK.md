@@ -202,7 +202,7 @@ the ids `NPC01`–`NPC15` (workspace `npcNN/`, prefix `9npcNN-`). Every set has 
 eyes closed 04, head turns 07/10, look up 13, look down 16, smiles 20/21, stern 25, sad 26, drowsy drop 28, drunk 30,
 pained or thrown back 31, slumped 32, mouth shapes 45/47/49/51. More slots take their state from the template than
 for the PCs. Check sex and race from the hireling's map object class (`characters.json` `mm9_object_class`, from
-the "Where met" column of `devdocs/mm9/MM9_HIRELINGS.md` 1.1 and `assets_editor_dev/worlds/mm9/maps/<map>.raw_objects.yml`),
+the "Where met" column of `docs/mm9/MM9_HIRELINGS.md` 1.1 and `assets_editor_dev/worlds/mm9/maps/<map>.raw_objects.yml`),
 not from the face: Randver is a dwarf, Alvar a human, Cleirach a male elf, Edina an elf with hidden ears.
 
 They are MM9 world portraits for the hireling rail, not player portraits: installation (with the user's approval)

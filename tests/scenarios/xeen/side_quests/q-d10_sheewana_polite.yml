@@ -13,7 +13,7 @@
 # gold; the Hunter a Ranger Lord, the others kept), again; Sheewana: Home. The mercenary and robbery routes are
 # q-d10_sheewana_mercenary.yml and q-d10_sheewana_robbery.yml.
 # Outdoors the party is placed (PLAYBOOK §2); the edges are walked into, DD-09 walked. Routes:
-# devdocs/xeen/briefs/dd09/L4/playtest.yml, d2/L4/playtest.yml, the chain's segments 43 and 49.
+# docs/xeen/briefs/dd09/L4/playtest.yml, d2/L4/playtest.yml, the chain's segments 43 and 49.
 # Quest logic: source/quests/q-d10.yml (and q-d9.yml). Prep: prep/q-d10.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d10_
 id: xeen.side_quests.q-d10.polite

@@ -5,7 +5,7 @@ magic shop, temple, library, weapon and armour shops, two general stores, the tr
 the park on the west terrace, the fountain court by the Hall of the Gods' gate and a canal through the middle; reached
 from the Bath House, the Thousand Terrors and the Hall of the Gods, and in MM9 by dying) converted from its DAT world
 into a native **indoor map (BLV) open to the sky**, wave 2 of the city rollout
-([CITIES_ROLLOUT.md](../../../devdocs/mm9_rework/CITIES_ROLLOUT.md), [CITY_PLAYBOOK.md](../mm9r_common/CITY_PLAYBOOK.md)).
+([CITIES_ROLLOUT.md](../../../docs/mm9_rework/CITIES_ROLLOUT.md), [CITY_PLAYBOOK.md](../mm9r_common/CITY_PLAYBOOK.md)).
 Built on the shared converter and its city module, installed in the review root `output/mm9_rework/assets_dev`. Props:
 [`../../props/mm9_arslegardcity_claude/`](../../props/mm9_arslegardcity_claude/README.md).
 
@@ -13,7 +13,7 @@ Status 2026-10-31 (unattended): **the city works as a BLV.** 63 sectors with the
 sky with time of day behind the sky faces, MM9's painted city map as the minimap, 36 people (34 with RUDE dialogues:
 walk-in shops open by real clicks), Njam the Meddler, 419 decorations, the 30 doors, the Great Gate scene's outcomes
 (FateMan.scr, WritMan.scr), Njam's chase, Sven, Hanndl, the letters and Njam's Struggle as native Lua, six exits and
-four starts. Classic lighting, no bake ([MM9_LIGHTING_DECISION.md](../../../devdocs/mm9_rework/MM9_LIGHTING_DECISION.md)).
+four starts. Classic lighting, no bake ([MM9_LIGHTING_DECISION.md](../../../docs/mm9_rework/MM9_LIGHTING_DECISION.md)).
 No converter or engine change: everything Arslegard needed is in this project's `convert.py`.
 
 ## Build and review
@@ -78,7 +78,7 @@ grid border), `tools/leak_path.py X Y Z` (the voxel path from a point to the bor
   1.1 ms. Its barrier cells stay the street's own (the shared code takes them from the footprint); every footprint cell
   is kept as a barrier (`roof_line_cells_kept`: the cells of rooms whose rectangles all came out blind).
 - **Merged top portals** (2026-11-01, `merged_top_portals: true`; CITY_PLAYBOOK "The open air" step 3,
-  [CITY_STREET_COST.md](../../../devdocs/mm9_rework/CITY_STREET_COST.md) "Result of proposal 3") replace this file's
+  [CITY_STREET_COST.md](../../../docs/mm9_rework/CITY_STREET_COST.md) "Result of proposal 3") replace this file's
   cover: the shared plain cover's 1 020 rectangles become **158 convex top portals** (at most 9 corners), which never
   run over a house's air or a strip covered by a sky face. **224 -> 213 portal faces, 11 830 -> 11 792 faces,
   16 017 -> 16 261 vertices** (the only city whose non-portal faces changed too: the barrier cells now come from the
@@ -177,7 +177,7 @@ Left out, written down: MM9's ambient sounds; townsfolk wander rails and schedul
 
 ## Cinematics
 
-The Great Gate scenes are in-engine camera cinematics (devdocs/mm9_rework/MM9_CUTSCENES.md), built by
+The Great Gate scenes are in-engine camera cinematics (docs/mm9_rework/MM9_CUTSCENES.md), built by
 `gate_cinematics.py` (`scenes()`), whose Lua `citylua.map_script` appends (the shared `cutscenes.lua_block`) and whose
 `arslegardcity.cinematics.yml` `convert.py` installs after a conversion. The arrival poll's third tick (about 3 s,
 MM9's `wait 1 .1 OnLose`, fade, `wait 1 2 OnStart`) calls `MM9Cinematic.start(...)`; each cinematic begins at MM9's

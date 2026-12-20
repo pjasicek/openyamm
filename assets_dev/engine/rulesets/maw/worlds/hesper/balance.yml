@@ -21,7 +21,7 @@ implants:
   evolve_factor: 3.0
 
 # Map bands (lane KB, decided by the orchestrator 2026-11-25; the user: Hesper harder than Land of the Giants, the
-# Lincoln and the Hive). MAW sizes monsters from these alone (devdocs/maw/BALANCE_MODEL.md 6-7): each native family's B
+# Lincoln and the Hive). MAW sizes monsters from these alone (docs/maw/BALANCE_MODEL.md 6-7): each native family's B
 # level X = 105 + 0.6 (its Hesper B level - 40), so map 1 sits above the Lincoln's [100] and the Hive's [80, 90, 100];
 # map 2 too (144-150; DECISIONS H-88: 135-141 let a level-280 MAW party kill a Crown elite in about 5 s). Beyond
 # Madness level 5x the band's high (the Hive and the Lincoln 500). Without them every Hesper map read band {1, 1, 1}

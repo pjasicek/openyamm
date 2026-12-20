@@ -2,7 +2,7 @@ format_version: 1
 kind: "outdoor_scene_overlay"
 source:
   geometry_file: "7out05.odm"
-# Deyja (devdocs/MIST.md): its land lies on three heights (valleys to 2000, a shelf at 2300-2560 where the roads
+# Deyja (docs/MIST.md): its land lies on three heights (valleys to 2000, a shelf at 2300-2560 where the roads
 # arrive, the high plain at 2800-3070), so it takes three grey-violet layers. The upper two have a depth: each lies on
 # its own ground and thins out below it instead of filling the lower land.
 mist:

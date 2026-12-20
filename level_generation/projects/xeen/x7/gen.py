@@ -2,7 +2,7 @@
 """X7 Mount Firestone: writes the L2, L3 and L4 briefs from the approved L1 plan (A5, 2026-11-20; X6's gen.py the
 model).
 
-    gen.py [briefs folder]      (default devdocs/xeen/briefs/x7)
+    gen.py [briefs folder]      (default docs/xeen/briefs/x7)
 
 L1 is the MU-3 plan approved with changes by D-40 (gen_l1.py writes it; this script leaves it alone); L2 the
 specification (the plan without the sketch); L3 the plan with the full sketch; L4 the same, built and installed
@@ -29,7 +29,7 @@ import land as LD            # noqa: E402
 import places as P           # noqa: E402
 import scatter as SC         # noqa: E402
 
-BRIEFS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(P.ROOT, 'devdocs/xeen/briefs/x7')
+BRIEFS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(P.ROOT, 'docs/xeen/briefs/x7')
 
 
 def units(c):
@@ -38,7 +38,7 @@ def units(c):
 
 def neighbour_ground(stem, cell):
     """The installed neighbour's ground under a cell (its height map, 32 a unit)."""
-    sys.path.insert(0, os.path.join(P.ROOT, 'util'))
+    sys.path.insert(0, os.path.join(P.ROOT, 'tools/mm_export'))
     from map_export import parse_odm_file
     p = parse_odm_file(Path(P.WORLD) / 'maps' / stem)['payload']
     hm = p['height_map']

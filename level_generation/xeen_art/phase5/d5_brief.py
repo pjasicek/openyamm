@@ -2,7 +2,7 @@
 """D5 Desert of Doom and the Great Pyramid: the L1 brief (MU-3) in Map Studio's schema, written from the data below
 (A6, phase 5).
 
-    d5_brief.py        -> devdocs/xeen/briefs/d5/L1/{project,plan,sketch}.yml (then `oymap fmt` and `oymap validate`)
+    d5_brief.py        -> docs/xeen/briefs/d5/L1/{project,plan,sketch}.yml (then `oymap fmt` and `oymap validate`)
 
 Edit this script, not the YAML. NOTES.md beside the brief is written by hand. Cells [x, y]: x east, y south, 512 units
 each; heights in map units above the stars below the rim (0). The border points are read from D4's installed
@@ -18,7 +18,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-OUT = ROOT / 'devdocs/xeen/briefs/d5/L1'
+OUT = ROOT / 'docs/xeen/briefs/d5/L1'
 N = 128
 RIM_NORTH_Y = 24          # the north rim's cliff (the world's edge), as D4's and D6's
 BOX = (19, 109)

@@ -7720,7 +7720,7 @@ effects:
     linked_node: Xmain03
 - id: mm9:melee_blood
   source_name: hardcoded melee-contact flesh selector
-  source_evidence: re_mm8/mm9_vfx/MELEE_HIT_EFFECTS.md
+  source_evidence: docs/reverse_engineering/mm9_vfx/MELEE_HIT_EFFECTS.md
   duration_seconds: 1.0
   compatibility_profile: mm9_native_60hz
   support: supported_approximation
@@ -7824,7 +7824,7 @@ effects:
     motion_keys: []
 - id: mm9:explosion_sparks
   source_name: hardcoded projectile explosion Sparks (PROJECTILE.txt)
-  source_evidence: re_mm8/mm9_vfx/README.md
+  source_evidence: docs/reverse_engineering/mm9_vfx/README.md
   duration_seconds: 1.1
   compatibility_profile: mm9_native_60hz
   support: supported_approximation

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seat contact of MM9's seated posed figures (M18 of devdocs/mm9_rework/FINAL_REBUILD_WORK.md, 2026-11-06).
+"""Seat contact of MM9's seated posed figures (M18 of docs/mm9_rework/FINAL_REBUILD_WORK.md, 2026-11-06).
 
 The props projects placed every MoveToFloor posed figure with its feet on the surface under its DAT position. Under
 the seated townsfolk that surface is not the room floor but MM9's PhysicsBSP blocker over the bench, pew or throne

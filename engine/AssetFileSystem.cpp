@@ -109,7 +109,7 @@ constexpr const char *VideosDirectoryName = "videos";
 constexpr const char *MapsDirectoryName = "maps";
 constexpr const char *EventsDirectoryName = "events";
 constexpr const char *TexturesDirectoryName = "textures";
-// The surface material maps beside each world's textures (devdocs/SURFACE_MATERIALS_PLAN.md), merged like them so a
+// The surface material maps beside each world's textures (docs/SURFACE_MATERIALS_PLAN.md), merged like them so a
 // map that lays another world's texture finds its maps too (A6, D4's hkm3elw).
 constexpr const char *SurfaceMaterialsDirectoryName = "surface_materials";
 constexpr const char *SpritesDirectoryName = "sprites";

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-07 Castle Burlock: writes the project files of devdocs/xeen/briefs/xd07/L1..L4 (lane A7, sub-agent xeen-a7-xd07).
+"""XD-07 Castle Burlock: writes the project files of docs/xeen/briefs/xd07/L1..L4 (lane A7, sub-agent xeen-a7-xd07).
 
     python3 level_generation/projects/xeen/xd07/gen.py            all four levels
     python3 level_generation/projects/xeen/xd07/gen.py L4         one level
@@ -15,7 +15,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEFS = ROOT / 'devdocs/xeen/briefs/xd07'
+BRIEFS = ROOT / 'docs/xeen/briefs/xd07'
 # X4 (Burlock Savannah, lane A5): once xeen_x4.odm is installed, the castle door and the old throne's throw lead onto it
 # at A5's points (2026-11-20); until then both stay sealed. XD07_X4=1 or 0 overrides the test (scratch builds).
 X4_STEM = 'xeen_x4.odm'
@@ -944,7 +944,7 @@ def project_yml(level):
         'neighbours': [],
         'qbits': dict(sorted(QBITS.items())),
         'notes': "Xeen design brief, level %s: XD-07 Castle Burlock, the royal court on X4 (Act II; MU-6 graph "
-                 "devdocs/xeen/mockups/act2_graphs/xd07.graph.yml, decisions D-4). Story M5-M7 (the audience, Artemus), "
+                 "docs/xeen/mockups/act2_graphs/xd07.graph.yml, decisions D-4). Story M5-M7 (the audience, Artemus), "
                  "Emerson (M9, M11, M22), Roxanne (Q-C3, T1-E). Map card 9123, music 29, treasure 2 (hoard 3); slots "
                  "1 Xeen Madman (Mad Fool 8 b, Raving Lunatic 12 c), 2 Xeen Gargoyle (16 a, Lord 22 b), 3 Xeen Troll "
                  "(Troll 18 a); placed: seven King's Guards 11143 (peaceful by the world's relation) and the caged Fire "

@@ -46,7 +46,7 @@
 
 using namespace OpenYAMM::Game;
 
-// devdocs/maw/GAPS.md §5 (spells and auras) and §6 (classes, races, creation).
+// docs/maw/GAPS.md §5 (spells and auras) and §6 (classes, races, creation).
 namespace
 {
 MawItemData installedItemData()

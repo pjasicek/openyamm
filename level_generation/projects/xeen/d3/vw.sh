@@ -1,12 +1,12 @@
 #!/bin/bash
 # A5 (2026-11-20, seventh session): D3 in the Xeen world. Generate L1-L4 (tools/gen.py, which runs gen_l1.py), fmt,
 # validate, build into build_w, measure, dressing check. Install only through level_generation/projects/xeen/common/install/a5_install_baked.sh:
-#   level_generation/projects/xeen/common/install/a5_install_baked.sh xeen_d3 devdocs/xeen/briefs/d3/L4 output/studio_cal/d3/build_w \
+#   level_generation/projects/xeen/common/install/a5_install_baked.sh xeen_d3 docs/xeen/briefs/d3/L4 output/studio_cal/d3/build_w \
 #       level_generation/projects/xeen/d3/bake_profile.json
 set -e
 cd "$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"
 O=openyamm-studio/build-xeen/oymap
-B=devdocs/xeen/briefs/d3
+B=docs/xeen/briefs/d3
 P=$B/L4
 C=output/studio_cal/d3
 mkdir -p $C/run
@@ -21,4 +21,4 @@ python3 level_generation/projects/xeen/d3/measure.py $C/build_w $P || true
 python3 level_generation/projects/xeen/x1/dress_check.py $C/build_w xeen_d3 || true
 # A5 s29 (F10, F16 audits): empty zones and the audit on every build
 python3 tools/xeen/empty_zones.py --check --scene output/studio_cal/d3/build_w/xeen_d3.scene.yml --lua output/studio_cal/d3/build_w/xeen_d3.lua > output/studio_cal/d3/run/empty_zones.txt || { sed -n 3,8p output/studio_cal/d3/run/empty_zones.txt; echo "empty zones: a zone larger than the MM6-MM8 maps typical one (F10)"; }
-openyamm-studio/build-xeen/oymap audit devdocs/xeen/briefs/d3/L4 --assets assets_dev --reach --solve --textures > output/studio_cal/d3/run/audit_w.txt 2>&1 || true
+openyamm-studio/build-xeen/oymap audit docs/xeen/briefs/d3/L4 --assets assets_dev --reach --solve --textures > output/studio_cal/d3/run/audit_w.txt 2>&1 || true

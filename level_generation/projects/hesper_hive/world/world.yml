@@ -73,7 +73,7 @@ streetNpcGroupNews: false
 idRanges:
   # Checked free on 2026-11-23 against the engine tables, MM9, Xeen, MAW and the mod fixtures (lanes/W.md "Ids").
   # decorations, sounds and continent 8 are the ranges the earlier Hesper stage registered for this world
-  # (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md, the Xeen sounds note); the rest are new.
+  # (docs/WORLD_DECORATION_CONTRIBUTIONS.md, the Xeen sounds note); the rest are new.
   maps: {begin: 9201, end: 9299}
   continents: {begin: 8, end: 8}
   qbits: {begin: 120000, end: 120999}
@@ -97,7 +97,7 @@ tableContributions:
   - {table: place_mon, idDomain: placed_monster_names, mode: append, path: data_tables/english/place_mon.txt}
   - {table: items, idDomain: items, mode: append, path: data_tables/items.txt, sourceIdColumn: 19, canonicalIdColumn: 18}
   - {table: item_effects, idDomain: items, mode: append, path: data_tables/item_effects.txt}
-  # Lane KI: the implants (socket and mastery line of each Implant item; devdocs/hesper/IMPLANTS_SPEC.md 1.3).
+  # Lane KI: the implants (socket and mastery line of each Implant item; docs/hesper/IMPLANTS_SPEC.md 1.3).
   - {table: implants, idDomain: items, mode: append, path: data_tables/implants.txt}
   - {table: potion_effects, idDomain: items, mode: append, path: data_tables/potion_effects.yml}
   - {table: complex_item_pictures, idDomain: items, mode: append, path: data_tables/complex_item_pictures.txt}

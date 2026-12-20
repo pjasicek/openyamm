@@ -113,7 +113,7 @@ rect_portals:
   - {name: BHportal, min_lt: [-736, -256, -1003], max_lt: [-608, -256, -876]}
   - {name: Ladder1Hole, min_lt: [-5680, -740, -1120], max_lt: [-5568, -740, -992]}
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

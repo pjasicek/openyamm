@@ -1,6 +1,6 @@
 # Xeen Annihilator (Robot B), 2026-12-01
 
-N3 of [MODEL_REMAKE_PLAN.md](../../../devdocs/xeen/MODEL_REMAKE_PLAN.md) §2, built by the model-remake agent
+N3 of [MODEL_REMAKE_PLAN.md](../../../docs/xeen/MODEL_REMAKE_PLAN.md) §2, built by the model-remake agent
 `xn-annihilator` (brief: [REMAKE_BRIEF.md](../xeen_model_audit_20261130/REMAKE_BRIEF.md); identity
 `xeen:annihilator`). Row: the `robots` family in `assets_dev/worlds/xeen/source/monsters.yml` (block 11610), tier B
 Annihilator (11611, level 62, Energy missile), met about 56 times (D6, DD-17, DD-22, FD-01). Darkside image 2

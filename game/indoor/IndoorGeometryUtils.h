@@ -153,7 +153,7 @@ std::vector<IndoorVertex> buildIndoorMechanismAdjustedVertices(
     const EventRuntimeState *pEventRuntimeState
 );
 // A door's vertices at `distance`: linear doors as the original engines move them; a door with a rotating mover
-// (pMover, devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md) turned about its hinge, `rotationDirection` its open-away
+// (pMover, docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md) turned about its hinge, `rotationDirection` its open-away
 // sign; a spinning mover turned `spinDegrees` into its spin first (RuntimeMechanismState::spinDegrees).
 void applyIndoorMechanismDoorToVertices(
     const MapDeltaDoor &door,
@@ -173,7 +173,7 @@ float fixedIndoorDoorDirectionComponentToFloat(int value);
 bool indoorDoorCarriesPartySupport(const MapDeltaDoor &door, const IndoorMoverDefinition *pMover = nullptr);
 bool mechanismDoorContainsFace(const MapDeltaDoor &door, size_t faceIndex);
 // Per face, the motion of the rotating mover that moves it from its stored pose to its current pose; empty when the
-// map has no rotating mover (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
+// map has no rotating mover (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
 std::vector<std::optional<IndoorRigidMotion>> buildIndoorRotatingFaceMotions(
     const IndoorMapData &indoorMapData,
     const MapDeltaData *pIndoorMapDeltaData,

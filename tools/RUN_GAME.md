@@ -86,7 +86,7 @@ The readout and the `[PortalView]` line give:
   rebuilt it.
 - **World faces** (the opaque face batches: one sector's faces of one texture): batches, faces and triangles
   submitted; `face_draws`, the draw calls they take, merged across sectors by draw group
-  ([devdocs/INDOOR_FACE_DRAW_GROUPS.md](../devdocs/INDOOR_FACE_DRAW_GROUPS.md); before 2026-11-01 one per batch); of
+  ([docs/INDOOR_FACE_DRAW_GROUPS.md](../docs/INDOOR_FACE_DRAW_GROUPS.md); before 2026-11-01 one per batch); of
   those faces, how many lie in the camera frustum and in their sector's portal frustums (what an exact cull would
   keep); `batch_textures`, the distinct textures among the batches; and the tile estimate: each batch cut into plan
   cells of `tile` units, with the cells in the portal frustums as draws and triangles.
@@ -102,7 +102,7 @@ The readout is an ImGui window: it needs the debug console (`[debug] console=tru
 a minimized window draws no ImGui), and it shows in native screenshots. A tour can switch the view on in its first
 shot's `commands:` (for example `[portals faces traversed, portals readout on, portals log on]`). Counts are exact for
 a pose; timings are noisy whenever other games or builds share the machine. Thjorgard City's measurements:
-[devdocs/mm9_rework/CITY_STREET_COST.md](../devdocs/mm9_rework/CITY_STREET_COST.md).
+[docs/mm9_rework/CITY_STREET_COST.md](../docs/mm9_rework/CITY_STREET_COST.md).
 
 ## Native screenshots and YAML tours
 
@@ -119,7 +119,7 @@ the text, world, map, the pose as `loc` prints it, the time, and the project and
 beside the map when the studio installed it) and the next frame as the `.png` of the same name into the pin inbox,
 `[debug] pin_inbox_path` (default `pins_inbox` in the user data folder; `--isolated` runs use the repository's
 `pins_inbox/`, not the run folder). A `;` in the text ends the command, as everywhere in the console.
-See `devdocs/map_studio/S5_BROWSER_EDITOR.md` 2.10.
+See `docs/map_studio/S5_BROWSER_EDITOR.md` 2.10.
 
 Two more launch directives serve the Map Studio's Play here (S5_BROWSER_EDITOR.md 2.10, D13), one-shot like the
 capture keys (read, never written back): `--set debug.startup_console_file=/absolute/start.console` runs that file's
@@ -144,7 +144,7 @@ are skipped. Desktop only (`ffmpeg` on PATH). Code: `game/debug/VideoCapture.cpp
 Scripted clips combine it with a menu-input tour (below): `console:` steps start and stop the recording and play a
 cinematic, `action_down: forward` / `action: attack` drive the party. The tour's waits follow the game's frame steps,
 so they stay in step with a recording. `cinematic load /absolute/cameras.cinematics.yml` adds camera-only cinematics
-(the format of devdocs/mm9_rework/MM9_CUTSCENES.md, any map) to the map's own until it is left. The 2.0 trailer's
+(the format of docs/mm9_rework/MM9_CUTSCENES.md, any map) to the map's own until it is left. The 2.0 trailer's
 scripts (`output/trailer_2_0/`, git-ignored) are a worked example.
 
 ## Rulesets
@@ -154,7 +154,7 @@ for example `--ruleset maw` (MAW's defaults) or `--ruleset maw:hell:horizontal`.
 `--ruleset mmerge:rise_of_baa` or `--ruleset maw:rise_of_baa`. Options are scenario, difficulty, progression
 and challenge-mode ids in any order, plus `randomizer`, `friendlyfire` (hits on non-hostile monsters count), `nobow` (MAW's Bow preference off) and `solo`
 (the augmented solo run: a party of one with the solo HUD and, with `[debug] view_model_path`, the first-person arms;
-devdocs/solo_action/HUD.md);
+docs/solo_action/HUD.md);
 unlisted ones keep the package defaults, and an option the package does not offer fails the preparation. It cannot be combined with `--save` (a save keeps its own ruleset) or
 `--menu` (choose the ruleset on the New Game screen). The game binary takes the same `--ruleset` argument for a
 direct start without a save, and headless scenarios accept it as `new_game_flow: {ruleset: maw:hell:horizontal}`.

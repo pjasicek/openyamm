@@ -77,7 +77,7 @@ level-60 party meets them at 35. This is what K-3 asks for, and it needs nothing
 
 ## 5. MAW
 
-MAW sizes monsters from each map's band, not from the table's levels (`devdocs/maw/BALANCE_MODEL.md`; Hesper's
+MAW sizes monsters from each map's band, not from the table's levels (`docs/maw/BALANCE_MODEL.md`; Hesper's
 `maw_balance.yml`). Kore uses Hesper's rule: each native family's B level gives X = 105 + 0.6 x (B - 40); a map's
 band is the low, middle and high X of its three spawn slots; the Beyond Madness level is five times the high.
 `maw_balance.yml` in this folder is that file, written by `tools/derive.py`.

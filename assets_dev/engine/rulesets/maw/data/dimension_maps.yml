@@ -1,10 +1,10 @@
-# MAW's dimension maps (devdocs/maw/data/dimension_affixes.yml, zzMaw-Maps.lua): the maps they may open, the monster
+# MAW's dimension maps (docs/maw/data/dimension_affixes.yml, zzMaw-Maps.lua): the maps they may open, the monster
 # families that fill them, the 33 affixes, the kill drop and the Dimensional Maps quest. An affix's value is
 # base + Power x scale; a reduction shows and applies as 100 x (1 - 1 / (1 + value / 100)); a proc chance stops at 100.
 format: 1
 # The dimension map (renamed "Dimension Map"): its target, affixes and power live in the item's ruleset fields.
 map_item: 290
-# Ours (devdocs/maw/DIMENSION_INSTANCES_PLAN.md): a map opens a rift, an instance of its map that leaves the map itself
+# Ours (docs/maw/DIMENSION_INSTANCES_PLAN.md): a map opens a rift, an instance of its map that leaves the map itself
 # as it was. The party holds this quest item while a rift is open: used outside it leads into the rift, used inside
 # back to where the party came from. It carries the map's fields, so it reads like the map.
 portal_item: 1071

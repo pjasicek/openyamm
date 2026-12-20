@@ -1,4 +1,4 @@
-// The project list's world view (devdocs/map_studio/S6_PLAN.md 2.9; S5_BROWSER_EDITOR.md 6.3): the host's projects by
+// The project list's world view (docs/map_studio/S6_PLAN.md 2.9; S5_BROWSER_EDITOR.md 6.3): the host's projects by
 // world (world.view), each world a map of its maps (model/world.ts lays them out) with lines where their exits lead.
 // A project's map opens the project; a shipped map is drawn as the place the links reach.
 import { useEffect, useMemo, useState } from 'react';

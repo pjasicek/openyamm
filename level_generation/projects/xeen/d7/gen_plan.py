@@ -108,7 +108,7 @@ def project(level):
     p['rules']['fall_through']['zones'] = zones
     p['rules']['fall_through']['how'] = ("wiring evt:fall_check (a one-second timer) and evt:fall_floor (the safety "
                                          "floor at -6000) call A3's Xeen.skyFallD7()")
-    p['notes'] = (f"Xeen design brief, level {level}: D7 The Skyroads, an open-air BLV (devdocs/INDOOR_OPEN_SKY.md) of "
+    p['notes'] = (f"Xeen design brief, level {level}: D7 The Skyroads, an open-air BLV (docs/INDOOR_OPEN_SKY.md) of "
                   "cloud roads and islands over the whole Darkside, built with the studio (profile region) on X9's and "
                   "P5's route: one room open to the sky with the ring road, its islands, the four element corners, the "
                   "inner road through Olympus, the roost and the Sky Lake hanging in it. Act VI, party 50-75; "

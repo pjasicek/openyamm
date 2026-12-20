@@ -109,7 +109,7 @@ quick casts, touch targets and co-op resolution before shipping.
 
 - Original MM6 English descriptions in `/home/pjasicek/github/mm678-i18n/source/en/mm6/data/10LocLANG.icons/Spells.txt`,
   rows keyed 7, 8, 45, 50, 78, 79, 95 and 96.
-- [Earlier spell comparison](../../../devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md) and
+- [Earlier spell comparison](../../../docs/plans/SPELLBOOK_EXPANSION_STUDY.md) and
   [Arcane art pipeline](../arcane_school_20261207/README.md).
 - [Book layout](../../../assets_dev/engine/ui/gameplay/spellbook.yml),
   [spell school lookup](../../../game/party/SpellSchool.cpp) and

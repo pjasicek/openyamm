@@ -1,7 +1,7 @@
 # MM9 PeasantM7 (`mm9_peasantm7`, the human townsman, row 90) reduction: candidate a r60 (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
 set, face exact), ledger row 90 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantm7` (owner
 peasantm7-reduce-20261105); the creature's own `mm9:peasantm7` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantm7.glb` (sha256 35e99c36e8e1, identical to `../mm9_peasantm7_claude/export/mm9_pm7.glb`),

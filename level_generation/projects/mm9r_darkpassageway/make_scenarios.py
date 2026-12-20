@@ -11,7 +11,7 @@ stood in.
   (ExitTrigger2 -> 0 -> 1 -> 3); the flame cage keeps the party off ExitPoint until the Wyrde's talk opens it, then the exit to Guberland;
 - scenario_chests.yml: the painting's hidden room (TreasureChest0-2) after a click on the painting; the four cage
   chests after the mirror puzzle releases the cages;
-- scenario_swim.yml (swimming, the shared water rule; devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the party
+- scenario_swim.yml (swimming, the shared water rule; docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the party
   falls into the bridge lake, goes under and swims up to its surface; swims from the tube room down the flooded tube and
   shaft (MM9's current) and drops into the ocean; climbs onto the island; SeaMonsterFemale0 stays in the ocean while
   the party stands on the island;

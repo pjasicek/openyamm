@@ -1,5 +1,5 @@
 # X9 Clouds of Xeen (A5; an open-air BLV): objects.yml `sounds`, game units, rooms from the L1 plan (D-50). Hand-written
-# by lane AU (session 4, devdocs/xeen/AUDIO.md "Session 4"); move a point with its thing if L2/L3 moves it.
+# by lane AU (session 4, docs/xeen/AUDIO.md "Session 4"); move a point with its thing if L2/L3 moves it.
 sounds:
   - {id: sound:sky_bed, room: room:landing, at: [0, -2816], height: 512, sound: xeen_amb_sky, radius: 28000, inner_radius: 22000, volume: 0.4, pan: false}
   - {id: sound:gust_east, room: room:east_ledge, at: [15232, -1792], height: 512, sound: xeen_sky_gust, radius: 9000, inner_radius: 3000, volume: 0.5, wait: [6, 14]}

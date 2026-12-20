@@ -1,4 +1,4 @@
-# The Barbarian's solo page, Whirlwind (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's solo page"):
+# The Barbarian's solo page, Whirlwind (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's solo page"):
 # in a MAW solo run the Master page has Whirlwind in Frenzy's place. A full bar; 8 spins, one each 0.5 s, each striking
 # every monster within melee reach all around; while it spins he takes no ability, spell or attack; 35 s cooldown.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_solo_whirlwind.yml --scenario-no-color

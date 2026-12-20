@@ -120,7 +120,7 @@ def notes(f):
     T = []
     T.append("# P4 Plane of Water of Xeen: L4\n")
     T.append("A6's planes sub-agent, seventeenth session, 2026-11-21. The L1 is `../L1/` with D-58 applied "
-             "(`devdocs/xeen/briefs/d7/L1/D58_DECISION.md`); L2-L4 are written by `output/studio_cal/p4/tools/gen.py` "
+             "(`docs/xeen/briefs/d7/L1/D58_DECISION.md`); L2-L4 are written by `output/studio_cal/p4/tools/gen.py` "
              "(rooms, objects, wiring, plan, project, atmosphere), the playtests by `tools/gen_playtests.py` from the "
              "build, this file and `output/studio_cal/p4/measure.json` by `tools/notes.py`. Scripts: `v.sh` "
              "(generate, validate), `b.sh` (build, playtests, install into the scratch root, audit), `run.sh` "

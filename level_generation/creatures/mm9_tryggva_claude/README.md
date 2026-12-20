@@ -1,6 +1,6 @@
 # MM9 Tryggva Ravenlocks, Jarl of Frosgard (mm9_tryggva) — 3D actor, 2026-11-02
 
-Townsfolk batch wave 3 (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`). MM9 `MONSTERS.txt` row **250** "Tryggva Ravenlocks"
+Townsfolk batch wave 3 (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`). MM9 `MONSTERS.txt` row **250** "Tryggva Ravenlocks"
 (`Tryggva.abc`, skin `tryggva.dtx`, NPCbase.scr, Scale 1, BaseName PeasantMale) is the only row naming the model. Built on the
 PeasantM7 / Bjarni route: Meshy body fitted to TRYGGVA.abc's own skeleton (= the 45-joint PeasantMale biped), MM9 clips only
 (PeasantMale library + TRYGGVA.abc's own), MPFB five-finger hands, separate head + hands set, Codex eye-area repaint.
@@ -154,4 +154,4 @@ Yorwick) and `TryygvaProp` (PropAnim `Sit`, Thronheim) are props, not actors: if
   meshes not looked at. User artistic acceptance: not recorded.
 
 
-**See-through linings added post-install on 2026-11-05 by `level_generation/creatures/mm9_tryggva_lining_claude/`** (brief `devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md`; LOD0 8,405 -> 10,160, faces appended to the installed mesh; fur capes lined with reversed copies on their own fur UVs). A rebuild from this project must re-run the lining pass. Rollback source: `level_generation/creatures/mm9_tryggva_lining_claude/before/`.
+**See-through linings added post-install on 2026-11-05 by `level_generation/creatures/mm9_tryggva_lining_claude/`** (brief `docs/mm9_rework/overnight/LINING_BRIEF_20261105.md`; LOD0 8,405 -> 10,160, faces appended to the installed mesh; fur capes lined with reversed copies on their own fur UVs). A rebuild from this project must re-run the lining pass. Rollback source: `level_generation/creatures/mm9_tryggva_lining_claude/before/`.

@@ -15,7 +15,7 @@ Q3: A · confidence high
 Why: The concept's three maps were already on the 160 grid (`kore_data.py` line 4), so "bigger ones" reads as the two decks. Nothing is measured above 160; Vharakesh bakes 25 minutes and 103 MB a look round (`hesper_hive/MAP2_PLAN.md`).
 
 Q4: A · confidence high
-Why: Outdoor volumes are 8 to 12 agent days, "the largest and riskiest part", and the user declined them (`devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`). C is a sixteenth indoor map beside three dives that exist.
+Why: Outdoor volumes are 8 to 12 agent days, "the largest and riskiest part", and the user declined them (`docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`). C is a sixteenth indoor map beside three dives that exist.
 
 Q5: C · confidence high
 Why: Breaking the slab is proven (Hesper D09), and the same event can put the group under it with `evt.SetMapActorPosition` (`game/events/EventRuntime.cpp:5378`): the same fall for a few Lua lines. A is medium Studio work for a pocket nobody sees; B drops the ambush the user named.

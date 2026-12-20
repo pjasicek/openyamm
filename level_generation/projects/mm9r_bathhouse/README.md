@@ -95,7 +95,7 @@ box), `floors.py` (floor heights), `section.py` (vertical sections with the wate
 ## Water
 
 **Swimming (2026-11-06, C8).** The shared water rule (`../mm9r_common/dungeon/water.py` `swimming`, on for every map;
-[design](../../../devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md)) writes MM9's 12 volumes as the scene's
+[design](../../../docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md)) writes MM9's 12 volumes as the scene's
 `water_volumes` (BlueWater0/1/2/4/6/7/8/9/10/14, WaterthatBoilsA/B; Deathwater2 has no brush): the party falls into
 the boiling pools, dives down their shafts (1382 and 1551 deep), swims the flooded tunnels to the chamber under the
 hall and on to the switch room's pool, as in MM9; breath and drowning are the engine's. `convert.py` with swimming:
@@ -142,7 +142,7 @@ baths and unlocks `Door6/7` to the chests and the Lesser Demon. The conversion (
   `review/liquid/before_after_p1-4.jpg` (before | after).
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): the great hall's pool and Ebora's tub (`BlueWater0/6`: SurfaceAlpha 0.5 x
+  docs/INDOOR_TRANSLUCENT_FACES.md)): the great hall's pool and Ebora's tub (`BlueWater0/6`: SurfaceAlpha 0.5 x
   Water115.spr 0.42 = 0.21, `lqw115o21`, 6 faces) and the drained room's two surface movers (`BlueWater2`: 0.7 x
   Water115flowing, which has no alpha = 0.7, `lqw115o70`) are see-through: the mosaic shows through rippling,
   reflecting blue water. The six wading floors stay opaque (`lqw115mm9`: sealed water under them). Sheets
@@ -187,7 +187,7 @@ Unmatched, with the reason:
 ## Cinematics (2026-11-06)
 
 MM9's cutscene and quake as an in-engine cinematic and `evt.CameraShake`
-([MM9_CUTSCENES.md](../../../devdocs/mm9_rework/MM9_CUTSCENES.md)). `bath_cinematics.py` builds both (one function,
+([MM9_CUTSCENES.md](../../../docs/mm9_rework/MM9_CUTSCENES.md)). `bath_cinematics.py` builds both (one function,
 `scenes(ebora_actor)`, for `convert.py` and the test); `convert.py` appends `cutscenes.lua_block` to the map Lua and
 installs `worlds/mm9/maps/bathhouse.cinematics.yml` after a conversion.
 
@@ -214,7 +214,7 @@ Engine note: the indoor renderer starts the portal walk from the party's eye sec
 (`IndoorRenderer::buildVisibleSectorMask`): with the party outside the tub room the shot draws a void
 (`captures_ebora_escape/probe2/`). In play the party kills the concubines in the tub room, so it frames correctly.
 
-## MM9 visual properties ([list](../../../devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md))
+## MM9 visual properties ([list](../../../docs/mm9_rework/MM9_VISUAL_PROPERTIES.md))
 
 | Property (count in the DAT) | Here |
 | --- | --- |
@@ -228,7 +228,7 @@ Engine note: the indoor renderer starts the portal walk from the party's eye sec
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_bathhouse.yml`: 64 samples, 3
 bounces, `direct_scale` 0.42, `bounce_scale` 6, `ambient_scale` 0.68, `max_lighting` 1 (MM9's lightmaps clip at x1),

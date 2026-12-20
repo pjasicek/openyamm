@@ -1,4 +1,4 @@
-# The class orders at work (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): a Chieftain's battle orders
+# The class orders at work (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): a Chieftain's battle orders
 # (the player's own: no class starts with any since 2026-12-12, the user) cast his abilities from Attack in order, each
 # passed over while it cannot be cast (its bar short or not full, its effect running, on cooldown), down to the blow. A
 # hire (`player add`) brings no orders.

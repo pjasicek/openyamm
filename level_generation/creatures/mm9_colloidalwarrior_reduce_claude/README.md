@@ -1,6 +1,6 @@
 # MM9 Colloidal Warrior (`mm9_colloidalwarrior`) reduction: candidate g2 r80 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster,
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster,
 relaxed keep set), ledger row 38. Lease `mm9reduce:colloidalwarrior` (owner colloidalwarrior-reduce-20261104). No-retexture
 branch of [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md) on the installed r9
 (`assets_source/worlds/mm9/models/mm9_colloidalwarrior.glb`, sha256 2b8f5899ef80, = `../mm9_colloidalwarrior_claude/export/`),

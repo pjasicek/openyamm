@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Every rotating mover and ladder of the MM9 DAT worlds, one record per object, for planning conversions
-(devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, "Inventory"):
+(docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, "Inventory"):
 
     python3 level_generation/projects/mm9r_common/rotating_inventory.py          # writes rotating_inventory.json
     python3 level_generation/projects/mm9r_common/rotating_inventory.py ANSKRAMKEEP.dat --related   # prints one map

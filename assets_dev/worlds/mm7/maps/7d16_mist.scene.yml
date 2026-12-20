@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "7d16.blv"
-# The Wine Cellar: a red-grey floor mist in the cellar (floors at -512) (devdocs/MIST.md).
+# The Wine Cellar: a red-grey floor mist in the cellar (floors at -512) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [160, 140, 140]

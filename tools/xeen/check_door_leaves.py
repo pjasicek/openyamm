@@ -10,7 +10,7 @@
                                other room, but its faces are listed only in the room it closes from, so the game
                                draws it only while that room is seen: XD-05's gate leaves vanish when the yard is
                                seen through the firing step's window. A leaf whose swing crosses its doorway is
-                               listed in both rooms (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, "Rooms").
+                               listed in both rooms (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, "Rooms").
   leaf.free             error  a door or mover panel (128 or more high, at most 64 thick, 96 or more long) whose two ends (the narrow sides of its long axis)
                                touch nothing: no jamb, wall, post or other leaf within FREE_TOUCH of either end's
                                middle. It reads as a door standing in the room (F81, DD-01 p3 "there is a door

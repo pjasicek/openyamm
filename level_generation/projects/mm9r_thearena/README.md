@@ -112,7 +112,7 @@ door states, quest keys): no engine change.
 
 ## Baked lighting and brightness
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `bake.py` (the shared `dungeon/lighting.py` plus three kinds of bake-only lights) with
 `tools/lighting/baked_indoors/profiles/mm9_thearena.yml`: one 4096 x 913 page, 64 samples, 3 bounces, direct 0.85,
@@ -138,7 +138,7 @@ Screen means of the 26 tour views (centre crop, `review/brightness_v04.txt`; the
 `view_distance=unlimited`, information only: the old import drawn by our outdoor renderer is no brightness reference):
 capture 89.6, native unbaked 101.1, **baked 74.7**. The pens are MM9's darkest place (lightmap 0.22, luma 18.6 at the pen
 doors): above the no-pitch-black floor of 10-12 without any lift. The hall views 45-64, the arena 64-90, the stands 85-96.
-No real MM9 screenshot of this map exists (`devdocs/mm9_rework/overnight/real_mm9/`).
+No real MM9 screenshot of this map exists (`docs/mm9_rework/overnight/real_mm9/`).
 
 Sheets: `review/v04_compare.jpg` (26 views, MM9 original | native baked), `review/lighting_v04_compare.jpg` (original |
 unbaked | baked), `review/lighting_v04_detail.jpg` (six views large). `stale_bakes.py --check` does not list the map.

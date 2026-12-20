@@ -1,7 +1,7 @@
 # Xeen campfires feed the party once (Discord, 2026-11-24: "infinite rings and food from the fires in Vertigo").
 # Every campfire of the outdoor maps gets its event from level_generation/projects/xeen/common/wild.py with
 # `once: true`, a map variable of its own; evt.ChangeEvent(0) does nothing on a studio thing. X1's first orc
-# campfire (event 83, map variable 8 in devdocs/xeen/briefs/x1/L4/ids.lock.yml): the first click gives food, the
+# campfire (event 83, map variable 8 in docs/xeen/briefs/x1/L4/ids.lock.yml): the first click gives food, the
 # second gives none, nor do presses of Space on it, and none after a save and load either.
 #   build/game/openyamm --headless-run-scenario tests/scenarios/xeen/campfire_once.yml --scenario-no-color
 id: xeen.campfire_once

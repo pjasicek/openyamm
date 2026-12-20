@@ -5,7 +5,7 @@
 # Every game run goes through the session's lock (LOCK= empty to skip it).
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/dd22; L=$R/devdocs/xeen/briefs/dd22/L4
+R=$OYR; X=$R/output/studio_cal/dd22; L=$R/docs/xeen/briefs/dd22/L4
 ASSETS=${ASSETS:-$X/root}
 N=${N:-4}; TESTS=${TESTS:-"playtest playtest_exit playtest_hostility playtest_in"}
 LOCK=${LOCK-$R/output/studio_cal/a8_s14/game.lock}

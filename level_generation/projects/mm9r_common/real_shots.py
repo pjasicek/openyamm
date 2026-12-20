@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Real MM9 screenshots (devdocs/mm9_rework/overnight/real_mm9/<stem>_real_*.png, YouTube frames) against our captures of
+Real MM9 screenshots (docs/mm9_rework/overnight/real_mm9/<stem>_real_*.png, YouTube frames) against our captures of
 the same views (2026-10-31 re-light to real shots; Klusos House's real_compare.py generalised).
 
 Crops: the real shot's 3D view is x 20-78 %, y 5-88 % (without the portraits and the minimap). Assumed: MM9 draws the
@@ -26,7 +26,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[3]
-REAL_DIR = ROOT / "devdocs/mm9_rework/overnight/real_mm9"
+REAL_DIR = ROOT / "docs/mm9_rework/overnight/real_mm9"
 WEIGHTS = np.array([0.2126, 0.7152, 0.0722])
 TILE = (560, 330)
 

@@ -3,7 +3,7 @@
 Status: **installed** (`assets_dev/engine/icons_x2/talent_<id>.png`, `talents.yml`); awaiting the user's review.
 
 Icons of their own for the nine talents of the Command tree (`assets_dev/engine/data_tables/talents.yml`, design
-`devdocs/hotn/CLASSES.md` "Solo: the Command path"), replacing the stand-ins borrowed from the earlier sets (Weapon
+`docs/hotn/CLASSES.md` "Solo: the Command path"), replacing the stand-ins borrowed from the earlier sets (Weapon
 Training, Marksman, Battle Frenzy, Overload, Quickfoot, Attunement, Shield Wall, Pinning Shot, Resolve). Made the way
 the approved solo talent icons were ([solo_talent_icons_20261114](../solo_talent_icons_20261114/README.md)); its
 scripts were copied here and adapted. Viewer: [viewer.html](viewer.html) (self-contained; the nine at 40 and 128 px

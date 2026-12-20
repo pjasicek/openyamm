@@ -6,7 +6,7 @@ tags: [turn_based, maw, regression]
 steps:
   - note:
       text: >-
-        OY-204 and TB-3 in devdocs/TURN_BASED_COMBAT_AUDIT.md. MAW charges a drink's 60 recovery ticks only near
+        OY-204 and TB-3 in docs/TURN_BASED_COMBAT_AUDIT.md. MAW charges a drink's 60 recovery ticks only near
         monsters that have seen the party (the yellow alert, zzAlchemy.lua). Turn-based combat queues every hostile
         monster within reach whether it has seen the party or not, so a drink was free there and the member kept the
         turn: two potions and an attack in one round. In turn-based combat a drink now always spends the turn.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "mod.yml format 2: a content mod's manifest (devdocs/plans/CONTENT_MODS.md)",
+  "title": "mod.yml format 2: a content mod's manifest (docs/plans/CONTENT_MODS.md)",
   "description": "A content mod adds records to the game and changes published fields of existing ones; it replaces no game file. Its folder is private: the game reads only the files this manifest declares (tables, map operations, scripts) and never mounts the folder over its own files, so the folder holds no engine/ or worlds/ folder. The `format` value selects the reader: 1 is the overlay mod of mod.schema.json, which keeps working unchanged. The game's reader (game/content/ContentModManifest.cpp) is the authority; this schema is the same envelope for editors and for `oymap mod check`.",
   "type": "object",
   "required": [

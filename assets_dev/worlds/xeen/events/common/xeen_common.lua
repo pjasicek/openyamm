@@ -1,7 +1,7 @@
--- The Xeen world's hand-written helpers (owner: A3, devdocs/xeen/lanes/A3.md). Prepended to the global program and
+-- The Xeen world's hand-written helpers (owner: A3, docs/xeen/lanes/A3.md). Prepended to the global program and
 -- to every Xeen map's program (game/data/MapScriptSources.cpp, buildLuaWorldCommonPathCandidates). The quest topics
 -- and map hooks are generated into xeen_quests.lua (tools/xeen/gen_quests.py), which calls these helpers by name.
--- Format and rules: devdocs/xeen/formats/QUESTS_FORMAT.md. Qbits are looked up by name (Xeen.qbit("m7.sigil")) from
+-- Format and rules: docs/xeen/formats/QUESTS_FORMAT.md. Qbits are looked up by name (Xeen.qbit("m7.sigil")) from
 -- the generated XeenQuests.qbits, so no number is written twice.
 
 Xeen = Xeen or {}

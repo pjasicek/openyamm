@@ -1,4 +1,4 @@
-# Swap indoors (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): in a dungeon the party trades places with its
+# Swap indoors (docs/plans/summoner_implementation/PHASE3_SPELLS.md): in a dungeon the party trades places with its
 # staying Beast down a corridor, on the floor and inside the walls (IndoorWorldRuntime::swapActorPlaces checks that
 # the party fits and the pet's new place lies in a sector). The Expert's Bear walks, as the party does.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/spells_swap_indoor.yml --scenario-no-color

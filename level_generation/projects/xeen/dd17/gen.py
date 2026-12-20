@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-17 Castle Alamar's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd17/<level>.
+"""Writes DD-17 Castle Alamar's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd17/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act5_graphs/dd17.graph.yml with decider D-61,
+L1: plan.yml (the graph docs/xeen/mockups/act5_graphs/dd17.graph.yml with decider D-61,
 mockups/act5_a8_decisions.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml, wiring.yml and atmosphere.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd17'
+BR = R / 'docs/xeen/briefs/dd17'
 
 
 class D(yaml.SafeDumper):
@@ -70,7 +70,7 @@ NOTES_PROJECT = (
     "Xeen.alamarSundial, m33.true_name_gate, m33.true_name_wrong, m33.sheltem) and Q-D26's roof hatch "
     "(q-d26.alamar_hatch). Class L: 50-75 sectors, 120-200 M units squared, four set pieces (the conveyor works, the "
     "dial hall, the trapdoor deck, Command Central), doors up to 25 (24; the four bridge slabs are mechanisms). Party "
-    "52-55, monsters 50-75, no boss. Graph devdocs/xeen/mockups/act5_graphs/dd17.graph.yml with decider D-61 "
+    "52-55, monsters 50-75, no boss. Graph docs/xeen/mockups/act5_graphs/dd17.graph.yml with decider D-61 "
     "(mockups/act5_a8_decisions.md, which wins): plate rides on the belts (Q11), four xafield leaves dropped by the "
     "Lava Heads (Q12), one two-state bridge slab per ring at nine with the dial's line (Q13), the hatch both ways "
     "while the castle stands (Q14), Sheltem 11924 and Corak 11912 placed hidden and shown by the cinematic (Q15), the "
@@ -373,7 +373,7 @@ def plan(level):
             {'kind': 'one-way vault lever', 'count': 1}, {'kind': 'cinematic and leave', 'count': 1},
         ],
         'totals': {'chests': 7, 'doors': 24, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act5_graphs/dd17.graph.yml; D-61 (mockups/act5_a8_decisions.md) wins. Changes from the graph (A8 L2): the gate island is a platform inside the dial hall (one room, the graph's room:island merged), the chasms are U-shaped round the island on the hall's east wall so the lift core lies beyond the gate in the east wall; the chasm floor (0) runs out to the sump (the graph's 'chasm, 640' to the sump); the trapdoors drop 1,280 to the chasm floor, which is the sump's.",
+        'notes': "Graph: docs/xeen/mockups/act5_graphs/dd17.graph.yml; D-61 (mockups/act5_a8_decisions.md) wins. Changes from the graph (A8 L2): the gate island is a platform inside the dial hall (one room, the graph's room:island merged), the chasms are U-shaped round the island on the hall's east wall so the lift core lies beyond the gate in the east wall; the chasm floor (0) runs out to the sump (the graph's 'chasm, 640' to the sump); the trapdoors drop 1,280 to the chasm floor, which is the sump's.",
     }
 
 

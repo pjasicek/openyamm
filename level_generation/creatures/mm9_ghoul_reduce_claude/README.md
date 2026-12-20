@@ -1,6 +1,6 @@
 # MM9 Ghoul (`mm9_ghoul`, Ghast / Ghoul / Revenant) LOD0 reduction: candidate g60 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 60 of "MM9 reduction" in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:ghoul` (owner ghoul-reduce-20261104;
 `mm9:ghoul` was free). Source: the installed `assets_source/worlds/mm9/models/mm9_ghoul.glb` (sha256 4d4f30b80e06, identical to
 `../mm9_ghoul_claude/export/mm9_ghoul.glb`), copied to `before/` (the rollback source). No Meshy, no credits, no repaint.

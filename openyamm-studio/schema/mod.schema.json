@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "mod.yml: a mod's manifest (devdocs/map_studio/S6_PLAN.md item M), written by `oymap mod pack`",
-  "description": "A mod is a folder: this manifest, the files it brings under engine/ and worlds/<world>/ as the game's packages hold them, and under tables/ the rows of engine tables it changes (<table>.override.txt: \"key<TAB>column<TAB>value\" with columns as #<index>, the rulesets' override format) and adds (<table>.append.txt, rows in the table's own layout). `oymap mod install` installs it into a game's mods folder: `merged` (the loose mods/engine and mods/worlds folders, which the game mounts in front of every named mod; tables composed from the game's own and every installed mod's rows) or `named` (mods/<id>/ and mods/enabled.yml, the game's named mods: devdocs/NAMED_MODS.md; the game composes their table rows itself and switches one off by its `mods disable <id>` console command, from its next start).",
+  "title": "mod.yml: a mod's manifest (docs/map_studio/S6_PLAN.md item M), written by `oymap mod pack`",
+  "description": "A mod is a folder: this manifest, the files it brings under engine/ and worlds/<world>/ as the game's packages hold them, and under tables/ the rows of engine tables it changes (<table>.override.txt: \"key<TAB>column<TAB>value\" with columns as #<index>, the rulesets' override format) and adds (<table>.append.txt, rows in the table's own layout). `oymap mod install` installs it into a game's mods folder: `merged` (the loose mods/engine and mods/worlds folders, which the game mounts in front of every named mod; tables composed from the game's own and every installed mod's rows) or `named` (mods/<id>/ and mods/enabled.yml, the game's named mods: docs/NAMED_MODS.md; the game composes their table rows itself and switches one off by its `mods disable <id>` console command, from its next start).",
   "type": "object",
   "required": [
     "format",

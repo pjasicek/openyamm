@@ -1,4 +1,4 @@
--- Ebora's concubines (MM9 row 302, EboraConcubine.scr; devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"): on
+-- Ebora's concubines (MM9 row 302, EboraConcubine.scr; docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"): on
 -- their BaseMelee loop, but the first sight of the party (OnFoundPlayer) launches them (their Launch clip) before
 -- they set up the target and fight (OnLaunchDone). Ebora counts their deaths herself (ebora.lua).
 

@@ -1,7 +1,7 @@
 # MM9 PeasantF5 (`mm9_peasantf5`, the townswoman in a coif) reduction: candidate d r55 ready for review (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
-[REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (prio-2 townsfolk, face exact),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
+[REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (prio-2 townsfolk, face exact),
 ledger row 30 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantf5` (owner peasantf5-reduce-20261104); the
 creature's own `mm9:peasantf5` lease was free. Source: the installed `assets_source/worlds/mm9/models/mm9_peasantf5.glb` (sha256
 cc15d105b676, identical to `../mm9_peasantf5_claude/export/`), copied to `before/` (the rollback source). No Meshy, no credits, no

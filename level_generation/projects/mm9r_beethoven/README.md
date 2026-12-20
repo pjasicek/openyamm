@@ -110,7 +110,7 @@ blobs at corridor ends and its missing water edges are the old map's, not MM9's.
 | **The great door**: `Lever6`, `SDoor11` (`OpenTriggerTarget`, `lock`), `Lever5` (double door of `Lever6`) | either lever (91): both levers go down, both halves part, stays open (`GreatDoor`) |
 | `TreasureChest0/1` (PropAnim.scr `ns`) | no effect (a no-op anim name) |
 
-## MM9 visual properties ([list](../../../devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md))
+## MM9 visual properties ([list](../../../docs/mm9_rework/MM9_VISUAL_PROPERTIES.md))
 
 | Property (count in the DAT) | Here |
 | --- | --- |
@@ -139,7 +139,7 @@ a 12 LT bed reads the same.
 are invisible volume faces. Nothing to change.
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): the scene hook now also calls the shared helper. The sewers' slime quads
+  docs/INDOOR_TRANSLUCENT_FACES.md)): the scene hook now also calls the shared helper. The sewers' slime quads
   (`WaterTop1/10`: Alpha 0.8 x slime.spr (no alpha), `lqslmo80`, 70 faces) and the baths' water125 tops (0.7 x
   water125.spr 0.25 = 0.17, `lqw125o17`, 6 faces; `WorldObject10/11` 0.8 x 0.25 = 0.2, `lqw125o20`) are see-through
   over their beds; the `slime_0000` and water125 beds, `GrandEntrance Water` (no floor under it) and the opaque
@@ -158,7 +158,7 @@ Real ladders since the rotating-movers work landed (`overrides.yml ladders`):
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 **Installed: lightmap-matched (re-lit 2026-10-30, the user's decision: dungeon lighting follows MM9's DAT lightmaps for
 brightness as well as hue; dark rooms stay dark so Torch Light matters).** `bake.py` (the shared
@@ -211,7 +211,7 @@ sit close).
 (x0.23 of the capture; Verhoffin Ruins and Klusos House came out x0.42, Beethoven's lightmaps are darker). Per view
 13–38: the well (38) and the great door (38) brightest, the catacomb corridor r03 (13) and the lower sewers (14–17)
 darkest. The south arrival measures 27, RGB (27, 28, 15), against the real MM9 frame's 6.8, RGB (3, 9, 0)
-(`devdocs/mm9_rework/overnight/mm9_real_beethoven_start_youtube.png`, same crop). That frame's place is not certain: it
+(`docs/mm9_rework/overnight/mm9_real_beethoven_start_youtube.png`, same crop). That frame's place is not certain: it
 looks up a dark earthen-looking slope, not the vaulted tunnel of any of the four starts (`SewerS` and `SewerW` on the
 planks facing east, `SewerE` facing west at the door, `Sewergrate` facing north in the channel); it is a YouTube capture
 whose blacks are crushed (blue 0 everywhere), so it says "nearly black, green", which the new bake is, not a number.

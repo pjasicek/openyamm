@@ -11,7 +11,7 @@
 
 namespace OpenYAMM::Game
 {
-// The format of a map's <stem>.cinematics.yml (devdocs/mm9_rework/MM9_CUTSCENES.md) and its parser, apart from the
+// The format of a map's <stem>.cinematics.yml (docs/mm9_rework/MM9_CUTSCENES.md) and its parser, apart from the
 // runtime that plays it (CinematicRuntime.h), so that tools read the file with the game's own rules. Needs nothing
 // of the event or gameplay runtime.
 

@@ -7,7 +7,7 @@
     python3 scripts/mm9_paperdoll.py review <piece>         previews on every doll in both poses, pair checks
 
 The technique is the Hesper one (level_generation/ui/hesper_paperdoll/README.md), itself the MM9 pipeline's
-(devdocs/mm9/MM9_ARMOR_PAPERDOLL_AI_GENERATION.md): the reference item's fitted MM7/MM8 files own canvas, silhouette,
+(docs/mm9/MM9_ARMOR_PAPERDOLL_AI_GENERATION.md): the reference item's fitted MM7/MM8 files own canvas, silhouette,
 pose and placement; the new icon owns the design; a generation is only an RGB proposal, keyed and fitted into the exact
 target alpha. This script configures that module for MM9 instead of copying it.
 

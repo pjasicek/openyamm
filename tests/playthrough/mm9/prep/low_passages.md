@@ -23,7 +23,7 @@ a destructible, a railing, furniture, a ladder's posts, a cave wall sloping down
   - 226 (the raised Dark Passageway slot, `dp_slot_now`) does not.
 - There is no crouch on land (`IndoorWater.cpp:253`: Fly Down is the crouch only on a water surface).
 - For comparison, MM9's player box is 66 LT standing (about 169 native) and 40 LT crouched (about 102)
-  (`devdocs/mm9_rework/MM9_PLAYER_SLOPE_RE.md:74-77`, x 2.56). So 102-159 is crouch-only in MM9, and lower than about
+  (`docs/mm9_rework/MM9_PLAYER_SLOPE_RE.md:74-77`, x 2.56). So 102-159 is crouch-only in MM9, and lower than about
   102 MM9 could not pass either.
 
 ## Story-critical

@@ -14,7 +14,7 @@ import { unitFor } from '../form/context.ts';
 
 export const repoRoot = join(import.meta.dirname, '..', '..', '..', '..');
 export const corpusAllowPath = join(import.meta.dirname, 'corpus_allow.json');
-const PROJECT_FOLDERS = ['devdocs/map_studio/briefs', 'devdocs/xeen/briefs'];
+const PROJECT_FOLDERS = ['docs/map_studio/briefs', 'docs/xeen/briefs'];
 // core/Project.cpp projectFileKinds (pins are review records, not calibration data).
 const FILE_SCHEMAS: Record<string, string> = {
     'project.yml': 'project.schema.json',

@@ -31,7 +31,7 @@ SHIPPED = [
 SLICE1 = ('Cinder Reach, slice 1', 194)
 
 # MM6's Supreme Temple of Baa (6t6.blv) against slice 1's Hall of Sins, read from the installed BLVs with
-# util/map_export.py (sectors are rooms and passages).
+# tools/mm_export/map_export.py (sectors are rooms and passages).
 BAA = {'name': 'Supreme Temple of Baa (MM6)', 'sectors': 67, 'faces': 2898, 'extent': '14,688 × 11,136'}
 HALL_NOW = {'name': 'Hall of Sins, slice 1 (M)', 'sectors': 29, 'faces': 2252, 'extent': '2,816 × 8,145'}
 

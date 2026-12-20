@@ -13,7 +13,7 @@ namespace OpenYAMM::Game
 class GameAudioSystem;
 struct EventRuntimeState;
 
-// A placed ambient sound (devdocs/AMBIENT_SOUNDS.md; scene `ambient_sounds`, MM9's AmbientSound): a world sound heard
+// A placed ambient sound (docs/AMBIENT_SOUNDS.md; scene `ambient_sounds`, MM9's AmbientSound): a world sound heard
 // within its outer radius, at full volume inside its inner one.
 struct WorldAmbientSound
 {
@@ -80,7 +80,7 @@ inline constexpr float AmbientSoundStopMargin = 1.1f;
 inline constexpr float AmbientSoundListenerHeight = 160.0f;
 
 // Plays a map's ambient sounds around the listener: each frame, starts those come into reach and stops those left
-// behind (devdocs/AMBIENT_SOUNDS.md). A new source list (another map) stops every sound of the old one.
+// behind (docs/AMBIENT_SOUNDS.md). A new source list (another map) stops every sound of the old one.
 class WorldAmbientSoundRuntime
 {
 public:

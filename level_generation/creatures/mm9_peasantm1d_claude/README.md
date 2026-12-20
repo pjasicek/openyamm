@@ -4,7 +4,7 @@ MM9 `PEASANTM1D.abc` (45 joints, the PeasantM6/PeasantMale skeleton, identical j
 `MONSTERS.txt` rows naming it: **22 Commoner** "Peasant Elf MaleA A" (skin PeasantM1c: blond, orange suede tunic, plum
 breeches; DAT class `CommonerElfMaleA`, 24 placements found in the rebuilt maps' raw objects) and **28 Prisoner** "Peasant
 Elf MaleD A" (skin PeasantM1d: green wool jacket open over a cream shirt, red-brown breeches, dark hair; no DAT placement
-found). Townsfolk batch, `devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`. Built on the approved MM9 humanoid route
+found). Townsfolk batch, `docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`. Built on the approved MM9 humanoid route
 (MM9 skeleton and PeasantMale clips, never Mixamo; grafted five-finger hands; separate head set), with Annud's and the
 Honk male's v2 scripts. Progress, hashes and Meshy receipts: `creature_3d_progress.json`.
 
@@ -130,4 +130,4 @@ User artistic acceptance: not recorded.
 **LOD0 reduced post-install on 2026-11-04 by `level_generation/creatures/mm9_pm1d_reduce_claude/`** (ledger: `level_generation/creatures/REDUCTION_LEDGER.md`, "MM9 reduction"). A rebuild from this project must re-run that reduction, or it silently restores the heavier mesh. Rollback source: `level_generation/creatures/mm9_pm1d_reduce_claude/before/`.
 
 
-**See-through linings added post-install on 2026-11-05 by `level_generation/creatures/mm9_pm1d_lining_claude/`** (brief `devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md`; LOD0 6,623 -> 7,974, appended to the reduced mesh). A rebuild from this project must re-run the reduction and then the lining pass. Rollback source: `level_generation/creatures/mm9_pm1d_lining_claude/before/`.
+**See-through linings added post-install on 2026-11-05 by `level_generation/creatures/mm9_pm1d_lining_claude/`** (brief `docs/mm9_rework/overnight/LINING_BRIEF_20261105.md`; LOD0 6,623 -> 7,974, appended to the reduced mesh). A rebuild from this project must re-run the reduction and then the lining pass. Rollback source: `level_generation/creatures/mm9_pm1d_lining_claude/before/`.

@@ -3,7 +3,7 @@
 # Writers and readers: a town's mirror event (Xeen.useMirror, xeen_common.lua) sets its mirror bit; Town Portal
 # (towns/town_portal.yml) and Xeen.mirrorDestinations read it; the roster rows (towns/roster.yml) read the inn bit,
 # which M1's opening sets, so Vertigo's inn recruits from the first minute. The audit reads A4's town files for these.
-# Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md (section 3: world systems 119000-119099).
+# Owner: A3. Format: docs/xeen/formats/QUESTS_FORMAT.md (section 3: world systems 119000-119099).
 id: WORLD
 title: World systems
 act: I

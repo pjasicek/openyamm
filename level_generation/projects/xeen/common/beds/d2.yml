@@ -1,4 +1,4 @@
-# AU's outdoor bed for D2 (devdocs/xeen/AUDIO.md "Outdoor beds", session 3), read by the map's gen.py.
+# AU's outdoor bed for D2 (docs/xeen/AUDIO.md "Outdoor beds", session 3), read by the map's gen.py.
 # Session 13: AU's D-48 regeneration (pan: false on beds), from level_generation/sounds/xeen_20261120/review/beds/d2.yml.
 sounds:
   - {id: sound:bed_darkside_1, at: [27, 25], sound: xeen_amb_darkside, radius: 15000, inner_radius: 6000, volume: 0.45, pan: false}

@@ -70,4 +70,4 @@ colours until wave 4 gives them their own. The broken sky panel over the Fall is
 not part of the tiling seam layer.
 
 A map's entry (lane W writes it): `kr_firstleaf.odm: {theme: kr_first_morning, when_qbit: [{qbit: 121060, theme:
-kr_first_summer}]}`; an open-sky BLV room may name its preset in its scene (`devdocs/INDOOR_OPEN_SKY.md`).
+kr_first_summer}]}`; an open-sky BLV room may name its preset in its scene (`docs/INDOOR_OPEN_SKY.md`).

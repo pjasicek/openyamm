@@ -15,7 +15,7 @@ from convert_abc_model import read_abc, rigid_piece_node_indices
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPOSITORY_ROOT / "re_mm8" / "mm9_vfx"))
+sys.path.insert(0, str(REPOSITORY_ROOT / "docs/reverse_engineering" / "mm9_vfx"))
 
 from inspect_assets import read_fxf  # noqa: E402
 

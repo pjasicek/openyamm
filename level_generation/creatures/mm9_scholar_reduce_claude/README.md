@@ -1,7 +1,7 @@
 # MM9 Bembridge Scholars (`mm9_scholar`, tiers sc_a / sc_b) LOD0 reduction (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md); ledger row 19 of "MM9 reduction"
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md); ledger row 19 of "MM9 reduction"
 in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md) (prio 3 unique; user 2026-11-05 "do all": uniques reduced too, faces exact).
 Lease `mm9reduce:scholar` (scholar-reduce-20261105); the creature's own `mm9:scholar` lease was free. No Meshy, no credits.
 **Status: candidate b r55 ready for review, not installed.** The creature project `../mm9_scholar_claude/` was only read.

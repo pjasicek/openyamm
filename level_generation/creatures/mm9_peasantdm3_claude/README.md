@@ -1,6 +1,6 @@
 # MM9 PeasantDM3 dwarf townsman (mm9_peasantdm3) — 3D actor, variant of PeasantDM1, 2026-11-02
 
-Shared-mesh variants batch (`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` rows naming
+Shared-mesh variants batch (`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` rows naming
 `PeasantDM3.abc`: **11 Town** "Peasant Dwarf MaleB B", skin PEASANTDM3B, DAT class `TownDwarfMaleB` (1 placed, no script), and
 **12 Shopkeeper** "Peasant Dwarf MaleC A", skin PEASANTDM3A, DAT class `ShopkeeperDwarfMaleA` (1 placed, no script).
 Two skins = two tiers. **Route: variant of the approved PeasantDM1** (`mm9_peasantdm1_claude`, frozen, untouched): DM1's

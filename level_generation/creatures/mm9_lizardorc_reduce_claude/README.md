@@ -55,7 +55,7 @@ scripts/build_mp.sh mp_b2_r70 export/mm9_lizardorc_f70.glb` (runs the UV audit);
 ## First pass (MeshLab route; installed as r85m and rolled back)
 
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 18. Lease `mm9reduce:lizardorc` (owner lizardorc-reduce-20261104). No-retexture branch of
 [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md) on the installed r18 (`assets_source/worlds/mm9/models/mm9_lizardorc.glb`,
 sha256 9a8b9244cbb7, copied to `before/`, the rollback source). **Nothing installed**; `../mm9_lizardorc_claude/` was only read.

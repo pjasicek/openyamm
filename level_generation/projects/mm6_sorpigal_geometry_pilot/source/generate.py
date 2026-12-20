@@ -26,7 +26,7 @@ from shapely.geometry.polygon import orient
 
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT.parents[2]
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 import map_export  # noqa: E402
 
 MASTERS = ROOT / 'assets_source/worlds/mm6/textures_x4'

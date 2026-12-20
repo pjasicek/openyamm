@@ -51,7 +51,7 @@ job and its cost in your README's credit table; if the next job would take the p
    `scripts/step.sh`, `build_runtime.sh`, clip gates, tier ramps, LOD repair, viewer, in-game check),
    `xeen_toad_claude/`, `xeen_swarm_claude/` (the Doom Bug cricket: an exoskeleton rig with a tripod gait),
    `xeen_hand_claude/`, `xeen_guardian_claude/` (emission).
-7. `anim_library/README.md` (check the library before buying any animation; procedural clips are the norm for
+7. `level_generation/creatures/ANIM_LIBRARY.md` (check the library before buying any animation; procedural clips are the norm for
    non-humanoid bodies; never pay for animations without asking the parent).
 
 ## Sources

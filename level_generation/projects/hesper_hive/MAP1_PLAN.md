@@ -13,7 +13,7 @@ then (DECISIONS.md H-32).
 1. The design: `concept/two_maps/` (`design.py` holds the data; `layout.json` is the export; page
    https://claude.ai/artifact/S7MKSc7XjBH5c7KH3rTbdW). Decisions H-32 to H-39 in `DECISIONS.md`.
 2. The look: `CALIBRATION.md` (targets, `tools/look_metrics.py`, the rounds) and `concept/art/STYLE.md`.
-3. Slice 1 as built: `../../../devdocs/hesper/HANDOFF.md`, `STATUS.md`, your lane's old file in `lanes/`.
+3. Slice 1 as built: `../../../docs/hesper/HANDOFF.md`, `STATUS.md`, your lane's old file in `lanes/`.
 4. Repository rules: `AGENTS.md` (heavy jobs, game runs, style), the creature and prop playbooks it names.
 
 ## Rules for every lane
@@ -35,7 +35,7 @@ then (DECISIONS.md H-32).
   this way and logged the user out, ending every session.
 - **Shared tree.** Other sessions edit the same checkout. Targeted edits only; never restore a whole file; no git
   add/commit/stash/restore.
-- **Map Studio** (`openyamm-studio/`) has no active lead (the last handoff is `devdocs/map_studio/HANDOFF_LEAD.md`,
+- **Map Studio** (`openyamm-studio/`) has no active lead (the last handoff is `docs/map_studio/HANDOFF_LEAD.md`,
   2026-11-15). Its changes for Hesper (the ODM v2 grid, the GLB-to-BModel import, H-33 and H-44) are ours. Build them
   only in `openyamm-studio/build-hesper`, never relink `build-xeen` (session openyamm-d2 rebuilds Xeen maps with that
   binary). Every Studio source change keeps classic 128-cell maps byte-identical (`openyamm-studio/tests/
@@ -54,7 +54,7 @@ then (DECISIONS.md H-32).
 
 | Lane | Scope | Heavy? | Depends on |
 | --- | --- | --- | --- |
-| K1 ODM v2 | Opt-in 160-cell outdoor grid: engine first (map data, collision, AI, renderer, grass, minimap, save mask), then tools (`util/map_export.py`, bake, terrain materials), then Map Studio (in build-hesper, classic maps byte-identical). Proof that classic maps are unchanged | yes (builds) | - |
+| K1 ODM v2 | Opt-in 160-cell outdoor grid: engine first (map data, collision, AI, renderer, grass, minimap, save mask), then tools (`tools/mm_export/map_export.py`, bake, terrain materials), then Map Studio (in build-hesper, classic maps byte-identical). Proof that classic maps are unchanged | yes (builds) | - |
 | K2 Concept art | Codex: illustrated overhead map of Kreegfall; eye-level paintings of every landmark from its planned camera; 2-3 key rooms per new dungeon and the Hall of Sins' new wings; ground material boards. Each becomes a calibration target | no | - |
 | K3 Dungeon plans | Floor plans for D04, D06, D07 and D05 grown to an L (rooms, sizes, heights, links, fights, wells, casks, chests, lights), in the form `maps/<key>/gen.py` consumes; revision notes for D01-D03 | no | K2 for looks |
 | K4 Implants spec | Code read and estimate for the Implants skill (skill row, item type, six slots, the overlay beside the jewelry view, effects, saves, MAW); then a build spec | no (read) | - |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write worlds/mm9/dialogue/lost_items.yml: the items Hjordisa the Hag (RUDE 132, Guberland) gives back to a party
-that lost them (devdocs/mm9_rework/PLACED_ITEMS_PLAN.md section 4).
+that lost them (docs/mm9_rework/PLACED_ITEMS_PLAN.md section 4).
 
 The items are every item an MM9 script checks or takes: `hasitem` / `takeitem` in the original SCR scripts, and
 `MM9.hasItem` / `MM9.takeItem` in the converted map scripts (which also cover the items a script's parameters name,
@@ -47,7 +47,7 @@ def main() -> int:
     missing = [raw for raw in items if raw not in mapping]
     rows = "\n".join(f"  - {{raw: {raw}, item_id: {mapping[raw]}}}" for raw in items if raw in mapping)
     OUTPUT.write_text(
-        "# Hjordisa the Hag's lost items (devdocs/mm9_rework/PLACED_ITEMS_PLAN.md section 4). Written by\n"
+        "# Hjordisa the Hag's lost items (docs/mm9_rework/PLACED_ITEMS_PLAN.md section 4). Written by\n"
         "# tools/mm9_import_discovery/generate_mm9_lost_items.py; do not edit by hand. Read by the RUDE dialogue table\n"
         "# (game/mm9/Mm9RudeDialogue.cpp loadLostItemsText): the keepers' first page offers \"We've lost something.\",\n"
         "# which gives back the first item here the party has owned, holds nowhere now and has not handed in\n"

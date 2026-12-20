@@ -61,7 +61,7 @@ def selected_audio_imports(
             imports.append(AudioImport(sounds_root / source, Path(name)))
 
     # The NPCs' greetings, and the cutscenes' voices (VOICES/CINEMA: the council, Sven's speech, the first-sight
-    # scenes; devdocs/mm9_rework/MM9_CUTSCENES.md), at MM9's own relative paths.
+    # scenes; docs/mm9_rework/MM9_CUTSCENES.md), at MM9's own relative paths.
     for folder in ("NPC", "CINEMA"):
         voice_root = voices_root / folder
         if voice_root.is_dir():

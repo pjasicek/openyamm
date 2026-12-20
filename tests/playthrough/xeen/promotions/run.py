@@ -12,7 +12,7 @@ The chain has no new game of its own: every block starts from a copy of the main
 just after the promotion quest it covers (STARTS below; README "Blocks"), so a quest the main chain already plays is
 never replayed. A start whose main checkpoint does not exist yet is skipped with a note.
 
-Every run also checks the segments' `CONVENTION prerequisite` lines (D-75, devdocs/xeen/reviews/D75_DECISION.md): each
+Every run also checks the segments' `CONVENTION prerequisite` lines (D-75, docs/xeen/reviews/D75_DECISION.md): each
 must end `; proven by <test path>`, the path must exist, and that test must have a `qbit_set` assert containing the
 line's id. A miss is an ISSUE: printed, added to the report's "ISSUE" section, and the run fails.
 """

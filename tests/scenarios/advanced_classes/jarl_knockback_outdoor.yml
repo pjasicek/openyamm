@@ -1,4 +1,4 @@
-# The Jarl's knockback outdoors (devdocs/hotn/CLASSES.md "Knockback on every blow"; class_weapons.yml): each blow of a
+# The Jarl's knockback outdoors (docs/hotn/CLASSES.md "Knockback on every blow"; class_weapons.yml): each blow of a
 # mace shoves the monster back 96, never past its own melee reach of the party less 24, so it stays where it hits back
 # and the party's blows still reach it. Under MAW an Adamantite boss goes half as far a blow. (A monster placed
 # immobile is not moved by any push.)

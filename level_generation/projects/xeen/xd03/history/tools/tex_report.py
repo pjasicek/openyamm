@@ -4,7 +4,7 @@ import json,re,sys
 R=_REPO_ROOT + '/'
 use=json.load(open(R+'output/studio_lead/blv_texture_use.json'))
 names=json.load(open(R+'output/studio_lead/blv_names.json'))
-txt=open(R+'devdocs/xeen/briefs/xd03/L4/rooms.yml').read()+open(R+'devdocs/xeen/briefs/xd03/L4/objects.yml').read()
+txt=open(R+'docs/xeen/briefs/xd03/L4/rooms.yml').read()+open(R+'docs/xeen/briefs/xd03/L4/objects.yml').read()
 tex=sorted(set(t.lower() for t in re.findall(r"texture: ([A-Za-z0-9_\-]+)",txt)))
 for t in tex:
     u=use.get(t,{})

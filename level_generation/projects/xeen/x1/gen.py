@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """X1 Vertigo Meadows: writes the L4 project (project.yml, plan.yml, sketch.yml, atmosphere.yml, playtest.yml).
 
-The design is devdocs/xeen/MAPS.md "X1 Vertigo Meadows" (sheet and layout sketch), WORLD_DESIGN.md 5.1 and
+The design is docs/xeen/MAPS.md "X1 Vertigo Meadows" (sheet and layout sketch), WORLD_DESIGN.md 5.1 and
 QUESTS.md Act I. Every number here is a design value (no original exists). The project files are written by this
 script and are its output: edit here and run ../v.sh, never the files.
 Coordinates: terrain cells [x, y], x east, y south from the north-west corner; world X = (x - 64) * 512,
@@ -16,7 +16,7 @@ sys.path.insert(0, _REPO_ROOT + '/tools/xeen')
 import villagers as V  # noqa: E402  D-96 (A4, F20): each settlement's street villagers, source/towns/villagers.yml
 import yaml
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'devdocs/xeen/briefs/x1/L4'
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'docs/xeen/briefs/x1/L4'
 STEM = 'xeen_x1'
 
 def W(x, y):
@@ -27,7 +27,7 @@ def W(x, y):
 # ---------------------------------------------------------------------------------------------------------------
 # The X1 sheet's five families (MAPS X1, MONSTERS_AND_ITEMS 2). Slots: orcs, toads, skeletons; snakes and zombies
 # are placed groups (a map has three slots). The values are the MM7 stand-ins the map is built with until A2's rows
-# exist ("Rows for the map lanes" in devdocs/xeen/lanes/A2.md); swapping a value is the whole change.
+# exist ("Rows for the map lanes" in docs/xeen/lanes/A2.md); swapping a value is the whole change.
 FAMILY = {
     'orcs': 'Goblin',                  # Orcs 5 / 7 / 10 (Orc, Orc Archer, Orc Guard); MM7 Goblin 271-273
     'toads': 'Dragonfly',              # Toads 5 / 8 / 11 (Giant, Bog, Swamp Toad); MM7 Dragonfly 226-228
@@ -38,9 +38,9 @@ FAMILY = {
 # The move into the Xeen world (A5 step 2) is one switch: IN_WORLD = True with `world: xeen`, FAMILY set to A2's rows
 # and the items to A2's numbers. Until then the map is the MM7 stand-in (`world: mm7`): hooks show their texts by a
 # message, doors open MM7 rows. With IN_WORLD every hook calls A3's XeenQuests.hook (events/common/xeen_quests.lua)
-# and every door opens A4's house (devdocs/xeen/lanes/A4.md, "House ids for the map lanes").
+# and every door opens A4's house (docs/xeen/lanes/A4.md, "House ids for the map lanes").
 IN_WORLD = True      # the Xeen world (step 2, 2026-11-20); False rebuilds the MM7 stand-in
-# A2's rows (devdocs/xeen/lanes/A2.md, "Rows for the map lanes"): slot names for the spawn slots, row ids for placed
+# A2's rows (docs/xeen/lanes/A2.md, "Rows for the map lanes"): slot names for the spawn slots, row ids for placed
 # groups; A2's item ids.
 XEEN_SLOT = {'orcs': 'Xeen Orc', 'toads': 'Xeen Toad', 'skeletons': 'Xeen Skeleton'}
 XEEN_ROW = {'orcs': 11030, 'snakes': 11480, 'skeletons': 11240, 'zombies': 11250}
@@ -201,7 +201,7 @@ def d142_enforce(areas):
     sys.path.insert(0, os.path.join(root, 'level_generation', 'projects', 'xeen', 'common'))
     import d142
     sys.path.pop(0)
-    l4 = os.path.join(root, 'devdocs', 'xeen', 'briefs', 'x1', 'L4', 'sketch.yml')
+    l4 = os.path.join(root, 'docs', 'xeen', 'briefs', 'x1', 'L4', 'sketch.yml')
     # hull 3 cells: the studio spreads a small circle's marker up to about 2 cells (spawns 34, 35 at the north bound)
     base = d142.standard_ok(l4, height, keep_off=[[[28, 33], [74, 33], [74, 66], [28, 66]]], hull=3.0)
     vdoors = [d[2] for d in doors_out if not d[0].startswith(('building:myra', 'building:valia', 'building:hamlet',
@@ -499,7 +499,7 @@ TOWN_THINGS = [
     T.fence('thing:pen_stables', [[64.4, 48.9], [67.6, 48.9], [67.6, 50.4], [64.4, 50.4]], closed=True),
     T.fence('thing:pen_west', [[37.1, 47.2], [39.6, 47.2], [39.6, 47.9]]),
 ]
-# The user's dressing rule (devdocs/xeen/formats/DRESSING.md, 2026-11-20): barrels in pairs against a wall, nothing
+# The user's dressing rule (docs/xeen/formats/DRESSING.md, 2026-11-20): barrels in pairs against a wall, nothing
 # before a door (tools/dress_check.py). The inn's wood pile moved off its door's front; each lone barrel got its
 # partner; the lone barrel in Joe's yard joined the rain barrel, the pair against the warehouse's south wall (the
 # rain barrel stood out in the yard). Fifth session (D-14's audit): the town hall's, the alchemist's, the west houses'
@@ -652,7 +652,7 @@ def build():
         'items': dict(ITEMS),
         'rules': {'weather': 'world default', 'home_town': 'Vertigo', 'respawn': 'entrance:party_start',
                   'town_portal_anchor': 'entrance:party_start'},
-        'notes': ("X1 Vertigo Meadows, Xeen's starting outdoor map, a new map with no original (devdocs/xeen/MAPS.md). "
+        'notes': ("X1 Vertigo Meadows, Xeen's starting outdoor map, a new map with no original (docs/xeen/MAPS.md). "
                   "Built and played as an MM7 map (world: mm7) until worlds/xeen exists, as XD-01 to XD-05 are. "
                   "Stand-ins: slot 1 Orcs is MM7's Goblin family (Goblin 4), slot 2 Toads the Dragonfly family "
                   "(MM7 has no toad or snake; the placed snakes are Dragonflies too), slot 3 Skeletons the Skeleton "

@@ -1,9 +1,9 @@
 # MM9 PeasantDM4 dwarf townsman with cap and red beard (mm9_peasantdm4) — 3D actor, 2026-11-02
 
-Variants/townsfolk batch (`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`, `TOWNSFOLK_BRIEF.md`). The only MM9 `MONSTERS.txt`
+Variants/townsfolk batch (`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`, `TOWNSFOLK_BRIEF.md`). The only MM9 `MONSTERS.txt`
 row naming `PeasantDM4.abc` is **10 Town** "Peasant Dwarf MaleB A", skin PEASANTDM4A, DAT class `TownDwarfMaleA` (11 placed
 objects, legacy stand-in 325). Skin PEASANTDM4B is used by no row and is not built (no tiers). Status log:
-`devdocs/mm9_rework/overnight/status/townsfolk_peasantdm4.md`. Lease identity `mm9:peasantdm4`.
+`docs/mm9_rework/overnight/status/townsfolk_peasantdm4.md`. Lease identity `mm9:peasantdm4`.
 
 ## Decision: a new body, not a variant
 - Skeleton: PEASANTDM4's 41-joint bind equals PEASANTDM1's, PEASANTDM2's and the `peasantmaledwarf` library's exactly

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DD-06 Southern Tower: writes the L1-L4 project folders of devdocs/xeen/briefs/dd06 from the plan below.
+"""DD-06 Southern Tower: writes the L1-L4 project folders of docs/xeen/briefs/dd06 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same), L3 (plan and the shell rooms.yml)
@@ -22,7 +22,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/dd06'
+BRIEF = R / 'docs/xeen/briefs/dd06'
 
 FL = [0, 640, 1280, 1920]
 H = 544
@@ -622,7 +622,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': len(ROOMS), 'sectors': len(ROOMS), 'monsters_about': 46, 'chests': 5, 'doors': 13,
                    'loops': 4, 'floor_area_munits2': 40},
-        'notes': "Size M (MAPS: 20-45 sectors, 30-90 M units², 45-75 monsters, 3-7 chests, 6-16 doors). From the MU-6 graph devdocs/xeen/mockups/act3_graphs/dd06.graph.yml and D-25 (mockups/act3_a7_decisions.md: the bodyguards Inner Circle Guards 11115, the Master Thief's boss row 11114 at 32, no mirror, the wrong gong answer's line). The three stair halls are rooms of their own (the graph's gong-to-landing stair links). The roof stair (D-58) up to D7's entrance:dd06_roof. " + f"{len(ROOMS)} rooms.",
+        'notes': "Size M (MAPS: 20-45 sectors, 30-90 M units², 45-75 monsters, 3-7 chests, 6-16 doors). From the MU-6 graph docs/xeen/mockups/act3_graphs/dd06.graph.yml and D-25 (mockups/act3_a7_decisions.md: the bodyguards Inner Circle Guards 11115, the Master Thief's boss row 11114 at 32, no mirror, the wrong gong answer's line). The three stair halls are rooms of their own (the graph's gong-to-landing stair links). The roof stair (D-58) up to D7's entrance:dd06_roof. " + f"{len(ROOMS)} rooms.",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}
@@ -821,7 +821,7 @@ GONG_ASK = "Ring gong how many times?"
 GONG_WRONG = "The gong booms, and the echo dies away."
 
 
-# AU's gong (devdocs/xeen/AUDIO.md, A7's row): struck on every answer, at the gong's face (A7, eighth session).
+# AU's gong (docs/xeen/AUDIO.md, A7's row): struck on every answer, at the gong's face (A7, eighth session).
 GONG_AT = {1: (-1270, -400, 256), 2: (1270, -96, 896), 3: (-1270, 864, 1536)}
 
 

@@ -1,7 +1,7 @@
 # MM9 Krohn (`mm9_krohn`, row 255, the god-king of the Hall of the Gods) reduction: candidate d r70 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; prio-3
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; prio-3
 unique reduced on the user's 2026-11-05 "do all"), ledger row 42 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease
 `mm9reduce:krohn` (owner krohn-reduce-20261105); the creature's own `mm9:krohn` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_krohn.glb` (sha256 7cbdb15c12b6, = `../mm9_krohn_claude/export/mm9_kr.glb`), copied to `before/`

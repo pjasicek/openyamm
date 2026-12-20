@@ -1,4 +1,4 @@
-# The Barbarian, the Jarl and the Marksman (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md; devdocs/hotn/CLASSES.md
+# The Barbarian, the Jarl and the Marksman (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md; docs/hotn/CLASSES.md
 # "The Jarl", "The Barbarian", "The Marksman"): a layer every game plays with, under any ruleset, as the Summoner's
 # (layers/summoner/layer.yml). Its tables use ruleset.yml's patch format and apply after the active ruleset's; a patch
 # under rulesets/<ruleset id>/ applies only under that ruleset. Phase 1: the class lines, their caps and texts, the

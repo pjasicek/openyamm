@@ -611,7 +611,7 @@ public:
         Potions
     };
 
-    // The Workbench's Crafting tab (devdocs/maw/CRAFTING_BENCH_DESIGN.md §4.1): an item, a material and their result.
+    // The Workbench's Crafting tab (docs/maw/CRAFTING_BENCH_DESIGN.md §4.1): an item, a material and their result.
     struct CraftingBenchState
     {
         std::optional<CraftItemRef> target;

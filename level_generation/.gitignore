@@ -17,6 +17,8 @@ node_modules/
 plot_packages/
 .pytest_cache/
 /creatures/mm6_lzd_codex/work/python/
+# A clone of the PartUV research code (its own git repository).
+/creatures/uv_research_20261111/partuv/src/PartUV/
 review/
 review_root/
 runtime_root/

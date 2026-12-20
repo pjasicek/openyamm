@@ -266,7 +266,7 @@ def calibration():
 
 
 def main():
-    handoff = (REPO/'devdocs/hesper/HANDOFF.md').read_text()
+    handoff = (REPO/'docs/hesper/HANDOFF.md').read_text()
     launch = handoff.split('```sh\n', 1)[1].split('\n```', 1)[0]
     world = OUT/'root/worlds/hesper/icons_x2'
     saves = OUT/'W/final_playthrough/saves'

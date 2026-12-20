@@ -15,7 +15,7 @@
 #include <utility>
 #include <vector>
 
-// A content mod's sounds (devdocs/plans/modding_finish/REVIEW_CONTENT.md, P5): sounds rows inside the mod's sounds
+// A content mod's sounds (docs/plans/modding_finish/REVIEW_CONTENT.md, P5): sounds rows inside the mod's sounds
 // range, from 30000 up, named <mod>_..., each with its clip under the mod's assets/audio, joining the world scope of
 // the sound catalog.
 namespace

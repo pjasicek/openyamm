@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Yanmir's Fort props' decoration variants (one per prop model and placement scale) -> work/decorations_plan.json, and
-the rows they need in the MM9 world's decoration contribution (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
+the rows they need in the MM9 world's decoration contribution (docs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
 (dry run) or appended with --apply (Lindisfarne Monastery's tables.py, in the isle and Anskram formats):
   - worlds/mm9/data_tables/decoration_data.txt: one row each, the next free numbers of the world range (world.yml
     idRanges decorations 2001-2999; an entity's decoration_list_id is the number minus 1). Collision: MM9 Solid props
@@ -37,7 +37,7 @@ ENGINE_SPRITES = REPO / 'assets_dev/engine/rendering/sprite_frame_data_common.ym
 ENGINE_BINDINGS = REPO / 'assets_dev/engine/models/indoor_decorations.yml'
 LOCK = REPO / 'level_generation/projects/mm9r_common/locks/mm9_decorations.lock'
 SPRITE_RANGE = (24801, 24999)
-SPRITE_RANGE2 = (26001, 26999)     # devdocs/WORLD_DECORATION_CONTRIBUTIONS.md: the first block is full
+SPRITE_RANGE2 = (26001, 26999)     # docs/WORLD_DECORATION_CONTRIBUTIONS.md: the first block is full
 HINTS = {'clawlampp180': 'lamp', 'clawtorchr180': 'torch', 'chestrusty01': 'chest', 'crateice': 'ice block',
          'stool02': 'stool', 'chairp270': 'chair', 'stool01p90': 'stool', 'barrel': 'wooden barrel', 'crate': 'crate',
          'tablebench2': 'table', 'bed': 'bed', 'bedmedium': 'bed', 'bedmedium2onside': 'bed', 'bedornate': 'bed',

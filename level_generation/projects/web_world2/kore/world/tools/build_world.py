@@ -56,7 +56,7 @@ FRAGMENT_GLOBS = ['level_generation/creatures/kr_*/binding.yml', 'level_generati
                   # Lane W's test room's own test row (never shipped with kr_w0).
                   'level_generation/projects/web_world2/kore/maps/w0/binding.yml']
 AUDIO_GLOB = 'level_generation/projects/web_world2/kore/lanes/L/*/install.yml'
-# A decoration's sprite id is its number + 23000: 28001-28999 (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md).
+# A decoration's sprite id is its number + 23000: 28001-28999 (docs/WORLD_DECORATION_CONTRIBUTIONS.md).
 SPRITE_ID_OFFSET = 23000
 TIER_LETTERS = 'ABCDEFGHIJK'
 # Modifiers the engine does not know yet: left out of modifiers.yml (with a warning) until lane E publishes the item
@@ -355,7 +355,7 @@ def build_monsters(ctx):
         families_out[family_key] = {'picture': family['picture'], 'ids': ids, 'faction': family.get('faction', ''),
                                     'block': block, 'cut_with': family.get('cut_with', '')}
 
-    # Factions, relations and kin (devdocs/ENERGY_SHIELDS_AND_RELATIONS.md): faction ids get the `kore_` prefix.
+    # Factions, relations and kin (docs/ENERGY_SHIELDS_AND_RELATIONS.md): faction ids get the `kore_` prefix.
     factions = {}
     for faction, members in (source.get('factions') or {}).items():
         member_ids = []

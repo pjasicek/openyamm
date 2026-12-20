@@ -3,7 +3,7 @@
 Status: **approved and installed natively (2026-11-09)**, presentation only: `python3 -I scripts/install_runtime.py`
 copies `runtime_x2/` into `assets_dev/engine/icons_x2` and prints the table in `game/rules/maw/MawClassSpells.cpp`.
 Design, open decisions and the native record:
-[devdocs/maw/CLASS_SPELLBOOKS.md](../../../devdocs/maw/CLASS_SPELLBOOKS.md).
+[docs/maw/CLASS_SPELLBOOKS.md](../../../docs/maw/CLASS_SPELLBOOKS.md).
 
 The Death Knight line (Death Knight, Death Lord, Lich King) and the reworked Thief line (Thief, Rogue, Assassin, Spy)
 know their spells by school mastery under renamed schools (`game/rules/maw/MawClassSpells.cpp`). Today the spellbook
@@ -43,7 +43,7 @@ Spend: no paid API calls; 41 image generations on the Codex subscription.
 ## Native integration (2026-11-09)
 
 Presentation only, MAW's Death Knight and Thief lines only; the record is
-[devdocs/maw/CLASS_SPELLBOOKS.md](../../../devdocs/maw/CLASS_SPELLBOOKS.md) §7. `scripts/build_mockup.py` also writes
+[docs/maw/CLASS_SPELLBOOKS.md](../../../docs/maw/CLASS_SPELLBOOKS.md) §7. `scripts/build_mockup.py` also writes
 `runtime_x2/` (lossless x2 PNGs and `skin.json`); `scripts/install_runtime.py` copies them into
 `assets_dev/engine/icons_x2` and prints the table for `mawClassSpellbookSkin` (`game/rules/maw/MawClassSpells.cpp`).
 Checked in the game (MAW, `testparty apply endgame newclasses`): every class page, tab clicks, hover and selection

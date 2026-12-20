@@ -105,7 +105,7 @@ def main():
            font=font(22), fill=DIM)
     plan = Image.open(HERE / 'plan_x7.png').convert('RGB')
     pw, ph = paste_fit(board, plan, (20, 110, 1180, 1400))
-    d.text((24, 110 + ph + 8), 'MU-3 plan, to scale (devdocs/xeen/briefs/x7/L1/sketch.yml)', font=font(20, True),
+    d.text((24, 110 + ph + 8), 'MU-3 plan, to scale (docs/xeen/briefs/x7/L1/sketch.yml)', font=font(20, True),
            fill=GOLD)
     big = Image.open(HERE / 'plan_x7_2x.png').convert('RGB')
     s, o = 24, 64

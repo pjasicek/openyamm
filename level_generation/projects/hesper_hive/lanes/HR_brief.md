@@ -16,7 +16,7 @@ Also read:
 - `packaging/RELEASE.md` and `UPDATER_PLAN.md` (content packs, profiles);
 - `tools/package_runtime_assets.py`;
 - the cook tools in `tools/` (`cook_*`, `cook_android.sh`, `tools/cook/*.yml`);
-- devdocs/hesper/README.md and HANDOFF.md;
+- docs/hesper/README.md and HANDOFF.md;
 - the memory note on hard links. `assets_dev` files share inodes with `output/` mirrors: never edit in place; write a
   temporary file and rename it.
 
@@ -45,7 +45,7 @@ Also read:
    - an opt-in engine data entry otherwise.
    
    MM6-MM8, MM9 and Xeen must behave exactly as before. Keep existing frame-table row indices. MAW's Hesper data goes
-   into the MAW ruleset package the way MAW's MM9 data does (devdocs/maw/MM9_SUPPORT.md).
+   into the MAW ruleset package the way MAW's MM9 data does (docs/maw/MM9_SUPPORT.md).
 3. **Models:** every Hesper model in the root must come from an accepted GLB in `assets_source` installed by
    `tools/install_model.py`. Check that the sources exist for every installed model. List any model that has no
    source, and don't copy runtime GLBs back.

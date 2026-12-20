@@ -6,7 +6,7 @@ tags: [coop, regression]
 steps:
   - note:
       text: >-
-        "Map travel" in devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md: one map is active for everyone, so
+        "Map travel" in docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md: one map is active for everyone, so
         a move to another map is everyone's. The local player's move to the Abandoned Temple (d05.blv) waits for
         player 1. Refused, nothing happens. Asked again and accepted, the map changes and player 1 stands beside
         the party there.

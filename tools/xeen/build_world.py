@@ -50,7 +50,7 @@ def run_modules(ctx: xeenlib.BuildContext, skip: list[str], only: str | None = N
         module = importlib.import_module(name)
         if not hasattr(module, 'build'):
             ctx.current_module = ''
-            ctx.warn(f'{name} has no build(ctx) yet (devdocs/xeen/lanes/A2.md, "Generator interface"): skipped')
+            ctx.warn(f'{name} has no build(ctx) yet (docs/xeen/lanes/A2.md, "Generator interface"): skipped')
             continue
         ctx.current_module = name
         module.build(ctx)

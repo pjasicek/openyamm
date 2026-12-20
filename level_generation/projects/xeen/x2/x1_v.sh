@@ -5,7 +5,7 @@ OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the reposi
 set -e
 cd "$OYR"
 O=openyamm-studio/build/oymap
-P=devdocs/xeen/briefs/x1/L4
+P=docs/xeen/briefs/x1/L4
 C=output/studio_cal/x2
 python3 level_generation/projects/xeen/x1/gen.py $P
 $O fmt $P

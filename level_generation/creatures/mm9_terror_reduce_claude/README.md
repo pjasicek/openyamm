@@ -1,6 +1,6 @@
 # MM9 Terror (`mm9_terror`, Amphibious / Desert / Reptilian Terror) reduction: kept (no useful gain), 2026-11-04
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 73 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:terror` (owner terror-reduce-20261104).
 Source: the installed `assets_source/worlds/mm9/models/mm9_terror.glb` (sha256 8324935491f2, identical to
 `../mm9_terror_claude/export/mm9_terror.glb`), copied to `before/`. Nothing exported or installed; `../mm9_terror_claude/` was

@@ -7,7 +7,7 @@
 
 namespace OpenYAMM::Game
 {
-// The MM9 formation builder (devdocs/mm9/MM9_HIRELINGS_PLAN.md phase 10; the accepted design
+// The MM9 formation builder (docs/mm9/MM9_HIRELINGS_PLAN.md phase 10; the accepted design
 // level_generation/ui/mm9_formation_20261106): MM9's grid rules (MM9_HIRELINGS.md section 10.1) over one cell per
 // combatant (Party::formationCells: the members, then the hirelings). Cells 0-8 row by row, 0-2 the front rank.
 

@@ -251,7 +251,7 @@ TEST_CASE("only MM9's friendly actors block the party: MM6-MM8 parties walk thro
 
 TEST_CASE("MM6-MM8 play a map's music once on entering the map; MM9 and Xeen repeat theirs")
 {
-    // The originals played a map's CD track once per map entry (re_mm8/MUSIC.md, GitHub issue 110).
+    // The originals played a map's CD track once per map entry (docs/reverse_engineering/MUSIC.md, GitHub issue 110).
     const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
 
     for (const char *pWorldId : {"mm6", "mm7", "mm8", "mm9", "xeen"})

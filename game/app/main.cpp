@@ -558,7 +558,7 @@ int runGame(int argc, char **argv, OpenYAMM::Engine::LogFile &logFile)
     std::error_code currentPathError;
     config.installedContent.modsRoot = std::filesystem::current_path(currentPathError) / "mods";
 #if !defined(__ANDROID__)
-    // The player's own language packs (devdocs/LOCALIZATION.md), on every asset root.
+    // The player's own language packs (docs/LOCALIZATION.md), on every asset root.
     config.installedContent.userLanguagesRoot = std::filesystem::current_path(currentPathError) / "languages";
 #endif
 
@@ -976,7 +976,7 @@ int runGame(int argc, char **argv, OpenYAMM::Engine::LogFile &logFile)
             return 0;
         }
     }
-    // The language chosen in Settings has voices, sounds or videos not downloaded yet (devdocs/LOCALIZATION.md):
+    // The language chosen in Settings has voices, sounds or videos not downloaded yet (docs/LOCALIZATION.md):
     // the same window downloads them; if the player closes it, the game plays in English this time.
     else if (releaseContent
              && OpenYAMM::Game::languageContentMissing(config.assetRoot, config.installedContent.languageId))

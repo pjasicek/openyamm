@@ -6,7 +6,7 @@
 # rocks broken); another rock's "Rock dust."; the nest (event 12: glass_found 113302, Caleb's glass
 # 12352; again its else text) and the hoard; down by the rock steps to the mouth (event 11) and out. Overland to D3:
 # Caleb (done 113303: 5,000 XP per member, 2,000 gold, a T4 item, the glass taken), and again.
-# Routes: devdocs/xeen/briefs/d3/L4/playtest.yml (Caleb's stall), briefs/d4/L4/playtest.yml (the cave mouth),
+# Routes: docs/xeen/briefs/d3/L4/playtest.yml (Caleb's stall), briefs/d4/L4/playtest.yml (the cave mouth),
 # briefs/dd23/L4/playtest.yml (the walk). Quest logic: source/quests/q-d15.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d15_calebs_glass.yml --scenario-no-color
 id: xeen.side_quests.q-d15

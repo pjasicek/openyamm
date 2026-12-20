@@ -12,7 +12,7 @@
 
 namespace OpenYAMM::Studio
 {
-// Named mods and sharing (devdocs/map_studio/S6_PLAN.md item M), the studio's side. A mod is a folder:
+// Named mods and sharing (docs/map_studio/S6_PLAN.md item M), the studio's side. A mod is a folder:
 //
 //   <mod>/mod.yml        the manifest (schema/mod.schema.json): id, name, version, author, worlds, the maps it brings
 //                        or overlays, the table rows it adds, the map numbers it uses
@@ -26,7 +26,7 @@ namespace OpenYAMM::Studio
 // installed mods' rows, so two mods that add map rows do not clash; a record of what is installed
 // (`<mods>/studio_mods.yml`, with a copy of each mod in `<mods>/studio_mods/<id>/`) lets a mod be switched off and on
 // again (its files taken out, the tables composed anew). `named` installs write `<mods>/<id>/` and `<mods>/enabled.yml`,
-// the layout of the game's named mods (devdocs/NAMED_MODS.md): the game composes their table rows itself.
+// the layout of the game's named mods (docs/NAMED_MODS.md): the game composes their table rows itself.
 
 struct ModPackRequest
 {
@@ -187,7 +187,7 @@ struct ModCheckReport
     std::vector<std::string> problems;
     std::vector<std::string> warnings;
     // Advice that never refuses: art left uncooked (a GLB's PNG textures, a portrait set without its face atlas), each
-    // with its size, its GPU memory and the cook command (devdocs/modding/TEXTURES_AND_PROPS.md "Cooking").
+    // with its size, its GPU memory and the cook command (docs/modding/TEXTURES_AND_PROPS.md "Cooking").
     std::vector<std::string> notes;
     std::vector<ModCheckContribution> contributions;
     // The numbers it owns: "<domain> <begin>-<end>" for each idRanges entry, then "<domain> records <id>, <id>..." for
@@ -197,7 +197,7 @@ struct ModCheckReport
     std::vector<std::string> conflicts;
     std::vector<ModCheckMap> maps;
     // Under the MAW ruleset: each of its items and new maps, "item <id> <name>: MAW: explicit" or "...: MAW: derived
-    // from <item or map>" (Game::ContentModMaw.h; devdocs/modding/RULESETS_MAW.md).
+    // from <item or map>" (Game::ContentModMaw.h; docs/modding/RULESETS_MAW.md).
     std::vector<std::string> maw;
     // Its translations (languages/<language>/text/mod.po).
     std::vector<std::string> languages;
@@ -350,8 +350,8 @@ struct ModIdsResult
 bool addModIdRanges(const ModIdsRequest &request, ModIdsResult &result, std::string &errorMessage);
 
 // `oymap mod new <id> --world <w> [--dir <folder>]`: a modder's own mod repository, laid out as
-// devdocs/modding/README.md describes ("The two repositories"):
-//   AGENTS.md, CLAUDE.md   point an agent at the core's devdocs/modding/README.md
+// docs/modding/README.md describes ("The two repositories"):
+//   AGENTS.md, CLAUDE.md   point an agent at the core's docs/modding/README.md
 //   README.md, .gitignore  (output/ and dist/ ignored)
 //   .gitattributes         every file under mods/ kept byte for byte (`-text`): a save's fingerprint of a mod is over
 //                          its files' bytes, which a line-ending conversion at checkout would change

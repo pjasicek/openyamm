@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Xeen texture budget (devdocs/xeen/ROADMAP.md section 5.2): each installed map against its class's cap, the
+"""The Xeen texture budget (docs/xeen/ROADMAP.md section 5.2): each installed map against its class's cap, the
 new textures per map and per kit, and the world's new textures against 450.
 
   tools/xeen/texture_budget.py [--root <asset root>] [--map <key or stem> ...]
@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "util"))
+sys.path.insert(0, str(ROOT / "tools/mm_export"))
 import map_export  # noqa: E402
 
 # Distinct face textures per map, and new textures per map (beyond its kit for outdoor maps).

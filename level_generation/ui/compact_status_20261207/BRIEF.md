@@ -43,7 +43,7 @@ Regeneration, Hammerhands, Pain Reflection, Fire Aura, Vampiric Weapon, Mistform
 Heroism, Shield, Stoneskin, Water Breathing, seven temporary stat boosts (Might ... Luck) and six resistances. Today a
 member with any of them gets one blue-white star at the lower right of the portrait oval; hovering it lists them.
 
-**The party frame** (approved design, see `devdocs/agents/UI_DESIGN_BASELINE.md`): one centred Carved Obsidian frame
+**The party frame** (approved design, see `docs/agents/UI_DESIGN_BASELINE.md`): one centred Carved Obsidian frame
 sized to the party (1 to 5 members), flush with the bottom. Each portrait is an oval with the HP arc on the left
 (green / yellow / red) and the mana arc on the right, a selection diamond on top, the recovery/aggro gem at the lower
 left and the personal-buff star at the lower right. The end ornaments carry the scroll (left) and potion (right)

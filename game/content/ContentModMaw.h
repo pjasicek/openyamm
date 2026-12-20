@@ -14,7 +14,7 @@ namespace OpenYAMM::Game
 {
 struct ContentModManifest;
 
-// A content mod's items and maps under the MAW ruleset (devdocs/modding/RULESETS_MAW.md, devdocs/NAMED_MODS.md
+// A content mod's items and maps under the MAW ruleset (docs/modding/RULESETS_MAW.md, docs/NAMED_MODS.md
 // "Rulesets (MAW)"). MAW keeps data of its own per item (a base: rung, dice, armour; or an artifact's budget) and per
 // map (a level band). A mod gives them in its bindings maw_items (rulesets/maw/items.yml, a world's item_bases.yml
 // format) and maw_balance (rulesets/maw/balance.yml, a world's balance.yml format), for its own items, maps and

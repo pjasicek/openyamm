@@ -15,7 +15,7 @@ import math
 import yaml
 R = _REPO_ROOT
 M = 'xeen_d4.odm'
-ids = yaml.safe_load(open(f'{R}/devdocs/xeen/briefs/d4/L4/ids.lock.yml'))
+ids = yaml.safe_load(open(f'{R}/docs/xeen/briefs/d4/L4/ids.lock.yml'))
 scene = yaml.load(open(f'{R}/output/studio_cal/d4/build/xeen_d4.scene.yml'), Loader=yaml.CSafeLoader)
 OCTO = [(i, a) for i, a in enumerate(scene['initial_state']['actors']) if a.get('monster_id') in (11470, 11471)]
 assert len(OCTO) == 5 and all(a.get('leash_radius') for _, a in OCTO), 'five leashed octopods expected'
@@ -109,7 +109,7 @@ steps += [{'note': "The Head Witch slain (113447): the load event q-d22.coven_go
           {'play_lua': {'source': 'click(%d); wait(0.5); close()' % ev['evt:thing:circle_chest']}}]
 doc = {'id': 'xeen.d4.l4.hostility', 'title': "D4 Lakeside and Blackfang: the coven by Q-D22, the octopods in the lake",
        'world': 'xeen', 'mode': 'faithful', 'steps': steps}
-with open(f'{R}/devdocs/xeen/briefs/d4/L4/playtest_hostility.yml', 'w') as f:
+with open(f'{R}/docs/xeen/briefs/d4/L4/playtest_hostility.yml', 'w') as f:
     f.write('# Hostility check of D4 (written by output/studio_cal/d4/tools/gen_hostility_d4.py).\n')
     yaml.safe_dump(doc, f, sort_keys=False, width=120)
 print('wrote playtest_hostility.yml', len(steps))

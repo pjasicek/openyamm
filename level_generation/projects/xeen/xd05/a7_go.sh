@@ -2,7 +2,7 @@
 # Lane A7: regenerate, fmt, validate, build against assets_dev (studio merge point 3 reads the Xeen world's rows),
 # install into assets_dev (map files only), audit --reach --solve, dressing check, fmt --check.
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
-R=$OYR; O=$R/openyamm-studio/build-xeen/oymap; L=$R/devdocs/xeen/briefs/xd05/L4
+R=$OYR; O=$R/openyamm-studio/build-xeen/oymap; L=$R/docs/xeen/briefs/xd05/L4
 X=$R/output/studio_cal/xd05; cd $R
 python3 $OYR/level_generation/projects/xeen/xd05/history/tools/gen.py >/dev/null && $O fmt $L >/dev/null
 $O validate $L --assets assets_dev || exit 1

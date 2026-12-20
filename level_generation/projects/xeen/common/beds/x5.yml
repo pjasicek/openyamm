@@ -1,4 +1,4 @@
-# AU's outdoor bed for X5 (devdocs/xeen/AUDIO.md "Outdoor beds", session 3), read by the map's gen.py.
+# AU's outdoor bed for X5 (docs/xeen/AUDIO.md "Outdoor beds", session 3), read by the map's gen.py.
 # Session 13: AU's D-48 regeneration (pan: false on beds), from level_generation/sounds/xeen_20261120/review/beds/x5.yml.
 # Session 26: AU's session 5 night lines (bed_pocket_night_*), the file as review/beds/x5.yml.
 sounds:

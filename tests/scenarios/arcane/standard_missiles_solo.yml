@@ -1,4 +1,4 @@
-# Arcane Missiles in a solo run (ArcaneSpellRules.h, devdocs/solo_action/README.md): the hero channels the volley,
+# Arcane Missiles in a solo run (ArcaneSpellRules.h, docs/solo_action/README.md): the hero channels the volley,
 # paying each missile's 5 spell points as it leaves, with no recovery while it lasts. A Grandmaster volley of skill 10
 # (7 missiles, one every 0.3 s) at a Minotaur Battleleader held 1000 east: with 12 spell points left after the first
 # (paid at the cast), two more leave (12 - 5 - 5 = 2) and the channel ends for want of points, recovering 30 ticks

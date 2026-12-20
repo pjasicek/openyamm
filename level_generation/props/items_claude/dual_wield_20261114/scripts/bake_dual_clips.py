@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bake the dual-wield clips into a first-person arms GLB (devdocs/solo_action/WEAPONS.md "Dual wielding").
+"""Bake the dual-wield clips into a first-person arms GLB (docs/solo_action/WEAPONS.md "Dual wielding").
 
     bake_dual_clips.py <in.glb> <in.textkeys.json> <out.glb> <out.textkeys.json>
 

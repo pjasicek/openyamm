@@ -1,4 +1,4 @@
-# MAW's stacking rule (pets.yml extra_summoner_share 0.4, calibration v2: devdocs/maw/solo_sim/SUMMONER_RESULTS.md):
+# MAW's stacking rule (pets.yml extra_summoner_share 0.4, calibration v2: docs/maw/solo_sim/SUMMONER_RESULTS.md):
 # in a party of n members who know Summoning each one's pets keep (1 + (n - 1) x 0.4) / n of their HP and damage, so
 # two Summoners keep 0.7 each. The same Beast has 278 HP beside a Knight and 194 beside a second Summoner.
 # Even a Novice with Summoning 1 counts. The report also shows the reduced damage and unchanged armour.

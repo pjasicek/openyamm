@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Afterworld, MM9 rework: MM9's AFTERWORLD.dat as a BLV open to the sky (devdocs/mm9_rework/OUTDOOR_BLV_ALL.md; the shared
+Afterworld, MM9 rework: MM9's AFTERWORLD.dat as a BLV open to the sky (docs/mm9_rework/OUTDOOR_BLV_ALL.md; the shared
 part is ../mm9r_common/outdoor_blv.py, template Sturmford). Installs into output/mm9_rework/isleofashes_blv_root,
 with afterworld.cinematics.yml (SixFires.inc :Guilt: regionlua.py scenes; README "Cinematics").
 

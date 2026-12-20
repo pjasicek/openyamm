@@ -1,10 +1,10 @@
-# MAW in the World of Xeen: the single source of every Xeen number MAW uses (devdocs/maw/XEEN_SUPPORT.md).
+# MAW in the World of Xeen: the single source of every Xeen number MAW uses (docs/maw/XEEN_SUPPORT.md).
 # Edit this file, not anything derived from it; run `python3 tools/maw/xeen_balance.py` after each edit (it checks this
 # file against Xeen's map table, monsters and quest bits and writes item_bases.yml and new_game_continents.yml beside
 # it) and add a changelog line. Testers quote the version.
 #
 # maps: every Xeen map (worlds/xeen/data_tables/map_stats.txt), by file name, in route order (the Standard party level
-# of devdocs/xeen/MAPS.md and source/maps.yml). The fields are MM9's (worlds/mm9/balance.yml):
+# of docs/xeen/MAPS.md and source/maps.yml). The fields are MM9's (worlds/mm9/balance.yml):
 #   band             MAW's low/mid/high B levels: the 1st/2nd/3rd native family (the map's encounter pictures, sorted
 #                    by B level) is pinned to them, other families pulled halfway into [low, high]
 #   horizontal_starter, madness_start, madness_level    as data/map_levels.yml's lists

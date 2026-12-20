@@ -1,4 +1,4 @@
-# Q-C1 The Seasons Relay (QUESTS 2.1); T1-C moved to Q-C10 (D-1, 2026-11-20). Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md.
+# Q-C1 The Seasons Relay (QUESTS 2.1); T1-C moved to Q-C10 (D-1, 2026-11-20). Owner: A3. Format: docs/xeen/formats/QUESTS_FORMAT.md.
 # The relay starts with Summer on X6 (Stumpy's "Visit the Druid of Summer first"), then Autumn (X4), Winter (X5) and
 # Spring (X1). Act III's quest by the orchestrator's decision (2026-11-20). The druids are A4's: Summer 4601 (X6),
 # Autumn 4321 (X4), Winter 4529 (X5), Spring 4048 (X1). Xeen.renewAges() (xeen_common.lua) sets every member's magical

@@ -2,9 +2,9 @@
 
 One C++ core for maps, built natively and to WebAssembly, with a command line (`oymap`) in front of it and a small
 Node host (`host/`) that serves it to agents as an MCP server. The browser editor comes in a later milestone. Design
-and plan: [devdocs/map_studio](../devdocs/map_studio/README.md); what exists today:
-[S0](../devdocs/map_studio/S0.md), [S1](../devdocs/map_studio/S1.md), [S2](../devdocs/map_studio/S2.md),
-[S3](../devdocs/map_studio/S3.md).
+and plan: [docs/map_studio](../docs/map_studio/README.md); what exists today:
+[S0](../docs/map_studio/S0.md), [S1](../docs/map_studio/S1.md), [S2](../docs/map_studio/S2.md),
+[S3](../docs/map_studio/S3.md).
 
 The studio has its own build tree and never touches the game's `build/`. It links the shared core
 ([`../core`](../core/CMakeLists.txt): the game and engine sources it shares with the game, and the indoor compiler and
@@ -157,11 +157,11 @@ there). `oymap build` makes a classic ODM with its scene and script:
   [x, y] in cells, each at `height` over the ground, written as the scene's `patrol`). Any structure may say
   `translucent: true` (Xeen merge point 23, D5's Barrier curtain): its faces draw see-through, blended by their
   texture's own alpha and sorted back to front, and stay solid; the build lists them in the scene's
-  `bmodel_faces.translucent_faces` (devdocs/INDOOR_TRANSLUCENT_FACES.md, "Outdoor BModel faces"). No opacity number
+  `bmodel_faces.translucent_faces` (docs/INDOOR_TRANSLUCENT_FACES.md, "Outdoor BModel faces"). No opacity number
   outdoors: give the texture a graded alpha. Kore W-9: a structure built of faces (not a decoration or a building)
   may say `destructible: {hp, material (stone, wood, glass, metal), sound, effect_scale, damage, trigger_only, title
   (default: the structure's), description, thin, on_destroyed, on_damaged}`: the scene's outdoor destructible
-  (devdocs/INDOOR_DESTRUCTIBLES.md, "Outdoor maps"), bound to every model named after the structure, its faces
+  (docs/INDOOR_DESTRUCTIBLES.md, "Outdoor maps"), bound to every model named after the structure, its faces
   carrying a number of their own (`cog:<id>`), its own number in ids.lock.yml `destructibles`
   (`destructible:<id>`); effects `{destroy: id}`, `{breakable: id}`, `{unbreakable: id}`, condition `{destroyed:
   id}`. `thin` (a pane, a hedge panel) casts no baked shadow; otherwise the outdoor bake keeps its shade on the land
@@ -595,13 +595,13 @@ since is not taken: remove the mount's table to start afresh. `--root <scratch a
 `cp -al assets_dev output/my_root`) still works for tools that take an asset root and nothing else.
 
 A world that declares its own map ids (`world.yml` `idRanges.maps`, as Xeen does) owns its maps' table rows: its
-generator writes them and the game reads them through `tableContributions` (`devdocs/xeen/lanes/TABLES.md`). `oymap
+generator writes them and the game reads them through `tableContributions` (`docs/xeen/lanes/TABLES.md`). `oymap
 install <project> --root <root>` then copies only the map's files into `worlds/<world>/` (map, scene, script,
 `.studio.yml`, cinematics, ground files) and writes no `map_stats`, travel, bolster or sky row; such a world's maps may
 install straight into `assets_dev` (`--root assets_dev`), since every file lands in the world's own folder. `--mount <folder> --assets <root>` writes no engine tables into the mount either (the root's world.yml decides).
 
 `oymap audit` checks that light fixtures hang where they belong (`lights.*`; `core/Audit.h` `auditLightFixtures`,
-numbers in `devdocs/xeen/formats/LIGHTS.md`) on Xeen's indoor maps, and on any other indoor map with `--lights`
+numbers in `docs/xeen/formats/LIGHTS.md`) on Xeen's indoor maps, and on any other indoor map with `--lights`
 (`--lights-measure` adds each fixture's numbers). A fixture's mount comes from `engine/models/light_fixtures.yml` (and a
 world's `models/light_fixtures.yml`), else its model binding (`swing`: hung, `mount: wall`: on a wall), else its row's
 hint: a hung lamp's top reaches the ceiling and its foot stays clear of the floor and of openings; a wall fixture has
@@ -610,7 +610,7 @@ on the floor or on a decoration; no fixture, map light or decoration light lies 
 findings are the calibration (`output/xeen_a1/lights_mm678.txt`).
 
 `oymap audit` checks door leaves and their pictures (`doors.tiled`, `doors.half_wing`, `doors.wing_unmirrored`;
-`core/Audit.h` `auditDoorTextures`, numbers in `devdocs/xeen/formats/DOORS.md`) on every Xeen map, indoor and outdoor,
+`core/Audit.h` `auditDoorTextures`, numbers in `docs/xeen/formats/DOORS.md`) on every Xeen map, indoor and outdoor,
 and on any other map with `--doors` (`--doors-measure` adds each leaf's numbers): a door picture shown more than once
 across its leaf, one wing of a double door on a single wide leaf, a pair of leaves showing one wing the same way round;
 outdoors also `doors.lone_wing`, `doors.part_picture`, `doors.narrow_pair` and `doors.off_steps` (merge point 41).
@@ -624,7 +624,7 @@ written by `tools/xeen/texture_classes.py`.
 
 `oymap audit` checks that pictures fit their faces (`textures.feature_repeated`, `textures.feature_cut`,
 `textures.trim_tiled`; `textures.storey_stacked` by the texture's `storey_stack`, D-41; warnings
-`textures.tile_seams`, `textures.feature_border`, `textures.family_switch`; `core/Audit.h` `auditTextureFit`, numbers in `devdocs/xeen/formats/TEXTURE_FIT.md`) on every
+`textures.tile_seams`, `textures.feature_border`, `textures.family_switch`; `core/Audit.h` `auditTextureFit`, numbers in `docs/xeen/formats/TEXTURE_FIT.md`) on every
 Xeen map and on any other map with `--textures`: a picture meant once (a window, a sign, a panel) repeated or cut off, a
 band tiled up its face, a texture whose edges do not meet repeated over a large face, a picture whose border is unlike
 the wall it is set into, two unlike wall textures side by side. It judges surfaces: the touching faces of one texture
@@ -633,7 +633,7 @@ neighbouring surfaces. Building parts lay a picture once per bay with `textures.
 h]}` (only in the lowest row unless `upper_walls` names the role); an open part's posts in the `trim` lay it on its end.
 
 `oymap audit` checks the props' dressing (`dressing.door`, `dressing.doorway`, `dressing.walking_line`, `dressing.wall`,
-`dressing.clump`; `core/Audit.h` `auditDressing`, numbers in `devdocs/xeen/formats/DRESSING.md` and decision D-7.1) on
+`dressing.clump`; `core/Audit.h` `auditDressing`, numbers in `docs/xeen/formats/DRESSING.md` and decision D-7.1) on
 Xeen's maps, and on any other map with `--dressing`. A room with `store: true` in rooms.yml is a storeroom (clumps and
 a second row allowed), as is any room with 8 or more containers. What the audit cannot read from a built map, the
 storerooms and the decorations that hang, it takes from the project when given one, and from the installed map's
@@ -676,7 +676,7 @@ project has moved on. Operations: `add` (or `<kind>.add`), `set`, `remove`, `set
 object or a file; a path segment into a list of maps with ids is an id); `oymap edit` without arguments lists the
 collections. `--author user|agent:<name>` and `--label` go into the history entry.
 
-**Three classes of file** (devdocs/map_studio/S5_BROWSER_EDITOR.md 2.4.1, slice S5a1):
+**Three classes of file** (docs/map_studio/S5_BROWSER_EDITOR.md 2.4.1, slice S5a1):
 
 - **Source** (`project.yml`, `plan.yml`, `sketch.yml`, `rooms.yml`, `objects.yml`, `wiring.yml`, `atmosphere.yml`):
   the **source revision** is a 128-bit content hash of these alone (the first 32 hex digits of a SHA-256 over their
@@ -722,7 +722,7 @@ python3 calibration/pins_page.py                          output/studio_review/p
 
 The importer files a pin into the project its studio file names, else into the one project that builds or overlays
 its map (`--project` settles two; without `--project`, projects are searched under `--search`, `OYMAP_PROJECT_ROOTS`
-or `devdocs/map_studio/briefs` and `devdocs/xeen/briefs`: not `output/studio_cal`, whose many scratch copies of each
+or `docs/map_studio/briefs` and `docs/xeen/briefs`: not `output/studio_cal`, whose many scratch copies of each
 project would make every match by name ambiguous). Its picture moves into
 `<project>/.oymap/pins/pictures/` (outside git), the pin file into `<inbox>/imported/`; a pin whose picture has not
 arrived yet waits for the next import. `review/pins.yml` is pins format 1 (`schema/pins.schema.json`): `counter`, and
@@ -804,7 +804,7 @@ and its cinematics (S8a): below, and [examples/s8a_isle_extras](examples/s8a_isl
 
 ## MM9 profiles and extras (S6)
 
-devdocs/map_studio/S6_PLAN.md has the plan and the game changes S6 needed (G1-G5, made in the game since; the
+docs/map_studio/S6_PLAN.md has the plan and the game changes S6 needed (G1-G5, made in the game since; the
 studio writes what they read since S8a, below).
 
 - **Overlay projects that change a scene** (`objects.yml scene`): `oymap import` now names a shipped map's scene things
@@ -813,7 +813,7 @@ studio writes what they read since S8a, below).
   overlay project adds pulsing lights, ambient sounds, spawn points, destructibles (on the base map's face cogs or
   decorations) and water volumes at absolute positions, changes and removes the base map's own (`scene.changes`,
   `scene.removals`), and atmosphere.yml's `open_sky`, `scene_fog`, `daylight`, `terrain`, `mist` and `ambient_floor`
-  (the least room ambient, devdocs/INDOOR_BAKED_LIGHTING.md) replace the base scene's blocks. `oymap build --assets` writes `<stem>_<project id>.scene.yml` (each touched list whole: the game
+  (the least room ambient, docs/INDOOR_BAKED_LIGHTING.md) replace the base scene's blocks. `oymap build --assets` writes `<stem>_<project id>.scene.yml` (each touched list whole: the game
   replaces a list with an overlay's), checked with the game's overlay reader over the base scene, and new things'
   numbers in ids.lock.yml (lights from 49001, sounds and destructibles from 60001); install copies it beside the map
   (and takes away one the project no longer makes). `view.overlay` (and the drawer's **Overlay** tab, MCP `map_view`)
@@ -827,7 +827,7 @@ studio writes what they read since S8a, below).
   id) that the break or the event makes untouchable. Before, the hull stayed solid where nothing was drawn (Hesper
   D09: the eggs hidden with a crumbled perch held the party in the air).
 - **Translucent surfaces** (any surface's `translucent`: an opacity, or `{opacity, tint, two_sided}`): the faces laid
-  with it go into the scene's `translucent_faces` (devdocs/INDOOR_TRANSLUCENT_FACES.md), drawn blended over what lies
+  with it go into the scene's `translucent_faces` (docs/INDOOR_TRANSLUCENT_FACES.md), drawn blended over what lies
   behind and still solid (they collide and block sight, missiles and clicks). A paper screen that breaks (XD-22,
   D-25): a door in an opening between two rooms, with no event, `surface: {texture: ..., translucent: 0.6}`, and a
   destructible `of` it; the opening's portal lets the rooms behind draw, and breaking the leaf opens the way. The
@@ -860,7 +860,7 @@ studio writes what they read since S8a, below).
   not run it again; `once: true` for one time only). Xeen's mirages (XD-10, D-4): `{preset: door, source:
   door:mirage, action: open, touch: true, text: ...}` instead of a plate before the wall. The build gives the faces the
   touch bit beside the click bit and writes the scene's `party_movement: {touch_faces: run}`, without which the game
-  runs no touch face (devdocs/INDOOR_OPEN_SKY.md "Party movement").
+  runs no touch face (docs/INDOOR_OPEN_SKY.md "Party movement").
 - **Arenas** (objects.yml `arena`, XD-20; MM7's 7d05 keeps the same in a hand-made `7d05_1.scene.yml`): `{monsters:
   [11010, 11699], party: {room, at, facing}, marks: [{room, at}, ...], ring: {room, at, radius, count}}`. The build
   writes the scene's `arena` block (`marks` and the ring's marks, at least 20, each on the highest floor at its place
@@ -874,7 +874,7 @@ studio writes what they read since S8a, below).
   `height` over the ground, default 64; radii in game units; `wait`, `loop`, `day_only`, `night_only`, `on: false`
   for a sound a script switches on by `AmbientSound<number>`; `pan: false` for one heard centred, as objects.yml's and
   an overlay's sounds take it too, D-48). The game plays them as indoors
-  (devdocs/AMBIENT_SOUNDS.md).
+  (docs/AMBIENT_SOUNDS.md).
 - **Damage hooks** (XD-19, DD-16): a wiring event with `trigger: monster_damage` (no `source`; `monsters: [<monster
   ids>]` and/or `actors: [<placed monster ids>]` to act on those only) is the map's MonsterDamage hook, registered on load (`RegisterMonsterDamageHook`)
   and run before each hit on a monster lands; `{set_damage: 0}` makes the hit do nothing, and a `lua` effect reads the
@@ -948,7 +948,7 @@ studio writes what they read since S8a, below).
   merged` writes the loose mods folder (the game mounts it in front of every named mod) and composes each table from
   the asset root's and every installed mod's rows; `disable` takes a mod's files out and composes the tables again,
   `enable` puts them back; `--layout named` writes `mods/<id>/` and adds the mod to `mods/enabled.yml`: the game's
-  named mods ([devdocs/NAMED_MODS.md](../devdocs/NAMED_MODS.md)), mounted at its next start in the list's order, with
+  named mods ([docs/NAMED_MODS.md](../docs/NAMED_MODS.md)), mounted at its next start in the list's order, with
   their table rows composed by the game; `mods disable|enable <id>` in the game's console switches one for the next
   start.
 - **The MCP App viewer**: the resource `ui://openyamm/viewer` (`host/src/viewer.html`) and the tool `map_view` that
@@ -984,7 +984,7 @@ S6's second run:
   a light, a sound or a spawn point by a click, move the project's own (`web/src/model/overlayEdit.ts`).
 - `node web/scripts/s6b_shots.mjs [--bake]` takes these pictures (output/studio_s6b/shots/).
 
-S8a (the game's G1, G2, G5 written by overlay projects; devdocs/map_studio/S8_PLAN.md):
+S8a (the game's G1, G2, G5 written by overlay projects; docs/map_studio/S8_PLAN.md):
 
 - **Ladders in an overlay** (`objects.yml scene.ladders`: `position` [x, y, z] of the foot, `facing`, `height`,
   `top_at` for a leaning one, `width`, `reach`, `exit`, `grab_at_top`, `grab_in_air`, as a new map's ladders say them;
@@ -1019,7 +1019,7 @@ S8a (the game's G1, G2, G5 written by overlay projects; devdocs/map_studio/S8_PL
 ## Ground for open-air maps (S8b)
 
 An indoor map open to the sky can have its ground drawn as an outdoor map's terrain: blended library materials
-instead of its textures (devdocs/INDOOR_OPEN_SKY.md "Terrain"), as MM9's regions are. atmosphere.yml `ground`
+instead of its textures (docs/INDOOR_OPEN_SKY.md "Terrain"), as MM9's regions are. atmosphere.yml `ground`
 (opt-in; new indoor maps only, not with `terrain`, which names files made elsewhere):
 
 ```yaml
@@ -1059,7 +1059,7 @@ ground:
 
 ## S8g: what the Xeen map agents found (2026-11-16)
 
-Defects and words from the Act II maps (devdocs/xeen/ACT2_BUILD.md; each map's NOTES.md). Unit cases in
+Defects and words from the Act II maps (docs/xeen/ACT2_BUILD.md; each map's NOTES.md). Unit cases in
 `tests/S8gTests.cpp` and `tests/OutdoorTests.cpp`.
 
 - **East-west travel** (`core/OutdoorInstall`): the arrival word is the game's (east arrival `left`, west arrival
@@ -1100,7 +1100,7 @@ Defects and words from the Act II maps (devdocs/xeen/ACT2_BUILD.md; each map's N
 
 ## Xeen feedback words (merge point 40, 2026-11-22)
 
-From the user's play feedback of 2026-11-21 (`devdocs/xeen/reviews/USER_FEEDBACK_20261121.md`). Unit cases in
+From the user's play feedback of 2026-11-21 (`docs/xeen/reviews/USER_FEEDBACK_20261121.md`). Unit cases in
 `tests/OutdoorTests.cpp` and `tests/CoreTests.cpp` ("F16: ...").
 
 - **The entrance window into a dungeon (F16)** (`readMoveScreen`, core/Project): every way into a .blv (an outdoor
@@ -1147,7 +1147,7 @@ From the user's play feedback of 2026-11-21 (`devdocs/xeen/reviews/USER_FEEDBACK
 
 ## Xeen feedback words (merge point 41, 2026-11-22)
 
-From the user's play feedback of 2026-11-21 (`devdocs/xeen/reviews/USER_FEEDBACK_20261121.md`, F6/F3 and F2/F8).
+From the user's play feedback of 2026-11-21 (`docs/xeen/reviews/USER_FEEDBACK_20261121.md`, F6/F3 and F2/F8).
 Unit cases in `tests/OutdoorTests.cpp` ("chests outdoors", "the ground things stand on") and `tests/CoreTests.cpp`.
 
 - **Outdoor chests are the shipped chest (F6-R1)**: a sketch structure `kind: chest` is built of a chest kind's faces

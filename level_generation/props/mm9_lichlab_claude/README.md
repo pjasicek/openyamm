@@ -14,7 +14,7 @@ images: every model is MM9's own mesh with its skin x4 (Real-ESRGAN).
 - **Reused, not rebuilt** (same ABC and skin): Anskram's `chair`, `crate`, `barrel`, `chest1`, `scroll`; the isle's
   `cookpot` (its flames and light 160 are MM9's `Fire0` under the kitchen pot); the Temple of Honk's `bookflat`,
   `chairdesk03`, `desk03`, `table02`.
-- The MM9 world's decoration contribution (`devdocs/WORLD_DECORATION_CONTRIBUTIONS.md`): rows **2075-2119** in
+- The MM9 world's decoration contribution (`docs/WORLD_DECORATION_CONTRIBUTIONS.md`): rows **2075-2119** in
   `assets_dev/worlds/mm9/data_tables/decoration_data.txt`, sprites 24875-24919, bindings in
   `worlds/mm9/models/indoor_decorations.yml` (including the indoor binding of the isle's `mm9_cookpot`, which only had
   an outdoor one, and `mm9_gatefire_unlit`: Anskram's gate fire flames without its light, for the cage fires).

@@ -3,7 +3,7 @@
 # 80, monster 11640) are killed in the game where they swim (the party placed on the lake beside each,
 # PLAYBOOK.md §2; immortal, clear_hostiles kills through the normal damage path); X2's timer (event 186) sees the group
 # dead and sets lake_beasts_slain. Medin pays; his boat then rows the party to the island and back.
-# Quest logic: source/quests/q-c13.yml; X2 events: devdocs/xeen/briefs/x2/L4/sketch.yml.
+# Quest logic: source/quests/q-c13.yml; X2 events: docs/xeen/briefs/x2/L4/sketch.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-c13_lake_beasts.yml --scenario-no-color
 id: xeen.side_quests.q-c13
 title: "Xeen Q-C13: Lake Darzog's three dragons dead for Medin"

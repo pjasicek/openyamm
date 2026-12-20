@@ -246,7 +246,7 @@ fins are thin by construction.
 
 ## Binding: a swimmer (2026-11-04)
 
-The engine swims since 2026-11-02 (`devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`) and the rows' Fly cell is `S`
+The engine swims since 2026-11-02 (`docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`) and the rows' Fly cell is `S`
 (`generate_mm9_monster_tables.py` SWIMMER_SOURCES): a Sea Monster that starts in a scene water volume flies in it,
 bound to it (its body box's centre kept between bed and surface); out of water it would walk.
 

@@ -1,6 +1,6 @@
 # MM9 Green Man (`mm9_greenman`, row 266) reduction: candidate b r60 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (relaxed keep set,
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (relaxed keep set,
 face exact; prio-3 unique reduced after the user's "do all", 2026-11-05), ledger row 39 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md).
 Lease `mm9reduce:greenman` (owner greenman-reduce-20261105); the creature's own `mm9:greenman` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_greenman.glb` (sha256 72e57b0e741c, identical to `../mm9_greenman_claude/export/mm9_gm.glb`),

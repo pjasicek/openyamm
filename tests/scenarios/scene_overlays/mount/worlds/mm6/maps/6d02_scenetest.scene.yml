@@ -1,6 +1,6 @@
 # Test overlay (tests/scenarios/scene_overlays/): one actor (immobile, so the scenarios find it where it was put)
 # and one floor item added to the Abandoned Temple, after
-# the map's own (devdocs/SAVED_MAP_STATE_IDENTITY.md: the map's layout identity counts them). Mounted only by the
+# the map's own (docs/SAVED_MAP_STATE_IDENTITY.md: the map's layout identity counts them). Mounted only by the
 # scene_overlays scenarios through --extra-mount; never installed into assets_dev.
 format_version: 1
 kind: indoor_scene_overlay

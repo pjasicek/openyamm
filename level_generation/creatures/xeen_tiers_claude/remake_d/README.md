@@ -1,6 +1,6 @@
 # Xeen model remake, part D: D-243's zero-credit work (agent `xr-rebind-d`, 2026-12-01)
 
-The zero-credit parts of [D-243](../../../../devdocs/xeen/reviews/D243_DECISION.md) under the run's
+The zero-credit parts of [D-243](../../../../docs/xeen/reviews/D243_DECISION.md) under the run's
 [brief](../../xeen_model_audit_20261130/REMAKE_BRIEF.md). Every body is an installed model with new
 `KHR_materials_variants` skins. **Meshy credits: 0.**
 
@@ -120,7 +120,7 @@ draws every placed actor at its old collision height, and it undoes the rebinds'
 | Water Dragon 11640 | 352 | X2: 3 at 487 | 352 | 487 |
 | Warren Ice Troll 11692 | 200 | DD-11C: 4 at 160 | 200 | 160 |
 
-D-244 (2026-12-01, `devdocs/xeen/reviews/D244_DECISION.md`) adds four held edits. A row placed on several maps
+D-244 (2026-12-01, `docs/xeen/reviews/D244_DECISION.md`) adds four held edits. A row placed on several maps
 goes in on all of them in one pass:
 
 | Held edit | Row | Maps (one pass) |

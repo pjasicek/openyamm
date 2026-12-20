@@ -3,7 +3,7 @@
 # Astra in her house (house 4618, a residence of one: the door opens her talk): Xenoc and Morgana (her story, asked),
 # We will help (started, autonote 4540); asked again, her nag. The quarter's Guild of Night is still sealed. The guild
 # gate (D3 event 124): its line ends "Enter?", Yes: DD-19 at the gate's inside (0, 384, 0), the arrival window. DD-19
-# walked by A8's playtest (devdocs/xeen/briefs/dd19/L4/playtest.yml): the Mirage Guild's doors, the hall of illusions,
+# walked by A8's playtest (docs/xeen/briefs/dd19/L4/playtest.yml): the Mirage Guild's doors, the hall of illusions,
 # up the Mirage stair to the gallery, the mirror ("a door in it"), through the mirage: Xenoc (actor 49, immobile) falls
 # ("Xenoc falls", xenoc_slain); the bolt and over the covered bridge; the ward ("two lamps"), the scrying room's lamp
 # (Yes: "thins"), down the HQ stair, the robing room's lamp (Yes: "goes out", the ward sinks); up into the sanctum:
@@ -12,8 +12,8 @@
 # (DD-19 event 23, OK) to D3. Astra: Xenoc and Morgana (done, autonote 4541, 10,000 each, no gold; nobody walks unseen,
 # so nobody rises, classes kept); again, her thanks; her later topic The guilds' word (T2-LATER) is not offered with
 # nobody eligible. The quarter's Guild of Night opens its house screen. Saved at Astra's door (the table, 97).
-# Quest logic: source/quests/q-d14.yml, t2-later.yml. Routes: devdocs/xeen/briefs/d3/L4/playtest.yml (Astra's door,
-# the gate, the quarter's houses), devdocs/xeen/briefs/dd19/L4/playtest.yml (the walk); A3-side's
+# Quest logic: source/quests/q-d14.yml, t2-later.yml. Routes: docs/xeen/briefs/d3/L4/playtest.yml (Astra's door,
+# the gate, the quarter's houses), docs/xeen/briefs/dd19/L4/playtest.yml (the walk); A3-side's
 # tests/scenarios/xeen/side_quests/q-d14_wizard_quarter.yml plays the same route from a new game with a Rogue.
 #   python3 tests/playthrough/xeen/promotions/run.py 95
 id: xeen.promotions.95_wizard_quarter

@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-// MM9 hirelings' dialogue services, passives, wages and story companions (devdocs/mm9/MM9_HIRELINGS_PLAN.md phases
+// MM9 hirelings' dialogue services, passives, wages and story companions (docs/mm9/MM9_HIRELINGS_PLAN.md phases
 // 7-8), on the MM9 world's real hireling table.
 namespace
 {

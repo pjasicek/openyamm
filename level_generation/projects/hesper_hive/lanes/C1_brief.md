@@ -5,7 +5,7 @@ Read first, fully: `level_generation/projects/hesper_hive/PLAN.md` (§4 quality 
 AGENTS.md and CLAUDE.md creature rules, then `level_generation/creatures/CLAUDE_HUMANOID_NPC_PLAYBOOK.md` (fully, incl.
 quick start and the arm and hand gate), `CLAUDE_CREATURE_TEXTURES.md` (region masks + ramps, emission section),
 `claude_shared/TEXTURE_QUALITY_PASS.md` §0, `LOD_PLAYBOOK.md` (far LODs from `lod_repair_claude/`),
-`.agents/skills/creature-to-3d/SKILL.md` (+ references/full-production.md), `anim_library/README.md`,
+`.agents/skills/creature-to-3d/SKILL.md` (+ references/full-production.md), `level_generation/creatures/ANIM_LIBRARY.md`,
 `tools/CREATURE_REVIEW.md`, `engine/render/MODEL_RENDERING.md` (attachments, sockets, events, emission).
 Reference projects: `mm6_gob2_claude/` (rig-first gated route on a non-human body, humanoid-set clips; copy its
 `scripts/` and adapt), `mm6_bar1_claude/`, `mm6_natm_claude/`, `mm6_wdm_claude/` (winged demon: wing bones, flap),

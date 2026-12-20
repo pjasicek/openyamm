@@ -2,7 +2,7 @@
 """
 Wizard's Lab, MM9 rework: MM9's WIZARDSLAB.dat as a native BLV open to the sky, on the shared dungeon converter
 (../mm9r_common/dungeon) and its city extension (../mm9r_common/city, ../mm9r_common/CITY_PLAYBOOK.md), as the user
-chose for it (2026-11-04, devdocs/mm9_rework/REGIONS_FINISH.md step 3: "built like the cities").
+chose for it (2026-11-04, docs/mm9_rework/REGIONS_FINISH.md step 3: "built like the cities").
 
     python3 level_generation/projects/mm9r_wizardslab/convert.py --plan     # rooms only: work/rooms*.png
     python3 level_generation/projects/mm9r_wizardslab/convert.py            # build, compile, install (review root)

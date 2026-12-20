@@ -57,8 +57,8 @@ Lane files outside the project: `output/hesper_hive/TY/` (bin/, logs/, runs/, pr
   d05/gen.py, d07/gen.py (Heart, ledge text), d10/gen.py (BT carried it). D13 none.
 - Tests: unit (EnergyShield ward links and ripple, IndoorDestructible ward_link parse, PathMap D07 stair, crosshair
   rule, effect count 260), scenario `tests/ty_ward_bosses.yml`.
-- Docs: devdocs/ENERGY_SHIELDS_AND_RELATIONS.md ("Ward links", "Invulnerable bosses ripple"),
-  devdocs/INDOOR_DESTRUCTIBLES.md ("Inspect and ward sources", "Aiming").
+- Docs: docs/ENERGY_SHIELDS_AND_RELATIONS.md ("Ward links", "Invulnerable bosses ripple"),
+  docs/INDOOR_DESTRUCTIBLES.md ("Inspect and ward sources", "Aiming").
 
 ## Checks
 

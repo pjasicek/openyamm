@@ -51,7 +51,7 @@ orchestrator session finished items 1-8 of `HANDOFF.md` §3, which this report c
 ## What waits on the engine or the layer
 
 - **Engine colour overlay** (`ORCHESTRATOR.md` §4.5, out of scope): the infected peasants and the zombie tint.
-- **The Rise of Baa layer (H3 in `devdocs/hotn/`)** owns everything in `assets_dev`: the monster rows, their bindings
+- **The Rise of Baa layer (H3 in `docs/hotn/`)** owns everything in `assets_dev`: the monster rows, their bindings
   and the sound table. To bind the rows:
   - Copy each family's block from `bindings_draft.yml` into the layer's own `actors.yml`. GameDataLoader reads each
     layer's `actors.yml`, as the Summoner layer already does.

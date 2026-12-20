@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MM9's sprite surfaces that are no liquid, animated and translucent as MM9 draws them (devdocs/mm9_rework/
+MM9's sprite surfaces that are no liquid, animated and translucent as MM9 draws them (docs/mm9_rework/
 MM9_VISUAL_PROPERTIES.md "Bit 0x4000", "Translucent 0x8", "Brush Alpha"; the user, 2026-11-10: Wizard's Lab's portal
 and crystal buttons were static and opaque, MM9's are translucent and animated). A surface with bit 0x4000 draws a
 .spr: a frame list with its rate (`uint32 frames, fps, 0, 0, 0`, then the frame names).

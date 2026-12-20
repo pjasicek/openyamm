@@ -25,7 +25,7 @@ enum class CombatLogFilter : uint8_t
     Chat,
 };
 
-// The docked combat log (devdocs/maw/GAPS.md H.3, level_generation/ui/maw_combat_log_20261024/, layout A): a titled
+// The docked combat log (docs/maw/GAPS.md H.3, level_generation/ui/maw_combat_log_20261024/, layout A): a titled
 // panel above the party frame with All / Dealt / Taken filters, the last hits newest at the bottom as compact rows
 // ("Gerrard <bow> Goblin   58!": names shortened to fit, the amount right-aligned, each part in its colour), a
 // scrollbar, and a clicked hit's whole sentence and damage steps under it. The text is laid out into glyph quads once and kept; a frame resubmits them and lays them out again only when the

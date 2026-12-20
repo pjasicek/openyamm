@@ -1,4 +1,4 @@
-# The mod's own music (devdocs/modding/AUDIO.md): a track by its number, from 100000 up and inside idRanges music,
+# The mod's own music (docs/modding/AUDIO.md): a track by its number, from 100000 up and inside idRanges music,
 # played from assets/music/<name>.mp3. The isle's map_stats row names it (music in studio/isle/project.yml, written
 # into tables/maps.yml by pack.sh). source/make_audio.py synthesises it.
 - {number: 100011, name: bloodmoon_isle_moonrise, description: "Moonrise over the isle: drone, pad and bells in D minor"}

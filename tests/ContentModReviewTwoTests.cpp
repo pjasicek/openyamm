@@ -22,7 +22,7 @@
 #include <utility>
 #include <vector>
 
-// The second engine review of the content mods (devdocs/plans/modding_finish/reviews_astra_2/review_1.md findings 6,
+// The second engine review of the content mods (docs/plans/modding_finish/reviews_astra_2/review_1.md findings 6,
 // 7, 8, 9 and 12, and the registry's fixed claims; package EF2-D): one regression case or more per finding.
 namespace
 {

@@ -1,10 +1,10 @@
 # Solo run: the Talents page — study, 13 November 2026
 
-Design only. The approved talent trees of [BALANCE_AND_TALENTS.md §5.0](../../../devdocs/solo_action/BALANCE_AND_TALENTS.md)
+Design only. The approved talent trees of [BALANCE_AND_TALENTS.md §5.0](../../../docs/solo_action/BALANCE_AND_TALENTS.md)
 (melee, ranged, caster with support merged in; passives up to five ranks, actives up to three; one point per 10 levels;
 only in an augmented solo run under MAW) on the fixed 4:3 Obsidian character screen beside Stats and Skills. The HUD
 side (action bar, unit frame) is [the solo HUD study](../solo_action_hud_20261113/README.md) and
-[HUD.md](../../../devdocs/solo_action/HUD.md).
+[HUD.md](../../../docs/solo_action/HUD.md).
 
 **Chosen (user, 2026-11-13): layout A with C's two habits.** A whole-row click learns the next rank, and the hover card
 doubles as the held right-click popup. It is entered by a Skills / Talents switch on the Skills page (C's entry), not a

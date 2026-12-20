@@ -31,7 +31,7 @@ D7 = (-18688, 8448, 1536, 1024)
 ARRIVAL_AT = [0, -3648]
 ROOF_AT = [-2176, 1792]
 
-L4 = Path(_REPO_ROOT + '/devdocs/xeen/briefs/dd17/L4')
+L4 = Path(_REPO_ROOT + '/docs/xeen/briefs/dd17/L4')
 
 
 def R(r):

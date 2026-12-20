@@ -10,7 +10,7 @@
 
 namespace OpenYAMM::Game
 {
-// A class line's traits (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Class info"): the rules of the line that
+// A class line's traits (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Class info"): the rules of the line that
 // no skill table shows, one short sentence each, listed by party creation's Choose Class and the character screen's
 // class view. They are the layers' data (layer.yml, `traits:` on a class entry): English, with {placeholders} that the
 // class's own rule tables fill (ClassTraits::arguments), so a calibrated number shows as it plays. A trait for one

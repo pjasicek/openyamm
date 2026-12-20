@@ -4,7 +4,7 @@ MM9's Drangheim City (the low town round the temple, the inn and the town hall i
 west and south with the warehouse, the spell shop and Klusos House; 16 walk-in shops, houses and halls; reached from the
 Drangheim wilderness, from Klusos House by its door and its window, and by Town Portal) converted from its DAT world into
 a native **indoor map (BLV) open to the sky**, the second of MM9's seven cities after the Sturmford City pilot
-([CITIES_ROLLOUT.md](../../../devdocs/mm9_rework/CITIES_ROLLOUT.md)). Built on the shared converter
+([CITIES_ROLLOUT.md](../../../docs/mm9_rework/CITIES_ROLLOUT.md)). Built on the shared converter
 ([DUNGEON_PLAYBOOK.md](../mm9r_common/DUNGEON_PLAYBOOK.md), [CITY_PLAYBOOK.md](../mm9r_common/CITY_PLAYBOOK.md)) with
 no change to it; installed in the review root `output/mm9_rework/assets_dev`. Props:
 [`../../props/mm9_drangheimcity_claude/`](../../props/mm9_drangheimcity_claude/README.md).
@@ -70,7 +70,7 @@ rectangles). So the structure here is mostly the interiors behind their doors; p
 **4 sectors** (max 12).
 
 **Merged top portals (2026-11-01, `merged_top_portals: true`; CITY_PLAYBOOK "The open air" step 3,
-[CITY_STREET_COST.md](../../../devdocs/mm9_rework/CITY_STREET_COST.md) "Result of proposal 3").** The 679 rectangles
+[CITY_STREET_COST.md](../../../docs/mm9_rework/CITY_STREET_COST.md) "Result of proposal 3").** The 679 rectangles
 become 141 convex top portals (at most 13 corners; rebuilt with the final converter on 2026-11-01 evening; the afternoon build predated the sky-face rule): **744 -> 206 portal faces, 11 258 -> 10 720 faces,
 16 202 -> 14 840 vertices**; only the portal faces change. On the 20 street and hill poses of the v11 tour (before: the
 2026-10-31 build, `output/mm9_rework/portals_1101/drangheim/before_oldtex`; after: `.../after`): traversal nodes median
@@ -114,7 +114,7 @@ textures. Scenarios doors_exits, half_steps, ladders, scripted, shops pass.
   half-timbered house wall by the west gate stays about as bright at night as at noon (not investigated).
 - **Street lights and night fog** (2026-11-01, CITY_PLAYBOOK "Street lights and BrightScale"):
   `map: {bright_scale_lights: true}`, rebuilt: 47 of 54 kept lights take colour x BrightScale (x 0.3-0.8, median
-  0.6). The rebuild also writes `fog: {follow_daylight: true}` (`city/hooks.py`, devdocs/INDOOR_FOG.md "Fog by the
+  0.6). The rebuild also writes `fog: {follow_daylight: true}` (`city/hooks.py`, docs/INDOOR_FOG.md "Fog by the
   daylight"): the grey day fog darkens with the daylight through the evening; at 23:30 MM9's black night fog rules as
   before, and noon is unchanged. Review: `review/bs_1101_sheet.jpg` (the same two views at 12:00 and 23:30); the
   west gate's house wall still reads bright at 23:30. All five scenarios pass.
@@ -139,7 +139,7 @@ textures. Scenarios doors_exits, half_steps, ladders, scripted, shops pass.
   landing: climbed straight up, the party's head met the landing's underside 72 LT under the walkway, and no vertical
   line in the slot clears the rails and the walkway's edges. The scene keeps MM9's leaning line (bottom and top from the
   rung face, `DIAGONAL_LADDERS`) and the engine climbs a ladder whose top is not above its bottom along that line
-  ([leaning ladders](../../../devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md)): the party clears the landing about a
+  ([leaning ladders](../../../docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md)): the party clears the landing about a
   third of the way up. Its top exit is on the walkway beside the top (LT 6768, 922, -3258), and `grab_at_top` lets a
   party walking from there toward the top take the ladder and climb down: the way to the street for one arriving by
   Klusos House's window.

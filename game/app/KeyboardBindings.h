@@ -56,7 +56,7 @@ enum class KeyboardAction : uint8_t
     FlyDown,
     Land,
     DoubleSpeed,
-    // MAW's keys (devdocs/maw/GAPS.md §11 D.18), listed only in a MAW game: lift a stuck party, open the Workbench,
+    // MAW's keys (docs/maw/GAPS.md §11 D.18), listed only in a MAW game: lift a stuck party, open the Workbench,
     // gather corpses and crafting items, the skills page's switches; a lone Knight's charge at the monster under the
     // cursor.
     Unstuck,
@@ -120,11 +120,11 @@ enum class KeyboardAction : uint8_t
     Statistics,
     // The Battle Orders window over the spellbook (game/ui/GameplayBattleOrders.h); unbound by default.
     BattleOrders,
-    // Upkeep (devdocs/BATTLE_ORDERS.md): a ready member casts the first due spell of their upkeep list.
+    // Upkeep (docs/BATTLE_ORDERS.md): a ready member casts the first due spell of their upkeep list.
     Upkeep,
     // The Journal on its Quests page, as MM7's Quest key opens the quest book (OY-481); unbound by default.
     QuestBook,
-    // A solo run's weapon cycling (devdocs/solo_action/WEAPONS.md "Bow swap"): the next weapon of the melee weapon
+    // A solo run's weapon cycling (docs/solo_action/WEAPONS.md "Bow swap"): the next weapon of the melee weapon
     // and the bow; with the bow drawn, Attack shoots even at melee range. The wheel, down for the next one
     // (PreviousWeapon is wheel up).
     NextWeapon,
@@ -136,7 +136,7 @@ enum class KeyboardAction : uint8_t
     CursorMode,
     // A solo run's weapon cycling the other way (see NextWeapon).
     PreviousWeapon,
-    // A solo run's action bar (devdocs/solo_action/HUD.md): use slot 1-10, by default the number keys 1-0. In a solo
+    // A solo run's action bar (docs/solo_action/HUD.md): use slot 1-10, by default the number keys 1-0. In a solo
     // run they win over the party's number keys, the bags' and the followers'.
     ActionBar1,
     ActionBar2,

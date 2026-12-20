@@ -6,7 +6,7 @@
 
 namespace OpenYAMM::Game
 {
-// A map's indoor fog (scene `fog`, devdocs/INDOOR_FOG.md): every world pixel fades linearly into one colour between
+// A map's indoor fog (scene `fog`, docs/INDOOR_FOG.md): every world pixel fades linearly into one colour between
 // two distances from the eye. Disabled on every map without the scene block.
 struct IndoorFog
 {
@@ -24,9 +24,9 @@ struct IndoorFog
     std::array<float, 3> nightColor = {0.0f, 0.0f, 0.0f};
     float nightNearDistance = 0.0f;
     float nightFarDistance = 0.0f;
-    // Scene `sky` (0..1, per state): how much of an open sky (devdocs/INDOOR_OPEN_SKY.md) is drawn as the fog colour.
+    // Scene `sky` (0..1, per state): how much of an open sky (docs/INDOOR_OPEN_SKY.md) is drawn as the fog colour.
     // MM9 fogs its sky box with SkyFogNearZ/FarZ whenever its fog is on, which leaves the box wholly in the fog colour
-    // (devdocs/INDOOR_FOG.md "The sky in fog"). 0: the sky stays clear (every map without the key).
+    // (docs/INDOOR_FOG.md "The sky in fog"). 0: the sky stays clear (every map without the key).
     float sky = 0.0f;
     float nightSky = 0.0f;
     // Scene `follow_daylight: true`: the colour (and so the fogged sky) darkens with the open air's light by the time

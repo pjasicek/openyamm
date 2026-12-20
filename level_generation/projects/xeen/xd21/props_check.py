@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dressing check (devdocs/xeen/formats/DRESSING.md, the user's rule of 2026-11-20): every free-standing prop of the
+"""Dressing check (docs/xeen/formats/DRESSING.md, the user's rule of 2026-11-20): every free-standing prop of the
 map (decorations not hung on a wall, furniture platforms, chests, the placeholder) against the room's openings (portal
 faces of the exported, installed blv) and the walking lines between them (segments between the openings' centres in
 each room). Prints each prop's gap to the nearest opening and to the nearest walking line, flagged under the

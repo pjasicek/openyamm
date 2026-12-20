@@ -24,7 +24,7 @@
 #include <thread>
 #include <vector>
 
-// The mod lifecycle fixes of the second review round (package EF2-L of devdocs/plans/modding_finish/FINISH_PLAN.md,
+// The mod lifecycle fixes of the second review round (package EF2-L of docs/plans/modding_finish/FINISH_PLAN.md,
 // findings in modding_finish/reviews_astra_2/FINDINGS.md): a save scan that does not finish keeps every release
 // (S1#1, S2#4, S4#4, S5#3), archived releases trusted by their files, not their folder's name (S1#5, S2#5, S4#5), a
 // restore of several mods that publishes all of them or none (S1#4), its cancel (S1#2, S2#10), a removal journaled

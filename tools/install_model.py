@@ -22,7 +22,7 @@ Install the unprocessed export: never copy a runtime copy back over a project ex
 Installs are serialised (an exclusive lock on assets_source/.cook-cache/install.lock): several sessions may install
 at once, and concurrent cooks would race on the cook receipts.
 
-Content mods (format 2, devdocs/modding): --mod cooks a source GLB kept in the mod author's own folder (never in
+Content mods (format 2, docs/modding): --mod cooks a source GLB kept in the mod author's own folder (never in
 assets_source) into the mod's served assets, and writes nothing into assets_source or assets_dev:
 
     tools/install_model.py --mod <mod folder> <source.glb> [--world mm7 | --engine | --world-items [--world mm9]]

@@ -66,7 +66,7 @@ TEST_CASE("indoor open sky: block parsing and refusals")
         error), error);
     CHECK(sky.outdoorView);
     CHECK(sky.viewDistanceScale == 1.5f);
-    // The weather over the open sky (devdocs/INDOOR_OPEN_SKY.md "Weather"): off unless asked for.
+    // The weather over the open sky (docs/INDOOR_OPEN_SKY.md "Weather"): off unless asked for.
     CHECK_FALSE(sky.weatherRain);
     CHECK_FALSE(sky.weatherSnow);
     REQUIRE_MESSAGE(parseIndoorSceneOpenSky("{mode: open, weather: rain}", sky, error), error);

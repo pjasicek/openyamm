@@ -79,7 +79,7 @@ placed. The `GuardTrigger` relay names `UpperPatrol0/1`, which the DAT does not 
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 **Installed: matched to the user's four real MM9 screenshots of Klusos House** (2026-10-30 night; real screenshots
 outrank the lightmap math). Profile `tools/lighting/baked_indoors/profiles/mm9_klusoshouse.yml`: 128 samples, 3 bounces,
@@ -89,7 +89,7 @@ overrides.yml, below), the window pane (`WIND41JATM`) an outward emitter; 5 bake
 
 ### Against the real screenshots
 
-The four shots (`devdocs/mm9_rework/overnight/real_mm9/klusoshouse_real_1..4_*.png`) found by compass (MM9's N is +z
+The four shots (`docs/mm9_rework/overnight/real_mm9/klusoshouse_real_1..4_*.png`) found by compass (MM9's N is +z
 LT, confirmed by shot 2's aligned doors) and furniture, as `make_real_tour.py` views shot at unlimited view distance;
 `real_compare.py` measures the central crop (x 18-82 %, y 15-90 %), luma (Rec. 709) and RGB, and writes the sheet:
 

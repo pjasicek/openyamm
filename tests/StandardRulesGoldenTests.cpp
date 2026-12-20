@@ -22,7 +22,7 @@
 using namespace OpenYAMM::Game;
 
 // Golden checks that the Standard ruleset keeps its behaviour while its rules move from code into data
-// (devdocs/maw/HANDOFF.md, phase 2).
+// (docs/maw/HANDOFF.md, phase 2).
 namespace
 {
 std::string readSourceFile(const std::string &relativePath)

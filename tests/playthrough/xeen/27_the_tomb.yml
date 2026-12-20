@@ -4,7 +4,7 @@
 # stocks' chests, the gallery's east door, the hanging cage down to the crypt ring, the great coffin (refused at
 # Might 15), the barracks' pay chest (two Might Boosts), the first member drinks one (+30) and opens the coffin
 # (m10.tomb_vault: five Megacredits), the deep and its hoard, back up behind the iron maiden, out by the tomb door.
-# Route: devdocs/xeen/briefs/xd08/L4/playtest.yml, x3/L4/playtest.yml (the tomb door, event 85).
+# Route: docs/xeen/briefs/xd08/L4/playtest.yml, x3/L4/playtest.yml (the tomb door, event 85).
 # Quest logic: source/quests/m10.yml.
 #   python3 tests/playthrough/xeen/run.py 27
 id: xeen.playthrough.27_the_tomb

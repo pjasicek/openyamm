@@ -1,18 +1,18 @@
-# Xeen's ElevenLabs sound jobs (lane AU, devdocs/xeen/lanes/AU.md; the sound list is devdocs/xeen/AUDIO.md), run with
+# Xeen's ElevenLabs sound jobs (lane AU, docs/xeen/lanes/AU.md; the sound list is docs/xeen/AUDIO.md), run with
 # tools/run_elevenlabs.sh (tools/audio/README.md). Output names are the engine's sound names: install.py copies
 # out/<id>/<output>.wav to assets_dev/worlds/xeen/audio/xeen/<output>.wav and writes the world's sound rows
-# (assets_dev/worlds/xeen/audio/sounds.txt, ids 62000-63999: devdocs/xeen/AUDIO.md) from install.yml.
+# (assets_dev/worlds/xeen/audio/sounds.txt, ids 62000-63999: docs/xeen/AUDIO.md) from install.yml.
 # Prompts describe the sound; they never name a game, film or artist.
 #
 # Loudness (as Hesper's batch 3, design/kreegan_world/AUDIO.md): creature attack, wince and death lifted until their
 # loudest 100 ms reaches -9 dBFS, idle fidgets -11, heavy bodies (golems, worms) -8 with a 30 Hz high-pass and a low
 # shelf, picked toward loudness and low end; event one-shots -9 (quiet ones -11, the gong -7); peaks at -1 dBFS by a
 # look-ahead limiter, boost capped at 10 dB. Beds are loops levelled to -20 dBFS RMS, mono (they play as placed,
-# positional ambient sounds, devdocs/AMBIENT_SOUNDS.md). A job's `gain_db` is applied by install.py last (D-117: the
+# positional ambient sounds, docs/AMBIENT_SOUNDS.md). A job's `gain_db` is applied by install.py last (D-117: the
 # treble beds meadow, savannah and night -6 dB).
 schema: openyamm.elevenlabs.jobs.v1
 budget: 150000                    # session 5 (2026-11-21): raised by the user's word ("use however much you need, if it makes sense"); 150 000 for session 7 (2026-12-02, the remade models' sets: the user approved about 1.5-2k charged)
-music: false                      # music stays MM6-MM8 tracks by number (ROADMAP Q9, devdocs/xeen/MUSIC.md)
+music: false                      # music stays MM6-MM8 tracks by number (ROADMAP Q9, docs/xeen/MUSIC.md)
 defaults:
   kind: sfx
   model: eleven_text_to_sound_v2
@@ -863,7 +863,7 @@ jobs:
       rustling the grass, now and then a single crow cawing in the distance, calm but uneasy, no voices, no music,
       ambience
 
-  # === (d) Voice lines (D-38, devdocs/xeen/DECISIONS.md; the sheet: devdocs/xeen/AUDIO.md (d)) =====================
+  # === (d) Voice lines (D-38, docs/xeen/DECISIONS.md; the sheet: docs/xeen/AUDIO.md (d)) =====================
   # One Voice Design per speaker (eleven_ttv_v3, one request = three previews; the saved preview keeps the five voices
   # as far apart as possible by a log-mel measure: voices.py), each line read three times with eleven_v3 (stability
   # 0.5), a light treatment (size by formants, not pitch), and a take picked only if both local Whisper models read it
@@ -1638,7 +1638,7 @@ jobs:
   - {id: xeen_megadragon_death, kind: derived, from: [xeen_energydragon_death], pitch: -3, group: "Bosses: the Energy Dragon", use: "the Megadragon: the Energy Dragon's death, 3 semitones down"}
   - {id: xeen_megadragon_fidget, kind: derived, from: [xeen_energydragon_fidget], pitch: -3, group: "Bosses: the Energy Dragon", use: "the Megadragon: the Energy Dragon's fidget, 3 semitones down"}
 
-  # === Session 3 (2026-11-20): XD-19 and DD-16 (D-47, devdocs/xeen/mockups/act5_a7_decisions.md RELAYS -> AU) =======
+  # === Session 3 (2026-11-20): XD-19 and DD-16 (D-47, docs/xeen/mockups/act5_a7_decisions.md RELAYS -> AU) =======
   # Shipped first: the four generators and DD-16's stasis field hum with the engine's `humming` (row 202, a steady
   # 1.4 s loop; MM6's `reactor` is a 2.9 s one-shot swell, 26 dB spread, not a hum); nothing shipped in the engine or
   # MM6-MM8 covers the
@@ -1692,7 +1692,7 @@ jobs:
       solid metallic clunk as it locks on, no music
 
   # === Session 4 (2026-11-21): D-49 (D5, D6) and D-50 (X9, XD-17) ==================================================
-  # Shipped sounds first (devdocs/xeen/AUDIO.md "Session 4"): these are the uses no shipped or installed sound covers.
+  # Shipped sounds first (docs/xeen/AUDIO.md "Session 4"): these are the uses no shipped or installed sound covers.
   # Loops are 20 s or less (the beds' 30 s takes cost 1 200 committed each).
   - id: xeen_amb_aspen
     group: Ambience
@@ -1790,7 +1790,7 @@ jobs:
       crowd, no voices, no music
 
   # === Session 5 (2026-11-21): D-56 (P5), D-58 (D7, P1-P4), the dungeons' asks (DD-15/17/21/22/25/26, FD-01), X7 ======
-  # Shipped and installed sounds first (devdocs/xeen/AUDIO.md "Session 5"); these are the uses nothing shipped covers or
+  # Shipped and installed sounds first (docs/xeen/AUDIO.md "Session 5"); these are the uses nothing shipped covers or
   # where the shipped stand-in reads wrong (DD-22's buzzer01 and tone2 are the menus' 0.3 s error buzz and beep).
   # Wind and rumble beds came out as sub-bass before: these prompts lead with the mid and high band.
   - id: xeen_far_chime
@@ -2076,7 +2076,7 @@ jobs:
       a few frogs croaking by a distant pond, a light breeze rustling the long grass, an owl hooting far away now
       and then, calm and peaceful, no voices, no music, ambience
 
-  # === Session 7 (2026-12-02): the remade models' own sets (brief devdocs/xeen/briefs/AU_REMAKE_VOICES_20261202.md) ===
+  # === Session 7 (2026-12-02): the remade models' own sets (brief docs/xeen/briefs/AU_REMAKE_VOICES_20261202.md) ===
   # The model remake (MODEL_REMAKE_PLAN.md, 2026-12-01) gave these rows bodies of their own; their borrowed MM6-MM8
   # sets no longer fit. One set each (attack, wince, death, fidget); a bigger tier is the set pitched down. Prompts
   # keep a voiced or mid-band part in every sound (the lane's traps: sub-bass-only fidgets, hiss with nothing under

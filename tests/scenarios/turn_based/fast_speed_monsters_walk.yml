@@ -6,7 +6,7 @@ tags: [turn_based, regression]
 steps:
   - note:
       text: >-
-        TB-11 in devdocs/TURN_BASED_COMBAT_AUDIT.md. Fast mode (F2, 1x to 4x) and the turn-based speed settings (up
+        TB-11 in docs/TURN_BASED_COMBAT_AUDIT.md. Fast mode (F2, 1x to 4x) and the turn-based speed settings (up
         to 4x) multiply each frame's time. The turn engine counted the whole sped-up time against the monsters' 64-tick
         wait, but the world let actors catch up at most 0.1 s per frame, so a monster walked less each turn the faster
         the game ran: at 16x speed and 30 frames a second, 18 % of its walk. Lizardman Peasant 11, made hostile,

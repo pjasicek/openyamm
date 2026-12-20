@@ -1,4 +1,4 @@
-# MM9's object lifecycle (devdocs/mm9_rework/scr_audit/README.md "Implicit engine semantics"): a dead AI's OnXxx
+# MM9's object lifecycle (docs/mm9_rework/scr_audit/README.md "Implicit engine semantics"): a dead AI's OnXxx
 # callbacks do not fire. atlipromo.scr :OnLeave is the late guard's OnFoundPlayer: with key 376 (his 2:45-3:15 watch)
 # and Atli's job (125) he gives key 197 and leaves. Slain first, he sees nobody: no 197, so no bandits and no Atli
 # (the Mercenary promotion stays shut, as in MM9). regionlua.py atliWatch gates the relief with MM9.actorAlive.

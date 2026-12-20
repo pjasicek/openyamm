@@ -1,4 +1,4 @@
-# Hand-written (not make_scenarios.py): the MM9 monster rules in water (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md
+# Hand-written (not make_scenarios.py): the MM9 monster rules in water (docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md
 # "Status"). A Jellyspore (Fly cell YS: an AISwimFly swimmer) spawned in the crevasse's BlueWater1 and hit by the party
 # on the rim runs from it, a target out of the water (BaseSwim.inc ShouldRunAway), and stays in its water, held at the
 # surface; a Bandit (a walker) spawned over the water sinks and walks the bed under the party.

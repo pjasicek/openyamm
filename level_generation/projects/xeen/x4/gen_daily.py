@@ -2,7 +2,7 @@
 """X4 (A5, 21st session): playtest_daily.yml, D-70 Q2's check on the quintain. Every member gets +5 Accuracy from the
 first tilt of the day; a second tilt the same day gives the refusal line and no more (+5, not +10); a rest clears the
 bonus and the quintain still refuses that day; the next day it gives +5 again.
-  python3 level_generation/projects/xeen/x4/gen_daily.py devdocs/xeen/briefs/x4/L4 output/studio_cal/x4/build_w"""
+  python3 level_generation/projects/xeen/x4/gen_daily.py docs/xeen/briefs/x4/L4 output/studio_cal/x4/build_w"""
 import json
 import math
 import os

@@ -14,7 +14,7 @@
 # spur at the glacier's lip (m37.earth 111742). Ends on X5.
 # M38 (the sleepers) follows in segments 87-93, M39 in 95. Current Quests (A3 s38): `journal:` steps (README).
 # Routes: segments 69 and 73 (DD-15), 61 and 79 (D1, D6, the pyramids), tests/scenarios/xeen/x7_edges.yml and
-# data_tables/edge_spans.yml (the X edges and their arrivals), devdocs/xeen/briefs/<map>/L4/sketch.yml (the Reflectors).
+# data_tables/edge_spans.yml (the X edges and their arrivals), docs/xeen/briefs/<map>/L4/sketch.yml (the Reflectors).
 # Quest logic: source/quests/m36.yml, m37.yml.
 #   python3 tests/playthrough/xeen/run.py 85
 id: xeen.playthrough.85_reflectors

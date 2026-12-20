@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The views of the user's real MM9 screenshots of the Dungeon of Secrets (devdocs/mm9_rework/overnight/real_mm9/
+"""The views of the user's real MM9 screenshots of the Dungeon of Secrets (docs/mm9_rework/overnight/real_mm9/
 dungeonofsecrets_real_1..4_*.png), found by compass (MM9's N is +z LT), lamps and doorways, as a tour in LT units
 (make_tour.py's format). Shot 3 looks through an open door; our tour cannot open it, so 3a is the near wall with the
 door shut and 3b the room beyond from its threshold.

@@ -13,7 +13,7 @@
 
 using namespace OpenYAMM::Game;
 
-// The rules of the MAW 88a9d7b4 sync (devdocs/maw/UPSTREAM_SYNC_88a9d7b4.md) that no other suite covers.
+// The rules of the MAW 88a9d7b4 sync (docs/maw/UPSTREAM_SYNC_88a9d7b4.md) that no other suite covers.
 TEST_CASE("MAW's denser difficulties cut area damage (sync 88a9d7b4 item 6)")
 {
     CHECK_EQ(mawDensityAreaMultiplier(1), doctest::Approx(1));

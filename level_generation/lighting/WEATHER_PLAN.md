@@ -4,7 +4,7 @@ Status: implemented (2026-10-09), except the baked roof map (TODO below). See [I
 where each part lives and how it was checked. Covers rain, snow, wind, thunder, surface response, audio and settings
 for outdoor MM6-MM8 ODM maps. MM6-MM8 BLV maps stay weatherless. MM9's open-air BLVs (regions, the Afterworld, the
 Isle of Ashes, the cities) reuse these parts over their open sky, with a roof map that keeps rain and snow out of
-houses and tunnels: [Indoor open sky, "Weather"](../../devdocs/INDOOR_OPEN_SKY.md#weather). The baked roof occlusion
+houses and tunnels: [Indoor open sky, "Weather"](../../docs/INDOOR_OPEN_SKY.md#weather). The baked roof occlusion
 map for ODM maps is still deferred (see TODO).
 
 ## Why
@@ -237,7 +237,7 @@ ask for it (no MM6-MM8 map does):
 
 Indoor maps with an open sky and weather (MM9's regions and cities as BLVs) roll a daily fog from weather.yml's
 per-map `fog` chances and `open_sky_fog` distances; outdoor maps ignore both. See
-[INDOOR_OPEN_SKY.md](../../devdocs/INDOOR_OPEN_SKY.md) "Weather", "Fog days".
+[INDOOR_OPEN_SKY.md](../../docs/INDOOR_OPEN_SKY.md) "Weather", "Fog days".
 
 ## Lightning colour and scripted strikes (2026-12-02)
 

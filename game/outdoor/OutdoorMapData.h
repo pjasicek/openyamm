@@ -202,7 +202,7 @@ struct OutdoorDestructible
     std::string destructionSound;
     uint32_t deathTargetSourceObjectIndex = 0;
     std::string deathMessage;
-    // The indoor contract's additions (Kore W-9, devdocs/INDOOR_DESTRUCTIBLES.md "Outdoor maps"): the effect spawned at
+    // The indoor contract's additions (Kore W-9, docs/INDOOR_DESTRUCTIBLES.md "Outdoor maps"): the effect spawned at
     // its centre when it breaks (an effect library id; empty: none), the map events run at the next world update after
     // it breaks (once) and after each hit that damages it (0: none), its right-click inspect title and line (empty
     // title: none), and `thin` for the outdoor bake (a pane or a panel: no baked shadow).
@@ -322,7 +322,7 @@ struct OutdoorMapData
     float viewDistanceScale = 1.0f;
     // The scene's mist (none for every map without it).
     MapMist mist;
-    // The scene's `ambient_sounds` (devdocs/AMBIENT_SOUNDS.md; none for every shipped map).
+    // The scene's `ambient_sounds` (docs/AMBIENT_SOUNDS.md; none for every shipped map).
     std::vector<WorldAmbientSound> ambientSounds;
     // The scene's movement.flight_ceiling; the default ceiling when absent.
     std::optional<float> flightCeiling;

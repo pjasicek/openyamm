@@ -8,7 +8,7 @@ hostiles at load: spawn markers x the mean of their slot's per_marker, plus host
 first fight (D-15): only the map-edge arrivals and a new game's start are held to 2,000-6,000; town arrivals (stables,
   the Travel Pit, the mirrors' squares, the Town Portal anchor) keep the town buffer: 2,500 from town doors, no upper
   limit (D-11.2); dungeon-exit arrivals fall under the 6,000 rule.
-POIs (D-20): as the shipped census (components() in devdocs/xeen/research/map_craft/measure_outdoor.py): bound
+POIs (D-20): as the shipped census (components() in docs/xeen/research/map_craft/measure_outdoor.py): bound
   events that do something, chained within 400, one set piece one spot; service doors and mirrors in, residences, map
   exits, hover-only titles and NPC actors out (NPCs and event-less landmarks still count for the 6,000 rule). Band
   35-55.
@@ -25,12 +25,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'output/xeen_review/scale'))
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from heatmaps import terrain_rows, tile_flags  # noqa: E402
 from map_export import parse_odm_file  # noqa: E402
 
 B = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'output/studio_cal/d6/build'
-P = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / 'devdocs/xeen/briefs/d6/L4'
+P = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / 'docs/xeen/briefs/d6/L4'
 SETS = {
     'Castle Alamar': ('thing:alamar_', 'thing:fd01_stair'),
     "Corak's pod": ('thing:corak_pod', 'thing:pod_crust'),

@@ -1,7 +1,7 @@
 # MM9 Skraelos (`mm9_skraelos`, row 257) LOD0 reduction (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md); ledger row 29 of "MM9 reduction"
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md); ledger row 29 of "MM9 reduction"
 in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md) (prio 3 unique; user 2026-11-05 "do all": uniques reduced too, faces exact).
 Lease `mm9reduce:skraelos` (skraelos-reduce-20261105); the creature's own `mm9:skraelos` lease was free. No Meshy, no credits.
 **Status: candidate d r52 ready for review, not installed** (c r52 superseded after the orchestrator pre-screen, see below). The creature project `../mm9_skraelos_claude/` was only read.

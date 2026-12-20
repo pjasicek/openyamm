@@ -1,6 +1,6 @@
 # MM9 Hen (`mm9_hen`) reduction: candidate b78 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 99 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 99 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:hen` (owner hen-reduce-20261105, released); `mm9:hen` was free.
 Source: the installed `assets_source/worlds/mm9/models/mm9_hen.glb` (sha256 08e6bd2f559b, identical to
 `../mm9_hen_claude/export/mm9_hen.glb`), copied to `before/` (the rollback source). `../mm9_hen_claude/` was only read.

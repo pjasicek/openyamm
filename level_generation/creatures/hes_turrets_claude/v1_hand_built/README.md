@@ -90,7 +90,7 @@ position, facing outward.
 
 ## Engine work still needed
 
-Done (2026-10-22, engine tactics: `devdocs/ACTOR_SCRIPTING_INVESTIGATION.md`, Tactics; data in
+Done (2026-10-22, engine tactics: `docs/ACTOR_SCRIPTING_INVESTIGATION.md`, Tactics; data in
 `level_generation/projects/hesper_stage/monsters.yml` `tactics` and `integration/actors.yml` `look`):
 
 - **Aim at the current target:** `look: {target: combat, nodes: [B_Barrel], max_yaw_degrees: 8, max_pitch_degrees: 45,

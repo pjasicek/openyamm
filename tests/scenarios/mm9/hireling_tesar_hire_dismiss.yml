@@ -1,4 +1,4 @@
-# MM9 hirelings, phase 7 (devdocs/mm9/MM9_HIRELINGS_PLAN.md): Tesar Olin (RUDE 43) in the rebuilt Sturmford City.
+# MM9 hirelings, phase 7 (docs/mm9/MM9_HIRELINGS_PLAN.md): Tesar Olin (RUDE 43) in the rebuilt Sturmford City.
 # Run with the MM9 rework review root:
 #   ./build/game/openyamm --asset-root "$PWD/output/mm9_rework/assets_dev" \
 #       --headless-run-scenario tests/scenarios/mm9/hireling_tesar_hire_dismiss.yml --scenario-no-color

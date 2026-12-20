@@ -1885,7 +1885,7 @@ bool parseOutdoorActor(
         return false;
     }
 
-    // An MM9 placement's AI settings (devdocs/mm9_rework/monster_ai/PROFILE.md).
+    // An MM9 placement's AI settings (docs/mm9_rework/monster_ai/PROFILE.md).
     if (const YAML::Node mm9AiNode = actorNode["mm9_ai"])
     {
         Mm9AiPlacementRecord mm9Ai;

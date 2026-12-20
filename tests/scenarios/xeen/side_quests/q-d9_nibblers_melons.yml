@@ -6,7 +6,7 @@
 # Sprite Forest. Nibbler: Monga melons (three taken: the key to the Temple of Bark 12342, done, 1,000 XP each), again
 # with the fourth melon ("He eats yours anyway": taken), again ("growing my own"). The great tree's door with the key:
 # the hook's line and the move into the Temple of Bark (DD-09); out by its trunk door (event 33, OK).
-# Outdoors the party is placed (PLAYBOOK §2); the map edges are walked into. Routes: devdocs/xeen/briefs/d2/L4/
+# Outdoors the party is placed (PLAYBOOK §2); the map edges are walked into. Routes: docs/xeen/briefs/d2/L4/
 # playtest.yml (Nibbler, the tree door, DD-09's trunk door), d1/L4/playtest.yml (the melons), the chain's segment 43
 # (the edges, the patch, Nibbler). Quest logic: source/quests/q-d9.yml. Prep: prep/q-d9.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d9_

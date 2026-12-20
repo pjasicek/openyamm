@@ -1,6 +1,6 @@
 # Aura panel — study, 25 October 2026
 
-Browser study for the last open screen of MAW H.6, the aura panel ([GAPS](../../../devdocs/maw/GAPS.md) H.6, §11 D.16:
+Browser study for the last open screen of MAW H.6, the aura panel ([GAPS](../../../docs/maw/GAPS.md) H.6, §11 D.16:
 every piece gets a browser mockup in the approved Obsidian style and the user's approval before native work).
 Nothing is built natively.
 

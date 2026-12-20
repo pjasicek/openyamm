@@ -1,6 +1,6 @@
 # Hand-kept parts of the MAW guide's class data (tools/maw_site/classes.py), by class kind (class_extra.txt Kind).
 # Everything a table holds (HP and SP per level, mastery caps, promotion quests) is generated; this file has only the
-# line's name, its group and the rules the tables cannot show. Sources: devdocs/maw/CLASSES_SPELLS_SPEC.md §5-6 and
+# line's name, its group and the rules the tables cannot show. Sources: docs/maw/CLASSES_SPELLS_SPEC.md §5-6 and
 # the code it points to (game/rules/maw/MawClassRules.*, MawCombatRules.*, MawSkillFormulas.*, MawClassSpells.*).
 # Keep notes technical and short: numbers and rules, no flavour, no build advice.
 

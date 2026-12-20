@@ -1,7 +1,7 @@
 # A3 rollout — MM6 Thug / Ruffian / Brigand, mm6_fgt
 
 Build this single candidate. A3's MM7 Swordsman pilot and its gait correction were approved and installed.
-Read AGENTS.md, devdocs/agents/ASSET_GENERATION.md, level_generation/creatures/rework_20261202/ORCHESTRATOR.md,
+Read AGENTS.md, docs/agents/ASSET_GENERATION.md, level_generation/creatures/rework_20261202/ORCHESTRATOR.md,
 the production §2 references pertaining to humanoids, MM9 donor rebuilds, gates, LOD, textures, and game runs.
 No git, no nested workers, commits or shared file edits. Work only in mm6_fgt_rework_codex. The coordinator
 claimed mm6:fgt. CREATURE_3D_TOKEN is supplied. Under work/before_rework are verified backups and hashes of

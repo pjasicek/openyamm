@@ -18,7 +18,7 @@
 #include <numbers>
 #include <random>
 
-// Arcane Magic's phase 2A spells (devdocs/plans/arcane_implementation/PHASE2A_SPELLS.md): the numbers and pure rules of
+// Arcane Magic's phase 2A spells (docs/plans/arcane_implementation/PHASE2A_SPELLS.md): the numbers and pure rules of
 // game/rules/ArcaneSpellRules.h, the Mark and Reaver stages of both damage pipelines, Power Draw's once-only refund,
 // the Silence and Cage holds under diminishing returns, and the saved actor state.
 namespace
@@ -388,7 +388,7 @@ TEST_CASE("the arcane actor state survives the actor records of both worlds")
     same(indoorRead.second.spellEffects.arcane);
 }
 
-// Phase 2B (devdocs/plans/arcane_implementation/PHASE2B_SPELLS.md): Arcane Missiles, Warding Rune and Time Stop.
+// Phase 2B (docs/plans/arcane_implementation/PHASE2B_SPELLS.md): Arcane Missiles, Warding Rune and Time Stop.
 TEST_CASE("arcane missiles, warding rune and time stop follow the study's numbers")
 {
     CHECK_EQ(ArcaneSpell::missileIntervalSeconds(SkillMastery::Expert), doctest::Approx(0.4f));

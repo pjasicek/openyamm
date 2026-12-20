@@ -1,4 +1,4 @@
-# Afterworld as a BLV open to the sky (devdocs/mm9_rework/OUTDOOR_BLV_ALL.md; template: Sturmford).
+# Afterworld as a BLV open to the sky (docs/mm9_rework/OUTDOOR_BLV_ALL.md; template: Sturmford).
 # First draft by ../mm9r_common/outdoor_blv_draft.py --overrides; read by the shared converter.
 map:
   stem: afterworld

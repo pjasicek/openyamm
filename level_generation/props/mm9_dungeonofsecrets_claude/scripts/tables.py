@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dungeon of Secrets props' decoration variants (one per prop model and placement scale) -> work/decorations_plan.json,
-and the rows they need in the MM9 world's decoration contribution (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
+and the rows they need in the MM9 world's decoration contribution (docs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
 (dry run) or appended with --apply (Dark Passageway's tables.py, itself Yanmir's Fort's and Lindisfarne Monastery's):
   - worlds/mm9/data_tables/decoration_data.txt: one row each, the next free numbers of the world range (world.yml
     idRanges decorations 2001-2999; an entity's decoration_list_id is the number minus 1). No collision: the claw
@@ -36,7 +36,7 @@ ENGINE_DECORATIONS = REPO / 'assets_dev/engine/data_tables/decoration_data.txt'
 ENGINE_SPRITES = REPO / 'assets_dev/engine/rendering/sprite_frame_data_common.yml'
 ENGINE_BINDINGS = REPO / 'assets_dev/engine/models/indoor_decorations.yml'
 SPRITE_RANGE = (24801, 24999)
-SPRITE_RANGE2 = (26001, 26999)     # devdocs/WORLD_DECORATION_CONTRIBUTIONS.md: the first block is full
+SPRITE_RANGE2 = (26001, 26999)     # docs/WORLD_DECORATION_CONTRIBUTIONS.md: the first block is full
 HINTS = {'clawtorch': 'torch', 'clawlampp180': 'lamp', 'sconce2': 'torch'}
 # Wall- and ceiling-hung lights: no collision (not Solid in MM9 either).
 NO_COLLISION = {'clawtorch', 'clawlampp180', 'sconce2'}

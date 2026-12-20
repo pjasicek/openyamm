@@ -1,5 +1,5 @@
 # Written by tools/xeen/texture_classes.py (do not edit; overrides go in tools/xeen/texture_classes_overrides.yml).
-# Each face texture's class, door role, mirror likeness, border colour and material, as devdocs/xeen/formats/TEXTURE_FIT.md says.
+# Each face texture's class, door role, mirror likeness, border colour and material, as docs/xeen/formats/TEXTURE_FIT.md says.
 textures:
   6dirttyl: {border: [108, 67, 49], class: tile, mirror: 0.07, motif: 0.05, seam: [1.53, 1.59], size: [128, 128], tiles: [true, true], used: [42.0, 33.75]}
   6grastyl: {border: [71, 95, 52], class: tile, mirror: 0.12, motif: 0.09, seam: [1.54, 1.77], size: [128, 128], tiles: [true, true], used: [15.0, 16.0]}

@@ -9,7 +9,7 @@ namespace OpenYAMM::Game
 {
 class ParticleSystem;
 
-// A map's mist close to the eye (devdocs/MIST.md "Wisps"): the mist the shaders draw needs distance to show, so near
+// A map's mist close to the eye (docs/MIST.md "Wisps"): the mist the shaders draw needs distance to show, so near
 // the party it reads as clear air. A few large, faint, slowly drifting particles in the mist's colour stand in it
 // where the mist is, around the eye; they stay where they appear and fade in and out over their lives.
 class MistWisps

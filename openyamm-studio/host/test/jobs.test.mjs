@@ -65,7 +65,7 @@ const copy = (from, to) => cpSync(from, path.join(root, to), { recursive: true,
   filter: (source) => !/\/(\.oymap|build|gen)(\/|$)/.test(source) });
 copy(path.join(studioDir, 'examples/gatehouse_cellars'), 'cellars');
 copy(path.join(studioDir, 'examples/gatehouse_cellars'), 'fresh');
-copy(path.join(repo, 'devdocs/map_studio/briefs/mm6_cd2/L4'), 'darkmoor');
+copy(path.join(repo, 'docs/map_studio/briefs/mm6_cd2/L4'), 'darkmoor');
 // The fresh copy names no original: a new map (its encounter slots in full).
 const freshCard = path.join(root, 'fresh', 'project.yml');
 writeFileSync(freshCard, readFileSync(freshCard, 'utf8').replace(/^  reference: .*$/m,

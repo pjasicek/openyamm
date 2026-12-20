@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-23 Troll Warren: writes the L1-L4 project folders of devdocs/xeen/briefs/xd23 from the plan below.
+"""XD-23 Troll Warren: writes the L1-L4 project folders of docs/xeen/briefs/xd23 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt, atmosphere.yml
   gen.py --levels   L1 (plan, project, diagram), L2 (the same at L2), L3 (plan and the shell rooms.yml)
@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/xd23'
+BRIEF = R / 'docs/xeen/briefs/xd23'
 
 
 def S(t, w, h, **kw):
@@ -334,7 +334,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': TOTAL_ROOMS, 'sectors': TOTAL_ROOMS, 'monsters_about': 28, 'chests': 3, 'doors': 3,
                    'loops': 2, 'floor_area_munits2': 15},
-        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph devdocs/xeen/mockups/act3_graphs/xd23.graph.yml and D-25 (mockups/act3_a7_decisions.md: the burn's one message, the capped smoke mist, the chimney exit kept). The three slopes are rooms of their own; the graph's chimney is the shaft from the hearth (room:chimney) and its top (room:crown, the smoke hole). 14 rooms and sectors.",
+        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph docs/xeen/mockups/act3_graphs/xd23.graph.yml and D-25 (mockups/act3_a7_decisions.md: the burn's one message, the capped smoke mist, the chimney exit kept). The three slopes are rooms of their own; the graph's chimney is the shaft from the hearth (room:chimney) and its top (room:crown, the smoke hole). 14 rooms and sectors.",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}

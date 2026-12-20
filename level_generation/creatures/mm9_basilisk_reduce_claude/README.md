@@ -1,6 +1,6 @@
 # MM9 Basilisk (`mm9_basilisk`, Basilisk / Fibrase Basilisk / King Basilisk) reduction: kept, no useful gain (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 77 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:basilisk` (owner basilisk-reduce-20261104).
 Source: the installed `assets_source/worlds/mm9/models/mm9_basilisk.glb` (sha256 dfa6cf2385d6, identical to
 `../mm9_basilisk_claude/export/mm9_basilisk.glb`), copied to `before/`. No Meshy, no credits, nothing exported or installed;

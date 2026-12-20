@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The isle props' decoration variants (one per prop and placement scale) -> work/decorations_plan.json, and the
-three MM9 world files they need (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md), printed (default) or appended with --apply:
+three MM9 world files they need (docs/WORLD_DECORATION_CONTRIBUTIONS.md), printed (default) or appended with --apply:
   - worlds/mm9/data_tables/decoration_data.txt: one row each, numbered in the world's decorations range (world.yml
     idRanges, rows 2001-2999; a map entity's decoration_list_id is the number minus 1), next free number first;
     collision radius and height from the model for MM9's Solid props, 0 for the walk-through ones; the fires' lights;

@@ -4,7 +4,7 @@
 # reservoir drains); the ice stair, the notice, the mirror maze, the Guardians' post's chest, the echo cave's gems; the
 # drained bed; the great skull in the grotto sells the Enchanted Key for ten gems (m12.skull); the phantom vault, the
 # wreck's strongbox, up the gallery stair and out by the south mouth. The stat skulls are left alone.
-# Routes: devdocs/xeen/briefs/xd10/L4/playtest.yml, playtest_in_north.yml, playtest_exit_south.yml.
+# Routes: docs/xeen/briefs/xd10/L4/playtest.yml, playtest_in_north.yml, playtest_exit_south.yml.
 # Quest logic: source/quests/m12.yml.
 #   python3 tests/playthrough/xeen/run.py 33
 id: xeen.playthrough.33_cave_of_illusion

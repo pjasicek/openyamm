@@ -23,8 +23,8 @@ using GameplayObsidianColors::abgr;
 // (level_generation/ui/solo_talents_v2_20261114/): the points header, the keystone strip, the three trees, the Any-tree
 // line, and the detail card at the right. Lone Discipline (innate) is not shown (user, 2026-11-14). Only learned
 // talents wear a rim; a talent not yet learned shows none, and a locked one is greyed. Since the archetypes
-// (2026-11-18, devdocs/solo_action/ARCHETYPES_BUILD.md) a path has nine talents, and the first rank in a path closes the
-// others. With the fourth path, Command (devdocs/hotn/CLASSES.md "The Talents page, for every path", 2026-12-10), the
+// (2026-11-18, docs/solo_action/ARCHETYPES_BUILD.md) a path has nine talents, and the first rank in a path closes the
+// others. With the fourth path, Command (docs/hotn/CLASSES.md "The Talents page, for every path", 2026-12-10), the
 // page shows one path at a time: before the first rank tabs across the top of the path column (Arms, Archery, Arcana,
 // and Command for a hero who can take it) for free browsing, opening on the path that suits the class; after it only
 // the chosen path, no tabs. The path's nine talents at the left in rows tall enough for a line of their effect, the

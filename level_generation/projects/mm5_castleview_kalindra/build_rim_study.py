@@ -72,7 +72,7 @@ def build():
                        stderr=subprocess.STDOUT, check=True)
     for suffix in ['odm', 'scene.yml']:
         shutil.copy2(source/('mm5_sw.'+suffix), assets/'worlds/mm5/maps'/('mm5_sw.'+suffix))
-    sys.path.insert(0, str(ROOT/'util'))
+    sys.path.insert(0, str(ROOT/'tools/mm_export'))
     from map_export import parse_odm_file
     native_path = assets/'worlds/mm5/maps/mm5_sw.odm'
     native = parse_odm_file(native_path)['payload']

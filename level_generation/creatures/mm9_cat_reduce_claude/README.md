@@ -1,7 +1,7 @@
 # MM9 Cat (`mm9_cat`) reduction: kept (no useful gain), 2026-11-05
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 94 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 94 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:cat` (owner cat-reduce-20261105, released); `mm9:cat` was free.
 Source: the installed `assets_source/worlds/mm9/models/mm9_cat.glb` (sha256 e432b01323ca, identical to
 `../mm9_cat_claude/export/mm9_cat.glb`), copied to `before/`. `../mm9_cat_claude/` was only read. No Meshy, no credits.

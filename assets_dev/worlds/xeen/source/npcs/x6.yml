@@ -2,7 +2,7 @@
 # Druid). Owner: A3. Format: QUESTS_FORMAT.md section 5.
 map: X6
 block: 156
-source: "D-8.1 (devdocs/xeen/DECISIONS.md): the Warzone coach yard"
+source: "D-8.1 (docs/xeen/DECISIONS.md): the Warzone coach yard"
 
 qbits:
   warzone_gate: {id: 116100, note: "the coach yard's desert gate, opened from the desert side, sets it; A4's Warzone coach and A5's gate read it"}

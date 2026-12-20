@@ -1,4 +1,4 @@
-# Hjordisa the Hag's lost items (devdocs/mm9_rework/PLACED_ITEMS_PLAN.md section 4). Written by
+# Hjordisa the Hag's lost items (docs/mm9_rework/PLACED_ITEMS_PLAN.md section 4). Written by
 # tools/mm9_import_discovery/generate_mm9_lost_items.py; do not edit by hand. Read by the RUDE dialogue table
 # (game/mm9/Mm9RudeDialogue.cpp loadLostItemsText): the keepers' first page offers "We've lost something.",
 # which gives back the first item here the party has owned, holds nowhere now and has not handed in

@@ -245,7 +245,7 @@
       "x-flow": true
     },
     "mist": {
-      "description": "Ground mist and local fog volumes (devdocs/MIST.md), written as the scene's `mist` block exactly as given: `layer` (or up to four `layers`) with color_rgb, base_height, falloff_height, visibility and optionally max_opacity, noise, noise_size, drift, depth; `volumes`. The build reads it with the game's own parser, so a key or a value the game refuses is refused. Indoor and outdoor maps alike. Shadowspire: out06_mist.scene.yml's layer (pale grey-green at 100, falloff 80, visibility 720); the Mad Necromancer's Lab: d20_mist.scene.yml's two `layers` (one per floor, each with a small `depth` so that the floor beneath stays clear). Left out: no mist.",
+      "description": "Ground mist and local fog volumes (docs/MIST.md), written as the scene's `mist` block exactly as given: `layer` (or up to four `layers`) with color_rgb, base_height, falloff_height, visibility and optionally max_opacity, noise, noise_size, drift, depth; `volumes`. The build reads it with the game's own parser, so a key or a value the game refuses is refused. Indoor and outdoor maps alike. Shadowspire: out06_mist.scene.yml's layer (pale grey-green at 100, falloff 80, visibility 720); the Mad Necromancer's Lab: d20_mist.scene.yml's two `layers` (one per floor, each with a small `depth` so that the floor beneath stays clear). Left out: no mist.",
       "type": "object"
     },
     "sky_theme": {
@@ -253,7 +253,7 @@
       "type": "string"
     },
     "open_sky": {
-      "description": "Indoor maps: the map opens to the sky (devdocs/INDOOR_OPEN_SKY.md), the scene's `sky` block exactly as given: `mode: open` and optionally `preset`, `sky_texture`, `view: outdoor`, `view_distance_scale`, `weather`. The faces drawn as sky are those with the sky bit. Checked by the game's parser. In an overlay project it replaces the base map's.",
+      "description": "Indoor maps: the map opens to the sky (docs/INDOOR_OPEN_SKY.md), the scene's `sky` block exactly as given: `mode: open` and optionally `preset`, `sky_texture`, `view: outdoor`, `view_distance_scale`, `weather`. The faces drawn as sky are those with the sky bit. Checked by the game's parser. In an overlay project it replaces the base map's.",
       "type": "object",
       "x-flow": true,
       "required": [
@@ -291,7 +291,7 @@
           "x-unit": "none"
         },
         "weather": {
-          "description": "Rain or snow falls on the open sky's faces (devdocs/INDOOR_OPEN_SKY.md \"Weather\").",
+          "description": "Rain or snow falls on the open sky's faces (docs/INDOOR_OPEN_SKY.md \"Weather\").",
           "enum": [
             "rain",
             "snow",
@@ -301,7 +301,7 @@
       }
     },
     "scene_fog": {
-      "description": "Indoor maps: the scene's `fog` block exactly as given (devdocs/INDOOR_FOG.md: a colour and near and far distances, `sky`), checked by the game's parser. In an overlay project it replaces the base map's.",
+      "description": "Indoor maps: the scene's `fog` block exactly as given (docs/INDOOR_FOG.md: a colour and near and far distances, `sky`), checked by the game's parser. In an overlay project it replaces the base map's.",
       "type": "object",
       "x-flow": true,
       "required": [
@@ -490,7 +490,7 @@
       }
     },
     "terrain": {
-      "description": "Indoor maps open to the sky (MM9's regions): the scene's `terrain` block exactly as given: `materials` (a material file of worlds/<world>/terrain_materials/), `textures` (the faces drawn as terrain), optionally `grass`, `exclude_faces` (devdocs/INDOOR_OPEN_SKY.md \"Terrain\"). Checked by the game's parser. In an overlay project it replaces the base map's. Not with `ground`, which writes this block itself.",
+      "description": "Indoor maps open to the sky (MM9's regions): the scene's `terrain` block exactly as given: `materials` (a material file of worlds/<world>/terrain_materials/), `textures` (the faces drawn as terrain), optionally `grass`, `exclude_faces` (docs/INDOOR_OPEN_SKY.md \"Terrain\"). Checked by the game's parser. In an overlay project it replaces the base map's. Not with `ground`, which writes this block itself.",
       "type": "object",
       "x-flow": true,
       "required": [
@@ -531,7 +531,7 @@
       }
     },
     "ground": {
-      "description": "Indoor maps open to the sky: ground drawn as an outdoor map's terrain, from blended library materials instead of its textures (devdocs/INDOOR_OPEN_SKY.md \"Terrain\"). The build rasterises the faces whose textures the layers name from above (the topmost face wins), softens the borders over `edge_softness` and writes the weight image <stem>_blv_weights0.png and the material file <stem>_blv.yml (the format of tools/terrain_materials.py) beside the map, and the scene's `terrain` block; `oymap install` puts them in worlds/<world>/terrain_materials/. The world's material file worlds/<world>/terrain_materials/world.yml gives the materials, the slope material, the softness, fringe and meadow unless said here. New maps only; not with `terrain` (which names files made elsewhere). Example: ground: {layers: [{material: grass, textures: [sturm8czwu]}, {material: dirt, textures: [dran3iqfq4]}]}.",
+      "description": "Indoor maps open to the sky: ground drawn as an outdoor map's terrain, from blended library materials instead of its textures (docs/INDOOR_OPEN_SKY.md \"Terrain\"). The build rasterises the faces whose textures the layers name from above (the topmost face wins), softens the borders over `edge_softness` and writes the weight image <stem>_blv_weights0.png and the material file <stem>_blv.yml (the format of tools/terrain_materials.py) beside the map, and the scene's `terrain` block; `oymap install` puts them in worlds/<world>/terrain_materials/. The world's material file worlds/<world>/terrain_materials/world.yml gives the materials, the slope material, the softness, fringe and meadow unless said here. New maps only; not with `terrain` (which names files made elsewhere). Example: ground: {layers: [{material: grass, textures: [sturm8czwu]}, {material: dirt, textures: [dran3iqfq4]}]}.",
       "type": "object",
       "required": [
         "layers"

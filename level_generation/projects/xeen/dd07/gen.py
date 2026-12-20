@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DD-07 Eastern Tower: writes the project files of devdocs/xeen/briefs/dd07/L1..L4 (lane A7 phase 4, ninth session,
+"""DD-07 Eastern Tower: writes the project files of docs/xeen/briefs/dd07/L1..L4 (lane A7 phase 4, ninth session,
 sub-agent agent:xeen-a7-dd07). Route after level_generation/projects/xeen/xd15/gen.py (phase 4) and
 level_generation/projects/xeen/dd06/gen.py (the same Towers of Mok family, two-storey stair halls).
 
@@ -27,7 +27,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEFS = ROOT / 'devdocs/xeen/briefs/dd07'
+BRIEFS = ROOT / 'docs/xeen/briefs/dd07'
 
 
 class Flow(list):
@@ -978,7 +978,7 @@ def project_yml(level):
         'qbits': dict(sorted(QBITS.items())),
         'items': dict(ITEMS),
         'notes': f"Xeen design brief, level {level}: DD-07 the Great Eastern Tower, on D3 (Sandcaster and the Aging "
-                 "Forest), Act IV, class M (MU-6 graph devdocs/xeen/mockups/act4_graphs/dd07.graph.yml, decider D-39 "
+                 "Forest), Act IV, class M (MU-6 graph docs/xeen/mockups/act4_graphs/dd07.graph.yml, decider D-39 "
                  "in mockups/act4_a7_decisions.md). Q-D18 The Jewel of Ages (the vault on L3 behind the door of "
                  "light: q-d18.jewel, q-d18.l3_disks; Ellinger's letter in the top floor's study: q-d18.letter), "
                  "Q-D20's Golden Griffin in the cabinet on L2 (q-d20.griffin); L4's gifts by A3's hooks "
@@ -1159,7 +1159,7 @@ def plan_yml(level):
         'totals': {'rooms': len(ROOMS), 'sectors': len(ROOMS), 'monsters_about': 30, 'chests': 3, 'loops': 5,
                    'doors': 10, 'fixed_actors': 0, 'floor_area_munits2': round(AREA / 1e6, 1)},
         'notes': "Class M by size with D-9.3's 30 monsters (D-39 Q2; MAPS: 20-45 sectors, 30-90 M units², 3-7 chests, "
-                 "6-16 doors). From the MU-6 graph devdocs/xeen/mockups/act4_graphs/dd07.graph.yml and D-39 (the "
+                 "6-16 doors). From the MU-6 graph docs/xeen/mockups/act4_graphs/dd07.graph.yml and D-39 (the "
                  "floating-mage tiers, the fountain +1 all and the book +2 Intellect once per character, the Book of "
                  "Great Power's final refusal, the door of light fed by two destructible pylons, the dead mirror, "
                  "MM7 7d14 for the laboratory and the study, the interior larger than the shell). The graph's three "

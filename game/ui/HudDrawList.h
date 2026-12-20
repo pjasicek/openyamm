@@ -7,7 +7,7 @@
 
 namespace OpenYAMM::Game
 {
-// The HUD's draw list (devdocs/HUD_RENDERING.md): everything the HUD draws in a frame, as vertices in the order it
+// The HUD's draw list (docs/HUD_RENDERING.md): everything the HUD draws in a frame, as vertices in the order it
 // was drawn. Neighbours that share a texture, a sampler and a clip rectangle become one draw; nothing is reordered
 // and nothing is kept between frames.
 

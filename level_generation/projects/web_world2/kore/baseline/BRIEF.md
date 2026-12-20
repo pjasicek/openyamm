@@ -14,7 +14,7 @@ result.
    14 dungeons with room flows, bestiary, Cradles, Directives, engine list, build order). The published page is
    built from it. The paintings are in `kore/site/art/*.webp` (look at the ones for your lane).
 4. `level_generation/projects/web_world2/kore/DECISIONS.md`: rulings K-1 onward. They are settled; build on them.
-5. `devdocs/hesper/README.md`: Hesper, the first planet, is the precedent for everything (world package, id
+5. `docs/hesper/README.md`: Hesper, the first planet, is the precedent for everything (world package, id
    ranges, the Lantern, Directives, how maps are generated in Map Studio from `gen.py` scripts).
 
 ## What the user said (verbatim, 2026-12-04)
@@ -44,7 +44,7 @@ game; what matters most is atmosphere, tile sets, dungeons, weather, skies and u
   service. This is a design and verification pass done by reading code, data and docs.
 - Verify, do not assume. Every statement that the engine "can" do something must name the doc or source file that
   shows it, or be listed as engine work with a size (S: data or a few lines; M: a contained feature; L: a system).
-  Search `devdocs/`, `game/`, `core/`, `engine/`, `openyamm-studio/` and Hesper's project before concluding.
+  Search `docs/`, `game/`, `core/`, `engine/`, `openyamm-studio/` and Hesper's project before concluding.
 - You may change the concept where it does not hold or where something clearly better exists. Record every change
   in your `CHANGES.md` with the reason. Do not reopen a K-n decision; if one cannot be built, say so in
   `CHANGES.md` under "Blocked decisions" and propose the smallest adjustment.
@@ -62,16 +62,16 @@ Which monsters, how strong, what they do, and where they are.
   spells, resistances, speed, flight, XP, the reused 3D body (`borrow` and the model binding the bestiary names) and
   scale, relations group (Gardener, stock, neutral), drops (seed kind, loot tier).
 - `abilities.md`: each special ability and each boss trick in engine terms: an existing monster modifier
-  (`devdocs/MONSTER_MODIFIERS.md`), energy shield or relation (`devdocs/ENERGY_SHIELDS_AND_RELATIONS.md`), an actor
-  script (`devdocs/ACTOR_SCRIPTING_INVESTIGATION.md`, Hesper's `world/behaviors/`), or new work. New projectiles,
+  (`docs/MONSTER_MODIFIERS.md`), energy shield or relation (`docs/ENERGY_SHIELDS_AND_RELATIONS.md`), an actor
+  script (`docs/ACTOR_SCRIPTING_INVESTIGATION.md`, Hesper's `world/behaviors/`), or new work. New projectiles,
   spells and visual effects are welcome; describe each (shape, colour, motion, sound, damage type) the way
-  `devdocs/PROJECTILE_VFX_ALL_PROPOSAL.md` and Hesper's `monster_projectiles.yml` do.
+  `docs/PROJECTILE_VFX_ALL_PROPOSAL.md` and Hesper's `monster_projectiles.yml` do.
 - `placement.yml` and `placement.md`: which monsters where. Per outdoor zone (use the zone names and coordinates in
   `kore_data.py` MAPS) and per dungeon room: groups, counts, tiers, patrols, respawn. Where Gardeners and stock meet
   and fight. Totals per map, compared with Hesper's Kreegfall and Vharakesh spawn counts.
 - `bosses.md`: every boss and marked hunt: phases, numbers, the arena it needs (size, features), what it drops.
 - `difficulty.md`: the curve from the Rind to Midsummer against Hesper's (levels, damage per hit, HP pools), for
-  Standard and MAW (`devdocs/maw/MM9_BALANCE_DESIGN.md` shows how a world is balanced for MAW).
+  Standard and MAW (`docs/maw/MM9_BALANCE_DESIGN.md` shows how a world is balanced for MAW).
 - `ENGINE_WORK.md`, `CHANGES.md`.
 
 ## Lane W: world and dungeons (`baseline/world/`)
@@ -87,12 +87,12 @@ party.
   recommendation among real options (a miniature under glass, a painted panel, a rendered view) with their cost.
 - `dungeons.md` and `dungeons.yml`: for each dungeon: every room with floor size, ceiling height and door size in
   game units, a floor plan sketch, what the set-piece moment needs from the engine (movers, destructibles, mist,
-  liquids, open sky, translucent faces: `devdocs/INDOOR_*.md`), the boss arena. **Rooms must be more spacious than
+  liquids, open sky, translucent faces: `docs/INDOOR_*.md`), the boss arena. **Rooms must be more spacious than
   Hesper's**: measure Hesper's dungeons first (`level_generation/projects/hesper_hive/maps/common.py`,
   `maps/d01..d14/gen.py`, and its `REVISION_D01_D03.md`), report their typical room, corridor and arena sizes, and
   set Kore's minimums clearly above them (fight rooms, corridors, ceilings, arenas), with the party's body size
   and the largest monster in each room in mind. Check Map Studio can build each shape
-  (`devdocs/map_studio/HANDOFF.md`).
+  (`docs/map_studio/HANDOFF.md`).
 - `environment.md` and `environment.yml`: every environmental factor with numbers: hazards (leaks, the Regard,
   honey, cold, mist, flour dust, coolant), buffs and wells (taps, basins, windfall), destructibles, things to shoot
   down, valves; where each is and what it does.
@@ -105,9 +105,9 @@ What a real first-time player does, sees and understands, and the rules behind i
 - `cradles.md`: the final rules and numbers (compare with MM's permanent stat sources and Hesper's casks and
   wells), and the UI per K-n: every state the player sees (empty, planted, growing, ripe, harvested), the words on
   screen, how they learn it in the first five minutes, how they find a ripe tree later, what happens on save and
-  load, on leaving Kore, in co-op (`devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md`) and under MAW. A mock-up
-  as one self-contained `cradle_ui.html` in the game's UI style (`devdocs/agents/UI_DESIGN_BASELINE.md`,
-  `devdocs/HUD_RENDERING.md`), showing each state at the game's 1600 x 900 canvas scale.
+  load, on leaving Kore, in co-op (`docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md`) and under MAW. A mock-up
+  as one self-contained `cradle_ui.html` in the game's UI style (`docs/agents/UI_DESIGN_BASELINE.md`,
+  `docs/HUD_RENDERING.md`), showing each state at the game's 1600 x 900 canvas scale.
 - `items.yml`: seeds, fruit, type fruit, relics, Gardener arms, the armour set, reagents, the optional implants per
   K-n: stats in the terms of `assets_dev/engine/data_tables/items.txt` and Hesper's `world/source/items.yml`; where
   each comes from.

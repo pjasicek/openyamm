@@ -1,6 +1,6 @@
 # MM9's regions and cities are BLVs open to the sky (world.yml openAirMaps): their spells follow the outdoor rules, so
 # Meteor Shower, Starburst and Armageddon work there and Inferno does not; a dungeon keeps the indoor rules (the user,
-# 2026-11-09; devdocs/INDOOR_OPEN_SKY.md "Spells"). The party stands on Isle of Ashes' sea (a flat floor at z -985,
+# 2026-11-09; docs/INDOOR_OPEN_SKY.md "Spells"). The party stands on Isle of Ashes' sea (a flat floor at z -985,
 # x 9096, y -13000 to 2000) with Water Walk, a Horde Leader (570 HP) 1500 north of it for Meteor Shower and another
 # 7800 away for Armageddon.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/open_air_spells.yml --scenario-no-color

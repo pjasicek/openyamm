@@ -9,8 +9,8 @@
 # a member (the Necropolis pass); she dies (head_witch_slain, the coven hostile). Back by the brewery and the walk to
 # the hall and up the back stair (DD-20 event 33). Naomi: The coven (done: 6,000 XP, 2,000 gold, Liberated Lakeside;
 # 8,000 XP per member in all); the Necropolis pass topic is gone.
-# Routes: devdocs/xeen/briefs/d4/L4/playtest.yml (the guild door 1, the back stair 49, the shaft, Naomi actor 19),
-# devdocs/xeen/briefs/dd20/L4/playtest.yml (the walk; here the cells are reached from the hall).
+# Routes: docs/xeen/briefs/d4/L4/playtest.yml (the guild door 1, the back stair 49, the shaft, Naomi actor 19),
+# docs/xeen/briefs/dd20/L4/playtest.yml (the walk; here the cells are reached from the hall).
 # Quest logic: source/quests/q-d22.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d22_the_coven.yml --scenario-no-color
 id: xeen.side_quests.q-d22

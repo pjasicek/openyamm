@@ -1,4 +1,4 @@
-// Row C8 of the MAW 37601b87 sync (devdocs/maw/UPSTREAM_SYNC_37601b87.md): Austerity's old chance-based crowd control
+// Row C8 of the MAW 37601b87 sync (docs/maw/UPSTREAM_SYNC_37601b87.md): Austerity's old chance-based crowd control
 // (MAW da0d7bc0, the CC as of a08f29f1), with no diminishing returns, Stun included. Other modes keep the February
 // 2026 rework.
 #include "doctest/doctest.h"

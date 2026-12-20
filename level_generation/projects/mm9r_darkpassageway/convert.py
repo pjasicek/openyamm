@@ -139,7 +139,7 @@ EYES = [f"BansheeAEye{k}" for _, pair in CANYON_CLIPS for k in pair]   # in the 
 EYE_DAMAGE = 5                      # Shooter DamageAmt (ProjectileName KBYellowLine, ShootInterval 1)
 
 # Water (README "Water"). (model, wading surface LT, texture, opacity). overrides.yml `map: {swim: true}` (2026-11-06,
-# devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): MM9's volumes (the scene's `water_volumes`, the shared build's
+# docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): MM9's volumes (the scene's `water_volumes`, the shared build's
 # dungeon/water.py; TubeRoomWater, the flooded tube, carries MM9's current, 90 LT/s down) swum and dived in, the tiles
 # non-solid at each volume's own top (MM9's), the sea monsters swimmers in their water, no dive box. Without it the
 # tiles are wading floors at these heights (the ocean's 12 LT over MM9's: the party steps onto the island) and the dive
@@ -1146,7 +1146,7 @@ class DarkPassageway(dungeon.Hooks):
             raise SystemExit(f"water volumes: {[v['id'] for v in volumes]}, expected {SWIM_VOLUMES}")
 
     def ladders(self, build) -> list[dict]:
-        """Ladder records (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md) in native units from LT points: Ladder5 from
+        """Ladder records (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md) in native units from LT points: Ladder5 from
         Bridge0's deck up to the start corridor (rungs WorldObject10 on the corridor's end wall), Ladder1 out of the lake
         onto Bridge0's east side (from the water with swimming), Ladder0 out of the spike pit onto the corridor north
         of it."""

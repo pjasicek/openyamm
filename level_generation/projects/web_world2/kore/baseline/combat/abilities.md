@@ -6,8 +6,8 @@ The numbers of each row are in [ROWS.md](ROWS.md); the bosses are in [bosses.md]
 collected in [ENGINE_WORK.md](ENGINE_WORK.md).
 
 Terms. **Modifier**: a rule from the engine's fixed catalogue, given to a monster row in a world's `modifiers.yml`
-(`devdocs/MONSTER_MODIFIERS.md`). **Actor script**: a small Lua file run for one monster on top of the shared AI
-(`devdocs/ACTOR_SCRIPTING_INVESTIGATION.md`, API at the top of `assets_dev/engine/behaviors/behavior.lua`).
+(`docs/MONSTER_MODIFIERS.md`). **Actor script**: a small Lua file run for one monster on top of the shared AI
+(`docs/ACTOR_SCRIPTING_INVESTIGATION.md`, API at the top of `assets_dev/engine/behaviors/behavior.lua`).
 **Map Lua**: the world's shared event script (Hesper's is `hesper_common.lua`); Kore's is called `kore_common.lua`
 here. **Tactics**: scriptless AI settings in a world's `behaviors.yml`.
 
@@ -28,7 +28,7 @@ These decide what is fair for a party that cannot fly (K-7).
 | A monster's missiles and blasts spare its own faction and hit the other | `isProjectileSourceFriendlyToActor`, `buildProjectileAreaImpact` | A Sower's pod bursts on stock as on the party |
 | Outdoors only monsters within 5,632 units of the party think, and at most 48 of them. Indoors within 10,240 if they have noticed the party or share its sector | `selectOutdoorActiveActors`, `MaxActiveActorUpdates`; `selectIndoorActiveActors` | The sides never fight out of the party's sight, so nothing important dies unseen. No set piece holds more than 36 bodies |
 | Armageddon gives every actor on the map 50 + the caster's Dark skill, as a party attack of the Spell tier, with no resistance roll. A raised shield whose grade takes 0 from that tier absorbs it whole | `OutdoorWorldRuntime::resolveArmageddonDetonation`, `applyPartyAttackToMapActor`; `resolveMonsterShieldHit` in `game/tables/MonsterShields.cpp`; `engine/data_tables/spells.txt` row 98 | Section 7 (K-15): a resistance cannot guard a fixture row, a one-point shield can. No map or row flag forbids one spell (`game/maps/MapRuntimeRestrictions.h`) |
-| In turn-based mode the clock stands still while the party acts and each completed turn passes 1.66 s; map timers follow the clock, floor triggers fire on the step, physics and movers run on frame time, breath runs down by the turn | `devdocs/TURN_BASED_COMBAT_AUDIT.md` (TB-13, TB-14, TB-15); `TurnBasedCombatRuntime.cpp` `CompletedTurnGameTimeTicks`; `IndoorPartyRuntime::advanceTurnBasedHazards` | Section 11 (K-24): three free seconds are two turns, breath is nine |
+| In turn-based mode the clock stands still while the party acts and each completed turn passes 1.66 s; map timers follow the clock, floor triggers fire on the step, physics and movers run on frame time, breath runs down by the turn | `docs/TURN_BASED_COMBAT_AUDIT.md` (TB-13, TB-14, TB-15); `TurnBasedCombatRuntime.cpp` `CompletedTurnGameTimeTicks`; `IndoorPartyRuntime::advanceTurnBasedHazards` | Section 11 (K-24): three free seconds are two turns, breath is nine |
 | MAW sizes every row from its level on the map: health from its family's B row, experience from its own level; a world's balance file may leave rows out of a map's clearing and multiply a row's health | `game/rules/maw/MawMonsterLevels.cpp`, `MawMonsterRules.cpp` `resolveMonsterByRules`, `MawExperienceRules.cpp` | TOTALS.md (K-29); `maw_balance.yml` `completion_exclude` and `bosses` (K-15) |
 | A kill by a monster gives no experience. The corpse keeps its loot (rolled at death). The kill hook runs with `byParty = false` | `OutdoorWorldRuntime.cpp` 19534-19584 and 19804; `IndoorWorldRuntime.cpp` 16300-16345; `ExperienceRules.cpp` | Section 6 |
 
@@ -157,7 +157,7 @@ stood in for them is a note in ENGINE_WORK.md only. The other items are tests, e
 | Treant | Rooted; slam and thrown root shards | `Stationary`, `anchored`; attack 2 `Earth` with `missile_blast` | Exists |
 | Griffin | **Dive** | `charge` (a flyer keeps its height over the floor in the dash) | Exists |
 | Damselfly | Fast passes | `mm9_ai` flier loop, as the Pruner | Exists (E-4) |
-| Koi serpent | **Keeps to its water** and spits at the shore | Revision 2: a swimmer. `YS` in the row's Fly cell: on a map with water volumes a monster that starts inside one swims in it and never leaves it (devdocs/INDOOR_OPEN_SKY.md, "Swimming"). Outdoors, where water has no volumes, it flies low and `koi.lua` leashes it (`self:setLeash`). Attack 2 `Water` with `missile_blast`. Speed 180: section 9 | Exists; first swimmer outside MM9 (E-7, a test) |
+| Koi serpent | **Keeps to its water** and spits at the shore | Revision 2: a swimmer. `YS` in the row's Fly cell: on a map with water volumes a monster that starts inside one swims in it and never leaves it (docs/INDOOR_OPEN_SKY.md, "Swimming"). Outdoors, where water has no volumes, it flies low and `koi.lua` leashes it (`self:setLeash`). Attack 2 `Water` with `missile_blast`. Speed 180: section 9 | Exists; first swimmer outside MM9 (E-7, a test) |
 | Couatl | Walks, keeps its distance, casts lightning | Row `Fly: N` as MM8's; `kites_party`; `Lightning Bolt`, `Sparks` | Exists |
 | Seedlight | **Drains spell points** | `Bonus` DrainSP; `Mind Blast` | Exists |
 | Peacock hydra, Cull | **Regrows.** 2 % of its health every 4 s while it has not been hit for 6 s | `regrow.lua`: `onDamaged` stamps the time, `onThink` calls `self:runEvent`; the map Lua heals | Lua |
@@ -351,7 +351,7 @@ The party swims and dives in three places (lane W): the Thawed's pool on the Rin
 and the Sunken Terraces, which is a diving dungeon. Outdoor water cannot be dived in (an outdoor scene takes no
 water volumes), so the Sluice, the Lilymere and the paddies are waded as before.
 
-**The engine's rules** (`devdocs/INDOOR_OPEN_SKY.md`, "Swimming"; `game/indoor/IndoorWater.h`):
+**The engine's rules** (`docs/INDOOR_OPEN_SKY.md`, "Swimming"; `game/indoor/IndoorWater.h`):
 
 | Rule | What it is |
 | --- | --- |

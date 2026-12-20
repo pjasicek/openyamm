@@ -185,7 +185,7 @@ public:
         // from the press, so the time it took is taken off.
         bool swingSoundPlayed = false;
         float recoverySpentSeconds = 0.0f;
-        // A solo run's talent blow (devdocs/solo_action/TALENT_INTERACTIONS.md): the weapon attack whatever the battle
+        // A solo run's talent blow (docs/solo_action/TALENT_INTERACTIONS.md): the weapon attack whatever the battle
         // orders say (Charge's 100 % blow too), at this share of its damage. An extra blow (Cleave's other monsters,
         // Sweeping Blows) plays no sound and costs no recovery; a shot prefers the bow even in melee reach.
         bool talentBlow = false;
@@ -297,7 +297,7 @@ public:
         GameplayScreenState::UpkeepActionState &upkeepActionState,
         bool upkeepPressed,
         bool turnBased);
-    // An Upkeep press (devdocs/BATTLE_ORDERS.md "Upkeep"): a ready member casts the first spell of their upkeep list
+    // An Upkeep press (docs/BATTLE_ORDERS.md "Upkeep"): a ready member casts the first spell of their upkeep list
     // that is due (PartySpellSystem::upkeepNeed), whose conditions hold and that they can pay for. In real time the
     // active member is tried first, then the other ready members, one cast per press; in turn-based mode only the
     // member whose turn it is, and the cast is that turn.

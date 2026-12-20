@@ -1,5 +1,5 @@
 // The Ascension spell formula (A1-A6) and the Shaman in Austerity (C7) of the MAW 37601b87 sync
-// (devdocs/maw/UPSTREAM_SYNC_37601b87.md). The balance model's Austerity spell power (A5) is checked against MAW's own
+// (docs/maw/UPSTREAM_SYNC_37601b87.md). The balance model's Austerity spell power (A5) is checked against MAW's own
 // numbers by MawBalanceModelTests (data/balance_golden.csv).
 #include "doctest/doctest.h"
 #include "game/party/Party.h"

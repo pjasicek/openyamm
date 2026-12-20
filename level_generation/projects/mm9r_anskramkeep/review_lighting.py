@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The baked-lighting review of Anskram Keep (devdocs/INDOOR_BAKED_LIGHTING.md): the v02 tour's views, three ways.
+The baked-lighting review of Anskram Keep (docs/INDOOR_BAKED_LIGHTING.md): the v02 tour's views, three ways.
 
     python3 level_generation/projects/mm9r_anskramkeep/review_lighting.py tours <name>
         writes review_tour_<name>_{original,native,baked}.yml (output in review/<name>_<kind>/)

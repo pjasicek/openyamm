@@ -1,6 +1,6 @@
 # Xeen jester (Mad Fool, Polter-Fool), 2026-12-01
 
-D-243 (`devdocs/xeen/reviews/D243_DECISION.md`), item N11 of the model remake, agent `xn-jester` (brief:
+D-243 (`docs/xeen/reviews/D243_DECISION.md`), item N11 of the model remake, agent `xn-jester` (brief:
 `../xeen_model_audit_20261130/REMAKE_BRIEF.md`). Clouds of Xeen image 10 (`reference/mm4_5_world_of_xeen/unpacked/
 sprites/xeen/010.mon`, `010.att`; frames and 4x sheets in `native/`), drawn by Xeen's Mad Fool (index 10) and
 Polter-Fool (index 78): a slim, dark-skinned jester in a grey, white and charcoal diamond-check body suit and a

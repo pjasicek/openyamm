@@ -6,7 +6,7 @@ tags: [coop, regression]
 steps:
   - note:
       text: >-
-        "The character file" in devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md. The guest copies its
+        "The character file" in docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md. The guest copies its
         game's character (B, 300 gold) into the file "traveller" and then plays another game, with C. It joins the
         host with the file's character, not with C. The host's world pays everyone 500 gold. The guest leaves: its
         own game is back as it was, with C and C's gold, and the file holds B with 800 gold - joining again with

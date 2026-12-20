@@ -472,7 +472,7 @@ public:
         bool directImpactActor = false;
     };
 
-    // A standing destructible that takes damage (devdocs/INDOOR_DESTRUCTIBLES.md), by its box: the world's id for it
+    // A standing destructible that takes damage (docs/INDOOR_DESTRUCTIBLES.md), by its box: the world's id for it
     // (an indoor scene id, an outdoor source object index). The one the missile struck takes only the direct hit.
     struct ProjectileAreaImpactDestructibleFacts
     {

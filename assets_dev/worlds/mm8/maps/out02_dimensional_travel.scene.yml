@@ -1,4 +1,4 @@
-# Ravenshore's dimensional travel pedestal: MAW's teleporter (devdocs/maw/MAPS_CONTENT.md §2.2, DEVIATIONS 49), one
+# Ravenshore's dimensional travel pedestal: MAW's teleporter (docs/maw/MAPS_CONTENT.md §2.2, DEVIATIONS 49), one
 # pedestal under a glowing orb, for every ruleset since Verdant's removal (2026-11-09). A click opens the four
 # continents' portals (event 1777, ../events/maps/out02_mmmerge.lua).
 format_version: 1

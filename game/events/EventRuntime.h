@@ -779,7 +779,7 @@ struct EventRuntimeState
     // world runtime, runMapHookRequests), in the map's program: a world script's (or a behaviour's) way into a map's
     // own Lua, whichever program called. Not saved.
     std::vector<std::string> mapHookRequests;
-    // evt.SetFog / evt.ClearFog: a map script's fog over an indoor map's scene fog (devdocs/INDOOR_FOG.md "Fog from
+    // evt.SetFog / evt.ClearFog: a map script's fog over an indoor map's scene fog (docs/INDOOR_FOG.md "Fog from
     // Lua"), faded in over `seconds` from the fog shown; each call raises `revision`. Not saved: the map's Lua sets it
     // again on load.
     struct ScriptedFog
@@ -793,7 +793,7 @@ struct EventRuntimeState
         uint32_t revision = 0;
     };
     ScriptedFog scriptedFog;
-    // evt.SetMist(amount [, seconds]): a map script's share of the scene's mist (devdocs/MIST.md "From Lua"), 0..1,
+    // evt.SetMist(amount [, seconds]): a map script's share of the scene's mist (docs/MIST.md "From Lua"), 0..1,
     // faded from the share shown over `seconds`; each call raises `revision`. Not saved: the map's Lua sets it again
     // on load.
     struct ScriptedMist

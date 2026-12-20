@@ -23,7 +23,7 @@
 #include <utility>
 #include <vector>
 
-// A content mod's items, maps and monsters under the MAW ruleset (devdocs/modding/RULESETS_MAW.md): explicit MAW
+// A content mod's items, maps and monsters under the MAW ruleset (docs/modding/RULESETS_MAW.md): explicit MAW
 // data in the mod's maw_items and maw_balance files, derived entries for the rest (game/content/ContentModMaw.h).
 namespace
 {

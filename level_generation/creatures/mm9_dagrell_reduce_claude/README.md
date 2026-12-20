@@ -1,6 +1,6 @@
 # MM9 Dagrell (`mm9_dagrell`, Dagrell / Venomous / Spectre Dagrell) reduction: kept (no useful gain), 2026-11-04
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 87 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:dagrell` (owner dagrell-reduce-20261104; `mm9:dagrell`
 was free). Source: the installed `assets_source/worlds/mm9/models/mm9_dagrell.glb` (sha256 cef0f1ca0c18, identical to
 `../mm9_dagrell_claude/export/mm9_dagrell.glb`), copied to `before/`. Nothing exported or installed; `../mm9_dagrell_claude/` was only

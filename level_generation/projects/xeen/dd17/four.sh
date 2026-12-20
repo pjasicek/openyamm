@@ -4,7 +4,7 @@
 # Every game run goes through the lane's slot wrapper (level_generation/projects/xeen/common/run/game_slot.sh).
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/dd17; L=$R/devdocs/xeen/briefs/dd17/L4
+R=$OYR; X=$R/output/studio_cal/dd17; L=$R/docs/xeen/briefs/dd17/L4
 ASSETS=${ASSETS:-$X/root}
 N=${N:-4}; TESTS=${TESTS:-"playtest playtest_dials playtest_hatch playtest_refused playtest_exit playtest_hostility playtest_belt"}
 S=$(date +%H%M%S); mkdir -p $X/run/four_$S; cd $X/run/four_$S

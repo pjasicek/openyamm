@@ -1,4 +1,4 @@
-# MAW's race skill limits (Race Skillz.txt, devdocs/maw/data/race_bonuses.yml mastery_modifiers), replacing
+# MAW's race skill limits (Race Skillz.txt, docs/maw/data/race_bonuses.yml mastery_modifiers), replacing
 # engine/data_tables/race_skills.yml for MAW games: MMMerge's race rules (Race Skills.txt) are dead in MAW. Per
 # character the class cap is shifted (+ one rank, also without a class cap), then capped by max_mastery (none
 # forbids the skill), then raised to min_mastery.

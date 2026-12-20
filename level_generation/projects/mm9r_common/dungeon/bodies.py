@@ -1,5 +1,5 @@
 """
-MM9's monster bodies for placed actors (devdocs/mm9_rework/MM9_MONSTER_COLLISION_RE.md). MM9 sizes a monster by its
+MM9's monster bodies for placed actors (docs/mm9_rework/MM9_MONSTER_COLLISION_RE.md). MM9 sizes a monster by its
 model's initial animation dims times its scale, and the scale is the MONSTERS.txt `Scale` unless the DAT object has
 its own `Scale` other than 1.0, which then replaces it (it does not multiply). The MM9 monster table carries the body
 at the row's Scale (tools/mm9_import_discovery/mm9_monster_body_overrides.tsv), so an object at Scale 1 keeps the

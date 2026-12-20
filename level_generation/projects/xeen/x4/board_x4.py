@@ -81,7 +81,7 @@ def main():
     # the plan
     plan = Image.open(HERE / 'plan_x4.png').convert('RGB')
     pw, ph = paste_fit(board, plan, (20, 110, 1180, 1400))
-    d.text((24, 110 + ph + 8), 'MU-3 plan, to scale (devdocs/xeen/briefs/x4/L1/sketch.yml)', font=font(20, True),
+    d.text((24, 110 + ph + 8), 'MU-3 plan, to scale (docs/xeen/briefs/x4/L1/sketch.yml)', font=font(20, True),
            fill=GOLD)
 
     # town details from the 2x drawing (24 px per cell, 64 px margin)

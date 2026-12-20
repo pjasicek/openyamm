@@ -18,7 +18,7 @@ are. Each map with such water calls `apply(build, scene)` last in its `scene` ho
     python3 level_generation/projects/mm9r_common/liquids.py --scenes <map>...  # and apply them to installed maps
 
 **See-through (2026-10-31, the user: "if MM9 water was see-through partially, we need to keep this, and lighter blue
-to fit").** MM9's translucency is texture alpha x brush alpha (devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md, finding 3).
+to fit").** MM9's translucency is texture alpha x brush alpha (docs/mm9_rework/MM9_VISUAL_PROPERTIES.md, finding 3).
 A face's MM9 surface is found in the DAT: the water volume (`BlueWater`, `ClearWater`, `DirtyWater`, `CorrosiveFluid`
 with `ShowSurface 1`) whose top it is (its box holds the face's centre, within 48 units of its top or inside the box;
 `MOVED_SURFACES`: a scripted surface stored at the end of its travel, Verhoffin's rising trap water), drawn with

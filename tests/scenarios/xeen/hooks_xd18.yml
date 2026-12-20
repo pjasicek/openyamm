@@ -8,7 +8,7 @@
 # - The urn after; the inner door opens (doors 2 and 3, 118100) and is still open after a save and load.
 # - Dragon Lore 1-5 (2,000 experience each and its title, once); The Art of Taxation refused until all five are read,
 #   then 2,000 and Taxman Emeritus (award 435), then its after-line; the knight's receipt.
-# Places: the stand points of `oymap things` (devdocs/xeen/briefs/xd18/L4/), playtest_tax.yml.
+# Places: the stand points of `oymap things` (docs/xeen/briefs/xd18/L4/), playtest_tax.yml.
 # Quest logic: source/quests/q-c25.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/hooks_xd18.yml --scenario-no-color
 id: xeen.hooks_xd18

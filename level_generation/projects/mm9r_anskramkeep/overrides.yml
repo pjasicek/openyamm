@@ -15,7 +15,7 @@ map:
 # models: what each DAT world model becomes. static: its faces join the room geometry as they are
 # (authored pose); skip: left out; a mover: {group, motion}. motion dat: MM9's own linear Door motion
 # (MoveDir, MoveDist, Speed); rotate: MM9's own swing, one rotating mover per leaf (RotationPoint, RotationAngles,
-# Speed, CloseWaitTime; devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md); sink: a breakable wall plug drops under the floor in
+# Speed, CloseWaitTime; docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md); sink: a breakable wall plug drops under the floor in
 # front of it (the cages). bodies/carry: what the mover does to the party and monsters in its way.
 # falls/falls_point: the trap's trigger, which its open swing must take down (the build checks the sign); rises: a hatch.
 # doorway: the mover closes a doorway (a portal), with a click event unless click: false (the gate's leaves open
@@ -189,7 +189,7 @@ ladders:
   Ladder5: {facing_lt: [0, -1], surface_lt: 1216, top_exit_lt: [-1729, -192, 1180]}
   Ladder6: {facing_lt: [0, -1], surface_lt: 3094, top_exit_lt: [-1678, -192, 3118]}
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

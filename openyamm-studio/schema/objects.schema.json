@@ -2753,7 +2753,7 @@
       "$ref": "common.schema.json#/$defs/relations"
     },
     "destructibles": {
-      "description": "Things that break (the scene's destructibles, devdocs/INDOOR_DESTRUCTIBLES.md): blows and the party's missiles take their `hp`, and at 0 their faces vanish (a board across a doorway, a cracked wall) or their decoration is hidden (a barrel, an urn), with a sound and an effect of their material, and `on_destroyed` runs. Wiring: effects {destroy: id}, {damage_destructible: {of: id, amount: n}}, {breakable: id}, {unbreakable: id}; condition {destroyed: id}. Each gets a number in ids.lock.yml `destructibles` (the id `evt.DestroyDestructible` takes). A broken wall leaves a hole that the game's sight and monsters still treat as a wall unless an opening joins the rooms: put a breakable wall in an opening (a platform or panel there), not between rooms that have none. Example: {id: destructible:boards, of: panel:boards, hp: 20, material: wood}.",
+      "description": "Things that break (the scene's destructibles, docs/INDOOR_DESTRUCTIBLES.md): blows and the party's missiles take their `hp`, and at 0 their faces vanish (a board across a doorway, a cracked wall) or their decoration is hidden (a barrel, an urn), with a sound and an effect of their material, and `on_destroyed` runs. Wiring: effects {destroy: id}, {damage_destructible: {of: id, amount: n}}, {breakable: id}, {unbreakable: id}; condition {destroyed: id}. Each gets a number in ids.lock.yml `destructibles` (the id `evt.DestroyDestructible` takes). A broken wall leaves a hole that the game's sight and monsters still treat as a wall unless an opening joins the rooms: put a breakable wall in an opening (a platform or panel there), not between rooms that have none. Example: {id: destructible:boards, of: panel:boards, hp: 20, material: wood}.",
       "type": "array",
       "x-sort": "id",
       "items": {
@@ -2909,7 +2909,7 @@
       "x-key": "id"
     },
     "water": {
-      "description": "Water to swim in (the scene's water volumes, devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the party inside one swims, holds its breath under the surface and drowns when it runs out; a volume does not collide (the pool's walls and bed are the rooms'). Example: {id: water:pool, of: level:pool, top: -16}.",
+      "description": "Water to swim in (the scene's water volumes, docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the party inside one swims, holds its breath under the surface and drowns when it runs out; a volume does not collide (the pool's walls and bed are the rooms'). Example: {id: water:pool, of: level:pool, top: -16}.",
       "type": "array",
       "x-sort": "id",
       "items": {
@@ -2998,7 +2998,7 @@
             ]
           },
           "fog": {
-            "description": "The view's fog while the eye is under this water (the scene's water-volume `fog`, devdocs/INDOOR_FOG.md: a colour and near and far distances, `sky`), checked by the game's parser. Without it the map's own fog.",
+            "description": "The view's fog while the eye is under this water (the scene's water-volume `fog`, docs/INDOOR_FOG.md: a colour and near and far distances, `sky`), checked by the game's parser. Without it the map's own fog.",
             "type": "object",
             "x-flow": true,
             "required": [
@@ -3637,7 +3637,7 @@
                 "x-geom": false
               },
               "fog": {
-                "description": "The view's fog while the eye is under this water (the scene's water-volume `fog`, devdocs/INDOOR_FOG.md: a colour and near and far distances, `sky`), checked by the game's parser. Without it the map's own fog.",
+                "description": "The view's fog while the eye is under this water (the scene's water-volume `fog`, docs/INDOOR_FOG.md: a colour and near and far distances, `sky`), checked by the game's parser. Without it the map's own fog.",
                 "type": "object",
                 "x-flow": true,
                 "required": [
@@ -4198,7 +4198,7 @@
                 "x-geom": false
               },
               "fog": {
-                "description": "The view's fog while the eye is under this water (the scene's water-volume `fog`, devdocs/INDOOR_FOG.md: a colour and near and far distances, `sky`), checked by the game's parser. Without it the map's own fog.",
+                "description": "The view's fog while the eye is under this water (the scene's water-volume `fog`, docs/INDOOR_FOG.md: a colour and near and far distances, `sky`), checked by the game's parser. Without it the map's own fog.",
                 "type": "object",
                 "x-flow": true,
                 "required": [

@@ -40,7 +40,7 @@ Numbers before -> after, on the same gate:
 **The worst cheek edge in AttackMelee is not at the mouth**: it is 1.1 cm of skin at the jaw angle stretched 7 x, where MM9 throws the head back 60 deg over a 6 cm neck. MM9 hides this with a black flap. Over the cheek itself the median is 1.17 and p95 2.05, which still exceeds MM9's 1.66-1.83, on real skin. It fails no written limit, but it is the measurable stretch that remains.
 
 Monster rows Fright L35 (`MONSTERS.txt` 162, descriptor `MM9 Banshee A`), Dread L55 (163, `MM9 Banshee B`), Terror L65 (164, `MM9 Banshee C`), `BANSHEE.abc`, 135 joints, 13 clips, on the original MM9 skeleton with MM9's own clips.
-See-through by user decision (`devdocs/mm9_rework/PLAN.md`), on the route of the translucent Ghost (`../mm9_ghost_claude/`): blended, single-sided, draw order authored per primitive.
+See-through by user decision (`docs/mm9_rework/PLAN.md`), on the route of the translucent Ghost (`../mm9_ghost_claude/`): blended, single-sided, draw order authored per primitive.
 
 | Item | Value |
 |---|---|
@@ -139,7 +139,7 @@ User artistic acceptance: "Banshee - OK" (2026-10-31), with a note that the head
 
 ## Dropped-clip pass, 2026-10-31 (run 2, 0 credits)
 
-MM9's `Fly` has exactly `WalkAir`'s keys and length, so it is bound as `fly: Walking` (no new data). `DieAir1`, `Fall1`, `FallDown1` are already stitched into Death: every MM9 clip is carried. Numbers, strips: `review/clips_restore/`; summary `devdocs/mm9_rework/overnight/status/clips_groupA.md`.
+MM9's `Fly` has exactly `WalkAir`'s keys and length, so it is bound as `fly: Walking` (no new data). `DieAir1`, `Fall1`, `FallDown1` are already stitched into Death: every MM9 clip is carried. Numbers, strips: `review/clips_restore/`; summary `docs/mm9_rework/overnight/status/clips_groupA.md`.
 
 
 **LOD0 reduced post-install on 2026-11-04 by `level_generation/creatures/mm9_banshee_reduce_claude/`** (user-approved; ledger: `level_generation/creatures/REDUCTION_LEDGER.md`, "MM9 reduction"). A rebuild from this project must re-run that reduction, or it silently restores the heavier mesh. Rollback source: `mm9_banshee_reduce_claude/before/`.

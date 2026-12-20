@@ -6,7 +6,7 @@ tags: [turn_based, regression]
 steps:
   - note:
       text: >-
-        TB-6 in devdocs/TURN_BASED_COMBAT_AUDIT.md. The original expires actor buffs on the game clock, which in
+        TB-6 in docs/TURN_BASED_COMBAT_AUDIT.md. The original expires actor buffs on the game clock, which in
         turn-based play advances 213 ticks per completed turn (NextTurn), 1.664 real-second equivalents. OpenYAMM ran
         the timers on actor AI time, which in turn-based play passes only in the wait stage and while monsters act.
         The default party's first member paralyses Lizardman Peasant 11 (Light skill 10: 30 minutes, 1800 s;

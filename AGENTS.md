@@ -17,7 +17,7 @@ into the topic's own document, with at most one index line here.
   with `--skip-global`).
 - MM9 map Lua and scene files (`assets_dev/worlds/mm9/events/maps/<stem>.lua`, `<stem>.scene.yml`, `.blv`) are written
   by each map's converter in `level_generation/projects/mm9r_<map>*/`: never edit only the installed file. Follow
-  [MM9 generated map files](devdocs/agents/MM9_GENERATED_MAP_FILES.md) (change the converter, scratch build, diff,
+  [MM9 generated map files](docs/agents/MM9_GENERATED_MAP_FILES.md) (change the converter, scratch build, diff,
   install into `assets_dev` and the review root; `tools/mm9_import_discovery/check_mm9_map_lua.py` before and after).
   The hand-written MM9 Lua (`worlds/mm9/events/common/mm9_common.lua`, `worlds/mm9/behaviors/*.lua`) is edited directly.
 - Prefer simple, maintainable solutions over clever abstractions. Do not add adapter/forwarding layers that only hide
@@ -50,7 +50,7 @@ into the topic's own document, with at most one index line here.
 - Always use `override` where applicable.
 - New player-visible text in C++ goes through `Engine::tr()` (or `trn()` for counts) with named `{placeholders}`, never
   a sentence built from pieces; Lua passes whole sentences to `evt` functions or uses `tr()`. Data tables and generated
-  event scripts stay English ([Localization](devdocs/LOCALIZATION.md)).
+  event scripts stay English ([Localization](docs/LOCALIZATION.md)).
 
 ```cpp
 if (condition)
@@ -98,7 +98,7 @@ engine mixer layer (effects, music, volume groups, fades). Video is FFmpeg OGV w
   merge into the shared registry and must not silently collide. Use canonical namespaced ids for world-specific data;
   MM6/MM7/MM8 raw ids are import aliases, not global truth.
 - A world's own decorations (rows in its declared range, sprites, bindings) go in its world package, never into the
-  engine's `decoration_data.txt` ([World decoration contributions](devdocs/WORLD_DECORATION_CONTRIBUTIONS.md)).
+  engine's `decoration_data.txt` ([World decoration contributions](docs/WORLD_DECORATION_CONTRIBUTIONS.md)).
 - MMerge references (`reference/mmerge_data_forus/`, `reference/mmmerge/`) are data and behavior references only;
   import into the world/mod architecture instead of reproducing MMerge's memory-hook runtime.
 - MM9 must not regress MM6/MM7/MM8 gameplay, data behavior, save/load, rendering, asset lookup, stability, startup or
@@ -112,7 +112,7 @@ engine mixer layer (effects, music, volume groups, fades). Video is FFmpeg OGV w
 - 3D models: the accepted GLB is a source in `assets_source/...`; install only with `tools/install_model.py`, never by
   copying into `assets_dev`, and never edit, re-export or copy back from an `assets_dev` model. Where MM6–MM8 and MM9
   decorations are installed and bound, the winding check and backface split:
-  [Installing 3D models](devdocs/agents/ASSET_GENERATION.md#installing-3d-models).
+  [Installing 3D models](docs/agents/ASSET_GENERATION.md#installing-3d-models).
 - Icons: restored global icons in `assets_dev/engine/icons_x2`, MM6–MM8 NPC portraits in
   `assets_dev/worlds/mm*/icons_x2`, MM9's in `worlds/mm9/icons_x2` (installed by
   `tools/mm9_import_discovery/install_mm9_item_art_x2.py` and `import_mm9_items.py`); lowercase filenames, 0644
@@ -145,10 +145,10 @@ engine mixer layer (effects, music, volume groups, fades). Video is FFmpeg OGV w
 - Do not run Vulkan builds or rebuilds (including `build-vulkan/`) unless the user explicitly requests them for the
   current task; earlier authorization does not carry forward.
 - Story and quest playthroughs (`tests/playthrough/mm9/`, its `promotions/`, `tests/scenarios/mm9/side_quests/`) are
-  long checks, never CI and not routine: [when to run them](devdocs/agents/PLAYTHROUGHS.md).
+  long checks, never CI and not routine: [when to run them](docs/agents/PLAYTHROUGHS.md).
 - Game runs: `./tools/run_game.sh --isolated <unique name> ...` (starts minimized; `--visible` only for FPS work or when
   the user asks), engine-native screenshots and tours, waiting on your run's exact PID (never `pgrep -f`), the user's
-  standing approvals for the run, capture and profiling wrappers: [Game runs](devdocs/agents/GAME_RUNS.md).
+  standing approvals for the run, capture and profiling wrappers: [Game runs](docs/agents/GAME_RUNS.md).
 - **VSync on in every game run** (`--set video.vsync=true`), so an idle window does not load the GPU and CPU. Off only
   when measuring performance or doing optimization work where the FPS must be seen.
 - Android: test with a release APK; a debug APK only when the user asks or instrumentation requires it.
@@ -160,43 +160,43 @@ Open the guide before working in its area.
 Engine and gameplay
 
 - Drawing on the HUD and fullscreen screens (one draw list, `HudReading`, `avg_hud_draws`):
-  [HUD rendering](devdocs/HUD_RENDERING.md)
+  [HUD rendering](docs/HUD_RENDERING.md)
 - Approved UI designs (HUD, basebar arcs, overlays, menus, journal, rest, Android layout, party creation):
-  [UI design baseline](devdocs/agents/UI_DESIGN_BASELINE.md); read before changing any screen's look
-- Game modes (ruleset, party or solo, layers; where a new feature belongs): [Game modes](devdocs/GAME_MODES.md)
-- Saved map states and rebuilt maps: [Saved map states](devdocs/SAVED_MAP_STATE_IDENTITY.md)
-- Named mods (`mods/<id>/mod.yml`, `mods/enabled.yml`, id ranges, `mods` command): [Named mods](devdocs/NAMED_MODS.md)
-- Localization (`assets_dev/languages/`, `tools/l10n.py`, `qps`): [Localization](devdocs/LOCALIZATION.md)
+  [UI design baseline](docs/agents/UI_DESIGN_BASELINE.md); read before changing any screen's look
+- Game modes (ruleset, party or solo, layers; where a new feature belongs): [Game modes](docs/GAME_MODES.md)
+- Saved map states and rebuilt maps: [Saved map states](docs/SAVED_MAP_STATE_IDENTITY.md)
+- Named mods (`mods/<id>/mod.yml`, `mods/enabled.yml`, id ranges, `mods` command): [Named mods](docs/NAMED_MODS.md)
+- Localization (`assets_dev/languages/`, `tools/l10n.py`, `qps`): [Localization](docs/LOCALIZATION.md)
 - New spells, spellbook page 2, the Arcane school, its guilds and teachers:
-  [Spellbook expansion study](devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md)
+  [Spellbook expansion study](docs/plans/SPELLBOOK_EXPANSION_STUDY.md)
 - The Summoner (class, Summoning school, pets, pet HUD, Command path); bugs start at its
-  [hand-off](devdocs/plans/summoner_implementation/HANDOFF.md)
-- Turn-based combat and its scenarios: [Turn-based combat audit](devdocs/TURN_BASED_COMBAT_AUDIT.md)
-- Battle orders and the upkeep list: [Battle orders](devdocs/BATTLE_ORDERS.md)
-- MM6–MM8 quest markers (`questHandIns` metadata, door and NPC `?`): [Quest markers](devdocs/QUEST_MARKERS.md)
-- Scripted monsters and bosses (per-actor Lua): [Actor scripting](devdocs/ACTOR_SCRIPTING_INVESTIGATION.md)
-- Monster `modifiers.yml`: [Monster modifiers](devdocs/MONSTER_MODIFIERS.md); `shields.yml`, `relations.yml`:
-  [Energy shields and relations](devdocs/ENERGY_SHIELDS_AND_RELATIONS.md)
+  [hand-off](docs/plans/summoner_implementation/HANDOFF.md)
+- Turn-based combat and its scenarios: [Turn-based combat audit](docs/TURN_BASED_COMBAT_AUDIT.md)
+- Battle orders and the upkeep list: [Battle orders](docs/BATTLE_ORDERS.md)
+- MM6–MM8 quest markers (`questHandIns` metadata, door and NPC `?`): [Quest markers](docs/QUEST_MARKERS.md)
+- Scripted monsters and bosses (per-actor Lua): [Actor scripting](docs/ACTOR_SCRIPTING_INVESTIGATION.md)
+- Monster `modifiers.yml`: [Monster modifiers](docs/MONSTER_MODIFIERS.md); `shields.yml`, `relations.yml`:
+  [Energy shields and relations](docs/ENERGY_SHIELDS_AND_RELATIONS.md)
 - Cinematics (`<stem>.cinematics.yml`, `evt.PlayCinematic`, `evt.CameraShake`; every world):
-  [MM9 cutscenes](devdocs/mm9_rework/MM9_CUTSCENES.md)
+  [MM9 cutscenes](docs/mm9_rework/MM9_CUTSCENES.md)
 - Playthrough statistics, `.oystats`, saves grouped by playthrough:
-  [Playthrough statistics](devdocs/PLAYTHROUGH_STATISTICS_PLAN.md)
+  [Playthrough statistics](docs/PLAYTHROUGH_STATISTICS_PLAN.md)
 - Completion certificates: [Completion certificates](level_generation/ui/certificates_20261031/README.md)
-- Melee hit feedback: [Melee hit feedback](devdocs/MELEE_HIT_FEEDBACK_DESIGN.md)
+- Melee hit feedback: [Melee hit feedback](docs/MELEE_HIT_FEEDBACK_DESIGN.md)
 - Projectile visuals and models (no native sprites; commit only CC0/CC-BY or own art, paid/Fab packs are reference
-  only): [All projectiles](devdocs/PROJECTILE_VFX_ALL_PROPOSAL.md)
+  only): [All projectiles](docs/PROJECTILE_VFX_ALL_PROPOSAL.md)
 - Ground items in 3D (no billboards; run `tools/item_model_shapes.py` after installing an item model):
-  [plan](devdocs/GROUND_ITEMS_3D_PLAN.md), [behaviour](devdocs/GROUND_ITEMS_3D_BEHAVIOUR.md),
+  [plan](docs/GROUND_ITEMS_3D_PLAN.md), [behaviour](docs/GROUND_ITEMS_3D_BEHAVIOUR.md),
   [3D ground item playbook](level_generation/props/items_claude/GROUND_ITEM_3D_PLAYBOOK.md)
-- Animated decorations (`evt.PlayDecorationClip`, chest lids): [Animated decorations](devdocs/ANIMATED_DECORATIONS.md)
-- BLV rotating movers and ladders: [Movers and ladders](devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md);
-  destructibles: [Indoor destructibles](devdocs/INDOOR_DESTRUCTIBLES.md); pulsing lights:
-  [Indoor pulsing lights](devdocs/INDOOR_PULSING_LIGHTS.md); ambient sounds: [Ambient sounds](devdocs/AMBIENT_SOUNDS.md)
-- Solo action mode and the first-person view model: [Solo action mode](devdocs/solo_action/README.md)
-- Gamepad input (bindings, the pad pointer, D-pad targets, the `gamepad` scenario step): [Gamepad](devdocs/GAMEPAD.md)
+- Animated decorations (`evt.PlayDecorationClip`, chest lids): [Animated decorations](docs/ANIMATED_DECORATIONS.md)
+- BLV rotating movers and ladders: [Movers and ladders](docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md);
+  destructibles: [Indoor destructibles](docs/INDOOR_DESTRUCTIBLES.md); pulsing lights:
+  [Indoor pulsing lights](docs/INDOOR_PULSING_LIGHTS.md); ambient sounds: [Ambient sounds](docs/AMBIENT_SOUNDS.md)
+- Solo action mode and the first-person view model: [Solo action mode](docs/solo_action/README.md)
+- Gamepad input (bindings, the pad pointer, D-pad targets, the `gamepad` scenario step): [Gamepad](docs/GAMEPAD.md)
 - Co-op multiplayer (`game/coop/`, `engine/net/`):
-  [architecture](devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md); every known gap is a row in
-  [open items](devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md) (check before, update after). A players' report is first
+  [architecture](docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md); every known gap is a row in
+  [open items](docs/plans/MULTIPLAYER_OPEN_ITEMS.md) (check before, update after). A players' report is first
   reproduced as a two-game scenario on the kind of map they play, and `tests/scenarios/coop/run.sh` passes with and
   without `COOP_LINE` after a change ([co-op scenarios](tests/scenarios/README.md)). Two PCs (`ssh oyamm-nb2`):
   [Two machines](tools/coop_two_machines/README.md); several games on this PC:
@@ -206,44 +206,44 @@ Engine and gameplay
 Rendering and world look
 
 - Outdoor sky and sky fog: [Enhanced outdoor sky](level_generation/lighting/SKY_RENDERING.md)
-- Ground mist and fog volumes (scene `mist`): [Mist](devdocs/MIST.md)
+- Ground mist and fog volumes (scene `mist`): [Mist](docs/MIST.md)
 - Rain, snow, wind, lightning, `weather.yml`: [Outdoor weather](level_generation/lighting/WEATHER_PLAN.md)
 - Terrain materials (`tools/terrain_materials.py`): [Terrain materials](level_generation/terrain/materials/README.md)
 - Grass level of detail: [Grass LOD](level_generation/terrain/GRASS_LOD.md); grass art, plants, bushes, ground tint:
   [Meadow](level_generation/terrain/MEADOW.md)
 - MM6–MM8 BLV and outdoor BModel faces use the [4× surface texture playbook](level_generation/textures_x4/PLAYBOOK.md)
-- Surface material maps (relief, metal, glass, glowing windows): [Surface materials](devdocs/SURFACE_MATERIALS_PLAN.md)
-- Indoor baked lighting (`<map>.lighting`): [Indoor baked lighting](devdocs/INDOOR_BAKED_LIGHTING.md)
-- Performance ("the FPS dropped"): [perf workflow](tools/PERF_PROFILING.md) and [Game runs](devdocs/agents/GAME_RUNS.md)
+- Surface material maps (relief, metal, glass, glowing windows): [Surface materials](docs/SURFACE_MATERIALS_PLAN.md)
+- Indoor baked lighting (`<map>.lighting`): [Indoor baked lighting](docs/INDOOR_BAKED_LIGHTING.md)
+- Performance ("the FPS dropped"): [perf workflow](tools/PERF_PROFILING.md) and [Game runs](docs/agents/GAME_RUNS.md)
 
 Worlds and content
 
-- MM9 rework (native ODM/BLV maps, 3D creatures, walk-in shops): [MM9 rework](devdocs/mm9_rework/README.md); MM9 RUDE,
+- MM9 rework (native ODM/BLV maps, 3D creatures, walk-in shops): [MM9 rework](docs/mm9_rework/README.md); MM9 RUDE,
   SCR, items, promotions, services: `MM9_RUDE_SCR_INTEGRATION.md` (only the needed NPC dialogue hooks at build time;
   no general SCR runtime or MM9 spells/skills)
-- MAW ruleset: [MAW handoff](devdocs/maw/HANDOFF.md). MAW in MM9: [support](devdocs/maw/MM9_SUPPORT.md),
-  [balance design](devdocs/maw/MM9_BALANCE_DESIGN.md); edit only `rulesets/maw/worlds/mm9/balance.yml`, then run
+- MAW ruleset: [MAW handoff](docs/maw/HANDOFF.md). MAW in MM9: [support](docs/maw/MM9_SUPPORT.md),
+  [balance design](docs/maw/MM9_BALANCE_DESIGN.md); edit only `rulesets/maw/worlds/mm9/balance.yml`, then run
   `tools/maw/mm9_balance.py`; MAW's MM9 density is each map's pack reserve
   (`rulesets/maw/maps/<stem>_zz_maw.scene.yml`): rerun `tools/maw/mm9_pack_reserve.py` after an MM9 map is
   reconverted (`mm9_balance.py --check` says which)
-- World of Xeen: [Xeen agent guide](devdocs/xeen/AGENT_GUIDE.md)
-- Making a content mod (also a modder's agent on a cold start): start at [the modding root](devdocs/modding/README.md);
+- World of Xeen: [Xeen agent guide](docs/xeen/AGENT_GUIDE.md)
+- Making a content mod (also a modder's agent on a cold start): start at [the modding root](docs/modding/README.md);
   it covers layout, tools, art routes, testing, release and submission
-- Hesper (Kreegan hive planet, Map Studio): [Hesper](devdocs/hesper/README.md), [handoff](devdocs/hesper/HANDOFF.md)
-- Legends of Might and Magic dungeons: [LoMM content](devdocs/lomm/README.md)
-- Kreegan campaign for MM6 (play the devils; design only, nothing built): [Mandate of the Hive](devdocs/kreegan/README.md)
+- Hesper (Kreegan hive planet, Map Studio): [Hesper](docs/hesper/README.md), [handoff](docs/hesper/HANDOFF.md)
+- Legends of Might and Magic dungeons: [LoMM content](docs/lomm/README.md)
+- Kreegan campaign for MM6 (play the devils; design only, nothing built): [Mandate of the Hive](docs/kreegan/README.md)
 - Doomfall mutators, Rise of Baa and the Advanced Class pack (HotN mods rebuilt natively, 3D only):
-  [HotN](devdocs/hotn/README.md)
+  [HotN](docs/hotn/README.md)
 - Maps (indoor/outdoor creation or revision), Blender MCP, `level_generation/` git rules, creatures (`CREATURE_TO_3D`,
-  `CREATURE_RESTORE` requests), sprites, portraits, 3D models: [Asset generation](devdocs/agents/ASSET_GENERATION.md);
+  `CREATURE_RESTORE` requests), sprites, portraits, 3D models: [Asset generation](docs/agents/ASSET_GENERATION.md);
   read it before any asset work
 
 Tools, research and release
 
 - Releases, packaging, self-updater: [Releases](packaging/RELEASE.md), [Incremental updates](packaging/UPDATER_PLAN.md)
-- Original MM8 behavior (pathing, collision, AI, timing): Rizin on `re_mm8/mm8_orig/MM8-Rel.exe`, starting with the
-  [MM8 Rizin Guide](re_mm8/RIZIN_GUIDE.md); preserve `re_mm8/mm8_orig/` and match hashes before reusing addresses.
-  Outdoor rendering: [investigation](re_mm8/OUTDOOR_RENDERING.md) and
-  [MM8 versus OpenYAMM](re_mm8/OPENYAMM_RENDERING_COMPARISON.md) before proposing optimizations
-- Discord bugs and requests are `OY-<n>` items in [Discord triage](devdocs/discord_triage/README.md); normal work never
+- Original MM8 behavior (pathing, collision, AI, timing): Rizin on `docs/reverse_engineering/mm8_orig/MM8-Rel.exe`, starting with the
+  [MM8 Rizin Guide](docs/reverse_engineering/RIZIN_GUIDE.md); preserve `docs/reverse_engineering/mm8_orig/` and match hashes before reusing addresses.
+  Outdoor rendering: [investigation](docs/reverse_engineering/OUTDOOR_RENDERING.md) and
+  [MM8 versus OpenYAMM](docs/reverse_engineering/OPENYAMM_RENDERING_COMPARISON.md) before proposing optimizations
+- Discord bugs and requests are `OY-<n>` items in [Discord triage](docs/discord_triage/README.md); normal work never
   needs them, but put a fixed item's `OY-<n>` in the commit message

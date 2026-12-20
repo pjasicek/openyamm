@@ -4,7 +4,7 @@
 set -e
 cd "$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"
 O=openyamm-studio/build-xeen/oymap
-B=devdocs/xeen/briefs/x4
+B=docs/xeen/briefs/x4
 P=$B/L4
 C=output/studio_cal/x4
 mkdir -p $C/run
@@ -23,4 +23,4 @@ if [ "$1" = "--install" ]; then
 fi
 # A5 s29 (F10, F16 audits): empty zones and the audit on every build
 python3 tools/xeen/empty_zones.py --check --scene output/studio_cal/x4/build_w/xeen_x4.scene.yml --lua output/studio_cal/x4/build_w/xeen_x4.lua > output/studio_cal/x4/run/empty_zones.txt || { sed -n 3,8p output/studio_cal/x4/run/empty_zones.txt; echo "empty zones: a zone larger than the MM6-MM8 maps typical one (F10)"; }
-openyamm-studio/build-xeen/oymap audit devdocs/xeen/briefs/x4/L4 --assets assets_dev --reach --solve --textures > output/studio_cal/x4/run/audit_w.txt 2>&1 || true
+openyamm-studio/build-xeen/oymap audit docs/xeen/briefs/x4/L4 --assets assets_dev --reach --solve --textures > output/studio_cal/x4/run/audit_w.txt 2>&1 || true

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Yanmir's fall as the cinematic `yanmir_death` (devdocs/mm9_rework/MM9_CUTSCENES.md; ../mm9r_common/cutscenes.py).
+Yanmir's fall as the cinematic `yanmir_death` (docs/mm9_rework/MM9_CUTSCENES.md; ../mm9r_common/cutscenes.py).
 convert.py builds its map Lua and installs worlds/mm9/maps/yanmirsfort.cinematics.yml from here;
 cinematics_pilot.py tests the same scene without a conversion.
 

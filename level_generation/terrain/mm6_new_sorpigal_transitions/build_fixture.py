@@ -50,7 +50,7 @@ for name,data in [('map',package),('scene',scene),('terrain',terrain),('geometry
 with (F/'build.log').open('w') as stream:
  subprocess.run([str(ROOT/'openyamm-studio/build/oymap'),'build-map',str(F/'oute3.map.yml'),
                  '--asset-root',str(ROOT/'assets_dev')],stdout=stream,stderr=subprocess.STDOUT,check=True)
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_odm_file
 native=parse_odm_file(F/'oute3.odm')['payload']
 assert not any(native['height_map']) and not native['bmodels'] and not native['entities']

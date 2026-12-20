@@ -4,7 +4,7 @@
 # The west fort's gate (D2 event 49) into DD-13: the blockhouse's double door, the empty hall, its fire pit: Burn? Yes
 # (q-d11.fort_west: west_burned, hostile); back out by the west gate (DD-13 event 15). The east fort's gate (D2 event
 # 52): its gateway, the east hall's pit: Yes (q-d11.fort_east: east_burned); out by the east gate (event 14). A7's
-# walk: devdocs/xeen/briefs/dd13/L4/playtest.yml. Back west to Castleview and Kramer: Bounty (1,000 experience each,
+# walk: docs/xeen/briefs/dd13/L4/playtest.yml. Back west to Castleview and Kramer: Bounty (1,000 experience each,
 # 1,000 gold; the Hunter rises a Bounty Hunter, the others kept); asked again the topic is gone, and his later topic
 # Guild title (T2-LATER) is not offered with nobody eligible. The Hunter is now on the Dark path: Sharla's Ranger Lord
 # (Light, Q-D10) no longer applies to him (README check 4; the main chain takes the Light path in 49 instead).

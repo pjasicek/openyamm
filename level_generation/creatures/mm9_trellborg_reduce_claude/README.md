@@ -1,6 +1,6 @@
 # MM9 Trellborg (`mm9_trellborg`, Trellborg / Kin / Ancient) LOD0 reduction: candidate m81 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 43 of "MM9 reduction" in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:trellborg` (owner
 trellborg-reduce-20261104). No-retexture branch of [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md) on the installed r10
 (`assets_source/worlds/mm9/models/mm9_trellborg.glb`, sha256 793190d6c9c8, identical to `../mm9_trellborg_claude/export/mm9_trellborg.glb`;

@@ -1,6 +1,6 @@
 # XD-12 copy of XD-27's measure_xd27.py (itself a copy of A7's output/studio_cal/a7/dressing/measure.py).
 # XD-27 copy of output/studio_cal/a7/dressing/measure.py (A7): only KIND extended with this map's prop names.
-"""Measure prop dressing in a BLV export (oymap export --out x.json): lane A7, devdocs/xeen/formats/DRESSING.md.
+"""Measure prop dressing in a BLV export (oymap export --out x.json): lane A7, docs/xeen/formats/DRESSING.md.
 
 For each floor prop (barrels, casks, sacks, crates, heaps, bones, rocks): its sector, the 2D distance to the nearest
 solid wall of that height, to the nearest portal (walls only) and door face; groups (props of one kind within LINK of

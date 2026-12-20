@@ -1,4 +1,4 @@
-"""MM9's AmbientSound objects as the scene's `ambient_sounds` (devdocs/AMBIENT_SOUNDS.md).
+"""MM9's AmbientSound objects as the scene's `ambient_sounds` (docs/AMBIENT_SOUNDS.md).
 
 Each keeps MM9's file (a world sound name under worlds/mm9/audio; a file not there by its path is looked up by its name
 anywhere in that folder, else left out and listed), its inner and outer radius (x 2.56), its volume (see
@@ -18,7 +18,7 @@ from transcode_mm9_dat_to_odm import normalize_mm9_sound_name  # noqa: E402
 AUDIO = ROOT / "assets_dev/worlds/mm9/audio"
 
 # MM9's engine plays an ambient sound at Volume/127 of full scale, not Volume/100: its per-frame update hands the 0-100
-# volume to Miles' 0-127 scale unscaled (devdocs/mm9_rework/MM9_AMBIENT_VOLUME_RE.md).
+# volume to Miles' 0-127 scale unscaled (docs/mm9_rework/MM9_AMBIENT_VOLUME_RE.md).
 MM9_AMBIENT_FULL_SCALE = 127.0
 # MM9 put ambient sounds level with its music (shipped Master 75 on the sounds, Music 75 on the CD line); OpenYAMM's
 # default sliders (sound 3/9, music 2/9) put sounds 1.5x above music. This restores MM9's balance under those defaults.

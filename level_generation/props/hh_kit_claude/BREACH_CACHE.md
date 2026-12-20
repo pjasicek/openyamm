@@ -16,6 +16,6 @@ The exterior and the open liner each used one 5-credit Smart Topology job and on
 
 ## Map use
 
-Bind the stationary `hh_breach_cache.glb` at a body height of 47.25 game units. Its assembled height with `hh_breach_cache_lid.glb` is 100 units. The lid shares the body's origin, with the light facing glTF +Z and the hinge at glTF (0, 0.59, −0.451835) metres. Both `open` and `close` take 0.82 seconds. [Animated decoration bindings](../../../devdocs/ANIMATED_DECORATIONS.md)
+Bind the stationary `hh_breach_cache.glb` at a body height of 47.25 game units. Its assembled height with `hh_breach_cache_lid.glb` is 100 units. The lid shares the body's origin, with the light facing glTF +Z and the hinge at glTF (0, 0.59, −0.451835) metres. Both `open` and `close` take 0.82 seconds. [Animated decoration bindings](../../../docs/ANIMATED_DECORATIONS.md)
 
 The shipped body and hatch occupy 76.9% and 77.5% of their respective atlases. Median density is 462 and 532 texels per metre. The complete chest uses 8,280, 4,139, 2,069 and 992 triangles across its four LODs. [Closed](review/hh_breach_cache_closed.png) · [Open](review/hh_breach_cache_open.png) · [Selected concept](../../projects/hesper_hive/concept/kreegan-chests-claude/breach_cache.png)

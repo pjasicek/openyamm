@@ -1,4 +1,4 @@
--- Yanmir (MM9 row 206, YanmirBase.scr; devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"), on his BaseCrawl +
+-- Yanmir (MM9 row 206, YanmirBase.scr; docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"), on his BaseCrawl +
 -- Range loop. No blow hurts him (Reset: CanDamage FALSE, TELP 1.3) and he answers no alerts (OnAlert). Awake (the
 -- map's Squish trigger wakes his dormant start: Begin), he hunts bugs: 3 s after he has no target, then every
 -- 0.5-2 s, one of the Ice Lobbercicles within 500 LT, picked at random, that he sees. He gives up on a bug after 15 s

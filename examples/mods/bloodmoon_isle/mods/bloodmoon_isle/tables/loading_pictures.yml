@@ -1,4 +1,4 @@
-# The loading pictures of the mod's own maps (devdocs/modding/MAPS.md "Loading pictures"): a mod icon by name,
+# The loading pictures of the mod's own maps (docs/modding/MAPS.md "Loading pictures"): a mod icon by name,
 # assets/icons_x2/<picture>.png, cooked by tools/cook_mod.py. A map with none shows its continent's pictures.
 # source/make_loading.py frames it from a capture of the isle.
 - {map: bloodmoonisle.odm, picture: bloodmoon_isle_loading}

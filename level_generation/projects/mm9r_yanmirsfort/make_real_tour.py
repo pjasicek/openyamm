@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The views of the user's real MM9 screenshots of Yanmir's Fort (devdocs/mm9_rework/overnight/real_mm9/
+"""The views of the user's real MM9 screenshots of Yanmir's Fort (docs/mm9_rework/overnight/real_mm9/
 yanmirsfort_real_1..2.png), found by compass (MM9's N is +z LT) and the great hall's pillars, doors and benches, as a
 tour in LT units (make_tour.py's format); the _alt views are neighbouring poses for the spread of the numbers.
 

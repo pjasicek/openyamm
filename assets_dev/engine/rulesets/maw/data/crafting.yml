@@ -1,5 +1,5 @@
-# MAW's crafting materials (devdocs/maw/CRAFTING.md; the draft with MAW's sources is
-# devdocs/maw/data/crafting_items.yml).
+# MAW's crafting materials (docs/maw/CRAFTING.md; the draft with MAW's sources is
+# docs/maw/data/crafting_items.yml).
 # The Workbench's Crafting tab offers these; MawCraftingRules does the operations. Item names, icons, sizes and selling
 # values are item rows 1041-1070 (content/items_patch.txt).
 #

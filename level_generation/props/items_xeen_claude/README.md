@@ -2,7 +2,7 @@
 
 The Xeen world's own item icons (`xeen_item_*`, the [Xeen icon project](../../ui/xeen_item_icons/)) as 3D models
 lying on the ground, so no Xeen item draws the missing-model placeholder
-([behaviour](../../../devdocs/GROUND_ITEMS_3D_BEHAVIOUR.md) §2). Owner: lane A2 (data and balance). The route is
+([behaviour](../../../docs/GROUND_ITEMS_3D_BEHAVIOUR.md) §2). Owner: lane A2 (data and balance). The route is
 MM9's ([items_mm9_claude](../items_mm9_claude/README.md)): Blender components, Codex paint + material mask over grey
 guides, registration and a mask-driven PBR bake; no Meshy.
 

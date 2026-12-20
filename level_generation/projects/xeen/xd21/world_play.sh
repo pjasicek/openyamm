@@ -4,7 +4,7 @@
 # a fresh user-data folder per run under userdata/world_<stamp>_<name>_<n>)
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/xd21; L=$R/devdocs/xeen/briefs/xd21/L4
+R=$OYR; X=$R/output/studio_cal/xd21; L=$R/docs/xeen/briefs/xd21/L4
 M=${4:-xeen_xd21.blv}; MAPARG="--map $M"; [ "$M" = none ] && MAPARG=
 mkdir -p $X/run/world; cd $X/run/world; S=$(date +%H%M%S)
 for n in $(seq 1 ${3:-1}); do

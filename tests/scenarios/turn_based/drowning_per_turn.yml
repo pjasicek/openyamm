@@ -6,7 +6,7 @@ tags: [turn_based, regression]
 steps:
   - note:
       text: >-
-        TB-13 in devdocs/TURN_BASED_COMBAT_AUDIT.md. The original drowns the party from the timed effects (a tenth of
+        TB-13 in docs/TURN_BASED_COMBAT_AUDIT.md. The original drowns the party from the timed effects (a tenth of
         each member's maximum HP, at most once per call), and in turn-based play those run once per completed turn.
         OpenYAMM skipped the water entirely while the party stood in turn-based mode and drowned it by walking time
         while it walked. The party stands in the sea off Dagger Wound beside a paralysed Mercenary Captain: idling 30 s

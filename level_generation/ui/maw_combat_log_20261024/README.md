@@ -1,6 +1,6 @@
 # Combat log — study, 24 October 2026
 
-Browser study for MAW H.3 ([GAPS](../../../devdocs/maw/GAPS.md) §11 D.15: "H.3 as a scrolling combat-log overlay
+Browser study for MAW H.3 ([GAPS](../../../docs/maw/GAPS.md) §11 D.15: "H.3 as a scrolling combat-log overlay
 after an approved browser mockup"). The docked log (A) is native since 2026-10-24; see "Native" below.
 
 **User decision, 2026-10-24: both, native work deferred (TBD).** The docked log (A) is the default and a setting

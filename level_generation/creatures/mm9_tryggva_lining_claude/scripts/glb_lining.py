@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Linings behind open garment rims, added to an installed GLB without Blender (2026-11-05, MM9 lining batch,
-devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md). PeasantDM2's rim_lining.py technique on the GLB's own meshes:
+docs/mm9_rework/overnight/LINING_BRIEF_20261105.md). PeasantDM2's rim_lining.py technique on the GLB's own meshes:
 
 For every rim spec and every visual LOD mesh (the node's mesh and its openyamm_lods): the open boundary loops of the spec's
 primitive (vertices welded by position) whose vertices are mostly (>= 60 %) weighted to one of `bones` and whose centre lies

@@ -1,7 +1,7 @@
 # File reader fuzz targets
 
 One libFuzzer + AddressSanitizer target per file format a mod's files reach
-([mod security](../../devdocs/modding/SECURITY.md)). They are built only with `-DOPENYAMM_FUZZ=ON`, in a build folder of their own (never `build/`).
+([mod security](../../docs/modding/SECURITY.md)). They are built only with `-DOPENYAMM_FUZZ=ON`, in a build folder of their own (never `build/`).
 
 ## Configure and build
 
@@ -75,7 +75,7 @@ case in `tests/FileReaderHardeningTests.cpp` (or the save or asset hardening tes
 ## Release criterion
 
 Before a release that changed a reader a mod's files reach (and for every new reader), each affected target runs at
-least ten minutes under ASan from the seeds above ([mod security](../../devdocs/modding/SECURITY.md)), and
+least ten minutes under ASan from the seeds above ([mod security](../../docs/modding/SECURITY.md)), and
 `tests/fuzz/hardening_scans.sh` passes: the two whole-content scans the unit shards skip (every shipped and example
 map; every shipped model, cooked texture and image), slow, so run by name with `--no-skip` there. Record each fuzz run
 in the release notes on its own line, not as one summary: the target, the duration (`-max_total_time`), the corpus

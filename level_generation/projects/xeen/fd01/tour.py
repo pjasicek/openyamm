@@ -14,7 +14,7 @@ import geo  # noqa: E402
 P = math.pi
 X = _REPO_ROOT + '/output/studio_cal/fd01'
 E = 160
-LOCK = yaml.safe_load(open(_REPO_ROOT + '/devdocs/xeen/briefs/fd01/L4/ids.lock.yml'))
+LOCK = yaml.safe_load(open(_REPO_ROOT + '/docs/xeen/briefs/fd01/L4/ids.lock.yml'))
 DOORS = [n for k, n in LOCK['doors'].items() if k.startswith('door:')]
 
 

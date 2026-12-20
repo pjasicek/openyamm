@@ -2,7 +2,7 @@
 
 Status: shared converter ready
 
-The route of the [MM9 rework](../../../devdocs/mm9_rework/PLAN.md) from an MM9 DAT dungeon to a native OpenYAMM indoor
+The route of the [MM9 rework](../../../docs/mm9_rework/PLAN.md) from an MM9 DAT dungeon to a native OpenYAMM indoor
 map (BLV: sectors, portals, linear movers, lights, exit volumes), faithful to MM9's own geometry (converted, never
 generated). The shared converter is the package [`dungeon/`](dungeon/), generalised from the Anskram Keep pilot
 ([`../mm9r_anskramkeep/README.md`](../mm9r_anskramkeep/README.md)); the Temple of Honk
@@ -77,7 +77,7 @@ map:
   offset: [0, 0, 0]                  # keep the old map's frame when it fits int16: transitions and bounds stay valid
   ambient: 20                        # sector minimum light level (0 brightest, 31 black)
   model_lighting: false              # true (or {light_scale, add}): MM9's model lighting for decorations and actors
-                                     # (scene model_lighting, devdocs/INDOOR_MODEL_LIGHTING.md); off by default
+                                     # (scene model_lighting, docs/INDOOR_MODEL_LIGHTING.md); off by default
   split_minor_rooms: true            # default: always split a polygon at a portal plane it crosses (false: only when
                                      # its second room has 15 % of the samples; Anskram's off left black doorways)
   restore_floor_holes: true          # default: keep dropped floor pieces beside their kept coplanar neighbour (floors.py)
@@ -110,17 +110,17 @@ textures:        # MM9 source texture -> {alias, width, height}: textures the ol
 | `PhysicsBSP` | the static world (lightmapped in MM9). `VisBSP` is the visibility hull: only its UserPortals are read |
 | `WorldObject` (carpets, trims, pillars) | static faces; non-solid ones are untouchable (`TRIGGER_nonsolid_*`) |
 | `InvisibleBrush`, `LadderBlocker` | invisible collision faces (`TRIGGER_invisible_*`) |
-| `RotatingDoor` double doors (`DoubleDoorL/R<n>` with a `PortalName`) | one `rotate` mover per leaf ([rotating movers](../../../devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md), MM9's swing, open-away, auto-close, reopen on contact), a click toggles the pair; doorway portal at the leaves' face. Older maps still use `rise` |
+| `RotatingDoor` double doors (`DoubleDoorL/R<n>` with a `PortalName`) | one `rotate` mover per leaf ([rotating movers](../../../docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md), MM9's swing, open-away, auto-close, reopen on contact), a click toggles the pair; doorway portal at the leaves' face. Older maps still use `rise` |
 | `Door` (linear) | `dat` mover with MM9's MoveDir, MoveDist, Speed, ClosingSpeed |
 | a free MM9 door (PushOpen, not Locked, named by no message or script, no map event) | a click toggles it (movers.free_door: MM9's USE), doorway or not; `click: false` opts out. A rule's `drives: [groups]` makes its click toggle those groups too (Sturmford's Portcullislever). `authored_open` on a `rotate` leaf: MM9 authors it open (StartOpen), built swung shut, starts open (Drangheim Prison's Celldoor18) |
 | `RotatingDoor` levers, switches, panels | `rotate`; older maps still use `nudge` (8 LT down) or `slide` (`move_lt`) |
-| `DestructableBrush` (walls, plugs, cages, boards) | scene `destructibles` (devdocs/INDOOR_DESTRUCTIBLES.md): static faces with the brush's cog, or `motion: break` for one that keeps a mover's place in the plan (not solid in the voxel pass, its `doorway` portal) with the old click as a second route (a killing blow, event 38000 + its index); the map hook `destructible_events` binds its Death/DamageTrigger handlers. Older maps still drop them as click `sink`/`slide` movers, which weapons never break |
+| `DestructableBrush` (walls, plugs, cages, boards) | scene `destructibles` (docs/INDOOR_DESTRUCTIBLES.md): static faces with the brush's cog, or `motion: break` for one that keeps a mover's place in the plan (not solid in the voxel pass, its `doorway` portal) with the old click as a second route (a killing blow, event 38000 + its index); the map hook `destructible_events` binds its Death/DamageTrigger handlers. Older maps still drop them as click `sink`/`slide` movers, which weapons never break |
 | `RotatingDoor` traps (pivoting floors) and hatches | `rotate` with `bodies: push`, `carry: true`; `rect_portals` cut the pit off at the floor plane (a mover is not solid in the voxel pass, so its pit's air floods from the corridor); `ladders` for the way out. Anskram Keep is the worked example |
 | `UserPortal` | a door portal (diagonal ones: from the leaves' plane instead) |
 | archways and open halls | archway portals from voxel cuts in overrides.yml |
 | `Light` | BLV point light (radius × 2.56, colour as authored); over four per floor point: a bake-only light |
 | `DirLight` | a bake-only spot with the profile's `dirlights: true` (aim from `Rotation`, `FOV`, BrightScale; `dungeon/lighting.py`): the runtime has no spot lights. `StaticSunLight` only fed MM9's bake |
-| `WorldProperties` `EnableFog`, a `Fog` object with `StartOn` | the scene's `fog`, automatically ([indoor fog](../../../devdocs/INDOOR_FOG.md); `map: {fog: false}` leaves it out). `Fog` objects are point controllers, not volumes; `WeatherMan`'s switching is not carried |
+| `WorldProperties` `EnableFog`, a `Fog` object with `StartOn` | the scene's `fog`, automatically ([indoor fog](../../../docs/INDOOR_FOG.md); `map: {fog: false}` leaves it out). `Fog` objects are point controllers, not volumes; `WeatherMan`'s switching is not carried |
 | `Prop`, `WallTorch`, `Brazier`, `Barrel`, `BonePile` | 3D decorations (props project); the light paired with a torch or brazier is its BLV light, the row carries none |
 | `TreasureChest` | decoration whose click opens loot container k (event 41 + k); loot from the shared MM9 item sources |
 | `PickupItem`, scripted `Prop` (keys, quest items) | decoration with a click event that grants the item/QBit and hides it (`evt.SetSprite`) |
@@ -131,7 +131,7 @@ textures:        # MM9 source texture -> {alias, width, height}: textures the ol
 | `ExitTrigger` | MM9 positioned transition volume (`map_transitions.txt` row; the indoor runtime supports them) |
 | `StartPoint` | `party_start_points`, on the floor, facing 90 − ry (below); arrivals into the map take the facing of the start they resolve to |
 | `ScriptObject`, `*.scr` | native Lua in the map project (read the SCR and GrayFace-style references; keys are QBits 90000 + key, items `MM9.ItemIds`) |
-| `Ladder` | a scene `ladders` entry (`overrides.yml` `ladders`: which way it faces, where a climber stops, the exit at its top). Only Drangheim City's TowerLadder1 leans among MM9's 68: a leaning ladder takes its bottom and top from the rung face in the map's `convert.py` and is climbed along that line; `grab_at_top` where the ladder is the only way down ([leaning ladders](../../../devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md)) |
+| `Ladder` | a scene `ladders` entry (`overrides.yml` `ladders`: which way it faces, where a climber stops, the exit at its top). Only Drangheim City's TowerLadder1 leans among MM9's 68: a leaning ladder takes its bottom and top from the rung face in the map's `convert.py` and is climbed along that line; `grab_at_top` where the ladder is the only way down ([leaning ladders](../../../docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md)) |
 | `PerceptionBrush` | a red trap hint (Perception.spr, brush `Alpha`), shown to a party with its `PerceptionValue`: an untouchable translucent face with a cog, which the map script shows or hides (Anskram Keep `place_perception_hints`, `script_hints`). Read these before calling a red floor a carpet |
 | `AIBarrier` | monster-only walls by rule (no `overrides.yml` entry): invisible, untouchable `TRIGGER_barrier_*` faces listed in the scene's `actor_barriers`; `map: {actor_barriers: false}` skips them (below, "Monster barriers") |
 | `AITrk`, `AIRail`, `Marker`, sky objects, `AmbientSound` | not built (AI helpers, sky); the rails are the answer key of `rail_check.py` (below); ambient sound is a later pass |
@@ -243,7 +243,7 @@ calibrate against an original shot taken without it. MM9's own `FarZ` is 100000 
   trap room, 52 966 LT² in `floor_check` "18->23", the view black, 2026-11-07). Cut that floor at the walls standing
   on it with the shared `dungeon/wall_splits.split_at_walls(polygons, kinds=("floor",), select=...)` in the map's
   `edit_polygons`, selecting only the floors that need it: cutting every big floor added 14-25 % faces to the hall,
-  the sector whose face count drives the monsters' line-of-sight cost (devdocs/mm9_rework/BLV_GEOMETRY_COSTS.md).
+  the sector whose face count drives the monsters' line-of-sight cost (docs/mm9_rework/BLV_GEOMETRY_COSTS.md).
   The cities still carry their own copies of `split_at_walls`.
 - **Props in MM9's pose.** LithTech draws a prop in its first animation at its first key; the `*NS` furniture
   (DresserNS, BookCase02NS, Desk01NS, Cabinet0xNS, the pews, Table01NS, WeaponRackNS, Stovens...) is its twin's file
@@ -269,19 +269,19 @@ calibrate against an original shot taken without it. MM9's own `FarZ` is 100000 
   still use the geometry rule.
 - **Mover faces in the bake (2026-10-30).** A face one door moves rigidly a short way (every MM9 door leaf, panel,
   lever, plug; travel at most 1024) is baked in the BLV's stored pose and the game moves its lightmap with it
-  (`IndoorBakedLighting::faceLightmap`, devdocs/INDOOR_BAKED_LIGHTING.md); before, mover faces were vertex-lit and drew
+  (`IndoorBakedLighting::faceLightmap`, docs/INDOOR_BAKED_LIGHTING.md); before, mover faces were vertex-lit and drew
   about twice as bright as the baked walls. A door keeps its stored-pose light wherever it slides (accepted); a mover
   travelling farther (a lift crossing rooms) or a face that stretches stays vertex-lit. Every bake after 2026-10-30
   includes them: rebake older sidecars to get it (they render as before).
 - **Ceiling (2026-10-30).** MM9's lightmaps clip at ×1: a profile's `max_lighting: 1` stops overlapping torches from
-  setting the whole map's scales (devdocs/INDOOR_BAKED_LIGHTING.md).
+  setting the whole map's scales (docs/INDOOR_BAKED_LIGHTING.md).
 - **Dark props under the bake: model lighting (2026-10-30).** Under a bake, decorations take the room's actor ambient
   minus the frame ambient and read far darker than the walls (Ruined Temple banners 0.35 of the wall, Klusos chairs
   0.37, Inventa Storca's black tables; `map.ambient: 31` only removes the subtraction). MM9 lit its models with the
   world `AmbientLight`, ModelAdd 30 and every light at full colour (no BrightScale, no shadows), which is why its props
   are as bright as the walls or brighter. `map: {model_lighting: true}` in overrides.yml writes the scene's
   `model_lighting` block (ambient from the DAT's WorldInfo `AmbientLight`) and the engine then lights decorations and
-  actors that way ([indoor model lighting](../../../devdocs/INDOOR_MODEL_LIGHTING.md)); scene only, no rebake. It
+  actors that way ([indoor model lighting](../../../docs/INDOOR_MODEL_LIGHTING.md)); scene only, no rebake. It
   takes the BLV light colours as MM9's: a map whose `convert.py` writes colour × BrightScale into the BLV (Ruined
   Temple, Training Hall, Tasar Academy, Bathhouse, Beethoven) also sets `light_scale` (about 1 / its typical
   BrightScale), e.g. `model_lighting: {light_scale: 1.4}`. **Not a default yet:** in Klusos House (2026-10-31) it drew
@@ -407,7 +407,7 @@ overrides.yml says `map: {swim: false}` (an opt-out that must say why; none so f
 
 `dungeon/swim_check.py <project> [--isle]` writes a `scenario_swim_check.yml` from the built map (the party on each
 volume's deepest bed, up to the surface; swimmers still in their water). The pilot was Verhoffin Ruins
-(devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md).
+(docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md).
 
 - **The scene's `water_volumes`** come from the DAT (`dungeon/water.py`, written by `Build.scene_file`): every
   liquid-class object (BlueWater, DirtyWater, ClearWater, CorrosiveFluid, Kato, LiquidNitrogen; not Hidden) with a world
@@ -555,7 +555,7 @@ changes made for it (backward compatible: each is off unless the map's overrides
   puts the floor under it into the wrong room). Find them by labelling the air without barriers and listing the seeds
   of every component that touches the border or is small.
 - **`glass`** (`rooms.Glass`, `glass_portals`, `glass_backed`, portal `ring`). MM9's translucent panes are
-  translucent faces ([translucent indoor faces](../../../devdocs/INDOOR_TRANSLUCENT_FACES.md), 2026-10-30; before:
+  translucent faces ([translucent indoor faces](../../../docs/INDOOR_TRANSLUCENT_FACES.md), 2026-10-30; before:
   clear portals with an invisible collision face): a pane between two rooms is a portal shaped as the pane plus the
   pane as a solid glass face (STATIC_glass<k>_<room> nodes, the compiler's `faces.yml`, the scene's
   `translucent_faces`); a pane inside one room only the glass face; a pane with air on its front only is glass when a
@@ -752,7 +752,7 @@ A castle storey over caverns and a flooded rope-bridge cavern. No package change
 Carry over every visual property MM9 defines (match or gain, lose nothing): brush `Alpha` x texture alpha as
 translucent faces, `LIGHTDEFS` texture lights as coloured bake emitters, `DTX_FULLBRITE` alpha as a glow mask,
 `DirLight`s as directional bake lights, map fog (scene `fog`, automatic), `.spr` animated surfaces, binary-alpha cut-outs. The inventory, counts per map and
-the converter/engine status of each are in [MM9 visual properties](../../../devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md).
+the converter/engine status of each are in [MM9 visual properties](../../../docs/mm9_rework/MM9_VISUAL_PROPERTIES.md).
 
 ## Lessons from the Ruined Temple
 
@@ -911,7 +911,7 @@ No converter change; one opt-in bake profile key (`ambient_colour`); everything 
 - **MM9's world ambient is coloured.** WorldInfo `AmbientLight` (here 15/25/35) is the floor of its lightmaps: warm
   lantern pools on a blue floor. A grey bake floor cannot match both level and hue; the profile's `ambient_colour`
   (normalised to luminance 1) does.
-- **A breakable that drops more than 1 024 native stays vertex-lit** (devdocs/INDOOR_BAKED_LIGHTING.md, mover faces):
+- **A breakable that drops more than 1 024 native stays vertex-lit** (docs/INDOOR_BAKED_LIGHTING.md, mover faces):
   a rock fall `slide` of 1 000 LT drew as a bright square in a black tunnel; dropping it just under the floor (380 LT)
   bakes it in place.
 - **A shared-table race**: two agents writing transition rows that join their two maps overwrite each other's half of
@@ -926,7 +926,7 @@ starts from the review root's current row (2026-10-31, under the converter lock;
 converted maps share (an exit of one into the other) lost the first map's end when the second rebuilt, and the game
 refused the whole table ("row 3: source or destination map reference is unresolved or inconsistent").
 
-Package change (2026-10-31, under the converter lock; `devdocs/mm9_rework/SPIRAL_STAIR_PATHING.md`, option A1):
+Package change (2026-10-31, under the converter lock; `docs/mm9_rework/SPIRAL_STAIR_PATHING.md`, option A1):
 **floor holes and cracks** (`dungeon/floors.py`, on by default, opt out per map with `map: {restore_floor_holes: false,
 weld_floor_cracks: false}`). (1) An up-facing polygon the room assignment drops ("no air in front") is kept when a kept
 coplanar polygon of the same model and role shares an edge with it and labelled air lies right above it with no polygon
@@ -958,7 +958,7 @@ Storca 1.
 - **Translucent BLV faces are one render batch each.** 9 828 translucent orb faces (117 MM9 WorldObjects, Alpha 0.4) made
   the desktop renderer fail at load (`rebuildAllTexturedBatches failed`) while headless runs passed: a map with many
   translucent brushes builds them as decorations with an alpha-blend material (`mm9_deco_waterorb`).
-- **BLV vertex indices are signed in `util/map_export.py`.** Above 32 767 vertices they parse negative: mask them
+- **BLV vertex indices are signed in `tools/mm_export/map_export.py`.** Above 32 767 vertices they parse negative: mask them
   (`& 0xFFFF`) in any tool that looks up face vertices (scene hooks, scenario door centres).
 - **Click poses by probe.** `make_scenarios.py --probe` runs each door's candidate poses as one-step scenarios and keeps the
   first whose interact picks a target (`work/click_poses.json`); doors with a monster beside them are proved by "opening".
@@ -1022,7 +1022,7 @@ messages (123 Triggers, 150 doors, 80 Shooters, 23 DamageBrushes, one .scr).
 - **MM9 object messaging as data.** One dispatcher in the map Lua (Thousand Terrors' `send(target, message)`) with the
   doors' timings (MoveDist or RotationAngles over Speed / ClosingSpeed), CloseWaitTime, Sticky, Locked, DoubleDoorName
   and Open/CloseTriggers; locks block messages too (a timer lever's lock holds its axe trap: the course's whole clock);
-  triggers per `devdocs/mm9/MM9_DAT_TRIGGER_RUNTIME_GOAL.md` (StartOn, SendDelay, ActivationCount, on/off/trigger).
+  triggers per `docs/mm9/MM9_DAT_TRIGGER_RUNTIME_GOAL.md` (StartOn, SendDelay, ActivationCount, on/off/trigger).
   `Trigger` objects all carry Dims (default 8): relays MM9 parks outside the walls are touch boxes too; `seed_exclude`
   them. A touch fires on entry (MM9 touches only while the party moves).
 - **A self-re-arming poll is no clock** (Yanmir's note above): `evt.StartTimer(id, seconds(0.1))` fires about every
@@ -1062,7 +1062,7 @@ in `mm9r_hallofthegods/convert.py`.
 
 ## Package change: invisible brush bottoms and the Firethrough helper (2026-10-31)
 
-Made under the converter lock by the lightmap rollout (`devdocs/mm9_rework/MM9_LIGHTMAP_TRANSFER.md`), on the x4
+Made under the converter lock by the lightmap rollout (`docs/mm9_rework/MM9_LIGHTMAP_TRANSFER.md`), on the x4
 texture session's report.
 
 - **Invisible brush bottoms** (`floors.invisible_bottoms`, on by default, `map: {drop_invisible_bottoms: false}` keeps
@@ -1095,12 +1095,12 @@ texture session's report.
     and against the review root. One more blocked stair was found and freed: Ruined Temple at (174, 2068, -2221), 0 ->
     114 / +37. Every other walk is identical before and after, and the boxes' sides still block.
   - Lindisfarne shows 0 visible Firethrough faces (11 before), with no magenta in its five check views.
-  - Baked lighting of the changed maps was removed (stale; user decision, `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`).
+  - Baked lighting of the changed maps was removed (stale; user decision, `docs/mm9_rework/MM9_LIGHTING_DECISION.md`).
 - **Run this after any rebuild of a map whose BLV changed:** `scenario_stair_probes.yml` and the map's own scenarios.
 
 ## Package change: MM9's monster bodies (2026-10-31)
 
-Made under the converter lock by the monster collision session (`devdocs/mm9_rework/MM9_MONSTER_COLLISION_RE.md`).
+Made under the converter lock by the monster collision session (`docs/mm9_rework/MM9_MONSTER_COLLISION_RE.md`).
 
 - **The table carries MM9's bodies.** MM9 sizes a monster by its model's initial animation dims (`static_model`, else
   animation 0) x its scale x 2.56 (radius = the larger horizontal half extent, height = twice the vertical one). All
@@ -1172,7 +1172,7 @@ does, with an option to choose the map style, and tested that the coordinates fi
   and become faces of the room nearest each, invisible and untouchable (`TRIGGER_barrier_<room>`). The compiler now
   lists trigger nodes' faces in faces.yml too (`IndoorSourceGeometryCompiler`), and the scene's
   `actor_barriers: {faces}` names them. Only the monsters' movement and their path map treat them as walls; the party,
-  projectiles, sight and the automap ignore them ([monster barriers](../../../devdocs/INDOOR_OPEN_SKY.md)). No
+  projectiles, sight and the automap ignore them ([monster barriers](../../../docs/INDOOR_OPEN_SKY.md)). No
   `AIBarrier: skip` rule is needed any more (the 19 maps' rules were removed); `map: {actor_barriers: false}` turns
   them off, and a brush with `StartOn 0` is skipped (Verhoffin Ruins' saw blade barrier, the Chasm's AIBarrier21:
   nothing switches them on here). Every barrier face takes MM9's invisible helper texture (Yanmir's Fort's "Default"
@@ -1180,7 +1180,7 @@ does, with an option to choose the map style, and tested that the coordinates fi
   (`IndoorDerivedGeometry`), so barriers cost no outlines. Found on the Isle of Ashes, where skeletons crowding the
   party on a bridge were pushed into the sea.
 - **Monster drops** (`build.Build.scene_file`): every MM9 scene takes `actor_movement: {drops: follow}`; MM9's
-  monsters walk off any ledge after their target and never climb (devdocs/mm9_rework/MM9_MONSTER_JUMP_RE.md).
+  monsters walk off any ledge after their target and never climb (docs/mm9_rework/MM9_MONSTER_JUMP_RE.md).
 - **Rail check** (`rail_check.py <project> [--assets ROOT]`, after convert.py): MM9's AIRail volumes linked by
   RailLink0-3 are its AI's walkable graph; each link is planned for a walking monster on the installed map's path map
   (`openyamm --headless-check-indoor-reachability`), and the links it cannot join are listed with positions in
@@ -1312,7 +1312,7 @@ pose, from four causes, all fixed in the package:
 ## Package change: a door that locks itself as it opens never auto-closes (2026-11-09)
 
 MM9 refuses to close a locked door: StartClosing returns while `Locked` is set
-([MM9_DOOR_OPEN_RE.md](../../../devdocs/mm9_rework/MM9_DOOR_OPEN_RE.md) §3), so its CloseWaitTime never shuts a door
+([MM9_DOOR_OPEN_RE.md](../../../docs/mm9_rework/MM9_DOOR_OPEN_RE.md) §3), so its CloseWaitTime never shuts a door
 that is locked while open. Our auto-close (`auto_close_seconds`) is the engine's and does not see the map Lua's locks.
 Thousand Terrors' MiddleDoor4/5 lock themselves as they open (OpenTrigger `Lock`; TrigSorcStatueOn3 unlocks and uses
 them, TrigSorcStatueOff3 unlocks and shuts them again): with the auto-close the door shut 5 s after opening and locked

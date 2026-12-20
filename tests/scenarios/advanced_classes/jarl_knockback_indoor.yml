@@ -1,4 +1,4 @@
-# The Jarl's knockback indoors (devdocs/hotn/CLASSES.md "Knockback on every blow"; class_weapons.yml), in a corridor of
+# The Jarl's knockback indoors (docs/hotn/CLASSES.md "Knockback on every blow"; class_weapons.yml), in a corridor of
 # the Temple of Tsantsa (6t3.blv), the party facing north: blows shove a Mercenary Captain 200 ahead back (a blow
 # into its wind-up leaves it standing), never past the edge of its own reach of the party, where it still strikes.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/jarl_knockback_indoor.yml --scenario-no-color

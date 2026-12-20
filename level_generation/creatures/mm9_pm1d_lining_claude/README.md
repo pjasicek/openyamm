@@ -1,6 +1,6 @@
 # MM9 PeasantM1d (`mm9_pm1d`, the elf townsman) see-through linings: candidate ready for review (2026-11-05)
 
-Brief: [LINING_BRIEF_20261105.md](../../../devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md) (user approval 2026-11-05).
+Brief: [LINING_BRIEF_20261105.md](../../../docs/mm9_rework/overnight/LINING_BRIEF_20261105.md) (user approval 2026-11-05).
 Lease `mm9lining:pm1d` (owner pm1d-lining-20261105, released); `mm9:peasantm1d` and `mm9reduce:pm1d` were free. Source: the installed
 (reduced, 2026-11-04) `assets_source/worlds/mm9/models/mm9_pm1d.glb`, sha256 695064c17d2a (= `../mm9_pm1d_reduce_claude/export/mm9_pm1d.glb`),
 copied to `before/` (rollback). No Meshy, no repaint, no new texture. **Not installed.** `../mm9_peasantm1d_claude/` and

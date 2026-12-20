@@ -43,7 +43,7 @@ RESTOCK_ROLLS_PER_RANGE = 15
 # 2026-11-06: a shop of more schools stocks more books); a smaller range is widened (spellbook_vendor).
 SPELLBOOK_SPELLS_PER_SCHOOL = 6
 # MM9's Elemental school takes OpenYAMM's Arcane school beside Fire, Air, Water and Earth, as its Elemental trainers
-# teach Arcane Magic (generate_mm9_skill_trainers.ADDED_SKILLS; devdocs/plans/ARCANE_IMPLEMENTATION.md phase 5).
+# teach Arcane Magic (generate_mm9_skill_trainers.ADDED_SKILLS; docs/plans/ARCANE_IMPLEMENTATION.md phase 5).
 SCHOOL_COUNT_BY_MAGIC_SCHOOL = {"All": 10, "Elemental": 5, "Spirit": 3, "Light": 1, "Dark": 1}
 # Spellbook shops that stock every Expert and Master book of these MM6-MM8 schools on each restock, beside their rolls
 # and whatever their ranges (user decision 2026-11-09), by MM9 shop id.
@@ -62,7 +62,7 @@ SPELLBOOK_STOCKED_ONLY = {500}
 # 2: MM9's rolls per restock, both ranges in one list, instead of Standard and Special pages padded to the MM6-MM8
 # shelf sizes.
 # 3: equipment shops stock by their chapter's treasure level with MM6-MM8 enchants (mm9_vendor_balance.py,
-# devdocs/mm9_rework/BALANCE_PLAN.md section 3.5).
+# docs/mm9_rework/BALANCE_PLAN.md section 3.5).
 # 4: shop treasure levels of MM7's shops at the same stage (one lower), and no forced enchant on the special shelf.
 # 5: tier 5 weighs mostly at treasure levels 5 and 6, as MM6-MM8's top pieces (mm9_item_balance.RANDOM_WEIGHTS).
 # 6: spellbook shops sell MM9's own books (mm9_spellbooks.py) instead of MM6's.
@@ -108,7 +108,7 @@ APOTHECARY_STATS = {"Ring", "Amulet", "Belt", "Mscroll", "Misc"}
 GENERAL_STATS = WEAPON_STATS | {"Ring", "Amulet", "Belt", "Gauntlets", "Mscroll", "Misc"}
 QUALITY_OFFSET = {"Normal": 0, "Good": 1, "Excellent": 2}
 # Skills learned at Normal in the MM9 world's venues (user decision 2026-11-06: the MM6-MM8 "Learn Skills" menu in the
-# shops, temples and training halls, so every skill has a Normal source; devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md
+# shops, temples and training halls, so every skill has a Normal source; docs/mm9/MM9_RUDE_SCR_INTEGRATION.md
 # "Skills And Mastery"). Canonical OpenYAMM skill names; each venue's list goes in its learn_skills column.
 SCHOOL_SKILLS = {
     "Elemental": ("FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "ArcaneMagic"),

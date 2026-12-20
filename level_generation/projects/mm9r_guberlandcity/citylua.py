@@ -147,7 +147,7 @@ def map_script(hooks, build) -> str:
         "local function reward(key, xp, gold) MM9.giveKey(key); if xp > 0 then MM9.giveExperience(xp) end; "
         "if gold > 0 then MM9.giveGold(gold) end; quest() end",
         "-- GivePromo <class>: every eligible member at once (MM9.promoteParty: the quest -> class-line table; MM9's",
-        "-- per-character keys are not used: devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md \"Promotions And Classes\")",
+        "-- per-character keys are not used: docs/mm9/MM9_RUDE_SCR_INTEGRATION.md \"Promotions And Classes\")",
         "local function promote(class, first) MM9.promoteParty(class) end",
         "",
         f"-- MM9's locked doors (Locked 1, no key): the {len(locked)} facade doors and the two locked smithy doors.",
@@ -443,7 +443,7 @@ def play_timeline() -> list[tuple[str, str, float]]:
 
 # MM9 plays the show as a chain of messages between the six players' scripts (Narrator.scr, Trislan.scr, Abriel.scr,
 # Wilam.scr, Ralof.scr, Leffery.scr): each line is played by its speaker's handler of a message (or of a walk's arrival
-# after one) and that handler's wait sends the next. A dead AI takes no message (devdocs/mm9_rework/scr_audit/README.md
+# after one) and that handler's wait sends the next. A dead AI takes no message (docs/mm9_rework/scr_audit/README.md
 # "Implicit engine semantics"), so a dead player ends the show at his first line: per line, the messages (DAT name,
 # message) that must reach a living receiver for it to play. 01, 02 and 28 come from the Narrator's own @m and waits.
 # Ralof's :Trigger14 sends Speak14 to Leffery and Abriel at once: Leffery's 14 drives nothing (PLAY_SIDE_LINES),

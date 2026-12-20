@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MM9's player-character voices as OpenYAMM voice sets (devdocs/mm9_rework/MM9_PC_VOICES.md).
+"""MM9's player-character voices as OpenYAMM voice sets (docs/mm9_rework/MM9_PC_VOICES.md).
 
 MM9 has 18 voice sets (VOICES/PC: seven personalities and two lich voices, female and male), each with up to three takes
 of 42 lines, listed by DATA/PCVOICES/<SET>.txt (the authority: file numbers differ between sets). This script
@@ -206,7 +206,7 @@ def main() -> int:
     takes, missing = collect()
     converted = 0
     lines = ["/NAME\tID\tTYPE\t3D\tCOMMENTS",
-             "/MM9 player-character voices (generate_mm9_pc_voices.py; devdocs/mm9_rework/MM9_PC_VOICES.md)."]
+             "/MM9 player-character voices (generate_mm9_pc_voices.py; docs/mm9_rework/MM9_PC_VOICES.md)."]
     for index in sorted(takes):
         for line in sorted(takes[index]):
             for sound_id, source, name in takes[index][line]:

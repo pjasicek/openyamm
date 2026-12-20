@@ -7,7 +7,7 @@ edits to bindings or other projects. Leave README.md and lead_briefs/ to the lea
 
 ## Read first
 
-Read AGENTS.md, devdocs/agents/ASSET_GENERATION.md, the Astra route, humanoid and texture playbooks,
+Read AGENTS.md, docs/agents/ASSET_GENERATION.md, the Astra route, humanoid and texture playbooks,
 claude_shared/TEXTURE_QUALITY_PASS.md §0 and the modelling guidelines. Use mm6_pfem_astra as the standard
 for face, hands and civilian motions, mm6_gua_astra for the grip, mm6_cle_astra for wrist limits. Read their
 relevant scripts and reviews. Read mm7_m322_texpass_claude and mm7_m322_claude READMEs for user feedback.

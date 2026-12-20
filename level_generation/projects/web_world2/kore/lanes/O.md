@@ -22,14 +22,14 @@ with the concept paintings, not by fit numbers.
    `placement.md` section 1, `AMBUSH_TABLE.md` (F-1 to F-4, L-1 to L-4, "Rules common to all"). Then
    `baseline/systems/cradles.md` section 9 and rulings K-2, K-7, K-15, K-17, K-18, K-30 in `DECISIONS.md`.
 4. `openyamm-studio/README.md` from "Outdoor projects (S4)" to "A larger map: ODM v2";
-   `devdocs/map_studio/OUTDOOR_REBUILD_PROCEDURE.md` ("Tree spacing", "Dungeon entrances that read as entrances").
+   `docs/map_studio/OUTDOOR_REBUILD_PROCEDURE.md` ("Tree spacing", "Dungeon entrances that read as entrances").
 5. Hesper, the precedent, in `level_generation/projects/hesper_hive/`: `maps/vharakesh/gen.py` and the files it
    writes, `maps/kreegfall/tools/`, `maps/bake.py`, `build.py` (`install_map`), `lanes/K9.md`, `lanes/V-O.md`,
    `lanes/K8.md`, `CALIBRATION.md`.
 6. `tools/lighting/baked_outdoors/README.md` (land-shade states, lamps, stale bakes); in
    `level_generation/terrain/`: `MEADOW.md`, `GRASS_LOD.md`, `materials/README.md` ("Adding a map or world");
-   `devdocs/MIST.md`, `level_generation/lighting/WEATHER_PLAN.md`, `tools/RUN_GAME.md`, `tools/PERF_PROFILING.md`,
-   `devdocs/SAVED_MAP_STATE_IDENTITY.md`.
+   `docs/MIST.md`, `level_generation/lighting/WEATHER_PLAN.md`, `tools/RUN_GAME.md`, `tools/PERF_PROFILING.md`,
+   `docs/SAVED_MAP_STATE_IDENTITY.md`.
 
 ## 3. What you own, and what you never touch
 

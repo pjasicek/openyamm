@@ -9203,7 +9203,7 @@ GameplayProjectileService::ProjectileFrameFacts IndoorWorldRuntime::collectIndoo
             }
         }
 
-        // A party's or an event's missile strikes a standing destructible prop (devdocs/INDOOR_DESTRUCTIBLES.md);
+        // A party's or an event's missile strikes a standing destructible prop (docs/INDOOR_DESTRUCTIBLES.md);
         // monsters' missiles pass them as before.
         if (projectile.sourceKind != GameplayProjectileService::ProjectileState::SourceKind::Actor
             && m_pIndoorMapData != nullptr)

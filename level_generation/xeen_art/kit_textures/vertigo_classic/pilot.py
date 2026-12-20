@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Vertigo classic pilot in scratch: X1 built with the classic kits, captured beside today's X1, compared on a page.
 
-Nothing here touches assets_dev or the X1 project: each variant is a copy of devdocs/xeen/briefs/x1/L4 whose
+Nothing here touches assets_dev or the X1 project: each variant is a copy of docs/xeen/briefs/x1/L4 whose
 half-timbered houses (parts of the MM7 kits plaster, timber, grey, rich and poor) take the variant's textures,
 built and installed into a hard-link copy of assets_dev with the variant's textures installed (xtex.py install).
 
@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 OUT = ROOT / 'output/xeen_classic_pilot'
 OYMAP = ROOT / 'openyamm-studio/build-xeen/oymap'
-PROJECT = ROOT / 'devdocs/xeen/briefs/x1/L4'
+PROJECT = ROOT / 'docs/xeen/briefs/x1/L4'
 VARIANTS = ('a', 'b', 's')       # s: the chosen A kit composed for seamless bays (compose.py), names xv*
 SHOWN = ('base', 'a', 's')        # what the page compares (B was set aside on 2026-11-24)
 CLASSIC_KITS = {'plaster', 'timber', 'grey', 'rich', 'poor'}

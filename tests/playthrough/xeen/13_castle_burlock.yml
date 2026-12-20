@@ -3,7 +3,7 @@
 # the portcullis lifts for Crusaders (m5.crusaders_gate), the throne room: King Burlock (Sixth Mirror: m5.audience),
 # Prince Roland (The mirror, Travels); the gallery: Artemus (Crodo: m6, Pyramids: the sigil, Darzog's tower: m12);
 # the east tower: Princess Roxanne (Tiara: Q-C3 started). Out by the castle door onto X4's castle rise.
-# Routes: devdocs/xeen/briefs/xd07/L4/playtest.yml, playtest_exit.yml; X4: briefs/x4/L4/playtest.yml.
+# Routes: docs/xeen/briefs/xd07/L4/playtest.yml, playtest_exit.yml; X4: briefs/x4/L4/playtest.yml.
 # Quest logic: source/quests/m5.yml, m6.yml, m7.yml, m12.yml, q-c3.yml.
 #   python3 tests/playthrough/xeen/run.py 13
 id: xeen.playthrough.13_castle_burlock

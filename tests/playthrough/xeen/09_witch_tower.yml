@@ -6,7 +6,7 @@
 # Head Witch and her sisters), the bedchamber and cage 4, the bridge to the Alacorn, the hoist down, the boy cured
 # with the Alacorn, and out by the tower door. Valia takes the Alacorn: M4 done, the party dubbed Crusaders, and T1-A
 # promotes the Knight, the Paladin and the Ranger; her Children topic pays for the four children.
-# Route: devdocs/xeen/briefs/xd04/L4/playtest.yml. Quest logic: source/quests/m4.yml, t1-a.yml.
+# Route: docs/xeen/briefs/xd04/L4/playtest.yml. Quest logic: source/quests/m4.yml, t1-a.yml.
 #   python3 tests/playthrough/xeen/run.py 09
 id: xeen.playthrough.09_witch_tower
 title: "Xeen playthrough 09: Valia's key, the Witch Tower walked for the children and the Alacorn, the Crusader title"

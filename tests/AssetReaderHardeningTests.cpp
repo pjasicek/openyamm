@@ -17,7 +17,7 @@
 #include <string_view>
 #include <vector>
 
-// Crafted model and image files a mod could ship (devdocs/modding/SECURITY.md): each is refused, never read out of
+// Crafted model and image files a mod could ship (docs/modding/SECURITY.md): each is refused, never read out of
 // bounds or decoded into gigabytes.
 
 namespace

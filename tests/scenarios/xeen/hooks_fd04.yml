@@ -16,7 +16,7 @@
 #   its status line, 118148, out to X7's entrance:fd04_door; back in FD-04 the shrine stays broken.
 # - 1 Across with a trailing full stop ("Scepter."): q-f2.yml says punctuation is ignored, the map's answer lists are
 #   exact (an ISSUE line while they differ; no failure).
-# Places: devdocs/xeen/briefs/fd04/L4/rooms.yml (room outlines, floors), playtest_alister.yml, playtest_crossword.yml,
+# Places: docs/xeen/briefs/fd04/L4/rooms.yml (room outlines, floors), playtest_alister.yml, playtest_crossword.yml,
 # playtest_shrine.yml, playtest_gongs.yml, playtest_terminal.yml (A7's poses and steps).
 # Quest logic: source/quests/q-f1.yml, q-f2.yml (hooks in events/common/xeen_quests.lua); map events in
 # events/maps/xeen_fd04.lua.

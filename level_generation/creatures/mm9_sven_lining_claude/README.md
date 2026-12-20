@@ -1,6 +1,6 @@
 # Sven Svenssen (`mm9_sven.glb`): see-through linings, 2026-11-05 (candidate, not installed)
 
-Brief: [LINING_BRIEF_20261105.md](../../../devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md) (user decision 2026-11-05:
+Brief: [LINING_BRIEF_20261105.md](../../../docs/mm9_rework/overnight/LINING_BRIEF_20261105.md) (user decision 2026-11-05:
 line the four worst bodies of the 2026-11-02 sweep). Lease `mm9lining:sven` (owner sven-lining-20261105; `mm9:sven` and
 `mm9reduce:sven` were free; released at the end). Source: the installed `assets_source/worlds/mm9/models/mm9_sven.glb` (sha256 3e303710a1f4…),
 copied to `before/` (rollback). `../mm9_sven_claude/` and `../mm9_sven_reduce_claude/` were only read. No Meshy, no repaint,

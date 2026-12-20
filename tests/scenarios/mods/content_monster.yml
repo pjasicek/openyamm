@@ -1,4 +1,4 @@
-# A content mod's own monster (devdocs/NAMED_MODS.md, "Content mods"): fixtures/content_monster turns on fc_pit, a new
+# A content mod's own monster (docs/NAMED_MODS.md, "Content mods"): fixtures/content_monster turns on fc_pit, a new
 # map (a copy of the Arena's geometry) with one placed Pit Wisp A, monster 20101 of the mod's family 20101-20103
 # (monster_stats, monster_descriptors), drawn by the mod's own model under assets/ (a copy of the game's wisp model,
 # bound in models/actors.yml). Killed, it drops the mod's item 14301 (monster_drops, chance 100).

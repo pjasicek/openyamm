@@ -131,7 +131,7 @@ int exportIndoorBakeScene(
     // Faces the renderer draws: not portals (unless translucent), with a texture and three vertices. "visible" is
     // false for invisible faces (collision only: they neither receive nor cast); "mover" for the faces a door moves,
     // "points" in their load pose; "mover_receiver" for the movers the bake lightmaps, in their stored pose
-    // ("stored_points"); "translucency" for a translucent face (devdocs/INDOOR_TRANSLUCENT_FACES.md) and for a face of a
+    // ("stored_points"); "translucency" for a translucent face (docs/INDOOR_TRANSLUCENT_FACES.md) and for a face of a
     // see-through liquid (its opacity, untinted), which let light through in the bake.
     out << "],\n \"faces\": [";
     bool first = true;

@@ -1,6 +1,6 @@
 # Summoner sounds (2026-12-11)
 
-Phase 6 of the Summoner ([PHASE6_PRESENTATION.md](../../../devdocs/plans/summoner_implementation/PHASE6_PRESENTATION.md)).
+Phase 6 of the Summoner ([PHASE6_PRESENTATION.md](../../../docs/plans/summoner_implementation/PHASE6_PRESENTATION.md)).
 Phase 3 lent the Summoning spells other schools' cast sounds; these are their own, with the sounds of the pets and the
 Command path. Made with ElevenLabs sound effects through `tools/run_elevenlabs.sh` (`jobs.yml`, three takes each,
 `ledger.json`): 54 requests, 813 credits charged (2,952 committed at the docs rate) of the brief's 5,000. The Bear's

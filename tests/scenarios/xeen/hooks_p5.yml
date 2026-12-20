@@ -1,5 +1,5 @@
 # Xeen P5 (the Clouds of the Ancients, M42, D-56) quest hooks in the installed map, with their amounts: what A5's
-# playtests (devdocs/xeen/briefs/p5/L4/playtest_ending_*.yml) do not check. A level-61 party from a new game on P5.
+# playtests (docs/xeen/briefs/p5/L4/playtest_ending_*.yml) do not check. A level-61 party from a new game on P5.
 # - The Pharaoh's note and a Rest Stop sign (status line).
 # - The shrine without the Cube and the Scepter: the Pharaoh's refusal (aazex129), nothing taken, no award.
 # - The shrine with both and the four sleepers (granted and set by setup steps: the planes are another test): the

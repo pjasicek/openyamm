@@ -6,7 +6,7 @@ tags: [turn_based, regression]
 steps:
   - note:
       text: >-
-        TB-4 in devdocs/TURN_BASED_COMBAT_AUDIT.md. In OpenEnroth every queued member carries recovery for its
+        TB-4 in docs/TURN_BASED_COMBAT_AUDIT.md. In OpenEnroth every queued member carries recovery for its
         initiative (SortTurnQueue), and Character::useItem refuses a scroll from a member with recovery ("Player is
         not active"). OpenYAMM's cast only checked that some member was ready (GameplayScreenRuntime::
         tryCastSpellRequest), and the turn engine then refused to spend a turn for a reader who was not the front

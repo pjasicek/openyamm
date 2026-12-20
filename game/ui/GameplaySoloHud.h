@@ -15,7 +15,7 @@ class GameplayObsidianPainter;
 struct GameplayInputFrame;
 struct GameplayObsidianRect;
 
-// The solo run's HUD (devdocs/solo_action/HUD.md): the unit frame top left with the buff and debuff rows under it,
+// The solo run's HUD (docs/solo_action/HUD.md): the unit frame top left with the buff and debuff rows under it,
 // and the action bar in the basebar's panel. It is drawn in place of the party portraits, never on top of them, and
 // only while GameplayScreenRuntime::soloHud() holds. Everything is read where it is drawn; nothing polls.
 namespace GameplaySoloHud

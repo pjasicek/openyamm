@@ -1,4 +1,4 @@
-# Phase 5 map textures made by A6 (2026-11-21, decider D-49 on A6's D5 and D6 L1, devdocs/xeen/briefs/d5/L1/
+# Phase 5 map textures made by A6 (2026-11-21, decider D-49 on A6's D5 and D6 L1, docs/xeen/briefs/d5/L1/
 # D49_DECISION.md changes D5 8 and D6 11): the Great Pyramid's green-stone door wing (D5, mirrored on the pair), the
 # Voweless Knights' lintel over the Northern Tower's door (D5, once), Necropolis's gatehouse crest (D6, once) and the
 # Books of the Dead's open book on its lectern (D6, once). Made with level_generation/textures_xeen/xtex.py --project

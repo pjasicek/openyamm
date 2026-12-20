@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D3 Sandcaster and the Aging Forest: the L1 brief (MU-3 plan) for the phase 3 review (A5, 2026-11-20).
 
-    gen_l1.py      writes devdocs/xeen/briefs/d3/L1/{project,plan,sketch}.yml
+    gen_l1.py      writes docs/xeen/briefs/d3/L1/{project,plan,sketch}.yml
 
 Then `oymap fmt` and `oymap validate --assets assets_dev` (run.sh does all three, the drawings and the board). Later
 passes edit this script, not the YAML. Cells are [x, y] on the 128-cell grid (512 units), x east, y south.
@@ -15,7 +15,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / 'devdocs/xeen/briefs/d3/L1'
+OUT = ROOT / 'docs/xeen/briefs/d3/L1'
 
 # ---------------------------------------------------------------- the edges and crossings
 WEST_Y = 44          # D2's caravan road leaves D2's east edge at y 44 (D2 L1 edge:east); it arrives here at y 44

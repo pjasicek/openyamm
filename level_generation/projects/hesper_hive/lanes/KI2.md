@@ -133,7 +133,7 @@ Engine (live in the tree; untested until phase 2):
   repeat is on.
 - Text: `assets_dev/engine/data_tables/english/skill_des.txt` Implants row (no masteries; Normal: "Opens all six
   sockets"); `tools/l10n.py` drops the implants.txt text columns; `tools/l10n.py extract` run once (re-run in phase 2,
-  later texts came after it). `devdocs/hesper/IMPLANTS_SPEC.md` has an H-91 status paragraph.
+  later texts came after it). `docs/hesper/IMPLANTS_SPEC.md` has an H-91 status paragraph.
 
 Hesper data (staged, `lanes/KI2/staged/`): `items.yml.patch`, `build_world.py.patch`, `maw_balance.yml.patch`,
 `hesper_common.lua.patch`, `hesper_crown.lua.patch`, full new copies in `staged/new/`. Generated privately in

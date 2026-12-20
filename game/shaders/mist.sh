@@ -1,4 +1,4 @@
-// A map's mist (scene `mist`, devdocs/MIST.md; packed by game/render/Mist.h): layers lying on a height and soft
+// A map's mist (scene `mist`, docs/MIST.md; packed by game/render/Mist.h): layers lying on a height and soft
 // local volumes, each integrated along the view ray, so the mist has depth without a pass of its own. Included by
 // sky_common.sh; its values follow the sky's own in u_skyFog:
 // [8] layer count, volume count; [9] the volumes' patches: 1 / patch size, drift x, y;

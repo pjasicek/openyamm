@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the surface material maps of MM6-MM8 face textures (devdocs/SURFACE_MATERIALS_PLAN.md, README.md here).
+"""Generate the surface material maps of MM6-MM8 face textures (docs/SURFACE_MATERIALS_PLAN.md, README.md here).
 
 Per texture, two Codex image-generation calls on its accepted 4x master (assets_source/worlds/<w>/textures_x4):
 a height map and a material class map (tools/cook/surface_materials.yml). The returns are aligned to the master,

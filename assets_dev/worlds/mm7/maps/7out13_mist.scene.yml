@@ -2,7 +2,7 @@ format_version: 1
 kind: "outdoor_scene_overlay"
 source:
   geometry_file: "7out13.odm"
-# Tatalia: a green swamp mist on the lowlands and thinly on the arrival road (devdocs/MIST.md).
+# Tatalia: a green swamp mist on the lowlands and thinly on the arrival road (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [128, 156, 120]

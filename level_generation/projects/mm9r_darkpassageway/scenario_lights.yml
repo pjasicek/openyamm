@@ -1,4 +1,4 @@
-# The PerceptionLights (dungeon/lights.py perception_lights, devdocs/INDOOR_PULSING_LIGHTS.md "Switched lights"):
+# The PerceptionLights (dungeon/lights.py perception_lights, docs/INDOOR_PULSING_LIGHTS.md "Switched lights"):
 # MM9's 61 red trap lights (PerceptionValue 20) shine only for a party whose Perception reaches it.
 id: mm9r.darkpassageway_lights
 title: 'Dark Passageway (native BLV): the PerceptionLights shine for a perceptive party only'

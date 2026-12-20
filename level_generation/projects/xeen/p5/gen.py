@@ -9,7 +9,7 @@ crown; the observatory a pale-stone tower with a stepped dome on the north road'
 disc with the dais; the wedding pavilion and the disc are hidden until m42.done (wiring), the gift chest rides a mover
 sunk in the shrine's cloud (objects).
 
-    python3 level_generation/projects/xeen/p5/gen.py     # writes devdocs/xeen/briefs/p5/L3 and L4 rooms.yml (+ L3's start)
+    python3 level_generation/projects/xeen/p5/gen.py     # writes docs/xeen/briefs/p5/L3 and L4 rooms.yml (+ L3's start)
 """
 import math
 import os
@@ -25,7 +25,7 @@ import design as D  # noqa: E402
 import geom as G  # noqa: E402
 
 ROOT = HERE.parents[3]
-BRIEF = ROOT / 'devdocs/xeen/briefs/p5'
+BRIEF = ROOT / 'docs/xeen/briefs/p5'
 
 FLOOR = -6000          # the safety floor (a fall the one-second check misses ends here and runs the same fall)
 CEIL = 6400

@@ -2,7 +2,7 @@
 # XD-22: one headless playtest from the scratch root. play.sh <name> [tag]   (<name>.yml in L4, or an absolute path)
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/xd22; L=$R/devdocs/xeen/briefs/xd22/L4
+R=$OYR; X=$R/output/studio_cal/xd22; L=$R/docs/xeen/briefs/xd22/L4
 mkdir -p $X/run; cd $X/run
 F=$L/$1.yml; [ -f "$1" ] && F=$1
 N=$(basename $1 .yml)

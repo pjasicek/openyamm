@@ -1,4 +1,4 @@
-# MM9's promotions for the new lines under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Promotions and
+# MM9's promotions for the new lines under Standard (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Promotions and
 # mastery"; MM9.Promotions in worlds/mm9/events/common/mm9_common.lua, dialogue/promotions.yml): with a promotion
 # quest done, its promoter's "Promote our eligible characters." promotes by the class the scripts see, so the
 # Mercenary quest (Thorfinn) makes a Barbarian a Warmonger and a Jarl a Thane, the Gladiator quest (Fridleif) a

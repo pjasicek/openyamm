@@ -3,7 +3,7 @@
 # section 2): the seat's lamp (event 73, 5,000 gold, map variable 7) and the skerry's lamp (event 95, 8,000 gold,
 # map variable 8), each once; a second rub pays nothing and says so ("The lamp is cold. Its genie has gone back in for
 # good."; the skerry's "The lamp is cold and still wet. Its genie has gone."; A6, 2026-11-21 14:31-14:35).
-# Places: the scene's 7dec41 decorations (-14336, 10445, 2848) and (12800, -3123, 1056); devdocs/xeen/briefs/d4/L4/
+# Places: the scene's 7dec41 decorations (-14336, 10445, 2848) and (12800, -3123, 1056); docs/xeen/briefs/d4/L4/
 # sketch.yml thing:genie_lamp_seat, thing:genie_lamp_skerry. Map Lua: events/maps/xeen_d4.lua events 73, 95.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d27_genie_lamps_d4.yml --scenario-no-color
 id: xeen.side_quests.q-d27.d4

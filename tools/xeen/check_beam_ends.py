@@ -11,7 +11,7 @@ height, there is:
 A beam whose top reaches the room's ceiling hangs from it; a beam that is part of a clicked platform (`part_of`, a
 capstan's bar) is that platform's. Anything else is an end in the air (`beam.loose`).
 
-Reads the map projects (`devdocs/xeen/briefs/<key>/L4/rooms.yml`): beams are the generators' words, so the finding
+Reads the map projects (`docs/xeen/briefs/<key>/L4/rooms.yml`): beams are the generators' words, so the finding
 names the beam (`rooms[i].beams[j]`, its path and heights). Rooms with `levels` use the room's floor for platforms'
 `base`, as the studio does.
 
@@ -133,10 +133,10 @@ def check_room(key, ri, room, walls, paths):
 
 def main(argv):
     keys = argv or sorted(os.path.basename(os.path.dirname(os.path.dirname(f)))
-                          for f in glob.glob(f'{R}/devdocs/xeen/briefs/*/L4/rooms.yml'))
+                          for f in glob.glob(f'{R}/docs/xeen/briefs/*/L4/rooms.yml'))
     found = []
     for key in keys:
-        path = f'{R}/devdocs/xeen/briefs/{key}/L4/rooms.yml'
+        path = f'{R}/docs/xeen/briefs/{key}/L4/rooms.yml'
         if not os.path.exists(path):
             continue
         with open(path) as f:

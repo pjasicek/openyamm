@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-15 Great Pyramid's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd15/<level>.
+"""Writes DD-15 Great Pyramid's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd15/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act5_graphs/dd15.graph.yml with decider D-61,
+L1: plan.yml (the graph docs/xeen/mockups/act5_graphs/dd15.graph.yml with decider D-61,
 mockups/act5_a8_decisions.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml, wiring.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd15'
+BR = R / 'docs/xeen/briefs/dd15'
 
 
 class D(yaml.SafeDumper):
@@ -65,7 +65,7 @@ NOTES_PROJECT = (
     "m28.registry_plaque, m28.registry_lock, m28.maze, m28.prime_directive), M30 and M36 (the Pharaoh's topics, npc "
     "5453); D-58's sky door to D7 after m30.done (d7.sky_door_dd15). Class L: 50-75 sectors, 120-200 M units "
     "squared, levels 42-65, no boss, party 44-47, treasure 5, music 46. Graph "
-    "devdocs/xeen/mockups/act5_graphs/dd15.graph.yml with decider D-61 (mockups/act5_a8_decisions.md, which wins): 70 "
+    "docs/xeen/mockups/act5_graphs/dd15.graph.yml with decider D-61 (mockups/act5_a8_decisions.md, which wins): 70 "
     "Pyramid mummies (Tomb Mummy 11270 42 x34, Pyramid Guard 11271 52 x24, Ghost Mummy 11273 62 x6, Royal Mummy 11272 "
     "65 x6), 51.92k per member; four torches, each waking two hidden Tomb Mummies in its chapel; the number niches "
     "optional (the Overseer's vault); the registry (1701) on the path; four pads in the pad hall, a pad back from every "
@@ -381,7 +381,7 @@ def plan(level):
             {'kind': 'talking figure (the Dragon Pharaoh)', 'count': 1},
         ],
         'totals': {'chests': 5, 'doors': 21, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act5_graphs/dd15.graph.yml; D-61 (mockups/act5_a8_decisions.md) wins where they differ: four pads in the pad hall (not five), a pad back from every cell; the scarab cell's find; the Pharaoh's lift after the first entry into the throne hall (117577), not m28.done; the Brew's second click; the Pharaoh is S's P5 figure 11919 (npc 5453). Changes from the graph (A8 L1): the porch behind the green doors (the doors' click is the exit); the registry stair and the apex stair are rooms of their own (the stairs between the floors); the lift_foot space is the lift's shaft. Floors 768 apart: L1 0, L2 768, L3 1536, L4 2304. All 70 monsters placed; eight of them hidden in the torch chapels' niches.",
+        'notes': "Graph: docs/xeen/mockups/act5_graphs/dd15.graph.yml; D-61 (mockups/act5_a8_decisions.md) wins where they differ: four pads in the pad hall (not five), a pad back from every cell; the scarab cell's find; the Pharaoh's lift after the first entry into the throne hall (117577), not m28.done; the Brew's second click; the Pharaoh is S's P5 figure 11919 (npc 5453). Changes from the graph (A8 L1): the porch behind the green doors (the doors' click is the exit); the registry stair and the apex stair are rooms of their own (the stairs between the floors); the lift_foot space is the lift's shaft. Floors 768 apart: L1 0, L2 768, L3 1536, L4 2304. All 70 monsters placed; eight of them hidden in the torch chapels' niches.",
     }
 
 

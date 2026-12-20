@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """X4 Burlock Savannah: writes every level of the brief (A5, 2026-11-20).
 
-    gen.py [briefs folder]      (default devdocs/xeen/briefs/x4)
+    gen.py [briefs folder]      (default docs/xeen/briefs/x4)
 
 L1 is the approved MU-3 plan with D-11.2/5/6 (gen_l1.py writes it); L2 the specification (plan without the sketch);
 L3 the plan with the full sketch; L4 the same, built and installed (ids.lock.yml beside it after a build). The land
@@ -25,7 +25,7 @@ import land as LD            # noqa: E402
 import places as P           # noqa: E402
 import scatter as SC         # noqa: E402
 
-BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'devdocs/xeen/briefs/x4'
+BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'docs/xeen/briefs/x4'
 
 # neighbours kept while their maps are not installed are dropped with their ways in (the A5 rule: no exit into an
 # unbuilt or MM7 map; a sealed door says a line instead)
@@ -104,7 +104,7 @@ def d142_enforce(areas):
     sys.path.insert(0, _REPO_ROOT + '/level_generation/projects/xeen/common')
     import d142
     sys.path.pop(0)
-    l4 = _REPO_ROOT + '/devdocs/xeen/briefs/x4/L4/sketch.yml'
+    l4 = _REPO_ROOT + '/docs/xeen/briefs/x4/L4/sketch.yml'
     keep = [poly for _aid, poly, _n in L1.KEEP_CLEAR] + list(L1.TOWNS.values())
     base = d142.standard_ok(l4, LD.raw_height, keep_off=keep)
     adit = (104.0, 95.5)

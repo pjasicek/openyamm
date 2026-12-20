@@ -2,7 +2,7 @@
 
 A crossbow held with both hands like a crossbow, with its own clips: carried at the right hip, raised to the cheek,
 loosed with a short sharp recoil, and spanned again before the next shot. Engine side and rules:
-devdocs/solo_action/WEAPONS.md "Crossbow set (2026-11-14)". Before this, the crossbow template hung rigidly on the
+docs/solo_action/WEAPONS.md "Crossbow set (2026-11-14)". Before this, the crossbow template hung rigidly on the
 left fist and played the bow's clips (drawing the bow read as winding the crossbow).
 
 The arms are Oblivion's (reference/oblivion_poc/README.md): private, never committed. Only this README and `scripts/`

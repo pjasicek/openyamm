@@ -3,7 +3,7 @@
 MM9's Sturmford City (the docks, the palace district with the Jarl's hall, the temple square, the north town with
 the market; 37 walk-in shops, houses and halls; reached from the Sturmford wilderness, the Beethoven sewers and by
 Town Portal) converted from its DAT world into a native **indoor map (BLV) open to the sky**, the first of MM9's seven
-cities (user decision 2026-10-31: cities as BLV + sky for performance; [PLAN.md](../../../devdocs/mm9_rework/PLAN.md),
+cities (user decision 2026-10-31: cities as BLV + sky for performance; [PLAN.md](../../../docs/mm9_rework/PLAN.md),
 Cities row). Built on the shared dungeon converter ([DUNGEON_PLAYBOOK.md](../mm9r_common/DUNGEON_PLAYBOOK.md)) and its
 new city extension ([CITY_PLAYBOOK.md](../mm9r_common/CITY_PLAYBOOK.md), `../mm9r_common/city/`), installed in the
 review root `output/mm9_rework/assets_dev`. Props: [`../../props/mm9_sturmfordcity_claude/`](../../props/mm9_sturmfordcity_claude/README.md).
@@ -12,7 +12,7 @@ Status 2026-10-31 (pilot, unattended): **the city works as a BLV.** Geometry, 63
 structure, Enhanced outdoor sky with time of day behind the sky faces (engine, opt-in), MM9's painted city map as the
 minimap (no outlines), 48 townsfolk and the guard with their RUDE dialogues (walk-in shops open by real clicks), 9 posed
 talking props, 439 decorations, the doors, two treasure bags, every gameplay-relevant script as native Lua, the six
-exits and six starts. Classic lighting (no bake: [MM9_LIGHTING_DECISION.md](../../../devdocs/mm9_rework/MM9_LIGHTING_DECISION.md)).
+exits and six starts. Classic lighting (no bake: [MM9_LIGHTING_DECISION.md](../../../docs/mm9_rework/MM9_LIGHTING_DECISION.md)).
 
 ## Build and review
 
@@ -48,7 +48,7 @@ Play: `SDL_AUDIODRIVER=dummy ./tools/run_game.sh --isolated city --visible --wor
   **0 outlines** (painted minimap; the 7 000-outline save limit no longer applies), 59 sky faces, 69 translucent faces
   (window panes; under the 1 500 warning).
 - Faces per sector: **max 997, median 119** (MM6-MM8 dungeons: ≤ 300; MM9 dungeons up to 4 800; the per-sector face
-  grid of 2026-10-31 removes that cost: [BLV_GEOMETRY_COSTS.md](../../../devdocs/mm9_rework/BLV_GEOMETRY_COSTS.md)).
+  grid of 2026-10-31 removes that cost: [BLV_GEOMETRY_COSTS.md](../../../docs/mm9_rework/BLV_GEOMETRY_COSTS.md)).
 - Voxels: 16 LT, 543 x 105 x 534 = 30 M cells, 3.9 M air, 1.9 GB peak, 110 s for the geometry pass (dungeon defaults
   work at city size).
 
@@ -72,7 +72,7 @@ from each street room into its district's roof room. Plan: `work/rooms_street.pn
 median of **5 sectors** (max 12).
 
 **Merged top portals (2026-11-01, `merged_top_portals: true`; CITY_PLAYBOOK "The open air" step 3,
-[CITY_STREET_COST.md](../../../devdocs/mm9_rework/CITY_STREET_COST.md) "Result of proposal 3").** The 244 rectangles
+[CITY_STREET_COST.md](../../../docs/mm9_rework/CITY_STREET_COST.md) "Result of proposal 3").** The 244 rectangles
 become 116 convex top portals (at most 8 corners; rebuilt with the final converter on 2026-11-01 evening; the afternoon build predated the sky-face rule): **343 -> 215 portal faces, 12 928 -> 12 800 faces,
 21 154 -> 20 965 vertices**; only the portal faces change. On the 20 street poses of the v03 tour (before: the
 2026-10-31 build, `output/mm9_rework/portals_1101/sturmford/before_oldtex`; after: `.../after`): traversal nodes median
@@ -85,7 +85,7 @@ chests, doors_exits, scripted, shops pass.
 - **Sky**: MM9's 57 `skymarker` polygons (a lid 500-800 LT over the streets, walls, "sky floors" outside the city
   walls) are faces with `IndoorSky`; the scene opens to the sky (`sky: {mode: open, sky_texture: plansky3}`), so the
   engine leaves them undrawn and draws our **Enhanced outdoor sky with the game's time of day** behind the scene
-  (engine feature built in this pilot: [INDOOR_OPEN_SKY.md](../../../devdocs/INDOOR_OPEN_SKY.md)). `plansky3` is the
+  (engine feature built in this pilot: [INDOOR_OPEN_SKY.md](../../../docs/INDOOR_OPEN_SKY.md)). `plansky3` is the
   old import's sky (`legacy_plansky3` preset). Review: `review/sky01_sheet.jpg` (06:30, 12:00, 19:30, 23:30: sun,
   dusk, stars).
 - **Daylight (2026-10-31)**: `city: {daylight: true}`: the streets open to the sky take MM9's ambient 70 and its
@@ -94,7 +94,7 @@ chests, doors_exits, scripted, shops pass.
   fog".
 - **Night on the lightmaps (2026-11-06)**: the transferred MM9 lightmaps held noon at every hour (street pose s04:
   centre luma 85 at noon, 72 at midnight). The transfer now writes daylight pages (version 2 sidecar,
-  devdocs/INDOOR_BAKED_LIGHTING.md "Daylight pages"): s04 85.0 / 35.5, s10 49 / 21, the tavern 43.5 at both hours;
+  docs/INDOOR_BAKED_LIGHTING.md "Daylight pages"): s04 85.0 / 35.5, s10 49 / 21, the tavern 43.5 at both hours;
   MM8 Ravenshore 79 / 35 for comparison. Installed in the review root only (`lightmap_transfer.py <project> --install`).
 - **Street lights x BrightScale (2026-10-31, late)**: the yellow-white glare on some facades was the BLV street lights
   at full strength; MM9 baked its lightmaps with LightColor x BrightScale. `map: {bright_scale_lights: true}`: 123 of
@@ -232,7 +232,7 @@ desktop runs on a shared machine. MM8 comparison: Ravenshore (`out02.odm`), 8 po
 ## Engine and converter changes
 
 - **Engine** (opt-in, MM6-MM8 untouched): the scene's `sky` block opens an indoor map to the sky
-  ([INDOOR_OPEN_SKY.md](../../../devdocs/INDOOR_OPEN_SKY.md); `game/indoor/IndoorOpenSky.h`, `IndoorSceneYml.cpp`,
+  ([INDOOR_OPEN_SKY.md](../../../docs/INDOOR_OPEN_SKY.md); `game/indoor/IndoorOpenSky.h`, `IndoorSceneYml.cpp`,
   `IndoorMapData::openSky`, `IndoorRenderer::renderOpenSky`; `tests/IndoorOpenSkyTests.cpp`, 3 cases).
   Unit tests **2 429 of 2 429**; `openyamm_runtime_tests` **54 of 55** (the New Sorpigal braziers case, which failed
   before); `indoor` regression suite **173 of 174** (`mm6_ogr_actor_models_bind_all_tiers`, another session's ogre model).

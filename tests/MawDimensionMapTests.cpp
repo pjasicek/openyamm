@@ -30,7 +30,7 @@
 
 using namespace OpenYAMM::Game;
 
-// MAW's dimension maps (devdocs/maw/data/dimension_affixes.yml, rulesets/maw/data/dimension_maps.yml).
+// MAW's dimension maps (docs/maw/data/dimension_affixes.yml, rulesets/maw/data/dimension_maps.yml).
 namespace
 {
 MawDimensionData installedDimensionData()

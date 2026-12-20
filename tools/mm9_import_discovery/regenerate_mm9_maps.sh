@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Retired 2026-11-06: the old MM9 import (45 ODMs) is no longer the runtime world. assets_dev/worlds/mm9 holds the
-# rebuilt BLVs (devdocs/mm9_rework/README.md), the old import's inputs live in assets_editor_dev/worlds/mm9/maps and
+# rebuilt BLVs (docs/mm9_rework/README.md), the old import's inputs live in assets_editor_dev/worlds/mm9/maps and
 # its original tables in level_generation/projects/mm9r_common/original_tables. Running this script would write old
 # ODM maps, map Lua and old-frame exit rows over the rework. Set MM9_OLD_IMPORT=1 only to rebuild the old import into
 # a separate MM9_WORLD_ROOT.

@@ -574,7 +574,7 @@ bool GameplaySpellService::tryResolveQuickCastRequest(
             }
 
             // A missile spell with no actor under the crosshair flies at a standing destructible there rather than
-            // at the game's pick (devdocs/INDOOR_DESTRUCTIBLES.md "Aiming").
+            // at the game's pick (docs/INDOOR_DESTRUCTIBLES.md "Aiming").
             if (!usable(request.targetActorIndex) && descriptor.effectKind == PartySpellCastEffectKind::Projectile)
             {
                 if (const std::optional<bx::Vec3> point = resolveCursorDestructiblePoint(targetQueries, *pWorldRuntime))

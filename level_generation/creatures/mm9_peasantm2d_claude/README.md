@@ -1,9 +1,9 @@
 # MM9 young elf townsman PeasantM2d (mm9_peasantm2d) — 3D actor variant, 2026-11-02
 
-Variants batch (`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` rows naming `PeasantM2d.abc` (only these two):
+Variants batch (`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` rows naming `PeasantM2d.abc` (only these two):
 **24 Town** "Peasant Elf MaleB A" (skin PEASANTM2C, DAT class `TownElfMaleA`, 6 objects) and **26 Shopkeeper** "Peasant Elf MaleC A"
 (skin PEASANTM2D, DAT class `ShopkeeperElfMaleA`, 8 objects; 14 placements). Two skins = two tiers of one model.
-Status log: `devdocs/mm9_rework/overnight/status/variants_peasantm2d.md`. Lease identity `mm9:peasantm2d`.
+Status log: `docs/mm9_rework/overnight/status/variants_peasantm2d.md`. Lease identity `mm9:peasantm2d`.
 
 ## Decision: variant route on PeasantM2's approved body (no warp)
 `meshcmp.py peasantm2d:peasantm2` (re-run): head/torso/legs p90 2.6 cm, arms 2.1 cm. A vertex-level look explains it:

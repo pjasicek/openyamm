@@ -26,4 +26,4 @@ for f in ('maps/xeen_xd17.blv', 'maps/xeen_xd17.scene.yml', 'maps/xeen_xd17.stud
     if os.path.exists(p):
         os.remove(p)
 PY
-openyamm-studio/build-xeen/oymap install devdocs/xeen/briefs/xd17/L4 --root $S --build output/studio_cal/xd17/build | tail -5
+openyamm-studio/build-xeen/oymap install docs/xeen/briefs/xd17/L4 --root $S --build output/studio_cal/xd17/build | tail -5

@@ -2,7 +2,7 @@
 # before Ector asks (D4 event 44: firewood, q-d21.woodpile's fail text). Ector by his cabin in the Forest of Peril (actor 21, NPC 5320): The
 # ring (started 113420), and again. The woodpile (found 113421, Ector's Ring 12522), and again (its else text). Ector:
 # The ring (done 113422: 3,000 XP per member, a T5 item, the ring kept), and again.
-# Routes: devdocs/xeen/briefs/d4/L4/playtest.yml (Ector, the woodpile). Quest logic: source/quests/q-d21.yml.
+# Routes: docs/xeen/briefs/d4/L4/playtest.yml (Ector, the woodpile). Quest logic: source/quests/q-d21.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d21_ectors_ring.yml --scenario-no-color
 id: xeen.side_quests.q-d21
 title: "Xeen Q-D21: Ector's ring from the woodpile on Magic Mountain"

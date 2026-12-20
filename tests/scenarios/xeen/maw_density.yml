@@ -1,4 +1,4 @@
-# MAW in the World of Xeen (devdocs/maw/XEEN_SUPPORT.md section 4): an indoor map's pack reserve joins it by
+# MAW in the World of Xeen (docs/maw/XEEN_SUPPORT.md section 4): an indoor map's pack reserve joins it by
 # difficulty. Ellinger's Tower (DD-02) places 51 monsters: MAW (factor 1.0) keeps them, Nightmare (1.4) adds the first
 # 20 copies of its reserve (rulesets/maw/maps/xeen_dd02_zz_maw.scene.yml), Beyond Madness (2.0) all 51; a save keeps
 # them. Standard skips the reserve at normal Doomfall density. Castle Xeen (XD-19, 98) and the Alamar Depths (FD-01, 34)

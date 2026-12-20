@@ -26,7 +26,7 @@ Players who want to change game files use a `mods` folder or `keep_modified_pack
 
 For tags and staging releases the desktop content job runs `python3 tools/l10n.py report --strict`.
 Stale templates and missing or fuzzy translations stop publication. Follow the
-[localization workflow](../devdocs/LOCALIZATION.md#tool-toolsl10npy) to refresh the catalogues.
+[localization workflow](../docs/LOCALIZATION.md#tool-toolsl10npy) to refresh the catalogues.
 Machine drafts count toward coverage and still need language review.
 
 | Job | Runner | Output |

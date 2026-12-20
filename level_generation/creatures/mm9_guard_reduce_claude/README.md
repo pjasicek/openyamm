@@ -1,6 +1,6 @@
 # MM9 Guard (`mm9_guard`, Guard / Sergeant / Captain) LOD0 reduction: candidate e55 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 48 of "MM9 reduction" in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:guard` (owner guard-reduce-20261104).
 Source: the installed `assets_source/worlds/mm9/models/mm9_guard.glb` (sha256 f061fec71854, identical to
 `../mm9_guard_claude/export/mm9_guard.glb`), copied to `before/` with the four attachments (the rollback source). No Meshy, no

@@ -20,7 +20,7 @@ import yaml
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../../..'))
 B = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'output/studio_cal/x3/build_w')
-P = os.path.join(ROOT, 'devdocs/xeen/briefs/x3/L4')
+P = os.path.join(ROOT, 'docs/xeen/briefs/x3/L4')
 M = 'xeen_x3.odm'
 WT = os.path.join(ROOT, 'assets_dev/worlds/xeen/data_tables')
 # the houses exist once the generator writes x3.yml's rows (A4 removes `planned`, A2/A4 run build_world.py)

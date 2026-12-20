@@ -1,5 +1,5 @@
 # X5 Winterkill Tundra: Winterkill, Kai Wu's monastery, Glom's burrow and the tundra (Act II). Owner: A4.
-# Format: devdocs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
+# Format: docs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
 # Built (2026-11-20): X5 installed by A6 with every door as listed (houses 4251-4255, 4257-4268, 4270-4274; the
 # mirror 4256 on thing:mirror). NPC topics are A3's (source/npcs/x5.yml).
 #

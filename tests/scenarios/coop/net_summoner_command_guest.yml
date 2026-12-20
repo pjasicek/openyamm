@@ -1,4 +1,4 @@
-# A guest who plays a MAW solo run's Command path (devdocs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item
+# A guest who plays a MAW solo run's Command path (docs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item
 # 6): co-op lets two MAW solo runs play together (coopRulesRefusal), so a guest's Command talents must work on its pets,
 # which the host runs. Pack Leader: the host gives the guest's pet the HP the guest's own game works out for it
 # (numbers_as_own). The bond meter: the guest's pet's hits on the host fill the guest's meter in the guest's game.

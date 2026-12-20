@@ -6,7 +6,7 @@
 # dug. Out by the ramp and the adit, west back to the vale; the west adit into DD-10A (its entry refills its veins and
 # clears refill_a): the timbered gallery, the ruby stope's five veins; out by the adit. Linus: five ruby rocks and two
 # gems make a random Crimson armour piece (12651-12653, D-255).
-# Routes: devdocs/xeen/briefs/dd10a/L4/playtest.yml, playtest_exit.yml; dd10b/L4/playtest.yml, playtest_exit.yml;
+# Routes: docs/xeen/briefs/dd10a/L4/playtest.yml, playtest_exit.yml; dd10b/L4/playtest.yml, playtest_exit.yml;
 # d1/L4/playtest.yml (the gemsmiths' doors, the west adit, D1 event 187); d2/L4/playtest.yml (the east adit, D2
 # event 44).
 # Quest logic: source/quests/q-d7.yml.

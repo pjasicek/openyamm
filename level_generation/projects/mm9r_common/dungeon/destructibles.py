@@ -1,4 +1,4 @@
-"""MM9's destructible brushes and props as the scene's `destructibles` (devdocs/INDOOR_DESTRUCTIBLES.md).
+"""MM9's destructible brushes and props as the scene's `destructibles` (docs/INDOOR_DESTRUCTIBLES.md).
 
 A DestructableBrush whose faces stay static gets a face cog of its own (COG_BASE + its DAT object index, unless a map
 hook gave its faces one); a DestructableProp's decoration gets a SetSprite key (the same number, unless a map hook gave

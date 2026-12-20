@@ -13,7 +13,7 @@
 
 namespace OpenYAMM::Game
 {
-// The solo action bar's slot selector (devdocs/solo_action/HUD.md "Slot selector"): Ctrl and a bar key (or a Ctrl
+// The solo action bar's slot selector (docs/solo_action/HUD.md "Slot selector"): Ctrl and a bar key (or a Ctrl
 // click on a slot) opens a list of what the member can put on that key. Pure: the runtime (GameplaySoloBarSelector)
 // builds the entries once when it opens, this filters them by tab and search and puts the choice on the bar.
 enum class SoloBarSelectorTab : uint8_t

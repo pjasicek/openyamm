@@ -31,7 +31,7 @@ Each entry: **Source**; **Files** (checked 2026-12-04; line numbers drift, searc
 - **Proof**: a loader; anything drawn (MM6 by day and by night at a fixed clock hour); Hesper's own
   (`weather_and_sky.yml`).
 - **Guide**: `level_generation/lighting/WEATHER_PLAN.md`, `level_generation/lighting/SKY_RENDERING.md`,
-  `devdocs/INDOOR_OPEN_SKY.md`, `tools/lighting/baked_outdoors/README.md` ("Runtime contract").
+  `docs/INDOOR_OPEN_SKY.md`, `tools/lighting/baked_outdoors/README.md` ("Runtime contract").
 
 ### A world kept out of the default mounts and releases · S · only if lane W finds no switch
 
@@ -123,7 +123,7 @@ Each entry: **Source**; **Files** (checked 2026-12-04; line numbers drift, searc
   on rows six to eight in a tour.
 - **Until it lands**: a fifth button, `Other seeds` or `Further halts`, pages the rest.
 - **Proof**: anything drawn (an NPC dialogue, a house screen and one of Xeen's choice boxes, before and after).
-- **Guide**: `devdocs/agents/UI_DESIGN_BASELINE.md`, `devdocs/HUD_RENDERING.md`.
+- **Guide**: `docs/agents/UI_DESIGN_BASELINE.md`, `docs/HUD_RENDERING.md`.
 
 ### S-4 · A title and a picture on an event's choice box · S
 
@@ -144,7 +144,7 @@ Each entry: **Source**; **Files** (checked 2026-12-04; line numbers drift, searc
 - **Files**: `game/tables/MonsterModifiers.{h,cpp}` (the catalogue and the parser, beside `missile_blast`); the
   missile's impact in `game/outdoor/OutdoorWorldRuntime.cpp` and `game/indoor/IndoorWorldRuntime.cpp`, which
   already place an MM9 Lobber's pod through `ActorSpawnRequest` (`game/gameplay/GameplayActorAiTypes.h`);
-  `devdocs/MONSTER_MODIFIERS.md` gains the modifier.
+  `docs/MONSTER_MODIFIERS.md` gains the modifier.
 - **Contract**: `missile_spawn: {attack1: <monster id>, max_alive: 4}` in a world's `modifiers.yml`.
 - **Test**: `tests/MonsterModifierTests.cpp` (parsing, bounds), `tests/MonsterModifierWorldTests.cpp` (a strike
   places one actor at the impact; `max_alive` holds); a scenario outdoors and one indoors with
@@ -190,7 +190,7 @@ Each entry: **Source**; **Files** (checked 2026-12-04; line numbers drift, searc
   (`townportal web`).
 - **Proof**: anything drawn (with Kore absent, Hesper's chart in each of its states is pixel-identical); a loader;
   Hesper's own; Hesper's status words keep their translations.
-- **Guide**: `devdocs/agents/UI_DESIGN_BASELINE.md`.
+- **Guide**: `docs/agents/UI_DESIGN_BASELINE.md`.
 
 ### A reaction dropped when the voice queue is busy · S · plan 10.6
 
@@ -243,7 +243,7 @@ Yours: one capture on a Kore map of Fleet Foot's spellbook pair and HUD frames; 
 | 3. Map Studio | `destructible` on a sketch structure (hit points, title, `on_destroyed`, `on_damaged`), the cog numbering, the scene writer; a trigger volume with its event | To copy: the destructibles block of `openyamm-studio/core/IndoorBuild.cpp`. New keys in `openyamm-studio/schema/sketch.schema.json`; `core/OutdoorBuild.cpp`, `core/OutdoorEvents.cpp`; cases in `tests/OutdoorTests.cpp` |
 | 4. The bake | The outdoor bake reads the scene's destructibles: each is a land-shade state of its own, as hidden faces are; a destructible marked thin casts no baked shadow (44 of the 61) | `tools/lighting/bake_outdoor.py` (it refuses the profile today), `tools/lighting/land_shade.py`, `tools/lighting/baked_outdoors/README.md` and `FORMAT.md` |
 
-- **Contract**: the indoor contract's scene keys (`devdocs/INDOOR_DESTRUCTIBLES.md`) on an outdoor scene; part 3's
+- **Contract**: the indoor contract's scene keys (`docs/INDOOR_DESTRUCTIBLES.md`) on an outdoor scene; part 3's
   sketch words and a mark for a thin panel, settled with lane O and written in your state file.
 - **Test**: unit cases beside `tests/OutdoorClassicMechanismTests.cpp` and `tests/IndoorDestructibleTests.cpp`
   (parsing; break by blow, missile and blast; the event once; state over save, load and refill; a volume's event);
@@ -255,7 +255,7 @@ Yours: one capture on a Kore map of Fleet Foot's spellbook pair and HUD frames; 
 - **Out of scope** (K-15): rows that stay rows (hives, pods, posts, banks); breaking part of a model or terrain.
 - **Proof**: a loader (every `.scene.yml` under `assets_dev/worlds/*/maps`); the bake; Map Studio; what a guest
   sees; saved state (if the format changes: one save version, and a save of the "before" binary still loads).
-- **Guide**: `devdocs/INDOOR_DESTRUCTIBLES.md`, `devdocs/SAVED_MAP_STATE_IDENTITY.md`.
+- **Guide**: `docs/INDOOR_DESTRUCTIBLES.md`, `docs/SAVED_MAP_STATE_IDENTITY.md`.
 
 ### S-8 · A world may add reagents · S
 
@@ -270,7 +270,7 @@ Yours: one capture on a Kore map of Fleet Foot's spellbook pair and HUD frames; 
 
 ### E-5 · A world's own projectile effect bindings · S
 
-- **Source**: combat list E-5; plan 10.4 (wave 1); `devdocs/PROJECTILE_VFX_ALL_PROPOSAL.md` section 12.
+- **Source**: combat list E-5; plan 10.4 (wave 1); `docs/PROJECTILE_VFX_ALL_PROPOSAL.md` section 12.
 - **Files**: `game/fx/WorldFxSystem.cpp` (where `loadProjectileEffectBindings` reads
   `engine/effects/projectiles.yml`): also read each mounted world's own bindings file when it exists.
 - **Test**: `tests/EffectDefinitionLoaderTests.cpp`.
@@ -292,7 +292,7 @@ Yours: one capture on a Kore map of Fleet Foot's spellbook pair and HUD frames; 
   follows it, also in turn-based mode.
 - **Until it lands**: two liquid faces swapped by `hide` and `show` events (the level drops in one step).
 - **Proof**: Map Studio.
-- **Guide**: `devdocs/INDOOR_OPEN_SKY.md` ("Swimming"), `devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`.
+- **Guide**: `docs/INDOOR_OPEN_SKY.md` ("Swimming"), `docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`.
 
 ### W-6 · Map Studio: movers that keep turning and push · S
 
@@ -305,7 +305,7 @@ Yours: one capture on a Kore map of Fleet Foot's spellbook pair and HUD frames; 
 - **Test**: a Studio case; a fixture map: a spinner turns, pushes the party, and stalls on the event.
 - **Until it lands**: wheels turn in steps on a timer, and there are no brake levers. D03 (wave 2) starts this way.
 - **Proof**: Map Studio.
-- **Guide**: `devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md`. Movers deal no damage: the hurt is lane W's Lua.
+- **Guide**: `docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md`. Movers deal no damage: the hurt is lane W's Lua.
 
 ### E-3 · `onChargeEnd(self, s, hit)` for actor scripts · S
 
@@ -313,7 +313,7 @@ Yours: one capture on a Kore map of Fleet Foot's spellbook pair and HUD frames; 
   (the Byre, wave 5).
 - **Files**: `game/gameplay/GameplayActorModifiers.{h,cpp}` (the charge's phases: where a dash ends in a hit or a
   miss), `game/gameplay/ActorBehaviorRuntime.cpp` (queue the event and call the handler, as `onTrigger`);
-  `devdocs/ACTOR_SCRIPTING_INVESTIGATION.md` and `devdocs/MONSTER_MODIFIERS.md` gain it.
+  `docs/ACTOR_SCRIPTING_INVESTIGATION.md` and `docs/MONSTER_MODIFIERS.md` gain it.
 - **Test**: `tests/ActorBehaviorRuntimeTests.cpp`; a scenario with `charge_actor` and
   `assert: {charges: {hits, misses}}`, the script recording each call and where the charge stopped; once in
   turn-based mode.

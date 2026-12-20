@@ -6,7 +6,7 @@ tags: [turn_based, regression]
 steps:
   - note:
       text: >-
-        TB-5 in devdocs/TURN_BASED_COMBAT_AUDIT.md. MM8-Rel.exe's turn-based start skips actor id 10
+        TB-5 in docs/TURN_BASED_COMBAT_AUDIT.md. MM8-Rel.exe's turn-based start skips actor id 10
         (0x406451 cmp esi, 0xa) and its arrival scan (0x406ad7) adds it at the next turn; OpenYAMM skipped index 10 in
         both, so the monster never acted in turn-based play. OpenYAMM now skips it nowhere: the map's tenth monster
         joins at the start like any other. Dagger Wound's actors 10 and 11 are Lizardman Peasants; a blow turns each

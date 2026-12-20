@@ -3,7 +3,7 @@
 mm9_wolf_claude/scripts/compose_wolf.py). Usage: compose_crow.py
 
 All three MM9 Bird rows name crow.dtx (Bird C names a missing drow.dtx; MM9 then shows the model default crow.dtx,
-devdocs/mm9/MM9_MONSTER_LEGACY_SPRITE_MAPPING.md). User decision 2026-10-30: Bird A stays the crow (crow_a, identity
+docs/mm9/MM9_MONSTER_LEGACY_SPRITE_MAPPING.md). User decision 2026-10-30: Bird A stays the crow (crow_a, identity
 ramps) and Bird B/C take MM9's unused eagle skin BIRD.dtx (crow_b): per region, the eagle palette from BIRD.dtx is
 carried by the ramps (our luminance rank, the eagle's chroma bands and brightness). BIRD.dtx was painted for another
 layout: on CROW.abc's UVs its legs fall on black and the body partly on background, so its regions are sampled from

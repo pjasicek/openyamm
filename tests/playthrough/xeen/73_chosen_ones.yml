@@ -5,7 +5,7 @@
 # Pass to Olympus 12339 ... the award Chosen One, the autonote 4130, m30.done 111600, 10,000 each); down by the lift and
 # out by the green doors. East off D5's edge along the desert road (y -8192) to Lakeside (D4); Lakeside Yachts (house
 # 4655): Lucio's boat, route 426, Wednesdays and Saturdays, for the Chosen Ones, up to Olympus (D7's entrance:olympus_dock).
-# Routes: segment 69 (DD-15's path and lift), devdocs/xeen/briefs/dd15/L4/playtest.yml. Quest logic: source/quests/m30.yml.
+# Routes: segment 69 (DD-15's path and lift), docs/xeen/briefs/dd15/L4/playtest.yml. Quest logic: source/quests/m30.yml.
 #   python3 tests/playthrough/xeen/run.py 73
 id: xeen.playthrough.73_chosen_ones
 title: "Xeen playthrough 73: back to the Great Pyramid, the Pharaoh names the Chosen Ones, Lucio's boat to Olympus"

@@ -1,4 +1,4 @@
-# The looks of the Summoners' spells and pets show on every game (devdocs/plans/summoner_implementation/
+# The looks of the Summoners' spells and pets show on every game (docs/plans/summoner_implementation/
 # FOLLOWUP_COOP_AUDIT.md, item 3; phase 3's open point): the summoning circle (a summon, Conjure Swarm, Recall), Ward
 # held on the body, Ward/Mend/Empower/Spirit Link on the pets, Bulwark, Swap, Sacrifice's burst, a pet's death and a
 # timed pet's fade, cast by the guest or by the host, are played in both games (assert pet_looks counts what each

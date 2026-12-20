@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""FD-03 Darkstone Tower: writes the L1-L4 project folders of devdocs/xeen/briefs/fd03 from the plan below.
+"""FD-03 Darkstone Tower: writes the L1-L4 project folders of docs/xeen/briefs/fd03 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, atmosphere.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same), L3 (plan and the shell rooms.yml)
 
 Rerun after every change here; never hand-edit the written files (diff L4 against L4/.oymap/last first).
 Written by lane A7's FD-03 sub-agent (seventeenth session, 2026-11-21) after DD-24's gen.py, on D-57
-(devdocs/xeen/mockups/act6_a7_decisions.md) and output/studio_cal/a7/phase6_maps.md.
+(docs/xeen/mockups/act6_a7_decisions.md) and output/studio_cal/a7/phase6_maps.md.
 
 Frame: x east, y north, z up. Four storeys 768 apart (z 0, 768, 1536, 2304) inside a tower of radius 2,048, every
 storey three octagonal rings round the open well (a floor hole of apothem 384 through each rotunda's floor, a parapet
@@ -28,7 +28,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/fd03'
+BRIEF = R / 'docs/xeen/briefs/fd03'
 SQ2 = math.sqrt(2.0)
 
 

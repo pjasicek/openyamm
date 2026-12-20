@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-08 Northern Tower's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd08/<level>.
+"""Writes DD-08 Northern Tower's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd08/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act5_graphs/dd08.graph.yml with decider D-61,
+L1: plan.yml (the graph docs/xeen/mockups/act5_graphs/dd08.graph.yml with decider D-61,
 mockups/act5_a8_decisions.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml, wiring.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd08'
+BR = R / 'docs/xeen/briefs/dd08'
 
 
 class D(yaml.SafeDumper):
@@ -63,7 +63,7 @@ NOTES_PROJECT = (
     "chalice, oath, oath_again, the seven book_* hooks through Xeen.vowelessBook, the thrones through "
     "Xeen.vowelessThrone); D-58's roof trapdoor one way up to D7 after m30.done (d7.roof_dd08). Class M: 20-45 "
     "sectors, 30-90 M units squared, levels 45-55, no boss, party 49-52, treasure 5, music 43. Graph "
-    "devdocs/xeen/mockups/act5_graphs/dd08.graph.yml with decider D-61 (mockups/act5_a8_decisions.md, which wins): 45 "
+    "docs/xeen/mockups/act5_graphs/dd08.graph.yml with decider D-61 (mockups/act5_a8_decisions.md, which wins): 45 "
     "knights (Slayer Knight 11150 45 x33, Death Knight 11151 55 x12; a Death Knight in the Doom Knight's place), "
     "31.14k per member, in A2's faction xeen_voweless_knights (hostile, friendly after the oath 113344); four Voweless "
     "Knight figures 11925 hidden in the chapter hall's niches, shown by the oath and on every later load; seven books "
@@ -337,7 +337,7 @@ def plan(level):
             {'kind': 'hidden peaceful figures shown by a qbit', 'count': 4}, {'kind': 'one-way exit by a trapdoor', 'count': 1},
         ],
         'totals': {'chests': 4, 'doors': 14, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act5_graphs/dd08.graph.yml; D-61 (mockups/act5_a8_decisions.md) wins where they differ: the books +1 to one statistic each (A3's player bits 11370-11376), the Euphoria Throne 11377, the voice also takes 'aie', the faction xeen_voweless_knights (friendly after the oath), four figures 11925, no Doom Knight (a Death Knight in his place), rest encounters at Dif 0. Changes from the graph (A8 L1): the stair rooms carry both floors (core0 with the graph's core1 as its head, core2 with core3, wstair1 with wstair2, estair1 with estair2); the porch behind the gate (the gate's click is the exit); the Dunce's alcove is a room of its own. Floors 448 apart: L1 0, L2 448, L3 896, L4 1344. All 45 monsters placed.",
+        'notes': "Graph: docs/xeen/mockups/act5_graphs/dd08.graph.yml; D-61 (mockups/act5_a8_decisions.md) wins where they differ: the books +1 to one statistic each (A3's player bits 11370-11376), the Euphoria Throne 11377, the voice also takes 'aie', the faction xeen_voweless_knights (friendly after the oath), four figures 11925, no Doom Knight (a Death Knight in his place), rest encounters at Dif 0. Changes from the graph (A8 L1): the stair rooms carry both floors (core0 with the graph's core1 as its head, core2 with core3, wstair1 with wstair2, estair1 with estair2); the porch behind the gate (the gate's click is the exit); the Dunce's alcove is a room of its own. Floors 448 apart: L1 0, L2 448, L3 896, L4 1344. All 45 monsters placed.",
     }
 
 

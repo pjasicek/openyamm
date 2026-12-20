@@ -13,7 +13,7 @@ class Node;
 
 namespace OpenYAMM::Game
 {
-// One artifact a MAW drop can turn into (rulesets/maw/data/items.yml, devdocs/maw/data/artifacts.yml).
+// One artifact a MAW drop can turn into (rulesets/maw/data/items.yml, docs/maw/data/artifacts.yml).
 struct MawArtifact
 {
     enum class Base : uint8_t

@@ -3,7 +3,7 @@ _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[6])  # the repository 
 #!/usr/bin/env python3
 # Lane A7, "into the world" for XD-02 (2026-11-20): MM7 stand-in rows -> Xeen rows. Edits text in place (by id block).
 import re, sys
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd02/L4'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd02/L4'
 
 def block_edit(text, oid, fn):
     """Apply fn to the YAML list block that starts with '  - id: <oid>' (up to the next '  - ' or top-level key)."""
@@ -57,7 +57,7 @@ p = sub1(r'\{monster: Bat, ', '{monster: Xeen Bat, ', p)
 p = sub1(r'^  brake_key: 2111$', '  brake_key: 12011', p)
 p = sub1(r'^notes: .*$',
          'notes: "Xeen design brief, level L4: L3\'s rooms redrawn with the studio\'s words of 2026-11-13, surfaces, '
-         'objects and wiring; a playable map (NOTES.md). Story step M3, first half (devdocs/xeen/QUESTS.md, A3\'s '
+         'objects and wiring; a playable map (NOTES.md). Story step M3, first half (docs/xeen/QUESTS.md, A3\'s '
          'quests/m3.yml). World of Xeen since 2026-11-20 (lane A7): slot 1 Xeen Mad Dwarf (Mad Dwarf 11050 7, Clan '
          'Sergeant 11051 10; the spawn points fix a or b, never c), slot 2 Xeen Spider (Giant Spider 11320 5), slot 3 '
          'Xeen Bat (Giant Bat 11300 3); placed the tally room\'s Clan Sergeants 11051 and Clan Guard 11052 (once the '

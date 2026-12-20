@@ -1,7 +1,7 @@
 # A2 pilot, MM7 Dwarf Peasant Male on MM9 PEASANTMALEDWARF
 
 Build the candidate through gates and review. Work only on mm7_m302; this is the single
-production worker. Read AGENTS.md, devdocs/agents/ASSET_GENERATION.md, rework_20261202/ORCHESTRATOR.md,
+production worker. Read AGENTS.md, docs/agents/ASSET_GENERATION.md, rework_20261202/ORCHESTRATOR.md,
 and applicable §2 guides including the humanoid, MM9, retopology and textures playbooks. No git.
 Work in level_generation/creatures/mm7_m302_rework_codex. Only write in this project. The coordinator
 already holds mm7:m302 and supplied CREATURE_3D_TOKEN. Leave lease and shared ledgers to coordinator.

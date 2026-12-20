@@ -3,7 +3,7 @@
 # gate; inside, the portcullis, the east tower: Princess Roxanne (Tiara: Q-C3 done, her tiara's twin, T1-E for
 # thieves); the gallery: Emerson (Walls with the deed: M9 started, 5 Megacredits wanted; Megacredits: M10 started, the
 # three evil places). Out by the castle door. Outdoors the party is placed (PLAYBOOK §2); the castle is walked.
-# Routes: devdocs/xeen/briefs/x3/L4/playtest.yml, x2/L4/playtest.yml (the edges), xd07/L4/playtest.yml.
+# Routes: docs/xeen/briefs/x3/L4/playtest.yml, x2/L4/playtest.yml (the edges), xd07/L4/playtest.yml.
 # Quest logic: source/quests/q-c3.yml, m9.yml, m10.yml.
 #   python3 tests/playthrough/xeen/run.py 21
 id: xeen.playthrough.21_court_again

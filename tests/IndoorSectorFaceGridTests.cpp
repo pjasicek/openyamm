@@ -378,7 +378,7 @@ TEST_CASE("indoor segment face candidates list each face of overlapping sectors 
 }
 
 // The shipped MM6-MM8 dungeons and, where present, the rebuilt MM9 dungeons of the review root
-// (devdocs/mm9_rework/BLV_GEOMETRY_COSTS.md): the biggest sectors of both.
+// (docs/mm9_rework/BLV_GEOMETRY_COSTS.md): the biggest sectors of both.
 TEST_CASE("indoor sector face grid matches the full sector lists on real maps")
 {
     const std::filesystem::path root = OPENYAMM_SOURCE_DIR;

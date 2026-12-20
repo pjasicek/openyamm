@@ -98,13 +98,13 @@ dungeons:
       - {a: 2, b: 12, door: [4096, 1952], kind: pane}
     set_piece: "A moon first, then a ship. The party arrives looking over the Limb, where the ice curves away into stars. Then the look down: the party walks out onto glass with a spring valley under its feet and a black sky over its head."
     needs:
-      - {what: "Open-sky courts this large", status: exists, source: "Studio's open-air BLVs for Xeen: D7 Skyroads is one room 65,280 by 45,056; XD-17's valley is 20,448 by 17,848 (devdocs/xeen/briefs/xd17/L4)"}
-      - {what: "Glass to walk on over the miniature", status: proof, source: "a translucent platform is solid and walkable, and decoration models in a pit below it show through (devdocs/INDOOR_TRANSLUCENT_FACES.md). Nobody has built this pair yet: ENGINE_WORK.md W-3"}
+      - {what: "Open-sky courts this large", status: exists, source: "Studio's open-air BLVs for Xeen: D7 Skyroads is one room 65,280 by 45,056; XD-17's valley is 20,448 by 17,848 (docs/xeen/briefs/xd17/L4)"}
+      - {what: "Glass to walk on over the miniature", status: proof, source: "a translucent platform is solid and walkable, and decoration models in a pit below it show through (docs/INDOOR_TRANSLUCENT_FACES.md). Nobody has built this pair yet: ENGINE_WORK.md W-3"}
       - {what: "A miniature that lights itself", status: exists, source: "model materials have an emissive factor and texture (game/shaders/fs_model.sc)"}
       - {what: "Black sky, and stars under the Limb", status: exists, source: "`open_sky` with a preset that has `below_horizon: sky` (Xeen's xeen_skyroads); the Limb is a room of sky surfaces beyond an open side, with a sloping floor (`floor_points`); the aurora is the theme's `rim_glow`"}
       - {what: "An open side nobody falls from", status: exists, source: "a parapet and an unseen wall (`visible: false`), Hesper's H-113"}
       - {what: "Held night", status: engine, source: "ENGINE_WORK.md W-1, on the indoor runtime"}
-      - {what: "Falling air-snow", status: exists, source: "`open_sky.weather: snow` (devdocs/INDOOR_OPEN_SKY.md, Weather)"}
+      - {what: "Falling air-snow", status: exists, source: "`open_sky.weather: snow` (docs/INDOOR_OPEN_SKY.md, Weather)"}
       - {what: "Outdoor spell rules", status: exists, source: "`openAirMaps: [kr_rind.blv]` in Kore's world.yml"}
       - {what: "A pool to dive in", status: exists, source: "objects.yml `water` (a volume with `top` and `bottom`)"}
       - {what: "Leaks that throw the party", status: lua, source: "`evt.Jump` and `evt.PushParty` work indoors (game/indoor/IndoorWorldRuntime.cpp:16699); MM9's knockbacks use them"}
@@ -145,7 +145,7 @@ dungeons:
     set_piece: "The lift ride: frost turns to moss on the way down, and the doors open on a glass wall over the valley."
     needs:
       - {what: "Lift, travel 3,072", status: exists, source: "Studio `lifts`; Hesper D13 `lift:sinew` travels 1,536 at speed 256. Twice that travel is untested: check in slice 1"}
-      - {what: "Glass wall onto a vista room", status: proof, source: "translucent surface set in an opening: devdocs/INDOOR_TRANSLUCENT_FACES.md (rooms behind a pane are drawn). ENGINE_WORK.md W-3"}
+      - {what: "Glass wall onto a vista room", status: proof, source: "translucent surface set in an opening: docs/INDOOR_TRANSLUCENT_FACES.md (rooms behind a pane are drawn). ENGINE_WORK.md W-3"}
       - {what: "Sliding scan bars", status: exists, source: "Studio `movers` with `travel` and `auto_return_seconds`"}
       - {what: "Open sky with a held hour", status: engine, source: "ENGINE_WORK.md W-1"}
     arena: {room: 3, clear: [3328, 3328], ceiling: 1536, features: "ceiling rail at 1,280 (a beam) with two clear floor spots under its ends, 2,560 apart; four tanks for cover; six icicles; gate east"}
@@ -187,9 +187,9 @@ dungeons:
       - {a: 7, b: 8, door: [768, 640], kind: gate}
     set_piece: "A tube cracks in the middle of a fight and the first griffin comes out of it."
     needs:
-      - {what: "Breakable tubes", status: exists, source: "decoration destructibles with `on_destroyed`: devdocs/INDOOR_DESTRUCTIBLES.md"}
+      - {what: "Breakable tubes", status: exists, source: "decoration destructibles with `on_destroyed`: docs/INDOOR_DESTRUCTIBLES.md"}
       - {what: "Sliding shelf walls", status: exists, source: "Studio `movers`; Hesper D05 `mover:pyre_gate` is 768 x 48 x 1,088 and travels 1,104. A mover stays inside one room"}
-      - {what: "Glass tubes", status: exists, source: "translucent surfaces: devdocs/INDOOR_TRANSLUCENT_FACES.md"}
+      - {what: "Glass tubes", status: exists, source: "translucent surfaces: docs/INDOOR_TRANSLUCENT_FACES.md"}
     arena: {room: 8, clear: [3840, 3584], ceiling: 1792, features: "four sliding shelf walls moved by the boss's script, a ceiling rail with the Archivist fixed under its east end, four drawer banks with an index lamp each (destructibles, 400)"}
 
   - id: D03
@@ -223,9 +223,9 @@ dungeons:
       - {a: 5, b: 6, door: [768, 640], kind: gate}
     set_piece: "The climb up the fin beside a wall of ice with the aurora moving behind it, and a boss fight under the open sky."
     needs:
-      - {what: "Indoor open sky, held at night", status: engine, source: "devdocs/INDOOR_OPEN_SKY.md; the held hour is ENGINE_WORK.md W-1"}
+      - {what: "Indoor open sky, held at night", status: engine, source: "docs/INDOOR_OPEN_SKY.md; the held hour is ENGINE_WORK.md W-1"}
       - {what: "Ice wall", status: exists, source: "translucent surface over a sky face"}
-      - {what: "Turning impellers", status: studio, source: "the engine spins movers (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md); Studio writes only turns by degrees. ENGINE_WORK.md W-6"}
+      - {what: "Turning impellers", status: studio, source: "the engine spins movers (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md); Studio writes only turns by degrees. ENGINE_WORK.md W-6"}
       - {what: "Coolant that hurts", status: lua, source: "liquid faces and a 2 s position poll, as Hesper's D10 ichor"}
       - {what: "Breakable couplings", status: exists, source: "destructible platforms or decorations"}
       - {what: "Ladder", status: exists, source: "objects.yml `ladders`; Hesper D07"}
@@ -263,8 +263,8 @@ dungeons:
       - {a: 4, b: 6, door: [768, 640], kind: gate}
     set_piece: "Every minute the spray pipes fill the Palm house with mist to the knee, and the mantises move."
     needs:
-      - {what: "Glass roofs with the sky above", status: exists, source: "sky faces behind translucent ribs: devdocs/INDOOR_OPEN_SKY.md"}
-      - {what: "Mist on a timer", status: exists, source: "atmosphere.yml `mist` and `evt.SetMist(amount, seconds)` from a timer event: devdocs/MIST.md. It scales all the map's mist at once, so mist is placed only in the Palm house"}
+      - {what: "Glass roofs with the sky above", status: exists, source: "sky faces behind translucent ribs: docs/INDOOR_OPEN_SKY.md"}
+      - {what: "Mist on a timer", status: exists, source: "atmosphere.yml `mist` and `evt.SetMist(amount, seconds)` from a timer event: docs/MIST.md. It scales all the map's mist at once, so mist is placed only in the Palm house"}
       - {what: "See-through pool", status: exists, source: "liquids.yml `opacity` below 1, indoor faces"}
       - {what: "Held morning sky", status: engine, source: "ENGINE_WORK.md W-1"}
     arena: {room: 6, clear: [3840, 3840], ceiling: 1792, features: "four orchid banks to hide in (decoration destructibles, 400 each, with a sway clip), glass dome"}
@@ -303,7 +303,7 @@ dungeons:
     needs:
       - {what: "Honey that slows", status: exists, source: "a shallow liquid with `wade_speed` on indoor faces: game/tables/LiquidTable.cpp:190, game/indoor/IndoorPartyRuntime.cpp:537"}
       - {what: "Wax walls lit from behind", status: exists, source: "translucent surfaces with glow maps"}
-      - {what: "Three sides in one room", status: exists, source: "relations.yml: devdocs/ENERGY_SHIELDS_AND_RELATIONS.md (lane C)"}
+      - {what: "Three sides in one room", status: exists, source: "relations.yml: docs/ENERGY_SHIELDS_AND_RELATIONS.md (lane C)"}
       - {what: "Smokers", status: lua, source: "a click event, a 15 game minute timer, `evt.SetMonsterRelation` or a group bit (lane C)"}
     arena: {room: 6, clear: [4096, 4730], ceiling: 1792, features: "flat sides west and east, the gate in the west one; six wall cells that open (destructibles, 500 each), honey ring 512 wide round the wall; no smoker here"}
 
@@ -469,7 +469,7 @@ dungeons:
     set_piece: "Three valves drain three cisterns in turn. Each one drained shows what was waiting under the water."
     needs:
       - {what: "See-through water", status: exists, source: "liquids.yml `opacity`, indoor faces"}
-      - {what: "Water to swim and dive in", status: exists, source: "objects.yml `water` volumes: swimming, diving, 15 s of breath (devdocs/INDOOR_OPEN_SKY.md, Swimming)"}
+      - {what: "Water to swim and dive in", status: exists, source: "objects.yml `water` volumes: swimming, diving, 15 s of breath (docs/INDOOR_OPEN_SKY.md, Swimming)"}
       - {what: "A water level that falls and rises", status: studio, source: "the engine moves a volume's surface with a door mover (`mover_door_id`, game/maps/IndoorSceneYml.cpp:1428; MM9's Verhoffin Ruins); Studio's `water` has no key for it: ENGINE_WORK.md W-7. Without it the valves open sluice doors under water and the cisterns stay full"}
       - {what: "Doors under the waterline", status: exists, source: "Studio `doors` opened by the valve events (wiring.yml)"}
       - {what: "Light through grates", status: exists, source: "baked indoor lighting and pulsing lights"}
@@ -587,7 +587,7 @@ dungeons:
     needs:
       - {what: "The turning drum", status: studio, source: "spin: ENGINE_WORK.md W-6. Its damage is a Lua zone poll"}
       - {what: "Running belts", status: exists, source: "scrolling textures for the look; `evt.PushParty` from a 1 s poll for the pull"}
-      - {what: "Shaking floor", status: exists, source: "`evt.CameraShake`: devdocs/mm9_rework/MM9_CUTSCENES.md"}
+      - {what: "Shaking floor", status: exists, source: "`evt.CameraShake`: docs/mm9_rework/MM9_CUTSCENES.md"}
       - {what: "Grate floors", status: exists, source: "alpha-cut textures on platforms"}
       - {what: "Sky in the windows", status: exists, source: "sky faces behind translucent panes"}
     arena: {room: 8, clear: [4096, 4608], ceiling: 2048, features: "two gates 1,024 by 768 so the Tillers (at most 336 across) can enter, the scythe reel's sweep across the middle; no hazard of lane W's in the cab"}
@@ -679,5 +679,5 @@ dungeons:
       - {what: "Orrery rings that turn without end", status: studio, source: "spin: ENGINE_WORK.md W-6. With today's Studio each ring turns a fixed angle when its Almanac is set"}
       - {what: "The decks through the bridge's panes", status: proof, source: "ENGINE_WORK.md W-3"}
       - {what: "Bloom nodes to cut", status: exists, source: "decoration destructibles (lane C's boss rule)"}
-      - {what: "The year turning", status: engine, source: "the held hour is released by the ending's QBit: ENGINE_WORK.md W-1; the cinematic is devdocs/mm9_rework/MM9_CUTSCENES.md"}
+      - {what: "The year turning", status: engine, source: "the held hour is released by the ending's QBit: ENGINE_WORK.md W-1; the cinematic is docs/mm9_rework/MM9_CUTSCENES.md"}
     arena: {room: 7, clear: [5632, 4608], ceiling: 2560, features: "the tree off centre, six bloom nodes on the walls (destructibles, 900 each), three panes, room for seed pods to land"}

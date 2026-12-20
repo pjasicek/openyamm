@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-// The Summoner's pets while the party flies or walks on water (devdocs/plans/summoner_implementation/PHASE_FLYING.md,
+// The Summoner's pets while the party flies or walks on water (docs/plans/summoner_implementation/PHASE_FLYING.md,
 // CLASSES.md "Flying and water"): which pets fly, the walking melee pet's reach, the spots' heights, horizontal
 // distances and the catch-up timer.
 namespace

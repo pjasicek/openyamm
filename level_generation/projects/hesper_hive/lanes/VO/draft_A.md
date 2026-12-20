@@ -1,6 +1,6 @@
 # Lantern voice: draft A (round 1, 2026-11-28)
 
-Writer A. Written from `inventory.md`, `inventory.json`, `world/source/directives.yml`, `devdocs/hesper/README.md`,
+Writer A. Written from `inventory.md`, `inventory.json`, `world/source/directives.yml`, `docs/hesper/README.md`,
 the concept page's Lantern card, `DECISIONS.md` (H-15, H-79, H-80, H-91, H-102, H-106) and the canon section of
 `design/kreegan_world/LORE.md` (lines 14-76).
 
@@ -209,7 +209,7 @@ Non-Lantern UI lines `web.locked_hint`, `web.open_hint` and `web.signal_message`
 - Internal only, harmless: `hesper_data.lua` `map_names.cinder`, the frozen map's meteor table in `hesper_common.lua`,
   the `hh_cinder` rows in `map_stats.txt` and `bolster_maps.txt`, the region key `cinder` and the QBit name
   `cinder_purged`, and the 3 `map.cinder.*` narrations (the retired map is unreachable). The `hesper_common.lua:22`
-  comment ("Cinder Reach pods ... 0-10") is stale, and `devdocs/hesper/README.md` still says slice 1 has Cinder Reach.
+  comment ("Cinder Reach pods ... 0-10") is stale, and `docs/hesper/README.md` still says slice 1 has Cinder Reach.
 
 ### Overlaps
 

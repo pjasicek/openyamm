@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The Bathhouse's cutscene and quake (devdocs/mm9_rework/MM9_CUTSCENES.md): one place for convert.py (the map Lua and
+The Bathhouse's cutscene and quake (docs/mm9_rework/MM9_CUTSCENES.md): one place for convert.py (the map Lua and
 the installed bathhouse.cinematics.yml) and cinematics_pilot.py (the test without a conversion).
 
 `ebora_escape` (EboraBath.scr :DeadConcubine -> EscapeTheTub, after the third concubine dies):

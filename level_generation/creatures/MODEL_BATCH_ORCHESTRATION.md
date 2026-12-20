@@ -3,11 +3,11 @@
 The entry page for an agent, Codex or Claude, that runs many creature or NPC model jobs at once: choosing targets,
 running workers, spending, acceptance and installing. Written on 2026-12-02 from the runs that worked:
 - the MM6 Codex batch (`MM6_CODEX_BATCH_GOAL.md`, 2026-10-12);
-- the MM9 overnight runs (`devdocs/mm9_rework/overnight/`);
-- the Xeen model remake and reduction (`devdocs/xeen/MODEL_REMAKE_PLAN.md`, 2026-12-01).
+- the MM9 overnight runs (`docs/mm9_rework/overnight/`);
+- the Xeen model remake and reduction (`docs/xeen/MODEL_REMAKE_PLAN.md`, 2026-12-01).
 
 The per-model procedure lives in the playbooks below; this page does not repeat it. Read `AGENTS.md` first, then
-[Asset generation](../../devdocs/agents/ASSET_GENERATION.md).
+[Asset generation](../../docs/agents/ASSET_GENERATION.md).
 
 ## 1. Choosing targets
 
@@ -19,9 +19,9 @@ monsters have their own brief, [rise_of_baa/ORCHESTRATOR.md](rise_of_baa/ORCHEST
 
 | World | Where the list is |
 | --- | --- |
-| Xeen | [MODEL_REMAKE_PLAN.md](../../devdocs/xeen/MODEL_REMAKE_PLAN.md): §2 new models, §8 the run and its open points (N9, sprite villagers, the "Open" notes per model); [lanes/S.md](../../devdocs/xeen/lanes/S.md) State; the side-by-side sheets of originals against our bodies in `xeen_model_audit_20261130/sheets/` |
+| Xeen | [MODEL_REMAKE_PLAN.md](../../docs/xeen/MODEL_REMAKE_PLAN.md): §2 new models, §8 the run and its open points (N9, sprite villagers, the "Open" notes per model); [lanes/S.md](../../docs/xeen/lanes/S.md) State; the side-by-side sheets of originals against our bodies in `xeen_model_audit_20261130/sheets/` |
 | MM6–MM8 | [audit_mm678_20261111/README.md](audit_mm678_20261111/README.md): every installed monster ranked for textures, attack energy, cloth tearing and hands (`scores.csv` is git-ignored; rebuild it with the README's Method). Texture queue: [texpass_mm678/HANDOFF.md](claude_shared/texpass_mm678/HANDOFF.md) |
-| MM9 | [MM9 rework STATUS](../../devdocs/mm9_rework/STATUS.md) and the overnight ledgers |
+| MM9 | [MM9 rework STATUS](../../docs/mm9_rework/STATUS.md) and the overnight ledgers |
 | Triangle counts | [REDUCTION_LEDGER.md](REDUCTION_LEDGER.md): what is already reduced; anything over about 10k triangles that is not there is a candidate |
 
 Then classify each target by the cheapest job that fixes it. Each job type has its route:
@@ -34,7 +34,7 @@ Then classify each target by the cheapest job that fixes it. Each job type has i
 | Wrong colours or a tier missing | Region mask and ramps per [creature textures](CLAUDE_CREATURE_TEXTURES.md); for Xeen `xeen_tiers_claude/README.md` (`xeen_tiers.py`, `add_region.py`) |
 | Wrong body, a better installed body exists | Rebind and reskin (Xeen: `xeen_tiers_claude/rebind.py`, a `xeen_<name>.glb` copy; D-44: no binding into another world) |
 | Stiff or slow motion, bad hands, torn cloth | The audit's findings, the playbook gates, [timing_review](timing_review/README.md), [creature post-process](CREATURE_POSTPROCESS.md) |
-| MM9 creature | [MM9 monster brief](../../devdocs/mm9_rework/overnight/MONSTER_AGENT_BRIEF.md): MM9 non-humanoids keep the MM9 skeleton and clips; humanoids keep MM9 clips with grafted five-finger hands and the head set, never Mixamo |
+| MM9 creature | [MM9 monster brief](../../docs/mm9_rework/overnight/MONSTER_AGENT_BRIEF.md): MM9 non-humanoids keep the MM9 skeleton and clips; humanoids keep MM9 clips with grafted five-finger hands and the head set, never Mixamo |
 | Elementals and effect bodies | The non-humanoid playbook's effect-bodied section: Blender shells, no Meshy |
 
 Reference projects with working scripts:
@@ -90,7 +90,7 @@ Cost controls (user, 2026-10-12): the MM6 batch spent about two Pro-200 budgets 
   - Use library clips for attack, cast and death, not procedural keys.
   - Running is a real run (Mixamo "Standard Run"), never RelaxRunForward or Jogging.
 - **ElevenLabs** (voices for new bodies): through `tools/run_elevenlabs.sh`. Xeen example:
-  `devdocs/xeen/briefs/AU_REMAKE_VOICES_20261202.md`.
+  `docs/xeen/briefs/AU_REMAKE_VOICES_20261202.md`.
 - **Near a cap:** before a paid batch that would spend most of what is left under a cap the user set, run `plan` or
   `--dry-run`, report the total and wait. Fitting under the cap is not enough.
 
@@ -110,7 +110,7 @@ Route:
 - [RETOPOLOGY_PLAYBOOK.md](RETOPOLOGY_PLAYBOOK.md), "Default route". The retopology and retexture steps there are on
   demand only; the **no-retexture branch** (geometry only; UVs, textures, skins and clips byte-identical) is the batch
   default.
-- [REDUCTION_BRIEF_20261104.md](../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md): the most complete
+- [REDUCTION_BRIEF_20261104.md](../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md): the most complete
   statement of the route. It covers the keep sets, `mpqem.py` for cloth, the chart guard, LOD protection, the stop rule
   and the gates.
 - [LOD_PLAYBOOK.md](LOD_PLAYBOOK.md): the LOD ladder, shadow LODs and its traps.
@@ -147,7 +147,7 @@ Rules:
 
 ## 6. Xeen specifics
 
-Read `devdocs/xeen/AGENT_GUIDE.md` §4 and [lanes/S.md](../../devdocs/xeen/lanes/S.md) ("Owns", "Read first").
+Read `docs/xeen/AGENT_GUIDE.md` §4 and [lanes/S.md](../../docs/xeen/lanes/S.md) ("Owns", "Read first").
 
 - **Bindings:** `assets_dev/worlds/xeen/models/actors.yml` and `source/monsters.yml` are edited only inside
   `flock output/xeen_locks/bindings.lock`, in this order:
@@ -163,10 +163,10 @@ Read `devdocs/xeen/AGENT_GUIDE.md` §4 and [lanes/S.md](../../devdocs/xeen/lanes
   - A placed actor keeps the height and radius its map was built with, and is drawn at binding scale × stored height ÷
     row height.
   - So a row change for a placed monster is **held** until that map's scheduled rebuild, as a ready edit in
-    `xeen_tiers_claude/remake_d/bindings/held/`. No forced map rebuilds (D-243, D-244 in `devdocs/xeen/DECISIONS.md`).
+    `xeen_tiers_claude/remake_d/bindings/held/`. No forced map rebuilds (D-243, D-244 in `docs/xeen/DECISIONS.md`).
   - Prefer fixing a binding's scale over changing a placed row.
 - **Design calls** (which body, which tier colours, rebind or new model, collision values) go to three decider agents
-  with one brief. Examples: `devdocs/xeen/reviews/DECIDER_BRIEF_20261201b.md`, recorded as D-n in `DECISIONS.md`.
+  with one brief. Examples: `docs/xeen/reviews/DECIDER_BRIEF_20261201b.md`, recorded as D-n in `DECISIONS.md`.
   Nothing a decider settled waits on the user; only spending, commits and gate play go to the user.
 - **References:** the original sprites are in `reference/mm4_5_world_of_xeen/unpacked/sprites/`. Look up image
   numbers in `xeen_tiers_claude/xeen_monster_images.json`: about 60 monsters draw a picture other than their index.

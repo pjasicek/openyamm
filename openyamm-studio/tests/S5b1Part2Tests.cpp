@@ -1,4 +1,4 @@
-// S5b1 part two (devdocs/map_studio/S5_BROWSER_EDITOR.md 6.4, 3.8, 3.10, 3.12): what the hand tools read from the core
+// S5b1 part two (docs/map_studio/S5_BROWSER_EDITOR.md 6.4, 3.8, 3.10, 3.12): what the hand tools read from the core
 // and the new operation: op name (a sub-object's id given by the core), switches and exits in view.layout, the map
 // card's slots in project.resolve, the fixes of check.validate's issues (each applied makes its issue go), the history's
 // "show as it was" (view.layout_at), and assets.search's monsters, items and sounds. Also the regression that a fix

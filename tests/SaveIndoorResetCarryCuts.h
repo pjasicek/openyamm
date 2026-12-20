@@ -17,7 +17,7 @@
 #include <vector>
 
 // Tests that turn a save into an older version's cut what each later version added. These are the bytes version 214
-// added to every indoor map state (devdocs/SAVED_MAP_STATE_IDENTITY.md): its revealed automap line keys, an empty
+// added to every indoor map state (docs/SAVED_MAP_STATE_IDENTITY.md): its revealed automap line keys, an empty
 // list in a test's save, and its placed actor count; version 216's Summoner pets: the party's pet list (empty in a
 // test's save) and every actor's pet kind and owner; version 217's Summoning spells: every character's Spirit Link,
 // last pet kind and Greater Summoning, and every actor's Bulwark taunt. Version 215's layer list in the summary is no

@@ -13,7 +13,7 @@ import sys
 import yaml
 
 R = _REPO_ROOT
-OUT = f'{R}/devdocs/xeen/briefs/d3/L4/playtest_d7_fall.yml'
+OUT = f'{R}/docs/xeen/briefs/d3/L4/playtest_d7_fall.yml'
 LANDING = (-15360, 11776)
 LEVEL = 55
 # The fall starts on another map: a move onto the map the party is on is a same-map teleport, which drops keepHeight

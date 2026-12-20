@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""MM9 balance report and gate (devdocs/mm9_rework/BALANCE_PLAN.md section 4).
+"""MM9 balance report and gate (docs/mm9_rework/BALANCE_PLAN.md section 4).
 
 Reads the generated MM9 world tables and checks them against the plan, then runs the engine balance probe
-(tools/balance_probe_main.cpp) against MM7. Writes devdocs/mm9_rework/BALANCE_REPORT.md; with --gate, exits 1 when a
+(tools/balance_probe_main.cpp) against MM7. Writes docs/mm9_rework/BALANCE_REPORT.md; with --gate, exits 1 when a
 value leaves its band. Run from the repository root after building openyamm_balance_probe.
 """
 from __future__ import annotations
@@ -23,8 +23,8 @@ import mm9_monster_balance as monster_balance  # noqa: E402
 import mm9_vendor_balance as vendor_balance    # noqa: E402
 
 WORLD = Path("assets_dev/worlds/mm9/data_tables")
-PROTOTYPES = Path("devdocs/mm9_rework/balance_prototypes")
-REPORT = Path("devdocs/mm9_rework/BALANCE_REPORT.md")
+PROTOTYPES = Path("docs/mm9_rework/balance_prototypes")
+REPORT = Path("docs/mm9_rework/BALANCE_REPORT.md")
 PROBE = Path("build/tools/openyamm_balance_probe")
 OUT = Path("output/mm9_balance")
 
@@ -330,7 +330,7 @@ def item_rows(path: Path) -> list[list[str]]:
 
 
 def equipment_share_section(report: Report) -> None:
-    """Random loot rolls from one pool of every world's items (devdocs/LOOT_POOL.md): what MM9's items change
+    """Random loot rolls from one pool of every world's items (docs/LOOT_POOL.md): what MM9's items change
     in it against MM6-MM8's alone."""
     def classify(rows: list[list[str]]) -> dict[int, tuple[str, float] | None]:
         """Ordinary random items: (family, damage or armour) for equipment, None for consumables."""

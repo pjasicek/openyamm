@@ -1,5 +1,5 @@
 # Frosgard's pass fog (MM9's WeatherMan0 switched by Trigger1-4; dungeon/objects.py weather_triggers,
-# devdocs/INDOOR_FOG.md "Fog from Lua"): walking west through Trigger2 fades in the thick Fog0 (1-6 500 LT), walking
+# docs/INDOOR_FOG.md "Fog from Lua"): walking west through Trigger2 fades in the thick Fog0 (1-6 500 LT), walking
 # back east through Trigger1 clears it (Fog1 begins past its far clip).
 id: mm9r.frosgard_fog
 title: 'Frosgard (native BLV): the pass fog switched by the trigger pair'

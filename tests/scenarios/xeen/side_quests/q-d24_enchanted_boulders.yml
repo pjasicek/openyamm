@@ -4,7 +4,7 @@
 # the boulder says nothing), then "paladin" (solved 113480: 10,000 XP per member, the Dead Paladin's Armour 12529).
 # Boulders 1 and 2 crumble (crumbled_1, crumbled_2: a T5 item each), then only sand; 7 is sand. The east cluster: 3-6
 # crumble (crumbled_3-6, a T5 item each), then only sand. Outdoors the party is placed (PLAYBOOK.md section 2).
-# Routes: devdocs/xeen/briefs/d5/L4/playtest.yml (the two clusters). Quest logic: source/quests/q-d24.yml.
+# Routes: docs/xeen/briefs/d5/L4/playtest.yml (the two clusters). Quest logic: source/quests/q-d24.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d24_enchanted_boulders.yml --scenario-no-color
 id: xeen.side_quests.q-d24
 title: "Xeen Q-D24: the Enchanted Boulders' riddle, PALADIN, and the paladin's things"

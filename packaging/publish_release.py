@@ -625,7 +625,7 @@ def check(args):
         if any(pack.get("language") for pack in index["packs"]):
             fail("the release index lists a language's pack among its packs, where updaters before 2.0 require it")
         # A fresh install in English gets every pack but the languages' optional ones, which download only when
-        # their language is chosen (devdocs/LOCALIZATION.md).
+        # their language is chosen (docs/LOCALIZATION.md).
         for pack in manifest_packs(index):
             path = install / "assets" / "packs" / pack["file"]
             if pack.get("language"):

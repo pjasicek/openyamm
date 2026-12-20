@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MM9 chest balance (devdocs/mm9_rework/BALANCE_PLAN.md section 3.8), applied by the rework converters;
+"""MM9 chest balance (docs/mm9_rework/BALANCE_PLAN.md section 3.8), applied by the rework converters;
 `stem` is the map, kept for map-specific exceptions.
 
 balance_loot_containers(stem, containers) rewrites a map's scene loot containers in place:

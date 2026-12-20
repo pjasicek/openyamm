@@ -6,7 +6,7 @@
 
 namespace OpenYAMM::Game
 {
-// MAW's item formulas (devdocs/maw/data/loot.yml, ITEMS.md §1). Pure: random draws are passed in, so the golden tables
+// MAW's item formulas (docs/maw/data/loot.yml, ITEMS.md §1). Pure: random draws are passed in, so the golden tables
 // of loot.yml and data/rarity_golden.csv can be checked exactly.
 
 // The loot rarity of a MAW item, stored on the item (ItemRulesetFields::lootRarity); 0 for an item MAW never rolled.
@@ -138,7 +138,7 @@ struct MawLevelRequirementRules
 int mawLevelRequirement(int dropLevel, double rung, const MawLevelRequirementRules &rules);
 
 // MAW's item value (getItemValue) before the shop and selling multipliers. Enchant types are the standard enchant ids
-// 1-24. Enchant 2's HP and SP branch is priced like enchant 1's (devdocs/maw/DEVIATIONS.md).
+// 1-24. Enchant 2's HP and SP branch is priced like enchant 1's (docs/maw/DEVIATIONS.md).
 struct MawValueInputs
 {
     int baseValue = 0;

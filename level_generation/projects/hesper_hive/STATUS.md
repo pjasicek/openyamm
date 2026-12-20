@@ -78,7 +78,7 @@ The [Round 1 HTML review](../../../output/hesper_hive/viewer.html#calibration) c
 
 ## Slice handoff on 2026-11-24
 
-- The [playable handoff](../../../devdocs/hesper/HANDOFF.md) has the launch command and two saves. The
+- The [playable handoff](../../../docs/hesper/HANDOFF.md) has the launch command and two saves. The
   [157-step native route](../../../output/hesper_hive/W/final_playthrough/native_slice.log) starts from the
   completed MM6 Hive. It checks the two Town Portal casts, the Lantern's dialogue, the six Directives, ten
   separate pod kills, four dungeons, Ward I, Ashjaw's night hunt, the rewards and the save back in Enroth.
@@ -132,4 +132,4 @@ Wave 2 (not started): AU audio (50k ElevenLabs), after C1/C2 have designs.
 ## 2026-11-23 evening: paused by the user
 All eight lanes stopped at a checkpoint and wrote their handoffs in lanes/*.md; nothing is running or queued.
 Meshy spent 140 of 5000 credits (SPENDING.md); ElevenLabs 0; about 100 Codex images. The complete handoff is
-devdocs/hesper/HANDOFF.md.
+docs/hesper/HANDOFF.md.

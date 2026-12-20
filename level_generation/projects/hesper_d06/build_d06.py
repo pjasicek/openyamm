@@ -46,7 +46,7 @@ report=build(PROJECT,'hes_d06.blv',{'BOSS_INDEX':str(boss),'CROWN_DOOR_BINDING':
              'CROWN_HATCH_BINDING':crown_arrival('d6_hatch'),'ARC_LIGHT_BINDINGS':','.join(str(-i) for i in arc_indices),
              'COUPLING_BINDINGS':lua_points(semantic['couplings']),'VENT_BINDINGS':lua_points(semantic['vents']),
              'FIXTURE_BINDING':'120'},arrival='blast_door',chests=chests,actors=actors)
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_blv_file
 native=parse_blv_file(PROJECT/'runtime/hes_d06.blv')['payload']
 for index,pos in zip(arc_indices,semantic['arc_light_positions']):

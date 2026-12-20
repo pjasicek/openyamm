@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build OpenYAMM.app for macOS on Apple silicon. See BUILDING-APPLE.md.
+# Build OpenYAMM.app for macOS on Apple silicon. See docs/BUILDING-APPLE.md.
 set -euo pipefail
 
 usage() {

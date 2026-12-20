@@ -1,6 +1,6 @@
 # MM9 rework: Anskram Keep (`anskramkeep.blv`)
 
-The first dungeon pilot of the [MM9 rework](../../../devdocs/mm9_rework/PLAN.md): MM9's Anskram Keep converted from
+The first dungeon pilot of the [MM9 rework](../../../docs/mm9_rework/PLAN.md): MM9's Anskram Keep converted from
 its DAT world into a native indoor map (BLV: sectors, portals, linear movers, lights, exit volumes). Built into the
 isolated review root `output/mm9_rework/assets_dev` ([`../mm9r_common/review_root.py`](../mm9r_common/review_root.py));
 `assets_dev` is not written. Built on the shared converter [`../mm9r_common/dungeon/`](../mm9r_common/DUNGEON_PLAYBOOK.md)
@@ -9,7 +9,7 @@ build it made). Status 2026-10-30: geometry, rooms, portals, doors, lights and e
 7 chests as 3D decorations, the 8 Imp gate fires, the 47 monsters, the chests' loot; MM9's plates, crushers, levers,
 airlock gate, cages, Imp gates, the Giant Imp with its shaft and lift, as native events; MM9's swinging doors, levers,
 pivot traps with their niches, pits and spike pits, ladders and hatches as rotating movers
-([design](../../../devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md)); the 12 perception hints.
+([design](../../../docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md)); the 12 perception hints.
 
 ## Build and review
 
@@ -327,10 +327,10 @@ at the right scale | native x4).
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 **Installed: lightmap-matched (re-lit 2026-10-31, the user's decision of 2026-10-30: dungeon lighting follows MM9's DAT
-lightmaps for brightness and hue; MM9 draws walls as texture x lightmap x1, `devdocs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`).**
+lightmaps for brightness and hue; MM9 draws walls as texture x lightmap x1, `docs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`).**
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_anskramkeep.yml`: 128 samples,
 3 bounces, **`direct_scale` 0.46, `bounce_scale` 6, `ambient_scale` 0.58, `max_lighting` 1**, `dirlights: true` (MM9's
 408 DirLights as spots), the fill light `Light6` bake-only; sector minimum light 20 and the scene's black fog
@@ -387,7 +387,7 @@ profile and `--recompose` as above.
 
 ### History (capture-matched calibration, 2026-10-30)
 
-The BLV is lightmapped from its own lights ([indoor baked lighting](../../../devdocs/INDOOR_BAKED_LIGHTING.md)):
+The BLV is lightmapped from its own lights ([indoor baked lighting](../../../docs/INDOOR_BAKED_LIGHTING.md)):
 `../mm9r_common/dungeon/lighting.py level_generation/projects/mm9r_anskramkeep` bakes `anskramkeep.lighting` / `.bake.json`
 (profile `tools/lighting/baked_indoors/profiles/mm9_anskramkeep.yml`, passes in `output/mm9_rework/bakes/anskramkeep`, about
 12 min) and installs them through `review_root.install()`; `--recompose` retunes the scales, `--remove` uninstalls. The
@@ -409,7 +409,7 @@ bake (a profile `max_lighting` in place of the fixed 4 in `compose`) would fix i
 That file belongs to the bake and fog work. MM9's map fog (black, 1 to 5000 LT) arrives with that work too.
 
 **2026-10-30, ceiling and fog.** The bake has `max_lighting` now and the scene carries the fog (`Source.fog`, automatic;
-[indoor fog](../../../devdocs/INDOOR_FOG.md)). Profile: direct 1.0, bounce 6, ambient 0.5, `max_lighting` 1, by recompose
+[indoor fog](../../../docs/INDOOR_FOG.md)). Profile: direct 1.0, bounce 6, ambient 0.5, `max_lighting` 1, by recompose
 of the 15:03 passes. Mean of the 30 views with fog drawn: **45.3** (MM9 44.4; fog alone takes about 3 off), mean absolute
 error 7.5 (9.7 before); entrance 1.10 (was 1.32), south hall 0.98 (1.30), central hall 0.91 (0.74), north hall 0.81
 (0.68). Still off: the store rooms (20, 25: 0.6), the small rooms 26, 27, 29, 30 (1.5-1.6) and the brightest stone,

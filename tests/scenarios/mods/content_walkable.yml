@@ -1,4 +1,4 @@
-# Walkable decorations outdoors (devdocs/NAMED_MODS.md, "Content mods"; devdocs/modding/TEXTURES_AND_PROPS.md,
+# Walkable decorations outdoors (docs/NAMED_MODS.md, "Content mods"; docs/modding/TEXTURES_AND_PROPS.md,
 # "Walkable decorations"): fixtures/content_walkable turns on fc_walkable, which places two decorations of its own on
 # the flat ground east of Harmondale, each bound with `collision: mesh` to its model's collision mesh (built by
 # fixtures/content_walkable/source/build_models.py). The gatehouse at (13000, -2700) is two towers (x 12500-12850 and

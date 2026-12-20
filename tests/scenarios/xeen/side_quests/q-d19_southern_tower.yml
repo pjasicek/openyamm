@@ -10,7 +10,7 @@
 # getaway chute and the front door. Thaddeus: done (113386, 5,000 experience each, 1,500 gold; the started bit stays,
 # `until: done` hides only its journal line); again his done line. Outdoors the party is placed (PLAYBOOK §2); the
 # tower is walked.
-# Routes: tests/playthrough/xeen/55_southern_tower.yml, devdocs/xeen/briefs/dd06/L4/playtest.yml.
+# Routes: tests/playthrough/xeen/55_southern_tower.yml, docs/xeen/briefs/dd06/L4/playtest.yml.
 # Quest logic: source/quests/q-d19.yml. Prep: prep/q-d19.md. The inner circle alone: q-d19_inner_circle.yml.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d19_south
 id: xeen.side_quests.q-d19.southern_tower

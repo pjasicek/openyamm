@@ -979,7 +979,7 @@ struct GameplayOverlayInteractionState
     std::optional<size_t> overlayPersonalBuffPressedIndex;
     bool followerPanelOpen = false;
     size_t followerPanelScrollOffset = 0;
-    // The quick item ring (the potion radial, devdocs/maw/GAPS.md H.6): open at a member's portrait, the slot under
+    // The quick item ring (the potion radial, docs/maw/GAPS.md H.6): open at a member's portrait, the slot under
     // the pointer, the wheel key's press (a tap leaves the ring open, a hold uses the slot it is released over), and
     // the picker beside it filling one slot, with its list's scroll.
     bool quickItemRingOpen = false;

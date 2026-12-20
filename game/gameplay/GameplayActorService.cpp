@@ -1203,7 +1203,7 @@ GameplayActorTargetPolicyResult GameplayActorService::resolveTargetPolicy(
     bool allowStrikeBack) const
 {
     // A Summoner's pet stands with the party, whatever the factions of its own monster row and the map's relation rows
-    // (devdocs/hotn/CLASSES.md "Monsters and pets").
+    // (docs/hotn/CLASSES.md "Monsters and pets").
     if (actor.petKind != SummonedPetKind::None || target.petKind != SummonedPetKind::None)
     {
         return resolvePetTargetPolicy(actor, target);

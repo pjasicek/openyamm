@@ -1,4 +1,4 @@
-# The Lua a content mod's script may call: the mod Lua API (devdocs/plans/MOD_LUA_API.md "As built"). The one list of
+# The Lua a content mod's script may call: the mod Lua API (docs/plans/MOD_LUA_API.md "As built"). The one list of
 # it: the game builds each mod's environment from it and refuses everything else, `oymap event-functions --mod` and
 # `oymap script-reference` print it, and `oymap mod check` reads a mod's scripts against it.
 # cmake/EmbedModLuaApi.cmake embeds this file in the game and in Map Studio (game/events/ModLuaApi.h reads it).

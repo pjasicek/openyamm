@@ -1,5 +1,5 @@
 # M5 The King's Crusaders: the audience at Castle Burlock (QUESTS M5). Owner: A3.
-# Format: devdocs/xeen/formats/QUESTS_FORMAT.md. Castle Burlock's plaques and the court's flavour are npcs/xd07.yml.
+# Format: docs/xeen/formats/QUESTS_FORMAT.md. Castle Burlock's plaques and the court's flavour are npcs/xd07.yml.
 # No early twist: "Prince Roland" says nothing that gives him away before M21 (QUESTS rules).
 id: M5
 title: The Sixth Mirror

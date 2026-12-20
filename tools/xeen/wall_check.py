@@ -53,12 +53,12 @@ import numpy as np
 from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'util'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/mm_export'))
 import xeenlib  # noqa: E402
 from map_export import parse_odm_file  # noqa: E402
 
 CONFIG = Path(__file__).resolve().with_name('town_walls.yml')
-BRIEFS = xeenlib.ROOT / 'devdocs' / 'xeen' / 'briefs'
+BRIEFS = xeenlib.ROOT / 'docs' / 'xeen' / 'briefs'
 TILE = 512
 RES = 16                  # the closure grid, map units per cell
 PARTY_R = 37 + 16         # the party's radius and a margin

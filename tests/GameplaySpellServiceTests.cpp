@@ -1211,7 +1211,7 @@ TEST_CASE("upkeep: a press casts the first due spell of a ready member's list")
         CHECK_FALSE(party.hasPartyBuff(Game::PartyBuffId::TorchLight));
     }
 
-    // Potions (devdocs/BATTLE_ORDERS.md "Potions"): Haste, a timed buff in the Standard rules.
+    // Potions (docs/BATTLE_ORDERS.md "Potions"): Haste, a timed buff in the Standard rules.
     constexpr uint32_t HasteItemId = 228;
     const auto carry = [&party, &loader](size_t memberIndex, uint32_t itemId, uint16_t power)
     {

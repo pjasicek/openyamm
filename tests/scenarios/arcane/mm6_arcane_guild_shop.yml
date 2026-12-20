@@ -1,4 +1,4 @@
-# Arcane phase 5 (devdocs/plans/ARCANE_IMPLEMENTATION.md): the Initiate Guild of the Arcane in New Sorpigal (house
+# Arcane phase 5 (docs/plans/ARCANE_IMPLEMENTATION.md): the Initiate Guild of the Arcane in New Sorpigal (house
 # 1608) opens with its proprietor and sells Arcane spellbooks. The door event on oute3 belongs to the map work, so the
 # scenario enters the house directly.
 #   build/game/openyamm --headless-run-scenario tests/scenarios/arcane/mm6_arcane_guild_shop.yml --scenario-no-color

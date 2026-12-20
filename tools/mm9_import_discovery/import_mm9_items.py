@@ -698,7 +698,7 @@ def item_flags(item: SourceItem, readable_texts: dict[int, tuple[str, str]]) -> 
         if normalized_material(item) not in {"Artifact", "Relic"} or item.raw_id in FIXED_SOURCE_RARE_RAW_IDS:
             flags.append("NoRandom")
         if normalized_material(item) in {"Artifact", "Relic"}:
-            flags.append("World:mm9")   # a world's artifacts and relics drop only in it (devdocs/LOOT_POOL.md)
+            flags.append("World:mm9")   # a world's artifacts and relics drop only in it (docs/LOOT_POOL.md)
     if item.source_skill.casefold() == "thrown" and "dagger" in item.subtype.casefold():
         flags.append("ExtraProjectileAtGrandmaster")
     return list(dict.fromkeys(flags))

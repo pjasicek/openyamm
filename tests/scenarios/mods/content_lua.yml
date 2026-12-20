@@ -1,4 +1,4 @@
-# A content mod's Lua (devdocs/plans/MOD_LUA_API.md): fixtures/content_lua turns on fl_watch, whose mod.yml lists two
+# A content mod's Lua (docs/plans/MOD_LUA_API.md): fixtures/content_lua turns on fl_watch, whose mod.yml lists two
 # `scripts:`, a global one and one bound to Evenmorn Island (out09.odm), run in the mod's own environment. The map's
 # script observes map_enter: a status line, a saved count of the arrivals (mod.set, the named global
 # "mod:fl_watch:evenmorn_arrivals") and one per cause (arrivals_new_game, arrivals_travel, arrivals_load). The global

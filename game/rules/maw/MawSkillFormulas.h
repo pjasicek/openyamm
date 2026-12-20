@@ -10,7 +10,7 @@
 
 namespace OpenYAMM::Game
 {
-// MAW's skill economy (devdocs/maw/TRAINERS_SKILLS.md §2-4, data/mastery_requirements.yml). Pure.
+// MAW's skill economy (docs/maw/TRAINERS_SKILLS.md §2-4, data/mastery_requirements.yml). Pure.
 
 // Which row of MAW's requirement and price tables a game uses.
 enum class MawSkillMode : uint8_t

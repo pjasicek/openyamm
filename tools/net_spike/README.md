@@ -1,6 +1,6 @@
 # Multiplayer transport spike
 
-Slice A of the [co-op design](../../devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md), built on 2026-11-19. It
+Slice A of the [co-op design](../../docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md), built on 2026-11-19. It
 answers two questions before any game code is touched: which network library, and whether a rendezvous server with
 a relay of our own can bring two games together. It is a project of its own. The game's build does not know it.
 

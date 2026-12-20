@@ -12,7 +12,7 @@ namespace OpenYAMM::Game
 class ItemTable;
 struct Character;
 
-// How the Barbarian's and the Jarl's abilities look and sound beyond their casts (devdocs/plans/
+// How the Barbarian's and the Jarl's abilities look and sound beyond their casts (docs/plans/
 // ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b; presentation only, never saved). The casts play their spell rows' sound
 // and their party_buff or heal aura (engine/effects/spell_auras.yml); Thunderclap's cone is its area look
 // (projectiles.yml runes_thunderclap). The rest plays where the blows land, in the attacker's game, as the melee hit

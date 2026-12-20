@@ -1,6 +1,6 @@
 # MM9 Half-Orc (`mm9_dookmilitia`) reduction: fix pass m155b ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set,
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set,
 "UV chart audit is a hard gate"), ledger row 33. Lease `mm9reduce:dookmilitia` (`mm9:dookmilitia` free). Rollback source
 `before/mm9_dookmilitia.glb` (sha256 8a60c4575c2e) = the installed r19 again (cmp-identical after the rollback). No credits.
 **Nothing installed.**

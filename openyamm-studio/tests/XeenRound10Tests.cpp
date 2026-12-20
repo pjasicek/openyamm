@@ -1,4 +1,4 @@
-// The World of Xeen's feedback round of 2026-11-30 (devdocs/xeen/reviews/PLAYER_FEEDBACK_20261130.md, the dungeon
+// The World of Xeen's feedback round of 2026-11-30 (docs/xeen/reviews/PLAYER_FEEDBACK_20261130.md, the dungeon
 // agent's request A1): `oymap export` of a staged map file takes its doors from that map's own scene, never from the
 // asset root's copy of the map. The other requests of the round are tested beside their kind (OutdoorTests.cpp,
 // CoreTests.cpp, S8bGroundTests.cpp).

@@ -6,7 +6,7 @@
 
 using namespace OpenYAMM::Game;
 
-// The worked examples of devdocs/maw/COMBAT_SPEC.md §11, produced by MAW's own Lua. The Champion is built from the
+// The worked examples of docs/maw/COMBAT_SPEC.md §11, produced by MAW's own Lua. The Champion is built from the
 // MAW-difficulty balance model at levels 50 and 150 (all seven stats 89 / 279).
 namespace
 {

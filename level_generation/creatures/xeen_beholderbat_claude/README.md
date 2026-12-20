@@ -1,7 +1,7 @@
 # Xeen Beholder Bat (Night Bat C), Claude project, 2026-12-01
 
-Item N8 of [MODEL_REMAKE_PLAN.md](../../../devdocs/xeen/MODEL_REMAKE_PLAN.md) §2, built under D-243
-([decision](../../../devdocs/xeen/reviews/D243_DECISION.md)), agent `xn-beholderbat` of the model remake run
+Item N8 of [MODEL_REMAKE_PLAN.md](../../../docs/xeen/MODEL_REMAKE_PLAN.md) §2, built under D-243
+([decision](../../../docs/xeen/reviews/D243_DECISION.md)), agent `xn-beholderbat` of the model remake run
 ([brief](../xeen_model_audit_20261130/REMAKE_BRIEF.md)); identity `xeen:beholderbat`, Meshy limit 30 credits.
 It replaces the red tier of the MM6 bat (`xeen_bat` skin `xbat_f`) on one row, met about 23 times (DD-02, DD-10a/b, X3):
 

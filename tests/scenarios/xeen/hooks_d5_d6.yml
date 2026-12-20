@@ -11,7 +11,7 @@
 # experience each, once); the pinnacle lamp (Gems: ten gems), the islet lamp (Experience), the crag's greedy lamp
 # (Yes: 5,000 gold taken; the save loaded, No: 5,000 shared); after m25.done and m33.done a reload hides Ambrose,
 # his griffin and the robot patrols.
-# Places: devdocs/xeen/briefs/d5/L4/playtest.yml, d6/L4/playtest.yml; the lamps from the scenes' decorations.
+# Places: docs/xeen/briefs/d5/L4/playtest.yml, d6/L4/playtest.yml; the lamps from the scenes' decorations.
 # Quest logic: source/npcs/d5.yml, d6.yml; source/quests/q-d27.yml, q-d24.yml, m25.yml, m33.yml, q-d22.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/hooks_d5_d6.yml --scenario-no-color
 id: xeen.hooks_d5_d6

@@ -72,7 +72,7 @@ transition.
 ### The Rind's ground (lane D, `kr_rind.blv`)
 
 The Rind is an open-air BLV: its ground is drawn as terrain through `atmosphere.yml` `terrain: {materials:
-kr_rind_blv.yml, textures: [...]}` (`devdocs/INDOOR_OPEN_SKY.md` "Terrain"), a material file of the outdoor format
+kr_rind_blv.yml, textures: [...]}` (`docs/INDOOR_OPEN_SKY.md` "Terrain"), a material file of the outdoor format
 in `worlds/kore/terrain_materials/` with lane D's weight image over the map frame. Its layers come from this lane's
 rows; use these values (tint is the layer's own multiplier in a BLV material file, not a `tint_scale`):
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-25 Bosco's Hall's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd25/<level>.
+"""Writes DD-25 Bosco's Hall's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd25/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act5_graphs/dd25.graph.yml with decider D-62,
+L1: plan.yml (the graph docs/xeen/mockups/act5_graphs/dd25.graph.yml with decider D-62,
 mockups/act5_a8_decisions_b.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml (geo.py), L4
 objects.yml and wiring.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd25'
+BR = R / 'docs/xeen/briefs/dd25'
 
 
 class D(yaml.SafeDumper):
@@ -50,7 +50,7 @@ QBITS = {'arrived_once': 117680,
 NOTES_PROJECT = (
     "Xeen design brief for a new town BLV: DD-25 Bosco's Hall, the dwarf king's hall dug into the Desert of Doom's "
     "highlands (D5; WORLD_DESIGN 5.2; the source's Bosco stands on dark maze0013, his lines aaze0013:13-17). Graph "
-    "devdocs/xeen/mockups/act5_graphs/dd25.graph.yml with decider D-62 (mockups/act5_a8_decisions_b.md, which wins): "
+    "docs/xeen/mockups/act5_graphs/dd25.graph.yml with decider D-62 (mockups/act5_a8_decisions_b.md, which wins): "
     "a small town BLV (S figures: 6-15 sectors, 7-20 M units squared, 3-8 doors), about 12 sectors and 9.9 M units "
     "squared, one loop (gate hall, great hall, smiths' gallery), a walk-in throne hall at z 128 and the Deep Guild one "
     "stair down at z -384. A4's houses (source/towns/dd25.yml): Bosco's Forge 4701, the Alehall 4702, the Deep Guild "
@@ -203,7 +203,7 @@ def plan(level):
         'mechanisms': [{'kind': 'house door (clicked face)', 'count': 6}, {'kind': 'hinged double door', 'count': 1},
                        {'kind': 'decoration shown by qbit on load', 'count': 1}],
         'totals': {'chests': 0, 'doors': 8, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act5_graphs/dd25.graph.yml; D-62 (mockups/act5_a8_decisions_b.md) wins: a walk-in throne hall with the empty throne (Q33), eight peaceful dwarves uncounted (Q34: four of A2's Bosco's Guard 11054, four MM7 Peasant Dwarves), 7d24's town quarter and one new texture xdbosban (Q35), the goblet on show from q-d17.done (Q37), no change after the oath (Q38), a plain well (Q39). Doors: the gate (two leaves, the exit to D5), the throne hall's two hinged leaves, and six house doors.",
+        'notes': "Graph: docs/xeen/mockups/act5_graphs/dd25.graph.yml; D-62 (mockups/act5_a8_decisions_b.md) wins: a walk-in throne hall with the empty throne (Q33), eight peaceful dwarves uncounted (Q34: four of A2's Bosco's Guard 11054, four MM7 Peasant Dwarves), 7d24's town quarter and one new texture xdbosban (Q35), the goblet on show from q-d17.done (Q37), no change after the oath (Q38), a plain well (Q39). Doors: the gate (two leaves, the exit to D5), the throne hall's two hinged leaves, and six house doors.",
     }
 
 

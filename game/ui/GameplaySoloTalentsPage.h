@@ -5,7 +5,7 @@ namespace OpenYAMM::Game
 class GameplayScreenRuntime;
 struct GameplayInputFrame;
 
-// The Talents page of a MAW solo run (devdocs/solo_action/TALENTS.md, the study's layout A): reached through a
+// The Talents page of a MAW solo run (docs/solo_action/TALENTS.md, the study's layout A): reached through a
 // Skills / Talents switch on the character screen's Skills page, it covers the skill lists with the three trees (melee,
 // ranged, caster) as rows of icon, name, rank pips and n/max, and a detail card for the talent under the pointer.
 // A click on a row learns its next rank; a right click puts an active on the action bar. Nothing shows in other games.

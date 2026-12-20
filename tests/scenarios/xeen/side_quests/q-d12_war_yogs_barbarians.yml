@@ -4,7 +4,7 @@
 # (camp_burned, the hoard's 800 gold), again ("Ash and blackened tent poles"). The giants' side (D5's People turn on
 # 113242 and 113244, relations.yml) is Q-D16's map and is not visited. The peace route is
 # q-d12_peace_yogs_barbarians.yml.
-# Outdoors the party is placed (PLAYBOOK §2). Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (Yog, the tents).
+# Outdoors the party is placed (PLAYBOOK §2). Routes: docs/xeen/briefs/d1/L4/playtest.yml (Yog, the tents).
 # Quest logic: source/quests/q-d12.yml. Prep: prep/q-d12.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d12_war
 id: xeen.side_quests.q-d12.war

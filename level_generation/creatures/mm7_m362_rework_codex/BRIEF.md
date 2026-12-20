@@ -2,7 +2,7 @@
 
 Build one candidate through private staged review. The user approved A1 pilot mm7_m352 after its walking
 revision. No git, additional workers, shared ledger or live asset writes/install. All project work belongs
-in level_generation/creatures/mm7_m362_rework_codex. Read AGENTS.md, devdocs/agents/ASSET_GENERATION.md,
+in level_generation/creatures/mm7_m362_rework_codex. Read AGENTS.md, docs/agents/ASSET_GENERATION.md,
 rework_20261202/ORCHESTRATOR.md and §2 guides for humanoid production, MM9, skin/texture, LOD, runtime review
 and the creature-to-3d skill. Lease mm7:m362 already claimed; CREATURE_3D_TOKEN supplied. Start from the
 verified source backed up beside the cooked runtime, hashes and the nine MM7 binding entries under

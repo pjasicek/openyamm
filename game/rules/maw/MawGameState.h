@@ -73,14 +73,14 @@ struct MawMapVisit
     bool operator==(const MawMapVisit &) const = default;
 };
 
-// What a MAW game remembers besides the party and the maps (devdocs/maw/data/exp_curve.yml banked_levels,
+// What a MAW game remembers besides the party and the maps (docs/maw/data/exp_curve.yml banked_levels,
 // monster_scaling.yml level): the levels banked on each continent, which drive monster levels, and the dungeons that
 // were completed or reset. Saved with MAW games only. What is a party's own (its auras, the food held back from it,
 // its deaths) is the party's ruleset state (PartyRulesetState, Party::rulesetState).
 struct MawGameState
 {
     // MAW's continents: Jadame (MM8), Antagarich (MM7), Enroth (MM6) and Chedian (MM9), map table continents 1, 2, 3
-    // and 5, and the World of Xeen, both its faces (continents 6 and 7) one bank (devdocs/maw/XEEN_SUPPORT.md). Levels
+    // and 5, and the World of Xeen, both its faces (continents 6 and 7) one bank (docs/maw/XEEN_SUPPORT.md). Levels
     // are fractional.
     static constexpr size_t ContinentCount = 5;
 
@@ -100,7 +100,7 @@ struct MawGameState
     // the free Nightmare save, the bounty gate, the reset offer and Beyond Madness's boss chances read it; a refill or
     // a reset takes the map out.
     std::unordered_set<std::string> clearedSinceRefill;
-    // Loot bad-luck protection (devdocs/maw/RANDOMS.md §4.2): what the Celestial, Legendary and Primordial upgrades and
+    // Loot bad-luck protection (docs/maw/RANDOMS.md §4.2): what the Celestial, Legendary and Primordial upgrades and
     // the artifact roll have failed since they last succeeded, and how often each artifact (by item id) and each
     // legendary affix has dropped, so the rarer ones are favoured.
     double celestialPity = 0;

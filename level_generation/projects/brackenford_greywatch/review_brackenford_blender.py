@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT=Path('/home/pjasicek/github/OpenYAMM')
 PROJECT=ROOT/'level_generation/projects/brackenford_greywatch'
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_odm_file
 native=parse_odm_file(PROJECT/'runtime/worlds/mm8/maps/lg01.odm')['payload']
 scene=bpy.data.scenes.new('Brackenford native review');bpy.context.window.scene=scene

@@ -18,7 +18,7 @@ struct GameplayInputFrame;
 struct Character;
 class Party;
 
-// The Summoner's pet HUD (devdocs/plans/summoner_implementation/PHASE5_HUD.md, the user's picks of 2026-12-10; geometry
+// The Summoner's pet HUD (docs/plans/summoner_implementation/PHASE5_HUD.md, the user's picks of 2026-12-10; geometry
 // in PetHudLayout.h). Party play: a pet badge (face, HP ring, a dead pet's cooldown, an aggro mark) beside each
 // Summoner's portrait, and while the party has a pet the basebar's compartment with the five orders: the lit button is
 // the mode, Recall shows its cooldown, Attack shows pressed while an Attack runs. Solo: pet frames under the unit frame

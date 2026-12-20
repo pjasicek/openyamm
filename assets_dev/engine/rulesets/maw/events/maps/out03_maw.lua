@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- Merchant Guildhouse: once Overdune's own quest is done (QBit 63), entering reports the witness to Bastian Loudrin
 -- and starts the alliance quests without Overdune in the party (Maps/out03.lua:1-25).

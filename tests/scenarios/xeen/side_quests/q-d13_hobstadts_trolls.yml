@@ -7,7 +7,7 @@
 # Troll recruited after the trial): "Another troll? ..." (War Troll, unpaid); Thieves' gold. The hoard behind the
 # throne (event 15, q-d13.hoard: done 113266, 4,000 XP per member, 2,500 gold) and the strongbox (chest 4); out by the
 # trolls' stair's sod hatch (event 12).
-# Routes: devdocs/xeen/briefs/d2/L4/playtest.yml (the holes), briefs/dd11a/L4/playtest.yml (the walk to the thief and
+# Routes: docs/xeen/briefs/d2/L4/playtest.yml (the holes), briefs/dd11a/L4/playtest.yml (the walk to the thief and
 # the burrow), briefs/dd11c/L4/playtest.yml (the hall, the hoard, the stair). Quest logic: source/quests/q-d13.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d13_hobstadts_trolls.yml --scenario-no-color
 id: xeen.side_quests.q-d13

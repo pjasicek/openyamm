@@ -7,7 +7,7 @@
 
 namespace OpenYAMM::Game
 {
-// What a MAW crafting material or item-target potion does to an item (devdocs/maw/CRAFTING.md §3-4).
+// What a MAW crafting material or item-target potion does to an item (docs/maw/CRAFTING.md §3-4).
 enum class MawCraftOperation : uint8_t
 {
     None,

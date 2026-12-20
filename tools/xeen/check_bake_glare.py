@@ -8,7 +8,7 @@ ceiling and loses the texture's colour.
 A Xeen bake profile limits the map's mean (rendered_limit `mean` at most 90, D-100; under 90 only where this check or
 a pin shows a room on the ceiling, today FD-02 and XD-15 at 80, D-236) and caps each texel's light per channel so
 that the texture's mean colour times it stays at or under `ceiling` (0.85): tools/lighting/bake_indoor.py,
-devdocs/INDOOR_BAKED_LIGHTING.md "Rendered limit". The mean is the whole map's, so a room with more light than the
+docs/INDOOR_BAKED_LIGHTING.md "Rendered limit". The mean is the whole map's, so a room with more light than the
 rest of its map (a small hall with three lamps, a library under two shafts of daylight) stays far over the ceiling
 after the map's exposure scale, and there the cap is all that is left of the light: red and green of a warm stone both
 drawn at the ceiling, its blue under it. The Southern Sphinx's sandstone (texture mean 191/162/106) drew at

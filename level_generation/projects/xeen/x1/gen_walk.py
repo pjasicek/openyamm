@@ -306,7 +306,7 @@ def round_trip(cell, target, note, thing, exit_event, arrival, away):
     add({'walk_to': {'x': away[0], 'y': away[1], 'z': ground(*away), 'z_tolerance': 600, 'radius': 160,
                      'timeout_seconds': 30, 'clear_hostiles': 3000, 'close_dialogs': True}})
 
-XD05_LOCK = yaml.safe_load(open('devdocs/xeen/briefs/xd05/L4/ids.lock.yml'))
+XD05_LOCK = yaml.safe_load(open('docs/xeen/briefs/xd05/L4/ids.lock.yml'))
 round_trip((82, 30.4), 'xeen_xd05.blv', 'XD-05 Orc Caves: along the orc lane to the skull-hung mouth, in and out again',
            'thing:orc_cave_mouth', XD05_LOCK['events']['evt:exit_x1'], (9216, 16384), (9216, 15872))
 # South: back through town, down the south road to Toad Meadow

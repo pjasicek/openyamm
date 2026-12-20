@@ -185,7 +185,7 @@ Work out which of four things failed before changing anything:
 
 - **Talk exit hooks**: a talk whose exit opens the next talk or a travel prompt must show it (fixed in the engine:
   `endMm9RudeTalk`); a talk a script opens outside a click must name its speaker (`MM9.openRude(id, actor)`) or its
-  exit never runs (audit: `devdocs/mm9_rework/MM9_SPEAKERLESS_TALKS.md`).
+  exit never runs (audit: `docs/mm9_rework/MM9_SPEAKERLESS_TALKS.md`).
 - **The cursor**: event-given items land on the cursor; a map move used to lose it (fixed:
   `loadCurrentSessionMapKeepingHeldItem`); an item taken by a script comes from the cursor when no pack has it
   (fixed: `takenHeldItemId`). Full packs push a new item's predecessor off the cursor onto the ground.

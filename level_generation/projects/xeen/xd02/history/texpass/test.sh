@@ -2,7 +2,7 @@
 # Texture pass: fmt, validate, build, install into mount/, then the playtest four times (logs in run2/).
 R="$(cd "$(dirname "$(readlink -f "$0")")/../../../../../.." && pwd)"
 O=$R/openyamm-studio/build/oymap
-L=$R/devdocs/xeen/briefs/xd02/L4
+L=$R/docs/xeen/briefs/xd02/L4
 X=$R/output/studio_cal/xd02
 cd $R
 $O fmt $L >/dev/null

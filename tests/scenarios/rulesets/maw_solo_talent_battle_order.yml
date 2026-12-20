@@ -6,7 +6,7 @@ tags: [rulesets, maw, solo, combat]
 steps:
   - note:
       text: >-
-        Talent battle orders (devdocs/BATTLE_ORDERS.md "Talent orders"). The archer's only order is Power Shot (rank 1:
+        Talent battle orders (docs/BATTLE_ORDERS.md "Talent orders"). The archer's only order is Power Shot (rank 1:
         135 %, cooldown 6 s) with the weapon as fallback. The first Attack fires Power Shot and starts its cooldown;
         the next, with Power Shot cooling down, shoots an ordinary arrow and leaves the cooldown running. The order
         survives a save and load (save version 189), and once the cooldown is over Attack fires Power Shot again.

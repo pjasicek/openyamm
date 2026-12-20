@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scene and cinematics overlays (devdocs/map_studio/S6_PLAN.md G1, G2, G5) on shipped maps, from the test mount in
+# Scene and cinematics overlays (docs/map_studio/S6_PLAN.md G1, G2, G5) on shipped maps, from the test mount in
 # this folder (mount/worlds/<world>/maps/<stem>_scenetest.*), never from assets_dev. Usage, from anywhere:
 #   tests/scenarios/scene_overlays/run.sh [path to openyamm]   (default build/game/openyamm)
 # Each scenario runs headless with its own user-data folder under output/scene_overlays/run/ (logs beside them); the

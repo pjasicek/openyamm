@@ -6,7 +6,7 @@ at the evidence yourself before you rule. This is read-only: change no files.
 
 ## Context
 
-- The plan and the progress so far: `devdocs/xeen/MODEL_REMAKE_PLAN.md`, especially §2, §3 and §8 with its open
+- The plan and the progress so far: `docs/xeen/MODEL_REMAKE_PLAN.md`, especially §2, §3 and §8 with its open
   questions.
 - How the original game draws each monster: `level_generation/creatures/xeen_tiers_claude/xeen_monster_images.json`.
   A monster's index is not always the picture it draws.

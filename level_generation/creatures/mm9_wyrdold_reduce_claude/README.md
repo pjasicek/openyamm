@@ -1,6 +1,6 @@
 # MM9 Igrid, Wyrde of the Known (`mm9_wyrdold`) reduction: kept, no useful gain (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 4. Lease
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 4. Lease
 `mm9reduce:wyrdold` (owner wyrdold-reduce-20261104). No-retexture branch of [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md)
 on the installed r45 (`assets_source/worlds/mm9/models/mm9_wyrdold.glb`, sha256 4f382ac9030c, copied to `before/`).
 **Nothing was exported or installed; the creature project `../mm9_wyrdold_claude/` was only read.**

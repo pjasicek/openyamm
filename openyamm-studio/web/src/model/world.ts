@@ -1,4 +1,4 @@
-// The world view's map (devdocs/map_studio/S6_PLAN.md 2.9; S5_BROWSER_EDITOR.md 6.3): the maps of one world from
+// The world view's map (docs/map_studio/S6_PLAN.md 2.9; S5_BROWSER_EDITOR.md 6.3): the maps of one world from
 // world.view laid out as a world map. Outdoor maps stand on a grid placed by their map edges (a link with a side: the
 // neighbour lies that way), as the games' outdoor maps join; each dungeon stands round the outdoor map it shares the
 // most links with; maps linked to no outdoor map stand in a row under the rest. Pure and deterministic: the same

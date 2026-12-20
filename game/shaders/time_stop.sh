@@ -1,4 +1,4 @@
-// Time Stop's drained world (devdocs/plans/ARCANE_IMPLEMENTATION.md phase 4), shared by the world's screen pass and
+// Time Stop's drained world (docs/plans/ARCANE_IMPLEMENTATION.md phase 4), shared by the world's screen pass and
 // the shatter's shards: a cold violet monochrome from deep violet shadows to lilac-white highlights, the contrast
 // raised a little and a trace of the colours kept.
 vec3 timeStopDrained(vec3 color)

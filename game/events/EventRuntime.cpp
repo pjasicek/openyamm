@@ -680,7 +680,7 @@ std::optional<uint32_t> tableBackedClassIdForName(const Party *pParty, const std
 }
 
 // The class the scripts see for a member: a layer class as the class of the line it follows (a Conjurer reads as a
-// Wizard), so every world's Sorcerer promotion quests take a Summoner (devdocs/plans/SUMMONER_IMPLEMENTATION.md).
+// Wizard), so every world's Sorcerer promotion quests take a Summoner (docs/plans/SUMMONER_IMPLEMENTATION.md).
 std::string scriptClassName(const Party *pParty, const Character &member)
 {
     const ClassSkillTable *pClassSkillTable = pParty != nullptr ? pParty->classSkillTable() : nullptr;
@@ -5084,7 +5084,7 @@ const EventRuntimeState *readableRuntimeState(lua_State *pLuaState)
 }
 
 // Text a script shows, in the interface language: the map's own translation first ("map:oute3"), then the world's and
-// the shared one (devdocs/LOCALIZATION.md). English when no language is active.
+// the shared one (docs/LOCALIZATION.md). English when no language is active.
 std::string localizedEventText(lua_State *pLuaState, std::string_view english)
 {
     // A content mod's handler speaks through the mod's own catalogue, never the game's.
@@ -6024,7 +6024,7 @@ int luaIsMapActorHostile(lua_State *pLuaState)
 }
 
 // evt.IsMapActorDead(actorIndex): the actor is dead or dying (ISceneEventContext::isMapActorDead); MM9's dead AI
-// takes no script message (devdocs/mm9_rework/scr_audit/README.md "Implicit engine semantics").
+// takes no script message (docs/mm9_rework/scr_audit/README.md "Implicit engine semantics").
 int luaIsMapActorDead(lua_State *pLuaState)
 {
     const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
@@ -7497,7 +7497,7 @@ int luaSetOutdoorFog(lua_State *pLuaState)
 }
 
 // evt.SetFog(r, g, b, near, far [, seconds [, sky]]): an indoor map's fog from its script (MM9's WeatherMan switching
-// its Fog states, devdocs/INDOOR_FOG.md "Fog from Lua"): colour 0..255, distances in native units from the eye, `sky`
+// its Fog states, docs/INDOOR_FOG.md "Fog from Lua"): colour 0..255, distances in native units from the eye, `sky`
 // 0..1 of an open sky drawn in the fog colour; it fades in from the fog shown over `seconds` (real time).
 // evt.ClearFog([seconds]): back to the scene's fog. Neither is saved: the map's Lua sets it again on load.
 int luaSetFog(lua_State *pLuaState)
@@ -7619,7 +7619,7 @@ int luaShowMovie(lua_State *pLuaState)
 }
 
 // evt.PlayCinematic(id[, doneEventId]): plays a cinematic of the map's <stem>.cinematics.yml from the next frame
-// (devdocs/mm9_rework/MM9_CUTSCENES.md); doneEventId runs when it ends, played out or skipped. evt.SkipCinematic()
+// (docs/mm9_rework/MM9_CUTSCENES.md); doneEventId runs when it ends, played out or skipped. evt.SkipCinematic()
 // ends the playing one as a skip does.
 int luaPlayCinematic(lua_State *pLuaState)
 {
@@ -7812,7 +7812,7 @@ int luaReturnToMainMenu(lua_State *pLuaState)
 }
 
 // evt.DamageDestructible(id, amount), evt.DestroyDestructible(id), evt.SetDestructibleDamage(id, on) and
-// evt.IsDestructibleDestroyed(id): a scene destructible by its id (devdocs/INDOOR_DESTRUCTIBLES.md). The first three
+// evt.IsDestructibleDestroyed(id): a scene destructible by its id (docs/INDOOR_DESTRUCTIBLES.md). The first three
 // return whether anything changed; a destroyed destructible stays destroyed with the map's state.
 ISceneEventContext *writableSceneEventContext(lua_State *pLuaState)
 {
@@ -9141,7 +9141,7 @@ int luaSetPlayerClass(lua_State *pLuaState)
     return 1;
 }
 
-// The hive mind's directives (devdocs/kreegan/HIVE_MIND.md, the party's HiveMindTable): nothing without one.
+// The hive mind's directives (docs/kreegan/HIVE_MIND.md, the party's HiveMindTable): nothing without one.
 const HiveMindDirective *luaDirectiveArgument(lua_State *pLuaState, int argumentIndex)
 {
     const Party *pParty = readableParty(pLuaState);
@@ -11029,7 +11029,7 @@ int luaSetDoorState(lua_State *pLuaState)
 
 // evt.GetDoorState(door): the door's current state as the world runs it (indoors and outdoors alike), one of
 // MechanismState's Open 0, Closing 1, Closed 2, Opening 3; nil for an id that is no door of the map. It sees what
-// the scripts do not do themselves, such as a door's auto-close (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
+// the scripts do not do themselves, such as a door's auto-close (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
 int luaGetDoorState(lua_State *pLuaState)
 {
     const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
@@ -11063,7 +11063,7 @@ int luaGetDoorState(lua_State *pLuaState)
 }
 
 // evt.SpinMover(door, "on" | "off" | "toggle" | "reverse"): MM9's On/Off/Toggle/Reverse to a RotatingBrush, a door
-// with a scene `mover.spin` (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md "Continuous spinners"). Its speed ramps by
+// with a scene `mover.spin` (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md "Continuous spinners"). Its speed ramps by
 // its spin-up and spin-down times (IndoorSceneRuntime::advanceMoverSpins); "reverse" turns it the other way, at once
 // while it is on and from its next start while it is off.
 int luaSpinMover(lua_State *pLuaState)
@@ -11611,7 +11611,7 @@ int luaModText(lua_State *pLuaState)
 }
 
 // tr(text[, {name = value, ...}]): a sentence a hand-written script builds, in the interface language, with its
-// {name} placeholders filled from the table (devdocs/LOCALIZATION.md). Joining translated pieces with .. cannot be
+// {name} placeholders filled from the table (docs/LOCALIZATION.md). Joining translated pieces with .. cannot be
 // translated; one sentence with placeholders can.
 int luaTranslate(lua_State *pLuaState)
 {

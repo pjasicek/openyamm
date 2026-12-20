@@ -1,6 +1,6 @@
 assets_dev/engine/rulesets/maw/worlds/mm9/balance.yml
 assets_dev/engine/rulesets/maw/worlds/mm9/item_bases.yml
-devdocs/maw/MM9_BALANCE_DESIGN.md
+docs/maw/MM9_BALANCE_DESIGN.md
 game/rules/maw/MawItemData.cpp
 game/rules/maw/MawItemData.h
 game/rules/maw/MawItemRules.cpp

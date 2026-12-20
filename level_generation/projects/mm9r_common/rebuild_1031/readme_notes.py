@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 LOGS = Path(__file__).resolve().parent
 LIGHT = ("> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the "
-         "end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar "
+         "end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar "
          "pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.\n")
 MARK = "## Rebuild 2026-10-31: invisible ramp bottoms"
 

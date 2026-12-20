@@ -1,7 +1,7 @@
 # MM9 PeasantDM4 (`mm9_peasantdm4`, dwarf townsman with skullcap and red beard) reduction: candidate h45 ready for review (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
-[REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (prio-2 townsfolk, face exact),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
+[REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (prio-2 townsfolk, face exact),
 ledger row 32 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantdm4` (owner peasantdm4-reduce-20261104);
 the creature's own `mm9:peasantdm4` lease was free. Source: the installed `assets_source/worlds/mm9/models/mm9_peasantdm4.glb`
 (sha256 d07208ac9f2e, identical to `../mm9_peasantdm4_claude/export/mm9_pdm4.glb`), copied to `before/` (the rollback source).

@@ -18,7 +18,7 @@ This repository is also the model for a mod repository of your own: press **Use 
 Keep the OpenYAMM repository checked out beside this one (`../openyamm`, or set `OPENYAMM`):
 
 ```
-AGENTS.md, CLAUDE.md     point an agent at ../openyamm/devdocs/modding/README.md, the modding guide
+AGENTS.md, CLAUDE.md     point an agent at ../openyamm/docs/modding/README.md, the modding guide
 pack.sh                  stages the mod into the build mount, builds the Map Studio projects into the mod
 studio/isle/, house/     the Map Studio projects of the island and the dungeon, each with a README
 source/                  the art's makers: ghoul model, blade, altar and howl from the game's own art; the ruined

@@ -21,7 +21,7 @@
 
 using namespace OpenYAMM::Game;
 
-// Scene and cinematics overlays (devdocs/map_studio/S6_PLAN.md G1, G2, G5): ladders replace the base scene's,
+// Scene and cinematics overlays (docs/map_studio/S6_PLAN.md G1, G2, G5): ladders replace the base scene's,
 // cinematics merge by id, actors and floor items append after the base map's, and a map's layout identity counts them.
 namespace
 {

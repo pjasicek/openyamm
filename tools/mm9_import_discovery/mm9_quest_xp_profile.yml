@@ -1,7 +1,7 @@
-# MM9 quest XP balance profile (devdocs/mm9_rework/BALANCE_PLAN.md section 5.4, QUEST_XP_AUDIT.md).
+# MM9 quest XP balance profile (docs/mm9_rework/BALANCE_PLAN.md section 5.4, QUEST_XP_AUDIT.md).
 # mm9_scr_to_lua.py emits MM9.giveExperience with `xp` for a GiveExp of `original` in `routine` of `script`;
 # `key` is the MM9 quest key the award sets, for converters that know the quest rather than the script.
-# Built by devdocs/mm9_rework/balance_prototypes/quest_xp_profile.py; edit the rule there, or an entry here.
+# Built by docs/mm9_rework/balance_prototypes/quest_xp_profile.py; edit the rule there, or an entry here.
 # Rule: at most 1.5 levels' worth in chapters 1-2 and 0.5 from chapter 3 (promotions 1.5) at the chapter's
 # monster level, never below 2,000.
 format_version: 1

@@ -70,7 +70,7 @@ def review():
             'limits':'Baseline identities exactly once; separately lists planned site-specific additions. '
                      'Does not certify visual composition or completion of all GOAL.md props/chests.'}
     (PROJECT/'review/native/decoration_coverage.json').write_text(json.dumps(report,indent=2)+'\n')
-    sys.path.insert(0,str(PROJECT.parents[2]/'util'))
+    sys.path.insert(0,str(PROJECT.parents[2]/'tools/mm_export'))
     from map_export import parse_odm_file
     payload=parse_odm_file(native)['payload']
     height=bytes(payload['height_map'])

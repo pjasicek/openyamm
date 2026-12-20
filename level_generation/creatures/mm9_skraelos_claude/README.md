@@ -1,10 +1,10 @@
 # MM9 Skraelos (mm9_skraelos) — 3D actor, 2026-11-04
 
-Finish brief job 5 (`devdocs/mm9_rework/overnight/FINISH_BRIEF_20261104.md`). MM9 `MONSTERS.txt` row **257 "Skraelos"** (`Skraelos.abc`,
+Finish brief job 5 (`docs/mm9_rework/overnight/FINISH_BRIEF_20261104.md`). MM9 `MONSTERS.txt` row **257 "Skraelos"** (`Skraelos.abc`,
 skin `skraelos.dtx`, NPCbase.scr, BaseName PeasantMale, Scale 1); the only row naming the model, one skin, no tiers. The Afterworld's
 confessor: a hooded figure with a bare skull for a face, skeletal hands, a black tooled robe under an open rust tabard with a ragged,
 blood-stained hem, a bone-fang necklace with a skull pendant, a long bone staff in the right hand and a skull held in the left.
-Progress, hashes and Meshy receipts: `creature_3d_progress.json`. Status: `devdocs/mm9_rework/overnight/status/townsfolk_skraelos.md`.
+Progress, hashes and Meshy receipts: `creature_3d_progress.json`. Status: `docs/mm9_rework/overnight/status/townsfolk_skraelos.md`.
 
 ## Why a new body
 `claude_shared/mm9_meshcmp.py skraelos:<every MM9 ABC>` (`work/meshcmp_all.txt`): nothing shares the mesh. Closest after a rigid shift:

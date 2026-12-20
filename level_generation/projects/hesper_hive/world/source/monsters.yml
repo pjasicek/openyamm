@@ -974,7 +974,7 @@ factions:
   wild: [ashkites, gloamers, gloamers2]
 party_relation: long
 
-# Energy shield rules and grades the rows use (devdocs/ENERGY_SHIELDS_AND_RELATIONS.md). Flat since 2026-11-27 (the
+# Energy shield rules and grades the rows use (docs/ENERGY_SHIELDS_AND_RELATIONS.md). Flat since 2026-11-27 (the
 # user): every damage tier hits a shield at 1.0, energy hits an exposed body at 1.0, and a hit that breaks a shield
 # carries the rest on to the body, so a shield reads as an extra health pool. The Ward grade stays a mechanic shield
 # that takes nothing until its link or event drops it.

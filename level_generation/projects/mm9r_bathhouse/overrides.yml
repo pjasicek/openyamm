@@ -95,7 +95,7 @@ rect_portals:
   - {name: window_poola, min_lt: [1649, 13, -1861], max_lt: [1650, 72, -1647]}      # furnace room | pool A room
   - {name: window_poolb, min_lt: [1246, 13, -1816], max_lt: [1247, 72, -1647]}      # pool B room | furnace corridor
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

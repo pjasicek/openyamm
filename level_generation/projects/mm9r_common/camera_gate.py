@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The cinematics' camera gate (devdocs/mm9_rework/MM9_CUTSCENES.md section 9): every camera of a map's cinematics checked
+The cinematics' camera gate (docs/mm9_rework/MM9_CUTSCENES.md section 9): every camera of a map's cinematics checked
 against the compiled BLV it will play in.
 
 For each shot (a fixed camera) and each moving shot sampled every quarter second, the eye must be:

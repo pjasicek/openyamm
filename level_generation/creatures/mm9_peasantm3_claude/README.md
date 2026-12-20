@@ -1,6 +1,6 @@
 # MM9 PeasantM3 human townsman (mm9_peasantm3) — 3D actor, 2026-11-02
 
-Townsfolk batch (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`, with the 2026-11-02 lessons of `VARIANTS_BRIEF.md`). MM9
+Townsfolk batch (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`, with the 2026-11-02 lessons of `VARIANTS_BRIEF.md`). MM9
 `MONSTERS.txt` rows naming `PeasantM3.abc`: **45 Town** "Peasant Human1 MaleB A", skin PEASANTM3B, DAT class `TownHumanMaleA`
 (4 placed objects), and **52 Town** "Peasant Human2 MaleB A", skin PEASANTM3A, DAT class `TownHuman2MaleA` (12). No other row
 names the model. The skins are **two different men** on one body (A: blond, blue eyes, short full beard; B: dark wavy hair,

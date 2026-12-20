@@ -27,7 +27,7 @@ HEADER = """# The Xeen world's own items lying on the ground in 3D, by inventory
 # engine's engine/world_items/items.yml (GameDataLoader; an icon bound in both fails). Only the xeen_item_* icons;
 # two of them reuse an engine model. Written by level_generation/props/items_xeen_claude/scripts/install_xeen.py;
 # bounds by tools/item_model_shapes.py. length: world units of the model's longest horizontal side; see
-# devdocs/GROUND_ITEMS_3D_PLAN.md.
+# docs/GROUND_ITEMS_3D_PLAN.md.
 schema: openyamm.itemModels.v1
 items:
 """

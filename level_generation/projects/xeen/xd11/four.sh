@@ -4,7 +4,7 @@
 # bolster_maps.txt with the row) as --extra-mount.
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/xd11; L=$R/devdocs/xeen/briefs/xd11/L4
+R=$OYR; X=$R/output/studio_cal/xd11; L=$R/docs/xeen/briefs/xd11/L4
 N=${N:-4}; TESTS=${TESTS:-"playtest playtest_hostility playtest_exit playtest_exit_x3 playtest_in"}
 EXTRA=; [ "${MOUNT:-0}" = 1 ] && EXTRA="--extra-mount $X/mount"
 S=$(date +%H%M%S); mkdir -p $X/run/four_$S; cd $X/run/four_$S

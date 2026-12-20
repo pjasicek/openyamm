@@ -2,7 +2,7 @@
 """P5 Clouds of the Ancients: writes the L1 brief (plan.yml, project.yml, atmosphere.yml) from design.py (A5
 sub-agent, 2026-11-21). After X9's gen_l1.py.
 
-    gen_l1.py [--with-census]       devdocs/xeen/briefs/p5/L1/{plan,project,atmosphere}.yml
+    gen_l1.py [--with-census]       docs/xeen/briefs/p5/L1/{plan,project,atmosphere}.yml
 
 --with-census fills plan.yml's `totals` from render_p5.py's mockups/figures.json. The shape follows X9's L1: an
 open-air BLV region, the clouds as spaces with `at` (the middle, map units) and `extent`. Point positions are in each
@@ -20,7 +20,7 @@ import design as D
 import geom as G
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEF = ROOT / 'devdocs/xeen/briefs/p5/L1'
+BRIEF = ROOT / 'docs/xeen/briefs/p5/L1'
 MOCK = pathlib.Path(_REPO_ROOT, 'output/studio_cal/p5') / 'mockups'
 P = {p['id']: p for p in D.PLACES}
 
@@ -305,7 +305,7 @@ def project():
             'fall_through': {'below': -1000, 'to': 'fall:x5', 'landing': Flow(list(D.FALL_LANDING_X5['at']))},
         },
         'notes': ("P5 Clouds of the Ancients, MU-3 plan for the phase 6 review (A5 sub-agent, 2026-11-21): an "
-                  "open-air BLV region (devdocs/INDOOR_OPEN_SKY.md; X9's route) of walkable cloud above Darkstone "
+                  "open-air BLV region (docs/INDOOR_OPEN_SKY.md; X9's route) of walkable cloud above Darkstone "
                   "Tower. Clouds are plan spaces with `at` (map units, the middle) and `extent`. Drawings and board: "
                   "output/studio_cal/p5/mockups/."),
     }

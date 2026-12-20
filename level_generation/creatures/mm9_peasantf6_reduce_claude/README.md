@@ -1,6 +1,6 @@
 # MM9 PeasantF6 (`mm9_peasantf6`, the elf townswoman with a braid) reduction: candidate f r62 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: the
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: the
 relaxed prio-1 keep set, face exact), ledger row 12 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantf6`
 (owner peasantf6-reduce-20261104); the creature's own `mm9:peasantf6` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantf6.glb` (sha256 cd1219701140, identical to `../mm9_peasantf6_claude/export/`), copied

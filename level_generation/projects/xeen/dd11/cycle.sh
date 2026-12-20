@@ -2,7 +2,7 @@
 # DD-11A/B/C: regenerate, fmt, validate, build, install into the shared scratch root, audit --reach --solve.
 # cycle.sh <key>   (dd11a, dd11b, dd11c; agent:xeen-a7-dd11)
 K=$1
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/devdocs/xeen/briefs/$K/L4; X=$R/output/studio_cal/$K
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/docs/xeen/briefs/$K/L4; X=$R/output/studio_cal/$K
 ROOT=$R/output/studio_cal/dd11/root
 cd $R
 python3 level_generation/projects/xeen/dd11/gen.py || exit 1

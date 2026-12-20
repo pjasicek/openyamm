@@ -1,4 +1,4 @@
-# MM9 monster bodies by MM9's rule (devdocs/mm9_rework/MM9_MONSTER_COLLISION_RE.md), written by
+# MM9 monster bodies by MM9's rule (docs/mm9_rework/MM9_MONSTER_COLLISION_RE.md), written by
 # mm9_monster_bodies.py --write-overrides and applied by generate_mm9_monster_tables.py after it copies the
 # legacy descriptor row. Columns are monster_descriptors.txt columns (Height = 3rd, Radius = 4th,
 # ToHitRadius = 6th; 0 = the actor's own radius); an empty cell keeps the copied value. Do not edit by hand:

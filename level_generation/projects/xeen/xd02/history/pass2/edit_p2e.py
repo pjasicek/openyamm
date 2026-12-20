@@ -7,7 +7,7 @@ _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[6])  # the repository 
 import math, sys
 sys.path.insert(0, _REPO_ROOT + '/output/studio_cal/xd02/pass2')
 import yio
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd02/L4/'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd02/L4/'
 R = yio.load(L + 'rooms.yml')
 ANG = math.degrees(math.atan2(3, 4))
 for r in R['rooms']:

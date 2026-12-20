@@ -39,7 +39,7 @@ refuses an HD master or texture request, do not rephrase it to get around the re
 refusal` in the table, note the request under **Open issues** and continue with the next model.
 
 Finish one model completely (all clips, gates, textures, LODs, exports, viewer check) before starting the next. Before
-any paid Meshy animation, check the animation library first (`anim_library/README.md`) and ingest every paid result.
+any paid Meshy animation, check the animation library first (`level_generation/creatures/ANIM_LIBRARY.md`) and ingest every paid result.
 
 ## Do not install: keep everything in the projects
 

@@ -1,6 +1,6 @@
 # Hints and rarity — study, 24 October 2026
 
-Browser study for the first pieces of MAW H.6 ([GAPS](../../../devdocs/maw/GAPS.md) §11 D.16: "every piece gets a
+Browser study for the first pieces of MAW H.6 ([GAPS](../../../docs/maw/GAPS.md) §11 D.16: "every piece gets a
 browser mockup in the approved Obsidian style and the user's approval before native work").
 
 **User picks, 2026-10-24:** save cost **A + C**, skill cost **C**, item icons **C** (corner gem, none for

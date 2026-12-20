@@ -113,7 +113,7 @@ elements:
     width: 80
     height: 80
     z_index: 240
-    notes: The Summoner's Pet button (GameplayPetHud, devdocs/plans/summoner_implementation/PHASE5_HUD.md), over
+    notes: The Summoner's Pet button (GameplayPetHud, docs/plans/summoner_implementation/PHASE5_HUD.md), over
       Spell while the party has a pet, drawn by the pet HUD with the mode's picture and a claws pip. A tap sends the
       pets at the target, a long press opens the orders' ring; the context action's popup rises above it.
   notes: Slightly reduced width scaling keeps this thumb group beside all five portraits
@@ -382,7 +382,7 @@ elements:
   width: 232
   height: 100
   z_index: 200
-  notes: 'Touch override of the solo run''s action bar (gameplay.yml, devdocs/solo_action/HUD.md "Android and touch"):
+  notes: 'Touch override of the solo run''s action bar (gameplay.yml, docs/solo_action/HUD.md "Android and touch"):
     2 x 5 keys of 40 units in the party frame''s place at the bottom centre, where no touch group sits. The desktop
     column down the left edge lay under the Turn Mode / Inventory / Inspect column (keys 4-0 at 2:1). Ends two units
     above the screen edge so it never shrinks; its rect is a HUD touch zone, and the touch groups lift over it as they

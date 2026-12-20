@@ -2,7 +2,7 @@ format_version: 1
 kind: "outdoor_scene_overlay"
 source:
   geometry_file: "outb2.odm"
-# Blackshire: a grey mist on the low land and thinly on the high ground of its roads (devdocs/MIST.md).
+# Blackshire: a grey mist on the low land and thinly on the high ground of its roads (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [160, 164, 166]

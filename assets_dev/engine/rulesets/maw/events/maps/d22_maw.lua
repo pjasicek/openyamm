@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- The secret button and door 452 to the Nightshade Brazier need the Brazier quest (QBit 28), not Dyson Leyland in the
 -- party; during a dimension-map run they need neither, and the clerics fight (Maps/d22.lua:11-45, §3.3).

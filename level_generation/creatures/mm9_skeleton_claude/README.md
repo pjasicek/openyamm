@@ -83,7 +83,7 @@ Sheets (viewer shots, all looked at): `review/mm9_vs_ours.png`, `review/sheet_ti
 
 ## Dropped-clip pass, 2026-10-31 (run 2, 0 credits)
 
-`scripts/roles_skel_extra.json`: Backpedal and BackpedalRun through finger_keys, arm_clear and the floor pass (Backpedal grounded like Walking, BackpedalRun raised with 0.04 s loop smoothing), grafted with `claude_shared/graft_clips.py`. Bound `backpedal`, `backpedal_run`. Floor -1.0..+1.8 cm, hands in bones 0, thigh length within 4.6 %. Numbers, strips: `review/clips_restore/`; summary `devdocs/mm9_rework/overnight/status/clips_groupA.md`.
+`scripts/roles_skel_extra.json`: Backpedal and BackpedalRun through finger_keys, arm_clear and the floor pass (Backpedal grounded like Walking, BackpedalRun raised with 0.04 s loop smoothing), grafted with `claude_shared/graft_clips.py`. Bound `backpedal`, `backpedal_run`. Floor -1.0..+1.8 cm, hands in bones 0, thigh length within 4.6 %. Numbers, strips: `review/clips_restore/`; summary `docs/mm9_rework/overnight/status/clips_groupA.md`.
 
 User artistic acceptance: "skeleton OK" (2026-10-31)
 

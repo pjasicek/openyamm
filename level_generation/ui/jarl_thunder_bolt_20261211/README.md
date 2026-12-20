@@ -1,6 +1,6 @@
 # The Jarl's Thunder Bolt: review captures (2026-12-11)
 
-Thunder Bolt replaces Fire Rune on the Jarl's Runes page ([plan](../../../devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md),
+Thunder Bolt replaces Fire Rune on the Jarl's Runes page ([plan](../../../docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md),
 "The Jarl's Runes page: Thunder Bolt replaces Fire Rune"; Progress entry "Jarl Thunder Bolt"). The page is now 158
 Thunder Rune (Novice), 159 Thunder Bolt (Expert) and 160 Thunderclap (Master). This folder also holds the review of
 the supplied sounds for Frenzy and Whirlwind, which were installed in the same pass.

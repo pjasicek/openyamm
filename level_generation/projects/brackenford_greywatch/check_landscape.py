@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 P=Path(__file__).resolve().parent;ROOT=P.parents[2];OUT=P/'review/landscape_revision'
-sys.path.insert(0,str(ROOT/'util'));from map_export import parse_odm_file
+sys.path.insert(0,str(ROOT/'tools/mm_export'));from map_export import parse_odm_file
 from build_outdoor_content import terrain_height
 parser=argparse.ArgumentParser();parser.add_argument('--source',action='store_true');args=parser.parse_args()
 s=json.loads((P/'source/lg01.semantic.json').read_text());before=json.loads((OUT/'before/lg01.semantic.json').read_text())

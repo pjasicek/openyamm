@@ -398,7 +398,7 @@ TEST_CASE("a music stream that cannot be decoded finishes")
 
 TEST_CASE("a music stream that does not repeat plays the track once and finishes")
 {
-    // MM6-MM8 played a map's CD track once on entering the map (re_mm8/MUSIC.md; world.yml music repeat: false).
+    // MM6-MM8 played a map's CD track once on entering the map (docs/reverse_engineering/MUSIC.md; world.yml music repeat: false).
     std::ifstream file(std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/audio/01Female_Wince.wav",
         std::ios::binary);
     REQUIRE(file);

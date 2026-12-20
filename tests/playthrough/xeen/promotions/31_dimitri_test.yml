@@ -3,7 +3,7 @@
 # M26's stage 3: the dungeon is back). Castle Kalindra's gate (D1 event 254, the party placed at it); the castle walked
 # (segment 59's route) up the Cloud Stairs to the Captain's Quarters: Dimitri (The dungeon: started). Back down and
 # through the throne room, the armory and the south wing to the dungeon stair (A8's playtest route,
-# devdocs/xeen/briefs/dd03/L4/playtest.yml); down: the prisoner ledger (t2-a.cells), the cell block's door, the five
+# docs/xeen/briefs/dd03/L4/playtest.yml); down: the prisoner ledger (t2-a.cells), the cell block's door, the five
 # liches (group 31) killed: t2-a.liches sets liches_slain (not before: merge point 31, the hidden liches of the main
 # chain's stage-1 visit are not counted dead). Up again to Dimitri (The dungeon): done, 6,000 experience
 # each, the Cavalier a Champion, the others kept; asked again, the quiet cells' line. Out by the gate (event 19).

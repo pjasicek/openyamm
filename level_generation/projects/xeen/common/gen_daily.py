@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A6 s25 (copy of s22/gen_daily.py for P1's Ember Font; D-70 Q2): writes devdocs/xeen/briefs/<map>/L4/playtest_daily.yml: each temporary
+"""A6 s25 (copy of s22/gen_daily.py for P1's Ember Font; D-70 Q2): writes docs/xeen/briefs/<map>/L4/playtest_daily.yml: each temporary
 source used once (every member gains the amount), again the same day (the refusal line, no gain), then a day later
 (the gain again). Event numbers from the map's ids.lock.yml.
 Usage: gen_daily.py [map ...]"""
@@ -8,7 +8,7 @@ import sys
 import yaml
 
 ROOT = os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../../..')
-BRIEFS = os.path.join(ROOT, 'devdocs/xeen/briefs')
+BRIEFS = os.path.join(ROOT, 'docs/xeen/briefs')
 STATS7 = ['MightBonus', 'IntellectBonus', 'PersonalityBonus', 'EnduranceBonus', 'AccuracyBonus', 'SpeedBonus',
           'LuckBonus']
 RES4 = ['FireResistanceBonus', 'AirResistanceBonus', 'WaterResistanceBonus', 'EarthResistanceBonus']

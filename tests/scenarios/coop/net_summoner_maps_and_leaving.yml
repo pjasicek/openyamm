@@ -1,5 +1,5 @@
 # A guest's pets through map changes, the host's save and load, the guest leaving and joining again
-# (devdocs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 5), under MAW, whose pets hold a share of their
+# (docs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 5), under MAW, whose pets hold a share of their
 # summoner's spell points. Both players travel: the guest's pet comes along on the new map. The host saves and loads
 # with it alive: the guest follows into the loaded world with its own character (net_host_loads_save.yml), and the
 # host calls its pet's body again. The guest leaves: its pet's body leaves the host's world at once; the pet is its

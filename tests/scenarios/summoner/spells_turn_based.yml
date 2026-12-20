@@ -1,4 +1,4 @@
-# The Summoning spells in turn-based combat (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): Empower Ally (a
+# The Summoning spells in turn-based combat (docs/plans/summoner_implementation/PHASE3_SPELLS.md): Empower Ally (a
 # buff) and Conjure Swarm (a summon) are one action each; their timers stand while the combat waits for the party and
 # run by each completed turn's time (1.66 s), so 20 s of Swarm last about twelve turns.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/spells_turn_based.yml --scenario-no-color

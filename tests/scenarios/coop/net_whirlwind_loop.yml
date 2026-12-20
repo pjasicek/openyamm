@@ -1,4 +1,4 @@
-# Whirlwind's sound and swirl in co-op (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's solo page"):
+# Whirlwind's sound and swirl in co-op (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's solo page"):
 # one loop from the first spin to the last, in both games: the guest hears the host's spin through the swirls its host
 # shares (WorldFxSystem::noteWhirlwindSpin), and the loop stops with the spins there too, so a second Whirlwind starts
 # it anew in each game. The guest's spin reaches the host the other way (CO-239): its game shows its swirls and sends

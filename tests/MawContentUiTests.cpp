@@ -44,7 +44,7 @@
 
 using namespace OpenYAMM::Game;
 
-// Session C's MAW rows (devdocs/maw/GAPS.md §7-§9): alchemy, the multibag and the monster inspect panel.
+// Session C's MAW rows (docs/maw/GAPS.md §7-§9): alchemy, the multibag and the monster inspect panel.
 namespace
 {
 Party mawParty(const MawRules &rules, size_t memberCount)

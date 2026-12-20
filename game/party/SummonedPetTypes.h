@@ -6,7 +6,7 @@
 
 namespace OpenYAMM::Game
 {
-// The kinds of a Summoner's pet (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pets"): Summon Beast's body pet and Summon
+// The kinds of a Summoner's pet (docs/plans/SUMMONER_IMPLEMENTATION.md, "Pets"): Summon Beast's body pet and Summon
 // Fiend's gun pet; Conjure Swarm's minions and Greater Summoning's champion come in phase 3. None marks an actor that
 // is no pet. Saved as their numbers.
 enum class SummonedPetKind : uint8_t
@@ -18,7 +18,7 @@ enum class SummonedPetKind : uint8_t
     Champion = 4,
 };
 
-// The party's order to all of its pets (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: behaviour"; one for the
+// The party's order to all of its pets (docs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: behaviour"; one for the
 // whole party, saved with it as its number): Defend fights the threats around the party and keeps its leash; Stay holds
 // where the pets stand and fights the threats that come near them; Follow disengages, follows and never fights;
 // Aggressive, Defend's other stance (its button toggles them), goes out after whatever fights the party within its

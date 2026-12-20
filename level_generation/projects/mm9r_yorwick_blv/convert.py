@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Yorwick, MM9 rework: MM9's YORWICK.dat as a BLV open to the sky (devdocs/mm9_rework/OUTDOOR_BLV_ALL.md; the shared
+Yorwick, MM9 rework: MM9's YORWICK.dat as a BLV open to the sky (docs/mm9_rework/OUTDOOR_BLV_ALL.md; the shared
 part is ../mm9r_common/outdoor_blv.py, template Sturmford). Installs into output/mm9_rework/isleofashes_blv_root,
 with yorwick.cinematics.yml (Sven's battlefield speech: regionlua.py scenes; README "Cinematics").
 

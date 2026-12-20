@@ -7,7 +7,7 @@
 # out by the trunk door. Sharla's house: Sharla, Sheewana (done: two Energy Disks and 3,000 gold, no experience, no
 # promotion), again; Sheewana: Home.
 # Outdoors the party is placed (PLAYBOOK §2); the edges are walked into, DD-09 walked. Routes:
-# devdocs/xeen/briefs/dd09/L4/playtest.yml, d2/L4/playtest.yml, the chain's segments 43 and 49.
+# docs/xeen/briefs/dd09/L4/playtest.yml, d2/L4/playtest.yml, the chain's segments 43 and 49.
 # Quest logic: source/quests/q-d10.yml (and q-d9.yml). Prep: prep/q-d10.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d10_sheewana_mercenary
 id: xeen.side_quests.q-d10.mercenary

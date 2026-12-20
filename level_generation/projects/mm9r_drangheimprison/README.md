@@ -94,10 +94,10 @@ actors), so their callbacks are written here, each citing its routine.
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 **Installed: lightmap-matched (re-lit 2026-10-31, the user's decision of 2026-10-30: dungeon lighting follows MM9's DAT
-lightmaps for brightness and hue; MM9 draws walls as texture x lightmap x1, `devdocs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`).**
+lightmaps for brightness and hue; MM9 draws walls as texture x lightmap x1, `docs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`).**
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_drangheimprison.yml`: one 4096 page,
 125 BLV lights + 8 bake-only lights over the four-per-point cap + MM9's 3 `DirLight`s (`dirlights: true`), 64 samples,
 3 bounces, **`direct_scale` 0.41, `bounce_scale` 6, `ambient_scale` 0.58, `ambient_colour` (0.8, 1, 1), `max_lighting`
@@ -223,7 +223,7 @@ had dropped its pen-side face, so a one-sided face was left, facing the corridor
   quenching trough's `Ocean4` animates (19 frames) but is opaque (its texture has no alpha).
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): the sink is see-through (`SinkWater0`: 0.7 x 0.42 = 0.29, `lqw115o29`); the
+  docs/INDOOR_TRANSLUCENT_FACES.md)): the sink is see-through (`SinkWater0`: 0.7 x 0.42 = 0.29, `lqw115o29`); the
   quenching trough (Ocean4 brush, Alpha 1, no alpha in the texture) stays opaque. Sheet
   `review/liquid/see_through.jpg`.
 - **Not built**: `ObjectLight` (38), `MarkerWater`'s steam, ambient sounds, door sounds per mover.

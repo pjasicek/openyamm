@@ -11,7 +11,7 @@ import yaml
 
 PROJECT=Path(__file__).resolve().parent
 ROOT=PROJECT.parents[2]
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_blv_file
 spec=importlib.util.spec_from_file_location('zone4',ROOT/'design/kreegan_world/zone4/dungeons/plans_zone4.py')
 zone=importlib.util.module_from_spec(spec);spec.loader.exec_module(zone)

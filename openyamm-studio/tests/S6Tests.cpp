@@ -1,4 +1,4 @@
-// S6 (devdocs/map_studio/S6_PLAN.md): MM9 profiles and extras. Item O: overlay projects that change a shipped map's
+// S6 (docs/map_studio/S6_PLAN.md): MM9 profiles and extras. Item O: overlay projects that change a shipped map's
 // scene (objects.yml `scene`, atmosphere.yml's scene blocks), written as the indoor scene overlay the game applies over
 // the base scene; import of the base map's scene things into ids.lock.yml; view.overlay.
 #include "doctest/doctest.h"

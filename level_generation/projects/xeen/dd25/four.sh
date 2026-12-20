@@ -5,7 +5,7 @@
 # skips them (a caller that already holds the lock).
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/dd25; L=$R/devdocs/xeen/briefs/dd25/L4
+R=$OYR; X=$R/output/studio_cal/dd25; L=$R/docs/xeen/briefs/dd25/L4
 ASSETS=${ASSETS:-$X/root}
 LOCK=${LOCK:-$R/output/studio_cal/a8_s13/game.lock}; SLOT=$R/level_generation/projects/xeen/common/run/game_slot.sh
 N=${N:-4}; TESTS=${TESTS:-"playtest playtest_goblet playtest_hostility"}

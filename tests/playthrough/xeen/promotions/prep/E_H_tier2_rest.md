@@ -19,7 +19,7 @@ chain's checkpoint around it (run.py STARTS); the class tables come from `class_
 **Q-D14** (Astra, Rogue -> Spy), session 3: D3's guild gate (event 124, `xeen_d3.lua:509`) asks "Enter?" since A5's
 13:05 fix and Yes lands at DD-19's `entrance:d3_guild_gate` (0, 384, 0). Block I from main 65 (D3): 95 plays the quest
 (Astra at (-12800, 20756, 1519); the gate from (-10752, 22016, 1728); DD-19 by A8's playtest,
-devdocs/xeen/briefs/dd19/L4/playtest.yml, and A3-side's q-d14 scenario: the mirror, the mirage, Xenoc (actor 49); the
+docs/xeen/briefs/dd19/L4/playtest.yml, and A3-side's q-d14 scenario: the mirror, the mirage, Xenoc (actor 49); the
 bolt, the bridge, the ward's two lamps, Morgana (actor 30); out by DD-19 event 23), nobody a Rogue; 97 is Astra's
 "The guilds' word" (class_table.py).
 

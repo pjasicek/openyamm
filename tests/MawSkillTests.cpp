@@ -37,7 +37,7 @@ std::string withoutColor(std::string text)
 }
 }
 
-// The worked examples of devdocs/maw/TRAINERS_SKILLS.md §2-4.
+// The worked examples of docs/maw/TRAINERS_SKILLS.md §2-4.
 namespace
 {
 Character characterWith(const std::string &className, const std::vector<std::pair<std::string, uint32_t>> &skills)

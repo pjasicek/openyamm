@@ -27,7 +27,7 @@ def main(world='mm6'):
     UPSCALED = PROJECT / ('out_prod_bmodel' if world == 'mm6' else 'out_prod_bmodel_' + world)
     OUTPUT = PROJECT / ('out_prod_bmodel_' + world + '_x2')
     saved_index = {p.stem.lower(): p for p in UPSCALED.glob('*.png')}
-    sys.path.insert(0, str(ROOT / 'util'))
+    sys.path.insert(0, str(ROOT / 'tools/mm_export'))
     from map_export import parse_odm_file, parse_blv_file
     references = set()
     maps = []

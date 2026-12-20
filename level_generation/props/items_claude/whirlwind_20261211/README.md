@@ -2,7 +2,7 @@
 
 The Barbarian's Whirlwind (spell 162) spins him six times (Grandmaster eight), one spin every 0.5 s. Gameplay notes
 each spin to the view model (`noteViewModelTalent("whirlwind")`), which plays the set's `<set>whirlwind` clip once per
-spin. Engine side: devdocs/solo_action/WEAPONS.md "Whirlwind spin". Before, every spin played the power sweeps
+spin. Engine side: docs/solo_action/WEAPONS.md "Whirlwind spin". Before, every spin played the power sweeps
 `attackleftpower` and `attackrightpower` at 2.4x, which read as two quick slashes, not a turn.
 
 The arms are Oblivion's (reference/oblivion_poc/README.md): private, never committed. Only this README and `scripts/`

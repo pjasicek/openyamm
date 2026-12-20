@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes DD-17's playtests into devdocs/xeen/briefs/dd17/L4 from the generator's geometry and the L4's ids.lock.yml
+"""Writes DD-17's playtests into docs/xeen/briefs/dd17/L4 from the generator's geometry and the L4's ids.lock.yml
 (event, door and actor numbers), so a renumbering or a re-scale rewrites them. Run after `gen.py L4` and a build."""
 import sys
 from pathlib import Path

@@ -1,4 +1,4 @@
-// The combat and model rows of the MAW 37601b87 sync (devdocs/maw/UPSTREAM_SYNC_37601b87.md): Carnage split by target
+// The combat and model rows of the MAW 37601b87 sync (docs/maw/UPSTREAM_SYNC_37601b87.md): Carnage split by target
 // count (B1, I2), legendary 29's speed stacks (B2), legendary 26's shared crit (B4), the hit tables, the model
 // statistic and order (B5, B6, B8, B9), monster HP x resistance factor (B7), sheet power per 100 ticks (B10), the
 // turn-based recovery floor (B11), the Spear stack (K1), the heal pick (K2), revive recovery (K3), legendary 36 (I1)
@@ -272,7 +272,7 @@ TEST_CASE("MAW sync 37601b87 B5, B6: monster HP in hits and hits to kill a chara
 TEST_CASE("MAW sync 37601b87 B8: the caster's statistic, as MAW's Lua estimates it")
 {
     // estimateStat(level) and estimateStat(level, true) at 3c6c990f, party of one, MAW difficulty (the balance-model
-    // harness, devdocs/maw/harness/mawmon/lua/harness.lua).
+    // harness, docs/maw/harness/mawmon/lua/harness.lua).
     MawModelConfig config = difficultyConfig(3);
     config.partyCount = 1;
     MawBalanceModel model(config);

@@ -1,14 +1,14 @@
 import pathlib  # noqa: E402
 _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[6])  # the repository root
 #!/usr/bin/env python3
-# STALE (lane A7, 2026-11-20, seventh session): do NOT run. XD-05's L4 (devdocs/xeen/briefs/xd05/L4) has been
+# STALE (lane A7, 2026-11-20, seventh session): do NOT run. XD-05's L4 (docs/xeen/briefs/xd05/L4) has been
 # edited directly since the second session (A3's hooks, the lamp rule, merge point 15's gate pair): this generator
 # would undo them. Edit L4 and use `oymap fmt`; the recorded states are in L4/.oymap/history.
 import sys
 if __name__ == "__main__" and "--i-know-it-is-stale" not in sys.argv:
     sys.exit("gen.py is stale: edit L4 directly (see the header)")
 """XD-05 Orc Caves, L4: writes rooms.yml, objects.yml, wiring.yml and project.yml of
-devdocs/xeen/briefs/xd05/L4 from the plan below (L3's topology, rooms enlarged to the shipped median, the drum hall
+docs/xeen/briefs/xd05/L4 from the plan below (L3's topology, rooms enlarged to the shipped median, the drum hall
 and the bat chimney each one room). Rerun after every change here; never hand-edit the written files while this
 generator is in use (NOTES.md says when it was retired)."""
 import math
@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-L4 = R / 'devdocs/xeen/briefs/xd05/L4'
+L4 = R / 'docs/xeen/briefs/xd05/L4'
 
 
 def S(t, w, h, **kw):

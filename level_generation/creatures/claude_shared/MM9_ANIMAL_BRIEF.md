@@ -21,7 +21,7 @@ report.
   - `level_generation/creatures/CLAUDE_CREATURE_TEXTURES.md`, all of it, especially **"Sharp textures"**;
   - `level_generation/creatures/claude_shared/TEXTURE_QUALITY_PASS.md`;
   - `level_generation/GAME_ASSET_MODELLING_GUIDELINES.md`;
-  - `devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md` (carry over MM9 skin alpha cut-outs, glow, etc.: match or gain).
+  - `docs/mm9_rework/MM9_VISUAL_PROPERTIES.md` (carry over MM9 skin alpha cut-outs, glow, etc.: match or gain).
 - **Sharp textures from the start:** UVs with `claude_shared/uv_atlas.py` (not Smart UV), a Meshy retexture at
   `texture_resolution: "4k"` downsampled once to 2K, the gentle grade, and the `texture_quality.py` targets met
   (atlas >= 55 %, spread <= 1.3, fragments <= 3 %, stretch p90 <= 1.5).

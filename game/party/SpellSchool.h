@@ -48,7 +48,7 @@ struct MasteryKnownSpell
 
 std::optional<MasteryKnownSpell> masteryKnownSpell(uint32_t spellId);
 
-// Casts As (spells.txt; devdocs/kreegan/CLASSES_AND_MAGIC.md "Casts as"): a spell whose row names another spell's id
+// Casts As (spells.txt; docs/kreegan/CLASSES_AND_MAGIC.md "Casts as"): a spell whose row names another spell's id
 // works by that spell's mechanic, damage, duration and mastery bonuses, under its own name, school, rank, cost,
 // recovery, sound and look. The rules resolve a spell through castsAsSpellId where they decide what it does; the
 // caster's skill, knowledge, cost and everything shown keep the spell's own id. Each data load registers the map

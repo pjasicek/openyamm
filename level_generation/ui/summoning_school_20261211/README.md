@@ -1,7 +1,7 @@
 # Summoning school: spellbook page art (2026-12-11)
 
 The Summoner's spellbook page (school id Summoning, spells 144-154, the Summoner layer in
-`assets_dev/engine/layers/summoner/`; design in [CLASSES.md](../../../devdocs/hotn/CLASSES.md), "The Summoner").
+`assets_dev/engine/layers/summoner/`; design in [CLASSES.md](../../../docs/hotn/CLASSES.md), "The Summoner").
 Summoner phase 1 had installed copies of Arcane's page as stand-ins (`sbsm*` = `sbar*`); this study paints the page
 for real, the same way [the Arcane page](../arcane_school_20261207/README.md) was made. Review page: the Artifact
 "Summoning page review", built from `viewer/`.

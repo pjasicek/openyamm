@@ -12,7 +12,7 @@
 
 namespace OpenYAMM::Game
 {
-// Format 2 table contributions (devdocs/plans/CONTENT_MODS.md "One catalogue, a few operations"): a descriptor says
+// Format 2 table contributions (docs/plans/CONTENT_MODS.md "One catalogue, a few operations"): a descriptor says
 // once what a logical table's records are (their key, published fields, types and allowed operations), and one
 // composition applies every enabled mod's records to the table's effective rows right before its typed reader.
 // Shared by the game and Map Studio; the typed reader's own checks stay with the game.

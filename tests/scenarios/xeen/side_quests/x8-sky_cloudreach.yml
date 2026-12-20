@@ -8,7 +8,7 @@
 # statue is silent."), back to the landing and the witch's perch's nest. Off the landing's east edge (D-6.2): the fall
 # lands on X1 by the Witch Tower with fall damage (immortality off for the fall, Xeen.skyFall). Outdoors the party is
 # placed (PLAYBOOK §2); the tower and the clouds are walked.
-# Routes: devdocs/xeen/briefs/xd04/L4/playtest_m4.yml; x8/L4/playtest.yml, playtest_fall_east.yml;
+# Routes: docs/xeen/briefs/xd04/L4/playtest_m4.yml; x8/L4/playtest.yml, playtest_fall_east.yml;
 # tests/playthrough/xeen/09_witch_tower.yml (the tower door). Quest logic: source/quests/x8-sky.yml. Prep: prep/x8-sky.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py x8-sky
 id: xeen.side_quests.x8-sky

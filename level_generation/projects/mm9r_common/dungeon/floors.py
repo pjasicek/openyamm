@@ -1,5 +1,5 @@
 """
-Floor holes and cracks (devdocs/mm9_rework/SPIRAL_STAIR_PATHING.md, option A1). Two repairs after the face
+Floor holes and cracks (docs/mm9_rework/SPIRAL_STAIR_PATHING.md, option A1). Two repairs after the face
 assignment, both on by default (overrides.yml `map: {restore_floor_holes: false, weld_floor_cracks: false}` turns
 them off), and the check that reports what is left:
 

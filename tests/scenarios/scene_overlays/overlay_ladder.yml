@@ -1,4 +1,4 @@
-# Scene overlays may carry ladders (G1 of devdocs/map_studio/S6_PLAN.md): the list replaces the base scene's. Needs the
+# Scene overlays may carry ladders (G1 of docs/map_studio/S6_PLAN.md): the list replaces the base scene's. Needs the
 # test mount (run.sh): bathhouse_scenetest.scene.yml replaces the Bath House's one ladder (Ladder0) by a copy named
 # overlay_ladder and a second ladder. The party climbs the overlay's ladder up and down again.
 id: scene_overlays.ladder

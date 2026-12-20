@@ -4617,7 +4617,7 @@ void CoopSession::guestHandleWorldState(Engine::ByteReader &reader)
     m_guestHostQuestPouch = std::move(hostQuestPouch);
 
     // The host's state of the map was laid out for the host's copy of it: with another copy here, this game would
-    // show another map than the host plays (devdocs/SAVED_MAP_STATE_IDENTITY.md).
+    // show another map than the host plays (docs/SAVED_MAP_STATE_IDENTITY.md).
     if (m_application.lastMapLoadResetState())
     {
         guestReturnToOwnGame(Engine::tr("This game's copy of the host's map is not the host's"));

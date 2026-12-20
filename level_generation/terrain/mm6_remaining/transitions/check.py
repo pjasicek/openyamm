@@ -3,7 +3,7 @@ import collections,csv,json,sys
 import numpy as np
 from PIL import Image,ImageDraw
 from build import P,R,T,ROOT,D,OLD,OUT,read,sha,edge,seams
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_odm_file
 
 def ratios(joined,columns):

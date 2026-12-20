@@ -1,4 +1,4 @@
-# Two Summoners in two players' parties (devdocs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 4): each
+# Two Summoners in two players' parties (docs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 4): each
 # player's orders reach its own pets alone; the pets never fight each other nor the other player's party; monsters
 # that fight both players are fought by both players' pets, and every monster's target is a player's party or a pet
 # (coop targets). tests/scenarios/coop/run.sh runs it with and without COOP_LINE; alone:

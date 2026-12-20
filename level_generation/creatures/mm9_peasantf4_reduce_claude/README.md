@@ -1,6 +1,6 @@
 # MM9 PeasantF4 (`mm9_peasantf4`, hooded townswoman, tiers pf4_a / pf4_b) reduction: candidate m7 r50 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk, relaxed keep
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk, relaxed keep
 set), ledger row 8 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantf4` (owner peasantf4-reduce-20261104).
 Source: the installed `assets_source/worlds/mm9/models/mm9_peasantf4.glb` (r41, sha256 bccd88d7a334, = `../mm9_peasantf4_claude/export/`),
 copied to `before/` (the rollback source). No Meshy, no credits, no repaint. **Not installed.** `../mm9_peasantf4_claude/` was only read

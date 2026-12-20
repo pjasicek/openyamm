@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lay out the outdoor ambience beds of the Xeen maps (lane AU, devdocs/xeen/AUDIO.md "Outdoor beds").
+"""Lay out the outdoor ambience beds of the Xeen maps (lane AU, docs/xeen/AUDIO.md "Outdoor beds").
 
     python3 level_generation/sounds/xeen_20261120/beds.py [maps...]
 
@@ -11,7 +11,7 @@ others), with a hex lattice spacing in cells, the radii in game units, the volum
   emitter carries `pan: false` (D-48: heard centred, by distance only), a field's `pan: true` keeps panning, and the
   `extra` point sounds (sand-falls, Kalindra's shimmer) are written as given, panned;
 - a coverage line per field: the share of the field's cells whose summed bed level (power sum of the emitters' linear
-  falloff, devdocs/AMBIENT_SOUNDS.md) lies within 3 dB of one emitter heard at full volume, and the lowest and highest.
+  falloff, docs/AMBIENT_SOUNDS.md) lies within 3 dB of one emitter heard at full volume, and the lowest and highest.
 
 The engine's falloff is linear in amplitude from the inner to the outer radius (engine/AudioSystem.cpp), so a hex
 lattice with spacing about the outer radius and an inner radius of about 0.4 of it keeps the bed within about 2 dB.
@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-BRIEFS = REPO / 'devdocs/xeen/briefs'
+BRIEFS = REPO / 'docs/xeen/briefs'
 MINIMAPS = REPO / 'assets_dev/worlds/xeen/icons_x2'
 OUT = HERE / 'review/beds'
 CELL = 512.0

@@ -1,7 +1,7 @@
 # MM9 PeasantF8 (`mm9_peasantf8`, the elf townswoman) reduction: candidate c50 ready for review (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
-[REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (prio-2 townsfolk: the relaxed
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
+[REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (prio-2 townsfolk: the relaxed
 keep set, face exact), ledger row 41 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantf8` (owner
 peasantf8-reduce-20261105); the creature's own `mm9:peasantf8` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantf8.glb` (sha256 72983df1fdc6, identical to `../mm9_peasantf8_claude/export/`), copied

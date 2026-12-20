@@ -1,4 +1,4 @@
-# Pets indoors on another floor (devdocs/plans/summoner_implementation/PHASE_FLYING.md, CLASSES.md "Flying and
+# Pets indoors on another floor (docs/plans/summoner_implementation/PHASE_FLYING.md, CLASSES.md "Flying and
 # water"): Fly is refused indoors, so a dungeon's case is a party on a floor far above or below its pets. In 6d01 a
 # ledge stands 900 over the floor of a tall room beside it: from the ledge the party drops to the floor below, then
 # comes back up. The walking Beast (Expert: the Bear) finds no way within 4 s and comes beside the party on its

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-27 Ogre Lair: writes rooms.yml, objects.yml, wiring.yml and project.yml of devdocs/xeen/briefs/xd27/L4 (and,
+"""XD-27 Ogre Lair: writes rooms.yml, objects.yml, wiring.yml and project.yml of docs/xeen/briefs/xd27/L4 (and,
 with --l3, the same rooms.yml into L3). The project files are generated: edit this script and rerun v.sh, never the
 YAML. North up, x east, y north, heights from the arrival floor (0)."""
 import pathlib  # noqa: E402
@@ -11,8 +11,8 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-L4 = R / 'devdocs/xeen/briefs/xd27/L4'
-L3 = R / 'devdocs/xeen/briefs/xd27/L3'
+L4 = R / 'docs/xeen/briefs/xd27/L4'
+L3 = R / 'docs/xeen/briefs/xd27/L3'
 
 
 def S(t, w, h, **kw):

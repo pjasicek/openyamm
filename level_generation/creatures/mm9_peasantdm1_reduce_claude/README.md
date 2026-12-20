@@ -1,7 +1,7 @@
 # MM9 PeasantDM1 (`mm9_peasantdm1`, dwarf townsman, rows 8/13/14) reduction: candidate d r55 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk, face exact), ledger
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk, face exact), ledger
 row 86 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantdm1` (owner peasantdm1-reduce-20261105); the creature's
 `mm9:peasantdm1` lease was free (released 2026-11-01). Source: installed `assets_source/worlds/mm9/models/mm9_peasantdm1.glb` (sha256
 366854191073, identical to `../mm9_peasantdm1_claude/export/mm9_pdm1.glb`), copied to `before/` (rollback). No Meshy, no credits, no

@@ -3,7 +3,7 @@
 # doors, Joe's office (the pen key in his cabinet), the grain hall, the aisle and the KEEP OUT door, down the cellar
 # stair, past the pens to the shipping room and the invoice crate; out by the culvert, whose grate is lifted from
 # inside, onto X1's riverbank. Mayor Gunther takes the invoice: M2 done, the citizenship award, M3 started.
-# Route: devdocs/xeen/briefs/xd01/L4/playtest.yml. Quest logic: source/quests/m2.yml, m3.yml.
+# Route: docs/xeen/briefs/xd01/L4/playtest.yml. Quest logic: source/quests/m2.yml, m3.yml.
 #   python3 tests/playthrough/xeen/run.py 03
 id: xeen.playthrough.03_joes_warehouse
 title: "Xeen playthrough 03: Joe's Warehouse walked for the invoice, and Mayor Gunther paid"

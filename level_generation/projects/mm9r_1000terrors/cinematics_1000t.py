@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Thousand Terrors' MM9 cutscenes as in-engine cinematics (devdocs/mm9_rework/MM9_CUTSCENES.md, mm9r_common/cutscenes.py):
+Thousand Terrors' MM9 cutscenes as in-engine cinematics (docs/mm9_rework/MM9_CUTSCENES.md, mm9r_common/cutscenes.py):
 the one place that builds them, used by convert.py (map_script: the Lua block and the installed
 1000terrors.cinematics.yml) and by cinematics_pilot.py (the scratch-root test without a conversion).
 

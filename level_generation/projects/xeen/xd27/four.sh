@@ -2,7 +2,7 @@
 # four.sh: both playtests four times each (two game processes at a time), from the play mount
 OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the repository root
 export SDL_AUDIODRIVER=dummy OPENYAMM_START_MINIMIZED=1   # agent game runs: silent, minimised
-R=$OYR; X=$R/output/studio_cal/xd27; L=$R/devdocs/xeen/briefs/xd27/L4
+R=$OYR; X=$R/output/studio_cal/xd27; L=$R/docs/xeen/briefs/xd27/L4
 S=$(date +%H%M%S); mkdir -p $X/run/four_$S; cd $X/run/four_$S
 for n in 1 2 3 4; do
  for t in playtest playtest_fall; do

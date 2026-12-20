@@ -1,4 +1,4 @@
-# The Arcane school's foundation (devdocs/plans/arcane_implementation/PHASE1_FOUNDATION.md) under Standard rules: a
+# The Arcane school's foundation (docs/plans/arcane_implementation/PHASE1_FOUNDATION.md) under Standard rules: a
 # Sorcerer with Arcane Magic learns Magic Arrow from the MM8 book, cannot learn it twice nor an Expert spell at Novice,
 # and an Arcane cast it cannot make (Arcane Missiles with no target, Time Stop without the spell points) is refused
 # cleanly.

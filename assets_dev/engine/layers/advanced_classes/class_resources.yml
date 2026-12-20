@@ -1,4 +1,4 @@
-# The class bars (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2; devdocs/hotn/CLASSES.md "Rage instead of
+# The class bars (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2; docs/hotn/CLASSES.md "Rage instead of
 # SP" and the Jarl's "Runic Power instead of SP"), read by game/rules/ClassResources.cpp. A class kind listed here has no
 # spell points: its bar takes the SP bar's place on every HUD, in its colours, with a soft glow when full. The same
 # numbers under every ruleset, party or solo, real time or turn-based. The gains and the drain are World of Warcraft's

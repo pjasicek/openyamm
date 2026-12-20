@@ -638,7 +638,7 @@ DEMON_ROAR = "animsounds/dragon/fidget2.wav"
 
 
 def cinematic_scenes(actors: dict) -> list:
-    """WizardLabCamera.scr + CutScene.inc (CameraSummon) as the cinematic `summoning` (devdocs/mm9_rework/
+    """WizardLabCamera.scr + CutScene.inc (CameraSummon) as the cinematic `summoning` (docs/mm9_rework/
     MM9_CUTSCENES.md). DestinationPurple's 'next' runs :SoftExit: ScreenFadeOut 0, 2 s, :SoftEntrance: the first scene
     and ScreenFadeIn 2. Each scene snaps the camera to MarkerLocation<k> facing MarkerTarget<k> (AlignCamera:
     FaceObject at rate 0; here a look_at, pitch too: level, the targets 40 degrees down would be out of the picture)

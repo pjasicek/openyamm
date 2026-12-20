@@ -11,7 +11,7 @@
 # the ember gallery and the library's east leaves; The Art of Taxation refused, shelves 2-4 and 5 (volumes 2-5, 2,000
 # each, their titles), The Art of Taxation read (taxation, 2,000, Taxman Emeritus). The Dragon King and his hoard are
 # the map's, not the quest's, and are left alone. Outdoors the party is placed (PLAYBOOK §2); the cave is walked.
-# Routes: devdocs/xeen/briefs/x7/L4/playtest.yml (the tax road), xd18/L4/playtest.yml; tests/scenarios/xeen/
+# Routes: docs/xeen/briefs/x7/L4/playtest.yml (the tax road), xd18/L4/playtest.yml; tests/scenarios/xeen/
 # hooks_xd18.yml (the hooks). Quest logic: source/quests/q-c25.yml. Prep: prep/q-c25.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-c25_
 id: xeen.side_quests.q-c25

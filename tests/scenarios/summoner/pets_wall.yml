@@ -1,4 +1,4 @@
-# A chaser behind a wall (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: behaviour"): indoors under Standard, in the
+# A chaser behind a wall (docs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: behaviour"): indoors under Standard, in the
 # Temple of Tsantsa, a Queen Cobra provoked in the room west of the ring corridor, 760 from the party (inside the indoor
 # engage radius) but with walls between, is no threat the pets go for: they hold by the party. Let loose, it comes
 # round through the neck into sight and the pets kill it.

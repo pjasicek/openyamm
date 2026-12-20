@@ -1,4 +1,4 @@
--- Ebora (MM9 row 301; devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"), by her placement's script:
+-- Ebora (MM9 row 301; docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"), by her placement's script:
 --
 --   eborabath.scr (the Bathhouse): she never fights (her OnLaunchDone's SetupTarget and AggressiveStart are commented
 --   out) and no blow hurts her (CanDamage FALSE). The first time she sees the party she launches (her Launch clip;

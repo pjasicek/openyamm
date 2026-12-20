@@ -1,4 +1,4 @@
-# Jadame's Knight promotion under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Promotions and
+# Jadame's Knight promotion under Standard (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Promotions and
 # mastery"): Sir Charles Quixote's "Promotion to Champion" (Global_mm8_promotions.lua) takes the Knight line straight
 # to its last step, as it makes a Knight a Champion: a Barbarian becomes a Chieftain and a Thane a Warlord, each with
 # the Fury or Runes masteries its level already reached, the new abilities and their orders. Jadame has no Archer or

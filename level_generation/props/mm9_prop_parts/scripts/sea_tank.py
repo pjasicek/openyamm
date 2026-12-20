@@ -2,7 +2,7 @@
 """The small sea monster in the magic shop's tank (Guberland City's SeaMonster0; MM9 moves it between markers with its
 swimming animation) drawn alive: decoration mm9_seamonster's `animated` copy is MM9's own sea monster creature
 (assets_source/worlds/mm9/models/mm9_seamon.glb) with its swimming clip as the `idle` loop, fitted onto the stiff model
-(height, base, facing), which stays the binding's model for picking (devdocs/ANIMATED_DECORATIONS.md).
+(height, base, facing), which stays the binding's model for picking (docs/ANIMATED_DECORATIONS.md).
 
 Usage: sea_tank.py [--install]   (writes work/seamonster/mm9_deco_seamonster_anim.glb)"""
 import subprocess

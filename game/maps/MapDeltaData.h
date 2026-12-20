@@ -93,7 +93,7 @@ struct MapDeltaActor
     bool dormant = false;
     // Waypoints it walks in turn, round and round, while it has nothing to fight (scene patrol: [[x, y, z], ...]).
     std::vector<std::array<int32_t, 3>> patrolPoints;
-    // An MM9 placement's AI settings (scene mm9_ai, written by the MM9 map converters; devdocs/mm9_rework/monster_ai/
+    // An MM9 placement's AI settings (scene mm9_ai, written by the MM9 map converters; docs/mm9_rework/monster_ai/
     // PROFILE.md). Data only for now: nothing changes how the actor behaves.
     std::optional<Mm9AiPlacementRecord> mm9Ai;
     uint32_t attributes = 0;

@@ -1,7 +1,7 @@
 # MM9 PeasantM3 (`mm9_peasantm3`, townsman, tiers pm3_a / pm3_b) reduction: candidate e r50 ready for review (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
-[REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (prio-2 townsfolk: relaxed keep
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
+[REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (prio-2 townsfolk: relaxed keep
 set, face exact), ledger row 55 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantm3` (owner
 peasantm3-reduce-20261105); the creature's own `mm9:peasantm3` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantm3.glb` (sha256 52fcf7133249, identical to `../mm9_peasantm3_claude/export/mm9_pm3.glb`),

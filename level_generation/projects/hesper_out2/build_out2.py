@@ -1529,7 +1529,7 @@ if (PROJECT / 'work/hes_out2.bmp').exists():            # the minimap (finish_mi
     shutil.copy2(PROJECT / 'work/hes_out2.bmp', TREE / 'icons_x2/hes_out2.bmp')
 shutil.copy2(PROJECT / 'harvester.lua', TREE / 'behaviors/bosses/harvester.lua')
 
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 native = parse_odm_file(TREE / 'maps' / MAP)['payload']
 assert bytes(native['height_map']) == height_bytes.tobytes()

@@ -1,5 +1,5 @@
 # Vertigo's dimensional travel pedestal, as New Sorpigal's, Ravenshore's, Harmondale's and Sturmford City's: one
-# pedestal under a glowing orb on Vertigo Square, south of the party's start, in every ruleset (devdocs/maw/
+# pedestal under a glowing orb on Vertigo Square, south of the party's start, in every ruleset (docs/maw/
 # XEEN_SUPPORT.md section 7). A click opens the continents' portals (event 1777,
 # ../events/maps/xeen_x1_dimensional_travel.lua); the other continents' pedestals land here
 # (../data_tables/dimension_doors.yml). An overlay beside the Map Studio project's X1 files, which stay untouched.

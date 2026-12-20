@@ -3,7 +3,7 @@
 Status: Sturmford City pilot built (2026-10-31/11-01); the recipe for the other six cities (Arslegard, Drangheim,
 Frosgard, Guberland, Thjorgard, Thronheim City).
 
-The user's decision (2026-10-31, [PLAN.md](../../../devdocs/mm9_rework/PLAN.md), Cities row): MM9's cities become
+The user's decision (2026-10-31, [PLAN.md](../../../docs/mm9_rework/PLAN.md), Cities row): MM9's cities become
 **BLVs open to the sky** instead of ODMs, for performance (the walk-in houses are sectors behind door and window
 portals). A city is converted exactly like a dungeon ([DUNGEON_PLAYBOOK.md](DUNGEON_PLAYBOOK.md): read it first; every
 step and gotcha there applies) plus the pieces below. Worked example: [`../mm9r_sturmfordcity/`](../mm9r_sturmfordcity/README.md).
@@ -14,10 +14,10 @@ step and gotcha there applies) plus the pieces below. Worked example: [`../mm9r_
 | --- | --- | --- |
 | Hooks | `dungeon.Hooks` | `city.hooks.CityHooks` (`city/`), which adds the open air's portals, the sky faces and the open sky |
 | Open air | rooms behind doorways and archway cuts | the districts' open air divided automatically (`city/structure.py`): a roof line, street cuts, top portals |
-| Sky | skymarker faces drawn with a sky texture or the projected indoor sky | skymarker faces get `IndoorSky` and the scene opens to the sky: our Enhanced outdoor sky with the time of day behind them ([INDOOR_OPEN_SKY.md](../../../devdocs/INDOOR_OPEN_SKY.md)) |
+| Sky | skymarker faces drawn with a sky texture or the projected indoor sky | skymarker faces get `IndoorSky` and the scene opens to the sky: our Enhanced outdoor sky with the time of day behind them ([INDOOR_OPEN_SKY.md](../../../docs/INDOOR_OPEN_SKY.md)) |
 | Minimap | MM9's painted map, or the line map by the Map style setting (2026-11-09) | MM9's painted city map only: no outline pass, `map: {painted_minimap: true}` |
 | People | monsters from MM9 rows; a few NPCs | 30-60 townsfolk from the old import's NPC records with MM9 bodies; RUDEProps as posed decorations whose click opens their dialogue |
-| Lighting | Cycles bake (deferred: classic lighting) | classic lighting (no bake), as the dungeons now ([MM9_LIGHTING_DECISION.md](../../../devdocs/mm9_rework/MM9_LIGHTING_DECISION.md)) |
+| Lighting | Cycles bake (deferred: classic lighting) | classic lighting (no bake), as the dungeons now ([MM9_LIGHTING_DECISION.md](../../../docs/mm9_rework/MM9_LIGHTING_DECISION.md)) |
 
 ## Steps
 
@@ -39,7 +39,7 @@ translucent: the face's surface has the Translucent flag (0x8), blended at its t
 cut-out: the scene's `opaque_faces`). The converter decides this per face from MM9's data (`dungeon/rooms.py Glass`);
 `overrides.yml glass` only tunes the flagged faces of a texture (opacity, tint, two_sided) and makes no face glass. The
 see-through window boxes of 2026-11-01 (`boxes`) are withdrawn: Sturmford City's locked, empty houses showed their
-clipped interiors through them. Details: [translucent faces](../../../devdocs/INDOOR_TRANSLUCENT_FACES.md).
+clipped interiors through them. Details: [translucent faces](../../../docs/INDOOR_TRANSLUCENT_FACES.md).
 
 The old ODM import needs a private hard-linked copy of `output/mm9_rework/assets_original` for its tours while other
 sessions have unfinished actor tables (`cp -al`, then replace the broken `worlds/*/models/actors.yml` links with their
@@ -76,7 +76,7 @@ district's open air as one room. It is divided in three steps:
    portal. Along diagonal streets that is a staircase of thin rectangles (Thjorgard 1 373, Thronheim 890, Drangheim
    679, Guberland 540), each a link of the roof room, and the renderer enters the roof room once per visible rectangle:
    Thjorgard hit the 256-node traversal cap at 3 of 12 street poses
-   ([CITY_STREET_COST.md](../../../devdocs/mm9_rework/CITY_STREET_COST.md)). **Set `merged_top_portals: true`** (all
+   ([CITY_STREET_COST.md](../../../docs/mm9_rework/CITY_STREET_COST.md)). **Set `merged_top_portals: true`** (all
    seven cities since 2026-11-01; opt-in, Lich Lab `--plan --scratch` byte-identical): each street room's rectangles
    are merged into few convex polygons (hulls of two pieces at a time, cheapest first), which may run on over cells
    solid at the roof line (walls, roofs, eaves; at most `top_portal_extension`, 0.5, times their own area more) and
@@ -88,7 +88,7 @@ district's open air as one room. It is divided in three steps:
    rooms do not change; a street room with no open cell keeps its footprint as a barrier), and faces crossing the roof
    line are split exactly as with the plain cover (`split_boxes`, `rooms.crossing_portals`; a map-local cached copy of
    `crossing_portals` must honour them too, as Thjorgard's and Guberland's do), so **only the portal faces change**:
-   check with a before/after tour (`devdocs/mm9_rework/city_street_cost/portal_counts.py`): no hole, the sectors
+   check with a before/after tour (`docs/mm9_rework/city_street_cost/portal_counts.py`): no hole, the sectors
    drawn the same except where the plain cover hit the 256-node cap or reached a house's air (Arslegard's library).
    Results in CITY_STREET_COST.md "Result of proposal 3".
 
@@ -165,7 +165,7 @@ below):
 
 - **Open sky behind sky faces** (`sky: {mode: open, sky_texture}` in the scene, written by `CityHooks`): the sky faces
   are left out of the drawn faces and the Enhanced outdoor sky is drawn behind the scene with the game's time of day
-  ([INDOOR_OPEN_SKY.md](../../../devdocs/INDOOR_OPEN_SKY.md)). It also suits the dungeons' sky faces (Dragon Stadium,
+  ([INDOOR_OPEN_SKY.md](../../../docs/INDOOR_OPEN_SKY.md)). It also suits the dungeons' sky faces (Dragon Stadium,
   Hall of the Gods, Lindisfarne, Chasm): add the block to their scenes when the user wants it.
 - **Sky faces by the sky flag, not only by texture** (2026-11-08, `dungeon/source.py` `Source.sky_flagged_as_sky`, every
   map with a skymarker alias in overrides.yml `textures`). MM9 draws its sky box through any visible polygon with
@@ -218,7 +218,7 @@ What was wrong, and what these do:
   nearly every unshadowed face turned toward its StaticSunLight** (a fixed sun about 60 degrees up). Half the street
   was missing its sun. Sturmford looked closer only because its BLV street lights were written at full strength (MM9's
   `BrightScale` 0.2-0.75 ignored): its lamp-lit facades glared yellow-white (fixed: "Street lights and BrightScale").
-- **Daylight** (`daylight` scene block, [INDOOR_OPEN_SKY.md](../../../devdocs/INDOOR_OPEN_SKY.md) "Daylight"): the
+- **Daylight** (`daylight` scene block, [INDOOR_OPEN_SKY.md](../../../docs/INDOOR_OPEN_SKY.md) "Daylight"): the
   sectors open to the sky (the sky shell's rooms and the street rooms under the roof line; houses stay closed, also with
   a skylight) take MM9's ambient plus its sun from the StaticSunLight's direction with a steep response (gain 4), at most
   1, by the time of day (noon full, dusk dimmer and warm, night at MM9's NightLightScale tint, blue-grey ~0.18). Models,
@@ -231,7 +231,7 @@ What was wrong, and what these do:
   `TurnOffAtNight`): the scene's `night` state, mixed in around 21:00-21:40.
 - **Frosgard City is that foggy in MM9** (EnableFog, grey 1-2 000 LT, FarZ 2 500, no night switch). It has no
   StaticSunLight: daylight takes the sky's sun.
-- **The sky in fog** (`map: {sky_fog: true}`, 2026-10-31; [INDOOR_FOG.md](../../../devdocs/INDOOR_FOG.md) "The sky in
+- **The sky in fog** (`map: {sky_fog: true}`, 2026-10-31; [INDOOR_FOG.md](../../../docs/INDOOR_FOG.md) "The sky in
   fog"). Our clear blue sky behind Frosgard's dark-grey fogged houses read wrong. MM9 fogs its sky box whenever its fog
   is on, from the fog state's `SkyFogNearZ`; the box (128 LT, the sky camera within 10 % of its centre) is always deeper
   than that in Frosgard (48), so MM9 draws the whole sky in the fog colour, 127 grey, day and night. (The

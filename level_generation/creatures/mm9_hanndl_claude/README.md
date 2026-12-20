@@ -2,7 +2,7 @@
 
 MM9 `HANNDL.abc` + `HANNDL.dtx`, `MONSTERS.txt` row **260 Hanndl** "Gate Keeper" (basemelee.scr, PeasantMale library, Move 0).
 Placed in Arslegard City (`Hanndl1`, NPC334.scr; `Hanndl`, Hanndl.scr), the Great Gate (`Hanndl`, Hanndl.scr) and the Hall of the
-Gods (`Hanndl`, WG_NPC334.scr). Batch: `devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md` (shared-mesh variants; no new body).
+Gods (`Hanndl`, WG_NPC334.scr). Batch: `docs/mm9_rework/overnight/VARIANTS_BRIEF.md` (shared-mesh variants; no new body).
 Owner variants-b. Progress and Meshy receipts: `creature_3d_progress.json`. (`HANNDLSCULPT.dtx`, a statue skin, is named by no
 MONSTERS.txt row: not built.)
 

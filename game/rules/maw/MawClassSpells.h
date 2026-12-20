@@ -13,7 +13,7 @@ namespace OpenYAMM::Game
 {
 struct Character;
 
-// A spell of a class that has its own spell list (devdocs/maw/data/spells.yml class_variants): Death Knights and the
+// A spell of a class that has its own spell list (docs/maw/data/spells.yml class_variants): Death Knights and the
 // reworked Thief line know these by school mastery instead of from spell books, at fixed costs.
 struct MawClassSpell
 {
@@ -63,7 +63,7 @@ std::vector<uint32_t> mawElementalistNewSpells(const Character &character, const
 
 // The class's own spellbook look (Death Knight Frost, Blood and Unholy pages; Assassin Combat, Subtlety, Poisons and
 // Assassination pages), or null for a class with the standard book. Art: level_generation/ui/
-// maw_class_spellbooks_20261108 (devdocs/maw/CLASS_SPELLBOOKS.md).
+// maw_class_spellbooks_20261108 (docs/maw/CLASS_SPELLBOOKS.md).
 const SpellbookSkin *mawClassSpellbookSkin(const std::string &className);
 
 // A class school's own name (Death Knight Frost, Blood, Unholy; Assassin Combat, Subtlety, Poisons,

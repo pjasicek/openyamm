@@ -19,7 +19,7 @@ from mathutils import Matrix, Vector
 
 PROJECT = Path(__file__).resolve().parent
 ROOT = PROJECT.parents[2]
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 
 RECIPE = json.loads((ROOT / 'level_generation/minimaps/approved_recipe.json').read_text())

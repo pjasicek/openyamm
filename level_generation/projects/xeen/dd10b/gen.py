@@ -1,4 +1,4 @@
-"""DD-10B Gemstone Mines, east pocket: writes the Map Studio briefs L1 to L4 (devdocs/xeen/briefs/dd10b/L*).
+"""DD-10B Gemstone Mines, east pocket: writes the Map Studio briefs L1 to L4 (docs/xeen/briefs/dd10b/L*).
 
 gen.py [L1 L2 L3 L4]   (default: all four). Lane A8 (agent:xeen-a8-dd10b), phase 3, decider D-27.
 Shared with DD-10A and DD-10C: level_generation/projects/xeen/dd10a/mine.py (themes, timber, carts, veins, refill, false vein,
@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, _REPO_ROOT + '/level_generation/projects/xeen/dd10a')
 from mine import *  # noqa: E402,F401,F403
 
-OUT = R + '/devdocs/xeen/briefs/dd10b'
+OUT = R + '/docs/xeen/briefs/dd10b'
 KEY = 'dd10b'
 MAP_ID = 9160
 
@@ -447,7 +447,7 @@ PROJECT = {
     'qbits': QBITS,
     'items': ITEMS,
     'notes': "Xeen design brief, DD-10B Gemstone Mines, east pocket (D2; Q-D7), class S, built from the MU-6 graph "
-             "(devdocs/xeen/mockups/act3_graphs/dd10b.graph.yml) with decider D-27 (mockups/act3_a8_decisions_b.md). "
+             "(docs/xeen/mockups/act3_graphs/dd10b.graph.yml) with decider D-27 (mockups/act3_a8_decisions_b.md). "
              "Party 23-27, band 16-28, 20 placed monsters on A2's rows (no spawn points: the slots are the map "
              "card's only, encounter chance 0), treasure 3, music 18. Quest bits: q-d7.refill_b 113142, q-d7.dug "
              "113144 (A3; the God's hook sets refill_a/b/c and clears dug); the map's arrived_once 117200 "

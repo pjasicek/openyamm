@@ -5,7 +5,7 @@
 # status line); clicked again: nothing more. Glom: Cyclopes (done, started
 # cleared, 6,000 XP each, 1,500 gold, one item of treasure level 4), and again. Outdoors the party is placed beside
 # each place (tests/playthrough/PLAYBOOK.md section 2).
-# Routes: devdocs/xeen/briefs/x5/L4/playtest.yml (Glom's burrow, the outpost 112). Quest logic: source/quests/q-c16.yml.
+# Routes: docs/xeen/briefs/x5/L4/playtest.yml (Glom's burrow, the outpost 112). Quest logic: source/quests/q-c16.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-c16_cyclops_outpost.yml --scenario-no-color
 id: xeen.side_quests.q-c16
 title: "Xeen Q-C16: Glom's cyclopes; the outpost in the Land of the Giants burnt"

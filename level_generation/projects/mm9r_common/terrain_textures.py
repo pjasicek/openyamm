@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 The ground textures of an MM9 region (its `Terrain` class models), for choosing overrides.yml `terrain.materials`
-(terrain_blend.py; devdocs/mm9_rework/OUTDOOR_BLV_ALL.md): each texture's file stem, area share, how much of it faces
+(terrain_blend.py; docs/mm9_rework/OUTDOOR_BLV_ALL.md): each texture's file stem, area share, how much of it faces
 up, and a contact sheet of the textures (MM9's own bitmaps from the old import) to look at before mapping them.
 
     python3 level_generation/projects/mm9r_common/terrain_textures.py THJORGARD [--sheet out.png]

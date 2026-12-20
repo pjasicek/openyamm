@@ -1,6 +1,6 @@
-# The special skills (talents) of an augmented solo run under MAW (devdocs/solo_action/TALENTS.md; tree v2, the
-# user's design of 2026-11-14: devdocs/solo_action/TALENT_TREE_V2_BUILD.md; the archetypes of 2026-11-18: one path a
-# character, nine talents a path, devdocs/solo_action/ARCHETYPES_BUILD.md). Only a MAW solo run reads them; a ruleset
+# The special skills (talents) of an augmented solo run under MAW (docs/solo_action/TALENTS.md; tree v2, the
+# user's design of 2026-11-14: docs/solo_action/TALENT_TREE_V2_BUILD.md; the archetypes of 2026-11-18: one path a
+# character, nine talents a path, docs/solo_action/ARCHETYPES_BUILD.md). Only a MAW solo run reads them; a ruleset
 # may replace this table like any other. Numbers are first values to tune in play.
 #
 # The action bar keeps a talent by its place in this list: never move or remove an entry without a save migration
@@ -34,7 +34,7 @@
 # Keystones: no points; one slot opens at each of keystone_levels, and each keystone can be bound once.
 levels_per_point: 5
 keystone_levels: [150, 300]
-# The solo run's early monster cut (not a talent; devdocs/solo_action/POWER_CURVE_DIRECTION.md §8): [character level,
+# The solo run's early monster cut (not a talent; docs/solo_action/POWER_CURVE_DIRECTION.md §8): [character level,
 # divisor] pairs, linear between them, nothing past the last. A monster's hits on the character are divided by the
 # divisor and the character's hits on monsters multiplied by it, which is the monster's HP and damage both divided,
 # on every difficulty. First sized against the simulated party of five (2.5 to level 5, 2.0 at 10, 1.8 at 20, gone
@@ -56,10 +56,10 @@ early_regeneration: [[15, 0.5], [25, 0.54], [35, 0.63], [45, 0.75], [55, 0.87], 
 experience_surcharge: 0.0025
 # One path a character (user, 2026-11-18): ranks in one of these trees close the others until the talents are forgotten
 # at a training hall. Trees not listed (any) are open to everyone. Remove the line for free mixing. The fourth path,
-# command (the Summoner's, devdocs/hotn/CLASSES.md "Solo: the Command path"), is offered only to a hero with the
+# command (the Summoner's, docs/hotn/CLASSES.md "Solo: the Command path"), is offered only to a hero with the
 # Summoning skill (the summoner layer's class).
 paths: [arms, archery, arcana, command]
-# The Arms path's rage bar (user, 2026-11-18; devdocs/solo_action/ARCHETYPES_RESEARCH.md §3.5). A melee blow that hits
+# The Arms path's rage bar (user, 2026-11-18; docs/solo_action/ARCHETYPES_RESEARCH.md §3.5). A melee blow that hits
 # gives per_recovery_second for each second of its recovery plus per_monster_bar times the share of the monster's full
 # HP it took; an extra blow (Cleave's other monsters, Sweeping Blows) extra_blow_share of that; a hit taken per_own_bar
 # times the share of the character's full HP it took. At most limit_per_second in all; drain_per_second is lost while
@@ -72,7 +72,7 @@ rage:
   extra_blow_share: 0.3333
   limit_per_second: 20
   drain_per_second: 5
-# The Command path's bond meter (devdocs/plans/summoner_implementation/PHASE4_COMMAND.md): each hit one of the hero's
+# The Command path's bond meter (docs/plans/summoner_implementation/PHASE4_COMMAND.md): each hit one of the hero's
 # pets lands gives per_hit_dealt, each hit it takes per_hit_taken, at most limit_per_second in all; drain_per_second is
 # lost while no hostile monster has noticed the hero, as rage is. Feeding Frenzy needs and spends the full bar
 # (bond_cost). Only a hero on the Command path has the meter.
@@ -298,7 +298,7 @@ talents:
     text: "+{value} % to all seven stats"
   # Spell Suppression (user, 2026-11-16): the last cut of every non-physical hit, after armour, resistances and their
   # 90 % cap, so it still counts for a character at the cap. Late Beyond Madness spells hit 2.3 times harder than blows
-  # and come in spikes (devdocs/solo_action/TALENT_TREE_V2_BUILD.md). The first rank gives 4 %, each after 0.4 %, up
+  # and come in spikes (docs/solo_action/TALENT_TREE_V2_BUILD.md). The first rank gives 4 %, each after 0.4 %, up
   # to 20 % at rank 41 (user, 2026-11-17: half the 8 %, 0.8 % and 40 % of 2026-11-16). Last in the table so the bar's indexes keep.
   - id: spell_suppression
     name: Spell Suppression
@@ -319,7 +319,7 @@ talents:
     icon_item: talent_manathirst
     per_rank: 2
     text: "{value} % of the SP bar back the way leech heals, on melee, bow and spells (an area spell's from at most three monsters); its floor grows like Bloodthirst's (÷2.5 at rank 5)"
-  # The archetypes of 2026-11-18 (devdocs/solo_action/ARCHETYPES_RESEARCH.md), appended so the bar's indexes keep.
+  # The archetypes of 2026-11-18 (docs/solo_action/ARCHETYPES_RESEARCH.md), appended so the bar's indexes keep.
   # Arms: the pack is the armour. The three passives count MAW's own "nearby" (512, the legendaries' count).
   - id: vanguard
     name: Vanguard
@@ -458,7 +458,7 @@ talents:
     per_rank: 15
     duration: 3
     text: "For 3 s after a Blink you take {value} % less damage"
-  # The Command path (devdocs/hotn/CLASSES.md "Solo: the Command path", 2026-12-10): the pets are the hero's weapon.
+  # The Command path (docs/hotn/CLASSES.md "Solo: the Command path", 2026-12-10): the pets are the hero's weapon.
   # Offered only to a hero with the Summoning skill; the tree's skill is Summoning.
   - id: pack_leader
     name: Pack Leader

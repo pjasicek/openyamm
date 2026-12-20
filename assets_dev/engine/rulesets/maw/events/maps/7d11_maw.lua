@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- The three pillar keys inserted on earlier visits open the inner doors again: the map's own load event resets the
 -- count of inserted keys, so they would stay shut (§3.2).

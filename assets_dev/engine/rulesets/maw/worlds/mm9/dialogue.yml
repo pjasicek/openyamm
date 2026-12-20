@@ -1,4 +1,4 @@
-# MAW's rows on MM9 people (devdocs/maw/MM9_SUPPORT.md, the user, 2026-11-09), read by GameDataLoader for MAW games:
+# MAW's rows on MM9 people (docs/maw/MM9_SUPPORT.md, the user, 2026-11-09), read by GameDataLoader for MAW games:
 # Mm9RudeDialogueTable::rulesetRows, offered on the person's first page before the row that ends the talk.
 #
 # topics: a MAW global event (events/Global_maw.lua) as a row. Chedian's counterpart of the Oracle, Judge Grey and the

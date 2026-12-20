@@ -1,5 +1,5 @@
 # Darkside map and dungeon textures made by A6 (2026-11-20, deciders D-26/D-27 on A8's Act III graphs,
-# devdocs/xeen/mockups/act3_a8_decisions_a.md and _b.md): Castle Kalindra's shimmer (D1's ghost castle outside and
+# docs/xeen/mockups/act3_a8_decisions_a.md and _b.md): Castle Kalindra's shimmer (D1's ghost castle outside and
 # DD-03's phase walls), the Mayor's portrait behind the Gremlin Court's throne (DD-04), and the Gemstone Mines' four
 # gem veins (DD-10: A ruby and emerald, B sapphire, C diamond), one batch in one style on MM7 Nighon Tunnels' rock.
 # Made with level_generation/textures_xeen/xtex.py --project level_generation/xeen_art/map_textures/darkside;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The user's dressing rule (devdocs/xeen/formats/DRESSING.md, 2026-11-20) on a built outdoor map: no prop before a
+"""The user's dressing rule (docs/xeen/formats/DRESSING.md, 2026-11-20) on a built outdoor map: no prop before a
 door (a box `DEPTH` deep along the door's normal and `HALF` either side of its middle), barrels in pairs, clumps only
 at storehouses. Usage: dress_check.py <build folder> <map stem>. Lists the decorations before each door and the
 barrel/crate groups (props within 200 of each other)."""

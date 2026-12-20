@@ -76,7 +76,7 @@ SUBJECTS = {
     'manathirst': 'ONE large curved bone-ivory fang with a big glossy glowing sapphire-blue mana drop dripping from '
                   'its tip, a faint blue shimmer of light around the drop; the drop and the fang share the main '
                   'silhouette. A sibling of a fang dripping blood, but the drop is clearly blue magic, not water.',
-    # The solo archetypes (2026-11-18, devdocs/solo_action/ARCHETYPES_BUILD.md): fifteen talents.
+    # The solo archetypes (2026-11-18, docs/solo_action/ARCHETYPES_BUILD.md): fifteen talents.
     'challenge': 'ONE curved steel-banded war horn with a dark blood-red leather strap, its bell pointing to the '
                  'right, blowing three bold blood-red sound-wave arcs out of its mouth. The horn and the arcs are '
                  'the whole shape (no person, no mouth).',

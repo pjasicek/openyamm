@@ -3,7 +3,7 @@
 # Format: QUESTS_FORMAT.md section 5.
 map: X7
 block: 160
-source: "D-40 (devdocs/xeen/briefs/x7/L1/D40_DECISION.md); xeen/aaze0018:0-6"
+source: "D-40 (docs/xeen/briefs/x7/L1/D40_DECISION.md); xeen/aaze0018:0-6"
 
 qbits:
   outpost_burned: {id: 116160, note: "the orc outpost in X7's south put to the torch (orc_outpost); the map shows it burnt on every load once set"}

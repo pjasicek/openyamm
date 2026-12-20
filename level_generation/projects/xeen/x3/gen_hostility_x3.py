@@ -18,5 +18,5 @@ spec = dict(title='X3 Lifeforce Lagoon',
 text = ns['scenario']('x3', spec)
 text = text.replace('world: mm7', 'world: xeen').replace('written by output/studio_cal/hostility/gen_hostility_tests.py',
                                                          'written by output/studio_cal/x3/tools/gen_hostility_x3.py')
-open(f'{R}/devdocs/xeen/briefs/x3/L4/playtest_hostility.yml', 'w').write(text)
+open(f'{R}/docs/xeen/briefs/x3/L4/playtest_hostility.yml', 'w').write(text)
 print('wrote playtest_hostility.yml')

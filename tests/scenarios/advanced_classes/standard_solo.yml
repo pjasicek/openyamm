@@ -1,4 +1,4 @@
-# The advanced classes in Standard solo runs (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 1): a lone
+# The advanced classes in Standard solo runs (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 1): a lone
 # Barbarian, Jarl and Marksman, each with its skills, a trained level, the promotions of the line it follows (as the
 # promotion scripts set them), and a save that loads.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/standard_solo.yml --scenario-no-color

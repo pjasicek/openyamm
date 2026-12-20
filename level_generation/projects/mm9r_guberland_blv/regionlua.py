@@ -1,7 +1,7 @@
 """
 Guberland (the region) map Lua: its scripted objects as native handlers, each citing its .scr (mm9/extracted/SCRIPTS/
 SCRIPTS). Loaded by ../mm9r_common/outdoor_blv.py `map_script` after the shared doors, chests and ForadWorld.scr
-(devdocs/mm9_rework/REGIONS_FINISH.md step 2). RUDE exits are event 50000 + the DAT object index, a click before the
+(docs/mm9_rework/REGIONS_FINISH.md step 2). RUDE exits are event 50000 + the DAT object index, a click before the
 dialogue 53000 + index (game/mm9/Mm9RudeDialogue.h). The behaviour spec of every script is work/scr_spec.md.
 
 - Thorir Mouth (NPC133.scr): the six Gathering prizes for the Capstone of Order, Nicolai's circus job.

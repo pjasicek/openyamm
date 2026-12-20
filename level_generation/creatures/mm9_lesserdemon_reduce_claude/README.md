@@ -1,6 +1,6 @@
 # MM9 Lesser Demon (`mm9_lesserdemon`, MM9 Demon A) reduction: candidate j r66 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster, relaxed
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster, relaxed
 keep set), ledger row 44 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:lesserdemon` (owner
 lesserdemon-reduce-20261104). Source: the installed `assets_source/worlds/mm9/models/mm9_lesserdemon.glb` (r10 of
 `../mm9_stage1demon_claude/`, sha256 416e255ad769, approved by the user 2026-11-01), copied to `before/` (the rollback source).

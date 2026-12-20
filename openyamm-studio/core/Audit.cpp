@@ -1225,7 +1225,7 @@ std::string roundedUnits(double value)
     return std::to_string(static_cast<long>(std::lround(value)));
 }
 
-// devdocs/xeen/formats/DRESSING.md, "Measurements" (Warlord's Fortress and Castle Harmondale); decision D-7.1.
+// docs/xeen/formats/DRESSING.md, "Measurements" (Warlord's Fortress and Castle Harmondale); decision D-7.1.
 namespace Dressing
 {
 constexpr double WallReach = 240.0;
@@ -6004,7 +6004,7 @@ std::vector<AuditFinding> auditPropOverlap(const LoadedMap &map, const PropOverl
     return findings;
 }
 
-// The map finishing checks (Audit.h auditFinishing; devdocs/modding/MAP_FINISHING.md).
+// The map finishing checks (Audit.h auditFinishing; docs/modding/MAP_FINISHING.md).
 namespace
 {
 namespace Finish

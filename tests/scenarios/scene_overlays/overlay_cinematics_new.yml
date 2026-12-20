@@ -1,4 +1,4 @@
-# Cinematics overlays (G2 of devdocs/map_studio/S6_PLAN.md): a map without a cinematics file of its own gets one from
+# Cinematics overlays (G2 of docs/map_studio/S6_PLAN.md): a map without a cinematics file of its own gets one from
 # an overlay alone. Needs the test mount (run.sh): 6d02_scenetest.cinematics.yml gives the Abandoned Temple
 # overlay_intro (2 s).
 id: scene_overlays.cinematics_new

@@ -1,5 +1,5 @@
 # Q-D25 The Minotaur's Labyrinth (QUESTS 2.2 Q-D25; racial promotion Minotaur -> Minotaur Lord). Owner: A3.
-# Format: devdocs/xeen/formats/QUESTS_FORMAT.md. The Dungeon of Lost Souls' deepest floor (DD-12, A8, phase 4) is a
+# Format: docs/xeen/formats/QUESTS_FORMAT.md. The Dungeon of Lost Souls' deepest floor (DD-12, A8, phase 4) is a
 # maze; at its heart a horned throne. Reaching it pays once (D-16: a promotion on content already paid, about a tenth
 # of a level, 3,000) and promotes the party's Minotaurs; a Minotaur recruited later is promoted by sitting again.
 id: Q-D25

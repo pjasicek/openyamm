@@ -1,5 +1,5 @@
-# XD-07 Castle Burlock: the royal court (Act II). Owner: A4. Format: devdocs/xeen/formats/TOWNS_FORMAT.md.
-# Built (A7, installed 2026-11-20): the court's four rooms of the graph (devdocs/xeen/mockups/act2_graphs/xd07.graph.yml);
+# XD-07 Castle Burlock: the royal court (Act II). Owner: A4. Format: docs/xeen/formats/TOWNS_FORMAT.md.
+# Built (A7, installed 2026-11-20): the court's four rooms of the graph (docs/xeen/mockups/act2_graphs/xd07.graph.yml);
 # each door is the source of a house event in briefs/xd07/L4/wiring.yml (the throne room's door is the throne itself).
 # The services of Castle Burlock are in its walled village on X4 (x4.yml, town: Castle Burlock): they need no title.
 key: XD-07

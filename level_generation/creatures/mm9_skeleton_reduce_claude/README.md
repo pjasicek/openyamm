@@ -1,6 +1,6 @@
 # MM9 Skeleton (`mm9_skeleton`, tiers skel_a / skel_r) LOD0 reduction (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 40 of
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 40 of
 "MM9 reduction" in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md), prio 1 (monster, relaxed keep set). Lease `mm9reduce:skeleton`
 (skeleton-reduce-20261104). Route: [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md) no-retexture branch, reorganised for a body
 of separate rigid bone pieces (memory "separate-bone skeleton route"). No Meshy, no credits. `../mm9_skeleton_claude/` was only read.

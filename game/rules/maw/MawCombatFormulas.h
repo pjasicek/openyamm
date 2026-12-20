@@ -11,7 +11,7 @@ namespace OpenYAMM::Game
 {
 class MawBalanceModel;
 
-// MAW's per-hit formulas (devdocs/maw/COMBAT_SPEC.md §2, §4, §6.7, §7.4). Pure: every input is passed in, every
+// MAW's per-hit formulas (docs/maw/COMBAT_SPEC.md §2, §4, §6.7, §7.4). Pure: every input is passed in, every
 // random draw is done by the caller, so the worked examples of §11 can be checked exactly.
 
 // MAW's `round`: halves go up.

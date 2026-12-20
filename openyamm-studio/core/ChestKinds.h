@@ -86,7 +86,7 @@ struct ChestFace
 std::vector<ChestFace> chestKindFaces(const ChestKind &kind, const std::array<double, 3> &size, double bottom,
     double top);
 
-// D-99 (devdocs/xeen/DECISIONS.md): how a chest stands. A chest against a wall stands with its back to it and its
+// D-99 (docs/xeen/DECISIONS.md): how a chest stands. A chest against a wall stands with its back to it and its
 // front (the lock, the sloping lid's own picture) to the room; in a niche or an alcove it faces out of it; standing
 // free it faces the doorway the party enters its room by. Measured on MM7's Castle Harmondale, the Barrow Downs and
 // four other dungeons, and fifteen MM8 dungeons (2026-11-22): of 81 chests 60 stand with their back on a wall (gap 0),

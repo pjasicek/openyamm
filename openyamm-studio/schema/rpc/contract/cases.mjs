@@ -482,7 +482,7 @@ fixtures.push({
 
 fixtures.push({
   name: 'walk_outdoor',
-  source: '../devdocs/map_studio/briefs/mm7_7out02/L4',
+  source: '../docs/map_studio/briefs/mm7_7out02/L4',
   steps: [
     { name: 'build into the project', method: 'build.run', params: (s) => ({ ...at(s), dry_run: false }),
       expect: 'result', differs: ['/result/warnings'] },
@@ -567,7 +567,7 @@ fixtures.push({
 const fresh = (s) => ({ project: `${s.project}/fresh` });
 fixtures.push({
   name: 'outdoor_authoring',
-  source: '../devdocs/map_studio/briefs/mm7_7out02/L4',
+  source: '../docs/map_studio/briefs/mm7_7out02/L4',
   steps: [
     { name: 'a new outdoor project', method: 'project.new', expect: 'result',
       params: (s) => ({ ...fresh(s), id: 'meadow01', name: 'Contract Meadow', world: 'mm6', kind: 'outdoor' }) },

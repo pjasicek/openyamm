@@ -8,7 +8,7 @@ map:
                     CommonerDwarfMaleB, PrisonerDwarfMaleA, TownDwarfMaleA]
   offset: [0, 0, 0]                   # the old map's frame: x -13 760..31 290, y -19 330..9 260, z -3 600..2 290 fit int16
   ambient: 20
-  model_lighting: true                # MM9 model lighting for decorations and actors (devdocs/INDOOR_MODEL_LIGHTING.md)
+  model_lighting: true                # MM9 model lighting for decorations and actors (docs/INDOOR_MODEL_LIGHTING.md)
   split_minor_rooms: true
   split_retry: true
   thin_walls: true
@@ -185,7 +185,7 @@ exits:
 textures:
   "water:pool": {alias: WATE27JPCX, width: 128, height: 128}   # DirtyWater1's surface: MM9's water125.spr (first frame)
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

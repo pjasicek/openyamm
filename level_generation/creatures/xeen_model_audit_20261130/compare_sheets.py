@@ -4,7 +4,7 @@ OUT='level_generation/creatures/xeen_model_audit_20261130/sheets'
 SP='reference/mm4_5_world_of_xeen/unpacked/sprites'
 d=yaml.safe_load(open('assets_dev/worlds/xeen/source/monsters.yml'))['families']
 src={}
-for l in open('devdocs/xeen/research/XEEN_SYSTEMS.md'):
+for l in open('docs/xeen/research/XEEN_SYSTEMS.md'):
     m=re.match(r'\| [A-Z]{3} \| ([XD]\d+) \| ([^|]+?)\*? \|',l)
     if m: src[m.group(2).strip().rstrip('*').lower()]=m.group(1)
 names={}

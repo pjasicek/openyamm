@@ -1,7 +1,7 @@
 import pathlib
 """A7, D-7.1: move props flagged dressing.walking_line (errors) square off the line, by what the audit asks plus 8.
 fix_lines.py <key> [--dry]: reads output/studio_cal/<key>/a7_xaudit.txt and the installed map in root_d7, edits
-devdocs/xeen/briefs/<key>/L4/objects.yml (`at:` of each deco). Run xcycle.sh afterwards and look again."""
+docs/xeen/briefs/<key>/L4/objects.yml (`at:` of each deco). Run xcycle.sh afterwards and look again."""
 import json, math, re, subprocess, sys
 R = str(pathlib.Path(__file__).resolve().parents[5])
 key = sys.argv[1]; dry = '--dry' in sys.argv
@@ -15,7 +15,7 @@ def centre(faces):
     return sum(v[0] for v in vs) / len(vs), sum(v[1] for v in vs) / len(vs)
 pat = re.compile(r'^error dressing\.walking_line: decoration \d+ \(([^,]+), [^,]+, radius (\d+)\) at \[(-?\d+), (-?\d+), '
                  r'-?\d+\] stands (\d+) from the walking line between the openings of faces ([\d+]+) and ([\d+]+)')
-p = f'{R}/devdocs/xeen/briefs/{key}/L4/objects.yml'
+p = f'{R}/docs/xeen/briefs/{key}/L4/objects.yml'
 s = open(p).read()
 for line in open(f'{R}/output/studio_cal/{key}/a7_xaudit.txt'):
     g = pat.match(line)

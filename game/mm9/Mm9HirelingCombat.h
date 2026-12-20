@@ -10,7 +10,7 @@ struct Mm9Hireling;
 struct Mm9HirelingAttack;
 struct Mm9HirelingSpell;
 
-// What an active MM9 hireling does on the Attack or quick-cast command (devdocs/mm9/MM9_HIRELINGS.md 9.2).
+// What an active MM9 hireling does on the Attack or quick-cast command (docs/mm9/MM9_HIRELINGS.md 9.2).
 enum class Mm9HirelingActionKind : uint8_t
 {
     // Nothing reaches: the hireling is passed over.

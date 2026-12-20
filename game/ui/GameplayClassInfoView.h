@@ -4,7 +4,7 @@ namespace OpenYAMM::Game
 {
 class GameplayScreenRuntime;
 
-// The character screen's class view (user request 2026-12-11; devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Class
+// The character screen's class view (user request 2026-12-11; docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Class
 // info"): while the right button is held on the name and class at the top of the Stats, Skills or Awards page
 // (GameplayClassInfoHeader.h), the character's race and class show over the screen, read-only and fitted to the
 // window, in larger lines than party creation's (the user, 2026-12-12): first the race's name and its race card's lines

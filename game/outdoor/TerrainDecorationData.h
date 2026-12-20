@@ -291,7 +291,7 @@ std::vector<uint8_t> encodeTerrainFoliageMap(const std::vector<float> &foliage);
 
 std::optional<TerrainDecorationConfig> loadTerrainDecorationConfig(
     const Engine::AssetFileSystem &assets, const OutdoorMapData &map, std::string &error);
-// The same from a file by its virtual path (an open-air BLV's `terrain: {grass}`, devdocs/INDOOR_OPEN_SKY.md).
+// The same from a file by its virtual path (an open-air BLV's `terrain: {grass}`, docs/INDOOR_OPEN_SKY.md).
 std::optional<TerrainDecorationConfig> loadTerrainDecorationConfigFile(
     const Engine::AssetFileSystem &assets, const std::string &path, std::string &error);
 // terrainSmoothing: the materials terrain's smoothing (0 = native triangles) and propYield where it yields to the
@@ -315,7 +315,7 @@ struct TerrainDecorationSurfaceEntity
     std::array<float, 3> position = {0.0f, 0.0f, 0.0f};
 };
 
-// An open-air BLV's ground (devdocs/INDOOR_OPEN_SKY.md "Terrain"), in the outdoor maps' 65 536-unit frame.
+// An open-air BLV's ground (docs/INDOOR_OPEN_SKY.md "Terrain"), in the outdoor maps' 65 536-unit frame.
 struct TerrainDecorationSurface
 {
     std::vector<TerrainDecorationSurfaceTriangle> ground;

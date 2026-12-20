@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-22 Sheltem's Pod's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd22/<level>.
+"""Writes DD-22 Sheltem's Pod's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd22/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act5_graphs/dd22.graph.yml with decider D-62,
+L1: plan.yml (the graph docs/xeen/mockups/act5_graphs/dd22.graph.yml with decider D-62,
 mockups/act5_a8_decisions_b.md, which wins, and D-65, mockups/act6_a8_decisions.md), project.yml, diagram.txt. L2 adds
 positions, L3 rooms.yml, L4 objects.yml, wiring.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd22'
+BR = R / 'docs/xeen/briefs/dd22'
 
 
 class D(yaml.SafeDumper):
@@ -58,7 +58,7 @@ NOTES_PROJECT = (
     "(the set piece). Optional lore for Act VI (A3's dd22 hooks: the security console, the blast door, the weapons, "
     "the drive rack's find, the log computer's six pages and autonote 4139 sheltem_log). Size S (MAPS.md section 0, "
     "D-62): at most 15 sectors and 20 M units squared, doors 3-8, levels 50-62 (band 48-65), party 56-60, treasure 6, "
-    "music 46. Graph devdocs/xeen/mockups/act5_graphs/dd22.graph.yml with decider D-62 "
+    "music 46. Graph docs/xeen/mockups/act5_graphs/dd22.graph.yml with decider D-62 "
     "(mockups/act5_a8_decisions_b.md, which wins): 20 robots (Patrol 11610 50 x14, Annihilator 11611 62 x6), kill "
     "XP 68,784 for the party, 17.20k per member; three T6 chests and the drive rack's find (117762); the security "
     "console releases the bridge's blast door, one way (D-43, 117761). Rest encounters 10 %: the robots' Patrol at "
@@ -228,7 +228,7 @@ def plan(level):
             {'kind': 'ladder through a floor hatch (the loop)', 'count': 1},
         ],
         'totals': {'chests': 3, 'doors': 8, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act5_graphs/dd22.graph.yml; D-62 (mockups/act5_a8_decisions_b.md) wins where they differ: 20 robots, the drive rack's find (117762), Patrol at Dif 0. Changes from the graph (A8 L2): the lift spine is two lifts side by side (A deck 1 to 2, B deck 2 to 3; a lift has two stops), each rising through a hole in the deck above, so the middle ring and the bridge landing are the lifts' landings and the shaft's foot is the only shaft room; the drive room is one room (12 rooms, 12 sectors). Doors: the airlock's inner door, the stores', the maintenance hatch, the gun deck's, the brig's, the security post's, the blast door (two leaves); the hatch is the exit face (8 with the graph's count).",
+        'notes': "Graph: docs/xeen/mockups/act5_graphs/dd22.graph.yml; D-62 (mockups/act5_a8_decisions_b.md) wins where they differ: 20 robots, the drive rack's find (117762), Patrol at Dif 0. Changes from the graph (A8 L2): the lift spine is two lifts side by side (A deck 1 to 2, B deck 2 to 3; a lift has two stops), each rising through a hole in the deck above, so the middle ring and the bridge landing are the lifts' landings and the shaft's foot is the only shaft room; the drive room is one room (12 rooms, 12 sectors). Doors: the airlock's inner door, the stores', the maintenance hatch, the gun deck's, the brig's, the security post's, the blast door (two leaves); the hatch is the exit face (8 with the graph's count).",
     }
 
 

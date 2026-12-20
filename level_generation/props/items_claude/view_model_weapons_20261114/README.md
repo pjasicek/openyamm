@@ -3,7 +3,7 @@
 Own first-person weapon models for the solo run's arms, one template per kind with four tier skins each: **spear,
 halberd (also poleaxes and other polearms), trident, crossbow, wand and blaster**, and a **club** with two skins (low
 and mid: every club is valued below the mid band; "Club" below). These are our art (committable), unlike the Oblivion templates beside them. Engine side and verdicts:
-[WEAPONS.md "New templates (2026-11-14)"](../../../../devdocs/solo_action/WEAPONS.md#new-templates-2026-11-14).
+[WEAPONS.md "New templates (2026-11-14)"](../../../../docs/solo_action/WEAPONS.md#new-templates-2026-11-14).
 
 ## Which file is which
 

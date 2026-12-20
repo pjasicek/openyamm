@@ -1,7 +1,7 @@
 # MM9 Yanmir (`mm9_yanmir`, frost giant king, boss of Yanmir's Fort) reduction: candidate c r60 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; prio-3
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; prio-3
 unique reduced on the user's 2026-11-05 "do all"), ledger row 13 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease
 `mm9reduce:yanmir` (owner yanmir-reduce-20261105); the creature's own `mm9:yanmir` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_yanmir.glb` (sha256 415329e5de92, = `../mm9_yanmir_claude/export/mm9_yanmir.glb` r5), copied to

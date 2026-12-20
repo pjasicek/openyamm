@@ -2,7 +2,7 @@
 """D7 The Skyroads: writes the L1 brief (project.yml, plan.yml, atmosphere.yml) from d7_design.py (A6 sub-agent,
 2026-11-21).
 
-    d7_brief.py       devdocs/xeen/briefs/d7/L1/{project,plan,atmosphere}.yml
+    d7_brief.py       docs/xeen/briefs/d7/L1/{project,plan,atmosphere}.yml
 
 `totals` come from d7_render.py's d7/measure.json (run d7_render.py first). The shape follows X9's L1 (A5,
 briefs/x9/L1): an open-air BLV region, islands as spaces with `at` (the middle, map units) and `extent`; point
@@ -18,7 +18,7 @@ import d7_design as D
 import d7_geom as G
 
 ROOT = Path(__file__).resolve().parents[3]
-BRIEF = ROOT / 'devdocs/xeen/briefs/d7/L1'
+BRIEF = ROOT / 'docs/xeen/briefs/d7/L1'
 MEASURE = Path(__file__).resolve().parent / 'd7' / 'measure.json'
 
 
@@ -400,7 +400,7 @@ def project():
                        'y': Flow([round(f['y'][0]), round(f['y'][1])]), 'arrival': 'entrance:d7_fall',
                        'landing': Flow(list(f['landing']))} for f in D.FALLS]}},
         'notes': "D7 The Skyroads, MU-3 plan for the phase 6 review (A6 sub-agent, 2026-11-21): an open-air BLV "
-                 "region (devdocs/INDOOR_OPEN_SKY.md; X8 and X9's route) of cloud roads and islands over the whole "
+                 "region (docs/INDOOR_OPEN_SKY.md; X8 and X9's route) of cloud roads and islands over the whole "
                  "Darkside, with Olympus (A4's d7.yml) on its own cloud. Islands are plan spaces with `at` (map units, "
                  "the middle) and `extent`. The corner contract with P1-P4: level_generation/xeen_art/phase6/corners.yml. "
                  "Drawings and board: level_generation/xeen_art/phase6/d7/.",

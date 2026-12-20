@@ -8,7 +8,7 @@ class MawRules;
 struct Character;
 struct MawDimensionRun;
 
-// MAW's experience (devdocs/maw/data/exp_curve.yml): the steeper curve above level 100, kill experience scaled by how
+// MAW's experience (docs/maw/data/exp_curve.yml): the steeper curve above level 100, kill experience scaled by how
 // tough the monster is for each member, and the continent level banks that monster levels follow.
 class MawExperienceRules : public ExperienceRules
 {

@@ -1,6 +1,6 @@
 # Xeen's dungeon entrance lines (D-90 4): the rows the world adds to trans.txt (ids 5001-5999), shown in the standard
 # MM6-MM8 entrance window in place of "Do you wish to enter X?". Owner: A3. tools/xeen/gen_quests.py writes
-# data_tables/english/trans.txt from this file. Drafted in devdocs/xeen/drafts/XEEN_TRANS_ROWS_DRAFT.md (2026-11-22);
+# data_tables/english/trans.txt from this file. Drafted in docs/xeen/drafts/XEEN_TRANS_ROWS_DRAFT.md (2026-11-22);
 # the map lanes point each entrance's MoveToMap at its row when they rebuild (F16).
 entrances:
 - id: 5001

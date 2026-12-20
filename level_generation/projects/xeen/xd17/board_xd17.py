@@ -113,7 +113,7 @@ def main():
            font=font(22), fill=DIM)
     plan = Image.open(HERE / 'plan_xd17.png').convert('RGB')
     pw, ph = paste_fit(board, plan, (20, 110, 1180, 1700))
-    d.text((24, 110 + ph + 8), 'MU-3 plan, to scale (devdocs/xeen/briefs/xd17/L1/plan.yml; places.py)',
+    d.text((24, 110 + ph + 8), 'MU-3 plan, to scale (docs/xeen/briefs/xd17/L1/plan.yml; places.py)',
            font=font(20, True), fill=GOLD)
     crop = plan.crop((560, 520, 2080, 1840))
     cw, ch = paste_fit(board, crop, (20, 110 + ph + 44, 1180, 1100))

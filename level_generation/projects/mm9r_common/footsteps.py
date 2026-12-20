@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Footstep sounds by floor texture for an MM9 map built as a BLV open to the sky (devdocs/INDOOR_OPEN_SKY.md
+Footstep sounds by floor texture for an MM9 map built as a BLV open to the sky (docs/INDOOR_OPEN_SKY.md
 "Footsteps"): the scene's `footstep_sounds`, written from the MM9 source texture behind each face texture alias. A BLV
 without the block keeps the stone hall sound on every floor (every MM6-MM8 map, the dungeons).
 
     footsteps.apply(build, scene)        # a map's `scene` hook, after the BLV is compiled
 
 The surface is MM9's own surface type of the source texture (the DTX user flags, `dtx_surface_flag` in the map's
-material aliases; devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md: 10/11 wood, 12 stone, 13 earth, 14 grass, ...). A texture
+material aliases; docs/mm9_rework/MM9_VISUAL_PROPERTIES.md: 10/11 wood, 12 stone, 13 earth, 14 grass, ...). A texture
 without one (0, or a value with no step sound) takes the first rule whose word occurs in its file name (lower case); a
 texture no rule matches is stone. Terrain rock is rough ground, structure floors are stone.
 """

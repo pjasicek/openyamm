@@ -6,7 +6,7 @@ tags: [coop, regression]
 steps:
   - note:
       text: >-
-        devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Commands": what a player does to the world enters
+        docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Commands": what a player does to the world enters
         through GameSession::playerCommands with the player who does it, so that a second player's actions can
         arrive the same way. The console's `commands` counts what the session has taken.
   - new_game_flow:

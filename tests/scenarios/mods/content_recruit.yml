@@ -1,4 +1,4 @@
-# A content mod's adventurers recruited by hand-ins (devdocs/modding/PCS_AND_PAPERDOLLS.md "A PC in a content mod"):
+# A content mod's adventurers recruited by hand-ins (docs/modding/PCS_AND_PAPERDOLLS.md "A PC in a content mod"):
 # fc_recruit (fixtures/content_recruit) adds a portrait on the game's 7pc07 body with a face of its own (frame 01 only:
 # the other frames show it), two roster adventurers who wear it, two NPCs and a hand-in topic each with `recruit`.
 # Before its QBit the topic says its not-ready text; then the first hunter joins a party of five through the game's

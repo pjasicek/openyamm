@@ -10,7 +10,7 @@
 
 namespace OpenYAMM::Game
 {
-// How a Summoner's pets look and sound as they come and go (devdocs/plans/SUMMONER_IMPLEMENTATION.md phase 6;
+// How a Summoner's pets look and sound as they come and go (docs/plans/SUMMONER_IMPLEMENTATION.md phase 6;
 // presentation only, never saved). Both worlds call it with the same facts: their pet bodies each frame, and the
 // moments a body appears or vanishes.
 namespace SummonerPetLooks

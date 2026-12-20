@@ -7,8 +7,8 @@
 # autonote 4411). Out by the tiny door (event 13, OK) to D1. Castleview Town Hall (house 4466): Mayor Snarfblad,
 # Gremlins (done: 5,000 XP each, 2,500 gold, the Castleview Pass), Gettlewaithe's gift (3 Energy Disks); Gremlins again
 # ("Castleview likes you!"). The fight route is q-d1_gremlin_court_fight.yml.
-# Outdoors and in towns the party is placed (PLAYBOOK §2). Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (the notice,
-# the burrow, the Town Hall), devdocs/xeen/briefs/dd04/L4/playtest.yml and the chain's segment 41 (the court).
+# Outdoors and in towns the party is placed (PLAYBOOK §2). Routes: docs/xeen/briefs/d1/L4/playtest.yml (the notice,
+# the burrow, the Town Hall), docs/xeen/briefs/dd04/L4/playtest.yml and the chain's segment 41 (the court).
 # Quest logic: source/quests/q-d1.yml. Prep: prep/q-d1.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d1_
 id: xeen.side_quests.q-d1

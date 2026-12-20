@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""XD-24 Nightshadow Crypt: writes the L1-L4 project folders of devdocs/xeen/briefs/xd24 (agent:xeen-a7-xd24).
+"""XD-24 Nightshadow Crypt: writes the L1-L4 project folders of docs/xeen/briefs/xd24 (agent:xeen-a7-xd24).
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same at L2), L3 (plan and the shell rooms.yml)
 
 Rerun after every change here (level_generation/projects/xeen/xd24/cycle.sh); never hand-edit the written files.
 
-Frame: x east, y north, z up. Three floors (MU-6 graph devdocs/xeen/mockups/act3_graphs/xd24.graph.yml, D-25):
+Frame: x east, y north, z up. Three floors (MU-6 graph docs/xeen/mockups/act3_graphs/xd24.graph.yml, D-25):
   z 0      the town's crypt under Nightshadow's square: the coffin stair and its foot (the party's arrival from X3's
            thing:coffin_open, the exit back up), the ossuary, the gnome niches, the night chapel, the sexton's room;
   z -640   the Count's catacombs: west catacomb (the chapel stair's foot), Draco's gallery, east catacomb, feast hall;
@@ -24,7 +24,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/xd24'
+BRIEF = R / 'docs/xeen/briefs/xd24'
 
 # X3 (installed, lane A5, briefs/x3/DOORS.md): thing:coffin_open on Nightshadow's square (click face 17664, -4608, 992)
 # leads in to this map's start; the coffin stair's top leads out to (17664, -5888, 992) facing south (1536).
@@ -419,7 +419,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': 14, 'sectors': 14, 'monsters_about': 22, 'chests': 3, 'doors': 7, 'loops': 3,
                    'floor_area_munits2': 19},
-        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph devdocs/xeen/mockups/act3_graphs/xd24.graph.yml and D-25 (mockups/act3_a7_decisions.md): the iron door night-only and open once opened, ossuary 2+2, niches 2+3, the first room and the vault stair empty, the Count's stair one way back up. Rooms 11 of the graph plus the coffin stair, the chapel stair and the Count's stair as their own sectors.",
+        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph docs/xeen/mockups/act3_graphs/xd24.graph.yml and D-25 (mockups/act3_a7_decisions.md): the iron door night-only and open once opened, ossuary 2+2, niches 2+3, the first room and the vault stair empty, the Count's stair one way back up. Rooms 11 of the graph plus the coffin stair, the chapel stair and the Count's stair as their own sectors.",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}
@@ -710,7 +710,7 @@ project = {
                   "south (1536)."}],
     'qbits': QBITS,
     'notes': "Xeen design brief, level L4: XD-24 Nightshadow Crypt, under Nightshadow's square on X3, Act III, class S "
-             "(MU-6 graph devdocs/xeen/mockups/act3_graphs/xd24.graph.yml, decisions D-25). Q-C7: Count Draco 11293 "
+             "(MU-6 graph docs/xeen/mockups/act3_graphs/xd24.graph.yml, decisions D-25). Q-C7: Count Draco 11293 "
              "(45) placed; his death (a kill timer) calls A3's q-c7.draco (done 112141) and opens his stair up. "
              "Monsters placed (A2's rows): 16 Gnome Vampires 11290 (32), 5 Vampires 11291 (40), Draco; no spawn "
              "points, no rest encounters (the vault stair is the resting place until 21:00). Map card 9147, music 3, "

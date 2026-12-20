@@ -1,6 +1,6 @@
 # Xeen promotion playthrough
 
-A headless run of the Xeen promotion quests (devdocs/xeen/QUESTS.md §3: five tier-1 quests, tier 2 with Light or Dark,
+A headless run of the Xeen promotion quests (docs/xeen/QUESTS.md §3: five tier-1 quests, tier 2 with Light or Dark,
 five racial), as evidence that each can be done and that it promotes the right classes. Built and run by the
 [Playthrough playbook](../../PLAYBOOK.md) with the main chain's rules ([../run.py](../run.py)), on the model of MM9's
 `tests/playthrough/mm9/promotions/`. Owner: A3 (sub-lane A3-promo). Not in CI; a long check (AGENTS.md).
@@ -37,7 +37,7 @@ eligible later, unpaid.
    promotion or needs an eligible member (T2-LEAFPOINT 51, T2-CLAN 25, Q-D19's inner circle 55, Q-C25's Great Wyrm 67)
    get one by a logged test setup (`SetPlayerClass`, as the class table), the party's classes put back after; so do
    the later paths of Q-D13's two endings (63's Sacrifice one, 69's vacant throne: two Trolls, D-74 3), each Troll
-   logged just before its `SetPlayerClass` in D-77's fixed form (`devdocs/xeen/reviews/D77_DECISION.md` Q2:
+   logged just before its `SetPlayerClass` in D-77's fixed form (`docs/xeen/reviews/D77_DECISION.md` Q2:
    `CLASSES test setup later-member Q-D13: member N <before> -> Troll by SetPlayerClass, standing for a Troll
    recruited after <the ending> (D-74 3)`). These are test setups, not CONVENTIONs: each later path is first played
    with nobody eligible, only the class changes, and the unpaid result is asserted.
@@ -56,7 +56,7 @@ eligible later, unpaid.
    says its nobody-left line). Round 2 has nobody eligible: the promote is not offered (or says that line). The party's
    own classes are put back. Map hooks (the coven's cauldron, the oath plaque, the horned throne) are played by their
    click and question.
-6. **The party can act (D-82, `devdocs/xeen/reviews/D82_DECISION.md` point 5):** the main runner checks every segment
+6. **The party can act (D-82, `docs/xeen/reviews/D82_DECISION.md` point 5):** the main runner checks every segment
    before its last save (no member Dead, Eradicated, Petrified, Paralyzed or Unconscious; `PARTY NN end` in the
    report), and each hand-in and class table asserts the same just before it (`PARTY NN before <hand-in>`): their
    results read every member's experience or class. A member who is down is cured at the first temple on the route
@@ -71,7 +71,7 @@ segments load its earlier ones.
 
 **State (2026-11-30 15:37, xeen-fb8-promo):** build-xeen 14:20:33, `--start` from the main run's checkpoints of
 15:02-15:15. Normal 41 of 41, `--reload` 41 of 41 (15:47, 1,442 reloads, no member down). 21, 25, 35, 37, 89 and 95 had their steps updated for the
-maps' 11-26/27 rebuilds (devdocs/xeen/reviews/PLAYER_FEEDBACK_20261130.md, "Promotions").
+maps' 11-26/27 rebuilds (docs/xeen/reviews/PLAYER_FEEDBACK_20261130.md, "Promotions").
 
 **State (2026-11-21 21:20, A3-promo session 7):** binary build-xeen of merge point 37 (18:35:58); fresh starts copied
 by `--start` from the main chain's checkpoints of A3 session 33 (merge point 37, 20:08-20:39), on the maps rebuilt since
@@ -173,7 +173,7 @@ states, Q-D23 at Morbius).
 - **Fixed (A5, 13:05): Q-D14:** D3's guild gate (event 124) asks "Enter?" and Yes enters DD-19; 95 and 97 play it.
 - **Fixed (A3-side, 13:00): Q-D13 texts:** the troll holes move the party at once with a status line (D-72; 63 and 69
   assert it); after the tribute, "Sacrifice one" says "You paid. Go where you like." (63 asserts it).
-- **CONVENTION lines** (D-68; prerequisites by D-75, `devdocs/xeen/reviews/D75_DECISION.md`, branch chains only): two
+- **CONVENTION lines** (D-68; prerequisites by D-75, `docs/xeen/reviews/D75_DECISION.md`, branch chains only): two
   `CONVENTION prerequisite` lines in the fixed form, each played closed first, asserted clear at its segment's start,
   one bit set, and checked by `run.py` (the named test exists and asserts the bit): m20.started (111400) in 25 (block
   C is on Cloudside after Q-C4; proven by `tests/playthrough/xeen/57_lost_souls.yml`) and q-c15.done (112302) in 51

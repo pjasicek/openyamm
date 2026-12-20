@@ -1,7 +1,7 @@
 # MM9 Dragon King (`mm9_dragonking`) LOD0 reduction: kept (no useful gain), 2026-11-05
 
 Ledger row 35 of "MM9 reduction" in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md) (prio 3 unique boss; user 2026-11-05 "do all").
-Brief: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and the documents it names.
+Brief: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and the documents it names.
 Lease `mm9reduce:dragonking` (released); the creature's `mm9:dragonking` lease was free and the creature project was only read.
 Source: the installed `assets_source/worlds/mm9/models/mm9_dragonking.glb` (sha256 87f447240d7a), copied to `before/`.
 **Nothing exported or installed; the installed model stays as it is. No Meshy credits.**

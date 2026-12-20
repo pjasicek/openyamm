@@ -8,7 +8,7 @@ The scene (faces in their load pose, static lights, sector ambient) comes from t
 (the game moves their lightmap with them). `--extra-lights <json>` adds bake-only point or spot lights (a converter's lights
 over the runtime's four-per-point cap, MM9's directional lights); the profile's `emitters` make sky faces and outward window panes area lights
 (a separate pair of passes, scaled by `sky_scale`). Translucent faces (the scene's `translucency`,
-devdocs/INDOOR_TRANSLUCENT_FACES.md) scatter their alpha of the light and let the rest through. Output in <dir>: `<map>.lighting` (format: devdocs/
+docs/INDOOR_TRANSLUCENT_FACES.md) scatter their alpha of the light and let the rest through. Output in <dir>: `<map>.lighting` (format: docs/
 INDOOR_BAKED_LIGHTING.md), its recipe `<map>.bake.json`, report.json and the raw passes (*.npy). Nothing is installed:
 copy the lighting/recipe pair beside the map (or, for a review root, install it with its own tool).
 
@@ -194,7 +194,7 @@ def build_charts(scene, profile, emitters):
     (charts, page dimensions)."""
     receivers = []
     # Faces drawn without their lightmap (an open-air map's terrain: blended materials under the daylight,
-    # devdocs/INDOOR_OPEN_SKY.md "Terrain") take no chart; the scene's terrain `exclude_faces` (kept_faces) do.
+    # docs/INDOOR_OPEN_SKY.md "Terrain") take no chart; the scene's terrain `exclude_faces` (kept_faces) do.
     skipped = {texture.lower() for texture in profile.get('skip_textures', [])}
     kept = set(profile.get('keep_faces', []))
     for face in scene['faces']:
@@ -425,7 +425,7 @@ def bake_passes(scene, charts, dimensions, profile, texture_paths, out, lights, 
             bsdf.inputs['Roughness'].default_value = 1
             bsdf.inputs['Specular IOR Level'].default_value = 0
             if translucency is not None:
-                # A translucent face (devdocs/INDOOR_TRANSLUCENT_FACES.md) as the runtime blends it: its tinted
+                # A translucent face (docs/INDOOR_TRANSLUCENT_FACES.md) as the runtime blends it: its tinted
                 # colour scatters alpha of the light (alpha = opacity x the texture's mean alpha) and the rest passes
                 # straight through, so a pane between two rooms lets light (and shadow rays) through. The diffuse
                 # bake divides by the diffuse weight, so the pane's own lightmap is the light arriving at it.
@@ -557,7 +557,7 @@ def rendered_stats(raws, colours, masks, caps, scale, weights):
 
 def exposure_scale(raws, colours, masks, caps, weights, profile):
     """The profile's `rendered_limit` ({mean, clip}): the largest factor (at most 1) on all of the bake's light that
-    keeps the rendered mean luma and the clipped share within it (devdocs/INDOOR_BAKED_LIGHTING.md, "Rendered limit")."""
+    keeps the rendered mean luma and the clipped share within it (docs/INDOOR_BAKED_LIGHTING.md, "Rendered limit")."""
     limit = profile.get('rendered_limit')
     if not limit:
         return 1.0
@@ -727,7 +727,7 @@ def main():
                         help='Reuse the saved Cycles passes in --output; only the scales of the profile change')
     parser.add_argument('--layout-only', action='store_true',
                         help='chart and pack the faces only: flat grey pages, no render (the base of a lightmap '
-                             'transfer, which fills nearly every texel; devdocs/mm9_rework/MM9_LIGHTMAP_TRANSFER.md)')
+                             'transfer, which fills nearly every texel; docs/mm9_rework/MM9_LIGHTMAP_TRANSFER.md)')
     parser.add_argument('--skip-textures', default='',
                         help='comma-separated textures whose faces take no chart (terrain drawn without lightmaps)')
     parser.add_argument('--keep-faces', default='',

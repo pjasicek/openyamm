@@ -8,7 +8,7 @@ MM9 and the other worlds' books never there. A book copies the same spell's MM8 
 object), takes its random-treasure weights, and the shop tier of the spell's MM6 book (the tiers MM9's spellbook shops
 admitted before, generate_mm9_vendors.py). Ids are 10900 + spell id (10901-10999, the top of MM9's item range).
 
-The Arcane school's books (spells 133-143, devdocs/plans/ARCANE_IMPLEMENTATION.md phase 5) take the eleven ids
+The Arcane school's books (spells 133-143, docs/plans/ARCANE_IMPLEMENTATION.md phase 5) take the eleven ids
 below them, 10889-10899, and copy the engine's MM8 (2202-2212) and MM6 (2224-2234) Arcane books the same way.
 Since 2026-12-08 those carry the weights of their Dark counterparts, so MM9's Arcane books drop as its Dark
 books do.

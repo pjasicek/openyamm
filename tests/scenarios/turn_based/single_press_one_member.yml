@@ -6,7 +6,7 @@ tags: [turn_based, regression]
 steps:
   - note:
       text: >-
-        TB-1 in devdocs/TURN_BASED_COMBAT_AUDIT.md. Attack and Quick Cast repeat while held every 0.14 s in real
+        TB-1 in docs/TURN_BASED_COMBAT_AUDIT.md. Attack and Quick Cast repeat while held every 0.14 s in real
         time (GameplayActionController::HeldActionRepeatDebounceSeconds), and a melee swing leaves nothing in flight,
         so the next member is ready in the same frame: a press held a little longer swung for two members. In
         turn-based mode both act on the press, and a held key repeats only after the 0.5 s first-repeat

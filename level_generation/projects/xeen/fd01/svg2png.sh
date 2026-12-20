@@ -1,9 +1,9 @@
 #!/bin/bash
-# Usage: svg2png.sh <key> ...  (A8 session 16, a copy of a8_s13/svg2png.sh). devdocs/xeen/mockups/act6_graphs/<key>.svg
+# Usage: svg2png.sh <key> ...  (A8 session 16, a copy of a8_s13/svg2png.sh). docs/xeen/mockups/act6_graphs/<key>.svg
 # -> output/studio_cal/fd01/png/<key>.png (headless Chrome, own profile).
 set -e
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"
-SVGDIR=${SVGDIR:-$ROOT/devdocs/xeen/mockups/act6_graphs}
+SVGDIR=${SVGDIR:-$ROOT/docs/xeen/mockups/act6_graphs}
 prof=$ROOT/output/studio_cal/fd01/chrome_${PROFILE:-lead}
 mkdir -p "$prof" $ROOT/output/studio_cal/fd01/png
 for k in "$@"; do

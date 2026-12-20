@@ -1,7 +1,7 @@
 #!/bin/bash
 # DD-05: generate, fmt, validate, build, install into the scratch root, audit. cycle.sh [L4]
 R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; X=$R/output/studio_cal/dd05
-LV=${1:-L4}; L=$R/devdocs/xeen/briefs/dd05/$LV; ROOT=${ROOT:-$X/root_s9}
+LV=${1:-L4}; L=$R/docs/xeen/briefs/dd05/$LV; ROOT=${ROOT:-$X/root_s9}
 cd $R
 python3 level_generation/projects/xeen/dd05/gen.py $LV || exit 1
 $O fmt $L >/dev/null

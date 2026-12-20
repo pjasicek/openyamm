@@ -29,7 +29,7 @@ from bake_assets import (bake_texture_paths, dependency_file, dependency_name, l
                          texture_logical_scale)
 import land_shade
 
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file
 
 
@@ -438,7 +438,7 @@ def main():
     descriptors = list(csv.DictReader(table.open(), delimiter='\t'))
     entries = []
     heights = native['height_map']
-    # The terrain's samples per side: 128, or an ODM v2 map's side (util/map_export.py).
+    # The terrain's samples per side: 128, or an ODM v2 map's side (tools/mm_export/map_export.py).
     terrain_side = native.get('terrain_side', 128)
     terrain_half = terrain_side // 2
     terrain_last = terrain_side - 1

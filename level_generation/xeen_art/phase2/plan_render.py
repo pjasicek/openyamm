@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MU-3 plan drawings and MU-4 blockout views for an outdoor Xeen map, from its studio brief (A6, phase 2).
 
-    plan_render.py x5        # reads devdocs/xeen/briefs/x5/L1/{plan,sketch,project}.yml
+    plan_render.py x5        # reads docs/xeen/briefs/x5/L1/{plan,sketch,project}.yml
 
 Writes into phase2/<key>/:
   colour.png               the land the plan implies (bands, points, ridges, cliffs, water), for the drawings only;
@@ -57,7 +57,7 @@ TREES = {  # space: (trees per cell, colour)
 
 
 def load(key):
-    base = ROOT / 'devdocs/xeen/briefs' / key / 'L1'
+    base = ROOT / 'docs/xeen/briefs' / key / 'L1'
     read = lambda name: yaml.safe_load((base / name).read_text())
     return read('plan.yml'), read('sketch.yml'), read('project.yml')
 

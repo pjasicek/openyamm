@@ -23,7 +23,7 @@
 #                 or bosses.
 #   sets_qbit     the QBit a row's death sets (lane S's numbers: fixtures, the First Griffin, the Islandback).
 #   behavior      the family's or row's actor script (worlds/kore/behaviors/<name>.lua; abilities.md describes each).
-#   tactics       the row's behaviors.yml tactics (devdocs/ACTOR_SCRIPTING_INVESTIGATION.md "Tactics").
+#   tactics       the row's behaviors.yml tactics (docs/ACTOR_SCRIPTING_INVESTIGATION.md "Tactics").
 #   body          the reused 3D body: `from` world, `glb`, the `descriptor` actors.yml binds it under today, `scale_x`
 #                 (times that binding's scale) and `work`: reskin (new textures only), attach (plus rigid parts on
 #                 existing bones), clip (plus new animation clips), rig (bones or skinning change), mesh (a new mesh
@@ -1569,7 +1569,7 @@ factions:
   fixtures: [sensor_posts, hung, breakables]
 
 # Relations in the engine's format (worlds/kore/relations.yml, schema openyamm.monsterRelations.v1;
-# devdocs/ENERGY_SHIELDS_AND_RELATIONS.md). Faction ids get the `kore_` prefix when written. No `to: any` rule: in
+# docs/ENERGY_SHIELDS_AND_RELATIONS.md). Faction ids get the `kore_` prefix when written. No `to: any` rule: in
 # game/tables/MonsterRelationAddOns.cpp `any` includes the rule's own faction, which would set a side on itself.
 # QBits are lane S's (systems/REVIEW.md C-j): 121060 the year turned, 121062 seeds carried.
 relations:

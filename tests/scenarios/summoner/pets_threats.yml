@@ -1,4 +1,4 @@
-# Whom a Summoner's pets fight (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: behaviour"), outdoors under Standard
+# Whom a Summoner's pets fight (docs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: behaviour"), outdoors under Standard
 # with a Grandmaster's Beast and Fiend. Idle monsters ahead of the party are left alone; a chaser in sight is fought; the
 # Beast takes the monster in melee with the summoner; an archer shooting from 1200 ahead is within Defend's 1536 (since
 # 2026-12-12), so the Beast runs at it and the Fiend shoots; an archer beyond the Fiend's range is no one's (the Fiend

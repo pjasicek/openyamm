@@ -103,7 +103,7 @@ def reflector_pieces():
     whose No changed nothing), then with m37.air set lights the column."""
     sys.path.insert(0, os.path.join(ROOT, 'tools/xeen'))
     import kit_pieces as KP
-    folder = os.path.join(ROOT, 'devdocs/xeen/briefs/x6/L4')
+    folder = os.path.join(ROOT, 'docs/xeen/briefs/x6/L4')
     beds = yaml.safe_load(open(os.path.join(ROOT, 'level_generation/projects/xeen/common/beds/x6.yml')))['sounds']
     key = KP.reflector_sound_key(folder, [b['id'] for b in beds] + ['sound:sandfalls'])
     return KP.reflector('air', (26.4, 26.4), folder, hook_lua('m37.reflector_air'), key,
@@ -131,7 +131,7 @@ SEALED = 'The way in is sealed. (Not open yet.)'
 
 
 def sound(name):
-    """AU's sound (devdocs/xeen/AUDIO.md), played where the party stands."""
+    """AU's sound (docs/xeen/AUDIO.md), played where the party stands."""
     return 'evt.PlaySoundName(%s)' % lua_str(name)
 
 

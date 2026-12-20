@@ -1,7 +1,7 @@
 # Xeen playthrough, segment 37: Darzog's door (X3, X2, XD-12), the end of Act II. East along X3's road and over its
 # edge into Rivercity; Medin's boat (free since Q-C13, segment 17) rows the party to the island; Darzog's door opens to
 # the Skeleton Key (m13.darzog_door); a look inside the gate hall and out again by the tower door.
-# Routes: devdocs/xeen/briefs/x3/L4/playtest.yml (the east edge), x2/L4/playtest.yml (Medin's boat, Darzog's door).
+# Routes: docs/xeen/briefs/x3/L4/playtest.yml (the east edge), x2/L4/playtest.yml (Medin's boat, Darzog's door).
 # Quest logic: source/quests/m13.yml.
 #   python3 tests/playthrough/xeen/run.py 37
 id: xeen.playthrough.37_darzogs_door

@@ -2,7 +2,7 @@
 
 MM9 `MONSTERS.txt` row 245 "Old Hag" (`hag.abc`, skin `hag.dtx`, IsMonster 0, Scale 1). One DAT object: `OldHag` in Guberland
 (script `NPC132.scr`, Hjordisa the Hag: `OnDamage` -> `die`, `OnUse` -> `DoRude 132`; it plays no other animation). Built as a
-shared-mesh variant (`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`): the approved Yrsa body, rig, weights and clips
+shared-mesh variant (`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`): the approved Yrsa body, rig, weights and clips
 (`../mm9_yrsa_claude/`, read only), with the Hag's two geometry differences and her own paint. Own GLB `mm9_hag.glb`.
 
 ## What differs from Yrsa in MM9 (measured)

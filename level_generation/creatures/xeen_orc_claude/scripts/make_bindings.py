@@ -42,7 +42,7 @@ for desc, skin, scale, ref, att, caster in ROWS:
     if att:
         e['attachments'] = [dict(ATT[a]) for a in att]
     out.append(e)
-head = ('# Xeen orc family on the new orc (xeen_orc_claude, N2 of devdocs/xeen/MODEL_REMAKE_PLAN.md): one body, nine skins\n'
+head = ('# Xeen orc family on the new orc (xeen_orc_claude, N2 of docs/xeen/MODEL_REMAKE_PLAN.md): one body, nine skins\n'
         '# (regions: leotard, helmet, skin, gloves), attachments per row (spear, sword, staff, round shield, skull helm).\n'
         '# Merge with: python3 level_generation/creatures/xeen_tiers_claude/bind.py integration/actors.yml\n')
 (ROOT / 'integration' / 'actors.yml').write_text(head + yaml.dump({'actors': out}, sort_keys=False, width=120))

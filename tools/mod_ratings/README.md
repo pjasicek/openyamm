@@ -2,10 +2,10 @@
 
 **Not deployed.** It ran on the lobby VM for a few hours on 2026-12-20 and was removed the same day (service, Caddy,
 iptables rule): the registry shows likes and downloads instead, VCMI style, with no voting in the game
-([MOD_REGISTRY.md](../../devdocs/plans/MOD_REGISTRY.md) section 5). The source and its tests are kept in case
+([MOD_REGISTRY.md](../../docs/plans/MOD_REGISTRY.md) section 5). The source and its tests are kept in case
 in-game ratings are wanted later. The rest of this page describes it as it was.
 
-The server side of package RG4 of the mod registry ([MOD_REGISTRY.md](../../devdocs/plans/MOD_REGISTRY.md),
+The server side of package RG4 of the mod registry ([MOD_REGISTRY.md](../../docs/plans/MOD_REGISTRY.md),
 Decisions "Ratings" and "Ratings host"). Players rate an installed mod 1 to 5 stars from the game; the registry
 website and the game's Browse tab read the averages. It runs on the lobby VM `oylobby.jasicek.net` beside the co-op
 lobby (`openyamm-lobby`, which it does not touch), see [Two machines](../coop_two_machines/README.md).

@@ -1,4 +1,4 @@
-# The Summoning spells in a Standard solo run (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): the hero's
+# The Summoning spells in a Standard solo run (docs/plans/summoner_implementation/PHASE3_SPELLS.md): the hero's
 # Spirit Link moves a share of a blow to its Beast; Ward Ally wraps it; Swap trades the hero's place with the Beast's;
 # Bulwark taunts a soldier; Conjure Swarm's minions go after their time.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/spells_standard_solo.yml --scenario-no-color

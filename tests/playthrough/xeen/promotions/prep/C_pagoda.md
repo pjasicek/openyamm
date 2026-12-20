@@ -2,8 +2,8 @@
 
 Segment `21_kaiwu_pagoda.yml`. Start: `checkpoints/00_main_33.oysav` (main 33: X5's east pocket at (6915, -9472)
 after the Cave of Illusion; the party Cavalier Crusader Wizard Hunter, no Monk). Quest logic:
-`assets_dev/worlds/xeen/source/quests/q-c4.yml`; map: `devdocs/xeen/briefs/xd22/L4/` (playtest.yml, playtest_exit.yml,
-ids.lock.yml, NOTES.md, diagram.txt); X5: `devdocs/xeen/briefs/x5/L4/` (ids.lock.yml, NOTES.md, playtest.yml).
+`assets_dev/worlds/xeen/source/quests/q-c4.yml`; map: `docs/xeen/briefs/xd22/L4/` (playtest.yml, playtest_exit.yml,
+ids.lock.yml, NOTES.md, diagram.txt); X5: `docs/xeen/briefs/x5/L4/` (ids.lock.yml, NOTES.md, playtest.yml).
 
 ## X5
 

@@ -4,7 +4,7 @@ OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the reposi
 cd "$OYR"
 ASSETS=${ASSETS:-output/studio_cal/d7/root/assets_dev}
 OY=openyamm-studio/build-xeen/oymap
-$OY audit devdocs/xeen/briefs/d7/L4 --world xeen --assets $ASSETS --reach --solve --dressing --lights --doors --textures > output/studio_cal/d7/audit.txt 2>&1
+$OY audit docs/xeen/briefs/d7/L4 --world xeen --assets $ASSETS --reach --solve --dressing --lights --doors --textures > output/studio_cal/d7/audit.txt 2>&1
 echo "project audit exit $? errors $(grep -c '^error' output/studio_cal/d7/audit.txt) warnings $(grep -c '^warning' output/studio_cal/d7/audit.txt)"
 $OY audit xeen_d7.blv --world xeen --assets $ASSETS > output/studio_cal/d7/audit_root.txt 2>&1
 echo "installed audit exit $? errors $(grep -c '^error' output/studio_cal/d7/audit_root.txt) warnings $(grep -c '^warning' output/studio_cal/d7/audit_root.txt)"

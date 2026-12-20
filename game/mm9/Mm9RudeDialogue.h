@@ -82,7 +82,7 @@ struct Mm9RudeSkillTrainerTopic
     uint32_t requiredGold = 0;
 };
 
-// An MM9 promotion quest's standing topic (devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And Classes"): once the
+// An MM9 promotion quest's standing topic (docs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And Classes"): once the
 // party holds the quest's done key, the promoter's first page offers to promote the members eligible now, without the
 // quest's experience or gold.
 struct Mm9PromotionService
@@ -135,7 +135,7 @@ public:
     // dialogue/promotions.yml, after the dialogue rows: the promoters' standing topics, rows MM9's dialogue lacks
     // (added_rows) and the required keys waived so that every promotion quest is offered without the one before it.
     bool loadPromotionsText(const std::string &sourceName, const std::string &text);
-    // dialogue/lost_items.yml (devdocs/mm9_rework/PLACED_ITEMS_PLAN.md section 4): the keepers whose first page offers
+    // dialogue/lost_items.yml (docs/mm9_rework/PLACED_ITEMS_PLAN.md section 4): the keepers whose first page offers
     // to give back a lost item (Hjordisa the Hag) and the items they give back.
     bool loadLostItemsText(const std::string &sourceName, const std::string &text);
     // dialogue/racial_trainers.yml: the racial abilities and the NPCs that teach them (MM9 has no such trainers).

@@ -1,6 +1,6 @@
 # Party spell numbers of the Standard ruleset per spell and mastery, pinned when they moved from code into
 # spells.txt (MAW phase 2, 2026-10-23). Where the old code and spells.txt disagreed the user chose spells.txt
-# (MMMerge Spells2), so 19 spells differ from the earlier code; see devdocs/maw/HANDOFF.md section 6.
+# (MMMerge Spells2), so 19 spells differ from the earlier code; see docs/maw/HANDOFF.md section 6.
 spell_id	mastery	required_mastery	mana	recovery_ticks	damage_base	dice_min	dice_max	projectiles
 1	Normal	Normal	1	60	0	1	1	1
 1	Expert	Normal	1	60	0	1	1	1

@@ -1,4 +1,4 @@
-# The installed forelegs in the engine (devdocs/solo_action/DRAGON.md "Built in the engine"): a MAW solo run whose
+# The installed forelegs in the engine (docs/solo_action/DRAGON.md "Built in the engine"): a MAW solo run whose
 # party becomes one dragon, held poses, then a live fight (real Attack presses) and a live breath at range.
 # cd /home/pjasicek/github/OpenYAMM && SDL_AUDIODRIVER=dummy ./tools/run_game.sh --isolated claws_engine_oute3 \
 #   --world mm6 --map oute3.odm --ruleset maw:solo --set video.resolution=1600x900 --set video.window_mode=windowed \

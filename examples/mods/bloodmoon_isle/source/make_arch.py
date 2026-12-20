@@ -1,7 +1,7 @@
 """The ruined arch over the shrine road, a walkable decoration: two stone pillars on a low threshold slab, the west one
 whole under what is left of the lintel, the east one broken, and the fallen piece of the lintel beside it. Its own
 collision mesh (the objects named collision_*) lets the party walk through the opening and up onto the slab, while
-the pillars and the fallen stone stop it (devdocs/modding/TEXTURES_AND_PROPS.md, "Walkable decorations").
+the pillars and the fallen stone stop it (docs/modding/TEXTURES_AND_PROPS.md, "Walkable decorations").
 
 Modelled from nothing in Blender, headless, in the stones of the House of the Blood Moon: the game's MM7 dungeon wall
 `twb2` and floor slab `tfb05` (their x4 masters in assets_source/worlds/mm7/textures_x4/).

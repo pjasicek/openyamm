@@ -45,7 +45,7 @@ std::unique_ptr<ModRegistryFetcher> createNetworkModRegistryFetcher();
 // A local copy of the registry for tests: https://<host>/<path> is read from <folder>/<host>/<path>.
 std::unique_ptr<ModRegistryFetcher> createFolderModRegistryFetcher(const std::filesystem::path &folder);
 
-// The Browse tab's side of the mod registry (devdocs/plans/MOD_REGISTRY.md): it fetches the index only when asked,
+// The Browse tab's side of the mod registry (docs/plans/MOD_REGISTRY.md): it fetches the index only when asked,
 // refuses an index whose signature does not verify with the registry's key, keeps the last verified one in the cache
 // folder (verified again when it is read), fetches the pictures, and installs a release: the ZIP is downloaded from
 // its signed addresses into a temporary file, its size and SHA-256 are checked against the index, and only then does

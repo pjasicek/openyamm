@@ -49,14 +49,14 @@ ADDED_SKILLS = {
     "DisarmTrap": "Stealing",
     "BodyBuilding": "Regeneration",
     "IdentifyItem": "Alchemy",
-    # The tenth school (devdocs/plans/ARCANE_IMPLEMENTATION.md phase 5, study section 9): MM9's elemental magic
+    # The tenth school (docs/plans/ARCANE_IMPLEMENTATION.md phase 5, study section 9): MM9's elemental magic
     # trainers teach Arcane Magic too, Expert and Master (Peterk Olin, Bryan Hrutssen) and Grandmaster (Gudlaug
     # Eitrissen).
     "Elemental": "ArcaneMagic",
 }
 # Every MM6-MM8 skill MMerge's teachers train to Expert, Master and Grandmaster (assets_dev/engine/data_tables/
 # teacher_topics.txt skill ids 0-38) plus Throwing and ArcaneMagic. The MM9 world trains each of them at each mastery, except the
-# reviewed exceptions below, which need new MM9 trainer NPCs (devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Skills And
+# reviewed exceptions below, which need new MM9 trainer NPCs (docs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Skills And
 # Mastery").
 TRAINABLE_SKILLS = (
     "Staff", "Sword", "Dagger", "Axe", "Spear", "Bow", "Mace", "Blaster", "Shield",

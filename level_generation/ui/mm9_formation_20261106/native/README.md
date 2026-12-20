@@ -1,7 +1,7 @@
 # MM9 formation builder: native captures (2026-11-06)
 
 Engine-native screenshots of the [accepted design](../README.md), as built in phase 10 of
-`devdocs/mm9/MM9_HIRELINGS_PLAN.md`. Five-member party (`obsidian_curved_portraits_20260929/native/fixtures/
+`docs/mm9/MM9_HIRELINGS_PLAN.md`. Five-member party (`obsidian_curved_portraits_20260929/native/fixtures/
 five.oysav`) in Sturmford City (`assets_dev`), with Forad Darre, Edina A'Mor and Hrolf Spearmaster added by the debug
 console's `hireling add`. The builder is opened by a click on the button under the minimap.
 

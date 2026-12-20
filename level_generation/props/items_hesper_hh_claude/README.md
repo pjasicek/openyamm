@@ -6,7 +6,7 @@ Review: `output/hesper_hive/GI/review/index.html`.
 
 The Hesper hive's item icons without a ground model (13 implants `hh_implant_*`, 23 Kreegan loot items `hh_kl_*`)
 as 3D models lying on the ground, so no Hesper item draws the missing-model placeholder
-([behaviour](../../../devdocs/GROUND_ITEMS_3D_BEHAVIOUR.md) §2). Lane record:
+([behaviour](../../../docs/GROUND_ITEMS_3D_BEHAVIOUR.md) §2). Lane record:
 `level_generation/projects/hesper_hive/lanes/GI.md`.
 
 ## Route

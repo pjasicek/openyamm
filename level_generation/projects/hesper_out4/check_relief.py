@@ -26,7 +26,7 @@ from scipy import ndimage
 
 PROJECT = Path(__file__).resolve().parent
 ROOT = PROJECT.parents[2]
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 
 odm = Path(sys.argv[1]) if len(sys.argv) > 1 else PROJECT / 'runtime/worlds/hesper/maps/hes_out4.odm'

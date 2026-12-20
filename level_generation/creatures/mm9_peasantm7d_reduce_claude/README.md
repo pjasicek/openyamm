@@ -11,8 +11,8 @@ bones 0, flat 0.00, texture quality, see-through per zone, LOD heights 1.8052 m 
 Candidate `export/mm9_peasantm7d.glb` = `export/mm9_peasantm7d_c60.glb` (sha256 e70afcb7e42c); the b60 export is deleted. The b sections
 below stay as the record; the build adds `FOOT=0.10 FOOT_RING=1` to make_sets and uses SETS=c, label c, `mp_c_r60`.
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
 set, face exact), ledger row 61 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantm7d` (owner
 peasantm7d-reduce-20261105); the creature's own `mm9:peasantm7d` lease (and `mm9:peasantm7`) was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantm7d.glb` (sha256 07e75223bfe1, identical to `../mm9_peasantm7d_claude/export/mm9_pm7d.glb`),

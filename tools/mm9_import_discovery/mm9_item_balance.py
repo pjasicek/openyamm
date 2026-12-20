@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MM9 item balance profile v2 (devdocs/mm9_rework/BALANCE_PLAN.md section 3.4): MM9 equipment on MM6-MM8 scales.
+"""MM9 item balance profile v2 (docs/mm9_rework/BALANCE_PLAN.md section 3.4): MM9 equipment on MM6-MM8 scales.
 
 import_mm9_items.py keeps reading MM9's own numbers (MASTERITEMLIST.csv, mm9_item_effects.yml) and passes them through
 here, so the source stays MM9's and every change is a rule with a name the item row records.
@@ -17,7 +17,7 @@ its only ordinary equipment of treasure level 6, so it matches MM6-MM8's top pie
 - Belts, rings and amulets cost the MM6-MM8 median of their kind and tier.
 - Artifacts, relics and set pieces: weapons get a flat bonus up to an artifact average; armour value is capped per slot;
   regeneration is MM6-MM8's 1 HP/s; a few items are retuned to the MM7 effect budget (PER_ITEM_EFFECTS).
-- Random loot rolls from one pool of every world's items (devdocs/LOOT_POOL.md), so an MM9 item weighs what
+- Random loot rolls from one pool of every world's items (docs/LOOT_POOL.md), so an MM9 item weighs what
   an MM6-MM8 item of its family and tier weighs at each treasure level (random_items.txt; EngineReference.weights).
 - Prices are round like MM6-MM8's: multiples of 5 below 100, of 50 below 1,000, of 100 above (round_price).
 """

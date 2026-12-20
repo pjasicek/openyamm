@@ -69,9 +69,9 @@ describe('the world view and the mods in the controller (S6)', () =>
         let host!: Host;
         const handlers: Record<string, Handler> = {
             'host.projects': () => ({ projects: [
-                { key: 'devdocs/xeen/briefs/x1/L4', name: 'Vertigo Meadows', id: 'xeen_x1', kind: 'outdoor', world: 'mm7', root: 1 },
-                { key: 'devdocs/xeen/briefs/xd01/L4', name: 'Joe\'s Warehouse', id: 'xeen_xd01', kind: 'indoor', world: 'mm7', root: 1 },
-            ], roots: ['devdocs/map_studio/briefs', 'devdocs/xeen/briefs'] }),
+                { key: 'docs/xeen/briefs/x1/L4', name: 'Vertigo Meadows', id: 'xeen_x1', kind: 'outdoor', world: 'mm7', root: 1 },
+                { key: 'docs/xeen/briefs/xd01/L4', name: 'Joe\'s Warehouse', id: 'xeen_xd01', kind: 'indoor', world: 'mm7', root: 1 },
+            ], roots: ['docs/map_studio/briefs', 'docs/xeen/briefs'] }),
             'world.view': (params) => ({ worlds: [{ world: 'mm7', maps: [], links: [] }], skipped: [], echo: params }),
             'mod.list': () => ({ merged: [], named: [{ id: 'lofts', name: 'The lofts', version: '1.0', enabled: false, maps: 2, map_numbers: [9470], map_range: [9470, 9479] }] }),
             'mod.map_number': (params) =>
@@ -93,7 +93,7 @@ describe('the world view and the mods in the controller (S6)', () =>
 
         const world = await controller.worldView();
         expect(typeof world).toBe('object');
-        const keys = ['devdocs/xeen/briefs/x1/L4', 'devdocs/xeen/briefs/xd01/L4'];
+        const keys = ['docs/xeen/briefs/x1/L4', 'docs/xeen/briefs/xd01/L4'];
         expect(host.calls.find((call) => call.method === 'world.view')!.params).toEqual({ projects: keys });
 
         const mods = await controller.listMods();

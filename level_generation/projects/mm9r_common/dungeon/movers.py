@@ -3,7 +3,7 @@ Doors and movers: every DAT mover model (overrides.yml `models` rules with a gro
 mechanism. Motions: `dat` (MM9's own linear Door: MoveDir, MoveDist, Speed), `rise` (a rotating door leaf pair rises
 into the wall above its doorway), `sink` (a breakable plug drops under the floor in front of it), `nudge` (a
 rotating lever or switch moves `move_lt` instead of swinging), `slide` (a rotating door or panel slides `move_lt`),
-`rotate` (MM9's own swing, a rotating mover: devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, one mover per leaf; rotation.py). Rule keys: doorway (the
+`rotate` (MM9's own swing, a rotating mover: docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, one mover per leaf; rotation.py). Rule keys: doorway (the
 mover closes a portal), portal (its name), click (default true: a click event toggles the group), authored_open
 (a linear leaf: MM9 authors the leaves open and its open shuts them; a `rotate` leaf: MM9 authors it in its open
 pose, StartOpen, Drangheim Prison's Celldoor18; both are built shut and start open), start_open, locked_event (the
@@ -15,7 +15,7 @@ TriggerByObject: Thjorad Mine's falling torches, MM9's OnDamage on a WorldObject
 Locked, no object or script sends it a message, no map event; MM9's USE toggles it: Thronheim City's Secretdoor0, Thjorgard City's BembgateL/R). A mover's invisible faces become a second mechanism
 `<node>_INV` with the same motion, flagged invisible (one door id each; the group's events move both); its glass
 faces (overrides.yml `glass`) likewise a mechanism `<node>_GLASS<k>` per glass kind (rooms.Glass), whose faces the
-scene draws translucent (devdocs/INDOOR_TRANSLUCENT_FACES.md).
+scene draws translucent (docs/INDOOR_TRANSLUCENT_FACES.md).
 See ../DUNGEON_PLAYBOOK.md.
 """
 
@@ -114,7 +114,7 @@ def linear_mover(properties: dict, rule: dict, closes: bool = True) -> dict | No
 
 
 def spin_block(properties: dict, pivot_native, vector_native) -> dict | None:
-    """The scene `mover.spin` of an MM9 RotatingBrush (gears, saws, wheels; devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md
+    """The scene `mover.spin` of an MM9 RotatingBrush (gears, saws, wheels; docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md
     "Continuous spinners"): about its Pos, one turn per <Axis>AxisRevTime seconds about the axis whose time is set,
     ramping over <Axis>AxisSpinUpTime / SpinDownTime, StartOn. LithTech turns right-handed in its own frame, which the
     native frame mirrors, so <Axis>RotateForward 1 is a negative native turn about the mapped axis. None without a
@@ -171,7 +171,7 @@ def message_targets(source) -> set:
 
 def locks_itself(source, members: list) -> bool:
     """Whether a door group's own OpenTriggers lock it (`Lock` to a member or a member's DoubleDoorName, which passes
-    the lock on). MM9 refuses to close a locked door (StartClosing, devdocs/mm9_rework/MM9_DOOR_OPEN_RE.md §3), so such
+    the lock on). MM9 refuses to close a locked door (StartClosing, docs/mm9_rework/MM9_DOOR_OPEN_RE.md §3), so such
     a door never closes by its CloseWaitTime: it stays open until something unlocks and shuts it. Thousand Terrors'
     MiddleDoor4/5 lock themselves as they open and TrigSorcStatueOff3 unlocks and shuts them; with the auto-close the
     door shut and locked behind a party in the treasure room beyond, which had no other way out (2026-11-09)."""

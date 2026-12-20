@@ -11,7 +11,7 @@
 # castle again: Roxanne (Tiara: done, started cleared, the tiara taken, her Tiara's twin, 8,000 XP each; the Thief a
 # Rogue); her bedroom chest now opens. Outdoors the party is placed (PLAYBOOK §2); the castle and the den are walked.
 # Routes: tests/playthrough/xeen/13_castle_burlock.yml, 17_rivercity.yml, 21_court_again.yml;
-# devdocs/xeen/briefs/xd07/L4/playtest.yml (the bedroom), xd21/L4/playtest.yml, x4/L4/playtest.yml (the south edge).
+# docs/xeen/briefs/xd07/L4/playtest.yml (the bedroom), xd21/L4/playtest.yml, x4/L4/playtest.yml (the south edge).
 # Quest logic: source/quests/q-c3.yml, t1-e.yml. Prep: prep/q-c3.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-c3_
 id: xeen.side_quests.q-c3

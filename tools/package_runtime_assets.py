@@ -88,14 +88,14 @@ def outdoor_lighting_dependencies(path):
 
 def indoor_lighting_dependencies(path):
     """(asset path, FNV-1a 64 content hash) of each source an installed indoor (BLV) .lighting file was baked from,
-    after validating its layout (devdocs/INDOOR_BAKED_LIGHTING.md)."""
+    after validating its layout (docs/INDOOR_BAKED_LIGHTING.md)."""
     data = path.read_bytes()
     if len(data) < 64 or data[:8] != b"OYILIT1\0":
         raise ValueError(f"Invalid indoor lighting header: {path}")
     version, header_size = struct.unpack_from("<II", data, 8)
     (face_count, sector_count, page_count, dependency_count, page_offset, face_offset, sector_offset,
      dependency_offset, pixel_offset, file_size) = struct.unpack_from("<10I", data, 24)
-    # Version 2 pairs each lightmap page with its daylight page (devdocs/INDOOR_BAKED_LIGHTING.md); same sections.
+    # Version 2 pairs each lightmap page with its daylight page (docs/INDOOR_BAKED_LIGHTING.md); same sections.
     if version not in (1, 2) or header_size != 64:
         raise ValueError(f"Unsupported indoor lighting version: {path}")
     if (file_size != len(data) or page_offset != 64 or face_offset != page_offset + page_count * 16
@@ -326,7 +326,7 @@ def collect_entries(source, *, sprites=None, profile=None, dependencies=None, mo
 
 
 def collect_languages(languages_root, worlds):
-    """The language packs of assets_dev/languages (devdocs/LOCALIZATION.md): ({name in the engine package: source} of
+    """The language packs of assets_dev/languages (docs/LOCALIZATION.md): ({name in the engine package: source} of
     their text, always installed; {language id: {name in the language folder: source}} of their optional fonts, sounds
     and videos). The templates folder is the translators' and ships nowhere, and neither does the text of a world the
     release leaves out (text/mm9.po when a release ships no MM9)."""

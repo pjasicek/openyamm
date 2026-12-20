@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "d03.blv"
-# Castle Gloaming: a grey-violet floor mist on the deep levels (floors at -2376, -1992) (devdocs/MIST.md).
+# Castle Gloaming: a grey-violet floor mist on the deep levels (floors at -2376, -1992) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [146, 140, 160]

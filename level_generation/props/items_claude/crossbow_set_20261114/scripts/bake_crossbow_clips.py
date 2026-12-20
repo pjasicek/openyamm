@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bake the crossbow set into a first-person arms GLB (README.md, devdocs/solo_action/WEAPONS.md "Crossbow set").
+"""Bake the crossbow set into a first-person arms GLB (README.md, docs/solo_action/WEAPONS.md "Crossbow set").
 
     bake_crossbow_clips.py <in.glb> <in.textkeys.json> <out.glb> <out.textkeys.json>
 

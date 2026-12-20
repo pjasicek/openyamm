@@ -16,7 +16,7 @@ class Party;
 struct Character;
 struct InventoryItem;
 
-// The potion radial's slots (devdocs/maw/GAPS.md H.6, level_generation/ui/maw_potion_radial_20261025/): which items a
+// The potion radial's slots (docs/maw/GAPS.md H.6, level_generation/ui/maw_potion_radial_20261025/): which items a
 // slot may hold, and which carried item it uses.
 namespace QuickItemSlots
 {

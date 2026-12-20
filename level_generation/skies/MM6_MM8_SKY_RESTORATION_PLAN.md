@@ -22,7 +22,7 @@ scripted outdoor sky (`sky04`), and 64 distinct native sky images across the com
 - [Full inventory](audit/inventory.json): source hashes, dimensions, exact pixel duplicates, references,
   installed x2 hashes, map coverage and a provisional restoration queue.
 - [CSV](audit/inventory.csv) and [provisional installation paths](audit/install_plan.json).
-- [Rebuild script](audit/build_inventory.py): Python 3.10+ and Pillow, reuses `util/map_export.py`.
+- [Rebuild script](audit/build_inventory.py): Python 3.10+ and Pillow, reuses `tools/mm_export/map_export.py`.
   Run `python3 level_generation/skies/audit/build_inventory.py` with those dependencies available.
   It writes only the audit folder; it does not edit native assets, settings or maps.
 

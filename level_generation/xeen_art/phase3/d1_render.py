@@ -3,7 +3,7 @@
 
     d1_render.py          -> phase3/d1/{colour.png, plan_d1.svg, plan_d1.png, blockout_<view>.png, measure.json}
 
-Reads the brief devdocs/xeen/briefs/d1/L1/{plan,sketch,project}.yml. Reuses phase2/plan_render.py (the SVG plan) without
+Reads the brief docs/xeen/briefs/d1/L1/{plan,sketch,project}.yml. Reuses phase2/plan_render.py (the SVG plan) without
 editing it: its module folder is pointed at phase3 for the colour picture. The land, its colours and the blockout's
 amber sky are D1's own here. Nothing here is read by the game or the studio.
 """
@@ -27,7 +27,7 @@ pr.HERE = HERE            # svg_plan reads HERE/<key>/colour.png
 OUT = HERE / 'd1'
 RES = pr.RES
 N = pr.N
-BRIEF = pr.ROOT / 'devdocs/xeen/briefs/d1/L1'
+BRIEF = pr.ROOT / 'docs/xeen/briefs/d1/L1'
 
 BAND_BASE = {'band:rim_sea': 0, 'band:vale': 1080, 'band:rise': 1500, 'band:hills': 2300}
 GROUND = {   # sRGB per plan space: Darkside's desaturated greens, slate and dry grass (WORLD_DESIGN 4, MU-2 D1 row)

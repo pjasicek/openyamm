@@ -32,7 +32,7 @@ Q7: A · confidence high
 Why: A lone character keeps every kill: 20.35 M on Kore against a four-party member's 10.07 M (`combat/TOTALS.md`). B pays twice under MAW, whose `MawExperienceRules::eventExperience` multiplies by 5 over party size; C needs 24 % more kill experience in rooms K-9 emptied.
 
 Q8: C · confidence medium
-Why: Free rest is a place rule the rest screen shows every time; the gate and beacons are the Web's own furniture, and Hesper's beacons are already clickable (`hh_kreegfall.lua` event 25). Hesper strands too: its route camps eight hours before casting home after an Overseer's drain (`devdocs/hesper/HANDOFF.md`).
+Why: Free rest is a place rule the rest screen shows every time; the gate and beacons are the Web's own furniture, and Hesper's beacons are already clickable (`hh_kreegfall.lua` event 25). Hesper strands too: its route camps eight hours before casting home after an Overseer's drain (`docs/hesper/HANDOFF.md`).
 Condition: On both planets the box refuses where the ruleset refuses Town Portal (`MawMonsterRules::teleportBlockedNearEnemies`).
 
 Q9: A · confidence medium

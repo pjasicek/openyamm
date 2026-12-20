@@ -85,7 +85,7 @@ Brood Mother 2932 -> 1950, Elder Brood Mother 5812 -> 3900. Energy shields (Ward
 
 MAW ignores the table's HP and dice (only A/C-to-B HP ratios and attack 2 / attack 1 survive): HP and damage come from
 its expected character at the row's resolved level, and the level from the map's band
-(devdocs/maw/BALANCE_MODEL.md 6-7). Hesper's MAW balance file has no `maps`, so every Hesper map reads band {1, 1, 1}:
+(docs/maw/BALANCE_MODEL.md 6-7). Hesper's MAW balance file has no `maps`, so every Hesper map reads band {1, 1, 1}:
 its natives resolve to **level 5 in horizontal progression** and to about the party's own level in free progression,
 non-natives to about half their level. Hesper under MAW today is far easier than the Hive. Horizontal, MAW difficulty,
 5 members (`tools/maw_compare.py`, golden CSV): Land of the Giants natives L178-198 (HP 3.4k-4.5k), Colony Zod 204
@@ -158,12 +158,12 @@ family's top A-C tier unless given; a placed-only family's boss must give it).
 - MAW bosses: `bosses: {row: hp_x}` in Hesper's MAW balance file, written by build_world.py (`maw_balance_text`, a
   generated block after its marker line); `MawMapLevels::bossHealthMultiplier`, applied in
   `MawMonsterRules::resolveMonsterByRules` on the actor's first resolve (empty facts) to
-  `ActorRulesetFacts::bossHealthMultiplier`. Doc: devdocs/maw/MM9_SUPPORT.md "A world's placed bosses".
+  `ActorRulesetFacts::bossHealthMultiplier`. Doc: docs/maw/MM9_SUPPORT.md "A world's placed bosses".
 - Ward shields: `shield_fraction` in shields.yml (`MonsterShieldProfile::poolFraction`, `monsterShieldPool`,
   `regenerateMonsterShield(..., pool)`); `GameplayActorShields` keeps a per-actor pool from `ActorFacts::maxHp` (outdoor
   `MapActorState::maxHp`, indoor the bolster result's maxHp) and keeps the share when it changes. monsters.yml: High
   Pyre and Ossuary Tyrant 0.33; Gullet Maw, Hierarch, Conductor, Hive Queen 0.5 (build_world writes `shield` as that
-  share of the table HP). Doc: devdocs/ENERGY_SHIELDS_AND_RELATIONS.md.
+  share of the table HP). Doc: docs/ENERGY_SHIELDS_AND_RELATIONS.md.
 - Tests: tests/MawMonsterLevelTests.cpp "a world's MAW balance names its placed bosses' health multipliers",
   tests/EnergyShieldTests.cpp "a shield_fraction pool is a share of the actor's live maximum HP ...": pass in
   build-hesper (with 384 MAW/shield cases). Binary snapshot `output/hesper_hive/KB/bin_h86/openyamm`.

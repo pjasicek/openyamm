@@ -9,8 +9,8 @@
 # xeen_sleeper_earth: awake, 111762, the award Awakened the Earth Sleeper 414, 10,500 each); the return dais rises:
 # "Step onto the dais and return to the Skyroads?" Yes, back to D7's entrance:p3_return by the Earth Corner's Rest Stop.
 # Ends on D7. Water (P4) is the next segment.
-# Routes: devdocs/xeen/briefs/d7/L4/plan.yml (the east road), segment 89 (the corner's tip, mirrored),
-# devdocs/xeen/briefs/p3/L4/playtest.yml, playtest_test.yml, playtest_sleeper.yml. Quest logic: source/quests/m38.yml.
+# Routes: docs/xeen/briefs/d7/L4/plan.yml (the east road), segment 89 (the corner's tip, mirrored),
+# docs/xeen/briefs/p3/L4/playtest.yml, playtest_test.yml, playtest_sleeper.yml. Quest logic: source/quests/m38.yml.
 #   python3 tests/playthrough/xeen/run.py 91
 id: xeen.playthrough.91_earth_sleeper
 title: "Xeen playthrough 91: the east road, the Earth Corner, the test of Earth, the Earth Sleeper"

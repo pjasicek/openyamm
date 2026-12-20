@@ -24,7 +24,7 @@ from inspect_decoration_references import load_catalog, terrain_sample
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'level_generation/catalogues/outdoor_decorations'
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file
 
 BIOMES = {

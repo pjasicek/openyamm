@@ -28,7 +28,7 @@
 #include <utility>
 #include <vector>
 
-// Content mods, step 2 of devdocs/plans/MODDING_IMPLEMENTATION.md: which enabled format 2 mods are on together, the
+// Content mods, step 2 of docs/plans/MODDING_IMPLEMENTATION.md: which enabled format 2 mods are on together, the
 // numbers they own (the collision audit as regression cases), the references they may write, and a selection checked
 // under another ruleset before anything of the running game changes.
 namespace

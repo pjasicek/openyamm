@@ -36,10 +36,10 @@ Rules for glow, glass and see-through faces:
 - A surface class is not transparency. The class `glass` gives relief, reflection and a glow at night outdoors and
   always indoors; `glowing` glows always. Ice, wax and glass are `glass` only where light shines through them, and
   `glowing` only where they give light. On MM6, tinted glass came back from Codex as `glowing` and glowed by day
-  (`devdocs/SURFACE_MATERIALS_PLAN.md`, section 5).
+  (`docs/SURFACE_MATERIALS_PLAN.md`, section 5).
 - Indoors, seeing through a face is the map's choice (`translucent_faces`: opacity times the texture's alpha). A
   texture with a graded alpha laid as an ordinary face is a cut-out and its faint texels draw as speckles (Xeen,
-  `devdocs/INDOOR_TRANSLUCENT_FACES.md`). Outdoors a translucent structure has no opacity number: the texture's
+  `docs/INDOOR_TRANSLUCENT_FACES.md`). Outdoors a translucent structure has no opacity number: the texture's
   alpha is the opacity, so lane P's glasshouse pane needs a graded alpha. Agree with lanes D and P how each pane,
   veil and ice face is laid before painting its alpha.
 - Kore's materials have no class of their own, as Hesper's flesh and chitin had none (H-18). Start from: alloy
@@ -106,7 +106,7 @@ choice ("paint this tile for this ground") per map in `kore/art/terrain/INDEX.md
 
 The nine preset and theme names and the two flake looks `kr_petals` and `kr_leaves` are the **baseline**'s
 (`outdoor.yml`, `kore_data.py` `SKIES`); the texture names are proposals. An open room of a dungeon takes the sky
-its note in `dungeons.yml` names; a map or a room can name its preset (`devdocs/INDOOR_OPEN_SKY.md`).
+its note in `dungeons.yml` names; a map or a room can name its preset (`docs/INDOOR_OPEN_SKY.md`).
 
 | Name | Kind | Look (painting) | Used by |
 | --- | --- | --- | --- |

@@ -5,7 +5,7 @@ MM9 `PEASANTM1.abc` (the PeasantMale 45-joint skeleton) with its two skins. Ever
 56 Prisoner "Peasant Human2 MaleD A" (PEASANTM1B; no DAT placement found), 296 RailTest (PEASANTM1A, Princess.scr, a test
 row). Skins C and D belong to `PeasantM1d.abc` (sibling `mm9_peasantm1d_claude`). Built on Annud's route (`mm9_annud_claude`,
 same skeleton and clip library) in one pass: MM9 skeleton and MM9 clips, grafted five-finger hands, a separate head set,
-sharp textures from the start. Townsfolk batch, `devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`. Receipts and hashes:
+sharp textures from the start. Townsfolk batch, `docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`. Receipts and hashes:
 `creature_3d_progress.json`.
 
 | Item | Value |
@@ -176,4 +176,4 @@ User artistic acceptance: not recorded.
 **LOD0 reduced post-install on 2026-11-05 by `level_generation/creatures/mm9_peasantm1_reduce_claude/`** (ledger: `level_generation/creatures/REDUCTION_LEDGER.md`, "MM9 reduction"). A rebuild from this project must re-run that reduction, or it silently restores the heavier mesh. Rollback source: `level_generation/creatures/mm9_peasantm1_reduce_claude/before/`.
 
 
-**See-through linings added post-install on 2026-11-05 by `level_generation/creatures/mm9_peasantm1_lining_claude/`** (brief `devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md`; LOD0 6,236 -> 7,641, faces appended to the reduced mesh). A rebuild from this project must re-run the reduction and then the lining pass. Rollback source: `level_generation/creatures/mm9_peasantm1_lining_claude/before/`.
+**See-through linings added post-install on 2026-11-05 by `level_generation/creatures/mm9_peasantm1_lining_claude/`** (brief `docs/mm9_rework/overnight/LINING_BRIEF_20261105.md`; LOD0 6,236 -> 7,641, faces appended to the reduced mesh). A rebuild from this project must re-run the reduction and then the lining pass. Rollback source: `level_generation/creatures/mm9_peasantm1_lining_claude/before/`.

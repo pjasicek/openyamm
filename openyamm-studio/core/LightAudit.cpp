@@ -20,7 +20,7 @@ namespace OpenYAMM::Studio
 {
 namespace
 {
-// The numbers of the light checks, measured on the shipped MM6-MM8 dungeons (devdocs/xeen/formats/LIGHTS.md, the
+// The numbers of the light checks, measured on the shipped MM6-MM8 dungeons (docs/xeen/formats/LIGHTS.md, the
 // calibration in output/xeen_a1/lights_mm678.txt).
 namespace Limits
 {

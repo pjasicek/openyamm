@@ -1,4 +1,4 @@
-# The class bars under MAW, in a party (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a Barbarian's rage
+# The class bars under MAW, in a party (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a Barbarian's rage
 # and a Jarl's Runic Power fill as they land blows and take hits, drain once the fight is over, and keep their points
 # through a save; MAW's mana rules give neither spell points (as its Knights).
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_party_bars.yml --scenario-no-color

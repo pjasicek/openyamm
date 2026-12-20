@@ -1,5 +1,5 @@
-# World of Xeen: a new MM6-MM8-style world on the story of Might and Magic IV and V (devdocs/xeen/README.md).
-# Owner: the orchestrator (devdocs/xeen/ROADMAP.md section 3). A1 adds the tableContributions entries as the engine
+# World of Xeen: a new MM6-MM8-style world on the story of Might and Magic IV and V (docs/xeen/README.md).
+# Owner: the orchestrator (docs/xeen/ROADMAP.md section 3). A1 adds the tableContributions entries as the engine
 # learns to read them; every other change goes through the orchestrator.
 # Decisions of 2026-11-20 (the user): Darkside interleaved from about level 14; MM6-MM8 Fly, refused on the sky maps
 # and planes; NPC portraits generated new with Xeen's sprites as references only.
@@ -34,7 +34,7 @@ openAirMaps:
   - xeen_p4.blv
   - xeen_p5.blv
 idRanges:
-  # Checked free on 2026-11-20 against the engine tables and MM9 (devdocs/xeen/ROADMAP.md section 4).
+  # Checked free on 2026-11-20 against the engine tables and MM9 (docs/xeen/ROADMAP.md section 4).
   qbits:
     begin: 110000
     end: 119999
@@ -94,9 +94,9 @@ idRanges:
     begin: 6
     end: 7
 
-# A1 (devdocs/xeen/lanes/TABLES.md): the tables the world adds rows to, written by tools/xeen/build_world.py.
+# A1 (docs/xeen/lanes/TABLES.md): the tables the world adds rows to, written by tools/xeen/build_world.py.
 # Monsters wider than 60 meet the level indoors, and plan their routes, at radius 60: the original engine let a body
-# through any doorway its centre fitted, and its dungeons have 128-wide passages (devdocs/ACTOR_PURSUIT_AND_REACH.md).
+# through any doorway its centre fitted, and its dungeons have 128-wide passages (docs/ACTOR_PURSUIT_AND_REACH.md).
 # Decider D-32: big monsters are kept in by low openings (their height), not narrow ones.
 actorMovement:
   levelRadiusLimit: 60
@@ -111,7 +111,7 @@ loadingAnimations:
   - {texture: loading_mm6_dem1, at: [449, 56], steps: [19, 19]}
   - {texture: loading_mm6_dem2, at: [449, 56], steps: [20, 20]}
 # U-10 (2026-11-22): Xeen's own town themes on the town districts of the outdoor maps (music/92003 Cloudside towns,
-# 92004 Darkside towns; devdocs/xeen/MUSIC.md). Rectangles from the L4 sketches' town: districts, 512 per cell.
+# 92004 Darkside towns; docs/xeen/MUSIC.md). Rectangles from the L4 sketches' town: districts, 512 per cell.
 musicAreas:
   xeen_x1.odm: [{track: 92003, rect: [-16896, 1024, 3584, 13824]}]      # Vertigo
   xeen_x2.odm: [{track: 92003, rect: [-7168, -2560, 10240, 14848]}]     # Rivercity

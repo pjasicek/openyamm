@@ -13,7 +13,7 @@ furniture is other ABC files). No paid services; the flames are the shared CC0 U
 
 - 23 models installed with `tools/install_model.py --world mm9` (`assets_source/worlds/mm9/models/mm9_deco_*.glb`, cooked
   copies in `assets_dev/engine/models/`); all pass `check_winding.py` (0 inverted closed parts).
-- The MM9 world's decoration contribution (`devdocs/WORLD_DECORATION_CONTRIBUTIONS.md`): rows **2018-2042** in
+- The MM9 world's decoration contribution (`docs/WORLD_DECORATION_CONTRIBUTIONS.md`): rows **2018-2042** in
   `assets_dev/worlds/mm9/data_tables/decoration_data.txt` (decoration_list_id 2017-2041), sprites 24818-24842 in
   `worlds/mm9/rendering/sprite_frame_data_world_decorations.yml`, bindings in `worlds/mm9/models/indoor_decorations.yml`
   (BLV maps read the indoor manifest; the outdoor `decorations.yml` is a dependency of baked outdoor maps).

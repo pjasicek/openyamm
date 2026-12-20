@@ -34,7 +34,7 @@ def main():
         step(log, CAP + ['python3', 'planes_render.py', *keys, '--png'])
         step(log, CAP + ['python3', 'planes_brief.py', *keys])
         for key in keys:
-            brief = ROOT / 'devdocs/xeen/briefs' / key / 'L1'
+            brief = ROOT / 'docs/xeen/briefs' / key / 'L1'
             step(log, [OYMAP, 'fmt', brief], ROOT)
             step(log, [OYMAP, 'fmt', '--check', brief], ROOT)
             step(log, [OYMAP, 'validate', brief, '--assets', ROOT / 'assets_dev'], ROOT)

@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- Deyja's nights (§3.2): after 21:30 a warning, and between 22:00 and 04:00 a one-in-ten chance each check (sure
 -- shortly before midnight) that the dead rise around the party, in ten waves of rotting corpses, once a night.

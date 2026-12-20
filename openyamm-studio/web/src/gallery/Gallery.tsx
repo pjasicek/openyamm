@@ -246,9 +246,9 @@ const s6Arrival = {
 // One state object per card, made once (a new object would make a new store each render).
 const states = {
     listReady: { ...base, projects: ready([
-        { key: 'devdocs/map_studio/briefs/mm6_cd2/L4', name: 'Castle Darkmoor', kind: 'indoor', world: 'mm6', label: 'briefs/mm6_cd2/L4' },
-        { key: 'devdocs/map_studio/briefs/mm7_7out02/L4', name: 'Harmondale', kind: 'outdoor', world: 'mm7', label: 'briefs/mm7_7out02/L4' },
-        { key: 'devdocs/xeen/briefs/xd02/L4', name: 'The Ore Mines', kind: 'indoor', world: 'mm7', label: 'xeen/briefs/xd02/L4' },
+        { key: 'docs/map_studio/briefs/mm6_cd2/L4', name: 'Castle Darkmoor', kind: 'indoor', world: 'mm6', label: 'briefs/mm6_cd2/L4' },
+        { key: 'docs/map_studio/briefs/mm7_7out02/L4', name: 'Harmondale', kind: 'outdoor', world: 'mm7', label: 'briefs/mm7_7out02/L4' },
+        { key: 'docs/xeen/briefs/xd02/L4', name: 'The Ore Mines', kind: 'indoor', world: 'mm7', label: 'xeen/briefs/xd02/L4' },
     ]) },
     listLoading: { ...base, projects: { state: 'loading' as const } },
     listDisconnected: { ...base, connection: 'closed' as const, projects: { state: 'error' as const, message: 'not connected to the host (host.projects)', kind: 'disconnected' } },
@@ -369,7 +369,7 @@ export function Gallery()
     return (
         <main className={css.gallery}>
             <h1 className={css.title}>Map Studio: panel gallery</h1>
-            <p className={css.lead}>Every panel in each of its states with fixed data (S5_BROWSER_EDITOR.md 4.13). Judge against devdocs/map_studio/s5_mockups/wireframes.html (W1).</p>
+            <p className={css.lead}>Every panel in each of its states with fixed data (S5_BROWSER_EDITOR.md 4.13). Judge against docs/map_studio/s5_mockups/wireframes.html (W1).</p>
 
             <h2 className={css.section}>Project list</h2>
             <div className={css.grid}>

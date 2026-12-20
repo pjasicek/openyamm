@@ -1,6 +1,6 @@
 # MM9 Goose (`mm9_goose`) reduction: candidate a54 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 105 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 105 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:goose` (owner goose-reduce-20261105, released); `mm9:goose` was
 free. Source: the installed `assets_source/worlds/mm9/models/mm9_goose.glb` (sha256 3e80190e90fb, identical to
 `../mm9_goose_claude/export/mm9_goose.glb`), copied to `before/` (the rollback source). `../mm9_goose_claude/` was only read.

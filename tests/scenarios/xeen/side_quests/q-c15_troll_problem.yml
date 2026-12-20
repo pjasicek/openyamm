@@ -5,7 +5,7 @@
 # (matron_dead), the hoard, the fire pit's click (D-121: q-c15.lair, lair_burnt); up the chimney and
 # out on the mound's crown. Thickbark pays (done: the trees' Civilized Ones, 5,000 XP, an item). Outdoors the party is
 # placed (PLAYBOOK.md section 2).
-# Routes: devdocs/xeen/briefs/x5/L4/playtest.yml (Thickbark), xd23/L4/playtest.yml. Quest logic: source/quests/q-c15.yml.
+# Routes: docs/xeen/briefs/x5/L4/playtest.yml (Thickbark), xd23/L4/playtest.yml. Quest logic: source/quests/q-c15.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-c15_troll_problem.yml --scenario-no-color
 id: xeen.side_quests.q-c15
 title: "Xeen Q-C15: Thickbark's trolls; the Troll Warren burnt"

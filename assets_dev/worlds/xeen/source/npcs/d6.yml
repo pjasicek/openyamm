@@ -5,7 +5,7 @@
 # QUESTS_FORMAT.md section 5.
 map: D6
 block: 163
-source: "D-49 (devdocs/xeen/briefs/d5/L1/D49_DECISION.md, D6 changes 5-9); dark/aaze0006:10-12, aaze0035:2-16, :24, :31, :32"
+source: "D-49 (docs/xeen/briefs/d5/L1/D49_DECISION.md, D6 changes 5-9); dark/aaze0006:10-12, aaze0035:2-16, :24, :31, :32"
 
 qbits:
   archers_burned: {id: 116200, note: "the barbarian archers' camp put to the torch (archers_camp); the map shows it burnt on every load once set"}

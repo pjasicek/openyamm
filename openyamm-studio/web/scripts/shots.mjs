@@ -109,12 +109,12 @@ if (!only || only === 'gallery')
 // --- the app on projects -------------------------------------------------------------------------------------------
 
 const projects = [
-    { name: 'darkmoor', key: 'devdocs/map_studio/briefs/mm6_cd2/L4', room: 'room:s002', inspect: [] },
-    { name: 'harmondale', key: 'devdocs/map_studio/briefs/mm7_7out02/L4', building: true, inspect: [] },
-    { name: 'erathia', key: 'devdocs/map_studio/briefs/mm7_7out03/L4', building: true, inspect: [] },
-    { name: 'xd01', key: 'devdocs/xeen/briefs/xd01/L4', inspect: ['room:breeding_pens'] },
-    { name: 'mm8_out06', key: 'devdocs/map_studio/briefs/mm8_out06/L4', inspect: ['thing:building_42', 'thing:mad_necromancers_lab'] },
-    { name: 'mm7_7d06', key: 'devdocs/map_studio/briefs/mm7_7d06/L4', inspect: ['room:moon_nave'] },
+    { name: 'darkmoor', key: 'docs/map_studio/briefs/mm6_cd2/L4', room: 'room:s002', inspect: [] },
+    { name: 'harmondale', key: 'docs/map_studio/briefs/mm7_7out02/L4', building: true, inspect: [] },
+    { name: 'erathia', key: 'docs/map_studio/briefs/mm7_7out03/L4', building: true, inspect: [] },
+    { name: 'xd01', key: 'docs/xeen/briefs/xd01/L4', inspect: ['room:breeding_pens'] },
+    { name: 'mm8_out06', key: 'docs/map_studio/briefs/mm8_out06/L4', inspect: ['thing:building_42', 'thing:mad_necromancers_lab'] },
+    { name: 'mm7_7d06', key: 'docs/map_studio/briefs/mm7_7d06/L4', inspect: ['room:moon_nave'] },
 ];
 
 async function waitFor(page, test, timeout)

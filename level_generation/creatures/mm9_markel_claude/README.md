@@ -1,6 +1,6 @@
 # MM9 Markel the Great (mm9_markel) — 3D actor, 2026-11-02
 
-Townsfolk batch, wave 3 unique (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`). MM9 `MONSTERS.txt` row **248 "Markel the Great"**
+Townsfolk batch, wave 3 unique (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`). MM9 `MONSTERS.txt` row **248 "Markel the Great"**
 (MARKEL.abc, skin MARKEL.dtx, NPCbase.scr, BaseName PeasantMale, Scale 1); the only row naming the model, one skin, no tiers.
 Built on the Bjarni/PeasantM7 route: Meshy body fitted to MARKEL.abc's own skeleton (the 45-joint PeasantMale biped), MM9's
 PeasantMale library clips plus Markel's own clips, MPFB five-finger hands, separate head set. Receipts and hashes:

@@ -4,7 +4,7 @@ The 56 face frames of the example mod's moon hunter Ysolde (`mods/bloodmoon_isle
 bloodmoon_isle_hunter01.png` … `56.png`; `tables/character_data.yml` 7001, `tables/roster.yml` 7001). Unlike the other
 art of the example, these are generated: Codex image generation over the frames of the game's MM7 woman `7pc07`, whose
 doll Ysolde wears. The route is the repository's PC portrait route
-([PCS_AND_PAPERDOLLS.md](../../../../../devdocs/modding/PCS_AND_PAPERDOLLS.md), "A new PC on an existing doll", and the
+([PCS_AND_PAPERDOLLS.md](../../../../../docs/modding/PCS_AND_PAPERDOLLS.md), "A new PC on an existing doll", and the
 [PC portrait playbook](../../../../../level_generation/ui/hud_inventory/mm9_pc_portraits/PLAYBOOK.md)), cut down to what
 runs on a clean checkout.
 

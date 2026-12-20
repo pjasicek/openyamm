@@ -3,7 +3,7 @@
 # its signal drum (burnt), the run to the cookfire cave, the sleeping hollows, the cage gate and Tam in the pit (freed),
 # the ladder up, the shaman's den and the spirit drum, the Drum Hall, the Drum-Master and the great drum (the third
 # burnt: war_drums_burned), out by the bat chimney and the upper ledge to the mouth. Oslo pays; his Drums topic opens.
-# Route: devdocs/xeen/briefs/xd05/L4/playtest.yml. Quest logic: source/quests/x1-tam.yml.
+# Route: docs/xeen/briefs/xd05/L4/playtest.yml. Quest logic: source/quests/x1-tam.yml.
 #   python3 tests/playthrough/xeen/run.py 11
 id: xeen.playthrough.11_orc_caves
 title: "Xeen playthrough 11: Oslo's son Tam freed from the Orc Caves and the war drums burnt"

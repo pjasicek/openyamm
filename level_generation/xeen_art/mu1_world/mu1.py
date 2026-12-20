@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MU-1 world boards for Xeen (devdocs/xeen/PRODUCTION.md §4): a painted map of each face with the rim and the sky
+"""MU-1 world boards for Xeen (docs/xeen/PRODUCTION.md §4): a painted map of each face with the rim and the sky
 layer, beside the region schematic of WORLD_DESIGN §3.1.
 
   mu1.py guides            layout guides (guide_<face>.png): the face's regions in their biome colours, landmarks,

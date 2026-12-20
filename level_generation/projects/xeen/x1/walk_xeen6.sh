@@ -8,5 +8,5 @@ mkdir -p $C/run
 N=${1:-1}
 cd $C/run
 SDL_AUDIODRIVER=dummy "$OYR/tools/heavy.sh" 6 $OYR/build/game/openyamm --asset-root $OYR/output/studio_play/xeen_root --world mm7 \
-  --headless-run-scenario $OYR/devdocs/xeen/briefs/x1/L4/playtest.yml --scenario-no-color > walk_p6_$N.log 2>&1
+  --headless-run-scenario $OYR/docs/xeen/briefs/x1/L4/playtest.yml --scenario-no-color > walk_p6_$N.log 2>&1
 echo "exit $?" >> walk_p6_$N.log

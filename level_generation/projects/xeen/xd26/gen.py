@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-26 Gargoyle Eyrie: writes the L1-L4 project folders of devdocs/xeen/briefs/xd26 from the plan below.
+"""XD-26 Gargoyle Eyrie: writes the L1-L4 project folders of docs/xeen/briefs/xd26 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same at L2), L3 (plan and the shell rooms.yml)
@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/xd26'
+BRIEF = R / 'docs/xeen/briefs/xd26'
 
 
 def S(t, w, h, **kw):
@@ -316,7 +316,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': 13, 'sectors': 13, 'monsters_about': 28, 'chests': 3, 'doors': 3, 'loops': 2,
                    'floor_area_munits2': 13},
-        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph devdocs/xeen/mockups/act2_graphs/xd26.graph.yml and D-4 (act2_dungeon_decisions.md, XD-26). D-17: the graph's ladder from the shaft floor to the first ledge; the fence's winch drives a two-state hoist (XD-11's lift) between the east nests' hoist foot (1024) and the high ledge (1536). The bridge is a zone of the shaft (a platform), the rock ramp and the hoist's foot their own rooms (13).",
+        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph docs/xeen/mockups/act2_graphs/xd26.graph.yml and D-4 (act2_dungeon_decisions.md, XD-26). D-17: the graph's ladder from the shaft floor to the first ledge; the fence's winch drives a two-state hoist (XD-11's lift) between the east nests' hoist foot (1024) and the high ledge (1536). The bridge is a zone of the shaft (a platform), the rock ramp and the hoist's foot their own rooms (13).",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}

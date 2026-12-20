@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-09 Temple of Bark's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd09/<level>.
+"""Writes DD-09 Temple of Bark's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd09/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act3_graphs/dd09.graph.yml with decider D-27,
+L1: plan.yml (the graph docs/xeen/mockups/act3_graphs/dd09.graph.yml with decider D-27,
 mockups/act3_a8_decisions_b.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml and wiring.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd09'
+BR = R / 'docs/xeen/briefs/dd09'
 
 
 class D(yaml.SafeDumper):
@@ -57,7 +57,7 @@ NOTES_PROJECT = (
     "limb_alcoves, shaalth, cage, book_of_ascension, crystal_water, dark_water, kettle, kettle_drunk) and M18 (two "
     "Energy Disks in the root alcoves). Size M (MAPS.md section 0): 20-45 sectors, 30-90 M units squared, 50 monsters at "
     "levels 14-30, Shaalth 30, Barkman 60 optional (D-1.2: counted in Act IV), party 22-26, treasure 3 (hoard 4), music "
-    "12. Graph devdocs/xeen/mockups/act3_graphs/dd09.graph.yml with decider D-27 (mockups/act3_a8_decisions_b.md, which "
+    "12. Graph docs/xeen/mockups/act3_graphs/dd09.graph.yml with decider D-27 (mockups/act3_a8_decisions_b.md, which "
     "wins): no seven-potion room; red and blue flasks once per character (player bits 11315, 11316); the black barrel "
     "once per character (11317: +1 to all seven stats and one year of age); the Disciples' dials, lever and two waters; "
     "four prisoners freed by the pens' lever, hidden on the next entry; the orcs' tea; Barkman hidden until a limb "
@@ -324,7 +324,7 @@ def plan(level):
             {'kind': 'hidden boss shown by a limb alcove', 'count': 1},
         ],
         'totals': {'chests': 5, 'doors': 8, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act3_graphs/dd09.graph.yml; D-27 (mockups/act3_a8_decisions_b.md) wins where they differ: no seven-potion room, the flasks +2 once per character, the black barrel, the dials as map variables and the Crystal Water named by the Book, the Dark Water poisons and hurts (no death), the prisoners peaceful and freed by the pens' lever, the kettle, Barkman hidden until a limb is fed. Floors at 0 (trunk base), -512 (roots), 640 (upper trunk) and 1280 (limbs); each floor in its own part of the frame, joined by climbing tunnels. All 50 monsters placed; Barkman placed hidden.",
+        'notes': "Graph: docs/xeen/mockups/act3_graphs/dd09.graph.yml; D-27 (mockups/act3_a8_decisions_b.md) wins where they differ: no seven-potion room, the flasks +2 once per character, the black barrel, the dials as map variables and the Crystal Water named by the Book, the Dark Water poisons and hurts (no death), the prisoners peaceful and freed by the pens' lever, the kettle, Barkman hidden until a limb is fed. Floors at 0 (trunk base), -512 (roots), 640 (upper trunk) and 1280 (limbs); each floor in its own part of the frame, joined by climbing tunnels. All 50 monsters placed; Barkman placed hidden.",
     }
 
 

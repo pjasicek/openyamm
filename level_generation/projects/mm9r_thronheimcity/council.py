@@ -2,7 +2,7 @@
 Thronheim City's two MM9 scenes (README "Cinematics"):
 
 - `council_argument`: ARGUMENT.scr's war council (Argueman, started by KiraDoor2's "start" with keys 90 and 91 and
-  not 40) as an in-engine cinematic (devdocs/mm9_rework/MM9_CUTSCENES.md, ../mm9r_common/cutscenes.py). MM9 films it
+  not 40) as an in-engine cinematic (docs/mm9_rework/MM9_CUTSCENES.md, ../mm9r_common/cutscenes.py). MM9 films it
   on a copy of Kira's council hall under the city (the stage, y -32..260 LT: not built); the stage is the hall moved
   by STAGE_TO_HALL_LT, so its cameras, markers and actors are moved into the hall and the scene plays there. The
   stage's Kira, Bjarni, Sigmund, Forad, Tryygva and Markel are hidden actors in the hall (convert.py), shown for the

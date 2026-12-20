@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-09 Golem Dungeon: writes the whole brief, L1 to L4, of devdocs/xeen/briefs/xd09/ (lane A8, phase 2).
+"""XD-09 Golem Dungeon: writes the whole brief, L1 to L4, of docs/xeen/briefs/xd09/ (lane A8, phase 2).
 
 L1: plan.yml (spaces without places), project.yml, diagram.txt. L2: plan.yml with places (`at`, `extent`), heights,
 mechanisms and totals. L3: L2 plus rooms.yml (the shell, no doors). L4: L3 plus objects.yml, wiring.yml, the
@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-B = R / 'devdocs/xeen/briefs/xd09'
+B = R / 'docs/xeen/briefs/xd09'
 
 
 def S(t, w, h, **kw):
@@ -915,7 +915,7 @@ def plan_doc(level):
                {'id': 'set:return', 'condition': {'map_var': 'diamond_open'}, 'opens': ['link:vault_entry'], 'notes': "The Diamond door opened from the vault stair."},
            ],
            'diagram': {'file': 'diagram.txt'},
-           'notes': "Class M (MAPS: 20-45 sectors, 30-90 M units², 45-75 monsters, 3-7 chests, 6-16 doors). From the MU-6 graph devdocs/xeen/mockups/act2_graphs/xd09.graph.yml and decider D-4. Rooms added to the graph: the south gallery (the stair's landing over the field), the lamp gallery (the window onto the lamps), two canopy walks, the vault stair. Original lines (aaze0081): the plaque rhyme (:0, m10.golem_plaque), Home of the Wood/Stone/Iron/Diamond (:2-5) over the four doors, 'Stone Block - Glowing Rock' (:12), 'All is set ... Master of Golems I now dub thee.' (:1) and 'King's Megacredit!' (:11) in m10.golem_vault, 'Exit Golem Dungeon?' (:10) at the tundra door out to X5."}
+           'notes': "Class M (MAPS: 20-45 sectors, 30-90 M units², 45-75 monsters, 3-7 chests, 6-16 doors). From the MU-6 graph docs/xeen/mockups/act2_graphs/xd09.graph.yml and decider D-4. Rooms added to the graph: the south gallery (the stair's landing over the field), the lamp gallery (the window onto the lamps), two canopy walks, the vault stair. Original lines (aaze0081): the plaque rhyme (:0, m10.golem_plaque), Home of the Wood/Stone/Iron/Diamond (:2-5) over the four doors, 'Stone Block - Glowing Rock' (:12), 'All is set ... Master of Golems I now dub thee.' (:1) and 'King's Megacredit!' (:11) in m10.golem_vault, 'Exit Golem Dungeon?' (:10) at the tundra door out to X5."}
     if level >= 2:
         doc['set_pieces'] = [
             {'id': 'set:wood', 'kind': 'puzzle', 'spaces': ['room:hub', 'room:branch_ln', 'room:branch_ls', 'room:branch_hn', 'room:branch_hs'],

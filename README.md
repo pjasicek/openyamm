@@ -250,7 +250,7 @@ The engine uses C++20, SDL3, bgfx, PhysicsFS, FFmpeg, and Lua. Gameplay tables
 use tab-separated text, and scene and UI layouts use YAML.
 
 Native macOS and iPhone/iPad builds (Metal renderer, `.app` bundles, the touch
-interface on iOS): see [Building for macOS and iOS](BUILDING-APPLE.md).
+interface on iOS): see [Building for macOS and iOS](docs/BUILDING-APPLE.md).
 
 Requirements:
 
@@ -320,7 +320,7 @@ no log file.
 Content mods add maps, quests, items, NPCs, monsters, recruitable characters, music, placed sounds and loading pictures
 without replacing any game file. The game's Mods screen
 manages the mods you have installed; the reviewed mods are listed at https://mods.jasicek.net/ (an in-game browser
-comes later). To make one, point your agent, or yourself, at [devdocs/modding/README.md](devdocs/modding/README.md):
+comes later). To make one, point your agent, or yourself, at [docs/modding/README.md](docs/modding/README.md):
 it covers the layout, Map Studio, art, testing, release and submission. The example mod, Bloodmoon Isle, is in
 `examples/mods/bloodmoon_isle/` and in its own repository,
 [openyamm-mod-bloodmoon-isle](https://github.com/pjasicek/openyamm-mod-bloodmoon-isle), a template for yours.
@@ -341,15 +341,17 @@ OPENYAMM_USE_SYSTEM_SDL3=ON   Use an installed SDL3 package
 engine/              shared runtime systems
 game/                game application and gameplay systems
 core/                code the game shares with Map Studio (map formats, scenes, collision, map builds)
-tools/               asset cooking, reusable review apps and development tools
-tests/               unit and regression tests
+openyamm-studio/     Map Studio, the map editor and mod tool (oymap)
+tools/               asset cooking, review apps and development tools (tools/mm_export: MM file exporters)
+tests/               unit tests, scenarios and fuzzers
 examples/            the example content mod (examples/mods/bloodmoon_isle)
+docs/                design notes, guides, plans and reverse-engineering notes (docs/README.md)
 assets_dev/          development asset root
-assets_cooked/android/sprites_new/  prebuilt Android creature GPU packages
-assets_source/       optional authoring banks (local; selected binaries can use LFS)
-assets_editor_dev/   optional local editor asset root
-level_generation/    optional local generation projects (excluded from Git)
-reference/           local behavioral/data references (excluded from Git and LFS)
+assets_cooked/       prebuilt Android GPU textures and packages
+assets_source/       authoring sources: model GLBs, terrain materials (a submodule)
+level_generation/    generation projects: their docs and scripts are tracked, models and images stay local
+android/, packaging/ the Android app, release packaging and the self-updater
+cmake/, third_party/ build helpers and vendored libraries
 res/                 README screenshots
 ```
 

@@ -5,7 +5,7 @@
 
 namespace OpenYAMM::Game
 {
-// Why party gold changed, for the playthrough statistics (devdocs/PLAYTHROUGH_STATISTICS_PLAN.md). Gains and spending
+// Why party gold changed, for the playthrough statistics (docs/PLAYTHROUGH_STATISTICS_PLAN.md). Gains and spending
 // are counted per reason, so the statistics add up to the change in party gold.
 enum class GoldReason : uint8_t
 {

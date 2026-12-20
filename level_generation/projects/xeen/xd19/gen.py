@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""XD-19 Castle Xeen: writes the project files of devdocs/xeen/briefs/xd19/L1..L4 (lane A7 phase 5, thirteenth
+"""XD-19 Castle Xeen: writes the project files of docs/xeen/briefs/xd19/L1..L4 (lane A7 phase 5, thirteenth
 session, sub-agent agent:xeen-a7-xd19). Route after level_generation/projects/xeen/dd07/gen.py (two-storey stair halls,
-breakable pylons) and the D-47 answer (devdocs/xeen/mockups/act5_a7_decisions.md).
+breakable pylons) and the D-47 answer (docs/xeen/mockups/act5_a7_decisions.md).
 
     python3 level_generation/projects/xeen/xd19/gen.py            all four levels
     python3 level_generation/projects/xeen/xd19/gen.py L4         one level
@@ -23,7 +23,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEFS = ROOT / 'devdocs/xeen/briefs/xd19'
+BRIEFS = ROOT / 'docs/xeen/briefs/xd19'
 LOCK = BRIEFS / 'L4/ids.lock.yml'
 
 
@@ -1328,7 +1328,7 @@ def project_yml(level):
         'qbits': dict(sorted(QBITS.items())),
         'items': {'xeen_slayer_sword': SLAYER_SWORD, 'emerald': 183},
         'notes': f"Xeen design brief, level {level}: XD-19 Castle Xeen, on X9 (the Clouds of Xeen), Act V, class L "
-                 "(MU-6 graph devdocs/xeen/mockups/act5_graphs/xd19.graph.yml, decider D-47 in "
+                 "(MU-6 graph docs/xeen/mockups/act5_graphs/xd19.graph.yml, decider D-47 in "
                  "mockups/act5_a7_decisions.md). M35: the four generators (m35.gen_*), the barrier (m35.barrier), "
                  "Xeen's Pet (m35.pet), Lord Xeen's first sight and death (m35.lord_xeen_sight, m35.lord_xeen), the "
                  "scepter (m35.scepter_ask, m35.scepter) and the Sixth Mirror's cinematic. 96 monsters (D-98: Demon 11630 "
@@ -1556,7 +1556,7 @@ def plan_yml(level):
         'totals': {'rooms': len(ROOMS), 'sectors': len(ROOMS), 'monsters_about': 98, 'chests': 7, 'loops': 6,
                    'doors': 25, 'fixed_actors': 0, 'floor_area_munits2': round(AREA / 1e6, 1)},
         'notes': "Class L (ROADMAP §5.1: 50-75 sectors, 120-200 M units², four set pieces, doors up to 25). From the "
-                 "MU-6 graph devdocs/xeen/mockups/act5_graphs/xd19.graph.yml with D-47 (the guard pool at the "
+                 "MU-6 graph docs/xeen/mockups/act5_graphs/xd19.graph.yml with D-47 (the guard pool at the "
                  "chutes, the generators' questions, one field and four pylons, the new elemental tiers, Lord Xeen "
                  "and E11, the scepter's question and its fallback). The graph's great hall, foundry, barrier hall, "
                  "aviary and throne room are split into rooms of their own (nave and aisles, machine bays, bays of "

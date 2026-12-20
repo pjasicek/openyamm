@@ -34,7 +34,7 @@ PROJECT = Path(__file__).resolve().parent
 ROOT = PROJECT.parents[2]
 sys.path.insert(0, str(ROOT / "tools/mm9_import_discovery"))
 sys.path.insert(0, str(PROJECT.parent / "mm9r_common"))
-sys.path.insert(0, str(ROOT / "util"))
+sys.path.insert(0, str(ROOT / "tools/mm_export"))
 sys.path.insert(0, str(PROJECT))
 import review_root  # noqa: E402
 from geometry import (SIX, Polygon, VoxelGrid, air_regions, clip, drop_unshared_collinear, mark,  # noqa: E402
@@ -593,7 +593,7 @@ NUDGE_SPEED = 64            # the levers and switches (MM9 swings them in about 
 def build_movers(source: Source, plan: dict, package: SourcePackage, rooms: NearestRoom, grid: VoxelGrid,
                  stats: Counter, present: set) -> list[dict]:
     """Native movers: one per MM9 linear Door model, sinking cage plug or swinging leaf, lever, hatch and trap
-    (`rotate`: a rotating mover, devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md). Each door group gets one click event
+    (`rotate`: a rotating mover, docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md). Each door group gets one click event
     that triggers all its movers; plates, panels, levers and switches get content.MOVER_EVENTS (pressure plates or
     clicks), handled by content.map_script."""
     import content

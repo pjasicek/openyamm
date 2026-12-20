@@ -15,7 +15,7 @@ root = Path(globals().get('REPO', '/home/pjasicek/github/OpenYAMM'))
 catalogue = globals().get('CATALOGUE', 'mm8_ravenshore')
 out = root / 'level_generation/catalogues' / catalogue
 metadata = json.loads((out / 'catalogue.json').read_text())
-sys.path.insert(0, str(root / 'util'))
+sys.path.insert(0, str(root / 'tools/mm_export'))
 from map_export import parse_odm_file
 world, map_name = metadata['map'].split('/', 1)
 native = parse_odm_file(root / 'assets_dev/worlds' / world / 'maps' / map_name)['payload']

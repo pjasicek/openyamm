@@ -1,6 +1,6 @@
 #!/bin/bash
 # Lane A7: fmt, validate, build to output/studio_cal/<key>/a7_xbuild, audit (--reach --solve) the built map. xcycle.sh xd02
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; k=$1; L=$R/devdocs/xeen/briefs/$k/L4; X=$R/output/studio_cal/$k
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; k=$1; L=$R/docs/xeen/briefs/$k/L4; X=$R/output/studio_cal/$k
 cd $R
 $O fmt $L >/dev/null; $O validate $L --assets $R/assets_dev || exit 1
 $R/tools/heavy.sh 8 $O build $L --assets $R/assets_dev --out $X/a7_xbuild > $X/a7_xbuild.log 2>&1 || { tail -3 $X/a7_xbuild.log; exit 1; }

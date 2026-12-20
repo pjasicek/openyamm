@@ -1,7 +1,7 @@
 # MM9 Hanndl the Gate Keeper (`mm9_hanndl`, row 58) reduction: candidate d7 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; user
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; user
 2026-11-05 "do all": prio-3 uniques reduced too), ledger row 58 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease
 `mm9reduce:hanndl` (owner hanndl-reduce-20261105); the creature's own `mm9:hanndl` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_hanndl.glb` (sha256 99c719f1bf9c, identical to `../mm9_hanndl_claude/v2/export/mm9_hanndl.glb`),

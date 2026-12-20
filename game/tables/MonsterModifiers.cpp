@@ -318,7 +318,7 @@ std::vector<MonsterModifierInfo> buildCatalogue()
             }},
         {"mm9_ai",
             "MM9's AI profile of the monster row, generated from MONSTERS.txt and its script "
-            "(devdocs/mm9_rework/monster_ai/PROFILE.md). Distances and speeds in our units (MM9's x 2.56).",
+            "(docs/mm9_rework/monster_ai/PROFILE.md). Distances and speeds in our units (MM9's x 2.56).",
             {
                 choice("archetype", "skirmisher",
                     "crawler|skirmisher|ranged_holder|flier|swimmer|turret|civilian|guard",

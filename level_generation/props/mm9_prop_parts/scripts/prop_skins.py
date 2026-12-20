@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """MM9 props whose LithTech models are skinned (a banner's cloth, a statue made from a creature, a book's pages) as
-the `animated` copies of their decorations (devdocs/ANIMATED_DECORATIONS.md): for each prop in PROPS a skinned GLB,
+the `animated` copies of their decorations (docs/ANIMATED_DECORATIONS.md): for each prop in PROPS a skinned GLB,
 work/<prop>/mm9_deco_<prop>_anim.glb, with the finished decoration's own meshes, materials and LODs:
 
   1. the raw import (its props project's work/raw/<raw>/<raw>.glb, skinned, with every clip) is skinned into the pose

@@ -2,7 +2,7 @@
 # Lane A7 move: a map's playtests N times each (default 4), one game at a time, --world xeen from root_xgame.
 # Usage: KEY=xd02 TESTS="playtest playtest_hostility" N=4 level_generation/projects/xeen/common/run/xfour.sh
 # A run that exits 126 (A1 relinking build-xeen under it) is retried after the binary is executable again.
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../../.." && pwd)"; L=$R/devdocs/xeen/briefs/$KEY/L4; ROOT=${ROOT:-$R/assets_dev}
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../../.." && pwd)"; L=$R/docs/xeen/briefs/$KEY/L4; ROOT=${ROOT:-$R/assets_dev}
 N=${N:-4}; OUT=$R/output/studio_cal/$KEY/a7_xrun; BIN=$R/build-xeen/game/openyamm
 mkdir -p $OUT; cd $OUT
 for n in $(seq 1 $N); do for t in $TESTS; do

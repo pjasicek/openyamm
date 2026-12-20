@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """X3 Lifeforce Lagoon: the L1 brief (MU-3 plan for gate G1), written from the data below (lane A5, 2026-11-20).
 
-    python3 level_generation/projects/xeen/x3/gen_l1.py      # writes devdocs/xeen/briefs/x3/L1/{project,plan,sketch}.yml
+    python3 level_generation/projects/xeen/x3/gen_l1.py      # writes docs/xeen/briefs/x3/L1/{project,plan,sketch}.yml
 
 Then `oymap fmt` and `oymap validate` the folder (run_l1.sh does all three and the drawings). Later passes edit this
 script, not the YAML. Cells [x, y]: x east, y south, 512 units a cell. Heights are map units above the stars below the
@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / 'devdocs/xeen/briefs/x3/L1'
+OUT = ROOT / 'docs/xeen/briefs/x3/L1'
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # ------------------------------------------------------------------ geometry (cells)

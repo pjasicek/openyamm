@@ -351,7 +351,7 @@ def main() -> int:
     return 0
 
 
-# Swimming (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md; the engine's `water` assert). Native coordinates.
+# Swimming (docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md; the engine's `water` assert). Native coordinates.
 WATER_TOP = -453.1                  # the crevasse's water (BlueWater0/1 top, -177 LT)
 SURFACE_FOOT = WATER_TOP + 1 + 25.6 - 160   # the surface pose: the eye point (eye - 25.6) 1 over the water
 RIM = (-4347, -560, -328)           # the ruin floor north of TreasureChest0; its edge (an 82-thick slab) ends at y -630

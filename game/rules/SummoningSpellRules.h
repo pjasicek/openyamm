@@ -8,8 +8,8 @@ namespace OpenYAMM::Game
 {
 enum class SkillMastery;
 
-// The Summoning school's spells beyond the two summons (devdocs/plans/SUMMONER_IMPLEMENTATION.md phase 3,
-// devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): every number the layer's spell rows have no column for, in
+// The Summoning school's spells beyond the two summons (docs/plans/SUMMONER_IMPLEMENTATION.md phase 3,
+// docs/plans/summoner_implementation/PHASE3_SPELLS.md): every number the layer's spell rows have no column for, in
 // one block per ruleset, and the pure rules on them. Costs, recovery, cooldowns and sounds stay in the layer's
 // spells.txt rows (MAW: its rulesets/maw/spells.txt patch); the pets' own numbers and their pool are pets.yml's.
 // Starting points: phase 7 calibrates them in the solo and party simulations.

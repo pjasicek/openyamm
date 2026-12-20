@@ -1,4 +1,4 @@
-// S6, the second run (devdocs/map_studio/S6_PLAN.md, "what remains"): leaning ladders (item L), mod.pack and mod.list
+// S6, the second run (docs/map_studio/S6_PLAN.md, "what remains"): leaning ladders (item L), mod.pack and mod.list
 // in the request list with map numbers proposed from the declared ranges (item M), the world view (2.9), terrain for
 // new open-air maps (item S) and the Overlay tab's own tools' operations (item O).
 #include "doctest/doctest.h"

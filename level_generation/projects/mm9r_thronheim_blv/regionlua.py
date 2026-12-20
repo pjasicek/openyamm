@@ -1,7 +1,7 @@
 """
 Thronheim (the region) map Lua: its scripted objects as native handlers, each citing its .scr (mm9/extracted/SCRIPTS/
 SCRIPTS). Loaded by ../mm9r_common/outdoor_blv.py `map_script` after the shared doors, chests and ForadWorld.scr
-(devdocs/mm9_rework/REGIONS_FINISH.md step 2; the behaviour spec of every script is work/scr_spec.md). RUDE exits are
+(docs/mm9_rework/REGIONS_FINISH.md step 2; the behaviour spec of every script is work/scr_spec.md). RUDE exits are
 event 50000 + the DAT object index (game/mm9/Mm9RudeDialogue.h).
 
 - Bikki Yrsadotir (NPC244.scr, RUDE 244): Yrsa's daughter. Once the party gave her the prize from the Thing (her

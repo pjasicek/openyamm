@@ -1,4 +1,4 @@
-# A Summoner's pet in turn-based combat (devdocs/plans/summoner_implementation/PHASE2_PETS.md): it joins the queue with
+# A Summoner's pet in turn-based combat (docs/plans/summoner_implementation/PHASE2_PETS.md): it joins the queue with
 # the monsters, after its summoner, keeps that place turn after turn and fights the monster that fights the party.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/pets_turn_based.yml --scenario-no-color
 id: summoner.pets_turn_based

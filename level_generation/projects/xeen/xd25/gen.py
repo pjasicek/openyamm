@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-25 Asp Undercroft: writes the L1-L4 project folders of devdocs/xeen/briefs/xd25 from the plan below.
+"""XD-25 Asp Undercroft: writes the L1-L4 project folders of docs/xeen/briefs/xd25 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same at L2), L3 (plan and the shell rooms.yml)
@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/xd25'
+BRIEF = R / 'docs/xeen/briefs/xd25'
 # X4 (Burlock Savannah, lane A5): once xeen_x4.odm is installed, the cellar door leads up to Asp's square at A5's
 # arrival (briefs/x4/DOORS.md, door:xd25: hatch at (-11520, -8960, 1056), arrival 400 south, facing south); until then
 # it stays sealed. XD25_X4=1 or 0 overrides the test (scratch builds).
@@ -307,7 +307,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': 13, 'sectors': 13, 'monsters_about': 28, 'chests': 3, 'doors': 8, 'loops': 2,
                    'floor_area_munits2': 15},
-        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph devdocs/xeen/mockups/act2_graphs/xd25.graph.yml and D-4's decisions (act2_dungeon_decisions.md, XD-25): pedestals on X4, Guardian Asps left out, caged townsfolk kept, the door of light as XD-04's ward. The brood stair is its own room (13 rooms); the drain's grate is in the pens' south wall at the top of a stepped culvert (not a floor hatch with a ladder).",
+        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph docs/xeen/mockups/act2_graphs/xd25.graph.yml and D-4's decisions (act2_dungeon_decisions.md, XD-25): pedestals on X4, Guardian Asps left out, caged townsfolk kept, the door of light as XD-04's ward. The brood stair is its own room (13 rooms); the drain's grate is in the pens' south wall at the top of a stepped culvert (not a floor hatch with a ladder).",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}

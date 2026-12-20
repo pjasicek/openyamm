@@ -11,7 +11,7 @@ PROJECT = Path(__file__).resolve().parent
 ROOT = PROJECT.parents[2]
 sys.path.insert(0, str(ROOT / 'design/kreegan_world/zone1'))
 from starport_terrain import CELL, CELL_UNITS, at  # noqa: E402
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 
 name = sys.argv[1]                 # a tour of TOURS

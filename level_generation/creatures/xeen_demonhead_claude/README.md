@@ -1,6 +1,6 @@
 # Xeen Demon head (Demon A: Demon, Demon B: Devil), Claude project, 2026-12-01
 
-Item N4 of [MODEL_REMAKE_PLAN.md](../../../devdocs/xeen/MODEL_REMAKE_PLAN.md) §2, agent `xn-demonhead` of the model
+Item N4 of [MODEL_REMAKE_PLAN.md](../../../docs/xeen/MODEL_REMAKE_PLAN.md) §2, agent `xn-demonhead` of the model
 remake run ([brief](../xeen_model_audit_20261130/REMAKE_BRIEF.md)); identity `xeen:demonhead`, Meshy limit 45 credits.
 It replaces the MM6 winged humanoid demon on two rows of the `demons` family (met about 94 times, XD-16 and XD-19):
 

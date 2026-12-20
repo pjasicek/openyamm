@@ -12,7 +12,7 @@ maps: [X4]
 level: 18
 block: 117
 after: [q-c10.done]
-source: "QUESTS 3.1; D-1 (devdocs/xeen/DECISIONS.md)"
+source: "QUESTS 3.1; D-1 (docs/xeen/DECISIONS.md)"
 
 npcs:
   4303:              # Carlawna

@@ -62,7 +62,7 @@ std::vector<std::string> monsterRelationLines(const std::vector<MonsterRelationR
 // group an event made hostile since must stay so over a reload.
 std::vector<std::string> peacefulGroupsBody(const std::vector<int> &groups);
 
-// A world's relations.yml (schema openyamm.monsterRelations.v1, devdocs/ENERGY_SHIELDS_AND_RELATIONS.md) as a new game
+// A world's relations.yml (schema openyamm.monsterRelations.v1, docs/ENERGY_SHIELDS_AND_RELATIONS.md) as a new game
 // has it: its factions and the rules in force then (a rule with after_qbit waits for its QBit and is left out).
 struct WorldMonsterRelations
 {

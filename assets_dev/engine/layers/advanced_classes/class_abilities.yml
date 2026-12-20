@@ -1,5 +1,5 @@
-# The class ability pages (game/rules/ClassAbilities.h; devdocs/hotn/CLASSES.md "The Runes page", "The Fury page";
-# devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 3): the Barbarian's Fury (skill 51) and the Jarl's Runes
+# The class ability pages (game/rules/ClassAbilities.h; docs/hotn/CLASSES.md "The Runes page", "The Fury page";
+# docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 3): the Barbarian's Fury (skill 51) and the Jarl's Runes
 # (skill 52), one ability per mastery step (Novice, Expert, Master; spell rows 155-162 in spells.append.txt), paid from
 # the class bar (class_resources.yml), never from spell points. The same under every ruleset, party or solo, real time
 # or turn-based. Times are in seconds of real time (cooldown seconds, SpellCooldowns.h); turn-based combat runs them by

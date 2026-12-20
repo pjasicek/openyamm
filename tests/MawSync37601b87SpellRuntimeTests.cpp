@@ -1,4 +1,4 @@
-// The MAW 37601b87 sync's spell rows that need a live world (devdocs/maw/UPSTREAM_SYNC_37601b87.md): Fire Spike's
+// The MAW 37601b87 sync's spell rows that need a live world (docs/maw/UPSTREAM_SYNC_37601b87.md): Fire Spike's
 // oldest spike (C1) on an outdoor map. The rules-only cases are in MawSync37601b87SpellTests.cpp.
 #include "doctest/doctest.h"
 #include "engine/AssetFileSystem.h"

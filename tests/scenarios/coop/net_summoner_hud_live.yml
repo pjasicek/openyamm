@@ -1,4 +1,4 @@
-# A guest's pet HUD follows the host's truth (devdocs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 1):
+# A guest's pet HUD follows the host's truth (docs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 1):
 # the badge's HP, the mode, Recall's cooldown, a Swarm's timers through a calm spell, the Attack command's end, a ward,
 # and a dead pet's summon cooldown are in the guest's records as the host has them (within a replication tick,
 # summoned_pets matches_host), and each record finds its body on the guest's map (bodies_linked: the badges' hit marks

@@ -111,7 +111,7 @@ From the code review of the uncommitted engine work. Hesper must not change othe
    for the CLEANSED/INFESTED fallbacks. The greeting and tab hint are localised twice (`setStatusBarEvent` localises
    again).
 5. **HUD:** planet progress is recomputed two or three times per frame while the chart is open; compute it once when
-   the page opens or a QBit changes. Group the glow ellipses and the disc/text calls per `devdocs/HUD_RENDERING.md`.
+   the page opens or a QBit changes. Group the glow ellipses and the disc/text calls per `docs/HUD_RENDERING.md`.
 6. **Housekeeping:** lines over 120 columns (`GameApplication.cpp` 6094, 6154; `SkyPresets.cpp:411`;
    `terrain_material_layers.sh:242`; `GameplayOverlayTypes.h:445`); `auto` where the type is plain; the
    `townportal` help text must not name Hesper's "Gate Master"; the ember pulse shader should skip its two `sin`

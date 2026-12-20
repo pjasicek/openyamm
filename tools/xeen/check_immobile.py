@@ -7,7 +7,7 @@ have no missile and no spell, so they fight only what touches them and can be sh
 must shoot or cast (a turret, an archer on a wall), be peaceful (a prisoner, a child in a cage), or be held another
 way: `leash: <radius>` keeps a guard at its post and lets it fight within the circle (Map Studio objects.yml).
 
-Reads every Xeen map project's objects.yml (devdocs/xeen/briefs/<map>/L4/objects.yml) and the monster rows (Xeen's
+Reads every Xeen map project's objects.yml (docs/xeen/briefs/<map>/L4/objects.yml) and the monster rows (Xeen's
 monster_data.txt, then the engine's). Rows whose Move column is `stand` are checked the same way wherever they are
 placed. Prints one line per finding; exit 1 when there is one.
 
@@ -23,7 +23,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-BRIEFS = ROOT / 'devdocs' / 'xeen' / 'briefs'
+BRIEFS = ROOT / 'docs' / 'xeen' / 'briefs'
 TABLES = [ROOT / 'assets_dev' / 'worlds' / 'xeen' / 'data_tables' / 'monster_data.txt',
           ROOT / 'assets_dev' / 'engine' / 'data_tables' / 'monster_data.txt']
 

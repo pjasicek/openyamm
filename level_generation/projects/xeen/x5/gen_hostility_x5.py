@@ -19,5 +19,5 @@ spec = {'title': 'X5 Winterkill Tundra',
 text = ns['scenario']('x5', spec)
 text = text.replace('world: mm7', 'world: xeen').replace('written by output/studio_cal/hostility/gen_hostility_tests.py',
                                                          'written by output/studio_cal/x5/tools/gen_hostility_x5.py')
-open(f'{R}/devdocs/xeen/briefs/x5/L4/playtest_hostility.yml', 'w').write(text)
+open(f'{R}/docs/xeen/briefs/x5/L4/playtest_hostility.yml', 'w').write(text)
 print('wrote playtest_hostility.yml')

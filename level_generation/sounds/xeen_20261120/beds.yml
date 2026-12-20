@@ -1,4 +1,4 @@
-# The outdoor ambience beds (E9) of the Xeen maps, laid out by beds.py (lane AU; devdocs/xeen/AUDIO.md "Outdoor beds").
+# The outdoor ambience beds (E9) of the Xeen maps, laid out by beds.py (lane AU; docs/xeen/AUDIO.md "Outdoor beds").
 # Per map, fields of one bed each: `zones` (sketch districts, unioned) less `exclude`; a hex lattice `spacing` cells
 # apart (`offset` shifts it) inside the playable frame; `radius` and `inner` in game units; `drop` and `add` adjust.
 # The map lanes own the sketches: beds.py writes review/beds/<map>.yml for them to paste.

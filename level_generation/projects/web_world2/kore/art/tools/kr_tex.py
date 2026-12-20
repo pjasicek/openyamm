@@ -728,7 +728,7 @@ def cmd_key(args):
         if args.floor:
             # --floor N (a face the map lays translucent, as kr_rtveil): the holes keep alpha N and a soft blur of
             # the strands' colour, a faint haze instead of a cut; the strands' edges soften by a texel. Laid as an
-            # ordinary face this would draw as speckles (devdocs/INDOOR_TRANSLUCENT_FACES.md).
+            # ordinary face this would draw as speckles (docs/INDOOR_TRANSLUCENT_FACES.md).
             # The haze is the clean strands' own colour (a blur weighted by their mask), never the magenta fringe's:
             # strand texels tinted toward magenta (blue and red both over green) are left out and take it too.
             r, g, b = filled[..., 0], filled[..., 1], filled[..., 2]

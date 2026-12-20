@@ -10,7 +10,7 @@ seventh of MM9's cities, after the [Sturmford City pilot](../mm9r_sturmfordcity/
   throne room, the bank, the magic shop, the smithy and the weapon shop, the apothecary hall with the book shop, the
   town portal house, Nurtigan's sickroom and a few houses.
 - **Recipe:** the shared converter ([DUNGEON_PLAYBOOK.md](../mm9r_common/DUNGEON_PLAYBOOK.md)) and its city extension
-  ([CITY_PLAYBOOK.md](../mm9r_common/CITY_PLAYBOOK.md)). **Brief:** [CITIES_ROLLOUT.md](../../../devdocs/mm9_rework/CITIES_ROLLOUT.md).
+  ([CITY_PLAYBOOK.md](../mm9r_common/CITY_PLAYBOOK.md)). **Brief:** [CITIES_ROLLOUT.md](../../../docs/mm9_rework/CITIES_ROLLOUT.md).
 - **Install:** the review root `output/mm9_rework/assets_dev`.
 - **Props:** [`../../props/mm9_guberlandcity_claude/`](../../props/mm9_guberlandcity_claude/README.md).
 
@@ -79,7 +79,7 @@ and are dropped; the north-east quarter's streets stay one room. Per view the re
 (max 14).
 
 **Merged top portals (2026-11-01, `merged_top_portals: true`; CITY_PLAYBOOK "The open air" step 3,
-[CITY_STREET_COST.md](../../../devdocs/mm9_rework/CITY_STREET_COST.md) "Result of proposal 3").** The 540 rectangles
+[CITY_STREET_COST.md](../../../docs/mm9_rework/CITY_STREET_COST.md) "Result of proposal 3").** The 540 rectangles
 become 180 convex top portals (at most 8 corners; rebuilt with the final converter on 2026-11-01 evening; the afternoon build predated the sky-face rule): **631 -> 271 portal faces, 15 326 -> 14 966 faces,
 19 823 -> 19 019 vertices**; only the portal faces change. On the 24 street poses of the v02 tour (before: the
 2026-10-31 build, `output/mm9_rework/portals_1101/guberland/before_oldtex`; after: `.../after`): traversal nodes median

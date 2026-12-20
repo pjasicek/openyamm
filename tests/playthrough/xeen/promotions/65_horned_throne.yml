@@ -10,7 +10,7 @@
 # changes, no experience (check 3: the later path is not offered while nobody is eligible). Ends on the throne's
 # square (2464, 2048, -2560) for the minotaur row's table segment, which starts from this checkpoint.
 # Quest logic: source/quests/q-d25.yml; DD-12 events/maps/xeen_dd12.lua events 24 and 90 (throne, then throne_again).
-# Routes: main 57 (devdocs/xeen/briefs/dd12/L4/playtest.yml). Prep: prep/F_racial.md.
+# Routes: main 57 (docs/xeen/briefs/dd12/L4/playtest.yml). Prep: prep/F_racial.md.
 #   python3 tests/playthrough/xeen/promotions/run.py 65
 id: xeen.promotions.65_horned_throne
 title: "Xeen promotions 65: the horned throne again (Q-D25), nobody a Minotaur"

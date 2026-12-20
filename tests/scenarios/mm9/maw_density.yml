@@ -1,4 +1,4 @@
-# MAW in MM9 (devdocs/maw/MM9_SUPPORT.md, MM9_BALANCE_DESIGN.md): Sturmford's packs at MAW's density by difficulty.
+# MAW in MM9 (docs/maw/MM9_SUPPORT.md, MM9_BALANCE_DESIGN.md): Sturmford's packs at MAW's density by difficulty.
 # MAW (factor 1.0) keeps MM9's grown scene: 29 Field Thralls. Nightmare (1.4) adds the first 38 copies of its pack
 # reserve (rulesets/maw/maps/sturmford_zz_maw.scene.yml), 13 of them Field Thralls: 42. Standard skips the reserve
 # at normal Doomfall density. Regenerating the reserve (tools/maw/mm9_pack_reserve.py) may change these counts.

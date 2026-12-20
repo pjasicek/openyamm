@@ -1,4 +1,4 @@
-# Whatever stands on a destructible falls when it breaks (devdocs/INDOOR_DESTRUCTIBLES.md). On Verhoffin Ruins the
+# Whatever stands on a destructible falls when it breaks (docs/INDOOR_DESTRUCTIBLES.md). On Verhoffin Ruins the
 # party stands still on the ceiling slab BreakOut0 (destructible 598, top at z 164); once it breaks the party falls
 # under gravity to the room's floor below (z -328) and stands there, as from any ledge (2026-11-26, Hesper lane KE: a
 # party standing on a broken Map Studio perch stayed in the air). The unit test "a broken destructible drops the party,

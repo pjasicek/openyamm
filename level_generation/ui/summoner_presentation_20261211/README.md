@@ -1,6 +1,6 @@
 # Summoner presentation (phase 6, 2026-12-11)
 
-Brief: [PHASE6_PRESENTATION.md](../../../devdocs/plans/summoner_implementation/PHASE6_PRESENTATION.md). The Summoner's
+Brief: [PHASE6_PRESENTATION.md](../../../docs/plans/summoner_implementation/PHASE6_PRESENTATION.md). The Summoner's
 own looks and sounds in place of what phases 1-5 borrowed. Review page: `viewer/index.html` (published as an
 Artifact; `scripts/build_viewer.py` builds it from the captures and the installed sounds).
 

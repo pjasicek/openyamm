@@ -1,5 +1,5 @@
 """Builds the content_walkable fixture's two decoration models in Blender, headless: a gatehouse with an arch and a
-small wooden bridge, each with its collision mesh in nodes named collision_* (devdocs/modding/TEXTURES_AND_PROPS.md,
+small wooden bridge, each with its collision mesh in nodes named collision_* (docs/modding/TEXTURES_AND_PROPS.md,
 "Walkable decorations").
 
     tools/heavy.sh 16 blender --background --factory-startup --python-exit-code 1 \

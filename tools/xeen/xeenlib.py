@@ -266,7 +266,7 @@ class Table:
         return '\n'.join(lines) + '\n'
 
 
-# The tables the world contributes through world.yml tableContributions (devdocs/xeen/lanes/TABLES.md, A1's), with the
+# The tables the world contributes through world.yml tableContributions (docs/xeen/lanes/TABLES.md, A1's), with the
 # Table arguments of each. A listed file that is missing stops the game, so the driver writes every one of them,
 # header-only when no module filled it. Files whose rows other worlds already contributed before W1 (items, monsters)
 # are written by their modules.

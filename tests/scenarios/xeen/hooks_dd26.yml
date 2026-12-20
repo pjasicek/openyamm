@@ -10,8 +10,8 @@
 # - The bed: one item once (117806), then "Nothing here.".
 # - The tribble door: "tribble" (lower case, the singular) opens the bronze pair (117805), open after a reload.
 # - Out by the stair (event 10, "Climb up to Olympus?") to D7's grate point.
-# Places: devdocs/xeen/briefs/dd26/L4/playtest.yml (the walk), playtest_exit.yml; D7's grate in
-# devdocs/xeen/briefs/d7/L4/playtest_doors.yml. Quest logic: source/quests/q-d28.yml, Xeen.tribbleDoor in
+# Places: docs/xeen/briefs/dd26/L4/playtest.yml (the walk), playtest_exit.yml; D7's grate in
+# docs/xeen/briefs/d7/L4/playtest_doors.yml. Quest logic: source/quests/q-d28.yml, Xeen.tribbleDoor in
 # events/common/xeen_common.lua.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/hooks_dd26.yml --scenario-no-color
 id: xeen.hooks_dd26

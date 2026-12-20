@@ -1,7 +1,7 @@
 # MM9 PeasantM8d (`mm9_peasantm8d`, the old elf commoner, row 85) reduction: candidate c r60 ready for review (2026-11-05; lease released)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
 set, face exact), ledger row 85 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantm8d` (owner
 peasantm8d-reduce-20261105); the creature's own `mm9:peasantm8d` lease was free (no lease file). Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantm8d.glb` (sha256 d2fecd852909, identical to `../mm9_peasantm8d_claude/v2/export/mm9_pm8d.glb`),

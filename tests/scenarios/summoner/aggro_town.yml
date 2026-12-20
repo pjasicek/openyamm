@@ -1,4 +1,4 @@
-# Summoner pets among monsters at peace with the party (devdocs/hotn/CLASSES.md "Monsters and pets", "Relations" and
+# Summoner pets among monsters at peace with the party (docs/hotn/CLASSES.md "Monsters and pets", "Relations" and
 # "Towns"): outdoors under Standard, a Grandmaster's Beast (an earth elemental) and Fiend (an Archdevil) stand among an
 # archer, a fighter and a peasant made peaceful by their group's Hostile bit, as a map script does for a town. The
 # Fiend has the layer's own row since 2026-12-11, which no faction names; a row a town's factions hate (MM7's Devils,

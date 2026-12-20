@@ -95,7 +95,7 @@ std::string modText(const std::string &mod, const std::string &context, const st
         + contentModLuaString(english) + ")";
 }
 
-// The quest marker metadata of a hand-in (devdocs/QUEST_MARKERS.md, ScriptedEventProgram::questHandIns), from the
+// The quest marker metadata of a hand-in (docs/QUEST_MARKERS.md, ScriptedEventProgram::questHandIns), from the
 // same record as its check and its visibility: the journal QBits it clears, the QBits it requires and forbids, and the
 // item it takes. None for a hand-in that clears no QBit (taking a quest).
 std::string questHandInLua(const std::string &topic, const ContentModHandIn &handIn)

@@ -10,7 +10,7 @@ class GameplayScreenRuntime;
 class Party;
 class PlaythroughStatistics;
 
-// The Statistics page of the Quick Reference overlay (devdocs/PLAYTHROUGH_STATISTICS_PLAN.md): the playthrough's
+// The Statistics page of the Quick Reference overlay (docs/PLAYTHROUGH_STATISTICS_PLAN.md): the playthrough's
 // Overview and Party tabs, held right-click breakdowns and this session's numbers in the party frame's right panel.
 namespace GameplayStatisticsScreen
 {

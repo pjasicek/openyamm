@@ -1,5 +1,5 @@
-# MM9's boss and set-piece behaviours (devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"): hand-written Lua over
-# the MM9 loops (devdocs/ACTOR_SCRIPTING_INVESTIGATION.md). Each one reads its placement's MM9 script (the scene's
+# MM9's boss and set-piece behaviours (docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"): hand-written Lua over
+# the MM9 loops (docs/ACTOR_SCRIPTING_INVESTIGATION.md). Each one reads its placement's MM9 script (the scene's
 # mm9_ai script) and keeps the plain loop where that script is not its own.
 schema: openyamm.actorBehaviors.v1
 behaviors:

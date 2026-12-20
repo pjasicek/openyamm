@@ -1,4 +1,4 @@
-# The party's own attacks and the Summoner's pets (devdocs/hotn/CLASSES.md "Monsters and pets", "Friendly fire"):
+# The party's own attacks and the Summoner's pets (docs/hotn/CLASSES.md "Monsters and pets", "Friendly fire"):
 # under Standard, which has no friendly fire, a blow on the Beast does nothing, a Fire Bolt aimed past it at a minotaur
 # flies through it, and a Fireball bursting beside it leaves it whole. The minotaur stands peaceful (its group's Hostile
 # bit off) until the bolt, so the Beast on Stay has not engaged it. MAW, with its friendly-fire preference:

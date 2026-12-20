@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DD-24 Giants' Hall: writes the L1-L4 project folders of devdocs/xeen/briefs/dd24 from the plan below.
+"""DD-24 Giants' Hall: writes the L1-L4 project folders of docs/xeen/briefs/dd24 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, atmosphere.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same), L3 (plan and the shell rooms.yml)
@@ -20,7 +20,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/dd24'
+BRIEF = R / 'docs/xeen/briefs/dd24'
 
 
 def S(t, w, h, **kw):

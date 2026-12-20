@@ -1,7 +1,7 @@
 #!/bin/bash
 # DD-10B: generate L4 (gen.py), fmt, validate, build to output/studio_cal/dd10b/build, install into the scratch root, audit
 # (--reach --solve), record. LEVELS="L1 L2 L3 L4" regenerates the earlier levels too; INSTALL=0 stops after the build.
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; X=$R/output/studio_cal/dd10b; B=$R/devdocs/xeen/briefs/dd10b
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; X=$R/output/studio_cal/dd10b; B=$R/docs/xeen/briefs/dd10b
 L=$B/L4; ROOT=${ROOT:-$X/root}
 cd $R
 python3 level_generation/projects/xeen/dd10b/gen.py ${LEVELS:-L4} || exit 1

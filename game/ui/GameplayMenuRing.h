@@ -5,7 +5,7 @@ namespace OpenYAMM::Game
 class GameplayScreenRuntime;
 struct GameplayInputFrame;
 
-// The touch screen's menu ring (devdocs/plans/ANDROID_ACTION_GAPS.md "The menu ring"): one thumb-sized button in the
+// The touch screen's menu ring (docs/plans/ANDROID_ACTION_GAPS.md "The menu ring"): one thumb-sized button in the
 // touch layout's left column (OutdoorMobileButtonMenu) opens a ring of large buttons round the middle of the screen
 // over the paused game, in place of the minimap's five small command studs: Books, Quick Reference, Statistics, Rest
 // and Options, and the key-only commands a touch player has no key for: Quick Save, Quick Load, Game Speed and, under

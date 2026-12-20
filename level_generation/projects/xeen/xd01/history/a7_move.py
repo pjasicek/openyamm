@@ -4,7 +4,7 @@ _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[5])  # the repository 
 # Lane A7, "into the world" for XD-01 (2026-11-20): MM7 stand-in rows -> Xeen rows.
 import re, sys; sys.path.insert(0, _REPO_ROOT + '/output/studio_cal/a7')
 from movelib import *
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd01/L4'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd01/L4'
 o = open(L + '/objects.yml').read()
 for pid in ('pen_1', 'pen_2', 'pen_2b', 'pen_3', 'pen_4', 'pen_5', 'pen_5b', 'pen_6'):
     o = set_monster(o, 'monster:' + pid, 385, 11380, drop=())
@@ -38,7 +38,7 @@ p = sub1(r'^notes: .*$',
          'notes: "Xeen design brief, level L4: L3\'s rooms redrawn with the studio\'s words of 2026-11-12 (sixteen-sided '
          'cistern under a brick dome, pens behind barred gates, the culvert as a tunnel with a cross-section, the loft as a '
          'gallery inside the grain hall under a ridged roof, stairs with treads), themes, objects and wiring; a playable '
-         'map (NOTES.md). Story step M2 (devdocs/xeen/QUESTS.md, A3\'s quests/m2.yml). World of Xeen since 2026-11-20 (lane '
+         'map (NOTES.md). Story step M2 (docs/xeen/QUESTS.md, A3\'s quests/m2.yml). World of Xeen since 2026-11-20 (lane '
          'A7): slot 1 Xeen Ooze (Slime 11380 2, Breeder Slime 11381 4; the spawn points fix a or b), slot 2 Xeen Swarm '
          '(Doom Bug 11340 2, Insect Swarm 11341 4); the pens\' Slimes 11380, Mr and Mrs Wobbles the boss row 11383 (4), '
          'their splits Slimes of slot 1. About 28 monsters, levels 2-4. Items: warehouse_key 12001, joes_invoice 12002, '

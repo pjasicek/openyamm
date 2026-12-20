@@ -507,7 +507,7 @@ def inpaint(n, edges, W, known):                      # W (n,B); known: bool mas
 
 | Source | Licence and terms | Use |
 |---|---|---|
-| House `anim_library/` (purchased humanoid set, Mixamo, stored Meshy clips) and MM9 `pfemale.glb` | per `anim_library/README.md`; never commit library clips | **default** (brief) |
+| House `anim_library/` (purchased humanoid set, Mixamo, stored Meshy clips) and MM9 `pfemale.glb` | per `level_generation/creatures/ANIM_LIBRARY.md`; never commit library clips | **default** (brief) |
 | Quaternius Universal Animation Library 1 and 2 (120+ / 130+ clips, one humanoid rig) | **CC0**, commercial use allowed. The free "Standard" tier holds about 70 % of UAL2 | good CC0 fallback for idles and walks [V: quaternius.com pack pages, OpenGameArt] |
 | Mixamo | free with an Adobe ID; online and unchanged as of mid-2026; no end-of-life announced | already in the house library [V: Adobe FAQ; secondary for status] |
 | CMU mocap | "free for research"; may be included in commercial products, not resold | raw mocap needs cleaning [V: CMU terms quoted by mirrors; I] |

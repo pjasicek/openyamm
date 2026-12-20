@@ -1,6 +1,6 @@
 # XD-17 Shangri-La: the hidden utopia behind the Volcano Cave, an open-air BLV valley (WORLD_DESIGN 5.1; MAPS XD-17;
-# source xeen/aaze0049). Owner: A4. Format: devdocs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
-# Built (A5's L4 project `devdocs/xeen/briefs/xd17/L4`, installed 2026-11-21 01:45): all 15 doors as wired (D-50
+# source xeen/aaze0049). Owner: A4. Format: docs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
+# Built (A5's L4 project `docs/xeen/briefs/xd17/L4`, installed 2026-11-21 01:45): all 15 doors as wired (D-50
 # change 5: the residences' indoor ids are named after their residents); no arrival of A4's (no mirror, no Town Portal). Opens with Q-C26 (both skulls
 # smashed; the way in is A3's and A7's). Services (D-5.1, all from the source): Arm and Hammer as two doors (arms and
 # armour), the Earth Temple, Tavern Xanadu and the Light guild (guildmistress Brunhilde, membership free); no training

@@ -34,7 +34,7 @@
 #include <string>
 #include <vector>
 
-// The class ability pages (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): the Barbarian's Fury and the
+// The class ability pages (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): the Barbarian's Fury and the
 // Jarl's Runes, read from the advanced_classes layer's class_abilities.yml and spell rows 155-162.
 namespace
 {

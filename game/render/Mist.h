@@ -10,7 +10,7 @@
 
 namespace OpenYAMM::Game
 {
-// A map's mist (scene `mist`, devdocs/MIST.md): layers that lie on a height and thin upward, and soft local
+// A map's mist (scene `mist`, docs/MIST.md): layers that lie on a height and thin upward, and soft local
 // volumes. Both are integrated along the view ray in the shaders that already fog (game/shaders/mist.sh), so no
 // extra pass draws them. A map without the block has neither and its shaders skip the work.
 

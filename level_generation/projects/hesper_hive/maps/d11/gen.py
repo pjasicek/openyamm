@@ -725,7 +725,7 @@ def wiring(casks, chests, vortex):
                                        'return hp ~= nil and hp > 0 and hp * 2 < top end)()'}]},
          'effects': [{'set': {'var': {'map_var': 'gk_half'}, 'value': 1}}, {'shake': {'strength': 0.5, 'seconds': 1}},
                      {'text': 'The Gatekeeper roars, and the dead gate flickers faster behind him.'}],
-         'notes': 'TODO(V-W): his row could carry `frenzy: {health_below: 0.5}` (devdocs/MONSTER_MODIFIERS.md) for '
+         'notes': 'TODO(V-W): his row could carry `frenzy: {health_below: 0.5}` (docs/MONSTER_MODIFIERS.md) for '
                   'the haste; monsters.yml is V-W\'s.'},
         {'id': 'evt:gk_flicker', 'preset': 'script', 'trigger': 'timer', 'every': 20,
          'condition': {'all': [{'map_var': 'gk_in'}, {'not': {'map_var': 'shut'}}, {'not': {'map_var': 'gk_half'}}]},

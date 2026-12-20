@@ -4,7 +4,7 @@ The user: "session openyamm-4e is doing composite web "guide" to openyamm. I wan
 complete guide and everything also for Hesper world, in the similar manner its done for them."
 
 Repo: /home/pjasicek/github/OpenYAMM. Read AGENTS.md first: heavy jobs (a game run is `tools/heavy.sh 6`), game runs
-(`devdocs/agents/GAME_RUNS.md`), process killing, no Vulkan builds, no git.
+(`docs/agents/GAME_RUNS.md`), process killing, no Vulkan builds, no git.
 
 ## What exists
 
@@ -52,7 +52,7 @@ Content, as the other books have it, using what Hesper has:
 - **Travel:** how the maps connect (the Gap, dungeon entrances, Web beacons), with a schematic like the other books.
 - **Bestiary:**
   - every Hesper monster family and tier;
-  - the named bosses with their modifiers (boss skull, detonate, devdocs/MONSTER_MODIFIERS.md);
+  - the named bosses with their modifiers (boss skull, detonate, docs/MONSTER_MODIFIERS.md);
   - portraits captured in game (`capture_monsters`-style; Hesper creatures are 3D models).
 - **Items:**
   - the Kreegan items (KL), with set bonuses;

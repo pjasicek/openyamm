@@ -1,5 +1,5 @@
 schema: openyamm.elevenlabs.jobs.v1
-# The Barbarian's and the Jarl's sounds (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b): the six class
+# The Barbarian's and the Jarl's sounds (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b): the six class
 # abilities' casts (spell rows 155-160, in that order), the runes' hits (Fire Rune's flame on a mace blow, Thunder
 # Rune's lightning jumping to the next monster) and the Jarl's knockback thump. CLASSES.md asks for no cue when a bar
 # fills (the bar only glows), so none is made. Prompts describe sounds only (no games, films or artists).

@@ -1,6 +1,6 @@
 Xeen tools: door, face, stair, prompt, click, cliff and town-fit checks in regressions.sh; the mermaid and bronze Gorgon projects; texture classes of the doors
 
-The checks and generators of Xeen's fifth pin archive (devdocs/xeen/ORCHESTRATOR_SESSION4.md):
+The checks and generators of Xeen's fifth pin archive (docs/xeen/ORCHESTRATOR_SESSION4.md):
 - tools/xeen/regressions.sh runs the round's scenarios and new gates: heaps.py --check, check_empty_prompts,
   check_door_leaves, check_faces --indoor with per-map counts, check_deco_facing, check_pale_floors, check_stairs,
   deco_figures, door_check's new rules, town_fit_check (on_snow, in_building, ramp, trench, foot_gap,

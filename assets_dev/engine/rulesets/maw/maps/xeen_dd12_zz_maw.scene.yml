@@ -1,5 +1,5 @@
 # MAW's pack reserve for Xeen's xeen_dd12 (tools/maw/xeen_pack_reserve.py writes this file; do not edit): copies of its
-# monsters for MAW's denser difficulties, by rising from_factor (devdocs/maw/XEEN_SUPPORT.md section 4).
+# monsters for MAW's denser difficulties, by rising from_factor (docs/maw/XEEN_SUPPORT.md section 4).
 format_version: 1
 kind: indoor_scene_overlay
 initial_state:

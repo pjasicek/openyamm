@@ -2,7 +2,7 @@
 import sys, json
 sys.path.insert(0, '/home/pjasicek/github/OpenYAMM/level_generation/textures_x4')
 import tex
-sys.path.insert(0, str(tex.ROOT / 'util'))
+sys.path.insert(0, str(tex.ROOT / 'tools/mm_export'))
 from map_export import parse_blv_file, parse_odm_file
 world = sys.argv[1]
 data = tex.load_json(tex.INVENTORY); textures = {e['id']: e for e in data['textures']}

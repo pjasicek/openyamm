@@ -232,7 +232,7 @@ struct GameSettings
         }
     };
 
-    // The gamepad ([gamepad] and [gamepad_input] in settings.ini; devdocs/GAMEPAD.md).
+    // The gamepad ([gamepad] and [gamepad_input] in settings.ini; docs/GAMEPAD.md).
     struct GamepadSettings
     {
         bool enabled = true;
@@ -327,16 +327,16 @@ struct GameSettings
     // Rain rings on water (with the water shader) and darker, glossier surfaces while wet.
     bool rainRipples = true;
     bool wetSurfaces = true;
-    // A map's mist (devdocs/MIST.md); off draws the map without it.
+    // A map's mist (docs/MIST.md); off draws the map without it.
     bool mist = true;
     // Percent of each map's authored mist density, 0..200.
     int mistStrength = 100;
-    // Drifting wisps near the party on maps with mist (devdocs/MIST.md "Wisps").
+    // Drifting wisps near the party on maps with mist (docs/MIST.md "Wisps").
     bool mistWisps = false;
     // Sun and point-light highlights on smooth and wet ground (the materials terrain).
     bool terrainSpecular = true;
     // Building and dungeon faces drawn with their material maps (relief, roughness, metal, glow;
-    // devdocs/SURFACE_MATERIALS_PLAN.md), and the parallax depth of their height maps up close. Experimental,
+    // docs/SURFACE_MATERIALS_PLAN.md), and the parallax depth of their height maps up close. Experimental,
     // off by default and outside the graphics presets; off, map loads read none of the maps.
     bool surfaceMaterials = false;
     bool surfaceParallax = false;
@@ -490,7 +490,7 @@ struct GameSettings
     // The combat log button and its docked log of hits (MAW GAPS H.3); hidden, nothing is recorded
     // (GameplayScreenRuntime::combatLogShown).
     CombatLogMode combatLog = CombatLogMode::Auto;
-    // The interface language (devdocs/LOCALIZATION.md): "en", the pseudo-language "qps" or a language pack's id.
+    // The interface language (docs/LOCALIZATION.md): "en", the pseudo-language "qps" or a language pack's id.
     // It takes effect at the next start, when its fonts mount.
     std::string language = "en";
     std::string enemyHealthBarMode = "combat";
@@ -503,7 +503,7 @@ struct GameSettings
     // The Workbench never uses up carried mixed potions: it brews them from reagents and the basic potions
     // (AlchemyChainPlanner's keepMixedPotions).
     bool workbenchKeepMixedPotions = false;
-    // A fresh press of the Upkeep key first brews what the upkeep lists' potion stock lacks (devdocs/BATTLE_ORDERS.md
+    // A fresh press of the Upkeep key first brews what the upkeep lists' potion stock lacks (docs/BATTLE_ORDERS.md
     // "Potions"); set in the Battle Orders window's upkeep list.
     bool upkeepAutoBrew = false;
     // On by default; only MM9 marks quest givers, so the other worlds show nothing either way.
@@ -520,11 +520,11 @@ struct GameSettings
     // How many quicksaves a playthrough keeps (1 to 20): a new one pushes the earlier ones down, the oldest goes.
     int quickSaveSlots = 3;
     // Random loot (drops, chests, map treasure) on MM6-MM8 maps may roll MM9's equipment; off, those maps roll only
-    // the merged MM6-MM8 base's, as their shops already sell (Party::mm9LootInOlderWorlds, devdocs/LOOT_POOL.md).
+    // the merged MM6-MM8 base's, as their shops already sell (Party::mm9LootInOlderWorlds, docs/LOOT_POOL.md).
     bool mm9LootInOlderWorlds = false;
     // Random loot and shops on MM6-MM8 maps take the merged base's weapons, armour and jewellery only from their own
     // game's rows (world.yml baseItemIds): no MM8 sword in Enroth. Off, the three games' items mix as in MMMerge
-    // (Party::ownGameLoot, devdocs/LOOT_POOL.md).
+    // (Party::ownGameLoot, docs/LOOT_POOL.md).
     bool ownGameLoot = false;
     // Under a ruleset without pouches of its own (Standard; MAW always has them): the party's potions, bottles and
     // reagents and its quest items each go to a tab of their own shared by the whole party, in place of the members'
@@ -564,7 +564,7 @@ struct GameSettings
     // An impact sound on a critical hit by a weapon or a missile that is not a spell, once per hit however many
     // monsters it struck (GameplayScreenRuntime::playCriticalHitSound).
     bool criticalHitSound = true;
-    // A solo run's first-person arms leave a faint trail behind a fast blade (devdocs/solo_action/README.md).
+    // A solo run's first-person arms leave a faint trail behind a fast blade (docs/solo_action/README.md).
     bool weaponTrails = true;
     int soloWeaponScale = 100;
     // A held Attack or Quick Cast key repeats after 0.14 s, as before 2026-11-07, instead of the original's key-repeat

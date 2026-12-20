@@ -52,7 +52,7 @@ get basalt side panels.
 | `roost` | `hh_basblk` (columnar basalt piers every 384, `ngon_piers` style) with `hh_basraw` between | foot band 256 `hh_lavacrt` over the lake; lava falls as liquid wall panels (`lavatyl`) | lava `lavatyl` (the lake); levels and perches `hh_lavacrt` tops, `hh_basraw` sides; bridges `hh_basraw` with `hh_lavacrt` edges | `hh_basraw` with hanging basalt columns | bone door `hh_bone` / `hh_horn` |
 | `hoard` | `hh_basblk` | band 96 `hh_bone`; ends 64 `hh_chitgir` | `hh_obsflr` | `hh_basraw` | - |
 
-Mist (scene `mist`, devdocs/MIST.md): heat haze over the lake (top 160 over it) and the falls' channel; ember particles
+Mist (scene `mist`, docs/MIST.md): heat haze over the lake (top 160 over it) and the falls' channel; ember particles
 rising off the lake.
 
 ## Rooms
@@ -194,7 +194,7 @@ About 60 monsters when the map fills (16 spawn markers, 16 placed, the boss), pl
    position against each piece's box (x, y and z, as D04's burn timer: KD found step events on floating platform tops
    never fire); if it stands on one: shake 0.3, that piece's crack light (off until now, red-orange, pulse 3) turns on,
    text the first time "The rock under you glows and splits. Move!", and 2 s later `evt.DestroyDestructible(k)`.
-   Faces of a broken piece turn invisible and untouchable and whatever stands on them falls (devdocs/
+   Faces of a broken piece turn invisible and untouchable and whatever stands on them falls (docs/
    INDOOR_DESTRUCTIBLES.md): into the lake, lava damage until the party wades out through the Slag Tunnel. Monsters do
    not damage destructibles, so the script is what makes her fire crack them; the party's own blasts (Fireball,
    Meteor Shower) crack them too by area impact, which the shore text says.

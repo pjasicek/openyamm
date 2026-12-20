@@ -22,12 +22,12 @@ namespace OpenYAMM::Game
 // Whether this build can start itself again (Restart now); elsewhere the button quits the game.
 bool gameCanRestartItself();
 
-// The Mods screen of the main menu (devdocs/NAMED_MODS.md, "The Mods screen"; mockups in
+// The Mods screen of the main menu (docs/NAMED_MODS.md, "The Mods screen"; mockups in
 // level_generation/ui/mods_page_20261220/): its Installed tab lists the mods folder (each mod with its listing.yml,
 // version, author, on or off, its place in the load order and why it is refused) and the mod ZIPs put into the folder
 // by hand; it turns mods on and off, orders them, installs, updates, rolls back and removes them through the shared
 // installer (ContentModInstaller.h), and says what waits for the next start. Its Browse tab shows the mod registry
-// (devdocs/plans/MOD_REGISTRY.md): nothing is fetched until the player asks, the signed index is verified
+// (docs/plans/MOD_REGISTRY.md): nothing is fetched until the player asks, the signed index is verified
 // (ModRegistryClient.h), and a mod installs through the same installer and stays off. Its frame is menu/mods.yml; the
 // rows, cards and details are laid out in code.
 class ModsScreen : public MenuDesignScreen

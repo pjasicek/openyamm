@@ -1,4 +1,4 @@
-# Material classes of BLV and BModel face textures (devdocs/SURFACE_MATERIALS_PLAN.md), read by
+# Material classes of BLV and BModel face textures (docs/SURFACE_MATERIALS_PLAN.md), read by
 # tools/surface_materials.py (cook) and level_generation/surface_materials/mat.py (the material-map prompt).
 #
 # Each texture has a class map: every texel one of the flat key colours below. The cook turns a class into:

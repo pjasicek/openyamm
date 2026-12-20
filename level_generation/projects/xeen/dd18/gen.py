@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-18 Sandcaster Sewer's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd18/<level>.
+"""Writes DD-18 Sandcaster Sewer's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd18/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act3_graphs/dd18.graph.yml with decider D-27,
+L1: plan.yml (the graph docs/xeen/mockups/act3_graphs/dd18.graph.yml with decider D-27,
 mockups/act3_a8_decisions_b.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml and wiring.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd18'
+BR = R / 'docs/xeen/briefs/dd18'
 
 
 class D(yaml.SafeDumper):
@@ -55,7 +55,7 @@ NOTES_PROJECT = (
     "and 11319; The Art of Bodybuilding) and the long tunnel under the desert to D5, bolted on the desert side "
     "(dd18.tunnel_grate reads d5_tunnel 116121; phase 5 opens it). Size M (MAPS.md section 0): 20-45 sectors, 30-90 M "
     "units squared, 50 monsters at levels 25-38, party 28-30, treasure 3. Graph "
-    "devdocs/xeen/mockups/act3_graphs/dd18.graph.yml with decider D-27 (mockups/act3_a8_decisions_b.md, which wins). "
+    "docs/xeen/mockups/act3_graphs/dd18.graph.yml with decider D-27 (mockups/act3_a8_decisions_b.md, which wins). "
     "Rows (A2): sewer stalkers 11400 (Sewer Stalker 11401, 16; Stalker Matriarch 11402, 4), cobras 11490 (Guardian Asp "
     "11490, 10; Killer Cobra 11491, 4), mantis ants 11370 (Mantis Warrior 11371, 12; Mantis Queen 11372, 4); no hornets. "
     "Kill XP 61,292 for the party, 15.3k per member. Map qbits 117280-117319 (provisional); map_stats 9171 "
@@ -258,7 +258,7 @@ def plan(level):
             {'kind': 'grate bolted on the far side (sealed exit)', 'count': 1},
         ],
         'totals': {'chests': 5, 'doors': 7, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act3_graphs/dd18.graph.yml; D-27 (mockups/act3_a8_decisions_b.md) wins where they differ: optional, the members' room's pay box (5,000) and brews, the desert grate bolted on the D5 side, a prospector's pack at the grate's foot. Floors at 0 (under Sandcaster) and -640 (the long tunnel). All 50 monsters placed (exact counts). Added to the graph for the class band (20+ sectors): the warren's breeding vault, three alcove niches, the egg cells, the rubble slope and the long tunnel in three lengths.",
+        'notes': "Graph: docs/xeen/mockups/act3_graphs/dd18.graph.yml; D-27 (mockups/act3_a8_decisions_b.md) wins where they differ: optional, the members' room's pay box (5,000) and brews, the desert grate bolted on the D5 side, a prospector's pack at the grate's foot. Floors at 0 (under Sandcaster) and -640 (the long tunnel). All 50 monsters placed (exact counts). Added to the graph for the class band (20+ sectors): the warren's breeding vault, three alcove niches, the egg cells, the rubble slope and the long tunnel in three lengths.",
     }
 
 

@@ -1,4 +1,4 @@
-# A content mod's chests, ground items and spawns on shipped maps (devdocs/NAMED_MODS.md, "Content mods"):
+# A content mod's chests, ground items and spawns on shipped maps (docs/NAMED_MODS.md, "Content mods"):
 # fixtures/content_map_operations turns on fq_ops, which adds to Evenmorn Island (out09.odm, outdoors, every point on
 # the ground under it) a sea chest, a sword in the sand and two goblin raiders, and to the Temple of the Moon
 # (7d06.blv, indoors, each point in a sector) an altar chest, a potion and three goblins of the family. Each map numbers

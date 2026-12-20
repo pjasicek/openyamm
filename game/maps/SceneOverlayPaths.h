@@ -22,7 +22,7 @@ std::vector<std::string> buildSceneOverlayPathCandidates(
     const std::string &scenarioRoot = {});
 
 // A map's cinematics overlays: `<stem>_<name>.cinematics.yml` beside its `<stem>.cinematics.yml`, merged by cinematic
-// id after the map's own file (devdocs/mm9_rework/MM9_CUTSCENES.md), in the scene overlays' order.
+// id after the map's own file (docs/mm9_rework/MM9_CUTSCENES.md), in the scene overlays' order.
 bool isCinematicsOverlayFileName(const std::string &entryName, const std::string &cinematicsFileName);
 
 std::vector<std::string> buildCinematicsOverlayPathCandidates(

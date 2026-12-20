@@ -1,4 +1,4 @@
-# Hand-drafted (MM9 object lifecycle, devdocs/mm9_rework/scr_audit/README.md "Implicit engine semantics"); actor and
+# Hand-drafted (MM9 object lifecycle, docs/mm9_rework/scr_audit/README.md "Implicit engine semantics"); actor and
 # door ids from the R3 build (work/content.json, work/doors.json): recheck them after a reconversion.
 id: mm9r.lichlab_lifecycle
 title: Lich Lab (native BLV) - a dead summoner takes no startup and raises no ghost; a dead caged critter leaves its

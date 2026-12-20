@@ -7,7 +7,7 @@ namespace OpenYAMM::Game
 // MAW's surcharge: past level 100 each level costs 0.5 % more per level above 100 (MAW ba572ec2; 1 % before).
 constexpr double MawExperienceSurcharge = 0.005;
 
-// MAW's experience curve (devdocs/maw/data/exp_curve.yml): the vanilla 1000 x L per level to 100, then 1000 x L x
+// MAW's experience curve (docs/maw/data/exp_curve.yml): the vanilla 1000 x L per level to 100, then 1000 x L x
 // (1 + (L - 100) x surcharge). Levels are fractional inside a step.
 class MawExperienceCurve
 {

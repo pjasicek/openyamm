@@ -9281,7 +9281,7 @@ void GameplayPartyOverlayRenderer::renderCharacterDetailOverlay(GameplayScreenRu
     }
 }
 
-// Hesper's implants overlay (devdocs/hesper/IMPLANTS_SPEC.md 3.2), drawn as the jewelry one: the reading surface, the
+// Hesper's implants overlay (docs/hesper/IMPLANTS_SPEC.md 3.2), drawn as the jewelry one: the reading surface, the
 // body schematic, then each socket as a round brass rim: a closed socket sealed by an iris, the skill that opens it
 // named below; an open one plain, with a fitted implant's icon in its opening (no colour circles: the user, DECISIONS
 // H-91; the stage shows in the name and the inspect popup).

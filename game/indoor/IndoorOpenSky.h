@@ -6,7 +6,7 @@
 
 namespace OpenYAMM::Game
 {
-// Scene `sky` (devdocs/INDOOR_OPEN_SKY.md): an indoor map open to the sky (an MM9 city as a BLV). Its IndoorSky faces
+// Scene `sky` (docs/INDOOR_OPEN_SKY.md): an indoor map open to the sky (an MM9 city as a BLV). Its IndoorSky faces
 // are not drawn; the Enhanced outdoor sky (level_generation/lighting/SKY_RENDERING.md) shows where they are, with the
 // game's time of day. Off by default: every other map draws its sky faces with the projected indoor sky, as before.
 struct IndoorOpenSky
@@ -16,7 +16,7 @@ struct IndoorOpenSky
     std::string skyTexture;
     // A named sky preset that overrides the automatic choice, empty for none.
     std::string preset;
-    // `view: outdoor`: the view as an outdoor map's (devdocs/INDOOR_OPEN_SKY.md "Outdoor view"): the player's view
+    // `view: outdoor`: the view as an outdoor map's (docs/INDOOR_OPEN_SKY.md "Outdoor view"): the player's view
     // distance (video view_distance x viewDistanceScale) is the far plane and the portal walk's reach, and the scene
     // fades into the sky's colour by the outdoor haze instead of the scene fog. Off: the scene's own fog and view.
     bool outdoorView = false;

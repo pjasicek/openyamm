@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bake Anskram Keep's lighting with the indoor producer (tools/lighting/bake_indoor.py, devdocs/
+"""Bake Anskram Keep's lighting with the indoor producer (tools/lighting/bake_indoor.py, docs/
 INDOOR_BAKED_LIGHTING.md) and install the sidecar pair in the review root through review_root.install().
 
     python3 level_generation/projects/mm9r_anskramkeep/bake_lighting.py              # full bake (about 3 min)

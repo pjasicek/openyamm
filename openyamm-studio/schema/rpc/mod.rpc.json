@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Map Studio RPC: mods",
-  "description": "Named mods and sharing (devdocs/map_studio/S6_PLAN.md item M): projects' builds packed into a mod folder (mod.yml, the files as the game's packages hold them, the rows of engine tables), a mods folder's mods listed, and a free map number for a new project from the mod's or the world's declared range. Installing into a game's mods folder and switching a mod off stay on the command line (oymap mod install|disable|enable): they write into a player's install.",
+  "description": "Named mods and sharing (docs/map_studio/S6_PLAN.md item M): projects' builds packed into a mod folder (mod.yml, the files as the game's packages hold them, the rows of engine tables), a mods folder's mods listed, and a free map number for a new project from the mod's or the world's declared range. Installing into a game's mods folder and switching a mod off stay on the command line (oymap mod install|disable|enable): they write into a player's install.",
   "x-group": "mod",
   "methods": {
     "pack": {
@@ -302,7 +302,7 @@
           "type": "string"
         },
         "enabled": {
-          "description": "Merged: whether its files are in the mods folder now. Named: whether enabled.yml lists it (the game mounts the listed ones at its next start; devdocs/NAMED_MODS.md).",
+          "description": "Merged: whether its files are in the mods folder now. Named: whether enabled.yml lists it (the game mounts the listed ones at its next start; docs/NAMED_MODS.md).",
           "type": "boolean"
         },
         "files": {

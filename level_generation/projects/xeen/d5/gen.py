@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """D5 Desert of Doom: writes the L4 project (project.yml, plan.yml, sketch.yml, atmosphere.yml) and the L2 and L3
-briefs beside it from the approved L1 (devdocs/xeen/briefs/d5/L1, written by level_generation/xeen_art/phase5/
+briefs beside it from the approved L1 (docs/xeen/briefs/d5/L1, written by level_generation/xeen_art/phase5/
 d5_brief.py with D-49 applied) and the decider's changes D-49 (briefs/d5/L1/D49_DECISION.md).
 
 The Great Pyramid (DD-15, sealed until A8 installs it) of MM6 Tomb of VARN stone under a gilded capstone, no steps;
@@ -27,7 +27,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import kit as K  # noqa: E402
 
-BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'devdocs/xeen/briefs/d5'
+BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'docs/xeen/briefs/d5'
 OUT = os.path.join(BRIEFS, 'L4')
 STEM = 'xeen_d5'
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../../..'))
@@ -140,7 +140,7 @@ SEALED = '(Not yet open: this place comes in a later part of the world.)'
 # Land: the L1's height points (with the border points) interpolated, then the places' terraces and the borders
 # carried cell for cell (east: D4's installed x 19 column; west: the shared edge file; south: D2's installed y 19).
 # ---------------------------------------------------------------------------------------------------------------
-sys.path.insert(0, os.path.join(REPO, 'util'))
+sys.path.insert(0, os.path.join(REPO, 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 
 

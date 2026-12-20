@@ -2,7 +2,7 @@
 # five sapphire veins (q-d7.dug); the God takes 10,000 gold (refill_a/b/c set, dug cleared); a save and load in the
 # same visit does not refill the veins (A8's in_visit fix); out by the adit onto D2 and back in by D2's event 44: the
 # entry refills the veins and clears refill_b; the God now refuses ("The mountains are full."), the veins give again.
-# Route: tests/playthrough/xeen/53_gemstone_mines.yml (DD-10B), devdocs/xeen/briefs/dd10b/L4/playtest.yml.
+# Route: tests/playthrough/xeen/53_gemstone_mines.yml (DD-10B), docs/xeen/briefs/dd10b/L4/playtest.yml.
 # Quest logic: source/quests/q-d7.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d7_god_of_minerals.yml --scenario-no-color
 id: xeen.side_quests.q-d7

@@ -3,8 +3,8 @@
 Scenarios `q-d1_gremlin_court.yml` (peace: the notice starts it, the three rounds, Snarfblad's pay and gift) and
 `q-d1_gremlin_court_fight.yml` (fight: Snarfblad starts it, Gettlewaithe killed, the throne's treasury, the pay without
 a gift). Quest file `source/quests/q-d1.yml` (qbits 113020-113029, autonotes 4410 court, 4411 won); topics in
-`events/common/xeen_quests.lua`. Routes: `devdocs/xeen/briefs/d1/L4/playtest.yml` (the notice 166, the burrow 170),
-`devdocs/xeen/briefs/dd04/L4/playtest.yml` and `playtest_kill.yml` (the court), chain segment
+`events/common/xeen_quests.lua`. Routes: `docs/xeen/briefs/d1/L4/playtest.yml` (the notice 166, the burrow 170),
+`docs/xeen/briefs/dd04/L4/playtest.yml` and `playtest_kill.yml` (the court), chain segment
 `tests/playthrough/xeen/41_gremlin_court.yml` (peace). `after: [m7.sigil]` is ordering only; a new game on D1.
 
 ## D1 (Castleview Vale)

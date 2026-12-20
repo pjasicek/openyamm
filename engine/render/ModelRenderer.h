@@ -55,7 +55,7 @@ struct ModelRenderLighting
     std::array<float, 4> fogDistances = {1.0e9f, 1.0e9f, 1.0e9f, 0};
     // Shared sky colour for fog (u_skyFog); all zero keeps the flat fogColor.
     std::array<std::array<float, 4>, ModelSkyFogVectors> skyFog = {};
-    // MM9's fixed-function model lighting (indoor scene model_lighting, devdocs/INDOOR_MODEL_LIGHTING.md) instead of
+    // MM9's fixed-function model lighting (indoor scene model_lighting, docs/INDOOR_MODEL_LIGHTING.md) instead of
     // the PBR path: the texel times min(1, light) in display space, light = ambient (ambientColor x ambient x the
     // placement light) + each point light's colour x intensity x fixedPointScale x (1 - d^2/r^2) x max(0, N.L), with
     // mesh normals; no key light, specular, reflection, sun or edge darkening.

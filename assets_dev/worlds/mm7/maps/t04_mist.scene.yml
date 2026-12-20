@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "t04.blv"
-# The Hall of the Pit: a grey-violet floor mist (floors at 0, -2576) (devdocs/MIST.md).
+# The Hall of the Pit: a grey-violet floor mist (floors at 0, -2576) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [146, 140, 160]

@@ -83,7 +83,7 @@ done
 echo "packed into $mod"
 if [[ ${#stale[@]} -gt 0 ]]; then
     echo "pack.sh: a lighting bake is stale or missing; its map plays unbaked until it is baked again. Bake it" \
-        "(Blender with Cycles and the game built: devdocs/modding/MAPS.md \"Lighting\"), then run pack.sh again:" >&2
+        "(Blender with Cycles and the game built: docs/modding/MAPS.md \"Lighting\"), then run pack.sh again:" >&2
     for project in "${stale[@]}"; do
         echo "  bash examples/mods/bloodmoon_isle/bake.sh $project" >&2
     done

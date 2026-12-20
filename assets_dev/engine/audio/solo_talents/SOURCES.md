@@ -1,6 +1,6 @@
 # Solo talent sounds
 
-Sounds of the MAW solo run's talents (`devdocs/solo_action/TALENT_TREE_V2_BUILD.md`), played by name.
+Sounds of the MAW solo run's talents (`docs/solo_action/TALENT_TREE_V2_BUILD.md`), played by name.
 
 | File | Plays | Source |
 | --- | --- | --- |

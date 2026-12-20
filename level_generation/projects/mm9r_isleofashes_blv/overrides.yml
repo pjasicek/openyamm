@@ -65,7 +65,7 @@ outdoor:
   # MM9's spruces (Tree06 15x, Tree05 10x; first drawn as the MM8 pines tree30/tree29, lime and flat): an ash island's
   # trees, MM8's gnarled windswept gorge pine (tree16) and its dead tree (tree28). MM7's tree33 read snowy, tree60 lime.
   decoration_swaps: {tree30: tree16, tree29: tree28}
-# Ground faces drawn from blended library materials (mm9r_common/terrain_blend.py, devdocs/INDOOR_OPEN_SKY.md
+# Ground faces drawn from blended library materials (mm9r_common/terrain_blend.py, docs/INDOOR_OPEN_SKY.md
 # "Terrain"): MM9 texture file stem -> material of worlds/mm9/terrain_materials/world.yml. ashfloorsea (the seabed)
 # stays textured under the water.
 terrain:
@@ -80,7 +80,7 @@ terrain:
   # No grass tufts, flowers or bushes: the meadow does not fit the volcanic isle (the user, 2026-11-09)
   grass: none
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

@@ -986,7 +986,7 @@ std::string packRecordText(const std::string &id, const std::map<std::string, st
     return text;
 }
 
-// A content mod (mod.yml format 2, devdocs/NAMED_MODS.md "Content mods"): every project a new map. Its files go to
+// A content mod (mod.yml format 2, docs/NAMED_MODS.md "Content mods"): every project a new map. Its files go to
 // maps/ (the geometry, the files beside it the game reads, and its event script as maps/<stem>.lua), an outdoor map's
 // terrain material files to assets/terrain_materials/, its map_stats and bolster_maps rows to tables/maps.yml and
 // tables/bolster_maps.yml as records of the published fields (the game's ContentModTableCatalog descriptors) and an
@@ -1314,7 +1314,7 @@ bool packContentMod(const ModPackRequest &request, ModPackResult &result, std::s
     if (!skyThemes.empty())
     {
         // A file in the sky library's format at the engine library's version, whose `maps` the game reads for the
-        // mod's own new maps (devdocs/NAMED_MODS.md, "Sky").
+        // mod's own new maps (docs/NAMED_MODS.md, "Sky").
         const std::string version = textOf(readYaml(request.assetRoot / "engine" / "rendering" / "sky" / "sky.yml"),
             "version", "1");
         std::string sky = "# The sky themes of the mod's new outdoor maps " + std::string(PackMark) + ".\nversion: "
@@ -1874,7 +1874,7 @@ bool installMod(const std::filesystem::path &modFolder, const std::filesystem::p
 
     if (layout == "named")
     {
-        // The game's installer (devdocs/NAMED_MODS.md): checked and staged, published by renames, enabled.yml left
+        // The game's installer (docs/NAMED_MODS.md): checked and staged, published by renames, enabled.yml left
         // alone.
         Game::ContentModInstallResult installed;
 
@@ -1907,7 +1907,7 @@ bool installMod(const std::filesystem::path &modFolder, const std::filesystem::p
             ? Game::parseEnabledModList(enabledText, listError).value_or(std::vector<std::string>())
             : std::vector<std::string>();
 
-        // The game reads the mods folder once, at its start (devdocs/NAMED_MODS.md).
+        // The game reads the mods folder once, at its start (docs/NAMED_MODS.md).
         result.warnings.push_back(std::find(enabled.begin(), enabled.end(), installed.id) != enabled.end()
             ? installed.id + " is on in enabled.yml: a running game mounts it at its next start"
             : installed.id + " is off: switch it on with oymap mod enable " + installed.id + " --mods <mods folder> "
@@ -3784,7 +3784,7 @@ std::map<std::string, std::vector<std::filesystem::path>> portraitFaceSets(const
     return sets;
 }
 
-// The cook check (tools/cook_mod.py; devdocs/modding/TEXTURES_AND_PROPS.md "Cooking"). Refused: a cooked texture in
+// The cook check (tools/cook_mod.py; docs/modding/TEXTURES_AND_PROPS.md "Cooking"). Refused: a cooked texture in
 // assets/ without its Android counterpart in cooked/android/assets/ or the other way round (a half cook: Android
 // samples no BC texture, desktop no ETC2 or ASTC one), a pair cooked from different sources or for different uses, a
 // texture in the other profile's place, a cooked GLB's missing texture, a face atlas without its manifest or older
@@ -3937,7 +3937,7 @@ void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
                 + mebibytes(double(bytes.size())) + " MiB), about " + mebibytes(texels * 4.0 * 4.0 / 3.0)
                 + " MiB of GPU memory as RGBA8 with mips, a quarter to an eighth of that cooked; cook it: "
                 "tools/install_model.py --mod " + folder.generic_string()
-                + " <source.glb> (devdocs/modding/TEXTURES_AND_PROPS.md \"Cooking\")");
+                + " <source.glb> (docs/modding/TEXTURES_AND_PROPS.md \"Cooking\")");
         }
     }
 
@@ -4057,7 +4057,7 @@ void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
     }
 }
 
-// Its music tracks, its maps' loading pictures and the sounds its map additions place (devdocs/modding/AUDIO.md), by
+// Its music tracks, its maps' loading pictures and the sounds its map additions place (docs/modding/AUDIO.md), by
 // the game's rules (Game::bindContentModMedia, ContentModMedia.h): a track's number, name and MP3 file, a map's
 // music_track that names a mod's track, a picture's map and icon, an ambient sound's name.
 void checkModMedia(const ModCheckRequest &request, const std::filesystem::path &folder,
@@ -5706,7 +5706,7 @@ std::string yamlQuoted(const std::string &text)
 constexpr const char *ScaffoldAgents = R"(# @NAME@: an OpenYAMM content mod
 
 The OpenYAMM core checkout is `@CORE@` (relative paths from this folder; set `OPENYAMM` if it is elsewhere, or
-clone https://github.com/pjasicek/openyamm there). Before any work read `@CORE@/devdocs/modding/README.md`, the modding
+clone https://github.com/pjasicek/openyamm there). Before any work read `@CORE@/docs/modding/README.md`, the modding
 root, and follow it.
 
 - `mods/@ID@/`: the mod players install (`mod.yml`, `listing.yml`, `maps/`, `tables/`, `assets/`).
@@ -5727,7 +5727,7 @@ user data folder, so that `mods/@ID@/mod.yml` exists. Switch it on in the game's
 
 ## Build
 
-The layout is the one in OpenYAMM's modding guide (`devdocs/modding/README.md`), with the OpenYAMM repository
+The layout is the one in OpenYAMM's modding guide (`docs/modding/README.md`), with the OpenYAMM repository
 checked out beside this one: `bash pack.sh` builds the Map Studio projects under `studio/` into `mods/@ID@/`, and
 `oymap mod zip mods/@ID@ --out dist` makes the release ZIP.
 )";
@@ -5793,7 +5793,7 @@ constexpr const char *ScaffoldPack = R"SH(#!/usr/bin/env bash
 # `oymap mod pack --format 2`: each map with its scene, script and companions (maps/), the maps' map_stats and
 # bolster_maps rows (tables/maps.yml, tables/bolster_maps.yml), an outdoor map's terrain materials and sky theme.
 # mod.yml and the tables written by hand are kept; the pack names what mod.yml fails to declare. Builds go to output/
-# (git-ignored). Written by `oymap mod new`; devdocs/modding/README.md in the OpenYAMM repository explains it.
+# (git-ignored). Written by `oymap mod new`; docs/modding/README.md in the OpenYAMM repository explains it.
 #
 #   bash pack.sh
 #
@@ -5888,7 +5888,7 @@ constexpr const char *ScaffoldBake = R"SH(#!/usr/bin/env bash
 # Bakes the lighting of one of the mod's maps with Blender and keeps the bake as a source beside its project, in
 # studio/<project>/bake/ (<map>.lighting, its recipe <map>.bake.json, an outdoor map's .lamps and .landshade), where
 # pack.sh checks it against the packed map and copies it into mods/@ID@/maps/. Written by `oymap mod new`;
-# devdocs/modding/MAPS.md "Lighting" in the OpenYAMM repository explains the bake and its profile.
+# docs/modding/MAPS.md "Lighting" in the OpenYAMM repository explains the bake and its profile.
 #
 #   bash bake.sh <project> [baker arguments]      # --samples 16 for a draft
 #
@@ -6090,7 +6090,7 @@ std::string listingProblem(const std::filesystem::path &folder, std::vector<std:
     if (!readText(folder / "listing.yml", text))
     {
         warnings.push_back("no listing.yml: the Mods screen and the mod registry show a mod from it "
-                           "(devdocs/modding/README.md, \"The listing\")");
+                           "(docs/modding/README.md, \"The listing\")");
         return {};
     }
 
@@ -6260,7 +6260,7 @@ bool proposeModIdRanges(const ModIdRequest &request, std::vector<ModIdBlock> &bl
             }
 
             errorMessage = "no block can be proposed for '" + wanted + "': the domains with a band for mods are "
-                + known + " (another domain's numbers are chosen by hand, clear of the game's: devdocs/NAMED_MODS.md)";
+                + known + " (another domain's numbers are chosen by hand, clear of the game's: docs/NAMED_MODS.md)";
             return false;
         }
 
@@ -6542,11 +6542,11 @@ bool scaffoldMod(const ModScaffoldRequest &request, ModScaffoldResult &result, s
     };
 
     std::string manifest = "# " + name
-        + " (format: devdocs/NAMED_MODS.md, \"Content mods\", in the OpenYAMM repository).\n"
+        + " (format: docs/NAMED_MODS.md, \"Content mods\", in the OpenYAMM repository).\n"
         "# idRanges: the numbers the mod's records take, one block a domain, clear of the game's and of other mods'.\n"
         "# A declared block is kept from every other mod even while empty: add a domain when its first record needs\n"
         "# it, with `oymap mod ids mods/" + request.id
-        + " <domain>` (devdocs/modding/README.md, \"The flow\", step 1).\n"
+        + " <domain>` (docs/modding/README.md, \"The flow\", step 1).\n"
         "format: 2\nid: " + request.id + "\nname: " + yamlQuoted(name) + "\nversion: \"0.1.0\"\napi: \"1.0\"\n"
         "save_schema: 1\n";
 

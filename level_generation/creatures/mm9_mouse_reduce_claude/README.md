@@ -1,6 +1,6 @@
 # MM9 Mouse (`mm9_mouse`) reduction: kept (no useful gain), 2026-11-05
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 110 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 110 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Leases `mm9reduce:mouse` and `mm9:mouse` (owner mouse-reduce-20261105, both
 released; the stale `claude-mouse-fish` lease had been released by the orchestrator). Source: the installed
 `assets_source/worlds/mm9/models/mm9_mouse.glb` (sha256 efb1dd8cde28, identical to `../mm9_mouse_claude/export/mm9_mouse.glb`),

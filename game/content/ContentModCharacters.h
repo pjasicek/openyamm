@@ -10,7 +10,7 @@
 
 namespace OpenYAMM::Game
 {
-// The content mods' player portraits and adventurers (devdocs/modding/PCS_AND_PAPERDOLLS.md "A PC in a content mod")
+// The content mods' player portraits and adventurers (docs/modding/PCS_AND_PAPERDOLLS.md "A PC in a content mod")
 // checked against the composed character_data and roster rows, the same in the game (GameDataLoader) and in
 // `oymap mod check`.
 //

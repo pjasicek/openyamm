@@ -20,7 +20,7 @@ struct AssetPackRecord
     uint64_t size = 0;
     std::string contentId;
     std::string sha256;
-    // Set on the fonts, sounds and videos of a language pack (devdocs/LOCALIZATION.md): mounted only while that is
+    // Set on the fonts, sounds and videos of a language pack (docs/LOCALIZATION.md): mounted only while that is
     // the interface language, and optional: downloaded only for a language the player chose.
     std::string language;
 };
@@ -64,7 +64,7 @@ uint64_t missingLanguagePackBytes(const AssetPackIndex &index, const std::filesy
 
 // How the content of a release installation is mounted; changing the game's files is described in
 // packaging/MODDING.md.
-// A content mod's folder (mod.yml format 2, devdocs/plans/CONTENT_MODS.md), <modsRoot>/<id>/. It is private: it is
+// A content mod's folder (mod.yml format 2, docs/plans/CONTENT_MODS.md), <modsRoot>/<id>/. It is private: it is
 // read only at the virtual folder AssetFileSystem::privateModPath gives it, where no game file is looked for, and only
 // these files of it are found.
 struct PrivateModRoot
@@ -88,7 +88,7 @@ struct InstalledContentOptions
 {
     // <user data>/mods: its engine/ and worlds/<id>/ folders mount in front of the packs. Empty: no mods.
     std::filesystem::path modsRoot;
-    // The named mods to mount (devdocs/NAMED_MODS.md): the folders <modsRoot>/<id>/, in this order, each in front of
+    // The named mods to mount (docs/NAMED_MODS.md): the folders <modsRoot>/<id>/, in this order, each in front of
     // the ones before it and behind the loose engine/ and worlds/ folders. The game chooses them at its start
     // (Game::mountNamedMods); they mount over a release's packs and over a development root alike. Empty: none.
     std::vector<std::string> namedMods;
@@ -101,7 +101,7 @@ struct InstalledContentOptions
     bool contentModAndroidOverlay = DefaultContentModAndroidOverlay;
     // [updates] keep_modified_packs: a pack whose size differs from the index is mounted anyway.
     bool acceptModifiedPacks = false;
-    // The interface language (devdocs/LOCALIZATION.md), on every asset root: the fonts/, audio/ and videos/ folders of
+    // The interface language (docs/LOCALIZATION.md), on every asset root: the fonts/, audio/ and videos/ folders of
     // its pack languages/<id>/ (engine/ and worlds/<id>/, as in mods/) mount in front of the game's, behind mods.
     // Empty or "en": none.
     std::string languageId;

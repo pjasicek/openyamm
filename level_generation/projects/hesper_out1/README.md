@@ -253,7 +253,7 @@ ground, the turrets sit on their mounts, the ranks read by their colours; after 
 and the posts hold (`review/people_later/06-square_above_after_60s.png`, first placement). `building_collision.yml`
 and `crew_ramp_round_trip.yml` pass.
 
-**Landfall's defenders** (2026-10-22, engine tactics: `devdocs/ACTOR_SCRIPTING_INVESTIGATION.md`, Tactics; data in
+**Landfall's defenders** (2026-10-22, engine tactics: `docs/ACTOR_SCRIPTING_INVESTIGATION.md`, Tactics; data in
 [`hesper_stage/monsters.yml`](../hesper_stage/monsters.yml) `tactics`, staged as `worlds/hesper/behaviors.yml`). The
 user's review: the turrets turned away after a shot, the guards did not move at all, and the guards should fight at
 range. The causes: the posts are placed `immobile` (`build_out1.py`), which the engine took as "never moves", even in
@@ -286,7 +286,7 @@ scanning turrets at peace, every turret facing the party once struck, the guards
 **Engine work these need** (not done; content only):
 
 - **Hesperian versus Kreegan relations.** Done (2026-10-23): the stage's `relations.yml` (engine add-on,
-  `devdocs/ENERGY_SHIELDS_AND_RELATIONS.md`): defenders against Kreegans at the short range (2 560), Kreegans against
+  `docs/ENERGY_SHIELDS_AND_RELATIONS.md`): defenders against Kreegans at the short range (2 560), Kreegans against
   the town at the close range (1 024), the Ashrunners against the town until S1, glassbacks against everything; the
   guards and villagers are kin (attacking one turns the town on the party). See [Shields and relations](#shields-and-relations-2026-10-23).
 - **Energy shields.** Done (2026-10-23) for the guards' and turrets' Light and Standard shields; the guards' "Cover"
@@ -379,7 +379,7 @@ share of chests, dungeon entrances and ground items with a group within 2 500 (5
 - **Ramp:** Seekers near the start, Hunters and the Bull toward the north and east, the Kreegans at the far east end.
 
 **Hostility** (since 2026-10-23 world data: [`hesper_stage/relations.yml`](../hesper_stage/relations.yml), staged as
-`worlds/hesper/relations.yml`; engine: `devdocs/ENERGY_SHIELDS_AND_RELATIONS.md`). The Kreegans (the Drones, the
+`worlds/hesper/relations.yml`; engine: `docs/ENERGY_SHIELDS_AND_RELATIONS.md`). The Kreegans (the Drones, the
 Troopers) and the glassbacks are hostile to the party; the Ashrunners while S1's QBit is clear (the rule switches off
 when it is set, at once and for good: no event re-applies it). S1's QBit is **100101** (S1 Salvage Rights done, by
 P4's formula S*n* done = 100100 + *n*: `design/kreegan_world/quests/QBITS.md`). Landfall's turrets and guards engage Kreegans within
@@ -470,7 +470,7 @@ and new `hes_warden`, `hes_gate_guard`, `CODEX_BRIEF_ARRIVAL.md`), installed as 
 
 ## Shields and relations (2026-10-23)
 
-Engine: [`devdocs/ENERGY_SHIELDS_AND_RELATIONS.md`](../../../devdocs/ENERGY_SHIELDS_AND_RELATIONS.md). Data:
+Engine: [`docs/ENERGY_SHIELDS_AND_RELATIONS.md`](../../../docs/ENERGY_SHIELDS_AND_RELATIONS.md). Data:
 [`hesper_stage/shields.yml`](../hesper_stage/shields.yml) (the rate table as grades, colours, placeholder sounds) plus
 the design's `monster_hesper.txt` for the staged monsters (stage.py writes `worlds/hesper/shields.yml`), and
 [`hesper_stage/relations.yml`](../hesper_stage/relations.yml) (factions: kreegans, defenders, villagers, ashrunners,
@@ -524,7 +524,7 @@ the Scav and Raider the Ashrunners' yellow and cyan salvage blaster, the crawler
 
 ### True aim (2026-10-23)
 
-Engine: [MONSTER_MODIFIERS](../../../devdocs/MONSTER_MODIFIERS.md) (a world's `modifiers.yml`). The staged turrets
+Engine: [MONSTER_MODIFIERS](../../../docs/MONSTER_MODIFIERS.md) (a world's `modifiers.yml`). The staged turrets
 (the Starport Turret 10054, Landfall's Ward Turret 10065 and Gate Bastion 10066) have `true_aim` (720 degrees a second
 for 3 s) and `never_staggers`, from the design's `TrueAim` and `NeverStaggers` flags: their lasers turn after a party
 that steps aside and stop only at cover.
@@ -540,7 +540,7 @@ an Archmage firing; the differences equal those between two runs of the same bui
 
 ### Charge (2026-10-23)
 
-Engine: the `charge` modifier ([MONSTER_MODIFIERS](../../../devdocs/MONSTER_MODIFIERS.md)), from the design's `Charges`
+Engine: the `charge` modifier ([MONSTER_MODIFIERS](../../../docs/MONSTER_MODIFIERS.md)), from the design's `Charges`
 flag: the Glassback Bull (10082) on this map, the Drudge Brute (10001) and the Lancers (10020-10022) where they are
 placed. A charger with the party in sight 384-1 280 away (the Bull 1 536) winds up, then dashes along that line; it hits
 once and throws the party back, or misses and stumbles.

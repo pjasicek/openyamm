@@ -5,7 +5,7 @@
 namespace OpenYAMM::Studio
 {
 // The terrain grid of an outdoor map: how many height samples along each side (the classic ODM's 128, or the side of
-// an OpenYAMM ODM v2, devdocs/hesper DECISIONS.md H-33: game/outdoor/OutdoorMapData.h `terrainSide`) and the square
+// an OpenYAMM ODM v2, docs/hesper DECISIONS.md H-33: game/outdoor/OutdoorMapData.h `terrainSide`) and the square
 // the party walks inside it.
 //
 // The outdoor code reads the grid of the map it works on through `outdoorGrid()`: the classic one unless an

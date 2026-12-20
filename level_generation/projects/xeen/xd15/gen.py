@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-15 The Sphinx: writes the project files of devdocs/xeen/briefs/xd15/L1..L4 (lane A7 phase 4, sub-agent
+"""XD-15 The Sphinx: writes the project files of docs/xeen/briefs/xd15/L1..L4 (lane A7 phase 4, sub-agent
 agent:xeen-a7-xd15). Route after level_generation/projects/xeen/xd08/gen.py and level_generation/projects/xeen/dd06/gen.py.
 
     python3 level_generation/projects/xeen/xd15/gen.py            all four levels
@@ -22,7 +22,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-BRIEFS = ROOT / 'devdocs/xeen/briefs/xd15'
+BRIEFS = ROOT / 'docs/xeen/briefs/xd15'
 
 
 class Flow(list):
@@ -984,7 +984,7 @@ def project_yml(level):
         'qbits': dict(sorted(QBITS.items())),
         'items': dict(ITEMS),
         'notes': f"Xeen design brief, level {level}: XD-15 The Sphinx, on X6 (Desert of the Sphinx), Act IV, class M "
-                 "(MU-6 graph devdocs/xeen/mockups/act4_graphs/xd15.graph.yml, decider D-39 in "
+                 "(MU-6 graph docs/xeen/mockups/act4_graphs/xd15.graph.yml, decider D-39 in "
                  "mockups/act4_a7_decisions.md). Q-C9: the riddle in the head (GOLUX: q-c9.name_right; anything else "
                  "the drop to the hieroglyph dungeon), the four thrones (+2 once per character, A3's hooks). "
                  "Monsters, all placed and hostile in groups 10-22 by room: 16 Sand Golem 11590 (22), 18 Stone Golem "
@@ -1165,7 +1165,7 @@ def plan_yml(level):
         'totals': {'rooms': len(ROOMS), 'sectors': len(ROOMS), 'monsters_about': 45, 'chests': 4, 'loops': 4,
                    'doors': 7, 'fixed_actors': 0, 'floor_area_munits2': 35},
         'notes': "Class M (MAPS: 20-45 sectors, 30-90 M units², 45-75 monsters, 3-7 chests, 6-16 doors). From the MU-6 "
-                 "graph devdocs/xeen/mockups/act4_graphs/xd15.graph.yml and D-39 (two carved throne doors in the "
+                 "graph docs/xeen/mockups/act4_graphs/xd15.graph.yml and D-39 (two carved throne doors in the "
                  "belly hall, the mask on the loose panel; the drop cell's door opens from inside and stays open; the "
                  "drop's damage by event; Starburst (Air) and Divine Intervention books; two Might Boosts by event; "
                  "levels 22-45). 21 rooms, one rectangle each; the stairs are stepped rooms of 32 risers.",

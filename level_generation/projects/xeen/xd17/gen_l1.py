@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """XD-17 Shangri-La: the L1 brief (MU-3 plan) for the phase 5 review (A5, 2026-11-20).
 
-    gen_l1.py [--with-census]     writes devdocs/xeen/briefs/xd17/L1/{project,plan,atmosphere}.yml
+    gen_l1.py [--with-census]     writes docs/xeen/briefs/xd17/L1/{project,plan,atmosphere}.yml
 
 Then `oymap fmt` and `oymap validate --assets assets_dev` (run.sh does all of it, the drawings and the board). Later
 passes edit this script and places.py, not the YAML. An open-air BLV (`kind: indoor`, `profile: region`, X8's route):
@@ -19,7 +19,7 @@ import yaml
 import places as P
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / 'devdocs/xeen/briefs/xd17/L1'
+OUT = ROOT / 'docs/xeen/briefs/xd17/L1'
 FIG = pathlib.Path(_REPO_ROOT, 'output/studio_cal/xd17') / 'mockups/figures.json'
 
 X7_CLEFT_POINT = '(4096, 8192, 2496) facing west (1024)'
@@ -70,7 +70,7 @@ PROJECT = {
     ],
     'qbits': {'cleft_open': 116140, 'qc26_done': 112522, 'm30_done': 111600},
     'rules': {'weather': 'none'},
-    'notes': "XD-17 Shangri-La, MU-3 plan for the phase 5 review (A5, 2026-11-20): an open-air BLV (devdocs/"
+    'notes': "XD-17 Shangri-La, MU-3 plan for the phase 5 review (A5, 2026-11-20): an open-air BLV (docs/"
              "INDOOR_OPEN_SKY.md; X8's studio route, profile region): a green valley ringed by black cliffs in "
              "Mount Firestone's flank, reached through the Volcano Cave (Q-C26). A hidden town of five services and "
              "ten residences (D-5.1; A4's towns/xd17.yml), no monsters, music 51. Drawings and board: "

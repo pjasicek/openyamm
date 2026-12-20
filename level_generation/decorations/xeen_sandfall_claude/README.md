@@ -1,6 +1,6 @@
 # Xeen sand-fall (X6 west rim, D-31), lane S
 
-Decision D-31 (`devdocs/xeen/DECISIONS.md`): one static, translucent, scrolling decoration model of dune sand pouring
+Decision D-31 (`docs/xeen/DECISIONS.md`): one static, translucent, scrolling decoration model of dune sand pouring
 over the world rim into the stars; A5 places 3-5 along X6 Desert of the Sphinx's west lip. No Meshy, no particles, no
 rig, no Codex (0 credits). Built and installed 2026-11-20 as `assets_source/worlds/xeen/models/xeen_deco_sandfall.glb`
 (runtime copy cooked into `assets_dev/worlds/xeen/models/`), bound in `assets_dev/worlds/xeen/models/decorations.yml`

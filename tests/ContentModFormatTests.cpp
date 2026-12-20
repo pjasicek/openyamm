@@ -13,7 +13,7 @@
 #include <utility>
 #include <vector>
 
-// Content mods, the format and its envelope (devdocs/plans/modding_finish/FINISH_PLAN.md package B): the id limits of
+// Content mods, the format and its envelope (docs/plans/modding_finish/FINISH_PLAN.md package B): the id limits of
 // every lookup, scripts refused until the mod Lua API, the item flags and the item_effects and kill_credits tables,
 // the additions' on_killed and house entrances, bindings and the mod's asset paths.
 namespace

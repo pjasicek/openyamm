@@ -15,7 +15,7 @@ class Party;
 class PotionEffectTable;
 struct PotionDefinition;
 
-// Potions in the upkeep list (devdocs/BATTLE_ORDERS.md "Potions"): a potion order (BattleOrderKind::Potion) is drunk
+// Potions in the upkeep list (docs/BATTLE_ORDERS.md "Potions"): a potion order (BattleOrderKind::Potion) is drunk
 // by its member while one of the potion's timed effects is gone or running out, as an upkeep buff is cast; and the
 // party keeps a stock of it, which the Upkeep key's auto-brew brews from what the party carries.
 namespace PotionUpkeep

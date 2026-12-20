@@ -31,7 +31,7 @@ honkf-reduce-fix-20261104, released at the end; no credits):
 - Viewer revision `r7-n70-chartguard` (same URL as below). Rebuild: `scripts/reproduce.sh` (updated).
 The sections below describe the first (rolled-back) candidate h r70 and stay as its record.
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster, relaxed
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster, relaxed
 keep set), ledger row 65 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:honkf` (owner honkf-reduce-20261104);
 the creature's own `mm9:honkfemale` lease was free. Source: the installed `assets_source/worlds/mm9/models/mm9_honkf.glb` (sha256
 9fd961fe94ef, identical to `../mm9_honkfemale_claude/v2/export/mm9_honkf.glb`), copied to `before/` (the rollback source). No Meshy,

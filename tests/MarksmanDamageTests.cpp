@@ -38,7 +38,7 @@
 #include <tuple>
 #include <vector>
 
-// The Marksman's damage (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 5; devdocs/hotn/CLASSES.md "The
+// The Marksman's damage (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 5; docs/hotn/CLASSES.md "The
 // Marksman"): Precision and Elemental infusion in both rulesets, MAW's blaster on the Bow skill, the blaster ladders,
 // no wands.
 namespace

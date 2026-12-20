@@ -1,5 +1,5 @@
 // The powers of Doomfall's bosses that act between blows (DoomfallAffixes.h): auras, healing, blinks and buds.
-// Standard's rules run them; devdocs/hotn/MUTATORS.md has the numbers.
+// Standard's rules run them; docs/hotn/MUTATORS.md has the numbers.
 #include "game/rules/BossRuntime.h"
 
 #include "engine/Localization.h"

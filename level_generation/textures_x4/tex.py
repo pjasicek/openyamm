@@ -54,7 +54,7 @@ from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 
 WORLDS = ['mm6', 'mm7', 'mm8', 'mm9']
 SKY_TEXTURES = {'stormclds'}  # sky art on BModel faces whose names do not say so; out of scope like sky

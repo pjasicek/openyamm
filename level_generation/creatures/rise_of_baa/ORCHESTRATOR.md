@@ -8,9 +8,9 @@ engine copies of bases from other worlds. This file is the whole job. Read it fu
 
 - 2026-12-08: rebuild Heroes of the Nexus's "Rise of Baa" natively in OpenYAMM, **3D only** (no billboards). Maestro,
   the mod's artist, agreed the same day that his art can be used or built on. See
-  [devdocs/hotn/README.md](../../../devdocs/hotn/README.md), "Rights".
+  [docs/hotn/README.md](../../../docs/hotn/README.md), "Rights".
 - 2026-12-10: "which NEW models we need, and which existing models just reuse and maybe new skins or tints: we need
-  this pinned down in a table". The table is pinned in [MODELS_3D.md](../../../devdocs/hotn/MODELS_3D.md), "Rise of Baa
+  this pinned down in a table". The table is pinned in [MODELS_3D.md](../../../docs/hotn/MODELS_3D.md), "Rise of Baa
   families".
   - **That table is the work list.** §5 below repeats it, adding each family's sources, base files, route and outputs.
   - Do not re-decide a family's kind (N, V, R, T or X) unless its gate fails. In that case record why in the ledger
@@ -26,7 +26,7 @@ look is Maestro's: identity, colours, outfits and props come from his frames.
 ## 2. Read first, in this order
 
 1. `AGENTS.md` and `CLAUDE.md` (the creature rules at the end), then
-   [Asset generation](../../../devdocs/agents/ASSET_GENERATION.md).
+   [Asset generation](../../../docs/agents/ASSET_GENERATION.md).
 2. [Model batch orchestration](../MODEL_BATCH_ORCHESTRATION.md). It covers workers, leases, spending, reduction,
    acceptance and install. This brief assumes it and does not repeat it.
 3. [The 2026-12-02 rework orchestrator](../rework_20261202/ORCHESTRATOR.md) (§4 rules, §5 stream A route and targets,
@@ -49,9 +49,9 @@ look is Maestro's: identity, colours, outfits and props come from his frames.
      [MM9_ANIMAL_BRIEF.md](../claude_shared/MM9_ANIMAL_BRIEF.md);
    - [Xeen colour tiers on reused models](../xeen_tiers_claude/README.md): the T route and `add_region.py`;
    - `.agents/skills/creature-to-3d/SKILL.md`: scope, spending and resume rules;
-   - [anim_library/README.md](../../../anim_library/README.md): check it before buying any clip.
-5. [devdocs/hotn/MODELS_3D.md](../../../devdocs/hotn/MODELS_3D.md) and
-   [RISE_OF_BAA.md](../../../devdocs/hotn/RISE_OF_BAA.md): the layer's design, the family list and where models live.
+   - [level_generation/creatures/ANIM_LIBRARY.md](../ANIM_LIBRARY.md): check it before buying any clip.
+5. [docs/hotn/MODELS_3D.md](../../../docs/hotn/MODELS_3D.md) and
+   [RISE_OF_BAA.md](../../../docs/hotn/RISE_OF_BAA.md): the layer's design, the family list and where models live.
 6. [Creature review](../../../tools/CREATURE_REVIEW.md): viewer shots and `check`.
 
 ## 3. Sources: where the original art is
@@ -89,7 +89,7 @@ master rule). Only gated Codex masters go to Meshy.
 
 ### Maestro's HD stills (when they come)
 
-[MAESTRO_REQUEST.md](../../../devdocs/hotn/MAESTRO_REQUEST.md) asks Maestro for high-resolution renders, the wave 1 new
+[MAESTRO_REQUEST.md](../../../docs/hotn/MAESTRO_REQUEST.md) asks Maestro for high-resolution renders, the wave 1 new
 models and the Baa livery families first.
 - What he sends is stored as delivered under `assets_source/hotn/maestro/<date>/`, with its `README.md`
   (MAESTRO_REQUEST.md, "When the art arrives"). Never edit the originals. Record in the ledger which family each
@@ -322,7 +322,7 @@ Most of them are MMMerge sound ids that the engine already has. The mod adds no 
    - Use `tools/run_elevenlabs.sh` (`tools/audio/README.md`) with a job file `audio/jobs.yml` here, with
      `budget: 20000`, the sfx kind, three variants per sound and `channels: 1`.
    - Use `pitch` derivations for the B and C tiers instead of new generations.
-   - Templates: Hesper's `design/kreegan_world/audio/jobs.yml` and `devdocs/xeen/briefs/AU_REMAKE_VOICES_20261202.md`.
+   - Templates: Hesper's `design/kreegan_world/audio/jobs.yml` and `docs/xeen/briefs/AU_REMAKE_VOICES_20261202.md`.
    - Prompts describe the sound and never name a game, film or artist.
 4. **Choose** with `process` and `review` (the review page), and read the metrics.
 5. **Install** the picked WAVs under the engine audio names that the draft bindings will use. Add each sound's row to

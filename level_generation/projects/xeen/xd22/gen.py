@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-22 Ninja Pagoda: writes the L1-L4 project folders of devdocs/xeen/briefs/xd22 from the plan below.
+"""XD-22 Ninja Pagoda: writes the L1-L4 project folders of docs/xeen/briefs/xd22 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt, atmosphere.yml
   gen.py --levels   L1 (plan, project, diagram), L2 (the same), L3 (plan and the shell rooms.yml)
@@ -32,7 +32,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/xd22'
+BRIEF = R / 'docs/xeen/briefs/xd22'
 NEW = '--standin' not in sys.argv     # the two new paper textures, or shipped stand-ins (t2bedsht)
 
 
@@ -502,7 +502,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': len(PLAN_SPACES), 'sectors': len(PLAN_SPACES), 'monsters_about': 27, 'chests': 3,
                    'doors': 7, 'loops': 2, 'floor_area_munits2': 15},
-        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph devdocs/xeen/mockups/act3_graphs/xd22.graph.yml and D-25 (mockups/act3_a7_decisions.md: Shinobu's survivors a peaceful row, the done stage, inside at most twice the outside, the paper screens per Q15). The four stairs are rooms of their own (open above); 14 rooms.",
+        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph docs/xeen/mockups/act3_graphs/xd22.graph.yml and D-25 (mockups/act3_a7_decisions.md: Shinobu's survivors a peaceful row, the done stage, inside at most twice the outside, the paper screens per Q15). The four stairs are rooms of their own (open above); 14 rooms.",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}

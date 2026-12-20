@@ -1,7 +1,7 @@
 """
 Lindisfarne (the region) map Lua: its scripted objects as native handlers, each citing its .scr (mm9/extracted/
 SCRIPTS/SCRIPTS). Loaded by ../mm9r_common/outdoor_blv.py `map_script` after the shared doors, chests and
-ForadWorld.scr (devdocs/mm9_rework/REGIONS_FINISH.md step 2; the behaviour spec of every script is work/scr_spec.md).
+ForadWorld.scr (docs/mm9_rework/REGIONS_FINISH.md step 2; the behaviour spec of every script is work/scr_spec.md).
 
 - The monastery's healer for hire (Retainer.scr "\\voices\\npc\\NPC_308.wav 462", RUDE 308): hidden while hired (key
   462), checked on every load as MM9's :Init does; hiring and dismissing work through RUDE.

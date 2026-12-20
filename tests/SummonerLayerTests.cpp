@@ -32,7 +32,7 @@
 #include <tuple>
 #include <vector>
 
-// The Summoner layer's foundation (devdocs/plans/summoner_implementation/PHASE1_FOUNDATION.md): the layer package's
+// The Summoner layer's foundation (docs/plans/summoner_implementation/PHASE1_FOUNDATION.md): the layer package's
 // tables under Standard and MAW (every game has every layer since 2026-12-11), the other classes left as they were,
 // skill 50, spells 144-154 known by mastery, automatic mastery and the promotion mapping onto the Sorcerer
 // line.

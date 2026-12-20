@@ -1,11 +1,11 @@
-# MAW in MM9 (Chedian): the single source of every MM9 number MAW uses (devdocs/maw/MM9_BALANCE_DESIGN.md).
+# MAW in MM9 (Chedian): the single source of every MM9 number MAW uses (docs/maw/MM9_BALANCE_DESIGN.md).
 # Edit this file, not anything derived from it; run `python3 tools/maw/mm9_balance.py` after each edit (it checks this
 # file against MM9's tables and scenes, writes item_bases.yml and the review page) and add a changelog line. Testers
 # quote the version.
 #
 # maps: every MM9 map, by file name.
 #   stage            the route position (tutorial, act1, early_clans, clans, late_side, war, finale, arena)
-#   band             MAW's low/mid/high B levels (devdocs/maw/BALANCE_MODEL.md section 7): the 1st/2nd/3rd native
+#   band             MAW's low/mid/high B levels (docs/maw/BALANCE_MODEL.md section 7): the 1st/2nd/3rd native
 #                    family (the map's encounter pictures) is pinned to them, other families pulled halfway in
 #   horizontal_starter, madness_start, madness_level    as data/map_levels.yml's lists
 #   ranged_free      a starting map: from Hell up its melee monsters gain no ranged attack (data/map_levels.yml's
@@ -19,7 +19,7 @@
 #   reserve_lua_groups   groups the map's Lua only turns or wakes as a whole: their members may take copies
 #   completion_exclude   monster rows, names, pictures or families ("MM9 Sea Monster": its A/B/C) that do not count
 #                    toward the map's clearing, besides the file-wide list below
-# Bands and their derivation: devdocs/maw/mm9_drafts/map_levels_draft.yml (levels each band gives, free/horizontal).
+# Bands and their derivation: docs/maw/mm9_drafts/map_levels_draft.yml (levels each band gives, free/horizontal).
 
 version: 4
 changelog:

@@ -19,7 +19,7 @@ namespace OpenYAMM::Studio
 {
 namespace
 {
-// The numbers of the door checks, measured on the shipped MM6-MM8 maps (devdocs/xeen/formats/DOORS.md, the
+// The numbers of the door checks, measured on the shipped MM6-MM8 maps (docs/xeen/formats/DOORS.md, the
 // calibration in output/xeen_a1/doors_mm678.txt).
 namespace DoorLimits
 {
@@ -564,7 +564,7 @@ std::array<int, 2> sizeOf(const std::string &texture, const TextureFitData &data
 
     return {0, 0};
 }
-// The numbers of the texture-fit checks, measured on the shipped MM6-MM8 maps (devdocs/xeen/formats/TEXTURE_FIT.md,
+// The numbers of the texture-fit checks, measured on the shipped MM6-MM8 maps (docs/xeen/formats/TEXTURE_FIT.md,
 // the calibration in output/xeen_a1/fit/).
 namespace FitLimits
 {

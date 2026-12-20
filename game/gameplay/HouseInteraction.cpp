@@ -659,7 +659,7 @@ bool routeAvailableToday(const HouseEntry::TransportRoute &route, float currentG
 }
 
 // With other players in the world coaches and boats leave on every day of the week: a wait for the right day would
-// be everyone's (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Rules").
+// be everyone's (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Rules").
 bool routeLeavesToday(
     const HouseEntry::TransportRoute &route,
     const IGameplayWorldRuntime *pWorldRuntime,

@@ -110,7 +110,7 @@ def main():
     d = ImageDraw.Draw(board)
     d.text((30, 18), 'X3 Lifeforce Lagoon: MU-3 plan and MU-4 concepts for gate G1', font=font(40, True), fill=INK)
     d.text((30, 70), ('Act II castle map (party 13-16). Lane A5, 2026-11-20. No geometry yet: brief '
-                      'devdocs/xeen/briefs/x3/L1, drawings output/studio_cal/x3/mockups.'), font=font(21), fill=DIM)
+                      'docs/xeen/briefs/x3/L1, drawings output/studio_cal/x3/mockups.'), font=font(21), fill=DIM)
     y0 = 110
     board.paste(plan, (20, y0))
     # concepts on the right

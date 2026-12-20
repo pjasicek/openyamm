@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- Troglodyte ambushes (§3.2): a trap in the northern hall, then the queen with her brood further west.
 local function partyIn(minX, maxX, minY, maxY)

@@ -99,7 +99,7 @@ constexpr float IndoorDecorationExposure = 1.8f;
 // walls, tinted by the nearby lights) replaced a flat white cube, under which glossy props (iron torches) read as
 // white glints at more than 0.1.
 constexpr float IndoorDecorationReflection = 0.3f;
-// Surface materials of BLV faces (devdocs/SURFACE_MATERIALS_PLAN.md): the distance at which their parallax has faded
+// Surface materials of BLV faces (docs/SURFACE_MATERIALS_PLAN.md): the distance at which their parallax has faded
 // out, and the strengths of their highlights and room reflection.
 constexpr float IndoorSurfaceParallaxDistance = 1600.0f;
 constexpr float IndoorSurfaceHighlightStrength = 1.0f;
@@ -1285,7 +1285,7 @@ bool mechanismFaceKeepsStoredTexels(
         return false;
     }
 
-    // A rotating or spinning mover (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md) always turns its stored texels
+    // A rotating or spinning mover (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md) always turns its stored texels
     // with it.
     if (const IndoorMoverDefinition *pMover = findIndoorMoverDefinition(indoorMapData, door.doorId);
         pMover != nullptr && (pMover->rotation || pMover->spin))
@@ -3066,7 +3066,7 @@ bool IndoorRenderer::initialize(
     m_hudTintedProgramHandle = loadProgram("vs_shadowmaps_texture", "fs_menu_tint");
     m_hudDrawListProgramHandle = loadProgram("vs_hud", "fs_hud");
     m_indoorLitProgramHandle = loadProgram("vs_indoor_textured_lit", "fs_indoor_textured_lit");
-    // Surface materials (devdocs/SURFACE_MATERIALS_PLAN.md), only for a map loaded with their maps.
+    // Surface materials (docs/SURFACE_MATERIALS_PLAN.md), only for a map loaded with their maps.
     const bool surfaceMaterials = indoorTextureSet && hasSurfaceMaterialMaps(indoorTextureSet->textures);
     // Normal maps alone, loaded for their glow (D-55): the same handles hold the glow variants of the ordinary
     // programs.
@@ -3077,7 +3077,7 @@ bool IndoorRenderer::initialize(
         m_indoorLitMaterialProgramHandle =
             loadProgram("vs_indoor_textured_lit", ("fs_indoor_textured_lit" + materialVariant).c_str());
     }
-    // Baked lighting (devdocs/INDOOR_BAKED_LIGHTING.md), only for a map that has it: its lightmap pages, decoded once.
+    // Baked lighting (docs/INDOOR_BAKED_LIGHTING.md), only for a map that has it: its lightmap pages, decoded once.
     if (indoorMapData.bakedLighting)
     {
         m_indoorBakedProgramHandle = loadProgram("vs_indoor_textured_baked", "fs_indoor_textured_baked");
@@ -3119,7 +3119,7 @@ bool IndoorRenderer::initialize(
         }
     }
     m_bakedLightingActive = !m_lightmapTextureHandles.empty();
-    // Translucent faces (devdocs/INDOOR_TRANSLUCENT_FACES.md), only for a map that has them.
+    // Translucent faces (docs/INDOOR_TRANSLUCENT_FACES.md), only for a map that has them.
     if (!indoorMapData.translucentFaces.empty())
     {
         m_indoorTranslucentProgramHandle = loadProgram("vs_indoor_textured_lit", "fs_indoor_textured_translucent");
@@ -3144,7 +3144,7 @@ bool IndoorRenderer::initialize(
             }
         }
     }
-    // Scene water volumes (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the screen tint under water, only for a
+    // Scene water volumes (docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the screen tint under water, only for a
     // map that has them.
     if (!indoorMapData.waterVolumes.empty())
     {
@@ -3171,11 +3171,11 @@ bool IndoorRenderer::initialize(
     m_openSkyWeather.configure(std::nullopt);
     m_holeViewApplied = false;
     m_lastSkyStateElapsedTime = -1.0f;
-    // Scene fog (devdocs/INDOOR_FOG.md), only for a map that has it: the face programs' fog variants.
+    // Scene fog (docs/INDOOR_FOG.md), only for a map that has it: the face programs' fog variants.
     m_fog = indoorMapData.fog;
     if (m_openSky.enabled && m_openSky.outdoorView)
     {
-        // The outdoor view's haze replaces the scene fog (devdocs/INDOOR_OPEN_SKY.md "Outdoor view"); the faces draw
+        // The outdoor view's haze replaces the scene fog (docs/INDOOR_OPEN_SKY.md "Outdoor view"); the faces draw
         // it with the fog programs.
         m_fog = {};
         m_fog.enabled = true;
@@ -3189,7 +3189,7 @@ bool IndoorRenderer::initialize(
         m_fog.nearDistance = IndoorWaterNoFogDistance;
         m_fog.farDistance = IndoorWaterNoFogDistance * 2.0f;
     }
-    // Scene mist (devdocs/MIST.md) is drawn by the fog programs too: on a map without fog, with a fog too far to show.
+    // Scene mist (docs/MIST.md) is drawn by the fog programs too: on a map without fog, with a fog too far to show.
     m_mist = indoorMapData.mist;
     m_frameSurroundings = {};
     m_flatSkyFog = {};
@@ -3204,7 +3204,7 @@ bool IndoorRenderer::initialize(
     m_scriptedFogRevision = 0;
     m_outdoorViewDistance = 0.0f;
     m_outdoorSkyFog = {};
-    // Scene daylight (devdocs/INDOOR_OPEN_SKY.md "Daylight"): the sectors open to the sky take the sun and sky light.
+    // Scene daylight (docs/INDOOR_OPEN_SKY.md "Daylight"): the sectors open to the sky take the sun and sky light.
     m_daylight = indoorMapData.daylight;
     m_frameDaylight = {};
     m_frameOpenAirLightScale = 1.0f;
@@ -4183,7 +4183,7 @@ void IndoorRenderer::render(
         return;
     }
 
-    // A playing cinematic draws the frame from its camera (devdocs/mm9_rework/MM9_CUTSCENES.md): its eye, angles and
+    // A playing cinematic draws the frame from its camera (docs/mm9_rework/MM9_CUTSCENES.md): its eye, angles and
     // field of view stand in for the party's for this render and are put back at its end; the party keeps its own.
     const CinematicRuntime &cinematic = gameSession.cinematicRuntime();
     m_gameplayVerticalFovDegrees =
@@ -5084,7 +5084,7 @@ void IndoorRenderer::render(
     renderFxSegmentProjectiles(translucentView, viewMatrix);
     if (settings.mist && settings.mistWisps && m_mist.enabled() && m_frameScriptedMist > 0.01f)
     {
-        // The mist's wisps near the eye (devdocs/MIST.md "Wisps").
+        // The mist's wisps near the eye (docs/MIST.md "Wisps").
         m_mistWisps.update(m_mist, {eye.x, eye.y, eye.z}, m_elapsedTime, m_frameMistLight, m_worldFxSystem.particles());
     }
     emitDecorationSmoke(renderVisibleSectorMask);
@@ -12006,10 +12006,10 @@ void IndoorRenderer::updateFrameDaylightAndFog()
     {
         channel = std::max(channel, minimumAmbient);
     }
-    // The lightmaps' daylight pages follow the same light (devdocs/INDOOR_BAKED_LIGHTING.md "Daylight pages").
+    // The lightmaps' daylight pages follow the same light (docs/INDOOR_BAKED_LIGHTING.md "Daylight pages").
     m_frameBakedDaylight =
         packIndoorBakedDaylight(indoorBakedDaylightScale(m_daylight, m_frameDaylight, minimumAmbient));
-    // MM9's open-air lights in the static vertex light follow the sun (devdocs/INDOOR_OPEN_SKY.md "Daylight").
+    // MM9's open-air lights in the static vertex light follow the sun (docs/INDOOR_OPEN_SKY.md "Daylight").
     m_frameOpenAirLightScale = indoorOpenAirLightScale(m_daylight, m_frameDaylight);
 }
 
@@ -12031,7 +12031,7 @@ void IndoorRenderer::applyDaylightToLightingFrame(IndoorLightingFrame &lightingF
 
 void IndoorRenderer::applyDaylightSun(Engine::ModelRenderLighting &lighting, float exposure) const
 {
-    // The open air's sun on models (scene daylight, devdocs/INDOOR_OPEN_SKY.md "Daylight"): its direction and colour
+    // The open air's sun on models (scene daylight, docs/INDOOR_OPEN_SKY.md "Daylight"): its direction and colour
     // as the faces take it, times the exposure the batch gives its ambient. Placements and creatures outside the open
     // air take none (decorations: their light's alpha 0; creatures: no call).
     if (!m_daylight.enabled)
@@ -13017,7 +13017,7 @@ bool IndoorRenderer::rebuildAllTexturedBatches(uint64_t &texturedBuildNanosecond
         }
         const IndoorFace &face = m_pIndoorMapData->faces[faceIndex];
         const std::string textureName = resolveFaceTextureName(faceIndex, face, eventRuntimeState);
-        // A translucent face (devdocs/INDOOR_TRANSLUCENT_FACES.md) may be a portal; a map without any skips the lookup.
+        // A translucent face (docs/INDOOR_TRANSLUCENT_FACES.md) may be a portal; a map without any skips the lookup.
         const IndoorFaceTranslucency *pTranslucency = findIndoorFaceTranslucency(*m_pIndoorMapData, faceIndex);
 
         if ((face.isPortal && pTranslucency == nullptr) || textureName.empty() || face.vertexIndices.size() < 3)
@@ -13070,7 +13070,7 @@ bool IndoorRenderer::rebuildAllTexturedBatches(uint64_t &texturedBuildNanosecond
             m_renderVertices, m_pIndoorMapData->vertices,
             faceIndex < rotatingFaceMotions.size() && rotatingFaceMotions[faceIndex]
                 ? &*rotatingFaceMotions[faceIndex] : nullptr);
-        // Terrain faces take the smooth daylight, not their lightmap (devdocs/INDOOR_OPEN_SKY.md "Terrain").
+        // Terrain faces take the smooth daylight, not their lightmap (docs/INDOOR_OPEN_SKY.md "Terrain").
         const bool terrainFace = isTerrainFace(faceIndex);
         const bool singleMaterialTerrain = isSingleMaterialTerrainFace(faceIndex);
         const int32_t lightmapPage = terrainFace ? -1 : faceLightmap.page;

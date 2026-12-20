@@ -156,7 +156,7 @@ def main():
                      'A5, 2026-11-21. No geometry yet.', font=font(22), fill=DIM)
     plan = Image.open(HERE / 'plan_p5.png').convert('RGB')
     pw, ph = paste_fit(board, plan, (20, 110, 1180, 1180))
-    d.text((24, 110 + ph + 8), 'MU-3 plan, to scale (devdocs/xeen/briefs/p5/L1/plan.yml; cells of 512, north up)',
+    d.text((24, 110 + ph + 8), 'MU-3 plan, to scale (docs/xeen/briefs/p5/L1/plan.yml; cells of 512, north up)',
            font=font(20, True), fill=GOLD)
     legend = ("Legend: white clouds and the cloud road (floor in brackets), its dashed cloud-stone centre line; tan "
               "band the causeway; dark dots and numbers the distance along the walk every 4,096; red bars the ten "

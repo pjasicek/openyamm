@@ -1,6 +1,6 @@
 /NAME	ID	TYPE	3D	COMMENTS
 /Xeen sounds (lane AU): written by level_generation/sounds/xeen_20261120/install.py from install.yml; do not edit.
-/Names are the files under worlds/xeen/audio/xeen/; ids are the world.yml sounds range (devdocs/xeen/AUDIO.md).
+/Names are the files under worlds/xeen/audio/xeen/; ids are the world.yml sounds range (docs/xeen/AUDIO.md).
 xeen_toad_attack	62000	swap	0	Giant and Bog Toad attack (a tongue lash)
 xeen_toad_death	62001	swap	0	toads' death
 xeen_toad_wince	62002	swap	0	toads hurt

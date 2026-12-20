@@ -1,4 +1,4 @@
-# MAW (devdocs/maw/MAPS_CONTENT.md §2.3): the Ogre Fortress entrance spawns change and two Ogres are slimmer, so they no
+# MAW (docs/maw/MAPS_CONTENT.md §2.3): the Ogre Fortress entrance spawns change and two Ogres are slimmer, so they no
 # longer stick in the corridors.
 format_version: 1
 kind: indoor_scene_overlay

@@ -587,7 +587,7 @@ class Content:
         if out["monster_id"] >= bodies.MM9_MONSTER_ID_BASE:
             out["draw_scale"] = bodies.draw_scale(out["monster_id"], p) or 1.0
         if "SightDistance" in p or "HearingDistance" in p:
-            # MM9's AI settings of the placement (devdocs/mm9_rework/monster_ai/PROFILE.md)
+            # MM9's AI settings of the placement (docs/mm9_rework/monster_ai/PROFILE.md)
             out["mm9_ai"] = self.mm9_ai(p, self.mm9_row(o, record["monster_id"]))
             if p.get("ExecuteScript", 1) == 0:
                 # ExecuteScript 0: MM9 does not start the placement's script at load (object.lto's AI ReadProp at

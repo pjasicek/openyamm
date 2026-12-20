@@ -185,7 +185,7 @@
   },
   "credit_limit": 45
  },
- "scope": "complete production (model-remake run 2026-12-01, agent xn-annihilator): N3 of devdocs/xeen/MODEL_REMAKE_PLAN.md, the Annihilator, descriptor Xeen Robot B, skin annihilator_a",
+ "scope": "complete production (model-remake run 2026-12-01, agent xn-annihilator): N3 of docs/xeen/MODEL_REMAKE_PLAN.md, the Annihilator, descriptor Xeen Robot B, skin annihilator_a",
  "references_hd": {
   "00_three_quarter.png": "1894d10f88c2a7de7dc5751de2f5b50b1f6e89cf5743b5db020370512b998c98",
   "01_front.png": "0fcf90d021d0d9f26446b53a9cfcc152c15c60037780ad5915cd53bafd43323a",

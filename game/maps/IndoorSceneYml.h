@@ -58,7 +58,7 @@ struct IndoorSceneDoor
 {
     size_t doorIndex = 0;
     MapDeltaDoor door = {};
-    // The door's `mover` block (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md); none for every MM6-MM8 door.
+    // The door's `mover` block (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md); none for every MM6-MM8 door.
     std::optional<IndoorMoverDefinition> mover;
     // The door's `sounds` block (MechanismAudioYml.h: an MM9 door's own sounds); none for every MM6-MM8 door, which
     // sounds as its map's environment.
@@ -99,7 +99,7 @@ struct IndoorSceneInitialState
     MapDeltaPersistentVariables eventVariables = {};
 };
 
-// Scene `translucent_faces` entry (devdocs/INDOOR_TRANSLUCENT_FACES.md): faces drawn translucent, one setting each.
+// Scene `translucent_faces` entry (docs/INDOOR_TRANSLUCENT_FACES.md): faces drawn translucent, one setting each.
 struct IndoorSceneTranslucentFaces
 {
     std::vector<uint16_t> faceIds;
@@ -120,26 +120,26 @@ struct IndoorSceneData
     IndoorSceneInitialState initialState = {};
     MapItemSourceData itemSources = {};
     std::vector<IndoorSceneTranslucentFaces> translucentFaces;
-    // Scene `opaque_faces`: face ids drawn opaque whatever their texture's alpha (devdocs/INDOOR_TRANSLUCENT_FACES.md).
+    // Scene `opaque_faces`: face ids drawn opaque whatever their texture's alpha (docs/INDOOR_TRANSLUCENT_FACES.md).
     std::vector<uint16_t> opaqueFaces;
     std::vector<uint16_t> decorationCollisionFaces;
-    // Scene `ladders` (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
+    // Scene `ladders` (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md).
     std::vector<IndoorLadder> ladders;
-    // Scene `fog` (devdocs/INDOOR_FOG.md).
+    // Scene `fog` (docs/INDOOR_FOG.md).
     IndoorFog fog;
-    // Scene `mist` (devdocs/MIST.md).
+    // Scene `mist` (docs/MIST.md).
     MapMist mist;
-    // Scene `model_lighting` (devdocs/INDOOR_MODEL_LIGHTING.md).
+    // Scene `model_lighting` (docs/INDOOR_MODEL_LIGHTING.md).
     IndoorModelLighting modelLighting;
-    // Scene `ambient_floor` (devdocs/INDOOR_BAKED_LIGHTING.md "Ambient floor").
+    // Scene `ambient_floor` (docs/INDOOR_BAKED_LIGHTING.md "Ambient floor").
     float ambientFloor = IndoorDefaultAmbientFloor;
-    // Scene `sky` (devdocs/INDOOR_OPEN_SKY.md).
+    // Scene `sky` (docs/INDOOR_OPEN_SKY.md).
     IndoorOpenSky openSky;
-    // Scene `daylight` (devdocs/INDOOR_OPEN_SKY.md "Daylight"); its sectors are computed when the map is built.
+    // Scene `daylight` (docs/INDOOR_OPEN_SKY.md "Daylight"); its sectors are computed when the map is built.
     IndoorDaylight daylight;
-    // Scene `footstep_sounds` (devdocs/INDOOR_OPEN_SKY.md "Footsteps").
+    // Scene `footstep_sounds` (docs/INDOOR_OPEN_SKY.md "Footsteps").
     std::vector<IndoorFootstepSound> footstepSounds;
-    // Scene `terrain` (devdocs/INDOOR_OPEN_SKY.md "Terrain").
+    // Scene `terrain` (docs/INDOOR_OPEN_SKY.md "Terrain").
     std::optional<IndoorTerrain> terrain;
     // Scene `party_movement: {steep_slopes: block}`.
     bool partySteepSlopesBlock = false;
@@ -158,9 +158,9 @@ struct IndoorSceneData
     std::optional<float> actorProvokeRadius;
     // Scene `static_lights: {sides: front}`.
     bool staticLightsFrontOnly = false;
-    // Scene `water_volumes` (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md).
+    // Scene `water_volumes` (docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md).
     std::vector<IndoorWaterVolume> waterVolumes;
-    // Scene `destructibles` (devdocs/INDOOR_DESTRUCTIBLES.md).
+    // Scene `destructibles` (docs/INDOOR_DESTRUCTIBLES.md).
     std::vector<IndoorDestructible> destructibles;
     // Scene `pulsing_lights`.
     std::vector<IndoorPulsingLight> pulsingLights;
@@ -215,7 +215,7 @@ bool parseIndoorSceneAmbientSounds(
     const std::string &yamlText,
     std::vector<WorldAmbientSound> &sounds,
     std::string &errorMessage);
-// A scene's `ambient_sounds` node, indoor or outdoor (devdocs/AMBIENT_SOUNDS.md).
+// A scene's `ambient_sounds` node, indoor or outdoor (docs/AMBIENT_SOUNDS.md).
 bool parseSceneAmbientSoundsNode(
     const YAML::Node &node,
     std::vector<WorldAmbientSound> &sounds,

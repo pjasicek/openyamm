@@ -357,7 +357,7 @@ region) and reinstalled; meshes and triangle counts below are unchanged.
 ## MM9 reduction (started 2026-11-04)
 
 All MM9 models the user has approved (overview page `status:'ok'`), reduced on the playbook's no-retexture branch; brief and
-rules: [REDUCTION_BRIEF_20261104.md](../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md). One row per GLB, heaviest
+rules: [REDUCTION_BRIEF_20261104.md](../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md). One row per GLB, heaviest
 first; small held props and hats (imp, guard, honk, boys' ear piece, lobber pod) are not listed. **This table is the record**:
 update the row when a model starts, is ready for review, is installed (with the user's OK), is kept, or is rolled back.
 Statuses: `queued` -> `reducing (<agent>, <date>)` -> `ready for review` -> `installed <date>` | `kept (no useful gain)` |

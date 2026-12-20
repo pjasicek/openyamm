@@ -62,7 +62,7 @@ struct MawTestPartyParty
     std::vector<MawTestPartyMember> members;
 };
 
-// One worn item written out in full (the solo simulation's kits, devdocs/maw/solo_sim).
+// One worn item written out in full (the solo simulation's kits, docs/maw/solo_sim).
 struct MawTestPartyExactItem
 {
     int slot = 0;

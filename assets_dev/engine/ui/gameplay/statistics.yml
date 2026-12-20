@@ -1,4 +1,4 @@
-# The Statistics page of the Quick Reference overlay (devdocs/PLAYTHROUGH_STATISTICS_PLAN.md,
+# The Statistics page of the Quick Reference overlay (docs/PLAYTHROUGH_STATISTICS_PLAN.md,
 # level_generation/ui/playthrough_stats_20261107/). GameplayStatisticsScreen draws the groups, the party table and the
 # held right-click breakdowns in the root's units; this file places the root and the buttons.
 screen: Statistics

@@ -14,7 +14,7 @@ struct ItemDefinition;
 enum class PotionPool : uint8_t;
 
 // What potions are brewed from and how strong their effects are where that is code rather than potion_effects.yml
-// (devdocs/maw/HANDOFF.md §3.5). This class is the Standard MMMerge rules; a ruleset that brews differently derives
+// (docs/maw/HANDOFF.md §3.5). This class is the Standard MMMerge rules; a ruleset that brews differently derives
 // from it.
 class PotionRules
 {

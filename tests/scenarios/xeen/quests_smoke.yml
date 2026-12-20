@@ -7,7 +7,7 @@ steps:
   - note:
       text: >-
         A3's smoke check that the generated xeen_quests.lua loads in the game and that X1's events reach it
-        (devdocs/xeen/formats/QUESTS_FORMAT.md). X1's timer event 102 calls m1.opening (M1 started, Vertigo's inn
+        (docs/xeen/formats/QUESTS_FORMAT.md). X1's timer event 102 calls m1.opening (M1 started, Vertigo's inn
         roster 119020 open); event 237 is the creek bottle (m1.crodo_bottle_creek); event 57 is Old Valia's cottage
         (house 4040), whose Falista topic (40201) starts M4 (D-89: no Crystal Key 12031 any more; the witches' tower
         is open, "they lock nothing"). The quest logic itself

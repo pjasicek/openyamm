@@ -18,7 +18,7 @@ namespace
 constexpr std::array<const char *, 4> MasteryKeys = {"normal", "expert", "master", "grandmaster"};
 
 // Descriptions and mastery lines are read in the interface language, before the rules fill their {placeholders};
-// names stay English: the rules compare them with the spell table's (devdocs/LOCALIZATION.md).
+// names stay English: the rules compare them with the spell table's (docs/LOCALIZATION.md).
 MawSpellTextEntry parseEntry(const YAML::Node &node)
 {
     MawSpellTextEntry entry;

@@ -2,7 +2,7 @@ format_version: 1
 kind: "outdoor_scene_overlay"
 source:
   geometry_file: "outa1.odm"
-# Sweet Water: a soft ochre haze (user: softer here) (devdocs/MIST.md).
+# Sweet Water: a soft ochre haze (user: softer here) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [176, 140, 120]

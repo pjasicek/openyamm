@@ -2,7 +2,7 @@
 """D4 Lakeside and Blackfang: writes the L4 project (project.yml, plan.yml, sketch.yml, atmosphere.yml) and the L2
 and L3 briefs beside it (L1 is the approved mock-up of 2026-11-20 and stays as it is).
 
-The design is the approved L1 (devdocs/xeen/briefs/d4/L1, board level_generation/xeen_art/phase4/d4/) with the
+The design is the approved L1 (docs/xeen/briefs/d4/L1, board level_generation/xeen_art/phase4/d4/) with the
 decider's changes D-36: E3 (the Rimward crags' rocs) stretched north to six encounter units; POIs at most 35 and
 outdoor chests at most 10; Castle Blackfang in the towers kit (Darkside: hkm2bs black rubble, the hkm3b skull frieze as
 one band at a storey's top, hkm3elw yellow-glass windows once per storey and face, xtslate cones) on its crag 17,600
@@ -32,7 +32,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import kit as K  # noqa: E402
 
-BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'devdocs/xeen/briefs/d4'
+BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'docs/xeen/briefs/d4'
 OUT = os.path.join(BRIEFS, 'L4')
 STEM = 'xeen_d4'
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../../..'))
@@ -258,7 +258,7 @@ CALM = [(72, 89, 13), (28, 50, 4), (47.5, 51.5, 3), (42, 61, 3.5), (34, 72, 3), 
 
 
 def _d3_row():
-    sys.path.insert(0, os.path.join(REPO, 'util'))
+    sys.path.insert(0, os.path.join(REPO, 'tools/mm_export'))
     from map_export import parse_odm_file
     d = parse_odm_file(Path(os.path.join(WORLD, 'maps/xeen_d3.odm')))
     hm = d['payload']['height_map']
@@ -1579,7 +1579,7 @@ def build():
             yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True, width=120)
     dump(OUT, 'project.yml', project)
     dump(OUT, 'plan.yml', plan)
-    # AU's outdoor bed (E9, merge point 20; devdocs/xeen/AUDIO.md "Outdoor beds"): the scene's ambient_sounds
+    # AU's outdoor bed (E9, merge point 20; docs/xeen/AUDIO.md "Outdoor beds"): the scene's ambient_sounds
     sketch['sounds'] = (sketch.get('sounds') or []) + yaml.safe_load(open(os.path.join(os.path.dirname(
         os.path.realpath(__file__)), '../common/beds/d4.yml')))['sounds']
     # F2 (2026-11-21): wing door pictures (t06a03/t06b03, t09a03a) hung as double doors, never alone

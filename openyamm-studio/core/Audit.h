@@ -110,7 +110,7 @@ std::vector<AuditFinding> auditEyeSectors(const LoadedMap &map);
 std::vector<AuditFinding> auditLooks(
     const LoadedMap &map, const std::string &decorationTableText, const std::set<int> &hanging = {});
 
-// The props' dressing rules (devdocs/xeen/formats/DRESSING.md, measured on Warlord's Fortress and Castle Harmondale;
+// The props' dressing rules (docs/xeen/formats/DRESSING.md, measured on Warlord's Fortress and Castle Harmondale;
 // numbers by decision D-7.1). Props are the decorations of the table that block movement, in three classes:
 // containers (barrel, keg, cask, sack, bag, crate, box, bucket by their row's hint or name, standing on the floor),
 // set pieces (any decoration with an event, and trees, statues, pillars, altars, hearths, fires, braziers, cauldrons,
@@ -210,7 +210,7 @@ struct LightFixtureData
     std::vector<std::string> fixtureTexts;
 };
 
-// Light fixtures where they belong (devdocs/xeen/formats/LIGHTS.md; the user, 2026-11-20). Each decoration that is a
+// Light fixtures where they belong (docs/xeen/formats/LIGHTS.md; the user, 2026-11-20). Each decoration that is a
 // light fixture has a mount: the fixture list's word, else its binding's (a swinging model hangs from the ceiling,
 // `mount: wall` is on a wall), else its row's hint (chandeliers hang; sconces and torches are on walls; braziers,
 // candles, fires and beacons stand; glows float free). Indoors only. Errors: "lights.in_solid" (its middle behind
@@ -236,7 +236,7 @@ struct TextureFitData
     std::vector<std::string> classTexts;
 };
 
-// Door leaves and their pictures (devdocs/xeen/formats/DOORS.md; the user, 2026-11-20: "double-winged doors
+// Door leaves and their pictures (docs/xeen/formats/DOORS.md; the user, 2026-11-20: "double-winged doors
 // displaying just as single winged or tiling the single wings across a big would-be double-winged door"). Indoors
 // every door record's front, outdoors every model face with a door picture. Errors: "doors.tiled" (a door picture
 // shown more than 1.3 times across its leaf), "doors.half_wing" (one wing of a double door on a single leaf 192 or
@@ -244,7 +244,7 @@ struct TextureFitData
 // "doors.measure" info line per leaf with its numbers (the calibration).
 std::vector<AuditFinding> auditDoorTextures(const LoadedMap &map, const TextureFitData &data, bool measure = false);
 
-// Pictures that do not fit their faces (devdocs/xeen/formats/TEXTURE_FIT.md; the user, 2026-11-20: "tiling of stuff
+// Pictures that do not fit their faces (docs/xeen/formats/TEXTURE_FIT.md; the user, 2026-11-20: "tiling of stuff
 // which doesn't fit"), judged on surfaces: the touching faces of one texture in one plane whose pictures continue each
 // other. Errors: "textures.feature_repeated" (a picture meant once shown more than 1.3 times across or down),
 // "textures.feature_cut" (no unbroken 60 % of it shown on a surface 48 or more that way), "textures.trim_tiled" (a
@@ -330,7 +330,7 @@ std::vector<AuditFinding> auditChests(const LoadedMap &map);
 std::vector<AuditFinding> auditRides(const LoadedMap &map, const std::string &flowJson,
     const CoplanarNames &names = {}, const std::set<int> &traps = {});
 
-// What the map finishing checks read beside the map (devdocs/modding/MAP_FINISHING.md).
+// What the map finishing checks read beside the map (docs/modding/MAP_FINISHING.md).
 // A decoration solid by its model's collision mesh (`collision: mesh`, outdoor maps): how its binding places the model,
 // and the mesh.
 struct FinishingMeshDecoration

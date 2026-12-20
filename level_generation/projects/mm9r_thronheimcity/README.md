@@ -4,7 +4,7 @@ MM9's Thronheim City (the east gate and the prison street, the docks square, the
 library and bank, the west town with the temples of Fre and Rata and Kira the Cold's council hall; 20 walk-in shops,
 halls and temples; reached from the Thronheim wilderness by the east gate and the docks, and by Town Portal) converted
 from its DAT world into a native **indoor map (BLV) open to the sky**, the second of MM9's seven cities after the
-Sturmford City pilot ([CITIES_ROLLOUT.md](../../../devdocs/mm9_rework/CITIES_ROLLOUT.md),
+Sturmford City pilot ([CITIES_ROLLOUT.md](../../../docs/mm9_rework/CITIES_ROLLOUT.md),
 [CITY_PLAYBOOK.md](../mm9r_common/CITY_PLAYBOOK.md)). Built on the shared converter and its city module, installed
 in the review root `output/mm9_rework/assets_dev`. Props: [`../../props/mm9_thronheimcity_claude/`](../../props/mm9_thronheimcity_claude/README.md).
 
@@ -13,7 +13,7 @@ sky with time of day behind the sky faces, MM9's painted city map as the minimap
 walk-in shops open by real clicks), the six council Jarls as posed talking props, 307 decorations, the doors, the
 loft chest, every gameplay-relevant script as native Lua (the war council, Kira, the Honk missionaries, the bank's
 orb, the Bad News scroll, Kira's Shield, the Desert Terror's breakout), both exits and three starts. Classic lighting
-(no bake: [MM9_LIGHTING_DECISION.md](../../../devdocs/mm9_rework/MM9_LIGHTING_DECISION.md)). No converter or engine
+(no bake: [MM9_LIGHTING_DECISION.md](../../../docs/mm9_rework/MM9_LIGHTING_DECISION.md)). No converter or engine
 change.
 
 ## Build and review
@@ -77,7 +77,7 @@ from the diagonal streets (a 16 LT staircase at the roof line). Per view the ren
 (max 8).
 
 **Merged top portals (2026-11-01, `merged_top_portals: true`; CITY_PLAYBOOK "The open air" step 3,
-[CITY_STREET_COST.md](../../../devdocs/mm9_rework/CITY_STREET_COST.md) "Result of proposal 3").** The 890 rectangles
+[CITY_STREET_COST.md](../../../docs/mm9_rework/CITY_STREET_COST.md) "Result of proposal 3").** The 890 rectangles
 become 215 convex top portals (at most 8 corners; rebuilt with the final converter on 2026-11-01 evening; the afternoon build predated the sky-face rule): **974 -> 299 portal faces, 19 561 -> 18 886 faces,
 31 192 -> 29 553 vertices**; only the portal faces change. On the 20 street poses of the v03 tour (before: the
 2026-10-31 build, `output/mm9_rework/portals_1101/thronheim/before_oldtex`; after: `.../after`): traversal nodes median
@@ -159,7 +159,7 @@ first saw key 88 (MM9: only with the map loaded at 06:00). MM9's guards respawn 
 guard sent after its death finds only its corpse); here at most 12 come, since MM9's HitPoints 250 / AC 20 for the Terror at the breakout are not
 carried. The Terror's taunts and the fleeing townsfolk are not carried.
 
-## Cinematics (2026-11-06; `council.py`, devdocs/mm9_rework/MM9_CUTSCENES.md)
+## Cinematics (2026-11-06; `council.py`, docs/mm9_rework/MM9_CUTSCENES.md)
 
 **`council_argument`** (`thronheimcity.cinematics.yml`): ARGUMENT.scr's war council, 167.1 s, 27 shots. MM9 films it
 on its stage under the city; the stage is Kira's hall moved by (-4400, 1312, 6464) LT (floors, table tops, candles,
@@ -264,7 +264,7 @@ None. Map-local only: `convert.py` (`split_floors_at_walls`, actors, the extra g
 - **Daylight and street lights done (2026-10-31):** `city: {daylight: true}` (MM9's ambient 80 and its StaticSunLight,
   which stands nearly overhead here, by the time of day), `map: {fog: lithtech}` (no fog at the start in MM9: nothing
   written; its `Foggy`/`Clear` weather and day/night fogs are scripted and not carried; under them MM9 greys the sky
-  too, devdocs/INDOOR_FOG.md "The sky in fog") and `map: {bright_scale_lights: true}` (29 of 48 lights at colour x
+  too, docs/INDOOR_FOG.md "The sky in fog") and `map: {bright_scale_lights: true}` (29 of 48 lights at colour x
   0.5-0.8). Noon streets now match the old import; interiors unchanged; nights dark: `review/dl2_compare_1200.jpg`,
   `_2330.jpg` (old ODM | before | after). Scenarios rerun: doors_exits, shops, chests, scripted pass.
 - Long screenshot tours on the BLV ended in a death video (here after the sixth view of the before run). Fixed

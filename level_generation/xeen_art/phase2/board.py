@@ -62,7 +62,7 @@ def x5():
 Tower on its rock, the ghost town Winterkill on the world's edge, Kai Wu's monastery on its crag, the Troll Forest,
 the Land of the Giants and a glacier sliding off the rim into the stars. In the east, behind the Frostspine, the
 <b>Act II pocket</b> (party 16-19) where XD-09 and XD-10 open (D-4); the rest is Act III (party 24-28).
-No geometry is built until you have seen this. Source: <code>devdocs/xeen/briefs/x5/L1/</code> (plan.yml, sketch.yml:
+No geometry is built until you have seen this. Source: <code>docs/xeen/briefs/x5/L1/</code> (plan.yml, sketch.yml:
 Map Studio's schema, <code>oymap validate</code> clean).</div>
 <div class="grid">
 <div>
@@ -142,7 +142,7 @@ def x8():
 <div class="sub">Gate G1 review (A6, 2026-11-20). Act II's sky map (party 18-20), an open-air BLV of walkable cloud
 islands: the Witch Clouds (east, above Vertigo) and the High Magic Clouds (west, above the lagoon) joined by a long
 rope bridge. One way up from the Witch Tower's roof (XD-04) and the Tower of High Magic's Stairway to Heaven (XD-11);
-the only way down is to fall. Fly is not cast here. Source: <code>devdocs/xeen/briefs/x8/L1/</code> (plan.yml: islands
+the only way down is to fall. Fly is not cast here. Source: <code>docs/xeen/briefs/x8/L1/</code> (plan.yml: islands
 as spaces with position and extent; <code>oymap validate</code> clean).</div>
 <div class="grid">
 <div>

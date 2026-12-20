@@ -20,7 +20,7 @@ class NpcDialogTable;
 class Party;
 struct EventRuntimeState;
 
-// Quest markers where NPC topics are global events (MM6, MM7, MM8; devdocs/QUEST_MARKERS.md): a grey ? where an
+// Quest markers where NPC topics are global events (MM6, MM7, MM8; docs/QUEST_MARKERS.md): a grey ? where an
 // active journal quest is handed in, a gold ? where the party can hand it in now. A topic event hands in the journal
 // quests it clears (ScriptedEventProgram::QuestHandIn, which the Lua exporter writes from the legacy event's steps).
 // The marker goes over an NPC placed on the map who shows that topic now, and over the door of the house such an NPC

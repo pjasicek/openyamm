@@ -6,7 +6,7 @@ api: "1.0"
 save_schema: 1
 author: OpenYAMM
 description: >-
-  The example content mod (devdocs/modding/README.md): a new MM7 island south of Evenmorn with the House of the Blood
+  The example content mod (docs/modding/README.md): a new MM7 island south of Evenmorn with the House of the Blood
   Moon under it, Sister Vela and her quest, the Blood Moon Ghouls and their named Revenant, Ysolde the moon hunter
   who joins the party, two new items, a boat route, a signal brazier, an altar and a ruined arch on Evenmorn Island,
   and an altar on the isle that marks each adventurer once.

@@ -1,5 +1,5 @@
 # Hesper's monster relations (design/kreegan_world/MONSTERS.md, Factions), staged by stage.py as the world's
-# worlds/hesper/relations.yml (engine: devdocs/ENERGY_SHIELDS_AND_RELATIONS.md). They sit on top of the engine's
+# worlds/hesper/relations.yml (engine: docs/ENERGY_SHIELDS_AND_RELATIONS.md). They sit on top of the engine's
 # relation table (hostile.txt), which has no rows for Hesper's ids; MM6-MM9 monsters are in no faction and keep theirs.
 #
 # relation: friendly / neutral (0), or hostile with an engagement range: close (1 024), short (2 560), medium

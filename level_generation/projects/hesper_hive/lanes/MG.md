@@ -14,7 +14,7 @@ hesper_data.lua). Lane files outside the project: `output/hesper_hive/MG/` (bin/
   item service and the scenario driver get it) and by the MAW tooltip forecast (`MawItemRules.cpp`, from
   `MawRules::mapTable()` and `currentMap()`). `MawCraftingRules::upgradeBaseType`: both branches (the next id and the
   search) take only a candidate that `availableInWorld(worldId)` and that is no step down: a higher MAW rung, or the
-  same rung and strength >= the item's. `devdocs/maw/DEVIATIONS.md` row 208 "The Emerald never downgrades".
+  same rung and strength >= the item's. `docs/maw/DEVIATIONS.md` row 208 "The Emerald never downgrades".
   Python mirror (`/tmp/.../scratchpad/mg/emerald_count.py`, the decider's `emerald.py` with the new rule): on an
   MM6-MM8 map 56 of 548 base results change (34 MM6-MM8 rows, 22 MM9 rows; 40 by the rung rule alone, the rest
   were Kreegan or Xeen targets), 23 become "Already the strongest of its kind"; on Hesper 42 change, 3 refused. Top

@@ -1,6 +1,6 @@
 # MM9 Giant (`mm9_giant`, Plain Giant gi_a / Forest Giant gi_b) LOD0 reduction (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 2 of
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 2 of
 "MM9 reduction" in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:giant` (giant-reduce-20261104).
 Route: [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md) default route, no-retexture branch. No Meshy, no credits.
 **Status (fix pass, 2026-11-04): candidate `export/mm9_giant.glb` = f60 (10,016), chart-guarded, UV audit 0 escaping

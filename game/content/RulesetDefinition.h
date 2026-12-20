@@ -76,7 +76,7 @@ struct RulesetTableContribution
     size_t headerRow = 0;
 };
 
-// A ruleset package, engine/rulesets/<id>/ruleset.yml (devdocs/maw/HANDOFF.md §3.2). The Standard ruleset has no
+// A ruleset package, engine/rulesets/<id>/ruleset.yml (docs/maw/HANDOFF.md §3.2). The Standard ruleset has no
 // package.
 struct RulesetDefinition
 {
@@ -188,7 +188,7 @@ RulesetDefinition standardRulesetDefinition();
 // The folder holding the ruleset packages.
 inline constexpr const char *RulesetsRoot = "engine/rulesets";
 // "engine/rulesets/<id>/", the package root of a ruleset. The rulesets live in the engine package so every released
-// updater accepts their packs (devdocs/maw/AUDIT_20261024_PLAN.md, D15).
+// updater accepts their packs (docs/maw/AUDIT_20261024_PLAN.md, D15).
 std::string rulesetPackageRoot(const std::string &rulesetId);
 std::optional<RulesetDefinition> parseRulesetDefinition(
     const std::string &yamlText,

@@ -22,7 +22,7 @@ const args = process.argv.slice(2);
 const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15);
 const out = resolve(option('--out', join(repo, 'output', 's5a3_loop', stamp)));
-const source = resolve(option('--project', join(repo, 'devdocs/map_studio/briefs/mm6_6d18/L4')));
+const source = resolve(option('--project', join(repo, 'docs/map_studio/briefs/mm6_6d18/L4')));
 const chromePath = option('--chrome', '/usr/bin/google-chrome');
 const oymap = join(studio, 'build-s4', 'oymap');
 const assets = join(repo, 'assets_dev');

@@ -42,7 +42,7 @@ given in your task (a hard ceiling; typical new creature 15-30 credits).
    block), `xeen_toad_claude/`, `xeen_swarm_claude/` (rigid pieces on own bones, procedural motion);
    MM6 references `mm6_bh_claude/` (floating eye: hover bob, jaw gape attack/cast, drop-and-roll death) and
    `mm6_bat_claude/`.
-7. `anim_library/README.md` (check before buying any animation; procedural clips are the norm for these bodies).
+7. `level_generation/creatures/ANIM_LIBRARY.md` (check before buying any animation; procedural clips are the norm for these bodies).
 
 ## Sources
 - Xeen sprites (references only, never shipped): `reference/mm4_5_world_of_xeen/unpacked/sprites/xeen/<NNN>.mon/`

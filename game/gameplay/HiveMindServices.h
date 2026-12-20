@@ -16,7 +16,7 @@ class NpcDialogTable;
 class Party;
 struct Character;
 
-// What the hive mind does (devdocs/kreegan/HIVE_MIND.md), apart from drawing it: the offers of a mind to a member,
+// What the hive mind does (docs/kreegan/HIVE_MIND.md), apart from drawing it: the offers of a mind to a member,
 // learning and training through the code the guilds, teachers and halls use, the Queen's limit by purged cities,
 // paying from the purse then the Hoard (the party's bank), and the directives' states and rewards. The screen
 // (game/ui/GameplayHiveMind) and the scripts (evt.ReportDirective) call it.

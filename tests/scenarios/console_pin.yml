@@ -1,6 +1,6 @@
 # The debug console's `pin <text>` writes a pin for the Map Studio (pins format 1: the text, the map and world, the pose
 # as `loc` prints it, the time) into the pin inbox, and the game's next frame beside it as the picture
-# (devdocs/map_studio/S5_BROWSER_EDITOR.md 2.10; the writer's unit tests are tests/PinInboxTests.cpp). Scenarios write
+# (docs/map_studio/S5_BROWSER_EDITOR.md 2.10; the writer's unit tests are tests/PinInboxTests.cpp). Scenarios write
 # their pins into the system temporary folder's openyamm-scenario-pins, never the player's inbox; headless runs render
 # no frame, so no picture follows there.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/console_pin.yml --scenario-no-color

@@ -55,7 +55,7 @@ STAGES = [('1. The Rind, D01-D03', ['kr_rind', 'kr_d01', 'kr_d02', 'kr_d03'], [(
 
 
 # ---- MAW's formulas (ruling K-29), ported from the engine for a desk check of both planets ---------------------------
-MAW_GOLDEN = REPO / 'devdocs/maw/data/balance_golden.csv'            # the balance model's output, by level
+MAW_GOLDEN = REPO / 'docs/maw/data/balance_golden.csv'            # the balance model's output, by level
 HESPER_MAW = REPO / 'assets_dev/engine/rulesets/maw/worlds/hesper/balance.yml'
 MAW_SURCHARGE = 0.005                                               # game/rules/maw/MawExperienceCurve.h
 MAW_MODES = [('Free progression, no banked levels', False, 0), ('Free progression, 100 levels banked', False, 100),
@@ -1021,7 +1021,7 @@ def main():
     out += ['', "## Both planets under MAW's formulas (K-29)", '',
             'A desk check, not a balance. The formulas are the engine\'s, ported into `tools/derive.py`: a row\'s '
             'level from its map\'s band and natives (`resolveMawMonsterLevels`); its health from the level of its '
-            "family's B row on the balance model's curve (`devdocs/maw/data/balance_golden.csv`, MAW difficulty, a "
+            "family's B row on the balance model's curve (`docs/maw/data/balance_golden.csv`, MAW difficulty, a "
             'party of five), times its table ratio to that B row within 0.6 to 1.8, times its balance file\'s '
             'multiplier; its experience `(e 20 + e^1.8) L / e` with `e` its table level, at least L / 3 and at most '
             '100; the first clearing of a map `m^0.7 (C 20 + C^1.8) / 3` rounded up to a thousand '

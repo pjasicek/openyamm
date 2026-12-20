@@ -30,7 +30,7 @@ RADIUS = 57.0
 WIDTH = 76.0          # horse barrel plus the rider's legs and stirrups
 YAWS = 24
 GRID = 32.0
-# Rooms the riders stand in or chase through (from devdocs/xeen/briefs/dd03/L4/rooms.yml), per floor.
+# Rooms the riders stand in or chase through (from docs/xeen/briefs/dd03/L4/rooms.yml), per floor.
 AREAS = {
     "south_wing (group 3, 4 riders, z 0)": (0.0, [(1152, -1408, 4992, -1024)]),
     "throne + armory + dstair_head (chase from the south wing, z 0)": (0.0, [(1152, -896, 2944, 896),

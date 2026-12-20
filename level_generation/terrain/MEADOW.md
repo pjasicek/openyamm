@@ -140,7 +140,7 @@ The remade MM9 regions are BLVs open to the sky; their terrain faces grow this m
 (2026-11-06): the same families, density, tall patches, flowers, verges, undergrowth, clumps, bushes, LOD, meadow
 field and far colour, through `scatterTerrainDecorationsOnSurface` and a per-region file whose only change is the
 short grass's tint, matched to the region's grass ground as above. Rock, snow, sand and dirt grow none. See
-[devdocs/INDOOR_OPEN_SKY.md](../../devdocs/INDOOR_OPEN_SKY.md) "Terrain".
+[docs/INDOOR_OPEN_SKY.md](../../docs/INDOOR_OPEN_SKY.md) "Terrain".
 
 ## Cost
 

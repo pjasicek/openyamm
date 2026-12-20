@@ -29,7 +29,7 @@ import sys
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_blv_file, parse_odm_file  # noqa: E402
 
 WALKER_RADIUS = 40.0

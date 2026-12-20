@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MM9 monster balance (devdocs/mm9_rework/BALANCE_PLAN.md sections 3.2 and 3.3): MM9's monster rows on our rules.
+"""MM9 monster balance (docs/mm9_rework/BALANCE_PLAN.md sections 3.2 and 3.3): MM9's monster rows on our rules.
 
 generate_mm9_monster_tables.py builds each row from MONSTERS.txt as MM9 has it; balance_monster_rows then applies:
 

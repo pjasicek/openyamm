@@ -1,5 +1,5 @@
 # Written by tools/xeen/texture_classes.py (do not edit; overrides go in tools/xeen/texture_classes_overrides.yml).
-# Each face texture's class, door role, mirror likeness, border colour and material, as devdocs/xeen/formats/TEXTURE_FIT.md says.
+# Each face texture's class, door role, mirror likeness, border colour and material, as docs/xeen/formats/TEXTURE_FIT.md says.
 textures:
   xaenergy: {border: [30, 108, 101], class: tile, mirror: 0.65, motif: 1.25, seam: [1.95, 0.94], size: [128, 256], tiles: [true, true]}
   xafield: {border: [4, 91, 137], class: tile, mirror: 0.46, motif: 0.13, seam: [1.66, 1.32], size: [128, 256], tiles: [true, true]}

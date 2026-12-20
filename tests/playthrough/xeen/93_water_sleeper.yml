@@ -8,8 +8,8 @@
 # Veil to the Water Sleeper's couch on the shelf (m38.sleeper_water: awake, 111763, the award Awakened the Water Sleeper
 # 415, 10,500 each); the return dais rises: "Step onto the dais and return to the Skyroads?" Yes, back to D7's
 # entrance:p4_return by the Water Corner's Rest Stop. M38 done: all four sleepers awake. Ends on D7.
-# Routes: devdocs/xeen/briefs/d7/L4/plan.yml (the south road), tests/scenarios/xeen/hooks_d7.yml (the south toll),
-# segment 89 (the corner's tip, mirrored), devdocs/xeen/briefs/p4/L4/playtest.yml, playtest_test.yml,
+# Routes: docs/xeen/briefs/d7/L4/plan.yml (the south road), tests/scenarios/xeen/hooks_d7.yml (the south toll),
+# segment 89 (the corner's tip, mirrored), docs/xeen/briefs/p4/L4/playtest.yml, playtest_test.yml,
 # playtest_sleeper.yml. Quest logic: source/quests/m38.yml.
 #   python3 tests/playthrough/xeen/run.py 93
 id: xeen.playthrough.93_water_sleeper

@@ -13,7 +13,7 @@ namespace OpenYAMM::Game
 // faint ribbon swept by the blade between hilt and tip over the last tenth of a second while it moves fast, and the
 // casting glow, motes gathering on the casting hand during a cast clip that burst out at its release, coloured by the
 // spell's school. Positions are in the arms' model space (the eye looks along +Y with +Z up). Textures are made here,
-// so the effects need no assets. devdocs/solo_action/README.md "Weapon trail" and "Casting".
+// so the effects need no assets. docs/solo_action/README.md "Weapon trail" and "Casting".
 class FirstPersonViewModelFx
 {
 public:

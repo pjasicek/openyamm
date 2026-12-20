@@ -1,5 +1,5 @@
 # FD-04 Dragon Tower and the Dungeon of Death (X7, finale optional): the eldest wyrm, flavour only (D-5.2: the Dragon
-# Grandmaster is Scaldrith's, XD-18). Owner: A4. Format: devdocs/xeen/formats/TOWNS_FORMAT.md. Built ahead of the install (A7's L4,
+# Grandmaster is Scaldrith's, XD-18). Owner: A4. Format: docs/xeen/formats/TOWNS_FORMAT.md. Built ahead of the install (A7's L4,
 # briefs/fd04/L4): the Wyrm's Hall's great door on floor 3 is `panel:wyrm_door` (D-57's door:wyrm_hall). Alister 5705 (D-57 Q27) is a talking actor in the gate
 # hall's west alcove, no house; his Q-F1 topics and the Eye of the Dragon are A3's. Shares the dungeons' id block.
 key: FD-04

@@ -9,7 +9,7 @@ ramp, the unseen way a slab whose top is the faint wisp texture and whose sides 
 Castle Xeen's shell is a closed set of blocks (walls, towers, keep, roof) on its own cloud, over XD-19's measured
 footprint (design.py CASTLE_HEIGHTS, XD19_OFFSET).
 
-    python3 level_generation/projects/xeen/x9/gen.py     # writes devdocs/xeen/briefs/x9/L3 and L4 rooms.yml (+ L3's start)
+    python3 level_generation/projects/xeen/x9/gen.py     # writes docs/xeen/briefs/x9/L3 and L4 rooms.yml (+ L3's start)
 """
 import math
 import random
@@ -24,7 +24,7 @@ import design as D  # noqa: E402
 import geom as G  # noqa: E402
 
 ROOT = HERE.parents[3]
-BRIEF = ROOT / 'devdocs/xeen/briefs/x9'
+BRIEF = ROOT / 'docs/xeen/briefs/x9'
 
 FLOOR = -6000          # the safety floor (a fall the one-second check misses ends here and runs the same fall)
 SINK = 8               # how far a block is sunk into what it stands on (X8's, F62: no bottom on the walking plane)

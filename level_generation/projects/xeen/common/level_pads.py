@@ -438,7 +438,7 @@ def auto(sketch, key):
 
 def check(keys=None):
     """D-174: every level pad of each outdoor L4 sketch that moves the installed land more than CUT_LIMIT."""
-    briefs = os.path.join(wild.REPO, 'devdocs', 'xeen', 'briefs')
+    briefs = os.path.join(wild.REPO, 'docs', 'xeen', 'briefs')
     found = []
     for key in sorted(keys or os.listdir(briefs)):
         path = os.path.join(briefs, key, 'L4', 'sketch.yml')

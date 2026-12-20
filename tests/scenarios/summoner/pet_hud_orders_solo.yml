@@ -1,4 +1,4 @@
-# The solo pet HUD's row of orders under the pet frame (devdocs/plans/summoner_implementation/PHASE5_HUD.md): a click on
+# The solo pet HUD's row of orders under the pet frame (docs/plans/summoner_implementation/PHASE5_HUD.md): a click on
 # each button gives its order as its key does (pet_hud_click fails unless the click gives the order).
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/pet_hud_orders_solo.yml --scenario-no-color
 id: summoner.pet_hud_orders_solo

@@ -1,6 +1,6 @@
 # MM9 Mummy (`mm9_mummy`, Canopic / Embalmed / Petrified) reduction: candidate e r48 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster,
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster,
 relaxed keep set), ledger row 66 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:mummy` (owner
 mummy-reduce-20261104). Source: the installed `assets_source/worlds/mm9/models/mm9_mummy.glb` (sha256 529f6652cc7b, identical to
 `../mm9_mummy_claude/export/mm9_mummy.glb`), copied to `before/` (the rollback source). No Meshy, no credits, no repaint.

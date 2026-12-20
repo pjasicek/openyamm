@@ -1,4 +1,4 @@
-# A guest's Summoning spells in a co-op session (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): the guest's
+# A guest's Summoning spells in a co-op session (docs/plans/summoner_implementation/PHASE3_SPELLS.md): the guest's
 # trial cast allows Ward Ally and Conjure Swarm by its records, the host carries them out on the guest's pets and the
 # records reach the guest's game; a guest without a pet is refused before anything is paid.
 # tests/scenarios/coop/run.sh runs it with and without COOP_LINE; alone:

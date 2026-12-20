@@ -18,7 +18,7 @@ maps: [D7, DD-26]
 level: 45
 block: 108
 after: []
-source: "QUESTS Q-D28; D-65 (devdocs/xeen/mockups/act6_a8_decisions.md Q57-Q60, changes 1-2); dark/aaze0038:0-19, aaze0037:1"
+source: "QUESTS Q-D28; D-65 (docs/xeen/mockups/act6_a8_decisions.md Q57-Q60, changes 1-2); dark/aaze0038:0-19, aaze0037:1"
 
 qbits:
   bought: {id: 113560, note: "the party has bought a tribble from Cyrano at least once (the TRIBBLES line shows after it)"}

@@ -118,7 +118,7 @@ jobs:
               /assets_dev/languages/
           # Android packs the ASTC textures of assets_cooked/android; the desktop BC7 cooks in assets_dev stay out of
           # the checkout (tools/package_runtime_assets.py reads their names from the git index). The APK carries no
-          # language sounds or videos (devdocs/LOCALIZATION.md), so they stay out of its checkout.
+          # language sounds or videos (docs/LOCALIZATION.md), so they stay out of its checkout.
           - profile: android
             assets: |
               /assets_cooked/android/

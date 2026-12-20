@@ -27,7 +27,7 @@
 
 using namespace OpenYAMM::Game;
 
-// The class and race rules of devdocs/maw/CLASSES_SPELLS_SPEC.md §5-6.
+// The class and race rules of docs/maw/CLASSES_SPELLS_SPEC.md §5-6.
 namespace
 {
 Character member(const std::string &className, uint32_t level, uint32_t raceId = 0)

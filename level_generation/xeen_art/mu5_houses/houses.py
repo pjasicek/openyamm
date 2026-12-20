@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MU-5 house kit boards (devdocs/xeen/PRODUCTION.md §4): per town kit, 6-10 house types in front elevation at native
+"""MU-5 house kit boards (docs/xeen/PRODUCTION.md §4): per town kit, 6-10 house types in front elevation at native
 scale, built from the kit's facade pieces (level_generation/xeen_art/kits/<kit>.yml), then one painted pass per kit.
 
   houses.py blocked [KIT...]        blocked_<kit>.png: the elevations from the textures, 1 texel = 1 unit, drawn at

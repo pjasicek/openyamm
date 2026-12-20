@@ -2519,7 +2519,7 @@ bool executeRecordedEvent(
     return true;
 }
 
-// A party member's `battle_orders: {fallback: weapon|hold, orders: [...]}` (devdocs/BATTLE_ORDERS.md). Each order is
+// A party member's `battle_orders: {fallback: weapon|hold, orders: [...]}` (docs/BATTLE_ORDERS.md). Each order is
 // `{spell: <table name>}`, `{melee: true}` or `{shoot: true}`, with optional `distance: [min, max]`, `ally_hp_below`
 // and `keep_sp` (percent) and `enabled`.
 bool readScenarioBattleOrders(
@@ -4186,7 +4186,7 @@ bool runConsoleCommand(
     return true;
 }
 
-// coop_guest: makes the scenario's second game (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The replica
+// coop_guest: makes the scenario's second game (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The replica
 // as built"): another game in this process, which the steps marked `game: guest` run on. It has no map until such a
 // step gives it one (new_game_flow, load_map); both games take a frame for every frame either advances.
 bool runCoopGuest(
@@ -7866,7 +7866,7 @@ std::string questMarkerStateName(Mm9QuestMarkerState marker)
 }
 
 // assert quest_marker: {npc | house, state: none|in_progress|ready, map_door: bool, hand_ins: [{npc, qbit, state}]}:
-// the quest hand-in `?` (devdocs/QUEST_MARKERS.md) the game shows now, read from the session's marker cache the
+// the quest hand-in `?` (docs/QUEST_MARKERS.md) the game shows now, read from the session's marker cache the
 // drawing reads (a stale marker fails; review S5#10): a house's door marker, or an NPC's over its placed actors and
 // in the records of the doors it hands in behind. map_door: whether the current map's door markers hold the house (the
 // journal map draws only those). hand_ins: exactly these records (the journal map's hover), in order.

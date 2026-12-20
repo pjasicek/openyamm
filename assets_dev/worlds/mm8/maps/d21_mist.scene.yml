@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "d21.blv"
-# Vampire Crypt: a blue-grey floor mist (floors at 0) (devdocs/MIST.md).
+# Vampire Crypt: a blue-grey floor mist (floors at 0) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [140, 150, 170]

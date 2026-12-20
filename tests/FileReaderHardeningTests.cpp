@@ -1,4 +1,4 @@
-// The file readers a content mod's files reach, fed crafted files (devdocs/modding/SECURITY.md): each is refused with
+// The file readers a content mod's files reach, fed crafted files (docs/modding/SECURITY.md): each is refused with
 // an error, never read out of bounds or decoded into gigabytes. Inputs the fuzz targets (tests/fuzz/) found are kept
 // here as regression cases.
 

@@ -1,6 +1,6 @@
 # D3 Sandcaster and the Aging Forest: Sandcaster, its wizard quarter, the Crossroads market (Act III). Owner: A4.
-# Format: devdocs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
-# Built (A5's L4 project `devdocs/xeen/briefs/d3/L4`, installed 2026-11-20 18:21): every door as drawn (its DOORS.md);
+# Format: docs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
+# Built (A5's L4 project `docs/xeen/briefs/d3/L4`, installed 2026-11-20 18:21): every door as drawn (its DOORS.md);
 # the arrivals are A5's points, Z the installed terrain or the square's paving. A3 writes the topics in
 # source/npcs/d3.yml.
 #

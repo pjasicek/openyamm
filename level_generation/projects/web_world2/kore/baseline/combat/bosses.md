@@ -28,7 +28,7 @@ under Standard) and `never_staggers`. HP is 2 to 4 times the elite's, as on Hesp
 a party without the "right" answer can still win, more slowly. Every boss that summons has a cap. A boss's relic,
 graft and type seed go into its corpse through the kill hook, whoever struck last (abilities.md section 6).
 Shields start full on every map load and are not saved (the engine's rule), so no phase stores progress in one.
-A **destructible** is a scene destructible (`devdocs/INDOOR_DESTRUCTIBLES.md`): the party's blows, missiles and
+A **destructible** is a scene destructible (`docs/INDOOR_DESTRUCTIBLES.md`): the party's blows, missiles and
 script blasts break it, monsters do not, and indoors its breaking runs a map event.
 
 | Boss | Where | L | HP | Shield | Hit | Body (radius x height) | Directive |
@@ -84,7 +84,7 @@ Two turrets on one ceiling rail. The east hatch opens when both are down.
   `self:suspendShield(6)`.
 - **Turn-based (K-24, played in slice 1).** The turrets' shields, the overclock and the stall run on the
   monsters' own time, which in turn-based mode passes in the wait stage and their actions
-  (devdocs/TURN_BASED_COMBAT_AUDIT.md, "Not changed"): shields refill between the party's turns, not during them,
+  (docs/TURN_BASED_COMBAT_AUDIT.md, "Not changed"): shields refill between the party's turns, not during them,
   so splitting damage inside one turn is punished less than in real time. The 8 s overclock and the 3 s stall
   count on that time too (the wait stage is half a second, an action up to one). To watch for: the stall must
   still be open on the party's next turn. If it is not, `spent_seconds` is restated as a count of turns.
@@ -154,7 +154,7 @@ A koi serpent hung in the ice since the breach.
   fights with blows and spells for as long as its breath lasts. An icicle shot down onto it costs it a tenth of
   its health and stuns it for 4 s (on anything else an icicle does lane W's 40 to 80 within 192). The fight is
   won from the floes; the dive is for the canister afterwards, the first dive lesson on Kore.
-- **Engine.** `YS` in the row's Fly cell binds it to the pool's water volume (devdocs/INDOOR_OPEN_SKY.md,
+- **Engine.** `YS` in the row's Fly cell binds it to the pool's water volume (docs/INDOOR_OPEN_SKY.md,
   "Swimming"); hidden (Studio `hidden: true`) until a `step` event on the pocket's threshold; `detonate`; `blink`
   with `every_seconds: 14`. An icicle's `on_destroyed` fires the strike and, if the Thawed is under it,
   `evt.SetMapActorHp` and `evt.TriggerActor` for the stun.

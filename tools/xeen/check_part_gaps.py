@@ -4,7 +4,7 @@
 The player's pins of 2026-12-17 (X1 p057-p059 the witch tower's drums and door housing, X3/X4 the temple and chapel
 bell towers, D1 the forge) found buildings whose parts stood a few units apart: from the street a dark slit runs up
 between two walls that read as one house, and the witch tower's drums were open at their tops where the next drum
-did not cover them. Over every L4 sketch (devdocs/xeen/briefs/*/L4/sketch.yml), errors:
+did not cover them. Over every L4 sketch (docs/xeen/briefs/*/L4/sketch.yml), errors:
 
   parts.gap       two box or round parts of one building, on the same footing (`bottom`), overlapping more than 32
                   along one axis and standing GAP_LEAST to GAP_MOST apart along the other: a slit between walls.
@@ -28,7 +28,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-BRIEFS = ROOT / 'devdocs' / 'xeen' / 'briefs'
+BRIEFS = ROOT / 'docs' / 'xeen' / 'briefs'
 KEPT = Path(__file__).resolve().parent / 'check_part_gaps_kept.yml'
 
 GAP_LEAST = 1.0      # closer than this the walls touch (the studio rounds to whole units)

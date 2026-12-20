@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-13 Newcastle Keep (staged): writes the L1-L4 project folders of devdocs/xeen/briefs/xd13 (agent:xeen-a7-xd13).
+"""XD-13 Newcastle Keep (staged): writes the L1-L4 project folders of docs/xeen/briefs/xd13 (agent:xeen-a7-xd13).
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same at L2), L3 (plan and the shell rooms.yml)
@@ -21,7 +21,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/xd13'
+BRIEF = R / 'docs/xeen/briefs/xd13'
 
 # X3 (installed, lane A5, briefs/x3/DOORS.md): X3's thing:xd13_stair (the hatch at about (10496, 15616)) leads in to this
 # map's start; this map's gate leads out to A5's arrival 400 south of the hatch, facing south.
@@ -407,7 +407,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': 12, 'sectors': 12, 'monsters_about': 25, 'chests': 3, 'doors': 4, 'loops': 1,
                    'floor_area_munits2': 17.5},
-        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors), staged. From the MU-6 graph devdocs/xeen/mockups/act2_graphs/xd13.graph.yml and D-4 (act2_dungeon_decisions.md, XD-13): stage 3 quiet (6 swamp things, 4 iron golems; 25 monsters over all stages), Crodo gives the word, numbered syllables, the services as house doors, YOUR well +20 AC until rest. The four services are house doors (A4's houses 4141-4144) in the gate and the court, not walk-in rooms; the dungeon stair is two rooms (the head with the rubble, the stair).",
+        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors), staged. From the MU-6 graph docs/xeen/mockups/act2_graphs/xd13.graph.yml and D-4 (act2_dungeon_decisions.md, XD-13): stage 3 quiet (6 swamp things, 4 iron golems; 25 monsters over all stages), Crodo gives the word, numbered syllables, the services as house doors, YOUR well +20 AC until rest. The four services are house doors (A4's houses 4141-4144) in the gate and the court, not walk-in rooms; the dungeon stair is two rooms (the head with the rubble, the stair).",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}

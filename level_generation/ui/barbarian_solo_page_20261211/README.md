@@ -1,9 +1,9 @@
 # The Barbarian's solo page: review captures (2026-12-11)
 
 The review material for the Barbarian's two solo-only Fury abilities, Terrify (spell 161, Novice) and Whirlwind (162,
-Master). The spec is in [ADVANCED_CLASSES_IMPLEMENTATION.md](../../../devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md),
+Master). The spec is in [ADVANCED_CLASSES_IMPLEMENTATION.md](../../../docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md),
 section "The Barbarian's solo page", and the rules are summarised in
-[CLASSES.md](../../../devdocs/hotn/CLASSES.md), section "Where talents are active". The Progress entry "Barbarian solo
+[CLASSES.md](../../../docs/hotn/CLASSES.md), section "Where talents are active". The Progress entry "Barbarian solo
 page" in that plan lists what was built.
 
 ## Contents

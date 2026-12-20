@@ -11,7 +11,7 @@
 
 namespace OpenYAMM::Game
 {
-// The mod Lua API (devdocs/plans/MOD_LUA_API.md "As built"): what a content mod's script may call, read from its one
+// The mod Lua API (docs/plans/MOD_LUA_API.md "As built"): what a content mod's script may call, read from its one
 // contract file, game/events/ModLuaApi.yml (embedded by cmake/EmbedModLuaApi.cmake). The game builds each mod's Lua
 // environment from it (ModLuaSandbox.h); Map Studio prints it and checks mods' scripts against it.
 enum class ModLuaApiKind

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MM9's monster collision bodies, by MM9's own rule (devdocs/mm9_rework/MM9_MONSTER_COLLISION_RE.md).
+"""MM9's monster collision bodies, by MM9's own rule (docs/mm9_rework/MM9_MONSTER_COLLISION_RE.md).
 
 A monster's body is the box whose half extents are its model's animation dims (the `static_model` animation, else
 animation 0) times its scale. The scale is the MONSTERS.txt `Scale` column, unless the DAT object has a `Scale`
@@ -160,7 +160,7 @@ class Mm9MonsterBodies:
 
 def write_overrides(path: Path, rows: list[list[str]]) -> None:
     header = [
-        "# MM9 monster bodies by MM9's rule (devdocs/mm9_rework/MM9_MONSTER_COLLISION_RE.md), written by",
+        "# MM9 monster bodies by MM9's rule (docs/mm9_rework/MM9_MONSTER_COLLISION_RE.md), written by",
         "# mm9_monster_bodies.py --write-overrides and applied by generate_mm9_monster_tables.py after it copies the",
         "# legacy descriptor row. Columns are monster_descriptors.txt columns (Height = 3rd, Radius = 4th,",
         "# ToHitRadius = 6th; 0 = the actor's own radius); an empty cell keeps the copied value. Do not edit by hand:",

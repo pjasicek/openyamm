@@ -2,14 +2,14 @@
 # On X5 outside Halon's Workshop with the Amulet of the Southern Sphinx (12372) and Halon's Widget (12315). North off
 # X5's edge into the Desert of the Sphinx (X6); the Southern Sphinx (X6 event 82, m40.sphinx_door: Roland's amulet in
 # the hollow of its breast, the jaw opens on a stair) into FD-02's entrance:x6_door. FD-02 walked along A7's path
-# (devdocs/xeen/briefs/fd02/L4/playtest.yml): the arrival line, the way out's window (cancelled), the hall, the Swinging
+# (docs/xeen/briefs/fd02/L4/playtest.yml): the arrival line, the way out's window (cancelled), the hall, the Swinging
 # Death's run, the north Preservation Room's rune stones (P, I, C), the canopic chamber, the south room's (A, R, D: the
 # sixth gives m40.runes' summary), back by the Chopping Death's run; up the stair of the name: the landing asks "What is
 # my name?": PICARD ("Correct, come on up!", m40.name_said 111800; the door opens); the Home of the Aged (m40.stair's
 # line), the old cigars; Picard the Aged, "Chime of Opening" with the Widget: "Really? You have one?" (the Widget for the
 # Chime of Opening 12373, M40 done 111801, 20,000 each); the Throne of Legends. Back down the stair and through the
 # hall to the steps: the exit (event 17, the leave window, OK) to X6 before the Sphinx. Ends on X6.
-# Routes: segment 85 (the X5/X6 edge, reversed), devdocs/xeen/briefs/fd02/L4/playtest.yml and playtest_exit.yml.
+# Routes: segment 85 (the X5/X6 edge, reversed), docs/xeen/briefs/fd02/L4/playtest.yml and playtest_exit.yml.
 # Quest logic: source/quests/m40.yml.
 #   python3 tests/playthrough/xeen/run.py 97
 id: xeen.playthrough.97_southern_sphinx

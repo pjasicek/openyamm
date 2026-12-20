@@ -1,6 +1,6 @@
 # Xeen dungeon families (A6, 2026-11-20): per dungeon style the shipped BLV families the next acts should use, with
 # their textures by role and which Xeen dungeon (MAPS.md ids) takes which. Shipped only; contact sheet:
-# kits/dungeon_families_sheet.png (landmark_sheet.py). Built dungeons' choices from devdocs/xeen/briefs/*/L4/NOTES.md.
+# kits/dungeon_families_sheet.png (landmark_sheet.py). Built dungeons' choices from docs/xeen/briefs/*/L4/NOTES.md.
 title: Shipped indoor families per dungeon style for the next acts (selection only, nothing generated)
 rule: 'Each dungeon (or each area of one) takes one shipped BLV whose purpose fits and lays its textures as that map does
   (the lead''s rule of 2026-11-13, XD-01..XD-03 NOTES). A second dungeon of a style takes a different family so the two

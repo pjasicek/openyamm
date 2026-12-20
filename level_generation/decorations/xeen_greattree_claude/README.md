@@ -1,6 +1,6 @@
 # Xeen great-tree crown (D2 Sprite Forest, D-23), lane S
 
-Decision D-23 (devdocs/xeen/DECISIONS.md): one static crown for D2's great tree (`thing:great_tree`, A6's 16-sided
+Decision D-23 (docs/xeen/DECISIONS.md): one static crown for D2's great tree (`thing:great_tree`, A6's 16-sided
 BModel trunk in `output/studio_cal/d2/tools/gen.py`, GREAT_*: root foot 448 high, trunk 2,600 high, radius 760 -> 547
 (taper 0.72), flat top cap at 3,048 units). No Meshy, no Codex (0 credits). Built and installed 2026-11-20 as
 `assets_source/worlds/xeen/models/xeen_deco_greatcrown.glb` (runtime copy cooked into `assets_dev/worlds/xeen/models/`).

@@ -1,5 +1,5 @@
 # A party bow shot with no actor under the crosshair goes to the standing destructible there, not to the nearest
-# visible hostile (devdocs/INDOOR_DESTRUCTIBLES.md "Aiming"; the user's "I shoot the Sturmford chains and nothing
+# visible hostile (docs/INDOOR_DESTRUCTIBLES.md "Aiming"; the user's "I shoot the Sturmford chains and nothing
 # happens"). The crosshair is on DestructableBrush0 (destructible 315, a drawbridge chain over the courtyard); a
 # hostile Bird hovers in view, out of blow reach (about 520 away). With the chain already broken the same shot flies at
 # the Bird (checked by hand); before the fix it did so with the chain standing.

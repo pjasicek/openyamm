@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """XD-06 Temple of Yak: writes the briefs L1 (plan), L2 (specification) and L3 (sketch: plan + rooms.yml shell) in
-devdocs/xeen/briefs/xd06/L1..L3, and L4's plan.yml (L3's plan, kept). The L3 shell is L4's rooms.yml (gen.py)."""
+docs/xeen/briefs/xd06/L1..L3, and L4's plan.yml (L3's plan, kept). The L3 shell is L4's rooms.yml (gen.py)."""
 import pathlib  # noqa: E402
 _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[4])  # the repository root
 import copy
@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-B = R / 'devdocs/xeen/briefs/xd06'
+B = R / 'docs/xeen/briefs/xd06'
 
 PITCH = ("An ancient temple of the evil clerics of Yak, backed into a rise at the dark south end of the fairy woods, "
          "opened by Mirabeth's Yak Stone. Above, a temple of brick and red torchlight: a narthex, a pillared nave "
@@ -351,7 +351,7 @@ project_xeen = {
                             {'monster': 'Liches', 'tier': 1, 'per_marker': [1, 2], 'weight': 10}]},
     'neighbours': [{'id': 'door:x2_woods', 'to': 'X2', 'kind': 'door',
                     'arrival_hint': "In the fairy woods' dark south end on X2, in front of the Temple of Yak's door, facing away from it, north.",
-                    'notes': "X2's door:xd06 (devdocs/xeen/briefs/x2/DOORS.md); its outside needs the Yak Stone (qbit 110101, Mirabeth's Q-C12)."}],
+                    'notes': "X2's door:xd06 (docs/xeen/briefs/x2/DOORS.md); its outside needs the Yak Stone (qbit 110101, Mirabeth's Q-C12)."}],
     'qbits': {'elixir_found': 110400, 'yak_master_slain': 110401, 'treasury_opened': 110402},
     'items': {'elixir': 12191, 'megacredit': 12192},
     'notes': ("Xeen design brief for a new map (no original). XD-06 Temple of Yak, class M, on X2 at the fairy woods' "

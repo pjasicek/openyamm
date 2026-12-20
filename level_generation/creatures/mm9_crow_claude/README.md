@@ -20,7 +20,7 @@ Progress, hashes and receipts: `creature_3d_progress.json`.
 ## Decisions
 
 - **Crow and eagle, size tiers.** All three Bird rows name `crow.dtx` (Bird C names a missing `drow.dtx`; MM9 then
-  uses the model default `crow.dtx`, `devdocs/mm9/MM9_MONSTER_LEGACY_SPRITE_MAPPING.md`). User decision 2026-10-30:
+  uses the model default `crow.dtx`, `docs/mm9/MM9_MONSTER_LEGACY_SPRITE_MAPPING.md`). User decision 2026-10-30:
   Bird A stays the crow (`crow_a`), Bird B and C take MM9's unused eagle skin `BIRD.dtx` (`crow_b`) through the
   region mask (R plumage, G beak, B eyes, A legs) and ramps; see "Head, feet and texture pass" below.
 - **Meshy wings kept.** Smart Topology returned thin feathered wing and tail sheets (separate primaries in the

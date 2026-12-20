@@ -88,7 +88,7 @@ struct SpellTooltipText
 };
 
 // What a party member's spell costs and how long its cast takes, and how much a healing spell heals
-// (devdocs/maw/HANDOFF.md §3.5). Damage is the combat rules' (CombatRules::rollSpellDamage). This class is the Standard
+// (docs/maw/HANDOFF.md §3.5). Damage is the combat rules' (CombatRules::rollSpellDamage). This class is the Standard
 // MMMerge rules: the spell table's numbers at the caster's mastery.
 class SpellRules
 {

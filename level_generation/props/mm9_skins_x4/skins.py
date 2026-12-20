@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MM9 prop skins at 4x with Codex image generation (devdocs/mm9_rework/DECORATIONS_AND_GRASS.md, step 2).
+MM9 prop skins at 4x with Codex image generation (docs/mm9_rework/DECORATIONS_AND_GRASS.md, step 2).
 
 The MM9 decorations (`assets_source/worlds/mm9/models/mm9_deco_*.glb`, built by level_generation/props/mm9_<map>_claude/)
 carry MM9's skins enlarged x4 by Real-ESRGAN or Lanczos; nearly all are 128 x 128 natively. This redraws each skin as

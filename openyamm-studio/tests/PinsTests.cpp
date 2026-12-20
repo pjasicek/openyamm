@@ -1,4 +1,4 @@
-// S5a1, pins from the game (devdocs/map_studio/S5_BROWSER_EDITOR.md 6.4): the three classes of file and the source
+// S5a1, pins from the game (docs/map_studio/S5_BROWSER_EDITOR.md 6.4): the three classes of file and the source
 // revision, the lock as a record that keeps removed ids until a prune, pins format 1 and `oymap pins`, `oymap record`,
 // and <stem>.studio.yml on every install route.
 #include "doctest/doctest.h"

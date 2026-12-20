@@ -12,7 +12,7 @@ namespace OpenYAMM::Game
 {
 class MawRules;
 
-// MAW's skill economy (devdocs/maw/TRAINERS_SKILLS.md §2, §4): weapons, schools and the racial abilities share their
+// MAW's skill economy (docs/maw/TRAINERS_SKILLS.md §2, §4): weapons, schools and the racial abilities share their
 // raise cost, teachers of the horizontal skills want more skill and charge by mode and by the masteries the character
 // already holds, and masteries a respec took return on their own.
 class MawSkillRules : public SkillRules

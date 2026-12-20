@@ -205,7 +205,7 @@ ladders:
   Ladder3: {facing_lt: [0, 1], surface_lt: -556, top_exit_lt: [-400, -158, -584]}
   Ladder5: {facing_lt: [-1, 0], surface_lt: -216, top_exit_lt: [-232, -614, 82]}
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

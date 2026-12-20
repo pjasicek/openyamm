@@ -1,5 +1,5 @@
 # FD-02 the Southern Sphinx (X6, Act VI): Picard the Aged in the Home of the Aged at the top of the stair, who trades
-# the Chime of Opening for Halon's widget (M40, A3's topics). Owner: A4. Format: devdocs/xeen/formats/TOWNS_FORMAT.md.
+# the Chime of Opening for Halon's widget (M40, A3's topics). Owner: A4. Format: docs/xeen/formats/TOWNS_FORMAT.md.
 # Planned (phase 6): ids fixed; Picard is a talking actor, no house (A7 places him in the room behind the stair's door,
 # m40's `stair` hook). Shares the dungeons' id block with xd02.yml, xd18.yml and fd04.yml.
 key: FD-02

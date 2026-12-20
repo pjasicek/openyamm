@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Searchable junk heaps (D-206; F84 of devdocs/xeen/reviews/PLAYER_FEEDBACK_20261127.md, DD-01 p1/p2 "no loot"): a
+"""Searchable junk heaps (D-206; F84 of docs/xeen/reviews/PLAYER_FEEDBACK_20261127.md, DD-01 p1/p2 "no loot"): a
 junk heap the game names on a click (MM7's trash heaps: barrels, crates, bones, a jug) holds one random item, once, as
 MM8 Global 281-283 and MM7 396-398's "Trash Heap" (one item of armour, weapon or misc, then "Nothing Here"), without
 their disease roll. The level is the map's `treasure` in source/maps.yml. Untitled heaps (straw, middens, meat and
@@ -44,7 +44,7 @@ def heap_lua(level):
 
 
 def l4(key):
-    return os.path.join(REPO, 'devdocs', 'xeen', 'briefs', key, 'L4')
+    return os.path.join(REPO, 'docs', 'xeen', 'briefs', key, 'L4')
 
 
 def treasure_level(key):
@@ -143,7 +143,7 @@ def apply(key):
 def check():
     errors = []
     listed = 0
-    for key in sorted(os.listdir(os.path.join(REPO, 'devdocs', 'xeen', 'briefs'))):
+    for key in sorted(os.listdir(os.path.join(REPO, 'docs', 'xeen', 'briefs'))):
         objects_path = os.path.join(l4(key), 'objects.yml')
         if not os.path.exists(objects_path) or not os.path.exists(os.path.join(l4(key), 'wiring.yml')):
             continue

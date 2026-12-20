@@ -6,7 +6,7 @@ tags: [coop, regression]
 steps:
   - note:
       text: >-
-        "The replica as built" in devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md - two games in one
+        "The replica as built" in docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md - two games in one
         process. The first is on Dagger Wound Island, the second starts a game of its own somewhere else and joins
         with its character. It then stands on the host's map beside the host, and each game knows the other
         player.

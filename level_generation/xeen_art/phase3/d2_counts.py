@@ -44,7 +44,7 @@ def door_point(plot, footprint):
 
 
 def main():
-    base = ROOT / 'devdocs/xeen/briefs/d2/L1'
+    base = ROOT / 'docs/xeen/briefs/d2/L1'
     plan = yaml.safe_load((base / 'plan.yml').read_text())
     sketch = yaml.safe_load((base / 'sketch.yml').read_text())
     buildings = {b['id']: b for s in plan['spaces'] for b in s.get('buildings', []) or []}

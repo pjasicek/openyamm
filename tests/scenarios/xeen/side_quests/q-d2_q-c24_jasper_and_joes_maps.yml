@@ -11,7 +11,7 @@
 # on D4. The cairn on the east shore (D4 event 89): the cache (the real map taken, 1,500 gold, an item; cache_dug;
 # again "a hole"). Slibo at the wizards' camp (actor 20, NPC 5317): Treasure map ("You dug it up yourselves?"). The
 # other two routes (the jail window's bars, Slibo buying the map) are the quests' alternatives and are not played.
-# Outdoors and in towns the party is placed (PLAYBOOK §2). Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (the jail,
+# Outdoors and in towns the party is placed (PLAYBOOK §2). Routes: docs/xeen/briefs/d1/L4/playtest.yml (the jail,
 # Jethro, Joe, Kramer), d4/L4/playtest.yml (the cairn, Slibo). Quest logic: source/quests/q-d2.yml, q-c24.yml.
 # Prep: prep/q-d2_q-c24.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d2_

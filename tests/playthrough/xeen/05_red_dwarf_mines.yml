@@ -3,7 +3,7 @@
 # the trestle car over the chasm to the Turntable, the camp and the tally room (its guards, the brake key in the
 # clan's strongbox), the low gallery to the Open Stope's rim, the spiral of ledges and ramps down to its floor, the
 # Deep Line station (the brake key frees the chained cart) and the cart down the Deep Line into the Deep Mine (XD-03).
-# Route: devdocs/xeen/briefs/xd02/L4/playtest.yml. Quest logic: source/quests/m3.yml.
+# Route: docs/xeen/briefs/xd02/L4/playtest.yml. Quest logic: source/quests/m3.yml.
 #   python3 tests/playthrough/xeen/run.py 05
 id: xeen.playthrough.05_red_dwarf_mines
 title: "Xeen playthrough 05: through the Red Dwarf Mines to the Deep Line"

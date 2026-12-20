@@ -2,13 +2,13 @@
 
 These mockups show how the Summoner's pets appear in the party HUD, the solo HUD, on Android and on a gamepad. Each
 surface has three proposals, followed by a recommendation. The brief is
-`devdocs/plans/summoner_implementation/MOCKUPS_BRIEF.md`, and the design behind it is `devdocs/hotn/CLASSES.md` ("The
-Summoner") and `devdocs/plans/SUMMONER_IMPLEMENTATION.md`. This is a design study only: no game code was changed.
+`docs/plans/summoner_implementation/MOCKUPS_BRIEF.md`, and the design behind it is `docs/hotn/CLASSES.md` ("The
+Summoner") and `docs/plans/SUMMONER_IMPLEMENTATION.md`. This is a design study only: no game code was changed.
 
 The user has since decided (10 December): the party HUD uses proposal A's pet badges, and pet orders are global, one
 set for all of the party's pets. That work is in [Global pet bar](#global-pet-bar) below; its proposal G4 builds
 the orders into the basebar itself. The user then chose G4 (10 December): the compass by default and the grid as the
-alternative, a setting in Settings, Interface. The native build is `devdocs/plans/summoner_implementation/PHASE5_HUD.md`;
+alternative, a setting in Settings, Interface. The native build is `docs/plans/summoner_implementation/PHASE5_HUD.md`;
 its fixes to the art (distinct order pictures, the compartment's rims level with the bar's edges) are done here. The first proposals stay
 for the record, and the gamepad note now describes the global orders.
 
@@ -110,7 +110,7 @@ later as an option for players who want commands without pausing.
 
 ## Global pet bar
 
-The user's decision, with the rules in `devdocs/hotn/CLASSES.md` ("How the pet behaves"): orders are global. One order
+The user's decision, with the rules in `docs/hotn/CLASSES.md` ("How the pet behaves"): orders are global. One order
 covers all of the party's pets, whoever summoned them, so there is no bar that moves with the selected member. The
 five orders are:
 
@@ -141,7 +141,7 @@ and G3 it takes space above the party HUD, which the user does not want; G4 belo
 ### G4 · Built into the basebar (the user's pick)
 
 **The user chose G4 (10 December):** the compass is the default, and the grid is its alternative, switched in Settings,
-Interface. Both go native (`devdocs/plans/summoner_implementation/PHASE5_HUD.md`).
+Interface. Both go native (`docs/plans/summoner_implementation/PHASE5_HUD.md`).
 
 While the party has a pet, the basebar grows a carved compartment at its right end, between the last portrait and the
 frame's right border, inside the frame's full height. Nothing stands above the bar. From the last portrait it holds:
@@ -270,7 +270,7 @@ It is shown for party and solo, at 2:1 and 20:9, closed and open.
 
 ## Gamepad
 
-The Back layer (`devdocs/GAMEPAD.md`) is full today, so the proposal takes over two D-pad slots:
+The Back layer (`docs/GAMEPAD.md`) is full today, so the proposal takes over two D-pad slots:
 
 - **Back + D-pad right:** a tap is Attack (all pets attack the party's target), and a hold is Recall (15 s cooldown).
   This slot was Always Run, which stays a setting and a rebindable action.

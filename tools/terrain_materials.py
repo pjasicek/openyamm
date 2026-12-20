@@ -68,7 +68,7 @@ OUTPUT = {"desktop": ROOT / "assets_dev", "android": ROOT / "assets_cooked/andro
 CODEC = {"desktop": "bc7", "android": "etc2_rgba"}
 MAX_SIZE = {"desktop": 2048, "android": 1024}
 TILE_TABLES = {"mm6": "terrain_tile_data_3.txt", "mm7": "terrain_tile_data_2.txt", "mm8": "terrain_tile_data.txt"}
-# Terrain samples per side on a classic map; an ODM v2 map stores its own (util/map_export.py "terrain_side"), and the
+# Terrain samples per side on a classic map; an ODM v2 map stores its own (tools/mm_export/map_export.py "terrain_side"), and the
 # weight, shore and density images cover its side x texels_per_cell texels.
 MAP_CELLS = 128
 DIRECT_TILE_BASES = [0, 450, 630]
@@ -928,7 +928,7 @@ def plants(world, map_name, texels=None):
     seed = int(hashlib.sha1(f"{world}/{stem}".encode()).hexdigest()[:8], 16) % 2147483647
     if map_name.endswith(".blv"):
         # An open-air BLV's ground (its scene's `terrain: {grass: worlds/<world>/terrain_decorations/<stem>_blv.yml}`,
-        # devdocs/INDOOR_OPEN_SKY.md): the grass grows at the density of the ground's meadow layers, with the first
+        # docs/INDOOR_OPEN_SKY.md): the grass grows at the density of the ground's meadow layers, with the first
         # grass rule's family and tint; one rule per growing material of the ground file oymap wrote.
         ground = load_yaml(ASSETS / "worlds" / world / "terrain_materials" / f"{stem}_blv.yml")
         layers = [layer["name"] for layer in ground["layers"][:ground["weighted_layers"]]]

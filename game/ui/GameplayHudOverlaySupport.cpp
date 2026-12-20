@@ -332,7 +332,7 @@ std::string formatCharacterDetailDuration(float remainingSeconds)
     return result;
 }
 
-// The held-RMB inspection of an MM9 hireling (devdocs/mm9/MM9_HIRELINGS_PLAN.md phase 6): the members' popup with the
+// The held-RMB inspection of an MM9 hireling (docs/mm9/MM9_HIRELINGS_PLAN.md phase 6): the members' popup with the
 // hireling's rows from its table row and its state (shared formulas: armour class and resistances with buffs).
 void fillHirelingDetailOverlay(
     const GameplayScreenRuntime &context,

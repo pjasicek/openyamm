@@ -1,6 +1,6 @@
 # Reserved mana on the portrait arcs — study, 25 October 2026
 
-Browser study for the aura-reserved share (MAW [HANDOFF](../../../devdocs/maw/HANDOFF.md) §0.5): in MAW a held
+Browser study for the aura-reserved share (MAW [HANDOFF](../../../docs/maw/HANDOFF.md) §0.5): in MAW a held
 buff aura locks part of its caster's mana (or hit points, with Legendary 32) for as long as it is held, and the
 current pool can never fill that part. Today the split arcs just look "not full". Nothing is built natively.
 

@@ -94,7 +94,7 @@ PULSING_LIGHT_KEY_BASE = 40000
 
 def pulsing_lights(source, project) -> list[dict]:
     """MM9's GlowingLight objects (Wizard's Lab, the Lich Lab) as the scene's `pulsing_lights`
-    (devdocs/INDOOR_PULSING_LIGHTS.md): colour as authored, intensity and radius (x 2.56) between their min and max at
+    (docs/INDOOR_PULSING_LIGHTS.md): colour as authored, intensity and radius (x 2.56) between their min and max at
     their frequency and phase, MM9's StartOn; key PULSING_LIGHT_KEY_BASE + the DAT index (evt.SetLight(key, on) for
     MM9's On/Off triggers)."""
     out = []
@@ -121,7 +121,7 @@ def perception_lights(source, project) -> tuple[list[dict], dict]:
     PerceptionValue, and switched by On/Off messages. Each is a scene `pulsing_lights` entry with a constant intensity
     and radius (LightRadius x 2.56), off at the start (key PULSING_LIGHT_KEY_BASE + the DAT index, the GlowingLights'
     key space); the map Lua (objects.shared_lines) switches it with evt.SetLight. A dynamic light, so a baked map keeps
-    it out of its lightmaps (devdocs/INDOOR_PULSING_LIGHTS.md "Perception lights"). Returns (scene entries,
+    it out of its lightmaps (docs/INDOOR_PULSING_LIGHTS.md "Perception lights"). Returns (scene entries,
     {key: PerceptionValue})."""
     from .objects import _number
     out, values = [], {}

@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "d20.blv"
-# Mad Necromancer's Lab: a green floor mist (floors at 0, -1024) (devdocs/MIST.md).
+# Mad Necromancer's Lab: a green floor mist (floors at 0, -1024) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [104, 150, 110]

@@ -6,7 +6,7 @@
 # Reger's door again: "What's the word?", palindrome (q-d3.reger_word: word_said); the door again opens his cell: The
 # word (done, 9,000 each; nobody walks the inner way, so nobody rises, classes kept); asked again, his done line; his
 # later topic Masters (T2-LATER) is not offered with nobody eligible.
-# Quest logic: source/quests/q-d3.yml. Poses: devdocs/xeen/briefs/d1/L4/playtest.yml (the cells' doors).
+# Quest logic: source/quests/q-d3.yml. Poses: docs/xeen/briefs/d1/L4/playtest.yml (the cells' doors).
 #   python3 tests/playthrough/xeen/promotions/run.py 91
 id: xeen.promotions.91_drawkcab_way
 title: "Xeen promotions 91: the Drawkcab Way (Q-D3), nobody promoted"

@@ -2,7 +2,7 @@
 
 Repo /home/pjasicek/github/OpenYAMM. Read AGENTS.md first: heavy jobs (a C++ build is `tools/heavy.sh 24 ... -j16`, a
 game run cap 6), game runs, process killing, coding style, no Vulkan builds, no git. Before changing any screen's look,
-read `devdocs/agents/UI_DESIGN_BASELINE.md` and `devdocs/HUD_RENDERING.md`. The Hesper build is `build-hesper` (its
+read `docs/agents/UI_DESIGN_BASELINE.md` and `docs/HUD_RENDERING.md`. The Hesper build is `build-hesper` (its
 game runs use `output/hesper_hive/root`); engine changes must keep MM6-MM8, MM9 and Xeen unchanged except for what is
 asked here.
 
@@ -13,7 +13,7 @@ placed here". The red box is the top-right corner of the screen, on the parchmen
 map's top edge.
 
 The tab is unlocked by QBit 784, 783 or 228 (`worlds/hesper/data_tables/web_of_worlds.yml`). Today it is the seventh
-tab (`game/ui/GameplayWebOfWorlds.*` and the Town Portal code; devdocs/hesper/README.md). Move the entry to that
+tab (`game/ui/GameplayWebOfWorlds.*` and the Town Portal code; docs/hesper/README.md). Move the entry to that
 corner:
 - a clickable control that fits the screen's art (an emblem or small framed button in the existing style, with hover
   and pressed states);
@@ -28,7 +28,7 @@ to one or two generations). Check it at the desktop resolutions and the Android 
 The user: "check the energy shield, like the mechanics of it. I do not yet want any special treatment of the energy
 shield damage reductions vs non-eregy damage, I want it flat as it is probably."
 
-Today (`devdocs/ENERGY_SHIELDS_AND_RELATIONS.md`, `game/tables/MonsterShields.*`, `worlds/hesper/shields.yml`):
+Today (`docs/ENERGY_SHIELDS_AND_RELATIONS.md`, `game/tables/MonsterShields.*`, `worlds/hesper/shields.yml`):
 - grades with per-tier rates (`physical: 0.5`, `classic_blaster`, `kreegan_energy`, `spell: 0.0`);
 - `exposed_energy_multiplier: 1.5` on a body whose shield is down;
 - a raised shield takes the whole hit and the excess is lost;

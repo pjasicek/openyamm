@@ -2,7 +2,7 @@ format_version: 1
 kind: "outdoor_scene_overlay"
 source:
   geometry_file: "outc3.odm"
-# Mire of the Damned: a sickly green mist over the mire (devdocs/MIST.md).
+# Mire of the Damned: a sickly green mist over the mire (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [132, 160, 118]

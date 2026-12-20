@@ -12,7 +12,7 @@
 # 12331 taken, M28 done 111563, lava_cooled 111564, m29.started 111580, 15,000 experience each); back to the
 # antechamber, the Pharaoh's lift called up and down to the grand stair; out through the atrium and the entrance hall
 # by the green doors to D5 (entrance:dd15_door). The optional niches, the safe and the Brew are left alone.
-# Routes: segment 67 (the D1-D2-D3 edges, D3's north edge), devdocs/xeen/briefs/dd15/L4/playtest.yml (A8's path).
+# Routes: segment 67 (the D1-D2-D3 edges, D3's north edge), docs/xeen/briefs/dd15/L4/playtest.yml (A8's path).
 # Quest logic: source/quests/m28.yml.
 #   python3 tests/playthrough/xeen/run.py 69
 id: xeen.playthrough.69_great_pyramid

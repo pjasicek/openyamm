@@ -24,7 +24,7 @@
 #include <utility>
 #include <vector>
 
-// A content mod's player characters (devdocs/plans/modding_finish/REVIEW_CONTENT.md, P13): a character_data portrait
+// A content mod's player characters (docs/plans/modding_finish/REVIEW_CONTENT.md, P13): a character_data portrait
 // on a body of the game with its face frames among the mod's icons, a roster adventurer who wears it, and a hand-in
 // that recruits the adventurer through the game's recruit.
 namespace

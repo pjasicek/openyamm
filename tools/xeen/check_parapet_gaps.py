@@ -180,7 +180,7 @@ def horizon_rooms(stem):
     key = stem.replace('xeen_', '')
     try:
         listed = (yaml.safe_load(open(f'{R}/tools/xeen/open_sky.yml')) or {}).get(key) or {}
-        ids = yaml.safe_load(open(f'{R}/devdocs/xeen/briefs/{key}/L4/ids.lock.yml')) or {}
+        ids = yaml.safe_load(open(f'{R}/docs/xeen/briefs/{key}/L4/ids.lock.yml')) or {}
     except OSError:
         return set()
     flat = {}

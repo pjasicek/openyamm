@@ -30,7 +30,7 @@
 
 using namespace OpenYAMM::Game;
 
-// Austerity's repair and identify by skill rolls (devdocs/maw/UPSTREAM_SYNC_37601b87.md: E4, E5; MAW
+// Austerity's repair and identify by skill rolls (docs/maw/UPSTREAM_SYNC_37601b87.md: E4, E5; MAW
 // zzzzzzMaw_RepairIdentify.lua), save version 208 and its Endless Potion migration (I7). The tick that passes the
 // elapsed regeneration ticks needs a world: MawSync37601b87RepairIdentifyRuntimeTests.cpp.
 namespace

@@ -17,7 +17,7 @@ import numpy as np
 from mathutils import Vector
 
 root = Path(REPO)
-sys.path.insert(0, str(root / 'util'))
+sys.path.insert(0, str(root / 'tools/mm_export'))
 from map_export import parse_blv_file, parse_odm_file
 
 path = root / 'assets_dev/worlds' / WORLD / 'maps' / (MAP + ('.blv' if KIND == 'indoor' else '.odm'))

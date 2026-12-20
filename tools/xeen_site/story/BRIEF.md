@@ -24,15 +24,15 @@ itself shows the answer.
    Each step names the map, where the party stands (positions), which NPC topic it clicks, which event it fires and
    what it checks afterwards. Translate positions into landmarks with the map's points in guide.js (below).
 2. **The quest files**, `assets_dev/worlds/xeen/source/quests/<id>.yml` (format
-   `devdocs/xeen/formats/QUESTS_FORMAT.md`): topics with their texts and conditions, hooks with `where` (where the
+   `docs/xeen/formats/QUESTS_FORMAT.md`): topics with their texts and conditions, hooks with `where` (where the
    thing is) and their player texts, qbits and journal lines, rewards. The NPC files `source/npcs/*.yml` and town files
    `source/towns/*.yml` (who lives where, teachers, shops).
 3. **The map scripts**, `assets_dev/worlds/xeen/events/maps/<map>.lua` (events by name; `XeenQuests.hook(...)` calls
    name the quest hook) and `events/common/xeen_common.lua` (mirrors, pyramids, stages, promotions, genie lamps,
    tolls), `events/common/xeen_quests.lua` (the compiled quest logic).
-4. **Lane A3's records**: `devdocs/xeen/lanes/A3.md`, `devdocs/xeen/QUESTS.md` (the design: M1-M42 in six acts, side
-   quests, promotions §3, Newcastle and Castle Kalindra §4), `devdocs/xeen/ORIGINAL_LINES.md` (the ledger of what was
-   ported from the original Xeen text and what changed), `devdocs/xeen/DECISIONS.md`.
+4. **Lane A3's records**: `docs/xeen/lanes/A3.md`, `docs/xeen/QUESTS.md` (the design: M1-M42 in six acts, side
+   quests, promotions §3, Newcastle and Castle Kalindra §4), `docs/xeen/ORIGINAL_LINES.md` (the ledger of what was
+   ported from the original Xeen text and what changed), `docs/xeen/DECISIONS.md`.
 5. **The original game's data**, as A3 ported it: `reference/mm4_5_world_of_xeen/unpacked/` (events
    `events/.../mazeNNNN.evt.json`, texts `text/xeen|dark/aazeNNNN`). Use it only to understand intent; the built world
    wins where they differ (the sources' comments say when something changed on purpose: describe the built world).

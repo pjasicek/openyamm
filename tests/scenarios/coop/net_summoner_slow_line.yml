@@ -1,4 +1,4 @@
-# A guest's pet orders and Summoning casts land once on a slow line (devdocs/plans/summoner_implementation/
+# A guest's pet orders and Summoning casts land once on a slow line (docs/plans/summoner_implementation/
 # FOLLOWUP_COOP_AUDIT.md, item 8): 120 ms each way with 30 ms of jitter. One Summon Beast is one pet and one summoning
 # circle in the host's world; one Recall is one catch-up (a fade and a circle) and one cooldown; one Conjure Swarm is
 # three minions; one Attack command is one order. tests/scenarios/coop/run.sh runs it (its own line, with or without

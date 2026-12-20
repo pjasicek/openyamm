@@ -1,4 +1,4 @@
-// The Overlay tab's own tools (devdocs/map_studio/S6_PLAN.md item O, what remained: "bespoke overlay tools"): what a
+// The Overlay tab's own tools (docs/map_studio/S6_PLAN.md item O, what remained: "bespoke overlay tools"): what a
 // gesture on an overlay project's scene things writes into objects.yml `scene` (S6's words). A base map's thing is
 // changed by an entry of `changes` (`of` its lock id and only the words that change; a base ladder is moved by its
 // `offset`), taken out by `removals`, put back by dropping it from there; a thing the project adds (a pulsing light,

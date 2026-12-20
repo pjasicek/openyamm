@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""XD-18 Dragon Cave: writes the L1-L4 project folders of devdocs/xeen/briefs/xd18 from the plan below.
+"""XD-18 Dragon Cave: writes the L1-L4 project folders of docs/xeen/briefs/xd18 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, atmosphere.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same), L3 (plan and the shell rooms.yml)
 
 Rerun after every change here; never hand-edit the written files (diff L4 against L4/.oymap/last first).
 Written by lane A7's sub-agent for XD-18 (seventeenth session, 2026-11-21) after FD-02's gen.py, on D-57
-(devdocs/xeen/mockups/act6_a7_decisions.md), which wins over act6_graphs/xd18.graph.yml.
+(docs/xeen/mockups/act6_a7_decisions.md), which wins over act6_graphs/xd18.graph.yml.
 
 Frame: x east, y north, z up; z 0 is X7's mouth floor (2,150 on X7). Floor 0 (the mouth and the upper halls) lies in
 the south band: the mouth at the west end, the tax office, the scorched passage, the bone hall, the hollows and vents,
@@ -27,7 +27,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/xd18'
+BRIEF = R / 'docs/xeen/briefs/xd18'
 
 
 def S(t, w, h, **kw):

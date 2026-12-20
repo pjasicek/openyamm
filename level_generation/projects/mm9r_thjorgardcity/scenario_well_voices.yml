@@ -1,4 +1,4 @@
-# The well (WellMMIX0: MM9's class use, devdocs/mm9_rework/MM9_BONUS_PROPS_RE.md: Stat 2 Endurance +5 for the party,
+# The well (WellMMIX0: MM9's class use, docs/mm9_rework/MM9_BONUS_PROPS_RE.md: Stat 2 Endurance +5 for the party,
 # once, the well then spent) and a greeting voice (Shopkeeper.scr :OnUse, dungeon/voices.py: the click plays the
 # voice and opens the dialogue).
 id: mm9r.thjorgardcity_well_voices

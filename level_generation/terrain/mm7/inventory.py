@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 P=Path(__file__).resolve().parent
 ROOT=P.parents[2]
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_odm_file
 GROUPS={'dirt':('7dirttyl',None),'grass':('7grastyl','7grdrt'),'sand':('7sand','7sddrt'),
         'snow':('7snow','7sndrt'),'swamp':('7swtyl','7swdrt'),'waste':('7wastetile','7wstdrt'),

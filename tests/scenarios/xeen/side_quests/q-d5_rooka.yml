@@ -7,7 +7,7 @@
 # Valio: Rats (done: "my chest"), his chest (event 8: the diploma line, chest_opened, no anger; 300 gold and T2
 # random treasure); Rats again ("good to see you again"). Back to the hatch's ladder (event 17, OK) and up to the square.
 # The other way (the chest opened before he pays: Valio turns) is not played; DD-01's playtest_valio.yml checks it.
-# Routes: devdocs/xeen/briefs/dd01/L4/playtest.yml, playtest_exit_hatch.yml; the chain's segment 45 (which also plays
+# Routes: docs/xeen/briefs/dd01/L4/playtest.yml, playtest_exit_hatch.yml; the chain's segment 45 (which also plays
 # M16's necklace, not this quest's). Quest logic: source/quests/q-d5.yml. Prep: prep/q-d5.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d5_rooka.yml
 id: xeen.side_quests.q-d5

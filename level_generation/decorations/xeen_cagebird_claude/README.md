@@ -3,7 +3,7 @@
 Lane S, session 10. `xeen_cagebird` (row 4015, sprite 27015, radius 0, height 50): a bright cage bird perched on a
 bar in a small dark-iron tray that stands out of the wall under each of DD-12's eight cages (A8's aviary, the `xwcage`
 panels 160 wide from 64 to 384 over the floor). The cage picture is a flat wall panel, so the decoration brings its own
-cage floor. An animated decoration (`devdocs/ANIMATED_DECORATIONS.md`, the `animated:` kind) with one seamless idle
+cage floor. An animated decoration (`docs/ANIMATED_DECORATIONS.md`, the `animated:` kind) with one seamless idle
 loop. No Meshy, no Codex: 0 credits.
 
 ## Deliverables

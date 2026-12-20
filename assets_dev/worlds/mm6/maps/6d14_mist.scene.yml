@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "6d14.blv"
-# Tomb of Ethric the Mad: a grey-green floor mist (floors at 768) (devdocs/MIST.md).
+# Tomb of Ethric the Mad: a grey-green floor mist (floors at 768) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [140, 156, 140]

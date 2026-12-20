@@ -154,7 +154,7 @@ NPC_ROW = 323                       # a dwarf commoner, the old import's row for
 # DwarvenMiner.scr ("<mine marker> <dump marker>"): :GoMine attaches the axe (AttachProp dwarfaxe.abc on RHand1) and
 # walks to the mine marker; :StartMine faces it and draws 0-9: 0 rub_beard, 1 rock, 3 :GoDump (the axe put away, a
 # walk to the dump marker, faces it, dump, back to :GoMine), else hammer; each clip played once, then draws again.
-# As a routine (scene mm9_ai.routines, devdocs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md section 4 item 9): the
+# As a routine (scene mm9_ai.routines, docs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md section 4 item 9): the
 # 1 in 10 trip, else one of the nine other draws. FaceObject from WalkTo's 10 LT is the way it came.
 MINER_DRAWS = ["hammer"] * 7 + ["rock", "rub_beard"]
 MINER_DUMP_CHANCE = 0.1
@@ -173,7 +173,7 @@ LEAD_DISTANCE = 655                 # NPC8.scr OnTargetBeyondDist / OnTargetWith
 HJARRAND_PAUSE = 12                 # polls (0.25 s) at a stop: his clip (RubBeard 2.4 s, X 3.0 s) and :OnArrive2's .5 s
 EBORA_WORDS = '{}: "{}"'.format(*speaker_line(8))          # EboraMines.scr RollOverText 8 (MMIXSCRIPTTEXT.csv)
 
-# --- Cinematics and quakes (devdocs/mm9_rework/MM9_CUTSCENES.md; README "Cinematics") --------------------------------
+# --- Cinematics and quakes (docs/mm9_rework/MM9_CUTSCENES.md; README "Cinematics") --------------------------------
 STEM = "thjoradmine"
 CINEMA_ID, CINEMA_EVENTS = "ebora_free", 36000          # done event 36000, steps 36001..
 # The EarthQuake objects the barricades, boards and the stalactite trigger (their senders' handlers call quake()):

@@ -1,7 +1,7 @@
 """
 Yorwick (the region) map Lua: its scripted objects as native handlers, each citing its .scr (mm9/extracted/SCRIPTS/
 SCRIPTS). Loaded by ../mm9r_common/outdoor_blv.py `map_script` after the shared doors, chests and ForadWorld.scr
-(devdocs/mm9_rework/REGIONS_FINISH.md step 2; the behaviour spec of every script is work/scr_spec.md). RUDE exits are
+(docs/mm9_rework/REGIONS_FINISH.md step 2; the behaviour spec of every script is work/scr_spec.md). RUDE exits are
 event 50000 + the DAT object index (game/mm9/Mm9RudeDialogue.h).
 
 - The five letters (BookLetter.scr "<row> Letter"): a click shows their BOOK AND SCROLL TEXT.csv row, as in the cities.
@@ -10,7 +10,7 @@ event 50000 + the DAT object index (game/mm9/Mm9RudeDialogue.h).
 - The battlefield (Svenspeech.scr on Sven, with BattleCam1.scr's cameras): arriving with Bikki's prize delivered (key
   95) and the battle not yet seen (key 97), MM9 plays the battlefield cutscene (Sven's speech over the fallen) and
   pays 114 000 experience and key 97 at its fourth line: the cinematic battlefield_sven (yorwick.cinematics.yml,
-  `scenes()` here; devdocs/mm9_rework/MM9_CUTSCENES.md). Key 97 carries the main quest (the Writ of Fate, "Get your
+  `scenes()` here; docs/mm9_rework/MM9_CUTSCENES.md). Key 97 carries the main quest (the Writ of Fate, "Get your
   army back") and the journal's chapter "II: The Battlefield". SvenShowTake.inc's tableau (the guard, Kira, the
   fallen, the swords and arrows: one SetSprite key, COG_TABLEAU) and Sven (an actor: overrides.yml people) show only
   while the cutscene is due, as its :Init; the cinematic's last step hides them under its fade (MM9 kept them until

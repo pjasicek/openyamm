@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the Xeen sound picks into the world (lane AU, devdocs/xeen/AUDIO.md).
+"""Install the Xeen sound picks into the world (lane AU, docs/xeen/AUDIO.md).
 
     python3 level_generation/sounds/xeen_20261120/install.py [--check]
 
@@ -30,7 +30,7 @@ TABLE = WORLD / 'audio/sounds.txt'
 HEADER = [
     '/NAME\tID\tTYPE\t3D\tCOMMENTS',
     '/Xeen sounds (lane AU): written by level_generation/sounds/xeen_20261120/install.py from install.yml; do not edit.',
-    '/Names are the files under worlds/xeen/audio/xeen/; ids are the world.yml sounds range (devdocs/xeen/AUDIO.md).',
+    '/Names are the files under worlds/xeen/audio/xeen/; ids are the world.yml sounds range (docs/xeen/AUDIO.md).',
 ]
 
 

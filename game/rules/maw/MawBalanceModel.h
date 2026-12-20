@@ -9,7 +9,7 @@
 namespace OpenYAMM::Game
 {
 // The settings that choose MAW's numbers: its difficulty index 1-9 and the mode flags of a game
-// (devdocs/maw/BALANCE_MODEL.md §2.2).
+// (docs/maw/BALANCE_MODEL.md §2.2).
 struct MawModelConfig
 {
     // 1 Easy, 2 Normal, 3 MAW, 4 Hard, 5 Hell, 6 Nightmare, 7 Doom, 8 Road to Insanity, 9 Beyond Madness.
@@ -55,7 +55,7 @@ enum class MawDamageClass
     Magic,
 };
 
-// MAW's balance model (devdocs/maw/BALANCE_MODEL.md §1-3): the character a party member of a given level is expected
+// MAW's balance model (docs/maw/BALANCE_MODEL.md §1-3): the character a party member of a given level is expected
 // to be, from the same item, skill and buff curves the MAW rules use, and the monster numbers sized against it.
 // Pure: it depends only on the level and the configuration. Levels may be fractional.
 class MawBalanceModel

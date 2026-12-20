@@ -1,4 +1,4 @@
-// S6, the second run (devdocs/map_studio/S6_PLAN.md item L): a leaning ladder on the plan (its strip from the foot to
+// S6, the second run (docs/map_studio/S6_PLAN.md item L): a leaning ladder on the plan (its strip from the foot to
 // the top) and its handles (the top moves with the foot; dragging the top alone writes `top_at`).
 import { describe, expect, it } from 'vitest';
 import type { FileTrees } from '../../../schema/rpc/generated/rpc.ts';

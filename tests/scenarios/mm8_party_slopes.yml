@@ -6,7 +6,7 @@ tags: [mm8, movement, regression]
 steps:
   - note:
       text: >-
-        re_mm8/PARTY_SLOPE_CLIMBING.md. Indoors the original party movement has no steepness test, so the party
+        docs/reverse_engineering/PARTY_SLOPE_CLIMBING.md. Indoors the original party movement has no steepness test, so the party
         walks up the 64-degree, 896-high slope (face 319) between the Ogre Fortress halls; it used to gain no
         height. Outdoors a party standing on a steep Alvar terrain tile keeps its input and climbs against the
         ClimbBetter pull; it used to be pushed downhill.

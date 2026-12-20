@@ -69,7 +69,7 @@ monster paths in one large sector, 100-180 monsters).
 
 ## Terrain (2026-11-02)
 
-The ground faces are drawn from blended library materials (devdocs/INDOOR_OPEN_SKY.md "Terrain"): `overrides.yml
+The ground faces are drawn from blended library materials (docs/INDOOR_OPEN_SKY.md "Terrain"): `overrides.yml
 terrain` maps ashcliff and NWROCK to `cliff_layered`, ashrock and MainGrass to grass, ashrock2 to grass patches and
 ashdirt3 to dirt; `convert.py` runs `mm9r_common/terrain_blend.py` after the install (or alone:
 `python3 level_generation/projects/mm9r_common/terrain_blend.py level_generation/projects/mm9r_isleofashes_blv
@@ -90,7 +90,7 @@ MM9's own (per-polygon mapping, flat light) and are gone with the terrain path. 
 
 - **Head bob and a rapid up-down on uneven ground**: two indoor movement rules made for MM6-MM8 treads misread sloped
   faces (a step at the face's first vertex, 40 over the contact; early stepping onto the face ahead at its height a
-  radius away). Fixed in the engine for every BLV (devdocs/INDOOR_OPEN_SKY.md "Party movement"); headless: the party
+  radius away). Fixed in the engine for every BLV (docs/INDOOR_OPEN_SKY.md "Party movement"); headless: the party
   follows the ground at 3-4 units a frame along the user's line, no spike.
 - **Walking through cliffs** (6 078, -8 996): MM9's floors run on under its terrain; the steep-slope sweep exemption
   let the body through and the party's any-slope rule climbed the cliff's plane. Fixed: a body under a steep face's
@@ -153,7 +153,7 @@ MM9's own (per-polygon mapping, flat light) and are gone with the terrain path. 
 - Monster barriers (2026-11-02): skeletons crowding the party on the bridges were pushed into the sea and could not
   climb out. MM9 lines its bridges and ledges with AIBarrier brushes that block only its AI; outdoor_blv.py now carries
   the 62 brushes over (716 invisible, untouchable faces in the scene's `actor_barriers`, monster-only walls:
-  devdocs/INDOOR_OPEN_SKY.md "Monster barriers"). Headless check, eight skeletons spawned on the deck of the bridge at
+  docs/INDOOR_OPEN_SKY.md "Monster barriers"). Headless check, eight skeletons spawned on the deck of the bridge at
   (3 900, -2 160): with the party at its south end four ended in the water before and none after (they wait at the
   deck's end); with the party mid-bridge all eight stay on the deck round it. A monster that starts outside the
   barrier line (on the side beam) can still step off, and one already in the water still cannot climb out.
@@ -168,7 +168,7 @@ The book's cinema (IsleAshesBook.scr) is the in-engine cinematic `book_sinking`:
 `Story.cinematics()` builds it from the DAT cameras with the shared emitter `../mm9r_common/cinematics.py`, and
 `convert.py` installs it as `worlds/mm9/maps/isleofashes.cinematics.yml`; the map Lua (`regionlua.py`) keeps its
 gameplay steps as map events 31010-31015 (done event 31019) and starts it from the book's Use with `evt.PlayCinematic`
-([MM9_CUTSCENES.md](../../../devdocs/mm9_rework/MM9_CUTSCENES.md) section 8). Scenarios: `cinematic_play.yml`,
+([MM9_CUTSCENES.md](../../../docs/mm9_rework/MM9_CUTSCENES.md) section 8). Scenarios: `cinematic_play.yml`,
 `cinematic_skip.yml` (run against a root holding the converted map and its cinematics file).
 
 ## User play-test 2026-11-06 (the 19:44 promotion)
@@ -247,7 +247,7 @@ and the review root).
   it (Forad's "HATE" copy there is hidden until the battle). On the isle he talks on Use only: OnUse gives key 480 and
   800 experience, stops and faces the player and bows (its own `DoRude 2` and voice are commented out); MM9's native
   NPC use plays the DAT `GreetingSound` (voices\NPC\NPC_002.wav), turns him to the player at 540 deg/s and opens
-  RUDE 2 (devdocs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md 2.4). No DAT trigger on the isle targets him.
+  RUDE 2 (docs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md 2.4). No DAT trigger on the isle targets him.
   The other MM9 approach talks (OnFoundPlayer -> DoRude: Grandpa NPC436, Skraelos NPC336, Ivsar NPC90's Drangheim
   copies) have their 56000 + index handlers. Frosgard City's Forad (after BattleMan's Appear) and Thorolf
   (NPC378.scr, six cities: OnFoundPlayer -> RunTo 16 -> Talk) had none; ported 2026-11-07 as approach talks

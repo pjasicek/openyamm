@@ -1,10 +1,10 @@
 # MM9 The Green Man (mm9_greenman) — 3D actor, 2026-11-04
 
-Job 6 of `devdocs/mm9_rework/overnight/FINISH_BRIEF_20261104.md` (one of the four NPCs that were on hold). MM9 `MONSTERS.txt`
+Job 6 of `docs/mm9_rework/overnight/FINISH_BRIEF_20261104.md` (one of the four NPCs that were on hold). MM9 `MONSTERS.txt`
 row **266 "Green Man"** (GREENMAN.abc, skins greenman.dtx + Greenmanstaff.dtx, GreenMan.scr, BaseName PeasantMale, Scale 1,
 L0 / HP 0); the only row naming the model, one skin, no tiers. Route: the approved MM9 humanoid route (MM9 skeleton and MM9
 clips, Meshy Smart Topology + 4K retextures on our UVs, MPFB five-finger hands, separate head set), as Sigmund. Progress,
-hashes and Meshy receipts: `creature_3d_progress.json`; status `devdocs/mm9_rework/overnight/status/townsfolk_greenman.md`.
+hashes and Meshy receipts: `creature_3d_progress.json`; status `docs/mm9_rework/overnight/status/townsfolk_greenman.md`.
 
 ## Why a new body
 `claude_shared/mm9_meshcmp.py greenman:<38 built humanoid bodies>`: nearest PeasantHOM1 (after the rigid shift head p90 10 cm,

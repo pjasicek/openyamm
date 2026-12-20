@@ -19,7 +19,7 @@
 
 using namespace OpenYAMM::Game;
 
-// MAW's potions (devdocs/maw/CLASSES_SPELLS_SPEC.md §7): rulesets/maw/content/potion_effects.yml and the drink path.
+// MAW's potions (docs/maw/CLASSES_SPELLS_SPEC.md §7): rulesets/maw/content/potion_effects.yml and the drink path.
 namespace
 {
 PotionEffectTable mawPotionEffects()

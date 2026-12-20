@@ -77,7 +77,7 @@ VOLUMES = ["dropsequence", "TriggerLobbyGhouls", "TriggerGhoulsAttack", "Trigger
            "TriggerBoxOrcsOn", "TriggerBoxOrcsOff"]
 # The training scenes (TH_TrainingOrcs.scr, TH_TrainingOrcCommander.scr, TH_TrainingOrcObserver.scr,
 # TH_OrcsGossip.scr, TH_JoustTrellborg.scr, TH_LookOutTrellborg.scr, TH_MeanTrellborg.scr): each actor's chain of
-# PlayAnims and walks as a routine (scene mm9_ai.routines; devdocs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md
+# PlayAnims and walks as a routine (scene mm9_ai.routines; docs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md
 # section 4 item 9), run while the party is in its part of the hall: the trigger volume that sends its actors Train or
 # Go starts it (map var = 1, evt.SetActorRoutine), the one that sends Stop ends it. scene var -> (routine, the
 # volume that starts it, the one that stops it, the DAT objects).
@@ -872,7 +872,7 @@ class TrainingHall(dungeon.Hooks):
         liquids.apply(build, scene)     # MM9's water to the liquid shader (../mm9r_common/liquids.py)
 
     def ladders(self, build) -> list[dict]:
-        """Ladder records (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md) in native units from LT points."""
+        """Ladder records (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md) in native units from LT points."""
         project, models = build.project, build.source.models
         out = []
 

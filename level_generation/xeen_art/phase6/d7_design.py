@@ -1,6 +1,6 @@
 """D7 The Skyroads: the L1 design as data (A6 sub-agent, phase 6, 2026-11-21).
 
-d7_brief.py writes devdocs/xeen/briefs/d7/L1 from it; d7_render.py draws and measures it; board_d7.py shows it.
+d7_brief.py writes docs/xeen/briefs/d7/L1 from it; d7_render.py draws and measures it; board_d7.py shows it.
 Nothing here is read by the game or the studio. Units are map units (512 to a cell), x east, y north, the room's
 middle at (0, 0); floors are heights in map units.
 
@@ -642,7 +642,7 @@ for _cargo, _b in BARGES.items():
           + (" (off the Olympus causeway's mouth)" if _cargo == 'dust' else ''), keep=True)
 
 # ================================================================================================ 2026-11-30
-# A player's pins on D7 (devdocs/xeen/reviews/PLAYER_FEEDBACK_20261130.md) and D-217.
+# A player's pins on D7 (docs/xeen/reviews/PLAYER_FEEDBACK_20261130.md) and D-217.
 # F87/D-217: every post on a walkable floor. The two dragon groups "over" the east causeway and the lake road stood
 # beside them (534 off the causeway's line; the lake road's group was spread as an island group): both are road groups.
 _move(GROUPS, 'pop:cap_dragons', (4448, 4256), "D-217: on the east causeway's own line (was 534 north of it, over "

@@ -1,4 +1,4 @@
-# MAW's spell names and spellbook texts (devdocs/maw/CLASSES_SPELLS_SPEC.md §1-5), written for OpenYAMM's MAW rules
+# MAW's spell names and spellbook texts (docs/maw/CLASSES_SPELLS_SPEC.md §1-5), written for OpenYAMM's MAW rules
 # after zzMaw-Spells.lua (ascension, adjustSpellTooltips) and zzClasses.lua (dkSkills, assassinSkills). Each part
 # replaces the spell table's; a mastery line set to "" is not shown. `classes:` gives a class line's own text, part by
 # part over the ruleset's.

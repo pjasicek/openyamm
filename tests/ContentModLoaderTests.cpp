@@ -21,7 +21,7 @@
 #include <utility>
 #include <vector>
 
-// The loader's wiring of content mods (devdocs/plans/modding_finish/REVIEW_ENGINE.md, WP3): mod items placed only and
+// The loader's wiring of content mods (docs/plans/modding_finish/REVIEW_ENGINE.md, WP3): mod items placed only and
 // of their mod's package, item_effects, kill credits on a mod's own map, the house rule check, additions to a required
 // mod's map (B3) and event clashes found at preflight (B15).
 namespace

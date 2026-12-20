@@ -1,4 +1,4 @@
-# The class bars under Standard, in a party (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a Barbarian's
+# The class bars under Standard, in a party (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a Barbarian's
 # rage and a Jarl's Runic Power fill as they land blows, drain once the fight is over, and keep their points through a
 # save; neither has spell points. (Hits taken fill rage too, never Runic Power: ClassResourcesTests; here they would
 # hide a missed blow.)

@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- A goblin ambush on the southern pass, and the Goblin's Lieutenant holding the fort north of town, who calls
 -- reinforcements while the party is near, at most ten times (§3.2).

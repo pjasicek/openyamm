@@ -13,7 +13,7 @@
 # (townsfolk_thanked); up through the cistern and out by the cellar door (event 2) to Asp's square. Adam: Curse
 # (rewarded: 5,000 XP each, 1,500 gold), Eve: Transformer (the curse is over), Snake Oil open. Falagar: Crystals (done,
 # the crystals taken, 3,000 XP each, an item). Outdoors the party is placed (PLAYBOOK §2); the undercroft is walked.
-# Routes: devdocs/xeen/briefs/x4/L4/playtest.yml (Asp, the pedestals, Falagar), xd25/L4/playtest.yml,
+# Routes: docs/xeen/briefs/x4/L4/playtest.yml (Asp, the pedestals, Falagar), xd25/L4/playtest.yml,
 # xd25/L4/playtest_exit.yml. Quest logic: source/quests/q-c5.yml, q-c11.yml. Prep: prep/q-c5_q-c11.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-c5_
 id: xeen.side_quests.q-c5_q-c11

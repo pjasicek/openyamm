@@ -1,6 +1,6 @@
 #!/bin/bash
 # Two real games on this PC: one hosts on Dagger Wound, the other joins it over UDP on localhost
-# (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The replica as built"). Both run minimized and silent
+# (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The replica as built"). Both run minimized and silent
 # through tools/run_game.sh; each is driven by a menu-input tour (host_tour.yml, guest_tour.yml). The guest joins,
 # stands in front of the host and walks from side to side. Screenshots of each game seeing the other, and both
 # games' console lines, go to output/coop_two_windows/.

@@ -853,7 +853,7 @@
         "spawn:s1"
        ]
       },
-      "notes": "S6's overlay example on an MM6 map (devdocs/map_studio/S6_PLAN.md item O): a pulsing light and a placed sound that Goblinwatch's scene never had, one spawn point more and one less. Build with --assets; it writes 6d01_s6_lamps.scene.yml."
+      "notes": "S6's overlay example on an MM6 map (docs/map_studio/S6_PLAN.md item O): a pulsing light and a placed sound that Goblinwatch's scene never had, one spawn point more and one less. Build with --assets; it writes 6d01_s6_lamps.scene.yml."
      }
     },
     "ids.lock.yml": {

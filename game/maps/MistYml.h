@@ -12,7 +12,7 @@ class Node;
 
 namespace OpenYAMM::Game
 {
-// Parses a scene's `mist` map (devdocs/MIST.md): an optional `layer` (or `layers`) and optional `volumes`, shared by indoor and
+// Parses a scene's `mist` map (docs/MIST.md): an optional `layer` (or `layers`) and optional `volumes`, shared by indoor and
 // outdoor scenes and their overlays. False with the reason for an unknown key or a value out of range.
 bool parseSceneMistNode(const YAML::Node &node, MapMist &mist, std::string &errorMessage);
 bool parseSceneMist(const std::string &yamlText, MapMist &mist, std::string &errorMessage);

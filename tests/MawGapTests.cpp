@@ -54,7 +54,7 @@
 
 using namespace OpenYAMM::Game;
 
-// The fixes of devdocs/maw/GAPS.md, by gap id.
+// The fixes of docs/maw/GAPS.md, by gap id.
 namespace
 {
 // The item's inspect line with this text, or an empty string: MAW lists an item's special among its inspect lines.

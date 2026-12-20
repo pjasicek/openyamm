@@ -1,4 +1,4 @@
-# MAW (devdocs/maw/MAPS_CONTENT.md §2.3): the Arena's south gate lets monsters through (its lintels, top and slabs are
+# MAW (docs/maw/MAPS_CONTENT.md §2.3): the Arena's south gate lets monsters through (its lintels, top and slabs are
 # ethereal, and one wall no longer triggers on touch), so the Endless Arena's waves do not snag on it.
 format_version: 1
 kind: indoor_scene_overlay

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The props of MM9's outdoor regions as BLVs (devdocs/mm9_rework/DECORATIONS_AND_GRASS.md, step 3): every Prop and
+The props of MM9's outdoor regions as BLVs (docs/mm9_rework/DECORATIONS_AND_GRASS.md, step 3): every Prop and
 CandleProp of the eleven region DATs, matched by (model, skin) against the prop tables of the 32 MM9 props projects
 (their scripts/props_table.py MODELS), which name the installed decoration `mm9_deco_<prop>`.
 

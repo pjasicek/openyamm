@@ -61,7 +61,7 @@ city:
   half_steps: false                  # the city pass for raised plinths: quadratic on a region, no plinths here
 outdoor:
   # The pathing check (README) used `test_population: 200`: MM9's 56 monsters plus copies near them up to this many
-  # (MM6-MM8 outdoor density). Off since 2026-11-04 (devdocs/mm9_rework/OUTDOOR_BLV_ALL.md): a measurement aid only.
+  # (MM6-MM8 outdoor density). Off since 2026-11-04 (docs/mm9_rework/OUTDOOR_BLV_ALL.md): a measurement aid only.
   test_population: 0
   # MM9's props (level_generation/props/mm9_outdoor_regions_claude/scripts/placements.py; DECORATIONS_AND_GRASS.md)
   props: props.json
@@ -78,7 +78,7 @@ ladders:
   Ladder0: {facing_lt: [0, -1], surface_lt: 6160, top_exit_lt: [5200, 832, 6166]}   # up through Hatch1 (rungs WorldObject0)
   Ladder1: {facing_lt: [0, 1], surface_lt: 6896, top_exit_lt: [5200, 832, 6890]}    # up through Hatch2 (rungs WorldObject1)
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

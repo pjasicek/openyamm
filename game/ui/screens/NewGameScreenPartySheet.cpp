@@ -531,7 +531,7 @@ void NewGameScreen::drawCreationRoster(bool input)
         }
     }
 
-    // The solo run (devdocs/solo_action/README.md): one adventurer played in first person with the solo HUD. It is
+    // The solo run (docs/solo_action/README.md): one adventurer played in first person with the solo HUD. It is
     // offered for a party of one and keeps the party at one.
     const bool soloOffered = m_partySize == 1 && !godLich;
     setSoloRun(m_soloRun && soloOffered);

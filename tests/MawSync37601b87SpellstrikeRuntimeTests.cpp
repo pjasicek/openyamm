@@ -1,4 +1,4 @@
-// Austerity's Spellstrike in a live world (devdocs/maw/UPSTREAM_SYNC_37601b87.md: S2, S5): a party spell's hit in
+// Austerity's Spellstrike in a live world (docs/maw/UPSTREAM_SYNC_37601b87.md: S2, S5): a party spell's hit in
 // both world runtimes carries its caster's party and distance into the damage pipeline, and the weapon part it added
 // reaches the combat event the status line reads. The rules-only cases are in MawSync37601b87SpellstrikeTests.cpp.
 #include "doctest/doctest.h"

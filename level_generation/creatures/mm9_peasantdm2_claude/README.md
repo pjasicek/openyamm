@@ -1,6 +1,6 @@
 # MM9 PeasantDM2 old dwarf townsman (mm9_peasantdm2) — 3D actor, 2026-11-02
 
-Townsfolk batch, wave 2 (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`). The only MM9 `MONSTERS.txt` row naming
+Townsfolk batch, wave 2 (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`). The only MM9 `MONSTERS.txt` row naming
 `PeasantDM2.abc` is **9 Commoner** "Peasant Dwarf MaleA B", skin PEASANTDM2A, DAT class `CommonerDwarfMaleB` (**6 placed
 objects**, legacy stand-in 323: Sturmford 1, Thjorad mine 5; the brief's "about 10" counted other classes). Skin PEASANTDM2B
 (another man with a studded headband, a laced leather tunic) is used by no row; it is tier B. Second body on MM9's dwarf male

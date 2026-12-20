@@ -4,7 +4,7 @@
 # Owner: A3. Format: QUESTS_FORMAT.md section 5.
 map: DD-22
 block: 168
-source: "D-62 Q52-Q54 (devdocs/xeen/mockups/act5_a8_decisions_b.md); A8's DD-22 graph notes; dark/aaze0088:0-17"
+source: "D-62 Q52-Q54 (docs/xeen/mockups/act5_a8_decisions_b.md); A8's DD-22 graph notes; dark/aaze0088:0-17"
 
 qbits:
   # DD-22's map qbits (block 117760-117799, D-62; the log's page is A8's map variable)

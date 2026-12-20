@@ -9,7 +9,7 @@
 
 namespace OpenYAMM::Game
 {
-// The Summoner's pet HUD (devdocs/plans/summoner_implementation/PHASE5_HUD.md; the user's picks of 2026-12-10 in
+// The Summoner's pet HUD (docs/plans/summoner_implementation/PHASE5_HUD.md; the user's picks of 2026-12-10 in
 // level_generation/ui/summoner_hud_20261210, views global_g4, global_g4g, solo_sg and touch_tb): geometry in HUD layout
 // units of the 480-high reference. Pure: GameplayPetHud places it on resolved layout elements, the tests check it.
 namespace PetHud

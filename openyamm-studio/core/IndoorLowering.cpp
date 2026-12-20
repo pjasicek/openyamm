@@ -1762,7 +1762,7 @@ private:
             : liquid == "water" || liquid == "liquid" ? FaceFluid : 0u;
         surface.faceBits |= flow == "down" ? FaceFlowDown : flow == "up" ? FaceFlowUp : flow == "left" ? FaceFlowLeft
             : flow == "right" ? FaceFlowRight : 0u;
-        // Where an open sky shows (S6 item S: the game's IndoorSky bit, devdocs/INDOOR_OPEN_SKY.md).
+        // Where an open sky shows (S6 item S: the game's IndoorSky bit, docs/INDOOR_OPEN_SKY.md).
         surface.faceBits |= textOr(node, "sky", "false") == "true" ? FaceIndoorSky : 0u;
         // Drawn see-through (the scene's `translucent_faces`): an opacity, or {opacity, tint, two_sided}.
         const YAML::Node translucent = node["translucent"];
@@ -18948,7 +18948,7 @@ private:
                 static_cast<int>(numberOr(fog, "strong_distance", m_lowered.fogStrongDistance));
         }
 
-        // Ground mist and fog volumes (the scene's `mist` block, devdocs/MIST.md): checked here with the game's own
+        // Ground mist and fog volumes (the scene's `mist` block, docs/MIST.md): checked here with the game's own
         // parser, so that a key or a value the game refuses is said against atmosphere.yml and not at load.
         if (const YAML::Node mist = atmosphere["mist"])
         {
@@ -18958,7 +18958,7 @@ private:
             if (!mist.IsMap() || !Game::parseSceneMistNode(mist, parsedMist, mistError))
             {
                 issue("atmosphere.yml", "mist", "the game refuses this mist: " + (mist.IsMap() ? mistError
-                    : std::string("it is a map of `layer` (or `layers`) and `volumes`")) + " (devdocs/MIST.md)",
+                    : std::string("it is a map of `layer` (or `layers`) and `volumes`")) + " (docs/MIST.md)",
                     "atmosphere");
             }
         }

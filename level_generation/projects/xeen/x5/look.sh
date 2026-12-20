@@ -7,9 +7,9 @@ set -e
 cd "$OYR"
 C=output/studio_cal/x5
 O=openyamm-studio/build-xeen/oymap
-$O install devdocs/xeen/briefs/x5/L4 --build $C/build --root assets_dev > $C/run/install.log
+$O install docs/xeen/briefs/x5/L4 --build $C/build --root assets_dev > $C/run/install.log
 python3 tools/terrain_materials.py weights --world xeen --map xeen_x5.odm > $C/run/weights.log
-$O install devdocs/xeen/briefs/x5/L4 --build $C/build --mount $C/mount --assets assets_dev > /dev/null
+$O install docs/xeen/briefs/x5/L4 --build $C/build --mount $C/mount --assets assets_dev > /dev/null
 cp $C/mount/engine/data_tables/map_stats.txt $C/mount/engine/data_tables/bolster_maps.txt $C/rows/engine/data_tables/
 python3 $OYR/level_generation/projects/xeen/x5/view.py $C/build $C/pics/height.png > /dev/null
 mkdir -p $C/tour/$2

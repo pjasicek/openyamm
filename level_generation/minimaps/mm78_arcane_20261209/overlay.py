@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 HUD = ROOT / "level_generation/ui/hud_inventory"
-sys.path.insert(0, str(ROOT / "util"))
+sys.path.insert(0, str(ROOT / "tools/mm_export"))
 from map_export import parse_odm_file  # noqa: E402
 
 MAPS = [("mm7", "7out02", "Harmondale"), ("mm7", "7out06", "the Bracada Desert"), ("mm8", "out02", "Ravenshore")]

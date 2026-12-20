@@ -15,7 +15,7 @@ namespace OpenYAMM::Game
 
 // A native indoor map's (BLV) baked lighting sidecar, `<map>.lighting`: lightmap pages of the static lights' direct
 // light with soft shadows, their bounce and the sector ambient floor, in the indoor renderer's lighting units (the
-// multiplier on the texture colour). Format: devdocs/INDOOR_BAKED_LIGHTING.md. A map without one renders as before.
+// multiplier on the texture colour). Format: docs/INDOOR_BAKED_LIGHTING.md. A map without one renders as before.
 struct IndoorBakedLightingPage
 {
     uint32_t width = 0;
@@ -66,7 +66,7 @@ struct IndoorBakedFaceLightmap
 {
     int32_t page = -1;
     std::array<float, 2> uvOffset = {};
-    // A rotating mover's face (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md): its current pose back to the stored
+    // A rotating mover's face (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md): its current pose back to the stored
     // pose; the UVs are the stored pose's at the moved positions. Unset for every other face.
     std::optional<IndoorRigidMotion> currentToStored;
 
@@ -84,7 +84,7 @@ struct IndoorBakedLighting
 
     uint64_t geometryHash = 0;
     std::vector<IndoorBakedLightingPage> pages;
-    // Version 2 (a map open to the sky, devdocs/INDOOR_BAKED_LIGHTING.md "Daylight pages"): per page, the share of its
+    // Version 2 (a map open to the sky, docs/INDOOR_BAKED_LIGHTING.md "Daylight pages"): per page, the share of its
     // light that is the open air's (ambient and sun at noon), the same size; `pages` then holds the rest (lamps,
     // interiors). Noon light is the sum; the renderer scales the daylight share by the time of day on the faces of
     // sectors open to the sky. Empty for version 1 (every other bake).

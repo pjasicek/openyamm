@@ -33,7 +33,7 @@ lease is held.
   `http://127.0.0.1:8912/level_generation/creatures/rise_of_baa/viewer/`. Check it with
   `node rise_of_baa/scripts/check_composite.mjs` after every row change.
 - **Bindings:** `bindings_draft.yml`, one block per family (`# >>> L<n> <family>`), with install shas in the headers.
-  No monster row binds `rob_*` models yet: the Rise of Baa layer (H3 in `devdocs/hotn/`) owns `assets_dev` data and
+  No monster row binds `rob_*` models yet: the Rise of Baa layer (H3 in `docs/hotn/`) owns `assets_dev` data and
   does the binding. So the all-worlds validation (`scripts/validate_after_build.sh <log>`, last result 1378
   descriptors on 416 models, 0 refused) checks that nothing else broke, not the `rob_*` models themselves.
 - **Spend:** Meshy primary 8,542 at the start, 7,232 now, so about 1,310 of the job's 5,000 cap (backup account 100,

@@ -82,7 +82,7 @@ constexpr float SmallButtonHeight = 17.0f;
 constexpr float SmallButtonSize = 10.13f;
 // Pictures are kept at most this wide; a mod's listing images are 16:9 and up to 1920 wide.
 constexpr int ImageWidthLimit = 640;
-// The mod registry's website (devdocs/plans/MOD_REGISTRY.md); the in-game Browse tab is RG3's.
+// The mod registry's website (docs/plans/MOD_REGISTRY.md); the in-game Browse tab is RG3's.
 constexpr const char *RegistrySite = "mods.jasicek.net";
 constexpr const char *RegistryUrl = "https://mods.jasicek.net/";
 // The Browse tab's cache in the mods folder (ModRegistryClient.h); the catalogue reads no dot folder.

@@ -198,7 +198,7 @@ basebar capture.
 
 ## Implementation (2026-11-09)
 
-Layout A is implemented natively; see [Battle orders](../../../devdocs/BATTLE_ORDERS.md). Distances are in game units.
+Layout A is implemented natively; see [Battle orders](../../../docs/BATTLE_ORDERS.md). Distances are in game units.
 The mockup page still shows metres. The previews here are the study's; native captures are in [native/](native/).
 
 Native captures (MM8, the default one-member party, 1600 x 900):

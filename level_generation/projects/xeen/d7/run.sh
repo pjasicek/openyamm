@@ -11,7 +11,7 @@ CAP="systemd-run --user --scope -q -p MemoryMax=8G env OPENBLAS_NUM_THREADS=1"
 $CAP python3 d7_render.py
 $CAP python3 d7_falls.py > /dev/null
 $CAP python3 d7_brief.py
-"$OYMAP" fmt "$ROOT/devdocs/xeen/briefs/d7/L1"
-"$OYMAP" fmt --check "$ROOT/devdocs/xeen/briefs/d7/L1"
-"$OYMAP" validate "$ROOT/devdocs/xeen/briefs/d7/L1" --assets "$ROOT/assets_dev"
+"$OYMAP" fmt "$ROOT/docs/xeen/briefs/d7/L1"
+"$OYMAP" fmt --check "$ROOT/docs/xeen/briefs/d7/L1"
+"$OYMAP" validate "$ROOT/docs/xeen/briefs/d7/L1" --assets "$ROOT/assets_dev"
 $CAP python3 board_d7.py

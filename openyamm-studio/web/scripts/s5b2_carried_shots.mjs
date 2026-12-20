@@ -1,4 +1,4 @@
-// S5b2, the items S5b1 carried (devdocs/map_studio/S5.md, "S5b1 part two and S5b1 exit"): plan handles on lifts,
+// S5b2, the items S5b1 carried (docs/map_studio/S5.md, "S5b1 part two and S5b1 exit"): plan handles on lifts,
 // movers, plates, ladders, flights, beams and parapets; the 3D view's travel scrubber; fixes beyond the five kinds in
 // the Issues drawer; History's ghost outdoors; the plan's section view. Each driven by gestures in the browser on
 // copies of projects in output/s5b2_carried/ (the Sunken Chapel of S5b1 part two's exit test, a broken copy of it,
@@ -18,8 +18,8 @@ const copy = (from, name) =>
 };
 const chapel = copy(join(repo, 'output', 's5b1p2', 'web', 'runs', '2026-11-15T03-40-50-609Z-hand', 'sunken_chapel'), 'chapel');
 const broken = copy(chapel, 'chapel_issues');
-const d05 = copy(join(repo, 'devdocs', 'map_studio', 'briefs', 'mm8_d05', 'L4'), 'd05');
-const oute3 = copy(join(repo, 'devdocs', 'map_studio', 'briefs', 'mm6_oute3', 'L4'), 'oute3');
+const d05 = copy(join(repo, 'docs', 'map_studio', 'briefs', 'mm8_d05', 'L4'), 'd05');
+const oute3 = copy(join(repo, 'docs', 'map_studio', 'briefs', 'mm6_oute3', 'L4'), 'oute3');
 
 // The broken copy: a room drawn clockwise, an opening wider than its wall, a light standing in the next room, a typo.
 const rewrite = (file, pairs) =>

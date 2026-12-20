@@ -8,7 +8,7 @@
 
 namespace OpenYAMM::Game
 {
-// A content mod's quest hand-in (devdocs/plans/CONTENT_MODS.md "Quests and dialogue"): what clicking one of its NPC
+// A content mod's quest hand-in (docs/plans/CONTENT_MODS.md "Quests and dialogue"): what clicking one of its NPC
 // topics asks and gives. Checked whole before anything changes (evt._ContentHandIn): the QBits it requires and forbids,
 // then the item it takes; then it takes the item, gives the reward and sets and clears its QBits together. A simple
 // delivery quest needs no Lua.
@@ -90,7 +90,7 @@ struct ContentModTopicLine
 // (the game's own topics speak through their exported scripts). A topic with a hand-in runs evt._ContentHandIn, speaks
 // its text or not_ready_text and gets its visibility rule; any other topic says its answer. Every message goes through
 // _ModText(mod, context, english). A hand-in that clears QBits also gets its quest marker metadata
-// (evt.meta.global.questHandIns, devdocs/QUEST_MARKERS.md) from the same record, so the `?` marker, the topic's
+// (evt.meta.global.questHandIns, docs/QUEST_MARKERS.md) from the same record, so the `?` marker, the topic's
 // visibility and the hand-in's check ask the same conditions. Refuses at load (error) a topic number the game's global
 // script already handles.
 std::string contentModTopicsLua(

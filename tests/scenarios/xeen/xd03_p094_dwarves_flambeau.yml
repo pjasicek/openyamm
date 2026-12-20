@@ -7,7 +7,7 @@
 # into the flambeau again). On the 2026-12-17 game it walks in place at (3435, 3789), touching the flambeau, facing
 # the party 884 away, for good (real time and turn-based alike). Spawned 160 further south ([3400, 3750]) it comes
 # round and strikes from about 350.
-# Fix (data, devdocs/xeen/briefs/xd03/L4/objects.yml, deco:flambeau_far_2 and its light:flambeau_4):
+# Fix (data, docs/xeen/briefs/xd03/L4/objects.yml, deco:flambeau_far_2 and its light:flambeau_4):
 # [3484, 3728] -> [3420, 3700], 151 clear of the jamb corner (tools/xeen/check_prop_slots.py slot.wall). After 15 s
 # of real time the dwarf stands within 400 of the party. Fails on the installed map of 2026-12-17.
 #   build/game/openyamm --headless-run-scenario tests/scenarios/xeen/xd03_p094_dwarves_flambeau.yml --scenario-no-color

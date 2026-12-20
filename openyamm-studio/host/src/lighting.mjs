@@ -1,5 +1,5 @@
-// Lighting bakes as jobs (devdocs/map_studio/S6_PLAN.md 2.9; S5_BROWSER_EDITOR.md 6.3, "later, not jobs in S5"): the
-// bake tools of the repository (tools/lighting/bake_indoor.py, bake_outdoor.py; devdocs/INDOOR_BAKED_LIGHTING.md,
+// Lighting bakes as jobs (docs/map_studio/S6_PLAN.md 2.9; S5_BROWSER_EDITOR.md 6.3, "later, not jobs in S5"): the
+// bake tools of the repository (tools/lighting/bake_indoor.py, bake_outdoor.py; docs/INDOOR_BAKED_LIGHTING.md,
 // tools/lighting/baked_outdoors/README.md) run by the host on a project's build, local only, and their result shown as
 // pictures: the sidecar's lightmap pages, and the game's view of the map before and after the bake.
 //

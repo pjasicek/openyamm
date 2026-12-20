@@ -511,7 +511,7 @@ function(openyamm_configure_runtime_shaders)
             "${CMAKE_SOURCE_DIR}/game/shaders/${arrayShader}.sc"
             "fragment" "${arrayShader}_array_shadow.bin" "BMODEL_TEXTURE_ARRAY=1$<SEMICOLON>SUN_SHADOWS=1")
     endforeach()
-    # Bmodel faces whose textures have surface material maps (devdocs/SURFACE_MATERIALS_PLAN.md), baked maps only.
+    # Bmodel faces whose textures have surface material maps (docs/SURFACE_MATERIALS_PLAN.md), baked maps only.
     openyamm_compile_bgfx_shader("${CMAKE_SOURCE_DIR}/game/shaders/fs_outdoor_bmodel_baked.sc"
         "fragment" "fs_outdoor_bmodel_baked_materials.bin" "SURFACE_MATERIALS=1")
     openyamm_compile_bgfx_shader("${CMAKE_SOURCE_DIR}/game/shaders/fs_outdoor_bmodel_baked.sc"
@@ -611,7 +611,7 @@ function(openyamm_configure_runtime_shaders)
     openyamm_compile_bgfx_shader(
         "${CMAKE_SOURCE_DIR}/game/shaders/fs_indoor_textured_lit.sc" "fragment" "fs_indoor_textured_baked_glow_fog.bin"
         "INDOOR_BAKED=1$<SEMICOLON>INDOOR_FOG=1$<SEMICOLON>SURFACE_GLOW_ONLY=1")
-    # Faces of a BLV with baked lighting (devdocs/INDOOR_BAKED_LIGHTING.md): the lightmap instead of the vertex bake.
+    # Faces of a BLV with baked lighting (docs/INDOOR_BAKED_LIGHTING.md): the lightmap instead of the vertex bake.
     openyamm_compile_bgfx_shader(
         "${CMAKE_SOURCE_DIR}/game/shaders/vs_indoor_textured_baked.sc" "vertex" "vs_indoor_textured_baked.bin")
     openyamm_compile_bgfx_shader(
@@ -620,7 +620,7 @@ function(openyamm_configure_runtime_shaders)
     openyamm_compile_bgfx_shader(
         "${CMAKE_SOURCE_DIR}/game/shaders/fs_indoor_textured_lit.sc" "fragment"
         "fs_indoor_textured_baked_materials.bin" "INDOOR_BAKED=1$<SEMICOLON>SURFACE_MATERIALS=1")
-    # Translucent BLV faces (devdocs/INDOOR_TRANSLUCENT_FACES.md): tinted and alpha-blended, vertex-lit or baked.
+    # Translucent BLV faces (docs/INDOOR_TRANSLUCENT_FACES.md): tinted and alpha-blended, vertex-lit or baked.
     openyamm_compile_bgfx_shader(
         "${CMAKE_SOURCE_DIR}/game/shaders/fs_indoor_textured_lit.sc" "fragment" "fs_indoor_textured_translucent.bin"
         "INDOOR_TRANSLUCENT=1")
@@ -661,7 +661,7 @@ function(openyamm_configure_runtime_shaders)
     openyamm_compile_bgfx_shader(
         "${CMAKE_SOURCE_DIR}/game/shaders/fs_indoor_textured_lit.sc" "fragment"
         "fs_indoor_textured_terrain_single_fog.bin" "INDOOR_TERRAIN=1$<SEMICOLON>SINGLE_MATERIAL=1$<SEMICOLON>INDOOR_FOG=1")
-    # Faces and water of a map with scene fog (devdocs/INDOOR_FOG.md): the same programs fading into its fog colour.
+    # Faces and water of a map with scene fog (docs/INDOOR_FOG.md): the same programs fading into its fog colour.
     openyamm_compile_bgfx_shader(
         "${CMAKE_SOURCE_DIR}/game/shaders/fs_indoor_textured_lit.sc" "fragment" "fs_indoor_textured_lit_fog.bin"
         "INDOOR_FOG=1")

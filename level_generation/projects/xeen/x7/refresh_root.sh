@@ -4,7 +4,7 @@ OYR="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # the reposi
 set -euo pipefail
 cd "$OYR"
 R=$OYR/output/studio_cal/x7/root
-P=devdocs/xeen/briefs/x7/L4
+P=docs/xeen/briefs/x7/L4
 [ -e output/studio_cal/x7/l4_check/sketch.yml ] && P=output/studio_cal/x7/l4_check
 openyamm-studio/build-xeen/oymap install $P --build output/studio_cal/x7/build_w --root $R \
   > output/studio_cal/x7/run/root_install.log 2>&1

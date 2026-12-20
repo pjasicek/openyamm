@@ -1,7 +1,7 @@
 # Arcane school: art, effects and sounds (2026-12-07)
 
 The art, effects and sounds for the Arcane school designed in
-[the spellbook expansion study](../../../devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md) (section 4 for the rules,
+[the spellbook expansion study](../../../docs/plans/SPELLBOOK_EXPANSION_STUDY.md) (section 4 for the rules,
 section 8 for this production). Review page: the Artifact "Arcane school review", built from `viewer/`.
 
 ## Folders

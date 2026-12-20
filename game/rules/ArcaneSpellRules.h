@@ -18,8 +18,8 @@ struct ArcaneHitModifiers
     bool magicResistancesHalved = false;
 };
 
-// Arcane Magic's phase 2A spells (devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md section 4,
-// devdocs/plans/arcane_implementation/PHASE2A_SPELLS.md): every number spells.txt has no column for, and the pure rules
+// Arcane Magic's phase 2A spells (docs/plans/SPELLBOOK_EXPANSION_STUDY.md section 4,
+// docs/plans/arcane_implementation/PHASE2A_SPELLS.md): every number spells.txt has no column for, and the pure rules
 // built on them. Costs, recovery and damage dice stay in spells.txt (MAW: rulesets/maw/content/spells_patch.txt); MAW's
 // Silence and Cage durations are its crowd-control rows (mawCrowdControlSpell). Distances are world units, 105 to the
 // metre as the effects are authored; durations are actor effect seconds with a game minute counted as 60, as
@@ -65,7 +65,7 @@ constexpr float ManaStormHalfAngleDegrees = 30.0f;
 constexpr float ManaStormGrandmasterRange = 9.0f * UnitsPerMetre;
 constexpr float ManaStormGrandmasterHalfAngleDegrees = 45.0f;
 
-// Phase 2B (devdocs/plans/arcane_implementation/PHASE2B_SPELLS.md).
+// Phase 2B (docs/plans/arcane_implementation/PHASE2B_SPELLS.md).
 // Arcane Missiles: the count is the table's projectile column (3/5/7); one leaves every 0.4/0.35/0.3 s (Expert/Master/
 // Grandmaster), the caster recovering the volley's flight plus the table's recovery. A solo hero channels it instead,
 // paying each missile as it leaves, and recovers MissilesChannelRecoveryTicks once the channel ends.

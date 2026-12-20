@@ -2,7 +2,7 @@
 and find the OpenYAMM checkout (the "core") whose shipped art the scripts start from.
 
 The core is $OPENYAMM when set; otherwise the checkout this example lives in (examples/mods/bloodmoon_isle/ inside
-the core), or ../openyamm beside a mod repository laid out as devdocs/modding/README.md describes.
+the core), or ../openyamm beside a mod repository laid out as docs/modding/README.md describes.
 """
 import io
 import json

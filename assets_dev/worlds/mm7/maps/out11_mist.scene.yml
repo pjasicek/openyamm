@@ -2,7 +2,7 @@ format_version: 1
 kind: "outdoor_scene_overlay"
 source:
   geometry_file: "out11.odm"
-# The Barrow Downs: a pale grey mist on the low moor and thinly on the high downs (devdocs/MIST.md).
+# The Barrow Downs: a pale grey mist on the low moor and thinly on the high downs (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [170, 172, 170]

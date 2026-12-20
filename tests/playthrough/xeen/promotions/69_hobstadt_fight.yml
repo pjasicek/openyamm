@@ -10,8 +10,8 @@
 # member 2; the party's classes kept and put back): the first Troll sits and stands up a War Troll (throne_taken),
 # nothing paid; asked again with nobody eligible, the throne is vacant; the second Troll sits too. Out by the sod hatch
 # (event 12) to D2. Its checkpoint feeds nothing.
-# Quest logic: source/quests/q-d13.yml; devdocs/xeen/reviews/D74_DECISION.md point 3. Route: segment 63 and A3-side's
-# tests/scenarios/xeen/side_quests/q-d13_hobstadts_trolls_fight.yml (devdocs/xeen/briefs/dd11c/L4/playtest.yml).
+# Quest logic: source/quests/q-d13.yml; docs/xeen/reviews/D74_DECISION.md point 3. Route: segment 63 and A3-side's
+# tests/scenarios/xeen/side_quests/q-d13_hobstadts_trolls_fight.yml (docs/xeen/briefs/dd11c/L4/playtest.yml).
 #   python3 tests/playthrough/xeen/promotions/run.py 69
 id: xeen.promotions.69_hobstadt_fight
 title: "Xeen promotions 69: Hobstadt fought (Q-D13), the vacant throne: nobody a Troll, then later Trolls"

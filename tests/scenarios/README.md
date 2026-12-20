@@ -86,7 +86,7 @@ pouches off whatever settings.ini says; `new_game_flow: {party_pouches: true}` t
 alchemy and quest pouches: `rulesets/quest_pouch_lich_promotion.yml`).
 A `new_game_flow` party member may carry `quick_spell: <table name>`, the spell its quick-cast key (`cast_ready`)
 casts (`arcane/standard_missiles_solo_held_quick_cast.yml`), and `battle_orders: {fallback: weapon|hold, orders: [...]}`
-(devdocs/BATTLE_ORDERS.md): each order is `{spell: <table name>}`, `{melee: true}`, `{shoot: true}` or, for a MAW
+(docs/BATTLE_ORDERS.md): each order is `{spell: <table name>}`, `{melee: true}`, `{shoot: true}` or, for a MAW
 solo run, `{talent: <talents.yml id>}` with optional
 `distance: [min, max]`, `ally_hp_below` and `keep_sp` (percent), `place: anywhere|indoors|outdoors` and `enabled`; an
 optional `upkeep: [...]` beside `orders` is the member's upkeep list, spell orders that may also carry `renew_below`
@@ -154,10 +154,10 @@ block_with_directory: true, expect_failure: true}` puts a folder where the save 
 the step passes only then; `assert: {food: N}` checks the party's food (`maw_save_food_refund.yml`).
 `save_game: {name, rebuilt_maps: [6d01.blv, ...]}` rewrites the save as if those maps were rebuilt after it (their
 saved states record another layout identity), so loading it resets them (`release/rebuilt_map_save.yml`,
-[saved map states](../../devdocs/SAVED_MAP_STATE_IDENTITY.md)).
+[saved map states](../../docs/SAVED_MAP_STATE_IDENTITY.md)).
 `save_game: {name, as_ruleset: maw}` rewrites the save as one of that ruleset, and `save_game: {name, content_mods:
 [ids]}` keeps only those content mods in its record, as if it were made without the others; both are for loads the
-content mods must refuse (`mods/content_mod_maw_failure.yml`, [content mods](../../devdocs/NAMED_MODS.md)).
+content mods must refuse (`mods/content_mod_maw_failure.yml`, [content mods](../../docs/NAMED_MODS.md)).
 `assert: {game_hour: N}` checks the clock's hour of the day, 0-23 (`mm7/stone_city_inn_rest.yml`).
 `assert: {music_track: N}` checks the track the map plays for the party where it stands: its world.yml
 `musicAreas` area's (with their `qbit`/`until_qbit`), else the map's own; battle music aside (`GameApplication::musicTrackAt`).
@@ -222,7 +222,7 @@ fails unless the party takes hold within 3 s and lets go at the other end (`CLIM
 via}` takes an item lying in the map: within `reach` (default 400) of the party's eye, the camera turned at it, the use
 key (or `via: touch_button`, the touch screens' context action button); the item must reach the party (`PICKUP` lines).
 
-For cinematics (devdocs/mm9_rework/MM9_CUTSCENES.md): `advance_runtime: {seconds, follow_map_move: true}` carries
+For cinematics (docs/mm9_rework/MM9_CUTSCENES.md): `advance_runtime: {seconds, follow_map_move: true}` carries
 out a map move an event of the step asked for (a cinematic's last event, an exit), as the game's frame does; without
 it the move stays pending for later steps (`assert: {map_transition_requested: ...}`). `console: cinematic list`,
 `cinematic play <id>` and `cinematic skip` drive and check a cinematic (`mm9r_isleofashes_blv/cinematic_*.yml`).
@@ -233,7 +233,7 @@ whose overlays sit in its own test mount (`scene_overlays/mount/`, passed with `
 Run them with `tests/scenarios/scene_overlays/run.sh`, which passes the mount where a scenario needs it and runs the
 three save scenarios in order, in one user-data folder.
 
-For swimming (scene `water_volumes`, devdocs/INDOOR_OPEN_SKY.md "Swimming"): `assert: {water: {state, eye_under,
+For swimming (scene `water_volumes`, docs/INDOOR_OPEN_SKY.md "Swimming"): `assert: {water: {state, eye_under,
 breath_min, breath_max, drowning_ticks_min, drowning_ticks_max, foot_z_min, foot_z_max}}` checks the party's water
 state (`dry`, `wading`, `falling`, `bed`, `submerged`, `surface`, `surface_jump`), its breath (1 full, 1 with the eye
 out), the drowning ticks taken on this map and its feet's height; the swim keys are `movement_segment`'s `jump`,
@@ -254,7 +254,7 @@ actor's last line of that decision or event, so `event: target, latest: true` is
 trace lines and `ai_trace_dump: {actor_index | arena_monster, decisions_only, last}` prints them. Without an arena,
 `console: {line: "arena trace on"}` records every visible actor of the map (`summoner/aggro_*.yml`).
 
-For turn-based combat ([TURN_BASED_COMBAT_AUDIT.md](../../devdocs/TURN_BASED_COMBAT_AUDIT.md), `turn_based/`):
+For turn-based combat ([TURN_BASED_COMBAT_AUDIT.md](../../docs/TURN_BASED_COMBAT_AUDIT.md), `turn_based/`):
 `press_action: combat` toggles turn-based mode, `turn_based_turns: {count, max_seconds, game_speed}` plays turns through
 the input path (Pass whenever the party may; a turn counts when it reaches its movement phase; `game_speed` multiplies
 each 1/30 s frame as fast mode and the turn-based speed settings do), and `assert: {turn_based:
@@ -315,7 +315,7 @@ migrates the shared save slots in its `saves/`, a registry install or a restore 
 `settings.ini` (Quest markers, Immortal and the rest) is read. With it, the scenario file and the fixtures beside it
 are still found where the command named them (the game makes the scenario path absolute before it enters the user data
 folder), the development assets are the build's, and the settings are the defaults. The checks
-`devdocs/plans/modding_finish/scripts/mod_scenarios.sh` and `one_scenario.sh` give each run its own folder under their
+`docs/plans/modding_finish/scripts/mod_scenarios.sh` and `one_scenario.sh` give each run its own folder under their
 output folder:
 
 ```sh
@@ -327,7 +327,7 @@ A scenario's new game (`new_game_flow`) loads its first map as the New Game scre
 (`GameApplication::loadNewGameSessionMap`): its load events and a mod's `map_enter` observers see the cause
 `new_game`; a map move gives `travel` and a load `load` (`mods/content_lua.yml` counts each).
 The root key `mods:` (beside `id`, `world`, `mode`) gives it a mods folder, as the game reads one ([named and content
-mods](../../devdocs/NAMED_MODS.md)): `enabled.yml` and one folder per mod (`<id>/mod.yml`, format 1 or 2).
+mods](../../docs/NAMED_MODS.md)): `enabled.yml` and one folder per mod (`<id>/mod.yml`, format 1 or 2).
 
 - `mods: {fixture: <folder>}`: the folder, relative to the scenario file, is copied into a folder of the run
   (`openyamm_scenario_mods/<id>-<random>` in the temporary folder, removed when the run ends, however it ends), so a
@@ -376,7 +376,7 @@ What a mod adds is checked with ordinary steps; those the mod scenarios lean on:
   "<label>", text_contains}}`: the open dialogue, an action offered or not offered by its exact label (a topic shown
   only after a quest is taken).
 - `assert: {quest_marker: {npc | house, state: none | in_progress | ready, map_door, hand_ins: [{npc, qbit, state}]}}`:
-  the hand-in `?` of an NPC or a house's door ([quest markers](../../devdocs/QUEST_MARKERS.md); a mod's `hand_ins`
+  the hand-in `?` of an NPC or a house's door ([quest markers](../../docs/QUEST_MARKERS.md); a mod's `hand_ins`
   generate it), as the game draws it: read from the session's marker cache, which the frames refresh (since
   2026-12-20, review S5#10; let a frame run, `advance_runtime: {seconds: 0.1}`, after a topic changed it). A house's
   state is its door marker's; an NPC's is the marker over its placed actors and its records in the door markers.
@@ -448,7 +448,7 @@ ring's `item_effects` on the sheet and in ActualMight, saves with and without th
 off: the dependant refused) and `content_kill_credit.yml` (`kill_credits` on a mod's own map, once per kill). Run
 them each through `tools/heavy.sh 6` with a fresh user data folder: `./build/game/openyamm --user-data "$(mktemp -d)"
 --headless-run-scenario tests/scenarios/mods/<name>.yml --scenario-no-color`, or all of them with
-`devdocs/plans/modding_finish/scripts/mod_scenarios.sh`. `mods/content_journal_lines.yml` fails on purpose until a
+`docs/plans/modding_finish/scripts/mod_scenarios.sh`. `mods/content_journal_lines.yml` fails on purpose until a
 known bug is fixed (a mod's journal lines show before their QBit is set; its header says where).
 
 ## A party down fails a playthrough step (D-82, 2026-11-21)
@@ -463,7 +463,7 @@ scenarios, among them those that test a defeat, are not checked.
 ## Co-op scenarios (2026-11-19)
 
 `coop/` holds the scenarios for several players in one game with no network (slice D of
-`devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md`, "Two players as built"). They are not in the release list.
+`docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md`, "Two players as built"). They are not in the release list.
 The local player is player 0; the console adds the others.
 
 - `console: {line: "coop on"}` starts a session and `coop add [dx dy]` adds a player with a copy of the local party

@@ -51,7 +51,7 @@ option(
     "Link the desktop executable for low-overhead gprof histogram sampling without call-arc instrumentation."
     OFF
 )
-# File reader fuzz targets (tests/fuzz/README.md, devdocs/modding/SECURITY.md): a build tree of their own, every target
+# File reader fuzz targets (tests/fuzz/README.md, docs/modding/SECURITY.md): a build tree of their own, every target
 # compiled with AddressSanitizer. With clang they are libFuzzer targets; with another compiler each replays the files
 # and folders it is given.
 option(OPENYAMM_FUZZ "Build the file reader fuzz targets (tests/fuzz/) with AddressSanitizer." OFF)

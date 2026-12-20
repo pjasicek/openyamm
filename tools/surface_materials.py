@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cook the surface material maps of BLV and BModel face textures (devdocs/SURFACE_MATERIALS_PLAN.md).
+"""Cook the surface material maps of BLV and BModel face textures (docs/SURFACE_MATERIALS_PLAN.md).
 
 Authored per texture, beside the accepted 4x master in assets_source (written by level_generation/surface_materials/
 mat.py, never by hand):

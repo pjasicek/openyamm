@@ -75,7 +75,7 @@ PRESETS = {'waterfall': WATERFALL}
 # XD-17 as built (A5's L4, 2026-11-21): the east cliff is no sheer face but a 49-56 degree slope of triangulated rock
 # from the notch's crest point (7664, 2815, 1941) through the mid ring (7005, 2573, 906) to the cliff foot
 # (6272, 2304, 0), then grass to the pool (surface -40) about 140 further on. The fall is a cascade sliding down that
-# slope (normal clearance 26), the rock's profile measured from devdocs/xeen/briefs/xd17/L4/rooms.yml's floor points;
+# slope (normal clearance 26), the rock's profile measured from docs/xeen/briefs/xd17/L4/rooms.yml's floor points;
 # fit_xd17.py then moves the origin to the foot point and lifts every vertex that sits under the real rock.
 _SLOPE = [(-80, -3), (-30, -1), (0, 0), (100, -147), (200, -295), (300, -442), (400, -590), (500, -737), (600, -885),
           (702, -1035), (800, -1149), (900, -1265), (1000, -1381), (1100, -1497), (1200, -1613), (1300, -1729),

@@ -185,7 +185,7 @@ the crown of the First Tree, the Sun Rail's gantries and Midsummer's bridge. The
 | --- | --- | --- | --- | --- |
 | Painted panel | One flat face with a painting or a top-down picture of the deck | straight on only; flat from any slant; cannot be walked over | hours | Fallback for the Lock's window |
 | Deck miniature | One mesh per deck made by a script from the deck's own heights, with its landmarks and tree blobs and a top-down picture of the built map as its texture. Placed small (0.135 to 1:16) under glass or in a sky room | every angle the five set pieces use; parallax is real | about a week once: the script, two meshes, three proofs. Then each use is a placement | **Recommended, for all five** |
-| The deck again as an open-air BLV | Build each deck a second time as indoor terrain (`devdocs/INDOOR_OPEN_SKY.md`, "Terrain") | everywhere | each deck built twice; 68,096 units of terrain in a format that ends at 32,767 either way | No |
+| The deck again as an open-air BLV | Build each deck a second time as indoor terrain (`docs/INDOOR_OPEN_SKY.md`, "Terrain") | everywhere | each deck built twice; 68,096 units of terrain in a format that ends at 32,767 either way | No |
 | Draw a second map | New engine feature | everywhere | a rendering system | No |
 | Stand on the real map | Put the set piece on the deck itself | perfect | only possible where the viewer is on that deck | Free, and already there: the Arrival Terrace |
 
@@ -230,7 +230,7 @@ Per map in `outdoor.yml`. What exists and what does not:
 - **Weather that changes at the ending**: exists (`until_qbit` and `then` in `weather.yml`).
 - **Snow that settles, taller grass, a ground tint that changes at the ending**: do not exist. The baseline's
   turned year changes sky and weather only (CHANGES.md).
-- **Mist**: at most four layers a map and the six nearest volumes drawn (`devdocs/MIST.md`). Each deck uses one
+- **Mist**: at most four layers a map and the six nearest volumes drawn (`docs/MIST.md`). Each deck uses one
   layer and three to six volumes.
 
 ## Vegetation
@@ -243,7 +243,7 @@ Meshy makes no trees or hedges; none are asked of it.
   an impostor card as the last level of detail) and MM8's `conifer_build.py`. The Russetwood uses MM8's autumn
   maples as they are. Kore adds four skeletons (blossom, willow, cypress, poplar), two leaf atlases (blossom; the
   autumn one exists) and a giant mushroom. They go in Kore's own world package
-  (`devdocs/WORLD_DECORATION_CONTRIBUTIONS.md`).
+  (`docs/WORLD_DECORATION_CONTRIBUTIONS.md`).
 - **Hedges** are wall structures 256 thick and 384 tall with a leaf texture whose top edge is cut by alpha (outdoor
   faces cut texels at alpha 0.1 and below). Solid, cheap, and over the party's eye so the maze is a maze.
 - **Meadow, clover, reeds and grain** are plant cards (`level_generation/terrain/MEADOW.md`): families in a Kore
@@ -265,7 +265,7 @@ shipped map of its kind. Reference numbers are at 1600 by 900 on the project's t
 | Grass distances | near 3,072, far 16,384 (the system's own) | | `GRASS_LOD.md` |
 | Hedge faces | 2,400 | about 2,000 | |
 | Faces in one structure | 2,000 | the Combine | Studio's default budget is 1,000; Hesper's Hall of Sins has 1,368 |
-| Mist | one layer, six volumes in view | | `devdocs/MIST.md` (not yet measured on hardware) |
+| Mist | one layer, six volumes in view | | `docs/MIST.md` (not yet measured on hardware) |
 | View distance | 5 on both decks (K-37, amending K-36's 4) | P9 at 4: frame 498 to 769 us, vegetation at most 245; 5 estimated about +70 us at E | Vharakesh ships 1.4. A failing station takes the order below first, then that deck alone steps to 4, 3.4, then 2.4 |
 | Vegetation, GPU time | 1.2 ms a frame | to measure | trees 0.8 + meadow 0.2 + grain 0.2 |
 

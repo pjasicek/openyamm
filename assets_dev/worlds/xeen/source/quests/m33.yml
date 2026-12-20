@@ -1,4 +1,4 @@
-# M33 Castle Alamar (QUESTS M33 ◆; Act V). Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md.
+# M33 Castle Alamar (QUESTS M33 ◆; Act V). Owner: A3. Format: docs/xeen/formats/QUESTS_FORMAT.md.
 # Sheltem's castle in the Forbidden Zone (DD-17, A8: conveyor halls, energy fields, the element sundials, the true-name
 # gate on L2). Without Corak's Soul Box Sheltem feels the party at the door and throws it out (the map moves the party
 # back to D6 when the arrival hook refuses). L2's gate opens only while the four element sundials (Fire, Air, Earth and Water
@@ -17,7 +17,7 @@ maps: [D6, DD-17]
 level: 53
 block: 33
 after: [m32.done]
-source: "QUESTS M33; dark/aaze0050:5-21 (the sundials and the true-name gate); dark/aaze0037:4, :25; dark/aaze0086:15; aaze0049:6-10, aaze0051:0; D-61 (devdocs/xeen/mockups/act5_a8_decisions.md)"
+source: "QUESTS M33; dark/aaze0050:5-21 (the sundials and the true-name gate); dark/aaze0037:4, :25; dark/aaze0086:15; aaze0049:6-10, aaze0051:0; D-61 (docs/xeen/mockups/act5_a8_decisions.md)"
 
 qbits:
   inside: {id: 111660, note: "the party passed the castle door with Corak's box (the arrival hook)"}

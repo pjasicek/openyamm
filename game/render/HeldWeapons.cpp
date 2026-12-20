@@ -146,7 +146,7 @@ std::optional<Engine::ModelMatrix> heldWeaponMatrix(const Engine::ModelBounds &b
     else if (grip.mount == HeldWeaponMount::Gun)
     {
         // The muzzle out of the knuckles (+X), the handle down through the fist. Until 2026-11-14 the muzzle went to
-        // -X, which points it back at the eye (devdocs/solo_action/WEAPONS.md "Gun mount").
+        // -X, which points it back at the eye (docs/solo_action/WEAPONS.md "Gun mount").
         target[longAxis] = 0;
         sign[longAxis] = float(grip.head);
         target[edgeAxis] = 1;

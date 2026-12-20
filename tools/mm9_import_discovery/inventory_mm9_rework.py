@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Write the Phase 0 inventory of the MM9 rework (devdocs/mm9_rework/INVENTORY.md).
+Write the Phase 0 inventory of the MM9 rework (docs/mm9_rework/INVENTORY.md).
 
 Reads the original MM9 data (mm9/extracted), the generated MM9 world sidecars (assets_dev/worlds/mm9) and the
 MM6-MM8 scenes and tables for the balance baselines. Reporting only: it changes no game data.
@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MM9_SOURCE = ROOT / "mm9/extracted"
 MM9_WORLD = ROOT / "assets_dev/worlds/mm9"
 ENGINE_TABLES = ROOT / "assets_dev/engine/data_tables"
-DEFAULT_OUTPUT = ROOT / "devdocs/mm9_rework/INVENTORY.md"
+DEFAULT_OUTPUT = ROOT / "docs/mm9_rework/INVENTORY.md"
 
 SCALE = MM9_TO_OPENYAMM_COORDINATE_SCALE
 

@@ -1,4 +1,4 @@
-# A ring "of Arcane Magic" (special 74, devdocs/plans/summoner_implementation/FOLLOWUP_SCHOOL_ENCHANTS.md) under
+# A ring "of Arcane Magic" (special 74, docs/plans/summoner_implementation/FOLLOWUP_SCHOOL_ENCHANTS.md) under
 # Standard: half the trained Arcane Magic as a bonus (10 + 5), which the spells read: a Grandmaster Arcane Mark lasts
 # a game minute (60 s) a point, 600 s before the ring and 900 s with it.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_school_enchant.yml --scenario-no-color

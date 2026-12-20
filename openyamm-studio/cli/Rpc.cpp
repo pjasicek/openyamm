@@ -3382,7 +3382,7 @@ void viewRenderSketch(const YAML::Node &params, JsonWriter &writer)
     writer.field("png_base64", base64(png));
 }
 
-// --- mods (devdocs/map_studio/S6_PLAN.md item M) -------------------------------------------------------------------
+// --- mods (docs/map_studio/S6_PLAN.md item M) -------------------------------------------------------------------
 
 std::vector<std::filesystem::path> projectsOf(const YAML::Node &params)
 {

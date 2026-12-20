@@ -1,4 +1,4 @@
-# Xeen's Dimension Door entry (owner: A2; format devdocs/xeen/lanes/TABLES.md "Dimension Door", the engine file's
+# Xeen's Dimension Door entry (owner: A2; format docs/xeen/lanes/TABLES.md "Dimension Door", the engine file's
 # header). tools/xeen/gen_maps.py copies everything below the marker line to data_tables/dimension_doors.yml; A1 lists
 # that file in world.yml (`dimension_doors`). Art and rects: A4's level_generation/ui/xeen_dimension_door_20261120/.
 # --- generated content below ---

@@ -287,7 +287,7 @@ and attack event at 456 ms, and the monk's `castspell1` `CastSpell; DoFX 1 0` at
 These illustrate coordination between choreography and timed events. Our MM6–MM8 combat clock remains
 authoritative; importing those clips alone does not install the original event/controller behavior.
 
-The [head-follow investigation](../../re_mm8/mm9_vfx/HEAD_TRACKING.txt) verifies a separate bounded head controller:
+The [head-follow investigation](../../docs/reverse_engineering/mm9_vfx/HEAD_TRACKING.txt) verifies a separate bounded head controller:
 extra yaw clamped to approximately ±70 degrees, with a default 90 degrees/second approach rate. Model keys
 `HeadFollowPause` and `HeadFollowResume` give the authored action control. Dragon `Rattack2` and `Rattack3` pause
 at 0 ms and resume at 2,000 ms. These are examples of action gates, not instructions to copy those timings.

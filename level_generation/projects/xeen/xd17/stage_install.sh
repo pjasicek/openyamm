@@ -23,7 +23,7 @@ for f in sys.argv[2:]:
     if os.path.exists(p):
         os.remove(p)
 PY
-$OY install devdocs/xeen/briefs/xd17/L4 --root $S --build $X/build | tee $X/stage_install.log
+$OY install docs/xeen/briefs/xd17/L4 --root $S --build $X/build | tee $X/stage_install.log
 $OY audit xeen_xd17.blv --world xeen --assets $S --reach --solve --dressing > $X/audit_stage.txt 2>&1
 grep -E "^error" $X/audit_stage.txt && echo "audit errors"
 N=${N:-2} ASSETS=$PWD/$S bash $OYR/level_generation/projects/xeen/xd17/run_tests.sh | tee $X/stage_tests.log

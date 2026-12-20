@@ -12,7 +12,7 @@ class ItemTable;
 struct ItemDefinition;
 struct ItemRulesetFields;
 
-// MAW's combat rows of a character (itemStats, devdocs/maw/COMBAT_SPEC.md §3.1-3.3, §3.5): every weapon's damage
+// MAW's combat rows of a character (itemStats, docs/maw/COMBAT_SPEC.md §3.1-3.3, §3.5): every weapon's damage
 // grows by its skill's percent per point, Armsmaster and the class terms add to it, each skill point is worth at
 // least one damage; attack from the weapon skills, Armsmaster and Unarmed; armour class from the armour pieces, the
 // armour and Shield skills' percent of them, Staff, Sword and Spear by the weapon's attack, and Dodging; the armour

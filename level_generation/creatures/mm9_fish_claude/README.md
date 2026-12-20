@@ -34,7 +34,7 @@ of our own with MM9's alpha cut-outs, MM9's `swim` keys behind every role. Progr
 
 ## Swimming: the binding since 2026-11-04
 
-The engine swims since 2026-11-02 (`devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`). Row 9227's Fly cell is `S`
+The engine swims since 2026-11-02 (`docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md`). Row 9227's Fly cell is `S`
 (`generate_mm9_monster_tables.py` SWIMMER_SOURCES, `MonsterStatsEntry::swims`): a fish that starts in a scene water
 volume flies in it, bound to it; anywhere else it is a walker.
 

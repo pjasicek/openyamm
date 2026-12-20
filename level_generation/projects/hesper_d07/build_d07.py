@@ -52,7 +52,7 @@ report=build(PROJECT,'hes_d07.blv',{'BOSS_INDEX':str(boss),'CROWN_DOOR_BINDING':
              'COUPLING_BINDINGS':lua_points(semantic['couplings']),'LINE_LIGHT_BINDINGS':','.join(str(-i) for i,l in enumerate(metadata['lights']) if l['id'] in ('L6','L7')),
              'MINE_POSITION_BINDINGS':lua_points(semantic['gallery_mines']+semantic['core_mines']),
              'MINE_SPRITE_BINDINGS':mine_sprites},arrival='blast_door',chests=chests,actors=actors)
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_blv_file
 native=parse_blv_file(PROJECT/'runtime/hes_d07.blv')['payload']
 for index,pos in zip(arc_indices,semantic['arc_light_positions']):

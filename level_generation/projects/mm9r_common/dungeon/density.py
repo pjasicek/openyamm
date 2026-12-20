@@ -1,5 +1,5 @@
 """
-Pack growth (devdocs/mm9_rework/BALANCE_PLAN.md 3.6): the balance session's density targets
+Pack growth (docs/mm9_rework/BALANCE_PLAN.md 3.6): the balance session's density targets
 (tools/mm9_import_discovery/mm9_density_targets.yml, frozen with the members as DAT object names in
 ../density_anchors.json) as copies of each pack's own monsters next to them. Every converted map runs it after its
 actors, scene hook and Lua (build.py), on the compiled BLV:

@@ -6,7 +6,7 @@ Thronheim and Sturmford City's street lamps), `lantern2` (Thjorgard's) and `lant
 - **Why.** The user (Thjorgard City at night): only a flame flipbook in the lantern, no light, no glow. MM9 draws a
   CandleProp's flame as a large additive sprite (`sprites/Fire/TorchFlame*.spr`, `torchflame_additive*.dtx`) that
   glows round the lantern by day and night (the user's MM9 screenshot), with the CandleProp's own dynamic light under
-  it. The light: the converter's lamp lights (devdocs/INDOOR_OPEN_SKY.md "Static lights"). The glow: this halo.
+  it. The light: the converter's lamp lights (docs/INDOOR_OPEN_SKY.md "Static lights"). The glow: this halo.
 - **What.** `add_halos.py`: one more primitive per LOD mesh, a camera-facing square card centred on the model's flame
   cards (`Fire`), 1.6 flame-card heights in radius, kept inside the model's height (the engine scales a decoration by
   its height). The material is the MM8 lantern's `Halo` as it is (blended, unlit, additive, `openyamm_billboard`,

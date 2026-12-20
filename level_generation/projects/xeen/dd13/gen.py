@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DD-13 Ogre Forts: writes the L1-L4 project folders of devdocs/xeen/briefs/dd13 from the plan below.
+"""DD-13 Ogre Forts: writes the L1-L4 project folders of docs/xeen/briefs/dd13 from the plan below.
 
   gen.py            L4: rooms.yml, objects.yml, wiring.yml, project.yml, plan.yml, diagram.txt
   gen.py --levels   L1 (plan, project, diagram), L2 (the same), L3 (plan and the shell rooms.yml)
@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/dd13'
+BRIEF = R / 'docs/xeen/briefs/dd13'
 
 
 def S(t, w, h, **kw):
@@ -50,7 +50,7 @@ DAYLIGHT = S('xddaylt', 256, 128, fit=True)   # D-34 (3): D2's pass under the Da
 LEAF_L = S('gkp103a', 128, 256)
 LEAF_R = S('gkp103b', 128, 256)
 # The narrow single doors: MM6's small plank door (one leaf's picture), not one wing of the gates' pair (A1's door
-# check, devdocs/xeen/formats/DOORS.md: doors.half_wing).
+# check, docs/xeen/formats/DOORS.md: doors.half_wing).
 PLANK_DOOR = S('d2smldor', 128, 256)
 
 themes = [
@@ -437,7 +437,7 @@ def plan_doc(level):
         'diagram': {'file': 'diagram.txt'},
         'totals': {'rooms': len(PLAN_SPACES), 'sectors': len(PLAN_SPACES), 'monsters_about': 25, 'chests': 3,
                    'doors': 10, 'loops': 3, 'floor_area_munits2': 19},
-        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph devdocs/xeen/mockups/act3_graphs/dd13.graph.yml with D-25 (mockups/act3_a7_decisions.md: the party stays in the burning hall; the kennel's cats a row in the ogres' faction; a peace-then-burn playtest; the east gate by explicit coordinates). The two gateways are rooms of their own (the gates are two-leaf doors, the user's rule of 2026-11-20); the kennel's floor is the graph's ramp; the trapdoors are hinged plank leaves over pole ladders (merge point 22). 14 rooms.",
+        'notes': "Size S (MAPS: at most 15 sectors and 20 M units², 15-30 monsters, 0-3 chests, 3-8 doors). From the MU-6 graph docs/xeen/mockups/act3_graphs/dd13.graph.yml with D-25 (mockups/act3_a7_decisions.md: the party stays in the burning hall; the kennel's cats a row in the ogres' faction; a peace-then-burn playtest; the east gate by explicit coordinates). The two gateways are rooms of their own (the gates are two-leaf doors, the user's rule of 2026-11-20); the kennel's floor is the graph's ramp; the trapdoors are hinged plank leaves over pole ladders (merge point 22). 14 rooms.",
     }
     if level in ('L3', 'L4'):
         doc['sketch'] = {'file': 'rooms.yml', 'grid': 512}

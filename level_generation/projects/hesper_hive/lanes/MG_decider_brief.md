@@ -17,7 +17,7 @@ and may be wrong.
   - The intent is in DECISIONS.md H-95, H-96 and H-97, and in `lanes/KL.md`. The user's rule: every item about 20 %
     stronger than the strongest ordinary MM6-MM8 item of its class. The items drop only on Hesper. The MAW item
     strength is 1.25.
-- MAW: `devdocs/maw/ITEMS.md`, `ITEMS_DATA.md`, `CRAFTING.md` and `BALANCE_MODEL.md`. The code is in
+- MAW: `docs/maw/ITEMS.md`, `ITEMS_DATA.md`, `CRAFTING.md` and `BALANCE_MODEL.md`. The code is in
   `MawItemFormulas.cpp` (about lines 350-389), `MawItemRules.cpp` (strength at about 1686 and 1734) and
   `MawCraftingRules.cpp` (`upgradeBaseType`, about 903-929). The data is in
   `assets_dev/engine/rulesets/maw/data/items.yml`. Hesper's MAW bases are installed only in the Hesper root:

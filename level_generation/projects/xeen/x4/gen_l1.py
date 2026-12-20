@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """X4 Burlock Savannah: the L1 brief (MU-3 plan) for gate G1 (A5, 2026-11-20).
 
-    gen_l1.py      writes devdocs/xeen/briefs/x4/L1/{project,plan,sketch}.yml
+    gen_l1.py      writes docs/xeen/briefs/x4/L1/{project,plan,sketch}.yml
 
 Then `oymap fmt` and `oymap validate --assets assets_dev` (run.sh does all three and the drawings). Later passes edit
 this script, not the YAML. Cells are [x, y] on the 128-cell grid (512 units), x east, y south.
@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / 'devdocs/xeen/briefs/x4/L1'
+OUT = ROOT / 'docs/xeen/briefs/x4/L1'
 
 # ---------------------------------------------------------------- the edges and crossings
 SOUTH_X3_X = 36      # the Asp road to X3 Lifeforce Lagoon (west half of the south edge)

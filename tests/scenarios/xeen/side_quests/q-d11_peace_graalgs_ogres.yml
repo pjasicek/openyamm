@@ -5,7 +5,7 @@
 # Alamar. Back west off D2's edge to Castleview Vale; Kramer: Ogres (done: 4,000 XP each, 1,500 gold), again; no
 # Bounty with the forts standing. The burning route (and the Bounty Hunter promotion) is q-d11_forts_graalgs_ogres.yml.
 # Outdoors and in towns the party is placed (PLAYBOOK §2); the map edges are walked into. Routes:
-# devdocs/xeen/briefs/d1/L4/playtest.yml (Kramer), d2/L4/playtest.yml (Graalg), the chain's segment 43.
+# docs/xeen/briefs/d1/L4/playtest.yml (Kramer), d2/L4/playtest.yml (Graalg), the chain's segment 43.
 # Quest logic: source/quests/q-d11.yml. Prep: prep/q-d11.md.
 #   python3 tests/scenarios/xeen/side_quests/run.py q-d11_peace
 id: xeen.side_quests.q-d11.peace

@@ -6,7 +6,7 @@ tags: [rulesets, maw, solo, save]
 steps:
   - note:
       text: >-
-        The solo archetypes (devdocs/solo_action/ARCHETYPES_BUILD.md; user, 2026-11-18): one of Arms, Archery and
+        The solo archetypes (docs/solo_action/ARCHETYPES_BUILD.md; user, 2026-11-18): one of Arms, Archery and
         Arcana a character. `talent learn` learns as the Talents page does (points, masteries, the lock) and answers
         "refused: ..." when it may not. The Any tree never chooses a path; a reset is free and frees the choice. Only
         an Arms character has the rage bar, and the bar is kept by a save.

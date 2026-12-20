@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory(prefix='brackenford-build-') as directory:
     shutil.copy2(temp/'lg01.odm',OUTPUT/'maps/lg01.odm')
 shutil.copy2(SOURCE/'lg01.scene.yml',OUTPUT/'maps/lg01.scene.yml')
 
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_odm_file
 native = parse_odm_file(OUTPUT/'maps/lg01.odm')['payload']
 terrain = json.loads((SOURCE/'lg01.terrain.yml').read_text())

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-19 Wizard Quarter's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd19/<level>.
+"""Writes DD-19 Wizard Quarter's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd19/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act4_graphs/dd19.graph.yml with decider D-42,
+L1: plan.yml (the graph docs/xeen/mockups/act4_graphs/dd19.graph.yml with decider D-42,
 mockups/act4_a8_decisions.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml, wiring.yml and atmosphere.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd19'
+BR = R / 'docs/xeen/briefs/dd19'
 
 
 class D(yaml.SafeDumper):
@@ -60,7 +60,7 @@ NOTES_PROJECT = (
     "(Astra; A3's hooks q-d14.xenoc, q-d14.morgana, q-d14.orange_potion, q-d14.purple_potion, q-d14.blastem; "
     "q-d14.quarter_gate is D3's), Promo Spy. Size M (MAPS.md section 0, D-42): 20-45 sectors, 30-90 M units squared, "
     "levels 32-55, Xenoc 60, Morgana 60, party 38-41, treasure 4 (hoard 5), music 34. Graph "
-    "devdocs/xeen/mockups/act4_graphs/dd19.graph.yml with decider D-42 (mockups/act4_a8_decisions.md, which wins): "
+    "docs/xeen/mockups/act4_graphs/dd19.graph.yml with decider D-42 (mockups/act4_a8_decisions.md, which wins): "
     "Morgana 60; casters with Carnage Hands and four Iron Golems in the vault, no fighting among the families; the "
     "court under open sky (xeen_darkside_fading); Blastem (NPC 5248) a talking actor in the Common, 'The lesson' "
     "swaps him for Sorcerer 11191, hostile; the ward fed by two lamps that names them; the font refills spell points, "
@@ -287,7 +287,7 @@ def plan(level):
             {'kind': 'boss death hook', 'count': 2},
         ],
         'totals': {'chests': 6, 'doors': 13, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act4_graphs/dd19.graph.yml; D-42 (mockups/act4_a8_decisions.md) wins where they differ: Morgana 60; the two-lamp ward names its lamps; Blastem a talking actor. Changes from the graph (A8 L2): the stair heads (mirage_landing, hq_landing) and the quarters stair's foot (stair_foot) are the two-storey stair rooms' own heads and feet; the Mirage stair's way down is through the potion alcoves' own stair (entered at their head); the arcade under the bridge is its own room (the bridge crosses the court's north end); the sorceresses' quarters open off the undercroft. All 50 monsters placed.",
+        'notes': "Graph: docs/xeen/mockups/act4_graphs/dd19.graph.yml; D-42 (mockups/act4_a8_decisions.md) wins where they differ: Morgana 60; the two-lamp ward names its lamps; Blastem a talking actor. Changes from the graph (A8 L2): the stair heads (mirage_landing, hq_landing) and the quarters stair's foot (stair_foot) are the two-storey stair rooms' own heads and feet; the Mirage stair's way down is through the potion alcoves' own stair (entered at their head); the arcade under the bridge is its own room (the bridge crosses the court's north end); the sorceresses' quarters open off the undercroft. All 50 monsters placed.",
     }
 
 

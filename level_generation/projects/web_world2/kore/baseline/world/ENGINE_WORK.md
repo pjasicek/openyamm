@@ -167,7 +167,7 @@ Five set pieces look onto a deck from another map (outdoor.md, "The look down").
   Precedent for a huge blended decoration outdoors: Hesper's Crown Shield, a dome 25,600 across
   (`hesper_hive/maps/vharakesh/sketch.yml:5186`). Hesper never used a translucent structure.
 - Indoors: a view room of sky surfaces holding the miniature as a decoration. A window is a translucent surface
-  set in an opening: it stays solid and the room behind it is drawn (`devdocs/INDOOR_TRANSLUCENT_FACES.md`).
+  set in an opening: it stays solid and the room behind it is drawn (`docs/INDOOR_TRANSLUCENT_FACES.md`).
   Decks over a view (D06's crown, D13's gantries) are floating platforms inside the view room, some of them
   translucent.
 
@@ -214,7 +214,7 @@ this.
 ## W-6 Studio: movers that keep turning
 
 The engine turns movers about any axis, lets them spin without end and gives them `bodies: ignore`, `hold`,
-`reverse` or `push` (`devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md`). Studio writes only a turn by degrees with
+`reverse` or `push` (`docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md`). Studio writes only a turn by degrees with
 easing, and refuses anything riding a turning mover (`openyamm-studio/core/IndoorBuild.cpp:940`). Expose `spin`
 and `bodies` on `movers[].turn`. S. Used by D03's impellers and D14's orrery (look only), D08's sweep and D12's
 drum (which push). Movers deal no damage in either case: the hurt is map Lua.

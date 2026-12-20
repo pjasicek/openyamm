@@ -1,5 +1,5 @@
-# What drinking or applying each potion does under MAW (devdocs/maw/CLASSES_SPELLS_SPEC.md §7.4, drafted in
-# devdocs/maw/data/potion_effects.yml with MAW's sources). Replaces engine/data_tables/potion_effects.yml, whose header
+# What drinking or applying each potion does under MAW (docs/maw/CLASSES_SPELLS_SPEC.md §7.4, drafted in
+# docs/maw/data/potion_effects.yml with MAW's sources). Replaces engine/data_tables/potion_effects.yml, whose header
 # documents the format; MAW adds:
 #
 # rules:

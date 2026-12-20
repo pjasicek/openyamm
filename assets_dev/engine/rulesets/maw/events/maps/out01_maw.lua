@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- The pirate and lizardman war (event 463, every ten minutes until the Pirate Leader falls): each wiped group comes
 -- back. Road to Insanity and Beyond Madness stop the war once the pirates have come back 25 times

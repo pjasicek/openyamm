@@ -3,7 +3,7 @@ title: "Temple of Tsantsa: Queen Cobras pass the 128-wide passages and a cobra p
 world: mm6
 mode: faithful
 tags: [mm6, monsters, pathing]
-# devdocs/ACTOR_PURSUIT_AND_REACH.md: "Wide monsters in narrow passages" and "Route plans for a whole pack".
+# docs/ACTOR_PURSUIT_AND_REACH.md: "Wide monsters in narrow passages" and "Route plans for a whole pack".
 # The map's own monsters are slain first: their random counts would make the crowding, not the pathing, the test.
 steps:
   - new_game_flow: {start_map: oute3.odm}

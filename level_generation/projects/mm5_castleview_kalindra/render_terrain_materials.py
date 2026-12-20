@@ -28,7 +28,7 @@ def object_for(name, data):
 
 native = None
 if globals().get('REVIEW_NATIVE', False):
-    sys.path.insert(0, str(ROOT/'util'))
+    sys.path.insert(0, str(ROOT/'tools/mm_export'))
     from map_export import parse_odm_file
     native_path = PROJECT/'implementation/runtime/worlds/mm5/maps/mm5_sw.odm'
     native_digest = hashlib.sha256(native_path.read_bytes()).hexdigest()

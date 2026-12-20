@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes DD-20 Lakeside Coven and Sewer's project folders: `gen.py L1 L2 L3 L4` writes devdocs/xeen/briefs/dd20/<level>.
+"""Writes DD-20 Lakeside Coven and Sewer's project folders: `gen.py L1 L2 L3 L4` writes docs/xeen/briefs/dd20/<level>.
 
-L1: plan.yml (the graph devdocs/xeen/mockups/act4_graphs/dd20.graph.yml with decider D-42,
+L1: plan.yml (the graph docs/xeen/mockups/act4_graphs/dd20.graph.yml with decider D-42,
 mockups/act4_a8_decisions.md, which wins), project.yml, diagram.txt. L2 adds positions, L3 rooms.yml, L4
 objects.yml and wiring.yml (dress.py).
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/dd20'
+BR = R / 'docs/xeen/briefs/dd20'
 
 
 class D(yaml.SafeDumper):
@@ -59,7 +59,7 @@ NOTES_PROJECT = (
     "witch_chest, camilla, aretha, isabella, rhett, cauldron_personality, cauldron_endurance, cauldron_speed; the "
     "Warlock promotion) and Q-D20's Golden Dragon (q-d20.dragon). Size M (MAPS.md section 0, D-42): 20-45 sectors, "
     "30-90 M units squared, 45 monsters at levels 25-45, the Head Witch 45, party 35-39, treasure 4 (hoard 5), music "
-    "28. Graph devdocs/xeen/mockups/act4_graphs/dd20.graph.yml with decider D-42 (mockups/act4_a8_decisions.md, which "
+    "28. Graph docs/xeen/mockups/act4_graphs/dd20.graph.yml with decider D-42 (mockups/act4_a8_decisions.md, which "
     "wins): the Guild's back cellar door (entrance:d4_guild), the trapdoor (entrance:d4_trapdoor, one way) and the "
     "jetty shaft (entrance:d4_shaft); the Head Witch 11173 with her own skin, her group of three; the prisoners "
     "11906-11909 named peaceful rows, hidden by their freed bits; the three brewery cauldrons +2 once per character "
@@ -304,7 +304,7 @@ def plan(level):
             {'kind': 'hidden group shown on a step', 'count': 1}, {'kind': 'factions turned by quest bits', 'count': 1},
         ],
         'totals': {'chests': 5, 'doors': 9, 'rooms': len(SP), 'spawn_points': 0},
-        'notes': "Graph: devdocs/xeen/mockups/act4_graphs/dd20.graph.yml; D-42 (mockups/act4_a8_decisions.md) wins where they differ: 45 monsters; the Head Witch 11173 at 45 with her own skin; the prisoners 11906-11909 named peaceful rows; the Guild by the back cellar hatch; the three cauldrons +2 once per character; the ambush of five; Joseph left out. Levels at 0 (the coven), -256 (the cells) and -512 (the sewer); the cistern lies under the coven store (its hatch). All 45 monsters placed.",
+        'notes': "Graph: docs/xeen/mockups/act4_graphs/dd20.graph.yml; D-42 (mockups/act4_a8_decisions.md) wins where they differ: 45 monsters; the Head Witch 11173 at 45 with her own skin; the prisoners 11906-11909 named peaceful rows; the Guild by the back cellar hatch; the three cauldrons +2 once per character; the ambush of five; Joseph left out. Levels at 0 (the coven), -256 (the cells) and -512 (the sewer); the cistern lies under the coven store (its hatch). All 45 monsters placed.",
     }
 
 

@@ -39,7 +39,7 @@ folds, hair, both sides; identical), `review/sheet_face_c_tex.png` (face pixel-i
 
 ## Superseded: s82 (rolled back, UV chart escapes)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster,
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 monster,
 relaxed keep set), ledger row 36 of "MM9 reduction" in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease
 `mm9reduce:wingedmutant` (wingedmutant-reduce-20261104). No-retexture branch of [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md)
 on the installed `assets_source/worlds/mm9/models/mm9_wingedmutant.glb` (sha256 441ffa7890ae, = `../mm9_wingedmutant_claude/export/`),

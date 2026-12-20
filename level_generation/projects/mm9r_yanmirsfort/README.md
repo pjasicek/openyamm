@@ -113,7 +113,7 @@ the outside; found the relay triggers below).
 
 ## Cinematics
 
-`yanmir_death` (`cutscene.py`, the shared `../mm9r_common/cutscenes.py`; devdocs/mm9_rework/MM9_CUTSCENES.md):
+`yanmir_death` (`cutscene.py`, the shared `../mm9r_common/cutscenes.py`; docs/mm9_rework/MM9_CUTSCENES.md):
 YanmirBase.scr :OnTimeToDie and Yanmir_Camera.scr. TriggerYanmirTrap (six supports broken, Yanmir in it) runs
 `trapFires`, which starts the cinematic, unless the party stands on one of the six AIRails tagged UserData 555
 (AITrk95-98, 233-234: the trap hall, its side room and basement, :DoCamera): then no camera, the same steps run on the
@@ -224,7 +224,7 @@ by the audit's floor rules.
   animated Water115 bitmap at 0.85. Sheets: `review/liquid/before_after_p1-3.jpg`.
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): the west cave's pool is see-through (`BlueWater0`: 0.7 x Water115.spr 0.42 =
+  docs/INDOOR_TRANSLUCENT_FACES.md)): the west cave's pool is see-through (`BlueWater0`: 0.7 x Water115.spr 0.42 =
   0.29, `lqw115o29`, 36 faces); the gate sheets are unchanged (MM9: Alpha 1 x 0.42, not the 0.85 `PORTAL_OPACITY`).
   Sheets `review/liquid/see_through_p*.jpg`.
 - **Brightness** follows MM9's lightmaps at x1 (below); MM9's dynamic `Fire` flicker (here only dust objects) is not
@@ -252,7 +252,7 @@ by the audit's floor rules.
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `bake.py` (the shared `../mm9r_common/dungeon/lighting.py` plus four bake-only fills in the basement corridor) with
 `tools/lighting/baked_indoors/profiles/mm9_yanmirsfort.yml`: **128 samples**, 3 bounces, **direct 2.6, bounce 1.5,
@@ -299,7 +299,7 @@ full, ours clip at x1 in blue first), the basement corridor (0.56, after the fou
 north quarters (1.40), the east cave and children's room (1.25), the basement (1.22), the treasury (0.81), the near cage
 hall (0.88), the east barracks (0.87), the great hall and entrance (1.12-1.16). Our hue stays a little less blue than
 MM9's in the halls (B/R 1.9-2.2 against 2.2-2.9) and bluer in the caves. No real MM9 screenshot of this map exists in
-`devdocs/mm9_rework/overnight/real_mm9/`. Profiles of the steps: `work/profile_v1.yml` (first, neutral),
+`docs/mm9_rework/overnight/real_mm9/`. Profiles of the steps: `work/profile_v1.yml` (first, neutral),
 `profile_v2.yml`/`profile_v3.yml` (texture lights x1, x2), `profile_final.yml`.
 
 **No pitch-black rooms** (AGENT_BRIEF, MM9's player light): the darkest final view is r20_a at luma 20.7 (a curtained

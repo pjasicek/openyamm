@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Texture classes for the studio's texture checks (devdocs/xeen/formats/DOORS.md, TEXTURE_FIT.md): what each face
+"""Texture classes for the studio's texture checks (docs/xeen/formats/DOORS.md, TEXTURE_FIT.md): what each face
 texture of the shipped MM6-MM8 maps and the Xeen maps is, by measurement, name and the hand-written overrides.
 
   tools/xeen/texture_classes.py [--root assets_dev] [--oymap <oymap>] [--out <file>] [--report <file>]
@@ -55,7 +55,7 @@ import yaml
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "util"))
+sys.path.insert(0, str(ROOT / "tools/mm_export"))
 import map_export  # noqa: E402
 
 NATIVE = ROOT / "assets_source" / "textures" / "native_mm6_mm8"
@@ -63,7 +63,7 @@ MATERIALS = ROOT / "tools" / "cook" / "surface_materials.yml"
 OVERRIDES = Path(__file__).resolve().parent / "texture_classes_overrides.yml"
 WORLDS = ("mm6", "mm7", "mm8")
 
-# The measured limits (calibrated on the shipped maps: devdocs/xeen/formats/TEXTURE_FIT.md).
+# The measured limits (calibrated on the shipped maps: docs/xeen/formats/TEXTURE_FIT.md).
 SEAMLESS = 3.0      # seam ratio at or under this: the edges meet (90 % of the textures the originals repeat across)
 TRIM_SEAM = 5.0     # a band or strip: its other edges this far from meeting (the originals repeat 4-6 % past it)
 SHIPPED_REPEAT = 1.6  # the originals lay it this many times across (down) a surface: it repeats that way
@@ -367,7 +367,7 @@ def main():
     header = ("# Written by tools/xeen/texture_classes.py (do not edit; overrides go in "
               "tools/xeen/texture_classes_overrides.yml).\n"
               "# Each face texture's class, door role, mirror likeness, border colour and material, as "
-              "devdocs/xeen/formats/TEXTURE_FIT.md says.\n")
+              "docs/xeen/formats/TEXTURE_FIT.md says.\n")
 
     def dump(selected):
         lines = [header, "textures:\n"]

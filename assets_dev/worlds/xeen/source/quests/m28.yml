@@ -1,4 +1,4 @@
-# M28 The Great Pyramid (QUESTS M28; Act V). Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md.
+# M28 The Great Pyramid (QUESTS M28; Act V). Owner: A3. Format: docs/xeen/formats/QUESTS_FORMAT.md.
 # DD-15 on D5 (A8, phase 5): four floors up to the Dragon Pharaoh. L1 torch levers and a number lock, L2 the registry
 # lock ("NCC-1701", said plainly on the plaque beside it), L3 a teleport maze, L4 the Pharaoh. He takes his orb back and
 # explains: Alamar is Sheltem, a guardian gone rogue, who would steer Xeen away from its sun; he cools the lava round
@@ -15,7 +15,7 @@ maps: [D5, DD-15, D6]
 level: 45
 block: 28
 after: [m27.done]
-source: "QUESTS M28; dark research 1 (step 16), the manual's Pharaoh log; MAPS DD-15 (the Prime Directive book); dark/aaze0083:6-39, aaze0086:0-31; D-61 (devdocs/xeen/mockups/act5_a8_decisions.md)"
+source: "QUESTS M28; dark research 1 (step 16), the manual's Pharaoh log; MAPS DD-15 (the Prime Directive book); dark/aaze0083:6-39, aaze0086:0-31; D-61 (docs/xeen/mockups/act5_a8_decisions.md)"
 
 qbits:
   started: {id: 111560, journal: "The Dragon Pharaoh waits for his orb at the top of the Great Pyramid, in the Desert of Doom.",

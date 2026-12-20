@@ -30,12 +30,12 @@ RULES = [
      r'table_g\.yml|trailer\.txt)$', X, 'root scratch file (log, notes, posts, pid, image, settings copy, lock)'),
     (r'^CLAUDE\.md$', X, 'root CLAUDE.md: never tracked in any commit of the history (local Claude instructions)'),
     (r'^settings\.ini$', X, "the user's local settings"),
-    (r'^re_mm8/re_mm8\.zip$', X, 'local archive of the reverse-engineering folder'),
+    (r'^docs/reverse_engineering/re_mm8\.zip$', X, 'local archive of the reverse-engineering folder'),
     (r'(^|/)\.build_world\.lock$|(^|/)queue1\.pid$', X, 'lock / pid file'),
     (r'^assets_dev/worlds/hesper/\.package_files$', X, "build.py's package list (H-111: never committed)"),
     (r'^level_generation/creatures/lod_repair_claude/scripts/test_emissive_transfer\.py$', X,
      'test_emissive_transfer.py: no lane names it (the orchestrator: leave out)'),
-    (r'^devdocs/xeen/run\.sh$', X, 'a lane\'s run helper with hard-coded output/ paths (scratch)'),
+    (r'^docs/xeen/run\.sh$', X, 'a lane\'s run helper with hard-coded output/ paths (scratch)'),
     (r'^level_generation/projects/hesper_hive/lanes/R36/', X, "this lane's own records (written after the trees)"),
     (r'^level_generation/projects/hesper_hive/lanes/HR/commits/(paths/|split\.json$)', X,
      "lane HR's generated path lists and split.json (HR committed only its MANIFEST, ATTRIBUTION, CHECKS and tools)"),
@@ -43,11 +43,11 @@ RULES = [
      'link to tools/net_spike/README.md'),
 
     # ---- MM9 Training Hall
-    (r'^(assets_dev/worlds/mm9/maps/traininghall\.(lighting|scene\.yml)|devdocs/agents/MM9_GENERATED_MAP_FILES\.md|'
+    (r'^(assets_dev/worlds/mm9/maps/traininghall\.(lighting|scene\.yml)|docs/agents/MM9_GENERATED_MAP_FILES\.md|'
      r'level_generation/projects/mm9r_common/dungeon/movers\.py|level_generation/projects/mm9r_traininghall/overrides\.yml|'
      r'tests/scenarios/mm9/traininghall_pushers_push\.yml)$', 'commit:mm9-hall', 'MM9 Training Hall pushers'),
     # ---- MAW MM9 artifact weapons
-    (r'^(assets_dev/engine/rulesets/maw/worlds/mm9/(balance|item_bases)\.yml|devdocs/maw/MM9_BALANCE_DESIGN\.md|'
+    (r'^(assets_dev/engine/rulesets/maw/worlds/mm9/(balance|item_bases)\.yml|docs/maw/MM9_BALANCE_DESIGN\.md|'
      r'tests/scenarios/mm9/maw_artifact_weapons\.yml|tools/maw/mm9_balance\.py)$', 'commit:maw-mm9',
      "MAW: MM9's artifact, relic and set weapons"),
     # ---- MM6
@@ -58,12 +58,12 @@ RULES = [
      r'xeen/(fixture_corner_dd12_sconce|fixture_corner_xd12_torch|outdoor_actor_d2_mushrooms|outdoor_hidden_face_not_used|'
      r'dd06_spirit_lash_reach|dd25_save_free_in_town))\.yml$', 'commit:engine',
      'scenario of an engine fix (D-208, D-209, F82, DD-06, DD-25)'),
-    (r'^devdocs/maw/DEVIATIONS\.md$', 'commit:engine', 'MAW deviations 206, 207'),
-    (r'^(devdocs/maw/XEEN_SUPPORT\.md|tests/scenarios/xeen/maw_shaman_leafpoint\.yml)$', 'commit:xeen-world',
+    (r'^docs/maw/DEVIATIONS\.md$', 'commit:engine', 'MAW deviations 206, 207'),
+    (r'^(docs/maw/XEEN_SUPPORT\.md|tests/scenarios/xeen/maw_shaman_leafpoint\.yml)$', 'commit:xeen-world',
      'MAW in Xeen: Leafpoint (xeen_common.lua)'),
     # ---- co-op
-    (r'^(game/coop/|tests/Coop|tests/scenarios/coop/|tools/coop_local/|devdocs/plans/MULTIPLAYER_|AGENTS\.md$|'
-     r'tests/scenarios/README\.md$|devdocs/INDOOR_DESTRUCTIBLES\.md$|tests/IndoorMovingFloorRuntimeTests\.cpp$)',
+    (r'^(game/coop/|tests/Coop|tests/scenarios/coop/|tools/coop_local/|docs/plans/MULTIPLAYER_|AGENTS\.md$|'
+     r'tests/scenarios/README\.md$|docs/INDOOR_DESTRUCTIBLES\.md$|tests/IndoorMovingFloorRuntimeTests\.cpp$)',
      'commit:coop', 'co-op'),
     # ---- voice lines (engine)
     (r'^(game/gameplay/VoiceLineQueue\.(h|cpp)|tests/VoiceLineQueueTests\.cpp|tools/l10n\.py)$', 'commit:voice',
@@ -82,7 +82,7 @@ RULES = [
     (r'^tools/xeen/', 'commit:xeen-tools', 'Xeen tools and checks'),
     (r'^level_generation/(projects/xeen|creatures/xeen_tiers_claude|decorations/xeen_mermaid_claude)/', 'commit:xeen-tools',
      'Xeen project sources'),
-    (r'^devdocs/xeen/', 'commit:xeen-docs', 'Xeen records: briefs, lanes, reviews, decisions'),
+    (r'^docs/xeen/', 'commit:xeen-docs', 'Xeen records: briefs, lanes, reviews, decisions'),
     # ---- Hesper
     (r'^assets_dev/worlds/hesper/', 'commit:hesper-world', 'Hesper world package'),
     (r'^level_generation/(projects/hesper_hive|sounds/hh_[a-z0-9_]+)/', 'commit:hesper-project', 'Hesper project'),

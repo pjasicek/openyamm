@@ -18,7 +18,7 @@
 #include <string>
 #include <vector>
 
-// A content mod's cooked textures (tools/cook_mod.py; devdocs/modding/TEXTURES_AND_PROPS.md "Cooking"): the desktop
+// A content mod's cooked textures (tools/cook_mod.py; docs/modding/TEXTURES_AND_PROPS.md "Cooking"): the desktop
 // profile in its assets/, the Android profile as the overlay cooked/android/assets/, which only Android reads.
 namespace
 {

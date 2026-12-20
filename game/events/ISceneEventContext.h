@@ -389,7 +389,7 @@ public:
     }
 
     // evt.DamageDestructible, evt.DestroyDestructible and evt.SetDestructibleDamage: a scene destructible by its id
-    // (devdocs/INDOOR_DESTRUCTIBLES.md; an outdoor map's by its source object index). False for no such
+    // (docs/INDOOR_DESTRUCTIBLES.md; an outdoor map's by its source object index). False for no such
     // destructible or nothing changed.
     virtual bool damageDestructible(uint32_t id, int damage)
     {

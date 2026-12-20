@@ -366,7 +366,7 @@ void main()
     }
     else if (!emissionGlow && u_modelMaterial[1].z < 0.5 && u_modelLighting[1].w > 1.5)
     {
-        // MM9's fixed-function model lighting (indoor scene model_lighting, devdocs/INDOOR_MODEL_LIGHTING.md): the
+        // MM9's fixed-function model lighting (indoor scene model_lighting, docs/INDOOR_MODEL_LIGHTING.md): the
         // display texel times min(1, light), light = the ambient (MM9's ambient and ModelAdd in the placement or
         // instance light) + every grid light over the fragment (no room test: MM9 has no occlusion) at
         // u_modelLighting[0].w of its strength, with MM9's 1 - d^2/r^2 and N.L on the mesh normal. No key light,

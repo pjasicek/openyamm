@@ -590,7 +590,7 @@ def actor_findings(level):
 def load(blv_path):
     """A built map as a Level: its BLV faces, its scene's doors (as movers), party start and actors, and the sector
     names from its project's semantic record."""
-    sys.path.insert(0, str(ROOT / 'util'))
+    sys.path.insert(0, str(ROOT / 'tools/mm_export'))
     from map_export import parse_blv_file
     payload = parse_blv_file(Path(blv_path))['payload']
     scene = json.loads(Path(blv_path).with_suffix('.scene.yml').read_text())

@@ -28,7 +28,7 @@
 #include <string>
 #include <vector>
 
-// The class bars (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): the Barbarian's rage and the Jarl's
+// The class bars (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): the Barbarian's rage and the Jarl's
 // Runic Power in place of spell points, read from the advanced_classes layer's class_resources.yml.
 namespace
 {

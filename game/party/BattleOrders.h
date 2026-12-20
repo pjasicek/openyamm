@@ -10,7 +10,7 @@
 
 namespace OpenYAMM::Game
 {
-// Battle orders (devdocs/BATTLE_ORDERS.md): what a member's Attack does. The orders are tried top to bottom and the
+// Battle orders (docs/BATTLE_ORDERS.md): what a member's Attack does. The orders are tried top to bottom and the
 // first whose conditions all hold and that can be carried out now is done; when none can, the fallback. Set in the
 // Battle Orders window (the spellbook's button, the Battle Orders key); the same in every ruleset.
 // A member's upkeep list (Character::upkeepOrders) is made of the same orders, spells and potions: the Upkeep key casts
@@ -22,7 +22,7 @@ enum class BattleOrderKind : uint8_t
     Melee,
     // The ranged weapon (bow, crossbow, wand, blaster; a dragon's breath); only with one.
     Shoot,
-    // A solo run's active talent (MAW solo, devdocs/solo_action/TALENTS.md); only when learned and off cooldown, and
+    // A solo run's active talent (MAW solo, docs/solo_action/TALENTS.md); only when learned and off cooldown, and
     // not in turn-based combat.
     Talent,
     // Upkeep only: a potion the member drinks while one of its timed effects is gone or running out

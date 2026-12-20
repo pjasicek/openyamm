@@ -155,8 +155,8 @@ for (const method of ['session.configure', 'run', 'commands', 'ping', 'no.such']
 }
 
 const callsBefore = coreCalls;
-const outside = path.join(repo, 'devdocs/map_studio/briefs/mm6_cd2/L4'); // a real project, outside this test's roots
-for (const key of ['devdocs/map_studio/briefs/mm6_cd2/L4', outside, `${example}/../goblinwatch_vault`, '../../etc',
+const outside = path.join(repo, 'docs/map_studio/briefs/mm6_cd2/L4'); // a real project, outside this test's roots
+for (const key of ['docs/map_studio/briefs/mm6_cd2/L4', outside, `${example}/../goblinwatch_vault`, '../../etc',
   `${example}/`, 'openyamm-studio/examples', 'root0/../../..', '']) {
   const answer = await ask('project.open', { project: key });
   assert.equal(answer.error?.code, -32000, key);
@@ -179,7 +179,7 @@ assert.equal(listed[0].kind, 'indoor');
 const roots = (await ask('host.projects', {})).result.roots;
 assert.deepEqual(roots, ['openyamm-studio/examples', 'root1']);
 const callsBeforeNew = coreCalls;
-for (const key of ['root1/../escape', 'root1/Bad Name', 'root1', example, '/tmp/crypt', 'root7/crypt', 'devdocs/crypt']) {
+for (const key of ['root1/../escape', 'root1/Bad Name', 'root1', example, '/tmp/crypt', 'root7/crypt', 'docs/crypt']) {
   const answer = await ask('project.new', { project: key, id: 'crypt01', name: 'Crypt' });
   assert.equal(answer.error?.data?.kind, 'not_a_project', key);
 }

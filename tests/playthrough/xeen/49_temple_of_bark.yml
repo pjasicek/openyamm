@@ -6,7 +6,7 @@
 # freed), his hoard, the Chapel of Ascension (the Book, the dials west 1, north 2, east 3, the lever, the Crystal Water:
 # Disciple of Bark), the vault; back down the same way and out by the trunk door. Sharla: Sheewana (Q-D10 done, two
 # Energy Disks, 1,000 gold, the Hunter becomes a Ranger Lord).
-# Routes: devdocs/xeen/briefs/dd09/L4/playtest.yml, playtest_exit.yml; d2/L4/playtest.yml (Sharla's door, the tree).
+# Routes: docs/xeen/briefs/dd09/L4/playtest.yml, playtest_exit.yml; d2/L4/playtest.yml (Sharla's door, the tree).
 # Quest logic: source/quests/q-d10.yml, q-d9.yml.
 #   python3 tests/playthrough/xeen/run.py 49
 id: xeen.playthrough.49_temple_of_bark

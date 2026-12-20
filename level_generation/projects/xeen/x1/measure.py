@@ -22,7 +22,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'output/xeen_review/scale'))
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from heatmaps import terrain_rows, tile_flags  # noqa: E402
 from map_export import parse_odm_file  # noqa: E402
 
@@ -57,7 +57,7 @@ def regions(occ):
 
 def main():
     b = Path(sys.argv[1])
-    proj = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / 'devdocs/xeen/briefs/x1/L4'
+    proj = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / 'docs/xeen/briefs/x1/L4'
     project = yaml.load((proj / 'project.yml').read_text(), Loader=yaml.CSafeLoader)
     sketch = yaml.load((proj / 'sketch.yml').read_text(), Loader=yaml.CSafeLoader)
     means = [sum(s['per_marker']) / 2 for s in project['map_stats']['slots']]

@@ -10,7 +10,7 @@ namespace OpenYAMM::Game
 class GameplayScreenRuntime;
 struct GameplayInputFrame;
 
-// The hive mind (devdocs/kreegan/HIVE_MIND.md; the mockups level_generation/ui/kreegan_hive_mind_20261216/links.html
+// The hive mind (docs/kreegan/HIVE_MIND.md; the mockups level_generation/ui/kreegan_hive_mind_20261216/links.html
 // and directives.html): a page of the Quick Reference overlay, drawn over the 640 x 480 frame above the party bar.
 // Links: the Queen in the middle of the chart, the minds on a ring round her, threads from the active member to every
 // mind they learned from, and the rail with the clicked mind's offers (or the Queen's training). Directives: the

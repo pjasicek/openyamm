@@ -1,7 +1,7 @@
 # MM9 PeasantM1d (`mm9_pm1d`, the elf townsman) reduction: candidate d r70 ready for review (2026-11-05)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
-[REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (prio-2 townsfolk: relaxed keep
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) and
+[REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) (prio-2 townsfolk: relaxed keep
 set, face exact), ledger row 82 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:pm1d` (owner
 pm1d-reduce-20261105, released); the creature's own `mm9:peasantm1d` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_pm1d.glb` (sha256 9e4828dd48e1, identical to `../mm9_peasantm1d_claude/v2/export/`), copied to

@@ -1,4 +1,4 @@
-// S8b (devdocs/map_studio/S8_PLAN.md): terrain for new open-air BLVs. atmosphere.yml `ground` turned into the weight
+// S8b (docs/map_studio/S8_PLAN.md): terrain for new open-air BLVs. atmosphere.yml `ground` turned into the weight
 // image, the material file and the scene's terrain block (core/GroundTerrain.h); the PNG writer (core/RgbaPng.h);
 // build and install of an indoor project with ground.
 #include "doctest/doctest.h"

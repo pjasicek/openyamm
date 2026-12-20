@@ -16,7 +16,7 @@
 #include <utility>
 #include <vector>
 
-// MAW audit 2026-10-24, stream 3: monsters, items and content (devdocs/maw/AUDIT_20261024_PLAN.md).
+// MAW audit 2026-10-24, stream 3: monsters, items and content (docs/maw/AUDIT_20261024_PLAN.md).
 
 using namespace OpenYAMM::Game;
 

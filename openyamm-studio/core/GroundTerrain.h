@@ -14,7 +14,7 @@
 
 namespace OpenYAMM::Studio
 {
-// Terrain for indoor maps open to the sky (S8b; devdocs/INDOOR_OPEN_SKY.md "Terrain"): atmosphere.yml `ground` turned
+// Terrain for indoor maps open to the sky (S8b; docs/INDOOR_OPEN_SKY.md "Terrain"): atmosphere.yml `ground` turned
 // into what the game's open-air BLV terrain reads: the weight image <stem>_blv_weights0.png (RGBA over the 65 536-unit
 // map frame, 16 texels a 512-unit cell, a ground layer a channel), the material file <stem>_blv.yml (the format of
 // tools/terrain_materials.py, parsed here by the game's own parseTerrainMaterialConfig) and the scene's `terrain`

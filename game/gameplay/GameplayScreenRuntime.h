@@ -143,7 +143,7 @@ public:
     // Whether the first-person arms and what they hold are drawn: with the solo HUD, and never while a cinematic
     // draws the frame from its own camera (an ambient one keeps the party's view and the arms).
     bool firstPersonArmsShown() const;
-    // The talents' gate: a solo run under MAW (devdocs/solo_action/TALENTS.md).
+    // The talents' gate: a solo run under MAW (docs/solo_action/TALENTS.md).
     bool soloTalents() const;
     const StandardItemEnchantTable *standardItemEnchantTable() const;
     const SpecialItemEnchantTable *specialItemEnchantTable() const;

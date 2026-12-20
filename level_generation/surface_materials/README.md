@@ -2,7 +2,7 @@
 
 Height and material class maps for every BLV and outdoor BModel face texture with an accepted 4× master, so the
 renderer can draw relief, roughness, metal, glass and glowing windows (design and runtime:
-[surface materials plan](../../devdocs/SURFACE_MATERIALS_PLAN.md)). Same scope as the
+[surface materials plan](../../docs/SURFACE_MATERIALS_PLAN.md)). Same scope as the
 [surface texture playbook](../textures_x4/PLAYBOOK.md): no terrain, decorations, sky or liquids.
 
 Claude orchestrates with [`mat.py`](mat.py); Codex only generates images through `codex exec` workers.

@@ -9,7 +9,7 @@
 # and his Ninja Master (q-c4.clan_master: clan_master_slain). Back down the top stair, along the gallery and down the
 # clan's rope, the west stair, the kitchen ladder, out by the north door. Kai Wu: The Pagoda (Q-C4 done): food, 16,000
 # experience each, classes kept, no "Initiation" offered.
-# Quest logic: assets_dev/worlds/xeen/source/quests/q-c4.yml; routes: devdocs/xeen/briefs/xd22/L4/playtest.yml.
+# Quest logic: assets_dev/worlds/xeen/source/quests/q-c4.yml; routes: docs/xeen/briefs/xd22/L4/playtest.yml.
 # Prep: prep/C_pagoda.md.
 #   python3 tests/playthrough/xeen/promotions/run.py 21
 id: xeen.promotions.21_kaiwu_pagoda

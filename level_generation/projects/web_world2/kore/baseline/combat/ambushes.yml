@@ -74,7 +74,7 @@ kinds:
     effect. Outdoors the trigger is an event somebody set off (a broken structure; with W-9 a trigger volume) or
     the deck's one-second clock asking Kore.partyNear (K-30, PLAN.md 10.8), never a test of the host's place.
 
-# K-24: what turn-based mode does. Verified in devdocs/TURN_BASED_COMBAT_AUDIT.md and the code it names: while the
+# K-24: what turn-based mode does. Verified in docs/TURN_BASED_COMBAT_AUDIT.md and the code it names: while the
 # party acts the game clock stands still, and each completed turn passes 213 ticks, 1.66 s
 # (TurnBasedCombatRuntime.cpp CompletedTurnGameTimeTicks; GameplayController::advanceTurnBasedGameMinutes). Map
 # timers follow that clock. Floor triggers fire on the party's step (TB-14). Physics, movers and animation run on

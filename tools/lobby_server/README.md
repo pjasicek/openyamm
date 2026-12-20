@@ -131,7 +131,7 @@ The lobby's log shows `session ABC123 opened by <address>` and `join ABC123 by <
 
 ## What it is hardened against, and what it shows
 
-Checked on 2026-11-21 by a review with fuzzing (devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md, CO-187):
+Checked on 2026-11-21 by a review with fuzzing (docs/plans/MULTIPLAYER_OPEN_ITEMS.md, CO-187):
 
 - A sender must first prove its address (a cookie round trip) before the lobby keeps, lists or introduces anything
   for it, so forged sender addresses get nothing.

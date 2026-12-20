@@ -19,7 +19,7 @@ ROOT = PROJECT.parents[2]
 BUILD = PROJECT / "build"
 PLAYTEST = PROJECT / "playtest"
 ASSETS = PLAYTEST / "assets_dev"
-sys.path.insert(0, str(ROOT / "util"))
+sys.path.insert(0, str(ROOT / "tools/mm_export"))
 from map_export import parse_odm_file
 
 
@@ -170,7 +170,7 @@ def main():
     # Use unmodified bake producers in this independent root; their root-relative paths resolve to the test copy.
     for name in ("bake_outdoor.py", "bake_geometry.py", "bake_assets.py", "bake_decorations.py"):
         atomic_copy(ROOT / "tools/lighting" / name, PLAYTEST / "tools/lighting" / name)
-    atomic_copy(ROOT / "util/map_export.py", PLAYTEST / "util/map_export.py")
+    atomic_copy(ROOT / "tools/mm_export/map_export.py", PLAYTEST / "tools/mm_export/map_export.py")
     profile = json.loads(base.with_suffix(".bake.json").read_text())["profile"]
     profile["preview_position"] = [-1000, -11900, 1200]
     profile["preview_target"] = [2200, -9968, 500]

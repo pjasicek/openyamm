@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-What MM9 has at a real screenshot's view (2026-10-31 measurements, devdocs/mm9_rework/overnight/real_mm9/MEASUREMENTS.md):
+What MM9 has at a real screenshot's view (2026-10-31 measurements, docs/mm9_rework/overnight/real_mm9/MEASUREMENTS.md):
 for each shot of one of our tour YAMLs, read only, nothing written but the report:
 
 - WorldInfo's string (AmbientLight, LMGridSize) and WorldProperties (LightScale, PlayerLightOn, DynamicLightDist);

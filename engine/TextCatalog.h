@@ -8,7 +8,7 @@
 #include <unordered_map>
 #include <vector>
 
-// Translations of the game's English text (devdocs/LOCALIZATION.md). The English text is the key: a catalogue maps it,
+// Translations of the game's English text (docs/LOCALIZATION.md). The English text is the key: a catalogue maps it,
 // with an optional context, to its translation. Files are gettext .po; this is our own reader, not the gettext library.
 namespace OpenYAMM::Engine
 {

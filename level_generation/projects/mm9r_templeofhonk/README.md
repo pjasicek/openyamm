@@ -87,7 +87,7 @@ python3 level_generation/projects/mm9r_common/relight_views.py level_generation/
 
 The shared route (playbook) with these map choices:
 
-- **Doors.** The 13 double doors (`DoubleDoorL/R<n>`) swing as in MM9 (rotating movers, 2026-10-30, [movers](../../../devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md));
+- **Doors.** The 13 double doors (`DoubleDoorL/R<n>`) swing as in MM9 (rotating movers, 2026-10-30, [movers](../../../docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md));
   a click toggles each pair (events 101–112). `DoubleDoor13`, from the north-west corridor onto the gallery over the
   entrance hall, is the temple's inner door: `Honk.scr` locks it unless the party carries key 343 (the Golden Honk
   quest, QBit 90343): event 130 says "The door is locked." otherwise.
@@ -148,10 +148,10 @@ The shared route (playbook) with these map choices:
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 **Installed: lightmap-matched (re-lit 2026-10-31, the user's decision of 2026-10-30: dungeon lighting follows MM9's DAT
-lightmaps for brightness and hue; MM9 draws walls as texture x lightmap x1, `devdocs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`).**
+lightmaps for brightness and hue; MM9 draws walls as texture x lightmap x1, `docs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`).**
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_templeofhonk.yml`: 128 samples,
 3 bounces, **`direct_scale` 0.3, `bounce_scale` 6, `ambient_scale` 0.62, `sky_scale` 0.8, `max_lighting` 1** (MM9
 clips at x1), `dirlights: true`; the sky (`CLOUVKSJD0`) and skylight panes (`WIND41JATM`) as area lights drawn at
@@ -189,7 +189,7 @@ Hue matches in every zone (hue_vs_lightmaps "matches" or "MM9 neutral ... matche
 the old import drawn nearly unlit), unbaked 120.9, old bake 127.0, **lightmap bake 73.2 (x0.59 of the capture)**.
 Darkest baked views: the north-west corridor south 44.2, the west wing hall 46.0, the vault door 46.3; brightest the main
 hall skylight 128 and the entrance skylight 114. No room is near black (MM9's darkest lightmap texels here are 0.3), so
-no player-light floor is needed. No real MM9 screenshot of this map exists (`devdocs/mm9_rework/overnight/real_mm9/`).
+no player-light floor is needed. No real MM9 screenshot of this map exists (`docs/mm9_rework/overnight/real_mm9/`).
 
 **Props: the old path stays** (sector minimum light 14, `model_lighting: false` in `overrides.yml`). Compared on the
 same bake (`../mm9r_common/relight_props.py`, `work/relight/model_lighting_props.txt`, the pixels that differ between
@@ -244,7 +244,7 @@ the 30 views MM9 capture 122.9, after 123.9.
   channel floor). Sheet: `review/liquid/before_after_p1.jpg`.
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): the pool is see-through (`BlueWater0`: 0.9 x Water115.spr 0.42 = 0.37,
+  docs/INDOOR_TRANSLUCENT_FACES.md)): the pool is see-through (`BlueWater0`: 0.9 x Water115.spr 0.42 = 0.37,
   `lqw115o37`): the fluted channel bed shows under rippling, reflecting water. Sheet `review/liquid/see_through.jpg`.
 - The skylights show a static cloud texture instead of MM9's sky box; the glass is opaque (lit as a window, 2026-10-30).
 - The secret door opens by the HONK puzzle only (MM9 also flags it `PushOpen`; the puzzle is its intended opening).

@@ -15,7 +15,7 @@ struct DamageStageRecord
     int after = 0;
 };
 
-// Damage as named stages run in order (devdocs/maw/HANDOFF.md §3.6). A stage changes Hit::amount and may set
+// Damage as named stages run in order (docs/maw/HANDOFF.md §3.6). A stage changes Hit::amount and may set
 // Hit::stop to end the hit there. Each ruleset builds its own list, reusing the Standard stages it agrees with.
 template <typename Hit>
 class DamagePipeline

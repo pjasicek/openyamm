@@ -1,5 +1,5 @@
 """
-Rotating movers and ladders from MM9's data (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md): the `mover` block of a
+Rotating movers and ladders from MM9's data (docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md): the `mover` block of a
 `RotatingDoor`/`Switch`, the rooms its swing enters, its direction checks, and the scene's `ladders`. LithTech's
 rotation is the right-handed formula in its own (x, y up, z) coordinates; the native frame swaps y and z, a reflection,
 so the axis maps like any vector and the angle changes sign. The Anskram traps and hatches prove it: MM9's angles tip the

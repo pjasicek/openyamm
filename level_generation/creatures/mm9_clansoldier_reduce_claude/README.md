@@ -72,7 +72,7 @@ Not checked: in game; motion at normal speed; shadow meshes by eye; LOD1-3 close
 
 ## First pass (superseded, rolled back): d72
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 34 of "MM9 reduction" in [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:clansoldier` (owner
 clansoldier-reduce-20261104). No-retexture branch of [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md) on the installed r22 +
 dropped-clip pass (`assets_source/worlds/mm9/models/mm9_clansoldier.glb`, sha256 487e28a9084b, identical to

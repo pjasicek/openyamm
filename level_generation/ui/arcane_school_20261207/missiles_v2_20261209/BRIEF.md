@@ -33,7 +33,7 @@ project's own effect system; copy nothing.
 - In-game captures, as the effect lane did: `tours/` and `scripts/write_review_tour.py` (an input tour with the game
   slowed; screenshot tours hold the world). Solo and party; outdoors (`oute3.odm`) and one indoor map; close, mid and
   far; also against a bright sky and a dark wall. Game runs through `tools/heavy.sh 6` and
-  `./tools/run_game.sh --isolated <unique name>` (read `devdocs/agents/GAME_RUNS.md`).
+  `./tools/run_game.sh --isolated <unique name>` (read `docs/agents/GAME_RUNS.md`).
 - Contact sheets (`scripts/capture_sheet.py`) of old vs new; look at them yourself at full size before reporting.
 - Write a short README.md here: what the look is made of, the captures, how to rebuild.
 

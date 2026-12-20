@@ -1539,7 +1539,7 @@ bool auditTarget(const AuditRequest &request, AuditOutcome &outcome, ReadFailure
         // How the chests stand and where (D-99).
         const std::vector<AuditFinding> chestFindings = auditChests(map);
         findings.insert(findings.end(), chestFindings.begin(), chestFindings.end());
-        // The finishing pass (devdocs/modding/MAP_FINISHING.md): sunk and floating things, narrowed passages, fires
+        // The finishing pass (docs/modding/MAP_FINISHING.md): sunk and floating things, narrowed passages, fires
         // in the way, monsters in geometry, what the party does not reach, slopes and water.
         FinishingData finishing;
         finishing.decorationTableText = decorationTable;
@@ -2177,7 +2177,7 @@ int runAudit(const std::vector<std::string> &rawArguments)
     std::vector<std::string> arguments = rawArguments;
     const bool asJson = takeFlag(arguments, "--json");
     AuditRequest request;
-    // Experimental (devdocs/map_studio/S1.md): right on maps built by oymap, not yet on every shipped map.
+    // Experimental (docs/map_studio/S1.md): right on maps built by oymap, not yet on every shipped map.
     request.reach = takeFlag(arguments, "--reach");
     // The lock-and-key solve too: monsters and spawn points it never reaches (reach.stranded).
     request.solve = takeFlag(arguments, "--solve");
@@ -2206,11 +2206,11 @@ int runAudit(const std::vector<std::string> &rawArguments)
                      "  faces in one plane (geometry.coplanar) are matched against the original's at the same place:\n"
                      "  --original names it (a project's map_stats.reference or its base without it); --strict makes\n"
                      "  every pair the original does not have an error, so the audit exits 1; --dressing checks the\n"
-                     "  props' dressing rules (devdocs/xeen/formats/DRESSING.md) on a map of any world, not only Xeen's;\n"
-                     "  --lights the light fixtures' mounts (devdocs/xeen/formats/LIGHTS.md) likewise, --lights-measure\n"
-                     "  with each fixture's numbers; --doors the door leaves' pictures (devdocs/xeen/formats/DOORS.md)\n"
+                     "  props' dressing rules (docs/xeen/formats/DRESSING.md) on a map of any world, not only Xeen's;\n"
+                     "  --lights the light fixtures' mounts (docs/xeen/formats/LIGHTS.md) likewise, --lights-measure\n"
+                     "  with each fixture's numbers; --doors the door leaves' pictures (docs/xeen/formats/DOORS.md)\n"
                      "  likewise, --doors-measure with each leaf's numbers; --textures the pictures' fit\n"
-                     "  (devdocs/xeen/formats/TEXTURE_FIT.md) likewise, --textures-measure with each surface's numbers\n";
+                     "  (docs/xeen/formats/TEXTURE_FIT.md) likewise, --textures-measure with each surface's numbers\n";
         return 2;
     }
 
@@ -4416,7 +4416,7 @@ int runMigrate(const std::vector<std::string> &rawArguments)
 
 namespace OpenYAMM::Studio
 {
-// oymap mod (devdocs/map_studio/S6_PLAN.md item M).
+// oymap mod (docs/map_studio/S6_PLAN.md item M).
 int runMod(const std::vector<std::string> &rawArguments)
 {
     std::vector<std::string> arguments = rawArguments;
@@ -4831,7 +4831,7 @@ int runMod(const std::vector<std::string> &rawArguments)
         }
 
         std::cout << "the files name the OpenYAMM checkout as " << result.corePath
-                  << " from the mod's folder; next: devdocs/modding/README.md, \"The flow\"\n";
+                  << " from the mod's folder; next: docs/modding/README.md, \"The flow\"\n";
         return 0;
     }
 

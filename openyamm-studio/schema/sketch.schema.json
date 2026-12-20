@@ -3995,12 +3995,12 @@
             "x-kinds": "all"
           },
           "translucent": {
-            "description": "Its faces are drawn see-through: blended over what lies behind them by their texture's own alpha (a force-field curtain, a pane), still solid (they collide and block clicks as before). The build lists them in the scene's `bmodel_faces.translucent_faces` (devdocs/INDOOR_TRANSLUCENT_FACES.md, Outdoor). Texels at alpha 0.1 or below are cut out; give the texture a graded alpha. No opacity number outdoors: the texture's alpha is the opacity.",
+            "description": "Its faces are drawn see-through: blended over what lies behind them by their texture's own alpha (a force-field curtain, a pane), still solid (they collide and block clicks as before). The build lists them in the scene's `bmodel_faces.translucent_faces` (docs/INDOOR_TRANSLUCENT_FACES.md, Outdoor). Texels at alpha 0.1 or below are cut out; give the texture a graded alpha. No opacity number outdoors: the texture's alpha is the opacity.",
             "type": "boolean",
             "x-kinds": "all"
           },
           "destructible": {
-            "description": "It breaks (Kore W-9; the scene's outdoor destructibles, devdocs/INDOOR_DESTRUCTIBLES.md \"Outdoor maps\"): blows, missiles and blasts take its `hp`, and at 0 every face of its models vanishes and stops blocking, with a sound and an effect of its material; `on_destroyed` runs once, and it stays broken over a save and a refill. A right-click shows its `title`, `description` and hit points as a bar. Its faces carry a number of their own (ids.lock.yml `cogs`, `cog:<id>`, the number `HideThing` uses), and it gets a number in ids.lock.yml `destructibles` (`destructible:<id>`: the number evt.DestroyDestructible, evt.DamageDestructible and evt.IsDestructibleDestroyed take). Effects {destroy: <id>}; condition {destroyed: <id>}. The outdoor bake keeps the shade it casts on the land as a state of its own that leaves with it (at most four breakables whose shade overlaps, PLAN 10.21), unless it is `thin`. Not for a decoration or a building, and not with `hidden`. Example: {hp: 40, material: glass, thin: true, on_destroyed: evt:pane_1_broken}.",
+            "description": "It breaks (Kore W-9; the scene's outdoor destructibles, docs/INDOOR_DESTRUCTIBLES.md \"Outdoor maps\"): blows, missiles and blasts take its `hp`, and at 0 every face of its models vanishes and stops blocking, with a sound and an effect of its material; `on_destroyed` runs once, and it stays broken over a save and a refill. A right-click shows its `title`, `description` and hit points as a bar. Its faces carry a number of their own (ids.lock.yml `cogs`, `cog:<id>`, the number `HideThing` uses), and it gets a number in ids.lock.yml `destructibles` (`destructible:<id>`: the number evt.DestroyDestructible, evt.DamageDestructible and evt.IsDestructibleDestroyed take). Effects {destroy: <id>}; condition {destroyed: <id>}. The outdoor bake keeps the shade it casts on the land as a state of its own that leaves with it (at most four breakables whose shade overlaps, PLAN 10.21), unless it is `thin`. Not for a decoration or a building, and not with `hidden`. Example: {hp: 40, material: glass, thin: true, on_destroyed: evt:pane_1_broken}.",
             "type": "object",
             "required": [
               "hp"
@@ -4279,7 +4279,7 @@
             ]
           },
           "leaves": {
-            "description": "Doorway: 2 for a double door: the door's picture once on each half, stretched over it, the right half's mirrored (a castle gate whose `door` is one wing, chb1dl: devdocs/xeen/formats/DOORS.md). 1 when left out. A door picture the texture classes know is laid at its own width (a 256-wide door whole), else 128 texels across.",
+            "description": "Doorway: 2 for a double door: the door's picture once on each half, stretched over it, the right half's mirrored (a castle gate whose `door` is one wing, chb1dl: docs/xeen/formats/DOORS.md). 1 when left out. A door picture the texture classes know is laid at its own width (a 256-wide door whole), else 128 texels across.",
             "enum": [
               1,
               2

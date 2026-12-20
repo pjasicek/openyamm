@@ -3,7 +3,7 @@
 # (4607). Owner: A3. Format: QUESTS_FORMAT.md section 5.
 map: DD-18
 block: 158
-source: "D-27 (devdocs/xeen/mockups/act3_a8_decisions_b.md); dark/aaze0032:2-14"
+source: "D-27 (docs/xeen/mockups/act3_a8_decisions_b.md); dark/aaze0032:2-14"
 
 qbits:
   gym_paid: {id: 116120, note: "the members' room's pay box paid (hook pay_box)"}

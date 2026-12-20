@@ -157,11 +157,11 @@ model_patterns:
 textures:
   'textures\skybox\skymarker.dtx': {alias: CLOUVKSJD0, width: 256, height: 256}
 # MM9's glass: Translucent surfaces blended at the texture's alpha times the brush's Alpha
-# (devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md): the pale blue Lichwindow (alpha 43-138 of 255; brushes 0.7, 0.8, 1:
+# (docs/mm9_rework/MM9_VISUAL_PROPERTIES.md): the pale blue Lichwindow (alpha 43-138 of 255; brushes 0.7, 0.8, 1:
 # the atrium and observation windows, the transformer and mutation windows, the cages) and the blue ice glass of the
 # engine's pods and crown (yanmirsolidice1, alpha 191; brushes 0.5, 0.6, 1). A pane between two rooms becomes a portal
 # shaped as the pane plus the pane itself as a translucent solid face (the scene's translucent_faces,
-# devdocs/INDOOR_TRANSLUCENT_FACES.md); a pane inside one room only the translucent face; a mover's panes a
+# docs/INDOOR_TRANSLUCENT_FACES.md); a pane inside one room only the translucent face; a mover's panes a
 # translucent mover part; a pane with air on its front only is glass when a face stands behind it to be seen through,
 # else opaque (the shared converter's `glass`). Per texture: opacity (times texture alpha and brush Alpha), tint,
 # two_sided: MM9's panes are often single quads seen from both rooms.
@@ -210,7 +210,7 @@ portals:
   - {name: grand_stair_top, axis: z, point: [-523, 1000, -330], span: 420}
 skip_lights: []
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

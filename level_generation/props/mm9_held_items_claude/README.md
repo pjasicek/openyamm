@@ -6,7 +6,7 @@ animated Ercc, drawn with the townsman body, lacks), as rigid models our actors 
 points (an ABC's Sockets section) carried onto our creature models as those nodes. A placement holds them through
 its scene `held_items: [{model, node}]`; map scripts change them (`evt.AttachActorItem`, `evt.DetachActorItem`); a
 routine's `items` steps put them down for a while. Engine and data side:
-[MM9 ambient animation](../../../devdocs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md) section 4, items 9 and 10.
+[MM9 ambient animation](../../../docs/mm9_rework/monster_ai/MM9_AMBIENT_ANIMATION.md) section 4, items 9 and 10.
 
 No paid services, no Meshy, no Codex: every item is MM9's own mesh with its skin x4 (plain Lanczos, the MM9 props
 rule).

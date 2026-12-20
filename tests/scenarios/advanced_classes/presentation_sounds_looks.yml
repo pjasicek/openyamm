@@ -1,4 +1,4 @@
-# The class abilities' sounds and looks (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b;
+# The class abilities' sounds and looks (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b;
 # game/gameplay/ClassAbilityLooks.h): each cast plays its own sound (spells 155-160; Thunder Rune 47206, Thunderclap
 # 47205); Thunderclap's cone is a class ability's area look (counted with the Summoners' looks); a mace blow under
 # Thunder Rune cracks (47208), and the Jarl's knockback thumps (47209). Thunder Bolt's launch (47204) and impact

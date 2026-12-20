@@ -1,4 +1,4 @@
-# The Barbarian's pair of two-handers through the real attack path (devdocs/hotn/CLASSES.md "A two-handed weapon in
+# The Barbarian's pair of two-handers through the real attack path (docs/hotn/CLASSES.md "A two-handed weapon in
 # each hand"; class_weapons.yml): with a two-handed sword and a two-handed axe each hand deals 0.74 of its weapon (0.6
 # until Enrage replaced the held-rage bonus, 2026-12-12), so a swing of both hits harder than the sword alone but well
 # short of both whole; it recovers at the slower weapon's pace

@@ -1,5 +1,5 @@
-# Item data of the MAW ruleset (MAW ef23ee17), generated from devdocs/maw/data/legendary_affixes.yml, loot.yml and
-# devdocs/maw/data/artifacts.yml. legendary_affixes: the tooltip text of each affix by MAW id (11-36).
+# Item data of the MAW ruleset (MAW ef23ee17), generated from docs/maw/data/legendary_affixes.yml, loot.yml and
+# docs/maw/data/artifacts.yml. legendary_affixes: the tooltip text of each affix by MAW id (11-36).
 # artifacts: the artifacts a drop can turn into, with their drop weight (list slots), base model
 # (weapon: a top-rung weapon at the party's level; armor: printed AC + reference AC x power / 40; flat: printed AC),
 # and stat budget in units of one perfect Epic enchant at the party's level (see ITEMS.md section 4.2).
@@ -587,7 +587,7 @@ bases:
   1734: [3.5, 0, 0, 0, 0]
   1735: [4.75, 0, 0, 0, 0]
   1736: [6, 0, 0, 0, 0]
-  # The blaster ladders (devdocs/hotn/CLASSES.md "Keeping a found blaster up to date"; advanced classes phase 5):
+  # The blaster ladders (docs/hotn/CLASSES.md "Keeping a found blaster up to date"; advanced classes phase 5):
   # Blaster I-V and Blaster Rifle I-V, MAW's own rows (content/items_blasters.append.txt), at the bow ladder's rungs.
   # The four found blasters (866, 867, 1666, 1667) stay level-scaled artifacts; the Emerald makes one rung V
   # (`emerald_steps`). Rungs I-IV are not reached in play yet (no drop; phase 7 may place them as loot).

@@ -8,7 +8,7 @@ hair, dark plum vest over a cream linen shirt, red-brown trousers; DAT class `Co
 rebuilt maps' raw objects: Guberland City 10, Arslegard City 2, Sturmford City 2, Guberland 2), **58 Town** "Male B" (skin
 PeasantHOM1b: blond-grey hair, older moustached face, green/ochre patterned jacket with brown wool sleeves, charcoal
 trousers; no DAT placement found) and **60 Prisoner** "Male D" (skin PeasantHOM1a; no DAT placement found). Row 59 uses
-PeasantHOM2 (not this body). Townsfolk batch `devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`, on the approved MM9
+PeasantHOM2 (not this body). Townsfolk batch `docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`, on the approved MM9
 humanoid route (MM9 skeleton and clips, never Mixamo; grafted five-finger hands; separate head set) with PeasantM1d's,
 Annud's and the Honk male's v2 scripts. Progress, hashes and Meshy receipts: `creature_3d_progress.json`.
 

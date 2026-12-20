@@ -1,6 +1,6 @@
 # Saves and scene overlays, part 1 of 3 (run.sh runs them in order): a save made in the Abandoned Temple WITHOUT the
 # test overlay (no mount). The overlay adds an actor and an item, which the map's layout identity counts
-# (devdocs/SAVED_MAP_STATE_IDENTITY.md), so load_with_overlay.yml must find this map state reset.
+# (docs/SAVED_MAP_STATE_IDENTITY.md), so load_with_overlay.yml must find this map state reset.
 id: scene_overlays.save_before_overlay
 title: A save made in a shipped map without the overlay
 world: mm6

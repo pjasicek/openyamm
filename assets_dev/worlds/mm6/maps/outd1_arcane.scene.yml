@@ -1,4 +1,4 @@
-# Arcane teacher overlay (devdocs/plans/ARCANE_IMPLEMENTATION.md): Ezra Hallowmere's house in Silver Cove. The door of
+# Arcane teacher overlay (docs/plans/ARCANE_IMPLEMENTATION.md): Ezra Hallowmere's house in Silver Cove. The door of
 # bmodel 64 ("1 rich houseS_1", face 5, texture STRDR) had neither the clickable flag nor an event, unlike the same
 # house's copies (61, 62, 65, 66): it takes their attributes (0x2000200) and event 700 (outd1_arcane.lua, house 1613).
 format_version: 1

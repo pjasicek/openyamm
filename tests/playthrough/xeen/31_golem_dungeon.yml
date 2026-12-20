@@ -4,7 +4,7 @@
 # chest; the statue opens the Stone door), the Stone (the nine blocks, six glowing rocks: the Iron door; the masons'
 # chest), the Iron (the forge chest's Iron Key, the three bolts, the great lock), the Diamond Golem, the vault
 # (m10.golem_vault: five Megacredits, Master of Golems), out by the vault stair, the Diamond door and the tundra door.
-# Routes: devdocs/xeen/briefs/x3/L4/playtest.yml (the west edge), xd09/L4/playtest.yml, playtest_in.yml,
+# Routes: docs/xeen/briefs/x3/L4/playtest.yml (the west edge), xd09/L4/playtest.yml, playtest_in.yml,
 # playtest_exit.yml. Quest logic: source/quests/m10.yml.
 #   python3 tests/playthrough/xeen/run.py 31
 id: xeen.playthrough.31_golem_dungeon

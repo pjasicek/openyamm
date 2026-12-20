@@ -21,7 +21,7 @@ MODELS = 'worlds/mm9/world_items/models'
 HEADER = """# MM9's own items lying on the ground in 3D, by inventory icon (items.txt "Pic File"), added to the engine's
 # engine/world_items/items.yml (GameDataLoader; an icon bound in both fails). Items sharing a design share its model.
 # Written by level_generation/props/items_mm9_claude/scripts/install_mm9.py; bounds by tools/item_model_shapes.py.
-# length: world units of the model's longest horizontal side; see devdocs/GROUND_ITEMS_3D_PLAN.md.
+# length: world units of the model's longest horizontal side; see docs/GROUND_ITEMS_3D_PLAN.md.
 schema: openyamm.itemModels.v1
 items:
 """

@@ -1,5 +1,5 @@
 # X1 Vertigo Meadows: Vertigo, the Toad Meadow hamlet and the people of the meadows.
-# Owner: A4 (devdocs/xeen/lanes/A4.md). Format: devdocs/xeen/formats/TOWNS_FORMAT.md.
+# Owner: A4 (docs/xeen/lanes/A4.md). Format: docs/xeen/formats/TOWNS_FORMAT.md.
 # tools/xeen/gen_towns.py turns this file into table rows; tools/xeen/towns.py checks it.
 # Topics (quests, rumours, original lines) are A3's, in source/npcs/x1.yml, keyed by the npc ids below.
 key: X1

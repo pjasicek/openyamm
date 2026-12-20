@@ -1,6 +1,6 @@
 # Solo alert gem, 14 November 2026
 
-The solo HUD's aggro indicator on the minimap's upper-left rim ([HUD.md](../../../devdocs/solo_action/HUD.md), "Alert
+The solo HUD's aggro indicator on the minimap's upper-left rim ([HUD.md](../../../docs/solo_action/HUD.md), "Alert
 gem"): MM9's compass gem (`mm9/extracted/ART/ART/HUD/MAPGEM{BLUE,GREEN,YELLOW,RED}.pcx`, 35 px) remade in high
 definition in the Obsidian HUD's brass.
 

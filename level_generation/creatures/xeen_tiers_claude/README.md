@@ -510,7 +510,7 @@ work_s12/misc/m556_b.glb export/xeen_m556.glb body_hornets_wings.json`; `xeen_ti
 ## Session 12: dragons and other tiers by their names (2026-11-21, lane)
 
 The user: a tier's look follows its name (Water Dragon blue, Acid Dragon poison green, Fire Dragon red). The audit of
-every Xeen family is in `devdocs/xeen/lanes/S.md` ("Session 12: names and looks"). Seen in XD-11's hall
+every Xeen family is in `docs/xeen/lanes/S.md` ("Session 12: names and looks"). Seen in XD-11's hall
 (`ingame_s12/sheet2.jpg`, `sheet4.jpg`, `guardians_crop.jpg`, `sheet6.jpg`).
 
 ### Cloudside dragons: `xeen_cdr1.glb` (installed copy of `mm6_cdr1`, `spec_cloud_dragons.json`)

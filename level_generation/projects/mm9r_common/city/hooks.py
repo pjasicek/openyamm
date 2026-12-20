@@ -4,7 +4,7 @@ subclasses it instead of dungeon.Hooks:
 
 - extra_portals: the open air's sectors (structure.py: roof line, street cuts, top portals);
 - scene: the sky faces (MM9's skymarker polygons, aliased in overrides.yml `textures`) get IndoorSky by
-  `face_attribute_overrides`, and the scene opens to the sky (`sky: {mode: open}`, devdocs/INDOOR_OPEN_SKY.md:
+  `face_attribute_overrides`, and the scene opens to the sky (`sky: {mode: open}`, docs/INDOOR_OPEN_SKY.md:
   the Enhanced outdoor sky behind them, with the time of day), unless overrides.yml `city: {open_sky: false}`;
   `city: {weather: rain | snow | rain_and_snow}` gives it the outdoor weather (apply_weather; none by default);
   and with `city: {daylight: true}` (opt-in) the scene's `daylight` from MM9's data (Source.daylight): the sun and
@@ -31,12 +31,12 @@ from . import structure
 INDOOR_SKY = 0x00400000             # game/FaceEnums.h FaceAttribute::IndoorSky
 # MM9's placed thunder recordings (AmbientSound objects under Sounds\ambient\thunder: Sturmford 13, Thjorgard 14, the
 # Afterworld 7), left out of a scene with weather: its storms play the same recordings with their lightning, and only
-# while it rains (devdocs/INDOOR_OPEN_SKY.md "Weather").
+# while it rains (docs/INDOOR_OPEN_SKY.md "Weather").
 THUNDER_SOUND_PREFIX = "ambient/thunder/"
 
 
 def apply_weather(scene: dict, weather: str) -> None:
-    """The outdoor weather over the scene's open sky (devdocs/INDOOR_OPEN_SKY.md "Weather"): `sky: {weather}`; the sky
+    """The outdoor weather over the scene's open sky (docs/INDOOR_OPEN_SKY.md "Weather"): `sky: {weather}`; the sky
     follows the weather instead of a fixed preset, and MM9's placed thunder gives way to the storms'."""
     if "sky" not in scene or weather in (None, "none"):
         return
@@ -253,7 +253,7 @@ class CityHooks(dungeon.Hooks):
                 block["sky_texture"] = settings["sky_texture"]
             # sky_preset: an Enhanced sky preset (the outdoor maps' high-definition skies: cloudy, fair, ...);
             # outdoor_view: the view as an outdoor map's, its view distance and the sky's haze instead of the scene
-            # fog (devdocs/INDOOR_OPEN_SKY.md "Outdoor view"; 2026-11-01, the user's choice for the cities).
+            # fog (docs/INDOOR_OPEN_SKY.md "Outdoor view"; 2026-11-01, the user's choice for the cities).
             if settings.get("sky_preset"):
                 block["preset"] = settings["sky_preset"]
             if settings.get("outdoor_view"):
@@ -270,7 +270,7 @@ class CityHooks(dungeon.Hooks):
         if settings.get("daylight", False):
             scene["daylight"] = build.source.daylight()
             # With fog too, the fog colour (and so a fogged sky) darkens with the open air's light by the time of day
-            # (scene fog `follow_daylight`, devdocs/INDOOR_FOG.md "Fog by the daylight"; 1 at noon): MM9 keeps its fog
+            # (scene fog `follow_daylight`, docs/INDOOR_FOG.md "Fog by the daylight"; 1 at noon): MM9 keeps its fog
             # and lighting the same at every hour, our daylight darkens the streets at night.
             if isinstance(scene.get("fog"), dict):
                 scene["fog"]["follow_daylight"] = True

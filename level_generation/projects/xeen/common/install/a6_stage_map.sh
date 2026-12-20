@@ -30,7 +30,7 @@ for f in ('maps/xeen_'+K+'.odm', 'maps/xeen_'+K+'.scene.yml', 'maps/xeen_'+K+'.s
     if os.path.exists(W + '/' + f):
         os.unlink(W + '/' + f)
 PY
-tools/heavy.sh 8 openyamm-studio/build-xeen/oymap install devdocs/xeen/briefs/$K/L4 --build $C/build --root $S > $C/run/stage_install.log
+tools/heavy.sh 8 openyamm-studio/build-xeen/oymap install docs/xeen/briefs/$K/L4 --build $C/build --root $S > $C/run/stage_install.log
 tools/heavy.sh 8 python3 tools/terrain_materials.py weights --world xeen --map xeen_$K.odm --assets $S > $C/run/stage_weights.log
 echo
 echo staged

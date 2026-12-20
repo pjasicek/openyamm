@@ -21,7 +21,7 @@
 #include <vector>
 
 // Promotions and the masteries they gate for the advanced classes and the Summoner
-// (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Promotions and mastery"): a teacher sells what the class step's
+// (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Promotions and mastery"): a teacher sells what the class step's
 // cap allows and names the promotion that allows the rest; a class change grants the masteries that rise with level
 // and no teacher (Fury and Runes under every ruleset; MAW's Cover, Mana Shield and Enlightenment) as far as the new
 // step allows, with the new abilities' battle orders. The world scripts' promotions are played in

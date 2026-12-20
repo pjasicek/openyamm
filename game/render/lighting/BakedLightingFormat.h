@@ -7,7 +7,7 @@
 
 // Building blocks shared by the outdoor (ODM) and indoor (BLV) baked lighting sidecars: little-endian readers, the
 // RLE page payload of RGBM texels, the content hash that names the baked geometry and the dependency path rule.
-// See tools/lighting/baked_outdoors/FORMAT.md and devdocs/INDOOR_BAKED_LIGHTING.md.
+// See tools/lighting/baked_outdoors/FORMAT.md and docs/INDOOR_BAKED_LIGHTING.md.
 namespace OpenYAMM::Game::BakedLightingFormat
 {
 uint16_t readU16(const std::vector<uint8_t> &bytes, size_t offset);

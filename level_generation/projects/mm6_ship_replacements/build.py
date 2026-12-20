@@ -23,7 +23,7 @@ BUILD = PROJECT / "build"
 PLAYTEST = PROJECT / "playtest"
 ASSETS = PLAYTEST / "assets_dev"
 MAPS = ASSETS / "worlds/mm6/maps"
-sys.path.insert(0, str(ROOT / "util"))
+sys.path.insert(0, str(ROOT / "tools/mm_export"))
 import map_export as odm
 
 
@@ -331,7 +331,7 @@ def main():
                                    "native_sha256": digest(target), "enhanced_sha256": digest(enhanced)})
     for name in ("bake_outdoor.py", "bake_geometry.py", "bake_assets.py", "bake_decorations.py"):
         atomic_copy(ROOT / "tools/lighting" / name, PLAYTEST / "tools/lighting" / name)
-    atomic_copy(ROOT / "util/map_export.py", PLAYTEST / "util/map_export.py")
+    atomic_copy(ROOT / "tools/mm_export/map_export.py", PLAYTEST / "tools/mm_export/map_export.py")
     write_json(BUILD / "report.json", report)
     print("Prepared 12 ships on seven maps; original geometry, scene content and Lua preserved.")
 

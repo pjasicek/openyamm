@@ -15,7 +15,7 @@ binding manifest before a future run rather than expanding scope from filenames 
 
 The supplemental `bloodhit1.spr` and `bloodspray1.spr` records have `origin: hardcoded_melee_contact` and are
 explicitly outside this restoration guide. Their source behavior and fidelity limits are documented in
-`re_mm8/mm9_vfx/MELEE_HIT_EFFECTS.md`.
+`docs/reverse_engineering/mm9_vfx/MELEE_HIT_EFFECTS.md`.
 
 ## Allowed SPR families
 

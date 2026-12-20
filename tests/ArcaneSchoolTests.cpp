@@ -22,7 +22,7 @@
 #include <tuple>
 #include <vector>
 
-// The Arcane school's foundation (devdocs/plans/arcane_implementation/PHASE1_FOUNDATION.md): skill, spell ids, tables,
+// The Arcane school's foundation (docs/plans/arcane_implementation/PHASE1_FOUNDATION.md): skill, spell ids, tables,
 // damage type, spellbook page, books and scrolls.
 namespace
 {

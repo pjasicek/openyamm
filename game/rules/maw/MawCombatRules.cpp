@@ -939,7 +939,7 @@ std::optional<MawEnchantRange> artifactHitRange(const MawRules &rules, const Cha
 }
 
 // The spells MAW rolls itself (spellPowers in zzMaw-Spells.lua, dice in the ruleset's spells.txt), and the Arcane
-// school's damaging spells (devdocs/plans/ARCANE_IMPLEMENTATION.md). Mass Distortion takes a share of the target's HP
+// school's damaging spells (docs/plans/ARCANE_IMPLEMENTATION.md). Mass Distortion takes a share of the target's HP
 // instead and keeps the engine's handling.
 constexpr std::array<uint32_t, 48> MawDamageSpells = {
     2, 6, 7, 8, 9, 10, 11, 15, 18, 20, 22, 24, 26, 29, 32, 37, 39, 41,
@@ -1308,7 +1308,7 @@ MawCombatRules::MawCombatRules(MawRules &rules)
         "solo-talents",
         [this](MonsterDamageHit &hit)
         {
-            // A solo run's talents on the character's own hits (devdocs/solo_action/ARCHETYPES_BUILD.md): Battle
+            // A solo run's talents on the character's own hits (docs/solo_action/ARCHETYPES_BUILD.md): Battle
             // Frenzy on a melee blow, Long Shot on an arrow, and on a spell Spell Surge, Overload and Opening Volley,
             // which add to one another. Expose Weakness is on the monster, for every hit.
             if (!m_rules.options().soloRun || hit.amount <= 0 || hit.attackerFacts.level > 0)
@@ -3928,7 +3928,7 @@ void MawCombatRules::applyPartyHitEffects(Party &party, const PartyHitOnMonster 
         return;
     }
 
-    // A solo run's talents (devdocs/solo_action/ARCHETYPES_BUILD.md).
+    // A solo run's talents (docs/solo_action/ARCHETYPES_BUILD.md).
     if (m_rules.options().soloRun)
     {
         Character &member = *party.member(hit.memberIndex);

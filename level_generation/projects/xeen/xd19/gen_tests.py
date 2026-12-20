@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XD-19 Castle Xeen: writes the playtests of devdocs/xeen/briefs/xd19/L4 from gen.py's geometry and the built
+"""XD-19 Castle Xeen: writes the playtests of docs/xeen/briefs/xd19/L4 from gen.py's geometry and the built
 ids.lock.yml (run after a build: level_generation/projects/xeen/xd19/cycle.sh, then this).
 
     playtest.yml            the critical path: the arrival, the sealed gate, the four generators (the barrier with

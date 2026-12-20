@@ -327,7 +327,7 @@ def _side_room(rooms: NearestRoom, polygon: Polygon, sign: float) -> int:
 # MM9's glass, per face (the user's decision, 2026-11-07: windows exactly as MM9 has them). A face is see-through only
 # where MM9 draws it translucent: its surface has the Translucent flag (0x8) and its texture a graded alpha. MM9 blends
 # it at the texture's alpha (Lichwindow: 43-138 of 255) times its brush's `Alpha` (0.5-1;
-# devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md "Translucent 0x8", "Brush Alpha"), so a face's opacity is the texture
+# docs/mm9_rework/MM9_VISUAL_PROPERTIES.md "Translucent 0x8", "Brush Alpha"), so a face's opacity is the texture
 # setting (default 1) times its brush Alpha; white tint (the texture is the colour). A window surface without the flag
 # is opaque in MM9, and so in ours: no glass face, no portal, and its texture's alpha is no cut-out (the scene's
 # `opaque_faces`: Bootcamp's stained glass, drangheimcityglass, showed its alpha-0 texels as holes to the sky; the
@@ -441,7 +441,7 @@ class Glass:
         """The settings of a translucent face, else None: MM9's Translucent flag on a graded-alpha texture, on a brush
         whose Alpha is below 1 (the Wizard's Lab super eye's force field, Perception.spr at 0.35), or on a texture
         the map's `glass` names (an animated .spr the DTX check cannot read). The brush Alpha only matters with the
-        flag: MM9 blends only Translucent surfaces (devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md "Brush Alpha")."""
+        flag: MM9 blends only Translucent surfaces (docs/mm9_rework/MM9_VISUAL_PROPERTIES.md "Brush Alpha")."""
         if not polygon.flags & LT_TRANSLUCENT:
             return None
         texture = polygon.texture.lower()

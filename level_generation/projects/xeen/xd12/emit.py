@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes XD-12's project folders. `emit.py L3` writes devdocs/xeen/briefs/xd12/L3 (plan, rooms, project, diagram);
+"""Writes XD-12's project folders. `emit.py L3` writes docs/xeen/briefs/xd12/L3 (plan, rooms, project, diagram);
 `emit.py L4` also the objects and wiring (dress.py). L1 and L2 are written by plan.py."""
 import pathlib  # noqa: E402
 _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[4])  # the repository root
@@ -14,7 +14,7 @@ import shell  # noqa: E402,F401
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/xd12'
+BR = R / 'docs/xeen/briefs/xd12'
 
 
 class D(yaml.SafeDumper):

@@ -9,7 +9,7 @@
 
 namespace OpenYAMM::Game
 {
-// One translucent face's draw this frame (devdocs/INDOOR_TRANSLUCENT_FACES.md): its batch (one face per batch) and
+// One translucent face's draw this frame (docs/INDOOR_TRANSLUCENT_FACES.md): its batch (one face per batch) and
 // the squared distance from the eye to the face's centre.
 struct IndoorTranslucentDraw
 {

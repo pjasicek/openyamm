@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bake the Whirlwind spin into a first-person arms GLB (README.md, devdocs/solo_action/WEAPONS.md).
+"""Bake the Whirlwind spin into a first-person arms GLB (README.md, docs/solo_action/WEAPONS.md).
 
     bake_whirlwind_clips.py <in.glb> <in.textkeys.json> <out.glb> <out.textkeys.json>
 

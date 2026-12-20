@@ -1,7 +1,7 @@
 # MM9 rework: Frosgard City (`frosgardcity.blv`)
 
 MM9's Frosgard City is converted from its DAT world into a native **indoor map (BLV) open to the sky**, wave 2 of the
-cities rollout ([CITIES_ROLLOUT.md](../../../devdocs/mm9_rework/CITIES_ROLLOUT.md)), after the
+cities rollout ([CITIES_ROLLOUT.md](../../../docs/mm9_rework/CITIES_ROLLOUT.md)), after the
 [Sturmford City pilot](../mm9r_sturmfordcity/README.md).
 
 - **The city:** a harbour town on a frozen bay. Free-standing houses on one snow field (no town wall, no street
@@ -64,7 +64,7 @@ the floors and sectors under a point (how the interior views were placed: a floo
   ocean faces (the liquid shader), 0 outlines (painted minimap).
 - **Faces per sector: max 11 787, median 232.** The max is the one open-air sector: the town's exteriors, the
   harbour, the gate road, Terrain0's mountains and the ocean. The 11 interiors hold 32-383 faces each. The per-sector
-  face grid of 2026-10-31 carries a big sector ([BLV_GEOMETRY_COSTS.md](../../../devdocs/mm9_rework/BLV_GEOMETRY_COSTS.md));
+  face grid of 2026-10-31 carries a big sector ([BLV_GEOMETRY_COSTS.md](../../../docs/mm9_rework/BLV_GEOMETRY_COSTS.md));
   the counts below show no cost from it.
 - **Voxels:** 16 LT over the near box only: 40.6 M air voxels, the plan pass 3.5 min, the build 9 min, peak 2.5 GB.
 
@@ -123,13 +123,13 @@ interiors behind their doors (a median of 2 sectors drawn per view, max 6).
 - **Fog, sky and daylight (2026-10-31):** MM9's WorldProperties fog, grey from 1 to 2 000 LT, in MM9's own model
   (`map: {fog: lithtech}`; no night state: MM9's WeatherMan holds it day and night). **The sky is the fog colour**
   (`map: {sky_fog: true}`, scene fog `sky: 1`): MM9 fogs its sky box from SkyFogNearZ 48, nearer than the box, so its
-  whole sky is 127 grey; our clear blue sky behind the dark-grey fogged houses read wrong (devdocs/INDOOR_FOG.md
+  whole sky is 127 grey; our clear blue sky behind the dark-grey fogged houses read wrong (docs/INDOOR_FOG.md
   "The sky in fog"). Daylight on the open air (`city: {daylight: true}`): MM9's ambient 100 and the sky's sun (no
   StaticSunLight here). Street lights at colour x BrightScale (`map: {bright_scale_lights: true}`: 26 of 38 lights,
   x 0.5-0.8). Reinstalled; sheets `review/dl2_compare_1200.jpg` and `_2330.jpg` (old ODM | before | after; the before
   column takes the daylight session's `dl_before` where this session's long tour ended in the death video).
 - **Night fog and sky (2026-11-01):** the fog follows the daylight (scene fog `follow_daylight: true`, written by the
-  shared converter where a city has daylight and fog; devdocs/INDOOR_FOG.md "Fog by the daylight"). At 23:30 the fog
+  shared converter where a city has daylight and fog; docs/INDOOR_FOG.md "Fog by the daylight"). At 23:30 the fog
   and the fogged sky are (27, 29, 39) instead of 127 grey, over the dark night streets; noon is unchanged (the same
   views old binary | new: identical but for moving people). Rebuilt (the BLV byte-identical, only the scene key);
   `review/fog_night_1101_compare.jpg` (before | after at 12:00 and 23:30, three views). Scenarios pass.
@@ -177,7 +177,7 @@ interiors behind their doors (a median of 2 sectors drawn per view, max 6).
 (door hints); the breakable windows; MM9's snow (31 `Snow` volumes: weather in open-sky sectors is specified, not
 built); ambient sounds. (The battle has no camera: BattleMan.scr's Camera3 lines are commented out.)
 
-### Cinematics (2026-11-06; devdocs/mm9_rework/MM9_CUTSCENES.md)
+### Cinematics (2026-11-06; docs/mm9_rework/MM9_CUTSCENES.md)
 
 `citylua.scenes(actors)` builds both (`mm9r_common/cutscenes.py`); `map_script` appends their Lua block (steps as map
 events, each once; the done event runs any left) and `convert.py` installs
@@ -267,7 +267,7 @@ minimized isolated desktop runs on a shared machine.
 ## Converter and engine changes
 
 - **Engine:** none for the conversion; the sky in fog (scene fog `sky`, 2026-10-31) and the fog by the daylight
-  (scene fog `follow_daylight`, 2026-11-01) were built for this city (devdocs/INDOOR_FOG.md). The tour fix of
+  (scene fog `follow_daylight`, 2026-11-01) were built for this city (docs/INDOOR_FOG.md). The tour fix of
   2026-11-01 (below) is engine debug code.
 - **Shared converter:** none (the converter lock was not taken). Everything is map-local: `convert.py` (the near box:
   a sealed `build_voxels` and the far scenery after `assign_faces`, both wrapped in this project; glass; the cached

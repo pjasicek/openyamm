@@ -74,7 +74,7 @@ public:
 };
 
 // What a player does to the world: every attack, cast, activation of something in the world and use of a held item
-// enters here with the player who does it (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Commands").
+// enters here with the player who does it (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Commands").
 // The input code decides what the player means and with what target; this is where it is done, by the player's
 // party, in the game that runs the world. A second player's commands will arrive here the same way.
 class PlayerCommands

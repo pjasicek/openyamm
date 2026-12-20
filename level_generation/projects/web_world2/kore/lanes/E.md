@@ -21,12 +21,12 @@ and Studio builds every Kore lane runs, and publish a binary only when it is tes
    the tables at the top. `kore/baseline/world/ENGINE_WORK.md` (W-1 to W-12),
    `kore/baseline/combat/ENGINE_WORK.md` (E-1 to E-8), `kore/baseline/systems/ENGINE_WORK.md` (S-1 to S-14, M-1, M-2).
 6. `kore/lanes/E_ITEMS.md`: your work list. For every item: files, contract, test, fallback, proof, engine guide.
-7. `openyamm-studio/README.md` ("Build and test" and the lists of words) and `devdocs/map_studio/HANDOFF_LEAD.md`.
+7. `openyamm-studio/README.md` ("Build and test" and the lists of words) and `docs/map_studio/HANDOFF_LEAD.md`.
 8. `tests/scenarios/README.md` (scenario steps and asserts; unknown keys are errors).
 9. Hesper's engine lanes in `level_generation/projects/hesper_hive/lanes/`: `E.md` ("Interfaces": the shape of a
    published contract), `K1.md` (four proofs of no change), `KI.md` (a feature hidden when its world is absent),
    `HR.md` (baselines before a change), `ES.md` (its log: publishing by copy and rename).
-10. `devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md`, rows CO-111, CO-113 and CO-222.
+10. `docs/plans/MULTIPLAYER_OPEN_ITEMS.md`, rows CO-111, CO-113 and CO-222.
 
 ## 3. What you own, and what you never touch
 

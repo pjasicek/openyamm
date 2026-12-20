@@ -369,7 +369,7 @@ public:
         const SpecialItemEnchantTable *pSpecialItemEnchantTable = nullptr,
         CharacterAttackTuning attackTuning = {},
         const ExperienceRules &experienceRules = standardExperienceRules());
-    // A solo run with the bow drawn (devdocs/solo_action/WEAPONS.md "Bow swap"): Attack shoots the bow even in melee
+    // A solo run with the bow drawn (docs/solo_action/WEAPONS.md "Bow swap"): Attack shoots the bow even in melee
     // reach; none without a usable bow or with the eye under water, when the attack falls back to its usual choice.
     static std::optional<CharacterAttackMode> soloBowShotMode(const CharacterAttackProfile &profile, bool eyeUnderWater);
     static CharacterAttackProfile buildCharacterAttackProfile(

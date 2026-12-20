@@ -9,7 +9,7 @@ struct GameplayInputFrame;
 
 // The quick items: the potion and scroll buttons on the party frame's end ornaments and their popups
 // (level_generation/ui/potion_scroll_popups_20261102), and, with the Quick item rings setting, the ring of the potion
-// radial (devdocs/maw/GAPS.md H.6, level_generation/ui/maw_potion_radial_20261025 A).
+// radial (docs/maw/GAPS.md H.6, level_generation/ui/maw_potion_radial_20261025 A).
 //
 // A popup lists every potion (or scroll) the party carries over the paused game; a click drinks (reads) it as the
 // chosen member, exactly as one dropped on their portrait; a right click puts it on one of their six quick slots.

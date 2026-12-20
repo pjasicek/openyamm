@@ -408,8 +408,8 @@ TEST_CASE("a ruleset plays in the worlds it lists, or in every world")
     CHECK(limited->supportsWorld("mm8"));
     CHECK_FALSE(limited->supportsWorld("mm9"));
     CHECK(OpenYAMM::Game::standardRulesetDefinition().supportsWorld("mm9"));
-    // MAW's four continents, Jadame, Antagarich, Enroth and Chedian (devdocs/maw/MM9_SUPPORT.md), and the World of
-    // Xeen (devdocs/maw/XEEN_SUPPORT.md).
+    // MAW's four continents, Jadame, Antagarich, Enroth and Chedian (docs/maw/MM9_SUPPORT.md), and the World of
+    // Xeen (docs/maw/XEEN_SUPPORT.md).
     for (const char *pWorld : {"mm6", "mm7", "mm8", "mm9", "xeen"})
     {
         CHECK(parseMaw().supportsWorld(pWorld));
@@ -2204,7 +2204,7 @@ TEST_CASE("the generated MAW patches apply cleanly to the engine tables")
     CHECK_EQ(classSkills.getClassCap("Champion", "Armsmaster"), OpenYAMM::Game::SkillMastery::Grandmaster);
     CHECK_EQ(classSkills.getClassCap("Knight", "Learning"), OpenYAMM::Game::SkillMastery::None);
 
-    // MAW's Meteor Shower (devdocs/maw/CLASSES_SPELLS_SPEC.md §1.4): 40 mana, recovery 200 and 180 at GM.
+    // MAW's Meteor Shower (docs/maw/CLASSES_SPELLS_SPEC.md §1.4): 40 mana, recovery 200 and 180 at GM.
     OpenYAMM::Game::SpellTable spellTable;
     REQUIRE(spellTable.loadFromRows(spells));
     const OpenYAMM::Game::SpellEntry *pMeteor = spellTable.findByName("Meteor Shower");

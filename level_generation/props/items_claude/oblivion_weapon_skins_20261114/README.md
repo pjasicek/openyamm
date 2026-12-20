@@ -1,7 +1,7 @@
 # Oblivion weapon tier skins (2026-11-14)
 
 New high-resolution textures ("skins") for the Oblivion first-person weapon templates of the solo run
-(sources in `assets_source/engine/view_model/`, cooked into `assets_dev`; devdocs/solo_action/WEAPONS.md "Tier skins
+(sources in `assets_source/engine/view_model/`, cooked into `assets_dev`; docs/solo_action/WEAPONS.md "Tier skins
 (2026-11-14)"), one per item tier, picked
 in game by the item's tier. The pilot made the one-handed sword (`w_longsword`), the two-handed sword (`w_claymore`),
 the mace (`w_mace`) and the bow (`w_bow`) in three tiers; the rollout (approved by the user the same day) added a

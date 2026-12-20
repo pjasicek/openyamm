@@ -22,8 +22,8 @@ else as b). LOD0 **7,252 (-16.6 %)**: hair shell 703 -> 491 free (b: 421); body 
 
 ## First candidate b r55 (superseded by c r55)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep
 set, face exact), ledger row 67 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantm5` (owner
 peasantm5-reduce-20261105); the creature's own `mm9:peasantm5` lease was free (no lease file). Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantm5.glb` (sha256 a7e5f69a2ed7, identical to `../mm9_peasantm5_claude/export/mm9_pm5.glb`),

@@ -4,7 +4,7 @@
 models chosen by race, sex and kind of class (`game/coop/CoopBodies.cpp`), in one gold colour that no monster tier
 has, with a glow by the tier of their gear. The body does not change with the worn armour and holds the model's own
 weapon. What is built and what is open: the architecture's "Another player's body" and
-`devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md`. The rest of this file is the plan as it was written, kept for its
+`docs/plans/MULTIPLAYER_OPEN_ITEMS.md`. The rest of this file is the plan as it was written, kept for its
 measurements.
 
 This folder holds the plan for our own 3D bodies of co-op players. Nothing here has been generated, rigged or
@@ -21,7 +21,7 @@ judgement and must be checked when the work starts.
 - The body shows no worn gear. The weapon in its hand is the monster's own.
 - `WorldFxSystem::syncPlayerBodies` plays standing, a gait, the melee attack, the ranged attack, the cast and the death
   clip of that monster's binding.
-- The open items list calls gear on bodies CO-61, "not planned" (`devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md`).
+- The open items list calls gear on bodies CO-61, "not planned" (`docs/plans/MULTIPLAYER_OPEN_ITEMS.md`).
 
 ## 2. Recommendation in short
 

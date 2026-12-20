@@ -6,7 +6,7 @@ tags: [turn_based, rulesets, maw, regression]
 steps:
   - note:
       text: >-
-        TB-16 in devdocs/TURN_BASED_COMBAT_AUDIT.md. MAW's timers follow Game.Time (zzMaw-Timers.lua), which turn-based
+        TB-16 in docs/TURN_BASED_COMBAT_AUDIT.md. MAW's timers follow Game.Time (zzMaw-Timers.lua), which turn-based
         play advances 213 ticks (1.664 s) per completed turn. OpenYAMM ran them (poison, monster regeneration and
         auras, solo talents, the party's auras) on actor AI time, which passes only in the monsters' wait stage and
         actions: about 0.5 s a turn beside a paralysed monster. A severe poison lasts 20 of its one-second ticks, so

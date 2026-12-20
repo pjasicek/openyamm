@@ -167,7 +167,7 @@ struct CorpseLootContext
 };
 
 // How a monster's numbers are set when it spawns or its map loads: level, hit points, armour, damage, speed, spells and
-// rewards (devdocs/maw/HANDOFF.md §3.5). This class is the Standard rules (MMMerge's bolster); a ruleset that sizes
+// rewards (docs/maw/HANDOFF.md §3.5). This class is the Standard rules (MMMerge's bolster); a ruleset that sizes
 // monsters differently derives from it.
 class MonsterRules
 {

@@ -1,6 +1,6 @@
 # MM9 Pig (`mm9_pig`) reduction: kept (no useful gain), 2026-11-05
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 100 of
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md), ledger row 100 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:pig` (owner pig-reduce-20261105, released); `mm9:pig` was free.
 Source: the installed `assets_source/worlds/mm9/models/mm9_pig.glb` (sha256 7ed146da5f37, identical to
 `../mm9_pig_claude/export/mm9_pig.glb`), copied to `before/`. `../mm9_pig_claude/` was only read. No Meshy, no credits, no Blender.

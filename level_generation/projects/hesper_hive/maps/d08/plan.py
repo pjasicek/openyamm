@@ -83,7 +83,7 @@ rooms = [
       'Unlit.'),
     R(13, 'room:quench', 'Quench Pools', rect(-3552, -5376, -2336, -3648), -384, 384, 'quench',
       'Three quench troughs of hive ichor (sunken levels at -448, `hh_ichor`, harmless and glowing; steam mist volume '
-      'over them, devdocs/MIST.md): rect(-3328, -4224, -2592, -3968), rect(-3328, -4768, -2592, -4512) and '
+      'over them, docs/MIST.md): rect(-3328, -4224, -2592, -3968), rect(-3328, -4768, -2592, -4512) and '
       'rect(-3328, -5248, -2592, -5056); blades cool on racks between them. Ichor cask (Endurance, sickly green) on '
       'a quench plinth (platform 192 square, rise 96) at (-3424, -3776). 1 Kreegan pack (slot 1) and 2 Pyre-Magogs '
       '(HH Pyre-Gog B, placed, group 52). Lights: the troughs (3 × 500, [255, 70, 40], pulse 0.15).',

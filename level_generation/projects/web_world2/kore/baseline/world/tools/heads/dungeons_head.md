@@ -24,7 +24,7 @@ Studio like the dungeons, and it is a map of its own, not part of the Lock.
 - **Sizes.** 33,536 by 26,880 over all; the courts are 8,960 by 8,192 and the Skylight court 13,312 across. From
   the gate to the glass is 11 s at a run, to any of the three doors under 35 s. No travel aid is needed.
 - **The look down is easier here than outdoors.** Indoors a translucent platform is solid, walkable and drawn after
-  the models behind it (`devdocs/INDOOR_TRANSLUCENT_FACES.md`), a model can light itself, and there is no far clip
+  the models behind it (`docs/INDOOR_TRANSLUCENT_FACES.md`), a model can light itself, and there is no far clip
   or haze to fight. The glass is eight wedge platforms over a sunk level that holds the miniature. The first pass's
   outdoor version needed a translucent structure nobody had used and a view distance of 1.6.
 - **It is proven in size.** Studio's open-air maps for Xeen are larger: D7 is one room 65,280 by 45,056; XD-17's
@@ -186,7 +186,7 @@ Where a room's note names no light, it is lit as its tile set (lane T's glowing 
 
 ## Can Map Studio build it?
 
-`devdocs/map_studio/HANDOFF.md` is dated 2026-11-15 and behind the code, so this was checked against the schemas in
+`docs/map_studio/HANDOFF.md` is dated 2026-11-15 and behind the code, so this was checked against the schemas in
 `openyamm-studio/schema/`, the engine and what Hesper's `gen.py` scripts already build.
 
 | Kore needs | State | Where it is shown |
@@ -200,8 +200,8 @@ Where a room's note names no light, it is lit as its tile set (lane T's glowing 
 | Sliding walls and floors | exists | `movers` with `travel`; a mover stays inside one room; one that travels more than 1,024 is lit per vertex, not baked |
 | Ladders | exists | `objects.yml` `ladders`; monsters never climb |
 | Open sky | exists | a surface with `sky: true` and `open_sky` in `atmosphere.yml`; Hesper D05 and D10 to D14 |
-| Glass walls and panes with rooms behind them | exists | `translucent` on a surface; the pane stays solid and the rooms behind are drawn (`devdocs/INDOOR_TRANSLUCENT_FACES.md`) |
-| Glass floors over a view | to prove | a translucent platform is solid and walkable and the models under it show through (`devdocs/INDOOR_TRANSLUCENT_FACES.md`); nobody has built the pair |
+| Glass walls and panes with rooms behind them | exists | `translucent` on a surface; the pane stays solid and the rooms behind are drawn (`docs/INDOOR_TRANSLUCENT_FACES.md`) |
+| Glass floors over a view | to prove | a translucent platform is solid and walkable and the models under it show through (`docs/INDOOR_TRANSLUCENT_FACES.md`); nobody has built the pair |
 | Open courts and view rooms 8,000 to 16,000 across | exists | Xeen's D7 is one Studio room 65,280 by 45,056; XD-17's valley is 20,448 by 17,848 |
 | See-through water, slowing honey | exists | `liquids.yml` `opacity` and `wade_speed`, indoor faces only |
 | Water to swim and dive in | exists | `objects.yml` `water` volumes (`breakables.md`, K-13) |

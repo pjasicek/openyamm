@@ -1,4 +1,4 @@
--- Njam the Meddler (MM9 row 261; devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"), by his placement's script:
+-- Njam the Meddler (MM9 row 261; docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Phase 5"), by his placement's script:
 --
 --   njam1000.scr (SpawnNjam.scr's spawns in the 1000 Terrors), and njamtaunt.scr, whose placement the 1000 Terrors
 --   converter moves to the spawn markers for SpawnNjam's appearances: Njam1000.inc on his BaseMelee + Range loop.

@@ -3,7 +3,7 @@
 # Owner: A3. Format: QUESTS_FORMAT.md section 5.
 map: DD-25
 block: 167
-source: "D-62 Q33, Q39 (devdocs/xeen/mockups/act5_a8_decisions_b.md); A8's DD-25 graph notes; dark/aaze0013:13-17"
+source: "D-62 Q33, Q39 (docs/xeen/mockups/act5_a8_decisions_b.md); A8's DD-25 graph notes; dark/aaze0013:13-17"
 
 qbits:
   # DD-25's map qbits (block 117680-117719, D-62; the rest of the block is A8's map)

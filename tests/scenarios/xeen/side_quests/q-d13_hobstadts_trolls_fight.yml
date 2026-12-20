@@ -8,7 +8,7 @@
 # `once`. The hoard behind the throne opens to his killers (event 15: done 113266, 4,000 XP per member, 2,500 gold);
 # out by the trolls' stair's sod hatch (event 12). The thieves' letter (DD-11A) is the Sacrifice scenario's
 # (q-d13_hobstadts_trolls.yml); the hoard does not need it.
-# Routes: devdocs/xeen/briefs/dd11c/L4/playtest.yml and playtest_fight.yml. Quest logic: source/quests/q-d13.yml.
+# Routes: docs/xeen/briefs/dd11c/L4/playtest.yml and playtest_fight.yml. Quest logic: source/quests/q-d13.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d13_hobstadts_trolls_fight.yml --scenario-no-color
 id: xeen.side_quests.q-d13.fight
 title: "Xeen Q-D13: Hobstadt's trolls; the fight to the death, the vacant throne (two Trolls) and the hoard"

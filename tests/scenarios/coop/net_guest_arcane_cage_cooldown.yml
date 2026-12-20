@@ -6,7 +6,7 @@ tags: [coop, arcane, spells]
 steps:
   - note:
       text: >-
-        Arcane Cage's 15 s cooldown (game/party/SpellCooldowns.h, devdocs/plans/ARCANE_IMPLEMENTATION.md). The
+        Arcane Cage's 15 s cooldown (game/party/SpellCooldowns.h, docs/plans/ARCANE_IMPLEMENTATION.md). The
         host's game casts the guest's cage and starts the cooldown on the guest's character as it knows it; the
         character's state brings the cooldown to the guest's game and the vitals its seconds (ProtocolVersion 27).
         The guest's next cage is refused by its own copy while they run; once the host's clock has run them out,

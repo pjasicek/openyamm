@@ -30,7 +30,7 @@
 
 using namespace OpenYAMM::Game;
 
-// MAW's crafting (devdocs/maw/CRAFTING.md §3, rulesets/maw/data/crafting.yml) and the Workbench's batches.
+// MAW's crafting (docs/maw/CRAFTING.md §3, rulesets/maw/data/crafting.yml) and the Workbench's batches.
 namespace
 {
 std::string readSource(const std::string &relativePath)

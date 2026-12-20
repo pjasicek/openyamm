@@ -22,7 +22,7 @@ D-142 (2026-11-25): the floor depends on the arrival's kind (check_arrivals.arri
 game's start 4,096, 5,888 if any row shoots or casts, the same at dungeon exits of the maps in
 check_arrivals.D142_EXITS (else 2,000, the D-142 floor a warning), towns 2,000. `FF` lines are errors (exit 1), `FFW`
 warnings; `ROAD` warns of a spawn marker centre within 1,024 of a road's centreline (the map's
-devdocs/xeen/briefs/<key>/L4/sketch.yml `roads`). A maps_dir without the studio file (a scratch build) takes the
+docs/xeen/briefs/<key>/L4/sketch.yml `roads`). A maps_dir without the studio file (a scratch build) takes the
 arrivals from its build.json (`named_arrivals`), else the installed studio file.
 """
 import pathlib  # noqa: E402
@@ -234,7 +234,7 @@ for stem in STEMS:
             print(f"  {flag:4} first fight (D-15, D-133, D-142): {h['id']} {h['name']} group {h['group']} at "
                   f"({h['at'][0]}, {h['at'][1]}) {h['distance']} (2D) < {h['floor']} from {kind} arrival {n}"
                   + (' (shoots or casts)' if h['ranged'] else ''))
-    sketch = Path(_REPO_ROOT) / 'devdocs/xeen/briefs' / stem[5:] / 'L4/sketch.yml'
+    sketch = Path(_REPO_ROOT) / 'docs/xeen/briefs' / stem[5:] / 'L4/sketch.yml'
     if sketch.exists():
         for s, link, d in check_arrivals.road_setbacks(sc, check_arrivals.sketch_roads(str(sketch))):
             totals['ROAD'] += 1

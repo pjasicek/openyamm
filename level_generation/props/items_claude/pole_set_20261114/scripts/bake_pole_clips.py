@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bake the pole set into a first-person arms GLB (README.md, devdocs/solo_action/WEAPONS.md "Pole set").
+"""Bake the pole set into a first-person arms GLB (README.md, docs/solo_action/WEAPONS.md "Pole set").
 
     bake_pole_clips.py <in.glb> <in.textkeys.json> <out.glb> <out.textkeys.json>
 

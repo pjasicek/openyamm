@@ -1,6 +1,6 @@
 """D-142 (2026-11-25, F64: monsters too near arrivals and roads) for the outdoor generators.
 
-The rule (devdocs/xeen/DECISIONS.md D-142, checked on the built map by tools/xeen/check_arrivals.py `first_fight()`
+The rule (docs/xeen/DECISIONS.md D-142, checked on the built map by tools/xeen/check_arrivals.py `first_fight()`
 through x2/check_d85.py and common/d85.py): from a map-edge arrival, a new game's start and (on the maps rebuilt under
 the rule, check_arrivals.D142_EXITS) a dungeon exit, no spawn marker nearer than 4,096 (2D, less its radius), 5,888 if
 any row its slot can roll shoots or casts; town arrivals keep D-15's 2,000; marker centres 1,024 from a road's

@@ -6,7 +6,7 @@
 # - The seal on the roof stair: refused without the Chime of Opening (12373); with it 27,000 experience each, the chime
 #   taken, door 8 open (111820); again its after-line; open after a save and load.
 # - The roof hatch (event 16): up to P5, the Clouds of the Ancients (P5 is built: the entrance window's OK).
-# Places: the stand points of `oymap things` (devdocs/xeen/briefs/fd03/L4/), A7's playtests there.
+# Places: the stand points of `oymap things` (docs/xeen/briefs/fd03/L4/), A7's playtests there.
 # Quest logic: source/quests/m41.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/hooks_fd03.yml --scenario-no-color
 id: xeen.hooks_fd03

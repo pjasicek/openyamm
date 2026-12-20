@@ -128,7 +128,7 @@ python3 level_generation/projects/mm9r_darkpassageway/tools/pages.py review/v02_
 MM9 swims a large part of this map: the bridge lake (BlueWater0, 512 LT deep), the tube room and its flooded tube down
 into the ocean hall (DirtyWater TubeRoomWater0/TubeRoomWater), and the ocean round the caged island (Ocean). Since
 2026-11-06 the party swims and dives there (the shared water rule, `dungeon/water.py` `swimming`, on for every map;
-devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the scene's **`water_volumes`** are MM9's four volumes (TubeRoomWater
+docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): the scene's **`water_volumes`** are MM9's four volumes (TubeRoomWater
 with MM9's current, 90 LT/s down = 230 u/s; MM9's tints; no fog), and `edit_polygons`' 32 LT surface tiles (`WATER`)
 lie at each volume's own top (lake -600, tube room -384, ocean -1312 LT: MM9's) as **non-solid** liquid faces. The air
 under them is the room above (rooms 29 -> 27: the tube room, the tube, the shaft and the ocean hall are one room);
@@ -222,7 +222,7 @@ description; MM9 is the same). Bodies carry MM9's sizes (Terrors 64 / 256, Spect
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_darkpassageway.yml`: 64 samples,
 3 bounces, **direct 0.9, bounce 1.0, ambient 0.22**, `dirlights: true` (11 DirLights: the moonlight over the canyon, the
@@ -271,7 +271,7 @@ ours / MM9 and hue (B/R MM9 / ours):
 Lightmap-exact numbers (no floor: `ROOM_LEVELS = []`, ambient 0.2; an earlier bake of this night): start 1.19, lake
 0.99, canyon 1.04, forest 1.07, tube 1.07, ocean 0.96, desert 1.05, spike 1.08, exit 1.16, curve 0.89, Wyrde 0.96.
 
-No real MM9 screenshot of this map exists (`devdocs/mm9_rework/overnight/real_mm9/`). Screen means
+No real MM9 screenshot of this map exists (`docs/mm9_rework/overnight/real_mm9/`). Screen means
 (`work/brightness_v02.txt`, 47 views, centre crop): capture 79.6 (information only: the old import drawn fullbright by
 our outdoor renderer), native unbaked 49.8, **native baked 21.5 (x0.27)**; **the darkest baked view is 9.6** (k03, a
 dark wall in the desert teleporter's alcove, a level 0 room), the next 11.4-13.1 (the path, the lake's landing, the canyon

@@ -21,7 +21,7 @@ from matplotlib.collections import LineCollection
 ROOT=Path(__file__).resolve().parents[2]
 PROJECT=ROOT/'level_generation/projects/brackenford_greywatch'
 OUT=ROOT/'level_generation/evidence/wilderness_calibration';OUT.mkdir(parents=True,exist_ok=True)
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_odm_file
 
 def xy(p):return [p['x'],p['y']] if isinstance(p,dict) else p[:2]

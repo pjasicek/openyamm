@@ -1,4 +1,4 @@
-# The class bars in a Standard solo run (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a lone Jarl's
+# The class bars in a Standard solo run (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a lone Jarl's
 # Runic Power fills with mace blows that deal damage (never with hits taken), drains after the fight and keeps its
 # points through a save.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/standard_solo_bars.yml --scenario-no-color

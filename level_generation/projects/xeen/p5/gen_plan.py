@@ -63,7 +63,7 @@ def project(level):
     p['rules']['fall_through'] = {'below': -1000, 'to': 'fall:x5', 'landing': list(FALL_X5[:2]),
                                   'how': 'wiring evt:fall_check (a one-second timer) and evt:fall_floor (the safety '
                                          'floor at -6000)'}
-    p['notes'] = (f'Xeen design brief, level {level}: P5 Clouds of the Ancients, an open-air BLV (devdocs/'
+    p['notes'] = (f'Xeen design brief, level {level}: P5 Clouds of the Ancients, an open-air BLV (docs/'
                   'INDOOR_OPEN_SKY.md) built with the studio (profile region) as X9: one room open to the sky with '
                   'the ring of cloud road, its pads, boards, Rest Stop huts, the observatory, the stair house and the '
                   "Pharaoh's shrine hanging in it. Act VI's finale (M42); map_stats 9119 (A2's row; the block here is "

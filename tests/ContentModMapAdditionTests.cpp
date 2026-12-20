@@ -18,7 +18,7 @@
 #include <vector>
 
 // The operations a content mod's additions file holds beyond decorations, entrances and actors
-// (devdocs/plans/modding_finish/REVIEW_CONTENT.md, P9): chests, ground items and spawns, the ground's height, indoor
+// (docs/plans/modding_finish/REVIEW_CONTENT.md, P9): chests, ground items and spawns, the ground's height, indoor
 // maps found by sector, destinations that exist, entrance hints through the mod's catalogue; and a mod item's own icon
 // and ground model (P7).
 namespace

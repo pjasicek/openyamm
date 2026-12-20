@@ -69,7 +69,7 @@ PC55 shares PC56's four arm layers as supplied. PC53's finger layer was a lossle
 converted to PNG. The unrelated `pc19rhu.png` and duplicate of `pc07lwp1.png` were left out.
 Use `install.py`'s `npc_picture` on frame 01 for guild pictures. The cooker now includes both `9pc` and `7pc`.
 Run `tools/cook_ui_textures.py` for desktop and again with `--profile android`, then `--verify` to check both.
-See [HUD art](../../../../devdocs/ASSET_COOKING_PLAN.md#10-hud-art-obsidian-illustrations-and-portrait-face-sets-implemented-2026-10-11)
+See [HUD art](../../../../docs/ASSET_COOKING_PLAN.md#10-hud-art-obsidian-illustrations-and-portrait-face-sets-implemented-2026-10-11)
 for the release PNG selection.
 
 ## Contributed dolls (2026-12-16)

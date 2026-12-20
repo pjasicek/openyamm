@@ -221,7 +221,7 @@ alive at once.
    Harrowers B step out (group 121; capped at 4 alive). At half health he roars (the `frenzy` modifier if E has built
    it, else haste through his row) and the flicker comes every 12 s.
 4. **Death and the collapse.** `evt:gatekeeper_dead` (timer 2 s, once, `kills: {group: 120}`): `evt.PlayCinematic
-   ("gate_collapse")` (`hh_d11.cinematics.yml`, devdocs/mm9_rework/MM9_CUTSCENES.md: three shots, 9 s: the ring
+   ("gate_collapse")` (`hh_d11.cinematics.yml`, docs/mm9_rework/MM9_CUTSCENES.md: three shots, 9 s: the ring
    from the yard's centre cracking, the vortex imploding into a point, the horn crown's spines falling onto the dais;
    cues hide the vortex face and its light, show the dead-ring prop and the fallen spines, shake 1.0 for 2 s). After
    it: the arch to the Hold is open, text "The Demon Gate collapses into itself. Beyond the dead ring lies the

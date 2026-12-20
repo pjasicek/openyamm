@@ -1,7 +1,7 @@
 # Dual wielding for the solo run's first-person arms (2026-11-14)
 
 A melee weapon in each hand: both drawn, each attack led by one hand in turn, a cross slash of both blades to close a
-round. Engine side and rules: devdocs/solo_action/WEAPONS.md "Dual wielding (2026-11-14)".
+round. Engine side and rules: docs/solo_action/WEAPONS.md "Dual wielding (2026-11-14)".
 
 The arms are Oblivion's (reference/oblivion_poc/README.md): private, never committed. Only this README and `scripts/`
 are tracked; `ingame/` is git-ignored by the level_generation rules.

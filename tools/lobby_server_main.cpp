@@ -1,4 +1,4 @@
-// The co-op lobby service as a program of its own (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The lobby
+// The co-op lobby service as a program of its own (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "The lobby
 // as built"): games that host register their session here, games that join ask for the list or name a session's
 // code, and the service tells the two where each other is so that they open a path through their routers; where no
 // path opens it relays between them. It runs wherever every game can reach it, and holds nothing of a game's state.

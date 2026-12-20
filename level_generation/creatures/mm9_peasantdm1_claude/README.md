@@ -1,6 +1,6 @@
 # MM9 PeasantDM1 dwarf townsman (mm9_peasantdm1) — 3D actor, 2026-11-01
 
-Townsfolk batch, wave 2 (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`). MM9 `MONSTERS.txt` rows naming `PeasantDM1.abc`:
+Townsfolk batch, wave 2 (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`). MM9 `MONSTERS.txt` rows naming `PeasantDM1.abc`:
 **8 Commoner** "Peasant Dwarf MaleA A", skin PEASANTDM1A, DAT class `CommonerDwarfMaleA` (11 placed objects), and **13 / 14
 Shopkeeper** "Peasant Dwarf MaleC B", skin PEASANTDM1B (the two rows are identical), DAT class `ShopkeeperDwarfMaleB` (1 placed,
 BankOrb.scr). First body on MM9's **dwarf male townsfolk skeleton** and its `peasantmaledwarf` clip library (PEASANTMALEDWARF.abc,

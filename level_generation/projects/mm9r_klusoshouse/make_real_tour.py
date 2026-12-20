@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The four views of the user's real MM9 screenshots of Klusos House (devdocs/mm9_rework/overnight/real_mm9/
+"""The four views of the user's real MM9 screenshots of Klusos House (docs/mm9_rework/overnight/real_mm9/
 klusoshouse_real_1..4_*.png), found by compass and furniture, as a tour in LT units (make_tour.py's format):
 
     python3 level_generation/projects/mm9r_klusoshouse/make_real_tour.py <name>

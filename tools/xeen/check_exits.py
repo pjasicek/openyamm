@@ -3,7 +3,7 @@
 (7solid01) in its doorway, not a daylight picture or a door that turns out to lead outside.
 
   tools/xeen/check_exits.py [<key>...] [--assets ROOT] [--no-built]
-      (keys as in devdocs/xeen/briefs/<key>/, default every L4 project; the built maps are read from ROOT, default
+      (keys as in docs/xeen/briefs/<key>/, default every L4 project; the built maps are read from ROOT, default
       assets_dev; --no-built checks the project files only)
 
 Errors:
@@ -32,7 +32,7 @@ import numpy as np
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BRIEFS = os.path.join(ROOT, 'devdocs', 'xeen', 'briefs')
+BRIEFS = os.path.join(ROOT, 'docs', 'xeen', 'briefs')
 BLACK = '7solid01'
 SPECIAL = {
     ('dd01', 'exit:hatch'): 'a ladder up through the hatch (MM6 d1ladder exits)',

@@ -29,7 +29,7 @@ What is cooked (the game's own cook rules, ASSET_COOKING_PLAN.md):
   HUD draws a party member's face from the atlas; the frames stay in the folder as its sources, and `oymap mod zip`
   ships frame 01 (character creation and menus) with the atlas, as the game's release packs do.
 
-- Loading pictures: each picture the mod's loading_pictures table names (devdocs/modding/MAPS.md "Loading pictures"),
+- Loading pictures: each picture the mod's loading_pictures table names (docs/modding/MAPS.md "Loading pictures"),
   from assets/icons_x2/<picture>.png, as the game's own loading pages are cooked (tools/cook_ui_textures.py, kind
   page: no mips): assets/icons_x2/<picture>.oytex (BC7) and cooked/android/assets/icons_x2/<picture>.oytex (ASTC 4x4).
   The loading screen finds the cooked file first; the PNG stays as its source and the fallback.

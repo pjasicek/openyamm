@@ -1,5 +1,5 @@
 # X2 Rivercity and Lake Darzog: Rivercity, the hub, and the people of the lake and the fairy woods.
-# Owner: A4 (devdocs/xeen/lanes/A4.md). Format: devdocs/xeen/formats/TOWNS_FORMAT.md.
+# Owner: A4 (docs/xeen/lanes/A4.md). Format: docs/xeen/formats/TOWNS_FORMAT.md.
 # Topics (quests, rumours, original lines) are A3's, in source/npcs/x2.yml, keyed by the npc ids below.
 key: X2
 stem: xeen_x2.odm

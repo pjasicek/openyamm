@@ -331,7 +331,7 @@ Regression after the last ear-sweep install (2026-11-02, `review/regression_acto
 failed 1 (the known `out05_event_clearance_completes_from_monster_killed_hook` "could not load gameplay data");
 `mm9_actor_models_build_every_binding` **PASS**.
 
-## Map events for later (engine and script work, `devdocs/mm9_rework/overnight/dungeons_ledger.md`, bathhouse)
+## Map events for later (engine and script work, `docs/mm9_rework/overnight/dungeons_ledger.md`, bathhouse)
 
 - `EboraBath.scr`: when three concubines die, `EscapeTheTub`: camera cut (`EboraCam1.scr` faces the camera to Ebora) and
   letterbox, rollover text 11, `PlayAnim launch` (script clip `launch`, events Launch 0.495 / launch 0.517 s), then `RunTo

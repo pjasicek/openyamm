@@ -1,7 +1,7 @@
 Co-op: monsters hold their target, the quest pouch no longer doubles, MM9 guests talk and train, broken walls and hidden faces reach guests, guests' recovery and solo HUD
 
 Seven reports of two MM9 co-op players (Discord, 2026-11-27), each reproduced as a two-game scenario on the kind of
-map they play and fixed, then an independent review of the fixes (devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md CO-192 to
+map they play and fixed, then an independent review of the fixes (docs/plans/MULTIPLAYER_OPEN_ITEMS.md CO-192 to
 CO-222). Co-op ProtocolVersion 24.
 - CO-192: a monster hurt by two players keeps the player it fights until another hits it from much nearer or holds
   it long enough (monsterTargetCandidates, actorPartyTarget, monsterBlowTakesHold, MonsterHoldBreakDistance); before,

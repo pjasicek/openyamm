@@ -1,6 +1,6 @@
 # MM9 elf townsman PeasantM7d (mm9_peasantm7d) — 3D actor, 2026-11-02
 
-Variants batch (`devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` rows naming `PeasantM7d.abc`: **25 Town**
+Variants batch (`docs/mm9_rework/overnight/VARIANTS_BRIEF.md`). MM9 `MONSTERS.txt` rows naming `PeasantM7d.abc`: **25 Town**
 "Peasant Elf MaleB B" (skin PEASANTM7D, DAT class `TownElfMaleB`, 3 objects) and **27 Shopkeeper** "Peasant Elf MaleC B" (skin
 PEASANTM7C, DAT class `ShopkeeperElfMaleB`, 4 objects). Mesh comparison (`meshcmp.py peasantm7:peasantm7d`, re-run): body
 identical (0.2 cm), head 4 % of vertices over 1.5 cm, max 5.3 cm = the elf ear tips (54 MM9 vertices, all on `Bip01 Head`).

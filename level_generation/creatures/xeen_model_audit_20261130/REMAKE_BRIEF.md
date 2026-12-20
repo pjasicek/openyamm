@@ -1,28 +1,28 @@
 # Brief for the agents of the Xeen model remake (2026-12-01)
 
-You are one of eight agents carrying out [MODEL_REMAKE_PLAN.md](../../../devdocs/xeen/MODEL_REMAKE_PLAN.md). The user
+You are one of eight agents carrying out [MODEL_REMAKE_PLAN.md](../../../docs/xeen/MODEL_REMAKE_PLAN.md). The user
 asked for it on 2026-12-01 and approved the Meshy spend for N1–N7. Your own task is in your prompt. This file holds
 what all eight share.
 
 ## Read first
 
 - The plan: §1–§4 and §8 (the run's rules and the other agents).
-- `devdocs/xeen/AGENT_GUIDE.md` §4 (memory, builds and runs, git and shared files).
-- `devdocs/xeen/lanes/S.md`: Owns, Read first, and the State entries that relate to your families. It explains how
+- `docs/xeen/AGENT_GUIDE.md` §4 (memory, builds and runs, git and shared files).
+- `docs/xeen/lanes/S.md`: Owns, Read first, and the State entries that relate to your families. It explains how
   bindings, Xeen copies and colour tiers were done for 80+ models before you.
 - Rebinds and skins: `level_generation/creatures/xeen_tiers_claude/README.md` (`xeen_tiers.py`, `add_region.py`,
   `rebind.py`, `bind.py`, `metal_skin.py`, the spec JSON files).
-- New models: every creature rule in `devdocs/agents/ASSET_GENERATION.md` (Claude's CLAUDE.md has the same),
+- New models: every creature rule in `docs/agents/ASSET_GENERATION.md` (Claude's CLAUDE.md has the same),
   `.agents/skills/creature-to-3d/SKILL.md`, the playbook for
   your body (`CLAUDE_HUMANOID_NPC_PLAYBOOK.md` with its arm and hand gate, or `CLAUDE_QUADRUPED_PLAYBOOK.md`),
   `CLAUDE_CREATURE_TEXTURES.md`, `claude_shared/TEXTURE_QUALITY_PASS.md`, `CLAUDE_HD_MASTER_REFERENCES.md`, and
-  `anim_library/README.md` before buying any animation. Read the README of the nearest finished Xeen project
+  `level_generation/creatures/ANIM_LIBRARY.md` before buying any animation. Read the README of the nearest finished Xeen project
   (listed in your prompt) and reuse its scripts.
 
 ## Sources
 
 - Original Xeen sprites: `reference/mm4_5_world_of_xeen/unpacked/sprites/`. Image numbers (X = Clouds, D = Darkside)
-  are in `devdocs/xeen/research/XEEN_SYSTEMS.md`. They are references only and are never shipped.
+  are in `docs/xeen/research/XEEN_SYSTEMS.md`. They are references only and are never shipped.
 - Side-by-side sheets of the originals and our current bodies:
   `level_generation/creatures/xeen_model_audit_20261130/sheets/` (`compare_sheets.py` rebuilds them).
 - Per-descriptor encounter counts: `tiercounts.json` in the same folder (`encounter_counts.py` rebuilds it).

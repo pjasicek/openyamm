@@ -507,7 +507,7 @@ std::vector<InventoryItem> generateStockItems(
     };
 
     std::vector<Candidate> candidates;
-    // A shop keeps its world's pools (devdocs/LOOT_POOL.md): a candidate from outside them would be refused below and
+    // A shop keeps its world's pools (docs/LOOT_POOL.md): a candidate from outside them would be refused below and
     // sold as a plain copy.
     const std::vector<std::string> worldPools = itemTable.lootPoolsForWorld(houseEntry.worldId);
     // "MM6-MM8 loot from its own game only" keeps an MM6-MM8 shop to its own game's equipment too.

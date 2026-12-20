@@ -26,7 +26,7 @@ ROOT = PROJECT.parents[2]
 STAGE = PROJECT / 'playtest/assets_dev'
 STAGE_MAPS = STAGE / 'worlds/mm6/maps'
 REBAKE = PROJECT / 'playtest/rebake/assets_dev'
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 sys.path.insert(0, str(PROJECT / 'source'))
 import map_export as odm  # noqa: E402
 import maps  # noqa: E402

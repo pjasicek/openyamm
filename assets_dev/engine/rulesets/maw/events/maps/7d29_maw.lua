@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- Once the throne room guard (group 56) is slain, the Goblin King comes with his guard, once per game (§3.2).
 RegisterMapTimerEvent(60001, 60, function()

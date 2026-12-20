@@ -42,7 +42,7 @@ struct SkyInputs
     std::optional<std::string> forcedTheme;
     // The campaign whose quest revision drives this map's conditional theme.
     const CampaignState *pCampaign = nullptr;
-    // An indoor map's sky in fog (scene fog `sky`, devdocs/INDOOR_FOG.md "The sky in fog"): the share of the sky drawn
+    // An indoor map's sky in fog (scene fog `sky`, docs/INDOOR_FOG.md "The sky in fog"): the share of the sky drawn
     // in fogCoverDisplay (display space, 0-1), as MM9 draws its fogged sky box in the fog colour. 0 changes nothing.
     float fogCover = 0.0f;
     SkyColor fogCoverDisplay = {};
@@ -122,7 +122,7 @@ struct SkyFrameState
 // Matches OutdoorWorldRuntime while the sun is up and continues below the horizon at night.
 std::array<float, 3> skySunDirection(float gameMinutes);
 // How far into the night the sky is: 0 while the sun stands above the horizon, 1 once it is about 7 degrees below it.
-// The sky's own measure (moonlit clouds); indoor daylight and fog switch with it (devdocs/INDOOR_OPEN_SKY.md).
+// The sky's own measure (moonlit clouds); indoor daylight and fog switch with it (docs/INDOOR_OPEN_SKY.md).
 float skyNightAmount(float gameMinutes);
 std::array<float, 3> skyMoonDirection(float gameMinutes);
 float skyMoonPhase(float gameMinutes);

@@ -1,4 +1,4 @@
-# The Summoning spells in a MAW solo run (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): the hero's Griffin
+# The Summoning spells in a MAW solo run (docs/plans/summoner_implementation/PHASE3_SPELLS.md): the hero's Griffin
 # takes Ward Ally, Mend Ally and Empower Ally; Spirit Link moves a share of an arrow to it; Swap trades the hero's
 # place with it; Sacrifice Ally bursts it on a soldier; Conjure Swarm's minions go after 20 s.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/spells_maw_solo.yml --scenario-no-color

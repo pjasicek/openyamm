@@ -7,7 +7,7 @@ set -e
 cd "$OYR"
 C=output/studio_cal/d2
 O=openyamm-studio/build-xeen/oymap
-$O install devdocs/xeen/briefs/d2/L4 --build $C/build --root assets_dev > $C/run/install.log
+$O install docs/xeen/briefs/d2/L4 --build $C/build --root assets_dev > $C/run/install.log
 python3 tools/terrain_materials.py weights --world xeen --map xeen_d2.odm > $C/run/weights.log
 $O export $C/build/xeen_d2.odm --out $C/build/export.json > /dev/null
 mkdir -p $C/tour/$2

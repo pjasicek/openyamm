@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """X6 Desert of the Sphinx: the L1 brief (MU-3 plan) for the phase 4 review (A5, 2026-11-20).
 
-    gen_l1.py [--with-census]     writes devdocs/xeen/briefs/x6/L1/{project,plan,sketch}.yml
+    gen_l1.py [--with-census]     writes docs/xeen/briefs/x6/L1/{project,plan,sketch}.yml
 
 Then `oymap fmt` and `oymap validate --assets assets_dev` (run.sh does all three, the drawings and the board). Later
 passes edit this script, not the YAML. Cells are [x, y] on the 128-cell grid (512 units), x east, y south.
@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / 'devdocs/xeen/briefs/x6/L1'
+OUT = ROOT / 'docs/xeen/briefs/x6/L1'
 
 # ---------------------------------------------------------------- the edges, rims and crossings
 RIM_X = 24           # the west rim: X5's west rim is at x 24 too (X5 L4 frame), so the cliff runs on unbroken

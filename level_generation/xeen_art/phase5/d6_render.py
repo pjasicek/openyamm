@@ -5,7 +5,7 @@
     d6_render.py [--no-blockout]   -> phase5/d6/{colour.png, plan_d6.svg, blockout_<view>.png, measure.json,
                                        edge_d1.json, edge_d5.json}
 
-Reads the brief devdocs/xeen/briefs/d6/L1/{plan,sketch,project}.yml, D1's installed heightmap
+Reads the brief docs/xeen/briefs/d6/L1/{plan,sketch,project}.yml, D1's installed heightmap
 (assets_dev/worlds/xeen/maps/xeen_d1.odm, read only) and the shared D5/D6 border phase5/edge_d5_d6.json (read only).
 Reuses phase2/plan_render.py (the SVG plan) and phase3/d2_render.py (the amber blockout) without editing them. The
 land drawn here is the drawing's model of the sketch, not the studio's build. Nothing here is read by the game.

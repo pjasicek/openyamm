@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MM9 cutscenes in the map converters (devdocs/mm9_rework/MM9_CUTSCENES.md section 6): the parts every map's converter
+MM9 cutscenes in the map converters (docs/mm9_rework/MM9_CUTSCENES.md section 6): the parts every map's converter
 shares on top of cinematics.py (the format writer).
 
 A converter describes each cutscene as a `Scene`: the cinematic (shots from the DAT cameras, timed cues) plus its
@@ -211,7 +211,7 @@ class Scene:
 
 
 LUA_PRELUDE = """
--- MM9 cutscenes as in-engine cinematics (devdocs/mm9_rework/MM9_CUTSCENES.md; mm9r_common/cutscenes.py).
+-- MM9 cutscenes as in-engine cinematics (docs/mm9_rework/MM9_CUTSCENES.md; mm9r_common/cutscenes.py).
 MM9Cinematic = MM9Cinematic or { steps = {}, play = {} }
 
 function MM9Cinematic.runStep(id, index)

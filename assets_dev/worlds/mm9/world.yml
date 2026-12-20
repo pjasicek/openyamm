@@ -18,7 +18,7 @@ partyMovement:
   collisionHeight: 169
   maxStepHeight: 40.96
 # A monster wider than this meets the level (walls, doorways, its routes) at this radius; its own still sets its reach and
-# how it is hit. The Temple elders stuck in their doorways (pin 002 of 2026-12-17; devdocs/ACTOR_PURSUIT_AND_REACH.md).
+# how it is hit. The Temple elders stuck in their doorways (pin 002 of 2026-12-17; docs/ACTOR_PURSUIT_AND_REACH.md).
 actorMovement:
   levelRadiusLimit: 100
 actorAwareness:
@@ -31,7 +31,7 @@ actorAwareness:
   # the monster and its awake friends that it sees within 128 of it, centre to centre (the user, 2026-11-09; before:
   # 256, then their own alert radius, MM9's AlertRadius, mostly 3072): they hold the party as far as 3800 until they
   # lose it, whether or not they perceive it; a hit from farther makes it take no target (the user, 2026-11-07 and
-  # 2026-11-09; devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Awareness of the party"). Dormant starts keep MM9's rules.
+  # 2026-11-09; docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Awareness of the party"). Dormant starts keep MM9's rules.
   mm9Sight: {allRound: true, scale: 1.5, max: 4275}
   mm9Provoke: {range: 3800, radius: 128}
 # MM9's own hirelings (data_tables/hirelings.txt) replace the MM6-MM8 hired NPC followers, which are off here.
@@ -91,7 +91,7 @@ chestArtifactsOnly: true
 # markers to the level that gives exactly the map's item tiers (Anskram Keep's level 3 for T2 items), whose MM6-MM8 gold
 # was a tier richer, 200-500 a heap (the user, 2026-11-09).
 groundGoldByItemTier: true
-# MM9's music manager (devdocs/mm9_rework/MM9_AMBIENT_AUDIO_RE.md section 2): a map's song plays once, then 10 s of
+# MM9's music manager (docs/mm9_rework/MM9_AMBIENT_AUDIO_RE.md section 2): a map's song plays once, then 10 s of
 # silence, then again; MM9-Song03 plays in place of it while monsters are near (the yellow alert), fades out over 2.5 s
 # and the map's song resumes where it stopped.
 music:
@@ -116,12 +116,12 @@ idRanges:
     begin: 30000
     end: 30999
   # decoration_data.txt row numbers (decoration_list_id + 1), clear of the engine's rows (1-673) and the Hesper
-  # stage's (674-934); devdocs/WORLD_DECORATION_CONTRIBUTIONS.md.
+  # stage's (674-934); docs/WORLD_DECORATION_CONTRIBUTIONS.md.
   decorations:
     begin: 2001
     end: 2999
   # Monster and NPC sounds (data_tables/sounds.txt, generate_mm9_monster_sounds.py), clear of the engine's sounds.txt
-  # ids (at most 46801); devdocs/mm9_rework/MM9_MONSTER_SOUNDS.md.
+  # ids (at most 46801); docs/mm9_rework/MM9_MONSTER_SOUNDS.md.
   sounds:
     begin: 50000
     end: 59999
@@ -148,7 +148,7 @@ tableContributions:
     idDomain: items
     mode: append
     path: data_tables/item_aliases.txt
-  # MM9 equipment in random loot by tier (import_mm9_items.py, devdocs/mm9_rework/BALANCE_PLAN.md section 3.5).
+  # MM9 equipment in random loot by tier (import_mm9_items.py, docs/mm9_rework/BALANCE_PLAN.md section 3.5).
   - table: random_items
     idDomain: items
     mode: append
@@ -173,7 +173,7 @@ tableContributions:
     idDomain: sounds
     mode: append
     path: data_tables/sounds.txt
-  # The player-character voices (voices/pc, ids 55000-58599; generate_mm9_pc_voices.py, devdocs/mm9_rework/MM9_PC_VOICES.md)
+  # The player-character voices (voices/pc, ids 55000-58599; generate_mm9_pc_voices.py, docs/mm9_rework/MM9_PC_VOICES.md)
   - table: sounds
     idDomain: sounds
     mode: append

@@ -4,10 +4,10 @@ sourceGame: mm6
 start:
   map: oute3.odm
 # Monsters wider than 60 meet the level indoors, and plan their routes, at radius 60: the original engine let a body
-# through any doorway its centre fitted, and its dungeons have 128-wide passages (devdocs/ACTOR_PURSUIT_AND_REACH.md).
+# through any doorway its centre fitted, and its dungeons have 128-wide passages (docs/ACTOR_PURSUIT_AND_REACH.md).
 actorMovement:
   levelRadiusLimit: 60
-# A map's music plays once on entering the map, as the original game played its CD track (re_mm8/MUSIC.md); the
+# A map's music plays once on entering the map, as the original game played its CD track (docs/reverse_engineering/MUSIC.md); the
 # Audio setting Map music can repeat it instead.
 music:
   repeat: false
@@ -25,11 +25,11 @@ loadingAnimations:
   - {texture: loading_mm6_dem1, at: [449, 56], steps: [19, 19]}
   - {texture: loading_mm6_dem2, at: [449, 56], steps: [20, 20]}
 # BModel and BLV faces are drawn from their front side only, as the original engine drew them: back-to-back faces such
-# as ship bulwarks and wagon trims would z-fight otherwise (devdocs/BACK_FACE_CULLING.md, ruling Q16).
+# as ship bulwarks and wagon trims would z-fight otherwise (docs/BACK_FACE_CULLING.md, ruling Q16).
 backFaceCulling: original
 # This world's own rows of the engine's merged MM6-MM8 item table (MMMerge's layout: MM8 1-802, MM7 803-1602, MM6
 # 1603-2245). With the Gameplay setting "MM6-MM8 loot from its own game only" on, random loot and shops here take the
-# merged base's weapons, armour and jewellery only from these rows (devdocs/LOOT_POOL.md).
+# merged base's weapons, armour and jewellery only from these rows (docs/LOOT_POOL.md).
 baseItemIds: [1603, 2245]
 # The certificate the party receives the first time it finishes the story (WinGameScreen, CompletionCertificates.h):
 # the original game's certificate background with the OpenYAMM mark; layout in its 640 x 480 units.

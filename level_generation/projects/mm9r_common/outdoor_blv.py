@@ -15,7 +15,7 @@ What it does on top of the city hooks (city/hooks.py: sky faces, open sky, dayli
   `map: {swim: true}` it is a solid surface the party wades on. With it (`swimmable_sea`), the near box reaches down
   under the sea, the seabed stays, the sea surface in the box turns nonsolid over the water volume (dungeon/water.py,
   BlueWater0) and four invisible walls round the box keep a swimmer in it; the far sea stays a wading surface
-  (devdocs/INDOOR_OPEN_SKY.md "Swimming").
+  (docs/INDOOR_OPEN_SKY.md "Swimming").
 - **One open-air room**: no streets, no UserPortals.
 - **Footsteps** by floor texture (footsteps.py), **the party's slopes** (`party_movement: {steep_slopes: block}`: no
   climbing what a monster cannot, MM9's cliffs), **indoor model bindings** for the map's outdoor props
@@ -28,7 +28,7 @@ What it does on top of the city hooks (city/hooks.py: sky faces, open sky, dayli
   the surface and over the seabed: swimmer_foot); those in the far sea past the near box move to its nearest point of
   water (`actors_moved_into_near_sea_lt`); one with no seabed even there is left out (`actors_in_far_sea`). `outdoor: {test_population: N}` adds copies of them on the
   floor 400-1 200 units round the originals until the map holds N: a pathing and performance aid at MM6-MM8 density,
-  not a design (the real population comes from the encounter plan, devdocs/mm9_rework/PLAN.md).
+  not a design (the real population comes from the encounter plan, docs/mm9_rework/PLAN.md).
 
 overrides.yml `outdoor` block (all optional): `voxel` is the map's `voxel` (32 LT: a whole region's air in some 20-30 M
 voxels); `ocean_model` (default Ocean), `near_margin_lt` (default 256), `props` (a props.json path relative to the
@@ -769,7 +769,7 @@ class OutdoorBlvHooks(CityHooks):
             out.append(actor)
         return out
 
-    # >>> swimmers (2026-11-04; mm9_jelly/seamon_claude READMEs, devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md)
+    # >>> swimmers (2026-11-04; mm9_jelly/seamon_claude READMEs, docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md)
     def swimmer_into_near_box(self, o: dict) -> tuple[dict, int]:
         """A swimmer past the near box (the far sea: no seabed, no water volume) moved to the nearest point inside it,
         NEAR_SEA_INSET from its walls; (the object, the move in LT, 0 when inside)."""
@@ -801,12 +801,12 @@ class OutdoorBlvHooks(CityHooks):
 
     def scene(self, build, scene: dict) -> None:
         super().scene(build, scene)
-        # Seen as an outdoor map is: its view distance, the sky's haze and the normal sea (devdocs/INDOOR_OPEN_SKY.md
+        # Seen as an outdoor map is: its view distance, the sky's haze and the normal sea (docs/INDOOR_OPEN_SKY.md
         # "Outdoor view"; the full view distance, where the cities take half). `outdoor: {outdoor_view: false}` keeps
         # the scene's own view.
         if "sky" in scene and self.settings(build).get("outdoor_view", True):
             scene["sky"]["view"] = "outdoor"
-        # The outdoor weather over the open sky (devdocs/INDOOR_OPEN_SKY.md "Weather"): rain by default, `outdoor:
+        # The outdoor weather over the open sky (docs/INDOOR_OPEN_SKY.md "Weather"): rain by default, `outdoor:
         # {weather: snow | rain_and_snow | none}`. With weather the sky follows it, not a fixed preset, and MM9's
         # placed thunder gives way to the storms' (city.hooks.apply_weather).
         apply_weather(scene, self.settings(build).get("weather", "rain"))
@@ -817,9 +817,9 @@ class OutdoorBlvHooks(CityHooks):
         # The party climbs no slope a monster cannot (MM9's cliffs; MM6-MM8's party climbs any)
         scene["party_movement"] = {"steep_slopes": "block"}
         # Open country is no dungeon room: a monster that notices the party rouses none of its neighbours
-        # (re_mm8/INDOOR_EXPLORATION_AND_ACTIVATION.md, "OpenYAMM detection by sight, hearing and neighbours")
+        # (docs/reverse_engineering/INDOOR_EXPLORATION_AND_ACTIVATION.md, "OpenYAMM detection by sight, hearing and neighbours")
         scene["actor_detection"] = {"wakes": "none"}
-        # Static lights by distance on both sides (devdocs/INDOOR_OPEN_SKY.md "Static lights"), as MM9 lit its regions'
+        # Static lights by distance on both sides (docs/INDOOR_OPEN_SKY.md "Static lights"), as MM9 lit its regions'
         # vertex-lit polygons (terrain, cliffs, sea; MM9_LIGHTING_GLOBAL_MODEL.md 1.2: no N.L). The cities' front-only
         # rule cut the terrain: a light over a cliff's top lit the facets tilted toward it and none of their neighbours,
         # light and dark triangles across the face (Isle of Ashes, user play-test 2026-11-06). The structures here
@@ -940,7 +940,7 @@ def rewrite_transport(project) -> int:
 
 
 def convert_region(project_dir: Path, generator: str) -> int:
-    """A region project's whole convert.py (devdocs/mm9_rework/OUTDOOR_BLV_ALL.md): build, compile and install the map
+    """A region project's whole convert.py (docs/mm9_rework/OUTDOOR_BLV_ALL.md): build, compile and install the map
     with the shared hooks, rewrite the boat arrivals, bind the props' indoor models (when it has props) and install the
     terrain materials (when overrides.yml has `terrain`). The caller redirects review_root first."""
     import dungeon

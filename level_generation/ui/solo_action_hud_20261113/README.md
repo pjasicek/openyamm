@@ -25,7 +25,7 @@ slots, and to consider WoW's scrolling text about the player. `?view=a3` (the de
 
 **Chosen (user, 2026-11-13): the left bar (`view=a3`) with the sockets on the medallion's upper-left rim
 (`lbar=corner`).** Slot size and the self text placement are still open; the defaults shown are 58 px and by the
-crosshair. **Built in game on 2026-11-13** (devdocs/solo_action/HUD.md, "Left-bar layout"; captures `native/left_*.png`),
+crosshair. **Built in game on 2026-11-13** (docs/solo_action/HUD.md, "Left-bar layout"; captures `native/left_*.png`),
 with the clock as a small plate on the minimap's lower rim (the user's change) instead of hidden.
 
 `topbar=right|left`, `clock=below|off` (user, 2026-11-13): the top bar (gold, food, the menu icons) moves to the
@@ -43,7 +43,7 @@ frame, its sockets and the column rise by 46 px into the freed top-left corner, 
 
 **Chosen 2026-11-13:** the unit frame (`frame=wow`): single brass ring, the whole head in the medallion. Not to be
 implemented yet; the attacks come first. The basebar layout is still open. The implementation plan is
-[devdocs/solo_action/HUD.md](../../../devdocs/solo_action/HUD.md).
+[docs/solo_action/HUD.md](../../../docs/solo_action/HUD.md).
 
 The user chose **A** (the unit frame top-left) with three asks: the whole portrait visible, the face joined to its HP
 and mana bars in the Obsidian style, and a narrower basebar (two rows, or slimmer sides) that keeps MAW's map progress.

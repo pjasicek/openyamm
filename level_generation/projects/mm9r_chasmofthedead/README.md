@@ -109,10 +109,10 @@ Map variables keep the state; one-shot timers are armed by a variable (playbook)
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 **Installed: lightmap-matched (re-lit 2026-10-31, the user's decision of 2026-10-30: dungeon lighting follows MM9's DAT
-lightmaps for brightness and hue; MM9 draws walls as texture x lightmap x1, `devdocs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`).**
+lightmaps for brightness and hue; MM9 draws walls as texture x lightmap x1, `docs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`).**
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_chasmofthedead.yml`: the 89 BLV
 lights and the 4 over the four-per-point cap, 64 samples, 3 bounces, **`direct_scale` 0.41, `bounce_scale` 6,
 `ambient_scale` 0.46, `sky_scale` 0.12, `max_lighting` 1**; the 6 sky faces (`sky04`) stay area lights drawn at 1.1.
@@ -245,7 +245,7 @@ changes the BLV (the game ignores a stale bake), including a rebuild with a newe
   Sheets: `review/liquid/before_after_p1-2.jpg`.
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): all three are see-through: `H2OSurface` (Alpha 1 x water115_0000 0.42,
+  docs/INDOOR_TRANSLUCENT_FACES.md)): all three are see-through: `H2OSurface` (Alpha 1 x water115_0000 0.42,
   `lqw115o42`), `BlueWater1` (0.7 x 0.42 = 0.29, `lqw115o29`) and the acid (`Acid0`, 0.7 x slime.spr (no alpha) = 0.7,
   `lqslmo70`). Sheets `review/liquid/see_through_p*.jpg` (opaque | see-through).
 - **Mummies** stand dormant, not in MM9's `coffin` idle; **zombies** appear instead of rising (no resurrect clip yet).

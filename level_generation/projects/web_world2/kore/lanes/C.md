@@ -35,8 +35,8 @@ through other colour ramps. `borrow` is the MM6 to MM8 row a Kore row takes move
    `claude_shared/TEXTURE_QUALITY_PASS.md`, `LOD_PLAYBOOK.md`, `claude_shared/MM9_ANIMAL_BRIEF.md`,
    `xeen_tiers_claude/README.md`, `MODEL_BATCH_ORCHESTRATION.md` section 5.
 7. `level_generation/GAME_ASSET_MODELLING_GUIDELINES.md`, `.agents/skills/creature-to-3d/SKILL.md`,
-   `anim_library/README.md`, `engine/render/MODEL_RENDERING.md`, `tools/CREATURE_REVIEW.md`,
-   `devdocs/agents/ASSET_GENERATION.md` ("Installing 3D models"), `devdocs/agents/GAME_RUNS.md`.
+   `level_generation/creatures/ANIM_LIBRARY.md`, `engine/render/MODEL_RENDERING.md`, `tools/CREATURE_REVIEW.md`,
+   `docs/agents/ASSET_GENERATION.md` ("Installing 3D models"), `docs/agents/GAME_RUNS.md`.
 8. Hesper's creature lanes in `level_generation/projects/hesper_hive/lanes/`: `C1.md`, `C2.md`, `K7a.md`, `K7b.md`
    with `K7b_brief.md`, `V-C1.md`, `V-C2.md`, `KC.md` (colours), `KS.md` (death lengths).
 

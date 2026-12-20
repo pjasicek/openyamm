@@ -1,6 +1,6 @@
 # MM9 Sigmund the Stressed (mm9_sigmund) — 3D actor, 2026-11-02
 
-Overnight batch (`devdocs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`, `VARIANTS_BRIEF.md`): MM9 `MONSTERS.txt` row **247
+Overnight batch (`docs/mm9_rework/overnight/TOWNSFOLK_BRIEF.md`, `VARIANTS_BRIEF.md`): MM9 `MONSTERS.txt` row **247
 "Sigmund the Stressed"** (L80, `sigmund.abc`, skin `sigmund.dtx`, NPCbase.scr, BaseName PeasantMale, Scale 1, Hostility 1); the only
 row naming the model, one skin, no tiers. Route: the approved MM9 humanoid route (MM9 skeleton and MM9 clips, Meshy Smart Topology
 + 4K retextures on our UVs, MPFB five-finger hands, separate head set). Progress, hashes and Meshy receipts:

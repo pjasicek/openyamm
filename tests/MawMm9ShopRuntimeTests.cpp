@@ -18,7 +18,7 @@
 #include <string>
 #include <vector>
 
-// MAW in MM9 (devdocs/maw/MM9_SUPPORT.md): MM9's shops under the MAW ruleset. Needs the MM9 world package.
+// MAW in MM9 (docs/maw/MM9_SUPPORT.md): MM9's shops under the MAW ruleset. Needs the MM9 world package.
 
 namespace
 {

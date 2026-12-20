@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes XD-11's project folders: `gen.py L1|L2|L3|L4` writes devdocs/xeen/briefs/xd11/<level>.
+"""Writes XD-11's project folders: `gen.py L1|L2|L3|L4` writes docs/xeen/briefs/xd11/<level>.
 
 L1: plan.yml (the graph, D-4's decisions), project.yml, diagram.txt. L2: the plan with positions, extents and floor
 heights. L3: + rooms.yml (geo.py). L4: + objects.yml, wiring.yml, atmosphere.yml (dress.py). The playtests and
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geo  # noqa: E402
 
 R = Path(_REPO_ROOT)
-BR = R / 'devdocs/xeen/briefs/xd11'
+BR = R / 'docs/xeen/briefs/xd11'
 
 
 class D(yaml.SafeDumper):
@@ -42,7 +42,7 @@ NOTES_PROJECT = (
     "Xeen design brief for a new map (no original): XD-11 Tower of High Magic, story step M13 (QUESTS.md; "
     "source/quests/m13.yml): the Skeleton Key to Darzog's Tower lies in the Archmage's study at the top. Size M "
     "(MAPS.md section 0 and Dungeons): 20-45 sectors, 30-90 M units squared, about 50 monsters at levels 18-32, "
-    "party 18-20, Tres 3; graph devdocs/xeen/mockups/act2_graphs/xd11.graph.yml with decider D-4's decisions "
+    "party 18-20, Tres 3; graph docs/xeen/mockups/act2_graphs/xd11.graph.yml with decider D-4's decisions "
     "(mockups/act2_dungeon_decisions.md). Rows (A2): slot 1 Magic constructs (Xeen Construct; markers tier a, "
     "Flying Feet 11600, on the ground and first floors; tier b, Guardian 11601, above); placed Sorceresses 11180 and "
     "the Head Sorceress 11185 (carries the Librarian's Key 12260). Items: Librarian's Key 12260, Skeleton Key 12100 "
@@ -273,7 +273,7 @@ def plan(level):
             {'kind': 'keyed door', 'count': 1}, {'kind': 'once-per-character brew', 'count': 6},
         ],
         'totals': {'chests': 5, 'doors': 10, 'rooms': len(SP), 'spawn_points': 15},
-        'notes': "Graph: devdocs/xeen/mockups/act2_graphs/xd11.graph.yml; D-4 (mockups/act2_dungeon_decisions.md) wins where they differ: stacked lifts, brews +5 resistance once per character, the Art of Magic lore only, a Prismatic Light spellbook in a chest, no fire dragon or Carnage Hands. Floors at 0, 640, 1280, 1920, the roof at 2560.",
+        'notes': "Graph: docs/xeen/mockups/act2_graphs/xd11.graph.yml; D-4 (mockups/act2_dungeon_decisions.md) wins where they differ: stacked lifts, brews +5 resistance once per character, the Art of Magic lore only, a Prismatic Light spellbook in a chest, no fire dragon or Carnage Hands. Floors at 0, 640, 1280, 1920, the roof at 2560.",
     }
 
 

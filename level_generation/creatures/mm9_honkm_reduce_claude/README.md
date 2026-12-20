@@ -12,7 +12,7 @@ The rest of this file describes l r60, the reviewed step before the medallion ch
 
 ## Candidate l r60 (superseded by n r60)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-1 relaxed keep set),
 ledger row 81 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:honkm` (owner honkm-reduce-20261104).
 Source: the installed `assets_source/worlds/mm9/models/mm9_honkm.glb` (sha256 4a5c84880d03, identical to
 `../mm9_honkmale_claude/v2/export/mm9_honkm.glb`), copied to `before/` (the rollback source). No Meshy, no credits, no

@@ -2,7 +2,7 @@ format_version: 1
 kind: "indoor_scene_overlay"
 source:
   geometry_file: "sewer.blv"
-# Free Haven Sewer: a green mist over the sewer floors (floors at 0, -768) (devdocs/MIST.md).
+# Free Haven Sewer: a green mist over the sewer floors (floors at 0, -768) (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [112, 150, 104]

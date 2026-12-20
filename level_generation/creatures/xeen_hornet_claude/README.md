@@ -1,6 +1,6 @@
 # Xeen Hell Hornet (N7: Hornets A-C), Claude project, 2026-12-01
 
-Agent `xn-hornet` of the model remake ([MODEL_REMAKE_PLAN.md](../../../devdocs/xeen/MODEL_REMAKE_PLAN.md) §2 N7,
+Agent `xn-hornet` of the model remake ([MODEL_REMAKE_PLAN.md](../../../docs/xeen/MODEL_REMAKE_PLAN.md) §2 N7,
 [brief](../xeen_model_audit_20261130/REMAKE_BRIEF.md)). Identity `xeen:hornet`, Meshy limit 45 credits, **15 spent**.
 Family `hornets` (block 11350) in `assets_dev/worlds/xeen/source/monsters.yml`: Hell Hornet (11350, `Xeen Hornet A`),
 Hornet Swarm (11351, B), Hornet Queen (11352, C); about 18 placed in D3 (the Aging Forest). Melee only (Phys, poison

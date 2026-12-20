@@ -105,7 +105,7 @@ Sheets (viewer shots, `review/`): `mm9_vs_ours_tiers.png` (MM9 and ours, every t
 
 
 ## Dropped MM9 clips restored (2026-10-31, run2-clips-groupB)
-MM9's GEZZAMPT.abc has 16 clips; `Backpedal` and `BackpedalRun` were missing. Added (loops, half keys; floor --ground-loop / --raise with smoothing 0.06 / 0.05 s, which took the shoulder-skin jitter from 13.4 to 1.5 mm/f2), bound `backpedal`, `backpedal_run`. Built with this project's own clip route in `scripts/extra_clips.sh` (soft joint-offset line now in `clips_mm9.py`), floored, then grafted with `claude_shared/graft_clips.py`: meshes, LODs, variants and the accepted clips are byte for byte (checked: old buffer a prefix of the new, old JSON unchanged). Numbers in `review/gates_extra/`, strip `review/gates_extra/strip_new.png` (numpy raster, untextured). Status: `devdocs/mm9_rework/overnight/status/clips_groupB.md`.
+MM9's GEZZAMPT.abc has 16 clips; `Backpedal` and `BackpedalRun` were missing. Added (loops, half keys; floor --ground-loop / --raise with smoothing 0.06 / 0.05 s, which took the shoulder-skin jitter from 13.4 to 1.5 mm/f2), bound `backpedal`, `backpedal_run`. Built with this project's own clip route in `scripts/extra_clips.sh` (soft joint-offset line now in `clips_mm9.py`), floored, then grafted with `claude_shared/graft_clips.py`: meshes, LODs, variants and the accepted clips are byte for byte (checked: old buffer a prefix of the new, old JSON unchanged). Numbers in `review/gates_extra/`, strip `review/gates_extra/strip_new.png` (numpy raster, untextured). Status: `docs/mm9_rework/overnight/status/clips_groupB.md`.
 
 User artistic acceptance: "gezzampt OK" (2026-10-31)
 

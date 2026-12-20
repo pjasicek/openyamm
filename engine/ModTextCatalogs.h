@@ -8,7 +8,7 @@
 #include <unordered_map>
 #include <vector>
 
-// The translations of content mods' texts (devdocs/NAMED_MODS.md "Content mods", devdocs/plans/CONTENT_MODS.md
+// The translations of content mods' texts (docs/NAMED_MODS.md "Content mods", docs/plans/CONTENT_MODS.md
 // "Translations"): each mod's own catalogue, apart from the game's and from every other mod's. A text is looked up by
 // the mod that owns it, its context and its English; nothing falls through to the game's catalogue, so identical
 // English in the game, in another mod or in this one under another context stays independent.

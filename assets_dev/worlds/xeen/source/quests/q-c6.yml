@@ -1,4 +1,4 @@
-# Q-C6 Ghosts of Winterkill (QUESTS 2.1). Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md.
+# Q-C6 Ghosts of Winterkill (QUESTS 2.1). Owner: A3. Format: docs/xeen/formats/QUESTS_FORMAT.md.
 # The source's loop, as its signboard spells it: "1) Destroy all ghosts. 2) Bang southern gong. 3) Re-visit Randon.
 # 4) Repeat as necessary." Three waves: Spirit Bones (there from the start), Polter-Fools, Ghost Riders. The map (X5,
 # A6) shows each wave's group by these bits and sets wave N `laid` when its group is dead; the southern gong and Randon

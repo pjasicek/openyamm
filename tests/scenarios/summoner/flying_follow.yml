@@ -1,4 +1,4 @@
-# A Summoner's pets while the party flies (devdocs/plans/summoner_implementation/PHASE_FLYING.md, CLASSES.md "Flying
+# A Summoner's pets while the party flies (docs/plans/summoner_implementation/PHASE_FLYING.md, CLASSES.md "Flying
 # and water"): outdoors the party casts Fly and climbs; the walking Beast (Expert: the Bear) stays on the ground
 # under it and keeps up as it flies on, the flying Beast (Master: a Griffin) follows it into the air at its height;
 # flying high breaks no leash (distances are horizontal); when the party lands the Griffin comes down with it.

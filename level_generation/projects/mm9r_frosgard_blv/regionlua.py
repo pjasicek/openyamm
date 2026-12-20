@@ -1,7 +1,7 @@
 """
 Frosgard (the region) map Lua: its scripted objects as native handlers, each citing its .scr (mm9/extracted/SCRIPTS/
 SCRIPTS). Loaded by ../mm9r_common/outdoor_blv.py `map_script` after the shared doors and chests (Frosgard's DAT
-has no ForadWorld.scr object) (devdocs/mm9_rework/REGIONS_FINISH.md step 2; the behaviour spec of every script is
+has no ForadWorld.scr object) (docs/mm9_rework/REGIONS_FINISH.md step 2; the behaviour spec of every script is
 work/scr_spec.md). RUDE exits are event 50000 + the DAT object index (game/mm9/Mm9RudeDialogue.h).
 
 - The Green Man (NPC221.scr, RUDE 221): the Druid promotion. His tasks done (his dialogue gives key 279), leaving the

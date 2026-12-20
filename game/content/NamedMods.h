@@ -16,7 +16,7 @@
 
 namespace OpenYAMM::Game
 {
-// Named mods (devdocs/NAMED_MODS.md): a mod is a folder <user data>/mods/<id>/ with its manifest mod.yml (the Map
+// Named mods (docs/NAMED_MODS.md): a mod is a folder <user data>/mods/<id>/ with its manifest mod.yml (the Map
 // Studio's openyamm-studio/schema/mod.schema.json), its files under engine/ and worlds/<world>/ as the game's packages
 // hold them, and the rows it changes in engine tables under tables/. mods/enabled.yml lists the mods that are on, in
 // the order they mount; a mod it does not list is off. The game reads the folder once, at its start.

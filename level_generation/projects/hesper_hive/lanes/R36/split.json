@@ -237,7 +237,7 @@
    "bytes": 9667599,
    "largest": [
     361301,
-    "devdocs/xeen/briefs/d7/L4/rooms.yml"
+    "docs/xeen/briefs/d7/L4/rooms.yml"
    ],
    "hunk_files": [],
    "check": "git apply --cached --check ok, same tree"

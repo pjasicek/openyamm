@@ -1,4 +1,4 @@
-# The class ability pages under Standard, in a party (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): a
+# The class ability pages under Standard, in a party (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): a
 # Chieftain's Fury and a Warlord's Runes are paid from their bars (never SP), refused on a short bar, while running and
 # on cooldown; Cleave's blows, Thunder Rune and Thunderclap's stun land on monsters; a save keeps the running effects.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/standard_party_abilities.yml --scenario-no-color

@@ -32,7 +32,7 @@ per-tier colour ramps from the MM7 palettes, separate 1K head set) and
 These are two-armed but not ordinary humans (exposed bones, gaunt or monstrous bodies). Use the mm6_gob2_claude/ rig-first route for non-human proportions. Skeleton and Wight have thin limbs and visible gaps between bones: check that the weights do not bridge across gaps. Held weapons are separate attachment GLBs.
 
 Finish one model completely (all clips, gates, textures, LODs, exports, viewer check) before starting the next. Before
-any paid Meshy animation, check the animation library first (`anim_library/README.md`) and ingest every paid result.
+any paid Meshy animation, check the animation library first (`level_generation/creatures/ANIM_LIBRARY.md`) and ingest every paid result.
 
 ## Do not install: keep everything in the projects
 

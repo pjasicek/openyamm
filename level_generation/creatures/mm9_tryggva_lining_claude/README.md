@@ -1,6 +1,6 @@
 # Tryggva Ravenlocks (`mm9_tryggva.glb`) see-through linings, 2026-11-05
 
-Lease released at the end. Brief: [LINING_BRIEF_20261105.md](../../../devdocs/mm9_rework/overnight/LINING_BRIEF_20261105.md) (user approved linings on this
+Lease released at the end. Brief: [LINING_BRIEF_20261105.md](../../../docs/mm9_rework/overnight/LINING_BRIEF_20261105.md) (user approved linings on this
 approved body on 2026-11-05). Lease `mm9lining:tryggva` (owner tryggva-lining-20261105); `mm9:tryggva` and `mm9reduce:tryggva`
 were free. Source: the installed `assets_source/worlds/mm9/models/mm9_tryggva.glb` (sha256 b05c4f506cf4, = the creature's
 `export/mm9_try.glb`), copied to `before/` (rollback). `../mm9_tryggva_claude/` and `../mm9_tryggva_reduce_claude/` were only read.

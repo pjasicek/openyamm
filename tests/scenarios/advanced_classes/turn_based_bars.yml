@@ -1,4 +1,4 @@
-# The class bars in turn-based combat (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a Barbarian's and a
+# The class bars in turn-based combat (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a Barbarian's and a
 # Jarl's blows in their turns fill the bars as in real time; the bars never drain while turn-based combat is on (the
 # user, 2026-12-11: combat is always active there), only in real time once it is over.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/turn_based_bars.yml --scenario-no-color

@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 R = Path(_REPO_ROOT)
-BRIEF = R / 'devdocs/xeen/briefs/xd21'
+BRIEF = R / 'docs/xeen/briefs/xd21'
 
 DIAGRAM = r"""                                   (river)
                        ||||  river grate  ||||
@@ -44,12 +44,12 @@ project_l1 = {
     'neighbours': [
         {'id': 'door:xd21', 'to': 'X2', 'kind': 'door',
          'arrival_hint': "On Rivercity's south quay under the great bridge's south end, in front of the den's door in the quay wall, facing the river.",
-         'notes': "X2 owns the door (devdocs/xeen/briefs/x2/DOORS.md): a dark door in the south quay's retaining wall beside the bridge's south abutment."},
+         'notes': "X2 owns the door (docs/xeen/briefs/x2/DOORS.md): a dark door in the south quay's retaining wall beside the bridge's south abutment."},
     ],
     'qbits': {'tiara_recovered': 110300, 'robber_boss_slain': 110301, 'robbers_den_found': 110302,
               'robbers_vault_opened': 110303},
     'items': {'roxannes_tiara': 12150, 'ring_of_keys': 12151},
-    'notes': "Xeen design brief, level L1, for a new map. Side quest Q-C3 (Princess Roxanne's tiara, given at Castle Burlock) and the first-tier promotion T1-E (Thief to Rogue, given by Roxanne when the tiara comes back). MAPS.md: class S, monsters 10-18 in groups of 2-3, treasure level 2, 28 monsters; party 9 to 11. Encounter slots are Xeen families (MONSTERS_AND_ITEMS.md): 1 Outlaws (Rogue 12, Thief 18), 2 Robbers (Xeen's Robber, a brawler at 14, a split of the Outlaws for the den). Ids: map_stats 9137, qbits 110300-110339, items 12150-12169 (devdocs/xeen/ACT2_BUILD.md).",
+    'notes': "Xeen design brief, level L1, for a new map. Side quest Q-C3 (Princess Roxanne's tiara, given at Castle Burlock) and the first-tier promotion T1-E (Thief to Rogue, given by Roxanne when the tiara comes back). MAPS.md: class S, monsters 10-18 in groups of 2-3, treasure level 2, 28 monsters; party 9 to 11. Encounter slots are Xeen families (MONSTERS_AND_ITEMS.md): 1 Outlaws (Rogue 12, Thief 18), 2 Robbers (Xeen's Robber, a brawler at 14, a split of the Outlaws for the den). Ids: map_stats 9137, qbits 110300-110339, items 12150-12169 (docs/xeen/ACT2_BUILD.md).",
 }
 
 

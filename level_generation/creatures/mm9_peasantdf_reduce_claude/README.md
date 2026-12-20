@@ -1,6 +1,6 @@
 # MM9 dwarf townswomen PeasantDF1-4 (`mm9_peasantdf1..4`) reduction: candidate f55 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: the
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: the
 relaxed keep set, face exact; one agent per GLB family, the shared body reduced once), ledger rows 17, 23, 24, 25 of
 [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantdf` (owner peasantdf-reduce-20261104); the creature's own
 `mm9:peasantdf` lease was free. Sources: the installed `assets_source/worlds/mm9/models/mm9_peasantdf{1,2,3,4}.glb` (sha256

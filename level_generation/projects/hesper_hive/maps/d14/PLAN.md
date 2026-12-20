@@ -93,7 +93,7 @@ wall area (KD's rule; stair risers count as wall, so the long stairs get panels 
 | `throne` | `hh_chitpan` pilasters framing `hh_fleshwl` panels | band 192 `hh_lavacrt`; ends 128 `hh_horn` | `hh_obsflr`; lava `lavatyl` (liquid `lava`) | `hh_fleshcm` between bone rib beams | sphincters `hh_iris` / `hh_chitgir` |
 | `core` | `hh_lavacrt` | band 128 `hh_basblk`; panels `hh_fleshwl` | `hh_obsflr` | `hh_basraw` | `hh_iris` / `hh_chitgir` |
 
-Mist: a red heat haze over the arena's lava (scene `mist`, devdocs/MIST.md), maroon ground mist in the Nexus and the
+Mist: a red heat haze over the arena's lava (scene `mist`, docs/MIST.md), maroon ground mist in the Nexus and the
 Fens. Room `ambient` is darkness (KD2: higher is darker): the crust 14, the roots 18, the throne 10 (its lava lights
 it). Liquids: `lavatyl` for lava (the kit's LAVA), `hh_tar`, `hh_bile`, the Black Ichor Pool's own liquid.
 
@@ -351,7 +351,7 @@ Queen's waves: D05's density on 1.3 times its floor.
    group 115, no more than 12 alive). Her arms sweep the platform's east third (reach 600); her acid spit reaches the
    whole arena. The lava ring burns (MM lava: fire damage while in it).
 3. **Phase 2, the egg-sac shield (at 70 %).** Her behaviour (`hesper/hive_queen.lua`, health below 0.7, the
-   Sin-Harvester's pattern, devdocs/ACTOR_SCRIPTING_INVESTIGATION.md) raises her Ward-grade shield, linked to the four
+   Sin-Harvester's pattern, docs/ACTOR_SCRIPTING_INVESTIGATION.md) raises her Ward-grade shield, linked to the four
    sacs (shields.yml, all-or-nothing as the Gullet Maw, H-64), wakes the sacs (their green lights pulse) and screams:
    "The Queen draws on her unborn. Her egg sacs swell with light." Waves slow to every 30 s, one Brood per vent.
    Each sac's death (`evt:sac_k_dead`, kills group 110+k): shake 0.6, its light out, text "An egg sac bursts. (n of

@@ -144,7 +144,7 @@
       "items": {
        "vault_key": 2177
       },
-      "notes": "The vertical slice of milestone S0 (devdocs/map_studio/PLAN.md section 12): the first map written as a Map Studio project and built by oymap. Plain on purpose. It exists to exercise the project format end to end: rooms, openings, a click door, a lever-operated gate, a keyed door, chests, spawns, lights and an exit."
+      "notes": "The vertical slice of milestone S0 (docs/map_studio/PLAN.md section 12): the first map written as a Map Studio project and built by oymap. Plain on purpose. It exists to exercise the project format end to end: rooms, openings, a click door, a lever-operated gate, a keyed door, chests, spawns, lights and an exit."
      }
     },
     "plan.yml": {
@@ -3463,7 +3463,7 @@
       "items": {
        "vault_key": 2177
       },
-      "notes": "The vertical slice of milestone S0 (devdocs/map_studio/PLAN.md section 12): the first map written as a Map Studio project and built by oymap. Plain on purpose. It exists to exercise the project format end to end: rooms, openings, a click door, a lever-operated gate, a keyed door, chests, spawns, lights and an exit."
+      "notes": "The vertical slice of milestone S0 (docs/map_studio/PLAN.md section 12): the first map written as a Map Studio project and built by oymap. Plain on purpose. It exists to exercise the project format end to end: rooms, openings, a click door, a lever-operated gate, a keyed door, chests, spawns, lights and an exit."
      }
     },
     "rooms.yml": {
@@ -4576,7 +4576,7 @@
       "items": {
        "vault_key": 2177
       },
-      "notes": "The vertical slice of milestone S0 (devdocs/map_studio/PLAN.md section 12): the first map written as a Map Studio project and built by oymap. Plain on purpose. It exists to exercise the project format end to end: rooms, openings, a click door, a lever-operated gate, a keyed door, chests, spawns, lights and an exit."
+      "notes": "The vertical slice of milestone S0 (docs/map_studio/PLAN.md section 12): the first map written as a Map Studio project and built by oymap. Plain on purpose. It exists to exercise the project format end to end: rooms, openings, a click door, a lever-operated gate, a keyed door, chests, spawns, lights and an exit."
      }
     },
     "plan.yml": {

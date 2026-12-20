@@ -4,7 +4,7 @@
 # HOARD as A5 proposed); the hoard lies in the sand before the Sphinx's paws on X6. Darkside, D1-D6: "DIG BENEATH THE
 # BROKEN TRAVEL PYRAMID"; the hoard lies under D5's broken pyramid. Ours: the source has no obelisks.
 # Each map calls its obelisk's hook (the hook shows the word, sets the bit, writes the autonote). Owner: A3.
-# Format: devdocs/xeen/formats/QUESTS_FORMAT.md.
+# Format: docs/xeen/formats/QUESTS_FORMAT.md.
 id: OBELISKS
 title: The Obelisks
 act: opt

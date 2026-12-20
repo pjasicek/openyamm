@@ -157,7 +157,7 @@ const char *const PinsUsage =
     "  import <inbox> [--project <folder>]... [--search <folder>]... [--dry-run] [--json]\n"
     "      files the game's pins (`pin <text>` in the console; pins_inbox/ by default) into their projects: by the\n"
     "      project the map's <stem>.studio.yml names, else by the map's name among the projects given or found\n"
-    "      (--search, else OYMAP_PROJECT_ROOTS, else devdocs/map_studio/briefs and devdocs/xeen/briefs under the\n"
+    "      (--search, else OYMAP_PROJECT_ROOTS, else docs/map_studio/briefs and docs/xeen/briefs under the\n"
     "      current folder: the projects the play copies are installed from, not the scratch copies of\n"
     "      output/studio_cal); pictures go to <project>/.oymap/pins/pictures/\n"
     "  add <project> --text <text> [--on <id> [--file <file>]] [--at x,y,z] [--pose x,y,z[,yaw_radians,pitch_degrees]]\n"
@@ -280,7 +280,7 @@ std::vector<std::string> defaultSearchRoots()
 
     // The projects the play copies are installed from; output/studio_cal holds many scratch copies of each, which
     // would make every match by map name ambiguous (search it with --search where a pin belongs there).
-    for (const char *pRoot : {"devdocs/map_studio/briefs", "devdocs/xeen/briefs"})
+    for (const char *pRoot : {"docs/map_studio/briefs", "docs/xeen/briefs"})
     {
         std::error_code error;
 

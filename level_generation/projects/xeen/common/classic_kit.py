@@ -361,7 +361,7 @@ def _over_door(building, part, own, counts):
     """The rows above a ground-floor door (D-211; xeen-fb7-outdoor, 2026-11-27, `oymap audit`
     textures.feature_repeated on D1, D3, D4, X1-X6): left to the studio they show a window over the door, so a door
     with a window each side (every wall laid by rule) became three of the kit's window bays side by side up the
-    house, the window row the user named as bad tiling (devdocs/xeen/formats/TEXTURE_FIT.md). Where a bay beside the
+    house, the window row the user named as bad tiling (docs/xeen/formats/TEXTURE_FIT.md). Where a bay beside the
     door is one of the kits' windows, the part's `upper_walls` for that wall shows the plain wall over the door
     instead; elsewhere it stays the studio's."""
     if part.get('shape', 'box') != 'box' or len(part.get('size') or []) != 2:

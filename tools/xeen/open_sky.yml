@@ -5,7 +5,7 @@
 # most 35 % of the floor). Every other sky sector is an error: an enclosed room or corridor has a ceiling.
 # A room open overhead must also read open: a low opening (a parapet over a courtyard, a wall drawn as sky over a
 # parapet) or a floor wider than its walls are high; else check_open_sky.py calls it a roofless enclosure.
-# `why` quotes or sums up the map's brief (devdocs/xeen/briefs/<map>/L4/rooms.yml notes, plan.yml).
+# `why` quotes or sums up the map's brief (docs/xeen/briefs/<map>/L4/rooms.yml notes, plan.yml).
 
 d7:
   room:air: {kind: open_ground, why: "The Skyroads: the whole map is open air over the roads."}

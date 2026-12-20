@@ -6,7 +6,7 @@ tags: [coop, regression]
 steps:
   - note:
       text: >-
-        "Rest and waiting" in devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md: a vote. The local player
+        "Rest and waiting" in docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md: a vote. The local player
         asks for an eight-hour rest; nothing happens and nothing is paid until player 1 agrees. Left unanswered,
         the asking lapses. Asked again and agreed, both hurt characters are whole afterwards, each party has paid
         its own food, and eight hours have passed once.

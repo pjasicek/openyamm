@@ -2,7 +2,7 @@
 
 [Gallery](index.html) · images in [images/](images/) · re-render with `./render.sh` (headless Chrome)
 
-Requested by the user on 2026-11-06 for the MM9 hireling system (research: `devdocs/mm9/MM9_HIRELINGS.md`). MM9 shows
+Requested by the user on 2026-11-06 for the MM9 hireling system (research: `docs/mm9/MM9_HIRELINGS.md`). MM9 shows
 its hirelings at the right screen edge, a portrait with an HP bar each, in Celtic frames. This study places them beside
 the current Obsidian HUD with a party of five, at 16:9 (1920 x 1080) and 4:3 (1440 x 1080). **At most two hirelings**
 (the user: the party already has five).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decision D-3.1 (devdocs/xeen/DECISIONS.md, 2026-11-20): the royal kit's arms follow the source's castle wall sets.
+"""Decision D-3.1 (docs/xeen/DECISIONS.md, 2026-11-20): the royal kit's arms follow the source's castle wall sets.
 
     derive_d3.py newcastle    Codex edits of the first Burlock art (a white tower on blue under a crown, kept in
                               work/d3_before/) with the crown taken off: xkncscrst, xkncsban (raw/<name>_v1.png)

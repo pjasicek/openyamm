@@ -1,4 +1,4 @@
-// Surface materials of BLV and BModel face textures (devdocs/SURFACE_MATERIALS_PLAN.md). Two cooked maps lie beside
+// Surface materials of BLV and BModel face textures (docs/SURFACE_MATERIALS_PLAN.md). Two cooked maps lie beside
 // a face's colour texture: the normal map (r, g: tangent-space x and y, +x along +u and +y up the image; b: glow) and
 // the detail map (r: ambient occlusion, g: roughness, b: metal, a: height, 1 at the face plane). Outdoor arrays read
 // them at the layer v_texcoord1.z of the colour texture's size group; a negative layer is a texture without maps.

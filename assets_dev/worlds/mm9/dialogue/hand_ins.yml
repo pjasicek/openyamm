@@ -1,4 +1,4 @@
-# Hand-ins MM9's dialogue hides (devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Hand-ins of things found first"). Read by
+# Hand-ins MM9's dialogue hides (docs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Hand-ins of things found first"). Read by
 # the RUDE dialogue table (game/mm9/Mm9RudeDialogue.cpp loadHandInsText).
 #
 # A quest item or deed done before its giver gave the task sets a key of its own (MM9's "found first" key: the
@@ -11,7 +11,7 @@ format_version: 1
 
 # hides: the original row [rude, node, slot] that offers the hand-in out of the way (the loader checks that it exists);
 # row: the added row in MM9's CSV form, appended after the original rows of its RUDE (columns:
-# devdocs/mm9/MM9_RUDE_DIALOGUE.md).
+# docs/mm9/MM9_RUDE_DIALOGUE.md).
 hand_ins:
   # Ludwig Van (Sturmford City): the manuscript taken before his errand gives key 110 (beethoven.lua), whose hand-in
   # ("Does it look like this?") is three pages down his "questions". This row leads to his reward page as the

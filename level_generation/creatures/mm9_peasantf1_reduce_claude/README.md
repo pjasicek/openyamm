@@ -1,6 +1,6 @@
 # MM9 PeasantF1 (`mm9_peasantf1`, the older townswoman in a hood) reduction: candidate e50 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: the
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: the
 relaxed keep set, face exact), ledger row 14 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantf1`
 (owner peasantf1-reduce-20261104); the creature's own `mm9:peasantf1` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantf1.glb` (sha256 e07f87e9b75c, identical to `../mm9_peasantf1_claude/export/`), copied

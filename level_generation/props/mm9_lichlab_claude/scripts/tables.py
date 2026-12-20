@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lich Lab props' decoration variants (one per prop model and placement scale) -> work/decorations_plan.json, and the
-rows they need in the MM9 world's decoration contribution (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md), printed (dry
+rows they need in the MM9 world's decoration contribution (docs/WORLD_DECORATION_CONTRIBUTIONS.md), printed (dry
 run) or appended with --apply, in the formats the isle and Anskram props projects write:
   - worlds/mm9/data_tables/decoration_data.txt: one row each, the next free numbers of the world range (world.yml
     idRanges decorations 2001-2999; an entity's decoration_list_id is the number minus 1). Collision: MM9 Solid props

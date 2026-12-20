@@ -68,7 +68,7 @@ Hesper's generator is `hesper/world/tools/build_world.py` with `hesper/build.py`
 | `effects/projectiles.yml` | Kore's bindings in the one `objects:` block, by the shared writer, until E-5 gives a world its own file |
 | `scripts/shared/web_guide.lua` | Only once S-5 exists; before that the copy is each world's `world_common.lua` |
 
-Record the decoration range's sprite ids in `devdocs/WORLD_DECORATION_CONTRIBUTIONS.md` ("Ranges in use").
+Record the decoration range's sprite ids in `docs/WORLD_DECORATION_CONTRIBUTIONS.md` ("Ranges in use").
 
 ## D. Ids
 

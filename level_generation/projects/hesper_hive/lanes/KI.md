@@ -1,6 +1,6 @@
 # Lane KI: Implants and the LavaWalk buff (engine)
 
-Owner: a Claude agent of the map-1 program (MAP1_PLAN.md). Scope: `devdocs/hesper/IMPLANTS_SPEC.md` with the decider
+Owner: a Claude agent of the map-1 program (MAP1_PLAN.md). Scope: `docs/hesper/IMPLANTS_SPEC.md` with the decider
 rulings H-48..H-51, the LavaWalk party buff (H-59, lanes/K10.md "Lava walk"), one save version bump for both.
 Builds in `build-hesper` (shared with KD, which owns routine rebuilds).
 

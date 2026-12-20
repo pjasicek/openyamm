@@ -1,6 +1,6 @@
 # MM9 PeasantF7 (`mm9_peasantf7`, Peasant Elf FemaleB / FemaleC) reduction: candidate f r45 ready for review (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk, relaxed
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk, relaxed
 keep set), ledger row 11 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantf7` (owner
 peasantf7-reduce-20261104); the creature's own `mm9:peasantf7` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantf7.glb` (r37, sha256 43d0cff97cce), copied to `before/` (the rollback source). No Meshy,

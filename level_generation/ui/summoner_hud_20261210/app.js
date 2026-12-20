@@ -1458,7 +1458,7 @@ function gamepadScene()
     html += `<svg style="left:0;top:0;width:${W}px;height:${H}px" viewBox="0 0 ${W} ${H}">${pad}${lines}${backLabel}</svg>`;
     const callout = (x, y, w, title, lines, gold) => `<div class="note" style="left:${x}px;top:${y}px;width:${w}px;font-size:14px;font-weight:400;line-height:1.4;${gold ? 'border-color:#f2d27a' : ''}"><b style="color:${gold ? '#f2d27a' : '#cfc6ae'}">${title}</b><br>${lines}</div>`;
     html += `<div class="txt t-cap" style="left:800px;top:60px;font-size:30px;transform:translate(-50%,-50%);color:#f2d27a">Gamepad: pet commands on the Back layer</div>`;
-    html += `<div class="txt t-cap" style="left:800px;top:100px;font-size:17px;transform:translate(-50%,-50%);color:#cfc6ae">hold Back (the layer button), then press: the second layer of devdocs/GAMEPAD.md</div>`;
+    html += `<div class="txt t-cap" style="left:800px;top:100px;font-size:17px;transform:translate(-50%,-50%);color:#cfc6ae">hold Back (the layer button), then press: the second layer of docs/GAMEPAD.md</div>`;
     html += callout(120, 360, 250, 'Back + D-pad right', 'tap: <b>Attack</b>, all pets attack the party\'s target<br>hold: <b>Recall</b> (15 s cooldown)<br><i>was Always Run (stays a setting and a rebindable action)</i>', true);
     html += callout(120, 520, 250, 'Back + D-pad left', 'tap: <b>cycle the mode</b>: Defend, Stay, Follow<br>hold: the <b>pet ring</b> (Defend, Stay, Follow, Recall), chosen with the right stick, A to confirm (as the quick item ring)<br><i>was Land (Fly Down held lands, as on touch)</i>', true);
     html += callout(250, 700, 330, 'Back + D-pad up / down', 'Fly Up / Fly Down, unchanged', false);

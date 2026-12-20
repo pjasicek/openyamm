@@ -1,4 +1,4 @@
-# MM9's promotion quests in OpenYAMM (the user, 2026-11-08; devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And
+# MM9's promotion quests in OpenYAMM (the user, 2026-11-08; docs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Promotions And
 # Classes"). Read by the RUDE dialogue table (game/mm9/Mm9RudeDialogue.cpp loadPromotionsText).
 #
 # Every promotion quest is offered to any party at any time and pays its experience and gold whoever it promotes; it

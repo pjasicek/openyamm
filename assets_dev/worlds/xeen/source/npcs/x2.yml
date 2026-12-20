@@ -1,6 +1,6 @@
 # X2 Rivercity and Lake Darzog: the topics of the people A4 placed (source/towns/x2.yml) that belong to no quest, and
 # Rivercity's signs and ads with original text (MAPS X2 "Original lines"). Quest topics are in source/quests/.
-# Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md section 5. Original lines: devdocs/xeen/ORIGINAL_LINES.md.
+# Owner: A3. Format: docs/xeen/formats/QUESTS_FORMAT.md section 5. Original lines: docs/xeen/ORIGINAL_LINES.md.
 map: X2
 block: 151
 source: "xeen/aaze0030 (Rivercity), xeen/aaze0011 (the lake people)"

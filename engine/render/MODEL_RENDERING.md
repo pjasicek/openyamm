@@ -158,7 +158,7 @@ own scale; hits still test the collision cylinder.
 (`resolveActorAttackTiming`, `ActorModelManifest::attackClips`): an attack or cast lasts the native sprite action, and
 the game applies it (the melee hit lands, the missile or spell is released) when the sprite's authored contact frame
 appears (`engine/rendering/sprite_attack_timing.yml`); for a sprite without one, at the binding's `impact` key when it
-falls within the action, else when the whole sprite animation has played, as MM8 does (`re_mm8/ACTOR_ATTACK_TIMING.md`).
+falls within the action, else when the whole sprite animation has played, as MM8 does (`docs/reverse_engineering/ACTOR_ATTACK_TIMING.md`).
 A manifest whose clips are its monsters' native timing (MM9's: top-level `attack_timing: clip`) instead lasts the
 clip and applies at its key, over any stand-in sprite (lengths read from the model file's JSON,
 `Engine::readGltfModelSummary`). The monster table's recovery runs from the action's start, exactly as for the
@@ -335,7 +335,7 @@ texture can be made the material keeps its colours. No shader or program changes
 not instanced. Materials without colour regions, attachments and static stand-ins keep their colours.
 
 **Energy shield shells** (`ModelShieldShell`, `ModelInstanceSystem::setShieldShell`, `submitShieldShell`; game side:
-`devdocs/ENERGY_SHIELDS_AND_RELATIONS.md`). An instance with a shell draws each skinned or CPU-deformed draw once more
+`docs/ENERGY_SHIELDS_AND_RELATIONS.md`). An instance with a shell draws each skinned or CPU-deformed draw once more
 after the scene's blended parts, with `vs_model_shield`/`fs_model_shield`: pushed out along the normals, additive,
 both faces, depth-tested without depth writes, and again into the glow view at 45 % when bloom runs; also in the
 inspect portrait. The program loads on the first shielded draw; without shells nothing is submitted and the existing
@@ -363,7 +363,7 @@ alpha-tested foliage gets a depth prepass, followed by a discard-free shading pa
 in uniforms and move the per-model terms into instance data (`v_color0`), so a batch needs only one uniform set.
 
 **Light grid** (`pLightGrid`, phases 3 and 4 of
-[the lighting and materials plan](../../docs/LIGHTING_AND_MATERIALS_ARCHITECTURE.md), 2026-10-16). In the main view
+[the lighting and materials plan](../../docs/local/LIGHTING_AND_MATERIALS_ARCHITECTURE.md), 2026-10-16). In the main view
 a model's point lights come from a clustered grid instead of the uniform list (`engine/render/LightGrid.h`,
 `game/shaders/light_grid.sh`). Each frame the CPU bins the frame's lights into view tiles × logarithmic depth slices
 (`video.light_grid`: high 16×9×24 cells, 32 lights per cell; low, the Android default, 8×5×16 and 16), out to 4,096

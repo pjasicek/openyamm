@@ -10,8 +10,8 @@
 # on the floating disc and out by the west door. Thaddeus's hand-in (done, 8,000 XP each, the jewel kept), the
 # fountain now removes aging, and Nasir in Sandcaster's Guild of Light reads the letter: the Wizard becomes an
 # Archmage, the others stay. Outdoors the party is placed (PLAYBOOK.md section 2).
-# Routes: tests/playthrough/xeen/55_southern_tower.yml (D3, Thaddeus); devdocs/xeen/briefs/d3/L4/playtest.yml (the
-# tower door 104, the fountain 144, the Guild of Light 4610); devdocs/xeen/briefs/dd07/L4/playtest.yml, playtest_exit.yml.
+# Routes: tests/playthrough/xeen/55_southern_tower.yml (D3, Thaddeus); docs/xeen/briefs/d3/L4/playtest.yml (the
+# tower door 104, the fountain 144, the Guild of Light 4610); docs/xeen/briefs/dd07/L4/playtest.yml, playtest_exit.yml.
 # Quest logic: source/quests/q-d18.yml (q-d19.yml for the key and the ledger, q-d20.yml for the griffin).
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d18_jewel_of_ages.yml --scenario-no-color
 id: xeen.side_quests.q-d18

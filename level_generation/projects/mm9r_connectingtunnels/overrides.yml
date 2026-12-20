@@ -62,14 +62,14 @@ portals:   # archway cuts: work/cuts/manual.yml by hand, t* from work/cuts/tunne
   - {name: t31, axis: z, point: [-1048, 1984, 3032], span: 208}
   - {name: t32, axis: x, point: [-72, 2424, 3560], span: 184}
   - {name: t33, axis: z, point: [744, 2664, 4136], span: 176}
-# MM9's translucent textures (devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md): the two pale blue Lichwindow pillars beside
+# MM9's translucent textures (docs/mm9_rework/MM9_VISUAL_PROPERTIES.md): the two pale blue Lichwindow pillars beside
 # the coffin (alpha 43-138) and their blue ice caps (yanmirsolidice1, alpha 191, LIGHTDEFS teal: a bake-only light per
 # polygon, the bake profile's texture_lights). Brush Alpha 1; the texture alpha multiplies at run time (Lich Lab's).
 glass:
   lichwindow.dtx: {opacity: 1.0, tint: [1.0, 1.0, 1.0], two_sided: true}
   yanmirsolidice1.dtx: {opacity: 1.0, tint: [1.0, 1.0, 1.0], two_sided: true}
 
-# Ground treasure hints (dungeon/treasure.py, devdocs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
+# Ground treasure hints (dungeon/treasure.py, docs/mm9_rework/GROUND_TREASURE_PLAN.md section 4): DAT
 # objects whose surroundings count as secrets or bosses (bonus markers), rewarding set dressing, and places
 # to keep clear.
 treasure:

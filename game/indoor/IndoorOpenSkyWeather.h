@@ -24,7 +24,7 @@ struct SkyInputs;
 WeatherRoofMap buildIndoorWeatherRoofMap(const IndoorMapData &mapData);
 
 // The outdoor weather over an indoor map's open sky (scene `sky: {weather}`; MM9's outdoor regions as BLVs,
-// devdocs/INDOOR_OPEN_SKY.md "Weather"): the same rolls, fades, rain and snow, lightning and sounds as an outdoor map's
+// docs/INDOOR_OPEN_SKY.md "Weather"): the same rolls, fades, rain and snow, lightning and sounds as an outdoor map's
 // (WeatherModel, WeatherPresentation, WeatherRenderer, WeatherAudio). Inactive, and free, without the opt-in.
 class IndoorOpenSkyWeather
 {

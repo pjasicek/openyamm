@@ -19,7 +19,7 @@ class Party;
 void recordPetDamage(std::vector<GameplayCombatFeedbackEvent> &events, bool fromPet, SummonedPetKind target,
     const GameplayActorShieldHit &hit, int previousHp, GameplayCombatFeedbackEvent event);
 
-// The Summoner's pets on the party's side (devdocs/plans/SUMMONER_IMPLEMENTATION.md, phase 2): what a cast, a key or
+// The Summoner's pets on the party's side (docs/plans/SUMMONER_IMPLEMENTATION.md, phase 2): what a cast, a key or
 // the frame does to the records (Party::summonedPets); the world's bodies follow them (SummonerPetRuntime).
 
 // Sets the pet's numbers (maxHp, damage, armorClass, level) from its summoner now (pets.yml, computePetNumbers), the

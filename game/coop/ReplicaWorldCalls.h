@@ -11,7 +11,7 @@ namespace OpenYAMM::Game::ReplicaWorldCalls
 {
 // What a guest's own game does to the host's map. A guest's game resolves its player's blows, shots and talents
 // itself, with the screen, the aim and the battle orders it has ("The replica as built" in
-// devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md); where that would change the map, its replica makes one
+// docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md); where that would change the map, its replica makes one
 // of these calls instead and keeps it for the host (IGameplayWorldRuntime::takeReplicaWorldCalls). The host runs
 // each on its map for that player
 // (execute), where the monster's death, its loot and the experience are worked out as for any blow.

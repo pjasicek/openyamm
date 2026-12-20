@@ -2,7 +2,7 @@
 
 Build the candidate now through the normal creature production entry points. This is the single
 worker for this model, and the orchestrator holds its lease. Do not delegate or start a second worker.
-Read AGENTS.md, devdocs/agents/ASSET_GENERATION.md and the 2026-12-02 ORCHESTRATOR.md §2 documents for
+Read AGENTS.md, docs/agents/ASSET_GENERATION.md and the 2026-12-02 ORCHESTRATOR.md §2 documents for
 a humanoid rebuild, particularly COMMON, REBUILD, LEDGER_rebuild, ANIM, modelling, LOD, texture,
 creature-to-3d and the MM9 humanoid brief and shared gate runner. Never run git commands.
 

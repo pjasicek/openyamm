@@ -1,6 +1,6 @@
 # Xeen playthrough
 
-A headless run of the World of Xeen main story, from a new game to the ending (devdocs/xeen/ROADMAP.md §5.10), as
+A headless run of the World of Xeen main story, from a new game to the ending (docs/xeen/ROADMAP.md §5.10), as
 evidence that it can be played through. Built and run by the [Playthrough playbook](../PLAYBOOK.md); every segment
 `NN_<name>.yml` loads the checkpoint the one before it saved and saves its own. Owner: A3 (the quest steps); A1 keeps
 `run.py`. Not in CI; a long check (AGENTS.md).
@@ -19,7 +19,7 @@ these checkpoints; keep them in place.
 
 ## Coverage
 
-52 segments (01-93 in odd numbers, then 95-99), every main step M1-M42 of devdocs/xeen/QUESTS.md, plus the side
+52 segments (01-93 in odd numbers, then 95-99), every main step M1-M42 of docs/xeen/QUESTS.md, plus the side
 quests the main line needs (Q-C14's Widget for M40, the promotions T1-A, T1-B, T1-E, Q-D6, Q-D10, Q-D18 the party
 meets on the way). Segment 99 ends on 111840 (M42 done), the unification cinematic and the ceremony.
 
@@ -31,18 +31,18 @@ are a Cavalier, a Hero, an ArchMage and a Ranger Lord.
 **2026-11-22 (A3 session 41, MP46): the whole chain passes again, normal (52/52, 16:36-16:44) and `--reload` (52/52,
 16:47-17:22; 4,401 reloads), on the maps after D-98 (Castle Xeen's extra monsters and throne guards; Lord Xeen is
 actor 37), D-99 (chests turned and moved) and D-100 (every Xeen BLV rebaked).** Promotions `--start` 41/41, side
-quests 71/71 normal and 71/71 `--reload`. Details: devdocs/xeen/lanes/A3.md (session 41).
+quests 71/71 normal and 71/71 `--reload`. Details: docs/xeen/lanes/A3.md (session 41).
 
 **2026-11-22 (A3 session 40, MP45): the whole chain passes, normal (52/52, 13:33) and `--reload` (52/52, 14:11; 4,401
 reloads), on the maps after D-93 (X1's rain barrel and X5's torn pack give their finds onto the cursor), X1's water
 end piece and the villagers with their race palettes (X1-X6, D1-D4); quest topics read "Quest" (session 39).**
-Promotions `--start` 41/41, side quests 71/71 (normal). Details: devdocs/xeen/lanes/A3.md (session 40).
+Promotions `--start` 41/41, side quests 71/71 (normal). Details: docs/xeen/lanes/A3.md (session 40).
 
 **2026-11-21 (A3 session 33, merge point 37): the whole chain passes from a new game to the ending, normal and
 `--reload`, with D-82's party check, on the maps rebuilt since session 32 (X1, X2, X4, X5, X6, D1, D2, D3, D6, D7, P1,
 XD-12, DD-10C, XD-19).** Normal: 52 segments, 7,238 steps, 537 s (checkpoints written 20:08-20:39). `--reload`:
 12,265 steps, 2,271 s, 4,397 reloads done, 632 skipped, 4 dismissed an arrival (checkpoints 20:08-20:48). One fix:
-71 fights DD-16's main-deck eyes before the inner door. Details: devdocs/xeen/lanes/A3.md (session 33).
+71 fights DD-16's main-deck eyes before the inner door. Details: docs/xeen/lanes/A3.md (session 33).
 
 - The only CONVENTION lines are segment 83's four stat gates (D-68): Might, Speed, Endurance and Accuracy, each
   raised to 60 as a temporary bonus after every member has tried.

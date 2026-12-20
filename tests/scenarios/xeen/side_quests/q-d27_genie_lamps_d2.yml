@@ -2,7 +2,7 @@
 # q-d27.yml's header). From a new game on D2, a level-20 party placed on the genie's ledge (outdoors, PLAYBOOK.md
 # section 2): event 46, 5,000 gold and its status line, once (map variable 9); a second rub pays nothing and says
 # "The lamp is cold. Its genie has gone back in for good." (A6, 2026-11-21 14:31-14:35).
-# Places: devdocs/xeen/briefs/d2/L4/playtest.yml (the genie's ledge). Map Lua: events/maps/xeen_d2.lua event 46.
+# Places: docs/xeen/briefs/d2/L4/playtest.yml (the genie's ledge). Map Lua: events/maps/xeen_d2.lua event 46.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d27_genie_lamps_d2.yml --scenario-no-color
 id: xeen.side_quests.q-d27.d2
 title: "Xeen Q-D27: D2's small genie lamp"

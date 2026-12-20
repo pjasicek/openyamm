@@ -21,7 +21,7 @@
 
 using namespace OpenYAMM::Game;
 
-// The tables of devdocs/maw/data/loot.yml and data/rarity_golden.csv, computed by running MAW's own Lua.
+// The tables of docs/maw/data/loot.yml and data/rarity_golden.csv, computed by running MAW's own Lua.
 namespace
 {
 // The item's inspect line with this text, or an empty string: MAW lists an item's special among its inspect lines.
@@ -39,7 +39,7 @@ std::string inspectLine(const ItemRules &items, const InventoryItem &item, const
     return {};
 }
 
-const std::filesystem::path MawData = std::filesystem::path(OPENYAMM_SOURCE_DIR) / "devdocs/maw/data";
+const std::filesystem::path MawData = std::filesystem::path(OPENYAMM_SOURCE_DIR) / "docs/maw/data";
 
 YAML::Node lootTables()
 {

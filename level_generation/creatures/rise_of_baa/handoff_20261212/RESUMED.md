@@ -45,7 +45,7 @@ The [composite viewer](../viewer/index.html) loads the individual family viewers
 open `http://127.0.0.1:8912/level_generation/creatures/rise_of_baa/viewer/`. The close-up sheets
 and numeric comparisons live in each project and under [the audit directory](../audit_20261212/).
 
-The [gameplay scenario](../../../../devdocs/hotn/RISE_OF_BAA.md) now activates
+The [gameplay scenario](../../../../docs/hotn/RISE_OF_BAA.md) now activates
 [263 bindings](../../../../assets_dev/engine/layers/rise_of_baa/actors.yml). The draft records the original
 art handoff. After binding validation on 13 December, the inventory above was refreshed for nine repaired
 models. The Fallen Angel's Death and the Ghoul, Zombie and Plague Zombie Rise clips now have strictly

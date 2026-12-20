@@ -1,4 +1,4 @@
-# A MAW solo Barbarian on the Arms path (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): the class's rage
+# A MAW solo Barbarian on the Arms path (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): the class's rage
 # is the Arms path's rage meter, one value. Blows fill it by the Arms path's rules, the talents read it ("talent list"),
 # set it ("talent rage"), and Heroic Strike spends the full bar; it drains after the fight and survives a save.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_solo_arms_rage.yml --scenario-no-color

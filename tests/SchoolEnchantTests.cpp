@@ -24,7 +24,7 @@
 #include <string>
 #include <vector>
 
-// The school specials of Arcane Magic and of Summoning (devdocs/plans/summoner_implementation/
+// The school specials of Arcane Magic and of Summoning (docs/plans/summoner_implementation/
 // FOLLOWUP_SCHOOL_ENCHANTS.md): Standard's ids 74 and 75 (MAW's 81 and 82, tests/RulesetTests.cpp), their skill bonus
 // in both rulesets, the Arcane damage and the pet numbers it raises, and how often they roll.
 namespace

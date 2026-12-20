@@ -4,7 +4,7 @@ The user chose Kore ("OK I like Kore"), so question 1 is settled and is not reop
 rule on the rest. Questions 7 and 8 come from the user's follow-up message, quoted below.
 
 Read first: `level_generation/projects/web_world2/README.md`, `BRIEF.md` and `kore/kore_data.py` (the whole design).
-Hesper, the first planet, is described in `devdocs/hesper/README.md`.
+Hesper, the first planet, is described in `docs/hesper/README.md`.
 
 ## The user's follow-up (verbatim)
 
@@ -30,7 +30,7 @@ Hesper, the first planet, is described in `devdocs/hesper/README.md`.
 - B: Only after Hesper is cleansed.
 - C: After the party has reached Hesper at all (its first beacon), not after finishing it.
 
-**Q4. Living grafts.** Hesper added the Implants skill with six sockets (`devdocs/hesper/IMPLANTS_SPEC.md`). Should
+**Q4. Living grafts.** Hesper added the Implants skill with six sockets (`docs/hesper/IMPLANTS_SPEC.md`). Should
 Kore add about three implants of its own (Heartwood Graft, Pollinator's Eye, Mycelial Net) as rows in that table?
 - A: Yes. B: No. C: Yes, but only as rare optional finds (marked bosses), never on the main line.
 

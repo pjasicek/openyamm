@@ -19,7 +19,7 @@ outlines are the L1 review's own (d7_geom.cloud_poly), so the spans and the spac
 - Roof hatches as flat plates of weathered metal (`gn_mtl03`), the Pyramid's capstone with its sky door (`xdpyrdor`), the
   Megadragon's crag, the Sky Lake's water, the scarab stalls, the merchants' barges, the toll booths.
 
-    python3 level_generation/projects/xeen/d7/gen.py     # writes devdocs/xeen/briefs/d7/L3 and L4 rooms.yml (+ L3's start)
+    python3 level_generation/projects/xeen/d7/gen.py     # writes docs/xeen/briefs/d7/L3 and L4 rooms.yml (+ L3's start)
 """
 import math
 import random
@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT / 'level_generation/xeen_art/phase6'))
 import d7_design as D  # noqa: E402
 import d7_geom as G  # noqa: E402
 
-BRIEF = ROOT / 'devdocs/xeen/briefs/d7'
+BRIEF = ROOT / 'docs/xeen/briefs/d7'
 WORLD = ROOT / 'assets_dev/worlds/xeen'
 
 FLOOR = -6000          # the safety floor: a fall the one-second check misses ends here and runs the same fall

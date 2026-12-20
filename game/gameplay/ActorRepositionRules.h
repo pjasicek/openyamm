@@ -9,8 +9,8 @@
 
 namespace OpenYAMM::Game
 {
-// The reposition modifier's rules (RepositionModifier, devdocs/MONSTER_MODIFIERS.md; an OpenYAMM addition to MM9's
-// ranged holders, devdocs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Repositioning casters") as pure functions. The AI
+// The reposition modifier's rules (RepositionModifier, docs/MONSTER_MODIFIERS.md; an OpenYAMM addition to MM9's
+// ranged holders, docs/mm9_rework/MM9_MONSTER_AI_PLAN.md "Repositioning casters") as pure functions. The AI
 // (GameplayActorAiSystem) picks the candidate spots and when to look; the world only tests the spots it is given
 // (ActorRepositionQuery) and answers in ActorMm9WorldFacts. Distances are ours, times seconds.
 

@@ -1,6 +1,6 @@
 note: 'Icons the Xeen item rows wait for (source/items.yml icon_needed). New art in the MM6-MM8 inventory icon style, drawn
   at the size of slot_like (an engine icon of the same slot, assets_dev/engine/icons_x2), transparent background. Owner: A2.
-  Generation: Codex, one worker per sheet, raw returns kept (devdocs/xeen/lanes/README.md, Codex). Installed as assets_dev/worlds/xeen/icons_x2/<file>.png
+  Generation: Codex, one worker per sheet, raw returns kept (docs/xeen/lanes/README.md, Codex). Installed as assets_dev/worlds/xeen/icons_x2/<file>.png
   once A1 adds "worlds/xeen x2" to engine/icon_packages.txt.'
 targets:
 - key: megacredit

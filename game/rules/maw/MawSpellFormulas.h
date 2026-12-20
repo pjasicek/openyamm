@@ -7,7 +7,7 @@
 
 namespace OpenYAMM::Game
 {
-// MAW's spell costs, cast times and heals (devdocs/maw/CLASSES_SPELLS_SPEC.md §1-2). Pure.
+// MAW's spell costs, cast times and heals (docs/maw/CLASSES_SPELLS_SPEC.md §1-2). Pure.
 
 enum class MawSpellCategory : uint8_t
 {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the Map Studio project of a Xeen map (devdocs/xeen/briefs/<map>/) from its generator in this folder.
+"""Regenerate the Map Studio project of a Xeen map (docs/xeen/briefs/<map>/) from its generator in this folder.
 
     python3 level_generation/projects/xeen/regen.py <map> [<map> ...]           # write the project files
     python3 level_generation/projects/xeen/regen.py --check <map> ...           # write, compare, put the files back
@@ -44,10 +44,10 @@ for m in ('dd06 dd11a dd11b dd11c dd13 dd16 dd23 dd24 fd02 fd03 fd04 xd07 xd08 x
           'xd25 xd26').split():
     MAPS[m] = (GEN, L4, [])
 for m in ('d1', 'd2', 'd4', 'd5', 'd6', 'x5', 'x6', 'x7'):
-    MAPS[m] = ([['gen.py', 'devdocs/xeen/briefs/' + m]], UPPER, [])
+    MAPS[m] = ([['gen.py', 'docs/xeen/briefs/' + m]], UPPER, [])
 for m in ('d3', 'x2', 'x4'):
-    MAPS[m] = ([['gen.py', 'devdocs/xeen/briefs/' + m]], ALL, [])
-MAPS['x1'] = ([['gen.py', 'devdocs/xeen/briefs/x1/L4']], L4, [])
+    MAPS[m] = ([['gen.py', 'docs/xeen/briefs/' + m]], ALL, [])
+MAPS['x1'] = ([['gen.py', 'docs/xeen/briefs/x1/L4']], L4, [])
 MAPS['x3'] = ([['gen_l1.py'], ['gen.py']], ALL, [])
 MAPS['xd06'] = ([['gen.py'], ['gen_plan.py']], L4, ['L1', 'L2', 'L3'])
 MAPS['xd09'] = (GEN, ALL, ['L1', 'L2', 'L3'])
@@ -85,7 +85,7 @@ def fmt(brief, levels):
 
 def regen(m, build):
     steps, levels, keep = MAPS[m]
-    brief = os.path.join(REPO, 'devdocs/xeen/briefs', m)
+    brief = os.path.join(REPO, 'docs/xeen/briefs', m)
     kept = tempfile.mkdtemp(prefix='xeen_keep_')
     for lv in keep:
         shutil.copytree(os.path.join(brief, lv), os.path.join(kept, lv))
@@ -143,7 +143,7 @@ def main():
             sys.exit('%s: no generator (see README.md: the project files are the source)' % m)
     failed = []
     for m in maps:
-        brief = os.path.join(REPO, 'devdocs/xeen/briefs', m)
+        brief = os.path.join(REPO, 'docs/xeen/briefs', m)
         snap = None
         if args.check:
             snap = tempfile.mkdtemp(prefix='xeen_snap_%s_' % m)

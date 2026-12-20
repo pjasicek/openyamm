@@ -1,4 +1,4 @@
-# Map Studio (devdocs/map_studio/PLAN.md). A standalone project with its own build tree, so that building it never
+# Map Studio (docs/map_studio/PLAN.md). A standalone project with its own build tree, so that building it never
 # reconfigures or locks the game's build/. It links the shared core (../core: the game and engine sources it shares
 # with the game, and the map builds in core/compile/), compiled once in this tree, and needs neither SDL nor bgfx.
 # The same file builds the native tools and, under Emscripten, the WebAssembly core.

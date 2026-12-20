@@ -1,7 +1,7 @@
 # MM9 Dwarf boy (`mm9_peasantdboy`, PeasantDboy1, rows 67/68) reduction: candidate e r50 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep set,
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) /
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (prio-2 townsfolk: relaxed keep set,
 face exact), ledger row 31 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease `mm9reduce:peasantdboy` (owner
 peasantdboy-reduce-20261104); the creature's own `mm9:peasantdboy` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_peasantdboy.glb` (sha256 ab3ec78feaac, identical to `../mm9_peasantdboy_claude/export/mm9_pdboy.glb`),

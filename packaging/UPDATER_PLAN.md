@@ -176,7 +176,7 @@ Inside the root: `settings.ini`, `saves/`, `output/screenshots/`, logs, and late
   newer version instead of hiding them silently.
 - An update that ships a rebuilt map does not break saves made before it: each saved map state records its map's
   layout identity, and a map whose layout changed starts afresh when the party enters it, keeping the party's own
-  state ([saved map states](../devdocs/SAVED_MAP_STATE_IDENTITY.md), save version 160).
+  state ([saved map states](../docs/SAVED_MAP_STATE_IDENTITY.md), save version 160).
 
 ### 4.3 Settings and new defaults
 
@@ -453,7 +453,7 @@ schema. The Flatpak uses OSTree and needs no manifest.
 ```
 
 - `url` is relative to the channel's base URL, so the host can move without changing manifests.
-- A manifest lists the languages' optional packs (`"language": "<id>"`, devdocs/LOCALIZATION.md) apart, under
+- A manifest lists the languages' optional packs (`"language": "<id>"`, docs/LOCALIZATION.md) apart, under
   `language_packs`, with the same fields, and so does the release's `index.json` in the packages and app archives.
   Updaters before 2.0 read only `packs` and know no language field, so an update from them downloads none of them,
   and their check of the new version's index (every listed pack present) passes. 2.0 and later read both lists:

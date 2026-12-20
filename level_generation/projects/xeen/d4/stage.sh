@@ -27,7 +27,7 @@ for f in ('maps/xeen_d4.odm', 'maps/xeen_d4.scene.yml', 'maps/xeen_d4.studio.yml
     if os.path.exists(W + '/' + f):
         os.unlink(W + '/' + f)
 PY
-openyamm-studio/build-xeen/oymap install devdocs/xeen/briefs/d4/L4 --build $C/build --root $S > $C/run/stage_install.log
+openyamm-studio/build-xeen/oymap install docs/xeen/briefs/d4/L4 --build $C/build --root $S > $C/run/stage_install.log
 python3 tools/terrain_materials.py weights --world xeen --map xeen_d4.odm --assets $S > $C/run/stage_weights.log
 grep -c 9111 $S/worlds/xeen/data_tables/map_stats.txt || echo "no 9111 row in the stage"
 echo staged

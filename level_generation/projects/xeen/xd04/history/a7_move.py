@@ -4,7 +4,7 @@ _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[5])  # the repository 
 # Lane A7, "into the world" for XD-04 (2026-11-20): MM7 stand-in rows -> Xeen rows.
 import re, sys; sys.path.insert(0, _REPO_ROOT + '/output/studio_cal/a7')
 from movelib import *
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd04/L4'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd04/L4'
 GOB, WIT, TOAD = [11010, 11011, 11012], [11160, 11161, 11162, 11163], [11450, 11451, 11452]
 CHILDREN = [430, 433, 439, 442]
 o = open(L + '/objects.yml').read()

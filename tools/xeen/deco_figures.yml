@@ -1,7 +1,7 @@
 # tools/xeen/deco_figures.py's table (D-201, 2026-11-27): the figure decorations Xeen may place and the words each
 # figure supports. A placement's player-visible title and click text may name a figure from `lexicon` only when its
 # model's list holds that word (else figure.mismatch). Words are matched whole and without case; notes are not read.
-# A new figure decoration gets a row here with what its model shows (see devdocs/xeen/reviews/D201_D207_DECISION.md).
+# A new figure decoration gets a row here with what its model shows (see docs/xeen/reviews/D201_D207_DECISION.md).
 lexicon: [mermaid, woman, lady, queen, goddess, maiden, she, her, elf, angel, dragon, yak, sphinx, serpent, bull,
           horse, hand]
 figures:

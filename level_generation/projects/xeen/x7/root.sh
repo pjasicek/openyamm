@@ -15,7 +15,7 @@ rm -rf $OYR/output/studio_cal/x7/root/worlds/xeen/data_tables
 cp -r assets_dev/worlds/xeen/data_tables $R/worlds/xeen/data_tables
 rm -rf $OYR/output/studio_cal/x7/root/worlds/xeen/terrain_materials
 cp -r assets_dev/worlds/xeen/terrain_materials $R/worlds/xeen/terrain_materials
-P=devdocs/xeen/briefs/x7/L4
+P=docs/xeen/briefs/x7/L4
 [ -e output/studio_cal/x7/l4_check/sketch.yml ] && P=output/studio_cal/x7/l4_check
 openyamm-studio/build-xeen/oymap install $P --build output/studio_cal/x7/build_w --root $R \
   > output/studio_cal/x7/run/root_install.log 2>&1

@@ -11,7 +11,7 @@ import yaml
 
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT.parents[2]
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 sys.path.insert(0, str(ROOT / 'tools/lighting'))
 import map_export  # noqa: E402
 from bake_geometry import face_basis, pack_lightmap_charts  # noqa: E402

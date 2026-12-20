@@ -1,0 +1,256 @@
+# Making a content mod for OpenYAMM (the modding root)
+
+Read this page first, whole, then the topic page for the task at hand. It is written for an agent that makes a mod
+for an author outside the OpenYAMM team, starting from nothing but a clone of this repository (the "core"). Run every
+command below from the core's root unless it says otherwise; `<mod repo>` is the author's mod repository.
+
+## What a content mod is
+
+A content mod is a folder `mods/<id>/` with a `mod.yml` of `format: 2`. It never replaces a game file: the game reads
+only the files the mod declares, from the mod's own private folder, and refuses the whole mod, with the reason, when
+anything clashes. It plays from the next start of the game; a save records the mods it was made with and loads only
+with the same mods, versions and bytes. The format, every table and every rule: [Named mods](../NAMED_MODS.md),
+section "Content mods (format 2), as built so far"; manifest schema `openyamm-studio/schema/mod2.schema.json`; the
+tables a mod may write are those in `game/content/ContentModTableCatalog.cpp` (`findContentModTable`).
+
+**A mod can do today:**
+
+- New maps made with Map Studio: dungeons (BLV) and outdoor maps (ODM), with their scene, script, lighting bake,
+  terrain materials and sky theme; their `map_stats` and `bolster_maps` rows; patches of a shipped map's published
+  `map_stats` fields; names over unique monsters (`placed_monster_names`).
+- Additions to a shipped map, outdoor or indoor: decorations (a brazier or torch is a light), entrances to a map or a
+  house, monsters with a kill hook, placed sounds ([MAPS.md](MAPS.md#adding-to-a-shipped-map); indoors each point
+  lies in a sector of the map).
+- Quests without Lua: journal lines (`quests`), `items` and their bonuses (`item_effects`), `npcs`, topics and
+  answers (`npc_topics`, `npc_texts`, topics attached to any NPC), `houses`, `hand_ins` (check QBits and an item,
+  take it, reward item, gold, experience, set QBits, all or nothing), `kill_credits`.
+- Travel: new destinations (`transport_locations`) attached to the game's boats and stables.
+- New monsters: `monster_stats`, `monster_descriptors`, `monster_drops`, the mod's own 3D models and sounds
+  (`actor_models`, `actor_sounds` bindings), relations, modifiers and shields ([MONSTERS.md](MONSTERS.md)).
+- New decorations (`decorations`, with their models and sprites) and sounds (`sounds`, the mod's own WAV clips):
+  [Named mods](../NAMED_MODS.md), "Decorations" and "Sounds".
+- Music and sounds of its own on its maps: MP3 tracks (`music`) that its new maps play, placed sounds in its Map
+  Studio projects and `ambient_sound` additions on shipped maps ([AUDIO.md](AUDIO.md)); loading pictures of its own
+  for its new maps (`loading_pictures`, [MAPS.md](MAPS.md#music-placed-sounds-and-loading-pictures)). Outdoors a
+  decoration model may carry its own collision mesh, so the party walks through a gatehouse's arch, along a ruin's walls and over a bridge
+  ([Walkable decorations](TEXTURES_AND_PROPS.md#walkable-decorations-collision-meshes)); indoors decorations stay
+  cylinders.
+- Recruitable player characters: a portrait of its own face on a body of the game (`character_data`), an adventurer
+  who wears it (`roster`) and a hand-in that recruits it (`recruit`), into the party or the Adventurer's Inn
+  ([PCS_AND_PAPERDOLLS.md](PCS_AND_PAPERDOLLS.md#a-pc-in-a-content-mod)). Each doll slot of its portrait (body and
+  hand layers) draws a layer of the game or an icon of the mod's own (`<mod>_...`) on one of the game's doll types;
+  equipment art fitted to new layers and new doll shapes are not mod content yet.
+- Translations of the mod's texts: `languages/<lang>/text/mod.po`, also as a separate translation add-on.
+- The mod's own Lua (`scripts:` in mod.yml, global or bound to a map): handlers, NPC topics with predicates and
+  observers of arriving on a map, leaving it, kills, topics and the time of day, in an environment of the mod's
+  own. The functions a script may call are in the
+  [mod Lua API](../plans/MOD_LUA_API.md#as-built-api-10-package-r-2026-12-20) (`oymap event-functions --mod`,
+  `oymap script-reference`).
+
+**Not yet** (the package of the [finish plan](../plans/modding_finish/FINISH_PLAN.md) that adds it):
+
+- New wall and floor textures for maps, and new buildings on shipped outdoor maps: no package yet. Use the game's
+  textures and an entrance prop that leads to a new interior.
+- A whole continent from a mod (its own New Game entry, Town Portal page and dimensional travel landing): wave 8 of
+  the finish plan, [design](../plans/modding_finish/MOD_CONTINENTS.md). The formats will be in `CONTINENTS.md` here
+  as each part lands; until then a mod's new maps join a shipped continent.
+- Co-op while a content mod is on: refused by the game, no package yet.
+
+## The two repositories
+
+The core is a clone of https://github.com/pjasicek/openyamm: the game, Map Studio, the tools and these pages. The mod
+lives in its own repository, never inside the core; keep it beside the core, so that the files name the core as
+`../openyamm` and the repository works on any machine laid out the same way (elsewhere they name it by its absolute
+path, and `OPENYAMM=<core>` overrides it):
+
+```
+~/openyamm/                  the core (game and Map Studio built here)
+~/<mod repo>/                the author's mod repository (git, published on GitHub)
+  AGENTS.md, CLAUDE.md       point an agent at ../openyamm/docs/modding/README.md (this page)
+  README.md                  for players: what it is, how to install
+  pack.sh                    builds studio/* into mods/<id>/ (projects=(...) in build order)
+  bake.sh                    bakes one project's lighting with Blender into studio/<project>/bake/
+  studio/<project>/          Map Studio projects: the maps' sources
+  source/                    art sources (GLB masters, Blender files, reference images)
+  mods/enabled.yml           the mod on, for scenarios and test runs
+  mods/<id>/                 the mod, what players install: mod.yml, listing.yml, listing/, maps/, tables/, assets/
+  tests/<id>.yml             headless scenarios that play the mod
+  output/, dist/             builds and release ZIPs (git-ignored)
+```
+
+`oymap mod new` writes this layout. The example mod's repository,
+https://github.com/pjasicek/openyamm-mod-bloodmoon-isle, is the same layout filled in (a GitHub template); its source
+of truth is `examples/mods/bloodmoon_isle/` here, which the tests use.
+
+## Setup (once)
+
+```sh
+git clone --recurse-submodules --shallow-submodules https://github.com/pjasicek/openyamm ~/openyamm
+cmake -S ~/openyamm -B ~/openyamm/build -DCMAKE_BUILD_TYPE=Release
+cmake --build ~/openyamm/build --target openyamm -j8        # the game: build/game/openyamm
+~/openyamm/openyamm-studio/build.sh                         # Map Studio: openyamm-studio/build/oymap
+```
+
+- Python 3.11+ with PyYAML, Pillow, NumPy and SciPy; `rsync`; the GitHub CLI `gh`, logged in (`gh auth login`).
+- For art: Blender 5.x (models, rigs, lighting bakes; `blender` on PATH or `BLENDER=<path>`), Node and Google Chrome
+  (model viewers), Playwright (the paperdoll bench's checks). For donor animations a virtual environment with
+  `pygltflib`, and Blender's MPFB extension for grafted hands ([MONSTERS.md](MONSTERS.md#donor-animations)).
+  Optional: the `codex` CLI with its image generation, and the author's own Meshy key (`MESHY_API_KEY`).
+- The game reads `assets_dev/` directly; scratch output goes to `output/` (git-ignored). `tools/heavy.sh` and the
+  memory caps in `AGENTS.md` protect our shared machine; on the author's machine they are optional.
+
+Not in a public clone, and what to use instead: `anim_library/` (donor clips from shipped models, [MONSTERS.md](
+MONSTERS.md#donor-animations)), our Meshy credits (the author's key), `mm9/` (the converted MM9 models are in
+`assets_source/worlds/mm9/models/`), `reference/`, and the generated data under `level_generation/**/{work,review,
+meshy,native,renders}/` (the scripts and READMEs beside them are tracked: regenerate).
+
+## The flow
+
+Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod id>`, `W=mm6|mm7|mm8`.
+
+1. **New.** First fetch the registry's list of numbers other mods already took (it may not exist yet; the commands
+   then note that and go on): `curl -fsSL https://mods.jasicek.net/allocations.json -o ../allocations.json`. Then
+   `$O mod new $ID --world $W --dir ../<mod repo> --name "<Name>" --author "<author>" --domains maps,qbits,npcs
+   --allocations ../allocations.json` writes the layout above: `mod.yml` (version `0.1.0`, an `idRanges` block for
+   each domain in `--domains`, picked clear of every block the game keeps, of the mods in `--mods <folder>` and of the
+   registry's list), a `listing.yml` to fill in, `pack.sh`, `bake.sh`, a `.gitattributes` that keeps the mod's bytes
+   as they are (a save's fingerprint is over them), a scenario and the agent files. Then `git -C $M init`, and once
+   the author agrees, `gh repo create <name> --public --source $M`. Give every record a number inside its `idRanges`
+   block: the game refuses a mod (and `oymap mod check` says so) when a record it adds lies outside every block it
+   declares for that record's lookup, so the declared blocks are all the numbers a mod takes, which is what the
+   registry's allocation list compares. A changed field of a shipped row (a patch) needs no block. Declare a domain
+   only when the mod has records in it: the game keeps a declared block from every other mod even while it is empty,
+   so two mods with the same unused block cannot be on together. When a record needs a new
+   domain, `$O mod ids $M/mods/$ID <domain>... --allocations ../allocations.json` adds its block to `mod.yml` (domains:
+   maps, qbits, npcs, npc_topics, npc_texts, houses, items, transport_locations, monsters, decorations, sprites,
+   sounds, music, roster, characters, player_bits).
+2. **Design.** Agree with the author on a short design: what the player finds, where the way in is (a boat route, an
+   entrance added to a shipped outdoor map), the quest, the rewards, the monsters. Copy patterns from the example
+   ([its README](../../examples/mods/bloodmoon_isle/README.md) lists every file and what it does).
+3. **Records.** Write the tables by hand under `$M/mods/$ID/tables/` and declare each in `mod.yml`: quests, items,
+   NPCs, topics, hand-ins, houses, travel, sounds, monsters, additions to shipped maps (`maps/<stem>.yml`), placed
+   names. Copy the example's files and change the numbers ([Named mods](../NAMED_MODS.md), "Content mods": fields
+   and rules). Write first the records the maps name (the mod's sounds a project places, its monsters, a house a door
+   enters, a placed monster's name, its decorations): `pack.sh` stages the declared tables into the build mount (`oymap mod stage`)
+   before it builds the maps, and a project that names a record the mount lacks does not build. An NPC
+   of the mod may live in a house of the game (its `house` field, as a shipped house's number in
+   `assets_dev/engine/data_tables/house_data.txt`); a portrait is a number of the game's NPC portraits (copy one from a
+   similar NPC in `npc.txt`). Under the MAW ruleset the mod's items, maps and monsters scale from derived defaults;
+   to set them yourself, add the MAW files of [RULESETS_MAW.md](RULESETS_MAW.md). What the tables cannot say goes
+   in the mod's Lua: list each file under `scripts:` in `mod.yml`, call only the functions of the
+   [mod Lua API](../plans/MOD_LUA_API.md#as-built-api-10-package-r-2026-12-20) (`$O event-functions --mod`,
+   `$O script-reference --assets $A`), name the mod's numbers with `aliases:` and `mod.item("name")`, and let
+   `$O mod check` (step 9) check it.
+4. **Maps.** Make each map as a Map Studio project in `$M/studio/<project>/` ([MAPS.md](MAPS.md): `$O new`, with
+   `--kind outdoor` for an outdoor map; the example's `studio/isle/` is a finished outdoor map to learn from, not a
+   starting copy; map numbers from the mod's range with `$O mod map-number --world $W --assets $A --mods $M/mods
+   --mod $ID $M/studio/*`, which skips the numbers of the packed maps and of the projects named). List the projects
+   in `$M/pack.sh` (`projects=(...)`, build order) and run `bash $M/pack.sh`: it stages the mod's records into
+   `$M/output/mount`, builds the projects against that mount and packs them into `$M/mods/$ID/` (maps, their rows,
+   terrain materials, sky). Every Studio command on a project of the mod takes the same `--mount $M/output/mount`
+   (`validate`, `build`, `edit`, and the reading commands such as `audit`, `render` and `solve` given a project
+   folder), or it builds the project without the mod's records. Declare each new map in `mod.yml` (`maps: [{world,
+   file, kind: new}]`) and its tables (`{table: map_stats, append: tables/maps.yml}`, `bolster_maps`); the pack names
+   what `mod.yml` misses.
+5. **Finish the maps.** For each map: `$O audit <stem>.<blv|odm> --world $W --assets $A --mount $M/output/mount
+   --strict --reach --solve --dressing` until clean, then the checklists of [MAP_FINISHING.md](MAP_FINISHING.md), then
+   the player pass: the author plays it and marks problems with the game's `pin` console command, which the agent
+   reads and answers with `$O pins` (MAP_FINISHING.md says how). Bake the lighting last
+   ([MAPS.md](MAPS.md#lighting)): write the project's `lighting.json`, run `bash $M/pack.sh`, then
+   `bash $M/bake.sh <project>` (Blender with Cycles and the game built; the bake stays in `studio/<project>/bake/`),
+   then `bash $M/pack.sh` again, which copies the bake into the mod and keeps it while its map is unchanged.
+6. **Art.** New monsters: [MONSTERS.md](MONSTERS.md) (Meshy route, Astra route, donor animations, binding into the
+   mod with `tools/install_model.py --mod $M/mods/$ID <source.glb> --world $W`). Textures and props:
+   [TEXTURES_AND_PROPS.md](TEXTURES_AND_PROPS.md). Portraits, paperdolls and equipment:
+   [PCS_AND_PAPERDOLLS.md](PCS_AND_PAPERDOLLS.md). Keep every source under `$M/source/`. What a mod cannot carry yet
+   is in "Not yet" above.
+7. **Cook.** `python3 tools/cook_mod.py $M/mods/$ID` (`pack.sh` runs it too) cooks the mod's art for desktop and
+   Android: the textures of every model `install_model.py --mod` installed (it cooks both profiles itself) and each
+   portrait face set into one atlas, as the game's own are. Desktop textures stay where the game reads them; the
+   Android ones go to the mod's `cooked/android/assets/` at the same paths, which only Android reads. Receipts stay
+   in `$M/.cook/` (git-ignored), so a second run cooks only what changed; `--verify` writes nothing and lists what is
+   missing or stale. PNG textures still work everywhere at a higher memory cost; the check (step 9) notes them and
+   refuses only a half or stale cook ([TEXTURES_AND_PROPS.md](TEXTURES_AND_PROPS.md#cooking)).
+8. **Translations** (optional): each language is `languages/<lang>/text/mod.po` in the mod
+   ([Named mods](../NAMED_MODS.md), "Translations"). `python3 tools/l10n.py update --mod $M/mods/$ID <lang>` starts a
+   language (the template comes from `$O mod pot`, into `output/l10n_mods/$ID/`), and the same command without a
+   language refreshes every catalogue after the texts change; `report --mod` and `check --mod` count what is left and
+   check placeholders. A **translation add-on** (a mod of its own whose `mod.yml` has `translation_for: <target>` and
+   holds only `mod.yml`, its catalogues and a listing) translates another mod's texts: it has none of its own, so the
+   template is the target's. Keep the target's released folder in a mods folder (the add-on's own, or another named
+   with `--mods`). Write the add-on's `mod.yml` by hand (`format: 2`, `id`, `name`, `version`, `api: "1.0"`,
+   `author`, `translation_for`); `python3 tools/l10n.py update --mod <add-on> --mods <folder with the target> <lang>`
+   then writes the first language from the target's texts into the add-on (a new catalogue, which the game needs to
+   read an add-on at all), the same without `<lang>` updates every language after a
+   new release of the target, and `$O mod check <add-on> --assets $A --mods <folder with the target>` reports an entry
+   the target no longer has as stale. Without the target both refuse.
+9. **Check.** `$O mod check $M/mods/$ID --assets $A --mods $M/mods --scenario $M/output/check.yml --allocations
+   ../allocations.json` must say `clean`; it names every problem the game would refuse the mod for (the listing is
+   checked by `mod zip`, step 12), and warns where the mod's numbers overlap another published mod's (change them
+   before the first release; after it they are the mod's for good). Then run the scenario it wrote, by the absolute
+   path the check prints: the run holds exactly the mod and the mods it requires (`output/check_mods/` and the
+   folders it names), starts a new game, loads every map the mod touches, saves, loads the save and checks again:
+   `./build/game/openyamm --headless-run-scenario $M/output/check.yml --scenario-no-color`.
+10. **Test.** Grow `$M/tests/$ID.yml` until it plays what the mod adds, from the way in to the reward, with a save and
+   a load ([scenario steps for mods](../../tests/scenarios/README.md#mods-2026-12-20); the example's
+   `tests/scenarios/mods/bloodmoon_isle.yml` plays a whole quest). Keep its `expect_contains` version equal to
+   `mod.yml`'s. Run it by its absolute path (`$M` absolute: the game enters its own folders before it opens a
+   relative one): `./build/game/openyamm --headless-run-scenario $M/tests/$ID.yml --scenario-no-color`. Then the
+   author plays it in a window until they close it: `./tools/run_game.sh --isolated $ID --world $W --map <map> --mods
+   $M/mods --visible --seconds 0 --set video.vsync=true --set debug.console=true` (the console's `mods` line lists
+   the mod; [Desktop game runs](../../tools/RUN_GAME.md#mods)). Play it under MAW too: the check's `MAW:` lines and
+   a scenario with `ruleset: {id: maw}` ([RULESETS_MAW.md](RULESETS_MAW.md#testing-under-maw)).
+11. **Listing.** Fill in `$M/mods/$ID/listing.yml` (schema `openyamm-studio/schema/listing.schema.json`): a summary
+    line, two or three plain paragraphs, what it adds, tags, a 1280x720 `listing/preview.png` and up to 8 gallery
+    shots, taken in the game with the HUD off (the console's `render hud off` and `screenshot <name>`, or a tour:
+    [Desktop game runs](../../tools/RUN_GAME.md)). Plain text, no Markdown; `example: true` only for a mod made to
+    teach.
+12. **Version and zip.** Set the release's `version` in `mod.yml` (`"1.0.0"` for the first release) and in the
+    `expect_contains` lines of `$M/tests/*.yml`, then run `bash $M/pack.sh` (step 4: it rebuilds every project into
+    the mod, cooks, and checks each map's bake: a bake that no longer matches its map, or whose source in
+    `studio/<project>/bake/` was deleted, comes out of the mod and `pack.sh` exits with status 1 naming the
+    `bake.sh` command; bake, then `pack.sh` again until it exits with 0), then steps 9 and 10 again, so that the final
+    checks test exactly what is released. Then `$O mod zip $M/mods/$ID --out $M/dist`: it runs the installer's file
+    checks, the game's reader and the listing's checks, refuses a half or stale cook and an archive over the registry's 512 MiB,
+    and writes `dist/$ID-<version>.zip` with its SHA-256 (a face atlas's frames after the first stay out, as in the
+    game's own packs). The same files always give the same bytes.
+13. **Release.** Commit and push `$M`, then
+    `gh release create v<version> $M/dist/$ID-<version>.zip --repo <owner>/<repo> --title "<Name> <version>"
+    --notes "<what changed>"`.
+14. **Submit.** `python3 tools/mod_submit.py $M/mods/$ID` fills in the registry's submission form from the mod and
+    the release and prints its link: the author opens it, ticks the rights box and presses Create. With the author's
+    explicit confirmation of the rights statement it prints, `--create --confirm-rights` opens the issue itself. The
+    registry's bot comments its check on the issue within minutes; the owner reviews and merges
+    ([CONTRIBUTING.md](https://github.com/pjasicek/openyamm-mods/blob/main/CONTRIBUTING.md)).
+15. **Update.** A released version never changes (the registry pins its SHA-256). Change the mod, then steps 8 to 14
+    again: step 12 raises `version` and the scenarios' expectation and runs `pack.sh`, so that a changed project's
+    map and its lighting are rebuilt and checked before the final checks (a map edited after the last `pack.sh`, or a
+    bake made for the old map, would otherwise ship). Tell players in the release notes that saves made with the old
+    version need it.
+
+## What only the author does
+
+- Owns the GitHub account: logs `gh` in, agrees to the repository and the release being public.
+- Decides the content, plays the mod in a window and marks problems with `pin` (step 5), and judges the screenshots.
+- Confirms the rights statement of the submission (only content they made or may share, nothing taken from other
+  games or mods, the registry may mirror the ZIP), by ticking the box or by saying so to the agent.
+- Pays for and holds any outside service: a Meshy account and key, Codex.
+
+## Where to look things up
+
+- Topic pages: [MAPS.md](MAPS.md) (Map Studio, lighting, additions to shipped maps, loading pictures),
+  [AUDIO.md](AUDIO.md) (music, clips, placed sounds),
+  [MAP_FINISHING.md](MAP_FINISHING.md) (audits, checklists, the player pass),
+  [TEXTURES_AND_PROPS.md](TEXTURES_AND_PROPS.md), [MONSTERS.md](MONSTERS.md),
+  [PCS_AND_PAPERDOLLS.md](PCS_AND_PAPERDOLLS.md), [SECURITY.md](SECURITY.md) (what the game checks in a mod's files),
+  [RULESETS_MAW.md](RULESETS_MAW.md) (the mod under the MAW ruleset: derived defaults, its MAW files).
+- The format: [Named mods](../NAMED_MODS.md) "Content mods"; schemas `openyamm-studio/schema/mod2.schema.json`,
+  `listing.schema.json`; the map additions grammar at the top of `game/content/ContentModMapAdditions.h`.
+- Tools: `$O help` lists every command, `$O mod` alone the `mod` commands;
+  [tests/scenarios/README.md](../../tests/scenarios/README.md) "Mods"; [Desktop game runs](../../tools/RUN_GAME.md).
+- The example: `examples/mods/bloodmoon_isle/` ([README](../../examples/mods/bloodmoon_isle/README.md); the
+  `studio/*/README.md` say how each map was made) and its repository
+  https://github.com/pjasicek/openyamm-mod-bloodmoon-isle. Smaller fixtures: `tests/fixtures/content_mods/` and
+  `tests/scenarios/mods/fixtures/`.
+- The registry: https://mods.jasicek.net/, its repository https://github.com/pjasicek/openyamm-mods.
+- Old file-replacing mods (format 1, not for new work): [Named mods](../NAMED_MODS.md), `packaging/MODDING.md`.

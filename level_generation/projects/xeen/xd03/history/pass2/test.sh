@@ -2,7 +2,7 @@
 # Pass 2: the two playtests on this pass's root, $1 runs each (default 4), logs in run/<tag>/.
 R="$(cd "$(dirname "$(readlink -f "$0")")/../../../../../.." && pwd)"
 X=$R/output/studio_cal/xd03/pass2
-L=$R/devdocs/xeen/briefs/xd03/L4
+L=$R/docs/xeen/briefs/xd03/L4
 N=${1:-4}; TAG=${2:-four}; ROOT=${3:-$X/root}
 mkdir -p $X/run/$TAG; cd $X/run/$TAG
 for n in $(seq 1 $N); do

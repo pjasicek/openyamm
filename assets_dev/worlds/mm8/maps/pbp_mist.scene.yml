@@ -2,7 +2,7 @@ format_version: 1
 kind: "outdoor_scene_overlay"
 source:
   geometry_file: "pbp.odm"
-# Plane Between Planes: a violet mist on the low ground and thinly on the arrival platform (devdocs/MIST.md).
+# Plane Between Planes: a violet mist on the low ground and thinly on the arrival platform (docs/MIST.md).
 mist:
   layers:
     - color_rgb: [150, 120, 190]

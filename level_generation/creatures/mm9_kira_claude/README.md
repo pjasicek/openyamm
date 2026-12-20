@@ -3,7 +3,7 @@
 MM9's Jarl of Thronheim: `MONSTERS.txt` row 251 "Kira the Cold" L110 (`KIRA.abc`, skin `KIRAPLATE`, `NPCbase.scr`, Scale 1, IsMonster 0,
 Hostility 1, melee 20D8). One skin, no tiers. Built on the approved MM9 humanoid route (MM9 skeleton and MM9 clips, never Mixamo; grafted
 five-finger hands; a separate head set). Progress, hashes and Meshy receipts: `creature_3d_progress.json`. Status:
-`devdocs/mm9_rework/overnight/status/townsfolk_kira.md`.
+`docs/mm9_rework/overnight/status/townsfolk_kira.md`.
 
 | Item | Value |
 |---|---|

@@ -8,7 +8,7 @@
 # nothing stays shut), then P-I-T-C-H-F-O-R-K: q-d4.letter_chests (letters_closed and its line). Dyson: The chests
 # (done: 2,000 XP each, 500 gold, two items of treasure level 3), and again. Each chest is used from in front of it
 # (set_pose in the town, tests/playthrough/PLAYBOOK.md section 2, and the use key on what the party faces).
-# Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (house 4470, events 225-242), sketch.yml (the chests' places).
+# Routes: docs/xeen/briefs/d1/L4/playtest.yml (house 4470, events 225-242), sketch.yml (the chests' places).
 # Quest logic: source/quests/q-d4.yml.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-d4_public_storage.yml --scenario-no-color
 id: xeen.side_quests.q-d4

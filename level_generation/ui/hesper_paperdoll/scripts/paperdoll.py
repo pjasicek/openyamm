@@ -12,7 +12,7 @@
                                                         a pair of gauntlets drawn as one glove for the jewellery slot
 
 The reference item's fitted MM files own canvas, silhouette and placement; the Hesper icon owns the design (the MM9
-workflow, devdocs/mm9/MM9_ARMOR_PAPERDOLL_AI_GENERATION.md). A generated image is only an RGB proposal: it is keyed and
+workflow, docs/mm9/MM9_ARMOR_PAPERDOLL_AI_GENERATION.md). A generated image is only an RGB proposal: it is keyed and
 fitted into the exact target alpha by tools/mm9_import_discovery/fit_mm9_ai_equipment_variant.py.
 """
 import hashlib

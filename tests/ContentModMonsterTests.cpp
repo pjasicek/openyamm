@@ -16,7 +16,7 @@
 #include <utility>
 #include <vector>
 
-// A content mod's monsters (devdocs/plans/modding_finish/REVIEW_CONTENT.md, P4): monster_stats and
+// A content mod's monsters (docs/plans/modding_finish/REVIEW_CONTENT.md, P4): monster_stats and
 // monster_descriptors rows in complete families inside the mod's monsters range, a model binding of its own, drops,
 // relations and modifiers over its own monsters.
 namespace

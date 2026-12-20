@@ -59,7 +59,7 @@ def family_blv(name):
 
 
 def main(keys):
-    briefs = sorted((R / 'devdocs/xeen/briefs').glob('*/L4/project.yml'))
+    briefs = sorted((R / 'docs/xeen/briefs').glob('*/L4/project.yml'))
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
         for pj in briefs:

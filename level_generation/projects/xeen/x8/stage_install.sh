@@ -17,7 +17,7 @@ for f in ('maps/xeen_x8.blv', 'maps/xeen_x8.scene.yml', 'maps/xeen_x8.studio.yml
     if os.path.exists(p):
         os.remove(p)
 PY
-openyamm-studio/build-xeen/oymap install devdocs/xeen/briefs/x8/L4 --root $S --build $X/build | tee $X/stage_install.log
+openyamm-studio/build-xeen/oymap install docs/xeen/briefs/x8/L4 --root $S --build $X/build | tee $X/stage_install.log
 flock output/studio_cal/a6/locks/game1.lock env ASSETS=$PWD/$S bash $OYR/level_generation/projects/xeen/x8/run.sh | tee $X/stage_tests.log
 if [ "$(grep -c 'exit 0' $X/stage_tests.log)" != 5 ]; then echo "tests failed; stage kept: $st"; exit 1; fi
 D=assets_dev/worlds/xeen

@@ -33,7 +33,7 @@ adapted): MM9's own meshes, one material per skin, the isle's `blib` build and `
 - The relic's DAT name is `barrel`, also a decoration's name: placements.py writes it as `barrel_877` (dat_name
   `barrel`) and the map's citylua.py finds it by its script (Relic.scr), not by name.
 - The letter Prop8 (`499 Letter 1`, BookLetter.scr bDown 1) lies flat in MM9 but stands here, as every map's: the
-  final reconversion's props pass fixes all of them (devdocs/mm9_rework/HANDOFF_MAPS_FINAL.md).
+  final reconversion's props pass fixes all of them (docs/mm9_rework/HANDOFF_MAPS_FINAL.md).
 
 ## Route (`scripts/`)
 

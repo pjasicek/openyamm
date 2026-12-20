@@ -32,7 +32,7 @@ Heavy jobs go through `output/hesper_hive/V-Q/vq_heavy.sh` (two lane locks in `V
   `bossBlowControlSeconds` (MAW's Fear 4 / Berserk 4.5 game minutes x the blow's mastery step, no resistance, group
   2, held half), `applyBossBlowCrowdControl` returns `BossBlowControl` (no change to CharacterAttackResult or the co-op
   call), both runtimes use it. Unit tests in BossDetonateTests (parse, turn count, cancel, real-time carry-over,
-  fear/berserk durations and DR). Doc: devdocs/MONSTER_MODIFIERS.md. Syntax-check clean.
+  fear/berserk durations and DR). Doc: docs/MONSTER_MODIFIERS.md. Syntax-check clean.
 - 13:4x **H-94 data** in `world/source/monsters.yml`: detonate on 10039 (r768 x2.0 20 s), 10119 (r896 x2.0 20 s),
   10129 (r768 x2.0 20 s), 10169 (r768 x1.25 25 s), Plague Bloat C 10112 (r512 x1.0 30 s); none on the High Pyre.
   Only keys the current binary already reads, so another lane's build.py carrying it early breaks nothing.

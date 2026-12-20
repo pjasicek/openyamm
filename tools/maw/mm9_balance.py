@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MAW in MM9: check the single source of MM9's MAW numbers and derive what is made from it.
 
-assets_dev/engine/rulesets/maw/worlds/mm9/balance.yml is the only file edited by hand (devdocs/maw/MM9_BALANCE_DESIGN.md).
+assets_dev/engine/rulesets/maw/worlds/mm9/balance.yml is the only file edited by hand (docs/maw/MM9_BALANCE_DESIGN.md).
 This tool
   - checks it against MM9's maps, monsters and quest bits (every map with a band, bands in order, story bands on MM9
     quest bits, completion exclusions naming real monsters),

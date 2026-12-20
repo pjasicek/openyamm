@@ -64,7 +64,7 @@ struct WorldCompletionRecord
 // What belongs to the game being played and not to the adventurers playing it: quest progress, the journal, what
 // events and NPCs remember, shop stock, reputation, the artifacts found and the stories finished. A party reaches it
 // through Party::campaign(). It is kept apart from the party so that several parties can play in one game
-// (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Who owns what"; the design calls it the world's record,
+// (docs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Who owns what"; the design calls it the world's record,
 // and the code says campaign because "world" already names a content package such as MM8).
 class CampaignState
 {

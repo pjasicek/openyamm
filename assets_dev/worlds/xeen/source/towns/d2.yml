@@ -1,6 +1,6 @@
 # D2 Sprite Forest and Ogre Pass: Nibbler's hollow and Sharla's treehouse village (Act III). Owner: A4.
-# Format: devdocs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
-# Built (A6's L4 project `devdocs/xeen/briefs/d2/L4`): every door as drawn; no arrival (no mirror, stable or Town
+# Format: docs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
+# Built (A6's L4 project `docs/xeen/briefs/d2/L4`): every door as drawn; no arrival (no mirror, stable or Town
 # Portal town). A3 writes the topics in source/npcs/d2.yml. No human town (WORLD_DESIGN 5.2, MAPS D2): the sprites' treehouse village sells potions and has a branch
 # of the Light guild; Nibbler the monkeydog has his hollow.
 key: D2

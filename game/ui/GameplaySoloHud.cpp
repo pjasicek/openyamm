@@ -724,7 +724,7 @@ void renderUnitFrame(GameplayScreenRuntime &context, const Party &party, size_t 
     }
     ring(context, medallion, scale, 2.2f);
 
-    // The Arms path's rage (devdocs/solo_action/ARCHETYPES_BUILD.md): an arc round the medallion's right side that
+    // The Arms path's rage (docs/solo_action/ARCHETYPES_BUILD.md): an arc round the medallion's right side that
     // fills upward, as the party frame's SP arcs do (the user, 2026-11-18); gold when full, which is when its
     // abilities can be used. The weapon socket sits over it.
     if (context.soloTalents() && hasRageBar(soloTalentTable(), member) && !armsRageIsClassBar(member))

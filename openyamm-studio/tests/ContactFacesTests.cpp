@@ -1,4 +1,4 @@
-// D-213 (devdocs/xeen/reviews/D213_DECISION.md): the studio does not build the upright sides and undersides of static,
+// D-213 (docs/xeen/reviews/D213_DECISION.md): the studio does not build the upright sides and undersides of static,
 // solid blocks that opposite faces of their own plane wholly cover (a raised level's edge on its room's wall, the shared
 // edge of two side-by-side levels, a flight's head against the level it climbs to, a platform's underside on a level or
 // platform top). Faces only partly covered stay, and so do faces of moving parts, unseen, passable or event-changed

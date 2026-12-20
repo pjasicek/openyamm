@@ -1119,7 +1119,7 @@ function Hesper.harvesterGraft(stage, actorIndex)
     return true
 end
 
--- Implants (lane KI, devdocs/hesper/IMPLANTS_SPEC.md 5; DECISIONS H-91: no masteries, no teacher) ------------------
+-- Implants (lane KI, docs/hesper/IMPLANTS_SPEC.md 5; DECISIONS H-91: no masteries, no teacher) ------------------
 --   Hesper.archiveTerminal()   the Archive of the Eaten's Implant Lectern: every member without Implants learns it
 --                              (level 1, which opens all six sockets); the first use also hands out the four Archive
 --                              implants. Returns how many learned it.

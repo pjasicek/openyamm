@@ -139,7 +139,7 @@ enum class SpellId : uint32_t
     Unused130 = 130,
     Unused131 = 131,
     Unused132 = 132,
-    // Arcane Magic, the tenth school (devdocs/plans/ARCANE_IMPLEMENTATION.md).
+    // Arcane Magic, the tenth school (docs/plans/ARCANE_IMPLEMENTATION.md).
     ArcaneMagicArrow = 133,
     ArcaneForceWave = 134,
     ArcaneSilence = 135,
@@ -151,7 +151,7 @@ enum class SpellId : uint32_t
     ArcaneCage = 141,
     ArcaneManaStorm = 142,
     ArcaneTimeStop = 143,
-    // Summoning, the Summoner layer's school (devdocs/plans/SUMMONER_IMPLEMENTATION.md). A Summoner knows each spell
+    // Summoning, the Summoner layer's school (docs/plans/SUMMONER_IMPLEMENTATION.md). A Summoner knows each spell
     // once its Summoning mastery reaches the spell's (summoningSpellMastery), without books.
     SummonBeast = 144,
     SummonWardAlly = 145,
@@ -164,7 +164,7 @@ enum class SpellId : uint32_t
     SummonSacrificeAlly = 152,
     SummonConjureSwarm = 153,
     SummonGreaterSummoning = 154,
-    // The class ability pages of the advanced_classes layer (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 3):
+    // The class ability pages of the advanced_classes layer (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 3):
     // the Barbarian's Fury and the Jarl's Runes, one ability per mastery step, known from the mastery alone and paid
     // from the class bar (game/rules/ClassAbilities.h).
     FuryCleave = 155,
@@ -186,7 +186,7 @@ enum class SpellId : uint32_t
     CreateFood = 167,
     FingerOfDeath = 169,
     MoonRay = 170,
-    // The Kreegan schools of the Mandate of the Hive scenario (devdocs/kreegan/CLASSES_AND_MAGIC.md): eleven spells
+    // The Kreegan schools of the Mandate of the Hive scenario (docs/kreegan/CLASSES_AND_MAGIC.md): eleven spells
     // each, Hellfire 171-181, Void 182-192, Brood 193-203, Dominion 204-214. Each row casts as an existing spell
     // (spells.txt column Casts As, castsAsSpellId) under its own name, school, rank, cost, sound and look.
     // Hellfire

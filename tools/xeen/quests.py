@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""The Xeen quest audit (A3; devdocs/xeen/formats/QUESTS_FORMAT.md section 9).
+"""The Xeen quest audit (A3; docs/xeen/formats/QUESTS_FORMAT.md section 9).
 
     python3 tools/xeen/quests.py            the report; exit 1 when it finds an error
     python3 tools/xeen/quests.py --open     also list every open item (hooks not wired, qbits of later acts)
 
 Reads the quest and NPC files (source/quests, source/npcs) through gen_quests.load_model(), A2's items.yml, A4's
-town files, the orchestrator's maps.yml, the built maps' projects (devdocs/xeen/briefs/*/L4/: their `qbits:` tables
+town files, the orchestrator's maps.yml, the built maps' projects (docs/xeen/briefs/*/L4/: their `qbits:` tables
 and every `qbit:` their events test or set) and xeen_common.lua's qbit names. Writes nothing.
 
 Errors: a qbit number twice or out of range, a reference that does not resolve, a built map's qbit no quest file
@@ -32,7 +32,7 @@ import gen_quests  # noqa: E402
 import xeenlib  # noqa: E402
 import yaml  # noqa: E402
 
-BRIEFS = xeenlib.ROOT / 'devdocs' / 'xeen' / 'briefs'
+BRIEFS = xeenlib.ROOT / 'docs' / 'xeen' / 'briefs'
 COMMON_LUA = xeenlib.WORLD / 'events' / 'common' / 'xeen_common.lua'
 # MAPS 0 and QUESTS rules: quest experience per member per act, and the per-quest cap factor (x 1,000 x level).
 ACT_BUDGET = {'I': 16500, 'II': 83000, 'III': 132000, 'IV': 160000, 'V': 209000, 'VI': 210000, 'opt': 70000}

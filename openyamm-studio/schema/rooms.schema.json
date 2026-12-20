@@ -368,7 +368,7 @@
             "x-key-prefix": "floor_part"
           },
           "store": {
-            "description": "true: a storeroom, where containers (barrels, sacks, crates) may stand in clumps and a second row from the walls (devdocs/xeen/formats/DRESSING.md; the audit's dressing.clump and dressing.wall). A room with 8 or more containers is one without it.",
+            "description": "true: a storeroom, where containers (barrels, sacks, crates) may stand in clumps and a second row from the walls (docs/xeen/formats/DRESSING.md; the audit's dressing.clump and dressing.wall). A room with 8 or more containers is one without it.",
             "type": "boolean"
           },
           "steep_floor": {
@@ -2115,7 +2115,7 @@
           "type": "boolean"
         },
         "translucent": {
-          "description": "The faces of this surface are drawn see-through: blended over what lies behind them, lit like their room, and still solid (they collide and block sight, missiles and clicks as a wall does; devdocs/INDOOR_TRANSLUCENT_FACES.md). The build lists them in the scene's `translucent_faces`. A number is the opacity (0 to 1, times the texture's own alpha); or {opacity, tint ([r, g, b] multiplying the lit colour, default white), two_sided (default false: drawn only from the side the face looks to, which suits a door leaf, whose two faces each look out)}. A single face seen from both sides (a pane laid on a panel) takes two_sided: true. Example: surface: {texture: xpaper, size: [128, 256], translucent: 0.6}.",
+          "description": "The faces of this surface are drawn see-through: blended over what lies behind them, lit like their room, and still solid (they collide and block sight, missiles and clicks as a wall does; docs/INDOOR_TRANSLUCENT_FACES.md). The build lists them in the scene's `translucent_faces`. A number is the opacity (0 to 1, times the texture's own alpha); or {opacity, tint ([r, g, b] multiplying the lit colour, default white), two_sided (default false: drawn only from the side the face looks to, which suits a door leaf, whose two faces each look out)}. A single face seen from both sides (a pane laid on a panel) takes two_sided: true. Example: surface: {texture: xpaper, size: [128, 256], translucent: 0.6}.",
           "oneOf": [
             {
               "type": "number",

@@ -13,7 +13,7 @@ if [ -e $R ]; then echo "$R exists: remove it first"; exit 1; fi
 cp -al assets_dev $R
 for f in maps/xeen_d3.odm maps/xeen_d3.scene.yml maps/xeen_d3.studio.yml maps/xeen_d3.lighting maps/xeen_d3.bake.json \
          events/maps/xeen_d3.lua; do rm -f "$R/worlds/xeen/$f"; done
-openyamm-studio/build-xeen/oymap install devdocs/xeen/briefs/d3/L4 --build $C/build_w --root $R > $C/run/root_install.log 2>&1
+openyamm-studio/build-xeen/oymap install docs/xeen/briefs/d3/L4 --build $C/build_w --root $R > $C/run/root_install.log 2>&1
 python3 - "$R/worlds/xeen/data_tables" <<'PY'
 import os, sys
 d = sys.argv[1]

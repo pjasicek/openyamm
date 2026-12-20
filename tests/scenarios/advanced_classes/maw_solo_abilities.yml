@@ -1,4 +1,4 @@
-# The class ability pages in MAW solo runs (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3 and "The
+# The class ability pages in MAW solo runs (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3 and "The
 # Barbarian's solo page"): the Barbarian line's page there is Terrify, Second Wind and Whirlwind (its talents repeat
 # Cleave and Frenzy), a fixed rule of the mode; the Jarl line keeps its whole page. Both pay from their bars.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_solo_abilities.yml --scenario-no-color

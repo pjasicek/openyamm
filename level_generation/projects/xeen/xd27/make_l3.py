@@ -5,7 +5,7 @@ _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[4])  # the repository 
 from pathlib import Path
 import yaml
 R = Path(_REPO_ROOT)
-B = R / 'devdocs/xeen/briefs/xd27'
+B = R / 'docs/xeen/briefs/xd27'
 plan = yaml.safe_load((B / 'L2/plan.yml').read_text())
 proj = yaml.safe_load((B / 'L2/project.yml').read_text())
 plan['level'] = 'L3'

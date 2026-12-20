@@ -129,7 +129,7 @@ struct MawMonsterLevelInputs
 // gold reads it too.
 double mawMapBolster(const MawMapLevels &mapLevels, const MawMonsterLevelInputs &inputs);
 
-// Every monster's level on a map under MAW (devdocs/maw/BALANCE_MODEL.md §7.1-7.4, zzMaw-Monsters.lua
+// Every monster's level on a map under MAW (docs/maw/BALANCE_MODEL.md §7.1-7.4, zzMaw-Monsters.lua
 // recalculateMonsterTable), by monster id. Levels are not capped at 255. The Arena (d42, by the Endless Arena's level)
 // and dimension maps have their own rules; bounty maps raise the levels of their monsters where they are spawned.
 std::unordered_map<int, int> resolveMawMonsterLevels(

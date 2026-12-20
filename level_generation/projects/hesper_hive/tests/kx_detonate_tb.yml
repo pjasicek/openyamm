@@ -1,7 +1,7 @@
 # Lane KX (lanes/KX.md): the detonate modifier in turn-based play. The Crucible Mother (10039) charges on one of her
 # turns (the charge is that turn's action) and explodes at the start of her next turn, not after 3 s; then her
 # cooldown counts her own turns, her actions in the turn engine (H-94: ceil(20 s / 5) = 4;
-# devdocs/MONSTER_MODIFIERS.md). The unit tests "turn-based: a detonation charges..." and "...cooldown counts the
+# docs/MONSTER_MODIFIERS.md). The unit tests "turn-based: a detonation charges..." and "...cooldown counts the
 # monster's own turns" check the exact turns; this checks the turn engine drives them (lane V-Q extended it).
 id: hesper.kx_detonate_tb
 title: A detonating boss in turn-based play - it charges on its turn and explodes on its next

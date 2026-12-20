@@ -87,7 +87,7 @@ review root's `worlds/mm9/ui/maps/catalog.yml`).
 | MM9 | Native |
 | --- | --- |
 | `PhysicsBSP` | static world; `VisBSP` only for its 66 UserPortals |
-| `RotatingDoor` leaves `RotatingDoor128-203` (66, each its own UserPortal), `RotatingDoor0`, `RotatingDoor195`, `peasant door/0` | rotating doors, MM9's swing ([movers](../../../devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md)): 90° at 50°/s, open-away, reopen on contact, auto-close after 5 s (the peasant doors 75°/s, sine, 2–2.5 s), a click each |
+| `RotatingDoor` leaves `RotatingDoor128-203` (66, each its own UserPortal), `RotatingDoor0`, `RotatingDoor195`, `peasant door/0` | rotating doors, MM9's swing ([movers](../../../docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md)): 90° at 50°/s, open-away, reopen on contact, auto-close after 5 s (the peasant doors 75°/s, sine, 2–2.5 s), a click each |
 | `Door` `skeletondoora/0` (transformer chambers' glass doors) | MM9's motion (down 128 / 96); authored hanging open, built shut and starting open (`authored_open`); opened by the switches only |
 | `Door` `Enginedoor1` + `Engineglass1` (pod 1) | one mover group, MM9's motion (down 96 at 25); the lich switch lowers it |
 | `Door` `Enginedoor2-4`, `Engineglass2-4` (pods 2-4) | static, shut (MM9 has no way to open them) |
@@ -129,10 +129,10 @@ from load, playbook gotchas).
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 **Installed: lightmap-matched (re-lit 2026-10-31, the user's decision of 2026-10-30: dungeon lighting follows MM9's DAT
-lightmaps for brightness and hue; MM9 draws walls as texture x lightmap x1, `devdocs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`).**
+lightmaps for brightness and hue; MM9 draws walls as texture x lightmap x1, `docs/mm9_rework/MM9_RENDER_LIGHTING_RE.md`).**
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_lichlab.yml`: the 417 BLV lights,
 the 74 over the four-per-point cap, the 36 `DirLight`s as spots, the ice glass's `LIGHTDEFS` per polygon at 0.33, 64
 samples, 3 bounces, **`direct_scale` 1.65, `bounce_scale` 6, `ambient_scale` 0.655, `sky_scale` 0.05, `max_lighting` 1**;
@@ -203,7 +203,7 @@ changes the BLV (the game ignores a stale bake).
 (about 100 of 255) that MM9 does not have: `LICHLAB` sets `EnableFog 0`, `SkyFog 0`, `VFog 0`, and the white was our
 outdoor renderer's view fade in the reference shots (`view_distance_scale: 0.4`: far clip 6477 native, fading into the
 Enhanced sky from 3562). With `--set video.view_distance=unlimited` the halls measure 34 and show the bronze walls
-(`review/mist_probe_farclip_compare.jpg`; [survey](../../../devdocs/mm9_rework/MM9_VISUAL_PROPERTIES.md), "Correction").
+(`review/mist_probe_farclip_compare.jpg`; [survey](../../../docs/mm9_rework/MM9_VISUAL_PROPERTIES.md), "Correction").
 The true mean of the 40 views is 31.9, not 39.1; 18 of them moved. Reference: `review/reference_fullview/`.
 
 **What the bake holds now (2026-10-30, `review/lighting_v04/`).** The 417 BLV lights; the 74 MM9 lights over the
@@ -262,7 +262,7 @@ bright. The reference is our renderer with this map's `.lighting`, not footage o
 
 ## Deviations from MM9 and why
 
-- **Glass** (2026-10-30, [translucent indoor faces](../../../devdocs/INDOOR_TRANSLUCENT_FACES.md); before: clear
+- **Glass** (2026-10-30, [translucent indoor faces](../../../docs/INDOOR_TRANSLUCENT_FACES.md); before: clear
   portals with an invisible collision face). MM9 blends its glass at texture alpha × brush `Alpha`; the native map
   draws the same as translucent faces (scene `translucent_faces`, 78 faces in six entries): the pale blue Lichwindow
   (the atrium and observation windows, the transformer and mutation windows, the cages, the transformer doors: brush
@@ -273,7 +273,7 @@ bright. The reference is our renderer with this map's `.lighting`, not footage o
   draw black); the 2 outward ones are the bake's window lights. 9 skylight faces have no air in front and are not
   built (as before).
 - The pod and transformer doors keep MM9's linear motion; every RotatingDoor and Switch swings as MM9's since
-  2026-10-30 (monsters do not open them yet: [movers](../../../devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md), "Monsters and doors").
+  2026-10-30 (monsters do not open them yet: [movers](../../../docs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md), "Monsters and doors").
 - **The Transmutation Engine works.** In MM9 it never runs: ILSHealerRoom.scr waits for a "Fix" message nothing sends,
   and the per-member keys 433-436 it checks are never given. Here key 296 (the Lich Instructions from the Chasm of the
   Dead) stands for the fix, and carrying one's own elixir stands for the keys, as the instructions describe. The

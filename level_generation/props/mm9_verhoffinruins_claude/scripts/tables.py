@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Verhoffin Ruins's decoration variants (one per prop and placement scale) -> work/decorations_plan.json, and the
-rows they need in the MM9 world's decoration contribution (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
+rows they need in the MM9 world's decoration contribution (docs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
 (default) or appended with --apply, in the Anskram Keep's formats (its tables.py helpers and paths are reused):
   - worlds/mm9/data_tables/decoration_data.txt: one row each, next free numbers of the world range (2001-2999);
   - worlds/mm9/rendering/sprite_frame_data_world_decorations.yml: one 'pending' sprite each (24801-24999);
@@ -34,7 +34,7 @@ HINTS = {'minelantern': 'lantern', 'sconce1': 'torch', 'manacles': 'manacles', '
 # wall-hung things and the small pickups: no collision
 NO_COLLISION = {'minelantern', 'sconce1', 'manacles', 'key1', 'capstone', 'greatbookfake', 'writ', 'scroll', 'scrollp268'}
 UNITS_PER_METRE = 81.7
-SPRITE_RANGE2 = (26001, 26999)      # the second block (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md)
+SPRITE_RANGE2 = (26001, 26999)      # the second block (docs/WORLD_DECORATION_CONTRIBUTIONS.md)
 LABEL = '  # --- MM9 Verhoffin Ruins props (level_generation/props/mm9_verhoffinruins_claude/) ---\n'
 
 

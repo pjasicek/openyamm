@@ -5,7 +5,7 @@
 # Megacredits, m10.yak_treasury), the hidden cell, the crypt (the heavy coffin wants base Might 25), the ossuary, the
 # causeway's buttons, the Yak Master (m10.yak_master: the sixth Megacredit on his corpse), the reliquary (the Elixir,
 # q-c12.reliquary), the Master's hoard, his stair and door, out by the porch. Outdoors the party is placed.
-# Routes: devdocs/xeen/briefs/x4/L4/playtest.yml (the south edge), xd06/L4/playtest.yml, playtest_exit.yml.
+# Routes: docs/xeen/briefs/x4/L4/playtest.yml (the south edge), xd06/L4/playtest.yml, playtest_exit.yml.
 # Quest logic: source/quests/m10.yml, q-c12.yml.
 #   python3 tests/playthrough/xeen/run.py 23
 id: xeen.playthrough.23_temple_of_yak

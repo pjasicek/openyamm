@@ -3,7 +3,7 @@
 # the Darkside: the arrival (M14 started), the Mayor's notice (Q-D1 started), Justine's pass, the north gate (M14:
 # entered, the Castleview inn roster), Zelda's orb and Madame Oorla's reading (M15), Nadia's necklace (M16 started),
 # and Yog's barbarians in peace (Q-D12, food). M16 goes on in the Castleview Sewer (DD-01), not installed yet.
-# Routes: devdocs/xeen/briefs/d1/L4/playtest.yml (gates, doors, people), x2/L4/playtest.yml (Bull's Tavern).
+# Routes: docs/xeen/briefs/d1/L4/playtest.yml (gates, doors, people), x2/L4/playtest.yml (Bull's Tavern).
 # Quest logic: source/quests/m14.yml, m15.yml, m16.yml, q-d1.yml, q-d12.yml.
 #   python3 tests/playthrough/xeen/run.py 39
 id: xeen.playthrough.39_the_land_below

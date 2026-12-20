@@ -2,7 +2,7 @@
 # gives the Pass to Olympus. A4's doors and routes open on `done` (D-5.3): Lucio's Jetties at Castleview (house 4901)
 # and Sandcaster (4649), and Lakeside's route 426 to Olympus; Lucio (5607) lives on his Olympus dock (4808).
 # The Pharaoh is 5453 (A4, as in m28).
-# Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md.
+# Owner: A3. Format: docs/xeen/formats/QUESTS_FORMAT.md.
 id: M30
 title: The Chosen Ones
 act: V

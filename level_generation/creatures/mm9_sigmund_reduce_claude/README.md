@@ -1,7 +1,7 @@
 # MM9 Sigmund the Stressed (`mm9_sigmund`, unique NPC) reduction: candidate d r75 ready for review (2026-11-05)
 
-Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../devdocs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
-[REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; prio-3
+Batch: [REDUCTION_AGENT_TOWNSFOLK.md](../../../docs/mm9_rework/overnight/REDUCTION_AGENT_TOWNSFOLK.md) and
+[REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md) (relaxed keep set, face exact; prio-3
 unique reduced on the user's 2026-11-05 "do all"), ledger row 27 of [REDUCTION_LEDGER.md](../REDUCTION_LEDGER.md). Lease
 `mm9reduce:sigmund` (owner sigmund-reduce-20261105); the creature's own `mm9:sigmund` lease was free. Source: the installed
 `assets_source/worlds/mm9/models/mm9_sigmund.glb` (sha256 4846e11dce17, = `../mm9_sigmund_claude/export/mm9_sig.glb`), copied to

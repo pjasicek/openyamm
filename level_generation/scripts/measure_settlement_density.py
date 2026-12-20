@@ -18,7 +18,7 @@ from matplotlib.patches import Polygon
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT/'level_generation/projects/brackenford_greywatch'
 OUT = PROJECT/'review/density_revision'
-sys.path.insert(0,str(ROOT/'util'))
+sys.path.insert(0,str(ROOT/'tools/mm_export'))
 from map_export import parse_odm_file
 
 

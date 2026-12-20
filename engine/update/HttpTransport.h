@@ -23,7 +23,7 @@ public:
 
     // As get from offset 0, but a redirect is not followed: a 3xx answer returns its status with its Location header
     // in redirect (the caller checks the address before it asks for it) and passes nothing to sink. The mod browser
-    // follows redirects itself, only over HTTPS and only to the hosts it allows (devdocs/plans/MOD_REGISTRY.md).
+    // follows redirects itself, only over HTTPS and only to the hosts it allows (docs/plans/MOD_REGISTRY.md).
     // A transport that cannot do this returns 0 with the reason.
     virtual int getWithoutRedirects(const std::string &url, const Sink &sink, std::string &redirect,
                                     std::string &error);

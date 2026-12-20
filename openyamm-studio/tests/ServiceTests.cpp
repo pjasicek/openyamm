@@ -1,4 +1,4 @@
-// S5a2, open and look (devdocs/map_studio/S5_BROWSER_EDITOR.md 6.4): severities set where each issue is found, the
+// S5a2, open and look (docs/map_studio/S5_BROWSER_EDITOR.md 6.4): severities set where each issue is found, the
 // validation kept file by file, the service that keeps projects between calls (and an edit through it that does what
 // applyTransaction does), the asset tables parsed once, and the view (mesh and layout) made from the lowering.
 #include "doctest/doctest.h"

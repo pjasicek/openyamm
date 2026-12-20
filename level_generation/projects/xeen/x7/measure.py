@@ -25,7 +25,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'output/xeen_review/scale'))
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from heatmaps import terrain_rows, tile_flags  # noqa: E402
 from map_export import parse_odm_file  # noqa: E402
@@ -36,7 +36,7 @@ import places as PL  # noqa: E402
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 B = Path(args[0]) if args else ROOT / 'output/studio_cal/x7/build_w'
-P = Path(args[1]) if len(args) > 1 else ROOT / 'devdocs/xeen/briefs/x7/L4'
+P = Path(args[1]) if len(args) > 1 else ROOT / 'docs/xeen/briefs/x7/L4'
 SETS = {"XD-16's door and its idols (D-40)": ('thing:xd16_mouth', 'thing:idol_'),
         'the Dragon Tower and its gate': ('thing:dragon_tower', 'thing:fd04_gate'),
         'the orc outpost and its chest (D-40)': ('thing:outpost_',),

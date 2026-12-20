@@ -37,7 +37,7 @@ constexpr uint16_t ActorTalkPortraitView = 243;
 // MenuDesignScreen menus (pause, settings, save and load), drawn after the world and the HUD.
 constexpr uint16_t MenuDesignView = 240;
 // Screen-space reflections of surface materials: the finished world's colour and positions at half resolution, which
-// the next frame's smooth faces trace (CinematicGrading, devdocs/SURFACE_MATERIALS_PLAN.md).
+// the next frame's smooth faces trace (CinematicGrading, docs/SURFACE_MATERIALS_PLAN.md).
 constexpr uint16_t ReflectionHistoryColorView = 241;
 constexpr uint16_t ReflectionHistoryPositionView = 242;
 constexpr uint16_t AmbientOcclusionDepthView = 244;

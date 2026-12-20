@@ -1,4 +1,4 @@
-"""DD-10C Gemstone Mines, north pocket: writes the Map Studio briefs L1 to L4 (devdocs/xeen/briefs/dd10c/L*).
+"""DD-10C Gemstone Mines, north pocket: writes the Map Studio briefs L1 to L4 (docs/xeen/briefs/dd10c/L*).
 
 gen.py [L1 L2 L3 L4]   (default: all four). Lane A8 (agent:xeen-a8-dd10c), phase 3, decider D-27.
 Shared with DD-10A and DD-10B: level_generation/projects/xeen/dd10a/mine.py (themes, timber, carts, veins, refill, false vein,
@@ -22,7 +22,7 @@ import sys
 sys.path.insert(0, _REPO_ROOT + '/level_generation/projects/xeen/dd10a')
 from mine import *  # noqa: E402,F401,F403
 
-OUT = R + '/devdocs/xeen/briefs/dd10c'
+OUT = R + '/docs/xeen/briefs/dd10c'
 KEY = 'dd10c'
 MAP_ID = 9161
 
@@ -427,7 +427,7 @@ PROJECT = {
     'qbits': QBITS,
     'items': ITEMS,
     'notes': "Xeen design brief, DD-10C Gemstone Mines, north pocket (D6; Q-D7), class S, built from the MU-6 graph "
-             "(devdocs/xeen/mockups/act3_graphs/dd10c.graph.yml) with decider D-27 (mockups/act3_a8_decisions_b.md): "
+             "(docs/xeen/mockups/act3_graphs/dd10c.graph.yml) with decider D-27 (mockups/act3_a8_decisions_b.md): "
              "Act V, party 48-51, 40-50, 20 monsters (D-62: Floating Eye 14, Terrible Eye 4, Patrol 2), treasure 5, "
              "music 18. Geometry, veins, refill, false vein, lava seam, lights, sounds and dressing built in phase 3 "
              "; monsters, the exit to D6 and the install in phase 5 (D-62). Quest bits: q-d7.refill_c "

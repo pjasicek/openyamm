@@ -5,7 +5,7 @@ LOD0 is 11,996 triangles (body 7,442 + head 4,554). Clothed humanoids usually si
 visible changes. No repaint, no new UVs, no Meshy.
 
 Source: `work/before_reduce/mm7_m342.glb` (the installed stage 5 GLB, SHA-256 `2f4d3c67...`; also the rollback copy). Read first:
-`../RETOPOLOGY_PLAYBOOK.md` "Default route" and the later sections that apply, and `devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md` from
+`../RETOPOLOGY_PLAYBOOK.md` "Default route" and the later sections that apply, and `docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md` from
 "Prio-1 monsters" to "Review and install". Those sections cover the keep set, the cloth route, the chart audit gate and the stop rule.
 
 ## Route

@@ -20,7 +20,7 @@
 #include <string>
 #include <vector>
 
-// The player's side of content mods (package P of devdocs/plans/modding_finish/FINISH_PLAN.md): listing.yml, the
+// The player's side of content mods (package P of docs/plans/modding_finish/FINISH_PLAN.md): listing.yml, the
 // refusals as codes with values, what a save records of its mods for the Load screen, and the Mods screen's writes to
 // the mods folder.
 namespace

@@ -1,4 +1,4 @@
-# The class ability pages under MAW, in a party (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): every
+# The class ability pages under MAW, in a party (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): every
 # ability on both pages, paid from the bars; the masteries come by themselves at the mode's levels (horizontal: 6, 12,
 # 20) and a new ability's class order joins the list; Thunderclap strikes and stuns.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_party_abilities.yml --scenario-no-color

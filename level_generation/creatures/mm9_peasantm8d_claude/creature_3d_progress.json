@@ -238,7 +238,7 @@
     "credit_limit": 20
   },
   "variant_20261102": {
-    "brief": "devdocs/mm9_rework/overnight/VARIANTS_BRIEF.md",
+    "brief": "docs/mm9_rework/overnight/VARIANTS_BRIEF.md",
     "owner": "variants-b",
     "base": "mm9_forad_claude (v3.4, read only)",
     "credits": 20,

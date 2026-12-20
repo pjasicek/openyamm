@@ -1,5 +1,5 @@
 schema: openyamm.elevenlabs.jobs.v1
-# The Summoner's sounds (devdocs/plans/summoner_implementation/PHASE6_PRESENTATION.md item 3): the eleven Summoning
+# The Summoner's sounds (docs/plans/summoner_implementation/PHASE6_PRESENTATION.md item 3): the eleven Summoning
 # casts, a pet appearing in its circle and fading away, a pet's death, Recall, the bond meter filling and Feeding
 # Frenzy. The pet orders' acknowledgement reuses the engine's ClickIn and, for Attack, the pet monster's own attack
 # sound (no generation). Prompts describe sounds only (no games, films or artists).

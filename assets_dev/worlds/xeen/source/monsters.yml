@@ -1,7 +1,7 @@
-# Xeen monsters (owner: A2, devdocs/xeen/lanes/A2.md). tools/xeen/gen_monsters.py writes data_tables/monster_data.txt,
+# Xeen monsters (owner: A2, docs/xeen/lanes/A2.md). tools/xeen/gen_monsters.py writes data_tables/monster_data.txt,
 # monster_descriptors.txt and the world's relations.yml and modifiers.yml from this file.
 #
-# Numbers follow devdocs/xeen/MONSTERS_AND_ITEMS.md section 1 (no Xeen number carried over): HP = L^2/10 + 3L,
+# Numbers follow docs/xeen/MONSTERS_AND_ITEMS.md section 1 (no Xeen number carried over): HP = L^2/10 + 3L,
 # XP = L(L+10), AC and damage per hit from the curves below (BALANCE_PLAN 7.1 band medians), recovery by MM6-MM8's
 # bands, resistances from the level base, treasure level by monster level (MONSTERS_AND_ITEMS 4.1), gold and item
 # chance at MM7's rates per experience (BALANCE_PLAN 3.3, before MM9's x2.2).
@@ -38,7 +38,7 @@
 # for the Slayer Sword's SlayingDemon (D-2.3), Undead, Dragon, Ogre, Elemental, Titan, Elf for the slaying enchantments
 # of MM6-MM8 loot and the undead spells.
 # sounds (family, tier or boss): a set in worlds/xeen/audio/sounds.txt, <set>_attack, _death, _wince, _fidget into the
-# descriptor's four sound columns (devdocs/xeen/AUDIO.md table (a)); without it the borrowed descriptor's sounds stay.
+# descriptor's four sound columns (docs/xeen/AUDIO.md table (a)); without it the borrowed descriptor's sounds stay.
 #   Or a mapping {attack, death, wince, fidget} of single sounds, the world's or the engine's (engine sounds.txt).
 # Resistance values: imm, base (the level base), +N (base + N), 2x+20 (twice the base plus 20), or a number.
 # Bosses add: id, hp_x (3 unless given), modifiers (modifiers.yml entries), look (which tier's look they borrow) and
@@ -122,7 +122,7 @@ families:
     block: 11030
     name: Orcs
     picture: Xeen Orc
-    sounds: xeen_orc   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_orc   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: Goblin
     # N2 (xn-orc, 2026-12-01): the Xeen orc (X6) as its own model, skins by row (xeen_orc_claude)
     model: worlds/xeen/models/xeen_orc.glb
@@ -140,7 +140,7 @@ families:
     block: 11040
     name: Orc warband
     picture: Xeen Orc Warband
-    sounds: xeen_orc   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_orc   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: Goblin
     model: worlds/xeen/models/xeen_orc.glb  # as Orcs (N2); Elite draws D40 (as the Orc Guard), Shaman and Shaalth D43
     where: Temple of Bark
@@ -269,8 +269,8 @@ families:
       # A-C are the wild giants (X5's corner, D5's Quivering Forest, D-49 Q2): the family's faction `xeen_giants`, always
       # hostile; no Q-D16 rule reads it, so killing them never turns the People.
       A: {name: Cyclops, level: 36, bonus: Afraid, attack2: [Phys, curve, Rock, 25]}
-      B: {sounds: xeen_giant, name: Giant, level: 50, bonus: Uncon}   # AU session 7 (devdocs/xeen/AUDIO.md)
-      C: {sounds: xeen_giant_c, name: Elder Giant, level: 62, bonus: Uncon}   # AU session 7 (devdocs/xeen/AUDIO.md)
+      B: {sounds: xeen_giant, name: Giant, level: 50, bonus: Uncon}   # AU session 7 (docs/xeen/AUDIO.md)
+      C: {sounds: xeen_giant_c, name: Elder Giant, level: 62, bonus: Uncon}   # AU session 7 (docs/xeen/AUDIO.md)
       # The People (D-47 Q22, Q23): Gurodel's household in DD-24 and his hold on D5, one faction
       # (`xeen_giants_people`), peaceful at load, hostile on Q-D16 war, Q-D12 hostile or camp burned, or
       # q-d16.hall_attacked (relation_rules). Levels 38/50/58 inside the hall's band; placed only.
@@ -431,7 +431,7 @@ families:
     block: 11160
     name: Witches
     picture: Xeen Witch
-    sounds: xeen_witch   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_witch   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: Cleric Moon
     model: worlds/xeen/models/xeen_witch.glb  # new pointed-hat witch, staff xeen_witch_staff.glb
     where: Witch Tower, X1 Toad Meadow
@@ -450,7 +450,7 @@ families:
     block: 11170
     name: Coven
     picture: Xeen Coven
-    sounds: xeen_coven   # AU batch 2 (devdocs/xeen/AUDIO.md)
+    sounds: xeen_coven   # AU batch 2 (docs/xeen/AUDIO.md)
     sprites: Cleric Moon
     # R7 (remake_b, 2026-12-01): on the witch with the coven's skins after Darkside image 63 (green skin, blue hair,
     # purple robe, gold staff with a red jewel); rows D62 Witch and D63 Coven Leader both draw image 63
@@ -472,7 +472,7 @@ families:
     block: 11180
     name: Sorceresses
     picture: Xeen Sorceress
-    sounds: xeen_sorceress   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_sorceress   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: Druidess
     model: worlds/xeen/models/xeen_sorc.glb  # S's female caster (image 31), skins sorc_a-c and Morgana's sorc_m (D-32)
     where: Rivercity, Sandcaster
@@ -529,7 +529,7 @@ families:
     ranged_flyer: "the source's mages are ranged (R): casters hover and cast"   # X2 p8 (gen_monsters)
     name: Floating mages
     picture: Xeen Floating Mage
-    sounds: xeen_mage   # AU batch 2 (devdocs/xeen/AUDIO.md)
+    sounds: xeen_mage   # AU batch 2 (docs/xeen/AUDIO.md)
     sprites: Warlock
     model: worlds/xeen/models/xeen_m426.glb  # MM7 hovering warlock (mm7_m426) with Xeen tiers xfm_a-e
     where: Eastern Tower (DD-07)
@@ -581,7 +581,7 @@ families:
     block: 11230
     name: Madmen
     picture: Xeen Madman
-    sounds: xeen_madman   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_madman   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     stand_in: PeasantM2
     model: reuse peasant models
     where: Rivercity, Castle Burlock, Castle Basenji (XD-14's cell)
@@ -649,7 +649,7 @@ families:
     name: Pyramid mummies
     picture: Xeen Mummy
     kind: Undead
-    sounds: xeen_mummy   # AU batch 2 (devdocs/xeen/AUDIO.md); off MM9's ids
+    sounds: xeen_mummy   # AU batch 2 (docs/xeen/AUDIO.md); off MM9's ids
     # MM9 Mummy lends the sprite names and body only; S binds Xeen Mummy A-C to the Xeen copy (D-44).
     sprites: MM9 Mummy
     model: worlds/xeen/models/xeen_mummy.glb  # Xeen copy of MM9's mm9_mummy (D-44); never worlds/mm9/
@@ -782,7 +782,7 @@ families:
     block: 11340
     name: Swarms
     picture: Xeen Swarm
-    sounds: xeen_swarm   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_swarm   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: BDragonFly
     model: worlds/xeen/models/xeen_swarm.glb  # new swarm; the Doom Bug its own cricket model
     # F4: the bodies' drawn tops (the swarm 148, the cricket 91), not BDragonFly's 242, which launched their missiles
@@ -807,7 +807,7 @@ families:
     block: 11350
     name: Hornets
     picture: Xeen Hornet
-    sounds: xeen_hornet   # AU batch 2 (devdocs/xeen/AUDIO.md)
+    sounds: xeen_hornet   # AU batch 2 (docs/xeen/AUDIO.md)
     sprites: Wasp Warrior
     model: worlds/xeen/models/xeen_hornet.glb  # N7 Hell Hornet (Darkside image 20), xeen_hornet_claude
     where: D3 Aging Forest
@@ -933,7 +933,7 @@ families:
     block: 11430
     name: Burrowers
     picture: Xeen Mole
-    sounds: xeen_mole   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_mole   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: BRat   # the rat's sprites and sounds; the body is the mole's (S's xeen_mole, 92 tall, 203 long)
     model: worlds/xeen/models/xeen_mole.glb
     where: mines
@@ -951,7 +951,7 @@ families:
     block: 11440
     name: Sand burrowers
     picture: Xeen Sand Worm
-    sounds: xeen_worm   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_worm   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     stand_in: Behemoth
     model: worms on S's xeen_sandworm.glb (A, C); the Armadillo (B) on S's xeen_armadillo.glb
     where: X6, D3 scrub
@@ -971,7 +971,7 @@ families:
     block: 11450
     name: Toads
     picture: Xeen Toad
-    sounds: xeen_toad   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_toad   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: Salamander
     model: worlds/xeen/models/xeen_toad.glb  # new toad
     where: X1 Toad Meadow, X3
@@ -985,7 +985,7 @@ families:
     block: 11460
     name: Swamp things
     picture: Xeen Swamp Thing
-    sounds: xeen_swamp   # AU batch 2 (devdocs/xeen/AUDIO.md)
+    sounds: xeen_swamp   # AU batch 2 (docs/xeen/AUDIO.md)
     sprites: Treant
     model: worlds/xeen/models/xeen_m479.glb  # MM7 treant (mm7_m479) with Xeen tiers (S session 12)
     where: X3
@@ -1001,7 +1001,7 @@ families:
     # serpents' way (rows 625-627)
     name: Octopods
     picture: Xeen Octopod
-    sounds: xeen_octopod   # AU batch 2 (devdocs/xeen/AUDIO.md)
+    sounds: xeen_octopod   # AU batch 2 (docs/xeen/AUDIO.md)
     stand_in: Sea Monster
     model: worlds/xeen/models/xeen_octopod.glb  # S session 7: skins octopod_a-c, D as A
     where: D4 lake (trap; shoots the shore, D-200)
@@ -1064,7 +1064,7 @@ families:
     block: 11500
     name: Snake men
     picture: Xeen Snake Man
-    sounds: xeen_snakeman   # AU batch 2 (devdocs/xeen/AUDIO.md)
+    sounds: xeen_snakeman   # AU batch 2 (docs/xeen/AUDIO.md)
     sprites: Serpentmen
     # T3 (remake_c, 2026-12-01): Clouds 30's stone-grey snake men on the Xeen copy of MM8's serpentman
     model: worlds/xeen/models/xeen_m524.glb
@@ -1079,7 +1079,7 @@ families:
     block: 11510
     name: Great lizards
     picture: Xeen Iguanasaurus
-    sounds: xeen_lizard   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_lizard   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: Thunder Lizard
     # R6 (remake_a, 2026-12-01): Darkside 29 is a squat, sprawling green lizard: the Xeen copy of MM9's basilisk
     model: worlds/xeen/models/xeen_basilisk.glb
@@ -1095,7 +1095,7 @@ families:
     block: 11520
     name: Harpies
     picture: Xeen Harpy
-    sounds: xeen_harpy   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_harpy   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: BHarpy
     # T3 (remake_c, 2026-12-01): Clouds 20's blue-faced harpies on the Xeen copy of mm6_hrp
     model: worlds/xeen/models/xeen_hrp.glb
@@ -1110,7 +1110,7 @@ families:
     block: 11530
     name: Sprites
     picture: Xeen Sprite
-    sounds: xeen_sprite   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_sprite   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: Will ' O Wisp
     model: worlds/xeen/models/xeen_sprite.glb  # new small winged fey
     # F54 (2026-11-24): fey with a body, not wisps of light: they fall and leave their loot (the borrowed
@@ -1145,7 +1145,7 @@ families:
     block: 11530   # shares the Sprites' block (D-23: 11534, 11535; the Queen's copy 11536)
     name: Darkside sprites
     picture: Xeen Dark Sprite
-    sounds: xeen_sprite   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_sprite   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     stand_in: Will ' O Wisp
     model: "xeen_sprite.glb with two Darkside colour tiers (S; after the source's Darkside Medusa Sprite, image 53: orange skin, snake locks)"
     corpse: dying   # F54, as the Sprites
@@ -1222,7 +1222,7 @@ families:
     block: 11580
     name: Material golems
     picture: Xeen Golem
-    sounds: xeen_golem   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_golem   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: Golem
     model: worlds/xeen/models/xeen_m254.glb  # MM7 golem (mm7_m254); the material colours only on the cloth
     where: Golem Dungeon, Newcastle Keep, Darkstone Tower, Western Tower of Mok (DD-05), Sorcerers' Guild vault (DD-19)
@@ -1247,7 +1247,7 @@ families:
     block: 11590
     name: Elemental golems
     picture: Xeen Elemental Golem
-    sounds: xeen_golem   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
+    sounds: xeen_golem   # AU batch 1 (docs/xeen/AUDIO.md table (a))
     sprites: Golem
     model: worlds/xeen/models/xeen_m254.glb  # MM7 golem (mm7_m254); the elemental colours only on the cloth, no shader
     # R9 (remake_b, 2026-12-01): Water, Cloud and Sky Golems on the earth elemental's lumpy body (Xeen 28 and 60 are

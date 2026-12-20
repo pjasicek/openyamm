@@ -1,7 +1,7 @@
 # Xeen sound-alike themes (2026-11-23)
 
 The user asked for Eleven Music tracks that sound like the original Might and Magic IV/V themes, "capturing the
-essence". Eight takes were made, one for each of Xeen's own theme slots 92001–92008 (devdocs/xeen/MUSIC.md). They are
+essence". Eight takes were made, one for each of Xeen's own theme slots 92001–92008 (docs/xeen/MUSIC.md). They are
 **not installed**: the user compares them first.
 
 - **References:** real MT-32 recordings of the originals and Xeen Music's prototype arrangements, downloaded from

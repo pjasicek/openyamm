@@ -2,8 +2,8 @@
 
 An example content mod (`format: 2`) for MM7. It is small and not a full adventure: it uses each kind of content a
 mod can add once, so you can copy from it. The modding root is
-[devdocs/modding/README.md](../../../devdocs/modding/README.md), and the format itself is described in
-[Named mods](../../../devdocs/NAMED_MODS.md), section "Content mods".
+[docs/modding/README.md](../../../docs/modding/README.md), and the format itself is described in
+[Named mods](../../../docs/NAMED_MODS.md), section "Content mods".
 
 This folder is the example's source of truth; the tests read it. Its own repository,
 https://github.com/pjasicek/openyamm-mod-bloodmoon-isle, shows it in a modder's layout and is a GitHub template.
@@ -132,7 +132,7 @@ From the repository root, an isolated game run with the example's mods folder an
 The run's `game.log` says `Mods: bloodmoon_isle 1.1.1 is on`, and the console's `mods` command lists it. Add
 `--set gameplay.language=cs` to play it in Czech. To install it into a user data folder the way a player does, use
 `oymap mod install <mod folder or .zip> --mods <user data>/mods --layout named` and `oymap mod enable bloodmoon_isle
---mods <user data>/mods --layout named` ([NAMED_MODS.md](../../../devdocs/NAMED_MODS.md)). A save made with the mod loads only with it.
+--mods <user data>/mods --layout named` ([NAMED_MODS.md](../../../docs/NAMED_MODS.md)). A save made with the mod loads only with it.
 
 ## Rebuild it
 
@@ -152,7 +152,7 @@ The run's `game.log` says `Mods: bloodmoon_isle 1.1.1 is on`, and the console's 
   into `maps/`; a stale or missing one is taken out of `maps/` (the map plays unbaked), and `pack.sh` names the
   changed sources, prints the `bake.sh` command and exits with status 1. So after changing a project: `pack.sh`,
   `bake.sh <project>`, `pack.sh`. Details: [studio/isle/README.md](studio/isle/README.md) step 10,
-  [studio/house/README.md](studio/house/README.md) "Lighting", [MAPS.md](../../../devdocs/modding/MAPS.md)
+  [studio/house/README.md](studio/house/README.md) "Lighting", [MAPS.md](../../../docs/modding/MAPS.md)
   "Lighting".
 - **Art.** `bash examples/mods/bloodmoon_isle/source/build.sh` remakes the ghoul model, the blade's icon and model, the
   altar and the howl from the game's own art, models the ruined arch and its collision mesh in Blender, synthesises
@@ -161,7 +161,7 @@ The run's `game.log` says `Mods: bloodmoon_isle 1.1.1 is on`, and the console's 
   Ysolde's portrait frames have their own route ([source/portraits/README.md](source/portraits/README.md)).
 - **Translation.** After changing any player-visible text: `python3 tools/l10n.py update --mod
   examples/mods/bloodmoon_isle/mods/bloodmoon_isle cs`, translate the new entries, then `tools/l10n.py check --mod ...`
-  ([LOCALIZATION.md](../../../devdocs/LOCALIZATION.md)). `oymap mod pot` writes the template.
+  ([LOCALIZATION.md](../../../docs/LOCALIZATION.md)). `oymap mod pot` writes the template.
 - **Memory guard.** `HEAVY=<cap GB> bash .../pack.sh` runs every oymap step through `tools/heavy.sh <cap>` (Linux with
   systemd only).
 
@@ -183,6 +183,6 @@ checks the blade's MAW entry. Scenarios run in English: check the Czech text in 
 ## Make your own from it
 
 Start a mod repository with `openyamm-studio/build/oymap mod new <your id> --world mm7 --dir ../<repo>` and follow
-the [modding root](../../../devdocs/modding/README.md), "The flow". Copy files from here and renumber every record and
+the [modding root](../../../docs/modding/README.md), "The flow". Copy files from here and renumber every record and
 reference into your `idRanges`. A new map's stem must not be another map's stem plus `_<suffix>`, because the game
 reads such a file as an overlay of the other map.

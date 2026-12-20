@@ -1,8 +1,8 @@
 # MM9 items on the ground in 3D: plan (2026-11-05)
 
 Done (2026-11-05): every design built and installed; see [README.md](README.md) for the result. MM9 was out of scope of the
-[ground item plan](../../../devdocs/GROUND_ITEMS_3D_PLAN.md); today an MM9 item lying on the ground draws the
-missing-model placeholder ([behaviour](../../../devdocs/GROUND_ITEMS_3D_BEHAVIOUR.md) §2). This plan gives each MM9
+[ground item plan](../../../docs/GROUND_ITEMS_3D_PLAN.md); today an MM9 item lying on the ground draws the
+missing-model placeholder ([behaviour](../../../docs/GROUND_ITEMS_3D_BEHAVIOUR.md) §2). This plan gives each MM9
 design a model, following the [3D ground item playbook](../items_claude/GROUND_ITEM_3D_PLAYBOOK.md) as the 2026-10-18
 item sessions, [MAW](../items_wip_maw/README.md) and [Hesper](../hesper_items_claude/README.md) actually ran it.
 

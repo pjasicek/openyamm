@@ -16,7 +16,7 @@
 
 namespace OpenYAMM::Studio
 {
-// Overlay projects that change a shipped map's scene (devdocs/map_studio/S6_PLAN.md, item O): objects.yml `scene`
+// Overlay projects that change a shipped map's scene (docs/map_studio/S6_PLAN.md, item O): objects.yml `scene`
 // (new pulsing lights, ambient sounds, spawn points, destructibles, water volumes and ladders; changes to and removals
 // of the base map's own; since S8a also new monsters and floor items, which the game appends after the base map's)
 // and atmosphere.yml's scene blocks (`open_sky`, `scene_fog`, `daylight`, `terrain`, `mist`), written

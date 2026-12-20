@@ -23,7 +23,7 @@ import yaml
 PROJECT = Path(__file__).resolve().parent
 ROOT = PROJECT.parents[2]
 record = json.loads((PROJECT / 'out2_build.json').read_text())
-sys.path.insert(0, str(ROOT / 'util'))
+sys.path.insert(0, str(ROOT / 'tools/mm_export'))
 from map_export import parse_odm_file  # noqa: E402
 
 RUNTIMES = {'hes_out2.odm': PROJECT / 'runtime/worlds/hesper/maps/hes_out2.odm',

@@ -5,7 +5,7 @@
     d5_render.py [--no-blockout]   -> phase5/d5/{colour.png, plan_d5.svg, blockout_<view>.png, measure.json,
                                        edge_d4.json, edge_d6.json}
 
-Reads the brief devdocs/xeen/briefs/d5/L1/{plan,sketch,project}.yml; for the edges D4's and D2's installed heightmaps
+Reads the brief docs/xeen/briefs/d5/L1/{plan,sketch,project}.yml; for the edges D4's and D2's installed heightmaps
 (assets_dev/worlds/xeen/maps/xeen_d4.odm, xeen_d2.odm, read only) and the shared border file phase5/edge_d5_d6.json
 (read only). Reuses phase2/plan_render.py (the SVG plan) without editing it; the blockout is phase3/d2_render.py's
 amber ray cast, copied here with pyramids, a translucent curtain and a sun placed per view. The land drawn here is the

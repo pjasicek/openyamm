@@ -1,4 +1,4 @@
-# The Barbarian's solo page, Terrify (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's solo page"): in
+# The Barbarian's solo page, Terrify (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's solo page"): in
 # a MAW solo run the Novice page has Terrify in Cleave's place. 20 rage; every hostile monster within 1024 flees for
 # (4 + 0.05 s) s, none beyond; a hit from him frees the one struck; its cooldown is 30 s less 0.1 s a point. A
 # Standard solo run and a MAW party do not offer it.

@@ -196,7 +196,7 @@ struct GameplayActorRulesView
     ActorRulesetFacts rulesetFacts;
 };
 
-// The Arcane school's marks on a monster (devdocs/plans/ARCANE_IMPLEMENTATION.md phase 2; numbers in
+// The Arcane school's marks on a monster (docs/plans/ARCANE_IMPLEMENTATION.md phase 2; numbers in
 // game/rules/ArcaneSpellRules.h). Saved and replicated with the actor's other effects, run down by the same timers;
 // Dispel Magic clears every timer, not the Power Draw flag. Arcane Cage's hold itself is the paralysis
 // (paralyzeRemainingSeconds); cageRemainingSeconds only marks that the cage holds it, for its look and the checks.
@@ -269,7 +269,7 @@ struct GameplayRuntimeActorState
     // A skirmisher's footwork (strafe attack, evade, circle, back-off: MM9's Strafe and Backpedal states, which face
     // the target), from the AI's skirmish phase in any world: its model keeps the AI's facing. While the AI backs it
     // away (skirmishBackpedals) the model plays its backpedal clip, or its gait reversed without one; every other move
-    // plays the gait forwards at any angle, as MM9's Strafe state does (devdocs/mm9_rework/MM9_ANIMATION_AUDIT.md A2).
+    // plays the gait forwards at any angle, as MM9's Strafe state does (docs/mm9_rework/MM9_ANIMATION_AUDIT.md A2).
     bool footwork = false;
     bool backpedalling = false;
     bool castingSpell = false;
@@ -538,7 +538,7 @@ struct GameplayActorSpellEffectState
     float shrinkArmorClassMultiplier = 1.0f;
     float armorClassHalvedRemainingSeconds = 0.0f;
     float darkGraspRemainingSeconds = 0.0f;
-    // A solo run's talents (devdocs/solo_action/ARCHETYPES_BUILD.md): the actor cannot shoot or cast (Challenge), walks
+    // A solo run's talents (docs/solo_action/ARCHETYPES_BUILD.md): the actor cannot shoot or cast (Challenge), walks
     // slower while its attacks keep their pace (Hamstring), and deals less as under Shrinking Ray or Dark Grasp
     // (Demoralizing Shout).
     float silenceRemainingSeconds = 0.0f;
@@ -1461,7 +1461,7 @@ public:
     {
         teleportParty(x, y, footZ);
     }
-    // The map's placed ambient sounds (devdocs/AMBIENT_SOUNDS.md), or none.
+    // The map's placed ambient sounds (docs/AMBIENT_SOUNDS.md), or none.
     virtual const std::vector<WorldAmbientSound> *ambientSounds() const
     {
         return nullptr;
@@ -1925,7 +1925,7 @@ public:
         float y,
         float z,
         int32_t summonerMemberIndex) = 0;
-    // A Summoner's pets' bodies (SummonerPetRuntime, devdocs/plans/SUMMONER_IMPLEMENTATION.md "Pets"). A body is an
+    // A Summoner's pets' bodies (SummonerPetRuntime, docs/plans/SUMMONER_IMPLEMENTATION.md "Pets"). A body is an
     // allied actor (it fights for the party and never expires) marked with its kind and its owner, whose numbers and
     // orders the runtime sets each frame. Worlds without actors have none; a replica world (a co-op guest) never
     // spawns or changes one: its host's runs them.
@@ -2516,7 +2516,7 @@ public:
 };
 
 // Where a world hit lands on a standing destructible a party blow or missile damages (a face, BModel or prop), or
-// none: a party missile with no actor under the crosshair flies there (devdocs/INDOOR_DESTRUCTIBLES.md "Aiming").
+// none: a party missile with no actor under the crosshair flies there (docs/INDOOR_DESTRUCTIBLES.md "Aiming").
 inline std::optional<bx::Vec3> standingDestructibleHitPoint(
     const IGameplayWorldRuntime &worldRuntime,
     const GameplayWorldHit &hit)

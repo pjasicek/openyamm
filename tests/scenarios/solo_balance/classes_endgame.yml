@@ -3,7 +3,7 @@ title: "Solo balance - every test-party class at the endgame stage against one d
 world: mm8
 mode: faithful
 tags: [solo_balance, maw, measurement]
-# A measurement for devdocs/solo_action/BALANCE_AND_TALENTS.md section 3.7, not a regression test. Generated
+# A measurement for docs/solo_action/BALANCE_AND_TALENTS.md section 3.7, not a regression test. Generated
 # by model/gen_classes.py; model/parse_classes.py reads the CONSOLE and "party_attack report" lines.
 steps:
   - new_game_flow:

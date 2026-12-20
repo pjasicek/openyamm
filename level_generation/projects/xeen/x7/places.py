@@ -99,7 +99,7 @@ def reflector_pieces():
     import sys
     sys.path.insert(0, os.path.join(ROOT, 'tools/xeen'))
     import kit_pieces as KP
-    folder = os.path.join(ROOT, 'devdocs/xeen/briefs/x7/L4')
+    folder = os.path.join(ROOT, 'docs/xeen/briefs/x7/L4')
     beds = yaml.safe_load(open(os.path.join(ROOT, 'level_generation/projects/xeen/common/beds/x7.yml')))['sounds']
     key = KP.reflector_sound_key(folder, [b['id'] for b in beds] + ['sound:lavafalls'])
     return KP.reflector('fire', REFLECTOR, folder, hook_lua('m37.reflector_fire'), key,

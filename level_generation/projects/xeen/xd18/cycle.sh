@@ -1,6 +1,6 @@
 #!/bin/bash
 # XD-18: generate, validate and build against the scratch root, install into the root, audit. Usage: cycle.sh
-R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/devdocs/xeen/briefs/xd18/L4
+R="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"; O=$R/openyamm-studio/build-xeen/oymap; L=$R/docs/xeen/briefs/xd18/L4
 X=$R/output/studio_cal/xd18; ROOT=$X/root
 cd $R
 python3 level_generation/projects/xeen/xd18/gen.py >/dev/null || exit 1

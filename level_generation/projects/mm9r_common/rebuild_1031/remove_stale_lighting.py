@@ -35,5 +35,5 @@ for name in (f"{stem}.lighting", f"{stem}.bake.json"):
         review_root.remove(f"worlds/mm9/maps/{name}")
 (target / "WHY.txt").write_text(f"Removed from the review root 2026-10-31: stale ({', '.join(stale or ['forced'])}).\n"
                                 "Classic lighting until the end-of-integration lighting pass "
-                                "(devdocs/mm9_rework/MM9_LIGHTING_DECISION.md).\n")
+                                "(docs/mm9_rework/MM9_LIGHTING_DECISION.md).\n")
 print(f"{stem}: stale ({', '.join((stale or ['forced'])[:4])}); copied to {target} and removed")

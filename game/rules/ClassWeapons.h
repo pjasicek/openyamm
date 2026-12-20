@@ -18,7 +18,7 @@ class ItemTable;
 enum class EquipmentSlot : uint8_t;
 enum class CombatDamageType;
 
-// The class weapon rules (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 4; devdocs/hotn/CLASSES.md "Two
+// The class weapon rules (docs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 4; docs/hotn/CLASSES.md "Two
 // maces", "Knockback on every blow", "A two-handed weapon in each hand", "Weapons and the drawback"): what a class line
 // holds in which hand, the share and recovery of a pair of two-handers, its point-blank shots and the Jarl's knockback.
 // The numbers are the layers' data (engine/layers/<id>/class_weapons.yml), the same under every ruleset, party or solo.
@@ -58,7 +58,7 @@ struct ClassShotPassives
 // masterDelayDivisor from Master of the skill (the measured worth of the second arrow), with the blaster's own
 // enchantment and Fire Aura. The shot stays energy, as every blaster's (user, 2026-12-11). `shootsAs` names the bow
 // skill whose pace and speed row the blaster takes when it trains on another skill (the Kreegan lines: trained on
-// Blaster, paced as a Bow; devdocs/kreegan/CLASSES_AND_MAGIC.md "Blasters"); empty: the skill itself.
+// Blaster, paced as a Bow; docs/kreegan/CLASSES_AND_MAGIC.md "Blasters"); empty: the skill itself.
 struct ClassMawBlaster
 {
     std::string skill;

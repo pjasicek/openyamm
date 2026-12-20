@@ -6286,7 +6286,7 @@ TEST_CASE("outdoor steep terrain keeps uphill input against the slide")
         0.1f);
 
     // MM8 0x474cea keeps the input on a steep terrain triangle, so walking uphill gains ground against the slide
-    // (re_mm8/PARTY_SLOPE_CLIMBING.md, gap 2).
+    // (docs/reverse_engineering/PARTY_SLOPE_CLIMBING.md, gap 2).
     CHECK_GT(resolved.footZ, state.footZ);
     CHECK_FALSE(resolved.airborne);
 }

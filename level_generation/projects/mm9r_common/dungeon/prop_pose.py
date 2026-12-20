@@ -166,7 +166,7 @@ def glb_points(model: str, height: float) -> np.ndarray:
 
 def binding_points(binding: dict) -> np.ndarray:
     """A binding's points as the engine places them: its model's (glb_points) and its moving parts' at rest, which are
-    authored in the model's asset space and drawn at the model's scale (devdocs/ANIMATED_DECORATIONS.md)."""
+    authored in the model's asset space and drawn at the model's scale (docs/ANIMATED_DECORATIONS.md)."""
     height = float(binding["height"])
     points = [glb_points(binding["model"], height)]
     if binding.get("parts"):
@@ -262,7 +262,7 @@ def placement(entry: dict, objects: list, binding: dict | None) -> tuple[tuple, 
     return (float(new[0]), float(new[1]), float(position[2])), round(yaw, 2)
 
 
-# How MM9 places a prop (traced in lithtech.exe and object.lto, devdocs/mm9_rework/MM9_PROP_PLACEMENT_RE.md,
+# How MM9 places a prop (traced in lithtech.exe and object.lto, docs/mm9_rework/MM9_PROP_PLACEMENT_RE.md,
 # 2026-11-07; it replaces the fitted rule of before, a prop standing by its base on a surface 4 under to 24 over its
 # DAT Pos). The server creates the object at its DAT Pos with dims (1, 1, 1) (lithtech.exe 0x0044af18); ModelObject's
 # initial update applies the DAT Scale (the server's SetObjectScale leaves the dims alone); ObjectBase's then takes the

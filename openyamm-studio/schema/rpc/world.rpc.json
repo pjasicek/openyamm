@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Map Studio RPC: worlds",
-  "description": "The world view (S5_BROWSER_EDITOR.md 6.3, deferred to S6; devdocs/map_studio/S6_PLAN.md 2.9): projects grouped by world, each a map, linked where their map cards' `neighbours` lead.",
+  "description": "The world view (S5_BROWSER_EDITOR.md 6.3, deferred to S6; docs/map_studio/S6_PLAN.md 2.9): projects grouped by world, each a map, linked where their map cards' `neighbours` lead.",
   "x-group": "world",
   "methods": {
     "view": {

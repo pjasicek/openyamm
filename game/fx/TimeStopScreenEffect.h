@@ -6,7 +6,7 @@
 
 namespace OpenYAMM::Game
 {
-// Time Stop's screen (devdocs/plans/ARCANE_IMPLEMENTATION.md phase 4): the creation when a stop starts, the drained
+// Time Stop's screen (docs/plans/ARCANE_IMPLEMENTATION.md phase 4): the creation when a stop starts, the drained
 // world while it holds and the shatter when it ends, drawn by the world's screen pass (CinematicGrading).
 //
 // Timed to the sounds, in seconds from each file's start: time_stop_cast (played at the cast;

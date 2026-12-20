@@ -3,7 +3,7 @@
 
 Reads assets_dev/worlds/mm9/dialogue/rude/NPC*.rude, NPCNAME.rude and TOPBLURB.rude and writes
 rude_stats.json next to this study plus a short summary on stdout. Row layout (see
-devdocs/mm9/MM9_RUDE_DIALOGUE.md): c01 rude id, c02 node, c03 choice slot, c04 party prompt,
+docs/mm9/MM9_RUDE_DIALOGUE.md): c01 rude id, c02 node, c03 choice slot, c04 party prompt,
 c05 NPC response, c06 next, c07/c09/c11/c13/c15 required keys, c21-c25 forbidden keys.
 """
 import csv

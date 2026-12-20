@@ -43,8 +43,8 @@ def shot(name, piece, floor, dist, side_deg=0.0, rise=EYE, aim=None, commands=No
 
 
 def tour(plane):
-    objs = yaml.safe_load(open(ROOT / f'devdocs/xeen/briefs/{plane}/L4/objects.yml'))
-    ids = yaml.safe_load(open(ROOT / f'devdocs/xeen/briefs/{plane}/L4/ids.lock.yml'))
+    objs = yaml.safe_load(open(ROOT / f'docs/xeen/briefs/{plane}/L4/objects.yml'))
+    ids = yaml.safe_load(open(ROOT / f'docs/xeen/briefs/{plane}/L4/ids.lock.yml'))
     P = {d['id'].split(':')[1]: d for d in objs['decorations']}
     F = FLOORS[plane]
     shots = []

@@ -1,6 +1,6 @@
 # XD-13 Newcastle Keep: the party's castle, built in stages (QUESTS 4.1; Act II-IV). Owner: A4.
-# Format: devdocs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
-# Built (A7, installed 2026-11-20): the four services of A8's graph (devdocs/xeen/mockups/act2_graphs/xd13.graph.yml)
+# Format: docs/xeen/formats/TOWNS_FORMAT.md; checks: tools/xeen/towns.py.
+# Built (A7, installed 2026-11-20): the four services of A8's graph (docs/xeen/mockups/act2_graphs/xd13.graph.yml)
 # as wall house doors (smithy at the gate, training in the court's east wall, chapel and counting room in its north
 # wall); each door is the source of a house event in briefs/xd13/L4/wiring.yml.
 # Stages (A3's qbits): stage 1 walls (m9.walls) opens nothing; stage 2 keep (m11.keep) the smith and training to 60

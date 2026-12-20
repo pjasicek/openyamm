@@ -85,7 +85,7 @@ struct MawPartyRuntime
     float auraSeconds = 0.0f;
 };
 
-// The MAW ruleset of one game (devdocs/maw/HANDOFF.md phase 3): its options, its level banks and the rules objects
+// The MAW ruleset of one game (docs/maw/HANDOFF.md phase 3): its options, its level banks and the rules objects
 // the party plays by. The session owns it and installs gameRules() on the party.
 class MawRules
 {

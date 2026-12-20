@@ -100,7 +100,7 @@ def notes(f):
     p = f['p2']
     T = ["# P2 Plane of Air of Xeen: L4\n",
          "A6, sixteenth and seventeenth sessions, 2026-11-21. The L1 is `../L1/` with D-58 applied "
-         "(`devdocs/xeen/briefs/d7/L1/D58_DECISION.md`); the gate per D-64 (`devdocs/xeen/reviews/D64_DECISION.md`). "
+         "(`docs/xeen/briefs/d7/L1/D58_DECISION.md`); the gate per D-64 (`docs/xeen/reviews/D64_DECISION.md`). "
          "L2-L4 are written by `output/studio_cal/p2/tools/gen.py`, the playtests by `tools/gen_playtests.py` from the "
          "build, this file and `output/studio_cal/p2/measure.json` by `tools/notes.py`. Scripts: `v.sh` (generate, "
          "fmt, validate), `b.sh` (build, playtests, scratch install, audit), `run.sh` (playtests through the lane's "

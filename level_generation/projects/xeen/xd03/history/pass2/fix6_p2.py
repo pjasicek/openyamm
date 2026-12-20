@@ -5,7 +5,7 @@ _REPO_ROOT = str(pathlib.Path(__file__).resolve().parents[6])  # the repository 
 import sys
 sys.path.insert(0, _REPO_ROOT + '/output/studio_cal/xd03/pass2')
 import yio
-L = _REPO_ROOT + '/devdocs/xeen/briefs/xd03/L4/'
+L = _REPO_ROOT + '/docs/xeen/briefs/xd03/L4/'
 objects = yio.load(L + 'objects.yml'); wiring = yio.load(L + 'wiring.yml')
 D = {d['id']: d for d in objects['decorations']}
 D['deco:barracks_torch_2']['along'] = 0.254   # was in the armoury doorway

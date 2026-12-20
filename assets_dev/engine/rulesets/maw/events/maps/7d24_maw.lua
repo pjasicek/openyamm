@@ -1,4 +1,4 @@
--- MAW content of this map (devdocs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
+-- MAW content of this map (docs/maw/MAPS_CONTENT.md): loaded after the world's events, for MAW games only.
 
 -- Troglodytes swarm the party in the eastern caves, one more each minute, and after twenty minutes a Manticore
 -- spellcaster comes with an Incinerate (or Fireball) scroll (§3.2).

@@ -41,7 +41,7 @@ shins, hand-contact robe, belt exact; knots and hands 70 %; the robe shell (5,47
 
 # First pass (superseded): candidate e75 (2026-11-04)
 
-Batch: [REDUCTION_BRIEF_20261104.md](../../../devdocs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 16 (prio 1
+Batch: [REDUCTION_BRIEF_20261104.md](../../../docs/mm9_rework/overnight/REDUCTION_BRIEF_20261104.md), ledger row 16 (prio 1
 monster). Lease `mm9reduce:monk` (owner monk-reduce-20261104). No-retexture branch of [RETOPOLOGY_PLAYBOOK.md](../RETOPOLOGY_PLAYBOOK.md)
 on the installed r13 (`assets_source/worlds/mm9/models/mm9_monk.glb`, sha256 7cebbf7eb13c, identical to
 `../mm9_monk_claude/export/mm9_monk.glb`; copied to `before/`, the rollback source). No Meshy, no credits. **Not installed.**

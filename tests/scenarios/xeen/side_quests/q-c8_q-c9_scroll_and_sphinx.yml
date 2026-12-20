@@ -16,7 +16,7 @@
 # and the haunch door to the belly hall, up the throat again, GOLUX (q-c9.name_right: done, the award, 6,000 XP), the
 # throne of legends (+2 Endurance once per character, then "sat here before"), the King's and Queen's thrones (+2
 # Might, +2 Personality), and out by the breast gate. Outdoors the party is placed (PLAYBOOK.md section 2).
-# Routes: devdocs/xeen/briefs/x6/L4/playtest.yml (Arie, the doors), xd14/L4/playtest.yml, xd14/L4/playtest_exit.yml,
+# Routes: docs/xeen/briefs/x6/L4/playtest.yml (Arie, the doors), xd14/L4/playtest.yml, xd14/L4/playtest_exit.yml,
 # xd15/L4/playtest.yml, xd15/L4/playtest_drop.yml, xd15/L4/playtest_exit.yml. Quest logic: source/quests/q-c8.yml,
 # q-c9.yml. Event variables read: 11 Age, 32 BaseMight, 33 BaseIntellect, 34 BasePersonality, 35 BaseEndurance.
 #   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/side_quests/q-c8_q-c9_scroll_and_sphinx.yml --scenario-no-color

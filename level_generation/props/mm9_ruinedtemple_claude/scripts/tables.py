@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ruined Temple's decoration variants (one per prop and placement scale) -> work/decorations_plan.json, and the
-rows they need in the MM9 world's decoration contribution (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
+rows they need in the MM9 world's decoration contribution (docs/WORLD_DECORATION_CONTRIBUTIONS.md), printed
 (default) or appended with --apply, in the Anskram Keep's formats (its tables.py helpers and paths are reused):
   - worlds/mm9/data_tables/decoration_data.txt: one row each, next free numbers of the world range (2001-2999);
   - worlds/mm9/rendering/sprite_frame_data_world_decorations.yml: one 'pending' sprite each (24801-24999);
@@ -32,7 +32,7 @@ HINTS = {'chest': 'chest', 'barrel': 'wooden barrel', 'crate': 'crate', 'barrel0
          'stonedebris05': 'debris', 'skeletonlaying': 'skeleton', 'genielamp': 'lamp', 'treeoflife': 'tree of life'}
 NO_COLLISION = {'torchmetal', 'chandelier3', 'tapestry_bannergeo3', 'scroll', 'genielamp', 'treeoflife',
                 'skeletonlaying', 'stonedebris04', 'stonedebris05'}
-SPRITE_RANGE2 = (26001, 26999)     # devdocs/WORLD_DECORATION_CONTRIBUTIONS.md: the first block is full     # the second block of the world's sprites (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md)
+SPRITE_RANGE2 = (26001, 26999)     # docs/WORLD_DECORATION_CONTRIBUTIONS.md: the first block is full     # the second block of the world's sprites (docs/WORLD_DECORATION_CONTRIBUTIONS.md)
 UNITS_PER_METRE = 81.7
 LABEL = '  # --- MM9 Ruined Temple props (level_generation/props/mm9_ruinedtemple_claude/) ---\n'
 

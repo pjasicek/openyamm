@@ -20,7 +20,7 @@ struct MawCrit;
 struct MawDraws;
 struct GameplayRuntimeActorState;
 
-// MAW's combat (devdocs/maw/COMBAT_SPEC.md §5, §7). Monster attacks: every attack rolls against the target's Speed
+// MAW's combat (docs/maw/COMBAT_SPEC.md §5, §7). Monster attacks: every attack rolls against the target's Speed
 // and a Grandmaster's Dodging instead of armour; the hit is the model damage of the attacker's family with a ±25 %
 // spread, mitigated hyperbolically against the attacker's level. Hits on monsters are divided by 2^(resistance / 100).
 // Other hits (traps, chest traps, event missiles, and monsters the ruleset did not resolve) take MAW's trap damage indoors

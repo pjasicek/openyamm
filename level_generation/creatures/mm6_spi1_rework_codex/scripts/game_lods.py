@@ -1,7 +1,7 @@
 """Capture live tier bindings at the projected switch distances and compare coarse and fine sunlight shadows."""
 from common import *
 import subprocess,yaml,numpy as np,shutil
-sys.path.insert(0,str(REPO/'util'))
+sys.path.insert(0,str(REPO/'tools/mm_export'))
 from map_export import parse_odm_file
 side,quality=sys.argv[1:];out=P/f'review/game/{side}/sun-shadow-{quality}';out.mkdir(exist_ok=True)
 root=P/'work/stage/roots'/side;body=root/'worlds/mm6/models/mm6_spi1.glb'

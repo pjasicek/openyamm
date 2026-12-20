@@ -91,7 +91,7 @@ def pose_clip(entry: dict) -> str | None:
 
 def mm9_foot(content, o: dict, entry: dict) -> float | None:
     """The native height of the lowest point of the model MM9 draws for a posed person: its box where its initial
-    update and MoveToFloor leave it (prop_pose.mm9_centres, devdocs/mm9_rework/MM9_PROP_PLACEMENT_RE.md), the model at
+    update and MoveToFloor leave it (prop_pose.mm9_centres, docs/mm9_rework/MM9_PROP_PLACEMENT_RE.md), the model at
     that centre plus its translation, posed in the animation its script loops. The HD pose clips are grounded (their
     lowest point at the actor's position), so the actor stands there: Bjarni's Sit keeps his standing hips, his box
     dropped onto the throne's invisible step; the tavern's seated drinkers' boxes (the torso, the legs hang below) onto

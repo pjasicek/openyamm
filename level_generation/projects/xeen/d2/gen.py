@@ -2,7 +2,7 @@
 """D2 Sprite Forest and Ogre Pass: writes the L4 project (project.yml, plan.yml, sketch.yml, atmosphere.yml) and the L2
 and L3 briefs beside it (L1 is the approved mock-up of 2026-11-20 and stays as it is).
 
-The design is the approved L1 (devdocs/xeen/briefs/d2/L1, board level_generation/xeen_art/phase3/d2/) with the
+The design is the approved L1 (docs/xeen/briefs/d2/L1, board level_generation/xeen_art/phase3/d2/) with the
 decider's changes D-23: the south rim at y 104 (the Brink and Sprite Falls on it), the Glimmerbrook rising and falling
 inside the map; the treehouses as tapered many-sided BModel trunks with root buttresses, round foot doors with lanterns,
 decks and rope walks, shipped crowns on top, only Sharla's stair walkable (to the chest's deck); the great tree (the
@@ -26,7 +26,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import kit as K
 
-BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'devdocs/xeen/briefs/d2'
+BRIEFS = sys.argv[1] if len(sys.argv) > 1 else 'docs/xeen/briefs/d2'
 OUT = os.path.join(BRIEFS, 'L4')
 STEM = 'xeen_d2'
 WORLD = os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../../../assets_dev/worlds/xeen')
@@ -1560,7 +1560,7 @@ def build():
             yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True, width=120)
     dump(OUT, 'project.yml', project)
     dump(OUT, 'plan.yml', plan)
-    # AU's outdoor bed (E9, merge point 20; devdocs/xeen/AUDIO.md "Outdoor beds"): the scene's ambient_sounds
+    # AU's outdoor bed (E9, merge point 20; docs/xeen/AUDIO.md "Outdoor beds"): the scene's ambient_sounds
     sketch['sounds'] = (sketch.get('sounds') or []) + yaml.safe_load(open(os.path.join(os.path.dirname(
         os.path.realpath(__file__)), '../common/beds/d2.yml')))['sounds']
     sys.path.insert(0, _REPO_ROOT + '/tools/xeen')

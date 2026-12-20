@@ -54,7 +54,7 @@ PROPS = PROJECT / "props.json"
 LETTERS = ROOT / "mm9/extracted/DATA/DATA/BOOK AND SCROLL TEXT.csv"
 
 # --- Water ---------------------------------------------------------------------------------------------------------
-# overrides.yml `map: {swim: true}` (2026-11-02, devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): MM9's water as
+# overrides.yml `map: {swim: true}` (2026-11-02, docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md): MM9's water as
 # volumes the party swims and dives in (the scene's `water_volumes`, ../mm9r_common/dungeon/water.py), its surfaces
 # non-solid over the beds. Without it the crevasse and the pit are wading floors the party walks on (Beethoven's route).
 CREVASSE_VOLUMES = ("BlueWater0", "BlueWater1")    # the crevasse's water volumes: their top faces are its surface
@@ -369,7 +369,7 @@ def presplit_assign_faces(rooms, polygons, portals, stats, log, **settings):
 
 # A point (LT x, z) in the water-trap room south of its own floor: the floor under it is cut at the walls standing on it
 # (edit_polygons). Cutting every big floor so added 14-25 % faces to the hall, the map's costliest sector
-# (devdocs/mm9_rework/BLV_GEOMETRY_COSTS.md), for small sills elsewhere.
+# (docs/mm9_rework/BLV_GEOMETRY_COSTS.md), for small sills elsewhere.
 TRAP_ROOM_FLOOR_POINT_LT = (232.0, -875.0)
 
 

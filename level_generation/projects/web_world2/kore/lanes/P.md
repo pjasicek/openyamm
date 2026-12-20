@@ -23,8 +23,8 @@ measured, installed, bound and shown beside its painting in a picture from the g
    `kore/art/raw/p01_cradle.png` to `p06_loot.png`.
 4. The repository's guides: `level_generation/GAME_ASSET_MODELLING_GUIDELINES.md`;
    `level_generation/creatures/claude_shared/TEXTURE_QUALITY_PASS.md` section 0;
-   `devdocs/agents/ASSET_GENERATION.md` "Installing 3D models"; `devdocs/WORLD_DECORATION_CONTRIBUTIONS.md`;
-   `devdocs/ANIMATED_DECORATIONS.md`; `devdocs/GROUND_ITEMS_3D_BEHAVIOUR.md` section 2;
+   `docs/agents/ASSET_GENERATION.md` "Installing 3D models"; `docs/WORLD_DECORATION_CONTRIBUTIONS.md`;
+   `docs/ANIMATED_DECORATIONS.md`; `docs/GROUND_ITEMS_3D_BEHAVIOUR.md` section 2;
    `level_generation/props/items_claude/GROUND_ITEM_3D_PLAYBOOK.md`; `openyamm-studio/README.md` "A Blender model".
 5. Hesper, which did each job first: props `level_generation/props/hh_kit_claude/README.md` and `hesper_hive/lanes/`
    `M.md`, `K6.md`, `V-P.md`; structures `lanes/K8.md` and `level_generation/props/hh_landmarks_claude/README.md`;

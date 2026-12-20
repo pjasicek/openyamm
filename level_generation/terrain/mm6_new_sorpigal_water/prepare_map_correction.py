@@ -59,7 +59,7 @@ for (x,y),n in fixed.items():
   b=fixed.get((x+dx,y+dy))
   if b:assert tuple(sig[n][i] for i in ai)==tuple(sig[b][i] for i in bi),(x,y,n,b)
 cat=json.loads((C/'catalogue.json').read_text());ids={t['name']:t['raw_tile_ids'][0] for t in cat['tiles']}
-sys.path.insert(0,str(ROOT/'util'));import map_export
+sys.path.insert(0,str(ROOT/'tools/mm_export'));import map_export
 source=ROOT/cat['source_map'];data=bytearray(source.read_bytes());native=map_export.parse_odm_file(source)['payload']
 offset=(map_export.TERRAIN_SECTION_OFFSET_V8 if native['version']==8 else map_export.TERRAIN_SECTION_OFFSET)+map_export.TERRAIN_MAP_SIZE
 for c in changes:

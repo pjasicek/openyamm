@@ -19,7 +19,7 @@ faces, 164 dropped. Walkability now: 129 steps, 28 flights, 10 unreachable regio
 the overhang, where no body stands), no actor note (the Fright's overhang is gone); actors 11 and 27 now reach the party
 start. Rebuilt and rebaked (`bake_slot.sh`); the three scenarios pass.
 
-Update 2026-11-02 (**swimming**, overrides.yml `map: {swim: true}`; devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md,
+Update 2026-11-02 (**swimming**, overrides.yml `map: {swim: true}`; docs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md,
 the shared [`dungeon/water.py`](../mm9r_common/dungeon/water.py)): MM9's four water volumes are the scene's
 `water_volumes` and the party swims, dives and drowns in them (section "Water and swimming" below). The crevasse's and
 the pit's surfaces are non-solid over their beds, the flooded bed joined the ruin's room (28 rooms, 5 air components),
@@ -139,7 +139,7 @@ lights), the pentagram fires' coloured lights (same), `BreakOutDust0/1` (dust pu
 
 ## Baked lighting
 
-> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `devdocs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
+> **Baked lighting removed 2026-10-31** (stale after rebuild/scene change); classic lighting until the end-of-integration lighting pass, see `docs/mm9_rework/MM9_LIGHTING_DECISION.md`. The removed sidecar pair is in `work/lighting_stale_20261031/`; the section below describes the bake as it was.
 
 `../mm9r_common/dungeon/lighting.py` with `tools/lighting/baked_indoors/profiles/mm9_verhoffinruins.yml`: 64 samples,
 **direct 0.7, bounce 6, ambient 0.6, sky_scale 0.4** (lightmap-matched), `dirlights: true` (MM9's 3 DirLights),
@@ -213,7 +213,7 @@ actor is the evidence. The other 29 actors are in rooms the audit joins to the s
   floors, the ledge and the drowning script are unchanged. Sheet: `review/liquid/before_after_p1.jpg`.
 - **See-through water (2026-10-31)** ([shared helper](../mm9r_common/liquids.py): MM9 opacity = the surface's alpha x
   its sprite's mean alpha, see-through where a floor of its room lies under it; engine: `liquids.yml` `opacity`,
-  devdocs/INDOOR_TRANSLUCENT_FACES.md)): the trap room's rising water (`WaterTrap`, SurfaceAlpha 0.9 x Water115.spr
+  docs/INDOOR_TRANSLUCENT_FACES.md)): the trap room's rising water (`WaterTrap`, SurfaceAlpha 0.9 x Water115.spr
   0.42 = 0.37, `lqw115o37`; matched to its DAT volume across its 415-unit rise) is see-through. The pit's water125
   wading floor and the Ocean3 brush (0.9) stay opaque: no floor of their rooms lies under them. Note: `TRAP_OPACITY`
   in convert.py says 0.7, the DAT has 0.9. Sheet `review/liquid/see_through.jpg` (the trap water is under the floor
