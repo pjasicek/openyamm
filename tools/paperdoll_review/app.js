@@ -567,8 +567,10 @@
         if (name) output.push(layer(name, hasMain ? type.rightClosedX : type.rightOpenX,
           hasMain ? type.rightClosedY : type.rightOpenY, "hand"));
       } else if (id === "CharacterDollLeftHand") {
-        // As the game: an empty left hand hangs at the side like the arm behind a shield.
-        if ((off ? off.stat === "Shield" : !leftHandDisabled) && entry.leftClosed) {
+        // Lizardfolk have a separate hanging open hand.
+        if (!off && !leftHandDisabled && entry.race === 11 && entry.leftOpen) {
+          output.push(layer(entry.leftOpen, type.leftFingersX, type.leftFingersY, "hand"));
+        } else if ((off ? off.stat === "Shield" : !leftHandDisabled) && entry.leftClosed) {
           output.push(layer(entry.leftClosed, type.leftClosedX, type.leftClosedY, "hand"));
         }
       } else if (id === "CharacterDollRightHandFingers") {

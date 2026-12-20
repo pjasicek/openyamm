@@ -24,6 +24,28 @@ std::string loadLayoutSource(const std::filesystem::path &relativePath)
 }
 }
 
+TEST_CASE("only a free Lizardfolk hand uses the open paperdoll layer and its anchor")
+{
+    using namespace OpenYAMM::Game;
+    CharacterDollEntry entry;
+    entry.leftHandClosedAsset = "lzm4lhd";
+    entry.leftHandOpenAsset = "lzm4lho";
+    entry.raceId = 11;
+    CharacterDollTypeEntry type;
+    type.leftHandClosedX = 132;
+    type.leftHandFingersX = 138;
+
+    const CharacterDollLayout::HandLayer freeHand = CharacterDollLayout::restingLeftHand(entry, type, false);
+    CHECK(freeHand.asset == "lzm4lho");
+    CHECK(freeHand.x == 138);
+    const CharacterDollLayout::HandLayer shield = CharacterDollLayout::restingLeftHand(entry, type, true);
+    CHECK(shield.asset == "lzm4lhd");
+    CHECK(shield.x == 132);
+
+    entry.raceId = 0;
+    CHECK(CharacterDollLayout::restingLeftHand(entry, type, false).asset == entry.leftHandClosedAsset);
+}
+
 TEST_CASE("menu settings catalog has complete native layout controls")
 {
     const YAML::Node catalog = YAML::Load(loadLayoutSource("assets_dev/engine/ui/menu/settings_catalog.yml"));

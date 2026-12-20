@@ -9866,9 +9866,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             || (canonicalSkillName(pMainHandItem->skillGroup) == "Spear" && spearMastery < SkillMastery::Master));
     const bool offHandWeaponGripAbove =
         pOffHandItem != nullptr && pOffHandItem->equipStat != "Shield";
-    // An empty left hand hangs at the side as the arm behind a shield does (MM8's picture for it). The table's "open"
-    // arm reaches for a two-handed weapon and would leave the hand behind a skirt.
-    const bool leftHandHangs = pOffHandItem != nullptr ? !offHandWeaponGripAbove : !leftHandDisabled;
+    const bool leftHandHangs = !leftHandDisabled && !offHandWeaponGripAbove;
     std::optional<NativePaperdollComposite> nativePaperdollComposite;
     std::optional<GameplayResolvedHudLayoutElement> nativePaperdollResolved;
     std::optional<GameplayHudTextureHandle> cachedPaperdollTexture;
@@ -9919,6 +9917,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             appendSignatureText(pCharacterDollEntry->bodyAsset);
             appendSignatureText(pCharacterDollEntry->leftHandClosedAsset);
             appendSignatureText(pCharacterDollEntry->leftHandHoldAsset);
+            appendSignatureText(pCharacterDollEntry->leftHandOpenAsset);
             appendSignatureText(pCharacterDollEntry->rightHandFingersAsset);
             appendSignatureText(pCharacterDollEntry->rightHandOpenAsset);
             appendSignatureText(pCharacterDollEntry->rightHandHoldAsset);
@@ -10086,10 +10085,9 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                     {
                         if (leftHandHangs)
                         {
-                            compositeHudLayer(
-                                pCharacterDollEntry->leftHandClosedAsset,
-                                pCharacterDollType->leftHandClosedX,
-                                pCharacterDollType->leftHandClosedY);
+                            const CharacterDollLayout::HandLayer hand = CharacterDollLayout::restingLeftHand(
+                                *pCharacterDollEntry, *pCharacterDollType, pOffHandItem != nullptr);
+                            compositeHudLayer(hand.asset, hand.x, hand.y);
                         }
 
                         continue;
@@ -10207,6 +10205,8 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             }
         }
     }
+    // Redrawing individual layers over a cached composite shifts their edges on the frame equipment changes.
+    const bool hasPaperdollComposite = cachedPaperdollTexture.has_value() || nativePaperdollComposite.has_value();
     const auto submitCharacterDollLayer =
         [&context](
             const UiLayoutManager::LayoutElement &layout,
@@ -10790,8 +10790,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
 
         if (normalizedLayoutId == "characterdollbackground")
         {
-            if (nativePaperdollResolved.has_value()
-                && (cachedPaperdollTexture.has_value() || nativePaperdollComposite.has_value()))
+            if (nativePaperdollResolved.has_value() && hasPaperdollComposite)
             {
                 std::optional<GameplayHudTextureHandle> compositeTexture = cachedPaperdollTexture;
 
@@ -10848,7 +10847,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
 
         if (normalizedLayoutId == "characterdollbody" && pCharacterDollEntry != nullptr)
         {
-            if (nativePaperdollComposite.has_value())
+            if (hasPaperdollComposite)
             {
                 continue;
             }
@@ -10867,7 +10866,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             && pCharacterDollEntry != nullptr
             && pCharacterDollType != nullptr)
         {
-            if (nativePaperdollComposite.has_value())
+            if (hasPaperdollComposite)
             {
                 continue;
             }
@@ -10886,19 +10885,16 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             && pCharacterDollEntry != nullptr
             && pCharacterDollType != nullptr)
         {
-            if (nativePaperdollComposite.has_value())
+            if (hasPaperdollComposite)
             {
                 continue;
             }
 
             if (leftHandHangs)
             {
-                submitCharacterDollLayer(
-                    *pLayout,
-                    *resolved,
-                    pCharacterDollEntry->leftHandClosedAsset,
-                    pCharacterDollType->leftHandClosedX,
-                    pCharacterDollType->leftHandClosedY);
+                const CharacterDollLayout::HandLayer hand = CharacterDollLayout::restingLeftHand(
+                    *pCharacterDollEntry, *pCharacterDollType, pOffHandItem != nullptr);
+                submitCharacterDollLayer(*pLayout, *resolved, hand.asset, hand.x, hand.y);
             }
 
             continue;
@@ -10910,7 +10906,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             && pCharacterDollType != nullptr
             && (pMainHandItem != nullptr || offHandWeaponGripAbove))
         {
-            if (nativePaperdollComposite.has_value())
+            if (hasPaperdollComposite)
             {
                 continue;
             }
@@ -11031,7 +11027,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                         const bool rotatedCounterClockwise =
                             *slot == EquipmentSlot::OffHand && pItemDefinition->equipStat != "Shield";
 
-                        if (!nativePaperdollComposite.has_value())
+                        if (!hasPaperdollComposite)
                         {
                             if (rotatedCounterClockwise)
                             {

@@ -12,6 +12,7 @@
 #include "game/rules/GameRules.h"
 #include "game/rules/maw/MawRules.h"
 #include "game/rules/maw/MawRulesFactory.h"
+#include "game/ui/CharacterDollLayout.h"
 #include "game/ui/GameplayUiSkin.h"
 #include "game/ui/screens/PartyCreationSheet.h"
 
@@ -1677,7 +1678,8 @@ std::optional<MenuScreenBase::TexturePixelsBgra> NewGameScreen::buildCreationPre
 
     if (pDollType != nullptr)
     {
-        compositeLayer(entry.leftHandClosedAsset, pDollType->leftHandClosedX, pDollType->leftHandClosedY);
+        const CharacterDollLayout::HandLayer hand = CharacterDollLayout::restingLeftHand(entry, *pDollType, false);
+        compositeLayer(hand.asset, hand.x, hand.y);
         compositeLayer(entry.rightHandOpenAsset, pDollType->rightHandOpenX, pDollType->rightHandOpenY);
     }
 

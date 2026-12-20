@@ -1,12 +1,31 @@
 #pragma once
 
 #include "game/party/CharacterState.h"
+#include "game/tables/CharacterDollTable.h"
 
 #include <optional>
 #include <string_view>
 
 namespace OpenYAMM::Game::CharacterDollLayout
 {
+struct HandLayer
+{
+    const std::string &asset;
+    int x;
+    int y;
+};
+
+inline HandLayer restingLeftHand(const CharacterDollEntry &entry, const CharacterDollTypeEntry &type, bool hasShield)
+{
+    // Lizardfolk have a hanging open hand. On legacy dolls the open arm can reach behind the skirt.
+    constexpr int32_t Lizardfolk = 11;
+    if (!hasShield && entry.raceId == Lizardfolk)
+    {
+        return {entry.leftHandOpenAsset, type.leftHandFingersX, type.leftHandFingersY};
+    }
+    return {entry.leftHandClosedAsset, type.leftHandClosedX, type.leftHandClosedY};
+}
+
 struct Slot
 {
     const char *pLayoutId;
