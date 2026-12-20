@@ -58,8 +58,16 @@ msgstr ""
 msgid "D"
 msgstr ""
 
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:187 assets_dev/worlds/mm6/events/maps/6d01.lua:196
+msgid "E"
+msgstr ""
+
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:198 assets_dev/worlds/mm6/events/maps/6d01.lua:207
 msgid "F"
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:209 assets_dev/worlds/mm6/events/maps/6d01.lua:215
+msgid "G"
 msgstr ""
 
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:217 assets_dev/worlds/mm6/events/maps/6d01.lua:226
@@ -76,6 +84,14 @@ msgstr ""
 
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:261 assets_dev/worlds/mm6/events/maps/6d01.lua:269
 msgid "L"
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:271 assets_dev/worlds/mm6/events/maps/6d01.lua:273
+msgid "M"
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:275 assets_dev/worlds/mm6/events/maps/6d01.lua:285
+msgid "N"
 msgstr ""
 
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:287 assets_dev/worlds/mm6/events/maps/6d01.lua:295

@@ -5421,6 +5421,11 @@ msgstr "씨족 하사"
 msgid "Skeleton Master"
 msgstr "해골 대가"
 
+# machine translation (Codex), review
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:134
+msgid "Shadow"
+msgstr "그림자"
+
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:135
 msgid "Apparition"
 msgstr "환영"

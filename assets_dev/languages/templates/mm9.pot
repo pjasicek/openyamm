@@ -4887,6 +4887,10 @@ msgstr ""
 msgid "Skeleton Master"
 msgstr ""
 
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:134
+msgid "Shadow"
+msgstr ""
+
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:135
 msgid "Apparition"
 msgstr ""

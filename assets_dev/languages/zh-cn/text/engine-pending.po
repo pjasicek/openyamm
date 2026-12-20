@@ -6056,10 +6056,6 @@ msgid "no untranslated UI text collected."
 msgstr "没有收集到未翻译的界面英文。"
 
 # imported from packs (base v1.21)
-msgid "on"
-msgstr "对"
-
-# imported from packs (base v1.21)
 msgid "oon_htfdorstusl_"
 msgstr "荣那时眼"
 

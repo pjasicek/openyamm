@@ -2,5 +2,6 @@
 # MM9 voices and cutscenes: the 2002 Spanish retail release (PR #49 by Wyvern99t).
 # World of Xeen (text/xeen.po): Wyvern99t's translation for 3.10 (PR #49, 2026-12-03; `tools/l10n.py import po`).
 # Hesper (text/hesper.po), 153 more Xeen texts and the lizardfolk voices (engine/audio/voices/lizardfolk): Wyvern99t (PR #126, 2026-12-10).
+# PR #163 by Wyvern99t. Spellbook artwork by Ramplay, MM6 and MM9 voice fixes, and two starting island labels.
 name: Español
 english_name: Spanish

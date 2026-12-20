@@ -6456,6 +6456,11 @@ msgstr "氏族军士"
 msgid "Skeleton Master"
 msgstr "骷髅大师"
 
+# machine translation (Codex), review
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:134
+msgid "Shadow"
+msgstr "暗影"
+
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:135
 msgid "Apparition"

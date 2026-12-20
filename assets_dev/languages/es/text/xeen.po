@@ -28720,11 +28720,6 @@ msgstr ""
 "Hola de nuevo, aventureros. ¿Quieren que mi grifo los lleve volando al interior?"
 
 # imported from xeen-es-pr49.po
-#: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:221
-msgid "Stay here"
-msgstr "Quedarse aquí"
-
-# imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:228 assets_dev/worlds/xeen/events/maps/xeen_d4.lua:231 assets_dev/worlds/xeen/events/maps/xeen_d4.lua:233
 #: assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:341 assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:343
 msgid "Woodpile"

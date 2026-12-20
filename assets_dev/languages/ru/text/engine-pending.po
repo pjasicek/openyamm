@@ -2589,18 +2589,6 @@ msgid "Aaron "
 msgstr "Аарон"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Abellona"
-msgstr "Абеллона"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Abigail"
-msgstr "Абигайль"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Acacia"
-msgstr "Акакия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Accuracy can determine who lives and who dies in battle.  If you cannot hit your opponent you will surely perish!  If you bring me the ingredients of a Potion of Pure Accuracy, I will brew that potion for you."
 msgstr ""
@@ -2631,10 +2619,6 @@ msgstr ""
 "По просьбе наших новых союзников из Дейи мои господа доставили Кастору, главному советнику лорда Айронфиста, набор ценных сосудов души, которые нужны некромантам для завершения Ритуала Вечности. Чернокнижники Нигона — искусные алхимики, но неважные защитники. И все же вступать с ними в бой было бы опасно, поэтому с облегчением сообщаю, что моим господам удалось договориться с чернокнижниками и получить сосуды без боя.\n"
 "\n"
 "Теперь, когда сосудов души вдоволь, наши союзники станут гораздо сильнее. В целом это прекрасно, однако от меня не ускользает нотка разлада при дворе Арчибальда. Из Дейи доносят, что приказы Арчибальда и его «советников» часто противоречат друг другу и что, когда нужно принять решение, Арчибальд не всегда берет верх. Похоже, будто за власть над Дейей борются две партии, а Арчибальд — лишь глава одной из них. Надеюсь, это не так. Союз с сильным защищает нас от нападения, но если сильный союзник начинает выглядеть слабым — жди беды!"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adalgisa"
-msgstr "Адальгиса"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Adds 1-6 points of Fire damage."
@@ -2708,10 +2692,6 @@ msgstr "Насколько сильна кинематографичная цв�
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Adjust the strength of contact shading."
 msgstr "Сила теней в местах стыка поверхностей."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Adrienne"
-msgstr "Эдриенн"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -2817,10 +2797,6 @@ msgid "Air Res"
 msgstr "Защита от воздуха"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Aisilinn"
-msgstr "Айзилинн"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Alchemy skill"
 msgstr "Умение - алхимия"
 
@@ -2829,22 +2805,6 @@ msgid ""
 "Aldrin Cleareye, Grand Master of the Light, makes his home on the island of Regna.  He hopes to bring an end to the Pirates evil ways.  He can instruct you to Grand Masterey, if you survive the Pirates."
 msgstr ""
 "Альдрин Клирай, Великий магистр Света, живет на острове Регна. Он надеется положить конец злодеяниям пиратов. Он может обучить вас до уровня Великого магистра — если вы переживете встречу с пиратами."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Alemada"
-msgstr "Алемада"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Alethea"
-msgstr "Элетеа"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Aleton"
-msgstr "Алетон"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Alexandra"
-msgstr "Александра"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -2953,10 +2913,6 @@ msgstr ""
 "Пусть это и недешево, но путешествовать через конюшни быстрее почти любым другим способом, кроме магии, а ею мало кто владеет! Если вы на мели, придется топать на своих двоих, но не забывайте, сколько еды уходит в пешем пути!"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Amadrea"
-msgstr "Амадреа"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Amarie "
 msgstr "Амари"
 
@@ -2995,14 +2951,6 @@ msgid "Andrey Rubetskoy "
 msgstr "Андрей Рубецкой "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Angeama"
-msgstr "Ангеама"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Angebria"
-msgstr "Ангебрия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Animate water waves with sunlight highlights and angle-dependent reflections."
 msgstr ""
@@ -3019,10 +2967,6 @@ msgid ""
 "Animated shadows on creatures and their surroundings. Higher quality improves detail and range."
 msgstr ""
 "Анимированные тени существ и окружения. Более высокое качество улучшает детализацию и дальность."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Annaju"
-msgstr "Аннаю"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Anson "
@@ -3113,10 +3057,6 @@ msgid "Aren't you with the Merchant Caravan from Alvar?  I need your help!"
 msgstr "Вы ведь из купеческого каравана из Альвара? Мне нужна ваша помощь!"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ariasti"
-msgstr "Ариасти"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Aric Devone"
 msgstr "Эрик Девон"
 
@@ -3197,10 +3137,6 @@ msgstr ""
 "Ашандра Витерсмайт обучает мастерству владения копьем. Ее уроки откроют вам путь к мастерству в этом оружии. Она живет в торговом городе Альвар."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ashburn"
-msgstr "Эшберн"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Assassins' %s"
 msgstr "%s (Убийцы)"
 
@@ -3265,10 +3201,6 @@ msgid "Awards earned: %d"
 msgstr "Получено наград: %d"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Aylin"
-msgstr "Айлин"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Baa, friend…oh.  Uh, I thought you were a member of my temple.  Sorry, my mistake.  "
 msgstr ""
@@ -3279,10 +3211,6 @@ msgid ""
 "Bah!  Even the strongest plate armor can be sliced like a melon by someone who can wield a sword with Mastery!  With an Expert sword level of 7 and 5000 gold this I can teach you!   With the skills I teach, you can carry another weapon in your left hand, making you twice as deadly."
 msgstr ""
 "Ба! Даже самые прочные латы можно разрезать, как дыню, если владеть мечом с мастерством! Если вы эксперт с умением владения мечом 7 и у вас есть 5000 золотых, я научу вас этому! С моими навыками вы сможете держать еще одно оружие в левой руке и станете вдвое опаснее."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Baimaria"
-msgstr "Баймария"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Balance: %d"
@@ -3335,14 +3263,6 @@ msgid "Basement of the Breach"
 msgstr "Подвал Разлома"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Basher"
-msgstr "Башер"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Basilia"
-msgstr "Василиса"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Bastian Loudrin has been a great friend to the guild. Sadly, I must refuse his request at this time. Even as we speak, my guild is embroiled in a battle for its very survival. For you see, the Temple of the Sun has declared a holy war on us. Most of our members are away in the fields either leading armies or raising zombies to serve in them.\n"
 "\n"
@@ -3375,14 +3295,6 @@ msgid "Benedict "
 msgstr "Бенедикт"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Benedicta"
-msgstr "Бенедикта"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Beren"
-msgstr "Берен"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Beware of travelling to the islands just off our north shore.  The waters sometime have dangerous monsters, and the islands are none too hospitable, either.  "
 msgstr ""
@@ -3409,14 +3321,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Blade"
 msgstr "Клинки"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Blajake"
-msgstr "Блэджейк"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Blajuan"
-msgstr "Блаян"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Blayze "
@@ -3455,16 +3359,8 @@ msgid "Bought %s for %d gold."
 msgstr "Куплено: %s за %d з.м."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Brale"
-msgstr "Брэль"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Brand "
 msgstr "Брэнд"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Breed"
-msgstr "Брид"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -3517,14 +3413,6 @@ msgid "Briana Gordon"
 msgstr "Брайана Гордон"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Brida"
-msgstr "Брида"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Brierly"
-msgstr "Брирли"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Broken   Armor: +%d"
 msgstr "Сломано   Защита: +%d"
 
@@ -3539,10 +3427,6 @@ msgstr "Сломано   Заряды: %d/%d"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Broken   Shoot: +%d   Damage: %s"
 msgstr "Сломано   Стрельба: +%d   Урон: %s"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Bronwynn"
-msgstr "Бронвинн"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -3563,18 +3447,6 @@ msgstr ""
 "Берн, великий мастер Огня, обитает в удушающем зное Измерения Огня. Возможно, Врата Огня, появившиеся в Железных Песках, приведут вас к нему. Он может обучить вас высшему мастерству Магии Огня."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Byire"
-msgstr "Байр"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Calandra"
-msgstr "Каландра"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Callista"
-msgstr "Каллиста"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Can't cast Jump while airborne! "
 msgstr "Нельзя применить Прыжок в воздухе!"
 
@@ -3591,24 +3463,12 @@ msgstr ""
 "Я покупаю ящики с песком и продаю ящики со стеклянными бутылками по лучшим ценам в округе.\n"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Carissa"
-msgstr "Карисса"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Carlos Cheek"
 msgstr "Карлос Чик"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Carly "
 msgstr "Карли"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Carrion"
-msgstr "Кэррион"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Cassandraree"
-msgstr "Кассандра"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Casting %s"
@@ -3641,10 +3501,6 @@ msgstr ""
 "Каури рассказала мне, как вы помогли ей избавиться от проклятия Василиска. Она велела мне повысить всех темных эльфов, что странствуют с вами, до Патриархов."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Cavein"
-msgstr "Кэвьен"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Ceclia "
 msgstr "Сесилия"
 
@@ -3675,10 +3531,6 @@ msgid "Certainly!  Traveling with you would be an honor!"
 msgstr "Конечно! Странствовать с вами — большая честь!"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Cewe"
-msgstr "Цефе"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Chain armor is more durable than leather and offers more protection.  It keeps those who wish you dead from harming you.  With the Expert skill in chain armor, you will cut the penalty to your weapon's recovery caused by wearing armor in half.  This skill can be yours for 1000 gold and proof of a skill level of 4 in chain."
 msgstr ""
@@ -3705,14 +3557,6 @@ msgstr "Заряды: %d/%d"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Charm "
 msgstr "Очарование"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Chaseleon"
-msgstr "Хазелеон"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Cheyelerie"
-msgstr "Кейлери"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Choose how you explore"
@@ -3799,16 +3643,8 @@ msgid "Congratulations! You have won %d gold."
 msgstr "Поздравляем! Вы выиграли %d з.м."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Coreywyn"
-msgstr "Коривин"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Corwin "
 msgstr "Корвин"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Couisa"
-msgstr "Квиза"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Create Character"
@@ -3851,50 +3687,18 @@ msgid "Cynthia "
 msgstr "Синтия"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Daale"
-msgstr "Дэйл"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Dadeross led us here to trade with the Lizardman Clan of Onefang for their tobersk fruit.  He has gone to talk with Brekish Onefang, the village leader.  Perhaps you should look for him?"
 msgstr ""
 "Дадеросс привел нас сюда, чтобы выменять у клана человекоящеров Однозуба плоды тобериска. Он ушел поговорить с Брекишем Однозубом, вождем деревни. Может, вам стоит его поискать?"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Daet"
-msgstr "Дает"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Daiyve"
-msgstr "Дайве"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Dalilia"
-msgstr "Далилья"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Dalo"
-msgstr "Дало"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Damaris"
-msgstr "Дамарис"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Damian "
 msgstr "Дамиан"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Damitia"
-msgstr "Дамития"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Dan Warren"
 msgstr "Дэн Уоррен"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Danelis"
-msgstr "Данелис"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Danny Fehsenfeld"
@@ -3903,10 +3707,6 @@ msgstr "Дэнни Фезенфельд"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Dantillion "
 msgstr "Дантильон "
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Darina"
-msgstr "Дарина"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Dave Krauss"
@@ -3935,28 +3735,12 @@ msgid "Debbie Van Caneghem"
 msgstr "Дебби Ван Кэнегхем"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Debrie"
-msgstr "Дэбри"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Dec %d, %d"
 msgstr "%d дек. %d"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Deed"
-msgstr "Дид"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Deloris "
 msgstr "Делорис"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Delphine"
-msgstr "Дельфин"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Demetria"
-msgstr "Деметрия"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Dennis "
@@ -3967,10 +3751,6 @@ msgid ""
 "Density of falling rain and snow; Off hides them while the weather itself goes on."
 msgstr ""
 "Плотность дождя и снега; «Выкл.» скрывает их, но сама погода продолжается."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Deolinda"
-msgstr "Деолинда"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Deposit: %d_"
@@ -4069,18 +3849,6 @@ msgid ""
 msgstr "Подробные миникарты наружных карт с деревьями, камнями и постройками."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Dextra"
-msgstr "Дэкстра"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Dialia"
-msgstr "Дайлия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Diari"
-msgstr "Дайри"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Did you bring any bottles of Enrothian Wine?\n"
 "I buy crates of Enrothian Wine and I sell crates of Sand at the best prices around.\n"
@@ -4101,10 +3869,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Dimension Door to %s"
 msgstr "Дверь измерений: %s"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Dimona"
-msgstr "Димона"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Disarm skill"
@@ -4191,20 +3955,12 @@ msgid "Dodge skill"
 msgstr "Умение - уворачивание"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Domade"
-msgstr "Домейд"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Donate %d gold"
 msgstr "Пожертвовать %d з.м."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Donate %d gold [disabled]"
 msgstr "Пожертвовать %d з.м. [недоступно]"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Donie"
-msgstr "Дони"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Double Damage vs. Elementals."
@@ -4301,14 +4057,6 @@ msgstr ""
 "Друиды — нечто среднее между классами колдуна и клирика. Бойцы из них неважные (лучше разве что жалкого колдуна), и очков здоровья у них сравнительно немного. Зато друиды могут пользоваться и магией колдунов, и магией клириков. Магию Света и Тьмы друиды изучать не могут, из оружия им доступны только посох, кинжал, булава и лук, а из доспехов — лишь кожаные доспехи и щит. Большинство второстепенных навыков друиду открыто."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Dseyria"
-msgstr "Дсейрия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Dunerider"
-msgstr "Дюнрайдер"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Duration: %d:dy %d:hr %d:mn"
 msgstr "Время действия: %d сут. %d ч %d мин"
 
@@ -4327,14 +4075,6 @@ msgstr "Время действия: %d мес. %d сут. %d ч %d мин"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Duration: %d:yr %d:mo %d:dy %d:hr %d:mn"
 msgstr "Время действия: %d г. %d мес. %d сут. %d ч %d мин"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Dust"
-msgstr "Даст"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Dylanna"
-msgstr "Диланна"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -4357,18 +4097,6 @@ msgid "Earth Res"
 msgstr "Защита от Земли"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ebony"
-msgstr "Эбони"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Edelmira"
-msgstr "Эдельмира"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Egelinna"
-msgstr "Эгелинна"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Eithian "
 msgstr "Эйтиан "
 
@@ -4377,10 +4105,6 @@ msgid ""
 "Eithian, Master instructor of the Identify Item skill, serves the Merchants of Alvar, and currently lives on the Dagger Wound Islands. Many travelers bring their prizes to Eithian for identification.  He may have to time to instruct you to Mastery of this skill if you travel to him."
 msgstr ""
 "Эйтиан, обучающий навыку Опознания предметов на уровне мастера, служит Торговцам Альвара и сейчас живет на Островах Кинжальной Раны. Многие путники приносят ему свои трофеи на опознание. Если вы до него доберетесь, возможно, он найдет время обучить вас этому навыку на уровне мастера."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Electra"
-msgstr "Электра"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Elemental Slaying %s"
@@ -4395,18 +4119,10 @@ msgid "Ellis "
 msgstr "Эллис"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Elmwater"
-msgstr "Эльмвотер"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Elzbet Roggen, Grand Master of the Identify Item skill, lives in the Shadowspire city of Twilight.  She can teach you what is needed to achieve Grand Mastery."
 msgstr ""
 "Элсбет Рогген, великий магистр навыка Опознания предметов, живет в городе Сумрак, что в Пике Теней. Она может научить вас всему, что нужно, чтобы достичь уровня великого магистра."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Emeline"
-msgstr "Эмелин"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -4481,14 +4197,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Essence of Intellect = Remove Curse + Shield "
 msgstr "Эссенция Интеллекта = Снятие Проклятия + Щит"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Eton"
-msgstr "Итон"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Eudocia"
-msgstr "Эудоция"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Evandar Lotts "
@@ -4639,10 +4347,6 @@ msgid "Fergus "
 msgstr "Фергус"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Fiammetta"
-msgstr "Фиаметта"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Fill packs to 14 days for %d gold"
 msgstr "Закупить еды на 14 сут. за %d з.м."
 
@@ -4657,10 +4361,6 @@ msgstr "Фильтровать пиксели текстур вместо рез
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Find an action. Choose a key."
 msgstr "Найдите действие. Выберите клавишу."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Fiosama"
-msgstr "Фьосам"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Fire Res"
@@ -4681,10 +4381,6 @@ msgid ""
 "Fishner Thomb, retired from service with the Merchants of Alvar and returned to his home Island of Dagger Wound in the Ifarine Sea.  Seek him out there for his teachings in the Expert way of being a Merchant."
 msgstr ""
 "Фишнер Томб оставил службу у Торговцев Альвара и вернулся на родной Остров Кинжальной раны в Ифаринском море. Ищите его там, если хотите научиться Торговле на уровне эксперта."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Flonah"
-msgstr "Флона"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -4713,18 +4409,10 @@ msgid "Forged Vouchers from the Merchants of Alvar"
 msgstr "Поддельные чеки Купцов Альвара"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Forsythia"
-msgstr "Форсития"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Found and ancient item or relic and don’t know what it does or what its for?  Ignorance, in this case, is not bliss. In fact, it could very well kill. With Grand Mastery of the Identify Item skill you can attempt to identify anything you have found including artifacts and relics.  A Master skill level of 10 and 6000 gold is all that is required to learn this skill."
 msgstr ""
 "Нашли древний предмет или реликвию и не знаете, что он делает и для чего нужен? Неведение в этом случае вовсе не благо. Более того, оно запросто может убить. Став Великим мастером в умении «Опознание вещей», вы сможете попытаться опознать все, что найдете, включая артефакты и реликвии. Для обучения нужны лишь звание Мастера с уровнем умения 10 и 6000 золотых."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Fralie"
-msgstr "Фрали"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Franco "
@@ -4741,10 +4429,6 @@ msgstr ""
 "Прежде чем вернуться в Измерение Огня, я соберусь с другими повелителями. Вместе мы все исправим. Но берегитесь! Наши действия расшатают кристальные врата. Немедленно отправляйтесь домой, иначе останетесь здесь навсегда. Расскажите Ксантору о том, что здесь произошло. Прощайте"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Freya"
-msgstr "Фрейа"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Fri %s AM"
 msgstr "Пт %s AM"
 
@@ -4759,10 +4443,6 @@ msgstr "Пятница %s AM"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Friday %sPM"
 msgstr "Пятница %s PM"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Gaivan"
-msgstr "Гайван"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -4793,10 +4473,6 @@ msgstr ""
 "Красный цвет — ваша Каменоломня, она производит Кирпичи; синий — ваш генератор Магии, он производит Самоцветы; зеленый — ваш Зверинец, он производит Зверей. \n"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ganah"
-msgstr "Гана"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Garret Mistspring, Master of Learning, instructs all students of necromancy in the art of Learning.  For this the Necromancers' Guild rewards him well.  His home is in the hamlet of Twilight at the base of the Shadowspire."
 msgstr ""
@@ -4805,18 +4481,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Gary "
 msgstr "Гэри "
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Gelsominia"
-msgstr "Джелсоминия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Gemah"
-msgstr "Гема"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Geme"
-msgstr "Джем"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "George Almond "
@@ -4837,24 +4501,12 @@ msgstr ""
 "Гилад Кузнец Снов, Великий мастер Магии Разума, присоединился ко многим другим Великим мастерам магии в краю Шепчущего Леса. Здесь они вместе с Храмом Солнца совершенствуют свое общее мастерство и знания. Гилад может обучить вас Магии Разума до уровня Великого мастера."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Gillian"
-msgstr "Джиллиан"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Gizmo Bertram "
 msgstr "Джизмо Бертрам "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Glow intensity"
 msgstr "Сила свечения"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Glynis"
-msgstr "Глайнис"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Gobra"
-msgstr "Гобра"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "God"
@@ -5055,10 +4707,6 @@ msgid "Gus Smedstad "
 msgstr "Гус Смедстат "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Gwenda"
-msgstr "Гвенда"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "HD icons, textures, terrain, sky, grass and wide loading screens."
 msgstr "HD-иконки, текстуры, рельеф, небо, трава и широкие экраны загрузки."
 
@@ -5131,10 +4779,6 @@ msgstr ""
 "Кризис миновал, и остальные члены совета разъехались по домам. Хоть их здесь и нет, между нами царит добрая воля. Начало новой эпохи мира? Посмотрим. Но время процветания уж точно настало! Наши караваны уже снова в пути."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Haleyther"
-msgstr "Хэлите"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Half damage from all missile attacks."
 msgstr "Урон от всех стрел и снарядов уменьшается вдвое."
 
@@ -5155,20 +4799,8 @@ msgstr ""
 "Во святая святых могут войти лишь те, кто доказал свою чистоту. "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Hana"
-msgstr "Хана"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Hannah"
-msgstr "Ханна"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Hans "
 msgstr "Ханс"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Hara"
-msgstr "Хара"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -5288,14 +4920,6 @@ msgid "Hearlds Boots"
 msgstr "Сапоги Герольда"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Heathet"
-msgstr "Хифет"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Heladia"
-msgstr "Эладия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Helga Steeleye, lives among the necromancers of Shadowspire in the village of Twilight.  The Necromancers' Guild is thankful for her Master level instructions in the skill of Perception."
 msgstr ""
@@ -5364,18 +4988,10 @@ msgid ""
 msgstr "Привет. Меня зовут %01."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Hibernia"
-msgstr "Иберния"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Higher detail makes scenery reflections sharper and costs more rendering time."
 msgstr ""
 "Более высокая детализация делает отражения четче, но дольше отрисовывается."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Hildereth"
-msgstr "Гильдерет"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Hit Points : "
@@ -5472,10 +5088,6 @@ msgid ""
 "How finely torches, spells and other lights are sorted across the view; Low is lighter on phones."
 msgstr ""
 "Точность света факелов, заклинаний и других источников; «Низкое» легче для телефонов."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Hued"
-msgstr "Хуэд"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -5866,10 +5478,6 @@ msgid "Identified %s."
 msgstr "Опознано: %s."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Idona"
-msgstr "Идона"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "If the pirates make it through our warriors we are certainly doomed!  "
 msgstr "Если пираты прорвутся через наших воинов, нам точно конец!"
@@ -5905,10 +5513,6 @@ msgid ""
 "If you find a great piece of equipment for a low price, by all means buy it.  You'll be able to sell it later for a profit, and maybe even get some use out of it until then.  "
 msgstr ""
 "Если найдете отличное снаряжение по низкой цене, обязательно покупайте. Позже вы сможете выгодно его продать, а до тех пор, может, и сами им попользуетесь."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Imelda"
-msgstr "Имельда"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Imported %d saves."
@@ -6061,10 +5665,6 @@ msgid "Inna Cherneykina "
 msgstr "Инна Чернейкина "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Inocencia"
-msgstr "Инокентия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Input style"
 msgstr "Способ управления"
 
@@ -6075,26 +5675,6 @@ msgstr "Установленные моды"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Interface language"
 msgstr "Язык интерфейса"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Irelerie"
-msgstr "Айрелери"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Irewa"
-msgstr "Ирева"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Isadora"
-msgstr "Исадора"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Isaeli"
-msgstr "Исаэли"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Isafe"
-msgstr "Исаф"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -6153,20 +5733,8 @@ msgid "Items taken: %d. Remaining: %d"
 msgstr "Забрано предметов: %d. Осталось: %d"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ivy"
-msgstr "Айви"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Jack Osorno"
 msgstr "Джек Озорно"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Jacobina"
-msgstr "Якобина"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Jacquline"
-msgstr "Жаквилин"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Jadam - Automatic"
@@ -6199,10 +5767,6 @@ msgid ""
 "Jadame starts on Dagger Wound. Help the caravan, reach Ravenshore, and hold the alliance together."
 msgstr ""
 "Путь по Джадаму начинается на Островах Кинжальной Раны. Помогите каравану, доберитесь до Воронова Берега и сохраните союз."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Jaerin"
-msgstr "Джерин"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "James "
@@ -6243,10 +5807,6 @@ msgstr ""
 "Джаспер Стиллкойф, великий мастер использования оружия, — один из предводителей Совета регнанских пиратов. Он учит всех пиратов обращению с оружием. Если у вас хватит храбрости отправиться на Регну — и пережить его уроки, — вы тоже станете великими мастерами этого умения."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Javane"
-msgstr "Джавейн"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Jeff Bigman "
 msgstr "Джефф Бигмен "
 
@@ -6255,24 +5815,12 @@ msgid "Jeff Sorenson"
 msgstr "Джефф Соренсон"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Jeisa"
-msgstr "Джейса"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Jennilee"
-msgstr "Дженнили"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Jeremy "
 msgstr "Джереми"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Jermaine "
 msgstr "Жермен"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Jeuna"
-msgstr "Джуна"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Jobber "
@@ -6303,22 +5851,6 @@ msgid "Join guild for %d gold"
 msgstr "Вступить в гильдию за %d з.м."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Joren"
-msgstr "Йорен"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Jotha"
-msgstr "Йота"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Judan"
-msgstr "Йудан"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Juevan"
-msgstr "Джеван"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Jul %d, %d"
 msgstr "%d июля %d"
 
@@ -6331,38 +5863,14 @@ msgid "Jun %d, %d"
 msgstr "%d июня %d"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Juphi"
-msgstr "Джуфи"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Jurt "
 msgstr "Юрт"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kade"
-msgstr "Каде"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kaitlin"
-msgstr "Кэйтлин"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kariad"
-msgstr "Кариад"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kariti"
-msgstr "Карити"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Karla Nirses, the Grand Master of the Dagger trains all Regnan Pirates in the uses of the Dagger.  She dwells with them on the Island of Regna as they pay her well."
 msgstr ""
 "Карла Нирсес, великий мастер боя кинжалом, обучает всех регнанских пиратов владению кинжалом. Она живет вместе с ними на Острове Регна, ведь платят ей щедро."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kassandra"
-msgstr "Кассандра"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Kate Hedstrom"
@@ -6373,22 +5881,10 @@ msgid "Katrilim "
 msgstr "Катрилим"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kayley"
-msgstr "Кейли"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kearia"
-msgstr "Кеария"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Keep distant ground textures sharper. Uses anisotropic terrain filtering."
 msgstr ""
 "Дальние текстуры земли остаются четкими. Использует анизотропную фильтрацию."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kegar"
-msgstr "Кегар"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -6401,26 +5897,6 @@ msgid ""
 "Kenneth Otterton, holds the title of Crusader, and serves under the knight Charles Quixote in Garrote Gorge.  Rumor has it that he wrestled a Dragon to the ground single-handedly.  Of course, other knights had to assist in the kill.  Kenneth also holds the title, Master Instructor of Body Building."
 msgstr ""
 "Кеннет Оттертон носит звание Крестоносца и служит под началом рыцаря Карла Кихота в Ущелье Удавки. Поговаривают, будто он в одиночку повалил дракона на землю. Добить его, конечно, помогали другие рыцари. Кроме того, Кеннет носит звание наставника мастеров атлетики."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kesel"
-msgstr "Кесель"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kezia"
-msgstr "Кезия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kieri"
-msgstr "Кьери"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kiir"
-msgstr "Киир"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kile"
-msgstr "Килэ"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Kim Dang"
@@ -6487,18 +5963,6 @@ msgstr ""
 "Корбу? Он был величайшим из нашего рода, и все же его всегда что-то тревожило. Кое-кто из нас еще помнит времена до его ухода. Мне он всегда казался смятенным."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kosto"
-msgstr "Косто"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Krira"
-msgstr "Крира"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Kynthia"
-msgstr "Кинтия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Kyra Sparkmen, Expert teacher of the Identify Item skill, lives in the city of Alvar.  "
 msgstr ""
@@ -6511,18 +5975,10 @@ msgstr ""
 "Уж поверьте, во всем Энроте не сыскать хозяйки тяжелее, чем леди Флисс! Скряга, и сердце у нее каменное!"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Lainey"
-msgstr "Лейни"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Lair of the Feathered Serpent?  That could possibly refer to the poisonous couatl, but they have not been seen for centuries."
 msgstr ""
 "Логово Пернатого Змея? Возможно, имеются в виду ядовитые коатли, но их не видели уже много веков."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Lakeshia"
-msgstr "Лейктия"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -6547,20 +6003,8 @@ msgstr ""
 "Если вы вернете мне яйцо, я смогу уничтожить Кихота. Сделайте это для меня, и я вступлю в ваш союз."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Latanya"
-msgstr "Латания"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Laueli"
-msgstr "Лоэли"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Launcher Text"
 msgstr "Текст, выдаваемый программой запуска"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Lauuna"
-msgstr "Лойуна"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Lawrence "
@@ -6627,28 +6071,12 @@ msgid "Leonid Starkov "
 msgstr "Леонид Старков "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Leriedan"
-msgstr "Леридан"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Level: %d"
 msgstr "Уровень: %d"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Lewe"
-msgstr "Леве"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Lex Lang"
 msgstr "Лекс Ланг"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Liabra"
-msgstr "Лиабра"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Liana"
-msgstr "Лиана"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -6667,10 +6095,6 @@ msgid ""
 "Like to keep your enemy beyond arm's reach do you?  The bow is the best way to slay your enemy before he can harm you.  With my teachings you'll reach Expert status and be able to fire your bow more quickly, thus eliminating your enemy at range.  I will teach you if your skill level with the bow is 4 and you pay the price of 2000 gold."
 msgstr ""
 "Любите держать врага подальше от себя, а? Лук — лучший способ сразить врага прежде, чем он успеет вам навредить. С моими уроками вы станете специалистом и сможете стрелять быстрее, уничтожая врага издалека. Я обучу вас, если ваше умение стрельбы из лука достигло 4-го уровня и вы заплатите 2000 золотых."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Lilith"
-msgstr "Лилит"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Lizardmen Warriors"
@@ -6713,14 +6137,6 @@ msgstr ""
 "Лорд Стромгард, без сомнения, величайший стрелок из лука во всей стране. Он всегда участвует в крупных состязаниях, и на моей памяти он ни разу не проигрывал."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Lorelie"
-msgstr "Лорели"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Loric"
-msgstr "Лорик"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Louis Henderson"
 msgstr "Луис Хендерсон"
 
@@ -6742,10 +6158,6 @@ msgstr ""
 "Гильдия Некромантов и Храм Солнца стоят на противоположных концах пути от Света к Тьме, и отношения между ними никогда не были особенно добрыми, но теперь они воюют открыто. Оскар Тайр, верховный жрец Храма, утверждает, что объявить войну гильдии, дабы очистить Джадам от скверны тьмы, его побудило священное видение.\n"
 "\n"
 "Обе стороны появились на нашем континенте сравнительно недавно. Гильдия обосновалась в Пике Теней, а Первый (и единственный) Храм Солнца Джадама находится в Шепчущем Лесу."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Lysandra"
-msgstr "Лисандра"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Lzardmen Warriors after Questbit 6"
@@ -6816,26 +6228,10 @@ msgid "MM9 skill trainer topic is no longer valid."
 msgstr "MM9: тема учителя умений больше не действительна."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Maaly"
-msgstr "Мали"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Made of a lightweight metal, this shield has a foundry stamp from the Kelebrim armory.  Though light, the material is very strong, and the metal is welded almost seamlessly.  "
 msgstr ""
 "На этом щите из легкого металла стоит клеймо оружейной мастерской Келебрима. Материал легок, но очень прочен, а металл сварен почти без швов."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Maggie"
-msgstr "Мэгги"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Maje"
-msgstr "Майе"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Mallcora"
-msgstr "Малькора"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Mana"
@@ -6868,14 +6264,6 @@ msgid "Mari Devon"
 msgstr "Мэри Девон"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Mariline"
-msgstr "Мэрилен"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Marinie"
-msgstr "Марини"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Martin "
 msgstr "Мартин"
 
@@ -6886,10 +6274,6 @@ msgstr "Мартон"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Mary Ellen Babson "
 msgstr "Мэри Эллен Бэбсон "
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Maryli"
-msgstr "Мэрили"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -7046,10 +6430,6 @@ msgid "Menus, labels and messages. Applies the next time the game starts."
 msgstr "Меню, надписи и сообщения. Действует со следующего запуска игры."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Mercedes"
-msgstr "Мерседес"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Merchants respond to a customer's skill in bargaining.  It's important to only use your best negotiator when you buy or sell anything with a  merchant. "
 msgstr ""
@@ -7078,20 +6458,12 @@ msgstr ""
 "Микель Смитсон носит титул Сильнейшего в Джадаме.  Кроме того, он Великий мастер атлетики.  Если хотите довести силу своего тела до совершенства, ищите его в деревне Ржавь в Железных Песках."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Mina"
-msgstr "Мина"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Mind Res"
 msgstr "Защита от магии Разума"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Minotaur Campaign Axe"
 msgstr "Секира минотавров"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Miraan"
-msgstr "Мираан"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -7102,10 +6474,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Modifier combinations are not supported. Choose a single key."
 msgstr "Сочетания с модификаторами не поддерживаются. Выберите одну клавишу."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Mods"
-msgstr "Моды"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Mon %s AM"
@@ -7146,10 +6514,6 @@ msgstr "Мышь %d"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Mouse & Controls"
 msgstr "Мышь и управление"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Moven"
-msgstr "Мовен"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Mscroll"
@@ -7292,10 +6656,6 @@ msgstr ""
 "«Тюрьма» подразумевает узника. Кого? «Внутри»? Внутри чего? И «яйцо». Какое яйцо? Птичье? А может, нечто похожее на яйцо?"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Mylix"
-msgstr "Майликс"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "NPC #%d"
 msgstr "Персонаж №%d"
 
@@ -7308,10 +6668,6 @@ msgid "Naga "
 msgstr "Нага "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Nahen"
-msgstr "Наэн"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Name: %s"
 msgstr "Имя: %s"
 
@@ -7320,20 +6676,12 @@ msgid "Nathan "
 msgstr "Натан"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Navin"
-msgstr "Навин"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Necromatic Ring"
 msgstr "Кольцо некроманта"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Necros in guild"
 msgstr "Некросы в гильдии"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Nedra"
-msgstr "Нидра"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Need %s more. "
@@ -7348,38 +6696,18 @@ msgstr ""
 "Я покупаю ящики тулареанской древесины и продаю ящики наконечников для стрел по лучшим ценам в округе.\n"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Nelix"
-msgstr "Неликс"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Nercros in guild"
 msgstr "Некросы в гильдии"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Nerys"
-msgstr "Нерис"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Nicco Wargon "
 msgstr "Никко Варгон"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Nichoisaiah"
-msgstr "Нихозайа"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Nicks and scratches on this nasty blade show that it has seen plenty of action.  "
 msgstr ""
 "Зазубрины и царапины на этом скверном клинке говорят о том, что он немало повидал в боях."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Nicoire"
-msgstr "Никойр"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Nicosi"
-msgstr "Никози"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -7390,14 +6718,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Nikolay Chigirev "
 msgstr "Николай Чигирев "
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Nilsine"
-msgstr "Нильсин"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Niqueale"
-msgstr "Никеаль"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "No MM6 Items"
@@ -7440,10 +6760,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Nooo!  What…where am I? You rescued me?  My thanks!!"
 msgstr "Нееет!  Что… где я? Вы меня спасли?  Благодарю!!"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Norene"
-msgstr "Норен"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Normal: %s"
@@ -7514,18 +6830,6 @@ msgstr "Сила затенения"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Oct %d, %d"
 msgstr "%d окт. %d"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Odelia"
-msgstr "Оделия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Odethe"
-msgstr "Одеф"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Odeva"
-msgstr "Одева"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -7643,10 +6947,6 @@ msgid "Ooops text"
 msgstr "Упс!"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ophira"
-msgstr "Офира"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Ordinarily I sell things like this %s for %d gold. But you drive a hard bargain-- I'll sell it to you for %d."
 msgstr ""
@@ -7673,24 +6973,8 @@ msgstr ""
 "В последние несколько недель приходят вести о том, что бандиты и огры грабят путников на всех больших дорогах Джадама. Времена, похоже, становятся все хуже. Из-за регнанских пиратов и этих бандитов путешествовать, похоже, небезопасно, каким путем ни отправься."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Pacifica"
-msgstr "Пасифика"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Pago"
-msgstr "Паго"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Paige "
 msgstr "Пейдж"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Pandora"
-msgstr "Пандора"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Parthenia"
-msgstr "Партения"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -7705,10 +6989,6 @@ msgstr "Пол Форест "
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Paul Romero"
 msgstr "Пол Ромеро"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Payne"
-msgstr "Пэйн"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -7761,10 +7041,6 @@ msgid "Peasants on smaller islands before teleporters are fixed"
 msgstr "Крестьяне на малых островах до починки телепортов"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Perfecta"
-msgstr "Перфекта"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Perhaps if you could locate our previous homeland, and check to see if the Curse of the Stone still exists.  If it does perhaps there is a way to remove it.  Any Troll in your party who completes this task would be promoted to War Troll of our Clan. Many honors are bestowed with this title, and you would be forever known to us as a legendary hero.\n"
 "\n"
@@ -7811,10 +7087,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Peter "
 msgstr "Петр"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Pherebe"
-msgstr "Феребе"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Pick (%s)"
@@ -8000,24 +7272,12 @@ msgid "Quick spell set to %s"
 msgstr "Быстрое заклинание: %s"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Quirina"
-msgstr "Квирина"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "RULESET"
 msgstr "ПРАВИЛА"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Race"
 msgstr "Раса"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Rahu"
-msgstr "Раху"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Raign"
-msgstr "Рейн"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -8031,16 +7291,8 @@ msgstr ""
 "Воскрешает умершего персонажа, если заклинание наложено вовремя. Чем выше навык и ранг в Магии Духа, тем дольше персонаж может пробыть мертвым, прежде чем наступит «точка невозврата». После этого, если не считать Божественного Вмешательства, вернуть персонажа к жизни можно только в храме. Воскрешенный этим заклинанием персонаж остается в состоянии слабости."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Rama"
-msgstr "Рама"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Random "
 msgstr "Рандом"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ratha"
-msgstr "Рафа"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -8083,10 +7335,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Redrawn x4 portraits of the 28 characters. Candidate set."
 msgstr "Перерисованные портреты 28 персонажей в x4. Набор кандидатов."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Redrea"
-msgstr "Редреа"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Reduce screen tearing by syncing frames to the display."
@@ -8213,14 +7461,6 @@ msgid "Rexella "
 msgstr "Рекселла"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Riakari"
-msgstr "Райкари"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Riara"
-msgstr "Райара"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Rich Holmes"
 msgstr "Рич Холмс"
 
@@ -8237,20 +7477,8 @@ msgid "Rick Stone"
 msgstr "Рик Стоун"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Rierina"
-msgstr "Рийрина"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Rija"
-msgstr "Рийа"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Riki Corredera "
 msgstr "Рики Корредера"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Rilix"
-msgstr "Риликс"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Robert "
@@ -8271,14 +7499,6 @@ msgstr "Бродяга"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Rogues' %s"
 msgstr "%s (Наемника)"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ronimira"
-msgstr "Ронимира"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Rore"
-msgstr "Рорэ"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Rosanne Banez"
@@ -8303,10 +7523,6 @@ msgid "Ruben J. Carbonell"
 msgstr "Рубен Дж. Карбонелл"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Rulilian"
-msgstr "Рулильян"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Rumor has it that the main Shadow Guild guildhall is located very close to Castle Stone.  "
 msgstr ""
@@ -8323,10 +7539,6 @@ msgstr "Русский язык"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Russian interface, dialogue, fonts, voice-over and button captions."
 msgstr "Русский интерфейс, диалоги, шрифты, озвучка и надписи на кнопках."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ruthina"
-msgstr "Руфина"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "SP: %d"
@@ -8355,20 +7567,8 @@ msgid "Sable "
 msgstr "Сейбл"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Saemi"
-msgstr "Зэми"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Salamander "
 msgstr "Саламандра "
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Sammantha"
-msgstr "Самманта"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Sanina"
-msgstr "Санина"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Sat %s AM"
@@ -8385,14 +7585,6 @@ msgstr "Суббота %s AM"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Saturday %sPM"
 msgstr "Суббота %s PM"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Savale"
-msgstr "Савалэ"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Savasarah"
-msgstr "Савасара"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Save"
@@ -8415,10 +7607,6 @@ msgid "Scale monsters with the party. Apply when entering an area."
 msgstr "Монстры растут вместе с отрядом. Применяется при входе в область."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Scarlet"
-msgstr "Скарлет"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Scattered around the land are the Challenges.  If your ability is great enough, and you best the Challenge, you will be award skill points to do with as you wish!"
 msgstr ""
@@ -8435,10 +7623,6 @@ msgstr "Скотт Ландж"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Secondary Display Driver"
 msgstr "Вторичный драйвер дисплея"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Selby"
-msgstr "Сельби"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Selected: %s"
@@ -8513,10 +7697,6 @@ msgid ""
 "Sheldon Nightwood lives in the city of Twilight, beneath the Necromancers' Guild on the Shadowspire.  She can teach you Mastery of the Shield."
 msgstr ""
 "Шелдон Найтвуд живет в городе Сумрак, под Гильдией Некромантов на Пике Теней. Она может обучить вас владению щитом на уровне мастера."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Shene"
-msgstr "Шене"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Sherman "
@@ -8610,20 +7790,8 @@ msgstr ""
 "Показывать у цели, недавних противников или видимых врагов поблизости."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Siealy"
-msgstr "Сьеали"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Sieemi"
-msgstr "Сиеми"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Signal "
 msgstr "Сигнал"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Sija"
-msgstr "Сийа"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -8791,10 +7959,6 @@ msgstr ""
 "И это действительно безумие! Ведь гибель Энрота вызовет сильнейшее нарушение равновесия между измерениями, от которого непременно пострадают и их собственные миры. Не исключено, что в этом катаклизме погибнут и они сами. Как минимум, они рискуют изменить саму природу своих измерений. И я не представляю, как такая перемена может пойти им на пользу!"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Sophia"
-msgstr "София"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Sorry, I can't identify a %s because I'm a %s."
 msgstr "Извините, я не могу опознать %s, ведь я %s."
 
@@ -8889,14 +8053,6 @@ msgid "Steve Wasaf"
 msgstr "Стив Васаф"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Stogan"
-msgstr "Стоган"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Stoken"
-msgstr "Стокен"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Stole %s."
 msgstr "Украдено: %s."
 
@@ -8909,14 +8065,6 @@ msgid ""
 "Students of the realm of Elemental magic, Sorcerers concentrate on offensive and utilitarian magic.  Sorcerers are downright rotten fighters barely able to learn to use the dagger, the staff, and the bow effectively.  They are allowed to use only leather armor, cannot use shield, and have the lowest hit points of all the classes.  With that aside, Sorcerers can wield mighty offensive spells and have access to the Mirrored Path of the Light and the Dark, from which come the best spells in the lands.  "
 msgstr ""
 "Волшебники изучают стихийную магию и сосредоточены на боевых и прикладных заклинаниях. Бойцы из волшебников прескверные: им едва удается научиться толком владеть кинжалом, посохом и луком. Им дозволено носить только кожаные доспехи, щитом они пользоваться не могут, а очков здоровья у них меньше, чем у всех прочих классов. Зато волшебники владеют мощными боевыми заклинаниями, и им открыт Зеркальный путь Света и Тьмы, на котором постигаются лучшие заклинания этих земель."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Suju"
-msgstr "Зуху"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Sumanu"
-msgstr "Сумани"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Sun %s AM"
@@ -8945,40 +8093,12 @@ msgid "Swift %s"
 msgstr "%s (Скорости)"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Syfe"
-msgstr "Сайфе"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Syke"
-msgstr "Зике"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Sylvester "
 msgstr "Сильвестр "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Tabitha"
-msgstr "Табита"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Tadal"
-msgstr "Тадал"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Tajos"
-msgstr "Тайос"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Tamsen Mitchell"
 msgstr "Тэмсен Митчелл"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Tanat"
-msgstr "Танат"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Tanisha"
-msgstr "Таниша"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Tanning is a disgusting job.  That's why I trap instead of tan.  "
@@ -8993,14 +8113,6 @@ msgid ""
 "Taren Temper, fled Erathia to make a new life for himself among those who know nothing of the Temper history.  He teaches Expert skills in Fire Magic from his home in Ravenshore."
 msgstr ""
 "Тарен Темпер бежал из Эрафии, чтобы начать новую жизнь среди тех, кто ничего не знает об истории рода Темперов. У себя дома в Вороновом Береге он обучает Магии Огня на уровне Специалиста."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Tayfra"
-msgstr "Тайфра"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Tayrod"
-msgstr "Тайрод"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Teliana "
@@ -9027,14 +8139,6 @@ msgid ""
 "Tessa Maker, Expert in Monster Identification, seeks to improve her skills by cataloging the different Dragons of Garrote Gorge.  She is currently in the service of the knight, Charles Quixote."
 msgstr ""
 "Тесса Мейкер, специалист по опознанию монстров, оттачивает свое мастерство, составляя перечень всех драконов Ущелья Удавки. Сейчас она состоит на службе у рыцаря Карла Кихота."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Thaaly"
-msgstr "Таали"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Thade"
-msgstr "Тадэ"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Thadin "
@@ -9950,10 +9054,6 @@ msgstr ""
 "Хотя воздух довольно теплый, эта ледяная капсула не тает. Вокруг нее кружит стихийная сила магии Воды, сохраняя в ней зимний холод."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Thrax"
-msgstr "Тракс"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Thrown"
 msgstr "Метание"
 
@@ -10008,10 +9108,6 @@ msgid ""
 "Tired of the simple potions mixtures?  Want to make something new and potent?  Want to create compound potions?  This knowledge of Expert Alchemy can be yours if you demonstrate a skill level of 4 and pay 500 gold."
 msgstr ""
 "Надоели простые зелья? Хотите сварить что-нибудь новое и сильнодействующее? Хотите создавать составные зелья? Знания специалиста по алхимии станут вашими, если вы покажете уровень умения не ниже 4 и заплатите 500 золотых."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Tivian"
-msgstr "Тивиан"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -10153,14 +9249,6 @@ msgid "Train to level %d for %d gold [disabled]"
 msgstr "Тренироваться до уровня %d за %d з.м. [недоступно]"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Triian"
-msgstr "Триийан"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Trimark"
-msgstr "Тримарк"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Triton "
 msgstr "Тритон "
 
@@ -10207,14 +9295,6 @@ msgstr ""
 "Ульбрихт Пэдертон в одиночку остановил Вторую пиратскую войну. Когда пираты начали высаживаться, он бросился на побережье защищать Воронов Берег. Он подчинил себе само море и отбросил регнанский флот обратно в океан. Увы, это усилие полностью лишило его способности пользоваться магией. Тем не менее он по-прежнему обучает Магии Воды на уровне специалиста. Он и поныне живет в Вороновом Береге."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ulminia"
-msgstr "Ульминия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ultima"
-msgstr "Ультима"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Unable to delete this save: %s"
 msgstr "Не удалось удалить сохранение: %s"
 
@@ -10225,10 +9305,6 @@ msgstr "Не удается получить описание этого уст�
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Unable to write settings file"
 msgstr "Не удалось записать файл настроек"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Uname"
-msgstr "Унаме"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Unarmed skill"
@@ -10273,10 +9349,6 @@ msgid "Up"
 msgstr "Вверх"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Ursula"
-msgstr "Урсула"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Use running movement by default."
 msgstr "По умолчанию передвигаться бегом."
 
@@ -10310,20 +9382,12 @@ msgid "Vadim Grigoriev "
 msgstr "Вадим Григорьев "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Valentia"
-msgstr "Валентия"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Value: %d"
 msgstr "Цена: %d"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Vampiric %s"
 msgstr "%s (Вампира)"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Vaune"
-msgstr "Воун"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -10340,10 +9404,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Verish "
 msgstr "Вериш "
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Veron"
-msgstr "Верон"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -10380,18 +9440,6 @@ msgstr ""
 "Ну что, в путь?"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Viaas"
-msgstr "Вийас"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Viain"
-msgstr "Вайин"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Viarene"
-msgstr "Виарене"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Video Options"
 msgstr "Настройки графики"
 
@@ -10402,10 +9450,6 @@ msgstr "Голос"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Voice %d - %s"
 msgstr "Голос %d — %s"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Volg"
-msgstr "Вольга"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Volume 0–9 · Zero mutes a channel"
@@ -10438,16 +9482,8 @@ msgstr ""
 "Никакого больше злого чародейства... С этим покончено, можете на меня положиться, %10 %02.\n"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Waler"
-msgstr "Уэлер"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Walter "
 msgstr "Вальтер"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Waluke"
-msgstr "Валюк"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -10460,10 +9496,6 @@ msgid ""
 "Wands, scrolls, rings and potions can be important items, and not knowing what they are is just foolishness.  With Mastery of the Identify Items skill you can attempt to identify weapons, armor, and other miscellaneous items.  For a small fee of 2500 gold and demonstration of an Expert Skill level of 7, I can teach you Mastery of the Identify Items skill."
 msgstr ""
 "Жезлы, свитки, кольца и зелья могут оказаться очень важными вещами, и не знать, что они собой представляют, — просто глупость. Овладев умением Опознание вещей на уровне мастера, вы сможете пытаться опознавать оружие, доспехи и прочие предметы. За скромную плату в 2500 золотых я научу вас Опознанию вещей на уровне мастера, если вы покажете, что вы специалист с уровнем умения не ниже 7."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Wanic"
-msgstr "Уаник"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -10500,10 +9532,6 @@ msgid ""
 "Water walking– my specialty– permits you to walk across most bodies of water as though you were on dry land.  You have to be careful, though, or the spell will run out while you're still over the water.  "
 msgstr ""
 "Хождение по Воде — мой конек — позволяет ходить по большинству водоемов, словно по суше. Только будьте осторожны, иначе действие заклинания закончится, пока вы еще над водой."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Wayne"
-msgstr "Уейн"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -10622,10 +9650,6 @@ msgid "Wednesday %sPM"
 msgstr "Среда %s PM"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Wela"
-msgstr "Вела"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Welcome aboard!  May you have smooth, swift seas!"
 msgstr "Добро пожаловать на борт! Спокойного моря и быстрого плавания!"
 
@@ -10694,10 +9718,6 @@ msgid ""
 "Wererats!  They are the worst of scum!  The pick through our trash at night!  Always scurrying around in the dark!  Never seen when the sun is up.  Gives one the shivers it does!"
 msgstr ""
 "Крысолаки! Хуже отребья не сыщешь! По ночам роются в нашем мусоре! Вечно шныряют в темноте! При свете солнца их никогда не видно. От них прямо мурашки по коже!"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Weslia"
-msgstr "Веслия"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 # address made plural (Claude)
@@ -10844,10 +9864,6 @@ msgstr ""
 "[Глаза лича на миг вспыхивают адским красным огнем] "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Wilam"
-msgstr "Вилам"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Wilfred "
 msgstr "Уилфред "
 
@@ -10860,10 +9876,6 @@ msgid ""
 "William Sampson, Master of Regeneration, lives in the peace of the Murmurwoods.  He uses the libraries of the Temple of the Sun to further his knowledge of Trollish history."
 msgstr ""
 "Вильям Сэмпсон, мастер регенерации, живет в тиши Шепчущего Леса. Он пользуется библиотеками Храма Солнца, чтобы глубже изучить историю троллей."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Winona"
-msgstr "Винона"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Winston "
@@ -11118,10 +10130,6 @@ msgid "Wurm Spitter"
 msgstr "Жало Змия"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Wysandra"
-msgstr "Визандра"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Wyvern "
 msgstr "Виверна "
 
@@ -11132,20 +10140,8 @@ msgstr ""
 "Виверны — одни из самых опасных созданий, что бродят по материку Джадам. Древняя виверна способна одним ударом убить даже самого могучего искателя приключений. Говорят, рог древней виверны обладает множеством целебных и магических свойств. Немало людей хорошо платит за толченый рог виверны."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Xafra"
-msgstr "Ксавра"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Xasi"
-msgstr "Ксази"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Xuan "
 msgstr "Ксуан "
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Xylia"
-msgstr "Ксилия"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -11220,10 +10216,6 @@ msgstr ""
 "Вот вам головоломка: я, принесший катастрофу, знаю, как ее прекратить. Более того, я признаю, что раз в вашем мире больше нет Криганов, уничтожать его незачем. Но как слуга своих хозяев я вынужден позволить катастрофе продолжаться и не открывать вам своих знаний.\n"
 "\n"
 "И все же я задам вам несколько вопросов. Быть может, в ответах найдется что-то и для вас?"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Yessica"
-msgstr "Йессика"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "You already know one or more skills in %s"
@@ -11838,38 +10830,10 @@ msgstr ""
 "Приходите туда, когда сможете. Моя месть ждала больше года. Подождет еще несколько недель. Пожелайте мне удачи!"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Yvedsey"
-msgstr "Явдсей"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Yveral"
-msgstr "Яверал"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Yvoire"
-msgstr "Явойр"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Yvomine"
-msgstr "Явомин"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Yvovia"
-msgstr "Явойа"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Zaje"
-msgstr "Зее"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Zanthora moved here from the Shadowspire to continue experiments she began at the Necromancers' Guild.  She desired to create the ultimate horror, the Skeletal Dragon.  Her fellow Necromancers feared the end result. If the created Dragons where ever to escape Zanthora’s control, there would be no stopping them."
 msgstr ""
 "Зантора перебралась сюда из Пика Теней, чтобы продолжить опыты, начатые в Гильдии Некромантов.  Она хотела создать величайший ужас — Дракона-скелета.  Ее собратья-некроманты страшились того, что из этого выйдет. Если бы созданные драконы когда-нибудь вырвались из-под власти Занторы, остановить их было бы невозможно."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Zoele"
-msgstr "Зоэль"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "_Additional Music:"

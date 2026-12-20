@@ -6665,6 +6665,11 @@ msgstr "Sierżant klanu"
 msgid "Skeleton Master"
 msgstr "Szkielet mistrz"
 
+# machine translation (Codex), review
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:134
+msgid "Shadow"
+msgstr "Cień"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:135
 msgid "Apparition"

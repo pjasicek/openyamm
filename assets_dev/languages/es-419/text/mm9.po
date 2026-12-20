@@ -6572,6 +6572,11 @@ msgstr "Sargento del Clan"
 msgid "Skeleton Master"
 msgstr "Maestro Esqueleto"
 
+# machine translation (Codex), review
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:134
+msgid "Shadow"
+msgstr "Sombra"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:135
 msgid "Apparition"

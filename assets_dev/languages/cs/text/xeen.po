@@ -28324,11 +28324,6 @@ msgid ""
 msgstr "Dobrý den, dobrodruzi, chtěli byste, aby vás můj grifon vzal dovnitř?"
 
 # machine translation (Codex), review
-#: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:221
-msgid "Stay here"
-msgstr "Zůstat tady"
-
-# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:228 assets_dev/worlds/xeen/events/maps/xeen_d4.lua:231 assets_dev/worlds/xeen/events/maps/xeen_d4.lua:233
 #: assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:341 assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:343
 msgid "Woodpile"

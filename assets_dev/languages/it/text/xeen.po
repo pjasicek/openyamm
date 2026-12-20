@@ -2362,7 +2362,7 @@ msgstr ""
 msgid ""
 "Kai Wu's Silent Armor. Woven from silk and carefully treated leather according to the ancient traditions of Kai Wu's monastery, this magnificent armor was fashioned for martial artists who valued precision over brute strength. Its golden lotus embroidery symbolizes the harmony between discipline, agility, and inner peace. The enchantments woven into its fabric allow the wearer to move with extraordinary speed and grace, making even the most demanding martial techniques appear effortless. According to the masters of the monastery, true strength lies in knowing when not to strike, a lesson frequently forgotten by adventurers. (Effects: +30 Speed, +25 Accuracy, +5 Dodging, +5 Disarm Traps, +5 Mace, immunity to paralysis)"
 msgstr ""
-"Armatura silenziosa di Kai Wu. Tessuta in seta e cuoio accuratamente trattato secondo le antiche tradizioni del monastero di Kai Wu, questa magnifica armatura fu realizzata per gli artisti marziali che apprezzavano la precisione più della forza bruta. I ricami a forma di loto dorato simboleggiano l'armonia tra disciplina, agilità e pace interiore. Gli incantamenti intessuti nella stoffa permettono a chi la indossa di muoversi con straordinaria velocità e grazia, facendo sembrare semplici anche le tecniche marziali più impegnative. Secondo i maestri del monastero, la vera forza sta nel sapere quando non colpire, una lezione che gli avventurieri dimenticano spesso. (Effetti: +30 Velocità, +25 Precisione, +5 Schivata, +5 Disinnesco trappole, +5 Mazza, immunità alla paralisi)"
+"Armatura silenziosa di Kai Wu. Tessuta in seta e cuoio accuratamente trattato secondo le antiche tradizioni del monastero di Kai Wu, questa magnifica armatura fu realizzata per i praticanti di arti marziali che apprezzavano la precisione più della forza bruta. I ricami a forma di loto dorato simboleggiano l'armonia tra disciplina, agilità e pace interiore. Gli incantamenti intessuti nella stoffa permettono a chi la indossa di muoversi con straordinaria velocità e grazia, facendo sembrare semplici anche le tecniche marziali più impegnative. Secondo i maestri del monastero, la vera forza sta nel sapere quando non colpire, una lezione che gli avventurieri dimenticano spesso. (Effetti: +30 Velocità, +25 Precisione, +5 Schivata, +5 Disinnesco trappole, +5 Mazza, immunità alla paralisi)"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:244
@@ -3122,19 +3122,19 @@ msgstr "Il fischietto dell'eremita Orothin, perduto nel torrente Pitchfork."
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:310
 msgid "Adamantine Paragon Plate"
-msgstr "Armatura a piastre del Paragone adamantino"
+msgstr "Armatura a piastre della Perfezione adamantina"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:310
 msgid ""
 "Crafted by Hector the Diamond Gemsmith, the Adamantine Paragon represents the pinnacle of Xeen's gemstone craftsmanship. Each diamond plate is cut and fitted with such extraordinary precision that the armor appears to have been carved from a single flawless crystal. Few warriors can afford such protection, and fewer still are willing to risk scratching it."
 msgstr ""
-"Realizzato da Hector, maestro orafo dei diamanti, il Paragone adamantino rappresenta l'apice dell'arte orafa di Xeen. Ogni piastra di diamante è tagliata e montata con una precisione così straordinaria che l'armatura sembra scolpita in un unico cristallo senza difetti. Pochi guerrieri possono permettersi una simile protezione, e ancora meno sono disposti a rischiare di graffiarla."
+"Realizzata da Hector, maestro orafo dei diamanti, la Perfezione adamantina rappresenta l'apice dell'arte orafa di Xeen. Ogni piastra di diamante è tagliata e montata con una precisione così straordinaria che l'armatura sembra scolpita in un unico cristallo senza difetti. Pochi guerrieri possono permettersi una simile protezione, e ancora meno sono disposti a rischiare di graffiarla."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:311
 msgid "Adamantine Paragon Helmet"
-msgstr "Elmo del Paragone adamantino"
+msgstr "Elmo della Perfezione adamantina"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:311
@@ -3146,7 +3146,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:312
 msgid "Adamantine Paragon Boots"
-msgstr "Stivali del Paragone adamantino"
+msgstr "Stivali della Perfezione adamantina"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:312
@@ -3172,7 +3172,7 @@ msgstr "Armatura a piastre Volcanin"
 msgid ""
 "This mysterious helmet features a seamless black faceplate surrounded by intricate channels of pulsating energy. Despite the apparent absence of eye openings, its wearer can see through the faceplate with remarkable clarity, a phenomenon that has thoroughly frustrated Xeen's most accomplished enchanters. Several have declared it impossible, even after wearing it themselves."
 msgstr ""
-"Questo misterioso elmo presenta una visiera nera priva di giunture, circondata da intricati canali di energia pulsante. Nonostante l'apparente assenza di aperture per gli occhi, chi lo indossa vede attraverso la visiera con straordinaria nitidezza, un fenomeno che ha profondamente frustrato i più abili incantatori di Xeen. Diversi di loro lo hanno dichiarato impossibile, anche dopo averlo indossato."
+"Questo misterioso elmo presenta una visiera nera priva di giunture, circondata da intricati canali di energia pulsante. Nonostante l'apparente assenza di aperture per gli occhi, chi lo indossa vede attraverso la visiera con straordinaria nitidezza, un fenomeno che ha dato del filo da torcere ai più abili incantatori di Xeen. Diversi di loro lo hanno dichiarato impossibile, anche dopo averlo indossato."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:314
@@ -3184,7 +3184,7 @@ msgstr "Elmo Volcanin"
 msgid ""
 "Constructed from an unknown glass-like material, these extraordinary boots contain intricate mechanisms that appear to respond to the movements of their wearer. The strange energy circulating through their structure has remained active for centuries without any apparent source of power. Scholars continue to debate their original purpose, while adventurers are generally satisfied that they have found a pair of boots that never needs resoling."
 msgstr ""
-"Costruiti con un materiale sconosciuto simile al vetro, questi straordinari stivali contengono meccanismi intricati che sembrano rispondere ai movimenti di chi li indossa. La strana energia che circola nella loro struttura è rimasta attiva per secoli senza alcuna fonte di alimentazione apparente. Gli studiosi continuano a discuterne lo scopo originario, mentre agli avventurieri basta in genere aver trovato un paio di stivali che non ha mai bisogno di essere risuolato."
+"Costruiti con un materiale sconosciuto simile al vetro, questi straordinari stivali contengono meccanismi intricati che sembrano rispondere ai movimenti di chi li indossa. La strana energia che circola nella loro struttura è rimasta attiva per secoli senza alcuna fonte di alimentazione apparente. Gli studiosi continuano a discuterne lo scopo originario, mentre agli avventurieri basta in genere aver trovato un paio di stivali da non dover mai risuolare."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:315
@@ -3745,7 +3745,7 @@ msgstr "Polverizzatore nanico"
 msgid ""
 "Forged by the master smiths of the Red Dwarf Mines, the Pulverizer was originally developed to break unusually stubborn mineral deposits. Its effectiveness against unusually stubborn monsters was discovered shortly thereafter. The golden anvil upon its handle is a traditional mark of dwarven craftsmanship."
 msgstr ""
-"Forgiato dai maestri fabbri delle Miniere del Nano Rosso, il Polverizzatore fu sviluppato in origine per spezzare depositi minerali insolitamente ostinati. La sua efficacia contro mostri insolitamente ostinati fu scoperta poco dopo. L'incudine dorata sull'impugnatura è un marchio tradizionale dell'artigianato nanico."
+"Forgiato dai maestri fabbri delle Miniere dei Nani Rossi, il Polverizzatore fu sviluppato in origine per spezzare depositi minerali insolitamente ostinati. La sua efficacia contro mostri insolitamente ostinati fu scoperta poco dopo. L'incudine dorata sull'impugnatura è un marchio tradizionale dell'artigianato nanico."
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:36
 msgid "Crystals from Asp. Falagar the Wizard wants them."
@@ -14210,7 +14210,7 @@ msgstr ""
 msgid ""
 "Thank the Gods! You've recovered the crystals. You are truly great adventurers. As a reward, take this: Galvanus, my experiment. The crystals in it turn a blow into spell points. My assistant tested it, until he resigned. Wear it; I have plenty of hammers."
 msgstr ""
-"Siano ringraziati gli dei! Avete recuperato i cristalli. Siete davvero grandi avventurieri. Come ricompensa, prendete questa: Galvanus, il mio esperimento. I cristalli al suo interno trasformano un colpo in punti magia. Il mio assistente l'ha collaudata, finché non si è licenziato. Indossatela; di martelli ne ho in abbondanza."
+"Grazie agli dèi! Avete recuperato i cristalli. Siete davvero grandi avventurieri. Come ricompensa, prendete questa: Galvanus, il mio esperimento. I cristalli al suo interno trasformano un colpo in punti magia. Il mio assistente l'ha collaudata, finché non si è licenziato. Indossatela; di martelli ne ho in abbondanza."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:628 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2079
 msgid ""
@@ -14888,7 +14888,7 @@ msgstr ""
 msgid ""
 "Correct. You are truly a Drawkcab! Those of you who walk the inner way walk it now as Masters. Backwards, naturally. Kai Wu's monastery sent this garb for whoever earned it: the Silent Lotus. Wear it the right way round; I did not, for a year."
 msgstr ""
-"Esatto. Siete davvero dei Drawkcab! Quelli di voi che percorrono la via interiore ora la percorrono da Maestri. Al contrario, naturalmente. Il monastero di Kai Wu ha mandato questa veste per chi se la fosse guadagnata: il Loto silente. Indossatela dal verso giusto; io per un anno non l'ho fatto."
+"Esatto. Siete veri Drawkcab! Chi tra voi segue la via interiore, da oggi la percorre da Maestro. All'indietro, naturalmente. Il monastero di Kai Wu ha mandato questa veste per chi se la fosse guadagnata: il Loto silente. Indossatela nel verso giusto; io per un anno non l'ho fatto."
 
 # Pacchetto 21 - dialoghi NPC
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:804 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2842
@@ -15123,7 +15123,7 @@ msgstr ""
 msgid ""
 "Five diamonds, ten gems. A piece of the Adamantine Paragon. Diamonds are forever. So was the wait. Here."
 msgstr ""
-"Cinque diamanti, dieci gemme. Un pezzo del Paragone adamantino. I diamanti sono per sempre. Anche l'attesa, a quanto pare. Ecco a voi."
+"Cinque diamanti, dieci gemme. Un pezzo della Perfezione adamantina. Un diamante è per sempre. Anche l'attesa, a quanto pare. Ecco a voi."
 
 # Pacchetto 21 - dialoghi NPC
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:869 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3059
@@ -16099,7 +16099,7 @@ msgstr ""
 msgid ""
 "Quiet down there. Truly quiet. Those of you who ride and fight as knights: kneel. ... Rise, Champions of the Darkside. The rest of you: the Queen's thanks, and mine. And take Dawnbringer from the armoury. The monks who made it meant it for the undead; the guard only ever used it to hold the cell door shut."
 msgstr ""
-"Silenzio laggiù. Silenzio vero. Quelli di voi che cavalcano e combattono da cavalieri: in ginocchio. ... Alzatevi, Campioni di Darkside. Voialtri: i ringraziamenti della regina, e i miei. E prendete Portatrice dell'alba dall'armeria. I monaci che l'hanno forgiata la destinavano ai non morti; la guardia l'ha sempre usata solo per tenere chiusa la porta della cella."
+"Laggiù regna il silenzio. Quello vero. Chi di voi cavalca e combatte da cavaliere, s'inginocchi. ... Alzatevi, Campioni di Darkside. A tutti gli altri, la gratitudine della Regina e la mia. E prendete la Portatrice dell'alba dall'armeria. I monaci che l'hanno forgiata la destinavano ai non morti; la guardia l'ha sempre usata solo per tenere chiusa la porta della cella."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1310 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3991
 msgid ""
@@ -24487,10 +24487,6 @@ msgid ""
 "Hello again, Adventurers. Would you like my griffin to fly you inside?"
 msgstr ""
 "Bentornati, avventurieri. Volete che il mio grifone vi porti all'interno in volo?"
-
-#: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:221
-msgid "Stay here"
-msgstr "Resta qui"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d4.lua:228 assets_dev/worlds/xeen/events/maps/xeen_d4.lua:231 assets_dev/worlds/xeen/events/maps/xeen_d4.lua:233
 #: assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:341 assets_dev/worlds/xeen/events/maps/xeen_xd13.lua:343

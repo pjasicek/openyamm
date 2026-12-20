@@ -6681,6 +6681,11 @@ msgstr "Kmenový četař"
 msgid "Skeleton Master"
 msgstr "Pán kostlivců"
 
+# machine translation (Codex), review
+#: assets_dev/worlds/mm9/data_tables/monster_data.txt:134
+msgid "Shadow"
+msgstr "Stín"
+
 # imported from the Czech MM9 (CD Projekt, 2002)
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:135
 msgid "Apparition"

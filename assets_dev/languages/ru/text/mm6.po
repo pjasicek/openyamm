@@ -75,10 +75,18 @@ msgstr "В"
 msgid "D"
 msgstr "Д"
 
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:187 assets_dev/worlds/mm6/events/maps/6d01.lua:196
+msgid "E"
+msgstr "E"
+
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:198 assets_dev/worlds/mm6/events/maps/6d01.lua:207
 msgid "F"
 msgstr "Ж"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:209 assets_dev/worlds/mm6/events/maps/6d01.lua:215
+msgid "G"
+msgstr "G"
 
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:217 assets_dev/worlds/mm6/events/maps/6d01.lua:226
@@ -99,6 +107,14 @@ msgstr "К"
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:261 assets_dev/worlds/mm6/events/maps/6d01.lua:269
 msgid "L"
 msgstr "Л"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:271 assets_dev/worlds/mm6/events/maps/6d01.lua:273
+msgid "M"
+msgstr "M"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:275 assets_dev/worlds/mm6/events/maps/6d01.lua:285
+msgid "N"
+msgstr "N"
 
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:287 assets_dev/worlds/mm6/events/maps/6d01.lua:295
