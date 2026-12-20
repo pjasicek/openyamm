@@ -26,6 +26,10 @@ discussion, audit, status and plan-only requests do not authorize image generati
 alone is read-only; an instruction to correct or ingest a supplied asset authorizes the relevant local work.
 On resume, continue the previously authorized production work; a prior audit-only request does not authorize repairs.
 
+Outside modder: `anim_library/` and the Meshy budgets and accounts below are the project's own, not in your checkout;
+take donor clips from MM9 and shipped models as [Monsters for a content mod](../../../devdocs/modding/MONSTERS.md)
+("Donor animations") describes, and spend only your own Meshy credits.
+
 ## Default production workflow (Codex and Claude)
 
 Read the applicable playbook fully before production; use its existing scripts and review tools after inspecting

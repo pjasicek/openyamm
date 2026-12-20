@@ -3,7 +3,9 @@
 set -euo pipefail
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 repo="$(cd -- "$here/../../.." && pwd)"
-blender=/snap/bin/blender
+# Blender: BLENDER=<path>, else `blender` on PATH (../../claude_shared/toolpath.sh).
+. "$here/../claude_shared/toolpath.sh"
+blender="$OY_BLENDER"
 "$blender" --background "$here/work/anim_v1.blend" --python "$here/scripts/export_glb.py" 2>&1 | grep EXPORTED
 python3 "$repo/tools/prepare_actor_glb.py" "$here/export/mm6_rat_lod0.glb" "$here/export/mm6_rat_runtime_lod0.glb"
 "$blender" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \

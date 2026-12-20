@@ -1,6 +1,6 @@
 """Facade row as mapped: name[u0:u1] pieces side by side, native (nearest 4x) above, masters below."""
 import sys, re, os
-sys.path.insert(0, '/home/pjasicek/github/OpenYAMM/level_generation/textures_x4')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import tex
 from PIL import Image
 W = os.environ.get('WORLD', 'mm8')

@@ -253,9 +253,107 @@ fixed it:
 - **Check LOD2 and LOD3 faces after every change to the head paint,** beside the version before. The seam repair washed out the far
   eyes although its step gates passed; LOD2 starts at 200 px body height, which is how the party first sees a creature.
 
+### Added by the MM7 elven woman with staff (`mm7_m322_astra/`, 2026-12-19)
+
+- **Keep skin detail when matching the head and body.** A nearly uniform base and 0.045 normal strength
+  hid the seams but made the elf look like clay. Compare the raw maps against the model at 1 m.
+  Keep local colour and relief where they align, fading them out at displaced edges such as straps.
+  Check both light directions. The mean jaw-to-neck difference stayed near one level out of 255
+  after restoring cheek colour, collarbones, skin detail and local highlights.
+- **Check an uneven face without lighting.** Compare a straight-on flat colour render with its reflection
+  and measure the paired landmarks on the mesh. Here the eye positions matched, but one brow was darker
+  by 23 levels out of 255. Filtering the difference between the two sides let us correct the broad shadow
+  while keeping each side's own skin detail. Check both profiles with the head tilted up as well. This
+  revealed a pointed fold under the hair that was hidden in the neutral pose.
+- **Preview a replacement with an extra mount.** For a model keeping its game path and skins, put the candidate in
+  `<scratch>/source/worlds/mm7/models/mm7_m322.glb`. Cook only that path with `tools/heavy.sh 8 python3 tools/cook_models.py`
+  and `--profile desktop --source <scratch>/source --output <scratch>/cooked --only worlds/mm7/models/mm7_m322.glb`.
+  Add `--extra-mount <scratch>/cooked` to an isolated run. The game uses the installed bindings with the candidate's
+  model and textures. This let us match the nine hair colours before installing anything.
+- **Bring back the archived sprites for comparison shots.** With `debug.actor_models=false`, MM7 peasants appeared
+  as red markers outdoors and were invisible indoors. Adding
+  `--extra-mount assets_legacy/sprites_mm7_monsters_20261021/assets_dev` to the sprite run restored the original
+  graphics at both MM6 test locations without changing the live asset tree.
+
+### Added by the MM7 elven man (`mm7_m332_astra/`, 2026-12-19)
+
+- Check the elbow from behind in Standing and measure the centres of consecutive skin loops against the animated
+  pivot. A sideways kink survived the collision tests. Centring the loops and spreading the bend across them
+  cut the worst arm edge stretch from 5.31× to 2.62× during the fall.
+- For a long ponytail keep the scalp and tie rigid on the head. Check the loose length against the upper back
+  during additive head turns, then against the floor through the landing. The last frame alone misses the
+  moment the hair first meets the floor.
+- **Check relief on skin patches.** Leather grain raised the average on the body atlas while the shoulder's
+  normal map was flat. Sampling by surface and position caught it. Check the game material flags too. A zero
+  `openyamm_specular` disabled every highlight on this elf. With `openyamm_specular_mask=true` and strength 1,
+  red controls local strength and green controls roughness. Leave the cloth matte. See `review/STAGE5_REPORT.md`.
+
+### Added by the MM7 peasant woman in a laced dress (`mm7_m342_astra/`, 2026-12-19)
+
+- **Long loose hair in head turns.** All gates passed while the hair beside the face stretched like a rubber band in
+  the `look_check.py` sheet. The cause was a blend between `Head` and the spine chains at cheek height, where it can be
+  seen. Weight the hair beside and behind the face 100 % to the head down to below the jaw and the ear lobes, so the
+  hand-off to the chains happens behind the neck. Gate it by measuring, at every look sample, the edge stretch and
+  shear of hair triangles in front of the shoulders' front plane (this model: 1.000×, under 0.001°, limits 45 / 20).
+- **Read the clay head from 35° above.** The crown can be a smooth bald dome while the side and back waves look right.
+  The front-on gates and look sheets do not show it.
+- **Meshy may answer HTTP 403 `moderation_unavailable`** before it creates a task. No credits are taken, and the same
+  request sent again went through.
+
+### Added by the MM7 peasant woman with veil (`mm7_m372_astra/`, 2026-12-19)
+
+- **Hanging (trumpet) sleeves: gate the outline against the old model, not only the lining.** Lining-only gates failed
+  three times. A front-only limit turned the mouths backwards, so the lining showed from behind as dishes. A 25 % limit from all
+  four sides then folded each bell flat into a stump ending at the wrist; the user saw the hand "bent the wrong way" from the
+  side, though the wrist bones were straight. A free rebuild gave a puffed sleeve and a bell like a fin. What worked:
+  - arm-and-sleeve outline IoU ≥ 0.80 against the old model in four views (it was made from the sprite);
+  - the bell point hangs 350-450 mm below and 0-80 mm behind the wrist;
+  - lining at most 30 % from the front and back and 45 % from the sides (the sprite shows it as a strip along the edge);
+  - no rim or lining over the wrist skin within 40 mm, in eight views;
+  - a bell stretch limit relative to the accepted version, since the bell-only p90 is high even when it looks fine.
+
+  Check the side view in the game, at the player's eye height, before every install.
+- **A weak donor Hit: retarget the installed model's own Hit** when it was fitted to the sprite. Convert it through world
+  space and gate the peak angles (upper arms, chest and head back) and the hand speed against the installed clip.
+- **In-game skin came out 15-20 % darker than the offline prediction** (cheek 102-112 against a predicted 133). Test the
+  export in the game from a hard-linked copy of `assets_dev` before the install (`review/inputs/test_candidate.sh`,
+  `place_copy.py`: temp file and rename, so nothing is written through to `assets_dev`), then lift by the measured
+  ratio. One paint-only round fixed it.
+- **A face reads older at 60-80 px** from dark under-eye hollows, heavy brow ends and a tan skin, although it looks fine at
+  1 m. Compare the master, the old model and the new face at 60 and 80 px (`s3/small_faces.png`) before stage 4.
+
 ## Cost (pfem)
 
 Nine Astra rounds, about 18.4 M tokens and about 5.5 h of Astra wall time. The worst rounds were 2–3.4 M tokens each:
 Meshy processing, the stage 4 LODs and viewer, and the run fix. Meshy used 20 credits for one body and one head draw.
 Result: 11,476 triangles, 103 bones, LOD 5,738 / 2,868 / 1,434, 2K body and 1K head texture sets, eight clips, three
 tiers.
+
+### Added by the MM7 guard (`mm7_m406_astra/`, 2026-12-19)
+
+- **Meshy paints a cellular "lizard skin" on plate steel and glove leather.** Removing it with only a fine-scale ceiling
+  overshot: the plates came out as one even light grey, plastic beside the helmet in the game. In one brief, give both
+  a fine-scale ceiling (pixel minus 4-neighbour mean ≤ 1.5× the helmet dome) and a mid-scale spread (sd 8-16 % of the
+  mean at a 2-6 cm blur), plus game targets (greave Y 95-115, sd 10-18). Use a part that already reads as metal as the
+  material reference.
+- **Brass that is right in the studio is flat yellow plastic in the game.** The knee cops passed hue and saturation and
+  read Y 145-160 in the morning light. Lowering the base colour value by 28 % with a dark rim hollow and broad
+  highlights brought them to Y 108-128 with sd ≥ 15. Give brass a luma ceiling and a spread, not only a hue.
+- **Meshy cut a cloth hem into a regular sawtooth.** Gate the hem: the step between neighbouring hem vertices is at
+  most 6 mm away from the flute curve. Move only hem vertices so the topology and the frozen UVs stay.
+- **Fixed luma boxes stop fitting when the stance changes.** A new idle moved the sword and hands into the old boxes.
+  Have the worker measure interior boxes per surface in the same screenshot as well, and judge from those.
+- **In-game checks right after an install can race another session's cook.** "model image was not found …oytex"
+  came from another session installing two MM7 models at the same minute. The file came back seconds later and
+  a rerun was clean. Rerun before you suspect the model.
+- **Check the eyes of a hand-painted face in the game at 3×, not only on the studio portrait.** Meshy's eyes missed
+  the openings, so Astra painted its own: a flat near-white almond filling the opening, a small iris at one end and
+  mirror-gloss roughness. The studio portrait passed; in the game the user saw pale bands and a sideways stare.
+  Brief eye repaints with a centred iris (42-50 % of the opening, ±6 % from the middle, top under the lid), a shaded
+  off-white sclera (≤ 1.45× the lid skin), lash lines and skin roughness (`mm7_m406_astra/lead_briefs/LEAD_REVIEW_S5.md`).
+- **Gate the shoulder skin, not only the plates.** The guard passed every rigid-plate and arm gate with 82 % single-
+  influence vertices: the shoulder cap jumped from clavicle 1.0 to an arm helper 1.0, clavicle weight reached 0.6 of
+  the upper arm (donor: 0 past 0.3) and two counter-turning helper rings carried skin. The cross-body follow-through
+  ballooned the deltoid into a slab with a crease (×105 triangles); the user saw it in the game. Before install, run
+  `mm7_m406_astra/review/inputs/stretch_spots.py` on both shoulders in every clip (no triangle within 25 cm > 3×,
+  a handful > 2×) and require 2-4 influences and steps ≤ 0.25 in the shoulder blend zone.

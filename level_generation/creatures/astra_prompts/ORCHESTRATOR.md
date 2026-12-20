@@ -83,7 +83,7 @@ First round, then resume the same session for each later round. The first log pr
 `P/README.md`. Run each as **one background Bash command**, so you are told when it ends:
 
 ```sh
-cd /home/pjasicek/github/OpenYAMM; P=$PWD/level_generation/creatures/<project>; export P
+cd "$(git rev-parse --show-toplevel)"; P=$PWD/level_generation/creatures/<project>; export P
 setsid nohup bash -c 'echo $$ > "$P/astra_s1.pid"; exec level_generation/creatures/claude_shared/codex_slot.sh \
   codex exec -m gpt-6.3-astra -c model_reasoning_effort=xhigh -c approval_policy=never -s danger-full-access \
   -o "$P/astra_last_message_s1.md" "You are Astra. Read $P/BRIEF.md and do stage 1 completely, then stop."' \
@@ -142,6 +142,8 @@ What to look for, from the finished ones:
    file into or out of `assets_dev` by hand. Wait until no other session runs the actor suite
    (`pgrep -af headless-run-regression-suite`): an install in the middle gives it missing textures.
 4. Update your rows in `actors.yml` (scale, strides, bone names, impact times) if they changed, in every world that binds the model.
+   Layers bind models too: `grep -rl <installed>.glb assets_dev --include=*.yml` (mm7_m362 is also nine
+   `engine/layers/rise_of_baa/actors.yml` rows, whose melee impact times are set against your clips).
 5. `lead_ingame.py` runs `after`, `lod2` (`--lod 2`), `lod3`, `after_fight` (`--fight`) and `after_look` (`--look`, heads turned to the party). Compare with `before`. For tall bodies
    use `--size`. Send Astra a fix round if needed; for that round you may let it reinstall this one model itself.
 6. Validation: `./build/game/openyamm --headless-validate-actor-models --all-worlds` (without the flag it checks MM9 only), then the actor regression suite. If clips, durations or

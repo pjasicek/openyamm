@@ -20,7 +20,9 @@ every finger is its own chain:
    the nearest kept old vertex. With `add_bones`, the finger bones are first created at the MPFB joints with the rest
    frame of the named template bone (MM9 mitten chains: every finger MCP takes Finger1's frame, so the MM9 clips'
    mitten curl can be copied onto each finger; see clips_mm9.py `finger_alias`).
-Writes <out blend> and <out json> (frames, scale, joints in our space). Args: -- <config json>"""
+Writes <out blend> and <out json> (frames, scale, joints in our space). Args: -- <config json>
+Runs in Blender and needs its MPFB extension (MakeHuman; `bl_ext.blender_org.mpfb`, from Blender's Get Extensions
+or `blender --command extension install --sync --enable mpfb`) with MPFB's own system assets."""
 import bpy, bmesh, json, math, os, sys
 import addon_utils
 import numpy as np
@@ -35,7 +37,11 @@ HANDB = ['wrist'] + [f'metacarpal{i}' for i in range(1, 5)]
 
 # ------------------------------------------------------------------ MPFB hands
 addon_utils.enable("bl_ext.blender_org.mpfb", default_set=True)
-from bl_ext.blender_org.mpfb.services.humanservice import HumanService
+try:
+    from bl_ext.blender_org.mpfb.services.humanservice import HumanService
+except ImportError as missing:
+    sys.exit(f'graft_hands.py: {missing}. It needs Blender\'s MPFB extension (MakeHuman): install it from Blender\'s '
+             'Preferences, Get Extensions ("MPFB"), or with `blender --command extension install --sync --enable mpfb`.')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable("bl_ext.blender_org.mpfb", default_set=True)
 macro = {"gender": 1.0, "age": 0.5, "muscle": 0.5, "weight": 0.5, "proportions": 0.5, "height": 0.5, "cupsize": 0.5,

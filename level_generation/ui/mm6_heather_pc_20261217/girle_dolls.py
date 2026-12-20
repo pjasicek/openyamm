@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
-REPO = Path('/home/pjasicek/github/OpenYAMM')
+REPO = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO / 'tools/mm9_import_discovery'))
 import render_paperdoll_equipment_preview as rp  # noqa: E402

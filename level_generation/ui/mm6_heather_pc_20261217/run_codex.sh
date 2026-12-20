@@ -2,7 +2,7 @@
 # One Codex image job, retried on transient failures (capacity, rate limits, dropped connections).
 #   run_codex.sh <job folder, repo-relative> <brief file name> <file that marks success> <input image>...
 # Inputs are paths relative to the job folder. Run from anywhere; logs go into the job folder.
-REPO=/home/pjasicek/github/OpenYAMM
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && git rev-parse --show-toplevel)" || exit 1
 cd "$REPO" || exit 1
 JOB="$1"; BRIEF="$2"; DONE="$3"; shift 3
 inputs=()

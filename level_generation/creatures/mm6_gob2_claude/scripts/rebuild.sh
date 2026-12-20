@@ -5,7 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/libpath.sh
-B=/snap/bin/blender
+# Blender: BLENDER=<path>, else `blender` on PATH (../../claude_shared/toolpath.sh).
+. ../claude_shared/toolpath.sh
+B="$OY_BLENDER"
 # a failing step must stop the chain (a crash once let every later gate run on a stale file)
 run() { local log; log=$("$B" --background --python-exit-code 1 --python "$@" 2>&1) || { echo "$log" | tail -20; echo "STEP FAILED: $1"; exit 1; }
         echo "$log" | grep -E '^(FINGERSMOOTH|FINGERPIECES|HANDSTRETCH|SUBDIV|KNUCKLE|ARM|ANKLE|REDUCE|RIG|HAND|WEIGHTS|RETARGET|TWIST|RULE|FINGERS|G4|G6|GRIPSOLVE|GRIP|FJ|FINGERFIT|THUMBCUT|HANDFRAME)|Error|rror' | cut -c1-220 || true; }

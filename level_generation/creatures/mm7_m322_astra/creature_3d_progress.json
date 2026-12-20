@@ -1,0 +1,492 @@
+{
+  "creature_3d_identity": "mm7:m322",
+  "meshy": {
+    "jobs": {
+      "body": {
+        "kind": "retexture",
+        "request": {
+          "model_url": "@file:work/body.glb",
+          "ai_model": "meshy-7",
+          "enable_original_uv": true,
+          "enable_pbr": true,
+          "texture_resolution": "4k",
+          "target_formats": [
+            "glb"
+          ],
+          "multiview_image_urls": [
+            "@file:references_hd/01_front.png",
+            "@file:references_hd/03_left.png",
+            "@file:references_hd/02_back.png",
+            "@file:references_hd/04_right.png"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "work/body.glb",
+            "sha256": "8e3833caa5c8eb1b8085a7527b52bd1d0873baad6f2d4927489d5a73263260a6"
+          },
+          {
+            "path": "references_hd/01_front.png",
+            "sha256": "ffdd55c624fa330c5b8efccdf0d8fa598e2e9ecc8cf9987c273b2683d2956b0c"
+          },
+          {
+            "path": "references_hd/03_left.png",
+            "sha256": "818c772f75950da60d2c7d2caa47a6db8beea02aff271bdd59e1017797e18a61"
+          },
+          {
+            "path": "references_hd/02_back.png",
+            "sha256": "cc01901047066cff43fd0ab5e58e759d1f1569fd8a18bbee48ba3211132cab01"
+          },
+          {
+            "path": "references_hd/04_right.png",
+            "sha256": "7f30811e7b090c845049a1d5a62c9eb72cf6b10d101b6c3ee572120a0a88d158"
+          }
+        ],
+        "fingerprint": "b08be9468478e280147126e4131f75194e029c5e8dce8023c66d271562b83e3b",
+        "account": "primary",
+        "reserved_credits": 0,
+        "status": "REJECTED",
+        "submitted_at": "2026-12-19T10:19:57.041235+00:00",
+        "error": {
+          "type": "HTTPError",
+          "http_status": 403,
+          "message": "{\"code\":\"ForbiddenForNSFW\",\"message\":\"This content can't be generated because it may not comply with our Acceptable Use Policy regarding NSFW.\",\"requestId\":\"Root=1-6b265a4d-1ee1316b0fe5654772f5f8c6\",\"result\":\"moderation_unavailable\"}"
+        }
+      },
+      "head": {
+        "kind": "retexture",
+        "request": {
+          "model_url": "@file:work/head.glb",
+          "ai_model": "meshy-7",
+          "enable_original_uv": true,
+          "enable_pbr": true,
+          "texture_resolution": "4k",
+          "target_formats": [
+            "glb"
+          ],
+          "multiview_image_urls": [
+            "@file:references_hd/06_head_front.png",
+            "@file:references_hd/07_head_three_quarter.png",
+            "@file:references_hd/10_head_right.png",
+            "@file:references_hd/09_head_back.png"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "work/head.glb",
+            "sha256": "0ad21aa1f1a175be7d60794b5a2d14951de0f61bdf25b0ffb3de64f54da750b3"
+          },
+          {
+            "path": "references_hd/06_head_front.png",
+            "sha256": "0715bdffd4fd58335a511d0b4456c623a519120af9faefadafc525d0bf44df7a"
+          },
+          {
+            "path": "references_hd/07_head_three_quarter.png",
+            "sha256": "f11f4479c5622ba0f57d82ed74df3a77be98d9f65e10183e557fa1f35949d3b0"
+          },
+          {
+            "path": "references_hd/10_head_right.png",
+            "sha256": "5d45887442a46adfa281fbe5228ad00917489b95ba7e6d88d1a3d4a2ee5ae89f"
+          },
+          {
+            "path": "references_hd/09_head_back.png",
+            "sha256": "988963608572e9bb33e1d56e2b039f532af0f4467d1bd9c79f8de3e8f7c3c5bc"
+          }
+        ],
+        "fingerprint": "78c42277728646e42c24d1f8cbe05b7ca0ab37dc39092a7501bee667a289ed0b",
+        "account": "primary",
+        "reserved_credits": 10,
+        "status": "SUCCEEDED",
+        "submitted_at": "2026-12-19T10:20:27.071776+00:00",
+        "task_id": "01a28dd1-330b-735f-bccf-c48ab924c1f7",
+        "consumed_credits": 10,
+        "task": {
+          "id": "01a28dd1-330b-735f-bccf-c48ab924c1f7",
+          "type": "retexture",
+          "name": "",
+          "art_style": "realistic",
+          "object_prompt": "",
+          "style_prompt": "",
+          "negative_prompt": "",
+          "texture_prompt": "",
+          "texture_image_url": "",
+          "text_style_prompt": "",
+          "image_style_url": "",
+          "status": "SUCCEEDED",
+          "created_at": 1797675634809,
+          "progress": 100,
+          "started_at": 1797675634820,
+          "finished_at": 1797675686550,
+          "expires_at": 1797934886550,
+          "task_error": null,
+          "hd_texture": true,
+          "texture_resolution": "4k",
+          "consumed_credits": 10
+        },
+        "downloads": {
+          "model_urls_glb": {
+            "path": "meshy/head/model_urls_glb.glb",
+            "sha256": "541f1d16ddd60dfc7f5a630fb3606669752966d7f59cdceb4ac6577c4c139c68"
+          },
+          "texture_urls_0_base_color": {
+            "path": "meshy/head/texture_urls_0_base_color.png",
+            "sha256": "84417212dd488fe5902a4c091156b1d073eda8c916e32f3e19ba22f0fa4d149b"
+          },
+          "texture_urls_0_metallic": {
+            "path": "meshy/head/texture_urls_0_metallic.png",
+            "sha256": "2f640ae1c6470607ac96276f1d319e6cc87b54d153a3132c81d090220089eb86"
+          },
+          "texture_urls_0_roughness": {
+            "path": "meshy/head/texture_urls_0_roughness.png",
+            "sha256": "012a17abed6a6201242bf5f0090aac309b3747ac22ff0375c0d34f1db685d355"
+          },
+          "texture_urls_0_normal": {
+            "path": "meshy/head/texture_urls_0_normal.png",
+            "sha256": "cd90f332eeb23098ae93d8bf6629a18da549c7e02863f957325a9500cbef07f2"
+          },
+          "thumbnail_url": {
+            "path": "meshy/head/thumbnail_url.png",
+            "sha256": "241836c6a9553cf9a7b89273de0fea4789aed515cfabe2fee8505fcd19cae143"
+          }
+        }
+      },
+      "body_retry": {
+        "kind": "retexture",
+        "request": {
+          "model_url": "@file:work/body.glb",
+          "ai_model": "meshy-7",
+          "enable_original_uv": true,
+          "enable_pbr": true,
+          "texture_resolution": "4k",
+          "target_formats": [
+            "glb"
+          ],
+          "multiview_image_urls": [
+            "@file:references_hd/01_front.png",
+            "@file:references_hd/03_left.png",
+            "@file:references_hd/02_back.png",
+            "@file:references_hd/04_right.png"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "work/body.glb",
+            "sha256": "8e3833caa5c8eb1b8085a7527b52bd1d0873baad6f2d4927489d5a73263260a6"
+          },
+          {
+            "path": "references_hd/01_front.png",
+            "sha256": "ffdd55c624fa330c5b8efccdf0d8fa598e2e9ecc8cf9987c273b2683d2956b0c"
+          },
+          {
+            "path": "references_hd/03_left.png",
+            "sha256": "818c772f75950da60d2c7d2caa47a6db8beea02aff271bdd59e1017797e18a61"
+          },
+          {
+            "path": "references_hd/02_back.png",
+            "sha256": "cc01901047066cff43fd0ab5e58e759d1f1569fd8a18bbee48ba3211132cab01"
+          },
+          {
+            "path": "references_hd/04_right.png",
+            "sha256": "7f30811e7b090c845049a1d5a62c9eb72cf6b10d101b6c3ee572120a0a88d158"
+          }
+        ],
+        "fingerprint": "b08be9468478e280147126e4131f75194e029c5e8dce8023c66d271562b83e3b",
+        "account": "primary",
+        "reserved_credits": 10,
+        "status": "SUCCEEDED",
+        "submitted_at": "2026-12-19T10:20:48.221485+00:00",
+        "task_id": "01a28dd1-85a9-7056-99e9-a9b5bc200d2f",
+        "consumed_credits": 10,
+        "task": {
+          "id": "01a28dd1-85a9-7056-99e9-a9b5bc200d2f",
+          "type": "retexture",
+          "name": "",
+          "art_style": "realistic",
+          "object_prompt": "",
+          "style_prompt": "",
+          "negative_prompt": "",
+          "texture_prompt": "",
+          "texture_image_url": "",
+          "text_style_prompt": "",
+          "image_style_url": "",
+          "status": "SUCCEEDED",
+          "created_at": 1797675653578,
+          "progress": 100,
+          "started_at": 1797675653589,
+          "finished_at": 1797675710151,
+          "expires_at": 1797934910151,
+          "task_error": null,
+          "hd_texture": true,
+          "texture_resolution": "4k",
+          "consumed_credits": 10
+        },
+        "downloads": {
+          "model_urls_glb": {
+            "path": "meshy/body_retry/model_urls_glb.glb",
+            "sha256": "b8306d35e973e3c6a9cf781c9e9143a8c29a7c3658b5e88ed88e10212c2d8308"
+          },
+          "texture_urls_0_base_color": {
+            "path": "meshy/body_retry/texture_urls_0_base_color.png",
+            "sha256": "6e1a132271556bb282aea34981e2517161557282a15e2df8ef5b285529c25ddd"
+          },
+          "texture_urls_0_metallic": {
+            "path": "meshy/body_retry/texture_urls_0_metallic.png",
+            "sha256": "456e8ee0ca7ef340e4bd5c79fb90781a5f3f74ac329da9bea427a13737b0c7bc"
+          },
+          "texture_urls_0_roughness": {
+            "path": "meshy/body_retry/texture_urls_0_roughness.png",
+            "sha256": "bcc5d9289a41dc7dab96bedd8f483400dfa080778d7ed5123d91a25a6e5d9fb4"
+          },
+          "texture_urls_0_normal": {
+            "path": "meshy/body_retry/texture_urls_0_normal.png",
+            "sha256": "33e898912d35e3052d9a327bfca76f622b217b814dbfc7812a5ef77abd78ddfb"
+          },
+          "thumbnail_url": {
+            "path": "meshy/body_retry/thumbnail_url.png",
+            "sha256": "b43a33c3ddcf3640d4b56ece1042b965fcd66bee273b781b5a9c7ba75566df5d"
+          }
+        }
+      }
+    },
+    "credit_limit": 60
+  },
+  "required_components": [
+    {
+      "id": "body",
+      "artifact_role": "body",
+      "required": true
+    },
+    {
+      "id": "staff",
+      "artifact_role": "weapon",
+      "required": true,
+      "node": "Sword",
+      "file": "assets_source/worlds/mm7/models/mm7_m322_staff.glb"
+    }
+  ],
+  "references_hd": {
+    "00_three_quarter.png": {
+      "source": "mm7_m322_claude/references_hd/00_three_quarter.png",
+      "sha256": "635e2ccbe7416e7ee23ecdda838b07f33f451d94481b3167446d41b43936f0b1"
+    },
+    "01_front.png": {
+      "source": "mm7_m322_claude/references_hd/01_front.png",
+      "sha256": "ffdd55c624fa330c5b8efccdf0d8fa598e2e9ecc8cf9987c273b2683d2956b0c"
+    },
+    "02_back.png": {
+      "source": "mm7_m322_claude/references_hd/02_back.png",
+      "sha256": "cc01901047066cff43fd0ab5e58e759d1f1569fd8a18bbee48ba3211132cab01"
+    },
+    "03_left.png": {
+      "source": "mm7_m322_claude/references_hd/03_left.png",
+      "sha256": "818c772f75950da60d2c7d2caa47a6db8beea02aff271bdd59e1017797e18a61"
+    },
+    "04_right.png": {
+      "source": "mm7_m322_claude/references_hd/04_right.png",
+      "sha256": "7f30811e7b090c845049a1d5a62c9eb72cf6b10d101b6c3ee572120a0a88d158"
+    },
+    "07_head_three_quarter.png": {
+      "source": "mm7_m322_claude/references_head/00_three_quarter.png",
+      "sha256": "f11f4479c5622ba0f57d82ed74df3a77be98d9f65e10183e557fa1f35949d3b0"
+    },
+    "06_head_front.png": {
+      "source": "mm7_m322_claude/references_head/01_front.png",
+      "sha256": "0715bdffd4fd58335a511d0b4456c623a519120af9faefadafc525d0bf44df7a"
+    },
+    "10_head_right.png": {
+      "source": "mm7_m322_claude/references_head/02_profile.png",
+      "sha256": "5d45887442a46adfa281fbe5228ad00917489b95ba7e6d88d1a3d4a2ee5ae89f"
+    },
+    "09_head_back.png": {
+      "source": "mm7_m322_claude/references_head/03_back.png",
+      "sha256": "988963608572e9bb33e1d56e2b039f532af0f4467d1bd9c79f8de3e8f7c3c5bc"
+    }
+  },
+  "scope": "A06 scripted Blender rebuild, MM9 female commoner, 331\u2013339",
+  "stage": "installed",
+  "user_acceptance": "not_recorded",
+  "current_stage": "runtime",
+  "current_substep": "reviewed",
+  "status": "complete",
+  "updated_at": "2026-12-19T14:30:15.763010+00:00",
+  "next_action": "User review of both jaw transitions and facial shading. Resume the same Astra session for any corrections.",
+  "correction_ledger": [
+    "Kept the face front together after the automatic split. Both sets passed before freeze.",
+    "Meshy moderation_unavailable. No body task created. Same request accepted on retry with identical fingerprint.",
+    "Registered 06 features, removed stray hair and duplicate lacing, fitted panel borders. See review/s3/seams.json.",
+    "Checked both sets on the exported GLB, nine native ramps, Blender pose parity and Cycles crops.",
+    "Adjusted skin, hair and cloth against stage 3 game captures. See review/s4/skin.png, hair.png, cloth.png.",
+    "Pinned a chart patch after an LOD1 UV flip. Filtered material means within 1.72% and verified all three switches.",
+    "Refitted reduced hands to each original staff. No intersections in 3351 samples. Checked 280 model and clip combinations.",
+    "User found stage 4 clay-like. Restored source detail and local material response, softened hair roots and varied locks. Preserved head and neck continuity.",
+    "User marked a moustache-like dark triangle above the upper lip. Blended the shadow into the adjacent skin while retaining the lip edge and central groove.",
+    "Smoothed the ledge under each ear and reduced uneven shading around the eyes, nose and lips while preserving local skin detail."
+  ],
+  "staff_reference": {
+    "file": "assets_source/worlds/mm7/models/mm7_m322_staff.glb",
+    "sha256": "1375fd1497a636bf6bb110e2b6b1289243a76057823a50898faf8e7e5be602dd",
+    "node": "Sword",
+    "read_only": true
+  },
+  "selected_artifacts": [
+    {
+      "path": "export/mm7_m322_astra.glb",
+      "role": "body",
+      "sha256": "d40387237c435979fcee67f486f6a1344087209e43c35aa2675d9ca33c99d6d1"
+    },
+    {
+      "path": "work/m322_astra.blend",
+      "role": "editable",
+      "sha256": "8468a6ba77fe4b830f374c9f5aa18905dc4323c73dd57032cdf91ddf181f34fd"
+    },
+    {
+      "path": "work/uv.blend",
+      "role": "frozen_uv",
+      "sha256": "58cb26bf056c9472262be5e5fad12d93b876b59e18e09d4fb1cfd85e72f13ab1"
+    },
+    {
+      "path": "work/original_s2/mm7_m322_astra.glb",
+      "role": "accepted_stage_2",
+      "sha256": "d9c2164ad2cb82dc66049af6dfc5170dd620d6238b3995c693cec0f763c753f9"
+    },
+    {
+      "path": "work/original_s3/export/mm7_m322_astra.glb",
+      "role": "stage_3_comparison",
+      "sha256": "634e99442fcecf805d0a5b92b34590f713b6ab4b697a553b4fd00d3e89b3499b"
+    },
+    {
+      "path": "work/lod0.glb",
+      "role": "corrected_lod0",
+      "sha256": "7a39b9a32494fa7ffcbb9b933a6dbf8ef9f3a5cd09ebf04bffd4696a7552d489"
+    },
+    {
+      "path": "textures/ramps.json",
+      "role": "variants",
+      "sha256": "d751a6759a1d61bf6008c7d3491137228fe745008a319ca4e373fa1d4eb94fa8"
+    },
+    {
+      "path": "review/STAGE4_REPORT.md",
+      "role": "review",
+      "sha256": "1abb1e5d81a9107aa5427ed73aa85c78247aa16d8857c189f5c372972cf84962"
+    },
+    {
+      "path": "review/viewer/manifest.json",
+      "role": "viewer",
+      "sha256": "c99585ff8e5cfa854560bb60e6d418bbe7768f549d7f471d4903edd027b2d366"
+    },
+    {
+      "path": "review/STAGE5_REPORT.md",
+      "role": "paint_review",
+      "sha256": "71c27ea4cd0c4098a67bd1137fd3ac15edba7eee5d4da5bb46545b3f14f42b54"
+    },
+    {
+      "path": "work/original_s4/mm7_m322.glb",
+      "role": "stage_4_comparison",
+      "sha256": "1feaa4532c9b4c4f9bd0d3f22ff6e52b6872fa8a28d92cd0449c57640a9bb790"
+    },
+    {
+      "path": "review/s6/REVIEW.md",
+      "role": "lip_review",
+      "sha256": "11debead174a9551b433e1a542182c8b2bc862843f642252b376a0d26f29572b"
+    },
+    {
+      "path": "work/original_s5/mm7_m322.glb",
+      "role": "stage_5_comparison",
+      "sha256": "0d92b191346671914c4f6301043ae13455163cb186da62001b7a066ca24b0386"
+    },
+    {
+      "path": "review/s7/REVIEW.md",
+      "role": "jaw_review",
+      "sha256": "6c0e1ba474a60e259ebdf70bdd9d526ac9fb9907631ec7483c5f641c3b3b857f"
+    },
+    {
+      "path": "work/original_s6/mm7_m322.glb",
+      "role": "previous_install",
+      "sha256": "37fba9ce44a1be96a90eb3b1b0e77f5ed7c3f4d0ce35b7790e39e8d545656e7c"
+    }
+  ],
+  "stage4_evidence": {
+    "checks": "review/s4/",
+    "viewer": "review/s4/viewer_check.json",
+    "playback": "review/playback/playback.json",
+    "clips": [
+      "Standing",
+      "Walking",
+      "Jog",
+      "Fidget",
+      "Hit",
+      "Death",
+      "Dead"
+    ],
+    "samples_hz": 60,
+    "remaining": "Distant fingers and lips simplify. Hair flexes at extreme turns beyond live limits."
+  },
+  "installation": {
+    "assets_source": {
+      "path": "assets_source/worlds/mm7/models/mm7_m322.glb",
+      "sha256": "d40387237c435979fcee67f486f6a1344087209e43c35aa2675d9ca33c99d6d1"
+    },
+    "assets_dev": {
+      "path": "assets_dev/worlds/mm7/models/mm7_m322.glb",
+      "sha256": "2e2b423be05498781c7721983a5a57d1dec4ca2ebdc7ab131c22221a3f8a5c30"
+    },
+    "actors.yml": {
+      "path": "assets_dev/worlds/mm7/models/actors.yml",
+      "rows_sha256": "c32163374f69d77ef2ee85525a97809d1f420396f8100c3b254eb363f9a81708"
+    },
+    "rise_of_baa.yml": {
+      "path": "assets_dev/engine/layers/rise_of_baa/actors.yml",
+      "rows_sha256": "7f79b235177fba7ca087db7c3b40e6c9e530e34c32d12d58fefdbcf2b59ff7fd"
+    },
+    "checks": {
+      "gait": {
+        "exit": 0,
+        "log": "review/s7/validation/gait.txt"
+      },
+      "binding": {
+        "exit": 0,
+        "log": "review/s7/validation/binding.log"
+      },
+      "layer": {
+        "exit": 0,
+        "log": "review/s7/validation/layer.log"
+      },
+      "parity": {
+        "exit": 0,
+        "log": "review/s7/validation/parity.txt"
+      }
+    },
+    "review": [
+      "review/s7/game/faces.png",
+      "review/s7/game/ears.png",
+      "review/s7/game/light.png",
+      "review/s7/game/white.png",
+      "review/s7/game/balance.png",
+      "review/s7/game/heads.png",
+      "review/s7/game/all_nine.png",
+      "review/s7/game/distances.png",
+      "review/s7/game/fight.png"
+    ],
+    "lead_review": "passed",
+    "backup": "work/original_s6/"
+  },
+  "stage5_evidence": {
+    "review_shots": 130,
+    "gate": "review/s5/gate.json",
+    "seams": "review/s5/seams.json",
+    "revision": "Textures only. Unchanged geometry, UVs, weights, animation, palette ramps and bindings.",
+    "additional_credits": 0
+  },
+  "stage6_evidence": {
+    "review_shots": 16,
+    "gate": "review/s6/gate.json",
+    "revision": "Local upper lip correction in three head colour maps only.",
+    "additional_credits": 0
+  },
+  "stage7_evidence": {
+    "review_shots": 126,
+    "gate": "review/s7/gate.json",
+    "revision": "Both jaw and hair junctions and local facial shading.",
+    "additional_credits": 0
+  }
+}

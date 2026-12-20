@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Viewer-shot sheets. Project folder. Usage: scripts/final_sheets.sh
 set -euo pipefail
-PY=/home/pjasicek/github/OpenYAMM/level_generation/creatures/claude_shared/gltf_venv/bin/python
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && git rev-parse --show-toplevel)" || exit 1
+PY=$REPO/level_generation/creatures/claude_shared/gltf_venv/bin/python
 U=http://127.0.0.1:8912/level_generation/creatures/mm9_guard_claude/review/viewer/
 V=../mm8_m424_claude/scripts/viewer_shots.mjs
 mkdir -p review/final

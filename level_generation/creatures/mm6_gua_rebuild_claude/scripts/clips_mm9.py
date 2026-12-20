@@ -15,11 +15,23 @@ scaled by our/source pelvis height (only the pelvis and a few helper bones reall
 - Several clips in one role are stitched; the jump at each join is blended out over BLEND seconds.
 - Loops: the seam residual is spread over the clip. One-shots ease from and back to the Standing first pose
   (EASE seconds; deaths only ease in). Dead = the death's last pose held one second.
+
+Needs NumPy and pygltflib, which the system Python usually lacks. We keep them in a virtual environment (git-ignored):
+    python3 -m venv level_generation/creatures/claude_shared/gltf_venv
+    level_generation/creatures/claude_shared/gltf_venv/bin/pip install pygltflib numpy scipy pillow pyyaml
+    level_generation/creatures/claude_shared/gltf_venv/bin/python clips_mm9.py ...
 """
 import json, sys
-import numpy as np
-from pygltflib import GLTF2, Animation, AnimationChannel, AnimationChannelTarget, AnimationSampler, Accessor, \
-    BufferView
+try:
+    import numpy as np
+    from pygltflib import GLTF2, Animation, AnimationChannel, AnimationChannelTarget, AnimationSampler, Accessor, \
+        BufferView
+except ImportError as missing:
+    sys.exit(f'clips_mm9.py: {missing}. It needs NumPy and pygltflib: run it with a Python that has them, such as a '
+             'virtual environment (from the repository root):\n'
+             '    python3 -m venv level_generation/creatures/claude_shared/gltf_venv\n'
+             '    level_generation/creatures/claude_shared/gltf_venv/bin/pip install pygltflib numpy scipy pillow pyyaml\n'
+             '    level_generation/creatures/claude_shared/gltf_venv/bin/python ' + ' '.join(sys.argv))
 
 FPS = 30
 BLEND = 0.25

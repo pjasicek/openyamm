@@ -83,7 +83,7 @@ when it exits:
 codex exec "Follow the brief in <P>/references_hd/CODEX_BRIEF.md exactly. The attached images are its inputs in \
 order. Produce the five reference images with your built-in image generation tool and save them as specified." \
   -c model_reasoning_effort=medium \
-  -C /home/pjasicek/github/OpenYAMM -s workspace-write --add-dir ~/.codex/generated_images \
+  -C "$(git rev-parse --show-toplevel)" -s workspace-write --add-dir ~/.codex/generated_images \
   -o <P>/references_hd/codex_last_message.md \
   -i <native input 1> -i <native input 2> ... \
   < /dev/null > <P>/references_hd/codex_run.log 2>&1

@@ -35,9 +35,9 @@ PROJECT = D.PROJECT
 WORK = PROJECT / 'work'
 RUNTIME = PROJECT / 'runtime'
 RUNS = PROJECT / 'generation_runs_paperdoll.json'
-# The paperdoll fitting bench (https://oyeditor.jasicek.net/paperdoll/; ssh server /var/www/oyeditor/paperdoll), a local
-# copy: its doll layers (bodies, hands per portrait) and its checks.
-BENCH = D.ROOT / 'output/hesper_hive/KP/bench'
+# The paperdoll fitting bench (https://oyeditor.jasicek.net/paperdoll/), built locally from assets_dev by
+# tools/paperdoll_bench/build_site.py: its doll layers (bodies, hands per portrait) and its checks.
+BENCH = D.ROOT / 'output/paperdoll_bench/site'
 BENCH_REVIEW = D.ROOT / 'output/hesper_hive/KP/review/bench'
 ICON_MASTERS = D.ROOT / 'design/kreegan_world/art/item_icons/masters'
 ICONS_X2 = D.ROOT / 'design/kreegan_world/art/item_icons/x2'

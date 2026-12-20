@@ -1,0 +1,67 @@
+"""Half-frame BVH checks on the actual Blender deformation. Pairs sharing a vertex are adjacent."""
+import sys,json,numpy as np
+from pathlib import Path
+from mathutils.bvhtree import BVHTree
+from mathutils import Vector
+from collections import Counter
+P=Path(__file__).resolve().parents[1]
+work=P/'work'
+args=sys.argv[sys.argv.index('--')+1:]
+d=np.load(work/'surface.npz')
+V,T,tags=d['v'],d['tri'],d['tags']
+sets=[set(t) for t in T]
+body=T.tolist()
+def vertices(*names):return np.unique(T[np.isin(tags,names)])
+w=vertices('Hand','Nail')
+hand=w[V[w,0]>0]
+s=json.loads((work/'sections.json').read_text())
+blade=(T.min(1)>=s['sword'])&(T.max(1)<s['arms'])
+def tree(v,t):return BVHTree.FromPolygons(v,t,all_triangles=True)
+zones={'hand':hand,'skirt':vertices('Skirt','Lining','Facing'),'leg':vertices('Trousers','Turn','Boot','Sole','Shoe'),
+       'sleeve':vertices('Sleeve','Roll','Stripe','Cuff')}
+target=args[0]
+step=int(args[1])
+roles=args[2:] or ['Standing','Walking','Jog','Hit','Death','Dead','Fidget']
+for role in roles:
+    if role=='Look':
+        # Only the head and neck move in the game overlay. Include the whole yoke.
+        take=V[T,2].max(1)>1180
+        T,tags=T[take],tags[take]
+        body=T.tolist()
+        sets=[set(t) for t in T]
+    report=[]
+    counts=Counter()
+    frames=np.load(work/(role+'_'+target+'.npy'),mmap_mode='r')
+    assert frames.shape[1:]==V.shape, 'Rebuild motion and deformation for this topology'
+    for f,q in enumerate(frames[::step]):
+        points=q.tolist()
+        actor=tree(points,body)
+        pairs=[(i,j) for i,j in actor.overlap(actor) if i<j and sets[i].isdisjoint(sets[j])]
+        hits={}
+        for i,j in pairs:
+            k=' '.join(sorted([tags[i],tags[j]]))
+            hits[k]=[int(T[i,0]),int(T[j,0])]
+        counts.update(hits.keys())
+        row=dict(frame=f*step/2,pairs=len(pairs),regions=hits)
+        if role=='Look':
+            if pairs:row['example']=T[list(pairs[0])].tolist()
+            report.append(row)
+            continue
+        sword=tree(points,T[blade].tolist())
+        for label,zone in zones.items():
+            row[label]=min(sword.find_nearest(points[k])[3] for k in zone)
+        row['gap']=row['hand']
+        if pairs:row['example']=T[list(pairs[0])].tolist()
+        report.append(row)
+    if role=='Look':print(role,len(report),dict(counts))
+    else:print(role,len(report),dict(counts),{k:round(min(r[k] for r in report),2) for k in zones},flush=True)
+    (work/(role+'_contacts.json')).write_text(json.dumps(report))
+
+    if role=='Look':
+        angles=json.loads((work/'angles.json').read_text())
+        lines=['clip frame yaw_deg pitch_deg crossing_pairs regions']
+        for (role,frame,yaw,pitch),row in zip(angles,report,strict=True):
+            labels=', '.join(sorted(row['regions']))
+            lines.append(f"{role} {frame:4.1f} {yaw:3d} {pitch:3d} {row['pairs']:5d}  {labels}".rstrip())
+        (P/'review/look_contacts.txt').write_text('\n'.join(lines)+'\n')
+        assert not counts, counts

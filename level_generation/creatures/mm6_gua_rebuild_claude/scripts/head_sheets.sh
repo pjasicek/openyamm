@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Head shots for acceptance: every tier, six views, 1200 px sheets. Usage: scripts/head_sheets.sh [out dir]
 set -uo pipefail
-PY=/home/pjasicek/github/OpenYAMM/level_generation/creatures/claude_shared/gltf_venv/bin/python
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && git rev-parse --show-toplevel)" || exit 1
+PY=$REPO/level_generation/creatures/claude_shared/gltf_venv/bin/python
 U=http://127.0.0.1:8912/level_generation/creatures/mm9_guard_claude/review/viewer/
 O=${1:-review/head3}
 for t in a b c; do

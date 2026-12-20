@@ -1,0 +1,390 @@
+{
+  "creature_3d_identity": "mm7:m332",
+  "meshy": {
+    "jobs": {
+      "body": {
+        "kind": "retexture",
+        "request": {
+          "model_url": "@file:requests/body.glb",
+          "ai_model": "meshy-7",
+          "enable_original_uv": true,
+          "enable_pbr": true,
+          "texture_resolution": "4k",
+          "target_formats": [
+            "glb"
+          ],
+          "multiview_image_urls": [
+            "@file:requests/references/01_front.png",
+            "@file:requests/references/03_left.png",
+            "@file:requests/references/02_back.png",
+            "@file:requests/references/04_right.png"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "requests/body.glb",
+            "sha256": "fe24ff7a2f3c7bb4ef49c2623a6a6b4070953d5921c009a5dabed4922fd21264"
+          },
+          {
+            "path": "requests/references/01_front.png",
+            "sha256": "d3627fcc4c29c4d6bf731b9f20204dd5daa876f0e20a26d16e7ab8773e4b8455"
+          },
+          {
+            "path": "requests/references/03_left.png",
+            "sha256": "a32a140c3883d0a0a5736338f0adee37309c61aa46fc0c5b50a775a5beb00431"
+          },
+          {
+            "path": "requests/references/02_back.png",
+            "sha256": "13876cffa55104a4dc05caf96c6a86eee9f5123ea06b930673e0188c5d5f26f8"
+          },
+          {
+            "path": "requests/references/04_right.png",
+            "sha256": "75f8686d7a79c97b13afb0f219b318ac5175969eaab851a30f135e97dfeec516"
+          }
+        ],
+        "fingerprint": "efca6aebafa8e0e8a33ea81a00f8e2972471f1fb7023d7ebc8aba2e3567a51a8",
+        "account": "primary",
+        "reserved_credits": 10,
+        "status": "SUCCEEDED",
+        "submitted_at": "2026-12-19T10:29:07.101989+00:00",
+        "task_id": "01a28dd9-224d-7562-a7af-03e86aad352a",
+        "consumed_credits": 10,
+        "task": {
+          "id": "01a28dd9-224d-7562-a7af-03e86aad352a",
+          "type": "retexture",
+          "name": "",
+          "art_style": "realistic",
+          "object_prompt": "",
+          "style_prompt": "",
+          "negative_prompt": "",
+          "texture_prompt": "",
+          "texture_image_url": "",
+          "text_style_prompt": "",
+          "image_style_url": "",
+          "multiview_image_urls": [
+            "https://assets.meshy.ai/uploads/0_01a28dd9-224d-7562-a7af-03e86aad352a.png",
+            "https://assets.meshy.ai/uploads/1_01a28dd9-224d-7562-a7af-03e86aad352a.png",
+            "https://assets.meshy.ai/uploads/2_01a28dd9-224d-7562-a7af-03e86aad352a.png",
+            "https://assets.meshy.ai/uploads/3_01a28dd9-224d-7562-a7af-03e86aad352a.png"
+          ],
+          "status": "SUCCEEDED",
+          "created_at": 1797676151702,
+          "progress": 100,
+          "started_at": 1797676151713,
+          "finished_at": 1797676242809,
+          "expires_at": 1797935442809,
+          "task_error": null,
+          "model_url": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-224d-7562-a7af-03e86aad352a/output/model.glb",
+          "model_urls": {
+            "glb": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-224d-7562-a7af-03e86aad352a/output/model.glb"
+          },
+          "thumbnail_url": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-224d-7562-a7af-03e86aad352a/output/preview.png",
+          "texture_urls": [
+            {
+              "base_color": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-224d-7562-a7af-03e86aad352a/output/texture_0.png",
+              "metallic": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-224d-7562-a7af-03e86aad352a/output/texture_0_metallic.png",
+              "roughness": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-224d-7562-a7af-03e86aad352a/output/texture_0_roughness.png",
+              "normal": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-224d-7562-a7af-03e86aad352a/output/texture_0_normal.png"
+            }
+          ],
+          "hd_texture": true,
+          "texture_resolution": "4k",
+          "consumed_credits": 10
+        },
+        "downloads": {
+          "model_urls_glb": {
+            "path": "meshy/body/model_urls_glb.glb",
+            "sha256": "3eef82047c48f71f9795d7712d2c251379e1cbcabcd2b234baeb34c7d9888155"
+          },
+          "texture_urls_0_base_color": {
+            "path": "meshy/body/texture_urls_0_base_color.png",
+            "sha256": "47033f7bbb6ab9a9d4ab601f2ea095c3938e8b9da501948571333dee0df5aa0c"
+          },
+          "texture_urls_0_metallic": {
+            "path": "meshy/body/texture_urls_0_metallic.png",
+            "sha256": "f93e6eca146b6aa3bb5f98bd36e5e3d61e33db206168942f19d0641b764e724c"
+          },
+          "texture_urls_0_roughness": {
+            "path": "meshy/body/texture_urls_0_roughness.png",
+            "sha256": "56825cd600e02775fdd0729a26440a011935a8e50a76d2a12bc614aac29fa08f"
+          },
+          "texture_urls_0_normal": {
+            "path": "meshy/body/texture_urls_0_normal.png",
+            "sha256": "bf252204b99fca600c740efa0c27eefd9558ca6750a59fc0fe08622a8e14c7bb"
+          },
+          "thumbnail_url": {
+            "path": "meshy/body/thumbnail_url.png",
+            "sha256": "4caad419beab96b449ee43296808b27d1fe130d3c97119b1a135a14ed4ea78ec"
+          }
+        }
+      },
+      "head": {
+        "kind": "retexture",
+        "request": {
+          "model_url": "@file:requests/head.glb",
+          "ai_model": "meshy-7",
+          "enable_original_uv": true,
+          "enable_pbr": true,
+          "texture_resolution": "4k",
+          "target_formats": [
+            "glb"
+          ],
+          "multiview_image_urls": [
+            "@file:requests/references/06_head_front.png",
+            "@file:requests/references/07_head_three_quarter.png",
+            "@file:requests/references/10_head_right.png",
+            "@file:requests/references/09_head_back.png"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "requests/head.glb",
+            "sha256": "b8a8774e7019c54ae9d81c02dc9e98c49395916a94df677232cdb68c31dca656"
+          },
+          {
+            "path": "requests/references/06_head_front.png",
+            "sha256": "aedd912a311187be427c3ed7f2a952c0b81a198b98dfe2d9d3d34875b660b689"
+          },
+          {
+            "path": "requests/references/07_head_three_quarter.png",
+            "sha256": "338c0c8861fbae5ca5bd56c0617ada4605dfbcfd3a70cd25a983ee7923d57099"
+          },
+          {
+            "path": "requests/references/10_head_right.png",
+            "sha256": "3147e6490a6cfb90a42aa30506911e64b9ed2c05fc70467095bc0eb0db6ccdd2"
+          },
+          {
+            "path": "requests/references/09_head_back.png",
+            "sha256": "2c26ce2f31badfeeb61ebecb511487f0d2c2037c3a82ef61268d5cd91660c15b"
+          }
+        ],
+        "fingerprint": "a163cde480a3aa9fb5a63ca4a622c8f2c5237ecf25f94ce917c9d818afdc76e3",
+        "account": "primary",
+        "reserved_credits": 10,
+        "status": "SUCCEEDED",
+        "submitted_at": "2026-12-19T10:29:14.722566+00:00",
+        "task_id": "01a28dd9-4025-7550-8c59-858e227c7afe",
+        "consumed_credits": 10,
+        "task": {
+          "id": "01a28dd9-4025-7550-8c59-858e227c7afe",
+          "type": "retexture",
+          "name": "",
+          "art_style": "realistic",
+          "object_prompt": "",
+          "style_prompt": "",
+          "negative_prompt": "",
+          "texture_prompt": "",
+          "texture_image_url": "",
+          "text_style_prompt": "",
+          "image_style_url": "",
+          "multiview_image_urls": [
+            "https://assets.meshy.ai/uploads/0_01a28dd9-4025-7550-8c59-858e227c7afe.png",
+            "https://assets.meshy.ai/uploads/1_01a28dd9-4025-7550-8c59-858e227c7afe.png",
+            "https://assets.meshy.ai/uploads/2_01a28dd9-4025-7550-8c59-858e227c7afe.png",
+            "https://assets.meshy.ai/uploads/3_01a28dd9-4025-7550-8c59-858e227c7afe.png"
+          ],
+          "status": "SUCCEEDED",
+          "created_at": 1797676160157,
+          "progress": 100,
+          "started_at": 1797676160166,
+          "finished_at": 1797676251710,
+          "expires_at": 1797935451710,
+          "task_error": null,
+          "model_url": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-4025-7550-8c59-858e227c7afe/output/model.glb",
+          "model_urls": {
+            "glb": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-4025-7550-8c59-858e227c7afe/output/model.glb"
+          },
+          "thumbnail_url": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-4025-7550-8c59-858e227c7afe/output/preview.png",
+          "texture_urls": [
+            {
+              "base_color": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-4025-7550-8c59-858e227c7afe/output/texture_0.png",
+              "metallic": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-4025-7550-8c59-858e227c7afe/output/texture_0_metallic.png",
+              "roughness": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-4025-7550-8c59-858e227c7afe/output/texture_0_roughness.png",
+              "normal": "https://assets.meshy.ai/708fba4f-719c-4a62-acdb-37222e4d8fb4/tasks/01a28dd9-4025-7550-8c59-858e227c7afe/output/texture_0_normal.png"
+            }
+          ],
+          "hd_texture": true,
+          "texture_resolution": "4k",
+          "consumed_credits": 10
+        },
+        "downloads": {
+          "model_urls_glb": {
+            "path": "meshy/head/model_urls_glb.glb",
+            "sha256": "9a5a3ff347cf998b8d3387bfa66cd104ce56d6f00b1f92b0c7ddf7ce4e7e17f6"
+          },
+          "texture_urls_0_base_color": {
+            "path": "meshy/head/texture_urls_0_base_color.png",
+            "sha256": "4b2e3cacae36be59171c77c57ce726b626c4f2cc29da634a19a4d3a0c1ae4031"
+          },
+          "texture_urls_0_metallic": {
+            "path": "meshy/head/texture_urls_0_metallic.png",
+            "sha256": "2d8fa1765896a5626a7a69dea7d6fa9e03fed33ce4412aea3d679716e99802b9"
+          },
+          "texture_urls_0_roughness": {
+            "path": "meshy/head/texture_urls_0_roughness.png",
+            "sha256": "bb8eb8299f518555c6f54e8c9be6b1ececbadbcf60636d8b9221b1d1af648898"
+          },
+          "texture_urls_0_normal": {
+            "path": "meshy/head/texture_urls_0_normal.png",
+            "sha256": "f1013c5b91a67e4e606a9ea4ec452ee593cc1052a67b46464e99c263c71031f1"
+          },
+          "thumbnail_url": {
+            "path": "meshy/head/thumbnail_url.png",
+            "sha256": "7232389fef5becc8d0906d332cad1c49c881d499dc84e54e284e52b7c2948a54"
+          }
+        }
+      }
+    },
+    "credit_limit": 60
+  },
+  "scope": "A07 full rebuild MM7 340-348",
+  "required_components": [
+    {
+      "id": "Elf",
+      "artifact_role": "body",
+      "required": true
+    },
+    {
+      "id": "sheathed dagger",
+      "artifact_role": "integral belt prop",
+      "required": true
+    }
+  ],
+  "user_acceptance": "not_recorded",
+  "stage": "Stage 5 installed and reviewed in game, awaiting user review",
+  "validation": {
+    "all_worlds": {
+      "descriptors": 1382,
+      "models": 420,
+      "refused": 0
+    },
+    "mm6_mm7_mm8_actor_models_build_every_binding": "pass",
+    "floor": "9 passed",
+    "gait": "Standard and MAW 9 each at 1x",
+    "viewer": "280 switches passed",
+    "actors": {
+      "passed": 191,
+      "failed": 2,
+      "every_map_loads_and_builds_its_actor_models": {
+        "mm9": 42,
+        "hesper": 14,
+        "xeen": 51
+      },
+      "hostile_actor_uses_long_party_acquisition_despite_short_relation": "monster 184, also failed in isolation",
+      "stage": "Stage 4 full suite, binding case repeated on Stage 5"
+    },
+    "evidence": [
+      "review/s5/validation.log",
+      "review/s5/binding.log",
+      "review/s5/gait.log",
+      "review/s5/viewer_check.json",
+      "review/s5/gate.json",
+      "review/s5/winding.txt",
+      "review/actors.log",
+      "review/ingame/"
+    ],
+    "ingame": "21 installed tours, 84 captures, all nine skins"
+  },
+  "frozen_stage2b": {
+    "work/stage2.blend": "be43ece9b13c2cdeda5342ff27e82dad2885b22fd66e06c1fc1a32cb81ccad26",
+    "work/candidate.glb": "035195d28496f6db8a294b4a1c5c9ad47a7622cbd62c354eb5c3c62fac34d245"
+  },
+  "references_hd": {
+    "00_three_quarter.png": {
+      "source": "level_generation/creatures/mm7_m332_claude/references_hd/00_three_quarter.png",
+      "sha256": "db97ee0642be993771fb8c4f5bc5c83c877dcbc57629b34f8a95aa40759a16d7"
+    },
+    "01_front.png": {
+      "source": "level_generation/creatures/mm7_m332_claude/references_hd/01_front.png",
+      "sha256": "2bcd6bfc2cce155e726d0b09200b3f1b8593eaadaa6e2f16790506713198fb5e"
+    },
+    "02_back.png": {
+      "source": "level_generation/creatures/mm7_m332_claude/references_hd/02_back.png",
+      "sha256": "ed53f545cdb177be6bdf537fc972c2b8a11da8d239b4c1e04d60219b9e17f490"
+    },
+    "03_left.png": {
+      "source": "level_generation/creatures/mm7_m332_claude/references_hd/03_left.png",
+      "sha256": "45b8888bfa3a54daddd060f503bfeeb72d47e86bcef29d2a16ad0fa56c725f45"
+    },
+    "04_right.png": {
+      "source": "level_generation/creatures/mm7_m332_claude/references_hd/04_right.png",
+      "sha256": "6dd8e75413661fdfa7b0a4df2fe15a64cf0a1122471ea1aa8870690a53ed6c82"
+    },
+    "06_head_front.png": {
+      "source": "level_generation/creatures/mm7_m332_claude/references_head/01_front.png",
+      "sha256": "d80694c2c0546bd0b2a5ea4acc4e01d74e93a27361e2efd787d483e53b2152ef"
+    },
+    "07_head_three_quarter.png": {
+      "source": "level_generation/creatures/mm7_m332_claude/references_head/00_three_quarter.png",
+      "sha256": "6b289f33e026e692e6962c6fb501b68bbef35e27f1f974a80de9bc319b46027a"
+    },
+    "10_head_right.png": {
+      "source": "level_generation/creatures/mm7_m332_claude/references_head/02_profile.png",
+      "sha256": "d41f955280d09b68fe778595e5e9cd0365563828e84d528e22ba2222ee48bcc9"
+    },
+    "09_head_back.png": {
+      "source": "level_generation/creatures/mm7_m332_claude/references_head/03_back.png",
+      "sha256": "eaeb3b4be87f5285fc8407a7e055f216a170b84cdd6a91abbc43b3d9baaaef39"
+    }
+  },
+  "delivery": {
+    "installed_by": "tools/install_model.py",
+    "sha256": {
+      "assets_source/worlds/mm7/models/mm7_m332.glb": "88023a07c8a4e8a7f652cd21ea5a9a3bf12c7dd3291fb3ee6ff36849bdf529b1",
+      "assets_dev/worlds/mm7/models/mm7_m332.glb": "3e5bfd6c2d06acdb3fef1ebae671e01ce3e7adfe0ab3a27c5c66666cf5b47a66",
+      "level_generation/creatures/mm7_m332_astra/work/before_install/mm7_m332.glb": "9d20275439f13c66e83a11c671bcad26cd9d30f4974f7ebc4fec76595b692ed6",
+      "level_generation/creatures/mm7_m332_astra/work/before_install/actors.yml": "bdb40a7901d14f5832808bcf4fbf6664688d5f5f559b09952faeeefb334317f5",
+      "level_generation/creatures/mm7_m332_astra/work/stage4.blend": "a04934da57a9961e6c62873979f6c50586158e23e5f59b00ac4c9ea011374f27",
+      "level_generation/creatures/mm7_m332_astra/work/stage5.blend": "ec710fca687b3cd6fc181792ee442596469d0a4bbd723187bce35c11abd7a3f5",
+      "level_generation/creatures/mm7_m332_astra/work/before_s5/mm7_m332.glb": "798f5f4d9002fbe8e897c46d88f7f371c4e48303623f61c357ba6426cff4df06",
+      "level_generation/creatures/mm7_m332_astra/work/before_s5/actors.yml": "1a28622b44a9f5bd95dff812bc98405870b190d74a3a6b4d0ec5a9ab9a48131e",
+      "level_generation/creatures/mm7_m332_astra/export/mm7_m332_s5.glb": "88023a07c8a4e8a7f652cd21ea5a9a3bf12c7dd3291fb3ee6ff36849bdf529b1"
+    },
+    "binding": "assets_dev/worlds/mm7/models/actors.yml",
+    "ids": [
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348
+    ],
+    "stride_length": 1.224,
+    "run_stride_length": 2.184,
+    "mesh": "Elf",
+    "joints": 97,
+    "triangles": [
+      11936,
+      4502,
+      1902,
+      1034
+    ],
+    "body_and_sheath": "one skinned mesh",
+    "sources": {
+      "Standing": "mm9_peasantm1 Standing",
+      "Walking": "mm9_peasantm1 Walking",
+      "Jog": "mm9_nobleman Running",
+      "Hit": "mm9_nobleman Hit",
+      "Death": "mm9_highwayman Death2",
+      "Dead": "last Death pose",
+      "Fidget": "MM9 pmale fidget1 mirrored"
+    },
+    "review": [
+      "review/STAGE5_REPORT.md",
+      "review/s5/live5_face.png",
+      "review/s5/live5_history.png",
+      "review/s5/live5_light.png",
+      "review/s5/live5_gaze.png",
+      "review/s5/live5_skin.png",
+      "review/s5/live5_nine.png",
+      "review/s5/live5_fight.png",
+      "review/s5/live5_distances.png",
+      "review/s5/live5_lods.png",
+      "review/s5/viewer/index.html"
+    ],
+    "revision": "Stage 5 skin, hair and material response. Zero additional credits."
+  }
+}

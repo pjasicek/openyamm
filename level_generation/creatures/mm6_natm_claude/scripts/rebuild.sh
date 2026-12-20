@@ -3,7 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/libpath.sh
-B=/snap/bin/blender
+# Blender: BLENDER=<path>, else `blender` on PATH (../../claude_shared/toolpath.sh).
+. ../claude_shared/toolpath.sh
+B="$OY_BLENDER"
 run() { local log; log=$("$B" --background --factory-startup --threads 4 --python-exit-code 1 --python "$@" 2>&1) || { echo "$log" | tail -20; echo "STEP FAILED: $1"; exit 1; }
         echo "$log" | grep -E '^(CLEAN|FINGERSMOOTH|FINGERPIECES|HANDSTRETCH|SUBDIV|KNUCKLE|ARM|ANKLE|REDUCE|RIG|HAND|WEIGHTS|RETARGET|TWIST|RULE|FINGERS|G4|G5|G6|GRIPSOLVE|GRIP|CARRY|RUNFIT|FOOTLEVEL|SPEARCLEAR|HEAD|ATTACK|ARM|FJ|FINGERFIT|THUMBCUT|HANDFRAME|SPEAR|SHIELD|CLIP|TIMING)|Error|rror' | cut -c1-240 || true; }
 STAGE=${STAGE:-all}

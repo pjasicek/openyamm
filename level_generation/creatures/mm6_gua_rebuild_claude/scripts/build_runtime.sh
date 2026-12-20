@@ -5,6 +5,8 @@
 set -euo pipefail
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"; repo="$(cd -- "$here/../../.." && pwd)"; cd "$here"
 G="$repo/level_generation/creatures/claude_shared/gltf_venv/bin/python"
+# Blender: BLENDER=<path>, else `blender` on PATH (../../claude_shared/toolpath.sh).
+. "$repo/level_generation/creatures/claude_shared/toolpath.sh"
 Q() { "$@" 2>&1 | grep -v "Unexpected value\|RuntimeWarning" ; }
 scripts/B.sh export_gua.py "$here/work/final_v2.blend" "$here/work/gua_body_tex.glb"
 Q "$G" scripts/clips_mm9.py work/gua_body_tex.glb work/gua_clips.glb scripts/roles_gua.json work/clips.json | tail -1 | cut -c1-200
@@ -23,7 +25,7 @@ fi
 Q "$G" scripts/dead_hold.py "$cur" work/gua_dead.glb | tail -1
 Q "$G" scripts/helper_keys.py work/gua_dead.glb work/gua_final_clips.glb | tail -1
 Q "$G" "$repo/tools/prepare_actor_glb.py" work/gua_final_clips.glb export/mm6_gua_runtime_lod0.glb | tail -1
-/snap/bin/blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
+"$OY_BLENDER" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
   --python "$repo/tools/build_actor_lods.py" -- "$here/export/mm6_gua_runtime_lod0.glb" "$here/export/mm6_gua_lods.glb" --mesh-node Guard --max-influences 4 2>&1 | grep -E "LOD triangles|Error"
 Q "$G" scripts/shrink_shadow_lods.py export/mm6_gua_lods.glb export/mm6_gua_lods_shadowfix.glb Guard | tail -1
 Q "$G" ../claude_shared/region_variants.py export/mm6_gua_lods_shadowfix.glb work/tiers.glb textures/gua_ramps.json \

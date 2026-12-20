@@ -57,7 +57,7 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | [B02](mm6/B02_mm6_thf.md) `mm6_thf` | Thief in a hooded cloak | Cloak and hood hide most of him; the body texture is weak. | 3 | 1 | open |
 | [B03](mm6/B03_mm6_arc1.md) `mm6_arc1` | Archer woman | Very thin legs, doll-like outline, flat hair. | 2 | 6 | open |
 | [B04](mm6/B04_mm6_mfp.md) `mm6_mfp` | Cutpurse woman in a sari | Flat tube of a skirt with a stamped pattern. | 2 | 0 | open |
-| [B05](mm6/B05_mm6_mep.md) `mm6_mep` | Follower of Baa with turban and staff | Good identity, thin arms, staff floats beside the hand. | 2 | 0 | open |
+| [B05](mm6/B05_mm6_mep.md) `mm6_mep` | Follower of Baa with turban and staff | Good identity, thin arms, staff floats beside the hand. | 2 | 0 | installed 2026-12-20 ([mm6_mep_astra](../mm6_mep_astra/README.md)), awaiting user review |
 | [B06](mm6/B06_mm6_bar1.md) `mm6_bar1` | Magyar swordswoman | Bare skin shows the old body: hard shoulders, flat stomach, stiff hair. | 2 | 0 | open |
 | [B07](mm6/B07_mm6_natm.md) `mm6_natm` | Cannibal man with spear and shield | Strong idea, weak anatomy in shoulders and knees. | 2 | 0 | open |
 | [B08](mm6/B08_mm6_natf.md) `mm6_natf` | Cannibal woman with curved blade and long shield | Reads well from afar; face and hands are simple. | 2 | 0 | open |
@@ -105,12 +105,12 @@ Finished on this route, so without a prompt: MM6 peasant woman (`mm6_pfem_astra`
 | Prompt | Character | Today | Maps | Placed | State |
 |---|---|---|---:|---:|---|
 | [A01](mm7/A01_mm7_m352.md) `mm7_m352` | Human peasant man | The weakest townsman of MM7 and the one you meet most: flat tunic, shapeless legs, painted hair. | 0 | 122 | installed 2026-12-19, waiting for the user's look (`mm7_m352_astra`) |
-| [A02](mm7/A02_mm7_m342.md) `mm7_m342` | Human peasant woman in a laced dress | Odd face with a clay look, stiff skirt. | 0 | 71 | in progress 2026-12-19 (`mm7_m342_astra`) |
-| [A03](mm7/A03_mm7_m372.md) `mm7_m372` | Human peasant woman with veil | Plain mask of a face in a simple green gown. | 0 | 40 | in progress 2026-12-19, Astra stage 1 (`mm7_m372_astra`) |
-| [A04](mm7/A04_mm7_m362.md) `mm7_m362` | Human peasant man with vest and sword | Better outline, but the face and hair still look wrong. | 0 | 44 | in progress since 2026-12-19 (`mm7_m362_astra`, Astra stage 1) |
-| [A05](mm7/A05_mm7_m406.md) `mm7_m406` | Town guard and swordsman | 67 placed by hand in 4 maps: the guard of MM7. Bare upper arms between plate and cloth look odd; mail and tabard are flat. | 3 | 67 | in progress since 2026-12-19 (`mm7_m406_astra`) |
-| [A06](mm7/A06_mm7_m322.md) `mm7_m322` | Elven woman with staff | Thin, simple face, flat trousers. | 0 | 40 | open |
-| [A07](mm7/A07_mm7_m332.md) `mm7_m332` | Elven man | Wide, human body with jeans-like trousers; does not read as an elf. | 0 | 42 | open |
+| [A02](mm7/A02_mm7_m342.md) `mm7_m342` | Human peasant woman in a laced dress | Odd face with a clay look, stiff skirt. | 0 | 71 | done: installed 2026-12-19, user accepted after the texture pass against the waxy look (`mm7_m342_astra`) |
+| [A03](mm7/A03_mm7_m372.md) `mm7_m372` | Human peasant woman with veil | Plain mask of a face in a simple green gown. | 0 | 40 | installed 2026-12-19 (`mm7_m372_astra`) |
+| [A04](mm7/A04_mm7_m362.md) `mm7_m362` | Human peasant man with vest and sword | Better outline, but the face and hair still look wrong. | 0 | 44 | installed 2026-12-19 (`mm7_m362_astra`); stage 5 wax repair and stage 6 reduction (8,912 tris) installed the same day, waiting for the user |
+| [A05](mm7/A05_mm7_m406.md) `mm7_m406` | Town guard and swordsman | 67 placed by hand in 4 maps: the guard of MM7. Bare upper arms between plate and cloth look odd; mail and tabard are flat. | 3 | 67 | **installed 2026-12-19** (`mm7_m406_astra`; 20 Meshy credits; LOD0 10,560 after reduction, Attack arm reworked) |
+| [A06](mm7/A06_mm7_m322.md) `mm7_m322` | Elven woman with staff | Thin, simple face, flat trousers. | 0 | 40 | jaw, hairline and facial shading revised and installed 2026-12-19 (`mm7_m322_astra/review/s7/game/`), awaiting review |
+| [A07](mm7/A07_mm7_m332.md) `mm7_m332` | Elven man | Wide, human body with jeans-like trousers; does not read as an elf. | 0 | 42 | Stage 5 skin and hair revision installed 2026-12-19 (`mm7_m332_astra`), awaiting user review |
 
 ### MM7 B. Good candidates
 

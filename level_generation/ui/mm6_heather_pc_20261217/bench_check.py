@@ -1,6 +1,9 @@
 """Run the girle doll and portraits through the fitting bench's workshop tabs (local build of oyeditor/paperdoll).
 
-    uv run --with playwright python bench_check.py ../../../output/pc_bench/site
+    uv run --with playwright python bench_check.py ../../../output/paperdoll_bench/site
+
+The site (the default when no folder is given) is built from the repository by tools/paperdoll_bench/build_site.py;
+the hosted https://oyeditor.jasicek.net/paperdoll/ works in its place.
 
 Uploads the donor girla's own layers (baseline) and then the girle layers onto the female example (doll type 1),
 reads the silhouette match for every right/left hand pose, uploads the 56 portraits, and writes screenshots and
@@ -90,7 +93,8 @@ if __name__ == '__main__':
         signal.signal(sig, interrupt)
     signal.alarm(300)
     OUT.mkdir(exist_ok=True)
-    with serve(str(Path(sys.argv[1]).resolve())) as site, sync_playwright() as pw:
+    bench = sys.argv[1] if len(sys.argv) > 1 else str(HERE.parents[2] / 'output/paperdoll_bench/site')
+    with serve(bench if bench.startswith('https://') else str(Path(bench).resolve())) as site, sync_playwright() as pw:
         browser = pw.chromium.launch(channel='chrome')
         try:
             run(browser.new_page(), site)

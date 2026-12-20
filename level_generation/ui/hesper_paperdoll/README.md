@@ -83,10 +83,10 @@ python3 level_generation/ui/hesper_paperdoll/scripts/paperdoll.py install <piece
   of the bench in both poses, finds each sleeve end (armour edge against a visible forearm or hand pixel; boots:
   against the legs) and writes close-ups and the near-black blobs inside it (an opening, not a dark design's edge
   shading); read the close-ups, the numbers only point at them.
-- **Bench:** `bench` drives the paperdoll fitting bench (https://oyeditor.jasicek.net/paperdoll/, copied from
-  `ssh server:/var/www/oyeditor/paperdoll` to `output/hesper_hive/KP/bench`, served on 127.0.0.1) in headless Chrome
-  (`scripts/bench.mjs`): the piece's files in its slot, each body type at the piece's table point, every portrait of
-  the type in both right-hand poses; it saves each screen and the bench's checks and table row
+- **Bench:** `bench` drives the paperdoll fitting bench (https://oyeditor.jasicek.net/paperdoll/, built locally into
+  `output/paperdoll_bench/site` by `python3 -B tools/paperdoll_bench/build_site.py`, served on 127.0.0.1) in
+  headless Chrome (`scripts/bench.mjs`): the piece's files in its slot, each body type at the piece's table point,
+  every portrait of the type in both right-hand poses; it saves each screen and the bench's checks and table row
   (`output/hesper_hive/KP/review/bench/<piece>/`). A piece passes with no "fix" check on any body; the "check" lines
   compare shape and height with the bench's own sample item (MM9 Full Plate, a plain cap helm), not the reference.
 - **Review:** `review` renders every doll in both poses beside the MM reference with the table-driven previewer

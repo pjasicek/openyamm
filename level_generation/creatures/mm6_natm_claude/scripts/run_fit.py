@@ -11,6 +11,7 @@ source's own leg plane, the source foot rotation kept. Keeps the retargeted uppe
 Writes the Running action in place (30 fps keys, cyclic: last = first). Args: -- <in blend> <out blend>"""
 import bpy, sys, os, math, json
 import numpy as np
+from pathlib import Path
 from mathutils import Matrix, Vector, Quaternion
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armik
@@ -33,7 +34,11 @@ HEAD_FWD = armik.W(rig, 'B_Head').to_3x3().normalized().inverted() @ Vector((0, 
 set_act(None)
 # original FBX hip height profile
 before_o, before_a = set(bpy.data.objects), set(bpy.data.actions)
-bpy.ops.import_scene.fbx(filepath='/home/pjasicek/github/OpenYAMM/anim_library/mixamo/Standard Run.fbx')
+RUN_FBX = Path(__file__).resolve().parents[4] / 'anim_library/mixamo/Standard Run.fbx'
+if not RUN_FBX.is_file():
+    sys.exit(f'{RUN_FBX} not found: anim_library/ is our private animation library, not in the repository. Use donor '
+             'clips from MM9 or shipped models instead: devdocs/modding/MONSTERS.md, "Donor animations".')
+bpy.ops.import_scene.fbx(filepath=str(RUN_FBX))
 srcarm = next(o for o in set(bpy.data.objects) - before_o if o.type == 'ARMATURE')
 hips = next(b.name for b in srcarm.data.bones if b.name.endswith('Hips'))
 s0, s1 = srcarm.animation_data.action.frame_range

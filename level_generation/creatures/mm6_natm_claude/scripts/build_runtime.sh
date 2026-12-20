@@ -6,7 +6,9 @@
 set -euo pipefail
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 repo="$(cd -- "$here/../../.." && pwd)"
-blender=/snap/bin/blender
+# Blender: BLENDER=<path>, else `blender` on PATH (../../claude_shared/toolpath.sh).
+. "$here/../claude_shared/toolpath.sh"
+blender="$OY_BLENDER"
 cd "$here"
 B() { "$blender" --background --factory-startup --threads 4 --python-exit-code 1 --python "$@"; }
 B scripts/sync_actions.py -- work/rig_v5.blend work/rig_v6.blend 2>&1 | grep -E "SYNC|Error|Traceback" || true

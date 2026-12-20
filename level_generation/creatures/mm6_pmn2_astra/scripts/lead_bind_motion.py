@@ -1,6 +1,6 @@
 """Lead, round 6b: strides and impacts of the MM9-retargeted clips in the six mage rows. New inode (hard-linked play roots)."""
 import os, re, shutil, tempfile
-REPO='/home/pjasicek/github/OpenYAMM/'
+REPO=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../..'))+'/'
 ROWS={'assets_dev/worlds/mm6/models/actors.yml':['PeasantM2 A','PeasantM2 B','PeasantM2 C'],
       'assets_dev/worlds/xeen/models/actors.yml':['Xeen Madman A','Xeen Madman C','Xeen Madman D']}
 IMPACT={'attack_melee':'0.8','attack_ranged':'0.8','cast':'0.767'}

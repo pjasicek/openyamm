@@ -1,7 +1,7 @@
 """Lead: point the six mage rows (3 MM6, 3 Xeen) at the Astra model's values. Line edits inside those rows only;
 the file is replaced by a new inode (assets_dev files are hard-linked into play roots)."""
 import os, re, shutil, sys, tempfile
-REPO = '/home/pjasicek/github/OpenYAMM/'
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../..')) + '/'
 ROWS = {'assets_dev/worlds/mm6/models/actors.yml': ['PeasantM2 A', 'PeasantM2 B', 'PeasantM2 C'],
         'assets_dev/worlds/xeen/models/actors.yml': ['Xeen Madman A', 'Xeen Madman C', 'Xeen Madman D']}
 EDITS = [('scale: 105.8', 'scale: 99.944016'), ('stride_length: 1.364', 'stride_length: 1.304'),

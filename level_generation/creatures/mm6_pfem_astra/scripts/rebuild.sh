@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
+# Blender is BLENDER=<path>, else `blender` on PATH; the heavy steps go through tools/heavy.sh where this machine can
+# satisfy it (HEAVY=off: never, HEAVY=<cap GB>: always): ../../claude_shared/toolpath.sh.
 set -euo pipefail
 scripts="$(dirname "$(realpath "$0")")"
 root="$(realpath "$scripts/../../../..")"
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+. "$scripts/../../claude_shared/toolpath.sh"
 run_blender() {
-    "$root/tools/heavy.sh" 16 /snap/bin/blender --background --factory-startup --threads 4 --python-exit-code 1 \
+    oy_heavy 16 "$OY_BLENDER" --background --factory-startup --threads 4 --python-exit-code 1 \
         --python "$scripts/$1.py" -- "${@:2}"
 }
 p="$(dirname "$scripts")"
@@ -17,12 +20,12 @@ stage3() {
     for part in head body; do
         size=1024
         if [[ $part == body ]]; then size=2048; fi
-        "$root/tools/heavy.sh" 16 /snap/bin/blender --background --factory-startup "$p/work/bake.blend" \
+        oy_heavy 16 "$OY_BLENDER" --background --factory-startup "$p/work/bake.blend" \
             --threads 4 --python-exit-code 1 --python "$shared/bake_creature_ao.py" -- \
             "$part" "$p/work/${part}_ao.png" 0.035 "$size"
     done
-    "$root/tools/heavy.sh" 16 python3 "$scripts/paint.py"
-    "$root/tools/heavy.sh" 16 bash "$scripts/finish.sh"
+    oy_heavy 16 python3 "$scripts/paint.py"
+    oy_heavy 16 bash "$scripts/finish.sh"
     run_blender materials
     run_blender static paint
     python3 "$scripts/uv_check.py" after
