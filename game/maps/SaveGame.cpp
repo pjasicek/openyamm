@@ -2,6 +2,7 @@
 
 #include "game/events/EventRuntime.h"
 #include "game/events/EvtEnums.h"
+#include "game/gameplay/MercenaryRecruitmentRuntime.h"
 #include "game/maps/SaveSections.h"
 #include "game/party/PlaythroughStatistics.h"
 #include "game/party/SpellIds.h"
@@ -2345,6 +2346,12 @@ bool readValue(BinaryReader &reader, Character &value)
         && (reader.version() < SaveVersionEnrage
             || (readValue(reader, value.classAbilities.enrageSeconds)
                 && readValue(reader, value.classAbilities.enragePercent)));
+
+    // Older mercenaries had no birth year. Use the new-party year so reloading never rerolls their age.
+    if (read && value.birthYear == 0 && generatedMercenaryNpcIdForRosterId(value.rosterId) != 0)
+    {
+        value.birthYear = 1150;
+    }
 
     if (read && reader.version() < SaveVersionBattleOrders)
     {

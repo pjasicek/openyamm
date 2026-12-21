@@ -1,5 +1,6 @@
 #include "doctest/doctest.h"
 
+#include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/MercenaryRecruitmentRuntime.h"
 #include "game/maps/SaveGame.h"
 #include "game/party/SpellSchool.h"
@@ -244,6 +245,9 @@ TEST_CASE("Generated mercenary residents can join the party through shared house
     const OpenYAMM::Game::Character &joined = harness.party().members().back();
     CHECK(joined.rosterId == recruit.rosterId);
     CHECK(joined.name == recruit.character.name);
+    CHECK_GE(joined.birthYear, 1132u);
+    CHECK_LE(joined.birthYear, 1154u);
+    CHECK(OpenYAMM::Game::GameMechanics::buildCharacterSheetSummary(joined, nullptr).age.has_value());
     CHECK(harness.eventRuntimeState().generatedMercenaryRecruitsByNpcId.count(recruit.npcId) == 0);
     CHECK(harness.eventRuntimeState().unavailableNpcIds.contains(recruit.npcId));
     CHECK(harness.eventRuntimeState().npcHouseOverrides.count(recruit.npcId) == 0);
@@ -273,6 +277,9 @@ TEST_CASE("Generated mercenary recruits persist in event runtime saves")
     OpenYAMM::Game::GameSaveData saveData = {};
     saveData.hasOutdoorRuntimeState = true;
     saveData.outdoorWorld.eventRuntimeState = state;
+    // Old saves can also hold generated recruits in the party or at the Adventurers' Inn.
+    saveData.party.members = {{.rosterId = 43, .ageModifier = 5}, {.rosterId = 44, .birthYear = 1139}, {}};
+    saveData.party.adventurersInnMembers.push_back({.character = {.rosterId = 45}});
 
     const std::filesystem::path savePath =
         OpenYAMM::Tests::processTempPath("openyamm_generated_mercenary_save_test.oys");
@@ -284,12 +291,20 @@ TEST_CASE("Generated mercenary recruits persist in event runtime saves")
     std::filesystem::remove(savePath);
 
     REQUIRE(loaded.has_value());
+    REQUIRE_EQ(loaded->party.members.size(), 3u);
+    CHECK_EQ(loaded->party.members[0].birthYear, 1150u);
+    CHECK_EQ(OpenYAMM::Game::GameMechanics::characterAge(loaded->party.members[0]), 23);
+    CHECK_EQ(loaded->party.members[1].birthYear, 1139u);
+    CHECK_EQ(loaded->party.members[2].birthYear, 0u);
+    REQUIRE_EQ(loaded->party.adventurersInnMembers.size(), 1u);
+    CHECK_EQ(loaded->party.adventurersInnMembers.front().character.birthYear, 1150u);
     REQUIRE(loaded->outdoorWorld.eventRuntimeState.has_value());
     const OpenYAMM::Game::EventRuntimeState &loadedState = *loaded->outdoorWorld.eventRuntimeState;
     REQUIRE(loadedState.generatedMercenaryRecruitsByNpcId.count(recruit.npcId) == 1);
     const OpenYAMM::Game::EventRuntimeState::GeneratedMercenaryRecruit &loadedRecruit =
         loadedState.generatedMercenaryRecruitsByNpcId.at(recruit.npcId);
     CHECK(loadedRecruit.character.name == recruit.character.name);
+    CHECK_EQ(loadedRecruit.character.birthYear, 1150u);
     CHECK(loadedRecruit.character.level == recruit.character.level);
     CHECK(loadedRecruit.houseId == recruit.houseId);
     CHECK(loadedRecruit.portraitPictureId == recruit.portraitPictureId);
