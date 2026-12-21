@@ -239,14 +239,27 @@ armour and looks for a better shift. Ten women's armours stood wrong in `item_vi
 1676, 1679, 1680, 2027, 2042; the old dolls showed the same strips). The four plates are narrower than the body, a
 narrow strip stays.
 
-girla's portrait again: `prompts/portrait_girla.txt` with frame 01 and the new head (seed 1, denoise 0.9) gives the
-master. `girla/expressions.py` paints the other frames: straight heads are edits of the master where only the
-expression changes, turned heads take turn and tilt from the original frame. Heads tilted to the side or back (POSED,
-MARKS) start from a finished frame laid on the original's eyes and mouth. 18, 26 and 28 are mirrored 19, 27 and 29.
-`girla/frames.py` cuts them to the oval of the originals; straight frames share the master's place and outline, so
-nothing jumps. It also computes 08 (half of the poison tint), 11 (04 plus the original's bruises), 12 (stone) and 36
-(10 moved down). This replaces `face_frames.py`. The chosen paintings come from several rounds of wording, so a new run
-gives similar pictures, not the same ones; the installed frames are the reference.
+girlb's neck had a dent and a dark crease under the hair on the left: `girlb/neck.py` (once, on the body of commit
+`f2bf066b6d`).
+
+### Portraits to match (girla, girlb)
+
+1. `prompts/portrait_<girl>.txt` with frame 01 and a close-up of the new doll head gives the master painting (denoise
+   0.9; girla seed 1, girlb seed 4, both chosen by the user). For girlb the close-up was softened first (scaled down to
+   a quarter and up again), otherwise drawn hair lines came along. Grey gaps between hair and neck are darkened in it.
+2. `python portrait_paint.py <girl> <master> <out dir> [frames] [--seed N]` paints the other frames with the words of
+   `<girl>/expressions.py`. The originals differ from woman to woman, so look at her own 56 frames before writing them.
+   Straight heads are edits of the master, only the expression changes. Tilted heads (POSED, MARKS) start from a
+   finished frame; TILT frames change the angle of view. 18, 26 and 28 are mirrored.
+3. `python portrait_frames.py <girl> <master> <paintings> <out dir>` cuts them to the oval of the originals; straight
+   frames share the master's place and outline, so nothing jumps. It also computes 08 (part of the poison tint), 11 (04
+   plus the original's bruises), 12 (stone) and 36 (another frame moved down).
+4. `python girlb/shaped.py <master> <paintings>` shapes 14 and 21 (bitten lip), which Qwen could not paint.
+
+This replaces `face_frames.py`. The chosen paintings come from several rounds of wording and seeds (girlb's 17 and 47
+are put together from two), so a new run gives similar pictures, not the same ones; the installed frames are the
+reference. Taste of the user: little poison green, few sores but clearly ill, thin natural tears, no teeth on a bitten
+lip, a beaten face must look hurt.
 
 ## Checking a doll before review (2026-12-20)
 

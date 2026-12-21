@@ -1,20 +1,10 @@
-"""Paint girla's portrait frames 02-56 as the woman of the new frame 01 (prompts/portrait_girla.txt, head seed 22).
-
-usage: python girla/expressions.py <master painting 708x948> <out dir> [frame ...] [--seed 1]     # writes qNN.png
-
-STILL frames look straight ahead: the master is edited, only eyes, eyebrows and mouth change, so nothing jumps in the
-game. In TURNED frames the original frame gives the turn and tilt of the head and the master the woman (25 to 29 are
-turned from the master alone).
-"""
-import io
-import subprocess
-import sys
-from pathlib import Path
-
-import numpy as np
-from PIL import Image, ImageOps
-
+"""girla's portrait in words for portrait_paint.py, portrait_frames.py (master: prompts/portrait_girla.txt, head seed
+22, painting seed 1)."""
 ORIGINALS = '4e7d6c5309'  # the commit with the painted frames
+SKIN = {8: 0.42}  # poisoned: share of her own skin colour in the painting's tint (the user: less)
+PLACED = (4, 37, 38, 39)  # painted from a laid frame: cut where they were painted
+TILT = (30,)  # posed frames whose angle of view changes
+PEEK = 10  # frame 36 is this frame sinking out of the picture
 SHUT = 'Both eyes are completely closed, the lids fully down, no iris visible.'
 LOOK = ('Only her eyeballs move, she glances out of the corner of her eyes to the {0} edge of the picture: both hazel '
         'irises sit in the {0} corners of the eyes, the white shows on the {1} side of them. Her head does not turn at '
@@ -140,63 +130,3 @@ SWAP = ('A real photograph: replace the painted woman in image 1 by the real wom
         'lips, smooth straight light golden blonde hair parted in the middle and tucked behind the ears, narrow golden '
         'headband, earrings of pearls and gold. Soft even daylight. No painting, no airbrush, no drawn lines. The flat '
         'grey background unchanged.')
-
-
-def original(i):
-    blob = subprocess.run(['git', 'show', f'{ORIGINALS}:assets_dev/engine/icons_x2/girla{i:02}.png'],
-                          capture_output=True, check=True).stdout
-    return Image.open(io.BytesIO(blob)).convert('RGBA')
-
-
-def laid(picture, marks, onto):
-    """The picture turned, scaled and shifted so that its marks lie on the others (least squares)."""
-    here, there = (np.array([complex(*point) for point in points]) for points in (marks, onto))
-    turn = np.vdot(there - there.mean(), here - here.mean()) / np.vdot(there - there.mean(), there - there.mean())
-    move = here.mean() - turn * there.mean()
-    grey = picture.getpixel((12, 12))
-    return picture.transform(picture.size, Image.AFFINE, (turn.real, -turn.imag, move.real, turn.imag, turn.real,
-                                                          move.imag), Image.BICUBIC, fillcolor=grey)
-
-
-def main():
-    args, seed = sys.argv[1:], '1'
-    if '--seed' in args:
-        at = args.index('--seed')
-        seed = args[at + 1]
-        del args[at:at + 2]
-    master, out = args[0], Path(args[1])
-    out.mkdir(parents=True, exist_ok=True)
-    wanted = [int(v) for v in args[2:]] or STILL | TURNED | POSED
-    for i in sorted(wanted, key=lambda i: (i in MIRRORED, i in POSED, i == 38)):
-        frame = original(i).resize((708, 948), Image.LANCZOS)
-        grey = Image.new('RGBA', frame.size, (128, 128, 128, 255))
-        grey.alpha_composite(frame)
-        grey.convert('RGB').save(out / f'in{i:02}.png')
-        alone = i in STILL or 25 <= i <= 29  # from the master alone; beside the original Qwen turned 25 too far
-        if i in MIRRORED:
-            ImageOps.mirror(Image.open(out / f'q{MIRRORED[i]:02}.png')).save(out / f'q{i:02}.png')
-            continue
-        if i in POSED:
-            source, words = POSED[i]
-            start = Image.open(master if source == 1 else out / f'q{source:02}.png').convert('RGB')
-            start = start.resize((708, 948), Image.LANCZOS)
-            if i in MARKS:
-                start = laid(start, MARKS[source], MARKS[i])
-            start.save(out / f's{i:02}.png')
-            text = POSE.format(words)
-            if i == 30:  # the only one whose angle of view changes
-                text = text.replace('Change only the expression', 'Change the expression and the angle of view')
-                text = text.replace('the same tilt of the head and the same angle of view, ', '')
-            (out / f'p{i:02}.txt').write_text(text, encoding='utf-8')
-            subprocess.run([sys.executable, 'qwen_edit.py', out / f'q{i:02}.png', out / f'p{i:02}.txt',
-                            out / f's{i:02}.png', '--seed', seed, '--denoise', '1.0'], check=True)
-            continue
-        text = EDIT.format(STILL[i]) if i in STILL else (TURN if alone else SWAP).format(TURNED[i])
-        (out / f'p{i:02}.txt').write_text(text, encoding='utf-8')
-        images = [master] if alone else [out / f'in{i:02}.png', master]
-        subprocess.run([sys.executable, 'qwen_edit.py', out / f'q{i:02}.png', out / f'p{i:02}.txt', *images,
-                        '--seed', seed, '--denoise', '1.0' if alone else '0.9'], check=True)
-
-
-if __name__ == '__main__':
-    main()

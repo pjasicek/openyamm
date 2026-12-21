@@ -1,6 +1,6 @@
-"""girla's 56 portrait frames from girla/expressions.py's paintings: qNN.png -> <out dir>/girlaNN.png (118x158).
+"""A portrait's 56 frames from portrait_paint.py's paintings: qNN.png -> <out dir>/<girl>NN.png (118x158).
 
-usage: python girla/frames.py <master painting> <paintings dir> <out dir> [frame ...]
+usage: python portrait_frames.py <girl> <master painting> <paintings dir> <out dir> [frame ...]
 
 The master is laid on the original frame 01 by eyes, nose and mouth. STILL frames take the master's place and outline
 (only a small drift of the painting is taken back), so the head stands still in the game. TURNED frames are laid on
@@ -15,10 +15,10 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage, optimize
 
-import expressions
+import portrait_paint
 
+W = portrait_paint.W
 SIZE = (708, 948)
-SKIN = {8: 0.42}  # poisoned: share of her own skin colour in the painting's tint (the user: less)
 BRUISE = 1.0  # strength of the original's bruises in frame 11
 FEATURES = (slice(125, 235), slice(45, 190))  # eyes to mouth, at a third of the size
 
@@ -85,19 +85,19 @@ def painting(path):
 
 
 def place(master):
-    first = on_grey(expressions.original(1))
+    first = on_grey(portrait_paint.original(1))
     shifts = [(dy + 7, dx + 6) for dy in (-25, -15, -5) for dx in (-6, 0, 6)]
     return fit(edges(master), edges(first), FEATURES, 0.95, 0.08, shifts)
 
 
 def frame(job):
     i, master_path, folder = job
-    master, original = painting(master_path), expressions.original(i)
+    master, original = painting(master_path), portrait_paint.original(i)
     home, quality = place(master)
     if i == 1:
         return i, quality, lay(master, home, original)
     if i == 12:  # the light and dark of the original's stone on the new face
-        face = lay(master, home, expressions.original(1))
+        face = lay(master, home, portrait_paint.original(1))
         stone = np.asarray(original).astype(float)
         grain = stone[..., :3].mean(2) - ndimage.gaussian_filter(stone[..., :3].mean(2), 4)
         light = face[..., :3].mean(2)
@@ -105,41 +105,41 @@ def frame(job):
         light = (light - light[inside].mean()) / light[inside].std() * stone[..., :3].mean(2)[inside].std() * 0.9
         light = light + stone[..., :3].mean(2)[inside].mean() + 0.75 * grain
         return i, 1.0, np.dstack([light, light, light * 1.02, np.minimum(face[..., 3], stone[..., 3])])
-    if i == 36:  # the startled face of frame 10 sinking out of the picture
-        old = [np.asarray(expressions.original(n)).astype(float) for n in (1, 36)]
+    if i == 36:  # another frame sinking out of the picture
+        old = [np.asarray(portrait_paint.original(n)).astype(float) for n in (1, 36)]
         solid = ndimage.binary_erosion(old[1][..., 3] > 250, iterations=3)
         solid[:50] = False
         shifts = range(20, 70)
         down = min(shifts, key=lambda d: np.abs(np.roll(old[0], d, 0) - old[1])[solid][:, :3].mean())
-        moved = np.roll(frame((10, master_path, folder))[2], down, 0)
+        moved = np.roll(frame((W.PEEK, master_path, folder))[2], down, 0)
         moved[:down, :, 3] = 0
         moved[..., 3] = np.minimum(moved[..., 3], np.asarray(original)[..., 3])
         return i, down, moved
     if i == 11:  # unconscious: frame 4 with the original's own bruises (what its frame 11 changes in its frame 4)
         _, quality, sleeping = frame((4, master_path, folder))
-        hurt, healthy = (ndimage.gaussian_filter(np.asarray(expressions.original(n)).astype(float)[..., :3], (1, 1, 0))
-                         for n in (11, 4))
+        hurt, healthy = (np.asarray(portrait_paint.original(n)).astype(float)[..., :3] for n in (11, 4))
+        hurt, healthy = (ndimage.gaussian_filter(picture, (1, 1, 0)) for picture in (hurt, healthy))
         change = np.clip((hurt + 8) / (healthy + 8), 0.3, 1.15)
         rows, columns = np.mgrid[0:158, 0:118]
         inside = np.clip((1 - np.hypot((columns - 60) / 48, (rows - 70) / 36)) * 5, 0, 1)[..., None]
         sleeping[..., :3] = (sleeping[..., :3] * (1 + (change - 1) * inside * BRUISE)).clip(0, 255)
         return i, quality, sleeping
     picture = painting(Path(folder) / f'q{i:02}.png')
-    if i in expressions.STILL:
+    if i in W.STILL:
         # hair, headband and earrings did not move: the drift is read from them, not from the face
         window = np.ones((316, 236), bool)
         window[95:260, 50:190] = False
         drift, quality = fit(edges(picture), edges(master), window, 1.0, 0.04, [(0, 0), (4, 0), (-4, 0)])
         p = np.array([drift[0] * home[0], drift[1] * home[1], drift[0] * home[2] + drift[2],
                       drift[1] * home[3] + drift[3]])
-        result = lay(picture, p, expressions.original(1))
-        if i in SKIN:  # the painting's light with a tint between its colour and her own skin
+        result = lay(picture, p, portrait_paint.original(1))
+        if i in W.SKIN:  # the painting's light with a tint between its colour and her own skin
             face = result[..., :3].astype(float)
-            own = lay(master, home, expressions.original(1))[..., :3].astype(float)
+            own = lay(master, home, portrait_paint.original(1))[..., :3].astype(float)
             cheeks = (slice(75, 110), slice(38, 80))
             hue = [picture[cheeks].reshape(-1, 3).mean(0) for picture in (face, own)]
             hue = [colour / colour.mean() for colour in hue]
-            tint = hue[0] * (1 - SKIN[i]) + hue[1] * SKIN[i]
+            tint = hue[0] * (1 - W.SKIN[i]) + hue[1] * W.SKIN[i]
             rows, columns = np.mgrid[0:158, 0:118]
             oval = np.clip((1 - np.hypot((columns - 59) / 41, (rows - 96) / 62)) * 7, 0, 1)
             oval = oval * np.clip((rows - 49) / 3, 0, 1)
@@ -147,9 +147,9 @@ def frame(job):
             hair = np.clip((face[..., 0] - face[..., 2] - 75) / 20, 0, 1) * (np.abs(columns - 59) > 28)
             share = (oval * (1 - hair) * 0.85)[..., None]
             result[..., :3] = (face + (light * tint * 1.03 - face) * share).clip(0, 255)
-        result[..., 3] = lay(master, home, expressions.original(1))[..., 3]
+        result[..., 3] = lay(master, home, portrait_paint.original(1))[..., 3]
         return i, quality, result
-    if i in (4, 37, 38, 39):  # already painted in place: only a small drift from its start picture
+    if i in W.PLACED:  # already painted in place: only a small drift from its start picture
         window = (slice(20, 296), slice(20, 216))
         p, quality = fit(edges(picture), edges(painting(Path(folder) / f's{i:02}.png')), window, 1.0, 0.04, [(0, 0)])
         return i, quality, lay(picture, p, original, 'constant')
@@ -163,12 +163,13 @@ def frame(job):
 
 
 def main():
-    master, folder, out = sys.argv[1], sys.argv[2], Path(sys.argv[3])
+    master, folder, out = sys.argv[2], sys.argv[3], Path(sys.argv[4])
     out.mkdir(parents=True, exist_ok=True)
-    wanted = [int(v) for v in sys.argv[4:]] or range(1, 57)
+    wanted = [int(v) for v in sys.argv[5:]] or range(1, 57)
     with ProcessPoolExecutor(8) as pool:
         for i, quality, picture in pool.map(frame, [(i, master, folder) for i in wanted]):
-            Image.fromarray(picture.clip(0, 255).astype(np.uint8), 'RGBA').save(out / f'girla{i:02}.png')
+            name = f'{portrait_paint.GIRL}{i:02}.png'
+            Image.fromarray(picture.clip(0, 255).astype(np.uint8), 'RGBA').save(out / name)
             print(f'{i:02} fit {quality:.3f}')
 
 
