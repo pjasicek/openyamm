@@ -180,6 +180,7 @@ struct CharacterAttackOnMonster
     int monstersNearTarget = 0;
     // Whether the target is hostile to the party (a hit with friendly fire on is not; MAW's Assassination).
     bool targetHostile = true;
+    bool sparring = false;
     int partyCount = 1;
     std::mt19937 *pRng = nullptr;
     // A solo talent's extra blow (Cleave's other monsters, Sweeping Blows): no stun or paralysis, and Retaliation's
@@ -356,8 +357,8 @@ public:
     CombatRules();
     virtual ~CombatRules() = default;
 
-    int damageToMonster(MonsterDamageHit &hit) const;
-    int damageToCharacter(CharacterDamageHit &hit) const;
+    int damageToMonster(MonsterDamageHit &hit, bool recordCombatLog = true) const;
+    int damageToCharacter(CharacterDamageHit &hit, bool recordCombatLog = true) const;
     // Whether a monster's melee blow or arrow passes the target's armour (Standard: level and attack bonus against
     // armour class).
     virtual bool monsterAttackLands(const MonsterAttackOnCharacter &attack) const;
@@ -471,6 +472,9 @@ public:
     virtual bool harmsPets() const;
     // Swapper bosses trade places with another monster before the party's hit lands.
     virtual bool deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorIndex) const;
+    // Whether a boss affix (MawBossAffix) acts on the current map: MAW leaves out the ones a map excludes
+    // (boss_affix_exclusions in map_levels.yml). Standard: every one.
+    virtual bool bossAffixActive(uint8_t affix) const;
     // The share of physical damage Mist Form lets through: Standard 0 (immunity).
     virtual float mistFormPhysicalShare() const;
     // How far the party may walk from where a turn-based movement phase began before it ends. Standard: no limit,
@@ -488,7 +492,7 @@ public:
     virtual std::optional<CoverOutcome> coverMonsterAttack(Party &party, const MonsterAttackCover &attack) const;
     // The part of a hit that reaches the member's HP after the rules' own shields, which may spend the member's
     // spell points (MAW's Mana Shield). Standard: all of it.
-    virtual int absorbCharacterDamage(Party &party, size_t memberIndex, int damage) const;
+    virtual int absorbCharacterDamage(Party &party, size_t memberIndex, int damage, bool preview = false) const;
     // After a hit took a member's HP (MAW: a deep overkill kills or eradicates). Standard: nothing.
     virtual void characterDamaged(Party &party, size_t memberIndex) const;
     // A monster's hit took `damage` of a member's HP, after every shield; not a fall, a trap or burning (a MAW solo

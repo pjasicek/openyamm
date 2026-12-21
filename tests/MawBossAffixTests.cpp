@@ -38,6 +38,20 @@ std::string readSource(const std::string &path)
     return std::string((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
 }
 
+// The shipped map levels plus exclusiontest.blv excluding Swapper, inside the exclusions block a world may already
+// declare (Amber's Castle Amber) or in a new one.
+std::string withSwapperExclusion(std::string text)
+{
+    const std::string entry = "  exclusiontest.blv: [Swapper]\n";
+    const size_t key = text.find("\nboss_affix_exclusions:");
+    if (key == std::string::npos)
+    {
+        return text + "\nboss_affix_exclusions:\n" + entry;
+    }
+    const size_t lineEnd = text.find('\n', key + 1);
+    return text.insert(lineEnd == std::string::npos ? text.size() : lineEnd + 1, entry);
+}
+
 MawItemData installedItemData()
 {
     MawItemData data;
@@ -122,6 +136,51 @@ TEST_CASE("Doomfall chooses eligible Standard bosses by visit seed even without 
     std::fill(facts.begin(), facts.end(), ActorRulesetFacts{});
     REQUIRE(monsters.placeMapMonsters(context, placements));
     CHECK(facts != first);
+}
+
+TEST_CASE("Standard Doomfall makes a place_mon boss its group's one boss")
+{
+    const MonsterRules &monsters = standardGameRules().monsters;
+    Party party;
+    MapStatsEntry map = {};
+    map.fileName = "7out01.odm";
+    GameplayBolsterRuntimeContext context = {.pMap = &map, .pParty = &party, .visitSeed = 42};
+    MonsterTable::MonsterStatsEntry stats;
+    stats.id = 11000;
+    stats.level = 8;
+    stats.pictureName = "Scorpion A";
+    std::vector<ActorRulesetFacts> facts(400);
+    std::vector<MapMonsterPlacement> placements;
+
+    for (size_t index = 0; index < facts.size(); ++index)
+    {
+        // Index 0 leads the pack of group 33 (indices 0-99): named, its place_mon row marked a boss.
+        placements.push_back({.pStats = &stats, .named = index == 0, .hostile = true, .pFacts = &facts[index],
+            .uniqueNameId = index == 0 ? 166 : 0, .forcedBoss = index == 0, .group = index < 100 ? 33u : 0u});
+    }
+
+    // Without Doomfall's bosses Standard has none, not even the leader.
+    CHECK_FALSE(monsters.placeMapMonsters(context, placements));
+    CHECK_EQ(facts[0].bossAffix, 0);
+
+    party.setDoomfall({.bosses = 4});
+    REQUIRE(monsters.placeMapMonsters(context, placements));
+    CHECK_NE(facts[0].bossAffix, 0);
+    size_t others = 0;
+
+    for (size_t index = 1; index < facts.size(); ++index)
+    {
+        CAPTURE(index);
+
+        if (facts[index].bossAffix != 0)
+        {
+            CHECK_GE(index, 100u);
+            ++others;
+        }
+    }
+
+    // The random picks still happen outside the pack: 1 + (300 - 1) / 30.
+    CHECK_EQ(others, 10u);
 }
 
 TEST_CASE("Standard Doomfall bosses keep their rolls on resolve and reward once, and older MAW ones their powers")
@@ -627,4 +686,60 @@ TEST_CASE("MAW Dragon Fear lasts by its Dragon Ability mastery, without Ascensio
     CHECK(rules.gameRules().spells.crowdControlSeconds(cast).value_or(0) == doctest::Approx(8));
     cast.nowSeconds = 8;
     CHECK(rules.gameRules().spells.crowdControlSeconds(cast).value_or(0) == doctest::Approx(4));
+}
+
+
+TEST_CASE("a map's boss affix exclusion removes Swapper from rolled, forced and Cryptic bosses")
+{
+    MawMapLevels maps;
+    std::string error;
+    REQUIRE_MESSAGE(maps.loadFromYaml(withSwapperExclusion(readSource("assets_dev/engine/rulesets/maw/data/map_levels.yml")), error), error);
+    CHECK_FALSE(maps.bossAffixAllowed("EXCLUSIONTEST.BLV", MawBossAffix::Swapper));
+    CHECK(maps.bossAffixAllowed("control.blv", MawBossAffix::Swapper));
+    CHECK(maps.bossAffixAllowed("exclusiontest.blv", MawBossAffix::Puller));
+    MawRules restricted(RulesetOptions{}, maps, installedItemData());
+    restricted.setCurrentMap("exclusiontest.blv");
+    MawRules control(RulesetOptions{}, maps, installedItemData());
+    control.setCurrentMap("control.blv");
+    MawRules original(RulesetOptions{}, MawMapLevels{}, installedItemData());
+    original.setCurrentMap("control.blv");
+    bool controlSwapper = false;
+    bool controlHiddenSwapper = false;
+    for (uint64_t seed = 1; seed <= 4000; ++seed)
+    {
+        for (const MawBossAffix forced : {MawBossAffix::None, MawBossAffix::Cryptic, MawBossAffix::Swapper})
+        {
+            ActorRulesetFacts facts = bossFacts(MawBossAffix::None);
+            REQUIRE(restricted.gameRules().monsters.makeBoss(facts, seed, uint8_t(forced)));
+            CHECK_NE(facts.bossAffix, uint8_t(MawBossAffix::Swapper));
+            CHECK_NE(facts.crypticAffix, uint8_t(MawBossAffix::Swapper));
+        }
+        ActorRulesetFacts other = bossFacts(MawBossAffix::None);
+        ActorRulesetFacts before = other;
+        REQUIRE(control.gameRules().monsters.makeBoss(other, seed, 0));
+        REQUIRE(original.gameRules().monsters.makeBoss(before, seed, 0));
+        CHECK_EQ(other.bossAffix, before.bossAffix);
+        CHECK_EQ(other.crypticAffix, before.crypticAffix);
+        CHECK_EQ(other.level, before.level);
+        CHECK_EQ(other.bossHealthMultiplier, before.bossHealthMultiplier);
+        controlSwapper |= other.bossAffix == uint8_t(MawBossAffix::Swapper);
+        controlHiddenSwapper |= other.crypticAffix == uint8_t(MawBossAffix::Swapper);
+    }
+    CHECK(controlSwapper);
+    CHECK(controlHiddenSwapper);
+}
+
+TEST_CASE("MAW boss exclusions reject invalid affix names and value shapes")
+{
+    MawMapLevels maps;
+    std::string error;
+    const std::string base = "bands: {test.blv: [1, 1, 1]}\nhorizontal_starter_maps: []\n"
+        "madness: {starting_maps: [], levels: {}}\n";
+    CHECK_FALSE(maps.loadFromYaml(base + "boss_affix_exclusions: {test.blv: [Swappr]}\n", error));
+    CHECK(error.find("unknown excluded boss affix") != std::string::npos);
+    CHECK_FALSE(maps.loadFromYaml(base + "boss_affix_exclusions: {test.blv: Swapper}\n", error));
+    REQUIRE_MESSAGE(maps.loadFromYaml(base + "boss_affix_exclusions: {TEST.BLV: [swapper]}\n", error), error);
+    CHECK_FALSE(maps.bossAffixAllowed("test.blv", MawBossAffix::Swapper));
+    REQUIRE(maps.loadFromYaml(base, error));
+    CHECK(maps.bossAffixAllowed("test.blv", MawBossAffix::Swapper));
 }

@@ -235,6 +235,7 @@ public:
 
     struct MapActorState
     {
+        std::string actorProfile;
         uint32_t actorId = 0;
         // The player whose party this monster deals with: the nearest one that can still act
         // (assignActorPartyPlayers, each AI step). Always the local player in a game of one party; not saved.
@@ -733,7 +734,8 @@ public:
         GameplayFxService *pGameplayFxService = nullptr,
         const MergedBolsterMapTable *pMergedBolsterMapTable = nullptr,
         const MergedBolsterMonsterTable *pMergedBolsterMonsterTable = nullptr,
-        const MapItemSourceData *pItemSourceData = nullptr
+        const MapItemSourceData *pItemSourceData = nullptr,
+        bool rollPlacedEquipmentLoot = false
     );
 
     bool isInitialized() const;
@@ -775,6 +777,8 @@ public:
         uint32_t monsterId = 0;
         bool byParty = false;   // the party dealt the killing blow (MapActorState::killedByParty)
         uint32_t group = 0;     // MapActorState::group, for the hook context
+        // The actor's NPC (0 for none): hooks ask for a story monster by it.
+        uint32_t npcId = 0;
     };
 
     void setMonsterKilledHooksEnabled(bool enabled);
@@ -1832,7 +1836,7 @@ private:
         uint16_t &height,
         std::string &objectName,
         std::string &objectSpriteName) const;
-    void materializeMapDeltaWorldItems();
+    void materializeMapDeltaWorldItems(bool rollPlacedEquipmentLoot);
     void materializeSemanticWorldItems();
     bool groundMm9WorldItemPlacement(WorldItemState &worldItem) const;
     bool groundMm9ActorPlacement(MapActorState &actor);

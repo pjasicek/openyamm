@@ -13664,7 +13664,8 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             &m_gameSession.gameplayFxService(),
             &m_gameDataLoader.getMergedBolsterMapTable(),
             &m_gameDataLoader.getMergedBolsterMonsterTable(),
-            selectedMap->itemSourceData ? &*selectedMap->itemSourceData : nullptr
+            selectedMap->itemSourceData ? &*selectedMap->itemSourceData : nullptr,
+            !restoreSavedOutdoorState
         );
         timingLogger.stage("outdoor runtime initialized");
         pumpLoadingOverlayAnimation();
@@ -14100,6 +14101,11 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             {
                 spawnPendingBountyHunt(pIndoorSceneRuntime->worldRuntime(), &pIndoorSceneRuntime->party());
             }
+        }
+
+        if (!restoreSavedIndoorState)
+        {
+            pIndoorSceneRuntime->worldRuntime().rollPlacedWeaponLoot();
         }
 
         if (m_config.loadUniqueActorIndex.has_value()
@@ -17255,7 +17261,7 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
             return fail(error, false);
         }
 
-        if (!saveRuleset->supportsWorld(pSaveMap->worldId))
+        if (!saveRuleset->supportsWorld(pSaveMap->worldId, m_gameDataLoader.ruleWorldId(pSaveMap->worldId)))
         {
             return fail("the " + saveRuleset->name + " ruleset does not play in world " + pSaveMap->worldId, false);
         }

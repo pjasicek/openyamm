@@ -24,10 +24,10 @@ namespace
 {
 // The stages go to the combat trace and to the combat log while either is on; with both off nothing is recorded.
 template <typename Hit>
-int runRecorded(const DamagePipeline<Hit> &pipeline, Hit &hit, bool onCharacter)
+int runRecorded(const DamagePipeline<Hit> &pipeline, Hit &hit, bool onCharacter, bool recordCombatLog)
 {
     CombatLog *pLog = boundCombatLog();
-    const bool logging = pLog != nullptr && pLog->recording();
+    const bool logging = recordCombatLog && pLog != nullptr && pLog->recording();
 
     if (!gameplayCombatTraceEnabled() && !logging)
     {
@@ -438,7 +438,7 @@ std::optional<CoverOutcome> CombatRules::coverMonsterAttack(Party &, const Monst
     return std::nullopt;
 }
 
-int CombatRules::absorbCharacterDamage(Party &, size_t, int damage) const
+int CombatRules::absorbCharacterDamage(Party &, size_t, int damage, bool) const
 {
     return damage;
 }
@@ -541,7 +541,8 @@ void CombatRules::applyMonsterHitEffects(
     // another player's is its own game's to move, and struck there the host's party is not moved in its place.
     const bool ownBodyStruck = pWorld != nullptr && pWorld->party() == &party;
 
-    if (mawHasBossAffix(attacker, MawBossAffix::Swapper) && attackerIndex && ownBodyStruck)
+    if (mawHasBossAffix(attacker, MawBossAffix::Swapper) && attackerIndex && ownBodyStruck
+        && bossAffixActive(uint8_t(MawBossAffix::Swapper)))
     {
         pWorld->swapActorPlaces(*attackerIndex, std::nullopt);
         pWorld->actorRuntimeState(*attackerIndex, attackerState);
@@ -596,7 +597,8 @@ bool CombatRules::deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorInd
 {
     GameplayActorRulesView boss = {};
 
-    if (!world.actorRulesView(actorIndex, boss) || !mawHasBossAffix(boss.rulesetFacts, MawBossAffix::Swapper))
+    if (!bossAffixActive(uint8_t(MawBossAffix::Swapper)) || !world.actorRulesView(actorIndex, boss)
+        || !mawHasBossAffix(boss.rulesetFacts, MawBossAffix::Swapper))
     {
         return false;
     }
@@ -620,6 +622,11 @@ bool CombatRules::deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorInd
     }
 
     return swapped;
+}
+
+bool CombatRules::bossAffixActive(uint8_t) const
+{
+    return true;
 }
 
 float CombatRules::mistFormPhysicalShare() const
@@ -704,14 +711,14 @@ bool CombatRules::characterMissileHits(const CharacterMissileOnMonster &missile)
         && !skilledTargetDodges(missile.targetFacts, *missile.pRng);
 }
 
-int CombatRules::damageToMonster(MonsterDamageHit &hit) const
+int CombatRules::damageToMonster(MonsterDamageHit &hit, bool recordCombatLog) const
 {
-    return runRecorded(m_damageToMonster, hit, false);
+    return runRecorded(m_damageToMonster, hit, false, recordCombatLog);
 }
 
-int CombatRules::damageToCharacter(CharacterDamageHit &hit) const
+int CombatRules::damageToCharacter(CharacterDamageHit &hit, bool recordCombatLog) const
 {
-    return runRecorded(m_damageToCharacter, hit, true);
+    return runRecorded(m_damageToCharacter, hit, true, recordCombatLog);
 }
 
 const DamagePipeline<MonsterDamageHit> &CombatRules::damageToMonsterStages() const
