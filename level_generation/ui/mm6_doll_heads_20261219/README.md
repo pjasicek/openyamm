@@ -94,9 +94,9 @@ After `conform.py fit` (the 100 % match), in this order, each step's output the 
    not smoothed again). `shrink_part.py` (a hand smaller about the wrist) was tried and not used.
 
 `conform.py score 39`: 94.30 % empty hand, 94.10 % weapon, nothing outside (girle, accepted: 96 %, 39 outside).
-The free version (not fitted to the masks, body y -35) is commit fb35c82912; the fitted, reviewed version is 15a69acad6.
+The free version (not fitted to the masks, body y -35) is commit 3bb7c58238; the fitted, reviewed version is fee5f6da45.
 
-Review fixes (in 15a69acad6): `review_parts.py 39 <png>` shows every piece old|new and poses A, B, C.
+Review fixes (in fee5f6da45): `review_parts.py 39 <png>` shows every piece old|new and poses A, B, C.
 `fit_forearm.py 39 <layers> <out> lhd lhu --taper 14` matches the shield and grip forearms to the upper arm (tone,
 seam, outline). `patch_under.py 39 <layers> work/girla/hip/r_s1.png <out> --box 190,320,290,470 --under lho`
 replaces fingers painted into the hip (`prompts/hip_fix.txt`). The sword fist: repainted (`prompts/fist_fix.txt`),
@@ -105,7 +105,7 @@ then `shrink_part.py ... --scale 1.15 --limit <original>` to almost its original
 In game: `doll 1 equip mainhand 2` (sword, left open hand), `... offhand 99` (shield), `mainhand 6` (two-hander,
 grip fist).
 
-## girlb, free version (commit 742dafe70c)
+## girlb, free version (commit 82b949a3dd)
 
 From `doll.py build 41` (`work/girlb/head`, poses at body point 60,35), in this order:
 
@@ -126,7 +126,7 @@ From `doll.py build 41` (`work/girlb/head`, poses at body point 60,35), in this 
 6. `all_poses.sh 41 <out.png>`: the five setups in game (it also stops the game processes run_game.py leaves open
    on Windows).
 
-## girlb, fitted (commit 61ec0a062e)
+## girlb, fitted (commit fdaa7013a6)
 
 `bash build_girlb_fit.sh 3 <out dir>` rebuilds it from `work/girlb/free5` (torso repaint seed 3); the script
 comments each step. Beyond girla's recipe:
@@ -145,7 +145,7 @@ comments each step. Beyond girla's recipe:
 - Check the renders without the game first (`doll.pose_picture`, `armcmp.py` draws the original outline in red),
   then `all_poses.sh 41`. Masks: empty hand 94.1 %, weapon 94.4 %, nothing outside.
 
-girla's sword fingers (commit d0ba0574f1): `restore_outline.py` on rhb, the fist repainted (`work/girla/fix10`).
+girla's sword fingers (commit 678e238950): `restore_outline.py` on rhb, the fist repainted (`work/girla/fix10`).
 
 ## girlc, painted in the original frame (2026-12-21)
 
@@ -157,7 +157,7 @@ cloth over that smooth base with the good hand as image 2, then the small edges 
 
 ## girla and girlb, second round (2026-12-21)
 
-`bash build_girlab_r2.sh a|b` rebuilds `work/girl?_r2/final` from commit d0ba0574f1: girlc's arm outlines (the masks are
+`bash build_girlab_r2.sh a|b` rebuilds `work/girl?_r2/final` from commit 678e238950: girlc's arm outlines (the masks are
 the same), a Qwen redraw per pose over them, `finish_girlab.sh` for skin hue, stray pixels and edges, then the checks.
 Curves have to start and end on the outline that is there (measure the layer), or each end is a step of 1–2 px.
 `check_doll.py` still counts 6 and 3 grey pixels: the metal buckles at the boot's edge, not backdrop. girla's 6 seam

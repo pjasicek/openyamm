@@ -1,6 +1,6 @@
 #!/bin/bash
 # girlb, mask-fitted, from the free version: build_girlb_fit.sh <torso seed> <out dir>
-# free5 (commit 742dafe70c) -> head 94 % (chin below the earrings), sides moved inward, neck 4 rows shorter ->
+# free5 (commit 82b949a3dd) -> head 94 % (chin below the earrings), sides moved inward, neck 4 rows shorter ->
 # neck, shoulders and top repainted in one pass (torso/q_s<seed>.png), left earring (earring/q_s4.png) ->
 # fit_free.sh -> elbow and waist rounded -> sword fingers and hanging forearm get their full outline back ->
 # remnant of the top at the right arm's inner edge cut -> sword fist repaint (fist3/h_s1.png).

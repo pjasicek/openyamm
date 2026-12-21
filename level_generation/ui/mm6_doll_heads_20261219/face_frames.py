@@ -7,7 +7,7 @@ Repainting every frame with Qwen lost expressions (a blink opened, tears went), 
 skin of face and neck, after an edge-preserving smoothing that takes blotches and fine lines but keeps eyes, mouth and
 the folds of an expression. What the retouch changed beyond that (softer light on cheeks and under the eyes) goes to
 the frames that show the same head as frame 01, where they equal it. Eyes, teeth, hair, headband, earrings and
-alpha stay as they are; the frames are the originals of commit d0ba0574f1, so the script can be run
+alpha stay as they are; the frames are the originals of commit 678e238950, so the script can be run
 again after installing.
 """
 import io
@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-COMMIT = 'd0ba0574f1'
+COMMIT = '678e238950'
 STONE = 12
 TONE = {8: 0.0, 9: 0.35, 11: 0.8, 54: 0.5}  # poisoned, wounded, bruised and flushed keep (part of) their colour
 LIPS = 0.6  # the original's share; its exact pixels look purple beside the lighter skin

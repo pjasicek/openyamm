@@ -1,12 +1,12 @@
 #!/bin/bash
 # girla's and girlb's second round (2026-12-21): the arm on the right of the picture as one outline, even skin, girla's
-# bodice edge, closed boots. usage: build_girlab_r2.sh a|b ; from the reviewed layers (commit d0ba0574f1) to
+# bodice edge, closed boots. usage: build_girlab_r2.sh a|b ; from the reviewed layers (commit 678e238950) to
 # work/girl?_r2/final. Qwen inputs are the base layers' poses; prompts/upper_girl?.txt, boots_girlab.txt, all seed 1.
 set -e
 PY=${PY:-python}; export PY
 L=$1; ROW=$([ "$L" = a ] && echo 39 || echo 41); W=work/girl${L}_r2; OUT=$W/final
 rm -rf $OUT && mkdir -p $OUT
-for n in bod lhd lho lhu rhb rhd rhu; do git show d0ba0574f1:assets_dev/engine/icons_x2/grl$L$n.png > $OUT/grl$L$n.png; done
+for n in bod lhd lho lhu rhb rhd rhu; do git show 678e238950:assets_dev/engine/icons_x2/grl$L$n.png > $OUT/grl$L$n.png; done
 B=$OUT/grl${L}bod.png
 bash curve_girl$L.sh $OUT
 if [ "$L" = a ]; then

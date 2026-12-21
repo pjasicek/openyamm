@@ -1,6 +1,6 @@
 """Bring a canvas box of a layer back from a commit (a redraw bent the outline there), in the new skin tone.
 
-usage: python restore_box.py <character row> <layer dir> --key rhu --box x0,y0,x1,y1 [--commit d0ba0574f1]
+usage: python restore_box.py <character row> <layer dir> --key rhu --box x0,y0,x1,y1 [--commit 678e238950]
        [--feather 5]
 
 Alpha and drawing come from the commit; its colours are shifted to the mean of the new layer in the box. The left and
@@ -22,7 +22,7 @@ def main():
     parser.add_argument('layer_dir')
     parser.add_argument('--key', required=True)
     parser.add_argument('--box', required=True)
-    parser.add_argument('--commit', default='d0ba0574f1')
+    parser.add_argument('--commit', default='678e238950')
     parser.add_argument('--feather', type=int, default=5)
     args = parser.parse_args()
     name = poses.assets(args.row)[args.key]
