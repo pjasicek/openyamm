@@ -612,7 +612,8 @@ std::string conditionSummary(const GameplayScreenRuntime &context, const Charact
         const std::optional<PartySpellDescriptor> descriptor =
             pSpell != nullptr ? PartySpellSystem::describeSpell(uint32_t(pSpell->id)) : std::nullopt;
 
-        if (descriptor && PartySpellSystem::hasQuickCastCharacterTarget(uint32_t(pSpell->id)))
+        if (descriptor && (PartySpellSystem::hasQuickCastCharacterTarget(descriptor->spellId)
+                || isSpellId(castsAsSpellId(descriptor->spellId), SpellId::Awaken)))
         {
             parts.push_back(Engine::tr("when someone needs it"));
         }
