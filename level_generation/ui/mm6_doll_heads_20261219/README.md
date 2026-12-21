@@ -218,6 +218,36 @@ Portrait: frame 01 is `prompts/girld_face_soft.txt`, denoise 0.85, seed 2 (the u
 - 53 and 54 keep the original's squeezed eyes, Qwen always opens them. 8 (poisoned) is toned down to a pale olive.
 Frame 12 (stone) is unchanged.
 
+## Photographic heads for girla, girlb and girlc, sleeves and armour (2026-12-21)
+
+After girld the user wanted the other three heads photographic too; outfit and body stay. From this folder:
+
+1. `python head_in.py <name> <dir>` puts the portrait's face and hairline onto the doll's head (960x1320). It reads the
+   installed body: use the layers of commit `7113deb7dc`. girla takes `--doll`: from her portrait every head came out
+   broad and dark ("wrong direction", the user), her own doll's slimmer face was wanted.
+2. `python qwen_edit.py <out> prompts/photo_<name>.txt <in> --seed N --denoise F`. Chosen by the user: girlb seed 1 and
+   girlc seed 4 (0.82), girla seed 22 (0.86). 0.80 stays painted.
+3. `python head_on.py <name> <painted> <in> <out body.png>` lays the head on: registered by edges, trimmed to the
+   painted hair, neck matched to the doll's skin at the collar, rim of the hair healed.
+4. `python sleeve_short.py <girlc|girld> <body> <out>` shortens the sleeve so it ends under the mail sleeves. Only for
+   the old long sleeve, never twice.
+5. `python underlap.py <row> <layer dir> <out body.png>`, last: the body's skin runs on under the arm layers. Without it
+   the scaled doll shows a thin dark line across the arm at the elbow. `check_doll.py` measures it as `gap`.
+
+Armour: `armour_sheet.py` draws dolls in armour as the game does, `armour_fit.py` counts strips of outfit beside every
+armour and looks for a better shift. Ten women's armours stood wrong in `item_visuals.txt` (873, 874, 1306, 1670, 1675,
+1676, 1679, 1680, 2027, 2042; the old dolls showed the same strips). The four plates are narrower than the body, a
+narrow strip stays.
+
+girla's portrait again: `prompts/portrait_girla.txt` with frame 01 and the new head (seed 1, denoise 0.9) gives the
+master. `girla/expressions.py` paints the other frames: straight heads are edits of the master where only the
+expression changes, turned heads take turn and tilt from the original frame. Heads tilted to the side or back (POSED,
+MARKS) start from a finished frame laid on the original's eyes and mouth. 18, 26 and 28 are mirrored 19, 27 and 29.
+`girla/frames.py` cuts them to the oval of the originals; straight frames share the master's place and outline, so
+nothing jumps. It also computes 08 (half of the poison tint), 11 (04 plus the original's bruises), 12 (stone) and 36
+(10 moved down). This replaces `face_frames.py`. The chosen paintings come from several rounds of wording, so a new run
+gives similar pictures, not the same ones; the installed frames are the reference.
+
 ## Checking a doll before review (2026-12-20)
 
 `python check_doll.py <row> <layer dir> [--sheet out.png]` measures what the reviews kept finding: pixels outside the

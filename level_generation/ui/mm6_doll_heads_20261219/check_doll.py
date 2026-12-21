@@ -17,6 +17,9 @@ measures, each with a limit:
             painted into the hip)                                                              limit 0
   stairs    outline pixels where the composite's alpha differs from a smoothed outline, whole
             figure (the user asked for soft edges on legs and boots too, 2026-12-20)          limit 100
+  gap       pixels next to the body that the arm layers hide in every pose and the body leaves
+            empty: the background shines through there as a thin line once the game scales
+            the doll (underlap.py fills them; the user saw it in game, 2026-12-21)             limit 0
 The sheet marks every flagged pixel in red on 3x zooms of the poses, next to the clean picture.
 Exit code 1 when any check is over its limit.
 """
@@ -31,10 +34,12 @@ from scipy import ndimage
 import conform
 import fill_holes
 import poses
+import underlap
 
 SIZE = (350, 756)
 warnings.filterwarnings('ignore', 'All-NaN slice')
-LIMITS = {'outside': 0, 'seam': 3, 'speck': 0, 'step': 20, 'grey': 0, 'pinhole': 0, 'ghost': 0, 'stairs': 100}
+LIMITS = {'outside': 0, 'seam': 3, 'speck': 0, 'step': 20, 'grey': 0, 'pinhole': 0, 'ghost': 0, 'stairs': 100,
+          'gap': 0}
 FOREARMS = {'A': 'lho', 'B': 'lhu', 'C': 'lhd'}
 # Where an arm layer's top meets the body: the forearms at the elbow, the other arm at the shoulder (A) or elbow (B, C).
 JOINTS = (('A', 'lho'), ('B', 'lhu'), ('C', 'lhd'), ('A', 'rhd'), ('B', 'rhu'), ('C', 'rhu'))
@@ -279,6 +284,10 @@ def main():
         ghost += int(skin.sum())
         mark('ghost', pose, skin)
     results['ghost'] = ghost
+
+    gap = underlap.missing(args.row, args.layer_dir)[0]
+    results['gap'] = int(gap.sum())
+    mark('gap', 'C', gap)
 
     stairs = 0
     for pose in 'ABC':
