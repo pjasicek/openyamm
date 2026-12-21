@@ -155,6 +155,31 @@ value. Its end, `left_arm_girlc.sh`, holds the order that worked: one outline pe
 cloth over that smooth base with the good hand as image 2, then the small edges drawn as supersampled curves
 (`touch_girlc.py`, `cuff_again.py`, `side_curve.py`, `stud.py`). Moving pixels spot by spot first cost most rounds.
 
+## girla and girlb, second round (2026-12-21)
+
+`bash build_girlab_r2.sh a|b` rebuilds `work/girl?_r2/final` from commit d0ba0574f1: girlc's arm outlines (the masks are
+the same), a Qwen redraw per pose over them, `finish_girlab.sh` for skin hue, stray pixels and edges, then the checks.
+Curves have to start and end on the outline that is there (measure the layer), or each end is a step of 1–2 px.
+`check_doll.py` still counts 6 and 3 grey pixels: the metal buckles at the boot's edge, not backdrop. girla's 6 seam
+pixels were the breast's dark edge over the arm (0 since `cup_edge`). `touch_girlab.py` holds the user's last marks (belt at the hip, arm under
+the breast, trims, girlb's shoulder).
+
+The hands are painted at 14x on a flat backdrop and set in with `put_hand.py`, own outline included: moving pixels in
+the old thin fingers never satisfied. Fist: girlc's `lhu`, box -14,56,50,124, `prompts/fist_skin_thumb.txt`, seed 1; then
+`fist_grip.py` takes the thumb away (around a grip it lies on the far side, and Qwen would not leave it out). Hanging hand: girla's `rhd`, box -6,54,66,122,
+`prompts/hand_side_skin.txt`, seed 1 (`h1.png`). The game draws `lhu` for the two-hander and for a second weapon alike;
+`lhd` belongs to the shield.
+
+## girla's portrait (2026-12-21)
+
+`python face_frames.py <out dir>` gives the 56 frames `girla01`–`girla56` the younger skin of frame 01's retouch
+(`work/girla_face/master.png`, `prompts/girla_face_soft.txt`, seed 1, denoise 0.7). Qwen on every frame lost blinks,
+tears and wounds, so only frame 01 is painted; the others get its colour mapping and an edge-preserving smoothing on the
+skin. Eyes and teeth keep the original's pixels, lips 60 % of them (all of them look purple beside the lighter
+skin; the user, on frame 05: whites and lips must not change). Stone (12) stays, poisoned (08), wounded (09), bruised (11) and flushed (54) keep their colour in part. After
+installing: `tools/cook_ui_textures.py`, again with `--profile android`, then `--verify`. On Windows the tool
+needs a stand-in for `fcntl`, `--cooker build/game/openyamm_model_texture_cook.exe` and the MSYS2 DLLs on PATH.
+
 ## Checking a doll before review (2026-12-20)
 
 `python check_doll.py <row> <layer dir> [--sheet out.png]` measures what the reviews kept finding: pixels outside the
@@ -163,4 +188,3 @@ in B/C, and outline stairs (shoulders to elbows and all arm layers). Limits are 
 girlb; exit code 1 when one is over. The sheet zooms into the biggest flagged places. A doll is shown to the user
 only after it passes and after zooming into the in-game capture of all five setups.
 Generic fixes, no boxes: `elbow_seam.py <row> <dir>` (from the table geometry), `fill_holes.py <dir>`.
-Known: girla and girlb each keep 1–3 px holes in a fist (pinhole 8 and 3).
