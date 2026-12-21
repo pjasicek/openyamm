@@ -6,6 +6,7 @@
 #include "game/content/NamedMods.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <fstream>
 #include <sstream>
 #include <system_error>
@@ -70,7 +71,8 @@ std::string modFilesStamp(const std::filesystem::path &modFolder)
         }
 
         const uintmax_t size = entry->file_size(fileError);
-        const auto time = entry->last_write_time(fileError).time_since_epoch().count();
+        // The clock's count is 128-bit on libc++ (Android), which std::to_string has no overload for.
+        const int64_t time = static_cast<int64_t>(entry->last_write_time(fileError).time_since_epoch().count());
         lines.push_back(path + '\n' + std::to_string(size) + '\n' + std::to_string(time) + '\n');
     }
 
