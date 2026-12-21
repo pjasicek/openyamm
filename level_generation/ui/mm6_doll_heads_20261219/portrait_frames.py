@@ -19,6 +19,7 @@ import portrait_paint
 
 W = portrait_paint.W
 SIZE = (708, 948)
+LOOSE = getattr(W, 'LOOSE', False)  # loose hair: gaps and missing strands at the rim are filled
 BRUISE = 1.0  # strength of the original's bruises in frame 11
 FEATURES = (slice(125, 235), slice(45, 190))  # eyes to mouth, at a third of the size
 
@@ -63,7 +64,11 @@ def cut(picture):
     border = np.zeros(plain.shape, bool)
     border[0], border[:, 0], border[:, -1] = True, True, True
     outside = ndimage.binary_propagation(border & plain, mask=plain)
-    near = ndimage.distance_transform_edt(ndimage.binary_dilation(outside, iterations=6), return_distances=False,
+    gaps = np.zeros(plain.shape, bool)
+    if LOOSE:
+        gaps = ndimage.binary_opening(np.abs(pixels - backdrop).max(2) < 30, iterations=2) & ~outside
+        gaps &= ndimage.distance_transform_edt(~outside) < 60
+    near = ndimage.distance_transform_edt(ndimage.binary_dilation(outside | gaps, iterations=6), return_distances=False,
                                           return_indices=True)
     shape = ndimage.binary_opening(~ndimage.binary_dilation(outside, iterations=2), iterations=5)
     return pixels[near[0], near[1]], ndimage.gaussian_filter(shape.astype(float), 1.5)
@@ -73,10 +78,26 @@ def small(values):
     return np.asarray(Image.fromarray(values.clip(0, 255).astype(np.uint8)).resize((118, 158), Image.LANCZOS))
 
 
-def lay(picture, p, frame, mode='nearest'):
+def lifted(p):
+    """The placing p with room below the chin: the words' NECK is the head's size and how far it goes up."""
+    size, up = getattr(W, 'NECK', (1.0, 0))
+    p = np.array(p, float)
+    p[2:] += p[:2] * (np.array(SIZE[::-1]) / 2 * (1 - 1 / size) + np.array([up / size, 0]))
+    p[:2] /= size
+    return p
+
+
+def lay(picture, p, frame, mode='nearest', behind=None):
+    """behind: a finished frame that shows where the painting's hair is narrower than the frame."""
     pixels, shape = cut(picture)
     rgb = small(np.dstack([warp(pixels[..., c], p) for c in range(3)]))
     alpha = small(warp(shape, p, mode).clip(0, 1) * 255)
+    if behind is not None and not LOOSE:
+        alpha = behind[..., 3]
+    elif behind is not None:
+        share = alpha[..., None] / 255
+        rgb = (rgb * share + behind[..., :3] * (1 - share)).round().astype(np.uint8)
+        alpha = behind[..., 3]
     return np.dstack([rgb, np.minimum(alpha, np.asarray(frame)[..., 3])])
 
 
@@ -95,11 +116,15 @@ def frame(job):
     master, original = painting(master_path), portrait_paint.original(i)
     home, quality = place(master)
     if i == 1:
-        return i, quality, lay(master, home, original)
+        return i, quality, lay(master, lifted(home), original)
     if i == 12:  # the light and dark of the original's stone on the new face
-        face = lay(master, home, portrait_paint.original(1))
+        face = lay(master, lifted(home), portrait_paint.original(1))
         stone = np.asarray(original).astype(float)
+        move = lifted((1, 1, 0, 0)) / (1, 1, 6, 6)  # the grain goes with the face, else its mouth shows twice
+        stone[..., :3] = np.dstack([warp(stone[..., c], move) for c in range(3)])
         grain = stone[..., :3].mean(2) - ndimage.gaussian_filter(stone[..., :3].mean(2), 4)
+        beads = getattr(W, 'NECKLACE', len(grain))  # row of the original's necklace: the grain above it, mirrored
+        grain[beads:] = grain[2 * beads - len(grain):beads][::-1]
         light = face[..., :3].mean(2)
         inside = face[..., 3] > 128
         light = (light - light[inside].mean()) / light[inside].std() * stone[..., :3].mean(2)[inside].std() * 0.9
@@ -115,7 +140,7 @@ def frame(job):
         moved[:down, :, 3] = 0
         moved[..., 3] = np.minimum(moved[..., 3], np.asarray(original)[..., 3])
         return i, down, moved
-    if i == 11:  # unconscious: frame 4 with the original's own bruises (what its frame 11 changes in its frame 4)
+    if i == 11 and i not in W.POSED:  # frame 4 with the original's own bruises (what its frame 11 changes)
         _, quality, sleeping = frame((4, master_path, folder))
         hurt, healthy = (np.asarray(portrait_paint.original(n)).astype(float)[..., :3] for n in (11, 4))
         hurt, healthy = (ndimage.gaussian_filter(picture, (1, 1, 0)) for picture in (hurt, healthy))
@@ -125,17 +150,18 @@ def frame(job):
         sleeping[..., :3] = (sleeping[..., :3] * (1 + (change - 1) * inside * BRUISE)).clip(0, 255)
         return i, quality, sleeping
     picture = painting(Path(folder) / f'q{i:02}.png')
-    if i in W.STILL:
+    if i in W.STILL and i not in W.PLACED:
         # hair, headband and earrings did not move: the drift is read from them, not from the face
         window = np.ones((316, 236), bool)
         window[95:260, 50:190] = False
         drift, quality = fit(edges(picture), edges(master), window, 1.0, 0.04, [(0, 0), (4, 0), (-4, 0)])
         p = np.array([drift[0] * home[0], drift[1] * home[1], drift[0] * home[2] + drift[2],
                       drift[1] * home[3] + drift[3]])
-        result = lay(picture, p, portrait_paint.original(1))
+        own = lay(master, lifted(home), portrait_paint.original(1))
+        result = lay(picture, lifted(p), portrait_paint.original(1), behind=own)
         if i in W.SKIN:  # the painting's light with a tint between its colour and her own skin
             face = result[..., :3].astype(float)
-            own = lay(master, home, portrait_paint.original(1))[..., :3].astype(float)
+            own = own[..., :3].astype(float)
             cheeks = (slice(75, 110), slice(38, 80))
             hue = [picture[cheeks].reshape(-1, 3).mean(0) for picture in (face, own)]
             hue = [colour / colour.mean() for colour in hue]
@@ -147,19 +173,20 @@ def frame(job):
             hair = np.clip((face[..., 0] - face[..., 2] - 75) / 20, 0, 1) * (np.abs(columns - 59) > 28)
             share = (oval * (1 - hair) * 0.85)[..., None]
             result[..., :3] = (face + (light * tint * 1.03 - face) * share).clip(0, 255)
-        result[..., 3] = lay(master, home, portrait_paint.original(1))[..., 3]
         return i, quality, result
+    if i in getattr(W, 'HOME', ()):  # painted from the master with the same shoulders: they stay in place
+        return i, quality, lay(picture, lifted(home), original)
     if i in W.PLACED:  # already painted in place: only a small drift from its start picture
         window = (slice(20, 296), slice(20, 216))
         p, quality = fit(edges(picture), edges(painting(Path(folder) / f's{i:02}.png')), window, 1.0, 0.04, [(0, 0)])
-        return i, quality, lay(picture, p, original, 'constant')
+        return i, quality, lay(picture, p, original, 'nearest' if LOOSE else 'constant')
     goal = edges(on_grey(original))
     inside = small(np.asarray(original.resize(SIZE, Image.LANCZOS))[..., 3])
     inside = np.asarray(Image.fromarray(inside).resize((236, 316))) > 200
     window = ndimage.binary_erosion(inside, iterations=22)
     shifts = [(dy, dx) for dy in (-14, 0, 14) for dx in (-12, 0, 12)]
     p, quality = fit(edges(picture), goal, window, 1.0, 0.15, shifts)
-    return i, quality, lay(picture, p, original)
+    return i, quality, lay(picture, lifted(p), original)
 
 
 def main():

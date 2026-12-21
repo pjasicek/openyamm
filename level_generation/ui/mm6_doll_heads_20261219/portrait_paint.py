@@ -52,8 +52,8 @@ def main():
         del args[at:at + 2]
     master, out = args[0], Path(args[1])
     out.mkdir(parents=True, exist_ok=True)
-    wanted = [int(v) for v in args[2:]] or W.STILL | W.TURNED | W.POSED
-    for i in sorted(wanted, key=lambda i: (i in W.MIRRORED, i in W.POSED, i not in W.TILT, i == 38)):
+    wanted = [int(v) for v in args[2:]] or (W.STILL | W.TURNED | W.POSED).keys() - getattr(W, 'BLENDED', ())
+    for i in sorted(wanted, key=lambda i: (i in W.MIRRORED, i in W.POSED, i not in W.TILT, i in (38, 39), i)):
         frame = original(i).resize((708, 948), Image.LANCZOS)
         grey = Image.new('RGBA', frame.size, (128, 128, 128, 255))
         grey.alpha_composite(frame)

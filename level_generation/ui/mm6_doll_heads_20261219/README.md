@@ -242,11 +242,12 @@ narrow strip stays.
 girlb's neck had a dent and a dark crease under the hair on the left: `girlb/neck.py` (once, on the body of commit
 `f2bf066b6d`).
 
-### Portraits to match (girla, girlb)
+### Portraits to match (girla, girlb, girlc)
 
 1. `prompts/portrait_<girl>.txt` with frame 01 and a close-up of the new doll head gives the master painting (denoise
-   0.9; girla seed 1, girlb seed 4, both chosen by the user). For girlb the close-up was softened first (scaled down to
-   a quarter and up again), otherwise drawn hair lines came along. Grey gaps between hair and neck are darkened in it.
+   0.9; girla seed 1, girlb seed 4, girlc seed 3, chosen by the user). For girlb the close-up was softened first
+   (scaled down to a quarter and up again), otherwise drawn hair lines came along. Grey gaps between hair and
+   neck are darkened in it.
 2. `python portrait_paint.py <girl> <master> <out dir> [frames] [--seed N]` paints the other frames with the words of
    `<girl>/expressions.py`. The originals differ from woman to woman, so look at her own 56 frames before writing them.
    Straight heads are edits of the master, only the expression changes. Tilted heads (POSED, MARKS) start from a
@@ -254,7 +255,14 @@ girlb's neck had a dent and a dark crease under the hair on the left: `girlb/nec
 3. `python portrait_frames.py <girl> <master> <paintings> <out dir>` cuts them to the oval of the originals; straight
    frames share the master's place and outline, so nothing jumps. It also computes 08 (part of the poison tint), 11 (04
    plus the original's bruises), 12 (stone) and 36 (another frame moved down).
+   Settings in `expressions.py` for girlc: NECK makes the head a little smaller and lifts it, so that her long neck and
+   the choker fit into the oval (moving the choker up made the neck too short for the user); LOOSE fills the gaps of
+   loose hair at the rim; HOME frames keep the master's shoulders.
 4. `python girlb/shaped.py <master> <paintings>` shapes 14 and 21 (bitten lip), which Qwen could not paint.
+   girlc: her master got looser hair and the choker (`prompts/portrait_girlc_hair.txt`,
+   `prompts/portrait_girlc_choker.txt`), then `python girlc/skin.py <painting> <master>` took out a yellow
+   cast; `python girlc/blend.py <master> <paintings>` puts 16, 30, 39, 43, 51 and 52 together from several
+   paintings (Qwen lowers a single raised eyebrow again).
 
 This replaces `face_frames.py`. The chosen paintings come from several rounds of wording and seeds (girlb's 17 and 47
 are put together from two), so a new run gives similar pictures, not the same ones; the installed frames are the
