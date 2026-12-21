@@ -180,6 +180,44 @@ skin; the user, on frame 05: whites and lips must not change). Stone (12) stays,
 installing: `tools/cook_ui_textures.py`, again with `--profile android`, then `--verify`. On Windows the tool
 needs a stand-in for `fcntl`, `--cooker build/game/openyamm_model_texture_cook.exe` and the MSYS2 DLLs on PATH.
 
+## girld, dirndl and green trousers (2026-12-21)
+
+`bash build_girld.sh` rebuilds `work/girld_orig/final` from the kept Qwen paintings in 45 seconds. The order:
+
+1. Input: `girld/blonde.py` and `girld/merge.py` give the original figure the new blonde head, `girld/base_white.py`
+   smooths the outline and whitens the blouse (on the stair-stepped original Qwen kept the green blouse).
+2. Outfit painted free at denoise 0.9 (0.8 keeps the old clothes). The user chose two paintings: the head with both
+   plaits and the gaze at the viewer from L_1 (seed 1), the clothes from tA (`prompts/girld_whole_tA.txt`, seed 1):
+   white blouse with a straight neckline, brown leather bodice, dark green trousers, brown boots, no skirt.
+3. Both stand on flat magenta (`prompts/backdrop_magenta.txt`), so they can be cut out, and `fit_warp.py` bends them onto
+   the original silhouette (overlap 0.78 -> 0.99): nothing is cut off, no detail is painted twice. `--rigid` keeps the
+   face unbent. `girld/join.py` puts L_1 above the bust on tA; `prompts/bust_girld.txt` (denoise 0.55) sharpens it.
+4. girla's, girlb's and girld's original arm layers have the same alpha to the pixel, and the bodies are the same from
+   the shoulders down. `girld/target.py` therefore takes girlb's approved arms, hands and body outline.
+5. `prompts/hip_girld.txt` (seed 1) paints the hip without the hand. `prompts/arm_girld.txt` (denoise 0.6) paints the open
+   arm in one piece from the sleeve to the hand, so no elbow shows; `girld/finish.py` gives the hanging forearms the
+   same shading row by row and cleans the rims.
+6. `soft_edge.py <row> <dir>` takes the pixel stairs off the outline (it fades over two pixels, inside the original
+   outline, joints stay opaque). It works for every doll.
+
+7. Head: the painted one was rejected (drawn look, not the portrait's woman, wrong hairline, pale hair).
+   `girld/portrait_in.py 0.08` sets the face, hairline and bead band of the portrait onto the doll's head and hides the
+   doll's own wider jaw; its number is the slimming of the jaw (0 looked too broad to the user, 0.2 too slim).
+   `prompts/hair_girld.txt` ("a real photograph", skin pores, single hairs) at denoise 0.82 paints it, the user chose
+   seed 8. `girld/golden.py` gives hair and skin the portrait's measured colours, `girld/real_head.py` lays it on.
+   The old outline is wider than this hair and left a straight edge beside the plait: `girld/touch.py` cuts it back.
+
+Portrait: frame 01 is `prompts/girld_face_soft.txt`, denoise 0.85, seed 2 (the user's choice), laid over the original by
+`girld/register_face.py`. Moving only its colours onto the other frames (as for girla) did not look like her, so
+`face_paint.py <dir>` paints every frame with the same prompt, seed and denoise plus one sentence on the expression, and
+`girld/frames.py` lays each painting over its original frame, with the original's alpha. What needed more:
+- The enlarged originals show the gazes of 16 to 20 wrongly (19 even squints): right, up, right, left, down in the MM6
+  bitmaps and in `PortraitId`. The prompt says where iris and white sit; 18 borrows the eyes of 16.
+- 4, 11, 31, 33, 35, 37 to 39, 43, 47, 55 and 56 looked drawn (the user): they start from the original in the
+  new skin colours (`nNN.png`) at denoise 0.82 with the words "a real photograph".
+- 53 and 54 keep the original's squeezed eyes, Qwen always opens them. 8 (poisoned) is toned down to a pale olive.
+Frame 12 (stone) is unchanged.
+
 ## Checking a doll before review (2026-12-20)
 
 `python check_doll.py <row> <layer dir> [--sheet out.png]` measures what the reviews kept finding: pixels outside the
