@@ -375,6 +375,24 @@ TEST_CASE("Content mods compose journal, travel, item, house and missile records
     }
 }
 
+TEST_CASE("Content mod item scales require a decimal value in (0, 1]")
+{
+    ContentModField field;
+    field.type = ContentModFieldType::Scale;
+    std::string normalized;
+    for (const char *pText : {"1", ".75", "2.5e-1"})
+    {
+        CAPTURE(pText);
+        CHECK(checkContentModFieldValue(field, pText, normalized).empty());
+        CHECK(normalized == pText);
+    }
+    for (const char *pText : {"0", "-1", "1.1", "+0.5", "0x1p-1", "0,5", "0.5px", "1e", "nan", "inf"})
+    {
+        CAPTURE(pText);
+        CHECK_FALSE(checkContentModFieldValue(field, pText, normalized).empty());
+    }
+}
+
 TEST_CASE("Content mods refuse fields the gameplay readers would silently skip")
 {
     for (const auto &[table, fields] : std::vector<std::pair<std::string, std::string>>{

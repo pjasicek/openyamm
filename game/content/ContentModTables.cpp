@@ -1,13 +1,12 @@
 #include "game/content/ContentModTables.h"
 #include "engine/BoundedYaml.h"
 
-#include <charconv>
-
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
 #include <cctype>
 #include <exception>
+#include <locale>
 #include <map>
 #include <set>
 #include <sstream>
@@ -445,10 +444,12 @@ std::string checkContentModFieldValue(const ContentModField &field, const std::s
 
         case ContentModFieldType::Scale:
         {
+            // Android's libc++ lacks floating-point from_chars. Keep decimal input independent of the locale.
+            std::istringstream input(normalized);
+            input.imbue(std::locale::classic());
             float scale = 0;
-            const char *end = normalized.data() + normalized.size();
-            const auto parsed = std::from_chars(normalized.data(), end, scale);
-            if (parsed.ec != std::errc() || parsed.ptr != end || !(scale > 0 && scale <= 1))
+            if (normalized.front() == '+' || normalized.find_first_not_of("0123456789.eE+-") != std::string::npos
+                || !(input >> scale) || !input.eof() || !(scale > 0 && scale <= 1))
             {
                 return "must be a scale greater than zero and at most one";
             }
