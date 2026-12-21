@@ -165,27 +165,24 @@ final class OpenYammUpdater {
         return index != null ? index.optString("release", "") : "";
     }
 
-    /**
-     * A staged update (next.json) becomes the installed content once the app it was downloaded for runs; a player who
-     * skipped the APK installation keeps the content that matches the installed app.
-     */
+    // Sideloading an APK can leave an older menu layout in a perfectly readable pack (issue #216).
+    private static boolean matchesApp(Context context, JSONObject index) {
+        return index != null && index.optInt("content_format", -1) == nativeContentFormat()
+                && index.optLong("app_version_code", -1) == installedVersionCode(context);
+    }
+
+    /** Only the APK the staged packs were downloaded for may replace the installed index. */
     static void promoteNextContent(Context context) {
         File next = new File(contentDirectory(context), "next.json");
-        JSONObject index = readJson(next);
-        if (index == null) {
-            return;
-        }
-        if (index.optLong("app_version_code", 0) <= installedVersionCode(context)
-                && index.optInt("content_format", -1) == nativeContentFormat()) {
-            next.renameTo(new File(contentDirectory(context), "index.json"));
+        if (matchesApp(context, readJson(next)) && next.renameTo(new File(contentDirectory(context), "index.json"))) {
             removeUnreferencedPacks(context);
         }
     }
 
-    /** Every pack of the installed index is present with its size, in the format this app reads. */
+    /** The installed index matches this APK and every pack is present with its expected size. */
     static boolean contentReady(Context context) {
         JSONObject index = readJson(new File(contentDirectory(context), "index.json"));
-        if (index == null || index.optInt("content_format", -1) != nativeContentFormat()) {
+        if (!matchesApp(context, index)) {
             return false;
         }
         JSONArray packs = index.optJSONArray("packs");

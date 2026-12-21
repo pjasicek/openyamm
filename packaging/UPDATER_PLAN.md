@@ -818,9 +818,9 @@ OpenYAMM\
   internet.
 - *As implemented* (`android/app/src/main/java/org/openyamm/android/`): the update screen is a plain Android activity
   in Java, not a C++ screen with a bootstrap pack, so the thin APK needs no content at all.
-  - The game activity stays the launcher entry, as in 1.5. Before the engine starts it promotes `next.json` when the
-    running APK is at least the version it was downloaded for, and checks that `content/index.json` and all its packs
-    are present in the format the library reads (`SupportedContentFormat`); otherwise it hands over to
+  - The game activity stays the launcher entry, as in 1.5. Before the engine starts it promotes `next.json` only for
+    the exact APK version code it was downloaded for. Both the staged and installed indexes must match the running
+    APK's version code and `SupportedContentFormat`. If the installed index or its packs fail validation, it hands over to
     `OpenYammUpdateActivity` and closes. (A separate translucent start activity was tried first: Android then
     destroyed and recreated the game activity, and SDL, which allows one activity per process run, aborted.)
   - The content lives in app-private storage (`files/content/index.json`, `next.json`, `packs/`), not in external
@@ -947,8 +947,9 @@ machine, which already has Wine, the Android SDK and emulator, and an `openyamm_
   - The APK is arm64-only. Android 11+ x86_64 emulator images with Google APIs run arm64 apps through ARM
     translation, slower but enough for a smoke test; confirm the `openyamm_api35` image does, or switch it to one
     that does.
-  - `adb install -r` the new APK over the previous release (checks the signing key and that data survive), start
-    it, take `adb exec-out screencap` captures, load a save, and scan `logcat` for crashes.
+  - `adb install -r` the new APK over the previous release without staging its packs first (issue #216). Check that
+    the updater opens before the title screen, reuses unchanged packs and offers Play only after the update.
+    Start the game, take `adb exec-out screencap` captures, load a save, and scan `logcat` for crashes.
   - After Phase 5: the first-start content download and an update against the local master tree
     (`adb reverse` to a local HTTP server).
 - **Flatpak:** install the bundle into a user installation, start it with a screenshot. After Phase 3:
