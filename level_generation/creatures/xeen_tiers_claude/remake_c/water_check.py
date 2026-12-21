@@ -3,7 +3,7 @@ import sys, math, yaml
 sys.path.insert(0, 'tools')
 import numpy as np
 import terrain_materials as TM
-from util.map_export import parse_odm_file
+from tools.mm_export.map_export import parse_odm_file
 
 def check(stem, points):
     names = TM.map_tiles('xeen', stem + '.odm')

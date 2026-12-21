@@ -36,7 +36,7 @@ import story as isle_story  # noqa: E402
 from dungeon.tables import locked  # noqa: E402
 from mm9_units import MM9_TO_OPENYAMM_COORDINATE_SCALE as SCALE  # noqa: E402
 from transcode_mm9_dat_to_odm import read_dat_world  # noqa: E402
-from util.map_export import parse_odm_file  # noqa: E402
+from tools.mm_export.map_export import parse_odm_file  # noqa: E402
 
 MAP = "isleofashes.odm"
 STEM = "isleofashes"

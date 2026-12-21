@@ -572,7 +572,7 @@ class TasarAcademy(dungeon.Hooks):
     def scene(self, build, scene: dict) -> None:
         """The perception hints: translucent, two-sided."""
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
 
         def faces_of(texture: str) -> list[int]:

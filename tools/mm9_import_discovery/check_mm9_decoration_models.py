@@ -20,7 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from util.map_export import parse_blv_file                      # noqa: E402
+from tools.mm_export.map_export import parse_blv_file                      # noqa: E402
 
 ASSETS = ROOT / "assets_dev"
 MAPS = ASSETS / "worlds/mm9/maps"

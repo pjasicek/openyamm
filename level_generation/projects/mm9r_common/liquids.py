@@ -402,7 +402,7 @@ def surfaces(blv: dict, source=None, not_water=()) -> tuple[dict[int, str], list
 def apply_to(blv_path: Path, scene: dict, source=None) -> dict:
     """Retexture the surfaces and keep every liquid face out of the translucent faces; returns the counts."""
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(blv_path)["payload"]
     not_water = set((source.project.overrides.get("liquids") or {}).get("not_water") or []) if source else set()
     retexture, report = surfaces(blv, source, not_water)

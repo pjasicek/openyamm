@@ -232,7 +232,7 @@ class OutdoorBlvHooks(CityHooks):
         aliases = {build.source.aliases[ocean.textures[ocean.surfaces[q.surface_index].texture_index].lower()]["alias"]
                    .lower() for q in ocean.polies}
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         overrides = scene.setdefault("initial_state", {}).setdefault("face_attribute_overrides", [])
         by_face = {entry["face_index"]: entry for entry in overrides}

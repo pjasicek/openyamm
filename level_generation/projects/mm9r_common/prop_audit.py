@@ -39,7 +39,7 @@ sys.path.insert(0, str(ROOT))
 import review_root                                              # noqa: E402
 from dungeon import prop_pose                                   # noqa: E402
 from dungeon.source import Project, Source                      # noqa: E402
-from util.map_export import parse_blv_file                      # noqa: E402
+from tools.mm_export.map_export import parse_blv_file                      # noqa: E402
 
 OUT = ROOT / "output/mm9_rework/prop_audit_20261107"
 MAPS = review_root.ASSETS / "worlds/mm9/maps"

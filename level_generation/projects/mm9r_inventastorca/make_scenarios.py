@@ -56,7 +56,7 @@ class Map:
         self.actor = self.report["scripted"]["actors"]
         self.actors_xy = [(a["position"]["x"], a["position"]["y"]) for a in self.scene["initial_state"]["actors"]]
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(PROJECT / "work/runtime/inventastorca.blv")["payload"]
         self.vertices = np.array([[v["x"], v["y"], v["z"]] for v in blv["vertices"]], float)
         self.faces = {f["index"]: f for f in blv["faces"]}

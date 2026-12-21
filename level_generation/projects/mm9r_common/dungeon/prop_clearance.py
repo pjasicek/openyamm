@@ -309,7 +309,7 @@ def gate(build) -> None:
     the build on a prop not named in overrides.yml `prop_clearance_gate` (anchor: reason)."""
     import review_root
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(build.runtime / build.project.map)["payload"]
     findings, measured = measure(blv, decoration_rows(review_root.mirror_path), bindings(review_root.mirror_path))
     excused = build.project.overrides.get("prop_clearance_gate") or {}
@@ -336,7 +336,7 @@ def main() -> int:
     parser.add_argument("--list", type=int, default=8)
     arguments = parser.parse_args()
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
 
     def mirror(relative):
         return arguments.assets / relative

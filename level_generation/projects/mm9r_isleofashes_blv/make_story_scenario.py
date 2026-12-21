@@ -21,7 +21,7 @@ import yaml
 PROJECT = Path(__file__).resolve().parent
 ROOT = PROJECT.parents[2]
 sys.path.insert(0, str(ROOT))
-from util.map_export import parse_blv_file  # noqa: E402
+from tools.mm_export.map_export import parse_blv_file  # noqa: E402
 
 MAP = "isleofashes.blv"
 ASSETS = ROOT / "output/mm9_rework/isleofashes_blv_root"

@@ -27,7 +27,7 @@ BOX = (19, 109)
 def d4_column():
     """D4's installed west border column (x 19), heights by y: D5's east border column x 109 carries them."""
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_odm_file
+    from tools.mm_export.map_export import parse_odm_file
     data = parse_odm_file(ROOT / 'assets_dev/worlds/xeen/maps/xeen_d4.odm')
     return [int(v) for v in (np.array(data['payload']['height_map'], int).reshape(N, N) * 32)[:, 19]]
 
@@ -40,7 +40,7 @@ def d6_column():
 def d2_row():
     """D2's installed north border row (y 19): D5's south border row y 109 roughly continues it (D2 is no crossing)."""
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_odm_file
+    from tools.mm_export.map_export import parse_odm_file
     data = parse_odm_file(ROOT / 'assets_dev/worlds/xeen/maps/xeen_d2.odm')
     return [int(v) for v in (np.array(data['payload']['height_map'], int).reshape(N, N) * 32)[19]]
 

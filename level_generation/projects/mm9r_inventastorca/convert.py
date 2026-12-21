@@ -677,7 +677,7 @@ class InventaStorca(dungeon.Hooks):
         """The perception hints at their brushes' Alpha, drawn from both sides (faces.yml lists static nodes only: the
         faces are found in the compiled BLV by texture); the water's frames and liquid entry in the review root."""
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         alias = build.source.aliases["sprites\\perception.spr"]["alias"].lower()
         hints = sorted(f["index"] for f in blv["faces"] if str(f.get("texture_name", "")).lower() == alias)

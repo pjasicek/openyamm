@@ -26,7 +26,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
-from util.map_export import parse_blv_file  # noqa: E402
+from tools.mm_export.map_export import parse_blv_file  # noqa: E402
 from bake_assets import bake_texture_paths, liquid_face_colours  # noqa: E402
 
 MEAN_LIMIT = 95.0       # rendered mean luma, 0-255: the profiles' rendered_limit (90) and this tool's sampling margin

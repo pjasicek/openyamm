@@ -209,7 +209,7 @@ class AnskramKeep(dungeon.Hooks):
     def scene(self, build, scene):
         """The hints' faces in the scene's translucent_faces (faces.yml lists STATIC_ nodes only: found by texture)."""
         sys.path.insert(0, str(dungeon.ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         alias = build.source.aliases["sprites\\perception.spr"]["alias"].lower()
         faces = [f["index"] for f in blv["faces"] if f["texture_name"].lower() == alias]

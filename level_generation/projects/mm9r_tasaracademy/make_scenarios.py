@@ -58,7 +58,7 @@ def main() -> int:
     for m in movers:
         group_doors.setdefault(m["group"], []).append(m["door_id"])
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(PROJECT / "work/runtime" / MAP)["payload"]
     vertices = np.array([[v["x"], v["y"], v["z"]] for v in blv["vertices"]], float)
     faces = {f["index"]: f for f in blv["faces"]}

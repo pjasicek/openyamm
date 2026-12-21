@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
-from util.map_export import parse_blv_file  # noqa: E402
+from tools.mm_export.map_export import parse_blv_file  # noqa: E402
 
 WORLDS = REPO / 'assets_dev' / 'worlds'
 WORLD_IDS = ('mm6', 'mm7', 'mm8')

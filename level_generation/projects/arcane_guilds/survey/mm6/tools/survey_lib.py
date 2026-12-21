@@ -11,7 +11,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[6]
 sys.path.insert(0, str(REPO))
-from util.map_export import parse_odm_file  # noqa: E402
+from tools.mm_export.map_export import parse_odm_file  # noqa: E402
 
 TABLES = REPO / 'assets_dev' / 'engine' / 'data_tables'
 MM6 = REPO / 'assets_dev' / 'worlds' / 'mm6'

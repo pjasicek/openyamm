@@ -39,7 +39,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
-from util.map_export import parse_blv_file  # noqa: E402
+from tools.mm_export.map_export import parse_blv_file  # noqa: E402
 from indoor_hole_sweep import magenta, run_chunk  # noqa: E402
 
 EYE_HEIGHT = 152.0          # MM9's party eye height (world.yml partyMovement.eyeHeight); --eye for other worlds

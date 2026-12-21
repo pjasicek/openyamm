@@ -1045,7 +1045,7 @@ def main() -> int:
 
     # Reports.
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(review_root.mirror_path(f"worlds/mm9/maps/{MAP}"))["payload"]
     sector_faces = list(Counter(f["room_number"] for f in blv["faces"] if not f["is_portal"]).values())
     report = {"map": MAP, "stats": dict(stats), "native": {

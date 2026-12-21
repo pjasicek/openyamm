@@ -158,7 +158,7 @@ class WizardsLab(CityHooks):
         the compiled BLV by texture; the frames go to the texture frame table (perception.install_frames)."""
         super().scene(build, scene)
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         from dungeon import perception
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         for texture, opacity, two_sided in SPR_SURFACES:

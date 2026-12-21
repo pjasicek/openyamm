@@ -784,7 +784,7 @@ class Generator:
         """The mean centre of the faces and entities of an installed outdoor map that carry the first of `events`."""
         if stem not in self.outdoor_maps:
             sys.path.insert(0, str(REPO))
-            from util.map_export import parse_odm_file
+            from tools.mm_export.map_export import parse_odm_file
             self.outdoor_maps[stem] = (
                 parse_odm_file(WORLD_MAPS / stem)['payload'],
                 yaml.load((WORLD_MAPS / stem).with_suffix('.scene.yml').read_text(), Loader=yaml.CSafeLoader))

@@ -586,7 +586,7 @@ class TheArena(dungeon.Hooks):
         nodes, which faces.yml does not list: found in the compiled BLV by texture, as Beethoven's webs). The old
         map has no `_authored` sidecars (checked 2026-10-31); any would be removed from the review root here."""
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         alias = next(entry["alias"] for name, entry in build.source.aliases.items() if name.endswith("metalbargrey.dtx"))
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         bars = sorted(f["index"] for f in blv["faces"] if not f["is_portal"] and f["texture_name"] == alias)

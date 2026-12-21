@@ -200,7 +200,7 @@ class Floors:
     """The BLV's upward faces (normal z >= 0.7) for 'highest floor under a point'."""
 
     def __init__(self, blv_path: Path):
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(blv_path)["payload"]
         vertices = np.array([[v["x"], v["y"], v["z"]] for v in blv["vertices"]], float)
         tris = []
@@ -246,7 +246,7 @@ def region_objects(region: str) -> dict:
 
 
 def old_bakes(region: str) -> dict:
-    from util.map_export import parse_odm_file
+    from tools.mm_export.map_export import parse_odm_file
     bmodels = parse_odm_file(REPO / f"assets_editor_dev/worlds/mm9/maps/{region}.odm")["payload"]["bmodels"]
     out = {}
     for b in bmodels:

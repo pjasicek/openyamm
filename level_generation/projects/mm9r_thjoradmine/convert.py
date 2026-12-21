@@ -588,7 +588,7 @@ class ThjoradMine(dungeon.Hooks):
     def scene(self, build, scene: dict) -> None:
         """The perception hints at their brushes' Alpha, two-sided; the animated MM9 surfaces' frames."""
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         alias = build.source.aliases[PERCEPTION_TEXTURE]["alias"].lower()
         hints = sorted(f["index"] for f in blv["faces"] if str(f.get("texture_name", "")).lower() == alias)

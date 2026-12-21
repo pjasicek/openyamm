@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'level_generation/projects/mm9r_common'))
 sys.path.insert(0, str(ROOT))
 from dungeon import density                       # noqa: E402
-from util.map_export import parse_blv_file        # noqa: E402
+from tools.mm_export.map_export import parse_blv_file        # noqa: E402
 
 
 def main():

@@ -53,7 +53,7 @@ def surface(source_texture: str, surface_flag: int = 0) -> str:
 def apply(build, scene: dict) -> None:
     """The scene's footstep_sounds for every texture of the compiled BLV's walkable faces."""
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(build.runtime / build.project.map)["payload"]
     overrides = {entry["face_index"]: entry.get("texture_name")
                  for entry in scene.get("initial_state", {}).get("face_attribute_overrides", [])}

@@ -88,7 +88,7 @@ def tilt_oy(local, pitch, roll):
 
 def load_map():
     sys.path.insert(0, str(REPO))
-    from util.map_export import parse_odm_file
+    from tools.mm_export.map_export import parse_odm_file
     return parse_odm_file(ODM)['payload']['bmodels']
 
 

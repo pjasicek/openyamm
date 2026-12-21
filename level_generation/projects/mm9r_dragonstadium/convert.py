@@ -309,7 +309,7 @@ class DragonStadium(dungeon.Hooks):
         mapping streaks on the box's vertical faces. The BLV keeps them ordinary faces, so the bake still takes them
         as its sky emitters (bake_indoor.py reads the BLV's attributes)."""
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         sky = [f for f in blv["faces"] if f["texture_name"].lower() == "sky04"]
         scene["initial_state"].setdefault("face_attribute_overrides", []).extend(

@@ -59,7 +59,7 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from util.map_export import parse_odm_file  # noqa: E402
+from tools.mm_export.map_export import parse_odm_file  # noqa: E402
 from liquid_files import load_liquids  # noqa: E402
 
 SOURCE_ROOT = ROOT / "assets_source/engine/terrain_materials"

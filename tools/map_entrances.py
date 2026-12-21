@@ -29,7 +29,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-from util.map_export import parse_odm_file  # noqa: E402
+from tools.mm_export.map_export import parse_odm_file  # noqa: E402
 
 import yaml  # noqa: E402
 

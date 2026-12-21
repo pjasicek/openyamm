@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, '/home/pjasicek/github/OpenYAMM')
-from util.map_export import parse_blv_file
+from tools.mm_export.map_export import parse_blv_file
 b = parse_blv_file(Path(__file__).resolve().parents[1] / 'work/runtime/darkpassageway.blv')['payload']
 V = np.array([[v['x'], v['y'], v['z']] for v in b['vertices']], float)
 x, y, zlo, zhi = map(float, sys.argv[1:5])

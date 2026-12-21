@@ -277,7 +277,7 @@ class Beethoven(dungeon.Hooks):
     def scene(self, build, scene: dict) -> None:
         """Ladders in holes (a party on the lip takes them), MM9's translucent faces, the liquid table."""
         sys.path.insert(0, str(dungeon.source.ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         for ladder in scene.get("ladders", []):
             rule = LADDER_LIPS.get(ladder["id"])
             if rule:

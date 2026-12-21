@@ -42,7 +42,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / 'tools' / 'lighting')]
 import indoor_bake_brightness as brightness  # noqa: E402
-from util.map_export import parse_blv_file  # noqa: E402
+from tools.mm_export.map_export import parse_blv_file  # noqa: E402
 from bake_assets import bake_texture_paths, liquid_face_colours  # noqa: E402
 
 KEPT = ROOT / 'tools' / 'xeen' / 'check_bake_glare.yml'

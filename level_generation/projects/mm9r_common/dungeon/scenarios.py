@@ -83,7 +83,7 @@ def door_tops(runtime: Path, map_name: str, stem: str) -> dict:
     """door id -> the centre of its highest horizontal face (a plate's top), native."""
     import sys
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(runtime / map_name)["payload"]
     vertices = np.array([[v["x"], v["y"], v["z"]] for v in blv["vertices"]], float)
     faces = {f["index"]: f for f in blv["faces"]}
@@ -180,7 +180,7 @@ class Sight:
     def __init__(self, project: Project):
         import sys
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         runtime = project.work / "runtime"
         blv = parse_blv_file(runtime / f"{project.stem}.blv")["payload"]
         scene = json.loads((runtime / f"{project.stem}.scene.yml").read_text())

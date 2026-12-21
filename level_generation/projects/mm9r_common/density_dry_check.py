@@ -27,7 +27,7 @@ from dungeon import density  # noqa: E402
 from dungeon.source import ROOT, Project, Source  # noqa: E402
 
 sys.path.insert(0, str(ROOT))
-from util.map_export import parse_blv_file  # noqa: E402
+from tools.mm_export.map_export import parse_blv_file  # noqa: E402
 
 MAPS = ROOT / "assets_dev/worlds/mm9/maps"
 EVENTS = ROOT / "assets_dev/worlds/mm9/events/maps"

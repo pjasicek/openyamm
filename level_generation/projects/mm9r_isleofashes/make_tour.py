@@ -25,7 +25,7 @@ from scipy import ndimage
 PROJECT = Path(__file__).resolve().parent
 ROOT = PROJECT.parents[2]
 sys.path.insert(0, str(ROOT))
-from util.map_export import parse_odm_file  # noqa: E402
+from tools.mm_export.map_export import parse_odm_file  # noqa: E402
 
 MAP = ROOT / "output/mm9_rework/assets_dev/worlds/mm9/maps/isleofashes.odm"
 GRID = 128

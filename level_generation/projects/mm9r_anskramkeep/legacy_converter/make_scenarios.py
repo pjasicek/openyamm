@@ -88,7 +88,7 @@ def floor_of(pad: dict) -> list:
 def door_tops(runtime: Path) -> dict:
     """door id -> the centre of its highest horizontal face (a plate's top), native."""
     sys.path.insert(0, str(convert.ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(runtime / MAP)["payload"]
     vertices = np.array([[v["x"], v["y"], v["z"]] for v in blv["vertices"]], float)
     faces = {f["index"]: f for f in blv["faces"]}

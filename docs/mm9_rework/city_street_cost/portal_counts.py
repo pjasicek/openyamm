@@ -122,7 +122,7 @@ def shot_counts(log: str, names: list[str]) -> dict:
 
 def blv_portals(city: str) -> dict:
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     root = Path(os.environ.get("PORTAL_COUNTS_ASSETS", ROOT / "output/mm9_rework/assets_dev"))
     blv = parse_blv_file(root / f"worlds/mm9/maps/{city}city.blv")["payload"]
     portals = [f for f in blv["faces"] if f["is_portal"]]

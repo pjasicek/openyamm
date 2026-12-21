@@ -29,7 +29,7 @@ import yaml
 from scipy import ndimage
 
 import convert as C
-from util.map_export import parse_odm_file
+from tools.mm_export.map_export import parse_odm_file
 
 OUTPUT = C.PROJECT / "trail_walk.yml"
 MAP = C.ROOT / "output/mm9_rework/assets_dev/worlds/mm9/maps/isleofashes.odm"

@@ -47,7 +47,7 @@ sys.path.insert(0, str(ROOT))
 
 import review_root                                              # noqa: E402
 from dungeon import prop_pose                                   # noqa: E402
-from util.map_export import parse_blv_file                      # noqa: E402
+from tools.mm_export.map_export import parse_blv_file                      # noqa: E402
 
 OUT = ROOT / "output/mm9_rework/prop_culling_20261107"
 CELL = 256.0

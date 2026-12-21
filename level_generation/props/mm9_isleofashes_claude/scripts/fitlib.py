@@ -21,7 +21,7 @@ _odm = None
 def bmodels():
     global _odm
     if _odm is None:
-        from util.map_export import parse_odm_file
+        from tools.mm_export.map_export import parse_odm_file
         payload = parse_odm_file(REPO / 'assets_editor_dev/worlds/mm9/maps/isleofashes.odm')['payload']
         _odm = {b['name']: b for b in payload['bmodels']}
     return _odm
