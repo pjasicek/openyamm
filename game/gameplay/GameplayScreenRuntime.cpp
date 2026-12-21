@@ -2659,7 +2659,7 @@ void GameplayScreenRuntime::openJournalOverlay()
     journalScreen.cachedMapValid = false;
     journalScreen.mapZoomStep =
         m_session.currentSceneKind() == SceneKind::Indoor
-            ? static_cast<int>(GameplayJournalMapZoomLevels.size()) - 1
+            ? GameplayJournalMapStandardMaxZoomStep
             : DefaultJournalMapZoomStep;
     journalScreen.mapCenterX = partyX();
     journalScreen.mapCenterY = partyY();

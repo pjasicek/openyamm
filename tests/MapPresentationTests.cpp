@@ -90,6 +90,34 @@ TEST_CASE("MM9 map transform preserves flipped world coordinates and source aspe
     CHECK(transform.vSpan == doctest::Approx(2.0f));
 }
 
+TEST_CASE("journal maps zoom two steps past 4x indoors and preserve note coordinates")
+{
+    using namespace OpenYAMM::Game;
+    GameplayUiController::JournalScreenState journal = {};
+    GameplayMinimapState map = {};
+    map.vectorBackground = true;
+    journal.mapCenterX = 1050.0f;
+    journal.mapCenterY = -564.0f;
+    journal.mapZoomStep = GameplayJournalMapStandardMaxZoomStep;
+    CHECK(journalMapZoomStep(journal.mapZoomStep, 1, false) == 2);
+    CHECK(gameplayJournalMapTransform(journal, &map).uSpan == doctest::Approx(0.25f));
+
+    for (float zoom : {8.0f, 16.0f})
+    {
+        journal.mapZoomStep = journalMapZoomStep(journal.mapZoomStep, 1, true);
+        clampGameplayJournalMapState(journal, &map);
+        const GameplayJournalMapTransform transform = gameplayJournalMapTransform(journal, &map);
+        CHECK(transform.uSpan == doctest::Approx(1.0f / zoom));
+        CHECK(transform.vSpan == doctest::Approx(1.0f / zoom));
+        const GameplayJournalMapPoint pin = gameplayJournalWorldToScreen(1306, -820, 0, 0, 300, 300, journal, &map);
+        const GameplayJournalMapPoint world = gameplayJournalScreenToWorld(pin.x, pin.y, 0, 0, 300, 300, journal, &map);
+        CHECK(world.x == doctest::Approx(1306.0f));
+        CHECK(world.y == doctest::Approx(-820.0f));
+    }
+    CHECK(journalMapZoomStep(journal.mapZoomStep, 1, true) == 4);
+    CHECK(journalMapZoomStep(journal.mapZoomStep, -1, true) == 3);
+}
+
 TEST_CASE("map party arrow follows the image flips")
 {
     constexpr float HalfPi = 1.57079633f;

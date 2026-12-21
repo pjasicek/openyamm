@@ -1096,7 +1096,7 @@ void zoomJournalTrainerMap(GameplayUiController::JournalScreenState &journal, in
 {
     // About the stored centre (the marker until a drag), which the shown view keeps to the image.
     journal.trainerMapZoomStep =
-        std::clamp(journal.trainerMapZoomStep + delta, 0, int(GameplayJournalMapZoomLevels.size()) - 1);
+        std::clamp(journal.trainerMapZoomStep + delta, 0, GameplayJournalMapStandardMaxZoomStep);
 }
 
 void dragJournalTrainerMap(
@@ -1146,9 +1146,8 @@ void renderJournalTrainers(
 
     if (journalTrainerMapShown(journal))
     {
-        const int maxZoom = int(GameplayJournalMapZoomLevels.size()) - 1;
         GameplayUiSkin::renderButton(context, "JournalMapZoomInButton", screenWidth, screenHeight, false,
-            journal.trainerMapZoomStep < maxZoom);
+            journal.trainerMapZoomStep < GameplayJournalMapStandardMaxZoomStep);
         GameplayUiSkin::renderButton(context, "JournalMapZoomOutButton", screenWidth, screenHeight, false,
             journal.trainerMapZoomStep > 0);
         renderMap(context, journal, page, paint, pointerX, pointerY, leftHeld);
