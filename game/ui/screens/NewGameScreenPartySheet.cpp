@@ -247,7 +247,7 @@ std::string NewGameScreen::voiceLabel(int voiceId) const
 
         if (!name.empty())
         {
-            return Engine::localize(name, "voice");
+            return Engine::localizeRecord(name, "voice", uint32_t(voiceId), "name", "voice");
         }
     }
 

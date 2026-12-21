@@ -3699,7 +3699,8 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
 
                     if (text.has_value() && !text->empty())
                     {
-                        context.eventRuntimeState.messages.push_back(*text);
+                        context.eventRuntimeState.messages.push_back(
+                            Engine::localizeKnownRecord(*text, "npc_text", pRule->victoryTextId, "text"));
                     }
                 }
             }

@@ -28,14 +28,19 @@ inline constexpr uintmax_t ModTotalSizeLimit = 1024u * 1024u * 1024u;
 inline constexpr std::string_view ModMusicFolder = "assets/music/";
 inline constexpr uintmax_t ModMusicFileSizeLimit = 24u * 1024u * 1024u;
 
-// A mod's cooked Android profile (tools/cook_mod.py, docs/modding/TEXTURES_AND_PROPS.md "Cooking"): textures
-// cooked for Android at the relative path of their desktop counterpart below it (cooked/android/assets/...). The game
-// on Android reads a file there in place of its counterpart (never falling back to it); desktop never does. Both
-// profiles are the mod's files on every platform: installed, counted against the limits above and hashed into a save's
-// fingerprint alike (NamedMods.h contentModGameplayFingerprint), so a save moves between desktop and Android. The
-// cook's receipts live outside the mod folder (beside mods/ in the mod's repository, tools/cook_mod.py).
+// Android and iOS read textures from cooked/android/assets/. Both profiles count against the limits above
+// and contribute to the save fingerprint on every platform. tools/cook_mod.py keeps its receipts outside
+// the mod folder. See docs/modding/TEXTURES_AND_PROPS.md.
 inline constexpr std::string_view ModCookedFolder = "cooked/";
 inline constexpr std::string_view ModAndroidOverlayFolder = "cooked/android";
+
+// Relative to assets/. Only map faces change resolution on mobile. Keep the actual tier in the path so
+// the renderer and Studio recover the same logical dimensions from both files.
+inline std::string modMobileTexturePath(const std::string &desktop)
+{
+    constexpr std::string_view Prefix = "textures_x4/";
+    return desktop.starts_with(Prefix) ? "textures_x2/" + desktop.substr(Prefix.size()) : desktop;
+}
 
 inline std::string lowerModPath(std::string_view path)
 {

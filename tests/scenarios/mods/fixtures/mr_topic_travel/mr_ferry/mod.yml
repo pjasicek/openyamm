@@ -1,0 +1,20 @@
+format: 2
+id: mr_ferry
+name: The ferryman
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+description: >-
+  The fixture of tests/scenarios/mods/mr_topic_travel.yml: an NPC whose topics move the party to another map from the
+  conversation, by evt.MoveToMap's short form and its legacy tuple, and one topic that puts the map name in the wrong
+  place, a mod Lua error.
+worlds: [mm7]
+idRanges:
+  npcs: {begin: 7111, end: 7119}
+  npc_topics: {begin: 61111, end: 61119}
+tables:
+  - {table: npcs, append: tables/npcs.yml}
+  - {table: npcs, attach: tables/npc_topic_slots.yml}
+  - {table: npc_topics, append: tables/npc_topics.yml}
+scripts:
+  - scripts/ferry.lua

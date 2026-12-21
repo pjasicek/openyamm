@@ -177,9 +177,11 @@ OutdoorEventWords::OutdoorEventWords(
     const Project &project,
     const std::filesystem::path &assetRoot,
     IdsLock &ids,
-    std::vector<ProjectIssue> &issues)
+    std::vector<ProjectIssue> &issues,
+    const std::filesystem::path &mountRoot)
     : m_project(project)
     , m_assetRoot(assetRoot)
+    , m_mountRoot(mountRoot)
     , m_ids(ids)
     , m_issues(issues)
 {
@@ -593,8 +595,10 @@ std::string OutdoorEventWords::condition(const YAML::Node &condition, const std:
         }
         else if (key == "season")
         {
-            static const std::pair<const char *, const char *> Seasons[] = {{"spring", "Spring"},
-                {"summer", "Summer"}, {"autumn", "Autumn"}, {"winter", "Winter"}};
+            // By number (spring 0 to winter 3): the game's `Season` table is not in the mod Lua API, which a content
+            // mod's map script runs in.
+            static const std::pair<const char *, const char *> Seasons[] = {{"spring", "0"},
+                {"summer", "1"}, {"autumn", "2"}, {"winter", "3"}};
             const std::string name = value.IsScalar() ? value.Scalar() : std::string();
             std::string season;
 
@@ -609,7 +613,7 @@ std::string OutdoorEventWords::condition(const YAML::Node &condition, const std:
                 continue;
             }
 
-            terms.push_back("evt.CheckSeason(Season." + season + ")");
+            terms.push_back("evt.CheckSeason(" + season + ")");
         }
         else if (key == "kills")
         {
@@ -756,7 +760,7 @@ bool OutdoorEventWords::knownDecoration(const std::string &name)
         std::string text;
 
         if (readWorldTable(m_assetRoot, textOf(m_project.document("project.yml"), "world"),
-                "decoration_data.txt", "decorations", text))
+                "decoration_data.txt", "decorations", text, m_mountRoot))
         {
             std::istringstream lines(text);
             std::string line;

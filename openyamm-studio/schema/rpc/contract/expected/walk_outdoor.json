@@ -5,8 +5,8 @@
    "kind": "outdoor",
    "counts": {
     "buildings": 41,
-    "faces": 4859,
-    "vertices": 6411,
+    "faces": 4917,
+    "vertices": 6471,
     "events": 128,
     "entities": 570,
     "spawns": 49
@@ -17,7 +17,8 @@
     "calib_harmondale.lua",
     "build.json",
     "calib_harmondale.walk.yml",
-    "calib_harmondale.walk.terrain"
+    "calib_harmondale.walk.terrain",
+    "calib_harmondale.png"
    ],
    "ids_lock_changed": false
   }
@@ -34,7 +35,7 @@
  "02 load the walk": {
   "result": {
    "kind": "outdoor",
-   "faces": 4859,
+   "faces": 4917,
    "decoration_colliders": 294,
    "party": {
     "radius": 37,
@@ -70,7 +71,7 @@
  "04 the recorded walk": {
   "result": {
    "frames": 720,
-   "hash": "056a1827ca4266e4",
+   "hash": "97776095df5580f9",
    "pose": {
     "position": [
      -2422.629,

@@ -1,0 +1,21 @@
+format: 2
+id: mr2_guide
+name: The guide
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+description: >-
+  The fixture of tests/scenarios/mods/mr2_follower.yml: Lina the guide, whose topics make her follow the party
+  (evt.AddFollower), ask whether she does (evt.HasFollower) and send her away (evt.RemoveFollower).
+worlds: [mm7]
+idRanges:
+  qbits: {begin: 143131, end: 143139}
+  npcs: {begin: 7131, end: 7139}
+  npc_topics: {begin: 61131, end: 61139}
+tables:
+  - {table: npcs, append: tables/npcs.yml}
+  - {table: npcs, attach: tables/npc_topic_slots.yml}
+  - {table: npc_topics, append: tables/npc_topics.yml}
+scripts:
+  - scripts/guide.lua
+lua_api: {version: "1.0", features: {followers: 1}}

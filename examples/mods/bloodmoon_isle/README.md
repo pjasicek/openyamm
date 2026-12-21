@@ -1,7 +1,11 @@
 # Bloodmoon Isle: the example content mod
 
-An example content mod (`format: 2`) for MM7. It is small and not a full adventure: it uses each kind of content a
-mod can add once, so you can copy from it. The modding root is
+**Version 1.1.2 requires OpenYAMM 3.28 or later.** For saves started with 1.1.1, keep that version installed.
+On your first visit to the House of the Blood Moon, a bell calls a guard into the well. Defeat Abbot Corvin
+and ask Sister Vela about the silent bell.
+
+An example content mod (`format: 2`) for MM7. Build the game and Map Studio from the same checkout for the
+market and its saved Arcomage win query. The modding root is
 [docs/modding/README.md](../../../docs/modding/README.md), and the format itself is described in
 [Named mods](../../../docs/NAMED_MODS.md), section "Content mods".
 
@@ -23,17 +27,24 @@ commit there. A release needs a new `version` in `mod.yml` and in the scenarios'
 | A travel route attached to a shipped boat | `tables/transport_locations.yml`, `tables/boat_routes.yml` |
 | A quest without Lua: NPC, house, topics, a hand-in with rewards, journal lines | `tables/npcs.yml` … `tables/hand_ins.yml`, `tables/quests.yml` |
 | A topic added to an NPC's record | `tables/npc_topic_slots.yml` (`attach`) |
+| A house with a still picture and sounds of its own instead of a video | `tables/houses.yml` (`picture`, `enter_sound`, `sound_base`), `assets/icons_x2/bloodmoon_isle_vela_hut.png` (`source/make_hut_picture.py`) |
+| A follower who joins from a topic (feature `followers`) | `scripts/wren.lua` (`evt.AddFollower`, `evt.HasFollower`), `tables/npcs.yml` (7003) |
+| The isle's edge and its minimap, both from the Map Studio build | `studio/isle/project.yml` (`bounds`) → `tables/map_navigation.yml`, `assets/icons_x2/bloodmoon_isle_bloodmoonisle.png` (`pack.sh`) |
 | Items with icons, a ground model and a MAW base | `tables/items.yml`, `assets/icons_x2/`, `world_items/`, `rulesets/maw/items.yml` |
 | A monster family in three tiers, with its own model, drops and sound | `tables/monster_*.yml`, `models/actors.yml`, `assets/models/`, `tables/sounds.yml` |
 | Monsters placed and spawned by the Map Studio projects, one with a name of its own | `studio/*/project.yml` (slots), `studio/house/objects.yml`, `tables/placed_monster_names.yml` |
 | A decoration with its own model, outdoors and indoors | `tables/decorations.yml`, `models/decorations.yml`, `models/indoor_decorations.yml` |
 | An adventurer who joins the party, on an MM7 body with a portrait of her own | `tables/roster.yml`, `tables/character_data.yml`, hand-in 61005 (`recruit`) |
+| A timed summon in the well, a disarmed trap and a new greeting and topic for Vela | `scripts/revenant.lua` (`map_timers`, `summons`, `map_objects` and `npc_dialogue`) |
 | The mod's own Lua: an observer on the named monster's death | `scripts/revenant.lua`, `aliases:` in `mod.yml` |
 | A question before an effect (`evt.AskQuestion`, typed yes/no) and an effect once per character (a PlayerBit) | `studio/isle/sketch.yml` (`thing:stone_ring`'s `lua`, packed into `maps/bloodmoonisle.lua` event 6), `player_bits` in `mod.yml` (`idRanges`, `aliases`) |
 | A script told how the party arrived (`map_enter` with `cause: travel`, not a loaded save) | `scripts/isle.lua` (a map-bound script: `scripts:` in `mod.yml`) |
 | A sky theme | `rendering/sky.yml` (`pack.sh`, from `studio/isle/atmosphere.yml`) |
 | Baked lighting: the dungeon's, and the isle's outdoor bake with its torches' lamps | `maps/*.lighting`, `maps/bloodmoonisle.lamps` (from `studio/*/bake/`: `bake.sh`, `pack.sh`) |
 | A translation (Czech) | `languages/cs/text/mod.po` |
+| Three working businesses with their own rules, prices and restocks | `tables/houses.yml`, `tables/arcomage_taverns.yml`, `tables/spellbook_shops.yml`, `tables/weapon_shop_*.yml` |
+| A wager that reads a saved win and pays once | `studio/isle/sketch.yml` (`thing:wager`), `mod.yml` aliases, `tables/quests.yml` |
+| A roof and two dungeon seal indicators | `source/make_surfaces.py` → `assets/textures_x4/bloo_*.png`, used by `studio/isle/sketch.yml` and `studio/house/rooms.yml` |
 | A listing for the Mods screen and the registry | `listing.yml`, `listing/` |
 
 What the player finds:
@@ -42,9 +53,18 @@ What the player finds:
   Thursdays. On Evenmorn's beach, a signal brazier calls a rowboat on any day. The isle's own boat sails back.
 - **Bloodmoon Isle** (`bloodmoonisle.odm`, map 9674): sea on all sides, hills, roads, rain and red mist, a shrine over
   the dungeon's door, a cult camp, Vela's hut, chests, and packs of Blood Moon Ghouls south-west of the shrine.
+- **The pier road market.** Walk south from the boat. On the west side, click the barrel outside the red-roofed
+  **Red Lantern** to start a wager. Inside, play Arcomage to a tower of 25, 55 of one resource or a destroyed
+  enemy tower. The first victory earns 1,000 gold. Click the barrel after winning for the hunters' 250 gold and
+  an award. An earlier win here counts too. Across the road, **Tidebound Books** sells spellbooks without guild
+  membership and refreshes weekly. **Strand Outfitters** sells bows on the standard shelf and swords and axes on
+  the special shelf, with fresh stock every fortnight.
 - **The House of the Blood Moon** (`bloodmoon.blv`, map 9673): 24 rooms, doors, switches, traps and five chests. In
   its ossuary waits Abbot Corvin, a Blood Moon Revenant. When the party kills him, `scripts/revenant.lua` sets a
-  journal line, plays the ghouls' howl and shows a status line.
+  journal line, disarms the burial chest and gives Vela a new greeting and topic. Ask her about the silent bell.
+  The first visit calls one guard into the well by monster ID. The timer stops after the summon.
+- **Vela's Hut** shows a picture of the hut, hums with the moon as the party enters and greets it with a healer's
+  voice. **Wren**, her acolyte, comes along when asked ("Come with us") and follows the party from then on.
 - **Sister Vela's quest.** She asks for the Blood Moon Seal from the dungeon's treasury chest. Handing it in gives the
   Moonsilver Blade, 1000 gold and 5000 experience to each member, once.
 - **Ysolde the moon hunter** in Evenmorn's tavern (house 247). She joins the party once the quest is done. If the
@@ -83,21 +103,29 @@ examples/mods/bloodmoon_isle/
     world_items/          the blade's ground model binding and bounds (items.yml)
     assets/               models/ and their textures, icons_x2/ (blade icon, Ysolde's 56 frames, the loading
                           picture), audio/, music/, terrain_materials/ (the isle's, from pack.sh)
+    assets/textures_x4/   the three PNG masters for the roof and the Rain and Ash seals, cooked by pack.sh
     rendering/sky.yml     the isle's sky theme (pack.sh)
     rulesets/maw/items.yml  the blade's base under the MAW ruleset
-    scripts/revenant.lua  the mod's Lua for every map: the Revenant's death
+    scripts/revenant.lua  dungeon only, the bell guard and Corvin's death
     scripts/isle.lua      the mod's Lua for the isle only: the landings
+    scripts/wren.lua      the acolyte's recruitment topic in Vela's Hut
     languages/cs/text/mod.po  the Czech catalogue
 ```
 
 | Table file | Table, operation | Records |
 |---|---|---|
 | `maps.yml`, `bolster_maps.yml` | `map_stats`, `bolster_maps`, append | the two maps' rows, both maps' continent (Antagarich, 2: a party defeated there wakes on MM7's death map) and the isle's weather (`pack.sh`) |
-| `quests.yml` | `quests`, append | 140001 quest taken, 140002 quest done, 140010 the Revenant destroyed |
+| `quests.yml` | `quests`, append | 140001 quest taken, 140002 quest done, 140010 the Revenant destroyed, 140011 wager open, 140012 wager paid |
 | `items.yml` | `items`, append | 14001 Moonsilver Blade, 14002 Blood Moon Seal (`QuestItem`) |
-| `houses.yml` | `houses`, append | 2001 Vela's Hut (the isle's `thing:hut` enters it) |
-| `npcs.yml`, `npc_topic_slots.yml` | `npcs`, append and attach | 7001 Sister Vela, 7002 Ysolde (in house 247); their topics |
-| `npc_topics.yml`, `npc_texts.yml` | append | 61001-61005 and their answers |
+| `houses.yml` | `houses`, append | 2001 Vela's Hut (the isle's `thing:hut` enters it): its picture, the moon hum (38003) on entering, a temple healer's greeting (`sound_base` 30100), plus the pier road's three houses (2002–2004) |
+| `arcomage_taverns.yml`, `npc_texts.yml` | append | 2002 Red Lantern starting resources, AI and win conditions, described by text 61007 |
+| `spellbook_shops.yml`, `weapon_shop_standard.yml`, `weapon_shop_special.yml` | append | 2003 spellbooks, 2004 bows and blades |
+| `awards.yml`, `autonotes.yml` | append | 42021 wager and 42022 Abbot Corvin awards, 42021 first landing note |
+| `npc_greetings.yml` | append | Vela's first and repeat greetings |
+| `transitions.yml`, `transition_map_texts.yml` | append | 42021 entrance text for the dungeon |
+| `npcs.yml`, `npc_topic_slots.yml` | `npcs`, append and attach | 7001 Sister Vela, 7003 Wren (both in the hut), 7002 Ysolde (in house 247); their topics |
+| `npc_topics.yml`, `npc_texts.yml` | append | 61001-61006 and 61008 with their answers (61006 "Come with us" is Wren's, run by `scripts/wren.lua`) |
+| `map_navigation.yml` | `map_navigation`, append | the isle's edge, ±20480 (`pack.sh`, from `studio/isle/project.yml` `bounds`) |
 | `hand_ins.yml` | `hand_ins`, append | 61002 gives the quest, 61003 takes the seal and rewards, 61005 recruits Ysolde |
 | `roster.yml`, `character_data.yml` | append | 7001 Ysolde (Ranger, level 6) and her portrait on the `7pc07` body |
 | `transport_locations.yml`, `boat_routes.yml` | append, attach | 900 the isle's pier; boat 11 gains it |
@@ -129,7 +157,7 @@ From the repository root, an isolated game run with the example's mods folder an
     --mods "$PWD/examples/mods/bloodmoon_isle/mods" --set video.vsync=true --set debug.console=true --seconds 0
 ```
 
-The run's `game.log` says `Mods: bloodmoon_isle 1.1.1 is on`, and the console's `mods` command lists it. Add
+The run's `game.log` says `Mods: bloodmoon_isle 1.1.2 is on`, and the console's `mods` command lists it. Add
 `--set gameplay.language=cs` to play it in Czech. To install it into a user data folder the way a player does, use
 `oymap mod install <mod folder or .zip> --mods <user data>/mods --layout named` and `oymap mod enable bloodmoon_isle
 --mods <user data>/mods --layout named` ([NAMED_MODS.md](../../../docs/NAMED_MODS.md)). A save made with the mod loads only with it.
@@ -137,7 +165,9 @@ The run's `game.log` says `Mods: bloodmoon_isle 1.1.1 is on`, and the console's 
 ## Rebuild it
 
 - **Maps.** After changing either Studio project, run `bash examples/mods/bloodmoon_isle/pack.sh`. It needs Map
-  Studio built (`openyamm-studio/build.sh`) and python3 with PyYAML, NumPy, SciPy and Pillow. Step 0 stages the mod's
+  Studio (`openyamm-studio/build.sh`), `openyamm_model_texture_cook` and python3 with PyYAML, NumPy, SciPy and Pillow.
+  It cooks the mod’s art, including any [x4 PNG masters](../../../docs/modding/TEXTURES_AND_PROPS.md#new-face-textures)
+  you add for dungeon and building faces. Step 0 stages the mod’s
   own records into the build mount (`oymap mod stage`), because the dungeon names the mod's monsters. Then it
   validates, builds and installs the isle and the dungeon under `output/bloodmoon_isle/`, makes the isle's terrain
   material file, and runs `oymap mod pack`. The pack writes only its own files (`maps/`, `assets/terrain_materials/`,
@@ -177,8 +207,10 @@ Evenmorn, walks through the ruined arch onto its threshold and into its pillar, 
 landings (travel, not a load), answers the isle altar's question no and then yes, takes the quest, checks Vela's quest marker (also on the isle's map door, which the
 journal map draws), loots the seal, saves and loads. It also checks the dungeon's ghouls and Abbot Corvin, kills him
 and checks the script's QBit, sound and status line, then hands the seal in and recruits Ysolde, whom the altar
-marks while Ariel, marked before, is refused. `content_maw.yml`
-checks the blade's MAW entry. Scenarios run in English: check the Czech text in a desktop run.
+marks while Ariel, marked before, is refused. At the Red Lantern it reads the victory conditions and records
+a win with the console, saves and reloads, then claims the wager twice to check that it only pays once.
+It buys a spellbook and a weapon, checks the price, inventory and emptied slot, and brings Wren along.
+`content_maw.yml` checks the blade's MAW entry. Scenarios run in English: check the Czech text in a desktop run.
 
 ## Make your own from it
 

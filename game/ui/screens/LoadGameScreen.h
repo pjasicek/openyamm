@@ -78,6 +78,9 @@ class LoadGameScreen : public MenuDesignScreen
         std::filesystem::path modsRoot;
         std::filesystem::path savesFolder;
         std::function<void()> restart;
+        // [debug] allow_changed_mods (outside co-op): a save whose mods differ only by files changed under the same
+        // version and save schema loads; its list still says which mods changed.
+        bool allowChangedFiles = false;
     };
     void configureContentMods(ContentMods contentMods);
     void handleSdlEvent(const SDL_Event &event) override;

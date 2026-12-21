@@ -34,6 +34,19 @@ msgid ""
 msgstr ""
 "Zničili jste opata Corvina, Zjevení v kostnici pod Domem krvavého měsíce."
 
+#: tables/quests.yml:14
+msgctxt "qbit:140011.text"
+msgid ""
+"Win a game of Arcomage at the Red Lantern on Bloodmoon Isle, then claim the purse from the barrel outside."
+msgstr ""
+"Vyhrajte partii Arcomage v hostinci U Červené lucerny na Ostrově krvavého měsíce a vyzvedněte si měšec v sudu před hostincem."
+
+#: tables/quests.yml:16
+msgctxt "qbit:140012.text"
+msgid "You won the Red Lantern wager and collected the moon hunters' purse."
+msgstr ""
+"Vyhráli jste sázku U Červené lucerny a vyzvedli jste si měšec měsíčních lovců."
+
 #: tables/items.yml:8
 msgctxt "item:14001.name"
 msgid "Moonsilver Blade"
@@ -68,17 +81,107 @@ msgid ""
 msgstr ""
 "Úkolový předmět: Kotouč z rudého skla s vyraženým plačícím měsícem. Je teplý a tluče jako srdce."
 
-#: tables/houses.yml:7
+#: tables/houses.yml:11
 msgctxt "house:2001.name"
 msgid "Vela's Hut"
 msgstr "Velina chýše"
+
+#: tables/houses.yml:19
+msgctxt "house:2002.name"
+msgid "The Red Lantern"
+msgstr "U Červené lucerny"
+
+#: tables/houses.yml:20
+msgctxt "house:2002.proprietor_name"
+msgid "Nella"
+msgstr "Nella"
+
+#: tables/houses.yml:21
+msgctxt "house:2002.proprietor_title"
+msgid "Innkeeper"
+msgstr "Hostinská"
+
+#: tables/houses.yml:30
+msgctxt "house:2003.name"
+msgid "Tidebound Books"
+msgstr "Knihy přílivu"
+
+#: tables/houses.yml:31
+msgctxt "house:2003.proprietor_name"
+msgid "Mira"
+msgstr "Mira"
+
+#: tables/houses.yml:32
+msgctxt "house:2003.proprietor_title"
+msgid "Bookseller"
+msgstr "Knihkupkyně"
+
+#: tables/houses.yml:42
+msgctxt "house:2004.name"
+msgid "Strand Outfitters"
+msgstr "Výzbroj U pobřeží"
+
+#: tables/houses.yml:43
+msgctxt "house:2004.proprietor_name"
+msgid "Orin"
+msgstr "Orin"
+
+#: tables/houses.yml:44
+msgctxt "house:2004.proprietor_title"
+msgid "Bowyer"
+msgstr "Lukař"
+
+#: tables/awards.yml:1
+msgctxt "award:42021.text"
+msgid "Champion of the Red Lantern"
+msgstr "Šampion od Červené lucerny"
+
+#: tables/awards.yml:2
+msgctxt "award:42022.text"
+msgid "Bane of Abbot Corvin"
+msgstr "Zhouba opata Corvina"
+
+#: tables/autonotes.yml:3
+msgctxt "autonote:42021.text"
+msgid ""
+"Bloodmoon Isle: On the road from the pier, read the wager on the barrel outside the Red Lantern. The moon hunters buy bows and spellbooks across the road. Take the east fork for Sister Vela."
+msgstr ""
+"Ostrov krvavého měsíce: Cestou od mola si přečtěte sázku na sudu před hostincem U Červené lucerny. Naproti kupují měsíční lovci luky a knihy kouzel. Východní odbočka vede k sestře Vele."
+
+#: tables/npc_greetings.yml:2
+msgctxt "npc_greeting:42021.first"
+msgid ""
+"You came by sea? Then you heard the bell. There is no rope on it, and no living hand to ring it."
+msgstr ""
+"Připluli jste po moři? Tak to jste slyšeli zvon. Nemá provaz a žádná živá ruka na něj nezvoní."
+
+#: tables/npc_greetings.yml:3
+msgctxt "npc_greeting:42021.again"
+msgid "Come in. Shut the door against that red light."
+msgstr "Pojďte dál. Zavřete dveře, ať sem nesvítí to rudé světlo."
+
+#: tables/npc_greetings.yml:5
+msgctxt "npc_greeting:42022.first"
+msgid "The bell has fallen silent. You found Corvin, then."
+msgstr "Zvon utichl. Tak jste tedy našli Corvina."
+
+#: tables/npc_greetings.yml:6
+msgctxt "npc_greeting:42022.again"
+msgid "I can hear the sea again."
+msgstr "Zase slyším moře."
+
+#: tables/transitions.yml:2
+msgctxt "transition:42021.text"
+msgid ""
+"The bell falls silent. Below the shrine, a hundred voices take up the last note."
+msgstr "Zvon utichá. Pod svatyní se posledního tónu chopí sto hlasů."
 
 #: tables/npcs.yml:4
 msgctxt "npc:7001.name"
 msgid "Sister Vela"
 msgstr "Sestra Vela"
 
-#: tables/npcs.yml:7
+#: tables/npcs.yml:8
 msgctxt "npc:7001.title"
 msgid "Moon Seer"
 msgstr "Měsíční věštkyně"
@@ -92,6 +195,16 @@ msgstr "Ysolde"
 msgctxt "npc:7002.title"
 msgid "Moon Hunter"
 msgstr "Měsíční lovkyně"
+
+#: tables/npcs.yml:18
+msgctxt "npc:7003.name"
+msgid "Wren"
+msgstr "Wren"
+
+#: tables/npcs.yml:21
+msgctxt "npc:7003.title"
+msgid "Acolyte"
+msgstr "Akolyta"
 
 #: tables/npc_texts.yml:2
 msgctxt "npc_text:61001.text"
@@ -112,6 +225,19 @@ msgid ""
 msgstr ""
 "Lovila jsem na Ostrově krvavého měsíce to, co rudý měsíc vyhání zpod kopce. Většinou ghúly. Mrtví nezůstávají.\n"
 "Sestra Vela říká, že je sem přivádí pečeť kultu. Přišla jsem pro šípy; dokud pečeť drží, vracím se tam."
+
+#: tables/npc_texts.yml:11
+msgctxt "npc_text:61007.text"
+msgid ""
+"Build a tower of 25, gather 55 of any one resource, or destroy the other tower. Both players start with 10 tower, 5 wall and 3 magic. Win here and check the barrel outside for your prize."
+msgstr ""
+"Postavte věž vysokou 25 pater, nasbírejte 55 jednotek jedné suroviny nebo zničte soupeřovu věž. Oba hráči začínají s věží o 10 patrech, hradbou 5 a magií 3. Po výhře si vyzvedněte odměnu v sudu venku."
+
+#: tables/npc_texts.yml:15
+msgctxt "npc_text:61008.text"
+msgid ""
+"The abbot kept his silver at the bottom of the well. He bound the lock to the toll of his bell. You can open the burial chest safely now."
+msgstr "Opat ukryl své stříbro na dně studny. Zámek očaroval tak, aby jej střežilo zvonění jeho zvonu. Teď už můžete pohřební truhlu bezpečně otevřít."
 
 #: tables/npc_topics.yml:4
 msgctxt "npc_topic:61001.title"
@@ -137,6 +263,16 @@ msgstr "Lov"
 msgctxt "npc_topic:61005.title"
 msgid "Join us"
 msgstr "Přidej se k nám"
+
+#: tables/npc_topics.yml:21
+msgctxt "npc_topic:61006.title"
+msgid "Come with us"
+msgstr "Pojď s námi"
+
+#: tables/npc_topics.yml:25
+msgctxt "npc_topic:61008.title"
+msgid "The silent bell"
+msgstr "Ztichlý zvon"
 
 #: tables/hand_ins.yml:8
 msgctxt "hand_in:61002.text"
@@ -225,14 +361,26 @@ msgctxt "map_addition:out09/signal_brazier.hint"
 msgid "Light the signal brazier: a rowboat to Bloodmoon Isle"
 msgstr "Zapalte signální oheň: loďka na Ostrov krvavého měsíce"
 
-#: scripts/revenant.lua:15
+#: scripts/revenant.lua:44
 msgid "Abbot Corvin falls, and the red light in the ossuary fades."
 msgstr "Opat Corvin padl a rudé světlo v kostnici pohasíná."
 
-#: scripts/isle.lua:10
+#: scripts/isle.lua:14
 msgid ""
 "The keel grinds onto the shingle. The oarsman will not look up at the red moon."
 msgstr "Kýl zaskřípe o oblázky. Veslař se na rudý měsíc nepodívá."
+
+#: scripts/wren.lua:14
+msgid "Come with us"
+msgstr "Pojď s námi"
+
+#: scripts/wren.lua:16
+msgid "Wren shoulders his pack and follows you."
+msgstr "Wren si hodí batoh na záda a vydá se s vámi."
+
+#: scripts/wren.lua:18
+msgid "Wren looks at your company: there is no room for him."
+msgstr "Wren si vás prohlédne. Ve vaší družině už pro něj není místo."
 
 #: maps/bloodmoonisle.lua:12 maps/bloodmoonisle.lua:7
 msgid "The House of the Blood Moon"
@@ -286,12 +434,42 @@ msgid "East to the camp"
 msgstr "Na východ k táboru"
 
 #: maps/bloodmoonisle.lua:69
-msgid "North to the pier"
-msgstr "Na sever k molu"
+msgid "North to the shops, the Red Lantern and the pier"
+msgstr "Na sever k obchodům, Červené lucerně a molu"
 
 #: maps/bloodmoonisle.lua:75
 msgid "A red moon hangs over the isle. Inland, a bell tolls under the hill."
 msgstr "Nad ostrovem visí rudý měsíc. Ve vnitrozemí pod kopcem vyzvání zvon."
+
+#: maps/bloodmoonisle.lua:125 maps/bloodmoonisle.lua:130
+msgid "The Red Lantern"
+msgstr "U Červené lucerny"
+
+#: maps/bloodmoonisle.lua:133 maps/bloodmoonisle.lua:138
+msgid "Tidebound Books"
+msgstr "Knihy přílivu"
+
+#: maps/bloodmoonisle.lua:141 maps/bloodmoonisle.lua:146
+msgid "Strand Outfitters"
+msgstr "Výzbroj U pobřeží"
+
+#: maps/bloodmoonisle.lua:149
+msgid "The moon hunters' wager"
+msgstr "Sázka měsíčních lovců"
+
+#: maps/bloodmoonisle.lua:153
+msgid "Your name is carved into the lid. The purse is gone."
+msgstr "Na víku je vyryté vaše jméno. Měšec je pryč."
+
+#: maps/bloodmoonisle.lua:160
+msgid "Nella has left your winnings under the lid. You take 250 gold."
+msgstr "Nella"
+
+#: maps/bloodmoonisle.lua:165
+msgid ""
+"Beat Nella at Arcomage inside the Red Lantern. The moon hunters will leave 250 gold here."
+msgstr ""
+"Porazte Nellu v Arcomage v hostinci U Červené lucerny. Měsíční lovci vám tu nechají 250 zlatých."
 
 #: maps/bloodmoon.lua:8
 msgid ""
@@ -432,6 +610,9 @@ msgstr "Průduch je zavřený."
 #: maps/bloodmoon.lua:212
 msgid "The grate in the passage falls cold."
 msgstr "Mříž v chodbě vychladla."
+
+#~ msgid "North to the pier"
+#~ msgstr "Na sever k molu"
 
 #~ msgid "The stone is wet and warm. Something was offered here tonight."
 #~ msgstr "Kámen je vlhký a teplý. Dnes v noci tu někdo něco obětoval."

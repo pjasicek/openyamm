@@ -484,6 +484,26 @@ TEST_CASE("content mod item art: a mod item's own icon and ground model, a satch
     CHECK(items.groundModel(14103).model != missingItemModelBinding().model);
 }
 
+TEST_CASE("content mod item art: picture patches check the new icon and use the unbound model fallback")
+{
+    ItemArtFixture fixture;
+    OpenYAMM::Engine::AssetFileSystem assets;
+    const std::string patch = "- target: engine:item/1\n  expect: {picture: item001}\n  set: {picture: ";
+    ContentModManifest mod = fixture.mount(assets, patch + "glint_bare}\n");
+    mod.tables.front().operation = ContentModOperation::Patch;
+    GameDataLoader loader;
+    loader.setContentMods({mod});
+    REQUIRE_MESSAGE(loader.loadCommonForGameplay(assets), joined(loader.contentModProblems()));
+    CHECK(loader.getItemTable().groundModel(1).model == lootBagModelBinding().model);
+
+    mod.tables.front().text = patch + "glint_missing}\n";
+    loader.setContentMods({mod});
+    std::vector<std::string> problems;
+    CHECK_FALSE(loader.preflightContentMods(assets, standardRulesetDefinition(), AdventureScenario::Original,
+        problems));
+    CHECK(textContains(joined(problems), "item 1: its picture 'glint_missing'"));
+}
+
 TEST_CASE("content mod item art: a mod icon without the mod's name, a picture no icon has and a foreign binding")
 {
     // Refused: a mod icon named like the game's or without the mod's prefix, a picture no icon has, a binding of an
@@ -497,7 +517,7 @@ TEST_CASE("content mod item art: a mod icon without the mod's name, a picture no
         "  - {icon: 2haxe1, model: engine/world_items/models/item_2haxe1.glb, length: 120, "
         "bounds: [-20, -60, 0, 20, 60, 8]}\n"
         "  - {icon: glint_bare, model: assets/models/none.glb, length: 120, bounds: [-20, -60, 0, 20, 60, 8]}\n",
-        {"2haxe2.png", "axe.png"});
+        {"2haxe2.png", "axe.png", "foreign.oytex"});
     GameDataLoader refused;
     refused.setContentMods({refusedMod});
     CHECK_FALSE(refused.loadCommonForGameplay(refusedAssets));
@@ -505,8 +525,16 @@ TEST_CASE("content mod item art: a mod icon without the mod's name, a picture no
     CAPTURE(problems);
     CHECK(textContains(problems, "glint assets/icons_x2/2haxe2.png: a mod's icon is named for the mod"));
     CHECK(textContains(problems, "glint assets/icons_x2/axe.png: a mod's icon is named for the mod"));
+    CHECK(textContains(problems, "glint assets/icons_x2/foreign.oytex: a mod's icon is named for the mod"));
     CHECK(textContains(problems, "item 14104: its picture 'glint_nothing' is no icon of the game or of the mod: "
         "ship it as assets/icons/glint_nothing.png"));
     CHECK(textContains(problems, "icon 2haxe1: a mod binds models to its own icons only"));
     CHECK(textContains(problems, "icon glint_bare: the model assets/models/none.glb is no .glb file"));
+
+    // The short preflight must also catch bad icons before activation when the mod contributes no items.
+    refused.setContentMods({additionMod(ArtModId, "", {})});
+    std::vector<std::string> iconProblems;
+    CHECK_FALSE(refused.preflightContentMods(refusedAssets, standardRulesetDefinition(), AdventureScenario::Original,
+        iconProblems));
+    CHECK(textContains(joined(iconProblems), "foreign.oytex: a mod's icon is named for the mod"));
 }

@@ -4,6 +4,18 @@ Read this page first, whole, then the topic page for the task at hand. It is wri
 for an author outside the OpenYAMM team, starting from nothing but a clone of this repository (the "core"). Run every
 command below from the core's root unless it says otherwise; `<mod repo>` is the author's mod repository.
 
+## Check support in this build
+
+Use the game and Map Studio from the same checkout. This guide includes work after v3.27.
+Check the installed tools before promising a feature to an author.
+
+| Task | Where to check |
+|---|---|
+| Add or change records | [Tables](TABLES.md) and `oymap mod tables <name>`. Look for `npc_greetings`, `transitions`, `transition_map_texts` and `scrolls`. |
+| Build shops, docks or an Arcomage inn | [House rules](HOUSES_AND_NPCS.md#shops-guilds-training-halls-taverns-and-docks-with-their-own-rules) and the [working market](HOUSES_AND_NPCS.md#copy-a-working-inn-or-shop). |
+| Make a minimap or custom walls and floors | [Outdoor minimaps](MAPS.md#minimap) use a prefixed icon. [Face textures](TEXTURES_AND_PROPS.md#new-face-textures) take one x4 PNG each. |
+| Script a quest | [NPC dialogue and moves, map timers, chest and actor flags, summons by ID](LUA.md#stock-event-functions-in-a-mod) and `oymap event-functions --mod --reference`. |
+
 ## What a content mod is
 
 A content mod is a folder `mods/<id>/` with a `mod.yml` of `format: 2`. It never replaces a game file: the game reads
@@ -11,7 +23,8 @@ only the files the mod declares, from the mod's own private folder, and refuses 
 anything clashes. It plays from the next start of the game; a save records the mods it was made with and loads only
 with the same mods, versions and bytes. The format, every table and every rule: [Named mods](../NAMED_MODS.md),
 section "Content mods (format 2), as built so far"; manifest schema `openyamm-studio/schema/mod2.schema.json`; the
-tables a mod may write are those in `game/content/ContentModTableCatalog.cpp` (`findContentModTable`).
+tables a mod may write are listed by `oymap mod tables`. Use `oymap mod tables <name>` for required fields,
+patchable fields and attachment slots. See [Tables](TABLES.md) for the operation list, limits and a patch example.
 
 **A mod can do today:**
 
@@ -22,9 +35,11 @@ tables a mod may write are those in `game/content/ContentModTableCatalog.cpp` (`
   house, monsters with a kill hook, placed sounds ([MAPS.md](MAPS.md#adding-to-a-shipped-map); indoors each point
   lies in a sector of the map).
 - Quests without Lua: journal lines (`quests`), `items` and their bonuses (`item_effects`), `npcs`, topics and
-  answers (`npc_topics`, `npc_texts`, topics attached to any NPC), `houses`, `hand_ins` (check QBits and an item,
+  answers (`npc_topics`, `npc_texts`, topics attached to any NPC), `houses` (with a still picture and sounds of
+  their own, [HOUSES_AND_NPCS.md](HOUSES_AND_NPCS.md)), `hand_ins` (check QBits and an item,
   take it, reward item, gold, experience, set QBits, all or nothing), `kill_credits`.
-- Travel: new destinations (`transport_locations`) attached to the game's boats and stables.
+- Travel: new destinations (`transport_locations`) attached to the game's boats and stables; walking over an edge
+  of the mod's outdoor map onto another of its maps (`map_navigation`, [MAPS.md](MAPS.md#the-edge-of-an-outdoor-map)).
 - New monsters: `monster_stats`, `monster_descriptors`, `monster_drops`, the mod's own 3D models and sounds
   (`actor_models`, `actor_sounds` bindings), relations, modifiers and shields ([MONSTERS.md](MONSTERS.md)).
 - New decorations (`decorations`, with their models and sprites) and sounds (`sounds`, the mod's own WAV clips):
@@ -39,18 +54,20 @@ tables a mod may write are those in `game/content/ContentModTableCatalog.cpp` (`
   who wears it (`roster`) and a hand-in that recruits it (`recruit`), into the party or the Adventurer's Inn
   ([PCS_AND_PAPERDOLLS.md](PCS_AND_PAPERDOLLS.md#a-pc-in-a-content-mod)). Each doll slot of its portrait (body and
   hand layers) draws a layer of the game or an icon of the mod's own (`<mod>_...`) on one of the game's doll types;
-  equipment art fitted to new layers and new doll shapes are not mod content yet.
+  [equipment positions and voices](TABLES.md#choosing-a-table) can be added or patched.
+- [Wall and floor textures](TEXTURES_AND_PROPS.md#new-face-textures) for dungeons and outdoor buildings.
+  Put one x4 PNG per texture in `mods/<id>/assets/textures_x4/`. Run `pack.sh` to make both platform files.
+  See [tables](TABLES.md) for journal entries, travel, loot and projectiles.
 - Translations of the mod's texts: `languages/<lang>/text/mod.po`, also as a separate translation add-on.
 - The mod's own Lua (`scripts:` in mod.yml, global or bound to a map): handlers, NPC topics with predicates and
-  observers of arriving on a map, leaving it, kills, topics and the time of day, in an environment of the mod's
-  own. The functions a script may call are in the
-  [mod Lua API](../plans/MOD_LUA_API.md#as-built-api-10-package-r-2026-12-20) (`oymap event-functions --mod`,
-  `oymap script-reference`).
+  observers of arriving on a map, leaving it, kills, topics and the time of day, NPCs of its own who follow the
+  party, in an environment of the mod's own ([LUA.md](LUA.md)). The functions a script may call, each with its call
+  forms, are in the [mod Lua API](../plans/MOD_LUA_API.md#the-functions-and-their-forms) (`oymap event-functions
+  --mod --reference`).
 
 **Not yet** (the package of the [finish plan](../plans/modding_finish/FINISH_PLAN.md) that adds it):
 
-- New wall and floor textures for maps, and new buildings on shipped outdoor maps: no package yet. Use the game's
-  textures and an entrance prop that leads to a new interior.
+- New buildings on shipped outdoor maps. Use an entrance prop that leads to a new interior.
 - A whole continent from a mod (its own New Game entry, Town Portal page and dimensional travel landing): wave 8 of
   the finish plan, [design](../plans/modding_finish/MOD_CONTINENTS.md). The formats will be in `CONTINENTS.md` here
   as each part lands; until then a mod's new maps join a shipped continent.
@@ -81,6 +98,9 @@ path, and `OPENYAMM=<core>` overrides it):
 `oymap mod new` writes this layout. The example mod's repository,
 https://github.com/pjasicek/openyamm-mod-bloodmoon-isle, is the same layout filled in (a GitHub template); its source
 of truth is `examples/mods/bloodmoon_isle/` here, which the tests use.
+For [working shops and an Arcomage wager](HOUSES_AND_NPCS.md#copy-a-working-inn-or-shop) start at the pier.
+For [custom face textures](TEXTURES_AND_PROPS.md#new-face-textures) see the inn roof and the dungeon's two
+seal panels. Each starts as one PNG in `assets/textures_x4/`.
 
 ## Setup (once)
 
@@ -99,8 +119,8 @@ cmake --build ~/openyamm/build --target openyamm -j8        # the game: build/ga
 - The game reads `assets_dev/` directly; scratch output goes to `output/` (git-ignored). `tools/heavy.sh` and the
   memory caps in `AGENTS.md` protect our shared machine; on the author's machine they are optional.
 
-Not in a public clone, and what to use instead: `anim_library/` (donor clips from shipped models, [MONSTERS.md](
-MONSTERS.md#donor-animations)), our Meshy credits (the author's key), `mm9/` (the converted MM9 models are in
+Not in a public clone, and what to use instead: `anim_library/` (donor clips from shipped models,
+[MONSTERS.md](MONSTERS.md#donor-animations)), our Meshy credits (the author's key), `mm9/` (the converted MM9 models are in
 `assets_source/worlds/mm9/models/`), `reference/`, and the generated data under `level_generation/**/{work,review,
 meshy,native,renders}/` (the scripts and READMEs beside them are tracked: regenerate).
 
@@ -123,7 +143,8 @@ Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod 
    so two mods with the same unused block cannot be on together. When a record needs a new
    domain, `$O mod ids $M/mods/$ID <domain>... --allocations ../allocations.json` adds its block to `mod.yml` (domains:
    maps, qbits, npcs, npc_topics, npc_texts, houses, items, transport_locations, monsters, decorations, sprites,
-   sounds, music, roster, characters, player_bits).
+   sounds, music, roster, characters, player_bits, awards, autonotes, npc_greetings, transitions, house_movies,
+   objects, voices).
 2. **Design.** Agree with the author on a short design: what the player finds, where the way in is (a boat route, an
    entrance added to a shipped outdoor map), the quest, the rewards, the monsters. Copy patterns from the example
    ([its README](../../examples/mods/bloodmoon_isle/README.md) lists every file and what it does).
@@ -134,13 +155,14 @@ Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod 
    enters, a placed monster's name, its decorations): `pack.sh` stages the declared tables into the build mount (`oymap mod stage`)
    before it builds the maps, and a project that names a record the mount lacks does not build. An NPC
    of the mod may live in a house of the game (its `house` field, as a shipped house's number in
-   `assets_dev/engine/data_tables/house_data.txt`); a portrait is a number of the game's NPC portraits (copy one from a
-   similar NPC in `npc.txt`). Under the MAW ruleset the mod's items, maps and monsters scale from derived defaults;
-   to set them yourself, add the MAW files of [RULESETS_MAW.md](RULESETS_MAW.md). What the tables cannot say goes
-   in the mod's Lua: list each file under `scripts:` in `mod.yml`, call only the functions of the
-   [mod Lua API](../plans/MOD_LUA_API.md#as-built-api-10-package-r-2026-12-20) (`$O event-functions --mod`,
-   `$O script-reference --assets $A`), name the mod's numbers with `aliases:` and `mod.item("name")`, and let
-   `$O mod check` (step 9) check it.
+   `assets_dev/engine/data_tables/house_data.txt`); its portrait, a house's picture and sounds, the rules of a shop
+   or tavern of the mod and an NPC who follows the party: [HOUSES_AND_NPCS.md](HOUSES_AND_NPCS.md). Under the MAW
+   ruleset the mod's items, maps and monsters scale from derived defaults; to set them yourself, add the MAW files
+   of [RULESETS_MAW.md](RULESETS_MAW.md). What the tables cannot say goes in the mod's Lua: list each file under
+   `scripts:` in `mod.yml`, call only the functions of the
+   [mod Lua API](../plans/MOD_LUA_API.md#as-built-api-10-package-r-2026-12-20) in one of their call forms
+   ([LUA.md](LUA.md); `$O event-functions --mod`), name the mod's numbers with `aliases:` and `mod.item("name")`,
+   and let `$O mod check` (step 9) check the names and the calls.
 4. **Maps.** Make each map as a Map Studio project in `$M/studio/<project>/` ([MAPS.md](MAPS.md): `$O new`, with
    `--kind outdoor` for an outdoor map; the example's `studio/isle/` is a finished outdoor map to learn from, not a
    starting copy; map numbers from the mod's range with `$O mod map-number --world $W --assets $A --mods $M/mods
@@ -162,15 +184,14 @@ Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod 
 6. **Art.** New monsters: [MONSTERS.md](MONSTERS.md) (Meshy route, Astra route, donor animations, binding into the
    mod with `tools/install_model.py --mod $M/mods/$ID <source.glb> --world $W`). Textures and props:
    [TEXTURES_AND_PROPS.md](TEXTURES_AND_PROPS.md). Portraits, paperdolls and equipment:
-   [PCS_AND_PAPERDOLLS.md](PCS_AND_PAPERDOLLS.md). Keep every source under `$M/source/`. What a mod cannot carry yet
-   is in "Not yet" above.
-7. **Cook.** `python3 tools/cook_mod.py $M/mods/$ID` (`pack.sh` runs it too) cooks the mod's art for desktop and
-   Android: the textures of every model `install_model.py --mod` installed (it cooks both profiles itself) and each
-   portrait face set into one atlas, as the game's own are. Desktop textures stay where the game reads them; the
-   Android ones go to the mod's `cooked/android/assets/` at the same paths, which only Android reads. Receipts stay
-   in `$M/.cook/` (git-ignored), so a second run cooks only what changed; `--verify` writes nothing and lists what is
-   missing or stale. PNG textures still work everywhere at a higher memory cost; the check (step 9) notes them and
-   refuses only a half or stale cook ([TEXTURES_AND_PROPS.md](TEXTURES_AND_PROPS.md#cooking)).
+   [PCS_AND_PAPERDOLLS.md](PCS_AND_PAPERDOLLS.md). Keep working art under `$M/source/`. Put finished PNG
+   masters for dungeon and outdoor building faces directly in `$M/mods/$ID/assets/textures_x4/`.
+7. **Cook.** The generated `pack.sh` runs `python3 tools/cook_mod.py $M/mods/$ID` before building maps.
+   It cooks installed models, portrait sets, loading pictures and [map faces](TEXTURES_AND_PROPS.md#new-face-textures).
+   From each x4 surface PNG it makes x4 BC7 for desktop and half-size x2 ASTC for Android and iOS.
+   The ZIP contains both cooked files and omits the master. Item icons and individual NPC portraits stay PNG.
+   Receipts in `$M/.cook/` let a second cook skip unchanged files. Run the same command with `--verify`
+   to check the outputs without changing them. See [Cooking](TEXTURES_AND_PROPS.md#cooking).
 8. **Translations** (optional): each language is `languages/<lang>/text/mod.po` in the mod
    ([Named mods](../NAMED_MODS.md), "Translations"). `python3 tools/l10n.py update --mod $M/mods/$ID <lang>` starts a
    language (the template comes from `$O mod pot`, into `output/l10n_mods/$ID/`), and the same command without a
@@ -185,7 +206,7 @@ Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod 
    new release of the target, and `$O mod check <add-on> --assets $A --mods <folder with the target>` reports an entry
    the target no longer has as stale. Without the target both refuse.
 9. **Check.** `$O mod check $M/mods/$ID --assets $A --mods $M/mods --scenario $M/output/check.yml --allocations
-   ../allocations.json` must say `clean`; it names every problem the game would refuse the mod for (the listing is
+   ../allocations.json` must say `clean`. It checks structure and selected references (the listing is
    checked by `mod zip`, step 12), and warns where the mod's numbers overlap another published mod's (change them
    before the first release; after it they are the mod's for good). Then run the scenario it wrote, by the absolute
    path the check prints: the run holds exactly the mod and the mods it requires (`output/check_mods/` and the
@@ -228,6 +249,17 @@ Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod 
     bake made for the old map, would otherwise ship). Tell players in the release notes that saves made with the old
     version need it.
 
+**Your own saves while you work.** A save loads only with the mods, versions and bytes it was made with, so a save
+made before you changed a table or a script refuses to load. To keep testing with it on your machine, set
+`allow_changed_mods = true` under `[debug]` in `settings.ini` (or the console's `config set allow_changed_mods
+true`): a save whose mods differ only by a mod at the same `version` and `save_schema` with other files then loads,
+with a log line and the status line "Loaded with changed files of the mod <name>: what the edit removed may be
+missing." The risk is that: a record, map event or QBit the edit removed or renumbered is still named by the save
+(an item in a pack, a follower, a quest's state, a map's saved state), and shows as missing or wrong until a new game.
+Another version or save schema, a mod turned off or added, another order and every co-op session still refuse. It is
+for authors only: never ask players to turn it on; raise `version` (and `save_schema` when old saves cannot work)
+instead.
+
 ## What only the author does
 
 - Owns the GitHub account: logs `gh` in, agrees to the repository and the release being public.
@@ -238,7 +270,9 @@ Below `O=openyamm-studio/build/oymap`, `A=assets_dev`, `M=<mod repo>`, `ID=<mod 
 
 ## Where to look things up
 
-- Topic pages: [MAPS.md](MAPS.md) (Map Studio, lighting, additions to shipped maps, loading pictures),
+- Topic pages: [MAPS.md](MAPS.md) (Map Studio, minimaps, the square an outdoor map's party walks, lighting, additions
+  to shipped maps, loading pictures), [LUA.md](LUA.md) (the mod's Lua, call forms and their checks, `MoveToMap`,
+  followers, NPCs, timers, flags and summons), [HOUSES_AND_NPCS.md](HOUSES_AND_NPCS.md) (houses, their pictures, sounds and rules, NPCs, portraits),
   [AUDIO.md](AUDIO.md) (music, clips, placed sounds),
   [MAP_FINISHING.md](MAP_FINISHING.md) (audits, checklists, the player pass),
   [TEXTURES_AND_PROPS.md](TEXTURES_AND_PROPS.md), [MONSTERS.md](MONSTERS.md),

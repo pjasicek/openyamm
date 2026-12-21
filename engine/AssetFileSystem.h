@@ -103,7 +103,7 @@ public:
     // cooked Android overlay's files (cooked/android/...) are among them on every platform.
     std::vector<std::string> privateModFiles(const std::string &modId) const;
     // A mounted content mod's file as its folder holds it: never the cooked overlay file a read of its private path
-    // takes in its place on Android (InstalledContentOptions::contentModAndroidOverlay). What a save's fingerprint
+    // takes in its place on mobile (InstalledContentOptions::contentModAndroidOverlay). What a save's fingerprint
     // covers, the same on every platform. Nothing for a file the mod does not serve.
     std::optional<std::vector<uint8_t>> readPrivateModFile(const std::string &modId,
         const std::string &relativePath) const;
@@ -111,6 +111,8 @@ public:
     // assets/icons_x2/ or assets/icons/: their private paths, the first mod's first, a mod's icons_x2 file before its
     // icons one. The icon lookup (ImageAssetPaths.cpp) takes them only for a name no icon of the game has.
     std::vector<std::string> privateModIconPaths(const std::string &fileName) const;
+    // Private map face textures by filename, with the mobile tier selected on resolution.
+    std::vector<std::string> privateModTexturePaths(const std::string &fileName) const;
     const InstalledContentOptions &installedContentOptions() const;
     bool mountDevelopmentRoot(const std::filesystem::path &assetRoot);
     bool exists(const std::string &virtualPath) const;
@@ -260,12 +262,12 @@ private:
     std::vector<SearchMount> m_searchMounts;
     // The files of the mounted content mods: the lower case virtual path to the path as its mod spells it.
     std::unordered_map<std::string, std::string> m_privateModFiles;
-    // With InstalledContentOptions::contentModAndroidOverlay: the lower case virtual path of a mod's file that has a
-    // cooked Android counterpart (cooked/android/<path>) to that counterpart's path as its mod spells it. A read of
-    // the file takes the counterpart; empty on desktop.
+    // Desktop path (lower case) to actual mobile path, including the x4 to x2 change for map faces.
+    // Empty on desktop.
     std::unordered_map<std::string, std::string> m_privateModOverlay;
     // The content mods' icons: the lower case file name to its private paths (privateModIconPaths).
     std::unordered_map<std::string, std::vector<std::string>> m_privateModIcons;
+    std::unordered_map<std::string, std::vector<std::string>> m_privateModTextures;
     bool m_androidApkAssetRoot;
     bool m_languagePacksMissing = false;
     std::vector<std::pair<std::string, uint64_t>> m_missingLanguageBytes;

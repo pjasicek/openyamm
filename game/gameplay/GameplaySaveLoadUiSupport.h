@@ -10,7 +10,8 @@
 namespace OpenYAMM::Game
 {
 constexpr size_t GameplaySaveLoadVisibleSlotCount = 10;
-constexpr std::array<int, 3> GameplayJournalMapZoomLevels = {384, 768, 1536};
+constexpr std::array<int, 5> GameplayJournalMapZoomLevels = {384, 768, 1536, 3072, 6144};
+constexpr int GameplayJournalMapStandardMaxZoomStep = 2;
 constexpr float GameplayJournalMapWorldHalfExtent = 32768.0f;
 
 void clampJournalMapState(GameplayUiController::JournalScreenState &journalScreen);

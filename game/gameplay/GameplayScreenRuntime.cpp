@@ -4374,13 +4374,15 @@ void GameplayScreenRuntime::updateHouseDialoguePresentation(float deltaSeconds)
     const uint32_t hostHouseId = pEventRuntimeState != nullptr ? pEventRuntimeState->dialogueState.hostHouseId : 0;
     const HouseEntry *pHostHouseEntry = hostHouseId != 0 ? m_session.data().houseTable().get(hostHouseId) : nullptr;
 
-    if (pHostHouseEntry == nullptr || pHostHouseEntry->videoName.empty())
+    if (pHostHouseEntry == nullptr)
     {
         leaveHouseEntryAudio(true);
         stopHouseVideoPlayback();
         return;
     }
 
+    // The door, the house's own entering sound and the greeting play for every house, whether it shows a video, a
+    // still picture (HouseEntry::pictureName) or neither.
     if (m_activeHouseAudioHostId != pHostHouseEntry->id)
     {
         m_activeHouseAudioHostId = pHostHouseEntry->id;
@@ -4410,6 +4412,12 @@ void GameplayScreenRuntime::updateHouseDialoguePresentation(float deltaSeconds)
                 playHouseSound(*greetingSoundId);
             }
         }
+    }
+
+    if (pHostHouseEntry->videoName.empty())
+    {
+        stopHouseVideoPlayback();
+        return;
     }
 
     playHouseVideo(pHostHouseEntry->videoName);
@@ -5952,6 +5960,19 @@ std::optional<GameplayResolvedHudLayoutElement> GameplayScreenRuntime::resolveCh
             const MergedPoint &point = pEntry->points[dollTypeId];
             offsetX = point.x;
             offsetY = point.y;
+        }
+
+        if (pCharacterDollEntry != nullptr)
+        {
+            for (const auto &offset : m_session.data().mergedComplexItemPictureOffsetTable().entries())
+            {
+                if (offset.itemId == itemDefinition.itemId && offset.portraitId == pCharacterDollEntry->id)
+                {
+                    offsetX += offset.x;
+                    offsetY += offset.y;
+                    break;
+                }
+            }
         }
 
         GameplayResolvedHudLayoutElement rect = {};

@@ -171,7 +171,11 @@ bool ArcomageLoader::loadFromHouseRules(
         ArcomageTavernRule rule = {};
         rule.houseId = houseId;
         rule.victoryTextId = sourceRule.rulesTextId;
-        rule.firstWinAwardId = houseEntry.typeIndex <= 11 ? 63u + houseEntry.typeIndex : 0u;
+        // Awards 64–74 belong to the eleven Jadame inns. A new inn can reuse their rules.
+        if (houseId >= 228 && houseId <= 238)
+        {
+            rule.firstWinAwardId = 64 + (houseId - 228);
+        }
         rule.startTower = sourceRule.towerAtStart;
         rule.startWall = sourceRule.wallAtStart;
         rule.startQuarry = sourceRule.quarry;

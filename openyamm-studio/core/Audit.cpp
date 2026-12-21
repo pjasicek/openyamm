@@ -6022,6 +6022,14 @@ constexpr double NaturalSunk = 96.0;
 // How far over a base the sunk checks look for the floor that buries it.
 constexpr double SunkReach = 128.0;
 constexpr double Floating = 24.0;
+// A model's base: its vertices this near its lowest, judged against the land at them and every FootprintSpacing along
+// the edges between them. Sunk past a foundation: the land more than FootprintSunk over the base (Map Studio's
+// buildings go 128 into the ground, `foundation`, and a course more is buried wall); in the air: the base more than
+// FootprintAir over the land's highest corner there.
+constexpr double FootprintBase = 8.0;
+constexpr double FootprintSpacing = 256.0;
+constexpr double FootprintSunk = 192.0;
+constexpr double FootprintAir = 32.0;
 constexpr double MonsterAir = 64.0;
 constexpr double MonsterWall = 16.0;
 // A passage is open this far past the prop's radius both ways along it.
@@ -6552,6 +6560,139 @@ std::vector<AuditFinding> auditFinishing(const LoadedMap &map, const FinishingDa
                         + roundedUnits(over) + " over the ground or the model under it",
                     "Lower it onto the ground or the model's top under it, or mark it as hanging.");
             }
+        }
+    }
+
+    // 1b. Outdoors: each model's footprint against the land, not its middle alone (the modder's report after v3.27,
+    // item 8): the points of its base (its lowest vertices, and the edges between them every 256) where the land
+    // stands far over the base (sunk past a foundation: the foot of its walls buried) or under it (an edge in the
+    // air: a gap under the wall). Water's models (falls, fountains) and points over water, under another model's top
+    // or outside the square the party walks are left out.
+    for (size_t modelIndex = 0; outdoors && modelIndex < map.outdoor->bmodels.size(); ++modelIndex)
+    {
+        const Game::OutdoorBModel &model = map.outdoor->bmodels[modelIndex];
+        const bool liquid = std::any_of(model.faces.begin(), model.faces.end(), [](const Game::OutdoorBModelFace &face)
+        {
+            return Game::hasFaceAttribute(face.attributes, Game::FaceAttribute::Fluid)
+                || Game::hasFaceAttribute(face.attributes, Game::FaceAttribute::Lava);
+        });
+
+        const bool unseen = std::all_of(model.faces.begin(), model.faces.end(), [](const Game::OutdoorBModelFace &face)
+        {
+            return Game::hasFaceAttribute(face.attributes, Game::FaceAttribute::Invisible);
+        });
+
+        if (liquid || unseen || model.vertices.empty())
+        {
+            continue;
+        }
+
+        double foot = 1.0e18;
+
+        for (const Game::OutdoorBModelVertex &vertex : model.vertices)
+        {
+            foot = std::min(foot, double(vertex.z));
+        }
+
+        const auto isBase = [&model, foot](uint16_t index)
+        {
+            return index < model.vertices.size() && model.vertices[index].z <= foot + Finish::FootprintBase;
+        };
+        std::vector<std::array<double, 2>> points;
+
+        for (const Game::OutdoorBModelVertex &vertex : model.vertices)
+        {
+            if (vertex.z <= foot + Finish::FootprintBase)
+            {
+                points.push_back({double(vertex.x), double(vertex.y)});
+            }
+        }
+
+        for (const Game::OutdoorBModelFace &face : model.faces)
+        {
+            for (size_t corner = 0; corner < face.vertexIndices.size(); ++corner)
+            {
+                const uint16_t from = face.vertexIndices[corner];
+                const uint16_t to = face.vertexIndices[(corner + 1) % face.vertexIndices.size()];
+
+                if (!isBase(from) || !isBase(to))
+                {
+                    continue;
+                }
+
+                const Game::OutdoorBModelVertex &a = model.vertices[from];
+                const Game::OutdoorBModelVertex &b = model.vertices[to];
+                const double length = std::hypot(double(b.x - a.x), double(b.y - a.y));
+                const int pieces = static_cast<int>(std::ceil(length / Finish::FootprintSpacing));
+
+                for (int piece = 1; piece < pieces; ++piece)
+                {
+                    const double share = double(piece) / pieces;
+                    points.push_back({a.x + (b.x - a.x) * share, a.y + (b.y - a.y) * share});
+                }
+            }
+        }
+
+        if (points.size() < 2)
+        {
+            continue;
+        }
+
+        double sunk = 0.0;
+        double air = 0.0;
+        std::array<double, 2> sunkAtPoint = {0.0, 0.0};
+        std::array<double, 2> airAtPoint = {0.0, 0.0};
+        const double bounds = Game::OutdoorMapData::partyBoundsForSide(map.outdoor->terrainSide);
+
+        for (const std::array<double, 2> &point : points)
+        {
+            const uint8_t cellKind = data.cellKinds.empty() ? 0 : cellKindAt(data.cellKinds, point[0], point[1]);
+
+            if (std::abs(point[0]) > bounds || std::abs(point[1]) > bounds || cellKind == 2 || cellKind == 4)
+            {
+                continue;
+            }
+
+            const std::pair<double, double> band = landBand(point[0], point[1]);
+
+            if (band.first - foot > sunk)
+            {
+                sunk = band.first - foot;
+                sunkAtPoint = point;
+            }
+
+            // Under another model's top (a building on a platform) it stands on that.
+            const std::optional<double> under =
+                supportUnder(world, point[0], point[1], foot + 4.0, static_cast<int64_t>(modelIndex));
+
+            if (foot - band.second > air && (!under || *under <= band.second + 4.0))
+            {
+                air = foot - band.second;
+                airAtPoint = point;
+            }
+        }
+
+        const std::string label = "model " + std::to_string(modelIndex) + " (" + model.name + ")";
+        const auto where = [](const std::array<double, 2> &point)
+        {
+            return " at [" + roundedUnits(point[0]) + ", " + roundedUnits(point[1]) + "]";
+        };
+
+        if (sunk > Finish::FootprintSunk)
+        {
+            add("finish.footprint", "warning", label, label + ": its base lies " + roundedUnits(sunk)
+                    + " under the ground" + where(sunkAtPoint) + ", deeper than a foundation of "
+                    + roundedUnits(Finish::FootprintSunk) + " reaches: the foot of its walls is buried there",
+                "Level the ground under it (a plot's own `floor`, or a flatter place), raise it, or turn it along "
+                "the slope.");
+        }
+
+        if (air > Finish::FootprintAir)
+        {
+            add("finish.footprint", "warning", label, label + ": an edge of its base stands " + roundedUnits(air)
+                    + " over the ground" + where(airAtPoint) + ": a gap shows under it",
+                "Lower it into the ground (a `foundation` deep enough, `raise` lower), level the ground under it, or "
+                "move it to flatter land.");
         }
     }
 

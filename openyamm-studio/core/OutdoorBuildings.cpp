@@ -1,4 +1,5 @@
 #include "core/OutdoorBuildings.h"
+#include "core/StagedMods.h"
 
 #include "core/CoreMath.h"
 #include "core/Json.h"
@@ -8870,6 +8871,20 @@ std::set<std::string> outdoorTextureNames(const std::filesystem::path &assetRoot
     if (!mountRoot.empty())
     {
         parents.insert(parents.end(), {mountRoot, mountRoot / "engine", mountRoot / "worlds" / world});
+        std::vector<std::string> warnings;
+        for (const StagedContentMod &mod : stagedContentMods(mountRoot, warnings))
+        {
+            std::error_code scanError;
+            for (std::filesystem::directory_iterator file(mod.folder / "assets/textures_x4", scanError), end;
+                 !scanError && file != end; file.increment(scanError))
+            {
+                const std::filesystem::path &path = file->path();
+                if ((path.extension() == ".oytex" || path.extension() == ".png") && file->is_regular_file(scanError))
+                {
+                    names.insert(path.stem().string());
+                }
+            }
+        }
     }
 
     for (const std::filesystem::path &parent : parents)

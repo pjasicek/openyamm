@@ -2,13 +2,16 @@
 
 #include "core/CanonicalYaml.h"
 #include "core/IndoorBuild.h"
+#include "core/MapExport.h"
 #include "core/OutdoorBuild.h"
+#include "core/OutdoorGrid.h"
 #include "core/OutdoorModelCopies.h"
 #include "core/Project.h"
 #include "core/Schema.h"
 #include "core/SketchRead.h"
 #include "core/StagedMods.h"
 #include "core/ZipWriter.h"
+#include "engine/ImageAssetLoader.h"
 #include "engine/ModFileRules.h"
 #include "engine/TextCatalog.h"
 #include "engine/TextTable.h"
@@ -22,15 +25,19 @@
 #include "game/content/ContentModMaw.h"
 #include "game/content/ContentModMedia.h"
 #include "game/content/ContentModSelection.h"
+#include "game/content/ContentModSurfaces.h"
 #include "game/content/ContentModTableCatalog.h"
 #include "game/events/ModLuaApi.h"
+#include "game/indoor/IndoorMapData.h"
 #include "game/outdoor/OutdoorDecorationMeshCollision.h"
+#include "game/outdoor/OutdoorMapData.h"
 
 #include <cgltf/cgltf.h>
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <cctype>
 #include <charconv>
 #include <cmath>
@@ -780,7 +787,8 @@ struct ScratchFolder
 
 // A mod.yml the folder had before the pack (written by hand): kept as it is, and what it fails to declare of the
 // packed files named in a warning, with the line to add.
-bool checkKeptManifest(const std::string &text, const std::string &id, ModPackResult &result, bool sky, bool bolster)
+bool checkKeptManifest(const std::string &text, const std::string &id, ModPackResult &result, bool sky, bool bolster,
+    bool navigation)
 {
     std::string error;
     const std::optional<Game::ContentModManifest> manifest = Game::parseContentModManifest(text, id, error);
@@ -815,7 +823,8 @@ bool checkKeptManifest(const std::string &text, const std::string &id, ModPackRe
     }
 
     for (const auto &[table, file, wanted] : {std::tuple<const char *, const char *, bool>{"map_stats",
-             "tables/maps.yml", true}, {"bolster_maps", "tables/bolster_maps.yml", bolster}})
+             "tables/maps.yml", true}, {"bolster_maps", "tables/bolster_maps.yml", bolster},
+             {"map_navigation", "tables/map_navigation.yml", navigation}})
     {
         const bool declared = std::any_of(manifest->tables.begin(), manifest->tables.end(),
             [&](const Game::ContentModTableEntry &entry)
@@ -986,6 +995,119 @@ std::string packRecordText(const std::string &id, const std::map<std::string, st
     return text;
 }
 
+// One edge of a mod's new outdoor map that leads to another map (project.yml `neighbours`, kind edge).
+struct PackedEdge
+{
+    std::string side;
+    std::string map;
+    int days = 0;
+    int heading = 0;
+    std::optional<std::array<int, 3>> arrival;
+    bool oneWay = false;
+};
+
+// What a mod's new outdoor map gives its map_navigation row (modder report item 1b): the square the party walks and
+// its edges.
+struct PackedNavigation
+{
+    std::string project;
+    std::string file;
+    std::array<int, 4> bounds = {};
+    // The project names its own square (project.yml `bounds`), or its terrain is no classic one (build.json
+    // outdoor_bounds): the row is written even without an edge.
+    bool boundsGiven = false;
+    std::vector<PackedEdge> edges;
+};
+
+const char *oppositeSide(const std::string &side)
+{
+    return side == "north" ? "south" : side == "south" ? "north" : side == "east" ? "west" : "east";
+}
+
+// A project's square and edges: project.yml `bounds` ([min_x, max_x, min_y, max_y]) or the build's outdoor_bounds
+// (else the classic square, the game's default), and each `neighbours` edge without a span.
+PackedNavigation packedNavigationOf(const std::filesystem::path &projectRoot, const std::string &projectId,
+    const std::string &file, const std::string &buildJson, std::vector<std::string> &warnings)
+{
+    PackedNavigation navigation;
+    navigation.project = projectId;
+    navigation.file = file;
+    navigation.bounds = {-OutdoorClassicPartyBounds, OutdoorClassicPartyBounds, -OutdoorClassicPartyBounds,
+        OutdoorClassicPartyBounds};
+    const YAML::Node project = readYaml(projectRoot / "project.yml");
+    const YAML::Node given = childOf(project, "bounds");
+    YAML::Node build;
+
+    try
+    {
+        build = YAML::Load(buildJson);
+    }
+    catch (const YAML::Exception &)
+    {
+    }
+
+    const YAML::Node built = childOf(build, "outdoor_bounds");
+
+    for (const YAML::Node &bounds : {built, given})
+    {
+        if (bounds.IsDefined() && bounds.IsSequence() && bounds.size() == 4)
+        {
+            for (size_t index = 0; index < 4; ++index)
+            {
+                navigation.bounds[index] = bounds[index].as<int>(navigation.bounds[index]);
+            }
+
+            navigation.boundsGiven = true;
+        }
+    }
+
+    const YAML::Node neighbours = childOf(project, "neighbours");
+
+    for (size_t index = 0; neighbours.IsDefined() && neighbours.IsSequence() && index < neighbours.size(); ++index)
+    {
+        const YAML::Node neighbour = neighbours[index];
+        const std::string side = textOf(neighbour, "side", "");
+
+        if (textOf(neighbour, "kind", "") != "edge" || side.empty() || textOf(neighbour, "to", "").empty())
+        {
+            continue;
+        }
+
+        if (childOf(neighbour, "span").IsDefined())
+        {
+            warnings.push_back(projectId + ": neighbour " + textOf(neighbour, "id", "") + " leads from part of the "
+                + side + " edge (span): a content mod's map_navigation row leads from a whole edge, so it is not "
+                "packed");
+            continue;
+        }
+
+        PackedEdge edge;
+        edge.side = side;
+        edge.map = lowerCopy(textOf(neighbour, "to", ""));
+        edge.map += edge.map.find('.') == std::string::npos ? ".odm" : "";
+        edge.days = childOf(neighbour, "days").as<int>(0);
+        edge.heading = int(std::lround(childOf(neighbour, "direction").as<double>(0.0)));
+        edge.oneWay = textOf(neighbour, "one_way", "") == "true" || textOf(neighbour, "listed_only", "") == "true";
+        const YAML::Node arrival = childOf(neighbour, "arrival");
+
+        if (arrival.IsDefined() && arrival.IsSequence() && arrival.size() == 3)
+        {
+            edge.arrival = std::array<int, 3>{int(std::lround(arrival[0].as<double>(0.0))),
+                int(std::lround(arrival[1].as<double>(0.0))), int(std::lround(arrival[2].as<double>(0.0)))};
+        }
+        else if (arrival.IsDefined() || childOf(neighbour, "arrival_side").IsDefined())
+        {
+            warnings.push_back(projectId + ": neighbour " + textOf(neighbour, "id", "") + " arrives by an anchor or "
+                "a side, which a content mod's map_navigation row cannot say: the party arrives at " + edge.map
+                + "'s start (give `arrival: [x, y, z]` for a point)");
+        }
+
+        navigation.edges.push_back(edge);
+    }
+
+    return navigation;
+}
+
 // A content mod (mod.yml format 2, docs/NAMED_MODS.md "Content mods"): every project a new map. Its files go to
 // maps/ (the geometry, the files beside it the game reads, and its event script as maps/<stem>.lua), an outdoor map's
 // terrain material files to assets/terrain_materials/, its map_stats and bolster_maps rows to tables/maps.yml and
@@ -1019,6 +1141,8 @@ bool packContentMod(const ModPackRequest &request, ModPackResult &result, std::s
     YAML::Node records(YAML::NodeType::Sequence);
     const Game::ContentModTableDescriptor bolsterMaps = Game::bolsterMapsModTable();
     YAML::Node bolsterRecords(YAML::NodeType::Sequence);
+    // The new outdoor maps' squares and edges, for tables/map_navigation.yml.
+    std::vector<PackedNavigation> navigations;
     // What the pack writes, all of it found before anything is written: files copied (from, to) and texts made.
     std::vector<std::pair<std::filesystem::path, std::string>> copies;
     std::vector<std::pair<std::string, std::string>> skyThemes;
@@ -1107,6 +1231,17 @@ bool packContentMod(const ModPackRequest &request, ModPackResult &result, std::s
                     "openyamm-studio/calibration/outdoor_materials.py <project> --mount <folder>, then packed with "
                     "--mount <folder>): the game draws the map's ground without it");
             }
+
+            // Its minimap (the build's <stem>.png: drawn from the map, or the project's own picture) as one of the
+            // mod's icons, which are named for the mod (item 14): <mod>_<stem>.png, which the game looks for when
+            // the scene of a mod's new map names no other.
+            if (const std::filesystem::path minimap = worldStage / "icons_x2" / (stem + ".png");
+                std::filesystem::is_regular_file(minimap, error))
+            {
+                copies.emplace_back(minimap, "assets/icons_x2/" + request.id + "_" + stem + ".png");
+            }
+
+            navigations.push_back(packedNavigationOf(projectRoot, projectId, file, buildJson, result.warnings));
 
             // Its sky theme (atmosphere.yml sky_theme), the row the install writes into the engine's sky.yml.
             const std::string theme = lowerCopy(textOf(readYaml(projectRoot / "atmosphere.yml"), "sky_theme", ""));
@@ -1225,6 +1360,13 @@ bool packContentMod(const ModPackRequest &request, ModPackResult &result, std::s
                 tableAppend.clear();
             }
 
+            // The rows its edges wrote: a mod carries them as its map_navigation rows (below), whose edges lead
+            // between its own new maps; an edge to another map is named there.
+            if (std::string_view(pTable) == "outdoor_travels.txt" && outdoor)
+            {
+                continue;
+            }
+
             if (!tableOverride.empty() || !tableAppend.empty())
             {
                 result.warnings.push_back(projectId + ": its " + pTable + " rows are not packed: content mods "
@@ -1296,12 +1438,134 @@ bool packContentMod(const ModPackRequest &request, ModPackResult &result, std::s
         result.maps.push_back(packed);
     }
 
+    // The map_navigation rows (modder report item 1b): an edge leads only to another of the mod's own new outdoor
+    // maps (packed now, or declared by a kept mod.yml), and like the install's travel rows, an edge that is not one way
+    // gives the map it leads to the way back on the opposite side unless that side has an edge of its own.
+    std::set<std::string> ownOutdoorMaps;
+
+    for (const PackedMap &map : result.maps)
+    {
+        ownOutdoorMaps.insert(lowerCopy(map.file));
+    }
+
+    if (std::string keptText; readText(result.folder / "mod.yml", keptText))
+    {
+        std::string ignored;
+
+        if (const std::optional<Game::ContentModManifest> kept =
+                Game::parseContentModManifest(keptText, request.id, ignored))
+        {
+            for (const Game::ContentModMapEntry &entry : kept->maps)
+            {
+                if (entry.kind == Game::ContentModMapKindNew)
+                {
+                    ownOutdoorMaps.insert(lowerCopy(entry.file));
+                }
+            }
+        }
+    }
+
+    std::erase_if(ownOutdoorMaps, [](const std::string &file) { return !file.ends_with(".odm"); });
+
+    for (PackedNavigation &navigation : navigations)
+    {
+        std::erase_if(navigation.edges, [&](const PackedEdge &edge)
+        {
+            if (ownOutdoorMaps.contains(edge.map) && edge.map != navigation.file)
+            {
+                return false;
+            }
+
+            result.warnings.push_back(navigation.project + ": its " + edge.side + " edge to " + edge.map + " is not "
+                "packed: a content mod's map edges lead only to its own new outdoor maps (lead to a shipped map with "
+                "an entrance, a boat or a script's evt.MoveToMap)");
+            return true;
+        });
+    }
+
+    for (const PackedNavigation &navigation : std::vector<PackedNavigation>(navigations))
+    {
+        for (const PackedEdge &edge : navigation.edges)
+        {
+            const auto target = std::find_if(navigations.begin(), navigations.end(),
+                [&edge](const PackedNavigation &other) { return other.file == edge.map; });
+
+            if (edge.oneWay || target == navigations.end()
+                || std::any_of(target->edges.begin(), target->edges.end(),
+                    [&edge](const PackedEdge &back) { return back.side == oppositeSide(edge.side); }))
+            {
+                continue;
+            }
+
+            PackedEdge back;
+            back.side = oppositeSide(edge.side);
+            back.map = navigation.file;
+            back.days = edge.days;
+            target->edges.push_back(back);
+        }
+    }
+
+    YAML::Node navigationRecords(YAML::NodeType::Sequence);
+
+    for (const PackedNavigation &navigation : navigations)
+    {
+        if (!navigation.boundsGiven && navigation.edges.empty())
+        {
+            continue;
+        }
+
+        YAML::Node row(YAML::NodeType::Map);
+        row["map"] = navigation.file;
+        row["min_x"] = navigation.bounds[0];
+        row["max_x"] = navigation.bounds[1];
+        row["min_y"] = navigation.bounds[2];
+        row["max_y"] = navigation.bounds[3];
+
+        for (const char *pSide : {"north", "south", "east", "west"})
+        {
+            const auto edge = std::find_if(navigation.edges.begin(), navigation.edges.end(),
+                [pSide](const PackedEdge &candidate) { return candidate.side == pSide; });
+
+            if (edge == navigation.edges.end())
+            {
+                continue;
+            }
+
+            const std::string side = pSide;
+            row[side + "_map"] = edge->map;
+            row[side + "_days"] = edge->days;
+
+            if (edge->heading != 0)
+            {
+                row[side + "_heading"] = edge->heading;
+            }
+
+            if (edge->arrival)
+            {
+                row[side + "_x"] = (*edge->arrival)[0];
+                row[side + "_y"] = (*edge->arrival)[1];
+                row[side + "_z"] = (*edge->arrival)[2];
+            }
+        }
+
+        navigationRecords.push_back(row);
+    }
+
     // The texts it makes.
     std::vector<std::pair<std::string, std::string>> generated;
     YAML::Emitter rowsText;
     rowsText << records;
     generated.emplace_back("tables/maps.yml", "# The map_stats rows of the mod's new maps " + std::string(PackMark)
         + ".\n" + rowsText.c_str() + "\n");
+
+    if (navigationRecords.size() > 0)
+    {
+        YAML::Emitter navigationText;
+        navigationText << navigationRecords;
+        generated.emplace_back("tables/map_navigation.yml", "# The map_navigation rows of the mod's new outdoor maps: "
+            "the square the party walks and the edges to its other maps " + std::string(PackMark) + ".\n"
+            + navigationText.c_str() + "\n");
+    }
 
     if (bolsterRecords.size() > 0)
     {
@@ -1556,11 +1820,17 @@ bool packContentMod(const ModPackRequest &request, ModPackResult &result, std::s
         result.tables.push_back("bolster_maps");
     }
 
+    if (navigationRecords.size() > 0)
+    {
+        result.tables.push_back("map_navigation");
+    }
+
     std::string manifestText;
 
     if (readText(result.folder / "mod.yml", manifestText))
     {
-        return checkKeptManifest(manifestText, request.id, result, !skyThemes.empty(), bolsterRecords.size() > 0);
+        return checkKeptManifest(manifestText, request.id, result, !skyThemes.empty(), bolsterRecords.size() > 0,
+            navigationRecords.size() > 0);
     }
 
     YAML::Node manifest(YAML::NodeType::Map);
@@ -1597,6 +1867,14 @@ bool packContentMod(const ModPackRequest &request, ModPackResult &result, std::s
         bolster["table"] = "bolster_maps";
         bolster["append"] = "tables/bolster_maps.yml";
         manifest["tables"].push_back(bolster);
+    }
+
+    if (navigationRecords.size() > 0)
+    {
+        YAML::Node navigation(YAML::NodeType::Map);
+        navigation["table"] = "map_navigation";
+        navigation["append"] = "tables/map_navigation.yml";
+        manifest["tables"].push_back(navigation);
     }
 
     manifest["maps"] = maps;
@@ -2550,6 +2828,15 @@ std::vector<std::pair<std::string, std::string>> shippedMapFiles(const std::file
 bool composeModTables(const std::filesystem::path &assetRoot, const std::vector<Game::ContentModManifest> &mods,
     ComposedTables &composed, std::string &errorMessage)
 {
+    // Stage and pot also compose without running selection. A catalog walk alone skips unknown table names.
+    for (const Game::ContentModManifest &mod : mods)
+    {
+        if (const std::string problem = Game::contentModTableProblem(mod); !problem.empty())
+        {
+            composed.problems.push_back(mod.id + ": " + problem);
+        }
+    }
+
     const std::vector<std::pair<std::string, std::string>> mapFiles = shippedMapFiles(assetRoot);
 
     for (const std::string &table : Game::contentModTableNames())
@@ -2595,13 +2882,17 @@ bool composeModTables(const std::filesystem::path &assetRoot, const std::vector<
             }
         }
 
-        // A route table is a section of house_rules.txt: its title row ("Boats") up to the next title.
+        // A house_rules table (the routes, the shops' stock, guilds, training halls, Arcomage) is a section of
+        // house_rules.txt: its title row ("Boats", "Weapon shops Standart") up to the next title, as the game cuts it.
         size_t begin = 0;
         size_t end = pRows->size();
+        const auto houseRules = std::find_if(Game::ContentModHouseRuleSections.begin(),
+            Game::ContentModHouseRuleSections.end(),
+            [&table](const Game::ContentModHouseRuleSection &section) { return table == section.table; });
 
-        if (table.ends_with("_routes"))
+        if (houseRules != Game::ContentModHouseRuleSections.end())
         {
-            const std::string title = table == "boat_routes" ? "Boats" : "Stables";
+            const std::string title = houseRules->section;
             const auto isTitle = [](const Game::ContentModRow &row)
             {
                 return !row.empty() && !trimmedCopy(row[0]).empty()
@@ -2852,12 +3143,15 @@ std::vector<LuaToken> lexLua(const std::string &source)
         }
         else if (std::isdigit(character))
         {
+            const size_t begin = at;
+
             while (at < source.size() && (std::isalnum(static_cast<unsigned char>(source[at])) || source[at] == '.'))
             {
                 ++at;
             }
 
-            tokens.push_back({'0', {}, line});
+            // (Its text, so that a call's check tells an integer from a fraction.)
+            tokens.push_back({'0', source.substr(begin, at - begin), line});
         }
         else
         {
@@ -2966,18 +3260,32 @@ std::vector<std::string> luaCallsOutsideApi(const std::string &path, const std::
     const std::vector<LuaToken> tokens = lexLua(text);
     const Game::ModLuaApi &api = Game::modLuaApi();
 
+    // A table of the API: an entry's own name (DoorAction) or the start of one (evt, mod).
+    const auto apiTable = [&api](const std::string &name)
+    {
+        return api.find(name) != nullptr || std::any_of(api.entries.begin(), api.entries.end(),
+            [&name](const Game::ModLuaApiEntry &entry)
+            {
+                return entry.name.starts_with(name + ".");
+            });
+    };
+
     for (size_t index = 0; index + 1 < tokens.size(); ++index)
     {
         const LuaToken &token = tokens[index];
         const LuaToken &next = tokens[index + 1];
         // A call: the name, then `(`, a string or a table.
         const bool called = next.kind == 's' || (next.kind == 'p' && (next.text == "(" || next.text == "{"));
+        // A table read: the name, then `.`, `:` or `[` (`Season.Winter` reads a table the mod's environment lacks,
+        // which fails in play as a call outside the API does).
+        const bool indexed = next.kind == 'p' && (next.text == "." || next.text == ":" || next.text == "[");
         const bool member = index > 0 && tokens[index - 1].kind == 'p'
             && (tokens[index - 1].text == "." || tokens[index - 1].text == ":");
         const bool defined = index > 0 && tokens[index - 1].kind == 'n' && tokens[index - 1].text == "function";
 
-        if (token.kind != 'n' || !called || member || defined || isLuaKeyword(token.text)
-            || declared.contains(token.text) || api.find(token.text) != nullptr
+        if (token.kind != 'n' || !(called || indexed) || member || defined || isLuaKeyword(token.text)
+            || declared.contains(token.text) || token.text == "self" || (called && api.find(token.text) != nullptr)
+            || (indexed && apiTable(token.text))
             || std::find(api.library.begin(), api.library.end(), token.text) != api.library.end())
         {
             continue;
@@ -2987,6 +3295,235 @@ std::vector<std::string> luaCallsOutsideApi(const std::string &path, const std::
     }
 
     return calls;
+}
+
+// Split a call at its own commas, skipping those inside a handler or a nested expression.
+bool luaArguments(const std::vector<LuaToken> &tokens, size_t at, std::vector<std::vector<LuaToken>> &arguments)
+{
+    if (tokens[at].kind == 's')
+    {
+        arguments.push_back({tokens[at]});
+    }
+    else if (tokens[at].kind == 'p' && tokens[at].text == "{")
+    {
+        // f{...}: one table.
+        arguments.push_back({tokens[at], LuaToken{'p', "}", tokens[at].line}});
+    }
+    else if (tokens[at].kind == 'p' && tokens[at].text == "(")
+    {
+        int depth = 0;
+        bool closed = false;
+
+        for (size_t inner = at + 1; inner < tokens.size(); ++inner)
+        {
+            const LuaToken &part = tokens[inner];
+            const bool symbol = part.kind == 'p';
+
+            if (symbol && (part.text == "(" || part.text == "{" || part.text == "["))
+            {
+                ++depth;
+            }
+            else if (symbol && (part.text == ")" || part.text == "}" || part.text == "]"))
+            {
+                if (depth-- == 0)
+                {
+                    closed = true;
+                    break;
+                }
+            }
+            else if (part.kind == 'n' && part.text == "function")
+            {
+                // A function's body holds commas and calls of its own: up to its `end`.
+                int blocks = 1;
+
+                if (arguments.empty())
+                {
+                    arguments.emplace_back();
+                }
+
+                arguments.back().push_back(part);
+
+                for (++inner; inner < tokens.size() && blocks > 0; ++inner)
+                {
+                    const LuaToken &body = tokens[inner];
+                    const bool opens = body.kind == 'n' && (body.text == "function" || body.text == "do"
+                        || body.text == "then" || body.text == "repeat");
+                    const bool closes = body.kind == 'n' && (body.text == "end" || body.text == "until");
+                    // `while ... do`, `for ... do` open once (their `do`); `elseif ... then` opens nothing new.
+                    const bool elseIf = body.kind == 'n' && body.text == "elseif";
+                    blocks += opens ? 1 : 0;
+                    blocks -= closes ? 1 : 0;
+                    blocks -= elseIf ? 1 : 0;
+                    arguments.back().push_back(body);
+                }
+
+                --inner;
+                continue;
+            }
+            else if (symbol && part.text == "," && depth == 0)
+            {
+                arguments.emplace_back();
+                continue;
+            }
+
+            if (arguments.empty())
+            {
+                arguments.emplace_back();
+            }
+
+            arguments.back().push_back(part);
+        }
+
+        if (!closed)
+        {
+            return false;
+        }
+    }
+    else
+    {
+        return false;
+    }
+
+    return true;
+}
+
+// The calls of the mod Lua API's functions whose arguments fit none of the function's call forms (the L item of the
+// modder's report): their count, and the kind of each argument that is a literal (a number, a string, true or false,
+// nil, a table constructor, a function); any other expression fits every type. The game checks the same with the
+// same rule (Game::modLuaApiCallProblem) when the call runs; this finds it before. A call whose last argument may be
+// several values (another call, `...`) is left out. As "<path>:<line>: <the game's message>".
+std::vector<std::string> luaCallSignatureProblems(const std::string &path, const std::string &text,
+    const std::set<std::string> &declared)
+{
+    std::vector<std::string> problems;
+    const std::vector<LuaToken> tokens = lexLua(text);
+    const Game::ModLuaApi &api = Game::modLuaApi();
+    const auto isSymbol = [&tokens](size_t at, const char *pText)
+    {
+        return at < tokens.size() && tokens[at].kind == 'p' && tokens[at].text == pText;
+    };
+
+    for (size_t index = 0; index + 1 < tokens.size(); ++index)
+    {
+        const LuaToken &token = tokens[index];
+
+        if (token.kind != 'n' || isLuaKeyword(token.text))
+        {
+            continue;
+        }
+
+        // The name called: `Name` (not a field, not shadowed by the script's own), or `table.Name` of the API.
+        const bool member = index > 0 && (isSymbol(index - 1, ".") || isSymbol(index - 1, ":"));
+        const bool defined = index > 0 && tokens[index - 1].kind == 'n' && tokens[index - 1].text == "function";
+        std::string name = token.text;
+        size_t at = index + 1;
+
+        if (member || defined)
+        {
+            continue;
+        }
+
+        if (isSymbol(at, ".") && at + 1 < tokens.size() && tokens[at + 1].kind == 'n')
+        {
+            name += "." + tokens[at + 1].text;
+            at += 2;
+        }
+        else if (declared.contains(name))
+        {
+            continue;
+        }
+
+        const Game::ModLuaApiEntry *pEntry = api.find(name);
+
+        if (pEntry == nullptr || pEntry->signatures.empty() || at >= tokens.size())
+        {
+            continue;
+        }
+
+        std::vector<std::vector<LuaToken>> arguments;
+
+        if (!luaArguments(tokens, at, arguments))
+        {
+            continue;
+        }
+
+        // The last argument may be several values: a call or `...`.
+        if (!arguments.empty() && !arguments.back().empty())
+        {
+            const std::vector<LuaToken> &last = arguments.back();
+            const bool vararg = last.size() >= 3 && last[last.size() - 1].kind == 'p' && last[last.size() - 1].text == "."
+                && last[last.size() - 2].text == "." && last[last.size() - 3].text == ".";
+            const bool call = last.back().kind == 'p' && last.back().text == ")";
+
+            if (vararg || call)
+            {
+                continue;
+            }
+        }
+
+        std::vector<Game::ModLuaValueKind> kinds;
+
+        for (const std::vector<LuaToken> &argument : arguments)
+        {
+            Game::ModLuaValueKind kind = Game::ModLuaValueKind::Unknown;
+            const bool negative = argument.size() == 2 && argument[0].kind == 'p' && argument[0].text == "-";
+            const LuaToken *pOnly = argument.size() == 1 ? &argument[0] : negative ? &argument[1] : nullptr;
+
+            if (pOnly != nullptr && pOnly->kind == '0')
+            {
+                const std::string &number = pOnly->text;
+                const bool hex = number.size() > 1 && (number[1] == 'x' || number[1] == 'X');
+                const double value = std::strtod(number.c_str(), nullptr);
+                kind = hex || value == std::floor(value) ? Game::ModLuaValueKind::Integer
+                                                         : Game::ModLuaValueKind::Number;
+            }
+            else if (argument.size() == 1 && pOnly->kind == 's')
+            {
+                kind = Game::ModLuaValueKind::String;
+            }
+            else if (argument.size() == 1 && pOnly->kind == 'n' && (pOnly->text == "true" || pOnly->text == "false"))
+            {
+                kind = Game::ModLuaValueKind::Boolean;
+            }
+            else if (argument.size() == 1 && pOnly->kind == 'n' && pOnly->text == "nil")
+            {
+                kind = Game::ModLuaValueKind::Nil;
+            }
+            else if (!argument.empty() && argument.front().kind == 'n' && argument.front().text == "function"
+                && argument.back().kind == 'n' && argument.back().text == "end")
+            {
+                kind = Game::ModLuaValueKind::Function;
+            }
+            else if (argument.size() >= 2 && argument.front().kind == 'p' && argument.front().text == "{"
+                && argument.back().kind == 'p' && argument.back().text == "}")
+            {
+                // A table constructor as the whole argument (not `{...}[1]` or `{} .. x`).
+                int depth = 0;
+                bool whole = true;
+
+                for (size_t part = 0; part < argument.size(); ++part)
+                {
+                    const bool open = argument[part].kind == 'p'
+                        && (argument[part].text == "{" || argument[part].text == "(" || argument[part].text == "[");
+                    const bool close = argument[part].kind == 'p'
+                        && (argument[part].text == "}" || argument[part].text == ")" || argument[part].text == "]");
+                    depth += open ? 1 : close ? -1 : 0;
+                    whole = whole && (depth > 0 || part + 1 == argument.size());
+                }
+
+                kind = whole ? Game::ModLuaValueKind::Table : Game::ModLuaValueKind::Unknown;
+            }
+
+            kinds.push_back(kind);
+        }
+
+        if (const std::string problem = Game::modLuaApiCallProblem(*pEntry, kinds); !problem.empty())
+        {
+            problems.push_back(path + ":" + std::to_string(token.line) + ": " + problem);
+        }
+    }
+
+    return problems;
 }
 
 // The texts of `_ModText(owner, context, text)` and `tr(text)` calls whose arguments are string literals; a call with
@@ -3011,7 +3548,7 @@ void luaTexts(const std::string &file, const std::string &source, std::vector<Mo
             && (index < 3 || !(isPunctuation(index - 3, ".") || isPunctuation(index - 3, ":")));
         const std::string callName = qualified ? tokens[index - 2].text + "." + name.text : name.text;
         const Game::ModLuaApiEntry *pEntry = method && !qualified ? nullptr : Game::modLuaApi().find(callName);
-        const bool registers = !method && (name.text == "RegisterEvent" || name.text == "RegisterGlobalEvent");
+        const bool registers = !method && pEntry != nullptr && pEntry->eventArgument != 0;
         const bool shown = pEntry != nullptr && pEntry->textArgument != 0 && callName != "tr";
 
         if (name.kind != 'n' || index + 1 >= tokens.size()
@@ -3020,44 +3557,9 @@ void luaTexts(const std::string &file, const std::string &source, std::vector<Mo
             continue;
         }
 
-        // Its arguments: each a list of tokens up to a comma at the call's own depth.
         std::vector<std::vector<LuaToken>> arguments;
 
-        if (tokens[index + 1].kind == 's')
-        {
-            arguments.push_back({tokens[index + 1]});
-        }
-        else if (tokens[index + 1].kind == 'p' && tokens[index + 1].text == "(")
-        {
-            int depth = 0;
-            arguments.emplace_back();
-
-            for (size_t at = index + 2; at < tokens.size(); ++at)
-            {
-                const LuaToken &token = tokens[at];
-                const bool symbol = token.kind == 'p';
-
-                if (symbol && (token.text == "(" || token.text == "{" || token.text == "["))
-                {
-                    ++depth;
-                }
-                else if (symbol && (token.text == ")" || token.text == "}" || token.text == "]"))
-                {
-                    if (depth-- == 0)
-                    {
-                        break;
-                    }
-                }
-                else if (symbol && token.text == "," && depth == 0)
-                {
-                    arguments.emplace_back();
-                    continue;
-                }
-
-                arguments.back().push_back(token);
-            }
-        }
-        else
+        if (!luaArguments(tokens, index + 1, arguments))
         {
             continue;
         }
@@ -3072,9 +3574,16 @@ void luaTexts(const std::string &file, const std::string &source, std::vector<Mo
         // A text an API call shows, or an event's title and hint: only its literals (a tr() inside is read itself).
         if (registers || shown)
         {
-            for (const size_t at : registers ? std::vector<size_t>{1, 3}
-                                             : std::vector<size_t>{static_cast<size_t>(pEntry->textArgument - 1)})
+            const std::vector<Game::ModLuaApiParameter> &parameters = pEntry->signatures.front().parameters;
+
+            for (size_t at = 0; at < parameters.size(); ++at)
             {
+                if (at + 1 != pEntry->textArgument
+                    && !(registers && (parameters[at].name == "title" || parameters[at].name == "hint")))
+                {
+                    continue;
+                }
+
                 if (const LuaToken *pLiteral = literal(at); pLiteral != nullptr && !pLiteral->text.empty())
                 {
                     addModText(texts, std::string(), pLiteral->text, reference);
@@ -3562,6 +4071,79 @@ void checkModUnderMaw(const std::filesystem::path &assetRoot, const std::filesys
         mapFiles[uint32_t(std::strtoul(cellOf(row, 0).c_str(), nullptr, 10))] = lowerCopy(cellOf(row, 2));
     }
 
+    // Its `scripts:` (modder report item 13), as GameDataLoader::applyContentModMaw reads them: a script bound to a
+    // map leads from that map; a global one (an NPC's topic that sends the party to a new map) from the map of each
+    // house where an NPC that offers one of the mod's own topics (its idRanges npc_topics) stands.
+    {
+        std::optional<std::set<std::string>> topicMaps;
+        const auto mapsOfTopics = [&]() -> const std::set<std::string> &
+        {
+            if (topicMaps)
+            {
+                return *topicMaps;
+            }
+
+            topicMaps.emplace();
+            const Game::ContentModIdRange *pTopics = mod.findIdRange("npc_topics");
+            std::map<uint32_t, uint32_t> houseMaps;
+
+            for (const Game::ContentModRow &house :
+                engineTableRows(assetRoot, composed, "engine/data_tables/house_data.txt"))
+            {
+                houseMaps[uint32_t(std::strtoul(cellOf(house, 0).c_str(), nullptr, 10))] =
+                    uint32_t(std::strtoul(cellOf(house, 3).c_str(), nullptr, 10));
+            }
+
+            for (const Game::ContentModRow &npc : engineTableRows(assetRoot, composed, "engine/data_tables/npc.txt"))
+            {
+                const uint32_t house = uint32_t(std::strtoul(cellOf(npc, 6).c_str(), nullptr, 10));
+                bool offers = false;
+
+                for (size_t column = 10; column <= 15 && pTopics != nullptr; ++column)
+                {
+                    const uint32_t topic = uint32_t(std::strtoul(cellOf(npc, column).c_str(), nullptr, 10));
+                    offers = offers || (topic >= pTopics->begin && topic <= pTopics->end);
+                }
+
+                const auto houseMap = houseMaps.find(house);
+                const auto mapFile = houseMap != houseMaps.end() ? mapFiles.find(houseMap->second) : mapFiles.end();
+
+                if (offers && house != 0 && mapFile != mapFiles.end())
+                {
+                    topicMaps->insert(mapFile->second);
+                }
+            }
+
+            return *topicMaps;
+        };
+
+        for (size_t index = 0; index < mod.scripts.size(); ++index)
+        {
+            std::string script;
+
+            if (!readText(folder / mod.scripts[index], script))
+            {
+                continue;
+            }
+
+            const std::vector<std::string> moves = Game::contentModScriptMapMoves(script);
+            const std::string boundMap = index < mod.scriptMaps.size() ? mod.scriptMaps[index] : std::string();
+
+            if (moves.empty())
+            {
+                continue;
+            }
+
+            for (const std::string &from : boundMap.empty() ? mapsOfTopics() : std::set<std::string>{boundMap})
+            {
+                for (const std::string &to : moves)
+                {
+                    arrivals.push_back({from, to});
+                }
+            }
+        }
+    }
+
     for (const Game::ContentModRow &row :
         engineTableRows(assetRoot, composed, "engine/data_tables/transport_locations.txt"))
     {
@@ -3655,9 +4237,16 @@ void checkModUnderMaw(const std::filesystem::path &assetRoot, const std::filesys
 
             if (derived.from.empty())
             {
-                report.warnings.push_back("under MAW, " + map.file + " has no way in from a map MAW levels: it takes "
-                    "the band of the start map, " + derived.starterMap
-                    + " (give it a band in rulesets/maw/balance.yml)");
+                // The mod's own balance file (its maw_balance binding), never the ruleset's file in the game.
+                const Game::ContentModBinding *pBalance = mod.findBinding("maw_balance");
+                report.warnings.push_back("under MAW, " + map.file + " has no way in from a map MAW levels (a map "
+                    "addition's entrance, a boat or stable route, or a MoveToMap in the mod's Lua, its scripts' NPC "
+                    "topics included): it takes the band of the start map, " + derived.starterMap + ". Give it a band "
+                    + (pBalance != nullptr
+                        ? "under `maps:` in the mod's " + pBalance->path + " (its maw_balance binding)"
+                        : std::string("in a MAW balance file of the mod's own: add rulesets/maw/balance.yml with "
+                            "`maps: {") + map.file + ": {band: [low, mid, high]}}` and bind it in mod.yml with `- "
+                            "{kind: maw_balance, file: rulesets/maw/balance.yml}` (docs/modding/RULESETS_MAW.md)"));
             }
         }
     }
@@ -3672,6 +4261,8 @@ struct CookedTextureFields
     uint64_t codec = 0;
     uint64_t semantic = 0;
     uint64_t alphaCutoff = 0;
+    uint64_t width = 0;
+    uint64_t height = 0;
     uint64_t levels = 0;
     uint64_t sourceHash = 0;
 };
@@ -3687,7 +4278,15 @@ std::optional<CookedTextureFields> readCookedTextureFields(const std::filesystem
         return std::nullopt;
     }
 
-    return CookedTextureFields{fields[2], fields[3], fields[4], fields[7], fields[8]};
+    if (path.parent_path().filename() == "textures_x4" || path.parent_path().filename() == "textures_x2")
+    {
+        stream.seekg(0, std::ios::end);
+        if (!fields[11] || !stream || uint64_t(stream.tellg()) - sizeof(fields) != fields[11])
+        {
+            return std::nullopt;
+        }
+    }
+    return CookedTextureFields{fields[2], fields[3], fields[4], fields[5], fields[6], fields[7], fields[8]};
 }
 
 // Codec ids (engine/render/TextureBlockCodec.h) of each profile: desktop BC7, BC4, BC5, BC1; Android ETC2 RGBA, EAC
@@ -3788,7 +4387,7 @@ std::map<std::string, std::vector<std::filesystem::path>> portraitFaceSets(const
 // assets/ without its Android counterpart in cooked/android/assets/ or the other way round (a half cook: Android
 // samples no BC texture, desktop no ETC2 or ASTC one), a pair cooked from different sources or for different uses, a
 // texture in the other profile's place, a cooked GLB's missing texture, a face atlas without its manifest or older
-// than its frames (stale). Noted, never refused (PNG is accepted everywhere): a GLB with PNG textures and a portrait
+// than its frames (stale). Noted, never refused: a GLB with PNG textures and a portrait
 // set without its atlas, with what they cost. Nothing is noted for single icons, paperdoll layers, terrain images or
 // listing pictures, which the game's own packs keep as PNG too.
 void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
@@ -3831,11 +4430,14 @@ void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
         }
     }
 
+    std::set<std::string> mobileKeys;
     for (const auto &[key, path] : desktopFiles)
     {
-        const auto counterpart = androidFields.find(key);
+        const std::string mobileKey = Engine::modMobileTexturePath(key);
+        mobileKeys.insert(mobileKey);
+        const auto counterpart = androidFields.find(mobileKey);
 
-        if (!androidFiles.contains(key))
+        if (!androidFiles.contains(mobileKey))
         {
             report.problems.push_back("assets/" + key + ": no Android counterpart in " + overlay
                 + " (a half cook: Android samples no desktop BC texture; cook both profiles: " + cookCommand + ")");
@@ -3844,6 +4446,17 @@ void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
         {
             const CookedTextureFields &first = desktopFields[key];
             const CookedTextureFields &second = counterpart->second;
+
+            if (key.starts_with("textures_x4/") && (first.codec != 1 || second.codec != 9 || first.semantic != 1
+                || first.width < 8 || first.height < 8 || first.width > 8192 || first.height > 8192
+                || !std::has_single_bit(first.width) || !std::has_single_bit(first.height)
+                || first.width / 2 != second.width || first.height / 2 != second.height
+                || first.levels != uint64_t(std::bit_width(std::max(first.width, first.height)))
+                || first.levels - 1 != second.levels))
+            {
+                report.problems.push_back("assets/" + key + ": expected x4 BC7 and half-size x2 ASTC with full "
+                    "mip chains (cook again: " + cookCommand + ")");
+            }
 
             if (first.sourceHash != second.sourceHash || first.semantic != second.semantic
                 || first.alphaCutoff != second.alphaCutoff || (first.levels > 1) != (second.levels > 1))
@@ -3856,7 +4469,7 @@ void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
 
     for (const auto &[key, path] : androidFiles)
     {
-        if (!desktopFiles.contains(key))
+        if (!mobileKeys.contains(key))
         {
             report.problems.push_back(overlay + key + ": no desktop counterpart in assets/ (a half cook; cook both "
                 "profiles: " + cookCommand + ")");
@@ -3986,10 +4599,7 @@ void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
         }
     }
 
-    // Loading pictures: a PNG beside its cooked page is the page's source, and `oymap mod zip` and the gameplay
-    // fingerprint leave it out (Game::contentModCookedLoadingPicturesLeftOut), so the page must be cooked from the
-    // PNG as it is now (tools/cook_mod.py records the source's hash in the page). A page without its PNG is taken as
-    // it is.
+    // A PNG omitted from the ZIP and save fingerprint must match its cook. Releases have no source PNG.
     {
         std::map<std::string, std::string> files;
 
@@ -4009,6 +4619,21 @@ void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
         for (const auto &[key, file] : files)
         {
             paths.push_back(file);
+            if ((!key.ends_with(".png") && !key.ends_with(".oytex"))
+                || (!key.starts_with("assets/bitmaps/") && !key.starts_with("assets/textures/")
+                    && !key.starts_with("assets/textures_x1/") && !key.starts_with("assets/textures_x2/")
+                    && !key.starts_with("assets/textures_x4/")))
+            {
+                continue;
+            }
+            if (!Game::isContentModSurface(key) || key != file)
+            {
+                report.problems.push_back(file + ": put lower-case PNG masters directly in assets/textures_x4/");
+            }
+            else if (key.ends_with(".png") && !files.contains(key.substr(0, key.size() - 4) + ".oytex"))
+            {
+                report.problems.push_back(file + ": missing surface cook (run " + cookCommand + ")");
+            }
         }
 
         const auto readFolderText = [&folder](const std::string &file)
@@ -4018,7 +4643,7 @@ void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
         };
 
         for (const std::string &key :
-            Game::contentModCookedLoadingPicturesLeftOut(readFolderText("mod.yml"), paths, readFolderText))
+            Game::contentModCookedSourcesLeftOut(readFolderText("mod.yml"), paths, readFolderText))
         {
             const auto file = files.find(key);
             std::string bytes;
@@ -4029,10 +4654,11 @@ void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
             }
 
             const std::string combined = Engine::sha256Hex(bytes.data(), bytes.size());
-            const uint64_t source = std::stoull(Engine::sha256Hex(combined.data(), combined.size()).substr(0, 16),
-                nullptr, 16);
-            // "assets/icons_x2/<picture>.png": the page is icons_x2/<picture>.oytex below assets/.
-            const std::string page = key.substr(key.find('/') + 1, key.size() - key.find('/') - 5) + ".oytex";
+            // Surface jobs hash the PNG directly. UI jobs hash a list of frame digests, even for one page.
+            const std::string hash = key.starts_with("assets/textures_x4/") ? combined
+                : Engine::sha256Hex(combined.data(), combined.size());
+            const uint64_t source = std::stoull(hash.substr(0, 16), nullptr, 16);
+            const std::string page = key.substr(7, key.size() - 11) + ".oytex";
             const auto header = desktopFields.find(page);
 
             if (header != desktopFields.end() && header->second.sourceHash != source)
@@ -4062,7 +4688,7 @@ void checkModCook(const std::filesystem::path &folder, ModCheckReport &report)
 // music_track that names a mod's track, a picture's map and icon, an ambient sound's name.
 void checkModMedia(const ModCheckRequest &request, const std::filesystem::path &folder,
     const Game::ContentModManifest &mod, const std::vector<Game::ContentModManifest> &selected,
-    ComposedTables &composed, ModCheckReport &report)
+    const Game::ContentModSelectionContext &context, ComposedTables &composed, ModCheckReport &report)
 {
     std::error_code error;
     const auto exists = [&error](const std::filesystem::path &path)
@@ -4095,6 +4721,25 @@ void checkModMedia(const ModCheckRequest &request, const std::filesystem::path &
             [&id](const Game::ContentModManifest &candidate) { return candidate.id == id; });
         return found != selected.end() ? &*found : nullptr;
     };
+
+    const auto gameHasId = [&](const std::string &domain, uint32_t id)
+    {
+        return std::any_of(context.reservations.begin(), context.reservations.end(),
+            [&](const Game::ContentIdReservation &range)
+            { return range.domain == domain && range.begin <= id && id <= range.end; });
+    };
+    const auto shipped = shippedMapFiles(request.assetRoot);
+    const auto links = Game::contentModLinkProblems(selected, gameHasId,
+        [&](const std::string &file)
+        {
+            return std::any_of(shipped.begin(), shipped.end(), [&](const auto &map) { return map.second == file; });
+        },
+        [&](const std::string &stem)
+        {
+            return gameHas("videos/Houses/" + stem + ".ogv") || gameHas("videos/legacy/" + stem + ".ogv")
+                || gameHas("videos/Transitions/" + stem + ".ogv");
+        });
+    report.problems.insert(report.problems.end(), links.begin(), links.end());
 
     // Its tracks.
     std::map<uint32_t, std::string> trackOwners;
@@ -4198,6 +4843,265 @@ void checkModMedia(const ModCheckRequest &request, const std::filesystem::path &
         }
     }
 
+    // The game's icon lookup is case insensitive, checks both tiers and prefers shipped files.
+    std::map<std::string, std::string> iconOwners;
+    Game::ContentModSurfaces surfaces;
+    std::set<std::string> availableSurfaces;
+    const auto shippedSurface = [&](const std::string &stem)
+    {
+        for (const char *pTier : Game::ContentModSurfaceFolders)
+        {
+            const std::string base = std::string(pTier).substr(7) + "/" + stem;
+            if (gameHas(base + ".png") || gameHas(base + ".oytex") || gameHas(base + ".bmp")
+                || gameHas(base + ".pcx"))
+            {
+                return true;
+            }
+        }
+        return false;
+    };
+    std::set<std::string> pngIcons;
+    for (const Game::ContentModManifest &owner : selected)
+    {
+        const std::filesystem::path root = owner.id == mod.id ? folder : request.modsRoot / owner.id;
+        {
+            for (std::filesystem::directory_iterator entry(root / "assets/textures_x4", error), end;
+                 !error && entry != end;
+                 entry.increment(error))
+            {
+                const std::string file = entry->path().lexically_relative(root).generic_string();
+                const std::string key = Game::contentModPathKey(file);
+                if (!entry->is_regular_file() || !Game::isContentModSurface(key))
+                {
+                    continue;
+                }
+                std::array<uint8_t, Engine::CookedTextureHeaderBytes> header;
+                std::ifstream input(entry->path(), std::ios::binary);
+                input.read(reinterpret_cast<char *>(header.data()), header.size());
+                const std::string problem = surfaces.add(owner.id, key,
+                    std::span(header).first(size_t(input.gcount())));
+                const std::string stem = lowerCopy(entry->path().stem().string());
+                if (!problem.empty())
+                {
+                    report.problems.push_back(owner.id + " " + file + ": " + problem);
+                }
+                else if (shippedSurface(stem))
+                {
+                    report.problems.push_back(file + ": the game already has a surface named " + stem);
+                }
+                else if (mod.reaches(owner.id))
+                {
+                    availableSurfaces.insert(stem);
+                }
+            }
+            error.clear();
+        }
+        for (const char *pFolder : {"assets/icons", "assets/icons_x2"})
+        {
+            for (std::filesystem::directory_iterator entry(root / pFolder, error), end; !error && entry != end;
+                 entry.increment(error))
+            {
+                const std::filesystem::path &path = entry->path();
+                const std::string extension = lowerCopy(path.extension().string());
+                if (!entry->is_regular_file() || (extension != ".png" && extension != ".oytex"))
+                {
+                    continue;
+                }
+
+                const std::string stem = lowerCopy(path.stem().string());
+                const auto [known, added] = iconOwners.emplace(stem, owner.id);
+                if (extension == ".png")
+                {
+                    pngIcons.insert(stem);
+                }
+                if (owner.id != mod.id)
+                {
+                    continue;
+                }
+
+                const std::string file = path.lexically_relative(folder).generic_string();
+                const bool atlas = stem.starts_with("faces_" + mod.id + "_") && extension == ".oytex";
+                const std::string problem = Game::contentModIconNameProblem(mod, stem);
+                if (!atlas && !problem.empty())
+                {
+                    report.problems.push_back(file + ": " + problem);
+                }
+                else if (!added && known->second != mod.id)
+                {
+                    report.problems.push_back(file + ": mod " + known->second + " already has an icon named " + stem);
+                }
+                else if (gameHas("icons_x2/" + stem + ".png") || gameHas("icons/" + stem + ".png")
+                    || gameHas("icons_x2/" + stem + ".oytex") || gameHas("icons/" + stem + ".oytex"))
+                {
+                    report.problems.push_back(file + ": the game has an icon named " + stem
+                        + ": a mod adds icons, it never replaces one");
+                }
+                else if (extension == ".png")
+                {
+                    std::array<uint8_t, 33> header;
+                    std::ifstream input(path, std::ios::binary);
+                    if (!input.read(reinterpret_cast<char *>(header.data()), header.size())
+                        || header[0] != 0x89 || !Engine::readImageDimensions(header))
+                    {
+                        report.problems.push_back(file + ": invalid PNG header");
+                    }
+                }
+            }
+            error.clear();
+        }
+    }
+
+    // Check the packed faces too. A texture can disappear between building a project and zipping it.
+    // Only private names are in scope here. Liquids and animation names need no file of their own.
+    for (const Game::ContentModMapEntry &map : mod.maps)
+    {
+        if (map.kind != Game::ContentModMapKindNew)
+        {
+            continue;
+        }
+        std::vector<uint8_t> bytes;
+        std::string readError;
+        if (!readFileBytes(folder / Game::contentModMapFilePath(map.file), bytes, readError))
+        {
+            continue;
+        }
+        std::set<std::string> names;
+        if (lowerCopy(map.file).ends_with(".blv"))
+        {
+            if (const auto indoor = Game::IndoorMapDataLoader().loadFromBytes(bytes))
+            {
+                for (const Game::IndoorFace &face : indoor->faces)
+                {
+                    names.insert(lowerCopy(face.textureName));
+                }
+            }
+        }
+        else if (const auto outdoor = Game::OutdoorMapDataLoader().loadFromBytes(bytes))
+        {
+            for (const Game::OutdoorBModel &model : outdoor->bmodels)
+            {
+                for (const Game::OutdoorBModelFace &face : model.faces)
+                {
+                    names.insert(lowerCopy(face.textureName));
+                }
+            }
+        }
+        for (const std::string &name : names)
+        {
+            if ((name.starts_with(mod.id + "_") || name.starts_with(mod.id.substr(0, 4) + "_"))
+                && !availableSurfaces.contains(name) && !shippedSurface(name))
+            {
+                report.problems.push_back("maps/" + map.file + ": missing face texture " + name
+                    + " in assets/textures_x4/");
+            }
+        }
+    }
+
+    const auto iconOwner = [&](const std::string &name, bool allowCooked) -> std::optional<std::string>
+    {
+        if (name.find_first_of("/\\") != std::string::npos)
+        {
+            return std::nullopt;
+        }
+        const auto found = iconOwners.find(name);
+        if (found != iconOwners.end() && (allowCooked || pngIcons.contains(name)))
+        {
+            return found->second;
+        }
+        if (gameHas("icons_x2/" + name + ".png") || gameHas("icons/" + name + ".png"))
+        {
+            return std::string();
+        }
+        return std::nullopt;
+    };
+
+    if (const auto houses = composed.provenance.find("houses"); houses != composed.provenance.end())
+    {
+        std::set<std::pair<std::string, uint32_t>> rules;
+        std::string section;
+        for (const Game::ContentModRow &row :
+            engineTableRows(request.assetRoot, composed, "engine/data_tables/house_rules.txt"))
+        {
+            const std::string first = cellOf(row, 0);
+            if (first.find_first_not_of("0123456789") != std::string::npos)
+            {
+                section = first;
+            }
+            else if (!first.empty())
+            {
+                rules.emplace(section, std::strtoul(first.c_str(), nullptr, 10));
+            }
+        }
+
+        const auto hasRule = [&rules](const std::string &name, uint32_t id) { return rules.contains({name, id}); };
+        const auto writers = houses->second.writersOf({"type", "type_index", "map", "price_multiplier"});
+        const Game::ContentModTableDescriptor &descriptor = *Game::findContentModTable("houses");
+        for (const Game::ContentModRow &row : composed.files.at(descriptor.sourcePath))
+        {
+            const auto id = descriptor.identify(row);
+            const auto writer = id ? writers.find(id->key) : writers.end();
+            if (writer != writers.end() && writer->second.mod == mod.id)
+            {
+                const auto number = [&row](size_t column)
+                {
+                    return uint32_t(std::strtoul(cellOf(row, column).c_str(), nullptr, 10));
+                };
+                Game::checkContentModHouseRules(writer->second, number(0), cellOf(row, 2), number(1), number(3),
+                    std::strtof(cellOf(row, 12).c_str(), nullptr), hasRule, report.problems);
+            }
+        }
+    }
+
+    // An item patch can change a shipped item's picture. A house still belongs to the mod that added the house.
+    for (const std::string table : {"items", "houses"})
+    {
+        if (!composed.provenance.contains(table))
+        {
+            continue;
+        }
+        const Game::ContentModTableDescriptor &descriptor = *Game::findContentModTable(table);
+        const size_t column = descriptor.findField("picture")->column;
+        const auto writers = composed.provenance.at(table).writersOf({"picture"});
+        for (const Game::ContentModRow &row : composed.files.at(descriptor.sourcePath))
+        {
+            const std::optional<Game::ContentModRowIdentity> id = descriptor.identify(row);
+            const auto writer = id ? writers.find(id->key) : writers.end();
+            if (writer == writers.end() || writer->second.mod != mod.id)
+            {
+                continue;
+            }
+
+            std::string picture = cellOf(row, column);
+            const std::string where = writer->second.text() + ": " + id->key + ": ";
+            if (table == "houses")
+            {
+                if (!picture.empty())
+                {
+                    const std::string problem = Game::contentModPictureProblem(mod.id, picture,
+                        iconOwner(picture, true));
+                    if (!problem.empty())
+                    {
+                        report.problems.push_back(where + problem);
+                    }
+                }
+                continue;
+            }
+
+            picture = lowerCopy(picture);
+            if (picture.ends_with(".png") || picture.ends_with(".bmp") || picture.ends_with(".pcx"))
+            {
+                picture.resize(picture.size() - 4);
+            }
+            const std::optional<std::string> owner = iconOwner(picture, false);
+            if (!owner || !mod.reaches(*owner))
+            {
+                report.problems.push_back(where + "picture " + picture
+                    + " needs a PNG icon of the game, this mod or a required mod (assets/icons_x2/"
+                    + picture + ".png)");
+            }
+        }
+    }
+
     // Its loading pictures: each for one of its own new maps, an icon of its own, at most so many per map.
     if (composed.own.contains("loading_pictures") && composed.provenance.contains("loading_pictures"))
     {
@@ -4214,20 +5118,8 @@ void checkModMedia(const ModCheckRequest &request, const std::filesystem::path &
             const std::string where = picture.where + ": loading_pictures " + picture.map + ": ";
             const bool ownMap = std::any_of(mod.maps.begin(), mod.maps.end(), [&picture](const auto &map)
                 { return map.kind == Game::ContentModMapKindNew && lowerCopy(map.file) == picture.map; });
-            std::optional<std::string> iconOwner;
-
-            if (gameHas("icons_x2/" + picture.picture + ".png") || gameHas("icons/" + picture.picture + ".png"))
-            {
-                iconOwner = std::string();
-            }
-            else if (exists(folder / "assets" / "icons_x2" / (picture.picture + ".png"))
-                || exists(folder / "assets" / "icons_x2" / (picture.picture + ".oytex"))
-                || exists(folder / "assets" / "icons" / (picture.picture + ".png")))
-            {
-                iconOwner = mod.id;
-            }
-
-            const std::string problem = Game::contentModPictureProblem(mod.id, picture.picture, iconOwner);
+            const std::string problem = Game::contentModPictureProblem(mod.id, picture.picture,
+                iconOwner(picture.picture, true));
 
             if (!ownMap)
             {
@@ -4315,6 +5207,38 @@ void checkModMedia(const ModCheckRequest &request, const std::filesystem::path &
             }
         }
     }
+
+    // Its new outdoor maps' minimaps (modder report items 9 and 14), as the game finds them: the scene's
+    // minimap_texture, which must be an icon of the mod's own, else <mod>_<stem>. Without one the HUD's disc stays dark.
+    for (const Game::ContentModMapEntry &map : mod.maps)
+    {
+        const std::string file = lowerCopy(map.file);
+
+        if (map.kind != Game::ContentModMapKindNew || !file.ends_with(".odm"))
+        {
+            continue;
+        }
+
+        const std::string stem = file.substr(0, file.rfind('.'));
+        const std::string named =
+            textOf(readYaml(folder / Game::contentModMapFilePath(stem + ".scene.yml")), "minimap_texture", "");
+
+        if (const std::string problem = Game::contentModMinimapProblem(mod, named); !problem.empty())
+        {
+            report.problems.push_back("maps/" + stem + ".scene.yml: " + problem);
+            continue;
+        }
+
+        const std::string picture = named.empty() ? Game::contentModMinimapName(mod.id, file) : lowerCopy(named);
+
+        if (iconOwner(picture, true) != mod.id)
+        {
+            report.warnings.push_back("maps/" + file + ": no minimap picture icons_x2/" + picture + ".png in the mod "
+                "(assets/icons_x2/), so the HUD's map disc stays dark there. `oymap mod pack` packs the "
+                "one its build draws (or the project's own: project.yml `minimap`); docs/modding/MAPS.md, "
+                "\"Minimap\"");
+        }
+    }
 }
 }
 
@@ -4380,7 +5304,26 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
             || std::any_of(declared.begin(), declared.end(),
                 [&key](const std::string &path) { return Game::contentModPathKey(path) == key; });
 
-        if (entry->is_regular_file() && !served)
+        if (!entry->is_regular_file())
+        {
+            continue;
+        }
+
+        const bool image = key.ends_with(".png") || key.ends_with(".oytex");
+        const bool iconFolder = key.starts_with("assets/icons/") || key.starts_with("assets/icons_x2/");
+        if (image && (key.starts_with("assets/icons_x4/")
+            || (iconFolder && std::count(key.begin(), key.end(), '/') > 2)))
+        {
+            report.warnings.push_back(file + ": the icon lookup reads files directly in assets/icons_x2/ "
+                "or assets/icons/.");
+        }
+        else if (key.starts_with("assets/data_tables/")
+            && std::find(declared.begin(), declared.end(), file) == declared.end())
+        {
+            report.warnings.push_back(file + ": format 2 only composes tables declared in mod.yml. "
+                "See oymap mod tables.");
+        }
+        else if (!served)
         {
             report.warnings.push_back(file + " is not declared in mod.yml: the game does not serve it");
         }
@@ -4392,8 +5335,7 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
     }
 
     // What the installer and the selection refuse.
-    for (const std::string &problem : {Game::contentModFolderFileProblem(folder), Game::contentModApiProblem(mod),
-             Game::contentModTableProblem(mod)})
+    for (const std::string &problem : {Game::contentModFolderFileProblem(folder), Game::contentModApiProblem(mod)})
     {
         if (!problem.empty())
         {
@@ -4479,6 +5421,12 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
             for (const std::string &call : outside)
             {
                 report.problems.push_back(call + " is not in the mod Lua API (oymap event-functions --mod)");
+            }
+
+            // Calls whose arguments fit none of the function's forms: the game raises the same error when they run.
+            for (const std::string &problem : luaCallSignatureProblems(script, chunk.text, declared))
+            {
+                report.problems.push_back(problem);
             }
         }
     }
@@ -4685,7 +5633,15 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
         return false;
     }
 
-    report.problems.insert(report.problems.end(), composed.problems.begin(), composed.problems.end());
+    for (const std::string &problem : composed.problems)
+    {
+        const std::string prefix = mod.id + ": ";
+        const std::string message = problem.starts_with(prefix) ? problem.substr(prefix.size()) : problem;
+        if (std::find(report.problems.begin(), report.problems.end(), message) == report.problems.end())
+        {
+            report.problems.push_back(message);
+        }
+    }
 
     for (const Game::ContentModTableEntry &entry : mod.tables)
     {
@@ -4795,7 +5751,7 @@ bool checkContentMod(const ModCheckRequest &request, ModCheckReport &report, std
 
     // Its music, loading pictures and the sounds its map additions place, as the game checks them
     // (Game::bindContentModMedia's rules in ContentModMedia.h).
-    checkModMedia(request, folder, mod, selected, composed, report);
+    checkModMedia(request, folder, mod, selected, context, composed, report);
 
     // Decorations solid by their model's collision mesh (`collision: mesh`, outdoor maps): the cooked model carries
     // one within the caps (OutdoorDecorationMeshCollision.h). Polygons per decoration name, for the per-map cap.
@@ -5633,7 +6589,7 @@ bool contentModPot(const std::filesystem::path &modFolder, const std::filesystem
 
 // The bands for mods' numbers sit above every block the game's worlds, rulesets and layers keep today (2026-12-20)
 // and inside what each lookup can hold (Game::contentIdLimits).
-const std::array<ModIdBand, 16> ModIdBands = {{
+const std::array<ModIdBand, 23> ModIdBands = {{
     {"maps", 20000, 32699, 10, 1, 0},
     {"qbits", 200000, 999999, 100, 1, 0},
     {"npcs", 20000, 32699, 50, 1, 0},
@@ -5650,6 +6606,13 @@ const std::array<ModIdBand, 16> ModIdBands = {{
     {"roster", 1000, 9999, 10, 1, 0},
     {"characters", 10000, 29999, 10, 1, 0},
     {"player_bits", 20000, 65535, 20, 1, 0},
+    {"awards", 20000, 59999, 20, 1, 0},
+    {"autonotes", 20000, 59999, 20, 1, 0},
+    {"npc_greetings", 20000, 59999, 20, 1, 0},
+    {"transitions", 20000, 59999, 20, 1, 0},
+    {"house_movies", 20000, 59999, 10, 1, 0},
+    {"objects", 20000, 32699, 10, 1, 0},
+    {"voices", 200, 999, 2, 1, 0},
 }};
 
 namespace
@@ -5730,6 +6693,10 @@ user data folder, so that `mods/@ID@/mod.yml` exists. Switch it on in the game's
 The layout is the one in OpenYAMM's modding guide (`docs/modding/README.md`), with the OpenYAMM repository
 checked out beside this one: `bash pack.sh` builds the Map Studio projects under `studio/` into `mods/@ID@/`, and
 `oymap mod zip mods/@ID@ --out dist` makes the release ZIP.
+
+For dungeon and outdoor building faces, add one x4 PNG per texture to `mods/@ID@/assets/textures_x4/`.
+Use the filename without `.png` in Studio. See `docs/modding/TEXTURES_AND_PROPS.md` for naming and sizes.
+Run `bash pack.sh` after edits. It cooks both desktop and mobile textures. The ZIP omits the master.
 )";
 
 constexpr const char *ScaffoldIgnore = R"(/output/
@@ -5799,7 +6766,7 @@ constexpr const char *ScaffoldPack = R"SH(#!/usr/bin/env bash
 #
 # OPENYAMM=<core checkout> says where the core is (default: @CORE@, from this folder when relative). Needs Map Studio
 # built there (openyamm-studio/build.sh), python3 with PyYAML, NumPy and Pillow (and SciPy for an outdoor project) and,
-# once the mod has models or portraits to cook, the core's texture cooker (cmake --build build --target
+# once the mod has art to cook, the core's texture cooker (cmake --build build --target
 # openyamm_model_texture_cook).
 set -euo pipefail
 
@@ -5823,8 +6790,8 @@ if [[ ! -x "$oy" ]]; then
     exit 1
 fi
 
-# The mod's art cooked for desktop and Android (tools/cook_mod.py, TEXTURES_AND_PROPS.md "Cooking"): the textures of
-# the models tools/install_model.py --mod installed and its portrait face sets. What is cooked already is skipped.
+# Add only PNG masters for dungeon and building faces in assets/textures_x4/. The cooker makes both
+# desktop and mobile textures, including installed models, portrait sets and loading pictures.
 python3 "$core/tools/cook_mod.py" "$mod"
 
 if (( ${#projects[@]} == 0 )); then
@@ -5966,6 +6933,11 @@ fi
 stage="$(mktemp -d "$out/bake-$project.XXXXXX")"
 ln -s "$core/assets_source" "$stage/assets_source"
 cp -al "$core/assets_dev" "$stage/assets"
+# The game reads the desktop cook for scene export. Blender reads the x4 PNG for lighting.
+faces="$here/mods/@ID@/assets/textures_x4"
+if [[ -d "$faces" ]]; then
+    cp -al "$faces" "$stage/assets/engine/"
+fi
 "$oy" install "$studio" --build "$build" --root "$stage/assets"
 
 ${heavy[@]+"${heavy[@]}"} "$blender" --background --factory-startup --python-exit-code 1 \
@@ -6624,13 +7596,19 @@ bool zipMod(const std::filesystem::path &modFolder, const std::filesystem::path 
     result.id = manifest->id;
     result.version = manifest->versionText;
 
+    if (const std::string problem = Game::contentModTableProblem(*manifest); !problem.empty())
+    {
+        errorMessage = problem;
+        return false;
+    }
+
     if (const std::string problem = listingProblem(folder, result.warnings); !problem.empty())
     {
         errorMessage = problem;
         return false;
     }
 
-    // A half or stale cook is refused here as by `oymap mod check`; uncooked art is shipped as it is.
+    // Apply the same cook checks as `oymap mod check` before dropping source images.
     ModCheckReport cook;
     checkModCook(folder, cook);
 
@@ -6659,20 +7637,20 @@ bool zipMod(const std::filesystem::path &modFolder, const std::filesystem::path 
         return false;
     }
 
-    // A face atlas's frames after the first are drawn from the atlas: the first stays for menus and pictures. A loading
-    // picture's PNG is drawn from its cooked page. The gameplay fingerprint leaves out the same files.
+    // Keep portrait frame 01 for menus. Omit the remaining atlas frames and the source PNGs of cooked
+    // loading pictures and map faces. The gameplay fingerprint leaves out the same files.
     const auto readFolderText = [&folder](const std::string &file)
     {
         std::string text;
         return readText(folder / file, text) ? text : std::string();
     };
     const std::set<std::string> atlasFrames = Game::contentModFaceAtlasFramesLeftOut(paths, readFolderText);
-    const std::set<std::string> pageSources =
-        Game::contentModCookedLoadingPicturesLeftOut(readFolderText("mod.yml"), paths, readFolderText);
-    std::erase_if(paths, [&atlasFrames, &pageSources](const std::string &path)
+    const std::set<std::string> cookedSources =
+        Game::contentModCookedSourcesLeftOut(readFolderText("mod.yml"), paths, readFolderText);
+    std::erase_if(paths, [&atlasFrames, &cookedSources](const std::string &path)
         {
             const std::string key = Game::contentModPathKey(path);
-            return atlasFrames.contains(key) || pageSources.contains(key);
+            return atlasFrames.contains(key) || cookedSources.contains(key);
         });
     std::sort(paths.begin(), paths.end());
     std::vector<ZipEntry> entries;
@@ -6724,5 +7702,22 @@ bool zipMod(const std::filesystem::path &modFolder, const std::filesystem::path 
     result.bytes = archive.size();
     result.sha256 = Engine::sha256Hex(archive.data(), archive.size());
     return true;
+}
+
+std::vector<std::string> modScriptOutsideApi(const std::string &path, const std::string &text)
+{
+    std::set<std::string> declared;
+    luaDeclaredNames(text, declared);
+    std::vector<std::string> outside = Game::modLuaUnknownEvtCalls(path, text);
+    const std::vector<std::string> bare = luaCallsOutsideApi(path, text, declared);
+    outside.insert(outside.end(), bare.begin(), bare.end());
+    return outside;
+}
+
+std::vector<std::string> modScriptCallProblems(const std::string &path, const std::string &text)
+{
+    std::set<std::string> declared;
+    luaDeclaredNames(text, declared);
+    return luaCallSignatureProblems(path, text, declared);
 }
 }

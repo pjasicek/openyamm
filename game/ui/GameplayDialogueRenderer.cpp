@@ -2336,7 +2336,18 @@ void GameplayDialogueRenderer::renderDialogueVideoArea(
     float quadWidth,
     float quadHeight)
 {
-    if (!view.renderHouseVideoFrame(x, y, quadWidth, quadHeight))
+    const bool videoFrame = view.renderHouseVideoFrame(x, y, quadWidth, quadHeight);
+    // A house's still picture stands in while no video frame shows (a mod's house, which ships no video).
+    const std::optional<GameplayScreenRuntime::HudTextureHandle> pictureTexture =
+        !videoFrame && pHostHouseEntry != nullptr && !pHostHouseEntry->pictureName.empty()
+        ? view.gameplayUiRuntime().ensureHudTextureLoaded(pHostHouseEntry->pictureName)
+        : std::nullopt;
+
+    if (pictureTexture)
+    {
+        view.submitHudTexturedQuad(*pictureTexture, x, y, quadWidth, quadHeight);
+    }
+    else if (!videoFrame)
     {
         const std::optional<GameplayScreenRuntime::HudTextureHandle> videoFillTexture =
             view.gameplayUiRuntime().ensureSolidHudTextureLoaded("__dialogue_video_area_fill__", 0xa0181818u);

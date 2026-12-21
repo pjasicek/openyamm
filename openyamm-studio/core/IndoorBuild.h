@@ -33,9 +33,8 @@ struct BuildOptions
     std::filesystem::path mountRoot;
     // Check everything and compile, but write nothing (not even ids.lock.yml).
     bool dryRun = false;
-    // The asset root's tables as the lowering reads them, with their parsed lookups (readLoweringOptions), kept by
-    // a service once per asset root (S5_BROWSER_EDITOR.md 2.4.3); without them each lowering reads and parses the
-    // tables itself.
+    // The service caches parsed tables per asset root and world (S5_BROWSER_EDITOR.md 2.4.3).
+    // Without this cache each lowering reads and parses its own tables.
     std::shared_ptr<const LoweringOptions> lowering;
     // An outdoor dry build that gets this far fills it with what the view needs (core/View.h); not owned.
     OutdoorView *pOutdoorView = nullptr;
@@ -108,7 +107,7 @@ void writeNamedArrivals(JsonWriter &writer, const std::vector<MapArrival> &arriv
 
 // The asset root's tables the indoor lowering looks names up in (each empty without an asset root), with their
 // parsed lookups (LoweringOptions::tables).
-LoweringOptions readLoweringOptions(const std::filesystem::path &assetRoot);
+LoweringOptions readLoweringOptions(const std::filesystem::path &assetRoot, const std::string &world = {});
 
 // Schema checks and the cross-file checks that need no compile (PLAN.md section 6, tier 0, as far as S0 goes).
 void validateProject(const Project &project, const BuildOptions &options, std::vector<ProjectIssue> &issues);

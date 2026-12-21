@@ -1,9 +1,9 @@
 {
   "asset_helper_sha256": "e389cdf1a28f6df02011b5971425e4c8e6964b32b109b65fc9ffb8d0fc0e3262",
   "backend": "5.3.1",
-  "decoration_helper_sha256": "10cd5da773419d2dd1a6c902f1763263b39204cac5ebcc0409839495c5bc40f6",
+  "decoration_helper_sha256": "f88e1a6bbacfd2c46dd538555d2adb398c2ce589d9ea5fb72a6ce2a3584ae0a1",
   "geometry_helper_sha256": "ad6d96bcb290762a5a57b52f62f7b0fbab466e51cf32bad2c327db1a8f1aca81",
-  "producer_sha256": "41250791b7a0acb53b03c75243299dd6e83b136af8dc63af244b17282631f12a",
+  "producer_sha256": "6d6867a9f561f7b249c4330fb6e5e14926c88414fde5637da439bc72fe08cedb",
   "profile": {
     "azimuth": 150,
     "building_page_size": 1024,

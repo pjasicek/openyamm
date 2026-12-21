@@ -1,0 +1,73 @@
+# A content mod's houses with media and rules of their own (MODDER_REPORT_20261221.md items 10, 11 and 15): mr2_hut
+# (fixtures/mr2_house) adds, on Evenmorn Island, a hut with no video but a still picture of the mod's own
+# (houses.picture: the game refuses the mod at its start when the icon is missing), its chime on entering
+# (houses.enter_sound) and its own greeting (houses.sound_base 38120: sound 38121 greets); a bowyer whose
+# stock comes from the rows the mod adds to house_rules.txt (weapon_shop_standard and _special 2122: bows only); and a
+# tavern whose Arcomage rules are the mod's row (arcomage_taverns 2123) with the victory text of its own npc_texts.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/mr2_house.yml --scenario-no-color
+id: mods.mr2_house
+title: "Content mods: a mod's hut with a still picture and its own sounds, a bowyer and a tavern with their own rules"
+world: mm7
+mode: faithful
+tags: [mods, houses]
+mods:
+  fixture: fixtures/mr2_house
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "mr2_hut 1.0.0: on, content mod"}
+
+  # The hut opens without a video. Its picture, entering sound and greeting are checked at the start (a missing icon
+  # or sound refuses the mod) and by tests/ModderReportTablesTests.cpp: the scenario's frames run no house
+  # presentation, so no house sound plays here.
+  - lua_event: {source: "evt.EnterHouse(2121)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true}}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+
+  # The bowyer sells bows only: every item of its standard stock is one of the game's bows or crossbows.
+  - console: {line: "gold add 5000"}
+  - lua_event: {source: "evt.EnterHouse(2122)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Buy Standard"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: coop shop, expect_contains: "stock of Moon Bowyer"}
+  - play_lua:
+      source: |
+        local bows = {}
+        for _, id in ipairs({56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 512, 531, 532, 542, 844, 845, 846, 847, 848, 849,
+            850, 851, 1312, 1328, 1344, 1345, 1644, 1645, 1646, 1647, 1648, 1649, 1650, 1651, 2025, 2040}) do
+          bows[id] = true
+        end
+        local seen = 0
+        for slot = 0, 11 do
+          local item = shop_slot(slot)
+          if item ~= 0 then
+            assert(bows[item], "slot " .. slot .. " holds item " .. item .. ", no bow")
+            seen = seen + 1
+          end
+        end
+        assert(seen > 0, "the bowyer sells nothing")
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+
+  # The tavern plays Arcomage by the mod's rules, stated by the mod's own text.
+  - lua_event: {source: "evt.EnterHouse(2123)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Play Arcomage"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Victory Conditions"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, text_contains: "Build a tower of 20"}}
+  - console: {line: arcomage win 2123, expect_contains: "Arcomage wins: 2123(first)"}
+
+  # Victory belongs to the house, even when two houses use the same rules.
+  - console: {line: arcomage win 2124, expect_contains: "2124(first)"}
+  - assert: {award_cleared: [{id: 64}]}
+  - console: {line: arcomage win 228, expect_contains: "228(first)"}
+  - assert: {award_acquired: [{id: 64}]}

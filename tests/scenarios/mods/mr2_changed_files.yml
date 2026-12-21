@@ -1,0 +1,45 @@
+# A save made before a mod's files changed under the same version (MODDER_REPORT_20261221.md item 7): the save_game
+# step's changed_mod_files gives mr2_guide (fixtures/mr2_follower) another fingerprint in the save. The load is refused
+# as a player's is; with [debug] allow_changed_mods (here the console's `config set allow_changed_mods true`) it loads,
+# with a status line that names the mod. Another difference (a save made without the mod) still refuses.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/mr2_changed_files.yml --scenario-no-color
+id: mods.mr2_changed_files
+title: "Content mods: a save with changed mod files loads only with [debug] allow_changed_mods"
+world: mm7
+mode: faithful
+tags: [mods, saves]
+mods:
+  fixture: fixtures/mr2_follower
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "mr2_guide 1.0.0: on, content mod"}
+  - console: {line: config get allow_changed_mods, expect_contains: "allow_changed_mods=false"}
+
+  # Without the setting: refused, as the player's game refuses it.
+  - save_game: {name: changed, changed_mod_files: [mr2_guide]}
+  - load_game:
+      name: changed
+      expect_failure: true
+      expect_status: "This save was made with other files of the mod The guide 1.0.0."
+
+  # With it: the save loads, and the status line names the mod.
+  - console: {line: config set allow_changed_mods true, expect_contains: "allow_changed_mods=true"}
+  - play_lua: {source: "status()"}
+  - load_game: {name: changed}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: out09.odm}
+  - play_lua:
+      source: |
+        local lines = status()
+        assert(string.find(lines, "Loaded with changed files of the mod The guide", 1, true), lines)
+
+  # Other differences still refuse: a save made without the mod.
+  - save_game: {name: without, content_mods: []}
+  - load_game:
+      name: without
+      expect_failure: true
+      expect_status: "This save was made without the mod The guide; turn it off to load the save."
+  - console: {line: config set allow_changed_mods false}

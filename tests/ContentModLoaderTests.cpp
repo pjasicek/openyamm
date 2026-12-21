@@ -8,6 +8,7 @@
 #include "game/data/GameDataLoader.h"
 #include "game/items/ItemGenerator.h"
 #include "game/items/ItemRuntime.h"
+#include "game/party/Party.h"
 #include "game/tables/ItemTable.h"
 #include "tests/ContentModsTestSupport.h"
 
@@ -219,6 +220,10 @@ TEST_CASE("content mod house type_index names an existing stock rule")
         problems));
     CHECK_MESSAGE(problems.empty(), joined(problems));
 
+    CHECK(textContains(refusal(assetFileSystem,
+        houseMod("- {number: 2001, type: Weapon Shop, type_index: 1, price_multiplier: 6, name: Blades, map: 1}\n")),
+        "price_multiplier must be below 6"));
+
     // A row that no section of its type has.
     const std::string refused = refusal(assetFileSystem,
         houseMod("- {number: 2001, type: Weapon Shop, type_index: 999, name: Crimson Blades, map: 1}\n"));
@@ -227,6 +232,10 @@ TEST_CASE("content mod house type_index names an existing stock rule")
     CHECK(textContains(refusal(assetFileSystem,
         houseMod("- {number: 2001, type: Training, type_index: 999, name: Crimson Hall, map: 1}\n")),
         "Training halls section"));
+
+    const ContentModManifest patch = loaderMod("isle", "tables:\n  - {table: houses, patch: tables/houses.yml}\n",
+        {{"tables/houses.yml", "- target: engine:house/1\n  expect: {type_index: 1}\n  set: {type_index: 999}\n"}});
+    CHECK(textContains(refusal(assetFileSystem, patch), "house 1 (Weapon Shop): type_index 999 names no row"));
 }
 
 TEST_CASE("content mod kill credit generated hook, and an entrance added to a required mod's new map gets its event")
@@ -486,4 +495,91 @@ TEST_CASE("content mod published Bloodmoon Isle 1.1.0 tables: the dungeon is on 
     // The dungeon has no row of its own: its monsters are not bolstered, as in those releases.
     CHECK(loader.getMergedBolsterMapTable().findById(9673) == nullptr);
     std::filesystem::remove_all(modsRoot);
+}
+
+TEST_CASE("content mod auxiliary tables reach the gameplay readers and a weighted item rolls in its world")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    AssetFileSystem files;
+    REQUIRE(files.initialize(sourceRoot, sourceRoot / "assets_dev", AssetScaleTier::X1, "mm7"));
+    std::string manifest = "worlds: [mm7]\nidRanges:\n  items: {begin: 14001, end: 14002}\n"
+        "  awards: {begin: 42012, end: 42012}\n  autonotes: {begin: 42012, end: 42012}\n"
+        "  transitions: {begin: 42012, end: 42012}\n  npc_greetings: {begin: 42012, end: 42012}\n"
+        "  objects: {begin: 30561, end: 30561}\n  voices: {begin: 175, end: 175}\n"
+        "  houses: {begin: 2001, end: 2001}\n  house_movies: {begin: 42012, end: 42012}\ntables:\n";
+    std::vector<std::pair<std::string, std::string>> tables;
+    const auto add = [&](const std::string &table, const std::string &text)
+    {
+        manifest += "  - {table: " + table + ", append: " + table + ".yml}\n";
+        tables.emplace_back(table + ".yml", text);
+    };
+    add("items", "- {number: 14001, name: Compass, picture: item001, equip_stat: Ring, value: 5}\n"
+        "- {number: 14002, name: Message, picture: item001, equip_stat: Mscroll, value: 1}\n");
+    add("random_items", "- {number: 14001, level_2: 10}\n- {number: 14002, level_1: 0}\n");
+    add("item_visuals", "- {item: 14001, cells_x: 2, cells_y: 1, inventory_scale: 0.75}\n");
+    add("item_placements", "- {item: 14001, doll: 1, slot: Ring1, x: 2, y: -3}\n");
+    add("complex_item_pictures", "- {item: 14001, x_3: 50, y_3: 40}\n");
+    add("complex_item_picture_offsets", "- {item: 14001, portrait: 1, x: -3, y: 1}\n");
+    add("awards", "- {number: 42012, text: Medal, sort: 7}\n");
+    add("autonotes", "- {number: 42012, text: Clue, category: Teacher}\n");
+    add("npc_greetings", "- {number: 42012, first: Greetings, again: Welcome}\n");
+    add("scrolls", "- {number: 14002, text: Secret}\n");
+    add("transitions", "- {number: 42012, text: Enter}\n");
+    add("transition_map_texts", "- {map: out09.odm, transition: 42012}\n");
+    add("house_exits", "- {map: out09.odm, x_1: 5, y_1: 6, z_1: 7}\n");
+    add("houses", "- {number: 2001, name: Test, type: House, map: 1}\n");
+    add("house_animations", "- {number: 2001, movie: 42012, name: Hut}\n");
+    add("house_movies", "- {number: 42012, video: lmedhs1}\n");
+    add("character_voices", "- {number: 175, name: Reader, disarmed: 5000}\n");
+    add("object_list", "- {number: 30561, name: Item, sprite: obj001, sprite_id: 2, speed: 500}\n");
+    add("monster_projectiles", "- {token: Signal, object: 30561}\n");
+    manifest += "  - {table: outdoor_travels, patch: travel.yml}\n";
+    tables.emplace_back("travel.yml", "- target: engine:outdoor_travels/7out02.odm\n"
+        "  expect: {up_days: 5}\n  set: {up_days: 6}\n");
+    GameDataLoader loader;
+    loader.setContentMods({loaderMod("isle", manifest, tables)});
+    REQUIRE_MESSAGE(loader.loadCommonForGameplay(files), joined(loader.contentModProblems()));
+    const ItemTable &items = loader.getItemTable();
+    const ItemDefinition *pItem = items.get(14001);
+    REQUIRE(pItem);
+    CHECK(pItem->inventoryWidth == 2);
+    CHECK(pItem->inventoryDrawScale == 0.75f);
+    REQUIRE(pItem->equipmentPlacements.size() == 1);
+    CHECK(pItem->equipmentPlacements.front().y == -3);
+    CHECK(pItem->randomTreasureWeights[1] == 10);
+    CHECK_FALSE(pItem->hasContentFlag("NoRandom"));
+    CHECK_FALSE(pItem->availableInWorld("mm8"));
+    REQUIRE(items.get(14002));
+    CHECK(items.get(14002)->hasContentFlag("NoRandom"));
+    ItemGenerationRequest request;
+    request.mode = ItemGenerationMode::ChestLoot;
+    request.treasureLevel = 2;
+    request.worldId = "mm7";
+    Party party;
+    std::mt19937 rng(72);
+    const auto item = ItemGenerator::generateRandomInventoryItem(items, loader.getStandardItemEnchantTable(),
+        loader.getSpecialItemEnchantTable(), request, &party, rng,
+        [](const ItemDefinition &candidate) { return candidate.itemId == 14001; });
+    REQUIRE(item);
+    CHECK(item->objectDescriptionId == 14001);
+    REQUIRE(loader.getMergedComplexItemPictureTable().get(14001));
+    CHECK(loader.getMergedComplexItemPictureTable().get(14001)->points[3].x == 50);
+    CHECK(loader.getMergedComplexItemPictureOffsetTable().entries().back().x == -3);
+    const auto &awards = loader.getAwardTable().entries();
+    CHECK(std::any_of(awards.begin(), awards.end(), [](const auto &award) { return award.text == "Medal"; }));
+    CHECK(loader.getJournalAutonoteTable().entries().back().text == "Clue");
+    REQUIRE(loader.getNpcDialogTable().getGreeting(42012));
+    CHECK(loader.getNpcDialogTable().getGreeting(42012)->greetingSecondary == "Welcome");
+    REQUIRE(loader.getReadableScrollTable().get(14002));
+    CHECK(loader.getReadableScrollTable().get(14002)->text == "Secret");
+    REQUIRE(loader.getTransitionTable().getForDestinationMap("out09.odm"));
+    CHECK(loader.getTransitionTable().getForDestinationMap("out09.odm")->description == "Enter");
+    REQUIRE(loader.getHouseTable().get(2001));
+    CHECK(loader.getHouseTable().get(2001)->videoName == "lmedhs1");
+    CHECK(loader.getMergedCharacterVoiceTable().voiceSetProperty(175, "Name") == "Reader");
+    REQUIRE(loader.getObjectTable().findByObjectId(30561));
+    CHECK(loader.getObjectTable().findByObjectId(30561)->speed == 500);
+    REQUIRE(loader.getMonsterProjectileTable().findByToken("signal"));
+    CHECK(loader.getMonsterProjectileTable().findByToken("signal")->objectId == 30561);
 }

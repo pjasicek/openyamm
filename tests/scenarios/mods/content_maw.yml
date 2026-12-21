@@ -16,7 +16,7 @@ steps:
       ruleset: {id: maw}
   - setup_shortcut: {kind: immortal}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
   - assert: {ruleset: {id: maw}}
 
   # The maps: the isle from Evenmorn Island, the dungeon from the isle (with Evenmorn's Beyond Madness level).

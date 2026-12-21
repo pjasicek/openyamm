@@ -8,6 +8,7 @@ with the files the mod ships and the game's assets:
 
 - `worlds/<world>/maps/<file>`: the bake folder's own file (the recipe, the lighting under the lamps), else the mod's
   `maps/<file>` (the map and its scene as `oymap mod pack` wrote them);
+- `engine/textures_x4/<name>.png`: the mod’s PNG master staged by bake.sh when present;
 - anything else (textures, sprite tables, decoration models): the asset root, with source art in the `assets_source`
   beside it, as `stale_bakes.py` resolves a shipped map's bake.
 
@@ -41,6 +42,10 @@ def resolve(name, bake_folder, mod_maps, assets):
         for folder in (bake_folder, mod_maps):
             if (folder / parts[3]).is_file():
                 return folder / parts[3]
+    if len(parts) == 3 and parts[:2] == ('engine', 'textures_x4') and name.endswith('.png'):
+        master = mod_maps.parent / 'assets' / 'textures_x4' / parts[2]
+        if master.is_file():
+            return master
     return dependency_file(assets, name)
 
 

@@ -521,7 +521,7 @@ std::vector<ModLuaChunk> contentModMapScriptChunks(
                 owner = owner != nullptr ? owner : contentModLuaOwner(mod, mods);
 
                 if (std::optional<ModLuaChunk> chunk =
-                        readModChunk(readModFile, owner, mod.scripts[index], false, problems))
+                        readModChunk(readModFile, owner, mod.scripts[index], mod.id == contentOwner, problems))
                 {
                     chunks.push_back(std::move(*chunk));
                 }
@@ -614,8 +614,13 @@ std::vector<std::string> checkContentModScripts(
         for (size_t index = 0; index < mod.scripts.size(); ++index)
         {
             const bool mapBound = index < mod.scriptMaps.size() && !mod.scriptMaps[index].empty();
+            const bool ownMap = mapBound && std::any_of(mod.maps.begin(), mod.maps.end(),
+                [&](const ContentModMapEntry &map)
+                {
+                    return map.kind == ContentModMapKindNew && map.file == mod.scriptMaps[index];
+                });
             scripts.push_back({mod.scripts[index], mapBound ? ScriptedEventScope::Map : ScriptedEventScope::Global,
-                false});
+                ownMap});
         }
 
         if (scripts.empty())

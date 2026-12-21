@@ -27,7 +27,7 @@ constexpr std::array<const char *, 24> ReservedModIds = {
 };
 
 // Domain names as `idRanges` spells them, with the lookup each one reserves numbers in.
-constexpr std::array<std::pair<const char *, const char *>, 25> IdDomains = {{
+constexpr std::array<std::pair<const char *, const char *>, 28> IdDomains = {{
     {"maps", "maps"},
     {"items", "items"},
     {"monsters", "monsters"},
@@ -35,6 +35,9 @@ constexpr std::array<std::pair<const char *, const char *>, 25> IdDomains = {{
     // MAW's spelling of the same english/place_mon.txt numbers.
     {"monster_names", "placed_monster_names"},
     {"objects", "objects"},
+    {"voices", "voices"},
+    {"transitions", "transitions"},
+    {"house_movies", "house_movies"},
     {"decorations", "decorations"},
     // The sprite a decoration row names (the decoration sprite table).
     {"sprites", "sprites"},

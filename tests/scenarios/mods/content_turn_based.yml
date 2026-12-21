@@ -28,7 +28,7 @@ steps:
             equipment: {}
   - grant_item: {item_id: 5, equip: mainhand}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
   - set_pose: {map: out09.odm, x: 8650, y: -3500, z: 32, yaw_degrees: 0}
   - clear_hostiles: {radius: 20000}
   # Close enough for its claws and the party's sword; it stays where it stands (immobile), so the fight is the turns'.
@@ -66,6 +66,14 @@ steps:
 
   # Ana passes her turns (the Pass key, and the end of each movement phase): the ghast takes its turns and strikes her.
   - turn_based_turns: {count: 2}
+  # A turn ends at the movement phase. The ghast can still be queued or have missed both swings.
+  - play_lua:
+      max_seconds: 30
+      source: |
+        while tonumber(string.match(party(), "hp (%d+)/")) >= recall("hp") do
+          action("pass")
+          wait(1)
+        end
   - assert: {turn_based: {active: true, report: true}}
   - assert: {combat_log: {taken_min: 1}}
   - play_lua:

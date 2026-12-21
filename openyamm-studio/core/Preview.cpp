@@ -7,8 +7,11 @@
 #include "core/Polygon.h"
 #include "core/Sketch.h"
 
+#include "game/FaceEnums.h"
+
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <charconv>
 #include <cmath>
 #include <map>
@@ -769,6 +772,267 @@ Image renderPreview(const LoadedMap &map, const PreviewOptions &options)
     }
 
     return Canvas(64, 64, {28, 28, 32}).take();
+}
+
+namespace
+{
+// The colour of a tile's ground on the minimap, from its texture's name in the world's tile tables (grastyl,
+// 7sand, swmtyl, lavtyl, rdtyl ...): the kind of ground the name says, as the shipped minimaps paint it.
+std::array<double, 3> minimapGroundColor(const std::string &texture, bool water)
+{
+    const auto has = [&texture](const char *pPart)
+    {
+        return texture.find(pPart) != std::string::npos;
+    };
+
+    if (water)
+    {
+        return {54.0, 88.0, 132.0};
+    }
+
+    if (has("lav") || has("lv"))
+    {
+        return {112.0, 44.0, 28.0};
+    }
+
+    if (has("tar"))
+    {
+        return {44.0, 38.0, 40.0};
+    }
+
+    if (has("rd") || has("cros") || has("road") || has("rc"))
+    {
+        return {156.0, 134.0, 98.0};
+    }
+
+    if (has("sno"))
+    {
+        return {222.0, 226.0, 232.0};
+    }
+
+    if (has("sand") || has("beach"))
+    {
+        return {206.0, 186.0, 136.0};
+    }
+
+    if (has("swm") || has("swamp"))
+    {
+        return {84.0, 96.0, 62.0};
+    }
+
+    if (has("vol"))
+    {
+        return {78.0, 68.0, 62.0};
+    }
+
+    if (has("crk") || has("rk") || has("rock") || has("cs") || has("waste"))
+    {
+        return {134.0, 126.0, 112.0};
+    }
+
+    if (has("dirt") || has("dr"))
+    {
+        return {142.0, 112.0, 78.0};
+    }
+
+    if (has("pl"))
+    {
+        return {146.0, 148.0, 84.0};
+    }
+
+    return {88.0, 124.0, 58.0};
+}
+}
+
+Image renderOutdoorMinimap(const Game::OutdoorMapData &map, const std::array<std::string, 256> &tileTextures,
+    const std::array<bool, 256> &tileWater, int size)
+{
+    const int side = std::max(2, map.terrainSide);
+    const double cell = Game::OutdoorMapData::TerrainTileSize;
+    const double half = cell * side / 2.0;
+    const double scale = size / (2.0 * half);
+    const auto heightAt = [&map, side](int column, int row) -> double
+    {
+        const size_t index = static_cast<size_t>(std::clamp(row, 0, side - 1)) * side
+            + static_cast<size_t>(std::clamp(column, 0, side - 1));
+        return index < map.heightMap.size()
+            ? map.heightMap[index] * static_cast<double>(Game::OutdoorMapData::TerrainHeightScale) : 0.0;
+    };
+    // Light from the north-west and above, as the shipped minimaps are lit.
+    const std::array<double, 3> light = []()
+    {
+        const double length = std::sqrt(1.0 + 1.0 + 1.4 * 1.4);
+        return std::array<double, 3>{-1.0 / length, 1.0 / length, 1.4 / length};
+    }();
+    // Each cell's colour, its ground shaded by its slope and a little lighter the higher it lies.
+    std::vector<std::array<double, 3>> cells(static_cast<size_t>(side) * side);
+
+    for (int row = 0; row < side; ++row)
+    {
+        for (int column = 0; column < side; ++column)
+        {
+            const size_t index = static_cast<size_t>(row) * side + column;
+            const uint8_t tile = index < map.tileMap.size() ? map.tileMap[index] : 0;
+            const std::array<double, 3> ground = minimapGroundColor(tileTextures[tile], tileWater[tile]);
+            // Row 0 is the north edge: north is toward a smaller row.
+            const double east = (heightAt(column + 1, row) + heightAt(column + 1, row + 1) - heightAt(column, row)
+                - heightAt(column, row + 1)) / (2.0 * cell);
+            const double north = (heightAt(column, row) + heightAt(column + 1, row) - heightAt(column, row + 1)
+                - heightAt(column + 1, row + 1)) / (2.0 * cell);
+            const double length = std::sqrt(east * east + north * north + 1.0);
+            const double lit = (-east * light[0] - north * light[1] + light[2]) / length / light[2];
+            const double rise = std::clamp(heightAt(column, row) / 8000.0, 0.0, 1.0);
+            const double shade = tileWater[tile] ? 1.0 : std::clamp(lit, 0.5, 1.25) * (0.94 + 0.12 * rise);
+
+            for (size_t channel = 0; channel < 3; ++channel)
+            {
+                cells[index][channel] = ground[channel] * shade;
+            }
+        }
+    }
+
+    Canvas canvas(size, size, {0, 0, 0});
+
+    // The land: each pixel blends the four nearest cells' colours, so the tiles' grid does not show.
+    for (int y = 0; y < size; ++y)
+    {
+        const double rowAt = (y + 0.5) / scale / cell - 0.5;
+        const int row = static_cast<int>(std::floor(rowAt));
+        const double down = rowAt - row;
+
+        for (int x = 0; x < size; ++x)
+        {
+            const double columnAt = (x + 0.5) / scale / cell - 0.5;
+            const int column = static_cast<int>(std::floor(columnAt));
+            const double across = columnAt - column;
+            const auto at = [&cells, side](int c, int r) -> const std::array<double, 3> &
+            {
+                return cells[static_cast<size_t>(std::clamp(r, 0, side - 1)) * side
+                    + static_cast<size_t>(std::clamp(c, 0, side - 1))];
+            };
+            Color color;
+            std::array<uint8_t *, 3> channels = {&color.red, &color.green, &color.blue};
+
+            for (size_t channel = 0; channel < 3; ++channel)
+            {
+                const double top = at(column, row)[channel] * (1.0 - across) + at(column + 1, row)[channel] * across;
+                const double bottom =
+                    at(column, row + 1)[channel] * (1.0 - across) + at(column + 1, row + 1)[channel] * across;
+                *channels[channel] =
+                    static_cast<uint8_t>(std::clamp(std::lround(top * (1.0 - down) + bottom * down), 0L, 255L));
+            }
+
+            canvas.set(x, y, color);
+        }
+    }
+
+    // The models seen from above: their faces that look up (roofs, decks, the tops of walls, water), the lowest
+    // first, each shaded by how it faces the light; their walls as dark lines along their tops.
+    struct TopFace
+    {
+        double height = 0.0;
+        std::vector<Point> polygon;
+        Color color;
+    };
+
+    std::vector<TopFace> tops;
+    const auto toPicture = [half, scale](double worldX, double worldY)
+    {
+        return Point{(worldX + half) * scale, (half - worldY) * scale};
+    };
+    const uint32_t invisible = Game::faceAttributeBit(Game::FaceAttribute::Invisible);
+
+    for (const Game::OutdoorBModel &model : map.bmodels)
+    {
+        for (const Game::OutdoorBModelFace &face : model.faces)
+        {
+            if ((face.attributes & invisible) != 0 || face.vertexIndices.size() < 3)
+            {
+                continue;
+            }
+
+            std::array<double, 3> normal = {0.0, 0.0, 0.0};
+            TopFace top;
+            double sumZ = 0.0;
+            bool valid = true;
+
+            for (size_t index = 0; index < face.vertexIndices.size(); ++index)
+            {
+                const uint16_t at = face.vertexIndices[index];
+                const uint16_t next = face.vertexIndices[(index + 1) % face.vertexIndices.size()];
+
+                if (at >= model.vertices.size() || next >= model.vertices.size())
+                {
+                    valid = false;
+                    break;
+                }
+
+                const Game::OutdoorBModelVertex &a = model.vertices[at];
+                const Game::OutdoorBModelVertex &b = model.vertices[next];
+                normal[0] += (double(a.y) - b.y) * (double(a.z) + b.z);
+                normal[1] += (double(a.z) - b.z) * (double(a.x) + b.x);
+                normal[2] += (double(a.x) - b.x) * (double(a.y) + b.y);
+                top.polygon.push_back(toPicture(a.x, a.y));
+                sumZ += a.z;
+            }
+
+            const double length = std::sqrt(normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]);
+
+            if (!valid || length <= 0.0)
+            {
+                continue;
+            }
+
+            // Faces wind either way in the files: up is up whichever it is.
+            const double up = std::fabs(normal[2]) / length;
+            const double sign = normal[2] < 0.0 ? -1.0 : 1.0;
+
+            if (up < 0.35)
+            {
+                continue;
+            }
+
+            std::string texture = face.textureName;
+            std::transform(texture.begin(), texture.end(), texture.begin(), [](unsigned char character)
+            {
+                return static_cast<char>(std::tolower(character));
+            });
+            const bool liquid = texture.find("wtr") != std::string::npos || texture.find("water") != std::string::npos;
+            const double lit = std::clamp((sign * normal[0] * light[0] + sign * normal[1] * light[1]
+                + sign * normal[2] * light[2]) / length / light[2], 0.55, 1.2);
+            const std::array<double, 3> base = liquid ? std::array<double, 3>{54.0, 88.0, 132.0}
+                                                      : std::array<double, 3>{150.0, 128.0, 104.0};
+            top.color = {static_cast<uint8_t>(std::clamp(base[0] * lit, 0.0, 255.0)),
+                static_cast<uint8_t>(std::clamp(base[1] * lit, 0.0, 255.0)),
+                static_cast<uint8_t>(std::clamp(base[2] * lit, 0.0, 255.0))};
+            top.height = sumZ / static_cast<double>(face.vertexIndices.size());
+            tops.push_back(std::move(top));
+        }
+    }
+
+    std::stable_sort(tops.begin(), tops.end(), [](const TopFace &left, const TopFace &right)
+    {
+        return left.height < right.height;
+    });
+
+    for (const TopFace &top : tops)
+    {
+        canvas.fill(top.polygon, top.color);
+    }
+
+    // Outlines over the tops, darker than the tops they edge.
+    for (const TopFace &top : tops)
+    {
+        const Color edge = {static_cast<uint8_t>(top.color.red * 0.62), static_cast<uint8_t>(top.color.green * 0.62),
+            static_cast<uint8_t>(top.color.blue * 0.62)};
+
+        for (size_t index = 0; index < top.polygon.size(); ++index)
+        {
+            canvas.line(top.polygon[index], top.polygon[(index + 1) % top.polygon.size()], edge);
+        }
+    }
+
+    return canvas.take();
 }
 }
 

@@ -1,5 +1,7 @@
 #include "core/compile/OutdoorMapPackageMetadata.h"
 
+#include "game/outdoor/OutdoorMapData.h"
+
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
@@ -562,11 +564,12 @@ void normalizeOutdoorMapPackageMetadata(
 
     if (!metadata.outdoorBounds.enabled)
     {
+        // The classic map's edge, as the game gives a map no navigation row bounds (OutdoorMapData).
         metadata.outdoorBounds.enabled = true;
-        metadata.outdoorBounds.minX = -23143;
-        metadata.outdoorBounds.maxX = 23143;
-        metadata.outdoorBounds.minY = -23143;
-        metadata.outdoorBounds.maxY = 23143;
+        metadata.outdoorBounds.minX = -Game::OutdoorMapData::ClassicPartyBounds;
+        metadata.outdoorBounds.maxX = Game::OutdoorMapData::ClassicPartyBounds;
+        metadata.outdoorBounds.minY = -Game::OutdoorMapData::ClassicPartyBounds;
+        metadata.outdoorBounds.maxY = Game::OutdoorMapData::ClassicPartyBounds;
     }
 
     if (metadata.redbookTrack <= 0)

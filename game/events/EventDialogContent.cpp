@@ -1264,13 +1264,18 @@ EventDialogContent buildEventDialogContent(
                 ? pTransitionTable->get(context.transitionTextId)
                 : nullptr;
 
+        // The map whose row named the title: its name translates as a map's (a mod's map:<stem>.name too).
+        const MapStatsEntry *pTitleMap = nullptr;
+
         if (leavingCurrentDungeon && pCurrentMap != nullptr && !pCurrentMap->name.empty())
         {
             dialog.title = pCurrentMap->name;
+            pTitleMap = pCurrentMap;
         }
         else if (pDestinationMap != nullptr)
         {
             dialog.title = pDestinationMap->name;
+            pTitleMap = pDestinationMap;
         }
         else if (context.titleOverride.has_value())
         {
@@ -1310,7 +1315,9 @@ EventDialogContent buildEventDialogContent(
         }
         dialog.videoDirectory = !dialog.videoName.empty() ? TransitionVideoDirectory : std::string();
         // The English title found the video; from here on it is shown, in the interface language.
-        dialog.title = dialog.title == "Travel" ? Engine::tr("Travel") : Engine::localize(dialog.title);
+        dialog.title = dialog.title == "Travel" ? Engine::tr("Travel")
+            : pTitleMap != nullptr                ? Engine::localizeMapName(dialog.title, pTitleMap->fileName)
+                                                  : Engine::localize(dialog.title);
 
         // MM9's region exits walk like MM6-MM8's map edges: guides shorten the road and the party leaves the region.
         const bool mm9RegionWalkTransition = context.transitionMapMove.has_value() && !context.boundaryTravel
@@ -1364,7 +1371,8 @@ EventDialogContent buildEventDialogContent(
 
         if (pDescriptionText != nullptr && !pDescriptionText->description.empty())
         {
-            dialog.lines.push_back(Engine::localize(pDescriptionText->description));
+            dialog.lines.push_back(Engine::localizeRecord(
+                pDescriptionText->description, "transition", pDescriptionText->id, "text"));
         }
         else if (leavingCurrentDungeon)
         {
@@ -1664,14 +1672,13 @@ EventDialogContent buildEventDialogContent(
             const uint32_t greetingDisplayCount = npcRuntimeState.npcGreetingDisplayCounts[dialog.sourceId];
             if (pGreeting != nullptr)
             {
-                const std::string &greetingText =
-                    (greetingDisplayCount == 0 || pGreeting->greetingSecondary.empty())
-                    ? pGreeting->greetingPrimary
-                    : pGreeting->greetingSecondary;
+                const bool first = greetingDisplayCount == 0 || pGreeting->greetingSecondary.empty();
+                const std::string &greetingText = first ? pGreeting->greetingPrimary : pGreeting->greetingSecondary;
 
                 if (!greetingText.empty())
                 {
-                    dialog.lines = wrapDialogText(Engine::localize(greetingText), MaxLineWidth);
+                    dialog.lines = wrapDialogText(Engine::localizeRecord(greetingText, "npc_greeting",
+                        pGreeting->id, first ? "first" : "again"), MaxLineWidth);
                     eventRuntimeState.npcGreetingDisplayCounts[dialog.sourceId] = greetingDisplayCount + 1;
                 }
             }

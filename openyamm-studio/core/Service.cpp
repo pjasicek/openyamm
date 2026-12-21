@@ -95,7 +95,7 @@ public:
     {
         std::set<std::string> since = m_entry.changedSinceParts;
         since.insert(changed.begin(), changed.end());
-        BuildOptions options = m_service.buildOptions(m_withAssets);
+        BuildOptions options = m_service.buildOptions(m_withAssets, edited);
         // A commit: the land kept up to the peaks, the scene's write and reader check left to the build (2.4.3).
         options.pLand = m_entry.land.get();
         options.commitCheck = true;
@@ -137,26 +137,22 @@ const std::filesystem::path &StudioService::assetRoot() const
     return m_assetRoot;
 }
 
-std::shared_ptr<const LoweringOptions> StudioService::loweringOptions()
-{
-    std::shared_ptr<const LoweringOptions> &kept = m_lowering[m_assetRoot];
-
-    if (!kept)
-    {
-        kept = std::make_shared<const LoweringOptions>(readLoweringOptions(m_assetRoot));
-    }
-
-    return kept;
-}
-
-BuildOptions StudioService::buildOptions(bool withAssets)
+BuildOptions StudioService::buildOptions(bool withAssets, const Project &project)
 {
     BuildOptions options;
 
     if (withAssets && !m_assetRoot.empty())
     {
         options.assetRoot = m_assetRoot;
-        options.lowering = loweringOptions();
+        const std::string world = worldOf(project);
+        std::shared_ptr<const LoweringOptions> &kept = m_lowering[{m_assetRoot, world}];
+
+        if (!kept)
+        {
+            kept = std::make_shared<const LoweringOptions>(readLoweringOptions(m_assetRoot, world));
+        }
+
+        options.lowering = kept;
         options.pOriginals = &m_originals;
     }
     else
@@ -467,7 +463,7 @@ const std::vector<ProjectIssue> &StudioService::validate(Entry &entry, bool with
     if (issues.empty())
     {
         const bool incremental = entry.parts.valid && entry.validatedWithAssets == assets;
-        BuildOptions options = buildOptions(assets);
+        BuildOptions options = buildOptions(assets, entry.memory.project);
         options.pLand = entry.land.get();
         validateProjectParts(entry.memory.project, options, incremental ? &entry.parts : nullptr,
             &entry.changedSinceParts, parts, issues, &views);

@@ -65,7 +65,8 @@ public:
         const Project &project,
         const std::filesystem::path &assetRoot,
         IdsLock &ids,
-        std::vector<ProjectIssue> &issues);
+        std::vector<ProjectIssue> &issues,
+        const std::filesystem::path &mountRoot = {});
 
     // Whether the node says anything a click runs beside a house, a map or a chest: effects or Lua.
     static bool hasActions(const YAML::Node &node);
@@ -124,6 +125,7 @@ private:
 
     const Project &m_project;
     const std::filesystem::path m_assetRoot;
+    const std::filesystem::path m_mountRoot;
     IdsLock &m_ids;
     std::vector<ProjectIssue> &m_issues;
     std::map<std::string, OutdoorEventTarget> m_targets;

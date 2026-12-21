@@ -23641,6 +23641,62 @@
      "light_sources_per_area": 3.63,
      "decorations_per_area": 1.82
     },
+    "cave_shape": {
+     "floor_uneven_share": 0.003,
+     "ceiling_spread": 3,
+     "ceiling_uneven_share": 0.014,
+     "wall_rough_share": 0,
+     "rooms": [
+      {
+       "sector": 3,
+       "floor_area_thousands": 1343,
+       "floor_uneven_share": 0,
+       "ceiling_spread": 6,
+       "ceiling_uneven_share": 0.024,
+       "wall_rough_share": 0
+      },
+      {
+       "sector": 6,
+       "floor_area_thousands": 694,
+       "floor_uneven_share": 0.009,
+       "ceiling_spread": 0,
+       "ceiling_uneven_share": 0,
+       "wall_rough_share": 0
+      },
+      {
+       "sector": 1,
+       "floor_area_thousands": 602,
+       "floor_uneven_share": 0,
+       "ceiling_spread": 3,
+       "ceiling_uneven_share": 0.02,
+       "wall_rough_share": 0
+      },
+      {
+       "sector": 2,
+       "floor_area_thousands": 590,
+       "floor_uneven_share": 0,
+       "ceiling_spread": 0,
+       "ceiling_uneven_share": 0,
+       "wall_rough_share": 0
+      },
+      {
+       "sector": 5,
+       "floor_area_thousands": 416,
+       "floor_uneven_share": 0.015,
+       "ceiling_spread": 0,
+       "ceiling_uneven_share": 0,
+       "wall_rough_share": 0
+      },
+      {
+       "sector": 4,
+       "floor_area_thousands": 207,
+       "floor_uneven_share": 0,
+       "ceiling_spread": 3,
+       "ceiling_uneven_share": 0.05,
+       "wall_rough_share": 0
+      }
+     ]
+    },
     "palette": {
      "textures": 13,
      "by_area": [
@@ -23765,7 +23821,7 @@
      "heading_yaw_units": 512
     },
     "author": "user",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "open"
    }
@@ -23784,7 +23840,7 @@
     ],
     "source": "studio",
     "author": "user",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "open"
    }

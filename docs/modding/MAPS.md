@@ -85,14 +85,14 @@ cannot carry them; use named additions (below).
    python3 openyamm-studio/calibration/texture_use.py <texture>
    python3 openyamm-studio/calibration/texture_use.py --map mm8/d06.blv
    python3 openyamm-studio/calibration/texture_use.py --project <project>
-   $O assets <word> --assets $A --world mm7 --kind texture
+   $O assets <word> --assets $A --world mm7 --mount $M/output/mount --kind texture
    ```
 
-   Rules: `REBUILD_PROCEDURE.md`, "Textures for a new dungeon". New textures:
-   [TEXTURES_AND_PROPS.md](TEXTURES_AND_PROPS.md).
+   Rules: `REBUILD_PROCEDURE.md`, "Textures for a new dungeon". For a [new face texture](TEXTURES_AND_PROPS.md#new-face-textures),
+   put one x4 PNG in `$M/mods/$ID/assets/textures_x4/` before running `pack.sh`. Use the stem in the map.
 5. Decorations, monsters, items and sounds by name: `$O assets <word> --assets $A --world mm7 --kind
-   decoration|monster|item|sound`. Script helpers a wiring `lua` may call: `$O script-reference --assets $A
-   --world mm7`. In a mod's map, that `lua` runs in the mod's environment, so the mod Lua API (`mod.ref`,
+   decoration|monster|item|sound`. For wiring `lua`, check `$O event-functions --mod --reference`
+   and the [map load, timer, actor and chest calls](LUA.md#stock-event-functions-in-a-mod). In a mod's map, that `lua` runs in the mod's environment, so the mod Lua API (`mod.ref`,
    `mod.get`, `evt.AskQuestion`, `PlayerBit`) works there, and so does a function the mod's global `scripts:` or
    those bound to the map define: `oymap audit` with the `--mount` that `oymap mod stage` wrote (its
    `staged_mods.yml` names the staged mods), or of a map given by its path in the mod's `maps/`, runs them in the
@@ -122,6 +122,88 @@ $O render <project> --assets $A --out output/<stem>/built.png
 
 Apply the measured rules in `OUTDOOR_REBUILD_PROCEDURE.md` (tree spacing, densities, roads and rivers that run to the
 map edge, entrances, guards) and judge the result in the game against a shipped town of the same world.
+
+### Minimap
+
+The HUD's map disc and the map screen draw an outdoor map's minimap picture: north up, the whole terrain from edge to
+edge (1024 x 1024, like the game's). Without one the disc stays dark. Map Studio makes it for you:
+
+- **Drawn by the build** (the default): `oymap build` writes `<stem>.png` beside the map, a plan of the built terrain
+  coloured by its ground (grass, sand, dirt, roads, snow, lava, rock), shaded by slope, with the tops of its models and
+  its water. Look at it once (`output/<stem>/build/<stem>.png`).
+- **Your own picture**: `project.yml` `minimap: art/isle_map.png` (a PNG in the project's folder, same frame); the
+  build copies it as `<stem>.png`.
+- **Another picture by name**: `minimap: <name>` (no `.png`) writes `minimap_texture: <name>` into the scene; the
+  picture is an icon of the game for an installed map; on a mod's new map it must be one of the mod's own,
+  `<mod>_<name>`, or the map does not load ("minimap_texture ... is no icon name of the mod").
+
+`oymap install` copies `<stem>.png` into the world's `icons_x2/`. `oymap mod pack` (and so the mod repository's
+`pack.sh`) packs it as one of the mod's icons, `assets/icons_x2/<mod>_<stem>.png`: a mod's icons are named for the mod,
+and the game refuses a mod that ships another name, such as `assets/icons_x2/<stem>.png`. The game looks for
+`<mod>_<stem>` for a mod's new outdoor map whose scene names no other picture. `oymap mod check` refuses a mis-named
+icon or `minimap_texture`, as the game does, and warns when a new outdoor map of the mod has no minimap.
+
+### The edge of an outdoor map
+
+The party walks a square around the map's middle and stops at its edge: 23143 map units on every side of a classic
+128-cell terrain (23143 x side / 128 on a larger one), just inside the rim, as on the game's maps. That is the default;
+a project changes it, or makes an edge lead to another of the mod's outdoor maps:
+
+```yaml
+# project.yml
+bounds: [-20000, 20000, -18000, 23143]      # [min_x, max_x, min_y, max_y], map units, x east, y north
+neighbours:
+  - {id: north_shore, kind: edge, side: north, to: bloodmoonreef, days: 1, arrival: [0, -20000, 0], direction: 90}
+```
+
+`oymap mod pack` writes the map's row of the `map_navigation` table into `tables/map_navigation.yml` (and declares it
+in a `mod.yml` it writes; a kept `mod.yml` gets a warning with the line to add, `{table: map_navigation, append:
+tables/map_navigation.yml}`): the square, and for each edge the map, the days the walk takes, the heading on arrival
+(`direction`, degrees, 0 east, 90 north) and the arrival point (`arrival: [x, y, z]`; without one the party arrives at
+that map's start). An edge that is not `one_way: true` gives the other map the way back on the opposite side. An edge
+leads only to another of the mod's own new outdoor maps: to reach a shipped map use an entrance, a boat
+(`transport_locations`) or a script's `evt.MoveToMap` ([LUA.md](LUA.md)), and the pack names an edge it leaves out.
+A row is written when the project sets `bounds`, its terrain is larger than classic, or it has such an edge.
+
+For classic bounds you can also [append or patch `outdoor_travels`](TABLES.md#choosing-a-table). That
+table sets the bounds and all four edges together. Avoid defining the same map in both tables.
+For dungeon and outdoor building faces see [new face textures](TEXTURES_AND_PROPS.md#new-face-textures).
+
+### Cliffs, cuts and waterfalls
+
+These three sketch words make sheer land. Each has its own use:
+
+- **Cliff** (`heights.cliffs: [{line, drop, down}]`): a break between two heights of land along a line, one node
+  wide: the land on the `down` side is `drop` lower. Use it for a scarp between a plateau and the plain, a sea cliff,
+  the edge of a terrace. The party goes round it or down it (it slides), never up it.
+- **Cut** (`heights.cuts: [{polygon, floor, open, slope, ramps}]`): land sunk to `floor` inside an outline whose
+  nodes keep the land's height as walls. A cut is meant to be walked into: give it an `open` edge (edge `i` runs from
+  point `i` to the next; beyond it the land runs down to the floor over `slope` cells) or a ramp. Use it for a
+  quarry, a sunken road, a dry moat with a way down, a slot through a hill.
+- **Waterfall** (`structures: [{kind: waterfall, line, top, foot, ...}]`): a stream's sheet off a lip, and its foot
+  water. The build cuts the land in front of the sheet down to `foot`, so put the foot where water or open land
+  already lies at that height: a lake or the river running on (its pool), or a plain level with it. The cliff it
+  falls down is a separate `cliffs` line.
+
+The land is drawn as two triangles a cell. A triangle that rises more than 512 from its lowest to its highest corner
+is too steep for the party to step onto from level ground: it slides down one, and the game does not let it walk up.
+So a hollow ringed by steeper sides is a trap. The build warns of three kinds (warnings, not errors):
+
+- `<structure>: the waterfall <id> leaves a pit at its foot: the land cut in front of the sheet (down to <foot>)
+  rises more than 512 a cell on every side, ...`: the foot lies under the land round it with no water there. Lay the
+  foot in its pool (a lake or the river at `foot`), raise `foot` to the land, or bring the land round it down.
+- ``heights.cuts[<i>]: no edge of the cut is `open` and its walls stand at least <n> over its floor ...``: a closed
+  cut deeper than 512 (a crater, a moat with no way down). Open an edge, add a ramp, or raise its floor.
+- `land: a pit the party walks or falls into and cannot walk out of: <n> cells round cell [x, y], its floor at <z>,
+  ...`: from the party's start over the whole terrain, land the party reaches and cannot walk back from, by the
+  game's slope rules. The check reads the terrain only: stairs, a ramp model or a bridge out of the hollow do not
+  count, so answer a warning there by looking at the place.
+
+`$O audit <project> --assets $A --dressing` (the finishing pass, [MAP_FINISHING.md](MAP_FINISHING.md)) also judges
+each outdoor model's footprint against the land (`finish.footprint`), its corners and edges, not only its middle: its
+base more than 192 under the ground (deeper than a building's `foundation` reaches: the foot of its walls is buried)
+or an edge of its base more than 32 over the ground (a gap shows under it). Level the ground under it, move it to
+flatter land or turn it along the slope.
 
 ## Music, placed sounds and loading pictures
 
@@ -182,12 +264,17 @@ them. The packer never bakes. Keep each accepted bake as a source beside its pro
 recipe `<stem>.bake.json` (a bake records the recipe's hash, and `.json` cannot ship in a mod), and let `pack.sh`
 copy it into `maps/`. The example does both: `examples/mods/bloodmoon_isle/bake.sh isle|house` and its `pack.sh`.
 
-Bake into a private asset root with the map installed:
+The generated `bake.sh` includes the mod’s x4 PNG masters and desktop cooks in its private asset root.
+If your script predates this step, add the copy below after staging `assets_dev`. Set `mod` to the
+folder containing `mod.yml`.
 
 ```sh
 stage=$(mktemp -d "$PWD/output/<stem>-bake.XXXXXX")
 ln -s "$PWD/assets_source" "$stage/assets_source"
 cp -al assets_dev "$stage/assets"
+if [[ -d "$mod/assets/textures_x4" ]]; then
+    cp -al "$mod/assets/textures_x4" "$stage/assets/engine/"
+fi
 $O install <project> --build output/<stem>/build --root "$stage/assets"
 # indoor (BLV)
 blender --background --factory-startup --python-exit-code 1 --python tools/lighting/bake_indoor.py -- \
@@ -219,8 +306,8 @@ cp "$stage/bake/<stem>".{lighting,bake.json} <project>/bake/    # and <stem>.lam
 - The `cp -al` root shares files with `assets_dev` by hard link: never edit a file there in place.
 - Check before every release, and after every pack: `python3 tools/lighting/mod_bakes.py --mod <mod>
   <project>/bake/<stem>.lighting ...` compares each bake's recorded source hashes with the mod's packed map and scene,
-  its recipe and the game's textures, sprites and models; it copies a fresh bake into `maps/`, takes a stale or
-  missing one out of `maps/` (an outdoor bake of other geometry would stop the map from loading; an indoor one is
+  its recipe, the mod’s PNG masters and the game’s textures, sprites and models. It copies a fresh bake into
+  `maps/`, takes a stale or missing one out of `maps/` (an outdoor bake of other geometry would stop the map from loading; an indoor one is
   ignored), names every changed source and exits 1. A map edit, a moved decoration or a game update that changes a
   texture the map uses makes the bake stale: bake again.
 

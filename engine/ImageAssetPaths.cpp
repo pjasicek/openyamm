@@ -149,15 +149,17 @@ std::optional<std::string> findTieredAssetPath(
         }
     }
 
-    // An icon no icon of the game has may be a content mod's own (assets/icons/ or assets/icons_x2/ of its folder): a
-    // mod adds icons and never replaces one.
+    // Only consult the private mounts when the game has no image under this name in any tier.
     const std::string directory = toLowerCopy(directoryPath);
 
-    if (!fallbackPath && (directory == "data/icons" || directory == "icons"))
+    const bool surface = directory == "data/bitmaps";
+    if (!fallbackPath && (surface || directory == "data/icons" || directory == "icons"))
     {
         for (const std::string &candidateFileName : candidateFileNames)
         {
-            for (const std::string &modPath : assetFileSystem.privateModIconPaths(candidateFileName))
+            const std::vector<std::string> paths = surface ? assetFileSystem.privateModTexturePaths(candidateFileName)
+                : assetFileSystem.privateModIconPaths(candidateFileName);
+            for (const std::string &modPath : paths)
             {
                 const std::optional<std::string> resolvedPath = assetFileSystem.resolveExistingFilePath(modPath);
 

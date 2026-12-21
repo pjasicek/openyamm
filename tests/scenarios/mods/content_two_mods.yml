@@ -26,7 +26,7 @@ steps:
           - {name: Ana, class: Knight, level: 5, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
   - setup_shortcut: {kind: immortal}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod (Bloodmoon Isle)"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod (Bloodmoon Isle)"}
   - console:
       line: mods
       expect_contains: "fc_trader 1.0.0: on, content mod (The moonstone trader, requires bloodmoon_isle 1.0.1)"
@@ -239,5 +239,5 @@ steps:
   # The order of enabled.yml for the next start: the required mod switched off is written there, and both mods stay
   # mounted until then (the refusals of the next start: content_two_mods_order.yml, content_two_mods_required_off.yml).
   - console: {line: mods disable bloodmoon_isle, expect_contains: "bloodmoon_isle is off in"}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod (Bloodmoon Isle); off from the next start"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod (Bloodmoon Isle); off from the next start"}
   - console: {line: mods, expect_not_contains: "bloodmoon_isle 1.0.1); off from the next start"}

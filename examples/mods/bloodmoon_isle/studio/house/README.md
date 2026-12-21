@@ -1,8 +1,9 @@
 # The House of the Blood Moon: the indoor Studio project
 
 This folder is the Map Studio source of `bloodmoon.blv` (map number 9673, MM7 world) as the `bloodmoon_isle` example
-mod ships it. The Studio YAML files and `ids.lock.yml` are the editable source; every prop, texture, monster and
-sound comes from the game's own content, and the architecture and furniture are native BLV geometry. Studio's
+mod ships it. The Studio YAML files and `ids.lock.yml` are the editable source. The Court's Rain and Ash
+panels in `rooms.yml` use the mod's `bloo_rain` and `bloo_ash` face textures. Pressing the switches in the two side rooms
+changes the panels to the game's `sgwater` and `sgfire`. The architecture and furniture are native BLV geometry. Studio's
 reference for indoor projects is `openyamm-studio/README.md`; `oymap schema <file>` prints every field.
 
 ## The dungeon

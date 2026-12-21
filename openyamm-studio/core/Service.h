@@ -130,9 +130,8 @@ public:
     void keepReadBack(Entry &entry, const std::string &fileName, const std::string &text, const YAML::Node &document,
         const std::string &json);
 
-    // The lowering's tables of the session's asset root (read once per asset root).
-    std::shared_ptr<const LoweringOptions> loweringOptions();
-    BuildOptions buildOptions(bool withAssets);
+    // The engine tables plus contributions of the project's world.
+    BuildOptions buildOptions(bool withAssets, const Project &project);
 
 private:
     bool refresh(Entry &entry, std::vector<ProjectIssue> &issues);
@@ -144,7 +143,7 @@ private:
         ValidationParts parts, std::vector<ProjectIssue> issues, const ValidationViews &views, bool withAssets);
 
     std::filesystem::path m_assetRoot;
-    std::map<std::filesystem::path, std::shared_ptr<const LoweringOptions>> m_lowering;
+    std::map<std::pair<std::filesystem::path, std::string>, std::shared_ptr<const LoweringOptions>> m_lowering;
     OutdoorOriginals m_originals;
     std::map<std::filesystem::path, Entry> m_projects;
 };

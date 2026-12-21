@@ -1985,7 +1985,15 @@ std::vector<SavedContentModCheck> LoadGameScreen::contentModChecks(const SaveSlo
 
 bool LoadGameScreen::contentModsRefuse(const SaveSlotSummary &slot) const
 {
-    const std::vector<SavedContentModCheck> checks = contentModChecks(slot);
+    if (m_saveAction)
+    {
+        return false;
+    }
+
+    const std::vector<SavedContentModCheck> checks = checkSavedContentMods(m_contentMods.allowChangedFiles
+            ? savedContentModsAcceptingChangedFiles(slot.contentMods, m_contentMods.current)
+            : slot.contentMods,
+        m_contentMods.current);
     return std::any_of(checks.begin(), checks.end(),
         [](const SavedContentModCheck &check) { return check.status != SavedContentModStatus::Same; });
 }

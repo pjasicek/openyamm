@@ -84,6 +84,7 @@ void GameDataRepository::clear()
     m_pMergedPotionSettingTable = nullptr;
     m_pMawMapLevels = nullptr;
     m_pMergedReagentSettingTable = nullptr;
+    m_pMergedComplexItemPictureOffsetTable = nullptr;
     m_pMergedComplexItemPictureTable = nullptr;
     m_pMergedTeacherTopicTable = nullptr;
     m_pMergedRaceSkillTable = nullptr;
@@ -176,6 +177,7 @@ void GameDataRepository::bind(const GameDataLoader &loader)
     m_rulesetWorlds = loader.activeRuleset().worlds;
     m_spellbookClassSchoolsOnly = loader.layersShowClassSchoolsOnly();
     m_pMergedReagentSettingTable = &loader.getMergedReagentSettingTable();
+    m_pMergedComplexItemPictureOffsetTable = &loader.getMergedComplexItemPictureOffsetTable();
     m_pMergedComplexItemPictureTable = &loader.getMergedComplexItemPictureTable();
     m_pMergedTeacherTopicTable = &loader.getMergedTeacherTopicTable();
     m_pMergedRaceSkillTable = &loader.getMergedRaceSkillTable();
@@ -568,6 +570,11 @@ const MawItemData *GameDataRepository::mawItemData() const
 const MergedReagentSettingTable &GameDataRepository::mergedReagentSettingTable() const
 {
     return requireBound(m_pMergedReagentSettingTable);
+}
+
+const MergedComplexItemPictureOffsetTable &GameDataRepository::mergedComplexItemPictureOffsetTable() const
+{
+    return requireBound(m_pMergedComplexItemPictureOffsetTable);
 }
 
 const MergedComplexItemPictureTable &GameDataRepository::mergedComplexItemPictureTable() const

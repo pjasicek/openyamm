@@ -3,6 +3,8 @@ exit: true
 settle_seconds: 1.2
 shots:
   - {name: pier, position: [0, 12300, 96], yaw: -1.5708, pitch: 0.03, commands: ["render hud off", "time set 13:00"]}
+  - {name: pier-market, position: [0, 7950, 560], yaw: -1.5708, pitch: -0.21}
+  - {name: red-lantern, position: [430, 6460, 335], yaw: -2.72, pitch: 0.06}
   - {name: overview-nw, position: [-6000, 7000, 1800], yaw: -0.956, pitch: -0.25}
   - {name: shrine-door, position: [0, 2000, 330], yaw: -1.5708, pitch: 0.02}
   - {name: shrine-close, position: [-700, -300, 440], yaw: -1.25, pitch: 0.05}

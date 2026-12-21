@@ -580,6 +580,19 @@ bool installBuild(
         "worlds/" + world + "/events/maps/" + stem + ".lua",
         "worlds/" + world + "/maps/" + stem + ".studio.yml"};
 
+    // An outdoor map's minimap picture, where the game finds the world's icons (the build's <stem>.png: drawn, or the
+    // project's own).
+    if (mapExtension(card) == ".odm" && std::filesystem::exists(buildDirectory / (stem + ".png"), cinematicsError))
+    {
+        if (!copyFileAtomically(buildDirectory / (stem + ".png"), assetRoot / "worlds" / world / "icons_x2"
+                / (stem + ".png"), errorMessage))
+        {
+            return false;
+        }
+
+        installedFiles.push_back("worlds/" + world + "/icons_x2/" + stem + ".png");
+    }
+
     // An open-air map's ground (atmosphere.yml `ground`): its material file and weights (core/GroundTerrain.h).
     if (!installGroundFiles(buildDirectory, assetRoot, world, stem, installedFiles, errorMessage))
     {

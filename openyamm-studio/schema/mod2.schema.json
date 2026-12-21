@@ -315,6 +315,9 @@
         "npcs": {"$ref": "#/$defs/aliasNames"},
         "qbits": {"$ref": "#/$defs/aliasNames"},
         "items": {"$ref": "#/$defs/aliasNames"},
+        "voices": {"$ref": "#/$defs/aliasNames"},
+        "transitions": {"$ref": "#/$defs/aliasNames"},
+        "house_movies": {"$ref": "#/$defs/aliasNames"},
         "objects": {"$ref": "#/$defs/aliasNames"},
         "decorations": {"$ref": "#/$defs/aliasNames"},
         "sprites": {"$ref": "#/$defs/aliasNames"},
@@ -356,7 +359,10 @@
           }
         },
         "items": {"$ref": "#/$defs/idRange65535"},
-        "objects": {"$ref": "#/$defs/idRange65535"},
+        "objects": {"$ref": "#/$defs/idRange32767"},
+        "voices": {"$ref": "#/$defs/idRange1000"},
+        "transitions": {"$ref": "#/$defs/idRange65535"},
+        "house_movies": {"$ref": "#/$defs/idRange65535"},
         "decorations": {"$ref": "#/$defs/idRange65535"},
         "sprites": {"$ref": "#/$defs/idRange65535"},
         "npc_topics": {"$ref": "#/$defs/idRange65535"},
@@ -433,6 +439,11 @@
     }
   },
   "$defs": {
+    "idRange1000": {
+      "allOf": [{"$ref": "#/$defs/idRange65535"}, {"properties": {
+        "begin": {"maximum": 1000}, "end": {"maximum": 1000}
+      }}]
+    },
     "idRange32767": {
       "type": "object",
       "required": ["begin", "end"],
@@ -454,9 +465,19 @@
       }
     },
     "tableName": {
-      "description": "A logical table of the content API (map_stats, items, quests), not a file name.",
+      "description": "A logical table of the content API, not a file name: game/content/ContentModTableCatalog.cpp names them and their fields (contentModTableNames). map_navigation gives a mod's own outdoor maps their edges; houses take picture, enter_sound and sound_base; the house_rules section tables (weapon_shop_standard ... arcomage_taverns, and boat_routes and stable_routes by append) add rows for the mod's own houses, numbered inside its idRanges houses.",
       "type": "string",
-      "pattern": "^[a-z][a-z0-9_]*$"
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "examples": ["map_stats", "placed_monster_names", "quests", "npcs", "npc_topics", "npc_texts", "houses",
+        "items", "transport_locations", "boat_routes", "stable_routes", "bolster_maps", "hand_ins",
+        "item_effects", "kill_credits", "monster_stats", "monster_descriptors", "monster_drops", "sounds",
+        "decorations", "character_data", "roster", "music", "loading_pictures", "map_navigation", "awards",
+        "autonotes", "scrolls", "npc_greetings", "transitions", "transition_map_texts", "house_exits",
+        "outdoor_travels", "random_items", "item_visuals", "item_placements", "complex_item_pictures",
+        "complex_item_picture_offsets", "house_movies", "house_animations", "object_list",
+        "monster_projectiles", "character_voices", "weapon_shop_standard", "weapon_shop_special",
+        "armor_shop_standard", "armor_shop_special", "magic_shop_standard", "magic_shop_special",
+        "alchemist_standard", "alchemist_special", "spellbook_shops", "training_halls", "arcomage_taverns"]
     },
     "scriptFile": {
       "description": "A Lua file inside the mod.",

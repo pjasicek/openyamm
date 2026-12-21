@@ -1,0 +1,14 @@
+# The Red Lantern plays a short game. The players start with a head start in magic.
+- number: 2002
+  tower_to_win: 25
+  resources_to_win: 55
+  tower_at_start: 10
+  wall_at_start: 5
+  quarry: 2
+  magic: 3
+  dungeon: 2
+  bricks: 6
+  gems: 8
+  recruits: 6
+  ai: 1
+  rules_text: 61007

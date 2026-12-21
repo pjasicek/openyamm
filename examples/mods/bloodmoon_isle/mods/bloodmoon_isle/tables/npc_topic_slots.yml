@@ -5,3 +5,5 @@
 # Ysolde's two.
 - {target: engine:npc/7002, topics: 61004}
 - {target: engine:npc/7002, topics: 61005}
+# Wren's one.
+- {target: engine:npc/7003, topics: 61006}

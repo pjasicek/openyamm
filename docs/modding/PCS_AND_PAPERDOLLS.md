@@ -166,9 +166,9 @@ that brings her into the party once the cult's pact is broken.
    numbers, as the game does when it starts; the game refuses the mod with the same messages. A save made with the
    mod's adventurer in the party needs the mod to continue (the save's mod record), like every save of a content mod.
 
-What a mod cannot do yet: its own NPC picture (the dialogue picture is a numbered game icon `npc####`; Ysolde's NPC
-shows the game's picture 5105, while her party portrait and her Adventurer's Inn slot show her own face), new doll
-layers fitted to the game's equipment art, and a new doll shape.
+For the NPC dialogue portrait use [a numbered icon](HOUSES_AND_NPCS.md) in the mod's NPC range. You can
+[fit equipment and add voices](TABLES.md#choosing-a-table) for the existing doll types. A new doll shape
+still needs engine support.
 
 ## Install and check in the game (development checkout)
 

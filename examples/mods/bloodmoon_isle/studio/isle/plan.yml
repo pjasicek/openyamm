@@ -19,7 +19,7 @@ spaces:
   - id: zone:pier
     name: North pier
     kind: zone
-    purpose: "Where the boat lands and leaves. Quiet, no spawns on the pier."
+    purpose: "A boat landing and a market. The inn faces a bowyer and a bookseller across the pier road."
   - id: zone:ridge
     name: West ridge
     kind: zone

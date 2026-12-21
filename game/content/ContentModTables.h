@@ -4,9 +4,12 @@
 
 #include <cstdint>
 #include <functional>
+#include <initializer_list>
 #include <limits>
+#include <map>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -52,6 +55,7 @@ enum class ContentModFieldType
     Integer,
     // "<least>-<most>", whole numbers, least not above most.
     CountRange,
+    Scale,
     // A map's file name: lower case letters, digits and underscores, then .odm or .blv.
     MapFile,
     // A world's id.
@@ -87,6 +91,7 @@ struct ContentModField
     int64_t minimum = std::numeric_limits<int32_t>::min();
     int64_t maximum = std::numeric_limits<int32_t>::max();
     std::string description;
+    std::vector<std::string> choices;
 };
 
 // What identifies one row: its canonical key, and the further lookups the game resolves it by, each of which must
@@ -126,6 +131,8 @@ struct ContentModSlotGroup
 
 struct ContentModTableDescriptor
 {
+    // When records run down columns, the expected row labels in the first column.
+    std::vector<std::string> columnHeaders;
     // The logical name mods use.
     std::string table;
     // The engine table it composes into: internal.
@@ -256,6 +263,8 @@ struct ContentModTableProvenance
     // empty when the value is the game's. A record another mod patched keeps its adder for every field that patch
     // did not write.
     std::string fieldOwner(const std::string &key, const std::string &field) const;
+    // Added rows and patches of the named fields, by key. The last relevant patch supplies the diagnostic source.
+    std::map<std::string, ContentModSource> writersOf(std::initializer_list<std::string_view> names) const;
     // What the cell held before any mod patched it (the game's value, or the adding mod's); nullopt when no patch
     // wrote it, and the table has it as it was.
     std::optional<std::string> valueBeforePatches(const std::string &key, const std::string &field) const;

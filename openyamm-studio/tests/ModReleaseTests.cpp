@@ -119,7 +119,7 @@ void checkInstallsAsSource(const std::filesystem::path &zip, const std::filesyst
     const auto readSource = [&source](const std::string &file) { return readFile(source / file); };
     const std::set<std::string> leftOut = OpenYAMM::Game::contentModFaceAtlasFramesLeftOut(paths, readSource);
     const std::set<std::string> pageSources =
-        OpenYAMM::Game::contentModCookedLoadingPicturesLeftOut(readSource("mod.yml"), paths, readSource);
+        OpenYAMM::Game::contentModCookedSourcesLeftOut(readSource("mod.yml"), paths, readSource);
     std::erase_if(expected, [&leftOut, &pageSources](const std::pair<std::string, std::string> &file)
         {
             const std::string key = OpenYAMM::Game::contentModPathKey(file.first);

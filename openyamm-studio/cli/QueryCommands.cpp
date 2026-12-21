@@ -9,6 +9,7 @@
 #include "core/Project.h"
 
 #include "engine/ImageAssetLoader.h"
+#include "game/content/ContentModSurfaces.h"
 #include "game/events/ModLuaApi.h"
 
 #include <yaml-cpp/yaml.h>
@@ -364,6 +365,22 @@ bool writeAssetSearchMembers(
             }
         }
 
+        for (const StagedContentMod &mod : session.contentMods())
+        {
+            for (const std::string &file : session.files().privateModFiles(mod.manifest.id))
+            {
+                const std::string path = lowerText(file);
+                if (Game::isContentModSurface(path))
+                {
+                    const std::string name = std::filesystem::path(path).stem().string();
+                    if (matches(name))
+                    {
+                        names[name] = true;
+                    }
+                }
+            }
+        }
+
         size_t shown = 0;
 
         // Liquids (engine/liquids/liquids.yml): a face texture of one of these names has no picture, the liquid
@@ -654,19 +671,38 @@ int runEventFunctions(const std::vector<std::string> &rawArguments)
 {
     std::vector<std::string> arguments = rawArguments;
     const bool mod = takeFlag(arguments, "--mod");
+    const bool reference = takeFlag(arguments, "--reference");
 
-    if (!arguments.empty())
+    if (!arguments.empty() || (reference && !mod))
     {
-        std::cerr << "usage: oymap event-functions [--mod]\n";
+        std::cerr << "usage: oymap event-functions [--mod [--reference]]\n";
         return 2;
     }
 
-    // --mod: what a content mod's script may call, the mod Lua API's contract (game/events/ModLuaApi.yml).
+    // --mod --reference: the whole reference (forms with their parameters' meanings, the library, the features), as
+    // `script-reference` ends, without an asset root.
+    if (reference)
+    {
+        std::cout << Game::modLuaApiReference();
+        return 0;
+    }
+
+    // --mod: what a content mod's script may call, the mod Lua API's contract (game/events/ModLuaApi.yml): each call
+    // form as a Lua-style declaration (a value table by its name), its kind and the version it came in.
     if (mod)
     {
         for (const Game::ModLuaApiEntry &entry : Game::modLuaApi().entries)
         {
-            std::cout << entry.name << "\t" << Game::modLuaApiKindName(entry.kind) << "\t" << entry.since << "\n";
+            if (entry.signatures.empty())
+            {
+                std::cout << entry.name << "\t" << Game::modLuaApiKindName(entry.kind) << "\t" << entry.since << "\n";
+            }
+
+            for (const Game::ModLuaApiSignature &signature : entry.signatures)
+            {
+                std::cout << Game::modLuaApiDeclaration(entry, signature) << "\t"
+                          << Game::modLuaApiKindName(entry.kind) << "\t" << entry.since << "\n";
+            }
         }
 
         return 0;

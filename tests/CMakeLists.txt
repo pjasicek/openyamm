@@ -173,6 +173,8 @@ add_executable(openyamm_unit_tests
     EventScriptingTests.cpp
     LuaSandboxTests.cpp
     ModLuaApiTests.cpp
+    ModderReportEngineTests.cpp
+    ModderReportTablesTests.cpp
     VoiceLineQueueTests.cpp
     MapStatsRegressionTests.cpp
     MapDeltaDataTests.cpp

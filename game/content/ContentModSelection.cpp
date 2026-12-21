@@ -186,6 +186,15 @@ std::optional<ContentIdLimits> contentIdLimits(const std::string &domain)
         return ContentIdLimits{1, 32767};
     }
 
+    if (domain == "voices")
+    {
+        return ContentIdLimits{1, 1000};
+    }
+    if (domain == "objects")
+    {
+        return ContentIdLimits{1, 32767};
+    }
+
     // Custom QBits start at 10000 (the game's own lie below); the quests table takes up to 999999.
     if (domain == "qbits")
     {
@@ -379,6 +388,200 @@ std::vector<std::string> contentModIdProblems(
     return problems;
 }
 
+std::string contentModIconNameProblem(const ContentModManifest &mod, const std::string &stem)
+{
+    if (stem.starts_with(mod.id + "_"))
+    {
+        return {};
+    }
+
+    // A portrait: npc and the number as the game draws it (npc%04u: at least four digits, no extra leading zero).
+    const std::string digits = stem.starts_with("npc") ? stem.substr(3) : std::string();
+    uint32_t number = 0;
+    const bool portraitName = digits.size() >= 4
+        && std::all_of(digits.begin(), digits.end(),
+            [](char character) { return character >= '0' && character <= '9'; })
+        && std::from_chars(digits.data(), digits.data() + digits.size(), number).ec == std::errc()
+        && (digits.size() == 4 || digits[0] != '0');
+
+    if (portraitName)
+    {
+        const ContentModIdRange *pNpcs = mod.findIdRange("npcs");
+
+        if (pNpcs != nullptr && number >= pNpcs->begin && number <= pNpcs->end)
+        {
+            return {};
+        }
+
+        return "a mod's portrait npc" + digits + ".png has a number of the mod's own idRanges npcs"
+            + (pNpcs != nullptr ? " (" + std::to_string(pNpcs->begin) + "-" + std::to_string(pNpcs->end) + ")"
+                                : std::string(" (the mod declares none)"));
+    }
+
+    return "a mod's icon is named for the mod: " + mod.id + "_" + stem + ".png (or a portrait npc<number>.png under "
+        "a number of the mod's npcs range)";
+}
+
+std::string contentModMinimapName(const std::string &modId, const std::string &mapFile)
+{
+    std::string stem = mapFile.substr(0, mapFile.rfind('.'));
+    std::transform(stem.begin(), stem.end(), stem.begin(),
+        [](unsigned char character) { return char(std::tolower(character)); });
+    return modId + "_" + stem;
+}
+
+std::string contentModMinimapProblem(const ContentModManifest &mod, const std::string &minimapTexture)
+{
+    std::string name = minimapTexture;
+    std::transform(name.begin(), name.end(), name.begin(),
+        [](unsigned char character) { return char(std::tolower(character)); });
+
+    if (name.empty() || name.starts_with(mod.id + "_"))
+    {
+        return {};
+    }
+
+    return "minimap_texture " + minimapTexture + " is no icon name of the mod: name its own " + mod.id
+        + "_<name>.png, or none for " + mod.id + "_<map stem>.png";
+}
+
+// The references supplied by the new auxiliary tables. The writer owns each individual field, including
+// a patch of a record from a required mod. The game checks actual records, Studio checks the mounted ranges.
+std::vector<std::string> contentModLinkProblems(const std::vector<ContentModManifest> &mods,
+    const std::function<bool(const std::string &, uint32_t)> &gameHas,
+    const std::function<bool(const std::string &)> &gameMap,
+    const std::function<bool(const std::string &)> &gameVideo)
+{
+    static const std::map<std::pair<std::string, std::string>, std::string> links = {
+        {{"arcomage_taverns", "rules_text"}, "npc_texts"},
+        {{"scrolls", "number"}, "items"}, {{"random_items", "number"}, "items"},
+        {{"item_visuals", "item"}, "items"}, {{"item_placements", "item"}, "items"},
+        {{"complex_item_pictures", "item"}, "items"}, {{"complex_item_picture_offsets", "item"}, "items"},
+        {{"complex_item_picture_offsets", "portrait"}, "characters"},
+        {{"npcs", "greeting"}, "npc_greetings"}, {{"transition_map_texts", "transition"}, "transitions"},
+        {{"house_animations", "number"}, "houses"}, {{"house_animations", "movie"}, "house_movies"},
+        {{"house_animations", "room_sound"}, "sounds"}, {{"houses", "exit_map"}, "maps"},
+        {{"character_data", "voice"}, "voices"}, {{"roster", "voice"}, "voices"},
+        {{"monster_projectiles", "object"}, "objects"}, {{"monster_projectiles", "impact_object"}, "objects"},
+        {{"items", "sprite"}, "objects"}};
+    std::map<std::pair<std::string, uint32_t>, std::string> owners;
+    std::map<std::string, std::string> maps;
+    for (const ContentModManifest &mod : mods)
+    {
+        for (const ContentIdClaim &claim : contentModFixedClaims(mod))
+        {
+            owners[{claim.domain, claim.id}] = mod.id;
+        }
+        for (const ContentModMapEntry &map : mod.maps)
+        {
+            if (map.kind == ContentModMapKindNew)
+            {
+                maps[lowerAscii(map.file)] = mod.id;
+            }
+        }
+    }
+
+    std::vector<std::string> problems;
+    for (const ContentModManifest &mod : mods)
+    {
+        for (const ContentModTableEntry &entry : mod.tables)
+        {
+            const std::string &table = entry.table;
+            const ContentModTableDescriptor *pTable = findContentModTable(table);
+            if (pTable == nullptr || entry.operation == ContentModOperation::Attach
+                || (table != "boat_routes" && table != "stable_routes"
+                    && table != "character_voices" && table != "outdoor_travels" && table != "house_exits"
+                    && table != "house_movies" && std::none_of(links.begin(), links.end(),
+                        [&table](const auto &link) { return link.first.first == table; })))
+            {
+                continue;
+            }
+
+            std::vector<ContentModRecord> records;
+            std::string error;
+            if (!parseContentModRecords(entry.text, entry.operation, mod.id, entry.path, records, error))
+            {
+                continue; // Composition reports parse and field errors.
+            }
+            for (const ContentModRecord &record : records)
+            {
+                for (const ContentModFieldValue &value : record.values)
+                {
+                    const ContentModField *pField = pTable->findField(value.field);
+                    std::string text;
+                    if (!pField || !checkContentModFieldValue(*pField, value.value, text).empty()
+                        || text.empty() || text == "0")
+                    {
+                        continue;
+                    }
+                    const std::string &field = value.field;
+                    const std::string where = record.source.text() + ": " + table + "." + field + " " + text;
+                    if (table == "outdoor_travels" || table == "house_exits" || table == "transition_map_texts")
+                    {
+                        if (pField->type == ContentModFieldType::MapFile)
+                        {
+                            const auto owner = maps.find(text);
+                            if ((table == "outdoor_travels" && !text.ends_with(".odm"))
+                                || (owner == maps.end() ? !gameMap(text) : !mod.reaches(owner->second)))
+                            {
+                                problems.push_back(where + " is not an available map of the required kind");
+                            }
+                            continue;
+                        }
+                    }
+
+                    std::string domain;
+                    if (const auto link = links.find({table, field}); link != links.end())
+                    {
+                        domain = link->second;
+                    }
+                    else if ((table == "boat_routes" || table == "stable_routes") && field.starts_with("destination_"))
+                    {
+                        domain = "transport_locations";
+                    }
+                    else if (table == "character_voices" && field != "number"
+                        && pField->type == ContentModFieldType::Integer)
+                    {
+                        domain = "sounds";
+                    }
+                    else if (table == "houses" && field == "video"
+                        && text.find_first_not_of("0123456789") == std::string::npos)
+                    {
+                        domain = "house_movies";
+                    }
+                    else if ((table == "house_movies" || table == "house_animations" || table == "houses")
+                        && field == "video")
+                    {
+                        if (text.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")
+                            != std::string::npos || !gameVideo(lowerAscii(text)))
+                        {
+                            problems.push_back(where + " is not a shipped house video stem");
+                        }
+                        continue;
+                    }
+                    else
+                    {
+                        continue;
+                    }
+                    uint32_t id = 0;
+                    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), id);
+                    const auto owner = owners.find({domain, id});
+                    if (parsed.ec != std::errc() || (owner == owners.end() && !gameHas(domain, id)))
+                    {
+                        problems.push_back(where + " names no record in " + domain);
+                    }
+                    else if (owner != owners.end() && !mod.reaches(owner->second))
+                    {
+                        problems.push_back(where + " belongs to " + owner->second + ": add it to requires");
+                    }
+                }
+            }
+        }
+    }
+    return problems;
+}
+
+
 std::vector<std::string> contentModOwnedRecordProblems(
     const ContentModManifest &mod,
     const std::vector<const ContentModManifest *> &requiredMods)
@@ -511,6 +714,133 @@ std::vector<std::string> contentModOwnedRecordProblems(
         }
     }
 
+    // The rows a mod adds to house_rules.txt's sections (shop stock, training halls, Arcomage, boats, stables): numbered
+    // inside its houses range, which no other mod's range overlaps and the game's rows (1-99) lie below.
+    const ContentModIdRange *pHouses = mod.findIdRange("houses");
+
+    for (const ContentModTableEntry &entry : mod.tables)
+    {
+        std::vector<ContentModRecord> records;
+        std::string error;
+        const bool ruleTable = std::any_of(ContentModHouseRuleSections.begin(), ContentModHouseRuleSections.end(),
+            [&entry](const ContentModHouseRuleSection &section) { return entry.table == section.table; });
+
+        if (!ruleTable || entry.operation != ContentModOperation::Append
+            || !parseContentModRecords(entry.text, entry.operation, mod.id, entry.path, records, error))
+        {
+            continue;
+        }
+
+        for (const ContentModRecord &record : records)
+        {
+            for (const ContentModFieldValue &value : record.values)
+            {
+                uint32_t number = 0;
+                const char *pEnd = value.value.data() + value.value.size();
+
+                if (value.field != "number" || std::from_chars(value.value.data(), pEnd, number).ptr != pEnd)
+                {
+                    continue;
+                }
+
+                if (pHouses == nullptr || number < pHouses->begin || number > pHouses->end)
+                {
+                    problems.push_back(entry.table + " " + entry.path + ":" + std::to_string(value.line) + ": row "
+                        + std::to_string(number) + " of the mod's house rules must lie " + rangeHint("houses")
+                        + " (the house's own number suits)");
+                }
+            }
+        }
+    }
+
+    // map_navigation: the mod's own new outdoor maps, their edges leading to its other new maps, a box that is no
+    // empty or inverted one, and an arrival point given whole.
+    const auto ownNewMap = [&mod](const std::string &file)
+    {
+        return std::any_of(mod.maps.begin(), mod.maps.end(), [&file](const ContentModMapEntry &candidate)
+            { return candidate.kind == ContentModMapKindNew && candidate.file == file; });
+    };
+
+    for (const ContentModTableEntry &entry : mod.tables)
+    {
+        std::vector<ContentModRecord> records;
+        std::string error;
+
+        if (entry.table != "map_navigation"
+            || !parseContentModRecords(entry.text, entry.operation, mod.id, entry.path, records, error))
+        {
+            continue;
+        }
+
+        for (const ContentModRecord &record : records)
+        {
+            std::map<std::string, ContentModFieldValue> values;
+
+            for (const ContentModFieldValue &value : record.values)
+            {
+                values[value.field] = value;
+            }
+
+            const auto where = [&](const std::string &field)
+            {
+                const auto value = values.find(field);
+                return "map_navigation " + entry.path + ":"
+                    + std::to_string(value != values.end() ? value->second.line : record.source.line) + ": ";
+            };
+            const auto number = [&values](const std::string &field) -> std::optional<int64_t>
+            {
+                const auto value = values.find(field);
+                int64_t parsed = 0;
+                const std::string text = value != values.end() ? value->second.value : std::string();
+                const auto [pEnd, failure] = std::from_chars(text.data(), text.data() + text.size(), parsed);
+                return failure == std::errc() && pEnd == text.data() + text.size()
+                    ? std::optional<int64_t>(parsed) : std::nullopt;
+            };
+            const std::string map = values.contains("map") ? lowerAscii(values["map"].value) : std::string();
+
+            if (!map.empty() && (!ownNewMap(map) || !map.ends_with(".odm")))
+            {
+                problems.push_back(where("map") + "map '" + values["map"].value + "' is no new outdoor map of the "
+                    "mod: map_navigation gives the edges of the mod's own .odm maps (maps: kind new)");
+            }
+
+            for (const char *pAxis : {"x", "y"})
+            {
+                const std::optional<int64_t> least = number(std::string("min_") + pAxis);
+                const std::optional<int64_t> most = number(std::string("max_") + pAxis);
+
+                if (least && most && *least >= *most)
+                {
+                    problems.push_back(where(std::string("max_") + pAxis) + "max_" + pAxis + " "
+                        + std::to_string(*most) + " is not above min_" + pAxis + " " + std::to_string(*least));
+                }
+            }
+
+            for (const char *pEdge : ContentModNavigationEdges)
+            {
+                const std::string edge = pEdge;
+                const auto destination = values.find(edge + "_map");
+                const std::string to =
+                    destination != values.end() ? lowerAscii(destination->second.value) : std::string();
+
+                if (!to.empty() && to != "0" && !ownNewMap(to))
+                {
+                    problems.push_back(where(edge + "_map") + edge + "_map '" + destination->second.value
+                        + "' is no new map of the mod: an edge leads to another of the mod's own maps (maps: kind "
+                        "new), or is 0");
+                }
+
+                const size_t given = values.count(edge + "_x") + values.count(edge + "_y") + values.count(edge + "_z");
+
+                if (given != 0 && given != 3)
+                {
+                    problems.push_back(where(edge + "_x") + edge + "_x, " + edge + "_y and " + edge + "_z come "
+                        "together: give all three, or none for the map's start");
+                }
+            }
+        }
+    }
+
     for (const ContentModMapEntry &map : mod.maps)
     {
         std::string error;
@@ -561,9 +891,6 @@ const std::vector<ContentShippedIdTable> &contentShippedIdTables()
             }
         }
 
-        // No mod adds an award or an autonote, but a mod's scripts write the ones in its ranges (ModLuaApi.yml).
-        tables.push_back({"awards", "engine/data_tables/english/awards.txt", 0});
-        tables.push_back({"autonotes", "engine/data_tables/english/autonote.txt", 0});
         return tables;
     }();
     return Tables;
@@ -576,22 +903,15 @@ void reserveContentShippedIds(
     const std::string &owner)
 {
     std::set<uint32_t> ids;
-
-    for (const std::vector<std::string> &row : rows)
+    const auto reserveCell = [&ids](const std::string &cell)
     {
-        if (table.idColumn >= row.size())
-        {
-            continue;
-        }
-
-        const std::string &cell = row[table.idColumn];
         const size_t first = cell.find_first_not_of(" \t\r\n");
         const size_t last = cell.find_last_not_of(" \t\r\n");
         uint32_t id = 0;
 
         if (first == std::string::npos)
         {
-            continue;
+            return;
         }
 
         const char *pBegin = cell.data() + first;
@@ -600,6 +920,23 @@ void reserveContentShippedIds(
         if (std::from_chars(pBegin, pEnd, id).ptr == pEnd && id != 0)
         {
             ids.insert(id);
+        }
+    };
+    if (table.domain == "voices" && !rows.empty())
+    {
+        for (const std::string &cell : rows.front())
+        {
+            reserveCell(cell);
+        }
+    }
+    else
+    {
+        for (const ContentModRow &row : rows)
+        {
+            if (table.idColumn < row.size())
+            {
+                reserveCell(row[table.idColumn]);
+            }
         }
     }
 
@@ -1234,6 +1571,46 @@ std::vector<SavedContentModCheck> checkSavedContentMods(
     }
 
     return checks;
+}
+
+std::vector<std::string> savedContentModsWithChangedFiles(
+    const std::vector<SavedContentMod> &saved,
+    const std::vector<SavedContentMod> &current)
+{
+    std::vector<std::string> changed;
+
+    for (const SavedContentMod &mod : saved)
+    {
+        const auto now = std::find_if(current.begin(), current.end(),
+            [&mod](const SavedContentMod &entry) { return entry.id == mod.id; });
+
+        if (now != current.end() && now->version == mod.version && now->saveSchema == mod.saveSchema
+            && now->fingerprint != mod.fingerprint)
+        {
+            changed.push_back(mod.id);
+        }
+    }
+
+    return changed;
+}
+
+std::vector<SavedContentMod> savedContentModsAcceptingChangedFiles(
+    const std::vector<SavedContentMod> &saved,
+    const std::vector<SavedContentMod> &current)
+{
+    const std::vector<std::string> changed = savedContentModsWithChangedFiles(saved, current);
+    std::vector<SavedContentMod> accepted = saved;
+
+    for (SavedContentMod &mod : accepted)
+    {
+        if (std::find(changed.begin(), changed.end(), mod.id) != changed.end())
+        {
+            mod.fingerprint = std::find_if(current.begin(), current.end(),
+                [&mod](const SavedContentMod &entry) { return entry.id == mod.id; })->fingerprint;
+        }
+    }
+
+    return accepted;
 }
 
 std::string contentModSaveMismatch(const ContentModSaveRecord &saved, const ContentModSaveRecord &current)

@@ -22,6 +22,18 @@ std::string lowerCopy(std::string text)
 
 namespace
 {
+std::vector<Engine::PrivateModRoot> privateAssets(const std::vector<StagedContentMod> &mods)
+{
+    std::vector<Engine::PrivateModRoot> roots;
+    for (const StagedContentMod &mod : mods)
+    {
+        Game::ContentModServedFiles served = Game::contentModServedFiles(mod.manifest);
+        roots.push_back({mod.manifest.id, std::move(served.files), std::move(served.directories),
+            mod.folder.parent_path()});
+    }
+    return roots;
+}
+
 std::filesystem::path &extraMount()
 {
     static std::filesystem::path mountRoot;
@@ -60,6 +72,9 @@ bool AssetSession::open(const std::filesystem::path &assetRoot, const std::strin
         content.extraMountRoots.push_back(extraMount());
     }
 
+    m_contentModWarnings.clear();
+    m_contentMods = stagedContentMods(extraMount(), m_contentModWarnings);
+    content.privateMods = privateAssets(m_contentMods);
     if (!m_files.initialize(assetRoot.parent_path(), assetRoot, Engine::AssetScaleTier::X1, profile, world, content))
     {
         errorMessage = "could not open the asset root " + assetRoot.string()
@@ -68,8 +83,6 @@ bool AssetSession::open(const std::filesystem::path &assetRoot, const std::strin
     }
 
     m_world = world;
-    m_contentModWarnings.clear();
-    m_contentMods = stagedContentMods(extraMount(), m_contentModWarnings);
     return true;
 }
 
@@ -99,6 +112,10 @@ void AssetSession::addContentMods(const std::vector<StagedContentMod> &mods, con
         {
             m_contentMods.push_back(mod);
         }
+    }
+    if (!m_files.setPrivateMods(privateAssets(m_contentMods)))
+    {
+        m_contentModWarnings.push_back("Could not mount the content mods' assets.");
     }
 }
 
@@ -133,9 +150,17 @@ bool loadMapFrom(
     map.stem = Game::mapScriptBaseName(map.fileName);
     map.kind = mapKindFromPath(map.fileName);
     const Engine::AssetFileSystem &files = session.files();
-    // "Data/games" is the engine's name for the mounted worlds' map folders, the active world's first.
+    const std::vector<StagedContentMod> &mods = session.contentMods();
+    const std::string owner = contentOwnerOfMap(mods, map.world, map.fileName);
+    // Keep an installed project build ahead of the mod's packaged copy, as for its Lua below.
+    const bool privateMap = !pOwn && !owner.empty() && !files.exists("Data/games/" + map.fileName);
+    const auto mapPath = [&](const std::string &name)
+    {
+        return privateMap ? Engine::AssetFileSystem::privateModPath(owner, Game::contentModMapFilePath(name))
+                          : "Data/games/" + name;
+    };
     const std::optional<std::vector<uint8_t>> bytes = pOwn != nullptr ? std::optional<std::vector<uint8_t>>(pOwn->bytes)
-        : files.readBinaryFile("Data/games/" + map.fileName);
+        : files.readBinaryFile(mapPath(map.fileName));
 
     if (!bytes)
     {
@@ -161,7 +186,7 @@ bool loadMapFrom(
     // The scene and its overlays, in the game's order.
     const std::string sceneFileName = map.stem + ".scene.yml";
     const bool ownScene = pOwn != nullptr && pOwn->sceneText.has_value();
-    map.scenePath = ownScene ? pOwn->scenePath : "Data/games/" + sceneFileName;
+    map.scenePath = ownScene ? pOwn->scenePath : mapPath(sceneFileName);
     const std::optional<std::string> sceneText = ownScene ? pOwn->sceneText : files.readTextFile(map.scenePath);
 
     if (!sceneText)
@@ -247,9 +272,9 @@ bool loadMapFrom(
     }
 
     // The event script: the map's own, its overlays appended, the support and world scripts in front.
-    std::string scriptPath;
-    const std::optional<std::string> script =
-        Game::readFirstExistingText(files, Game::buildLuaScriptPathCandidates(map.stem, false), scriptPath);
+    std::string scriptPath = mapPath(map.stem + ".lua");
+    const std::optional<std::string> script = privateMap ? files.readTextFile(scriptPath)
+        : Game::readFirstExistingText(files, Game::buildLuaScriptPathCandidates(map.stem, false), scriptPath);
 
     if (!script)
     {
@@ -275,9 +300,6 @@ bool loadMapFrom(
         Game::readExistingTexts(files, Game::buildLuaWorldCommonPathCandidates(files, map.world), worldCommonPath);
     // The content mods' scripts as the game runs them with this map. A mod's own map runs its script as the mod's: the
     // one read here (the mount's install of the build stands in front of the copy the mod's folder holds).
-    const std::vector<StagedContentMod> &mods = session.contentMods();
-    const std::string owner = contentOwnerOfMap(mods, map.world, map.fileName);
-
     for (const std::string &warning : session.contentModWarnings())
     {
         map.warnings.push_back(warning);

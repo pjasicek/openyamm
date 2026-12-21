@@ -1,4 +1,5 @@
 #include "core/Mods.h"
+#include "core/RgbaPng.h"
 #include "engine/render/CookedTextureHeader.h"
 #include "engine/update/Sha256.h"
 #include "game/content/ContentModMedia.h"
@@ -78,23 +79,17 @@ std::string cookedTexture(uint64_t codec, uint64_t sourceHash, uint64_t semantic
     return bytes;
 }
 
-std::string bigEndian(uint32_t value)
-{
-    return {static_cast<char>(value >> 24), static_cast<char>(value >> 16), static_cast<char>(value >> 8),
-        static_cast<char>(value)};
-}
-
 std::string littleEndian(uint32_t value)
 {
     return {static_cast<char>(value), static_cast<char>(value >> 8), static_cast<char>(value >> 16),
         static_cast<char>(value >> 24)};
 }
 
-// The start of a PNG file, to its IHDR chunk's size: all the check reads of one. `tail` makes two files differ.
+// The cook check reads the header including its CRC. The tail distinguishes different source hashes.
 std::string pngOfSize(uint32_t width, uint32_t height, const std::string &tail = {})
 {
-    return std::string("\x89PNG\r\n\x1a\n", 8) + bigEndian(13) + "IHDR" + bigEndian(width) + bigEndian(height)
-        + std::string("\x08\x06\x00\x00\x00", 5) + tail;
+    const std::vector<uint8_t> png = encodeRgbaPng(width, height, std::vector<uint8_t>(width * height * 4));
+    return std::string(png.begin(), png.begin() + 33) + tail;
 }
 
 // A glTF binary whose images are `embedded` PNG files in its buffer and `uris` external files.
@@ -340,6 +335,45 @@ TEST_CASE("mod cook check: PNG art is noted with its cost and the cook command, 
     std::filesystem::remove_all(root);
 }
 
+TEST_CASE("mod cook check: only the x4 and x2 cooks of a wall ship, with one source and matching logical size")
+{
+    const std::filesystem::path root = cookScratch("wall");
+    const std::filesystem::path folder = emptyMod(root);
+    const auto master = folder / "assets/textures_x4/cook_wall.png";
+    const auto desktop = folder / "assets/textures_x4/cook_wall.oytex";
+    const auto mobile = folder / "cooked/android/assets/textures_x2/cook_wall.oytex";
+    const std::string png = pngOfSize(128, 64);
+    writeFile(master, png);
+    ModZipResult zip;
+    std::string error;
+    CHECK_FALSE(zipMod(folder, root / "dist", zip, error));
+    CHECK(error.find("missing surface cook") != std::string::npos);
+    const auto misplaced = folder / "assets/textures_x2/cook_wall.png";
+    writeFile(misplaced, png);
+    CHECK(linesWith(checked(folder).problems, {"PNG masters directly in assets/textures_x4/"}) == 1);
+    std::filesystem::remove(misplaced);
+
+    const uint64_t hash = std::stoull(OpenYAMM::Engine::sha256Hex(png.data(), png.size()).substr(0, 16), nullptr, 16);
+    const auto surface = [hash](uint64_t codec, uint64_t width, uint64_t levels)
+    {
+        std::array<uint64_t, 15> fields = {OpenYAMM::Engine::CookedTextureMagic,
+            OpenYAMM::Engine::CookedTextureVersion, codec, 1, 0, width, width / 2, levels, hash, 0, 0, 1};
+        return std::string(reinterpret_cast<const char *>(fields.data()), sizeof(fields)) + "x";
+    };
+    writeFile(desktop, surface(CodecBc7, 128, 8));
+    writeFile(mobile, surface(CodecAstc4x4, 128, 8));
+    CHECK(linesWith(checked(folder).problems, {"half-size x2"}) == 1);
+    writeFile(mobile, surface(CodecAstc4x4, 64, 7));
+    const auto report = checked(folder);
+    REQUIRE_MESSAGE(report.clean(), joined(report.problems));
+    REQUIRE_MESSAGE(zipMod(folder, root / "dist", zip, error), error);
+    CHECK(zip.fileCount == 3);
+    writeFile(master, png + "changed");
+    CHECK_FALSE(zipMod(folder, root / "stale", zip, error));
+    CHECK(error.find("stale cook") != std::string::npos);
+    std::filesystem::remove_all(root);
+}
+
 TEST_CASE("mod cook check: a loading picture's cooked page replaces its PNG in the ZIP and the save's fingerprint")
 {
     const std::filesystem::path root = cookScratch("page");
@@ -377,9 +411,9 @@ TEST_CASE("mod cook check: a loading picture's cooked page replaces its PNG in t
     CHECK(std::filesystem::is_regular_file(installedIcons / "cook_mod_banner.png"));
 
     // What the ZIP leaves out is what the save's fingerprint leaves out (contentModGameplayFingerprint takes the same
-    // contentModCookedLoadingPicturesLeftOut; tests/ContentModMediaTests.cpp checks the fingerprints themselves).
+    // contentModCookedSourcesLeftOut; tests/ContentModMediaTests.cpp checks the fingerprints themselves).
     const auto readText = [&folder](const std::string &file) { return readFile(folder / file); };
-    const std::set<std::string> leftOut = OpenYAMM::Game::contentModCookedLoadingPicturesLeftOut(
+    const std::set<std::string> leftOut = OpenYAMM::Game::contentModCookedSourcesLeftOut(
         readText("mod.yml"), {"tables/loading_pictures.yml", "assets/icons_x2/cook_mod_loading.png",
             "assets/icons_x2/cook_mod_loading.oytex", "assets/icons_x2/cook_mod_banner.png",
             "assets/icons_x2/cook_mod_banner.oytex"}, readText);

@@ -154,8 +154,8 @@ TEST_CASE("mod lua api contract reads and names the game's functions")
     }
 
     const std::string reference = modLuaApiReference();
-    CHECK(reference.find("evt.SetQuestBit(qbit)") != std::string::npos);
-    CHECK(reference.find("mod.on(event, filter, handler)") != std::string::npos);
+    CHECK(reference.find("evt.SetQuestBit(qbit: integer)") != std::string::npos);
+    CHECK(reference.find("mod.on(event: string, filter: table, handler: function)") != std::string::npos);
 }
 
 TEST_CASE("mod lua cannot reach load or _G")
@@ -378,6 +378,20 @@ TEST_CASE("mod lua manifest scripts, writes_qbits and aliases")
     CHECK(owner->owns("qbits", 230));
     CHECK_FALSE(owner->owns("qbits", 231));
     CHECK(owner->aliases.at("items/seal") == 14002);
+
+    const ContentModFileReader reader = [](const std::string &, const std::string &path)
+    {
+        return path.starts_with("events/") ? std::optional<std::string>("") : std::nullopt;
+    };
+    std::vector<std::string> problems;
+    const std::vector<ModLuaChunk> own =
+        contentModMapScriptChunks(reader, {*manifest}, "out09.odm", "isle", problems);
+    const std::vector<ModLuaChunk> base = contentModMapScriptChunks(reader, {*manifest}, "out09.odm", "", problems);
+    REQUIRE(problems.empty());
+    REQUIRE(own.size() == 1);
+    REQUIRE(base.size() == 1);
+    CHECK(own.front().ownMap);
+    CHECK_FALSE(base.front().ownMap);
 
     // A reason is required, and an alias names a number of the mod's own range.
     CHECK_FALSE(parseContentModManifest(text + "  - {qbit: 231}\n", "isle", error));
@@ -632,4 +646,133 @@ TEST_CASE("mod lua tr translates through the mod's own catalogue")
 
     std::error_code error;
     std::filesystem::remove_all(root, error);
+}
+
+TEST_CASE("mod lua NPC actions check computed ownership and persist dialogue changes")
+{
+    PartyFixture fixture;
+    std::shared_ptr<ModLuaOwner> owner = std::make_shared<ModLuaOwner>(*ownerOf("isle"));
+    owner->ownedRanges["npcs"].emplace_back(5100, 5109);
+    owner->ownedRanges["npc_topics"].emplace_back(61001, 61009);
+    std::vector<std::string> errors;
+    const ModLuaChunk script = chunkOf(owner, "events/npc.lua", R"lua(
+RegisterEvent(10, nil, function()
+    assert(mod.supports("npc_dialogue", 1) and not mod.supports("npc_dialogue", 2))
+    local foreign = 1
+    assert(not pcall(evt.MoveNPC, foreign, 2))
+    assert(not pcall(evt.SpeakNPC, foreign))
+    assert(not pcall(evt.SetNPCGreeting, foreign, 3))
+    assert(not pcall(evt.SetNPCTopic, foreign, 0, 61001))
+    assert(not pcall(evt.SetNPCTopic, 5100, 6, 61001))
+    assert(not pcall(evt.SetNPCTopic, 5100, 0, foreign))
+    assert(not pcall(evt.MoveNPC, 5100, -1))
+    evt.MoveNPC(5100, 2121)
+    evt.SetNPCGreeting(5100, 23)
+    evt.SetNPCTopic(5100, 5, 61001)
+    evt.SetNPCTopic(5100, 0, 0)
+    evt.SpeakNPC(5100)
+end)
+)lua");
+    CHECK(modLuaOwnedWriteProblems(script).empty());
+    CHECK(modLuaOwnedWriteProblems(chunkOf(owner, "test.lua", "evt.SpeakNPC(1)\nevt.MoveNPC(1, 0)")).size() == 2);
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, "", {script}, errors);
+    REQUIRE(errors.empty());
+    fixture.eventRuntime.executeEventById(program, std::nullopt, 10, fixture.runtimeState, &fixture.party);
+    REQUIRE(fixture.runtimeState.pendingDialogueContext.has_value());
+    CHECK(fixture.runtimeState.pendingDialogueContext->sourceId == 5100);
+
+    PartyFixture loaded;
+    loaded.party.campaign().restoreSnapshot(fixture.party.campaign().snapshot());
+    loaded.party.campaign().applyNpcStateTo(loaded.runtimeState);
+    CHECK(loaded.runtimeState.npcGreetingOverrides.at(5100) == 23);
+    CHECK(loaded.runtimeState.npcHouseOverrides.at(5100) == 2121);
+    CHECK(loaded.runtimeState.npcTopicOverrides.at(5100).at(5) == 61001);
+    CHECK(loaded.runtimeState.npcTopicOverrides.at(5100).at(0) == 0);
+}
+
+TEST_CASE("mod lua map timers require a free event and only the owner can control the schedule")
+{
+    PartyFixture fixture;
+    std::vector<std::string> errors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map,
+        "RegisterMapTimerEvent(5, 120, function() end)\nRegisterEvent(6, 'Name only', nil)\n"
+        "SetMapMetadata({onLeave={11}})\n",
+        {chunkOf(ownerOf("isle"), "events/time.lua", R"lua(
+assert(not pcall(RegisterMapTimerEvent, 5, 30, function() end))
+assert(not pcall(RegisterMapTimerEvent, 6, 30, function() end))
+assert(not pcall(RegisterMapTimerEvent, 11, 30, function() end))
+assert(not pcall(RegisterMapTimerEvent, 7, 0, function() end))
+assert(not pcall(RegisterMapTimerEvent, 7, 60, function() end, nil, nil, -1))
+RegisterMapTimerEvent(7, 90, function() evt.StopTimer(7) end, "Bell", "Ring", 15)
+RegisterMapTimerEvent(10, 120, function() end)
+RegisterMapOnLoadEvent(8, nil, function()
+    assert(not pcall(evt.StartTimer, 5))
+    assert(not pcall(evt.StopTimer, 10))
+    assert(not pcall(evt.StartTimer, 7, -1))
+    assert(not pcall(evt.StopTimer, 8))
+    evt.StartTimer(7, 60)
+end)
+)lua"),
+            chunkOf(ownerOf("cove"), "events/other.lua", R"lua(
+RegisterEvent(9, nil, function()
+    assert(not pcall(evt.StopTimer, 7))
+    assert(not pcall(evt.StartTimer, 7))
+    mod.mapSet("checked", 1)
+end)
+)lua")}, errors);
+    REQUIRE(errors.empty());
+    CHECK(program->onLoadEventIds() == std::vector<uint16_t>{8});
+    REQUIRE(program->timerTriggers().size() == 3);
+    CHECK(program->timerTriggers()[1].intervalGameMinutes == 1.5);
+    CHECK(program->timerTriggers()[1].initialDelayGameMinutes == 0.25);
+
+    const std::optional<ScriptedEventProgram> global = programOf(ScriptedEventScope::Global,
+        "RegisterGlobalTimerEvent(10, 90, function() end)", {}, errors);
+    REQUIRE(errors.empty());
+
+    for (uint16_t event : {8, 7, 9})
+    {
+        fixture.eventRuntime.executeEventById(program, global, event, fixture.runtimeState, &fixture.party);
+    }
+
+    CHECK(fixture.runtimeState.namedMapVars.contains("mod:cove:checked"));
+    REQUIRE(fixture.runtimeState.timerControls.size() == 2);
+    CHECK(fixture.runtimeState.timerControls.front().start);
+    CHECK(fixture.runtimeState.timerControls.front().delayGameMinutes == 1.0);
+    CHECK_FALSE(fixture.runtimeState.timerControls.back().start);
+}
+
+TEST_CASE("mod lua flag writes require the map owner and explicit summons charge per monster")
+{
+    PartyFixture fixture;
+    std::vector<std::string> errors;
+    const std::optional<ScriptedEventProgram> program = programOf(ScriptedEventScope::Map, "",
+        {chunkOf(ownerOf("isle"), "maps/isle.lua", R"lua(
+RegisterEvent(1, nil, function()
+    assert(not pcall(evt.SetChestBit, -1, ChestFlag.Opened, true))
+    assert(not pcall(evt.SetMonsterBit, 1, 0xffffffff, true))
+    evt.SetMonsterBit(2, MonsterBits.Invisible, true)
+    evt.SetChestBit(0, ChestFlag.Trapped, 0)
+end)
+)lua", true),
+            chunkOf(ownerOf("cove"), "events/other.lua", R"lua(
+RegisterEvent(2, nil, function()
+    assert(not pcall(evt.SetMonsterBit, 2, MonsterBits.Hostile, true))
+    assert(not pcall(evt.SetChestBit, 0, ChestFlag.Opened, true))
+    assert(not pcall(evt.SummonMonstersById, {monster=65537}))
+    assert(not pcall(evt.SummonMonstersById, {monster=1, count=-1}))
+    assert(not pcall(evt.SummonMonstersById, {monster=1, mm9={}}))
+    assert(not pcall(evt.SummonMonstersById, {monster=1, x=0/0}))
+    local n, actors = evt.SummonMonstersById{monster=1, count=64}
+    assert(n == 0 and #actors == 0)
+    assert(not pcall(evt.SummonMonstersById, {monster=1}))
+    mod.mapSet("checked", 1)
+end)
+)lua")}, errors);
+    REQUIRE(errors.empty());
+    fixture.eventRuntime.executeEventById(program, std::nullopt, 1, fixture.runtimeState, &fixture.party);
+    fixture.eventRuntime.executeEventById(program, std::nullopt, 2, fixture.runtimeState, &fixture.party);
+    CHECK(fixture.runtimeState.actorSetMasks.at(2) == 0x10000);
+    CHECK(fixture.runtimeState.chestClearMasks.at(0) == 1);
+    CHECK(fixture.runtimeState.namedMapVars.contains("mod:cove:checked"));
 }

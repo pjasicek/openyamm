@@ -438,7 +438,11 @@ ContentModTableDescriptor npcsModTable()
             32767, "The NPC's number: fixed, inside the mod's idRanges npcs.",
             {ContentModOperation::Append, ContentModOperation::Patch, ContentModOperation::Attach}},
         {displayText("name", 1, true, "The name the player reads."),
-            integerField("portrait", 2, 0, 100000, "The portrait's number (npc portraits, as NPC 1's 1465)."),
+            integerField("portrait", 2, 0, 100000, "The portrait's number, drawn from npc<number>.png (at least four "
+                "digits: npc0042, npc7001): a portrait of the game (as NPC 1's 1465), or the mod's own "
+                "assets/icons_x2/npc<number>.png (126 x 146) under a number of its own idRanges npcs (an NPC's own "
+                "number suits), which no other mod's range overlaps. The game refuses the mod when one of the game's "
+                "portraits has that number."),
             integerField("house", 6, 0, 100000, "The house the NPC is found in (house_data number); 0 none."),
             integerField("profession", 7, 0, 1000, "The profession (npc_professions.txt); 0 none."),
             integerField("greeting", 8, 0, 100000, "The greeting (npc_greet.txt); 0 none."),
@@ -475,7 +479,19 @@ ContentModTableDescriptor housesModTable()
     // A house's service comes from its type and the row of house_rules.txt's section for that type that type_index
     // names (HouseTable: houseRuleId). A shop's stock is kept per house number, so a mod shop that reuses a shipped
     // stock row keeps stock of its own. That the row exists is the loader's check, against the composed rules.
-    return numberedTable({"houses", "engine/data_tables/house_data.txt", "house", 1, 24, "houses", 65535,
+    // The still picture and the sounds are cells past the game's columns that only a mod's new house fills: a shipped
+    // house takes them from its house_animations row, which would win over a patch, so they are not patchable.
+    const auto newHouseOnly = [](ContentModField field)
+    {
+        field.patchable = false;
+        return field;
+    };
+    ContentModField soundBase = newHouseOnly(integerField("sound_base", ContentModHouseSoundBaseColumn, 0, 65535,
+        "The number before the house's speech sounds (sounds.txt or the mod's sounds): base + 1 greets the party on "
+        "entering, + 2 says it has too little gold, + 3 and + 4 say goodbye (a shop's rude and polite, a temple's or "
+        "bank's one). base + 1 must be a sound; 0 none. The game's own house voices start at 30200, 30300, ..."));
+    return numberedTable({"houses", "engine/data_tables/house_data.txt", "house", 1, ContentModHouseColumnCount,
+            "houses", 65535,
             "The house's number: fixed, inside the mod's idRanges houses; a map's door enters it by this number."},
         {integerField("type_index", 1, 0, 65535, "The row of house_rules.txt that gives the house its service, in "
                 "the section of its type: a shop's stock (Weapon shops Standart and Special, ...), a temple's, "
@@ -489,14 +505,31 @@ ContentModTableDescriptor housesModTable()
                 return type;
             }(),
             integerField("map", 3, 0, 100000, "The town or map number the house belongs to."),
-            textField("video", 4, "The background picture or video of its screen."),
+            textField("video", 4, "The video its screen plays: a number names a row of the game's house_movies.txt "
+                "(246: human poor house 1), a name a video of the game (Videos/Houses/<name>.ogv). A mod ships no "
+                "video: give `picture` for a still of its own."),
             displayText("name", 5, true, "The house's name."),
             displayText("proprietor_name", 6, false, "Who keeps it."),
             displayText("proprietor_title", 7, false, "The keeper's title."),
             integerField("proprietor_picture", 8, 0, 100000, "The keeper's portrait number."),
+            integerField("price_multiplier", 12, 1, 100, "Whole-number price multiplier for goods and services, "
+                "1 to 5 for weapon, armor, magic and alchemist shops."),
+            integerField("skill_price_multiplier", 13, 1, 100, "Whole-number multiplier for learning skills."),
+            newHouseOnly(integerField("stock_refresh_days", 15, 1, 365, "Days between shop restocks.")),
             integerField("open_hour", 18, 0, 24, "The hour it opens."),
             integerField("close_hour", 19, 0, 24, "The hour it closes (0 and 0: always open)."),
-            displayText("enter_text", 23, false, "Text shown on entering.")});
+            integerField("exit_picture", 20, 0, 7, "Extra exit picture slot."),
+            integerField("exit_map", 21, 0, 32767, "Destination map number."),
+            integerField("exit_restriction", 22, -6, 999999, "Required QBit or negative house_exits point number."),
+            displayText("enter_text", 23, false, "Text shown on entering."),
+            newHouseOnly(textField("picture", ContentModHousePictureColumn, "A still picture drawn where the video "
+                "plays whenever no video frame shows (no video, or one that cannot be found): an icon of the mod by "
+                "its name without extension (assets/icons_x2/<picture>.png), stretched over the video area (460 x 344 "
+                "at the design size), starting with the mod's id and an underscore.")),
+            newHouseOnly(textField("enter_sound", ContentModHouseEnterSoundColumn, "A sound by name played on "
+                "entering, beside the door and the greeting: the game's (sounds.txt) or the mod's own sounds row's "
+                "name (or a required mod's).")),
+            soundBase});
 }
 
 ContentModTableDescriptor itemsModTable()
@@ -507,7 +540,8 @@ ContentModTableDescriptor itemsModTable()
         "Helm, Belt, Cloak, Gauntlets, Boots, Ring, Amulet, Gem, Gold, Reagent, Bottle, Sscroll, Book, Mscroll, Misc.");
     equipStat.required = true;
     equipStat.clearable = false;
-    ContentModField picture = textField("picture", 1, "Its inventory icon's name (an icon of the game).");
+    ContentModField picture = textField("picture", 1, "Inventory icon of the game, this mod or a required mod. "
+        "For a new icon use assets/icons_x2/<mod>_<name>.png and give the stem.");
     picture.required = true;
     picture.clearable = false;
     return numberedTable({"items", "engine/data_tables/items.txt", "item", 1, 21, "items", 65535,
@@ -521,7 +555,7 @@ ContentModTableDescriptor itemsModTable()
             textField("material", 8, "0, or the rarity: artifact, relic, special."),
             integerField("identify_difficulty", 9, 0, 1000, "How hard it is to identify and repair."),
             displayText("unidentified_name", 10, false, "Its name before it is identified."),
-            integerField("sprite", 11, 0, 10000, "The object it is on the ground (object_list.txt number)."),
+            integerField("sprite", 11, 0, 32767, "The object it is on the ground (object_list.txt number)."),
             integerField("equip_x", 14, -1000, 1000, "Its paperdoll offset x."),
             integerField("equip_y", 15, -1000, 1000, "Its paperdoll offset y."),
             displayText("description", 16, false, "What the player reads when inspecting it."),
@@ -684,10 +718,26 @@ ContentModTableDescriptor transportRoutesModTable(const std::string &table, cons
 {
     // house_rules.txt's Boats or Stables section: the house's number among its type, then four destinations
     // (transport_locations numbers, repeated to fill). Composed on that section's rows alone (the loader cuts it out).
-    NumberedTable spec{table, "engine/data_tables/house_rules.txt", kind, 0, 5, "", 32767,
-        "The " + kind + "'s number among its type (house_data.txt's second column)."};
-    spec.operations = {ContentModOperation::Attach};
-    ContentModTableDescriptor descriptor = numberedTable(spec, {});
+    // Append adds the row of a mod's own boat or stable, numbered inside the mod's houses range (the selection checks
+    // it: contentModOwnedRecordProblems); attach adds a destination to any row.
+    NumberedTable spec{table, "engine/data_tables/house_rules.txt", kind, 0, 5, "", 65535,
+        "The " + kind + "'s number among its type (house_data.txt's second column, houses' type_index). A row the mod "
+        "adds is numbered inside its own idRanges houses (its house's own number suits)."};
+    spec.operations = {ContentModOperation::Append, ContentModOperation::Attach};
+    std::vector<ContentModField> destinations;
+
+    for (size_t index = 1; index <= 4; ++index)
+    {
+        ContentModField destination = integerField("destination_" + std::to_string(index), index, 0, 65535,
+            index == 1 ? "Where a new " + kind + " goes first (a transport_locations number; 0 is the first of them)."
+                       : "Another destination; none when left out.");
+        destination.required = index == 1;
+        destination.defaultValue.clear();
+        destination.clearable = index != 1;
+        destinations.push_back(destination);
+    }
+
+    ContentModTableDescriptor descriptor = numberedTable(spec, destinations);
     descriptor.idDomain.clear();
     descriptor.idField.clear();
     // Transport location 0 is a real destination (the first stable rides to it): a 0 is no free place here.
@@ -696,6 +746,209 @@ ContentModTableDescriptor transportRoutesModTable(const std::string &table, cons
         "takes a place that is empty or repeats an earlier destination; it fails when all four differ.", false,
         "transport_locations", "engine:transport_location/"});
     return descriptor;
+}
+
+namespace
+{
+// A section of house_rules.txt whose rows a mod's own houses use (`houses` type_index names the row): append only,
+// numbered inside the mod's houses range (contentModOwnedRecordProblems), composed on the section's rows alone.
+ContentModTableDescriptor houseRuleSectionTable(const ContentModHouseRuleSection &section, size_t columnCount,
+    const std::string &numberOf, std::vector<ContentModField> fields)
+{
+    NumberedTable spec{section.table, "engine/data_tables/house_rules.txt", section.table, 0, columnCount, "", 65535,
+        "The row's number, which the type_index of " + numberOf + " names: inside the mod's own idRanges houses (the "
+        "house's own number suits); the game's rows stay the game's."};
+    spec.operations = {ContentModOperation::Append};
+    ContentModTableDescriptor descriptor = numberedTable(spec, fields);
+    descriptor.idDomain.clear();
+    descriptor.idField.clear();
+    return descriptor;
+}
+
+ContentModField requiredInteger(const std::string &name, size_t column, int64_t minimum, int64_t maximum,
+    const std::string &description)
+{
+    ContentModField field = integerField(name, column, minimum, maximum, description);
+    field.required = true;
+    field.defaultValue.clear();
+    field.clearable = false;
+    return field;
+}
+
+std::vector<ContentModField> itemKindFields(const std::string &prefix, size_t firstColumn, const std::string &kinds)
+{
+    std::vector<ContentModField> fields;
+
+    for (size_t index = 0; index < 4; ++index)
+    {
+        fields.push_back(integerField(prefix + "item_kind_" + std::to_string(index + 1), firstColumn + index, 0, 255,
+            index == 0 ? "The kinds of item it stocks, one per field (" + kinds + "; as the game's rows of the "
+                "section use them); 0 none." : "Another kind; 0 none."));
+    }
+
+    return fields;
+}
+}
+
+std::optional<std::pair<std::string, std::string>> stockSectionNamesForHouseType(const std::string &houseType)
+{
+    if (houseType == "Weapon Shop")
+    {
+        return std::pair<std::string, std::string>{"Weapon shops Standart", "Weapon shops Special"};
+    }
+
+    if (houseType == "Armor Shop")
+    {
+        return std::pair<std::string, std::string>{"Armor shops Standart", "Armor shops Special"};
+    }
+
+    if (houseType == "Magic Shop")
+    {
+        return std::pair<std::string, std::string>{"Magic shops Standart", "Magic shops Special"};
+    }
+
+    if (houseType == "Alchemist")
+    {
+        return std::pair<std::string, std::string>{"Alchem shops Standart", "Alchem shops Special"};
+    }
+
+    return std::nullopt;
+}
+
+bool isSpellbookHouseType(const std::string &houseType)
+{
+    return houseType == "Elemental Guild"
+        || houseType == "Light Guild"
+        || houseType == "Dark Guild"
+        || houseType == "Self Guild"
+        || houseType == "Fire Guild"
+        || houseType == "Air Guild"
+        || houseType == "Water Guild"
+        || houseType == "Earth Guild"
+        || houseType == "Spirit Guild"
+        || houseType == "Mind Guild"
+        || houseType == "Body Guild"
+        || houseType == "Arcane Guild"
+        || houseType == "Spell Shop";
+}
+
+void checkContentModHouseRules(const ContentModSource &writer, uint32_t houseId, const std::string &type,
+    uint32_t typeIndex, uint32_t mapId, float priceMultiplier,
+    const std::function<bool(const std::string &, uint32_t)> &hasRule, std::vector<std::string> &problems)
+{
+    const auto requireSection = [&](const std::string &name)
+    {
+        if (hasRule(name, typeIndex != 0 ? typeIndex : mapId))
+        {
+            return;
+        }
+
+        const auto section = std::find_if(ContentModHouseRuleSections.begin(), ContentModHouseRuleSections.end(),
+            [&name](const ContentModHouseRuleSection &candidate) { return name == candidate.section; });
+        const std::string table = section != ContentModHouseRuleSections.end() ? section->table : "";
+        problems.push_back(writer.text() + ": house " + std::to_string(houseId) + " (" + type
+            + "): type_index " + std::to_string(typeIndex) + " names no row of house_rules.txt's "
+            + name + " section. Reuse an existing row or add one with " + table);
+    };
+
+    if (const auto stock = stockSectionNamesForHouseType(type))
+    {
+        // PriceCalculator::itemRepairPrice divides the item's value by (6 - priceMultiplier).
+        if (priceMultiplier >= 6)
+        {
+            problems.push_back(writer.text() + ": house " + std::to_string(houseId)
+                + ": price_multiplier must be below 6 for shops that offer repairs");
+        }
+        requireSection(stock->first);
+        requireSection(stock->second);
+    }
+    else if (isSpellbookHouseType(type))
+    {
+        requireSection("Spellbook shops");
+    }
+    else if (type == "Training")
+    {
+        requireSection("Training halls");
+    }
+    else if (type == "Boats" || type == "Stables")
+    {
+        requireSection(type);
+    }
+    else if (type == "Tavern" && typeIndex != 0)
+    {
+        requireSection("Arcomage in taverns");
+    }
+}
+
+ContentModTableDescriptor houseRulesModTable(const std::string &table)
+{
+    const auto section = std::find_if(ContentModHouseRuleSections.begin(), ContentModHouseRuleSections.end(),
+        [&table](const ContentModHouseRuleSection &candidate) { return table == candidate.table; });
+
+    if (section == ContentModHouseRuleSections.end() || section->kind == ContentModHouseRuleKind::Routes)
+    {
+        return {};
+    }
+
+    const std::string sectionName = section->section;
+    const std::string quality = "The quality of what it sells, as the game's rows of the section give it (1 the "
+        "poorest; the game's shops go to 6)";
+
+    switch (section->kind)
+    {
+        case ContentModHouseRuleKind::WeaponStock:
+        {
+            std::vector<ContentModField> fields = {requiredInteger("quality", 1, 0, 100, quality + ".")};
+            const std::vector<ContentModField> kinds = itemKindFields("", 2, "1 any weapon, 2 two-handed, 3 missile, "
+                "23 sword, 24 dagger, 25 axe, 26 spear, 27 bow, 28 mace, 29 club, 30 staff");
+            fields.insert(fields.end(), kinds.begin(), kinds.end());
+            return houseRuleSectionTable(*section, 6, "a Weapon Shop", fields);
+        }
+        case ContentModHouseRuleKind::ArmorStock:
+        {
+            const std::string armorKinds = "31 leather, 32 chain, 33 plate, 34 shield, 35 helm, 36 belt, 37 cloak, "
+                "38 gauntlets, 39 boots";
+            std::vector<ContentModField> fields = {requiredInteger("quality", 1, 0, 100, quality + ": the top shelf "
+                "(the game's shops: helms and gauntlets).")};
+            const std::vector<ContentModField> first = itemKindFields("", 2, armorKinds);
+            fields.insert(fields.end(), first.begin(), first.end());
+            fields.push_back(integerField("second_quality", 6, 0, 100, "The quality of the bottom shelf (the game's "
+                "shops: armour and shields); 0 none."));
+            const std::vector<ContentModField> second = itemKindFields("second_", 7, armorKinds);
+            fields.insert(fields.end(), second.begin(), second.end());
+            return houseRuleSectionTable(*section, 11, "an Armor Shop", fields);
+        }
+        case ContentModHouseRuleKind::Quality:
+            return houseRuleSectionTable(*section, 2, sectionName.starts_with("Alchem") ? "an Alchemist" : "a Magic "
+                "Shop", {requiredInteger("quality", 1, 0, 100, quality + ".")});
+        case ContentModHouseRuleKind::Spellbooks:
+            return houseRuleSectionTable(*section, 2, "a guild or Spell Shop", {requiredInteger("quality", 1, 0, 100,
+                "Which spellbooks it sells, as the game's rows give it (the game's guilds use 1-11: higher sells "
+                "books of higher circles).")});
+        case ContentModHouseRuleKind::Training:
+            return houseRuleSectionTable(*section, 2, "a Training hall", {requiredInteger("max_level", 1, 1, 10000,
+                "The highest level it trains a character to.")});
+        case ContentModHouseRuleKind::Arcomage:
+            return houseRuleSectionTable(*section, 13, "a Tavern (a tavern without a row has no Arcomage)",
+                {requiredInteger("tower_to_win", 1, 1, 10000, "The tower height that wins."),
+                    requiredInteger("resources_to_win", 2, 1, 100000, "The resource count that wins."),
+                    requiredInteger("tower_at_start", 3, 1, 10000, "Each player's tower at the start."),
+                    requiredInteger("wall_at_start", 4, 0, 10000, "Each player's wall at the start."),
+                    requiredInteger("quarry", 5, 0, 100, "Bricks gained each turn (the quarry)."),
+                    requiredInteger("magic", 6, 0, 100, "Gems gained each turn (the magic)."),
+                    requiredInteger("dungeon", 7, 0, 100, "Recruits gained each turn (the dungeon)."),
+                    requiredInteger("bricks", 8, 0, 10000, "Bricks at the start."),
+                    requiredInteger("gems", 9, 0, 10000, "Gems at the start."),
+                    requiredInteger("recruits", 10, 0, 10000, "Recruits at the start."),
+                    integerField("ai", 11, 0, 2, "How well the tavern's player plays: 0, 1 or 2 (the best)."),
+                    integerField("rules_text", 12, 0, 65535, "The npc_texts number of the text that states the "
+                        "victory rules: one of the mod's own npc_texts, or the game's (its taverns use 137-149); 0 "
+                        "none.")});
+        case ContentModHouseRuleKind::Routes:
+            break;
+    }
+
+    return {};
 }
 
 std::string contentModMapWithoutContinentProblem(const std::string &modId, const std::string &mapFile, int mapId)
@@ -732,6 +985,92 @@ ContentModTableDescriptor bolsterMapsModTable()
             textField("custom_sky", 9, "A sky texture of the classic sky; empty for the default."),
             marker("rain", 10, "", "-: never rain (with weather x); empty: may rain."),
             marker("snow", 11, "", "x: snow instead of rain.")});
+    return descriptor;
+}
+
+ContentModTableDescriptor mapNavigationModTable()
+{
+    // map_navigation.txt (MapStats::applyOutdoorNavigationRows): "/ MapFile ..." as its header, then the map's file,
+    // its edge box, and per edge the map past it, the days the trip takes, the heading and the arrival point.
+    static const std::string KeyPrefix = "engine:map_navigation/";
+
+    ContentModTableDescriptor descriptor;
+    descriptor.table = "map_navigation";
+    descriptor.sourcePath = "engine/data_tables/map_navigation.txt";
+    descriptor.sinceApiMinor = 0;
+    descriptor.keyForm = KeyPrefix + "<map file>";
+    descriptor.textKind = "map_navigation";
+    descriptor.headerRow = 0;
+    descriptor.keyColumn = ContentModNavigationMapColumn;
+    descriptor.columnCount = ContentModNavigationColumnCount;
+    descriptor.operations = {ContentModOperation::Append};
+
+    ContentModField map;
+    map.name = "map";
+    map.column = ContentModNavigationMapColumn;
+    map.type = ContentModFieldType::MapFile;
+    map.identity = true;
+    map.description = "One of the mod's own new outdoor maps (maps: kind new, .odm), by its file name; one row each.";
+    descriptor.fields.push_back(map);
+
+    const auto bound = [](const std::string &name, size_t column, const std::string &description)
+    {
+        ContentModField field = integerField(name, column, -1000000, 1000000, description);
+        field.required = true;
+        field.defaultValue.clear();
+        return field;
+    };
+    descriptor.fields.push_back(bound("min_x", ContentModNavigationBoundsColumn, "The west edge: the party walks no "
+        "further west (x, map units; a 128-cell terrain spans -23143 to 23143)."));
+    descriptor.fields.push_back(bound("max_x", ContentModNavigationBoundsColumn + 1, "The east edge, above min_x."));
+    descriptor.fields.push_back(bound("min_y", ContentModNavigationBoundsColumn + 2, "The south edge."));
+    descriptor.fields.push_back(bound("max_y", ContentModNavigationBoundsColumn + 3, "The north edge, above min_y."));
+
+    for (size_t edge = 0; edge < ContentModNavigationEdges.size(); ++edge)
+    {
+        const std::string name = ContentModNavigationEdges[edge];
+        const size_t travel = ContentModNavigationFirstEdgeColumn + edge * 3;
+        const size_t arrival = ContentModNavigationFirstArrivalColumn + edge * 3;
+        ContentModField destination = textField(name + "_map", travel, "The map the party travels to when it "
+            "walks over the " + name + " edge: another of the mod's own new maps; 0 or left out: none, the edge "
+            "only stops it.");
+        destination.defaultValue = "0";
+        descriptor.fields.push_back(destination);
+        descriptor.fields.push_back(integerField(name + "_days", travel + 1, 0, 365, "The days the trip over the "
+            + name + " edge takes."));
+        descriptor.fields.push_back(integerField(name + "_heading", travel + 2, -360, 360, "The party's heading on "
+            "arrival, in degrees (0 east, 90 north); 0 keeps its own."));
+
+        for (size_t axis = 0; axis < 3; ++axis)
+        {
+            const std::string axisName(1, "xyz"[axis]);
+            ContentModField point = integerField(name + "_" + axisName, arrival + axis, -1000000, 1000000,
+                "Where the trip over the " + name + " edge arrives (" + axisName + "); x, y and z come together, and "
+                "left out the party arrives at the map's start.");
+            point.defaultValue.clear();
+            point.clearable = true;
+            descriptor.fields.push_back(point);
+        }
+    }
+
+    descriptor.identify = [](const ContentModRow &row) -> std::optional<ContentModRowIdentity>
+    {
+        const std::string file = lowerAscii(cellOf(row, ContentModNavigationMapColumn));
+
+        // The header ("/ MapFile ...") and notes start with / or #.
+        if (file.empty() || file.front() == '/' || file.front() == '#')
+        {
+            return std::nullopt;
+        }
+
+        ContentModRowIdentity identity;
+        identity.key = KeyPrefix + file;
+        return identity;
+    };
+    descriptor.textName = [](const std::string &key)
+    {
+        return key.starts_with(KeyPrefix) ? key.substr(KeyPrefix.size()) : key;
+    };
     return descriptor;
 }
 
@@ -1441,17 +1780,339 @@ std::optional<uint32_t> contentModMonsterNumber(const std::string &key)
     return isWholeNumber(number) ? std::optional<uint32_t>(uint32_t(std::stoul(number))) : std::nullopt;
 }
 
+namespace
+{
+// Additional engine tables. Rows keyed by an existing item, house or map refer to that record, and
+// do not claim its number a second time.
+ContentModField choice(ContentModField field, std::vector<std::string> values)
+{
+    field.choices = std::move(values);
+    return field;
+}
+
+ContentModTableDescriptor mapFileTable(const std::string &table, size_t columns)
+{
+    ContentModTableDescriptor result;
+    result.table = table;
+    result.sourcePath = "engine/data_tables/" + table + ".txt";
+    result.operations = {ContentModOperation::Append, ContentModOperation::Patch};
+    result.columnCount = columns;
+    const std::string prefix = "engine:" + table + "/";
+    result.keyForm = prefix + "<map file>";
+    ContentModField map = requiredText("map", 0, "Destination or source map file, including its extension.");
+    map.type = ContentModFieldType::MapFile;
+    map.identity = true;
+    result.fields = {map};
+    result.identify = [prefix](const ContentModRow &row) -> std::optional<ContentModRowIdentity>
+    {
+        const std::string file = lowerAscii(cellOf(row, 0));
+        if (!file.ends_with(".odm") && !file.ends_with(".blv"))
+        {
+            return std::nullopt;
+        }
+        return ContentModRowIdentity{prefix + file, {}};
+    };
+    return result;
+}
+
+void addJournalAndTravelTables(std::vector<ContentModTableDescriptor> &tables)
+{
+    tables.push_back(numberedTable({"awards", "engine/data_tables/english/awards.txt", "award", 0, 4,
+        "awards", 65535, "Award bit."}, {paragraphField("text", 1, "Award text."),
+        integerField("sort", 2, -32768, 32767, "Display priority.")}));
+    tables.push_back(numberedTable({"autonotes", "engine/data_tables/english/autonote.txt", "autonote", 0, 4,
+        "autonotes", 65535, "Autonote bit."}, {paragraphField("text", 1, "Journal text."),
+        choice(defaultedText("category", 2, "Misc", "Journal tab. Stat is fountains, Teacher is trainers."),
+            {"Misc", "Potion", "Stat", "Obelisk", "Seer", "Teacher"})}));
+    tables.push_back(numberedTable({"scrolls", "engine/data_tables/english/scroll.txt", "scroll", 0, 4,
+        "", 65535, "Readable item number."}, {paragraphField("text", 1, "Message on the scroll.")}));
+    ContentModField again = paragraphField("again", 2, "Greeting after the first visit.");
+    again.required = false;
+    again.clearable = true;
+    tables.push_back(numberedTable({"npc_greetings", "engine/data_tables/npc_greet.txt", "npc_greeting", 0, 5,
+        "npc_greetings", 65535, "Greeting number used by npcs.greeting."},
+        {paragraphField("first", 1, "First greeting."), again}));
+    tables.push_back(numberedTable({"transitions", "engine/data_tables/english/trans.txt", "transition", 0, 3,
+        "transitions", 65535, "Entrance text number."}, {paragraphField("text", 1, "Transition description.")}));
+    ContentModTableDescriptor transitions = mapFileTable("transition_map_texts", 3);
+    transitions.fields.push_back(requiredInteger("transition", 1, 1, 65535, "Transition text number."));
+    tables.push_back(std::move(transitions));
+
+    ContentModTableDescriptor exits = mapFileTable("house_exits", 19);
+    exits.headerRow = 3;
+    for (size_t i = 0; i < 18; ++i)
+    {
+        const std::string name = std::string(1, "xyz"[i % 3]) + "_" + std::to_string(1 + i / 3);
+        ContentModField point = integerField(name, i + 1, -1000000, 1000000, "Arrival coordinate.");
+        point.required = i < 3;
+        point.defaultValue.clear();
+        exits.fields.push_back(point);
+    }
+    tables.push_back(std::move(exits));
+
+    ContentModTableDescriptor travel = mapFileTable("outdoor_travels", 19);
+    size_t column = 1;
+    for (const std::string side : {"up", "down", "left", "right"})
+    {
+        ContentModField destination = textField(side + "_map", column++, "Outdoor destination file.");
+        destination.type = ContentModFieldType::MapFile;
+        travel.fields.push_back(destination);
+        travel.fields.push_back(choice(textField(side + "_side", column++, "Arrival edge."),
+            {"up", "down", "left", "right"}));
+        travel.fields.push_back(integerField(side + "_days", column++, 0, 365, "Days on the road."));
+    }
+    travel.fields.push_back(choice(textField("straight", 13, "Keep the party's lateral position."), {"x"}));
+    tables.push_back(std::move(travel));
+}
+
+void addEquipmentTables(std::vector<ContentModTableDescriptor> &tables)
+{
+    std::vector<ContentModField> weights;
+    for (size_t i = 1; i <= 6; ++i)
+    {
+        weights.push_back(integerField("level_" + std::to_string(i), i + 1, 0, 10000, "Treasure weight."));
+    }
+    tables.push_back(numberedTable({"random_items", "engine/data_tables/random_items.txt", "random_item",
+        2, 8, "", 65535, "Item number."}, weights));
+
+    for (const std::string table : {"item_visuals", "item_placements", "complex_item_pictures",
+             "complex_item_picture_offsets"})
+    {
+        const bool placement = table == "item_placements";
+        const bool inventory = table == "item_visuals";
+        const bool offsets = table == "complex_item_picture_offsets";
+        const std::string source = placement ? "item_visuals" : table;
+        const std::string prefix = "engine:" + table + "/";
+        ContentModTableDescriptor d;
+        d.table = table;
+        d.sourcePath = "engine/data_tables/" + source + ".txt";
+        d.operations = {ContentModOperation::Append, ContentModOperation::Patch};
+        d.keyForm = prefix + "<item>" + (placement ? "/<doll>/<slot>" : offsets ? "/<portrait>" : "");
+        d.columnCount = placement || inventory ? 10 : offsets ? 4 : 16;
+        d.keyColumn = 1;
+        d.headerRow = placement || inventory ? 2 : offsets ? 0 : 1;
+        d.fields = {requiredInteger("item", 1, 1, 65535, "Item number.")};
+        d.fields.front().identity = true;
+        if (placement)
+        {
+            d.fields.push_back(requiredInteger("doll", 2, 0, 5, "Doll type."));
+            d.fields.push_back(choice(requiredText("slot", 3, "Equipment slot."),
+                {"OffHand", "MainHand", "Bow", "Armor", "Helm", "Belt", "Cloak", "Gauntlets",
+                    "Boots", "Amulet", "Ring1", "Ring2", "Ring3", "Ring4", "Ring5", "Ring6"}));
+            d.fields[1].identity = d.fields[2].identity = true;
+        }
+        if (offsets)
+        {
+            d.fields.push_back(requiredInteger("portrait", 0, 0, 65535, "Character portrait number."));
+            d.fields.back().identity = true;
+        }
+        if (inventory)
+        {
+            d.fields.push_back(requiredInteger("cells_x", 6, 1, 14, "Inventory width."));
+            d.fields.push_back(requiredInteger("cells_y", 7, 1, 9, "Inventory height."));
+            for (const std::string name : {"inventory_scale", "jewelry_scale"})
+            {
+                ContentModField scale = defaultedText(name, d.fields.size() + 5, "1", "Draw scale in (0, 1].");
+                scale.type = ContentModFieldType::Scale;
+                d.fields.push_back(scale);
+            }
+        }
+        else
+        {
+            const size_t first = offsets ? 2 : 4;
+            for (size_t i = 0; i < (placement || offsets ? 2u : 12u); ++i)
+            {
+                std::string name = i % 2 ? "y" : "x";
+                if (!placement && !offsets)
+                {
+                    name += "_" + std::to_string(i / 2);
+                }
+                d.fields.push_back(integerField(name, first + i, -4096, 4096, "Logical pixels."));
+            }
+        }
+        const std::string kind = inventory ? "inventory" : placement ? "placement" : "";
+        d.completeAddedRow = [kind, offsets](ContentModRow &row)
+        {
+            if (!offsets)
+            {
+                row[0] = kind.empty() ? row[1] : kind;
+            }
+        };
+        d.identify = [prefix, kind, offsets, placement](const ContentModRow &row)
+            -> std::optional<ContentModRowIdentity>
+        {
+            const std::string item = cellOf(row, 1);
+            const std::string first = cellOf(row, 0);
+            if (!isWholeNumber(item) || (kind.empty() ? !isWholeNumber(first) : first != kind))
+            {
+                return std::nullopt;
+            }
+            std::string key = prefix + std::to_string(std::stoul(item));
+            if (placement)
+            {
+                key += "/" + cellOf(row, 2) + "/" + lowerAscii(cellOf(row, 3));
+            }
+            if (offsets)
+            {
+                key += "/" + first;
+            }
+            return ContentModRowIdentity{key, {}};
+        };
+        tables.push_back(std::move(d));
+    }
+}
+
+void addHouseAndObjectTables(std::vector<ContentModTableDescriptor> &tables)
+{
+    tables.push_back(numberedTable({"house_movies", "engine/data_tables/house_movies.txt", "house_movie", 0, 5,
+        "house_movies", 65535, "Movie number."}, {requiredText("video", 1, "House video stem.")}));
+    tables.push_back(numberedTable({"house_animations", "engine/data_tables/house_animations.txt", "house_animation",
+        0, 10, "", 65535, "House number."}, {integerField("movie", 1, 0, 65535, "Movie number."),
+        displayText("name", 2, false, "Building name."), textField("video", 4, "Video stem, overrides movie."),
+        textField("enter_sound", 5, "Sound name."), integerField("room_sound", 6, 0, 65535, "Room sound."),
+        integerField("sound_base", 7, 0, 65535, "Voice base."),
+        integerField("portrait", 8, 0, 100000, "Proprietor portrait.")}));
+
+    ContentModTableDescriptor objects = numberedTable({"object_list", "engine/data_tables/object_list.txt",
+        "object", 0, 13, "objects", 32767, "Object number."}, {requiredText("name", 0, "Object name."),
+        requiredText("sprite", 1, "Sprite name."), integerField("radius", 3, 0, 32767, "Collision radius."),
+        integerField("height", 4, 0, 32767, "Collision height."),
+        integerField("lifetime", 5, 0, 32767, "Lifetime in ticks."),
+        integerField("speed", 6, 0, 32767, "Initial speed."),
+        integerField("sprite_id", 7, 0, 65535, "Sprite number."),
+        integerField("trail_color", 8, 0, 4294967295, "Packed trail colour."),
+        integerField("red", 9, 0, 255, "Red."), integerField("green", 10, 0, 255, "Green."),
+        integerField("blue", 11, 0, 255, "Blue."), defaultedText("flags", 12, "0", "Object flags.")});
+    objects.fields.front().column = objects.keyColumn = 2;
+    objects.identify = [](const ContentModRow &row) -> std::optional<ContentModRowIdentity>
+    {
+        const std::string id = cellOf(row, 2);
+        if (!isWholeNumber(id) || id == "0")
+        {
+            return std::nullopt;
+        }
+        return ContentModRowIdentity{"engine:object/" + std::to_string(std::stoul(id)), {}};
+    };
+    tables.push_back(std::move(objects));
+
+    ContentModTableDescriptor missiles;
+    missiles.table = "monster_projectiles";
+    missiles.sourcePath = "engine/data_tables/monster_projectiles.txt";
+    missiles.keyForm = "engine:monster_projectile/<lowercase token>";
+    missiles.columnCount = 3;
+    missiles.operations = {ContentModOperation::Append, ContentModOperation::Patch};
+    missiles.fields = {requiredText("token", 0, "Missile name."),
+        requiredInteger("object", 1, 1, 32767, "Flying object."),
+        integerField("impact_object", 2, 0, 32767, "Impact object.")};
+    missiles.fields.front().identity = true;
+    missiles.identify = [](const ContentModRow &row) -> std::optional<ContentModRowIdentity>
+    {
+        const std::string token = lowerAscii(cellOf(row, 0));
+        if (token.find_first_not_of("-0123456789") == std::string::npos || !isWholeNumber(cellOf(row, 1)))
+        {
+            return std::nullopt;
+        }
+        return ContentModRowIdentity{"engine:monster_projectile/" + token, {}};
+    };
+    tables.push_back(std::move(missiles));
+}
+
+ContentModTableDescriptor characterVoicesModTable()
+{
+    // One logical record per voice column. Blank and unused reaction rows retain their positions.
+    constexpr const char *Rows[] = {
+        "", "Disarmed", "Disarmed", "Closed1", "Closed2", "FailedDisarm1", "FailedDisarm2", "ChooseMe1",
+        "ChooseMe2", "BadItem1", "BadItem2", "GoodItem1", "GoodItem2", "CantIdent1", "CantIdent2", "Repaired1",
+        "Repaired2", "CantRep1", "CantRep2", "WeakMonster1", "WeakMonster2", "BigMonster1", "BigMonster2",
+        "CantIdMon1", "CantIdMon2", "QuickSpell1", "QuickSpell2", "Hungry1", "Hungry2", "SoftInjure1",
+        "SoftInjure1", "HardInjured1", "HardInjured2", "Dying1", "Dying2", "Drunk1", "Drunk2", "Insane1",
+        "Insane2", "Poison1", "Poison2", "Cursed1", "Cursed2", "Fall1", "Fall2", "CantRestHere1",
+        "CantRestHere2", "NeedMoreGold1", "NeedMoreGold2", "InventoryFull1", "InventoryFull2", "PotionMixed1",
+        "PotionMixed2", "FailMixing1", "FailMixing2", "NeedAKey1", "NeedAKey2", "LearnSpell1", "LearnSpell2",
+        "CantLearn1", "CantLearn2", "CantEquip1", "CantEquip2", "Hello1", "Hello2", "Hello3", "Hello4",
+        "Hello5", "Hello6", "", "", "", "", "Win!1", "Win!2", "Heh1", "Heh2", "LastStanding1", "LastStanding2",
+        "Leave1", "Leave2", "Enter1", "Enter2", "Yes1", "Yes2", "Thanks1", "Thanks2", "Indignant", "Indignant",
+        "", "", "", "", "Move!1", "Move!2", "", "", "", "", "", "", "", "Disarmed", "Closed2", "FailedDisarm2",
+        "ChooseMe2", "BadItem2", "GoodItem2", "CantIdent2", "Repaired2", "CantRep2", "WeakMonster2",
+        "BigMonster2", "CantIdMon2", "QuickSpell2", "SoftInjure1", "SoftInjure1", "SoftInjure1", "SoftInjure1",
+        "HardInjured2", "CantRestHere2", "NeedMoreGold2", "NeedAKey2", "LearnSpell2", "CantLearn2",
+        "CantEquip2", "Win!2", "Heh2", "Enter2", "Yes2", "Indignant", "Move!2", "Name", "World", "", "Man",
+        "Woman", "Dragon", "Undead Man", "Undead Woman", "Undead Dragon", "", ""
+    };
+    std::vector<ContentModField> fields;
+    std::unordered_map<std::string, size_t> occurrences;
+    for (size_t i = 1; i < std::size(Rows); ++i)
+    {
+        const std::string cue = Rows[i];
+        if (cue.empty())
+        {
+            continue;
+        }
+        std::string name = lowerAscii(cue);
+        std::replace(name.begin(), name.end(), ' ', '_');
+        std::erase(name, '!');
+        const size_t occurrence = ++occurrences[name];
+        if (occurrence > 1)
+        {
+            name += "_" + std::to_string(occurrence);
+        }
+        if (cue == "Name")
+        {
+            fields.push_back(displayText(name, i, true, "Voice name."));
+        }
+        else if (cue == "World")
+        {
+            fields.push_back(textField(name, i, "World for the voice picker."));
+        }
+        else if (cue == "Man" || cue == "Woman" || cue == "Dragon" || cue.starts_with("Undead "))
+        {
+            fields.push_back(choice(textField(name, i, "Eligible for " + cue + "."), {"x"}));
+        }
+        else
+        {
+            fields.push_back(integerField(name, i, 0, 65535, "Sound number for " + cue + "."));
+        }
+    }
+    ContentModTableDescriptor d = numberedTable({"character_voices", "engine/data_tables/character_voices.txt",
+        "voice", 0, std::size(Rows), "voices", 1000, "Voice set number."}, fields);
+    d.columnHeaders.assign(std::begin(Rows), std::end(Rows));
+    return d;
+}
+
+const std::vector<ContentModTableDescriptor> &contentModTables()
+{
+    static const std::vector<ContentModTableDescriptor> Tables = []
+    {
+        std::vector<ContentModTableDescriptor> tables = {mapStatsModTable(), placedMonsterNamesModTable(),
+            questsModTable(), npcsModTable(), npcTopicsModTable(), npcTextsModTable(), housesModTable(),
+            itemsModTable(), transportLocationsModTable(), transportRoutesModTable("boat_routes", "boat"),
+            transportRoutesModTable("stable_routes", "stable"), bolsterMapsModTable(), handInsModTable(),
+            itemEffectsModTable(), killCreditsModTable(), monsterStatsModTable(), monsterDescriptorsModTable(),
+            monsterDropsModTable(), soundsModTable(), decorationsModTable(), characterDataModTable(),
+            rosterModTable(), musicModTable(), loadingPicturesModTable(), mapNavigationModTable()};
+        addJournalAndTravelTables(tables);
+        addEquipmentTables(tables);
+        addHouseAndObjectTables(tables);
+        tables.push_back(characterVoicesModTable());
+
+        for (const ContentModHouseRuleSection &section : ContentModHouseRuleSections)
+        {
+            if (section.kind != ContentModHouseRuleKind::Routes)
+            {
+                tables.push_back(houseRulesModTable(section.table));
+            }
+        }
+
+        return tables;
+    }();
+
+    return Tables;
+}
+}
+
 const ContentModTableDescriptor *findContentModTable(const std::string &table)
 {
-    static const std::vector<ContentModTableDescriptor> Tables = {mapStatsModTable(), placedMonsterNamesModTable(),
-        questsModTable(), npcsModTable(), npcTopicsModTable(), npcTextsModTable(), housesModTable(), itemsModTable(),
-        transportLocationsModTable(), transportRoutesModTable("boat_routes", "boat"),
-        transportRoutesModTable("stable_routes", "stable"), bolsterMapsModTable(), handInsModTable(),
-        itemEffectsModTable(), killCreditsModTable(), monsterStatsModTable(), monsterDescriptorsModTable(),
-        monsterDropsModTable(), soundsModTable(), decorationsModTable(), characterDataModTable(), rosterModTable(),
-        musicModTable(), loadingPicturesModTable()};
-
-    for (const ContentModTableDescriptor &descriptor : Tables)
+    for (const ContentModTableDescriptor &descriptor : contentModTables())
     {
         if (descriptor.table == table)
         {
@@ -1464,10 +2125,15 @@ const ContentModTableDescriptor *findContentModTable(const std::string &table)
 
 std::vector<std::string> contentModTableNames()
 {
-    return {"map_stats", "placed_monster_names", "quests", "npcs", "npc_topics", "npc_texts", "houses", "items",
-        "transport_locations", "boat_routes", "stable_routes", "bolster_maps", "hand_ins", "item_effects",
-        "kill_credits", "monster_stats", "monster_descriptors", "monster_drops", "sounds", "decorations", "character_data",
-        "roster", "music", "loading_pictures"};
+    std::vector<std::string> names;
+    names.reserve(contentModTables().size());
+
+    for (const ContentModTableDescriptor &descriptor : contentModTables())
+    {
+        names.push_back(descriptor.table);
+    }
+
+    return names;
 }
 
 const ContentModTableDescriptor *findContentModTableOfWorldFile(const std::string &contributionPath)

@@ -1589,8 +1589,7 @@ bool describeSceneOverlay(
     YAML::Node built;
     checkSceneOverlayWords(project, issues);
     // The overlay's own monsters, items and ladders, as the build lowers them (with the asset root's tables).
-    LoweringOptions options = readLoweringOptions(assetRoot);
-    addWorldTableRows(assetRoot, world, options);
+    LoweringOptions options = readLoweringOptions(assetRoot, world);
     readOverlayBase(project, session, map, *baseText, options);
     LoweredIndoorMap lowered;
     lowerOverlayProject(project, options, lowered, issues);

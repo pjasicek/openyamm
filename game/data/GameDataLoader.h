@@ -513,6 +513,9 @@ private:
     // picture's portrait, a hand-in's recruit.
     bool checkContentModCharacters(const Engine::AssetFileSystem &assetFileSystem);
     bool checkContentModHouses();
+    // A house a mod adds shows a picture of its own (contentModPictureProblem), plays an enter sound the game or the mod
+    // (or a mod it requires) has by name, and greets with a sound: its sound_base + 1 is one of those sounds.
+    bool checkContentModMediaAndLinks(const Engine::AssetFileSystem &assetFileSystem);
     // Each number a mod attaches (an NPC's topic, a boat's destination) names a record of the game (its own rows and
     // the mounted worlds', as the tables hold them), of the mod or of a mod it requires (review R1#5).
     bool checkContentModAttachments(const Engine::AssetFileSystem &assetFileSystem);
@@ -530,9 +533,10 @@ private:
     // m_contentModMusicPaths and m_contentModLoadingPictures; the problems are added to `problems`. False when the rows
     // do not compose.
     bool bindContentModMedia(const Engine::AssetFileSystem &assetFileSystem, std::vector<std::string> &problems);
-    // Every mod item (items, as composed into `itemRows`): its mod's package, NoRandom, and the effect profile of its
+    // Every mod item (items, as composed into `itemRows`): its package, loot eligibility and the effect profile of its
     // item_effects row. The mods' item_effects rows are composed here, each mod's a contribution of its own.
     bool composeContentModItems(
+        const std::vector<ContentModRow> &randomItemRows,
         std::vector<std::vector<std::string>> &itemRows,
         std::vector<KeyedTableContributionRows> &effectContributions);
     // Preflight: no map's own script has an event the game gives the content mods' entrances and kill hooks there.

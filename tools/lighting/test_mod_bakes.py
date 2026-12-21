@@ -60,6 +60,17 @@ class ModBakesTest(unittest.TestCase):
         self.assertFalse((self.mod / 'maps/isle.lighting').exists())
         self.assertFalse((self.mod / 'maps/isle.lamps').exists())
 
+    def test_mod_face_master_tracks_a_staged_bake(self):
+        master = self.mod / 'assets/textures_x4/m_wall.png'
+        master.parent.mkdir(parents=True)
+        master.write_bytes(b'wall')
+        mod_bakes.lighting_dependencies.return_value.append(('engine/textures_x4/m_wall.png', fnv1a64(b'wall')))
+        self.assertTrue(self.check())
+        master.write_bytes(b'new wall')
+        self.assertFalse(self.check())
+        master.unlink()
+        self.assertFalse(self.check())
+
     def test_changed_game_asset_or_recipe_makes_the_bake_stale(self):
         (self.assets / 'engine/sprites.txt').write_text('other sprites')
         self.assertFalse(self.check())

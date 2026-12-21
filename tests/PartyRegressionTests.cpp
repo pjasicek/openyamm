@@ -992,6 +992,9 @@ TEST_CASE("party records mm7 arcomage champion qbit after all antagarich taverns
     OpenYAMM::Game::Party party = {};
     party.seed(createRegressionPartySeed());
 
+    CHECK_FALSE(party.arcomageTavernCountsForChampion(2002));
+    CHECK_FALSE(party.arcomageTavernCountsForChampion(239));
+    CHECK(party.arcomageTavernCountsForChampion(240));
     party.recordArcomageWin(239, 0, 0);
     CHECK_FALSE(party.campaign().hasQuestBit(750));
 

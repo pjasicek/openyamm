@@ -1,5 +1,9 @@
 # One random loot pool
 
+Format 2 mods opt new items into random loot with positive [random_items weights](modding/TABLES.md#adding-records).
+The loader keeps the item's package and restricts it to the mod's declared worlds. Explicit `NoRandom` still wins.
+A weight does not add the mod's package to a shop's stock pools.
+
 Random loot (monster drops, random chest contents, random map treasure) rolls from one pool of every mounted world's
 items, with one default exception: MM6–MM8 maps roll no MM9 equipment unless the Gameplay setting "MM9 loot in
 MM6-MM8" is on (below). So in MM9 an MM6–MM8 sword may drop; in MM7 an MM9 one only with that setting. Artifacts and

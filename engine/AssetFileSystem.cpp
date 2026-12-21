@@ -492,7 +492,8 @@ bool collectPrivateModFiles(
 
     for (const PrivateModRoot &mod : options.privateMods)
     {
-        const std::filesystem::path root = options.modsRoot / mod.id;
+        const std::filesystem::path &parent = mod.parentDirectory.empty() ? options.modsRoot : mod.parentDirectory;
+        const std::filesystem::path root = parent / mod.id;
         const std::string prefix = std::string(PrivateModMountRoot) + "/" + mod.id + "/";
         std::error_code error;
         const bool plainId = !mod.id.empty() && std::all_of(mod.id.begin(), mod.id.end(),
@@ -502,11 +503,11 @@ bool collectPrivateModFiles(
                     || character == '_';
             });
 
-        if (options.modsRoot.empty() || !plainId || !ids.insert(mod.id).second
+        if (parent.empty() || !plainId || !ids.insert(mod.id).second
             || std::filesystem::is_symlink(std::filesystem::symlink_status(root, error))
             || !std::filesystem::is_directory(root, error))
         {
-            errorMessage = "content mod " + mod.id + " is not a folder of its own in " + utf8String(options.modsRoot);
+            errorMessage = "content mod " + mod.id + " is not a folder of its own in " + utf8String(parent);
             return false;
         }
 
@@ -1112,10 +1113,17 @@ std::vector<std::string> AssetFileSystem::privateModIconPaths(const std::string 
     return icon != m_privateModIcons.end() ? icon->second : std::vector<std::string>();
 }
 
+std::vector<std::string> AssetFileSystem::privateModTexturePaths(const std::string &fileName) const
+{
+    const auto texture = m_privateModTextures.find(toLowerAscii(fileName));
+    return texture != m_privateModTextures.end() ? texture->second : std::vector<std::string>();
+}
+
 bool AssetFileSystem::mountPrivateMods()
 {
     m_privateModFiles.clear();
     m_privateModIcons.clear();
+    m_privateModTextures.clear();
     m_privateModOverlay.clear();
 
     if (m_installedContentOptions.privateMods.empty())
@@ -1135,18 +1143,23 @@ bool AssetFileSystem::mountPrivateMods()
     for (const PrivateModRoot &mod : m_installedContentOptions.privateMods)
     {
         // Behind every other mount, at a folder of its own: nothing here is found for a game file's path.
-        if (!mountSearchRootAt(m_installedContentOptions.modsRoot / mod.id,
+        const std::filesystem::path &parent = mod.parentDirectory.empty()
+            ? m_installedContentOptions.modsRoot : mod.parentDirectory;
+        if (!mountSearchRootAt(parent / mod.id,
                 std::string("/") + PrivateModMountRoot + "/" + mod.id, true, {}, false, true))
         {
             return false;
         }
 
         const std::vector<std::string> files = privateModFiles(mod.id);
-        std::cout << "Mods: " << mod.id << ": private content folder, " << files.size()
-                  << (files.size() == 1 ? " file\n" : " files\n");
+        if (mod.parentDirectory.empty())
+        {
+            std::cout << "Mods: " << mod.id << ": private content folder, " << files.size()
+                      << (files.size() == 1 ? " file\n" : " files\n");
+        }
 
-        // Its icons, by file name: the icons_x2 folder's before the icons folder's.
-        for (const char *pFolder : {"assets/icons_x2/", "assets/icons/"})
+        // Mod face textures have one master tier. The mobile overlay supplies the half-size cook.
+        for (const char *pFolder : {"assets/icons_x2/", "assets/icons/", "assets/textures_x4/"})
         {
             for (const std::string &file : files)
             {
@@ -1154,31 +1167,31 @@ bool AssetFileSystem::mountPrivateMods()
 
                 if (lowered.starts_with(pFolder) && lowered.find('/', std::strlen(pFolder)) == std::string::npos)
                 {
-                    m_privateModIcons[lowered.substr(std::strlen(pFolder))].push_back(privateModPath(mod.id, file));
+                    auto &index = lowered.starts_with("assets/icons") ? m_privateModIcons : m_privateModTextures;
+                    index[lowered.substr(std::strlen(pFolder))].push_back(privateModPath(mod.id, file));
                 }
             }
         }
 
-        // On Android, its cooked overlay in place of the files it has a counterpart for (an overlay file without one
-        // is never read; `oymap mod check` refuses it).
+        // A mobile overlay file without a desktop counterpart is never selected.
         if (m_installedContentOptions.contentModAndroidOverlay)
         {
-            const std::string overlayFolder = std::string(ModAndroidOverlayFolder) + "/";
+            const std::string overlayFolder = std::string(ModAndroidOverlayFolder) + "/assets/";
 
             for (const std::string &file : files)
             {
                 const std::string lowered = toLowerAscii(file);
 
-                if (!lowered.starts_with(overlayFolder))
+                if (!lowered.starts_with("assets/") || !lowered.ends_with(".oytex"))
                 {
                     continue;
                 }
 
-                const std::string counterpart = toLowerAscii(privateModPath(mod.id, file.substr(overlayFolder.size())));
-
-                if (m_privateModFiles.contains(counterpart))
+                const std::string mobile = overlayFolder + modMobileTexturePath(lowered.substr(7));
+                const auto counterpart = m_privateModFiles.find(toLowerAscii(privateModPath(mod.id, mobile)));
+                if (counterpart != m_privateModFiles.end())
                 {
-                    m_privateModOverlay[counterpart] = privateModPath(mod.id, file);
+                    m_privateModOverlay[toLowerAscii(privateModPath(mod.id, file))] = counterpart->second;
                 }
             }
         }
@@ -2607,6 +2620,7 @@ void AssetFileSystem::shutdown()
     m_searchMounts.clear();
     m_privateModFiles.clear();
     m_privateModIcons.clear();
+    m_privateModTextures.clear();
     m_privateModOverlay.clear();
     m_androidApkAssetRoot = false;
     m_languagePacksMissing = false;

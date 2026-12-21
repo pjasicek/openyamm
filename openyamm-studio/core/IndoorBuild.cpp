@@ -2360,12 +2360,17 @@ std::string missingWorldNote(const Project &project, const std::filesystem::path
         "change back) and note in the project what stands in for what";
 }
 
-LoweringOptions readLoweringOptions(const std::filesystem::path &assetRoot)
+LoweringOptions readLoweringOptions(const std::filesystem::path &assetRoot, const std::string &world)
 {
     BuildOptions options;
     options.assetRoot = assetRoot;
-    LoweringOptions lowering = loweringOptionsOf(options);
-    lowering.tables = parseLoweringTables(lowering);
+    LoweringOptions lowering = loweringOptionsOf(options, world);
+
+    if (!lowering.tables)
+    {
+        lowering.tables = parseLoweringTables(lowering);
+    }
+
     return lowering;
 }
 

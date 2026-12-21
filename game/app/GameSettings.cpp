@@ -2510,6 +2510,16 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "debug", "allow_changed_mods"))
+    {
+        bool parsed = settings.allowChangedMods;
+
+        if (parseBoolValue(*value, parsed))
+        {
+            settings.allowChangedMods = parsed;
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "debug", "console"))
     {
         bool parsed = settings.debugConsole;
@@ -3196,6 +3206,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("new_game_god_lich", boolValue(settings.newGameGodLich));
     serializer.add("quick_god_lich", boolValue(settings.quickGodLich));
     serializer.add("allow_incomplete_character_creation", boolValue(settings.allowIncompleteCharacterCreation));
+    serializer.add("allow_changed_mods", boolValue(settings.allowChangedMods));
     serializer.add("console", boolValue(settings.debugConsole));
     serializer.add("actor_models", boolValue(settings.actorModels));
     serializer.add("view_model_path", settings.viewModelPath);

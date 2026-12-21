@@ -249,7 +249,7 @@ const std::vector<StepKeys> &stepKeyTable()
         {ScenarioStepKind::SaveCheckpoint, {"name"}},
         {ScenarioStepKind::LoadCheckpoint, {"name"}},
         {ScenarioStepKind::SaveGame, {"name", "path", "required_package_schema", "rebuilt_maps", "as_ruleset",
-            "content_mods", "expect_failure", "block_with_directory"}},
+            "content_mods", "changed_mod_files", "expect_failure", "block_with_directory"}},
         {ScenarioStepKind::LoadGame, {"name", "path", "expect_failure", "expect_status"}},
         {ScenarioStepKind::Note, {"text"}},
         {ScenarioStepKind::Todo, {}, true},

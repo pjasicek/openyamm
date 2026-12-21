@@ -1,0 +1,22 @@
+format: 2
+id: mr2_hut
+name: The moon hut
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+description: >-
+  The fixture of tests/scenarios/mods/mr2_house.yml: on Evenmorn Island, a hut with a still picture of the mod's own
+  instead of a video, an entering sound and a greeting of the mod's own; a bowyer whose stock rows (bows only) and a
+  tavern whose Arcomage rules are rows the mod adds to house_rules.txt, numbered as its houses.
+worlds: [mm7]
+idRanges:
+  houses: {begin: 2121, end: 2129}
+  sounds: {begin: 38121, end: 38129}
+  npc_texts: {begin: 61121, end: 61129}
+tables:
+  - {table: houses, append: tables/houses.yml}
+  - {table: sounds, append: tables/sounds.yml}
+  - {table: npc_texts, append: tables/npc_texts.yml}
+  - {table: weapon_shop_standard, append: tables/weapon_shop_standard.yml}
+  - {table: weapon_shop_special, append: tables/weapon_shop_special.yml}
+  - {table: arcomage_taverns, append: tables/arcomage_taverns.yml}

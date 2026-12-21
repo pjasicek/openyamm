@@ -1,6 +1,7 @@
 #include "game/content/ContentModMedia.h"
 
 #include "game/content/ContentModTableCatalog.h"
+#include "engine/ModFileRules.h"
 
 #include <yaml-cpp/yaml.h>
 
@@ -249,7 +250,7 @@ std::string contentModPictureProblem(
     return {};
 }
 
-std::set<std::string> contentModCookedLoadingPicturesLeftOut(
+std::set<std::string> contentModCookedSourcesLeftOut(
     const std::string &manifestText,
     const std::vector<std::string> &files,
     const std::function<std::string(const std::string &file)> &readText)
@@ -262,6 +263,18 @@ std::set<std::string> contentModCookedLoadingPicturesLeftOut(
     }
 
     std::set<std::string> leftOut;
+    for (const std::string &key : keys)
+    {
+        if (key.starts_with("assets/textures_x4/") && key.ends_with(".png"))
+        {
+            const std::string cooked = key.substr(7, key.size() - 11) + ".oytex";
+            if (keys.contains("assets/" + cooked)
+                && keys.contains("cooked/android/assets/" + Engine::modMobileTexturePath(cooked)))
+            {
+                leftOut.insert(key);
+            }
+        }
+    }
 
     try
     {

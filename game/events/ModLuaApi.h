@@ -39,6 +39,86 @@ enum class ModLuaApiScope
     Global,
 };
 
+enum class ModLuaApiTypeKind
+{
+    Any,
+    Nil,
+    // An integer; `name` says which: empty, "selector", or a constant set (Players, const.Damage).
+    Integer,
+    Number,
+    String,
+    Boolean,
+    Function,
+    Table,
+    // A list: items[0] is the element's type.
+    List,
+    // A table with the named fields.
+    Record,
+    // One of items.
+    Union,
+};
+
+struct ModLuaApiField;
+
+// A type of the contract's signatures, read from its text (the type language in ModLuaApi.yml's header).
+struct ModLuaApiType
+{
+    ModLuaApiTypeKind kind = ModLuaApiTypeKind::Any;
+    std::string name;
+    // T?: nil too.
+    bool nilable = false;
+    std::vector<ModLuaApiType> items;
+    std::vector<ModLuaApiField> fields;
+};
+
+struct ModLuaApiField
+{
+    std::string name;
+    ModLuaApiType type;
+    // name?: the field may be absent.
+    bool optional = false;
+};
+
+struct ModLuaApiParameter
+{
+    std::string name;
+    // The type as the contract writes it: "integer", "{string}", "Players", "function?".
+    std::string typeText;
+    ModLuaApiType type;
+    // May be left out or passed nil; only optional parameters follow an optional one.
+    bool optional = false;
+    // The value the game takes when it is left out, as Lua text; empty when it has none.
+    std::string defaultValue;
+    std::string doc;
+};
+
+// One call form of a function.
+struct ModLuaApiSignature
+{
+    std::vector<ModLuaApiParameter> parameters;
+    // The values it returns, in order (a single result may have no name); empty when it returns nothing.
+    std::vector<ModLuaApiParameter> results;
+    // What this form does, when the entry has several.
+    std::string doc;
+
+    size_t requiredCount() const;
+};
+
+// The kind of a value passed to a function: a Lua value's type at run time, a literal's in Map Studio.
+enum class ModLuaValueKind
+{
+    Nil,
+    // A number with an integer value (5, or 5.0).
+    Integer,
+    Number,
+    String,
+    Boolean,
+    Function,
+    Table,
+    // An expression whose type is not known before it runs (Map Studio): it fits any type.
+    Unknown,
+};
+
 struct ModLuaApiEntry
 {
     // The name a script calls: `evt.StatusText`, `RegisterEvent`, `mod.on`, `DoorAction`.
@@ -47,8 +127,8 @@ struct ModLuaApiEntry
     std::string implementation;
     ModLuaApiKind kind = ModLuaApiKind::Query;
     ModLuaApiScope scope = ModLuaApiScope::Any;
-    std::string arguments;
-    std::string result;
+    // Every call form (none for a value).
+    std::vector<ModLuaApiSignature> signatures;
     std::string since;
     std::string stability;
     std::string doc;
@@ -100,8 +180,26 @@ const ModLuaApi &modLuaApi();
 // Reads a contract's text; false with the reason.
 bool readModLuaApi(const std::string &yamlText, ModLuaApi &api, std::string &errorMessage);
 const char *modLuaApiKindName(ModLuaApiKind kind);
-// The reference for people and agents: every entry with its arguments, kind, scope, version and description, after
-// the library and features (`oymap event-functions --mod`, `oymap script-reference`).
+// Reads a type of the signatures' language ("integer", "{text: string, step: integer}", "function?"); false with the
+// reason.
+bool readModLuaApiType(const std::string &text, ModLuaApiType &type, std::string &errorMessage);
+// A type as the contract writes it.
+std::string modLuaApiTypeText(const ModLuaApiType &type);
+const char *modLuaValueKindName(ModLuaValueKind kind);
+// Whether a value of `kind` may be passed as `type` (only the value's kind: a table's fields are the game's to check).
+bool modLuaApiTypeAccepts(const ModLuaApiType &type, ModLuaValueKind kind);
+// The first form of `entry` a call fits by its arguments' count and kinds (trailing nils dropped), or null. The game
+// checks a mod's calls with it, Map Studio a mod's scripts.
+const ModLuaApiSignature *modLuaApiMatchSignature(const ModLuaApiEntry &entry,
+    const std::vector<ModLuaValueKind> &arguments);
+// Empty when the call fits a form, else the error a mod gets: "evt.MoveToMap: no call form takes (integer, string);
+// its forms: evt.MoveToMap(...) | ...".
+std::string modLuaApiCallProblem(const ModLuaApiEntry &entry, const std::vector<ModLuaValueKind> &arguments);
+// A form as a Lua-style declaration: `evt.StatusText(text: string, seconds?: number = 2)`,
+// `evt.GetPlayerSkill(slot: integer, skill: integer) -> level: integer, mastery: integer`.
+std::string modLuaApiDeclaration(const ModLuaApiEntry &entry, const ModLuaApiSignature &signature);
+// The reference for people and agents: every entry with each of its forms as a declaration, its kind, scope, version
+// and description, after the library and features (`oymap event-functions --mod`, `oymap script-reference`).
 std::string modLuaApiReference();
 
 // The most a mod's handler (or a script's top level) may allocate beyond what the state held when it began.

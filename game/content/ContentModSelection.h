@@ -96,6 +96,13 @@ std::optional<ContentIdLimits> contentIdLimits(const std::string &domain);
 // to the table's composition to report.
 std::vector<ContentIdClaim> contentModFixedClaims(const ContentModManifest &mod);
 
+// The references supplied by the new auxiliary tables. The writer owns each individual field, including
+// a patch of a record from a required mod. The game checks actual records, Studio checks the mounted ranges.
+std::vector<std::string> contentModLinkProblems(const std::vector<ContentModManifest> &mods,
+    const std::function<bool(const std::string &, uint32_t)> &gameHas,
+    const std::function<bool(const std::string &)> &gameMap,
+    const std::function<bool(const std::string &)> &gameVideo);
+
 // Why the mod's ranges and fixed numbers cannot stand beside the reservations and the claims and ranges of the mods
 // already on, or empty. Each line names the lookup, the number or range, both owners and what to change. Checked in
 // both directions: a claim inside a range, a range over a claim, two ranges, two claims. A lookup is compared only
@@ -114,6 +121,21 @@ std::vector<std::string> contentModIdProblems(
 std::vector<std::string> contentModOwnedRecordProblems(
     const ContentModManifest &mod,
     const std::vector<const ContentModManifest *> &requiredMods);
+
+// The names a mod's icons (assets/icons/ and assets/icons_x2/, by file stem in lower case) may have, one rule for the
+// game and `oymap mod check`: `<mod>_<name>`, or a portrait `npc<number>` (at least four digits, as the game draws
+// npc%04u) under a number inside the mod's own idRanges npcs, which no other mod's range overlaps. Empty when the stem
+// may stand; otherwise the reason. That no icon of the game or of another mod has the name is checked against the
+// mounted files apart.
+std::string contentModIconNameProblem(const ContentModManifest &mod, const std::string &stem);
+
+// The icon an outdoor map a mod adds (kind new) shows on the minimap when its scene names none: `<mod>_<map stem>`,
+// lower case (`bloodmoon_isle_bloodmoonisle` for bloodmoonisle.odm).
+std::string contentModMinimapName(const std::string &modId, const std::string &mapFile);
+
+// Why the minimap_texture a mod's new outdoor map's scene names cannot stand (not one of the mod's own icon names), or
+// empty (also for no name).
+std::string contentModMinimapProblem(const ContentModManifest &mod, const std::string &minimapTexture);
 
 // What a selection is resolved against.
 struct ContentModSelectionContext
@@ -369,6 +391,17 @@ struct SavedContentModCheck
 // The save's mods in its order, then the mods on now that it lacks. Every entry is Same when the save continues with
 // the mods that are on (contentModSaveMismatch is empty exactly then).
 std::vector<SavedContentModCheck> checkSavedContentMods(
+    const std::vector<SavedContentMod> &saved,
+    const std::vector<SavedContentMod> &current);
+
+// [debug] allow_changed_mods (a modder's own test saves): the mods of a save that are on now at the save's version and
+// save schema with other files (OtherFiles), by id in the save's order; and the save's mods with those mods' current
+// fingerprints, which contentModSaveMismatch and checkSavedContentMods then take as the same. Every other difference
+// (another version or save schema, a mod off or added, another order) still refuses the save.
+std::vector<std::string> savedContentModsWithChangedFiles(
+    const std::vector<SavedContentMod> &saved,
+    const std::vector<SavedContentMod> &current);
+std::vector<SavedContentMod> savedContentModsAcceptingChangedFiles(
     const std::vector<SavedContentMod> &saved,
     const std::vector<SavedContentMod> &current);
 

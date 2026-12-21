@@ -423,6 +423,10 @@ struct GameSettings
     // New Sorpigal, with no New Game screen.
     bool quickGodLich = false;
     bool allowIncompleteCharacterCreation = false;
+    // [debug] allow_changed_mods, for a modder's own test saves: a save made with a content mod at the same version
+    // and save schema but other files loads, with a warning in the log and on the status line. Every other difference
+    // of the mods still refuses it, and co-op never takes it. Independent of the debug console; off by default.
+    bool allowChangedMods = false;
     bool debugConsole = true;
     // 3D actor models instead of sprites ([debug] actor_models); persisted like the other debug toggles. Monsters
     // with a model ship no sprites, so turning it off leaves them without a presentation.

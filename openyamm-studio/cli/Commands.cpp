@@ -28,6 +28,7 @@
 #include "core/View.h"
 
 #include "engine/ImageAssetLoader.h"
+#include "game/content/ContentModTableCatalog.h"
 #include "game/maps/TerrainTileData.h"
 
 #include <yaml-cpp/yaml.h>
@@ -4419,6 +4420,57 @@ namespace OpenYAMM::Studio
 // oymap mod (docs/map_studio/S6_PLAN.md item M).
 int runMod(const std::vector<std::string> &rawArguments)
 {
+    if (!rawArguments.empty() && rawArguments.front() == "tables" && rawArguments.size() <= 2)
+    {
+        const bool detail = rawArguments.size() == 2;
+        const std::vector<std::string> tables = detail ? std::vector<std::string>{rawArguments[1]}
+                                                       : Game::contentModTableNames();
+        for (const std::string &name : tables)
+        {
+            const Game::ContentModTableDescriptor *pTable = Game::findContentModTable(name);
+            if (!pTable)
+            {
+                std::cerr << "Unknown content table '" << name << "'. See oymap mod tables.\n";
+                return 2;
+            }
+
+            std::cout << name << "\t";
+            for (Game::ContentModOperation operation : pTable->operations)
+            {
+                std::cout << " " << Game::contentModOperationName(operation);
+            }
+            std::cout << "\t" << pTable->keyForm << "\n";
+            if (!detail)
+            {
+                continue;
+            }
+
+            for (const Game::ContentModField &field : pTable->fields)
+            {
+                std::cout << "  " << field.name;
+                if (field.identity || field.required)
+                {
+                    std::cout << " [required]";
+                }
+                if (pTable->allows(Game::ContentModOperation::Patch) && !field.identity && field.patchable)
+                {
+                    std::cout << " [patch]";
+                }
+                std::cout << "  " << field.description;
+                for (const std::string &word : field.choices)
+                {
+                    std::cout << " " << word;
+                }
+                std::cout << "\n";
+            }
+            for (const Game::ContentModSlotGroup &group : pTable->slotGroups)
+            {
+                std::cout << "  " << group.name << " [attach]  " << group.description << "\n";
+            }
+        }
+        return 0;
+    }
+
     std::vector<std::string> arguments = rawArguments;
     std::string out;
     std::string assets;
@@ -4905,6 +4957,7 @@ int runMod(const std::vector<std::string> &rawArguments)
                  "       oymap mod install --rollback <id> --mods <mods folder>\n"
                  "       oymap mod disable|enable <id> --mods <mods folder> (--layout named | --assets <asset root>)\n"
                  "       oymap mod list --mods <mods folder>\n"
+                 "       oymap mod tables [table]\n"
                  "       oymap mod check <mod folder> --assets <asset root> [--mods <mods folder>] [--json] "
                  "[--scenario <file>] [--allocations <file>]\n"
                  "       oymap mod stage <mod folder> --assets <asset root> --mount <folder> [--mods <mods folder>]\n"

@@ -8442,8 +8442,8 @@ TEST_CASE("item spawn points and fixed tiers, a chest with a level for each roll
         : built.lua.find("not IsAtLeast(MapVar(0), 4)") != std::string::npos ? 0 : 2);
     CHECK(built.lua.find("if not (not IsAtLeast(MapVar(" + number + "), 4)) then") != std::string::npos);
     CHECK(built.lua.find("evt.RandomBetween(1, 3)") != std::string::npos);
-    CHECK(built.lua.find("GiveItem(1961)") != std::string::npos);
-    CHECK(built.lua.find("GiveItem(1976)") != std::string::npos);
+    CHECK(built.lua.find("evt.GiveItem(1961)") != std::string::npos);
+    CHECK(built.lua.find("evt.GiveItem(1976)") != std::string::npos);
     CHECK(built.lua.find("if IsAtLeast(MapVar(" + number + "), 4) then evt.StatusText('empty') end")
         != std::string::npos);
     CHECK(built.lua.find("MapVar(searches)") == std::string::npos);
@@ -12500,4 +12500,48 @@ TEST_CASE("a chest with `refill: false` keeps its contents through a map refill:
         {});
     CHECK_FALSE(refused.built);
     CHECK(issueText(refused).find("refill: false needs a chest without random_levels") != std::string::npos);
+}
+
+#include "core/Mods.h"
+
+TEST_CASE("modder report 4: indoor wiring gives items with evt.GiveItem and stays inside the mod Lua API")
+{
+    // A content mod's map script runs in the mod Lua API's environment alone, which has evt.GiveItem and no bare
+    // GiveItem (Bloodmoon's modder: `oymap mod check` refused a Studio-built dungeon for it).
+    const std::string rooms =
+        "rooms:\n  - {id: room:a, outline: [[0, 0], [1024, 0], [1024, 1024], [0, 1024]], floor: 0, ceiling: 384}\n";
+    const std::string objects =
+        "format: 0\nstart: {room: room:a, at: [128, 128]}\n"
+        "switches:\n  - {id: switch:wall, room: room:a, wall: north}\n"
+        "  - {id: switch:torch, room: room:a, wall: east}\n"
+        "lights:\n  - {id: light:a, room: room:a}\n"
+        "chests:\n  - {id: chest:spent, room: room:a, at: [512, 512], items: [2053]}\n";
+    const std::string wiring =
+        "format: 0\nevents:\n"
+        "  - {id: evt:wall, preset: script, source: switch:wall, title: Wall, once: true,\n"
+        "     condition: {all: [{item: 661}, {qbit: 5}, {not: {player_bit: 59}},\n"
+        "     {gold: {at_least: 5}}, {any: [{award: 3}, {autonote: 4}, {map_var: 2}]},\n"
+        "     {stat: {name: BaseMight, at_least: 5}},\n"
+        "     {kills: {all: true}}]}, locked_text: Nothing,\n"
+        "     effects: [{give_item: 1961}, {give_item: {one_of: [1961, 1976]}}, {give_item: {level: 2, kind: 3}},\n"
+        "     {take_item: 661}, {gold: 5}, {gold: -1}, {add: {var: FireResistance, value: 25}},\n"
+        "     {subtract: {var: Food, value: 1}}, {set: {var: {map_var: 3}, value: 1}}, {autonote: 4}, {qbit: 5},\n"
+        "     {clear_qbit: 6}, {award: 3}, {clear_award: {id: 3, who: current}}, {player_bit: 59},\n"
+        "     {clear_player_bit: 59}, {text: Hello}, {message: A plaque}, {damage: {amount: 5, kind: fire}},\n"
+        "     {cast: {spell: 6, from: [0, 0, 100], to: [100, 100, 0], level: 7}},\n"
+        "     {summon: {slot: 1, at: [512, 512, 0], count: 2}}, {teleport: {to: [256, 256, 0], direction: 90}},\n"
+        "     {lights_on: light:a}, {lights_off: light:a}, {open_chest: chest:spent},\n"
+        "     {shake: {strength: 1, seconds: 2}}]}\n"
+        "  - {id: evt:torch, preset: script, source: switch:torch, title: Torch, effects: [{give_item: 1976}]}\n";
+    const BuiltPlaced built = buildPlaced(rooms, objects, {}, std::string(CardText) + "items: {}\n", wiring);
+    INFO(issueText(built));
+    REQUIRE(built.built);
+    CHECK(built.lua.find("evt.GiveItem(1961)") != std::string::npos);
+    CHECK(built.lua.find("    evt.GiveItem(1976)") != std::string::npos);
+    CHECK(built.lua.find("evt.GiveItem(2, 3)") != std::string::npos);
+    CHECK(built.lua.find(" GiveItem(") == std::string::npos);
+    const std::vector<std::string> outside = modScriptOutsideApi("testmap.lua", built.lua);
+    CHECK_MESSAGE(outside.empty(), (outside.empty() ? std::string() : outside.front()));
+    const std::vector<std::string> calls = modScriptCallProblems("testmap.lua", built.lua);
+    CHECK_MESSAGE(calls.empty(), (calls.empty() ? std::string() : calls.front()));
 }

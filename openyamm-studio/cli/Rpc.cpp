@@ -1084,9 +1084,9 @@ void buildRun(const YAML::Node &params, JsonWriter &writer)
     // A build reads the files again (what it compiles is what is on disk) with the session's kept tables.
     Project project;
     BuildResult result;
-    BuildOptions options = session().service.buildOptions(true);
-    options.dryRun = flag(params, "dry_run", true);
     loadOrRefuse(projectOf(params), project, result.issues);
+    BuildOptions options = session().service.buildOptions(true, project);
+    options.dryRun = flag(params, "dry_run", true);
     // The land kept by the project's lowerings (an outdoor build gives the same bytes with it as without).
     std::vector<ProjectIssue> unused;
     StudioService::Entry *pEntry = session().service.project(project.root, unused);
@@ -1322,7 +1322,7 @@ void viewLayoutAt(const YAML::Node &params, JsonWriter &writer)
     ValidationParts parts;
     std::vector<ProjectIssue> issues;
     ValidationViews views;
-    validateProjectParts(then, session().service.buildOptions(true), nullptr, nullptr, parts, issues, &views);
+    validateProjectParts(then, session().service.buildOptions(true, then), nullptr, nullptr, parts, issues, &views);
 
     // Outdoor projects too (S5b2): the land and the models as they were.
     if (!views.indoor && !views.outdoor)

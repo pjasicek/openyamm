@@ -41,7 +41,6 @@ constexpr char IndoorDocumentSnapshotSeparator[] = "\n---BLV-HEX---\n";
 constexpr char DocumentSnapshotGeometryMetadataSeparator[] = "\n---GEOMETRY-YML---\n";
 constexpr char IndoorDocumentSnapshotGeometryMetadataSeparator[] = "\n---INDOOR-GEOMETRY-YML---\n";
 constexpr char DocumentSnapshotTerrainMetadataSeparator[] = "\n---TERRAIN-YML---\n";
-constexpr int DefaultOutdoorBoundsExtent = 23143;
 constexpr int DefaultOutdoorEncounterChance = 0;
 constexpr int DefaultOutdoorRedbookTrack = 4;
 constexpr std::string_view PartyStartEntityName = "party start";
@@ -2420,11 +2419,13 @@ bool EditorDocument::createNewOutdoorMapPackage(
     m_outdoorMapPackageMetadata.redbookTrack = DefaultOutdoorRedbookTrack;
     m_outdoorMapPackageMetadata.environmentName = "FOREST";
     m_outdoorMapPackageMetadata.isTopLevelArea = true;
+    // The edge the game gives a map of this side that no navigation row bounds.
+    const int boundsExtent = Game::OutdoorMapData::partyBoundsForSide(m_outdoorGeometry.terrainSide);
     m_outdoorMapPackageMetadata.outdoorBounds.enabled = true;
-    m_outdoorMapPackageMetadata.outdoorBounds.minX = -DefaultOutdoorBoundsExtent;
-    m_outdoorMapPackageMetadata.outdoorBounds.maxX = DefaultOutdoorBoundsExtent;
-    m_outdoorMapPackageMetadata.outdoorBounds.minY = -DefaultOutdoorBoundsExtent;
-    m_outdoorMapPackageMetadata.outdoorBounds.maxY = DefaultOutdoorBoundsExtent;
+    m_outdoorMapPackageMetadata.outdoorBounds.minX = -boundsExtent;
+    m_outdoorMapPackageMetadata.outdoorBounds.maxX = boundsExtent;
+    m_outdoorMapPackageMetadata.outdoorBounds.minY = -boundsExtent;
+    m_outdoorMapPackageMetadata.outdoorBounds.maxY = boundsExtent;
 
     synchronizeOutdoorGeometryMetadata();
     synchronizeOutdoorTerrainMetadata();

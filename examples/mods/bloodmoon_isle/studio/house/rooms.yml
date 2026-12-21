@@ -52,8 +52,8 @@ rooms:
           - {offset: 1712, length: 192, bottom: 144, height: 384, surface: {texture: staingls, size: [128, 256], fit: true}}
       - wall: east
         panels:
-          - {id: panel:rain_lens, offset: 1288, length: 144, bottom: 296, height: 144, surface: {texture: sgtempl, size: [64, 64], fit: true}}
-          - {id: panel:ash_lens, offset: 488, length: 144, bottom: 296, height: 144, surface: {texture: sgtempl, size: [64, 64], fit: true}}
+          - {id: panel:rain_lens, offset: 1288, length: 144, bottom: 296, height: 144, surface: {texture: bloo_rain, size: [64, 64], fit: true}}
+          - {id: panel:ash_lens, offset: 488, length: 144, bottom: 296, height: 144, surface: {texture: bloo_ash, size: [64, 64], fit: true}}
     platforms:
       - {at: [-768, -672], size: [176, 176], rise: 40, surface: {texture: t5bs, size: [128, 256], scale: 1.5}, top_surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}}
       - {at: [-768, -672], size: [168, 168], rise: 36, surface: {texture: t5s1c2, size: [128, 128], scale: 1.25}, base: 40, top_size: [132, 132]}

@@ -1,0 +1,3 @@
+# The tavern's own Arcomage: a short game, its rules stated by the mod's own text.
+- {number: 2123, tower_to_win: 20, resources_to_win: 60, tower_at_start: 5, wall_at_start: 3, quarry: 1, magic: 1,
+   dungeon: 1, bricks: 4, gems: 4, recruits: 4, ai: 0, rules_text: 61121}

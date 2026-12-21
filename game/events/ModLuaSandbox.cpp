@@ -38,6 +38,89 @@ function api.registerEvent(owner, eventId, title, handler, hint)
     metaScope("map").owners[eventId] = owner
 end
 
+local function hasTimer(meta, eventId)
+    for _, timer in ipairs(meta.timers) do
+        if timer.eventId == eventId or timer.sourceEventId == eventId then
+            return true
+        end
+    end
+    return false
+end
+
+local function freeMapEvent(eventId)
+    local meta = metaScope("map")
+    -- The stock timer helper removes a previous event, including metadata with no Lua handler.
+    local function taken()
+        error("map event " .. eventId .. " is already registered", 0)
+    end
+    for _, key in ipairs({"owners", "title", "hint", "summary", "openedChestIds", "contextActions"}) do
+        if meta[key] and meta[key][eventId] ~= nil then taken() end
+    end
+    for _, list in ipairs({meta.onLoad, meta.onLeave}) do
+        for _, id in ipairs(list) do
+            if id == eventId then taken() end
+        end
+    end
+    if hasTimer(meta, eventId) then taken() end
+    return meta
+end
+
+function api.registerMapOnLoadEvent(owner, eventId, title, handler, hint)
+    local meta = freeMapEvent(eventId)
+    support.registerMapOnLoadEvent(eventId, title, handler, hint)
+    meta.owners[eventId] = owner
+end
+
+local function checkDelay(seconds)
+    if seconds ~= nil and not (seconds >= 0 and seconds < math.huge) then
+        error("timer delay must be finite and nonnegative", 0)
+    end
+end
+
+function api.registerMapTimerEvent(owner, eventId, interval, handler, title, hint, delay)
+    local meta = freeMapEvent(eventId)
+    if not (interval > 0 and interval < math.huge) then
+        error("timer interval must be finite and positive", 0)
+    end
+    checkDelay(delay)
+    support.registerMapTimerEvent(eventId, interval, handler, title, hint, delay)
+    meta.owners[eventId] = owner
+end
+
+local function checkTimer(owner, eventId)
+    local meta = metaScope("map")
+    -- The engine controls all timers with the same event number, including global timers.
+    if meta.owners[eventId] ~= owner or not hasTimer(meta, eventId) or hasTimer(metaScope("global"), eventId) then
+        error("event " .. eventId .. " is not exclusively this mod's map timer", 0)
+    end
+end
+
+function api.startTimer(owner, eventId, delay)
+    checkTimer(owner, eventId)
+    checkDelay(delay)
+    evt.StartTimer(eventId, delay)
+end
+
+function api.stopTimer(owner, eventId)
+    checkTimer(owner, eventId)
+    evt.StopTimer(eventId)
+end
+
+function api.setMonsterBit(actor, bit, on)
+    if actor < 0 or actor > 65535 or (bit ~= MonsterBits.Hostile and bit ~= MonsterBits.Invisible) then
+        error("evt.SetMonsterBit requires an actor index 0-65535 and one MonsterBits flag", 0)
+    end
+    evt.SetMonsterBit(actor, bit, on)
+end
+
+function api.setChestBit(chest, bit, on)
+    if chest < 0 or chest > 65535 or
+        (bit ~= ChestFlag.Trapped and bit ~= ChestFlag.ItemsPlaced and bit ~= ChestFlag.Opened) then
+        error("evt.SetChestBit requires a chest index 0-65535 and one ChestFlag", 0)
+    end
+    evt.SetChestBit(chest, bit, on)
+end
+
 function api.registerGlobalEvent(owner, eventId, title, handler, hint)
     support.registerGlobalEvent(eventId, title, handler, hint)
     metaScope("global").owners[eventId] = owner
@@ -395,12 +478,211 @@ const char *kindPhrase(ModLuaApiKind kind)
     }
 }
 
+ModLuaValueKind valueKind(lua_State *pLuaState, int index)
+{
+    switch (lua_type(pLuaState, index))
+    {
+        case LUA_TNONE:
+        case LUA_TNIL: return ModLuaValueKind::Nil;
+        case LUA_TNUMBER:
+        {
+            if (lua_isinteger(pLuaState, index))
+            {
+                return ModLuaValueKind::Integer;
+            }
+
+            // 5.0 is an integer to the game's functions (luaL_checkinteger), 5.5 is not.
+            lua_Integer value = 0;
+            return lua_numbertointeger(lua_tonumber(pLuaState, index), &value) != 0
+                    && static_cast<lua_Number>(value) == lua_tonumber(pLuaState, index)
+                ? ModLuaValueKind::Integer
+                : ModLuaValueKind::Number;
+        }
+        case LUA_TSTRING: return ModLuaValueKind::String;
+        case LUA_TBOOLEAN: return ModLuaValueKind::Boolean;
+        case LUA_TFUNCTION: return ModLuaValueKind::Function;
+        case LUA_TTABLE: return ModLuaValueKind::Table;
+        default: return ModLuaValueKind::Unknown;
+    }
+}
+
+// Where the table at `index` does not have the shape of a list or record type ("answers[2].step is a string, not
+// integer"), or empty.
+std::string tableShapeProblem(lua_State *pLuaState, int index, const ModLuaApiType &type, const std::string &path,
+    int depth)
+{
+    index = lua_absindex(pLuaState, index);
+
+    if (depth > 4 || !lua_istable(pLuaState, index))
+    {
+        return {};
+    }
+
+    // A union: fine when one of its table types fits; else the first one's problem.
+    if (type.kind == ModLuaApiTypeKind::Union)
+    {
+        std::string first;
+
+        for (const ModLuaApiType &item : type.items)
+        {
+            if (!modLuaApiTypeAccepts(item, ModLuaValueKind::Table))
+            {
+                continue;
+            }
+
+            std::string problem = tableShapeProblem(pLuaState, index, item, path, depth);
+
+            if (problem.empty())
+            {
+                return {};
+            }
+
+            first = first.empty() ? std::move(problem) : first;
+        }
+
+        return first;
+    }
+
+    if (type.kind != ModLuaApiTypeKind::List && type.kind != ModLuaApiTypeKind::Record)
+    {
+        return {};
+    }
+
+    // The value on top of the stack, popped, against `expected`.
+    const auto check = [&](const ModLuaApiType &expected, bool optional, const std::string &place)
+    {
+        const ModLuaValueKind kind = valueKind(pLuaState, -1);
+        std::string problem;
+
+        if (!(kind == ModLuaValueKind::Nil && optional) && !modLuaApiTypeAccepts(expected, kind))
+        {
+            problem = place + " is " + (kind == ModLuaValueKind::Nil ? "missing" : modLuaValueKindName(kind))
+                + ", not " + modLuaApiTypeText(expected);
+        }
+        else
+        {
+            problem = tableShapeProblem(pLuaState, -1, expected, place, depth + 1);
+        }
+
+        lua_pop(pLuaState, 1);
+        return problem;
+    };
+
+    if (type.kind == ModLuaApiTypeKind::List)
+    {
+        const lua_Integer length = static_cast<lua_Integer>(lua_rawlen(pLuaState, index));
+
+        for (lua_Integer item = 1; item <= length; ++item)
+        {
+            lua_rawgeti(pLuaState, index, item);
+            const std::string problem = check(type.items.front(), false, path + "[" + std::to_string(item) + "]");
+
+            if (!problem.empty())
+            {
+                return problem;
+            }
+        }
+
+        return {};
+    }
+
+    for (const ModLuaApiField &field : type.fields)
+    {
+        lua_pushlstring(pLuaState, field.name.data(), field.name.size());
+        lua_rawget(pLuaState, index);
+        const std::string problem = check(field.type, field.optional, path + "." + field.name);
+
+        if (!problem.empty())
+        {
+            return problem;
+        }
+    }
+
+    return {};
+}
+
+// The problem of a mod's call against the entry's signatures (count, kinds and the shape of table arguments), or
+// empty.
+std::string signatureProblem(lua_State *pLuaState, const ModLuaApiEntry &entry)
+{
+    std::vector<ModLuaValueKind> arguments;
+
+    for (int index = 1; index <= lua_gettop(pLuaState); ++index)
+    {
+        arguments.push_back(valueKind(pLuaState, index));
+    }
+
+    const ModLuaApiSignature *pSignature = modLuaApiMatchSignature(entry, arguments);
+
+    if (pSignature == nullptr)
+    {
+        return modLuaApiCallProblem(entry, arguments);
+    }
+
+    for (size_t index = 0; index < pSignature->parameters.size() && index < arguments.size(); ++index)
+    {
+        const ModLuaApiParameter &parameter = pSignature->parameters[index];
+        const std::string problem =
+            tableShapeProblem(pLuaState, static_cast<int>(index) + 1, parameter.type, parameter.name, 0);
+
+        if (!problem.empty())
+        {
+            return entry.name + ": " + problem + "; its form: " + modLuaApiDeclaration(entry, *pSignature);
+        }
+    }
+
+    return {};
+}
+
 constexpr uint32_t QBitsTag = 0x10;
 constexpr uint32_t AwardsTag = 0x0C;
 constexpr uint32_t AutonotesTag = 0xDF;
 constexpr uint32_t MapVarFirstTag = 0x7B;
 constexpr uint32_t MapVarLastTag = 0xC5;
 constexpr uint32_t PlayerBitsTag = 0xE7;
+
+std::string summonOptionsProblem(lua_State *pLuaState, const ModLuaApiEntry &entry, size_t &queueCost)
+{
+    // Keep engine-only spawn options out of the public call even as the native table grows.
+    const std::vector<ModLuaApiField> &fields = entry.signatures.front().parameters.front().type.fields;
+    lua_pushnil(pLuaState);
+
+    while (lua_next(pLuaState, 1) != 0)
+    {
+        size_t length = 0;
+        const char *pKey = lua_type(pLuaState, -2) == LUA_TSTRING ? lua_tolstring(pLuaState, -2, &length) : "";
+        const std::string_view key(pKey, length);
+
+        if (std::none_of(fields.begin(), fields.end(),
+                [key](const ModLuaApiField &field) { return field.name == key; }))
+        {
+            return entry.name + ": unknown option '" + std::string(key) + "'";
+        }
+
+        if (lua_type(pLuaState, -1) == LUA_TNUMBER)
+        {
+            const double value = lua_tonumber(pLuaState, -1);
+            const bool coordinate = key == "x" || key == "y" || key == "z";
+            const bool positive = key == "count" || key == "monster";
+            const double low = coordinate ? INT32_MIN : int(positive);
+            const double high = key == "count" ? ModLuaQueueCap : (key == "monster" ? INT16_MAX : INT32_MAX);
+
+            if (!(value >= low && value <= high))
+            {
+                return entry.name + ": " + std::string(key) + " is out of range";
+            }
+
+            if (key == "count")
+            {
+                queueCost = static_cast<size_t>(value);
+            }
+        }
+
+        lua_pop(pLuaState, 1);
+    }
+
+    return {};
+}
 
 // The number an owned argument names: the value itself, but for player bits also PlayerBit(n), the selector n * 65536 +
 // PlayerBitsTag (event_support.lua ensurePackedSelector). A value above 0xFFFF that is no such selector would be taken
@@ -935,7 +1217,22 @@ std::string ModLuaSandbox::checkCall(lua_State *pLuaState, const ModLuaApiEntry 
         return entry.name + " is for the script of a map the mod adds";
     }
 
-    if (entry.queued && ++frame.queued > ModLuaQueueCap)
+    if (std::string problem = signatureProblem(pLuaState, entry); !problem.empty())
+    {
+        return problem;
+    }
+
+    size_t queueCost = 1;
+
+    if (entry.name == "evt.SummonMonstersById")
+    {
+        if (std::string problem = summonOptionsProblem(pLuaState, entry, queueCost); !problem.empty())
+        {
+            return problem;
+        }
+    }
+
+    if (entry.queued && (frame.queued += queueCost) > ModLuaQueueCap)
     {
         return entry.name + ": one handler queued more than " + std::to_string(ModLuaQueueCap)
             + " messages, sounds, items, spells and monsters";
@@ -953,6 +1250,27 @@ std::string ModLuaSandbox::checkCall(lua_State *pLuaState, const ModLuaApiEntry 
                 + (entry.ownedDomain == "qbits"
                     ? " (its own range, a required mod's, or one mod.yml writes_qbits names)"
                     : " (its own range or a required mod's)");
+        }
+    }
+
+    if (entry.name == "evt.MoveNPC" || entry.name == "evt.SetNPCGreeting")
+    {
+        const lua_Integer target = lua_tointeger(pLuaState, 2);
+
+        if (target < 0 || target > 65535)
+        {
+            return entry.name + ": expected a row number in 0-65535";
+        }
+    }
+
+    if (entry.name == "evt.SetNPCTopic")
+    {
+        const lua_Integer slot = lua_tointeger(pLuaState, 2);
+        const lua_Integer topic = lua_tointeger(pLuaState, 3);
+
+        if (slot < 0 || slot >= 6 || topic < 0 || topic > 65535 || (topic != 0 && !owner.owns("npc_topics", topic)))
+        {
+            return entry.name + ": expected a slot in 0-5 and an owned npc_topics number or zero";
         }
     }
 
@@ -1059,6 +1377,12 @@ int ModLuaSandbox::trampoline(lua_State *pLuaState)
     if (refused)
     {
         return lua_error(pLuaState);
+    }
+
+    // An optional argument passed as nil is one left out (some of the game's functions count their arguments).
+    while (lua_gettop(pLuaState) > 0 && lua_isnil(pLuaState, -1))
+    {
+        lua_pop(pLuaState, 1);
     }
 
     const int argumentCount = lua_gettop(pLuaState);

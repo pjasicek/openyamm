@@ -192,8 +192,8 @@ and keeps the same mounts; so a scenario's log names the mods twice.
 
 ## Content mods (format 2), as built so far
 
-Steps 1 to 5 of the [implementation plan](plans/MODDING_IMPLEMENTATION.md) (step 5 in part). The reference mod that
-uses all of it is `examples/mods/bloodmoon_isle/` ([its README](../examples/mods/bloodmoon_isle/README.md)). A content
+Steps 1 to 5 of the [implementation plan](plans/MODDING_IMPLEMENTATION.md) (step 5 in part). The playable reference
+mod is `examples/mods/bloodmoon_isle/` ([its README](../examples/mods/bloodmoon_isle/README.md)). A content
 mod that is on plays from the next start; saves record the content mods they were made with. Co-op is refused while
 one is on.
 
@@ -217,26 +217,41 @@ one is on.
   source folder into `assets/models/<name>.glb` (served as `@mods/<id>/assets/models/<name>.glb`) with every texture
   it uses in `assets/models/textures/`: a mod's model reads its textures only from its own folder, never from the
   game's ([Installing 3D models](agents/ASSET_GENERATION.md#installing-3d-models)).
-- **The Android overlay.** `tools/cook_mod.py` (and `install_model.py --mod`) cooks the mod's textures for both
-  profiles ([Cooking](modding/TEXTURES_AND_PROPS.md#cooking)): desktop BC in `assets/`, Android ETC2/EAC/ASTC in
-  `cooked/android/assets/` at the same relative paths. Below `cooked/` the file rules allow only
-  `cooked/android/assets/**.oytex` (`Engine::isAllowedModFile`). `NamedModCatalog::privateRoots` serves the overlay
-  folder like `assets/` on every platform; with `InstalledContentOptions::contentModAndroidOverlay` (true in the
-  Android build, the test hook elsewhere) `AssetFileSystem` resolves `@mods/<id>/<path>` to
-  `@mods/<id>/cooked/android/<path>` when the mod has that file, with no fallback to the desktop file; an overlay file
-  without a desktop counterpart is never read. A save's fingerprint (`contentModGameplayFingerprint`) hashes both
-  profiles' bytes as the folder holds them (`AssetFileSystem::readPrivateModFile`, never the overlay choice), so it is
-  the same on desktop and Android; it leaves out the portrait frames a face atlas lists after the first, which
-  `oymap mod zip` leaves out of a release, and the PNG of a loading picture whose cooked page
-  (`assets/icons_x2/<picture>.oytex`) the mod also holds: the game reads the page, and the ZIP leaves out the PNG
-  (`contentModCookedLoadingPicturesLeftOut`, package DF). A mod's face atlas (`assets/icons_x2/faces_<set>.oytex` and `.yml`) is
-  found by the HUD through the mod's icons, and the frames it lists count as the mod's icons for the character check.
-  `oymap mod check` and `oymap mod zip` refuse a half or stale cook and note uncooked GLBs and portrait sets.
-- **Tables.** One descriptor per logical table (`game/content/ContentModTableCatalog.cpp`: `map_stats`,
-  `placed_monster_names`, `quests`, `npcs`, `npc_topics`, `npc_texts`, `houses`, `items`, `transport_locations`,
-  `boat_routes`, `stable_routes`, `bolster_maps`, `hand_ins`, `item_effects`, `kill_credits`, `monster_stats`,
-  `monster_descriptors`, `monster_drops`, `character_data`, `roster`) names its key, published fields, types and
-  operations.
+- **Mobile textures.** `tools/cook_mod.py` cooks desktop files in `assets/` and Android and iOS files under
+  `cooked/android/assets/`. The only hand-authored [map face](modding/TEXTURES_AND_PROPS.md#new-face-textures)
+  input is `assets/textures_x4/<stem>.png`. The desktop cook is x4 BC7 and the mobile cook x2 ASTC.
+  `Engine::modMobileTexturePath` changes the tier folder for map faces. Other relative paths match.
+  `Engine::isAllowedModFile` allows only `cooked/android/assets/**.oytex` below `cooked/`.
+  `AssetFileSystem` selects the mobile file with `InstalledContentOptions::contentModAndroidOverlay`.
+  The save fingerprint hashes both profiles as stored through `readPrivateModFile`, independent of the platform.
+  `oymap mod zip` and the fingerprint both omit portrait frames after the first when covered by an atlas,
+  cooked loading pictures' PNGs and face masters with both platform files (`contentModCookedSourcesLeftOut`).
+  The HUD reads a face atlas and its frame manifest in `assets/icons_x2/`. `oymap mod check` and `oymap mod zip`
+  reject incomplete or stale cooks. See [Cooking](modding/TEXTURES_AND_PROPS.md#cooking).
+- **Tables.** [The operation list and patch example](modding/TABLES.md) explain `oymap mod tables [table]`.
+  Each of the 54 logical tables has a descriptor in `game/content/ContentModTableCatalog.cpp` for its
+  key, published fields, types and operations. This includes journal and dialogue text, house animations,
+  travel, voice sets, item weights and positions, objects and missile tokens. Fixed numbers use the
+  declared ranges. Supplementary rows refer to existing records. Private [face textures](modding/TEXTURES_AND_PROPS.md#new-face-textures)
+  are available to both the game and Studio through `Data/bitmaps`.
+  `map_navigation` (append, `engine:map_navigation/<map file>`) gives a mod's own new outdoor map its edge box
+  (`min_x`..`max_y`) and, per edge (`north`, `south`, `east`, `west`), `<edge>_map` (another of the mod's new maps,
+  0 none), `_days`, `_heading` and an arrival point `_x`, `_y`, `_z` (all three or none: the map's start); it is the
+  mod's edge travel too. For classic bounds and side arrivals use `outdoor_travels`. A house of the mod takes `picture` (an icon of the
+  mod drawn over the video area whenever no video frame shows), `enter_sound` (a sound by name) and `sound_base` (base
+  + 1 greets, + 2 too little gold, + 3/+ 4 goodbyes), cells a shipped house takes from its house_animations row and
+  so not patchable; a numeric `video` names a `house_movies.txt` row for every house, and the door, entering sound
+  and greeting play whether a video shows or not. The house_rules section tables (`ContentModHouseRuleSections`:
+  `weapon_shop_standard`/`_special`, `armor_shop_*`, `magic_shop_*`, `alchemist_*`, `spellbook_shops`,
+  `training_halls`, `arcomage_taverns`, and `boat_routes`/`stable_routes` by append) add rows for the mod's own
+  houses, each composed on its section of `house_rules.txt` after the ruleset's patch and before the worlds' rows,
+  numbered inside the mod's `houses` range; a house's `type_index` names its row. See
+  [inn and shop examples](modding/HOUSES_AND_NPCS.md#copy-a-working-inn-or-shop) for prices, stock refresh,
+  custom Arcomage rules and the saved victory query `evt.HasArcomageWin(house)`. An NPC's portrait is drawn from
+  `npc<number>.png`: the game's, or the mod's own `assets/icons_x2/npc<number>.png` (126 x 146) under a number of its
+  own `npcs` range; every other icon of a mod is named `<mod>_<name>` (`contentModIconNameProblem`, the rule
+  `oymap mod check` shares), and a new outdoor map's minimap is the mod's `<mod>_<map stem>` icon unless its scene
+  names another of the mod's own.
   `append` adds a record with a new key and new lookups, `patch` sets published fields and must `expect` each one's
   current value; two mods writing one field are refused unless the later one requires the first, names it in
   `supersedes` and expects its value. `attach` (`{target: <key>, <group>: <number>}`) puts a number into the first
@@ -248,7 +263,7 @@ one is on.
   or of a mod it requires (`checkContentModAttachments`). A typed value a mod writes names a record that exists, and
   when that record is another mod's, the writer (the mod that patched the field, else the record's adder) requires it
   (`checkContentModReferences`, `contentModRosterPictureOwnerProblems`, package EF2-D): a topic's `text`, a transport
-  location's `map`, an adventurer's `picture`, an encounter's family (from the picture field when it is set, else
+  location's `map`, an adventurer's or item's `picture`, an encounter's family (from the picture field when set, else
   from the monster field). A value is a YAML scalar,
   or a list of scalars for a list field (`NumberList`, the hand-ins' QBits); a paragraph field (`Paragraph`: topic
   answers, journal lines) keeps its line breaks. The
@@ -304,7 +319,11 @@ one is on.
   `contentModSaveRecordProblem` reads it, at most 256 mods, the file within 512 MiB) and writes beside the old file,
   renaming over it, so a refused or failed save leaves the old one as it was. A game is neither started nor loaded
   while a mod that is on has other files than the start mounted (`changedActiveMods`: a same-version update, a
-  rollback, an edit by hand); the player is told to restart. Saves from
+  rollback, an edit by hand); the player is told to restart. For a modder's own test saves, `settings.ini`
+  `[debug] allow_changed_mods = true` (console `config set allow_changed_mods true`) loads a save whose mods differ
+  only by a mod at the same version and save schema with other files (`savedContentModsAcceptingChangedFiles`), with a
+  log line and a status line naming the mod; records the edit removed may then be missing. Another version or save
+  schema, a mod off or added and another order still refuse, and it never applies in a co-op session. Saves from
   before content mods load as before while none is on. A save of another ruleset is refused when the mods that are
   on do not compose under it (`GameApplication::contentModLoadProblem`); a co-op guest's load is checked before it
   leaves its session.
@@ -340,9 +359,16 @@ one is on.
   `dialogue_topic` and `time_of_day`. Typed questions `evt.AskQuestion` (feature `questions: 1`) and player bits
   (`PlayerBit`, `IsPlayerBitSet`, `SetPlayerBit`, `ClearPlayerBit`, feature `player_bits: 1`) are in the contract;
   a mod sets and clears only bits of its `idRanges player_bits` (20000-65535, above every shipped bit) or a
-  required mod's, and the preflight and `oymap mod check` refuse a literal write of any other. Global scripts' observers run before the map's, each in
+  required mod's, and the preflight and `oymap mod check` refuse a literal write of any other. Followers (feature
+  `followers: 1`): `evt.AddFollower(npc)` (`JoinFollowerNpc`) makes an NPC of the mod's `npcs` range or a required
+  mod's follow the acting party (a co-op player's own) with no profession or fee, and returns false with nothing
+  changed when the party has four followers, its world has none or another party has the NPC;
+  `evt.HasFollower` and `evt.RemoveFollower` ask and send away. Global scripts' observers run before the map's, each in
   enabled order, on events 64900-64999. `tr()` and the mod's message texts and event titles translate through
   the mod's own catalogue. Details: [the mod Lua API](plans/MOD_LUA_API.md#as-built-api-10-package-r-2026-12-20).
+  [Stock Lua calls](modding/LUA.md#stock-event-functions-in-a-mod) are available at revision 1 of
+  `npc_dialogue` (owned NPCs and topic slots), `map_timers` (map load, registration and timer controls),
+  `map_objects` (actor and chest flags on maps this mod adds) and `summons` (spawn by monster ID).
   Not built: an `item_picked` observer. `lua_api: {version: "1.0", features: {observers: 1}}` in `mod.yml` names
   the mod Lua API its scripts need (`version` of `game/events/ModLuaApi.yml`: same major, its minor or a later one;
   each feature at its revision or a later one); a game without it refuses the mod before it goes on. Without
@@ -471,8 +497,9 @@ one is on.
   (`contentModItemContentFlags`: QuestItem, NoRandom, NoShop, NoDrop, EquipWithoutSkill, SkillLearning,
   ExtraProjectileAtGrandmaster, ScatterBlaster), joined by `|`. `item_effects` (append, one row per own item: signed
   stat, resistance and skill bonuses; the profile `<mod>:item_effect/<item>` is the game's) and `kill_credits`
-  (append, a mod's own new map: `map`, `group`, `set_qbits`, `clear_qbits`). Every mod item is placed only: the loader
-  adds `NoRandom` (random loot of mod items waits for step 8; no flag opts in), and its package is the mod
+  (append, a mod's own new map: `map`, `group`, `set_qbits`, `clear_qbits`). The loader
+  defaults new mod items to `NoRandom`. Positive `random_items` weights opt eligible items into loot in the
+  declared worlds unless explicitly marked `NoRandom`. The item keeps its mod as package
   (`ItemDefinition::packageId`, `composeContentModItems`). An `item_effects` row must be for an item the same mod adds
   and gives that item its bonuses. A kill credit's hook goes into the owner's map script with an event after the
   additions' on that map; a group the game gives a requiring mod's added actor there is refused. A mod house whose
@@ -696,9 +723,9 @@ one is on.
   hand-ins, map additions, catalogues) and reports contributions, owned numbers, maps, conflicts with the other
   content mods of `--mods` and undeclared files; `--scenario` writes the headless game check
   (`tests/scenarios/mods/check_template.yml`). `oymap mod stage <mod> --assets <root> --mount <dir>` composes the
-  mod's tables into a mount's engine tables so Studio builds its maps with its records (an indoor project can then
-  place and spawn the mod's monsters and name them from its `placed_monster_names`; outdoor placed actors and
-  relations still read only the asset root, so outdoors a mod's monsters come by encounter slots). `oymap mod pot` writes its
+  mod's tables into a mount's engine tables. Pass the mount to the map build. Indoor and outdoor projects can
+  use the mod's monsters in placements and relations. Outdoor ground items and decoration changes also read
+  the staged tables. `oymap mod pot` writes its
   translation template with the game's contexts, `map_addition:<map stem>/<id>.hint` for entrance hints, and the
   literal texts of `_ModText(owner, context, text)` and `tr(text)` in its Lua, found by lexing it;
   `tools/l10n.py extract|update|report|check --mod <folder> [--workspace <dir>]` wraps it and merges into
@@ -744,8 +771,9 @@ every hook in [MAW_MOD_AUDIT.md](plans/modding_finish/MAW_MOD_AUDIT.md)).
   multiplier, and a budget of 3 units split over its item_effects bonuses in proportion (a skill point weighs 4 stat
   points; a relic's drawbacks become negative shares). Spirit resistance, or drawbacks without a bonus, are refused.
   A new map without a band takes the lowest band (and Beyond Madness level) of the maps leading to it: map additions'
-  entrances, boat and stable routes, house exits, its mod's map scripts' `MoveToMap`; without one, the world's start
-  map's, with a warning. Monsters follow the band as the game's do. The Emerald of Power never upgrades into a
+  entrances, boat and stable routes, house exits, its mod's map scripts' `MoveToMap`, and the `MoveToMap` of the
+  mod's `scripts:`: a script bound to a map leads from that map, a global one from the map of each house where an
+  NPC offering one of the mod's own topics stands; without one, the world's start map's, with a warning. Monsters follow the band as the game's do. The Emerald of Power never upgrades into a
   NoRandom item.
 - **When.** `GameDataLoader::applyContentModMaw` after the runtime tables of a MAW load; `checkContentModMaw` in the
   preflight under any ruleset, so a mod MAW refuses is named before a switch to it ("(under MAW)").

@@ -24,7 +24,7 @@ OutdoorGrid outdoorGridOfSide(int side)
     }
 
     grid.side = side;
-    grid.partyBounds = OutdoorClassicPartyBounds * side / OutdoorClassicSide;
+    grid.partyBounds = Game::OutdoorMapData::partyBoundsForSide(side);
     const double half = side / 2.0;
     const double reach = grid.partyBounds / CellSize;
     grid.playableFirst = static_cast<int>(std::ceil(half - reach));

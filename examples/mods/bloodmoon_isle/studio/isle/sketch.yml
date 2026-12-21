@@ -223,7 +223,57 @@ structures:
     arms:
       - {key: arm1, title: South to the House of the Blood Moon, toward: s}
       - {key: arm2, title: East to the camp, toward: e}
-      - {key: arm3, title: North to the pier, toward: n}
+      - {key: arm3, title: "North to the shops, the Red Lantern and the pier", toward: n}
+  # A market on the pier road. The lantern's scalloped roof is visible from the landing.
+  - id: thing:lantern
+    kind: building
+    at: [60.75, 51]
+    size: [2.25, 2.5]
+    kit: timber
+    textures: {roof: bloo_tile}
+    facing: e
+    title: The Red Lantern
+    house: 2002
+  - id: thing:books
+    kind: building
+    at: [65.25, 51.25]
+    size: [1.5, 1.5]
+    kit: plaster
+    facing: w
+    title: Tidebound Books
+    house: 2003
+  - id: thing:outfitters
+    kind: building
+    at: [65.25, 53.75]
+    size: [1.75, 1.75]
+    kit: grey
+    facing: w
+    title: Strand Outfitters
+    house: 2004
+  - id: thing:wager
+    kind: decoration
+    at: [63.28, 51.58]
+    decoration: 7dec32
+    title: The moon hunters' wager
+    # The saved victory belongs to the party. These two journal bits belong to this mod.
+    lua: |
+      local open = mod.qbit("wager_open")
+      local paid = mod.qbit("wager_paid")
+      if evt.HasQuestBit(paid) then
+          evt.StatusText("Your name is carved into the lid. The purse is gone.", 4)
+      elseif evt.HasArcomageWin(mod.ref("houses", "red_lantern")) then
+          evt.ClearQuestBit(open)
+          evt.SetQuestBit(paid)
+          AddValue(Gold, 250)
+          evt.ForPlayer(Players.All)
+          SetAward(mod.ref("awards", "lantern"))
+          evt.StatusText("Nella has left your winnings under the lid. You take 250 gold.", 5)
+      else
+          if not evt.HasQuestBit(open) then
+              evt.SetQuestBit(open)
+          end
+          evt.StatusText("Beat Nella at Arcomage inside the Red Lantern. The moon hunters will leave 250 gold here.", 6)
+      end
   - id: thing:hut
     kind: building
     at: [76, 56.5]
@@ -308,6 +358,7 @@ sounds:
   - {id: sound:surf_east, at: [84, 62], sound: bloodmoon_isle_surf, radius: 4000, inner_radius: 1500, volume: 0.5}
 relations:
   - {of: [214, 215, 216], toward: party, relation: hostile}
+  - {of: [20401, 20402, 20403], toward: party, relation: hostile}
   - {of: [397, 398, 399, 421, 422, 423], toward: 214, relation: friendly, both_ways: true}
   - {of: [397, 398, 399, 421, 422, 423], toward: 215, relation: friendly, both_ways: true}
   - {of: [397, 398, 399, 421, 422, 423], toward: 216, relation: friendly, both_ways: true}

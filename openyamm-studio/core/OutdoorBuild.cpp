@@ -12,8 +12,11 @@
 #include "core/OutdoorDecorationCollision.h"
 #include "core/OutdoorLowering.h"
 #include "core/OutdoorModelCopies.h"
+#include "core/OutdoorPits.h"
 #include "core/OutdoorPlaces.h"
 #include "core/OutdoorThings.h"
+#include "core/Preview.h"
+#include "core/RgbaPng.h"
 #include "core/Schema.h"
 #include "core/Sketch.h"
 #include "core/Walk.h"
@@ -30,9 +33,12 @@
 
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <charconv>
 #include <cmath>
 #include <cstdlib>
+#include <fstream>
+#include <iterator>
 #include <numbers>
 #include <sstream>
 
@@ -1128,6 +1134,30 @@ YAML::Node outdoorBreakableNodes(const OutdoorThings &things, const std::vector<
     return nodes;
 }
 
+// project.yml `minimap` (modder report item 9): a picture file beside the project (`art/isle_map.png`, which the
+// build copies as <stem>.png), or the name of a picture of the game or the mod (icons_x2/<name>.png, which the scene
+// names as its `minimap_texture`). Left out, the build draws <stem>.png itself (renderOutdoorMinimap).
+std::string minimapSettingOf(const Project &project)
+{
+    return textOf(project.document("project.yml"), "minimap", "");
+}
+
+bool minimapIsFile(const std::string &setting)
+{
+    std::string lower = setting;
+    std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char character)
+    {
+        return static_cast<char>(std::tolower(character));
+    });
+    return lower.ends_with(".png");
+}
+
+std::string minimapTextureOf(const Project &project)
+{
+    const std::string setting = minimapSettingOf(project);
+    return minimapIsFile(setting) ? std::string() : setting;
+}
+
 std::string writeSceneText(
     const LoweredOutdoorMap &lowered,
     const std::vector<DoorFace> &doors,
@@ -1138,12 +1168,20 @@ std::string writeSceneText(
     const std::vector<ArrivalPoint> &arrivals,
     const YAML::Node &atmosphere,
     const YAML::Node &rules,
+    const std::string &minimapTexture,
     YAML::Node &sceneOut)
 {
     YAML::Node scene(YAML::NodeType::Map);
     scene["format_version"] = 1;
     scene["kind"] = "outdoor_scene";
     scene["source"]["geometry_file"] = lowered.mapStem + ".odm";
+
+    // project.yml `minimap` naming a picture of the game or the mod (icons_x2/<name>.png); without it the game reads
+    // icons_x2/<stem>.png, the picture the build makes or copies.
+    if (!minimapTexture.empty())
+    {
+        scene["minimap_texture"] = minimapTexture;
+    }
 
     YAML::Node environment(YAML::NodeType::Map);
     // The sky, the fog and the weather from the project's atmosphere.yml; without it the game's own choices.
@@ -1767,6 +1805,7 @@ std::string writeLuaText(
 void warnOutdoorMonsterHostility(
     const Project &project,
     const std::filesystem::path &assetRoot,
+    const std::filesystem::path &mountRoot,
     const OutdoorThings &things,
     const OutdoorPlaces &places,
     std::vector<std::string> &warnings)
@@ -1778,13 +1817,13 @@ void warnOutdoorMonsterHostility(
 
     const std::string world = textOf(project.document("project.yml"), "world", "");
 
-    if (!readWorldTable(assetRoot, world, "monster_data.txt", "monster_data", monsterText)
+    if (!readWorldTable(assetRoot, world, "monster_data.txt", "monster_data", monsterText, mountRoot)
         || !readTextFile(tables / "hostile.txt", relationText))
     {
         return;
     }
 
-    readWorldTable(assetRoot, world, "map_stats.txt", "map_stats", mapStatsText);
+    readWorldTable(assetRoot, world, "map_stats.txt", "map_stats", mapStatsText, mountRoot);
     MapMonsters monsters;
     readMapSlots(project.document("project.yml"), parseTableRows(mapStatsText), monsters);
 
@@ -2931,7 +2970,7 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
     std::vector<OutdoorEventPlan> events;
 
     // What the map's events test and do, in the words of the indoor wiring (core/OutdoorEvents).
-    OutdoorEventWords words(project, options.assetRoot, ids, result.issues);
+    OutdoorEventWords words(project, options.assetRoot, ids, result.issues, options.mountRoot);
     const YAML::Node sketch = project.document("sketch.yml");
 
     // First every id that has a number, so a new id never takes the number of one that comes later in the sketch.
@@ -3425,7 +3464,7 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
         return false;
     }
 
-    warnOutdoorMonsterHostility(project, options.assetRoot, things, places, result.warnings);
+    warnOutdoorMonsterHostility(project, options.assetRoot, options.mountRoot, things, places, result.warnings);
 
     // The number events change a scatter entry's decorations by: the same for every decoration of one `id`.
     for (OutdoorPlacedDecoration &decoration : places.decorations)
@@ -3582,6 +3621,21 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
             "`neighbour: <the project.yml edge neighbour>`, and sketch.yml a point for it");
     }
 
+    // The minimap picture a project names as a file must be a PNG beside it.
+    if (const std::string minimap = minimapSettingOf(project); minimapIsFile(minimap))
+    {
+        std::error_code minimapError;
+
+        if (!std::filesystem::is_regular_file(project.root / minimap, minimapError))
+        {
+            result.issues.push_back({"project.yml", "minimap", "there is no picture " + minimap + " beside the project: "
+                "name a PNG file in the project's folder (the build copies it as " + lowered.mapStem + ".png), the "
+                "name of a picture in icons_x2 without .png, or leave `minimap` out and the build draws the map's "
+                "plan", "reference"});
+            return false;
+        }
+    }
+
     // Ground mist: read as the game reads a scene's `mist`, so the scene is not refused at load.
     if (project.has("atmosphere.yml"))
     {
@@ -3619,7 +3673,7 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
     const std::string sceneText = writeSceneText(lowered, doors, translucentFaces, breakables, places, things,
         arrivals,
         project.has("atmosphere.yml") ? project.document("atmosphere.yml") : YAML::Node(YAML::NodeType::Undefined),
-        childOf(project.document("project.yml"), "rules"), sceneNode);
+        childOf(project.document("project.yml"), "rules"), minimapTextureOf(project), sceneNode);
     const std::optional<Game::OutdoorSceneData> scene =
         Game::OutdoorSceneYmlLoader().loadFromText(sceneText, errorMessage);
 
@@ -3668,6 +3722,25 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
         result.warnings.push_back(warning);
     }
 
+    // Land the party falls into and cannot walk out of, from its start (core/OutdoorPits).
+    if (lowered.start)
+    {
+        OutdoorPitLand land;
+        land.side = outdoorNodeCount();
+        land.bounds = outdoorGrid().partyBounds;
+        land.voidCells = lowered.voidCells;
+
+        for (const uint8_t sample : lowered.samples)
+        {
+            land.heights.push_back(sample * OutdoorHeightStep);
+        }
+
+        for (const OutdoorPit &pit : findOutdoorPits(land, {lowered.start->x, lowered.start->y}))
+        {
+            result.warnings.push_back(outdoorPitWarning(pit));
+        }
+    }
+
     fillOutdoorView(project, options, lowered, *readBack, tileTableText);
 
     if (!options.dryRun && !throughAssets)
@@ -3702,6 +3775,47 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
     {
         result.issues.push_back({"", "", errorMessage, "io"});
         return false;
+    }
+
+    // The minimap (modder report item 9): the picture the project names as a file, copied as <stem>.png, or, when it
+    // names none, the map's plan drawn from the built terrain, its tiles and its models; a picture the project names
+    // by its icon name is the game's or the mod's own and nothing is written.
+    std::vector<std::string> minimapFiles;
+
+    if (const std::string minimap = minimapSettingOf(project); minimap.empty() || minimapIsFile(minimap))
+    {
+        std::vector<uint8_t> png;
+
+        if (minimap.empty())
+        {
+            OutdoorView view;
+            view.world = lowered.world;
+            view.map = *readBack;
+            resolveOutdoorTileTextures(view, tileTableText);
+            const Image image = renderOutdoorMinimap(view.map, view.tileTextures, view.tileWater);
+            std::vector<uint8_t> rgba;
+            rgba.reserve(image.pixels.size() / 3 * 4);
+
+            for (size_t index = 0; index + 2 < image.pixels.size(); index += 3)
+            {
+                rgba.insert(rgba.end(), {image.pixels[index], image.pixels[index + 1], image.pixels[index + 2], 255});
+            }
+
+            png = encodeRgbaPng(image.width, image.height, rgba);
+        }
+        else
+        {
+            std::ifstream file(project.root / minimap, std::ios::binary);
+            png.assign(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
+        }
+
+        if (!writeBinaryFileAtomically(outputDirectory / (stem + ".png"), png, errorMessage))
+        {
+            result.issues.push_back({"", "", errorMessage, "io"});
+            return false;
+        }
+
+        minimapFiles.push_back(stem + ".png");
     }
 
     if (throughAssets && !readBackThroughAssets(options, outputDirectory, lowered, errorMessage))
@@ -3776,6 +3890,7 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
 
     result.files = {result.mapFile, stem + ".scene.yml", stem + ".lua", "build.json"};
     result.files.insert(result.files.end(), walkFiles.begin(), walkFiles.end());
+    result.files.insert(result.files.end(), minimapFiles.begin(), minimapFiles.end());
     return true;
 }
 }

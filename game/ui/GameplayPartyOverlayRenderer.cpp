@@ -5247,7 +5247,7 @@ void GameplayPartyOverlayRenderer::renderJournalOverlay(GameplayScreenRuntime &c
                         continue;
                     }
 
-                    std::string noteText = Engine::localize(entry.text);
+                    std::string noteText = Engine::localizeRecord(entry.text, "autonote", entry.id, "text");
 
                     if (search.empty() || Engine::Utf8::lower(noteText).find(search) != std::string::npos)
                     {
