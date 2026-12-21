@@ -294,6 +294,45 @@ std::unordered_map<uint16_t, std::string> readStringMapFromField(lua_State *pLua
     return values;
 }
 
+// meta.textContexts: {[event] = {title = "<context>", hint = "<context>"}}, the translation contexts of a mod's event's
+// texts (ContentModMapAdditions writes them for its generated events).
+void readTextContexts(lua_State *pLuaState, int tableIndex, std::unordered_map<uint16_t, std::string> &titles,
+    std::unordered_map<uint16_t, std::string> &hints)
+{
+    lua_getfield(pLuaState, tableIndex, "textContexts");
+
+    if (lua_istable(pLuaState, -1))
+    {
+        lua_pushnil(pLuaState);
+
+        while (lua_next(pLuaState, -2) != 0)
+        {
+            if (lua_isinteger(pLuaState, -2) && lua_istable(pLuaState, -1))
+            {
+                const uint16_t eventId = static_cast<uint16_t>(lua_tointeger(pLuaState, -2));
+
+                if (lua_getfield(pLuaState, -1, "title") == LUA_TSTRING)
+                {
+                    titles[eventId] = lua_tostring(pLuaState, -1);
+                }
+
+                lua_pop(pLuaState, 1);
+
+                if (lua_getfield(pLuaState, -1, "hint") == LUA_TSTRING)
+                {
+                    hints[eventId] = lua_tostring(pLuaState, -1);
+                }
+
+                lua_pop(pLuaState, 1);
+            }
+
+            lua_pop(pLuaState, 1);
+        }
+    }
+
+    lua_pop(pLuaState, 1);
+}
+
 std::unordered_map<uint16_t, std::vector<uint32_t>> readOpenedChestIds(lua_State *pLuaState, int tableIndex)
 {
     std::unordered_map<uint16_t, std::vector<uint32_t>> values;
@@ -765,6 +804,7 @@ bool ScriptedEventProgram::populateMetadataFromLua(
     program.m_learnedEffects = readLearnedEffects(pLuaState, -1);
     program.m_summaries = readStringMapFromField(pLuaState, -1, "title");
     program.m_eventOwners = readStringMapFromField(pLuaState, -1, "owners");
+    readTextContexts(pLuaState, -1, program.m_titleContexts, program.m_hintContexts);
 
     if (program.m_summaries.empty())
     {
@@ -1024,16 +1064,20 @@ bool ScriptedEventProgram::isHintOnlyEvent(uint16_t eventId) const
 std::optional<std::string> ScriptedEventProgram::getHint(uint16_t eventId) const
 {
     const auto iterator = m_hints.find(eventId);
-    return iterator != m_hints.end() ? std::optional<std::string>(localizedText(eventId, iterator->second))
-                                     : std::nullopt;
+    return iterator != m_hints.end()
+        ? std::optional<std::string>(localizedText(eventId, iterator->second, &m_hintContexts))
+        : std::nullopt;
 }
 
-std::string ScriptedEventProgram::localizedText(uint16_t eventId, const std::string &english) const
+std::string ScriptedEventProgram::localizedText(uint16_t eventId, const std::string &english,
+    const std::unordered_map<uint16_t, std::string> *pContexts) const
 {
     // A mod's event speaks through the mod's own catalogue, never the game's (MOD_LUA_API.md "As built").
     if (const auto owner = m_eventOwners.find(eventId); owner != m_eventOwners.end())
     {
-        return Engine::localizeOwned(english, owner->second, "");
+        const auto context = pContexts != nullptr ? pContexts->find(eventId) : m_hintContexts.end();
+        const bool hasContext = pContexts != nullptr && context != pContexts->end();
+        return Engine::localizeOwned(english, owner->second, hasContext ? context->second : std::string());
     }
 
     // A map's script ("@events/maps/oute3.lua") has its own translations first; the global script has none.
@@ -1057,8 +1101,9 @@ std::optional<ScriptedEventProgram::LearnedEffect> ScriptedEventProgram::learned
 std::optional<std::string> ScriptedEventProgram::summarizeEvent(uint16_t eventId) const
 {
     const auto iterator = m_summaries.find(eventId);
-    return iterator != m_summaries.end() ? std::optional<std::string>(localizedText(eventId, iterator->second))
-                                         : std::nullopt;
+    return iterator != m_summaries.end()
+        ? std::optional<std::string>(localizedText(eventId, iterator->second, &m_titleContexts))
+        : std::nullopt;
 }
 
 std::vector<uint32_t> ScriptedEventProgram::getOpenedChestIds(uint16_t eventId) const

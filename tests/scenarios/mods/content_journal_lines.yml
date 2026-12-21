@@ -20,16 +20,17 @@ steps:
   - new_game_flow:
       start_map: bloodmoonisle.odm
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
   - assert: {qbit_clear: [140001, 140002]}
   - play_lua:
       source: |
         assert(journal_quest(140001) == nil, "the quest's line shows before the quest: " .. tostring(journal_quest(140001)))
         assert(journal_quest(140002) == nil, "the done line shows before the quest: " .. tostring(journal_quest(140002)))
 
-  # Sister Vela gives the quest: its line shows, the done line does not.
+  # Sister Vela gives the quest: its line shows, the done line does not. Her hut has two residents (Wren too).
   - execute_event: {id: 3}
   - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Sister Vela"}
   - select_topic: {match_label: "The Blood Moon"}
   - select_topic: {match_label: "The cult"}
   - assert: {qbit_set: [140001], qbit_clear: [140002]}

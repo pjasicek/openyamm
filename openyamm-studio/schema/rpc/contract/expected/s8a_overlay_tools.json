@@ -2,8 +2,8 @@
  "00 a ladder placed on the plan": {
   "result": {
    "applied": true,
-   "revision_before": "67f79ec891bb9b047b48bc10e0b97d88",
-   "revision_after": "ec4b6ab4b4649ac98831e57ff48dc883",
+   "revision_before": "92c06c3089feeb713fe01d5c6aaea588",
+   "revision_after": "38d0f4acca83054b230649864da3be2d",
    "changes": [
     "objects.yml: changed scene.ladders"
    ],
@@ -78,8 +78,8 @@
  "01 the project's monster moved": {
   "result": {
    "applied": true,
-   "revision_before": "ec4b6ab4b4649ac98831e57ff48dc883",
-   "revision_after": "f62a92c8e9638ccd017ec7aa1025e753",
+   "revision_before": "38d0f4acca83054b230649864da3be2d",
+   "revision_after": "7370eeab4ffdc44cfc2f4a3b3f3c39a1",
    "changes": [
     "objects.yml: changed scene.monsters[0].position[0]"
    ],
@@ -154,8 +154,8 @@
  "02 an item added": {
   "result": {
    "applied": true,
-   "revision_before": "f62a92c8e9638ccd017ec7aa1025e753",
-   "revision_after": "677622620d0fbad7c70256be72d30df3",
+   "revision_before": "7370eeab4ffdc44cfc2f4a3b3f3c39a1",
+   "revision_after": "5d0224380a97088ebd235ec6c2eeea15",
    "changes": [
     "objects.yml: changed scene.items"
    ],

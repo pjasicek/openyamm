@@ -1,6 +1,7 @@
 #include "cli/Commands.h"
 #include "core/Mods.h"
 #include "core/OutdoorModelCopies.h"
+#include "core/RgbaPng.h"
 #include "engine/render/CookedTextureHeader.h"
 #include "engine/update/Sha256.h"
 
@@ -108,13 +109,8 @@ uint64_t sp2PageHash(const std::string &picture)
 // The start of a PNG file to its IHDR chunk; `tail` makes two pictures differ.
 std::string sp2Png(const std::string &tail)
 {
-    const auto bigEndian = [](uint32_t value)
-    {
-        return std::string{static_cast<char>(value >> 24), static_cast<char>(value >> 16),
-            static_cast<char>(value >> 8), static_cast<char>(value)};
-    };
-    return std::string("\x89PNG\r\n\x1a\n", 8) + bigEndian(13) + "IHDR" + bigEndian(1600) + bigEndian(900)
-        + std::string("\x08\x06\x00\x00\x00", 5) + tail;
+    const std::vector<uint8_t> png = encodeRgbaPng(1600, 900, std::vector<uint8_t>(1600 * 900 * 4));
+    return std::string(png.begin(), png.begin() + 33) + tail;
 }
 
 // The example's new maps installed into a staged mount as the registry's review does (openyamm-mods

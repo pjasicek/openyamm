@@ -267,7 +267,7 @@ def gate(build) -> None:
     the build on an uncovered prop not named in overrides.yml `prop_collider_gate` (anchor: reason)."""
     import review_root
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(build.runtime / build.project.map)["payload"]
     result = measure(blv, decoration_rows(review_root.mirror_path), bindings(review_root.mirror_path),
                      breakable_keys(build))
@@ -295,7 +295,7 @@ def main() -> int:
     parser.add_argument("--list", type=int, default=6)
     arguments = parser.parse_args()
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
 
     def mirror(relative):
         return arguments.assets / relative

@@ -7993,10 +7993,32 @@ int luaRemoveMm9Hireling(lua_State *pLuaState)
 
 int luaMoveToMap(lua_State *pLuaState)
 {
+    const int argumentCount = lua_gettop(pLuaState);
+    // The map name is the 9th argument of the legacy tuple, or the 5th and last of the short form (x, y, z, yaw,
+    // mapFile). A string anywhere else would silently become a move on this map: an error, for every script.
+    int lastArgument = argumentCount;
+
+    while (lastArgument > 0 && lua_type(pLuaState, lastArgument) == LUA_TNIL)
+    {
+        --lastArgument;
+    }
+
+    const int mapNameArgumentIndex = lastArgument >= 9 ? 9 : lastArgument == 5 ? 5 : 0;
+
+    for (int index = 1; index <= argumentCount; ++index)
+    {
+        if (index != mapNameArgumentIndex && lua_type(pLuaState, index) == LUA_TSTRING)
+        {
+            return luaL_error(pLuaState,
+                "evt.MoveToMap: argument %d is a string; the map name goes 9th (x, y, z, yaw, lookAngle, speedZ, "
+                "houseText, icon, mapFile[, options]) or 5th and last (x, y, z, yaw, mapFile)",
+                index);
+        }
+    }
+
     EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
     const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
     EventRuntimeState::PendingMapMove move = {};
-    const int argumentCount = lua_gettop(pLuaState);
     move.x = static_cast<int32_t>(luaL_checkinteger(pLuaState, 1));
     move.y = static_cast<int32_t>(luaL_checkinteger(pLuaState, 2));
     move.z = static_cast<int32_t>(luaL_checkinteger(pLuaState, 3));
@@ -8009,18 +8031,7 @@ int luaMoveToMap(lua_State *pLuaState)
         move.directionDegrees = moveToMapYawUnitsToDegrees(*yawUnits);
     }
 
-    int mapNameArgumentIndex = 0;
-
-    if (argumentCount >= 9 && lua_type(pLuaState, 9) == LUA_TSTRING)
-    {
-        mapNameArgumentIndex = 9;
-    }
-    else if (argumentCount >= 5 && lua_type(pLuaState, 5) == LUA_TSTRING)
-    {
-        mapNameArgumentIndex = 5;
-    }
-
-    if (mapNameArgumentIndex != 0)
+    if (mapNameArgumentIndex != 0 && lua_type(pLuaState, mapNameArgumentIndex) == LUA_TSTRING)
     {
         const std::string mapName = sanitizeEventString(lua_tostring(pLuaState, mapNameArgumentIndex));
 
@@ -8815,6 +8826,14 @@ int luaRemoveFollowerProfession(lua_State *pLuaState)
     return 1;
 }
 
+int luaHasArcomageWin(lua_State *pLuaState)
+{
+    const Party *pParty = readableParty(pLuaState);
+    const lua_Integer house = luaL_checkinteger(pLuaState, 1);
+    lua_pushboolean(pLuaState, pParty && house > 0 && house <= 65535 && pParty->campaign().hasArcomageWinAt(house));
+    return 1;
+}
+
 int luaHasFollowerNpc(lua_State *pLuaState)
 {
     const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
@@ -8838,19 +8857,18 @@ int luaHasFollowerNpc(lua_State *pLuaState)
     return 1;
 }
 
-int luaAddFollowerNpc(lua_State *pLuaState)
+// The most NPC followers a party has, as the hire dialogue counts them (GameplayDialogController).
+constexpr size_t MaxNpcFollowerCount = 4;
+
+// The NPC follows the acting party (the event state's list and the party's own), its name and picture as events set
+// them.
+void addHiredFollowerNpc(
+    lua_State *pLuaState,
+    EventRuntimeState *pRuntimeState,
+    uint32_t npcId,
+    uint32_t professionId,
+    uint32_t weeklyCost)
 {
-    EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
-    const uint32_t npcId = static_cast<uint32_t>(luaL_checkinteger(pLuaState, 1));
-    const uint32_t professionId = static_cast<uint32_t>(luaL_optinteger(pLuaState, 2, 0));
-    const uint32_t weeklyCost = static_cast<uint32_t>(luaL_optinteger(pLuaState, 3, 0));
-
-    if (pRuntimeState == nullptr || npcId == 0)
-    {
-        lua_pushboolean(pLuaState, 0);
-        return 1;
-    }
-
     EventRuntimeState::HiredNpcFollower follower = {};
     follower.npcId = npcId;
     follower.professionId = professionId;
@@ -8895,7 +8913,63 @@ int luaAddFollowerNpc(lua_State *pLuaState)
         pParty->addHiredNpcFollower(follower);
         pParty->campaign().setNpcUnavailable(npcId, true);
     }
+}
 
+int luaAddFollowerNpc(lua_State *pLuaState)
+{
+    EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
+    const uint32_t npcId = static_cast<uint32_t>(luaL_checkinteger(pLuaState, 1));
+    const uint32_t professionId = static_cast<uint32_t>(luaL_optinteger(pLuaState, 2, 0));
+    const uint32_t weeklyCost = static_cast<uint32_t>(luaL_optinteger(pLuaState, 3, 0));
+
+    if (pRuntimeState == nullptr || npcId == 0)
+    {
+        lua_pushboolean(pLuaState, 0);
+        return 1;
+    }
+
+    addHiredFollowerNpc(pLuaState, pRuntimeState, npcId, professionId, weeklyCost);
+    lua_pushboolean(pLuaState, 1);
+    return 1;
+}
+
+// The mod Lua API's evt.AddFollower (ModLuaApi.yml, feature followers 1): the NPC joins the acting party (in a co-op
+// session the party of the player whose event runs) as a quest follower, with no profession and no fee, when the
+// party has room (MaxNpcFollowerCount) and its world has NPC followers. False, and nothing changes, when it has no room,
+// the world has none or the NPC follows another party of the session; true when it joined or already follows.
+// AddFollowerNpc, which the game's own scripts call, adds whatever the party holds.
+int luaJoinFollowerNpc(lua_State *pLuaState)
+{
+    EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
+    const uint32_t npcId = static_cast<uint32_t>(luaL_checkinteger(pLuaState, 1));
+    const Party *pParty = writableParty(pLuaState);
+
+    if (pRuntimeState == nullptr || npcId == 0 || (pParty != nullptr && !pParty->npcFollowersActive()))
+    {
+        lua_pushboolean(pLuaState, 0);
+        return 1;
+    }
+
+    const std::vector<EventRuntimeState::HiredNpcFollower> &followers = pRuntimeState->hiredNpcFollowers;
+
+    if (std::any_of(followers.begin(), followers.end(),
+            [npcId](const EventRuntimeState::HiredNpcFollower &follower) { return follower.npcId == npcId; }))
+    {
+        lua_pushboolean(pLuaState, 1);
+        return 1;
+    }
+
+    const bool followsAnotherParty = std::any_of(pRuntimeState->coopParties.begin(), pRuntimeState->coopParties.end(),
+        [pParty, npcId](const Party *pOtherParty)
+        { return pOtherParty != pParty && pOtherParty->hasHiredNpcFollower(npcId); });
+
+    if (followsAnotherParty || followers.size() >= MaxNpcFollowerCount)
+    {
+        lua_pushboolean(pLuaState, 0);
+        return 1;
+    }
+
+    addHiredFollowerNpc(pLuaState, pRuntimeState, npcId, 0, 0);
     lua_pushboolean(pLuaState, 1);
     return 1;
 }
@@ -11884,8 +11958,10 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "SetChestBit", luaSetChestBit);
     registerLuaFunction(pLuaState, "EnsureChestItem", luaEnsureChestItem);
     registerLuaFunction(pLuaState, "RemoveFollowerProfession", luaRemoveFollowerProfession);
+    registerLuaFunction(pLuaState, "HasArcomageWin", luaHasArcomageWin);
     registerLuaFunction(pLuaState, "HasFollowerNpc", luaHasFollowerNpc);
     registerLuaFunction(pLuaState, "AddFollowerNpc", luaAddFollowerNpc);
+    registerLuaFunction(pLuaState, "JoinFollowerNpc", luaJoinFollowerNpc);
     registerLuaFunction(pLuaState, "RemoveFollowerNpc", luaRemoveFollowerNpc);
     registerLuaFunction(pLuaState, "CurrentGameMinutes", luaCurrentGameMinutes);
     registerLuaFunction(pLuaState, "AdvanceGameMinutes", luaAdvanceGameMinutes);

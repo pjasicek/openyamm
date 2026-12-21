@@ -1,5 +1,9 @@
 # Which tables can a mod extend?
 
+For the current implementation see [the format 2 table guide](../modding/TABLES.md) or run
+`oymap mod tables`. The working build exposes every file in the first-release table below, with the
+published fields and operation limits printed by `oymap mod tables <name>`.
+
 Proposal for [content mods](CONTENT_MODS.md). This is a decision list for all 104 files under
 `assets_dev/engine/data_tables/` on 2026-12-19. It describes **what to support**, not what works in the
 current [named mod format](../NAMED_MODS.md). Paths below identify the implementation. Authors would see

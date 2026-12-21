@@ -1,6 +1,6 @@
 # How the mod presents itself on the Mods screen and in the mod registry
 # (schema: openyamm-studio/schema/listing.schema.json).
-summary: "Example mod: a small island, a dungeon and one quest, made to show how content mods work."
+summary: "Explore an island, win an Arcomage wager and break the Blood Moon pact in this MM7 example mod."
 example: true
 description: |
   Bloodmoon Isle is OpenYAMM's example content mod. It is small and not a full adventure: its files show how a mod
@@ -11,7 +11,12 @@ description: |
   one quest from Sister Vela. Once it is done, Ysolde the moon hunter, in Evenmorn's tavern, joins the party. Take
   Evenmorn's boat on a Monday or a Thursday, or light the signal brazier on Evenmorn's beach.
 
-  It needs the Might and Magic VII world.
+  Follow the road south from the pier. Look for a barrel by the red-roofed inn. Win at Arcomage in the Red Lantern
+  and return to the barrel for the hunters' purse. The shops across the road sell spellbooks, bows and blades.
+
+  Listen for the bell under the shrine. When Abbot Corvin falls, ask Sister Vela about the silent bell.
+
+  Requires OpenYAMM 3.28 or later and the Might and Magic VII world.
 adds:
   - "Bloodmoon Isle, an outdoor map"
   - "The House of the Blood Moon, a dungeon"
@@ -21,14 +26,19 @@ adds:
   - "Ysolde the moon hunter, who joins the party"
   - "A boat route, a signal brazier, an altar and a ruined arch on Evenmorn Island"
   - "An altar on the isle that asks before it marks each adventurer once"
+  - "The Red Lantern inn, custom Arcomage rules and a wager with a one-time prize"
+  - "Tidebound Books and Strand Outfitters, with separate standard and special weapon shelves"
+  - "Wren, a follower from Vela's Hut"
   - "A Czech translation"
 tags: [quest, map, dungeon, monsters, items, translation]
 preview: listing/preview.png
 gallery:
+  - {image: listing/market.png, caption: "Pier road, with the Red Lantern on the right"}
   - {image: listing/shrine.png, caption: "The shrine over the dungeon"}
   - {image: listing/camp.png, caption: "The cult camp"}
   - {image: listing/hut.png, caption: "Sister Vela's hut"}
   - {image: listing/dungeon.png, caption: "A hall in the dungeon"}
+  - {image: listing/seals.png, caption: "The Rain and Ash seals in the Court of the Eclipse"}
   - {image: listing/treasury.png, caption: "The treasury"}
 links:
   source: "https://github.com/pjasicek/openyamm-mod-bloodmoon-isle"

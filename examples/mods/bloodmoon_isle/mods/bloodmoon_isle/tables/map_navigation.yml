@@ -1,0 +1,6 @@
+# The map_navigation rows of the mod's new outdoor maps: the square the party walks and the edges to its other maps (oymap mod pack --format 2).
+- map: bloodmoonisle.odm
+  min_x: -20480
+  max_x: 20480
+  min_y: -20480
+  max_y: 20480

@@ -1,5 +1,6 @@
 #include "game/tables/HouseTable.h"
 
+#include "game/content/ContentModTableCatalog.h"
 #include "game/party/SkillData.h"
 #include "game/tables/MapStats.h"
 #include "game/tables/MergedBaseTables.h"
@@ -265,48 +266,6 @@ bool isTransportHouseTypeName(const std::string &houseType)
 uint32_t houseRuleId(const HouseEntry &entry)
 {
     return entry.typeIndex != 0 ? entry.typeIndex : entry.mapId;
-}
-
-std::optional<std::pair<std::string, std::string>> stockSectionNamesForHouseType(const std::string &houseType)
-{
-    if (houseType == "Weapon Shop")
-    {
-        return std::pair<std::string, std::string>{"Weapon shops Standart", "Weapon shops Special"};
-    }
-
-    if (houseType == "Armor Shop")
-    {
-        return std::pair<std::string, std::string>{"Armor shops Standart", "Armor shops Special"};
-    }
-
-    if (houseType == "Magic Shop")
-    {
-        return std::pair<std::string, std::string>{"Magic shops Standart", "Magic shops Special"};
-    }
-
-    if (houseType == "Alchemist")
-    {
-        return std::pair<std::string, std::string>{"Alchem shops Standart", "Alchem shops Special"};
-    }
-
-    return std::nullopt;
-}
-
-bool isSpellbookHouseType(const std::string &houseType)
-{
-    return houseType == "Elemental Guild"
-        || houseType == "Light Guild"
-        || houseType == "Dark Guild"
-        || houseType == "Self Guild"
-        || houseType == "Fire Guild"
-        || houseType == "Air Guild"
-        || houseType == "Water Guild"
-        || houseType == "Earth Guild"
-        || houseType == "Spirit Guild"
-        || houseType == "Mind Guild"
-        || houseType == "Body Guild"
-        || houseType == "Arcane Guild"
-        || houseType == "Spell Shop";
 }
 
 std::string stemFromMapFileName(const std::string &fileName)
@@ -770,6 +729,7 @@ bool HouseTable::loadFromRows(const std::vector<std::vector<std::string>> &rows)
         entry.type = row.size() > 2 ? row[2] : "";
         entry.name = name;
         entry.videoName = row.size() > 4 ? normalizeVideoStem(row[4]) : "";
+        entry.movieId = row.size() > 4 && isNumericOnly(row[4]) ? parseUnsigned(row[4]) : 0;
         entry.proprietorName = row.size() > 6 ? row[6] : "";
         entry.proprietorTitle = row.size() > 7 ? row[7] : "";
         entry.priceMultiplier =
@@ -846,6 +806,13 @@ bool HouseTable::loadFromRows(const std::vector<std::vector<std::string>> &rows)
         {
             entry.offeredSkills = deriveOfferedSkillsForHouseType(entry.type);
         }
+
+        // The cells only a content mod's new house fills (ContentModTableCatalog housesModTable): its still picture,
+        // the sound played on entering and its speech sounds' base. A house_animations row replaces the sounds.
+        entry.pictureName = row.size() > ContentModHousePictureColumn ? row[ContentModHousePictureColumn] : "";
+        entry.enterSoundName = row.size() > ContentModHouseEnterSoundColumn ? row[ContentModHouseEnterSoundColumn] : "";
+        entry.houseSoundBaseId =
+            row.size() > ContentModHouseSoundBaseColumn ? parseUnsigned(row[ContentModHouseSoundBaseColumn]) : 0;
 
         m_entries[entry.id] = entry;
     }
@@ -1453,6 +1420,24 @@ bool HouseTable::loadAnimationRows(
             }
 
             startPosition = commaPosition + 1;
+        }
+    }
+
+    // A house whose house_data Picture is a number and that no row above gave a video (a mod's new house, a house
+    // without an animation row) plays that house_movies row's video.
+    for (auto &[houseId, entry] : m_entries)
+    {
+        if (!entry.videoName.empty() || entry.movieId == 0)
+        {
+            continue;
+        }
+
+        const std::unordered_map<uint32_t, std::string>::const_iterator movieIt =
+            movieStemsByAnimationId.find(entry.movieId);
+
+        if (movieIt != movieStemsByAnimationId.end())
+        {
+            entry.videoName = movieIt->second;
         }
     }
 

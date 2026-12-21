@@ -1,13 +1,12 @@
 #include "game/content/ContentModTables.h"
 #include "engine/BoundedYaml.h"
 
-#include "game/content/ContentTableComposer.h"
-
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
 #include <cctype>
 #include <exception>
+#include <locale>
 #include <map>
 #include <set>
 #include <sstream>
@@ -295,6 +294,26 @@ std::string ContentModTableProvenance::fieldOwner(const std::string &key, const 
     return pRecord != nullptr ? pRecord->source.mod : std::string();
 }
 
+std::map<std::string, ContentModSource> ContentModTableProvenance::writersOf(
+    std::initializer_list<std::string_view> names) const
+{
+    std::map<std::string, ContentModSource> writers;
+    for (const ContentModRecordOrigin &record : records)
+    {
+        writers[record.key] = record.source;
+    }
+
+    for (const ContentModFieldOrigin &field : fields)
+    {
+        if (field.patched && std::find(names.begin(), names.end(), field.field) != names.end())
+        {
+            writers[field.key] = field.source;
+        }
+    }
+
+    return writers;
+}
+
 std::optional<std::string> ContentModTableProvenance::valueBeforePatches(
     const std::string &key, const std::string &field) const
 {
@@ -407,10 +426,35 @@ std::string checkContentModFieldValue(const ContentModField &field, const std::s
         return field.clearable ? std::string() : "cannot be empty";
     }
 
+    if (!field.choices.empty()
+        && std::find(field.choices.begin(), field.choices.end(), normalized) == field.choices.end())
+    {
+        std::string allowed;
+        for (const std::string &word : field.choices)
+        {
+            allowed += (allowed.empty() ? "" : ", ") + word;
+        }
+        return "must be one of " + allowed;
+    }
+
     switch (field.type)
     {
         case ContentModFieldType::Text:
             return normalized.size() > 200 ? "is longer than 200 characters" : std::string();
+
+        case ContentModFieldType::Scale:
+        {
+            // Android's libc++ lacks floating-point from_chars. Keep decimal input independent of the locale.
+            std::istringstream input(normalized);
+            input.imbue(std::locale::classic());
+            float scale = 0;
+            if (normalized.front() == '+' || normalized.find_first_not_of("0123456789.eE+-") != std::string::npos
+                || !(input >> scale) || !input.eof() || !(scale > 0 && scale <= 1))
+            {
+                return "must be a scale greater than zero and at most one";
+            }
+            return {};
+        }
 
         case ContentModFieldType::Integer:
         {
@@ -657,7 +701,60 @@ std::vector<ContentModTableContribution> contentModTableContributions(
     return contributions;
 }
 
-bool composeContentModTable(
+// Check related fields together after applying patches. The game skips incomplete records.
+static std::string rowProblem(const ContentModTableDescriptor &descriptor, const ContentModRow &row)
+{
+    const auto set = [&](size_t column)
+    {
+        const std::string value = cellOf(row, column);
+        return !value.empty() && value != "0";
+    };
+    if (descriptor.table == "house_exits")
+    {
+        bool gap = false;
+        for (size_t i = 1; i < 19; i += 3)
+        {
+            const bool x = !cellOf(row, i).empty();
+            if ((gap && x) || x != !cellOf(row, i + 1).empty() || x != !cellOf(row, i + 2).empty())
+            {
+                return "supply consecutive x, y and z triples starting at point 1";
+            }
+            gap = !x;
+        }
+    }
+    else if (descriptor.table == "houses" && (set(20) != set(21) || (set(22) && !set(20))))
+    {
+        return "an extra exit needs both exit_picture and exit_map";
+    }
+    else if (descriptor.table == "outdoor_travels")
+    {
+        for (size_t i = 1; i <= 10; i += 3)
+        {
+            if (!set(i) && (set(i + 1) || set(i + 2)))
+            {
+                return "a travel side or duration needs a destination map";
+            }
+        }
+    }
+    else if (descriptor.table == "object_list" && cellOf(row, 0).starts_with("//"))
+    {
+        return "object names starting with // are comments";
+    }
+    else if (descriptor.table == "character_voices")
+    {
+        for (const ContentModField &field : descriptor.fields)
+        {
+            if (field.type == ContentModFieldType::Integer && field.name != "number" && set(field.column))
+            {
+                return {};
+            }
+        }
+        return "a voice set needs at least one sound";
+    }
+    return {};
+}
+
+static bool composeRows(
     const ContentModTableDescriptor &descriptor,
     const std::vector<ContentModTableContribution> &contributions,
     std::vector<ContentModRow> &rows,
@@ -858,10 +955,9 @@ bool composeContentModTable(
         }
     }
 
-    // Then the patches, in the mods' order. Cells are collected as the composers' key, column, value lines.
+    // Patch by the row index of the complete identity. A single cell is not unique for composite keys.
     std::vector<ContentModRow> working = rows;
     working.insert(working.end(), addedRows.begin(), addedRows.end());
-    std::vector<ContentModRow> patchLines = {{"key", "column", "value"}};
     // "<key>\n<field>" to its writer.
     std::map<std::string, ContentModSource> writers;
 
@@ -1020,15 +1116,8 @@ bool composeContentModTable(
                 continue;
             }
 
-            const std::string rowKey = cellOf(working[targetRecord.rowIndex], descriptor.keyColumn);
-
             for (const Write &write : writes)
             {
-                // A later line for the same cell (a superseding patch) replaces the earlier one.
-                const std::string column = "#" + std::to_string(write.pField->column);
-                std::erase_if(patchLines,
-                    [&rowKey, &column](const ContentModRow &line) { return line[0] == rowKey && line[1] == column; });
-                patchLines.push_back({rowKey, column, write.value});
                 working[targetRecord.rowIndex].resize(
                     std::max(working[targetRecord.rowIndex].size(), write.pField->column + 1));
                 std::string previous = std::move(working[targetRecord.rowIndex][write.pField->column]);
@@ -1142,12 +1231,30 @@ bool composeContentModTable(
                 continue;
             }
 
-            const std::string rowKey = cellOf(row, descriptor.keyColumn);
-            const std::string column = "#" + std::to_string(*freeColumn);
-            patchLines.push_back({rowKey, column, text});
             row.resize(std::max(row.size(), *freeColumn + 1));
             row[*freeColumn] = text;
             composedProvenance.fields.push_back({record.target, pGroup->name, text, source, false, {}});
+        }
+    }
+
+    const auto checkRow = [&](const std::string &key, const ContentModSource &source)
+    {
+        const ContentModRow &row = working[index.records.at(key).rowIndex];
+        if (const std::string problem = rowProblem(descriptor, row); !problem.empty())
+        {
+            report(source, key, {}, problem);
+        }
+    };
+    for (const ContentModRecordOrigin &record : composedProvenance.records)
+    {
+        checkRow(record.key, record.source);
+    }
+    std::set<std::string> checked;
+    for (const ContentModFieldOrigin &field : composedProvenance.fields)
+    {
+        if (field.patched && checked.insert(field.key).second && index.records.at(field.key).owner.mod.empty())
+        {
+            checkRow(field.key, field.source);
         }
     }
 
@@ -1156,20 +1263,69 @@ bool composeContentModTable(
         return false;
     }
 
-    // The checked rows and cells go into the table through the composers the rulesets use.
-    std::vector<ContentModRow> composed = rows;
-    std::string error;
+    rows = std::move(working);
+    provenance = std::move(composedProvenance);
+    return true;
+}
 
-    if (!appendTableRows(composed, addedRows, descriptor.keyColumn, descriptor.headerRow, error)
-        || (patchLines.size() > 1
-            && !applyTableCellOverrides(composed, patchLines, descriptor.keyColumn, descriptor.headerRow, error)))
+bool composeContentModTable(
+    const ContentModTableDescriptor &descriptor,
+    const std::vector<ContentModTableContribution> &contributions,
+    std::vector<ContentModRow> &rows,
+    ContentModTableProvenance &provenance,
+    std::vector<ContentModDiagnostic> &diagnostics)
+{
+    if (descriptor.columnHeaders.empty())
     {
-        report({}, {}, {}, "the checked records do not go into " + descriptor.sourcePath + ": " + error);
-        return false;
+        return composeRows(descriptor, contributions, rows, provenance, diagnostics);
     }
 
-    rows = std::move(composed);
-    provenance = std::move(composedProvenance);
+    // Voice set N lives at physical column N+1, including gaps. Check the reaction names before transposing.
+    std::vector<ContentModRow> voices;
+    for (size_t i = 0; i < descriptor.columnHeaders.size(); ++i)
+    {
+        const std::string &label = descriptor.columnHeaders[i];
+        if (i >= rows.size() || (!label.empty() && cellOf(rows[i], 0) != label))
+        {
+            diagnostics.push_back({descriptor.table, {}, {}, "unexpected voice row " + std::to_string(i + 1), {}});
+            return false;
+        }
+    }
+    for (size_t column = 1; column < rows.front().size(); ++column)
+    {
+        if (cellOf(rows.front(), column).empty())
+        {
+            continue;
+        }
+        if (cellOf(rows.front(), column) != std::to_string(column - 1))
+        {
+            diagnostics.push_back({descriptor.table, {}, {}, "unexpected voice column " + std::to_string(column), {}});
+            return false;
+        }
+        ContentModRow &voice = voices.emplace_back();
+        for (const ContentModRow &row : rows)
+        {
+            voice.push_back(cellOf(row, column));
+        }
+    }
+    const size_t original = voices.size();
+    if (!composeRows(descriptor, contributions, voices, provenance, diagnostics))
+    {
+        return false;
+    }
+    for (size_t index = 0; index < voices.size(); ++index)
+    {
+        const ContentModRow &voice = voices[index];
+        const size_t column = std::stoul(voice.front()) + 1;
+        for (size_t i = 0; i < voice.size(); ++i)
+        {
+            if (index >= original || cellOf(rows[i], column) != voice[i])
+            {
+                rows[i].resize(std::max(rows[i].size(), column + 1));
+                rows[i][column] = voice[i];
+            }
+        }
+    }
     return true;
 }
 }

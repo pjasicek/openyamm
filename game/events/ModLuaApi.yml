@@ -17,7 +17,22 @@
 #              value:    a read-only constant
 #   scope      map or global: the scripts that may call it (map: a new map's own script and map-bound `scripts:`;
 #              global: the other `scripts:`); both when left out
-#   args, result, doc   the reference (square brackets mark optional arguments)
+#   signatures every call form of a function (every entry but a value has one or more; overloads spelled out, never
+#              `...`). A form is {params: [...], result: ..., doc: "..."}:
+#                params   the arguments in order, each {name, type, optional: true, default: "<Lua text>", doc};
+#                         an optional parameter may be left out or passed nil, and only optional ones follow it
+#                result   what the call returns: one type ("boolean"), or a list of {name, type} for several
+#                         values; left out when it returns nothing
+#                doc      what this form does, when the entry has several
+#              A call fits a form when its argument count lies between the form's required and total count (trailing
+#              nils do not count) and every argument has the parameter's type. A mod's call that fits no form is a
+#              mod Lua error naming the function and its forms; the game's own scripts are not checked.
+#   type       integer, number (an integer too), string, boolean, function, table, any; nil (results only);
+#              selector (an integer variable selector: MapVar(n), Gold, a QBit's); a named constant set, an integer
+#              of that table (Players, DoorAction, ActorKillCheck, FacetBits, FaceAttribute, MonsterBits,
+#              const.Damage, ...); {T} a list of T; {name: T, other?: T} a table with those fields (`?`: may be
+#              absent); T? T or nil; A|B either
+#   doc        the entry's description
 #   since      the API version that added it; stability: stable or stable-ish (MOD_LUA_API.md "What to promise")
 #   impl       the game's function or value behind it, when that is not `name`
 #   queued     counts against the handler's queue cap (messages, sounds, spells, spawns, items)
@@ -43,113 +58,1210 @@ features:
   - {name: aliases, revision: 1}
   - {name: questions, revision: 1}
   - {name: player_bits, revision: 1}
+  - {name: followers, revision: 1}
+  - {name: arcomage, revision: 1}
+  - {name: npc_dialogue, revision: 1}
+  - {name: map_timers, revision: 1}
+  - {name: map_objects, revision: 1}
+  - {name: summons, revision: 1}
 library: [assert, error, ipairs, next, pairs, pcall, select, tonumber, tostring, type, xpcall, string, table, math]
 entries:
   # Registration (the script's top level).
-  - {name: RegisterEvent, kind: register, scope: map, args: "event, title, handler or nil[, hint]", since: "1.0", stability: stable, event: 1, events: map, handler: 3, handler_nil: true, owner: true, impl: __modapi.registerEvent, doc: "An interaction on this map (a face, decoration, sprite or entrance bound to the event number). title and hint are shown on hover, through the mod's catalogue."}
-  - {name: RegisterGlobalEvent, kind: register, scope: global, args: "event, title, handler or nil[, hint]", since: "1.0", stability: stable, event: 1, events: global, handler: 3, handler_nil: true, owner: true, impl: __modapi.registerGlobalEvent, doc: "A global event: an NPC topic of the mod's own npc_topics range, run on every map."}
-  - {name: RegisterCanShowTopic, kind: register, scope: global, args: "topic, predicate", since: "1.0", stability: stable, event: 1, events: CanShowTopic, handler: 2, predicate: true, doc: "Whether a topic of the mod's npc_topics range shows. The predicate only reads (query calls): an action, a message or a dice draw in it is an error, which hides the topic."}
-  - {name: SetMapMetadata, kind: register, scope: map, args: "{onLoad, onLeave, openedChestIds, timers, contextActions, levitateTrapEvents}", since: "1.0", stability: stable-ish, own_map: true, impl: __modapi.setMapMetadata, doc: "What Map Studio writes at the top of a map's script: the events run on load and on leave, the chests events open, timers, context actions. Merged with the map's other metadata; other keys are refused."}
-  - {name: mod.on, kind: register, args: "event, filter, handler", since: "1.0", stability: stable, handler: 3, owner: true, impl: __modapi.on, doc: "An observer. event: map_enter, map_leave, monster_killed, dialogue_topic or time_of_day. filter: a table whose every field must equal the payload's ({} for all); time_of_day takes {hour = 0-23[, minute = 0-59]}. Observers run after the game's own handlers, global scripts' before map scripts', and within each in the order of the enabled mods and of registration. Payloads: map_enter {map, cause}, cause new_game (a new game's first map), travel (any other arrival: a map move, a spell, a defeat's waking) or load (a saved game loaded), from feature observers 2; map_leave {map}; monster_killed {map, monster, actor, group, byParty}; dialogue_topic {map, topic}; time_of_day {map, hour, minute}."}
+  - name: RegisterEvent
+    kind: register
+    scope: map
+    since: "1.0"
+    stability: stable
+    event: 1
+    events: map
+    handler: 3
+    handler_nil: true
+    owner: true
+    impl: __modapi.registerEvent
+    doc: "An interaction on this map (a face, decoration, sprite or entrance bound to the event number). title and hint
+      are shown on hover, through the mod's catalogue."
+    signatures:
+      - params:
+          - {name: event, type: integer, doc: "a free map event number, 1-65535"}
+          - {name: title, type: "string?", doc: "the hover name; nil or \"\" for none"}
+          - {name: handler, type: "function?", doc: "run with the event's step arguments; nil: a hover text only"}
+          - {name: hint, type: string, optional: true, doc: "nil or \"\" for none"}
+  - name: RegisterMapOnLoadEvent
+    kind: register
+    scope: map
+    since: "1.0"
+    stability: stable
+    event: 1
+    events: map
+    handler: 3
+    owner: true
+    impl: __modapi.registerMapOnLoadEvent
+    doc: "Runs on map load. Use a free map event number. Feature map_timers 1."
+    signatures:
+      - params:
+          - {name: event, type: integer}
+          - {name: title, type: "string?"}
+          - {name: handler, type: function}
+          - {name: hint, type: string, optional: true}
+  - name: RegisterMapTimerEvent
+    kind: register
+    scope: map
+    since: "1.0"
+    stability: stable
+    event: 1
+    events: map
+    handler: 3
+    owner: true
+    impl: __modapi.registerMapTimerEvent
+    doc: "Repeating timer in game seconds. Positive intervals have a 30 second minimum. Feature map_timers 1."
+    signatures:
+      - params:
+          - {name: event, type: integer}
+          - {name: intervalSeconds, type: number}
+          - {name: handler, type: function}
+          - {name: title, type: string, optional: true}
+          - {name: hint, type: string, optional: true}
+          - {name: initialDelaySeconds, type: number, optional: true, doc: "nonnegative, defaults to interval"}
+  - name: RegisterGlobalEvent
+    kind: register
+    scope: global
+    since: "1.0"
+    stability: stable
+    event: 1
+    events: global
+    handler: 3
+    handler_nil: true
+    owner: true
+    impl: __modapi.registerGlobalEvent
+    doc: "A global event: an NPC topic of the mod's own npc_topics range, run on every map."
+    signatures:
+      - params:
+          - {name: event, type: integer, doc: "a free number of the mod's npc_topics range"}
+          - {name: title, type: "string?", doc: "nil or \"\" for none"}
+          - {name: handler, type: "function?", doc: "run with the event's step arguments; nil: a title only"}
+          - {name: hint, type: string, optional: true, doc: "nil or \"\" for none"}
+  - name: RegisterCanShowTopic
+    kind: register
+    scope: global
+    since: "1.0"
+    stability: stable
+    event: 1
+    events: CanShowTopic
+    handler: 2
+    predicate: true
+    doc: "Whether a topic of the mod's npc_topics range shows. The predicate only reads (query calls): an action, a
+      message or a dice draw in it is an error, which hides the topic."
+    signatures:
+      - params:
+          - {name: topic, type: integer, doc: "a number of the mod's npc_topics range"}
+          - {name: predicate, type: function, doc: "called with no arguments; a true result shows the topic"}
+  - name: SetMapMetadata
+    kind: register
+    scope: map
+    since: "1.0"
+    stability: stable-ish
+    own_map: true
+    impl: __modapi.setMapMetadata
+    doc: "What Map Studio writes at the top of a map's script: the events run on load and on leave, the chests events
+      open, timers, context actions. Merged with the map's other metadata; other keys are refused."
+    signatures:
+      - params:
+          - name: metadata
+            type: "{onLoad?: {integer}, onLeave?: {integer}, openedChestIds?: table, timers?: {table},
+              contextActions?: table, levitateTrapEvents?: {integer}}"
+            doc: "onLoad, onLeave and levitateTrapEvents list event numbers; openedChestIds maps an event number to
+              its {chest, ...}; contextActions an event number to {kind, source?, houseId?, targetMap?, targetName?,
+              chestIds?, hidden?}; timers lists {eventId, ...} schedules"
+  - name: mod.on
+    kind: register
+    since: "1.0"
+    stability: stable
+    handler: 3
+    owner: true
+    impl: __modapi.on
+    doc: "An observer. event: map_enter, map_leave, monster_killed, dialogue_topic or time_of_day. filter: a table
+      whose every field must equal the payload's ({} for all); time_of_day takes {hour = 0-23[, minute = 0-59]}.
+      Observers run after the game's own handlers, global scripts' before map scripts', and within each in the order
+      of the enabled mods and of registration. Payloads: map_enter {map, cause}, cause new_game (a new game's first
+      map), travel (any other arrival: a map move, a spell, a defeat's waking) or load (a saved game loaded), from
+      feature observers 2; map_leave {map}; monster_killed {map, monster, actor, group, byParty}; dialogue_topic {map,
+      topic}; time_of_day {map, hour, minute}."
+    signatures:
+      - params:
+          - {name: event, type: string, doc: "map_enter, map_leave, monster_killed, dialogue_topic or time_of_day"}
+          - {name: filter, type: table, doc: "payload fields that must match ({} for every one); time_of_day needs
+              hour (integer 0-23), minute 0-59 defaults to 0"}
+          - {name: handler, type: function, doc: "called with the payload table"}
   # Text.
-  - {name: tr, kind: text, args: "text[, {name = value, ...}]", result: string, since: "1.0", stability: stable, text: 1, doc: "One sentence in the interface language through the mod's own catalogue (its context-free entry), its {placeholders} filled from the table."}
-  - {name: _ModText, kind: text, args: "mod, context, text", result: string, since: "1.0", stability: stable, owner: true, impl: __modapi.modText, doc: "A text of the mod's own records by its translation context (item:14002.name). mod must be the calling mod."}
+  - name: tr
+    kind: text
+    since: "1.0"
+    stability: stable
+    text: 1
+    doc: "One sentence in the interface language through the mod's own catalogue (its context-free entry), its
+      {placeholders} filled from the table."
+    signatures:
+      - params:
+          - {name: text, type: string}
+          - {name: values, type: table, optional: true, doc: "{name = value}: string keys, string or number values;
+              a value of another type fills in empty, a non-table is ignored"}
+        result: string
+  - name: _ModText
+    kind: text
+    since: "1.0"
+    stability: stable
+    owner: true
+    impl: __modapi.modText
+    doc: "A text of the mod's own records by its translation context (item:14002.name). mod must be the calling mod."
+    signatures:
+      - params:
+          - {name: mod, type: string, doc: "the calling mod's id; any other is an error"}
+          - {name: context, type: string, doc: "the translation context (item:14002.name)"}
+          - {name: text, type: string, doc: "the English text"}
+        result: string
   # Messages.
-  - {name: evt.StatusText, kind: action, args: "text[, seconds]", since: "1.0", stability: stable, queued: true, text: 1, doc: "A status line, 2 seconds unless given."}
-  - {name: evt.SimpleMessage, kind: action, args: "text", since: "1.0", stability: stable, queued: true, text: 1, doc: "A message window the player closes."}
-  - {name: evt.SetMessage, kind: action, args: "text", since: "1.0", stability: stable-ish, queued: true, text: 1, doc: "The text of the dialogue the event runs in."}
-  - {name: evt.AskChoiceWithAnswerSteps, kind: action, args: "event, fallbackStep, question, {{text, step}, ...}", since: "1.0", stability: stable-ish, queued: true, text: 3, doc: "Answer buttons; a click runs the handler again with that answer's step as its argument."}
-  - {name: evt.AskQuestion, kind: action, args: "event, wrongStep, 0, rightStep, question, {answer, ...}", since: "1.0", stability: stable-ish, queued: true, text: 5, doc: "A typed answer (feature questions 1): the handler runs again with rightStep as its argument when the answer is one of the answers (as written, without regard to case), else with wrongStep. The question goes through the mod's catalogue; the answers do not."}
+  - name: evt.StatusText
+    kind: action
+    since: "1.0"
+    stability: stable
+    queued: true
+    text: 1
+    doc: "A status line, 2 seconds unless given (1 to 15)."
+    signatures:
+      - params:
+          - {name: text, type: string}
+          - {name: seconds, type: number, optional: true, default: "2", doc: "how long it shows, held to 1-15"}
+  - name: evt.SimpleMessage
+    kind: action
+    since: "1.0"
+    stability: stable
+    queued: true
+    text: 1
+    doc: "A message window the player closes; without text, the one evt.SetMessage set."
+    signatures:
+      - params:
+          - {name: text, type: string}
+        doc: "Shows the text."
+      - params: []
+        doc: "Shows the text a preceding evt.SetMessage set, if any."
+  - name: evt.SetMessage
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    queued: true
+    text: 1
+    doc: "The text of the dialogue the event runs in."
+    signatures:
+      - params:
+          - {name: text, type: string}
+  - name: evt.AskChoiceWithAnswerSteps
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    queued: true
+    text: 3
+    doc: "Answer buttons; a click runs the handler again with that answer's step as its argument."
+    signatures:
+      - params:
+          - {name: event, type: integer, doc: "the event to run again, normally the handler's own"}
+          - {name: fallbackStep, type: integer, doc: "the step when the box is closed without an answer"}
+          - {name: question, type: string}
+          - name: choices
+            type: "{{string|integer}|{Answer: string, Step: integer}|string}"
+            doc: "each {text, step}, {Answer = text, Step = step}, or a bare text (step 0)"
+          - {name: heading, type: "{Title?: string, Picture?: string}", optional: true,
+              doc: "the box's title and picture texture, for a box the event opens itself (not a conversation's)"}
+  - name: evt.AskQuestion
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    queued: true
+    text: 5
+    doc: "A typed answer (feature questions 1): the handler runs again with rightStep as its argument when the answer
+      is one of the answers (as written, without regard to case), else with wrongStep. The question goes through the
+      mod's catalogue; the answers do not."
+    signatures:
+      - params:
+          - {name: event, type: integer, doc: "the event to run again, normally the handler's own"}
+          - {name: wrongStep, type: integer}
+          - {name: textId, type: integer, doc: "0; the original's question text number, kept but not shown"}
+          - {name: rightStep, type: integer}
+          - {name: question, type: string}
+          - {name: answers, type: "{string}|string", doc: "the accepted answers; non-string items are skipped"}
   # Map-local actions on the script's own map.
-  - {name: evt.SetDoorState, kind: action, args: "door, action", since: "1.0", stability: stable, doc: "DoorAction.Open, Close or Trigger."}
-  - {name: evt.GetDoorState, kind: query, args: "door", result: "state or nil", since: "1.0", stability: stable, doc: "Open 0, closing 1, closed 2, opening 3."}
-  - {name: evt.SpinMover, kind: action, args: "door, action", since: "1.0", stability: stable-ish, doc: "A rotating mover: on, off, toggle, reverse."}
-  - {name: evt.OpenChest, kind: action, args: "chest", since: "1.0", stability: stable-ish, doc: "Opens a chest of this map; a chest that stays shut (trapped, locked) ends the handler."}
-  - {name: evt.SetLight, kind: action, args: "light, on", since: "1.0", stability: stable, doc: "Switches a light group of this map."}
-  - {name: evt.SetTexture, kind: action, args: "face[, texture]", since: "1.0", stability: stable-ish, doc: "Retextures a face cog of this map; no texture restores it."}
-  - {name: evt.SetFacetBit, kind: action, args: "face, bit, on", since: "1.0", stability: stable-ish, doc: "A face attribute (FacetBits, FaceAttribute) of a face cog."}
-  - {name: evt.SetSprite, kind: action, args: "cog, visible[, sprite]", since: "1.0", stability: stable-ish, doc: "Shows, hides or changes the decorations of a cog."}
-  - {name: evt.CameraShake, kind: action, args: "strength, seconds[, x, y, z, inner, outer]", since: "1.0", stability: stable, queued: true, doc: "Shakes the view."}
-  - {name: evt.PlaySound, kind: action, args: "sound[, x, y]", since: "1.0", stability: stable, queued: true, doc: "A sound by number; the mod's own sounds are in its sounds range."}
-  - {name: evt.PlayCinematic, kind: action, args: "name[, doneEvent]", since: "1.0", stability: stable, queued: true, doc: "A cinematic of this map's cinematics file."}
-  - {name: evt.IsDestructibleDestroyed, kind: query, args: "id", result: boolean, since: "1.0", stability: stable, doc: "Whether a destructible of this map is destroyed."}
-  - {name: evt.DamageDestructible, kind: action, args: "id, amount", result: boolean, since: "1.0", stability: stable, doc: "Damages a destructible."}
-  - {name: evt.DestroyDestructible, kind: action, args: "id", result: boolean, since: "1.0", stability: stable, doc: "Destroys a destructible."}
-  - {name: evt.SetDestructibleDamage, kind: action, args: "id, enabled", result: boolean, since: "1.0", stability: stable, doc: "Whether a destructible takes damage."}
+  - name: evt.SetDoorState
+    kind: action
+    since: "1.0"
+    stability: stable
+    doc: "DoorAction.Open, Close or Trigger."
+    signatures:
+      - params:
+          - {name: door, type: integer}
+          - {name: action, type: DoorAction, doc: "any value but Close and Trigger opens"}
+  - name: evt.GetDoorState
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "Open 0, closing 1, closed 2, opening 3; nil for a number that is no door of the map."
+    signatures:
+      - params:
+          - {name: door, type: integer}
+        result: integer?
+  - name: evt.SpinMover
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "A rotating mover: on, off, toggle, reverse."
+    signatures:
+      - params:
+          - {name: door, type: integer, doc: "a door with a scene mover.spin; others are left alone"}
+          - {name: action, type: string, doc: "\"on\", \"off\", \"toggle\" or \"reverse\"; anything else is an error"}
+  - name: evt.OpenChest
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "Opens a chest of this map; a chest that stays shut (trapped, locked) ends the handler."
+    signatures:
+      - params:
+          - {name: chest, type: integer}
+  - name: evt.SetLight
+    kind: action
+    since: "1.0"
+    stability: stable
+    doc: "Switches a light group of this map."
+    signatures:
+      - params:
+          - {name: light, type: integer}
+          - {name: "on", type: boolean|integer, doc: "a number counts as on unless 0"}
+  - name: evt.SetTexture
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "Retextures a face cog of this map; no texture restores it."
+    signatures:
+      - params:
+          - {name: face, type: integer, doc: "the face cog"}
+          - {name: texture, type: string, optional: true, doc: "the texture name; left out restores the face's own"}
+  - name: evt.SetFacetBit
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "A face attribute (FacetBits, FaceAttribute) of a face cog."
+    signatures:
+      - params:
+          - {name: face, type: integer, doc: "the face cog"}
+          - {name: bit, type: FacetBits|FaceAttribute}
+          - {name: "on", type: boolean|integer, doc: "a number counts as on unless 0"}
+  - name: evt.SetSprite
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "Shows, hides or changes the decorations of a cog."
+    signatures:
+      - params:
+          - {name: cog, type: integer}
+          - {name: visible, type: boolean|integer, doc: "a number counts as visible unless 0"}
+          - {name: sprite, type: string, optional: true, doc: "the decoration to show instead; left out keeps it"}
+  - name: evt.CameraShake
+    kind: action
+    since: "1.0"
+    stability: stable
+    queued: true
+    doc: "Shakes the view."
+    signatures:
+      - params:
+          - {name: strength, type: number, doc: "0 or more; 1 a strong quake"}
+          - {name: seconds, type: number, doc: "0 or more; the shake fades out over them"}
+        doc: "Felt the same everywhere."
+      - params:
+          - {name: strength, type: number, doc: "0 or more; 1 a strong quake"}
+          - {name: seconds, type: number, doc: "0 or more; the shake fades out over them"}
+          - {name: x, type: number}
+          - {name: y, type: number}
+          - {name: z, type: number}
+          - {name: inner, type: number, doc: "felt fully within this radius (0 or more)"}
+          - {name: outer, type: number, doc: "not felt past this radius (at least inner)"}
+        doc: "From a point: full within inner, fading to nothing at outer."
+  - name: evt.PlaySound
+    kind: action
+    since: "1.0"
+    stability: stable
+    queued: true
+    doc: "A sound by number; the mod's own sounds are in its sounds range."
+    signatures:
+      - params:
+          - {name: sound, type: integer}
+          - {name: x, type: integer, optional: true, default: "0", doc: "with y not both 0: played from that point"}
+          - {name: y, type: integer, optional: true, default: "0"}
+  - name: evt.PlayCinematic
+    kind: action
+    since: "1.0"
+    stability: stable
+    queued: true
+    doc: "A cinematic of this map's cinematics file."
+    signatures:
+      - params:
+          - {name: name, type: string, doc: "the cinematic's id in <stem>.cinematics.yml"}
+          - {name: doneEvent, type: integer, optional: true, default: "0",
+              doc: "a map event (0-65535) run when it ends, played out or skipped; 0 none"}
+  - name: evt.IsDestructibleDestroyed
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "Whether a destructible of this map is destroyed."
+    signatures:
+      - params:
+          - {name: id, type: integer}
+        result: boolean
+  - name: evt.DamageDestructible
+    kind: action
+    since: "1.0"
+    stability: stable
+    doc: "Damages a destructible; whether anything changed."
+    signatures:
+      - params:
+          - {name: id, type: integer}
+          - {name: amount, type: integer}
+        result: boolean
+  - name: evt.DestroyDestructible
+    kind: action
+    since: "1.0"
+    stability: stable
+    doc: "Destroys a destructible; whether anything changed."
+    signatures:
+      - params:
+          - {name: id, type: integer}
+        result: boolean
+  - name: evt.SetDestructibleDamage
+    kind: action
+    since: "1.0"
+    stability: stable
+    doc: "Whether a destructible takes damage; returns whether anything changed."
+    signatures:
+      - params:
+          - {name: id, type: integer}
+          - {name: enabled, type: boolean|integer, doc: "a number counts as true unless 0"}
+        result: boolean
   # Monsters on the map.
-  - {name: evt.CheckMonstersKilled, kind: query, args: "check, id, count, invisibleAsDead", result: boolean, since: "1.0", stability: stable-ish, doc: "ActorKillCheck.Any, Group, MonsterId or ActorIdOe; count 0 means all of them."}
-  - {name: evt.SummonMonsters, kind: action, args: "slot, level, count, x, y, z, group, nameId", since: "1.0", stability: stable-ish, queued: true, doc: "Monsters of the map's encounter slot."}
-  - {name: evt.WakeGroup, kind: action, args: "group", result: boolean, since: "1.0", stability: stable-ish, doc: "Wakes a dormant group."}
-  - {name: evt.SetMonGroupBit, kind: action, args: "group, bit, on", since: "1.0", stability: stable-ish, doc: "A MonsterBits flag of a group (Invisible, Hostile, ...)."}
-  - {name: evt.SetMonsterRelation, kind: action, args: "left, right, relation", since: "1.0", stability: stable-ish, doc: "This map's relation between two monster ids (0 the party) or {group = n}."}
-  - {name: evt.CastSpell, kind: action, args: "spell, mastery, skill, x1, y1, z1, x2, y2, z2", since: "1.0", stability: stable-ish, queued: true, doc: "An event spell between two points."}
+  - name: evt.CheckMonstersKilled
+    kind: query
+    since: "1.0"
+    stability: stable-ish
+    doc: "ActorKillCheck.Any, Group, MonsterId, ActorIdOe, UniqueNameId or Hostile; count 0 means all of them."
+    signatures:
+      - params:
+          - {name: check, type: ActorKillCheck}
+          - {name: id, type: integer, doc: "the group, monster id, actor index or unique name; ignored for Any and
+              Hostile"}
+          - {name: count, type: integer, doc: "how many must be defeated; 0 all of them"}
+          - {name: invisibleAsDead, type: boolean|integer, optional: true, default: "false",
+              doc: "an invisible actor counts as defeated"}
+        result: boolean
+  - name: evt.MoveNPC
+    kind: action
+    since: "1.0"
+    stability: stable
+    owned: npcs
+    owned_arg: 1
+    doc: "Move the NPC to a house. Zero removes the NPC from houses. The NPC must belong to this mod or a required mod (npc_dialogue 1)."
+    signatures:
+      - params:
+          - {name: npc, type: integer}
+          - {name: house, type: integer}
+  - name: evt.SpeakNPC
+    kind: action
+    since: "1.0"
+    stability: stable
+    owned: npcs
+    owned_arg: 1
+    doc: "Request a conversation with the NPC. The NPC must belong to this mod or a required mod (npc_dialogue 1)."
+    signatures:
+      - params:
+          - {name: npc, type: integer}
+  - name: evt.SetNPCGreeting
+    kind: action
+    since: "1.0"
+    stability: stable
+    owned: npcs
+    owned_arg: 1
+    doc: "Change the greeting and reset its display count. The NPC must belong to this mod or a required mod (npc_dialogue 1)."
+    signatures:
+      - params:
+          - {name: npc, type: integer}
+          - {name: greeting, type: integer}
+  - name: evt.SetNPCTopic
+    kind: action
+    since: "1.0"
+    stability: stable
+    owned: npcs
+    owned_arg: 1
+    doc: "Set a dialogue slot to an owned topic or clear it with zero. The NPC must belong to this mod or a required mod (npc_dialogue 1)."
+    signatures:
+      - params:
+          - {name: npc, type: integer}
+          - {name: slot, type: integer, doc: "0-5"}
+          - {name: topic, type: integer}
+  - name: evt.StartTimer
+    kind: action
+    since: "1.0"
+    stability: stable
+    scope: map
+    queued: true
+    owner: true
+    impl: __modapi.startTimer
+    doc: "Restart with a nonnegative delay in game seconds, defaulting to one interval. Only this mod's map timers (map_timers 1)."
+    signatures:
+      - params:
+          - {name: event, type: integer}
+          - {name: delaySeconds, type: number, optional: true}
+  - name: evt.StopTimer
+    kind: action
+    since: "1.0"
+    stability: stable
+    scope: map
+    queued: true
+    owner: true
+    impl: __modapi.stopTimer
+    doc: "Stop until restarted. Only this mod's map timers (map_timers 1)."
+    signatures:
+      - params:
+          - {name: event, type: integer}
+  - name: evt.SetMonsterBit
+    kind: action
+    since: "1.0"
+    stability: stable
+    scope: map
+    own_map: true
+    queued: true
+    impl: __modapi.setMonsterBit
+    doc: "Change one MonsterBits flag on a map this mod adds (map_objects 1)."
+    signatures:
+      - params:
+          - {name: actor, type: integer, doc: "zero-based map index"}
+          - {name: bit, type: MonsterBits}
+          - {name: "on", type: boolean|integer, doc: "zero is off"}
+  - name: evt.SetChestBit
+    kind: action
+    since: "1.0"
+    stability: stable
+    scope: map
+    own_map: true
+    queued: true
+    impl: __modapi.setChestBit
+    doc: "Change one ChestFlag flag on a map this mod adds (map_objects 1)."
+    signatures:
+      - params:
+          - {name: chest, type: integer, doc: "zero-based map index"}
+          - {name: bit, type: ChestFlag}
+          - {name: "on", type: boolean|integer, doc: "zero is off"}
+  - name: evt.SummonMonstersById
+    kind: action
+    since: "1.0"
+    stability: stable
+    queued: true
+    doc: "Spawn by monster row (1-32767) at x,y,z or nearActor. Each requested monster counts toward the
+      handler limit of 64. Returns count placed and a list of zero-based actor indices (summons 1)."
+    signatures:
+      - params:
+          - name: options
+            type: "{monster: integer, x?: number, y?: number, z?: number, count?: integer, radius?: integer,
+              group?: integer, name?: integer, nearActor?: integer, hostile?: boolean, peaceful?: boolean,
+              loot?: boolean, transient?: boolean}"
+        result: [{name: placed, type: integer}, {name: actors, type: "{integer}"}]
+  - name: evt.SummonMonsters
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    queued: true
+    doc: "Monsters of the map's encounter slot."
+    signatures:
+      - params:
+          - {name: slot, type: integer, doc: "the map's encounter slot, 1-3; another summons nothing"}
+          - {name: level, type: integer, doc: "the tier, 1-3 (A, B, C); held to that range"}
+          - {name: count, type: integer, doc: "0 summons nothing"}
+          - {name: x, type: integer}
+          - {name: y, type: integer}
+          - {name: z, type: integer}
+          - {name: group, type: integer, doc: "the actor group they join"}
+          - {name: nameId, type: integer, doc: "a unique name id; 0 none"}
+  - name: evt.WakeGroup
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "Wakes a dormant group; whether any actor woke."
+    signatures:
+      - params:
+          - {name: group, type: integer, doc: "a negative group wakes nothing"}
+        result: boolean
+  - name: evt.SetMonGroupBit
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "A MonsterBits flag (Invisible, Hostile) of a group."
+    signatures:
+      - params:
+          - {name: group, type: integer}
+          - {name: bit, type: MonsterBits}
+          - {name: "on", type: boolean|integer, doc: "a number counts as on unless 0"}
+  - name: evt.SetMonsterRelation
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "This map's relation between two monster ids (0 the party) or {group = n}."
+    signatures:
+      - params:
+          - {name: left, type: "integer|{group: integer}", doc: "a monster id (0 the party) or an actor group
+              1-32767"}
+          - {name: right, type: "integer|{group: integer}", doc: "as left"}
+          - {name: relation, type: integer, doc: "0 friendly; above 0 hostile"}
+  - name: evt.CastSpell
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    queued: true
+    doc: "An event spell between two points (a party buff spell goes on the party)."
+    signatures:
+      - params:
+          - {name: spell, type: integer}
+          - {name: skill, type: integer, doc: "the skill level"}
+          - {name: mastery, type: integer, doc: "1 normal to 4 grandmaster; above 4 counts as 4"}
+          - {name: x1, type: integer}
+          - {name: y1, type: integer}
+          - {name: z1, type: integer}
+          - {name: x2, type: integer}
+          - {name: y2, type: integer}
+          - {name: z2, type: integer}
   # Travel and houses.
-  - {name: evt.MoveToMap, kind: action, args: "x, y, z, yaw, ..., mapFile", since: "1.0", stability: stable-ish, doc: "Moves the party, on this map or to another (the legacy travel tuple)."}
-  - {name: evt.EnterHouse, kind: action, args: "house", since: "1.0", stability: stable, doc: "Enters a house: the mod's own, a required mod's or the game's."}
+  - name: evt.MoveToMap
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "Moves the party, on this map or to another. With a map name and x, y, z all 0 the party arrives at that
+      map's start. A move to another map asks first when it leaves a dungeon or names a house text or an icon. A
+      string anywhere but in the map name's place is an error."
+    signatures:
+      - doc: "On this map."
+        params:
+          - {name: x, type: integer}
+          - {name: y, type: integer}
+          - {name: z, type: integer}
+          - {name: yaw, type: integer, optional: true, doc: "the facing, 2048 a full turn; nil keeps it"}
+          - {name: lookAngle, type: integer, optional: true, doc: "ignored (the original's look angle); 0"}
+          - {name: speedZ, type: integer, optional: true, doc: "ignored (the original's fall speed); 0"}
+          - {name: houseText, type: integer, optional: true, default: "0",
+             doc: "a transition text (trans.txt) the confirmation shows; 0 moves at once"}
+          - {name: icon, type: integer, optional: true, default: "0", doc: "the confirmation's picture; 0 none"}
+      - doc: "To another map, the short form: the map name 5th and last."
+        params:
+          - {name: x, type: integer}
+          - {name: y, type: integer}
+          - {name: z, type: integer}
+          - {name: yaw, type: "integer?", doc: "the facing, 2048 a full turn; nil keeps it"}
+          - {name: mapFile, type: string, doc: "the map's file name (out09.odm)"}
+      - doc: "To another map, the legacy tuple: the map name 9th, then options."
+        params:
+          - {name: x, type: integer}
+          - {name: y, type: integer}
+          - {name: z, type: integer}
+          - {name: yaw, type: "integer?", doc: "the facing, 2048 a full turn; nil keeps it"}
+          - {name: lookAngle, type: "integer?", doc: "ignored (the original's look angle); 0"}
+          - {name: speedZ, type: "integer?", doc: "ignored (the original's fall speed); 0"}
+          - {name: houseText, type: "integer?", doc: "a transition text (trans.txt) the confirmation shows; 0 none"}
+          - {name: icon, type: "integer?", doc: "the confirmation's picture; 0 none"}
+          - {name: mapFile, type: "string?", doc: "the map's file name (out09.odm); nil stays on this map"}
+          - {name: options, type: "{direct?: boolean, keepHeight?: boolean}", optional: true,
+             doc: "direct: no leave-the-dungeon question; keepHeight: arrive at z in the air"}
+  - name: evt.HasArcomageWin
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "Whether the party has ever won Arcomage at this house number (feature arcomage 1).
+      The win is saved with the party. Use a separate QBit for a prize already claimed."
+    signatures:
+      - params:
+          - {name: house, type: integer}
+        result: boolean
+  - name: evt.EnterHouse
+    kind: action
+    since: "1.0"
+    stability: stable
+    doc: "Enters a house: the mod's own, a required mod's or the game's."
+    signatures:
+      - params:
+          - {name: house, type: integer}
   # The party.
-  - {name: evt.DamagePlayer, kind: action, args: "who, damageType, amount", since: "1.0", stability: stable-ish, doc: "Players.Current or All; const.Damage types."}
-  - {name: evt.ForPlayer, kind: action, args: "who", since: "1.0", stability: stable-ish, doc: "The members the next calls act on: Players.All, Current or Player0-Player5."}
-  - {name: evt.GiveItem, kind: action, args: "item | level, kind[, item]", since: "1.0", stability: stable-ish, queued: true, doc: "An item to the party, by number or a random one of a treasure level and kind."}
-  - {name: RemoveItem, kind: action, args: "item", since: "1.0", stability: stable-ish, doc: "Takes one of the item from the party."}
-  - {name: HasItem, kind: query, args: "item", result: boolean, since: "1.0", stability: stable-ish, doc: "Whether the selected members carry the item."}
-  - {name: evt.HasItemAnywhere, kind: query, args: "item", result: boolean, since: "1.0", stability: stable, doc: "The party's packs, equipment and the held item."}
-  - {name: evt.HasEverOwnedItem, kind: query, args: "item", result: boolean, since: "1.0", stability: stable, doc: "Whether the party ever had the item."}
-  - {name: evt.CheckItemsCount, kind: query, args: "item, count", result: boolean, since: "1.0", stability: stable-ish, doc: "At least count of the item in the party."}
-  - {name: evt.GetPartyMemberCount, kind: query, result: integer, since: "1.0", stability: stable, doc: "The party's size."}
-  - {name: evt.GetCurrentPlayerIndex, kind: query, result: "slot or -1", since: "1.0", stability: stable, doc: "The active member's slot, from 0."}
-  - {name: evt.GetPartyMemberName, kind: query, args: "slot", result: "string or nil", since: "1.0", stability: stable, doc: "A member's name."}
-  - {name: evt.GetPlayerClass, kind: query, args: "slot", result: "class or -1", since: "1.0", stability: stable, doc: "A member's class number."}
-  - {name: evt.GetPlayerClassName, kind: query, args: "slot", result: string, since: "1.0", stability: stable, doc: "A member's class key."}
-  - {name: evt.GetPlayerSkill, kind: query, args: "slot, skill", result: "level, mastery", since: "1.0", stability: stable, doc: "A member's base skill level and mastery 0-4."}
-  - {name: PartyMembers, kind: query, result: "{slot, ...}", since: "1.0", stability: stable, doc: "The members' slots, from 0."}
-  - {name: evt.GetPartyPosition, kind: query, result: "x, y, z", since: "1.0", stability: stable, doc: "The party's position on the map."}
-  - {name: evt.IsTurnBased, kind: query, result: boolean, since: "1.0", stability: stable, doc: "Turn-based combat on."}
+  - name: evt.DamagePlayer
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "Damages members (Players: a slot, Current or All), reduced by their resistances; const.Damage types."
+    signatures:
+      - params:
+          - {name: who, type: Players, doc: "Member0-Member5, Current or All; no such member: the selected ones"}
+          - {name: damageType, type: const.Damage, doc: "an unknown type is irresistible"}
+          - {name: amount, type: integer}
+  - name: evt.ForPlayer
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "The members the next calls act on: Players.All, Current or Member0-Member5."
+    signatures:
+      - params:
+          - {name: who, type: Players, doc: "another number resets to the default, the active member"}
+  - name: evt.GiveItem
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    queued: true
+    doc: "An item to the party, by number or a random one of a treasure level and kind."
+    signatures:
+      - doc: "The item of that number."
+        params:
+          - {name: item, type: integer}
+          - {name: options, type: "{identified?: boolean}", optional: true,
+             doc: "identified: grant it identified or not"}
+      - doc: "A random item of a treasure level and kind."
+        params:
+          - {name: level, type: integer, doc: "treasure level, clamped to 1-6"}
+          - {name: kind, type: integer,
+             doc: "0 any, or const.ItemType: Weapon_ 20, Armor_ 21, Misc 22, Amulet 12, Ring_ 40, Scroll_ 43"}
+          - {name: options, type: "{identified?: boolean}", optional: true}
+      - doc: "The item of that number (0: a random one of the level and kind); enchant rolls the level's loot
+          enchantment on it."
+        params:
+          - {name: level, type: integer, doc: "treasure level, clamped to 1-6"}
+          - {name: kind, type: integer, doc: "as above; used only when item is 0"}
+          - {name: item, type: integer}
+          - {name: options, type: "{identified?: boolean, enchant?: boolean}", optional: true}
+  - name: RemoveItem
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    doc: "Takes one of the item from the party (after evt.ForPlayer, from those members)."
+    signatures:
+      - params:
+          - {name: item, type: integer}
+  - name: HasItem
+    kind: query
+    since: "1.0"
+    stability: stable-ish
+    doc: "Whether the party carries the item (after evt.ForPlayer, any of those members); the held item counts."
+    signatures:
+      - params:
+          - {name: item, type: integer}
+        result: boolean
+  - name: evt.HasItemAnywhere
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "The party's packs, equipment and the held item."
+    signatures:
+      - params:
+          - {name: item, type: integer}
+        result: boolean
+  - name: evt.HasEverOwnedItem
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "Whether the party ever had the item."
+    signatures:
+      - params:
+          - {name: item, type: integer}
+        result: boolean
+  - name: evt.CheckItemsCount
+    kind: query
+    since: "1.0"
+    stability: stable-ish
+    doc: "At least count of an item on the selected member (the active one by default; Players.All: the party),
+      or of a range of items in the party."
+    signatures:
+      - doc: "The selected member's items; under evt.ForPlayer(Players.All) the party's."
+        params:
+          - {name: item, type: integer}
+          - {name: count, type: integer}
+        result: boolean
+      - doc: "Items numbered minItem-maxItem, in the whole party."
+        params:
+          - {name: minItem, type: integer}
+          - {name: maxItem, type: integer}
+          - {name: count, type: integer}
+        result: boolean
+  - name: evt.GetPartyMemberCount
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "The party's size."
+    signatures:
+      - params: []
+        result: integer
+  - name: evt.GetCurrentPlayerIndex
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "The active member's slot, from 0 (-1 without a party)."
+    signatures:
+      - params: []
+        result: integer
+  - name: evt.GetPartyMemberName
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "A member's name; nil for an empty slot."
+    signatures:
+      - params:
+          - {name: slot, type: integer, doc: "the member's slot, from 0"}
+        result: "string?"
+  - name: evt.GetPlayerClass
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "A member's class number (a layer class as its line's class), -1 for none."
+    signatures:
+      - params:
+          - {name: slot, type: integer, optional: true, default: "evt.GetCurrentPlayerIndex()",
+             doc: "the member's slot, from 0"}
+        result: integer
+  - name: evt.GetPlayerClassName
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "A member's class key (a layer class as its line's class), \"\" for none."
+    signatures:
+      - params:
+          - {name: slot, type: integer, optional: true, default: "evt.GetCurrentPlayerIndex()",
+             doc: "the member's slot, from 0"}
+        result: string
+  - name: evt.GetPlayerSkill
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "A member's base skill level and mastery 0-4; 0, 0 when it lacks the skill."
+    signatures:
+      - params:
+          - {name: slot, type: "integer?", doc: "the member's slot, from 0; nil: the active member"}
+          - {name: skill, type: string, doc: "the skill's name (Perception, Bow, ...)"}
+        result: [{name: level, type: integer}, {name: mastery, type: integer}]
+  - name: PartyMembers
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "The members' slots, from 0."
+    signatures:
+      - params: []
+        result: "{integer}"
+  - name: evt.GetPartyPosition
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "The party's position on the map (its feet), rounded."
+    signatures:
+      - params: []
+        result: [{name: x, type: integer}, {name: y, type: integer}, {name: z, type: integer}]
+  - name: evt.IsTurnBased
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "Turn-based combat on."
+    signatures:
+      - params: []
+        result: boolean
+  # NPC followers: the mod's own npcs (idRanges npcs) or a required mod's, feature followers 1.
+  - name: evt.AddFollower
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    owned: npcs
+    owned_arg: 1
+    impl: evt.JoinFollowerNpc
+    doc: "An NPC of the mod's npcs range (or a required mod's) joins the acting party as a follower (feature
+      followers 1): no profession, no fee. False, and nothing changes, when the party already has 4 followers, its
+      world has no NPC followers, or the NPC follows another player's party in co-op; true when it joined or already
+      follows. Not saved apart: the party's followers are."
+    signatures:
+      - params:
+          - {name: npc, type: integer}
+        result: boolean
+  - name: evt.RemoveFollower
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    owned: npcs
+    owned_arg: 1
+    impl: evt.RemoveFollowerNpc
+    doc: "Sends such an NPC away from every party of the session (feature followers 1); true when one had it."
+    signatures:
+      - params:
+          - {name: npc, type: integer}
+        result: boolean
+  - name: evt.HasFollower
+    kind: query
+    since: "1.0"
+    stability: stable-ish
+    owned: npcs
+    owned_arg: 1
+    impl: evt.HasFollowerNpc
+    doc: "Whether such an NPC follows the acting party (feature followers 1)."
+    signatures:
+      - params:
+          - {name: npc, type: integer}
+        result: boolean
   # Time and the map.
-  - {name: evt.CurrentGameMinutes, kind: query, result: integer, since: "1.0", stability: stable, doc: "Whole game minutes since the start."}
-  - {name: evt.CheckSeason, kind: query, args: "season", result: boolean, since: "1.0", stability: stable, doc: "Spring 0, summer 1, autumn 2, winter 3."}
-  - {name: evt.GetCurrentMapName, kind: query, result: string, since: "1.0", stability: stable-ish, doc: "The map's file name (out09.odm)."}
-  - {name: evt.RandomBetween, kind: draw, args: "low, high", result: integer, since: "1.0", stability: stable, doc: "An inclusive event dice draw."}
+  - name: evt.CurrentGameMinutes
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "Whole game minutes since the start."
+    signatures:
+      - params: []
+        result: integer
+  - name: evt.CheckSeason
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "Whether it is that season."
+    signatures:
+      - params:
+          - {name: season, type: integer, doc: "spring 0, summer 1, autumn 2, winter 3"}
+        result: boolean
+  - name: evt.GetCurrentMapName
+    kind: query
+    since: "1.0"
+    stability: stable-ish
+    doc: "The map's file name (out09.odm)."
+    signatures:
+      - params: []
+        result: string
+  - name: evt.RandomBetween
+    kind: draw
+    since: "1.0"
+    stability: stable
+    doc: "An inclusive event dice draw; low when high is below it."
+    signatures:
+      - params:
+          - {name: low, type: integer}
+          - {name: high, type: integer}
+        result: integer
   # QBits, awards, autonotes.
-  - {name: evt.HasQuestBit, kind: query, args: "qbit", result: boolean, since: "1.0", stability: stable, doc: "Any QBit, the game's included."}
-  - {name: evt.SetQuestBit, kind: action, args: "qbit", since: "1.0", stability: stable, owned: qbits, owned_arg: 1, doc: "Sets a QBit of the mod's range, a required mod's or one mod.yml writes_qbits names, with the journal's feedback."}
-  - {name: evt.ClearQuestBit, kind: action, args: "qbit", since: "1.0", stability: stable, owned: qbits, owned_arg: 1, doc: "Clears such a QBit."}
-  - {name: HasAward, kind: query, args: "award", result: boolean, since: "1.0", stability: stable, doc: "Whether the selected members have the award."}
-  - {name: SetAward, kind: action, args: "award", since: "1.0", stability: stable, owned: awards, owned_arg: 1, doc: "Gives the selected members an award of the mod's awards range."}
-  - {name: ClearAward, kind: action, args: "award", since: "1.0", stability: stable, owned: awards, owned_arg: 1, doc: "Takes such an award away."}
-  - {name: IsAutonoteSet, kind: query, args: "note", result: boolean, since: "1.0", stability: stable, doc: "Whether the party has the autonote."}
-  - {name: SetAutonote, kind: action, args: "note", since: "1.0", stability: stable, owned: autonotes, owned_arg: 1, doc: "Records an autonote of the mod's autonotes range."}
-  - {name: ClearAutonote, kind: action, args: "note", since: "1.0", stability: stable, owned: autonotes, owned_arg: 1, doc: "Removes such an autonote."}
+  - name: evt.HasQuestBit
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "Any QBit, the game's included."
+    signatures:
+      - params:
+          - {name: qbit, type: integer}
+        result: boolean
+  - name: evt.SetQuestBit
+    kind: action
+    since: "1.0"
+    stability: stable
+    owned: qbits
+    owned_arg: 1
+    doc: "Sets a QBit of the mod's range, a required mod's or one mod.yml writes_qbits names, with the journal's
+      feedback."
+    signatures:
+      - params:
+          - {name: qbit, type: integer}
+  - name: evt.ClearQuestBit
+    kind: action
+    since: "1.0"
+    stability: stable
+    owned: qbits
+    owned_arg: 1
+    doc: "Clears such a QBit."
+    signatures:
+      - params:
+          - {name: qbit, type: integer}
+  - name: HasAward
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "Whether the selected member has the award (the active one by default; several: any of them)."
+    signatures:
+      - params:
+          - {name: award, type: integer}
+        result: boolean
+  - name: SetAward
+    kind: action
+    since: "1.0"
+    stability: stable
+    owned: awards
+    owned_arg: 1
+    doc: "Gives the selected members (the active one by default) an award of the mod's awards range."
+    signatures:
+      - params:
+          - {name: award, type: integer}
+  - name: ClearAward
+    kind: action
+    since: "1.0"
+    stability: stable
+    owned: awards
+    owned_arg: 1
+    doc: "Takes such an award away."
+    signatures:
+      - params:
+          - {name: award, type: integer}
+  - name: IsAutonoteSet
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "Whether the party has the autonote."
+    signatures:
+      - params:
+          - {name: note, type: integer}
+        result: boolean
+  - name: SetAutonote
+    kind: action
+    since: "1.0"
+    stability: stable
+    owned: autonotes
+    owned_arg: 1
+    doc: "Records an autonote of the mod's autonotes range."
+    signatures:
+      - params:
+          - {name: note, type: integer}
+  - name: ClearAutonote
+    kind: action
+    since: "1.0"
+    stability: stable
+    owned: autonotes
+    owned_arg: 1
+    doc: "Removes such an autonote."
+    signatures:
+      - params:
+          - {name: note, type: integer}
   # Player bits: one bit per party member ("once for each character"), feature player_bits 1.
-  - {name: PlayerBit, kind: pure, args: "bit", result: selector, since: "1.0", stability: stable-ish, doc: "Player bit n as the three calls below take it (they take the bare number too)."}
-  - {name: IsPlayerBitSet, kind: query, args: "bit", result: boolean, since: "1.0", stability: stable-ish, doc: "Whether the selected member (evt.ForPlayer; the one who acts by default) has the bit: any bit, the game's included."}
-  - {name: SetPlayerBit, kind: action, args: "bit", since: "1.0", stability: stable-ish, owned: player_bits, owned_arg: 1, doc: "Sets a bit of the mod's idRanges player_bits (or a required mod's) on the selected members."}
-  - {name: ClearPlayerBit, kind: action, args: "bit", since: "1.0", stability: stable-ish, owned: player_bits, owned_arg: 1, doc: "Clears such a bit on the selected members."}
+  - name: PlayerBit
+    kind: pure
+    since: "1.0"
+    stability: stable-ish
+    doc: "Player bit n as the three calls below take it (they take the bare number too)."
+    signatures:
+      - params:
+          - {name: bit, type: integer}
+        result: selector
+  - name: IsPlayerBitSet
+    kind: query
+    since: "1.0"
+    stability: stable-ish
+    doc: "Whether the selected member (evt.ForPlayer; the active one by default; several: any of them) has the bit:
+      any bit, the game's included."
+    signatures:
+      - params:
+          - {name: bit, type: integer, doc: "a bit number or PlayerBit(n)"}
+        result: boolean
+  - name: SetPlayerBit
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    owned: player_bits
+    owned_arg: 1
+    doc: "Sets a bit of the mod's idRanges player_bits (or a required mod's) on the selected members."
+    signatures:
+      - params:
+          - {name: bit, type: integer, doc: "a bit number or PlayerBit(n)"}
+  - name: ClearPlayerBit
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    owned: player_bits
+    owned_arg: 1
+    doc: "Clears such a bit on the selected members."
+    signatures:
+      - params:
+          - {name: bit, type: integer, doc: "a bit number or PlayerBit(n)"}
   # Saved integers.
-  - {name: evt.GetMapVar, kind: query, args: "name[, default]", result: integer, since: "1.0", stability: stable, doc: "A named integer of this map, shared by every script on it (mod.mapGet for the mod's own)."}
-  - {name: evt.SetMapVar, kind: action, args: "name, value", since: "1.0", stability: stable, doc: "Stores a named integer of this map."}
-  - {name: mod.get, kind: query, args: "key[, default]", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.get, doc: "A saved integer of the mod's own, for the whole game."}
-  - {name: mod.set, kind: action, args: "key, value", since: "1.0", stability: stable, owner: true, impl: __modapi.set, doc: "Stores a saved integer of the mod's own."}
-  - {name: mod.mapGet, kind: query, args: "key[, default]", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.mapGet, doc: "A saved integer of the mod's own on this map."}
-  - {name: mod.mapSet, kind: action, args: "key, value", since: "1.0", stability: stable, owner: true, impl: __modapi.mapSet, doc: "Stores a saved integer of the mod's own on this map."}
+  - name: evt.GetMapVar
+    kind: query
+    since: "1.0"
+    stability: stable
+    doc: "A named integer of this map, shared by every script on it (mod.mapGet for the mod's own)."
+    signatures:
+      - params:
+          - {name: name, type: string}
+          - {name: default, type: integer, optional: true, default: "0", doc: "returned when it was never stored"}
+        result: integer
+  - name: evt.SetMapVar
+    kind: action
+    since: "1.0"
+    stability: stable
+    doc: "Stores a named integer of this map."
+    signatures:
+      - params:
+          - {name: name, type: string}
+          - {name: value, type: integer}
+  - name: mod.get
+    kind: query
+    since: "1.0"
+    stability: stable
+    owner: true
+    impl: __modapi.get
+    doc: "A saved integer of the mod's own, for the whole game."
+    signatures:
+      - params:
+          - {name: key, type: string, doc: "non-empty"}
+          - {name: default, type: integer, optional: true, default: "0", doc: "returned when it was never stored"}
+        result: integer
+  - name: mod.set
+    kind: action
+    since: "1.0"
+    stability: stable
+    owner: true
+    impl: __modapi.set
+    doc: "Stores a saved integer of the mod's own."
+    signatures:
+      - params:
+          - {name: key, type: string, doc: "non-empty"}
+          - {name: value, type: integer}
+  - name: mod.mapGet
+    kind: query
+    since: "1.0"
+    stability: stable
+    owner: true
+    impl: __modapi.mapGet
+    doc: "A saved integer of the mod's own on this map."
+    signatures:
+      - params:
+          - {name: key, type: string, doc: "non-empty"}
+          - {name: default, type: integer, optional: true, default: "0", doc: "returned when it was never stored"}
+        result: integer
+  - name: mod.mapSet
+    kind: action
+    since: "1.0"
+    stability: stable
+    owner: true
+    impl: __modapi.mapSet
+    doc: "Stores a saved integer of the mod's own on this map."
+    signatures:
+      - params:
+          - {name: key, type: string, doc: "non-empty"}
+          - {name: value, type: integer}
   # The variables of a map's events, as Map Studio writes them.
-  - {name: MapVar, kind: pure, args: "n", result: selector, since: "1.0", stability: stable-ish, doc: "This map's numbered variable n (0-74), for IsAtLeast, SetValue, AddValue and SubtractValue."}
-  - {name: IsAtLeast, kind: query, args: "selector, value", result: boolean, since: "1.0", stability: stable-ish, doc: "Whether a variable (MapVar(n), Gold, HP, a skill, ...) is at least value; a flag variable, whether it is set."}
-  - {name: SetValue, kind: action, args: "selector, value", since: "1.0", stability: stable-ish, selector: 1, doc: "Sets a variable."}
-  - {name: AddValue, kind: action, args: "selector, value", since: "1.0", stability: stable-ish, selector: 1, doc: "Adds to a variable."}
-  - {name: SubtractValue, kind: action, args: "selector, value", since: "1.0", stability: stable-ish, selector: 1, doc: "Subtracts from a variable."}
+  - name: MapVar
+    kind: pure
+    since: "1.0"
+    stability: stable-ish
+    doc: "This map's numbered variable n (0-74), for IsAtLeast, SetValue, AddValue and SubtractValue."
+    signatures:
+      - params:
+          - {name: n, type: integer, doc: "0-74"}
+        result: selector
+  - name: IsAtLeast
+    kind: query
+    since: "1.0"
+    stability: stable-ish
+    doc: "Whether a variable (MapVar(n), Gold, HP, a skill, ...) is at least value; a flag, whether it is set;
+      Hour, DayOfWeek, DayOfYear and MonthIs, whether they equal value. Under several members, any of them."
+    signatures:
+      - params:
+          - {name: selector, type: selector}
+          - {name: value, type: integer}
+        result: boolean
+  - name: SetValue
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    selector: 1
+    doc: "Sets a variable."
+    signatures:
+      - params:
+          - {name: selector, type: selector}
+          - {name: value, type: integer}
+  - name: AddValue
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    selector: 1
+    doc: "Adds to a variable."
+    signatures:
+      - params:
+          - {name: selector, type: selector}
+          - {name: value, type: integer}
+  - name: SubtractValue
+    kind: action
+    since: "1.0"
+    stability: stable-ish
+    selector: 1
+    doc: "Subtracts from a variable."
+    signatures:
+      - params:
+          - {name: selector, type: selector}
+          - {name: value, type: integer}
   # Names: the mod's aliases (mod.yml `aliases`) and features.
-  - {name: mod.ref, kind: pure, args: "domain, name", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.ref, doc: "The number mod.yml `aliases` gives a name in an id domain (items, qbits, npcs, houses, ...); \"<mod>:<name>\" reads a required mod's. An unknown name is an error."}
-  - {name: mod.item, kind: pure, args: "name", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.item, doc: "mod.ref(\"items\", name)."}
-  - {name: mod.qbit, kind: pure, args: "name", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.qbit, doc: "mod.ref(\"qbits\", name)."}
-  - {name: mod.npc, kind: pure, args: "name", result: integer, since: "1.0", stability: stable, owner: true, impl: __modapi.npc, doc: "mod.ref(\"npcs\", name)."}
-  - {name: mod.id, kind: pure, result: string, since: "1.0", stability: stable, owner: true, impl: __modapi.id, doc: "The mod's id."}
-  - {name: mod.supports, kind: pure, args: "feature[, revision]", result: boolean, since: "1.0", stability: stable, impl: __modapi.supports, doc: "Whether this game has an optional feature (the contract's `features`) at that revision or a later one."}
+  - name: mod.ref
+    kind: pure
+    since: "1.0"
+    stability: stable
+    owner: true
+    impl: __modapi.ref
+    doc: "The number mod.yml `aliases` gives a name in an id domain (items, qbits, npcs, houses, ...); \"<mod>:<name>\"
+      reads a required mod's. An unknown name is an error."
+    signatures:
+      - params:
+          - {name: domain, type: string}
+          - {name: name, type: string}
+        result: integer
+  - name: mod.item
+    kind: pure
+    since: "1.0"
+    stability: stable
+    owner: true
+    impl: __modapi.item
+    doc: "mod.ref(\"items\", name)."
+    signatures:
+      - params:
+          - {name: name, type: string}
+        result: integer
+  - name: mod.qbit
+    kind: pure
+    since: "1.0"
+    stability: stable
+    owner: true
+    impl: __modapi.qbit
+    doc: "mod.ref(\"qbits\", name)."
+    signatures:
+      - params:
+          - {name: name, type: string}
+        result: integer
+  - name: mod.npc
+    kind: pure
+    since: "1.0"
+    stability: stable
+    owner: true
+    impl: __modapi.npc
+    doc: "mod.ref(\"npcs\", name)."
+    signatures:
+      - params:
+          - {name: name, type: string}
+        result: integer
+  - name: mod.id
+    kind: pure
+    since: "1.0"
+    stability: stable
+    owner: true
+    impl: __modapi.id
+    doc: "The mod's id."
+    signatures:
+      - params: []
+        result: string
+  - name: mod.supports
+    kind: pure
+    since: "1.0"
+    stability: stable
+    impl: __modapi.supports
+    doc: "Whether this game has an optional feature (the contract's `features`) at that revision or a later one."
+    signatures:
+      - params:
+          - {name: feature, type: string}
+          - {name: revision, type: integer, optional: true, default: "1"}
+        result: boolean
   # Constants.
   - {name: DoorAction, kind: value, since: "1.0", stability: stable, doc: "Open, Close, Trigger."}
-  - {name: Players, kind: value, since: "1.0", stability: stable-ish, doc: "Player0-Player5, All, Current."}
+  - {name: Players, kind: value, since: "1.0", stability: stable-ish, doc: "Member0-Member5, Current, All."}
   - {name: ActorKillCheck, kind: value, since: "1.0", stability: stable-ish, doc: "Any, Group, MonsterId, ActorIdOe, UniqueNameId, Hostile."}
   - {name: FacetBits, kind: value, since: "1.0", stability: stable-ish, doc: "Face flags for evt.SetFacetBit."}
   - {name: FaceAttribute, kind: value, since: "1.0", stability: stable-ish, doc: "Face attributes for evt.SetFacetBit."}
-  - {name: MonsterBits, kind: value, since: "1.0", stability: stable-ish, doc: "Monster flags for evt.SetMonGroupBit."}
+  - {name: ChestFlag, kind: value, since: "1.0", stability: stable, doc: "Trapped, ItemsPlaced, Opened (map_objects 1)."}
+  - {name: MonsterBits, kind: value, since: "1.0", stability: stable-ish, doc: "Invisible and Hostile for evt.SetMonsterBit and evt.SetMonGroupBit."}
   - {name: const, kind: value, since: "1.0", stability: stable-ish, doc: "const.Damage and the game scripts' other constant tables."}
   - {name: Variables, kind: value, spread: true, since: "1.0", stability: stable-ish, impl: __modapi.variables, doc: "Not a name of its own: each party variable (Gold, Food, HP, SP, Experience, the stats, skills and conditions) is a global, one selector each, for IsAtLeast, SetValue, AddValue and SubtractValue. QBits, awards, autonotes, inventory and the journal's other selectors are not among them."}

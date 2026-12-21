@@ -14,7 +14,7 @@ _heights = None
 def heights():
     global _heights
     if _heights is None:
-        from util.map_export import parse_odm_file
+        from tools.mm_export.map_export import parse_odm_file
         payload = parse_odm_file(REMADE)['payload']
         _heights = np.array(payload['height_map'], float).reshape(128, 128) * 32.0
     return _heights

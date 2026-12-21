@@ -32,8 +32,10 @@ and its solo runs: self-buff potions such as Champion's and Paladin's kept up an
   - its party buff is already up (`PartySpellDescriptor::partyBuff`);
   - the place or the hour forbids it (`PartySpellSystem::worldAllowsSpell`: outdoor-only spells indoors, the
     indoor-only ones outdoors, Sunray at night; Sunray indoors where the rules allow it);
+  - nobody is asleep for Awaken (the same check as Upkeep);
   - the cast finds no target (`AttackCastDisposition::NoTarget`). For example, a Heal with nobody hurt, or a cure with
-    nobody affected (quick-cast targeting, `quickCastCharacterTarget`).
+    nobody affected (quick-cast targeting, `quickCastCharacterTarget`). Stone to Flesh looks for a petrified member.
+    Cast it manually to select a statue.
 - **Switching an order off** skips it and keeps its settings.
 - **Fallback.** When no order applies, the member does one of two things:
   - **the weapon** (the default): a blow in reach, the ranged weapon beyond, as before battle orders;

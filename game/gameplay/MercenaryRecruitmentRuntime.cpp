@@ -1084,6 +1084,7 @@ EventRuntimeState::GeneratedMercenaryRecruit generateMercenary(
 
     Character character = {};
     character.rosterId = generatedMercenaryRosterIdForNpcId(npcId);
+    character.birthYear = std::uniform_int_distribution<uint32_t>(1132, 1154)(rng);
     character.characterDataId = pDoll != nullptr ? pDoll->id : 0;
     character.className = className;
     character.role = character.className;

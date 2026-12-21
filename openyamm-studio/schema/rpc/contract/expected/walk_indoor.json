@@ -14,8 +14,8 @@
    "kind": "indoor",
    "counts": {
     "sectors": 73,
-    "faces": 2602,
-    "vertices": 3253,
+    "faces": 2533,
+    "vertices": 3321,
     "portals": 86,
     "doors": 33,
     "lights": 65,
@@ -38,12 +38,16 @@
     "opening open:panels_climb: room:panels and room:climb face each other across 2 pairs of walls. Taken, for its longest shared stretch: wall 1 of room:panels (from [1568, -1280] to [1568, -768]) and wall 7 of room:climb (from [1600, -928] to [1600, -1120]), 32 apart, sharing 192. The other: wall 1 of room:panels (from [1568, -1280] to [1568, -768]) and wall 4 of room:climb (from [2016, -512] to [2016, -856]), 448 apart, sharing 88. Name the pair that is meant with `from_wall` and `to_wall` (the wall numbers above, or compass sides); the warning then goes, and a redrawn room cannot move the opening to another wall",
     "opening open:tunnel_nook: room:tunnel and room:tunnel_nook face each other across 2 pairs of walls. Taken, for its longest shared stretch: wall 0 of room:tunnel (from [3040, -896] to [3552, -896]) and wall 2 of room:tunnel_nook (from [3424, -928] to [3168, -928]), 32 apart, sharing 256. The other: wall 2 of room:tunnel (from [3936, -896] to [3936, -1280]) and wall 1 of room:tunnel_nook (from [3424, -1184] to [3424, -928]), 512 apart, sharing 256. Name the pair that is meant with `from_wall` and `to_wall` (the wall numbers above, or compass sides); the warning then goes, and a redrawn room cannot move the opening to another wall",
     "opening open:works_wall_run: room:works and room:wall_run face each other across 2 pairs of walls. Taken, for its longest shared stretch: wall 0 of room:works (from [-3136, -256] to [-2112, -256]) and wall 2 of room:wall_run (from [-2816, -320] to [-3008, -320]), 64 apart, sharing 192. The other: wall 0 of room:works (from [-3136, -256] to [-2112, -256]) and wall 4 of room:wall_run (from [-3008, -608] to [-3200, -608]), 352 apart, sharing 128. Name the pair that is meant with `from_wall` and `to_wall` (the wall numbers above, or compass sides); the warning then goes, and a redrawn room cannot move the opening to another wall",
+    "objects.yml: chests[0]: chest.placement: chest:desk: it stands 72 in front of the doorway to room:false_pit (a chest keeps 128 clear of a way in): move it against a wall, into a corner or a niche, off the ways through room:vault_apse",
+    "objects.yml: chests[1]: chest.facing: chest:fold_hoard: it stands end-on to a wall 4 away, a long side to the room (`facing` s is its width's direction, its front a quarter anticlockwise of it): drop `facing` and the build turns it as D-99 has it, its back to the wall",
+    "objects.yml: chests[7]: chest.placement: chest:ws_mm6: it stands 8 in front of the doorway to room:dome_south (a chest keeps 128 clear of a way in): move it against a wall, into a corner or a niche, off the ways through room:workshop",
+    "objects.yml: chests[8]: chest.facing: chest:ws_mm7: it stands free with its back to its room's entrance (129 degrees from its front) (`facing` n is its width's direction, its front a quarter anticlockwise of it): drop `facing` and the build turns it as D-99 has it, its back to the wall",
     "events[7] (evt:desk) opens chest:desk, which does not look like a chest, and the player reads \"Desk\" on it: nothing says it opens. The shipped maps name what opens by what it is: Chest (2237 handlers), Cabinet (60), Crate (46), Sarcophagus, Bag, Storage Container; a chest that is furniture (a desk, a cabinet) is named so (Cabinet), and one that looks like a chest takes a chest's `kind`",
     "events[29] (evt:rig_chest) opens chest:rig_deck, and the player reads \"Chest on the deck\" on it: nothing says it opens. The shipped maps name what opens by what it is: Chest (2237 handlers), Cabinet (60), Crate (46), Sarcophagus, Bag, Storage Container; a chest that is furniture (a desk, a cabinet) is named so (Cabinet), and one that looks like a chest takes a chest's `kind`",
     "events[37] (evt:sided_stuck) is clicked on door:sided and has no `title`: pointing at it shows nothing, so nothing tells the player it does something. Give it the name the player is to read (the shipped maps' signs say Sign, barrels Barrel, wells Well)",
     "rooms[28].platforms[3] in room:nave (a block from 112 up at [860, -1230]) rests on nothing over most of its footprint: no floor, top or block under it, nothing it hangs from over it and no wall it touches. Stand it on what is to hold it (`base`), move it over that, or let it touch a wall or hang from a beam",
     "rooms[67].platforms[4] in room:wedges (a block from 480 up at [1840, -2560]) rests on nothing over most of its footprint: no floor, top or block under it, nothing it hangs from over it and no wall it touches. Stand it on what is to hold it (`base`), move it over that, or let it touch a wall or hang from a beam",
-    "monster:sided_guard and rooms[45].platforms[0] in room:sided_cell stand inside each other at [-1560, 1460] (28 across): move one, or say `inside: rooms[45].platforms[0]` on monster:sided_guard where it is meant to stand in it",
+    "monster:sided_guard and platform:sided_screen in room:sided_cell stand inside each other at [-1560, 1460] (28 across): move one, or say `inside: platform:sided_screen` on monster:sided_guard where it is meant to stand in it",
     "the picture t1w11a on BEAM is squashed: 0.35 texels a unit across against 1 down on one face (the same both ways at its own size). A stretched picture (`fit`, a door's picture) needs a face of its shape; give `size` the texture's true size (`oymap assets`), lay it at its size, or say `uneven: true` on the surface where that is meant",
     "the picture t1d2 on MECH_closet is squashed: 2 texels a unit across against 1.14 down on one face (the same both ways at its own size). A stretched picture (`fit`, a door's picture) needs a face of its shape; give `size` the texture's true size (`oymap assets`), lay it at its size, or say `uneven: true` on the surface where that is meant",
     "the picture bwooda1 on MECH_panels is squashed: 2 texels a unit across against 1 down on one face (the same both ways at its own size). A stretched picture (`fit`, a door's picture) needs a face of its shape; give `size` the texture's true size (`oymap assets`), lay it at its size, or say `uneven: true` on the surface where that is meant",
@@ -83,7 +87,7 @@
  "03 load the walk": {
   "result": {
    "kind": "indoor",
-   "faces": 2602,
+   "faces": 2533,
    "decoration_colliders": 2,
    "party": {
     "radius": 37,
@@ -218,7 +222,7 @@
     "sector": 4,
     "eye_sector": 4,
     "room": "room:hall",
-    "face": 115,
+    "face": 111,
     "bits": "43800000438000000000000000000000"
    }
   }
@@ -293,7 +297,7 @@
     "sector": 19,
     "eye_sector": 19,
     "room": "room:shrine",
-    "face": 746,
+    "face": 708,
     "bits": "4517300044d000004380000000000000"
    }
   }
@@ -321,7 +325,7 @@
     "sector": 19,
     "eye_sector": 19,
     "room": "room:shrine",
-    "face": 746,
+    "face": 708,
     "bits": "4519a4c644fb60004380000000000000"
    },
    "trace": [

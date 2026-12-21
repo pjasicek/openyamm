@@ -111444,146 +111444,146 @@ msgid "OpenYAMM {version} is ready. Restart to play it."
 msgstr "OpenYAMM {version} je připraven. Restartujte, abyste jej mohli hrát."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:11503
+#: game/app/GameApplication.cpp:11520
 msgid "test party"
 msgstr "testovací družina"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:11994
+#: game/app/GameApplication.cpp:12011
 msgid "Say: {text}"
 msgstr "Říct: {text}"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:12198
+#: game/app/GameApplication.cpp:12215
 msgid "Answer: {answer}_"
 msgstr "Odpověď: {answer}_"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:13042
+#: game/app/GameApplication.cpp:13059
 msgid "The mods that are on cannot be played with {ruleset}: {reason}"
 msgstr "Zapnuté mody nelze hrát se sadou pravidel {ruleset}: {reason}"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14264
+#: game/app/GameApplication.cpp:14281
 msgid "immortal"
 msgstr "nesmrtelnost"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14265
+#: game/app/GameApplication.cpp:14282
 msgid "unlimited mana"
 msgstr "neomezená mana"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14266
+#: game/app/GameApplication.cpp:14283
 msgid "start flying"
 msgstr "start v letu"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14267
+#: game/app/GameApplication.cpp:14284
 msgid "turbo movement"
 msgstr "turbo pohyb"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14268
+#: game/app/GameApplication.cpp:14285
 msgid "movement speed"
 msgstr "rychlost pohybu"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14269
+#: game/app/GameApplication.cpp:14286
 msgid "time scale"
 msgstr "rychlost času"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15656
+#: game/app/GameApplication.cpp:15673
 msgid "Fast mode is not available in a co-op game."
 msgstr "Rychlý režim není v kooperativní hře k dispozici."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15684
+#: game/app/GameApplication.cpp:15701
 msgid "Fast mode ({speed}x)"
 msgstr "Rychlý režim ({speed}x)"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15685
+#: game/app/GameApplication.cpp:15702
 msgid "Normal mode (1x)"
 msgstr "Normální režim (1x)"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15924
+#: game/app/GameApplication.cpp:15941
 msgid "{name}: here"
 msgstr "{name}: tady"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15964 game/app/GameApplication.cpp:17732
+#: game/app/GameApplication.cpp:15981 game/app/GameApplication.cpp:17789
 msgid "away"
 msgstr "pryč"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16098
+#: game/app/GameApplication.cpp:16115
 msgid "Travel to {place}?"
 msgstr "Cestovat do: {place}?"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16099
+#: game/app/GameApplication.cpp:16116
 msgid ""
 "With the party: the other players are asked, and everyone goes when all agree."
 msgstr ""
 "S družinou: ostatní hráči dostanou dotaz a vyrazí se, až budou všichni souhlasit."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16101
+#: game/app/GameApplication.cpp:16118
 msgid ""
 "Alone: you leave their game for now and travel in your own. The Multiplayer menu brings you back."
 msgstr ""
 "Sami: prozatím opustíte jejich hru a budete cestovat ve své vlastní. Zpět vás přivede nabídka Hra více hráčů."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16104
+#: game/app/GameApplication.cpp:16121
 msgid "Travel with the Party"
 msgstr "Cestovat s družinou"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16105 game/app/GameApplication.cpp:16168
+#: game/app/GameApplication.cpp:16122 game/app/GameApplication.cpp:16185
 msgid "Go Alone"
 msgstr "Jít sám"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16106 game/app/GameApplication.cpp:16178
+#: game/app/GameApplication.cpp:16123 game/app/GameApplication.cpp:16195
 msgid "Cancel the Trip"
 msgstr "Zrušit cestu"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16110
+#: game/app/GameApplication.cpp:16127
 msgid "Everyone agreed to travel to {place}."
 msgstr "Všichni souhlasili s cestou do: {place}."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16111
+#: game/app/GameApplication.cpp:16128
 msgid "Waiting for the host to arrive there ..."
 msgstr "Čeká se, až tam dorazí hostitel..."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:16112 game/events/EventDialogContent.cpp:1391
-#: game/ui/screens/LoadGameScreen.cpp:2173 game/ui/screens/LoadGameScreen.cpp:2235 game/ui/screens/LoadGameScreen.cpp:2255
+#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:16129 game/events/EventDialogContent.cpp:1398
+#: game/ui/screens/LoadGameScreen.cpp:2181 game/ui/screens/LoadGameScreen.cpp:2243 game/ui/screens/LoadGameScreen.cpp:2263
 #: game/ui/screens/LoadGameScreen.cpp:844 game/ui/screens/MainMenuScreen.cpp:1026 game/ui/screens/MainMenuScreen.cpp:1048
 #: game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:788 game/ui/screens/ModsScreen.cpp:2641
 #: game/ui/screens/ModsScreen.cpp:2668 game/ui/screens/ModsScreen.cpp:2691 game/ui/screens/ModsScreen.cpp:317
-#: game/ui/screens/NewGameScreen.cpp:1922
+#: game/ui/screens/NewGameScreen.cpp:1924
 msgid "OK"
 msgstr "OK"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16118
+#: game/app/GameApplication.cpp:16135
 msgid "You want to travel to {place}."
 msgstr "Chcete cestovat do: {place}."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16119
+#: game/app/GameApplication.cpp:16136
 msgid "{name} wants to travel to {place}."
 msgstr "{name} chce cestovat do: {place}."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16125
+#: game/app/GameApplication.cpp:16142
 msgid "The trip takes {days} day and costs each player {gold} gold."
 msgid_plural "The trip takes {days} days and costs each player {gold} gold."
 msgstr[0] "Cesta trvá {days} den a každého hráče stojí {gold} zlata."
@@ -111591,7 +111591,7 @@ msgstr[1] "Cesta trvá {days} dny a každého hráče stojí {gold} zlata."
 msgstr[2] "Cesta trvá {days} dní a každého hráče stojí {gold} zlata."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16128
+#: game/app/GameApplication.cpp:16145
 msgid "The trip takes {days} day and {food} food from each player."
 msgid_plural "The trip takes {days} days and {food} food from each player."
 msgstr[0] "Cesta trvá {days} den a od každého hráče vezme {food} jídla."
@@ -111599,192 +111599,199 @@ msgstr[1] "Cesta trvá {days} dny a od každého hráče vezme {food} jídla."
 msgstr[2] "Cesta trvá {days} dní a od každého hráče vezme {food} jídla."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16153
+#: game/app/GameApplication.cpp:16170
 msgid "{name}: proposed it"
 msgstr "{name}: navrhuje"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16154
+#: game/app/GameApplication.cpp:16171
 msgid "{name}: agreed"
 msgstr "{name}: souhlasí"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16155
+#: game/app/GameApplication.cpp:16172
 msgid "{name}: has not answered"
 msgstr "{name}: zatím neodpověděl(a)"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16158
+#: game/app/GameApplication.cpp:16175
 msgid "The world waits while the players decide."
 msgstr "Svět čeká, než se hráči rozhodnou."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16162 game/events/EventDialogContent.cpp:1313 game/gameplay/GameplayDialogController.cpp:2080
+#: game/app/GameApplication.cpp:16179 game/events/EventDialogContent.cpp:1318 game/gameplay/GameplayDialogController.cpp:2080
 #: game/gameplay/GameplayInteractionController.cpp:410 game/ui/GameplayStatisticsScreen.cpp:1173 game/ui/GameplayWebOfWorlds.cpp:864
 #: game/ui/GameplayWebOfWorlds.cpp:998
 msgid "Travel"
 msgstr "Cestovat"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16163
+#: game/app/GameApplication.cpp:16180
 msgid "Stay Here"
 msgstr "Zůstat tady"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16173
+#: game/app/GameApplication.cpp:16190
 msgid "Travel Anyway"
 msgstr "Přesto cestovat"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16183
+#: game/app/GameApplication.cpp:16200
 msgid "Stay Here After All"
 msgstr "Nakonec zůstat"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16189
+#: game/app/GameApplication.cpp:16206
 msgid "Drop Out"
 msgstr "Odpojit se"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16219
+#: game/app/GameApplication.cpp:16236
 msgid "Another player wants to rest. Press the Rest key to agree."
 msgstr "Jiný hráč chce odpočívat. Souhlasíte-li, stiskněte klávesu Odpočívat."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16220
+#: game/app/GameApplication.cpp:16237
 msgid "Another player wants to wait. Press the Rest key to agree."
 msgstr "Jiný hráč chce čekat. Souhlasíte-li, stiskněte klávesu Odpočívat."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16248
+#: game/app/GameApplication.cpp:16265
 msgid ""
 "You are down. Another player can heal or raise you. In {seconds} s {key} returns you to where you arrived."
 msgstr ""
 "Jste vyřazeni. Jiný hráč vás může vyléčit nebo oživit. Za {seconds} s vás {key} vrátí tam, kam jste dorazili."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16251
+#: game/app/GameApplication.cpp:16268
 msgid ""
 "You are down. Another player can heal or raise you, or press {key} to return to where you arrived."
 msgstr ""
 "Jste vyřazeni. Jiný hráč vás může vyléčit nebo oživit, nebo stiskněte {key} a vrátíte se tam, kam jste dorazili."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16719
+#: game/app/GameApplication.cpp:16736
 msgid "{warning} Press again to load."
 msgstr "{warning} Stiskni znovu pro načtení."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16733
+#: game/app/GameApplication.cpp:16750
 msgid "You can't save here!"
 msgstr "Zde nelze ukládat!"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16780
+#: game/app/GameApplication.cpp:16797
 msgid "Asked the host to save the game"
 msgstr "Hostitel byl požádán o uložení hry"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16781
+#: game/app/GameApplication.cpp:16798
 msgid "Only the host can save a co-op game"
 msgstr "Kooperativní hru může uložit jen hostitel"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16819
+#: game/app/GameApplication.cpp:16836
 msgid "Not enough food: saving here costs {food}"
 msgstr "Nemáte dost jídla: uložení zde stojí {food}"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16873
+#: game/app/GameApplication.cpp:16890
 msgid "Quick save failed!"
 msgstr "Rychlé uložení selhalo!"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16903
+#: game/app/GameApplication.cpp:16920
 msgid "Game Saved! {food} food ({left} left)"
 msgstr "Hra uložena! Spotřeba jídla: {food} (zbývá {left})"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:16905
+#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:16922
 msgid "Game Saved!"
 msgstr "Hra byla uložena!"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17056
+#: game/app/GameApplication.cpp:17081
 msgid "This save's mod records do not fit the mods that are on."
 msgstr "Záznamy o modech v této pozici neodpovídají zapnutým modům."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17079
+#: game/app/GameApplication.cpp:17104
 msgid "The rules this save was made with cannot be read."
 msgstr "Pravidla, se kterými byla tato pozice uložena, nelze načíst."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17088
+#: game/app/GameApplication.cpp:17113
 msgid "The mods that are on cannot be played with {ruleset}."
 msgstr "Zapnuté mody nelze hrát se sadou pravidel {ruleset}."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17160
+#: game/app/GameApplication.cpp:17200
+msgid ""
+"Loaded with changed files of the mod {mod}: what the edit removed may be missing."
+msgstr ""
+"Načteno se změněnými soubory modu {mod}: co úprava odstranila, může chybět."
+
+# machine translation (Claude), review
+#: game/app/GameApplication.cpp:17210
 msgid ""
 "this save was made on {map}, a map that is not installed (a mod that brought it may be off)"
 msgstr ""
 "tato pozice byla uložena na mapě {map}, která není nainstalována (mód, který ji přinesl, může být vypnutý)"
 
 # machine translation (Codex), review
-#: game/app/GameApplication.cpp:17412 game/ui/screens/MainMenuScreen.cpp:1442
+#: game/app/GameApplication.cpp:17469 game/ui/screens/MainMenuScreen.cpp:1442
 msgid "Doomfall is locked in co-op, Nightmare and challenge games."
 msgstr ""
 "Ve hře pro více hráčů, na obtížnosti Noční můra a ve výzvách je Doomfall uzamčen."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17421
+#: game/app/GameApplication.cpp:17478
 msgid "The {ruleset} ruleset does not allow that change."
 msgstr "Sada pravidel {ruleset} tuto změnu nedovoluje."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17434
+#: game/app/GameApplication.cpp:17491
 msgid "Only a party of one adventurer can become a solo run."
 msgstr "Sólovou hrou se může stát jen družina o jednom dobrodruhovi."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17538
+#: game/app/GameApplication.cpp:17595
 msgid "{world} - Day {day}"
 msgstr "{world} - den {day}"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17618
+#: game/app/GameApplication.cpp:17675
 msgid ""
 "The mod {mod} changed since the game started. Restart the game to play."
 msgstr "Mod {mod} se od spuštění hry změnil. Chcete-li hrát, restartujte hru."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17718
+#: game/app/GameApplication.cpp:17775
 msgid "you"
 msgstr "vy"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17731
+#: game/app/GameApplication.cpp:17788
 msgid "the host"
 msgstr "hostitel"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17733
+#: game/app/GameApplication.cpp:17790
 msgid "loading the map"
 msgstr "načítá mapu"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17815
+#: game/app/GameApplication.cpp:17872
 msgid "That is no name for a file"
 msgstr "To není platný název souboru"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:18245
+#: game/app/GameApplication.cpp:18303
 msgid "debug start"
 msgstr "ladicí start"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:18403
+#: game/app/GameApplication.cpp:18461
 msgid "god lich party"
 msgstr "božská družina lichů"
 
@@ -111796,60 +111803,60 @@ msgstr "Mapa {map} se od tohoto uložení změnila: začíná znovu od začátku
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:540 assets_dev/engine/ui/gameplay/statistics.yml:50 assets_dev/engine/ui/menu/settings_catalog.yml:316
 #: assets_dev/engine/ui/menu/settings_catalog.yml:322 assets_dev/engine/ui/menu/settings_catalog.yml:328 assets_dev/engine/ui/menu/settings_catalog.yml:334
-#: assets_dev/engine/ui/menu/settings_catalog.yml:344 game/app/GameApplication.cpp:20366 game/ui/screens/LoadGameScreen.cpp:1325
+#: assets_dev/engine/ui/menu/settings_catalog.yml:344 game/app/GameApplication.cpp:20424 game/ui/screens/LoadGameScreen.cpp:1325
 #: game/ui/screens/NewGameScreenPartySheet.cpp:1489 game/ui/screens/NewGameScreenPartySheet.cpp:2291
 msgid "Party"
 msgstr "Družina"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:20657
+#: game/app/GameApplication.cpp:20715
 msgid "Dimension Door destinations unavailable"
 msgstr "Cíle Dimenzionálních dveří nejsou k dispozici"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:20668
+#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:20726
 msgid "You feel high magic presence here."
 msgstr "Cítíte zde přítomnost mocné magie."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:20687 game/gameplay/GameplaySpellService.cpp:1152
+#: game/app/GameApplication.cpp:20745 game/gameplay/GameplaySpellService.cpp:1158
 msgid "Town Portal data missing"
 msgstr "Chybí data Městské brány"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:20705 game/gameplay/GameplaySpellService.cpp:1161
+#: game/app/GameApplication.cpp:20763 game/gameplay/GameplaySpellService.cpp:1167
 msgid "Choose Town Portal destination"
 msgstr "Zvol cíl Městské brány"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:20837
+#: game/app/GameApplication.cpp:20895
 msgid "Certificate saved in the certificates folder"
 msgstr "Certifikát uložen do složky certificates"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:21335 game/ui/screens/ArcomageScreen.cpp:1600
+#: game/app/GameApplication.cpp:21393 game/ui/screens/ArcomageScreen.cpp:1600
 msgid "You have won {gold} gold!"
 msgstr "Vyhráli jste {gold} zlatých!"
 
 # imported from CZfix (MMMerge localization)
 # address made plural (Claude)
-#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:21336
+#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:21394
 msgid "You won!"
 msgstr "Vyhráli jste!"
 
 # imported from CZfix (MMMerge localization)
 # address made plural (Claude)
-#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:21341
+#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:21399
 msgid "You lost!"
 msgstr "Prohráli jste!"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:21375
+#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:21433
 msgid "A tie!"
 msgstr "Remíza!"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:3542
+#: game/app/GameApplication.cpp:3550
 msgid "debug console"
 msgstr "ladicí konzole"
 
@@ -112144,13 +112151,13 @@ msgid "Statistics"
 msgstr "Statistiky"
 
 # machine translation (Claude), review
-#: game/app/KeyboardBindings.cpp:185 game/ui/GameplayBattleOrders.cpp:2434 game/ui/GameplayQuickItems.cpp:1245
+#: game/app/KeyboardBindings.cpp:185 game/ui/GameplayBattleOrders.cpp:2435 game/ui/GameplayQuickItems.cpp:1245
 msgid "Battle Orders"
 msgstr "Bojové rozkazy"
 
 # machine translation (Claude), review
-#: game/app/KeyboardBindings.cpp:187 game/ui/GameplayBattleOrders.cpp:116 game/ui/GameplayBattleOrders.cpp:1915
-#: game/ui/GameplayBattleOrders.cpp:3500 game/ui/GameplayQuickItems.cpp:1361 game/ui/GameplayQuickItems.cpp:1497
+#: game/app/KeyboardBindings.cpp:187 game/ui/GameplayBattleOrders.cpp:116 game/ui/GameplayBattleOrders.cpp:1916
+#: game/ui/GameplayBattleOrders.cpp:3501 game/ui/GameplayQuickItems.cpp:1361 game/ui/GameplayQuickItems.cpp:1497
 #: game/ui/GameplaySoloBarSelector.cpp:182
 msgid "Upkeep"
 msgstr "Udržování"
@@ -112513,7 +112520,7 @@ msgstr "Vyprostit"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_game.yml:701 assets_dev/engine/ui/menu/settings_catalog.yml:956 game/content/CompletionCertificates.cpp:249
-#: game/content/RulesetOptions.cpp:499 game/ui/screens/NewGameScreen.cpp:1988 game/ui/screens/NewGameScreen.cpp:2573
+#: game/content/RulesetOptions.cpp:499 game/ui/screens/NewGameScreen.cpp:1990 game/ui/screens/NewGameScreen.cpp:2575
 msgid "Randomizer"
 msgstr "Randomizér"
 
@@ -112723,8 +112730,8 @@ msgstr "Sólová hra"
 #: assets_dev/engine/ui/menu/settings_catalog.yml:496 assets_dev/engine/ui/menu/settings_catalog.yml:509 assets_dev/engine/ui/menu/settings_catalog.yml:570
 #: assets_dev/engine/ui/menu/settings_catalog.yml:777 assets_dev/engine/ui/menu/settings_catalog.yml:996 game/content/RulesetOptions.cpp:53
 #: game/content/RulesetOptions.cpp:74 game/ui/GameplayJournalAuras.cpp:1066 game/ui/screens/MainMenuScreen.cpp:1474
-#: game/ui/screens/MainMenuScreen.cpp:1673 game/ui/screens/ModsScreen.cpp:903 game/ui/screens/NewGameScreen.cpp:2147
-#: game/ui/screens/NewGameScreen.cpp:2297
+#: game/ui/screens/MainMenuScreen.cpp:1673 game/ui/screens/ModsScreen.cpp:903 game/ui/screens/NewGameScreen.cpp:2149
+#: game/ui/screens/NewGameScreen.cpp:2299
 msgid "Off"
 msgstr "Vypnuto"
 
@@ -112763,7 +112770,7 @@ msgstr "Horizontální"
 #: assets_dev/engine/data_tables/english/Global.txt:156 assets_dev/engine/data_tables/english/potion.txt:22 assets_dev/engine/data_tables/english/potnotes.txt:22
 #: assets_dev/engine/rulesets/maw/tables/english/potion.txt:22 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:22 assets_dev/engine/ui/menu/settings_catalog.yml:947
 #: game/content/RulesetOptions.cpp:66 game/gameplay/GameMechanics.cpp:2823 game/party/SkillData.cpp:410
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11647 game/ui/GameplayPartyOverlayRenderer.cpp:12373 game/ui/GameplayPartyOverlayRenderer.cpp:12411
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11643 game/ui/GameplayPartyOverlayRenderer.cpp:12369 game/ui/GameplayPartyOverlayRenderer.cpp:12407
 #: game/ui/GameplayPartyOverlayRenderer.cpp:1930 game/ui/GameplayPartyOverlayRenderer.cpp:9253
 msgid "None"
 msgstr "Nic"
@@ -112804,7 +112811,7 @@ msgid "Very strict"
 msgstr "Velmi přísný"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1001 game/content/RulesetOptions.cpp:79 game/ui/GameplayBattleOrders.cpp:2066
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1001 game/content/RulesetOptions.cpp:79 game/ui/GameplayBattleOrders.cpp:2067
 msgid "Custom"
 msgstr "Vlastní"
 
@@ -113092,7 +113099,7 @@ msgid "A copy of this world was saved as {name}"
 msgstr "Kopie tohoto světa byla uložena jako {name}"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1331
+#: game/events/EventDialogContent.cpp:1338
 msgid ""
 "Another player wants to travel to {place}: {days} day, and {gold} gold from each player."
 msgid_plural ""
@@ -113105,7 +113112,7 @@ msgstr[2] ""
 "Jiný hráč chce cestovat do oblasti {place}: {days} dní a {gold} zlatých od každého hráče."
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1339
+#: game/events/EventDialogContent.cpp:1346
 msgid ""
 "Another player wants to travel to {place}: {days} day, and {food} food from each player."
 msgid_plural ""
@@ -113118,7 +113125,7 @@ msgstr[2] ""
 "Jiný hráč chce cestovat do oblasti {place}: {days} dní a jídlo ({food}) od každého hráče."
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1352 game/gameplay/HouseInteraction.cpp:2220
+#: game/events/EventDialogContent.cpp:1359 game/gameplay/HouseInteraction.cpp:2220
 msgid "It will take {days} day to travel to {place}."
 msgid_plural "It will take {days} days to travel to {place}."
 msgstr[0] "Cesta do oblasti {place} potrvá {days} den."
@@ -113126,22 +113133,22 @@ msgstr[1] "Cesta do oblasti {place} potrvá {days} dny."
 msgstr[2] "Cesta do oblasti {place} potrvá {days} dní."
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1371 game/events/EventDialogContent.cpp:1381
+#: game/events/EventDialogContent.cpp:1378 game/events/EventDialogContent.cpp:1388
 msgid "Do you wish to leave {place}?"
 msgstr "Přeješ si opustit {place}?"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1376
+#: game/events/EventDialogContent.cpp:1383
 msgid "Do you wish to enter {place}?"
 msgstr "Přeješ si vstoupit do lokace {place}?"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1386
+#: game/events/EventDialogContent.cpp:1393
 msgid "Do you wish to leave this area?"
 msgstr "Přeješ si opustit tuto oblast?"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/dialogue.yml:302 game/events/EventDialogContent.cpp:1406 game/ui/GameplayDialogueRenderer.cpp:899
+#: assets_dev/engine/ui/gameplay/dialogue.yml:302 game/events/EventDialogContent.cpp:1413 game/ui/GameplayDialogueRenderer.cpp:899
 #: game/ui/screens/MainMenuScreen.cpp:1766
 msgid "Reset"
 msgstr "Resetovat"
@@ -113149,39 +113156,39 @@ msgstr "Resetovat"
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/alchemy_bench.yml:346 assets_dev/engine/ui/gameplay/alchemy_bench.yml:714 assets_dev/engine/ui/gameplay/chest.yml:478
 #: assets_dev/engine/ui/gameplay/dialogue.yml:343 assets_dev/engine/ui/gameplay/journal.yml:1036 assets_dev/engine/ui/gameplay/lloyds_beacon.yml:165
-#: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1418
-#: game/ui/GameplayAlchemyBenchRenderer.cpp:660 game/ui/GameplayBattleOrders.cpp:2442 game/ui/GameplayCraftingBenchRenderer.cpp:522
+#: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1425
+#: game/ui/GameplayAlchemyBenchRenderer.cpp:660 game/ui/GameplayBattleOrders.cpp:2443 game/ui/GameplayCraftingBenchRenderer.cpp:522
 #: game/ui/GameplayHiveMind.cpp:451 game/ui/GameplayJournalTrainers.cpp:808 game/ui/GameplayLootSummaryRenderer.cpp:403
 #: game/ui/GameplayMenuRing.cpp:443 game/ui/GameplayQuickItems.cpp:1352 game/ui/GameplayQuickItems.cpp:511
 #: game/ui/GameplaySoloBarSelector.cpp:948 game/ui/GameplayTransportSchedule.cpp:810 game/ui/GameplayWebOfWorlds.cpp:865
-#: game/ui/GameplayWebOfWorlds.cpp:999 game/ui/screens/LoadGameScreen.cpp:2311 game/ui/screens/ModsScreen.cpp:1371
+#: game/ui/GameplayWebOfWorlds.cpp:999 game/ui/screens/LoadGameScreen.cpp:2319 game/ui/screens/ModsScreen.cpp:1371
 #: game/ui/screens/ModsScreen.cpp:2655 game/ui/screens/NewGameScreenPartySheet.cpp:1564
 msgid "Close"
 msgstr "Zavřít"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1538
+#: game/events/EventDialogContent.cpp:1545
 msgid "Serve Sentence"
 msgstr "Odpykat si trest"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1605
+#: game/events/EventDialogContent.cpp:1612
 msgid "News"
 msgstr "Novinky"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:707 game/events/EventDialogContent.cpp:1733 game/events/EventDialogContent.cpp:1782
+#: assets_dev/engine/data_tables/english/Global.txt:707 game/events/EventDialogContent.cpp:1740 game/events/EventDialogContent.cpp:1789
 #: game/ui/screens/NewGameScreenPartySheet.cpp:35
 msgid "Yes"
 msgstr "Ano"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:708 game/events/EventDialogContent.cpp:1738 game/events/EventDialogContent.cpp:1787
+#: assets_dev/engine/data_tables/english/Global.txt:708 game/events/EventDialogContent.cpp:1745 game/events/EventDialogContent.cpp:1794
 msgid "No"
 msgstr "Ne"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1774
+#: game/events/EventDialogContent.cpp:1781
 msgid "Join guild for {cost} gold"
 msgstr "Vstoupit do cechu za {cost} zlatých"
 
@@ -113189,33 +113196,33 @@ msgstr "Vstoupit do cechu za {cost} zlatých"
 #: assets_dev/engine/data_tables/english/Global.txt:125 assets_dev/engine/data_tables/npc_topic.txt:103 assets_dev/engine/data_tables/npc_topic.txt:176
 #: assets_dev/engine/data_tables/npc_topic.txt:607 assets_dev/engine/data_tables/npc_topic.txt:612 assets_dev/engine/data_tables/npc_topic.txt:620
 #: assets_dev/engine/data_tables/npc_topic.txt:628 assets_dev/engine/data_tables/npc_topic.txt:636 assets_dev/engine/events/Global.lua:1637
-#: assets_dev/engine/events/Global.lua:2446 game/events/EventDialogContent.cpp:1818 game/events/EventDialogContent.cpp:1946
+#: assets_dev/engine/events/Global.lua:2446 game/events/EventDialogContent.cpp:1825 game/events/EventDialogContent.cpp:1953
 #: game/ui/screens/CoopMenuScreen.cpp:274 game/ui/screens/CoopMenuScreen.cpp:738 game/ui/screens/CoopMenuScreen.cpp:754
 msgid "Join"
 msgstr "Přidat se"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1949 game/gameplay/GameplayDialogController.cpp:4473
+#: game/events/EventDialogContent.cpp:1956 game/gameplay/GameplayDialogController.cpp:4473
 msgid "You already have enough followers."
 msgstr "Už máte dost pomocníků."
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1958 game/events/EventDialogContent.cpp:1995
+#: game/events/EventDialogContent.cpp:1965 game/events/EventDialogContent.cpp:2002
 msgid "More Info"
 msgstr "Více informací"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1982 game/events/EventDialogContent.cpp:2036
+#: game/events/EventDialogContent.cpp:1989 game/events/EventDialogContent.cpp:2043
 msgid "Profession"
 msgstr "Povolání"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/character.yml:103 game/events/EventDialogContent.cpp:2004 game/gameplay/GameplayDialogController.cpp:2085
+#: assets_dev/engine/ui/gameplay/character.yml:103 game/events/EventDialogContent.cpp:2011 game/gameplay/GameplayDialogController.cpp:2085
 msgid "Dismiss"
 msgstr "Propustit"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:2192
+#: game/events/EventDialogContent.cpp:2199
 msgid "NPC interaction UI is not implemented yet."
 msgstr "Rozhraní pro rozhovor s NPC zatím není hotové."
 
@@ -113433,17 +113440,17 @@ msgid "{stat} +{amount} (Permanent)"
 msgstr "{stat} +{amount} (trvale)"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:10845
+#: game/events/EventRuntime.cpp:10911
 msgid "Quest updated"
 msgstr "Úkol aktualizován"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:10851
+#: game/events/EventRuntime.cpp:10917
 msgid "{item} handed in"
 msgstr "Odevzdáno: {item}"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:12261
+#: game/events/EventRuntime.cpp:12328
 msgid "+{experience} experience"
 msgstr "+{experience} zkušeností"
 
@@ -113624,7 +113631,7 @@ msgid "Petrified"
 msgstr "Zkamenělý"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1808 game/ui/GameplayPartyOverlayRenderer.cpp:12299
+#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1808 game/ui/GameplayPartyOverlayRenderer.cpp:12295
 msgid "Dead"
 msgstr "Mrtvý"
 
@@ -113635,7 +113642,7 @@ msgid "Unconscious"
 msgstr "V bezvědomí"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:165 game/gameplay/GameMechanics.cpp:1818 game/ui/GameplayPartyOverlayRenderer.cpp:12305
+#: assets_dev/engine/data_tables/english/Global.txt:165 game/gameplay/GameMechanics.cpp:1818 game/ui/GameplayPartyOverlayRenderer.cpp:12301
 msgid "Paralyzed"
 msgstr "Ochromený"
 
@@ -113650,7 +113657,7 @@ msgid "Insane"
 msgstr "Šílený"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:7 game/gameplay/GameMechanics.cpp:1833 game/ui/GameplayPartyOverlayRenderer.cpp:12309
+#: assets_dev/engine/data_tables/english/Global.txt:7 game/gameplay/GameMechanics.cpp:1833 game/ui/GameplayPartyOverlayRenderer.cpp:12305
 msgid "Afraid"
 msgstr "Vystrašený"
 
@@ -113760,62 +113767,62 @@ msgid "This character"
 msgstr "Tato postava"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:2703
+#: game/gameplay/GameplayActionController.cpp:2705
 msgid "The weapon backfires"
 msgstr "Zbraň vybuchla"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:2840
+#: game/gameplay/GameplayActionController.cpp:2842
 msgid "{member} holds"
 msgstr "{member} vyčkává"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3058
+#: game/gameplay/GameplayActionController.cpp:3060
 msgid "Nothing set to keep up (Battle Orders)"
 msgstr "Nic není nastaveno k udržování (Bojové rozkazy)"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3060
+#: game/gameplay/GameplayActionController.cpp:3062
 msgid "Upkeep: not enough spell points for {spell}"
 msgstr "Udržování: nedostatek many na {spell}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3061
+#: game/gameplay/GameplayActionController.cpp:3063
 msgid "Upkeep: no {potion} left"
 msgstr "Udržování: {potion} už nezbývá"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3062
+#: game/gameplay/GameplayActionController.cpp:3064
 msgid "Upkeep: nobody is ready"
 msgstr "Udržování: nikdo není připraven"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3063
+#: game/gameplay/GameplayActionController.cpp:3065
 msgid "Upkeep: nothing to cast"
 msgstr "Udržování: není co seslat"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3078
+#: game/gameplay/GameplayActionController.cpp:3080
 msgid "You can't do that yet"
 msgstr "To zatím nemůžete udělat"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3111
+#: game/gameplay/GameplayActionController.cpp:3113
 msgid "Only the host can gather the loot of a co-op world"
 msgstr "Kořist v kooperativním světě může sebrat jen hostitel"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3130
+#: game/gameplay/GameplayActionController.cpp:3132
 msgid "Clear the map first: {slain} of {needed} slain"
 msgstr "Nejdřív vyčistěte mapu: zabito {slain} z {needed}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3135
+#: game/gameplay/GameplayActionController.cpp:3137
 msgid "Nothing left to loot"
 msgstr "Už není co sebrat"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3149
+#: game/gameplay/GameplayActionController.cpp:3151
 msgid "{count} monsters"
 msgid_plural "{count} monsters"
 msgstr[0] "{count} nestvůra"
@@ -113823,7 +113830,7 @@ msgstr[1] "{count} nestvůry"
 msgstr[2] "{count} nestvůr"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3150
+#: game/gameplay/GameplayActionController.cpp:3152
 msgid "{count} crafting items"
 msgid_plural "{count} crafting items"
 msgstr[0] "{count} surovina"
@@ -113831,17 +113838,17 @@ msgstr[1] "{count} suroviny"
 msgstr[2] "{count} surovin"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3152
+#: game/gameplay/GameplayActionController.cpp:3154
 msgid "Teleported {monsters}"
 msgstr "Teleportováno: {monsters}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3153
+#: game/gameplay/GameplayActionController.cpp:3155
 msgid "Teleported {items}"
 msgstr "Teleportováno: {items}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3154
+#: game/gameplay/GameplayActionController.cpp:3156
 msgid "Teleported {monsters} and {items}"
 msgstr "Teleportováno: {monsters} a {items}"
 
@@ -113934,7 +113941,7 @@ msgid "{name} evades damage"
 msgstr "{name} se vyhýbá zranění"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayCombatController.cpp:393 game/gameplay/GameplaySpellService.cpp:1042
+#: game/gameplay/GameplayCombatController.cpp:393 game/gameplay/GameplaySpellService.cpp:1048
 msgid "a spell"
 msgstr "kouzlo"
 
@@ -115465,12 +115472,12 @@ msgid "Spell canceled"
 msgstr "Kouzlo zrušeno"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:1137
+#: game/gameplay/GameplaySpellService.cpp:1143
 msgid "Select item for {spell}"
 msgstr "Vyber předmět pro kouzlo {spell}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:1176
+#: game/gameplay/GameplaySpellService.cpp:1182
 msgid "Set or recall beacon"
 msgstr "Umístit nebo vyvolat maják"
 
@@ -115480,52 +115487,52 @@ msgid "Unknown quick spell"
 msgstr "Neznámé rychlé kouzlo"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:1263
+#: game/gameplay/GameplaySpellService.cpp:1269
 msgid "Cast {spell}"
 msgstr "Seslat {spell}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:855
-msgid "Select actor for {spell}"
-msgstr "Vyber bytost pro kouzlo {spell}"
-
-# machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:857
-msgid "Select character for {spell}"
-msgstr "Vyber postavu pro kouzlo {spell}"
-
-# machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:859
-msgid "Select ground point for {spell}"
-msgstr "Vyber místo na zemi pro kouzlo {spell}"
-
-# machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:785 game/gameplay/GameplaySpellService.cpp:86
+#: game/gameplay/GameplaySpellService.cpp:791 game/gameplay/GameplaySpellService.cpp:86
 msgid "Finish current action"
 msgstr "Dokonči současnou akci"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:860
+#: game/gameplay/GameplaySpellService.cpp:861
+msgid "Select actor for {spell}"
+msgstr "Vyber bytost pro kouzlo {spell}"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplaySpellService.cpp:863
+msgid "Select character for {spell}"
+msgstr "Vyber postavu pro kouzlo {spell}"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplaySpellService.cpp:865
+msgid "Select ground point for {spell}"
+msgstr "Vyber místo na zemi pro kouzlo {spell}"
+
+# machine translation (Claude), review
+#: game/gameplay/GameplaySpellService.cpp:866
 msgid "Select target for {spell}"
 msgstr "Vyber cíl pro kouzlo {spell}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:869
+#: game/gameplay/GameplaySpellService.cpp:875
 msgid "  Drag target  Spell button cast  Pause cancel"
 msgstr "  Táhni na cíl  Tlačítko kouzla sešle  Pauza zruší"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:873
+#: game/gameplay/GameplaySpellService.cpp:879
 msgid "  Tap portrait  Pause cancel"
 msgstr "  Klepni na portrét  Pauza zruší"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:877 game/gameplay/GameplaySpellService.cpp:882 game/gameplay/GameplaySpellService.cpp:886
+#: game/gameplay/GameplaySpellService.cpp:883 game/gameplay/GameplaySpellService.cpp:888 game/gameplay/GameplaySpellService.cpp:892
 msgid "  Tap target  Pause cancel"
 msgstr "  Klepni na cíl  Pauza zruší"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplaySpellService.cpp:889
+#: game/gameplay/GameplaySpellService.cpp:895
 msgid "  LMB cast  Esc cancel"
 msgstr "  LTM sešle  Esc zruší"
 
@@ -118686,7 +118693,7 @@ msgstr "Kopí"
 #: assets_dev/engine/data_tables/english/Global.txt:279 assets_dev/engine/data_tables/items.txt:59 assets_dev/engine/data_tables/items.txt:60
 #: assets_dev/engine/data_tables/items.txt:61 assets_dev/engine/data_tables/items.txt:62 assets_dev/engine/data_tables/items.txt:63
 #: assets_dev/engine/ui/gameplay/settings_game.yml:932 assets_dev/engine/ui/menu/settings_catalog.yml:987 game/rules/LootFilter.cpp:58
-#: game/rules/SoloTalents.cpp:603 game/ui/screens/NewGameScreen.cpp:2598
+#: game/rules/SoloTalents.cpp:603 game/ui/screens/NewGameScreen.cpp:2600
 msgid "Bow"
 msgstr "Luk"
 
@@ -118714,12 +118721,12 @@ msgstr "Vrhací"
 
 # imported from CZfix (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:284 game/rules/LootFilter.cpp:59 game/ui/GameplayAlchemyBenchRenderer.cpp:518
-#: game/ui/screens/NewGameScreen.cpp:404
+#: game/ui/screens/NewGameScreen.cpp:405
 msgid "Chain"
 msgstr "Kroužková zbroj"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:283 game/rules/LootFilter.cpp:59 game/ui/screens/NewGameScreen.cpp:399
+#: assets_dev/engine/data_tables/english/Global.txt:283 game/rules/LootFilter.cpp:59 game/ui/screens/NewGameScreen.cpp:400
 msgid "Leather"
 msgstr "Kožená zbroj"
 
@@ -118735,7 +118742,7 @@ msgstr "Plátová zbroj"
 #: assets_dev/engine/data_tables/items.txt:319 assets_dev/engine/data_tables/items.txt:419 assets_dev/engine/data_tables/potion_effects.yml:80
 #: assets_dev/engine/data_tables/spells.txt:19 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:34 game/rules/LootFilter.cpp:59
 #: game/rules/maw/MawClassSpells.cpp:44 game/ui/GameplayBuffHud.cpp:22 game/ui/GameplayBuffHud.h:157
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12325 game/ui/GameplayPartyOverlayRenderer.cpp:12857 game/ui/GameplayPartyOverlayRenderer.cpp:2768
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12321 game/ui/GameplayPartyOverlayRenderer.cpp:12853 game/ui/GameplayPartyOverlayRenderer.cpp:2768
 msgid "Shield"
 msgstr "Štít"
 
@@ -119556,7 +119563,7 @@ msgstr "Ohnivá aura"
 #: assets_dev/engine/data_tables/items.txt:231 assets_dev/engine/data_tables/items.txt:307 assets_dev/engine/data_tables/items.txt:407
 #: assets_dev/engine/data_tables/potion_effects.yml:64 assets_dev/engine/data_tables/spells.txt:6 assets_dev/engine/rulesets/maw/tables/english/potion.txt:30
 #: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:30 game/rules/maw/MawClassSpells.cpp:39 game/ui/GameplayBuffHud.cpp:22
-#: game/ui/GameplayBuffHud.h:159 game/ui/GameplayPartyOverlayRenderer.cpp:12323 game/ui/GameplayPartyOverlayRenderer.cpp:2763
+#: game/ui/GameplayBuffHud.h:159 game/ui/GameplayPartyOverlayRenderer.cpp:12319 game/ui/GameplayPartyOverlayRenderer.cpp:2763
 msgid "Haste"
 msgstr "Zrychlení"
 
@@ -121283,7 +121290,7 @@ msgstr "Luk vypnut"
 
 # imported from CZfix (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:206 assets_dev/engine/ui/gameplay/character.yml:914 assets_dev/engine/ui/gameplay/quick_reference.yml:156
-#: game/rules/maw/MawSkillRules.cpp:2093 game/ui/GameplayBattleOrders.cpp:470 game/ui/GameplayBattleOrders.cpp:654
+#: game/rules/maw/MawSkillRules.cpp:2093 game/ui/GameplayBattleOrders.cpp:470 game/ui/GameplayBattleOrders.cpp:655
 msgid "Shoot"
 msgstr "Střelba"
 
@@ -122208,7 +122215,7 @@ msgstr "celá družina, umísti kliknutím nebo přetažením"
 #: assets_dev/engine/ui/gameplay/alchemy_bench.yml:388 assets_dev/engine/ui/gameplay/alchemy_bench.yml:509 assets_dev/engine/ui/gameplay/alchemy_bench.yml:756
 #: game/ui/GameplayAlchemyBenchRenderer.cpp:665 game/ui/GameplayCombatLogPanel.cpp:848 game/ui/GameplayCraftingBenchRenderer.cpp:166
 #: game/ui/GameplayCraftingBenchRenderer.cpp:534 game/ui/GameplayJournalProgress.cpp:56 game/ui/GameplaySoloBarSelector.cpp:97
-#: game/ui/HouseShopLedger.cpp:76 game/ui/screens/LoadGameScreen.cpp:2412 game/ui/screens/LoadGameScreen.cpp:2469
+#: game/ui/HouseShopLedger.cpp:76 game/ui/screens/LoadGameScreen.cpp:2420 game/ui/screens/LoadGameScreen.cpp:2477
 #: game/ui/screens/NewGameScreenPartySheet.cpp:1586
 msgid "All"
 msgstr "Vše"
@@ -122306,12 +122313,12 @@ msgid "??? ({count} undiscovered)"
 msgstr "??? (neobjeveno: {count})"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:673 game/ui/GameplayBattleOrders.cpp:1025
+#: assets_dev/engine/data_tables/english/Global.txt:673 game/ui/GameplayBattleOrders.cpp:1026
 msgid "Add"
 msgstr "Přidat"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1025
+#: game/ui/GameplayBattleOrders.cpp:1026
 msgid "Start from"
 msgstr "Začít od"
 
@@ -122372,53 +122379,53 @@ msgid "Outdoors"
 msgstr "Venku"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1329 game/ui/GameplayQuickItems.cpp:1750
+#: game/ui/GameplayBattleOrders.cpp:1330 game/ui/GameplayQuickItems.cpp:1750
 msgid "At most {count} upkeep entries"
 msgstr "Nejvýše {count} položek udržování"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1330
+#: game/ui/GameplayBattleOrders.cpp:1331
 msgid "At most {count} orders"
 msgstr "Nejvýše {count} rozkazů"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1349
+#: game/ui/GameplayBattleOrders.cpp:1350
 msgid "Already in the upkeep list"
 msgstr "Už je v seznamu udržování"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1662 game/ui/GameplayQuickItems.cpp:1076
+#: game/ui/GameplayBattleOrders.cpp:1663 game/ui/GameplayQuickItems.cpp:1076
 msgid "no SP"
 msgstr "bez many"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1685
+#: game/ui/GameplayBattleOrders.cpp:1686
 msgid "top to bottom; the first order whose conditions all hold is used"
 msgstr "shora dolů; použije se první rozkaz, jehož podmínky všechny platí"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1687
+#: game/ui/GameplayBattleOrders.cpp:1688
 msgid "the Upkeep key (not set) casts or drinks the first that is due"
 msgstr ""
 "klávesa Udržování (nenastavena) sešle nebo vypije první, co je na řadě"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1688
+#: game/ui/GameplayBattleOrders.cpp:1689
 msgid "{key} casts or drinks the first that is due; hold it to go on"
 msgstr "{key} sešle nebo vypije první, co je na řadě; držením pokračuje"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1727
+#: game/ui/GameplayBattleOrders.cpp:1728
 msgid "{points} {bar}"
 msgstr "{bar} {points}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1735 game/ui/GameplayJournalAuras.cpp:265
+#: game/ui/GameplayBattleOrders.cpp:1736 game/ui/GameplayJournalAuras.cpp:265
 msgid "{points} SP"
 msgstr "{points} many"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1750
+#: game/ui/GameplayBattleOrders.cpp:1751
 msgid "{count} drink"
 msgid_plural "{count} drinks"
 msgstr[0] "{count} dávka"
@@ -122426,302 +122433,302 @@ msgstr[1] "{count} dávky"
 msgstr[2] "{count} dávek"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1810
+#: game/ui/GameplayBattleOrders.cpp:1811
 msgid "+ Add a spell or a potion to keep up: click it on the right"
 msgstr "+ Přidat kouzlo nebo lektvar k udržování: klikněte na něj vpravo"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1838 game/ui/GameplayBattleOrders.cpp:3489
+#: game/ui/GameplayBattleOrders.cpp:1839 game/ui/GameplayBattleOrders.cpp:3490
 msgid "Otherwise: hold"
 msgstr "Jinak: vyčkat"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1838 game/ui/GameplayBattleOrders.cpp:3490
+#: game/ui/GameplayBattleOrders.cpp:1839 game/ui/GameplayBattleOrders.cpp:3491
 msgid "Otherwise: the weapon"
 msgstr "Jinak: zbraň"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1842
+#: game/ui/GameplayBattleOrders.cpp:1843
 msgid "the press goes to the next ready member"
 msgstr "stisk přejde na dalšího připraveného člena"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1843
+#: game/ui/GameplayBattleOrders.cpp:1844
 msgid "a blow in reach, the ranged weapon beyond"
 msgstr "na dosah úder, dál střelná zbraň"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1849 game/ui/GameplayBattleOrders.cpp:3418
+#: game/ui/GameplayBattleOrders.cpp:1850 game/ui/GameplayBattleOrders.cpp:3419
 msgid "Hold"
 msgstr "Vyčkat"
 
 # imported from the Czech MM9 (CD Projekt, 2002)
-#: game/ui/GameplayBattleOrders.cpp:1849 game/ui/GameplayBattleOrders.cpp:3418
+#: game/ui/GameplayBattleOrders.cpp:1850 game/ui/GameplayBattleOrders.cpp:3419
 msgid "Weapon"
 msgstr "Zbraň"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1858
+#: game/ui/GameplayBattleOrders.cpp:1859
 msgid "Choose the spell for the quick key on the right"
 msgstr "Vyberte kouzlo pro rychlou klávesu vpravo"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1860
+#: game/ui/GameplayBattleOrders.cpp:1861
 msgid "+ Add an order: click a spell, weapon or talent on the right"
 msgstr "+ Přidat rozkaz: klikněte vpravo na kouzlo, zbraň nebo talent"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1861
+#: game/ui/GameplayBattleOrders.cpp:1862
 msgid "+ Add an order: click a spell or weapon on the right"
 msgstr "+ Přidat rozkaz: klikněte vpravo na kouzlo nebo zbraň"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1915
+#: game/ui/GameplayBattleOrders.cpp:1916
 msgid "No upkeep"
 msgstr "Žádné udržování"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1916
+#: game/ui/GameplayBattleOrders.cpp:1917
 msgid "No orders"
 msgstr "Žádné rozkazy"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/quick_reference.yml:234 game/ui/GameplayBattleOrders.cpp:1916
+#: assets_dev/engine/ui/gameplay/quick_reference.yml:234 game/ui/GameplayBattleOrders.cpp:1917
 msgid "Orders"
 msgstr "Rozkazy"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1920
+#: game/ui/GameplayBattleOrders.cpp:1921
 msgid "Select a spell or potion to set when it is used."
 msgstr "Vyberte kouzlo nebo lektvar a nastavte, kdy se použije."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1921
+#: game/ui/GameplayBattleOrders.cpp:1922
 msgid "Select an order to set when it is used."
 msgstr "Vyberte rozkaz a nastavte, kdy se použije."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1923
+#: game/ui/GameplayBattleOrders.cpp:1924
 msgid ""
 "The buffs, heals, cures and potions {member} keeps up. The Upkeep key casts or drinks the first that is due, at its usual cost. Add spells and potions on the right, or the member's buffs, healing or carried potions below."
 msgstr ""
 "Posílení, léčení, uzdravení a lektvary, které {member} udržuje. Klávesa Udržování sešle nebo vypije první, co je na řadě, za obvyklou cenu. Přidejte kouzla a lektvary vpravo, nebo níže posílení, léčení či nesené lektvary postavy."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1927
+#: game/ui/GameplayBattleOrders.cpp:1928
 msgid ""
 "{member} attacks with the weapon: a blow in reach, the ranged weapon beyond. Add a spell to cast it first, or start from a plan below."
 msgstr ""
 "{member} útočí zbraní: na dosah úder, dál střelná zbraň. Přidejte kouzlo, které se sešle dřív, nebo začněte některým plánem níže."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1948
+#: game/ui/GameplayBattleOrders.cpp:1949
 msgid "Drunk when it is due; auto-brew keeps the stock."
 msgstr "Vypije se, když je na řadě; automatické vaření drží zásobu."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1949
+#: game/ui/GameplayBattleOrders.cpp:1950
 msgid "Cast when it is due and every ticked condition holds."
 msgstr "Sešle se, když je na řadě a platí všechny zaškrtnuté podmínky."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1950
+#: game/ui/GameplayBattleOrders.cpp:1951
 msgid "Used when every ticked condition holds; none ticked: always."
 msgstr ""
 "Použije se, když platí všechny zaškrtnuté podmínky; bez zaškrtnutí vždy."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1970 game/ui/GameplayJournalAuras.cpp:866
+#: game/ui/GameplayBattleOrders.cpp:1971 game/ui/GameplayJournalAuras.cpp:866
 msgid "Place"
 msgstr "Místo"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1983 game/ui/GameplayBattleOrders.cpp:2030
+#: game/ui/GameplayBattleOrders.cpp:1984 game/ui/GameplayBattleOrders.cpp:2031
 msgid "Renew when less is left than"
 msgstr "Obnovit, když zbývá méně než"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1984 game/ui/GameplayBattleOrders.cpp:2032 game/ui/GameplayQuickItems.cpp:794
+#: game/ui/GameplayBattleOrders.cpp:1985 game/ui/GameplayBattleOrders.cpp:2033 game/ui/GameplayQuickItems.cpp:794
 msgid "{minutes} min"
 msgstr "{minutes} min"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1992
+#: game/ui/GameplayBattleOrders.cpp:1993
 msgid "Keep in stock"
 msgstr "Držet v zásobě"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1993
+#: game/ui/GameplayBattleOrders.cpp:1994
 msgid "{drinks} drinks ({carried} carried)"
 msgstr "Dávek: {drinks} (u sebe: {carried})"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1995
+#: game/ui/GameplayBattleOrders.cpp:1996
 msgid "{carried} carried"
 msgstr "U sebe: {carried}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2002
+#: game/ui/GameplayBattleOrders.cpp:2003
 msgid "Brew at power at least"
 msgstr "Vařit se silou alespoň"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2003
+#: game/ui/GameplayBattleOrders.cpp:2004
 msgid "the strongest"
 msgstr "nejsilnější"
 
 # imported from CZfix (MMMerge localization)
-#: game/ui/GameplayBattleOrders.cpp:2009
+#: game/ui/GameplayBattleOrders.cpp:2010
 msgid "Drink"
 msgstr "Napij se"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2011
+#: game/ui/GameplayBattleOrders.cpp:2012
 msgid "Strongest"
 msgstr "Nejsilnější"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2011
+#: game/ui/GameplayBattleOrders.cpp:2012
 msgid "Weakest"
 msgstr "Nejslabší"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2031
+#: game/ui/GameplayBattleOrders.cpp:2032
 msgid "buffs only"
 msgstr "jen posílení"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2048
+#: game/ui/GameplayBattleOrders.cpp:2049
 msgid "the weapon's reach"
 msgstr "dosah zbraně"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2049
+#: game/ui/GameplayBattleOrders.cpp:2050
 msgid "in melee reach"
 msgstr "na dosah úderu"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2051
+#: game/ui/GameplayBattleOrders.cpp:2052
 msgid "beyond melee reach"
 msgstr "mimo dosah úderu"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2053
+#: game/ui/GameplayBattleOrders.cpp:2054
 msgid "{minimum} units or more"
 msgstr "{minimum} jednotek a více"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2054
+#: game/ui/GameplayBattleOrders.cpp:2055
 msgid "{minimum}-{maximum} units"
 msgstr "{minimum}-{maximum} jednotek"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2056
+#: game/ui/GameplayBattleOrders.cpp:2057
 msgid "Target distance"
 msgstr "Vzdálenost cíle"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2065
+#: game/ui/GameplayBattleOrders.cpp:2066
 msgid "Beyond melee reach"
 msgstr "Mimo dosah úderu"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2065
+#: game/ui/GameplayBattleOrders.cpp:2066
 msgid "In melee reach"
 msgstr "Na dosah úderu"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2082
+#: game/ui/GameplayBattleOrders.cpp:2083
 msgid "melee"
 msgstr "dosah"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2087 game/ui/screens/ModsScreen.cpp:1222
+#: game/ui/GameplayBattleOrders.cpp:2088 game/ui/screens/ModsScreen.cpp:1222
 msgid "any"
 msgstr "neomezeně"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2106
+#: game/ui/GameplayBattleOrders.cpp:2107
 msgid "HP is below"
 msgstr "Zdraví je pod"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2108
+#: game/ui/GameplayBattleOrders.cpp:2109
 msgid "any ally"
 msgstr "libovolný spojenec"
 
 # machine translation (Codex), review
-#: game/ui/GameplayBattleOrders.cpp:2108
+#: game/ui/GameplayBattleOrders.cpp:2109
 msgid "any pet"
 msgstr "libovolný tvor"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2109
+#: game/ui/GameplayBattleOrders.cpp:2110
 msgid "own"
 msgstr "vlastní"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2126
+#: game/ui/GameplayBattleOrders.cpp:2127
 msgid "Only when {bar} is at least"
 msgstr "Jen když je {bar} aspoň"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2127 game/ui/GameplayBattleOrders.cpp:2139
+#: game/ui/GameplayBattleOrders.cpp:2128 game/ui/GameplayBattleOrders.cpp:2140
 msgid "spells only"
 msgstr "jen kouzla"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2138
+#: game/ui/GameplayBattleOrders.cpp:2139
 msgid "Keep SP after casting, at least"
 msgstr "Po seslání ponechat manu, alespoň"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2161
+#: game/ui/GameplayBattleOrders.cpp:2162
 msgid "Choose the spell for {key}"
 msgstr "Vyberte kouzlo pro {key}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2162
+#: game/ui/GameplayBattleOrders.cpp:2163
 msgid "Add: {member}'s spells and potions"
 msgstr "Přidat: kouzla a lektvary postavy {member}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2163
+#: game/ui/GameplayBattleOrders.cpp:2164
 msgid "Add: spells, weapons and talents"
 msgstr "Přidat: kouzla, zbraně a talenty"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2164
+#: game/ui/GameplayBattleOrders.cpp:2165
 msgid "Add: {member}'s spells and weapons"
 msgstr "Přidat: kouzla a zbraně postavy {member}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2179
+#: game/ui/GameplayBattleOrders.cpp:2180
 msgid "Search"
 msgstr "Hledat"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2237
+#: game/ui/GameplayBattleOrders.cpp:2238
 msgid "Clear the quick key"
 msgstr "Vymazat rychlou klávesu"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2238
+#: game/ui/GameplayBattleOrders.cpp:2239
 msgid "Melee: a blow in reach"
 msgstr "Boj zblízka: úder na dosah"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2239
+#: game/ui/GameplayBattleOrders.cpp:2240
 msgid "Shoot: the ranged weapon"
 msgstr "Střelba: střelná zbraň"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2245
+#: game/ui/GameplayBattleOrders.cpp:2246
 msgid "{talent}: {effect}"
 msgstr "{talent}: {effect}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2257
+#: game/ui/GameplayBattleOrders.cpp:2258
 msgid "{count} drink carried"
 msgid_plural "{count} drinks carried"
 msgstr[0] "{count} dávka u sebe"
@@ -122729,195 +122736,195 @@ msgstr[1] "{count} dávky u sebe"
 msgstr[2] "{count} dávek u sebe"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2259
+#: game/ui/GameplayBattleOrders.cpp:2260
 msgid "none carried, auto-brew can brew it"
 msgstr "nic u sebe, automatické vaření jej může uvařit"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2279
+#: game/ui/GameplayBattleOrders.cpp:2280
 msgid "QUICK KEYS"
 msgstr "RYCHLÉ KLÁVESY"
 
 # imported from CZfix (MMMerge localization)
-#: game/ui/GameplayBattleOrders.cpp:2316
+#: game/ui/GameplayBattleOrders.cpp:2317
 msgid "empty"
 msgstr "nic"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2332
+#: game/ui/GameplayBattleOrders.cpp:2333
 msgid "Upkeep key cleared"
 msgstr "Klávesa Udržování vymazána"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2344
+#: game/ui/GameplayBattleOrders.cpp:2345
 msgid "{key} is taken by {action}. Choose another key."
 msgstr "{key} už používá {action}. Zvolte jinou klávesu."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2353
+#: game/ui/GameplayBattleOrders.cpp:2354
 msgid "Upkeep key: {key}"
 msgstr "Klávesa Udržování: {key}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2361
+#: game/ui/GameplayBattleOrders.cpp:2362
 msgid "UPKEEP KEY"
 msgstr "KLÁVESA UDRŽOVÁNÍ"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2385
+#: game/ui/GameplayBattleOrders.cpp:2386
 msgid "Press the key to use. Escape keeps the old one."
 msgstr "Stiskněte klávesu, kterou chcete použít. Escape ponechá starou."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2386
+#: game/ui/GameplayBattleOrders.cpp:2387
 msgid "Click the box, then press a key. A right click clears it."
 msgstr "Klikněte do pole a stiskněte klávesu. Pravé kliknutí ji vymaže."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2392
+#: game/ui/GameplayBattleOrders.cpp:2393
 msgid ""
 "One key for the whole party: each ready member uses what is due on their list."
 msgstr ""
 "Jedna klávesa pro celou družinu: každý připravený člen použije, co je na jeho seznamu na řadě."
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2409
+#: game/ui/GameplayBattleOrders.cpp:2410
 msgid "Auto-brew potions"
 msgstr "Automaticky vařit lektvary"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2411
+#: game/ui/GameplayBattleOrders.cpp:2412
 msgid "brews the stock first"
 msgstr "nejprve uvaří zásobu"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2438
+#: game/ui/GameplayBattleOrders.cpp:2439
 #| msgid "Attack and the quick keys, per member"
 msgid "Attack, upkeep and the quick keys, per member"
 msgstr "Útok, udržování a rychlé klávesy pro každého člena"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2540
+#: game/ui/GameplayBattleOrders.cpp:2541
 msgid "Quick spell cleared"
 msgstr "Rychlé kouzlo zrušeno"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2541
+#: game/ui/GameplayBattleOrders.cpp:2542
 msgid "Quick spell {slot} cleared"
 msgstr "Rychlé kouzlo {slot} vymazáno"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2550
+#: game/ui/GameplayBattleOrders.cpp:2551
 msgid "Quick spell set to {spell}"
 msgstr "Rychlé kouzlo nastaveno na {spell}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2551
+#: game/ui/GameplayBattleOrders.cpp:2552
 msgid "Quick spell {slot} set to {spell}"
 msgstr "Rychlé kouzlo {slot} nastaveno na {spell}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2571
+#: game/ui/GameplayBattleOrders.cpp:2572
 msgid "Attack spell cleared"
 msgstr "Útočné kouzlo zrušeno"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2578
+#: game/ui/GameplayBattleOrders.cpp:2579
 msgid "Attack spell set to {spell}"
 msgstr "Útočné kouzlo nastaveno na {spell}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2946
+#: game/ui/GameplayBattleOrders.cpp:2947
 msgid "Nothing to add"
 msgstr "Není co přidat"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2979
+#: game/ui/GameplayBattleOrders.cpp:2980
 msgid "Copied {member}'s upkeep"
 msgstr "Zkopírováno udržování postavy {member}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2980
+#: game/ui/GameplayBattleOrders.cpp:2981
 msgid "Copied {member}'s orders"
 msgstr "Zkopírovány rozkazy postavy {member}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3055
+#: game/ui/GameplayBattleOrders.cpp:3056
 msgid "The Upkeep key brews the stocked potions first"
 msgstr "Klávesa Udržování nejprve uvaří zásobní lektvary"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3056
+#: game/ui/GameplayBattleOrders.cpp:3057
 msgid "The Upkeep key brews no potions"
 msgstr "Klávesa Udržování nevaří žádné lektvary"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3219
+#: game/ui/GameplayBattleOrders.cpp:3220
 msgid "assign for {member}"
 msgstr "přiřadit postavě {member}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3247
+#: game/ui/GameplayBattleOrders.cpp:3248
 msgid "Clear {key}"
 msgstr "Vymazat {key}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3248
+#: game/ui/GameplayBattleOrders.cpp:3249
 msgid "Set as Quick Cast"
 msgstr "Nastavit jako Rychlé kouzlo"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3249
+#: game/ui/GameplayBattleOrders.cpp:3250
 msgid "Put on {key}"
 msgstr "Přiřadit na {key}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3254
+#: game/ui/GameplayBattleOrders.cpp:3255
 msgid "Add to {member}'s attack orders"
 msgstr "Přidat do útočných rozkazů postavy {member}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3258
+#: game/ui/GameplayBattleOrders.cpp:3259
 msgid "Add to {member}'s upkeep"
 msgstr "Přidat do udržování postavy {member}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3263
+#: game/ui/GameplayBattleOrders.cpp:3264
 msgid "Take off the action bar ({key})"
 msgstr "Odebrat z akční lišty ({key})"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3264
+#: game/ui/GameplayBattleOrders.cpp:3265
 msgid "Put on the action bar"
 msgstr "Dát na akční lištu"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3268
+#: game/ui/GameplayBattleOrders.cpp:3269
 msgid "Open Battle Orders"
 msgstr "Otevřít bojové rozkazy"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3351 game/ui/GameplayQuickItems.cpp:1895
+#: game/ui/GameplayBattleOrders.cpp:3352 game/ui/GameplayQuickItems.cpp:1895
 msgid "The action bar is full"
 msgstr "Akční lišta je plná"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3486 game/ui/GameplayStatisticsScreen.cpp:1256
+#: game/ui/GameplayBattleOrders.cpp:3487 game/ui/GameplayStatisticsScreen.cpp:1256
 msgid "and {count} more"
 msgstr "a další ({count})"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3515
+#: game/ui/GameplayBattleOrders.cpp:3516
 msgid "{member}: on Attack"
 msgstr "{member}: při útoku"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:3564
+#: game/ui/GameplayBattleOrders.cpp:3565
 msgid "No quick keys set"
 msgstr "Žádné rychlé klávesy"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:468 game/ui/GameplayBattleOrders.cpp:653 game/ui/GameplayStatisticsScreen.cpp:909
+#: game/ui/GameplayBattleOrders.cpp:468 game/ui/GameplayBattleOrders.cpp:654 game/ui/GameplayStatisticsScreen.cpp:909
 #: game/ui/GameplayStatisticsScreen.cpp:978
 msgid "Melee"
 msgstr "Boj zblízka"
@@ -122988,7 +122995,7 @@ msgid "keeps {drinks} drinks"
 msgstr "drží dávek: {drinks}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:550 game/ui/GameplayBattleOrders.cpp:617
+#: game/ui/GameplayBattleOrders.cpp:550 game/ui/GameplayBattleOrders.cpp:618
 msgid "when someone needs it"
 msgstr "když to někdo potřebuje"
 
@@ -123053,12 +123060,12 @@ msgid "outdoors"
 msgstr "venku"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:622
+#: game/ui/GameplayBattleOrders.cpp:623
 msgid "when the party lacks it"
 msgstr "když to družině chybí"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:626
+#: game/ui/GameplayBattleOrders.cpp:627
 msgid "always"
 msgstr "vždy"
 
@@ -123083,7 +123090,7 @@ msgstr "Regenerace (lektvar)"
 #: assets_dev/engine/data_tables/items.txt:1782 assets_dev/engine/data_tables/items.txt:1850 assets_dev/engine/data_tables/items.txt:1958
 #: assets_dev/engine/data_tables/items.txt:233 assets_dev/engine/data_tables/items.txt:348 assets_dev/engine/data_tables/items.txt:448
 #: assets_dev/engine/data_tables/potion_effects.yml:72 assets_dev/engine/data_tables/spells.txt:51 assets_dev/engine/rulesets/maw/tables/english/potion.txt:32
-#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:32 game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12329
+#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:32 game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12325
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2778
 msgid "Bless"
 msgstr "Požehnání"
@@ -123092,7 +123099,7 @@ msgstr "Požehnání"
 #: assets_dev/engine/data_tables/english/Global.txt:224 assets_dev/engine/data_tables/english/spells.txt:53 assets_dev/engine/data_tables/items.txt:1151
 #: assets_dev/engine/data_tables/items.txt:1251 assets_dev/engine/data_tables/items.txt:1851 assets_dev/engine/data_tables/items.txt:1959
 #: assets_dev/engine/data_tables/items.txt:1960 assets_dev/engine/data_tables/items.txt:349 assets_dev/engine/data_tables/items.txt:449
-#: assets_dev/engine/data_tables/spells.txt:52 game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12331
+#: assets_dev/engine/data_tables/spells.txt:52 game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12327
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2783
 msgid "Fate"
 msgstr "Osud"
@@ -123110,7 +123117,7 @@ msgstr "Ochrana"
 #: assets_dev/engine/data_tables/english/Global.txt:231 assets_dev/engine/data_tables/english/spells.txt:81 assets_dev/engine/data_tables/items.txt:1177
 #: assets_dev/engine/data_tables/items.txt:1277 assets_dev/engine/data_tables/items.txt:1877 assets_dev/engine/data_tables/items.txt:1991
 #: assets_dev/engine/data_tables/items.txt:375 assets_dev/engine/data_tables/items.txt:475 assets_dev/engine/data_tables/spells.txt:80
-#: game/ui/GameplayBuffHud.cpp:19 game/ui/GameplayPartyOverlayRenderer.cpp:12321 game/ui/GameplayPartyOverlayRenderer.cpp:2758
+#: game/ui/GameplayBuffHud.cpp:19 game/ui/GameplayPartyOverlayRenderer.cpp:12317 game/ui/GameplayPartyOverlayRenderer.cpp:2758
 msgid "Hammerhands"
 msgstr "Kladivové pěsti"
 
@@ -123118,7 +123125,7 @@ msgstr "Kladivové pěsti"
 #: assets_dev/engine/data_tables/english/Global.txt:232 assets_dev/engine/data_tables/english/spells.txt:105 assets_dev/engine/data_tables/items.txt:1199
 #: assets_dev/engine/data_tables/items.txt:1299 assets_dev/engine/data_tables/items.txt:1899 assets_dev/engine/data_tables/items.txt:2017
 #: assets_dev/engine/data_tables/items.txt:397 assets_dev/engine/data_tables/items.txt:497 assets_dev/engine/data_tables/spells.txt:104
-#: game/ui/GameplayBuffHud.cpp:20 game/ui/GameplayPartyOverlayRenderer.cpp:12319 game/ui/GameplayPartyOverlayRenderer.cpp:2753
+#: game/ui/GameplayBuffHud.cpp:20 game/ui/GameplayPartyOverlayRenderer.cpp:12315 game/ui/GameplayPartyOverlayRenderer.cpp:2753
 msgid "Pain Reflection"
 msgstr "Odrážení bolesti"
 
@@ -123148,14 +123155,14 @@ msgstr "Upíří zbraň"
 #: assets_dev/engine/data_tables/items.txt:232 assets_dev/engine/data_tables/items.txt:353 assets_dev/engine/data_tables/items.txt:453
 #: assets_dev/engine/data_tables/potion_effects.yml:68 assets_dev/engine/data_tables/spells.txt:56 assets_dev/engine/rulesets/maw/tables/english/potion.txt:31
 #: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:31 game/ui/GameplayBuffHud.cpp:22 game/ui/GameplayBuffHud.h:158
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12333 game/ui/GameplayPartyOverlayRenderer.cpp:2788
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12329 game/ui/GameplayPartyOverlayRenderer.cpp:2788
 msgid "Heroism"
 msgstr "Hrdinství"
 
 # imported from CZfix (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:445 assets_dev/engine/data_tables/english/potion.txt:36 assets_dev/engine/data_tables/english/potnotes.txt:36
 #: assets_dev/engine/data_tables/items.txt:237 assets_dev/engine/data_tables/potion_effects.yml:87 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:36
-#: game/ui/GameplayBuffHud.cpp:23 game/ui/GameplayBuffHud.h:139 game/ui/GameplayPartyOverlayRenderer.cpp:12327
+#: game/ui/GameplayBuffHud.cpp:23 game/ui/GameplayBuffHud.h:139 game/ui/GameplayPartyOverlayRenderer.cpp:12323
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2773
 msgid "Stoneskin"
 msgstr "Kamenná kůže"
@@ -123567,8 +123574,8 @@ msgstr "Použít x{count}"
 #: assets_dev/engine/ui/gameplay/dialogue.yml:322 assets_dev/engine/ui/gameplay/load_game.yml:443 assets_dev/engine/ui/gameplay/mm9_formation.yml:190
 #: assets_dev/engine/ui/gameplay/save_game.yml:463 game/ui/GameplayCraftingBenchRenderer.cpp:520 game/ui/GameplayDialogueRenderer.cpp:900
 #: game/ui/GameplayDialogueRenderer.cpp:929 game/ui/GameplayFormationBuilder.cpp:454 game/ui/screens/CoopMenuScreen.cpp:461
-#: game/ui/screens/CoopMenuScreen.cpp:478 game/ui/screens/LoadGameScreen.cpp:2138 game/ui/screens/LoadGameScreen.cpp:2302
-#: game/ui/screens/LoadGameScreen.cpp:2318 game/ui/screens/LoadGameScreen.cpp:2363 game/ui/screens/LoadGameScreen.cpp:703
+#: game/ui/screens/CoopMenuScreen.cpp:478 game/ui/screens/LoadGameScreen.cpp:2146 game/ui/screens/LoadGameScreen.cpp:2310
+#: game/ui/screens/LoadGameScreen.cpp:2326 game/ui/screens/LoadGameScreen.cpp:2371 game/ui/screens/LoadGameScreen.cpp:703
 #: game/ui/screens/LoadGameScreen.cpp:768 game/ui/screens/LoadGameScreen.cpp:860 game/ui/screens/LoadGameScreen.cpp:914
 #: game/ui/screens/MainMenuScreen.cpp:1235 game/ui/screens/MainMenuScreen.cpp:1314 game/ui/screens/MainMenuScreen.cpp:1330
 #: game/ui/screens/MainMenuScreen.cpp:1350 game/ui/screens/MainMenuScreen.cpp:1492 game/ui/screens/MainMenuScreen.cpp:2125
@@ -124330,7 +124337,7 @@ msgid "New loot: what you leave here is trash"
 msgstr "Nová kořist: co tu necháte, je veteš"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:2984 game/ui/GameplayPartyOverlayRenderer.cpp:11780
+#: game/ui/GameplayHudOverlaySupport.cpp:2984 game/ui/GameplayPartyOverlayRenderer.cpp:11776
 msgid "Rotation"
 msgstr "Rotace"
 
@@ -124359,7 +124366,7 @@ msgstr[1] "{value} sekundy"
 msgstr[2] "{value} sekund"
 
 # machine translation (Claude), review
-#: game/ui/GameplayHudOverlaySupport.cpp:359 game/ui/GameplayPartyOverlayRenderer.cpp:11974
+#: game/ui/GameplayHudOverlaySupport.cpp:359 game/ui/GameplayPartyOverlayRenderer.cpp:11970
 msgid "Level: {value}"
 msgstr "Úroveň: {value}"
 
@@ -125019,7 +125026,7 @@ msgstr[1] "{count} smrti"
 msgstr[2] "{count} smrtí"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/ruleset_rules.yml:128 game/ui/GameplayJournalProgress.cpp:742 game/ui/screens/NewGameScreen.cpp:2326
+#: assets_dev/engine/ui/gameplay/ruleset_rules.yml:128 game/ui/GameplayJournalProgress.cpp:742 game/ui/screens/NewGameScreen.cpp:2328
 msgid "Player's guide"
 msgstr "Průvodce hráče"
 
@@ -125056,7 +125063,7 @@ msgstr "Kontinent"
 #: assets_dev/engine/data_tables/english/Global.txt:134 assets_dev/engine/ui/gameplay/character.yml:1222 assets_dev/engine/ui/gameplay/character.yml:1301
 #: assets_dev/engine/ui/gameplay/character.yml:1315 assets_dev/engine/ui/gameplay/character.yml:1341 assets_dev/engine/ui/gameplay/character.yml:1385
 #: assets_dev/engine/ui/gameplay/character.yml:802 assets_dev/engine/ui/gameplay/quick_reference.yml:65 game/ui/GameplayJournalProgress.cpp:805
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12865 game/ui/screens/NewGameScreen.cpp:2405
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12861 game/ui/screens/NewGameScreen.cpp:2407
 msgid "Level"
 msgstr "Úroveň"
 
@@ -125503,22 +125510,22 @@ msgid "Search items (ring might luck|speed)"
 msgstr "Hledat předměty (prsten síla štěstí|rychlost)"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11150
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11146
 msgid "Death Count: {count}"
 msgstr "Počet smrtí: {count}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11154
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11150
 msgid "the {class}"
 msgstr "{class}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11159
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11155
 msgid "Skill Points: {points}"
 msgstr "Doved. body: {points}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11179
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11175
 msgid ""
 "HP {health}/{maximumHealth}\n"
 "{bar} {amount}/{maximum}"
@@ -125527,7 +125534,7 @@ msgstr ""
 "{bar} {amount}/{maximum}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11184
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11180
 msgid ""
 "HP {health}/{maximumHealth}\n"
 "SP {spellPoints}/{maximumSpellPoints}"
@@ -125536,82 +125543,82 @@ msgstr ""
 "Mana {spellPoints}/{maximumSpellPoints}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11606
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11602
 msgid "Select item target  LMB cast  Esc cancel"
 msgstr "Vyber cílový předmět  LTM sešle  Esc zruší"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11918
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11914
 msgid "Name: {name}"
 msgstr "Jméno: {name}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11924
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11920
 msgid "Class: {class}"
 msgstr "Povolání: {class}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11931
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11927
 msgid "HP: {value}"
 msgstr "Zdraví: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11937
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11933
 msgid "AC: {value}"
 msgstr "TZ: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11943
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11939
 msgid "Attack: {value}"
 msgstr "Útok: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11949
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11945
 msgid "Shoot: {value}"
 msgstr "Střelba: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11955
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11951
 msgid "Skills: {value}"
 msgstr "Dovednosti: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11961
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11957
 msgid "Cond: {value}"
 msgstr "Stav: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11967
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11963
 msgid "QSpell: {value}"
 msgstr "RychKouzlo: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11982
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11978
 msgid "{bar}: {value}"
 msgstr "{bar}: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11984
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11980
 msgid "SP: {value}"
 msgstr "Mana: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11990 game/ui/GameplayPartyOverlayRenderer.cpp:11996
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11986 game/ui/GameplayPartyOverlayRenderer.cpp:11992
 msgid "Dmg: {value}"
 msgstr "Zásah: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12002
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11998
 msgid "Points: {value}"
 msgstr "Body: {value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12051
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12047
 msgid "Hit points: {hp} / {max}"
 msgstr "Zdraví: {hp} / {max}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12053
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12049
 msgid ""
 "{text}\n"
 "Hit points: {hp} / {max}"
@@ -125625,12 +125632,12 @@ msgid "Potion Notes"
 msgstr "Poznámky o lektvarech"
 
 # machine translation (Codex), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12155
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12151
 msgid "Monster damage reduced by {percent} %."
 msgstr "Zranění od nestvůr sníženo o {percent} %."
 
 # machine translation (Codex), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12157
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12153
 msgid "Regenerates {hp} HP every 10 s."
 msgstr "Každých 10 s obnoví {hp} životů."
 
@@ -125666,9 +125673,14 @@ msgid "Arcomage"
 msgstr "Arcomage"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12293
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12289
 msgid "{effect} {duration}"
 msgstr "{effect} {duration}"
+
+# machine translation (Claude), review
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12299
+msgid "Stunned"
+msgstr "Omráčený"
 
 # imported from CZfix (MMMerge localization)
 #: assets_dev/engine/data_tables/items.txt:751 assets_dev/engine/data_tables/items.txt:752 assets_dev/engine/ui/gameplay/journal.yml:206
@@ -125676,37 +125688,32 @@ msgstr "{effect} {duration}"
 msgid "Notes"
 msgstr "Poznámky"
 
-# machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12303
-msgid "Stunned"
-msgstr "Omráčený"
-
 # imported from CZfix (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:40 assets_dev/engine/data_tables/items.txt:1139 assets_dev/engine/data_tables/items.txt:1239
 #: assets_dev/engine/data_tables/items.txt:1839 assets_dev/engine/data_tables/items.txt:1945 assets_dev/engine/data_tables/items.txt:337
-#: assets_dev/engine/data_tables/items.txt:437 assets_dev/engine/data_tables/spells.txt:39 game/ui/GameplayPartyOverlayRenderer.cpp:12307
+#: assets_dev/engine/data_tables/items.txt:437 assets_dev/engine/data_tables/spells.txt:39 game/ui/GameplayPartyOverlayRenderer.cpp:12303
 msgid "Slow"
 msgstr "Zpomalení"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:595 game/ui/GameplayPartyOverlayRenderer.cpp:12311
+#: assets_dev/engine/data_tables/english/Global.txt:595 game/ui/GameplayPartyOverlayRenderer.cpp:12307
 msgid "Shrunk"
 msgstr "Zmenšený"
 
 # imported from CZfix (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:106 assets_dev/engine/data_tables/items.txt:1200 assets_dev/engine/data_tables/items.txt:1300
 #: assets_dev/engine/data_tables/items.txt:1900 assets_dev/engine/data_tables/items.txt:2018 assets_dev/engine/data_tables/items.txt:398
-#: assets_dev/engine/data_tables/items.txt:498 assets_dev/engine/data_tables/spells.txt:105 game/ui/GameplayPartyOverlayRenderer.cpp:12313
+#: assets_dev/engine/data_tables/items.txt:498 assets_dev/engine/data_tables/spells.txt:105 game/ui/GameplayPartyOverlayRenderer.cpp:12309
 msgid "Dark Grasp"
 msgstr "Temné sevření"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12338
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12334
 msgid "Casting {spell}"
 msgstr "Sesílá {spell}"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:594 game/ui/GameplayPartyOverlayRenderer.cpp:12345
+#: assets_dev/engine/data_tables/english/Global.txt:594 game/ui/GameplayPartyOverlayRenderer.cpp:12341
 msgid "Charmed"
 msgstr "Okouzlený"
 
@@ -125714,32 +125721,32 @@ msgstr "Okouzlený"
 #: assets_dev/engine/data_tables/english/Global.txt:611 assets_dev/engine/data_tables/english/spells.txt:69 assets_dev/engine/data_tables/items.txt:1166
 #: assets_dev/engine/data_tables/items.txt:1266 assets_dev/engine/data_tables/items.txt:1866 assets_dev/engine/data_tables/items.txt:1978
 #: assets_dev/engine/data_tables/items.txt:364 assets_dev/engine/data_tables/items.txt:464 assets_dev/engine/data_tables/spells.txt:68
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12348
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12344
 msgid "Berserk"
 msgstr "Zběsilý"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:610 game/ui/GameplayPartyOverlayRenderer.cpp:12351
+#: assets_dev/engine/data_tables/english/Global.txt:610 game/ui/GameplayPartyOverlayRenderer.cpp:12347
 msgid "Enslaved"
 msgstr "Zotročený"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12354
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12350
 msgid "Controlled"
 msgstr "Ovládnutý"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12357
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12353
 msgid "Reanimated"
 msgstr "Oživený"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12404
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12400
 msgid "{source} ({count})"
 msgstr "{source} ({count})"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12409
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12405
 msgid "Warded by {sources}"
 msgstr "Chráněno: {sources}"
 
@@ -125763,7 +125770,7 @@ msgstr "{spell} {mastery}{level}"
 #: assets_dev/engine/data_tables/english/Global.txt:613 assets_dev/engine/data_tables/english/spells.txt:94 assets_dev/engine/data_tables/items.txt:1189
 #: assets_dev/engine/data_tables/items.txt:1289 assets_dev/engine/data_tables/items.txt:1889 assets_dev/engine/data_tables/items.txt:2005
 #: assets_dev/engine/data_tables/items.txt:387 assets_dev/engine/data_tables/items.txt:487 assets_dev/engine/data_tables/spells.txt:93
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12315 game/ui/GameplayPartyOverlayRenderer.cpp:2743
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12311 game/ui/GameplayPartyOverlayRenderer.cpp:2743
 msgid "Day of Protection"
 msgstr "Den ochrany"
 
@@ -125771,7 +125778,7 @@ msgstr "Den ochrany"
 #: assets_dev/engine/data_tables/english/Global.txt:612 assets_dev/engine/data_tables/english/spells.txt:95 assets_dev/engine/data_tables/items.txt:1190
 #: assets_dev/engine/data_tables/items.txt:1290 assets_dev/engine/data_tables/items.txt:1890 assets_dev/engine/data_tables/items.txt:2006
 #: assets_dev/engine/data_tables/items.txt:388 assets_dev/engine/data_tables/items.txt:488 assets_dev/engine/data_tables/spells.txt:94
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12317 game/ui/GameplayPartyOverlayRenderer.cpp:2748
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12313 game/ui/GameplayPartyOverlayRenderer.cpp:2748
 msgid "Hour of Power"
 msgstr "Hodina moci"
 
@@ -128740,7 +128747,7 @@ msgstr "Pozice {number}"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_game.yml:542 assets_dev/engine/ui/gameplay/settings_gameplay.yml:455 assets_dev/engine/ui/menu/settings_catalog.yml:36
-#: assets_dev/engine/ui/menu/settings_catalog.yml:922 game/ui/screens/LoadGameScreen.cpp:1316 game/ui/screens/NewGameScreen.cpp:2401
+#: assets_dev/engine/ui/menu/settings_catalog.yml:922 game/ui/screens/LoadGameScreen.cpp:1316 game/ui/screens/NewGameScreen.cpp:2403
 msgid "Difficulty"
 msgstr "Obtížnost"
 
@@ -128857,22 +128864,22 @@ msgid "Older saves"
 msgstr "Starší uložení"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2018
+#: game/ui/screens/LoadGameScreen.cpp:2026
 msgid "Mods this save needs"
 msgstr "Mody, které pozice vyžaduje"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2026
+#: game/ui/screens/LoadGameScreen.cpp:2034
 msgid "Open Mods"
 msgstr "Otevřít Mody"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2041
+#: game/ui/screens/LoadGameScreen.cpp:2049
 msgid "Restore mods"
 msgstr "Obnovit mody"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2090
+#: game/ui/screens/LoadGameScreen.cpp:2098
 msgid "and {count} more mod"
 msgid_plural "and {count} more mods"
 msgstr[0] "a ještě {count} mod"
@@ -128880,150 +128887,150 @@ msgstr[1] "a ještě {count} mody"
 msgstr[2] "a ještě {count} modů"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2099
+#: game/ui/screens/LoadGameScreen.cpp:2107
 msgid "Restore mods puts back the versions this save was made with."
 msgstr ""
 "Tlačítko Obnovit mody vrátí verze, se kterými byla tato pozice uložena."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2101
+#: game/ui/screens/LoadGameScreen.cpp:2109
 msgid "Install or turn on these mods in Mods, then restart."
 msgstr "Nainstalujte nebo zapněte tyto mody v nabídce Mody a restartujte."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2102
+#: game/ui/screens/LoadGameScreen.cpp:2110
 msgid "Install or turn on these mods in the main menu's Mods, then restart."
 msgstr ""
 "Nainstalujte nebo zapněte tyto mody v položce Mody v hlavní nabídce a restartujte."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2137 game/ui/screens/LoadGameScreen.cpp:2322
+#: game/ui/screens/LoadGameScreen.cpp:2145 game/ui/screens/LoadGameScreen.cpp:2330
 msgid "Restore the mods this save needs?"
 msgstr "Obnovit mody, které tato pozice vyžaduje?"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2138
+#: game/ui/screens/LoadGameScreen.cpp:2146
 msgid "Checking which versions the mods folder keeps..."
 msgstr "Zjišťuji, které verze složka mods uchovává..."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2172 game/ui/screens/LoadGameScreen.cpp:2219 game/ui/screens/LoadGameScreen.cpp:2253
+#: game/ui/screens/LoadGameScreen.cpp:2180 game/ui/screens/LoadGameScreen.cpp:2227 game/ui/screens/LoadGameScreen.cpp:2261
 msgid "The mods could not be restored"
 msgstr "Mody se nepodařilo obnovit"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2173 game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:728
+#: game/ui/screens/LoadGameScreen.cpp:2181 game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:728
 #: game/ui/screens/ModsScreen.cpp:2641 game/ui/screens/ModsScreen.cpp:2668 game/ui/screens/ModsScreen.cpp:2691
-#: game/ui/screens/NewGameScreen.cpp:1922
+#: game/ui/screens/NewGameScreen.cpp:1924
 msgid "The game's log file, openyamm.log, says why."
 msgstr "Příčinu uvádí soubor záznamu hry openyamm.log."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2199
+#: game/ui/screens/LoadGameScreen.cpp:2207
 msgid "Downloading {mod} {version}: {done} of {total} MB"
 msgstr "Stahuji {mod} {version}: {done} z {total} MB"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2220
+#: game/ui/screens/LoadGameScreen.cpp:2228
 msgid ""
 "Not every mod could be put back as it was. The game puts the mods folder right when it starts again: restart before you play."
 msgstr ""
 "Ne všechny mody se podařilo vrátit do původního stavu. Hra dá složku mods do pořádku při příštím spuštění: před hraním ji restartujte."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2222 game/ui/screens/LoadGameScreen.cpp:2241 game/ui/screens/LoadGameScreen.cpp:2272
+#: game/ui/screens/LoadGameScreen.cpp:2230 game/ui/screens/LoadGameScreen.cpp:2249 game/ui/screens/LoadGameScreen.cpp:2280
 #: game/ui/screens/MainMenuScreen.cpp:1034 game/ui/screens/MainMenuScreen.cpp:965
 msgid "Later"
 msgstr "Později"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/mods.yml:514 game/ui/screens/LoadGameScreen.cpp:2222 game/ui/screens/LoadGameScreen.cpp:2241
-#: game/ui/screens/LoadGameScreen.cpp:2272 game/ui/screens/ModsScreen.cpp:1452
+#: assets_dev/engine/ui/menu/mods.yml:514 game/ui/screens/LoadGameScreen.cpp:2230 game/ui/screens/LoadGameScreen.cpp:2249
+#: game/ui/screens/LoadGameScreen.cpp:2280 game/ui/screens/ModsScreen.cpp:1452
 msgid "Restart now"
 msgstr "Restartovat teď"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2234
+#: game/ui/screens/LoadGameScreen.cpp:2242
 msgid "The mods that were on stay on."
 msgstr "Mody, které byly zapnuté, zůstávají zapnuté."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2234
+#: game/ui/screens/LoadGameScreen.cpp:2242
 msgid "The restore was cancelled"
 msgstr "Obnovení bylo zrušeno"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2239 game/ui/screens/LoadGameScreen.cpp:2270
+#: game/ui/screens/LoadGameScreen.cpp:2247 game/ui/screens/LoadGameScreen.cpp:2278
 msgid "The mods this save needs are in place"
 msgstr "Mody, které tato pozice vyžaduje, jsou připraveny"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2240 game/ui/screens/LoadGameScreen.cpp:2271
+#: game/ui/screens/LoadGameScreen.cpp:2248 game/ui/screens/LoadGameScreen.cpp:2279
 msgid "They load at the next start. Restart now to load the save."
 msgstr ""
 "Načtou se při příštím spuštění. Chcete-li pozici načíst, restartujte teď."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2254
+#: game/ui/screens/LoadGameScreen.cpp:2262
 msgid ""
 "The mods that were on stay on. The game's log file, openyamm.log, says why."
 msgstr ""
 "Mody, které byly zapnuté, zůstávají zapnuté. Příčinu uvádí soubor záznamu hry openyamm.log."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2300
+#: game/ui/screens/LoadGameScreen.cpp:2308
 msgid ""
 "The versions on now are kept, so the saves made with them can be restored the same way. The game restarts to load the save."
 msgstr ""
 "Nyní zapnuté verze se uchovají, takže pozice uložené s nimi lze obnovit stejným způsobem. Hra se pro načtení pozice restartuje."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2302 game/ui/screens/MainMenuScreen.cpp:1235
+#: game/ui/screens/LoadGameScreen.cpp:2310 game/ui/screens/MainMenuScreen.cpp:1235
 msgid "Restore"
 msgstr "Obnovit"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2310
+#: game/ui/screens/LoadGameScreen.cpp:2318
 msgid ""
 "This game cannot download mods. Install the missing versions by hand, then try again."
 msgstr ""
 "Tato hra neumí stahovat mody. Chybějící verze nainstalujte ručně a zkuste to znovu."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2315
+#: game/ui/screens/LoadGameScreen.cpp:2323
 msgid ""
 "The missing versions are downloaded from the mod registry, checked against its signed list and against the save."
 msgstr ""
 "Chybějící verze se stáhnou z registru modů a ověří podle jeho podepsaného seznamu a podle pozice."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2318
+#: game/ui/screens/LoadGameScreen.cpp:2326
 msgid "Download and restore"
 msgstr "Stáhnout a obnovit"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2362
+#: game/ui/screens/LoadGameScreen.cpp:2370
 msgid "Putting the versions this save was made with in place..."
 msgstr "Vracím verze, se kterými byla pozice uložena..."
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2362
+#: game/ui/screens/LoadGameScreen.cpp:2370
 msgid "Restoring mods"
 msgstr "Obnovování modů"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2412
+#: game/ui/screens/LoadGameScreen.cpp:2420
 msgid "This playthrough"
 msgstr "Tento průchod"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:152 assets_dev/engine/ui/gameplay/quick_reference.yml:52 game/ui/screens/LoadGameScreen.cpp:2491
+#: assets_dev/engine/data_tables/english/Global.txt:152 assets_dev/engine/ui/gameplay/quick_reference.yml:52 game/ui/screens/LoadGameScreen.cpp:2499
 #: game/ui/screens/ModsScreen.cpp:1959
 msgid "Name"
 msgstr "Jméno"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2497 game/ui/screens/ModsScreen.cpp:1958 game/ui/screens/ModsScreen.cpp:2383
+#: game/ui/screens/LoadGameScreen.cpp:2505 game/ui/screens/ModsScreen.cpp:1958 game/ui/screens/ModsScreen.cpp:2383
 msgid "Newest"
 msgstr "Nejnovější"
 
@@ -129178,7 +129185,7 @@ msgstr "o {levels}+ úrovní níže"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_game.yml:978 assets_dev/engine/ui/menu/settings_catalog.yml:993 game/ui/screens/MainMenuLootFilter.cpp:157
-#: game/ui/screens/NewGameScreen.cpp:2606
+#: game/ui/screens/NewGameScreen.cpp:2608
 msgid "Loot filter"
 msgstr "Filtr kořisti"
 
@@ -129557,7 +129564,7 @@ msgstr ""
 "Změny se projeví při první návštěvě mapy nebo při jejím opětovném osídlení. Stávající skupiny si ponechají své nestvůry i odměny."
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1452 game/ui/screens/NewGameScreen.cpp:2269
+#: game/ui/screens/MainMenuScreen.cpp:1452 game/ui/screens/NewGameScreen.cpp:2271
 msgid "Monster difficulty"
 msgstr "Obtížnost nestvůr"
 
@@ -129569,7 +129576,7 @@ msgstr ""
 "Zdraví {hp}% · Zranění {damage}% · Rychlost {speed}% · Magie {spell}% · Vylepšení kořisti {loot}%"
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1458 game/ui/screens/NewGameScreen.cpp:2277
+#: game/ui/screens/MainMenuScreen.cpp:1458 game/ui/screens/NewGameScreen.cpp:2279
 msgid "Monster density"
 msgstr "Hustota nestvůr"
 
@@ -129580,35 +129587,35 @@ msgid ""
 msgstr "Střetnutí {encounters}% · Umístěné skupiny {placed}%, pokud je místo"
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1463 game/ui/screens/NewGameScreen.cpp:2283
+#: game/ui/screens/MainMenuScreen.cpp:1463 game/ui/screens/NewGameScreen.cpp:2285
 msgid "Bosses"
 msgstr "Bossové"
 
 # machine translation (Claude), review
-#: game/ui/screens/MainMenuScreen.cpp:1465 game/ui/screens/NewGameScreen.cpp:2285
+#: game/ui/screens/MainMenuScreen.cpp:1465 game/ui/screens/NewGameScreen.cpp:2287
 msgid "Give some enemies Doomfall boss powers. Elite bosses have several."
 msgstr ""
 "Někteří nepřátelé získají schopnosti bossů z Doomfallu. Elitní bossové jich mají několik."
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1466 game/ui/screens/NewGameScreen.cpp:2286
+#: game/ui/screens/MainMenuScreen.cpp:1466 game/ui/screens/NewGameScreen.cpp:2288
 msgid "Adjust the number of bosses. Off keeps MAW's own boss rules."
 msgstr ""
 "Upravte počet bossů. Vypnutím zachováte vlastní pravidla MAW pro bossy."
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1468 game/ui/screens/NewGameScreen.cpp:2291
+#: game/ui/screens/MainMenuScreen.cpp:1468 game/ui/screens/NewGameScreen.cpp:2293
 msgid "Scale XP and gold with density"
 msgstr "Přizpůsobit zkušenosti a zlato hustotě"
 
 # machine translation (Claude), review
 #: game/ui/screens/MainMenuScreen.cpp:1474 game/ui/screens/MainMenuScreen.cpp:1673 game/ui/screens/ModsScreen.cpp:903
-#: game/ui/screens/NewGameScreen.cpp:2147 game/ui/screens/NewGameScreen.cpp:2297
+#: game/ui/screens/NewGameScreen.cpp:2149 game/ui/screens/NewGameScreen.cpp:2299
 msgid "On"
 msgstr "Zapnuto"
 
 # machine translation (Codex), review
-#: game/ui/screens/MainMenuScreen.cpp:1476 game/ui/screens/NewGameScreen.cpp:2299
+#: game/ui/screens/MainMenuScreen.cpp:1476 game/ui/screens/NewGameScreen.cpp:2301
 msgid "With these settings, kills grant {xp}% XP and {gold}% gold."
 msgstr ""
 "Při tomto nastavení získáte za zabíjení {xp}% zkušeností a {gold}% zlata."
@@ -130693,37 +130700,37 @@ msgid "Refused: {problem}"
 msgstr "Odmítnut: {problem}"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1382
+#: game/ui/screens/NewGameScreen.cpp:1383
 msgid "Only {count} additional skills can be selected."
 msgstr "Dalších dovedností lze vybrat nejvýše: {count}."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1557
+#: game/ui/screens/NewGameScreen.cpp:1558
 msgid "{mastery}: {skills}"
 msgstr "{mastery}: {skills}"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1566
+#: game/ui/screens/NewGameScreen.cpp:1567
 msgid "* after a promotion"
 msgstr "* po povýšení"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1807
+#: game/ui/screens/NewGameScreen.cpp:1809
 msgid "Character name cannot be empty."
 msgstr "Jméno postavy nesmí být prázdné."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1920
+#: game/ui/screens/NewGameScreen.cpp:1922
 msgid "The {ruleset} ruleset could not be loaded"
 msgstr "Sadu pravidel {ruleset} se nepodařilo načíst"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1963
+#: game/ui/screens/NewGameScreen.cpp:1965
 msgid "Choose a continent to create your party."
 msgstr "Vyber kontinent a vytvoř družinu."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1978
+#: game/ui/screens/NewGameScreen.cpp:1980
 msgid "{difficulty} difficulty · {progression} progression"
 msgstr "Obtížnost {difficulty} · postup {progression}"
 
@@ -130731,19 +130738,19 @@ msgstr "Obtížnost {difficulty} · postup {progression}"
 #: assets_dev/engine/ui/gameplay/settings_game.yml:455 assets_dev/engine/ui/gameplay/settings_game.yml:489 assets_dev/engine/ui/menu/settings_catalog.yml:915
 #: assets_dev/engine/ui/menu/settings_catalog.yml:916 assets_dev/engine/ui/menu/settings_catalog.yml:921 assets_dev/engine/ui/menu/settings_catalog.yml:934
 #: assets_dev/engine/ui/menu/settings_catalog.yml:943 assets_dev/engine/ui/menu/settings_catalog.yml:955 assets_dev/engine/ui/menu/settings_catalog.yml:961
-#: game/ui/screens/NewGameScreen.cpp:2074
+#: game/ui/screens/NewGameScreen.cpp:2076
 msgid "Ruleset"
 msgstr "Sada pravidel"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2167
+#: game/ui/screens/NewGameScreen.cpp:2169
 msgid ""
 "Explore the original campaigns of Enroth, Antagarich and Jadame. Towns and dungeons keep the encounters of your chosen ruleset."
 msgstr ""
 "Prozkoumejte původní kampaně v Enrothu, Antagarichu a Jadame. Ve městech a podzemích vás čekají střetnutí podle zvolených pravidel."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2170
+#: game/ui/screens/NewGameScreen.cpp:2172
 msgid ""
 "The Cult of Baa offers a cure for the plague in exchange for obedience. In MM6, MM7 and MM8, its soldiers occupy towns and corrupted creatures roam the countryside.\n"
 "\n"
@@ -130754,7 +130761,7 @@ msgstr ""
 "Porazte posádky a potlačte všechna ohniska nákazy. Někteří nakažení po smrti znovu povstanou."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2175
+#: game/ui/screens/NewGameScreen.cpp:2177
 msgid ""
 "Play Enroth as the Kreegans. A party of Brutes, Stalkers, Tenders and Invokers wakes at Ashfall before the Hive and answers to the Queen's hive mind.\n"
 "\n"
@@ -130765,14 +130772,14 @@ msgstr ""
 "Rozdrťte opevněná lidská města a vezměte jejich klíče. Pouze Enroth."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2236
+#: game/ui/screens/NewGameScreen.cpp:2238
 msgid ""
 "Both scenarios keep the main quests, teachers, shops and travel routes. Other worlds are unchanged."
 msgstr ""
 "V obou scénářích zůstávají hlavní úkoly, učitelé, obchody i dopravní spoje. Ostatní světy se nemění."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2271
+#: game/ui/screens/NewGameScreen.cpp:2273
 msgid ""
 "Health {hp}% · Damage {damage}%\n"
 "Speed {speed}% · Spell skill {spell}%\n"
@@ -130783,7 +130790,7 @@ msgstr ""
 "Zk. za zabití +{xp}% · Šance na vylepšení kořisti {loot}%"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2278
+#: game/ui/screens/NewGameScreen.cpp:2280
 msgid ""
 "Group size where space permits\n"
 "Encounters {encounters}% · Placed groups {placed}%"
@@ -130792,210 +130799,210 @@ msgstr ""
 "Střetnutí {encounters}% · Umístěné skupiny {placed}%"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2281
+#: game/ui/screens/NewGameScreen.cpp:2283
 msgid "High monster density can lower FPS."
 msgstr "Vysoká hustota nestvůr může snížit FPS."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2315
+#: game/ui/screens/NewGameScreen.cpp:2317
 msgid "Adventure scenario"
 msgstr "Scénář dobrodružství"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2316
+#: game/ui/screens/NewGameScreen.cpp:2318
 msgid "Doomfall"
 msgstr "Doomfall"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2317
+#: game/ui/screens/NewGameScreen.cpp:2319
 msgid "{ruleset} Rules"
 msgstr "Pravidla {ruleset}"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2339
+#: game/ui/screens/NewGameScreen.cpp:2341
 msgid "Change future encounters in Settings under Gameplay."
 msgstr "Budoucí střetnutí upravíte v nastavení v části Hratelnost."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2340
+#: game/ui/screens/NewGameScreen.cpp:2342
 msgid "Chosen once for the whole adventure."
 msgstr "Volí se jednou pro celé dobrodružství."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2342
+#: game/ui/screens/NewGameScreen.cpp:2344
 msgid ""
 "{challenge} sets the difficulty for the whole adventure; preferences can change."
 msgstr ""
 "{challenge} určuje obtížnost pro celé dobrodružství; předvolby lze měnit."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2345
+#: game/ui/screens/NewGameScreen.cpp:2347
 msgid ""
 "{difficulty} cannot be lowered later; progression and preferences can change."
 msgstr "{difficulty} později nelze snížit; postup a předvolby lze měnit."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2347
+#: game/ui/screens/NewGameScreen.cpp:2349
 msgid "Difficulty, progression and preferences can change during play."
 msgstr "Obtížnost, postup a předvolby lze během hry měnit."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2371
+#: game/ui/screens/NewGameScreen.cpp:2373
 msgid "Use This Scenario"
 msgstr "Použít tento scénář"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2403
+#: game/ui/screens/NewGameScreen.cpp:2405
 msgid "Fixed by {challenge}"
 msgstr "Určeno výzvou {challenge}"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2444
+#: game/ui/screens/NewGameScreen.cpp:2446
 msgid "default"
 msgstr "výchozí"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2445
+#: game/ui/screens/NewGameScreen.cpp:2447
 msgid "locks"
 msgstr "zamyká"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2486
+#: game/ui/screens/NewGameScreen.cpp:2488
 msgid "Credits: {credits}"
 msgstr "Autoři: {credits}"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:595 assets_dev/engine/ui/menu/settings_catalog.yml:935 game/ui/screens/NewGameScreen.cpp:2502
+#: assets_dev/engine/ui/gameplay/settings_game.yml:595 assets_dev/engine/ui/menu/settings_catalog.yml:935 game/ui/screens/NewGameScreen.cpp:2504
 msgid "Progression"
 msgstr "Postup"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2503
+#: game/ui/screens/NewGameScreen.cpp:2505
 msgid "Set by {challenge}"
 msgstr "Určeno výzvou {challenge}"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2529
+#: game/ui/screens/NewGameScreen.cpp:2531
 msgctxt "rules section"
 msgid "Challenge"
 msgstr "Výzva"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2530
+#: game/ui/screens/NewGameScreen.cpp:2532
 msgid "Chosen once · fixed for the adventure"
 msgstr "Volí se jednou · platí pro celé dobrodružství"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2531
+#: game/ui/screens/NewGameScreen.cpp:2533
 msgid "Coming in a later update"
 msgstr "Přijde v pozdější aktualizaci"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:648 assets_dev/engine/ui/menu/settings_catalog.yml:944 game/ui/screens/NewGameScreen.cpp:2534
+#: assets_dev/engine/ui/gameplay/settings_game.yml:648 assets_dev/engine/ui/menu/settings_catalog.yml:944 game/ui/screens/NewGameScreen.cpp:2536
 msgid "Challenge mode"
 msgstr "Režim výzvy"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2544
+#: game/ui/screens/NewGameScreen.cpp:2546
 msgid "Challenge Mode"
 msgstr "Režim výzvy"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2544
+#: game/ui/screens/NewGameScreen.cpp:2546
 msgid "Fixed for the whole adventure."
 msgstr "Platí pro celé dobrodružství."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2585
+#: game/ui/screens/NewGameScreen.cpp:2587
 msgid "Change any time"
 msgstr "Lze kdykoli změnit"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_game.yml:472 assets_dev/engine/ui/menu/settings_catalog.yml:1007 assets_dev/engine/ui/menu/settings_catalog.yml:968
 #: assets_dev/engine/ui/menu/settings_catalog.yml:974 assets_dev/engine/ui/menu/settings_catalog.yml:980 assets_dev/engine/ui/menu/settings_catalog.yml:986
-#: assets_dev/engine/ui/menu/settings_catalog.yml:992 game/ui/screens/NewGameScreen.cpp:2585
+#: assets_dev/engine/ui/menu/settings_catalog.yml:992 game/ui/screens/NewGameScreen.cpp:2587
 msgid "Preferences"
 msgstr "Volby"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:794 assets_dev/engine/ui/menu/settings_catalog.yml:969 game/ui/screens/NewGameScreen.cpp:2586
+#: assets_dev/engine/ui/gameplay/settings_game.yml:794 assets_dev/engine/ui/menu/settings_catalog.yml:969 game/ui/screens/NewGameScreen.cpp:2588
 msgid "Homing projectiles"
 msgstr "Samonaváděné střely"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:811 assets_dev/engine/ui/menu/settings_catalog.yml:971 game/ui/screens/NewGameScreen.cpp:2587
+#: assets_dev/engine/ui/gameplay/settings_game.yml:811 assets_dev/engine/ui/menu/settings_catalog.yml:971 game/ui/screens/NewGameScreen.cpp:2589
 msgid "Your missiles follow their target."
 msgstr "Vaše střely sledují svůj cíl."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:840 assets_dev/engine/ui/menu/settings_catalog.yml:975 game/ui/screens/NewGameScreen.cpp:2590
+#: assets_dev/engine/ui/gameplay/settings_game.yml:840 assets_dev/engine/ui/menu/settings_catalog.yml:975 game/ui/screens/NewGameScreen.cpp:2592
 msgid "Friendly fire"
 msgstr "Přátelská palba"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:857 assets_dev/engine/ui/menu/settings_catalog.yml:977 game/ui/screens/NewGameScreen.cpp:2591
+#: assets_dev/engine/ui/gameplay/settings_game.yml:857 assets_dev/engine/ui/menu/settings_catalog.yml:977 game/ui/screens/NewGameScreen.cpp:2593
 msgid "Your attacks and spells can hurt peaceful townsfolk and guards."
 msgstr "Vaše útoky a kouzla mohou zranit mírumilovné obyvatele a stráže."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:886 assets_dev/engine/ui/menu/settings_catalog.yml:981 game/ui/screens/NewGameScreen.cpp:2594
+#: assets_dev/engine/ui/gameplay/settings_game.yml:886 assets_dev/engine/ui/menu/settings_catalog.yml:981 game/ui/screens/NewGameScreen.cpp:2596
 msgid "Trainer hints"
 msgstr "Tipy na učitele"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:903 assets_dev/engine/ui/menu/settings_catalog.yml:983 game/ui/screens/NewGameScreen.cpp:2595
+#: assets_dev/engine/ui/gameplay/settings_game.yml:903 assets_dev/engine/ui/menu/settings_catalog.yml:983 game/ui/screens/NewGameScreen.cpp:2597
 msgid "Skill popups name the nearest teacher of the next mastery."
 msgstr "Okna dovedností uvedou nejbližšího učitele dalšího stupně."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:949 assets_dev/engine/ui/menu/settings_catalog.yml:989 game/ui/screens/NewGameScreen.cpp:2599
+#: assets_dev/engine/ui/gameplay/settings_game.yml:949 assets_dev/engine/ui/menu/settings_catalog.yml:989 game/ui/screens/NewGameScreen.cpp:2601
 msgid ""
 "Off: bows, crossbows and dragon breath do not shoot. A melee-only challenge."
 msgstr ""
 "Vypnuto: luky, kuše a dračí dech nestřílejí. Výzva jen pro boj zblízka."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2607
+#: game/ui/screens/NewGameScreen.cpp:2609
 msgid ""
 "Drops you would rather not carry turn into gold. The pause menu's Settings show what each preset filters."
 msgstr ""
 "Nálezy, které nechceš nosit, se promění ve zlato. Nastavení v nabídce pauzy ukazuje, co která předvolba filtruje."
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2619
+#: game/ui/screens/NewGameScreen.cpp:2621
 msgid "Loot Filter"
 msgstr "Filtr kořisti"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2620
+#: game/ui/screens/NewGameScreen.cpp:2622
 msgid ""
 "Drops you would rather not carry turn into gold (40 % of their value)."
 msgstr "Nálezy, které nechceš nosit, se promění ve zlato (40 % jejich ceny)."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:1031 assets_dev/engine/ui/menu/settings_catalog.yml:1008 game/ui/screens/NewGameScreen.cpp:2633
+#: assets_dev/engine/ui/gameplay/settings_game.yml:1031 assets_dev/engine/ui/menu/settings_catalog.yml:1008 game/ui/screens/NewGameScreen.cpp:2635
 msgid "Disintegration"
 msgstr "Dezintegrace"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:1048 assets_dev/engine/ui/menu/settings_catalog.yml:1010 game/ui/screens/NewGameScreen.cpp:2634
+#: assets_dev/engine/ui/gameplay/settings_game.yml:1048 assets_dev/engine/ui/menu/settings_catalog.yml:1010 game/ui/screens/NewGameScreen.cpp:2636
 msgid ""
 "A companion slain far past death leaves the party for the Adventurer's Inn."
 msgstr ""
 "Společník zabitý daleko za hranicí smrti opustí družinu a odejde do Krčmy Dobrodruhů."
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2789
+#: game/ui/screens/NewGameScreen.cpp:2791
 msgid "Scenario · {name}"
 msgstr "Scénář · {name}"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2794
+#: game/ui/screens/NewGameScreen.cpp:2796
 msgid "Doomfall · On"
 msgstr "Doomfall · Zapnuto"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:415 game/ui/screens/NewGameScreen.cpp:55
+#: assets_dev/engine/data_tables/english/Global.txt:415 game/ui/screens/NewGameScreen.cpp:56
 msgid ""
 "Create Party cannot be completed unless you have assigned all characters 2 extra skills and have spent all of your bonus points."
 msgstr ""

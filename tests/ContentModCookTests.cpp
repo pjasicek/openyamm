@@ -1,5 +1,6 @@
 #include "engine/AssetFileSystem.h"
 #include "engine/AssetScaleTier.h"
+#include "engine/ImageAssetLoader.h"
 #include "engine/ModFileRules.h"
 #include "engine/render/CookedTexture.h"
 #include "game/content/ContentModCharacters.h"
@@ -19,7 +20,7 @@
 #include <vector>
 
 // A content mod's cooked textures (tools/cook_mod.py; docs/modding/TEXTURES_AND_PROPS.md "Cooking"): the desktop
-// profile in its assets/, the Android profile as the overlay cooked/android/assets/, which only Android reads.
+// profile in its assets/, the Android profile as the overlay cooked/android/assets/, used by Android and iOS.
 namespace
 {
 using namespace OpenYAMM;
@@ -102,6 +103,9 @@ TEST_CASE("content mod cook: Android reads a mod's cooked overlay in place of it
     // An overlay file without its desktop counterpart is never read; a PNG keeps its one form on both.
     writeContentModTestFile(mod / "cooked" / "android" / "assets" / "models" / "textures" / "stray.oytex", android);
     writeContentModTestFile(mod / "assets" / "icons_x2" / "lamp.png", "lamp-icon");
+    writeContentModTestFile(mod / "assets/textures_x4/lant_wall.oytex", desktop);
+    writeContentModTestFile(mod / "cooked/android/assets/textures_x2/lant_wall.oytex",
+        cookedFile(gradient(8, 4), 8, 4, TextureBlockCodec::Astc4x4));
     const AssetScaleProfile profile = createUniformAssetScaleProfile(AssetScaleTier::X1);
     const std::string lamp = AssetFileSystem::privateModPath("lantern", "assets/models/textures/lamp.oytex");
 
@@ -121,6 +125,19 @@ TEST_CASE("content mod cook: Android reads a mod's cooked overlay in place of it
         CHECK(*bytes == asBytes(overlay ? android : desktop));
         const CookedTexture texture = decodeCookedTexture(*bytes);
         CHECK(texture.codec == (overlay ? TextureBlockCodec::Etc2Rgba : TextureBlockCodec::Bc7));
+
+        DirectoryAssetPathCache directories;
+        AssetPathLookupCache paths;
+        const auto wall = findCookedOrImageAssetPath(fs, "Data/bitmaps", "lant_wall", directories, paths);
+        REQUIRE(wall);
+        CHECK(wall->ends_with(overlay ? "textures_x2/lant_wall.oytex" : "textures_x4/lant_wall.oytex"));
+        const auto logical = findSurfaceTextureLogicalSize(fs, "lant_wall", directories, paths);
+        REQUIRE(logical);
+        CHECK((*logical)[0] == 4);
+        CHECK((*logical)[1] == 2);
+        const auto blocks = fs.readBinaryFile(*wall);
+        REQUIRE(blocks);
+        CHECK(decodeCookedTexture(*blocks).codec == (overlay ? TextureBlockCodec::Astc4x4 : TextureBlockCodec::Bc7));
 
         // The folder's own bytes (a save's fingerprint) are the same on both.
         CHECK(fs.readPrivateModFile("lantern", "assets/models/textures/Lamp.oytex") == asBytes(desktop));
@@ -259,6 +276,10 @@ TEST_CASE("content mod cook: a save's fingerprint is the same on Android and des
     writeContentModTestFile(mod / "assets" / "icons_x2" / "hunter01.png", "frame 1");
     writeContentModTestFile(mod / "assets" / "icons_x2" / "hunter02.png", "frame 2");
 
+    writeContentModTestFile(mod / "assets/textures_x4/lant_wall.png", "master");
+    writeContentModTestFile(mod / "assets/textures_x4/lant_wall.oytex", "wall");
+    writeContentModTestFile(mod / "cooked/android/assets/textures_x2/lant_wall.oytex", "mobile wall");
+
     const auto fingerprint = [&](bool overlay)
     {
         InstalledContentOptions options;
@@ -278,6 +299,7 @@ TEST_CASE("content mod cook: a save's fingerprint is the same on Android and des
 
     // `oymap mod zip` leaves out the frames the atlas holds after the first: the same mod.
     std::filesystem::remove(mod / "assets" / "icons_x2" / "hunter02.png");
+    std::filesystem::remove(mod / "assets/textures_x4/lant_wall.png");
     CHECK(fingerprint(false) == desktop);
 
     // The Android overlay is the mod's too: another cook is another mod.

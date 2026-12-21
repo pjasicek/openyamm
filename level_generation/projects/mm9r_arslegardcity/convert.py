@@ -194,7 +194,7 @@ class ArslegardCity(CityHooks):
     def scene(self, build, scene: dict) -> None:
         super().scene(build, scene)
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         # The bank's bars: an untouchable cut-out (the texture's alpha), drawn two-sided.
         bars = sorted(f["index"] for f in blv["faces"] if "thjorbars" in str(f.get("texture_name", "")).lower()

@@ -35,7 +35,7 @@ def rot(yaw):
 
 def bmodels():
     sys.path.insert(0, str(REPO))
-    from util.map_export import parse_odm_file
+    from tools.mm_export.map_export import parse_odm_file
     payload = parse_odm_file(REPO / 'assets_editor_dev/worlds/mm9/maps/anskramkeep.odm')['payload']
     return {b['name']: np.array([[a['x'], a['y'], a['z']] for a in b['vertices']], float) for b in payload['bmodels']}
 

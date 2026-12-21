@@ -15,6 +15,10 @@
      "title": "ids.lock.yml: stable ids and the engine numbers the build assigned them, schema v0"
     },
     {
+     "name": "listing.schema.json",
+     "title": "listing.yml: how a content mod presents itself (docs/plans/MOD_REGISTRY.md, section 1)"
+    },
+    {
      "name": "mod.schema.json",
      "title": "mod.yml: a mod's manifest (docs/map_studio/S6_PLAN.md item M), written by `oymap mod pack`"
     },
@@ -274,7 +278,7 @@
  },
  "03 query: the summary": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "card": {
     "id": "studio01",
     "name": "The Gatehouse Cellars",
@@ -401,7 +405,7 @@
  },
  "04 query an id": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "file": "objects.yml",
    "list": "doors",
    "object": {
@@ -425,7 +429,7 @@
  },
  "06 query it in one file": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "file": "rooms.yml",
    "list": "rooms",
    "object": {
@@ -458,7 +462,7 @@
  },
  "07 query a list": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "file": "objects.yml",
    "list": "doors",
    "items": [
@@ -761,9 +765,11 @@
     "AddFollowerNpc",
     "AddMm9Hireling",
     "AddMonsterLoot",
+    "AddStatUntilRest",
     "AdvanceGameMinutes",
     "AimDecoration",
     "ApplyLichTransformation",
+    "ApplyPartyBuff",
     "ApplyPartyPrimaryStatBuff",
     "ArenaMonster",
     "AskChoiceWithAnswerSteps",
@@ -772,6 +778,7 @@
     "AttachActorItem",
     "Beam",
     "BeamToParty",
+    "CallMapHook",
     "CameraShake",
     "CanClassLearnSkill",
     "CanFitWorkshopMod",
@@ -794,6 +801,7 @@
     "Cmp",
     "ConsumeWorldItem",
     "CountItems",
+    "CreditImplantKills",
     "CurrentGameMinutes",
     "DamageDestructible",
     "DamagePlayer",
@@ -801,6 +809,7 @@
     "DecorationAim",
     "DestroyDestructible",
     "DetachActorItem",
+    "DirectiveState",
     "EnsureChestItem",
     "EnterHouse",
     "FaceActorTo",
@@ -808,9 +817,11 @@
     "FaceExpression",
     "FireMissile",
     "FitWorkshopMod",
+    "FloorHeight",
     "ForPlayer",
     "ForgetPartyMemberSpell",
     "GetActiveEventSpellId",
+    "GetClassDisplayName",
     "GetClassId",
     "GetClassName",
     "GetClassSkillCap",
@@ -818,11 +829,16 @@
     "GetCurrentMapName",
     "GetCurrentPlayerIndex",
     "GetCurrentScreen",
+    "GetDoorState",
     "GetEnemyDetectorState",
     "GetGlobalVar",
     "GetHeldItemId",
     "GetHookContext",
+    "GetMapActorHp",
+    "GetMapActorMonsterId",
     "GetMapActorPosition",
+    "GetMapEnterCause",
+    "GetMapPeasants",
     "GetMapVar",
     "GetNPCTopic",
     "GetPartyMemberCount",
@@ -836,11 +852,14 @@
     "GetRuntimeVariable",
     "GiveItem",
     "GivePartyMemberItem",
+    "HasArcomageWin",
     "HasEverOwnedItem",
     "HasFollowerNpc",
     "HasItemAnywhere",
+    "HasPartyBuff",
     "HasQuestBit",
     "HasSavedLocation",
+    "ImplantKills",
     "IsActorMoving",
     "IsDestructibleDestroyed",
     "IsHouseOpen",
@@ -848,8 +867,11 @@
     "IsMapActorHostile",
     "IsMapActorWithinPartyDistance",
     "IsTotalBountyInRange",
+    "IsTurnBased",
+    "JoinFollowerNpc",
     "Jump",
     "KillMapActor",
+    "LightningFlash",
     "LineOfSight",
     "MoveActorTo",
     "MoveDecoration",
@@ -860,6 +882,7 @@
     "OpenChest",
     "OpenDimensionDoor",
     "OpenMm9Rude",
+    "OpenTownPortal",
     "PartyMemberCanWearArmor",
     "PartyMemberHasEquippedItem",
     "PartyMemberHasItem",
@@ -871,10 +894,12 @@
     "PlaySound",
     "PlaySoundName",
     "PlaySoundOnce",
+    "PlayVoiceLine",
     "PushParty",
     "QuestCompleteFeedback",
     "Question",
     "RandomBetween",
+    "ReadyDirectives",
     "RecoilDecoration",
     "RefundChestArtifacts",
     "RegisterOutdoorModelMechanism",
@@ -883,8 +908,11 @@
     "RemoveItems",
     "RemoveMapNote",
     "RemoveMm9Hireling",
+    "RemovePartyBuff",
     "RemovePartyMemberItem",
+    "ReplaceItem",
     "ReplacePartyInventoryItems",
+    "ReportDirective",
     "ResetSkills",
     "RestAndHealParty",
     "ReturnToMainMenu",
@@ -905,6 +933,7 @@
     "SetFacetBitOutdoors",
     "SetFog",
     "SetGlobalVar",
+    "SetGuardEnemyGroup",
     "SetHeldItem",
     "SetHookBlocked",
     "SetHookDamage",
@@ -917,6 +946,7 @@
     "SetMapNote",
     "SetMapVar",
     "SetMessage",
+    "SetMist",
     "SetMm9ActorCanReceiveDamage",
     "SetMonGroupBit",
     "SetMonsterBit",
@@ -974,15 +1004,18 @@
     "SummonMonstersById",
     "SummonObject",
     "SummonRandomItem",
+    "TakeDirectiveMail",
     "TownPortalRefusal",
     "TriggerActor",
     "TurnActor",
     "TurnGroup",
+    "UpdateDirectives",
+    "VoiceLinesStarted",
     "VoiceQueueBusy",
     "WakeActor",
     "WakeGroup"
    ],
-   "reference": "Helper functions (called without evt.):\nAddFollowerNpc AddToCounter AddValue AdvanceGameMinutes AppendGlobalEvent AppendMapEvent AppendMapOnLeaveEvent AppendMapOnLoadEvent ApplyLichTransformation ApplyPlayerRewards AskChoiceWithAnswerSteps AskQuestionWithAnswerSteps AutonoteBit Award CanClassLearnSkill CanPlayerLearnSkill CastSpellFromTo ClearAutonote ClearAward ClearPlayerBit ClearQBit ClearSavedLocation ClearTransportRouteOverride Counter CurrentContinent CurrentEventSpellId CurrentGameMinutes DecorVar EnsurePackedSelector ForgetPlayerSpell GetClassId GetClassName GetClassSkillCap GetPartyVariable GetPlayerClass GetPlayerClassName GetPlayerSkill GetRuntimeVariable GiveItem GivePlayerItem HasAward HasEverOwnedItem HasFollowerNpc HasFollowerProfession HasItem HasItemAnywhere HasPlayer HasSavedLocation History InventoryItem IsAtLeast IsAutonoteSet IsInvisible IsPlayerBitSet IsQBitSet MapVar MoveToMap MoveToSavedLocation NPCText PackSelector PartyMembers PickRandomOption Player PlayerBit PlayerClassMatches PlayerHasItem PlayerItemCount PlayerKnowsSpell PlayerVar Point PromotePlayers QBit RegisterCanShowTopic RegisterChestOpenHook RegisterEvent RegisterGameplayActionHook RegisterGlobalChestOpenHook RegisterGlobalEvent RegisterGlobalEventLearnedEffect RegisterGlobalGameplayActionHook RegisterGlobalHouseTopicClickHook RegisterGlobalHouseTopicFilter RegisterGlobalInventoryOpenHook RegisterGlobalMapRefillHook RegisterGlobalMapTransitionHook RegisterGlobalMonsterDamageHook RegisterGlobalMonsterKilledHook RegisterGlobalNoOpEvent RegisterGlobalNpcEnterHook RegisterGlobalNpcExitHook RegisterGlobalOnLoadEvent RegisterGlobalRestFoodCostHook RegisterGlobalTimerEvent RegisterHouseTopicClickHook RegisterHouseTopicFilter RegisterInventoryOpenHook RegisterMapOnLeaveEvent RegisterMapOnLoadEvent RegisterMapRefillHook RegisterMapTimerEvent RegisterMapTransitionHook RegisterMonsterDamageHook RegisterMonsterKilledHook RegisterNoOpEvent RegisterNpcEnterHook RegisterNpcExitHook RegisterOutdoorModelMechanism RegisterRestFoodCostHook RemoveFollowerNpc RemoveFollowerProfession RemoveGlobalEvent RemoveItem RemoveMapEvent RemovePlayerItem ReplaceGlobalEvent ReplaceMapEvent ReplacePartyInventoryItems RestAndHealParty SaveCurrentLocation SelectorIndex SetAutonote SetAward SetCounter SetGlobalMetadata SetLocalFactionRelations SetMapContextAction SetMapMetadata SetNPCName SetNPCPicture SetNPCProfession SetOutdoorModelMechanismState SetPartyVariable SetPlayerBit SetPlayerClass SetPlayerSkill SetQBit SetRuntimeVariable SetTransportRouteOverride SetValue SubtractValue addFollowerNpc addToCounter addValue applyLichTransformation applyPlayerRewards canClassLearnSkill canPlayerLearnSkill castSpellFromTo clearAutonote clearAward clearPlayerBit clearQBit clearSavedLocation clearTransportRouteOverride currentEventSpellId currentGameMinutes forgetPlayerSpell getClassId getClassName getClassSkillCap getPartyVariable getPlayerClass getPlayerClassName getPlayerSkill getRuntimeVariable giveItem hasAward hasFollowerNpc hasItem hasPlayer hasSavedLocation isAtLeast isAutonoteSet isFlying isInvisible isPlayerBitSet isQBitSet moveToMap moveToSavedLocation pickRandomOption player playerClassMatches playerHasItem playerItemCount playerKnowsSpell point promotePlayers registerCanShowTopic registerEvent registerGameplayActionHook registerGlobalEvent registerGlobalNoOpEvent registerHouseTopicClickHook registerHouseTopicFilter registerInventoryOpenHook registerMapRefillHook registerMapTimerEvent registerNoOpEvent registerNpcEnterHook registerNpcExitHook registerRestFoodCostHook removeFollowerNpc removeItem removePlayerItem saveCurrentLocation setAutonote setAward setCounter setGlobalMetadata setLocalFactionRelations setMapMetadata setPartyVariable setPlayerBit setPlayerClass setPlayerSkill setQBit setRuntimeVariable setTransportRouteOverride setValue subtractValue\n\nVariable selectors (numbers; first argument of IsAtLeast, SetValue, AddValue, SubtractValue, evt.Cmp, evt.Set, evt.Add, evt.Subtract):\nAccuracyBonus ActualAccuracy ActualArmorClass ActualEndurance ActualIntellect ActualLuck ActualMight ActualPersonality ActualSpeed Afraid Age AirResistance AirResistanceBonus AirSkill AlchemySkill ArenaWinsKnight ArenaWinsLord ArenaWinsPage ArenaWinsSquire ArmorClassBonus ArmsmasterSkill Asleep AutoNotes AutonotesBits Awards AxeSkill BankGold BaseAccuracy BaseEndurance BaseIntellect BaseLevel BaseLuck BaseMight BasePersonality BaseSpeed BlasterSkill BodyResistance BodyResistanceBonus BodySkill BodybuildingSkill BowSkill ChainSkill CircusPrises ClassId ClassIs Counter1 Counter10 Counter2 Counter3 Counter4 Counter5 Counter6 Counter7 Counter8 Counter9 CurrentAccuracy CurrentEndurance CurrentHealth CurrentIntellect CurrentLuck CurrentMight CurrentPersonality CurrentSpeed CurrentSpellPoints Cursed CyberneticsSkill DaggerSkill DarkResistance DarkResistanceBonus DarkSkill DayOfWeek DayOfWeekIs DayOfYear Dead DecorVarBegin DecorVarEnd DiplomacySkill DisarmTrapSkill DiseasedGreen DiseasedRed DiseasedYellow DodgeSkill Drunk EarthResistance EarthResistanceBonus EarthSkill EnduranceBonus EnergyBladesSkill EnergyGunsSkill Eradicated Experience FireResBonus FireResistance FireResistanceBonus FireSkill Food Gold GoldInBank HP HackingSkill HasFullHP HasFullSP HiredNpcHasSpeciality HistoryBegin HistoryEnd Hour IdentifyItemSkill IdentifyMonsterSkill Insane IntellectBonus Inventory Invisible IsAccuracyMoreThanBase IsEnduranceMoreThanBase IsFlying IsIntellectMoreThanBase IsLuckMoreThanBase IsMightMoreThanBase IsPersonalityMoreThanBase IsSpeedMoreThanBase ItemEquipped LearningSkill LeatherSkill LevelBonus LightResistance LightResistanceBonus LightSkill LuckBonus MaceSkill MagicResistance MagicResistanceBonus MajorCondition MapPersistentDecorVariableBegin MapPersistentDecorVariableEnd MapPersistentVariableBegin MapPersistentVariableEnd MapVarBegin MapVarEnd MaxHealth MaxSpellPoints MeditationSkill MerchantSkill MightBonus MindResistance MindResistanceBonus MindSkill MonthIs Npcs2 NumBounties NumDeaths NumSkillPoints Paralyzed PerceptionSkill PersonalityBonus PhysicalResistance PhysicalResistanceBonus PlateSkill PlayerBits PoisonedGreen PoisonedRed PoisonedYellow PrisonTerms QBits Race RandomFood RandomGold RepairSkill ReputationInCurrentLocation SP Sex ShieldSkill ShieldTechSkill SkillPoints SpearSkill SpeedBonus SpiritResistance SpiritResistanceBonus SpiritSkill StaffSkill StealingSkill Stoned SwordSkill ThieverySkill UnarmedSkill Unconscious Unknown1 UnknownTimeEventBegin UnknownTimeEventEnd WaterResistance WaterResistanceBonus WaterSkill Weak\n\nEnumerations (written Name.Key):\nActorAttribute: Active Aggressor Fleeing FullAi HasItem Hostile Invisible Nearby\nActorKillCheck: ActorIdOe Any Group Hostile MonsterId UniqueNameId\nChestFlag: ItemsPlaced Opened Trapped\nDamage: Air Body Cold Dark Earth Electric Energy Fire Light Magic Mind Physical Poison Spirit Water\nDoorAction: Close Open Trigger\nFaceAnimation: Afraid AfraidSilent Aged AlmostDead AlreadyIdentified AttackHit AttackMiss AvoidDamage Awaken AwardGot BankDeposit Beg BegFail Bribe BribeFail CantCarry CantEquip CantLearnSpell CantRestHere CastSpell CheatedDeath ChooseMe Cursed Damaged DamagedParty Death DeathBlow DisarmTrap Diseased DoorLocked DrinkPotion Drunk EnterDungeon Eradicated Falling FoundItem Hello HelloHouse HelloNight HireNPC HireNpc Hungry IdMonsterBig IdMonsterFail IdMonsterWeak IdentifyFail IdentifyGreat IdentifyMonsterBig ... 66 more\nFaceAttribute: Clickable Fluid HasHint Invisible PressurePlate Untouchable\nFacetBits: Fluid Invisible IsSecret MoveByDoor Untouchable\nHouseAction: BackToRootMenu BankDepositAll BankWithdrawAll BuyTeacherLedger ExtraExit GuildBuySpellbooks LearnSkill LorettaPriceFixing OpenLearnSkillsMenu OpenShopEquipmentMenu OpenTavernArcomageMenu OpenTeacherLedgerMenu ShopBuySpecial ShopBuyStandard ShopIdentify ShopRepair ShopSell TavernArcomagePlay TavernArcomageRules TavernArcomageVictoryConditions TavernBuyFood TavernRentRoom TempleDonate TempleHeal TrainingTrainActiveMember TransportRoute\nItemType: Amulet Armor_ Misc Ring_ Scroll_ Weapon_\nMechanismAction: Close Open Trigger\nMechanismState: Closed Closing Open Opening\nMonsterBits: Hostile Invisible\nPartySelector: All Current Member0 Member1 Member2 Member3 Member4\nPlayers: All Current Member0 Member1 Member2 Member3 Member4\nSeason: Autumn Spring Summer Winter\nSkillCheck: Effective Expert GM Grandmaster Master Novice\nSkillJoinedMask: Expert Level Master Normal\nSkills: Cybernetics DisarmTraps EnergyBlades EnergyGuns Hacking Perception ShieldTech\nVarTag: AccuracyBonus ActualAccuracy ActualArmorClass ActualEndurance ActualIntellect ActualLuck ActualMight ActualPersonality ActualSpeed Afraid Age AirResistance AirResistanceBonus AirSkill AlchemySkill ArenaWinsKnight ArenaWinsLord ArenaWinsPage ArenaWinsSquire ArmorClassBonus ArmsmasterSkill Asleep AutoNotes AutonotesBits Awards AxeSkill BankGold BaseAccuracy BaseEndurance BaseIntellect BaseLevel BaseLuck BaseMight BasePersonality BaseSpeed BlasterSkill BodyResistance BodyResistanceBonus BodySkill BodybuildingSkill BowSkill ChainSkill CircusPrises ClassId ClassIs Counter1 Counter10 Counter2 ... 145 more"
+   "reference": "Helper functions (called without evt.):\nAddFollowerNpc AddToCounter AddValue AdvanceGameMinutes AppendGlobalEvent AppendMapEvent AppendMapOnLeaveEvent AppendMapOnLoadEvent ApplyLichTransformation ApplyPlayerRewards AskChoiceWithAnswerSteps AskQuestionWithAnswerSteps AutonoteBit Award CanClassLearnSkill CanPlayerLearnSkill CastSpellFromTo ClearAutonote ClearAward ClearPlayerBit ClearQBit ClearSavedLocation ClearTransportRouteOverride Counter CurrentContinent CurrentEventId CurrentEventSpellId CurrentGameMinutes DecorVar EnsurePackedSelector ForgetPlayerSpell GetClassId GetClassName GetClassSkillCap GetPartyVariable GetPlayerClass GetPlayerClassName GetPlayerSkill GetRuntimeVariable GiveItem GivePlayerItem HasAward HasEverOwnedItem HasFollowerNpc HasFollowerProfession HasItem HasItemAnywhere HasPlayer HasSavedLocation History InventoryItem IsAtLeast IsAutonoteSet IsInvisible IsPlayerBitSet IsQBitSet MapVar MoveToMap MoveToSavedLocation NPCText PackSelector PartyMembers PickRandomOption Player PlayerBit PlayerClassMatches PlayerHasItem PlayerItemCount PlayerKnowsSpell PlayerVar Point PromotePlayers QBit RegisterCanShowTopic RegisterChestOpenHook RegisterEvent RegisterGameplayActionHook RegisterGlobalChestOpenHook RegisterGlobalEvent RegisterGlobalEventLearnedEffect RegisterGlobalGameplayActionHook RegisterGlobalHouseTopicClickHook RegisterGlobalHouseTopicFilter RegisterGlobalInventoryOpenHook RegisterGlobalMapRefillHook RegisterGlobalMapTransitionHook RegisterGlobalMonsterDamageHook RegisterGlobalMonsterKilledHook RegisterGlobalNoOpEvent RegisterGlobalNpcEnterHook RegisterGlobalNpcExitHook RegisterGlobalOnLoadEvent RegisterGlobalRestFoodCostHook RegisterGlobalTimerEvent RegisterHouseTopicClickHook RegisterHouseTopicFilter RegisterInventoryOpenHook RegisterMapOnLeaveEvent RegisterMapOnLoadEvent RegisterMapRefillHook RegisterMapTimerEvent RegisterMapTransitionHook RegisterMonsterDamageHook RegisterMonsterKilledHook RegisterNoOpEvent RegisterNpcEnterHook RegisterNpcExitHook RegisterOutdoorModelMechanism RegisterRestFoodCostHook RemoveFollowerNpc RemoveFollowerProfession RemoveGlobalEvent RemoveItem RemoveMapEvent RemovePlayerItem ReplaceGlobalEvent ReplaceMapEvent ReplacePartyInventoryItems RestAndHealParty SaveCurrentLocation SelectorIndex SetAutonote SetAward SetCounter SetGlobalMetadata SetLocalFactionRelations SetMapContextAction SetMapMetadata SetNPCName SetNPCPicture SetNPCProfession SetOutdoorModelMechanismState SetPartyVariable SetPlayerBit SetPlayerClass SetPlayerSkill SetQBit SetRuntimeVariable SetTransportRouteOverride SetValue SubtractValue addFollowerNpc addToCounter addValue applyLichTransformation applyPlayerRewards canClassLearnSkill canPlayerLearnSkill castSpellFromTo clearAutonote clearAward clearPlayerBit clearQBit clearSavedLocation clearTransportRouteOverride currentEventSpellId currentGameMinutes forgetPlayerSpell getClassId getClassName getClassSkillCap getPartyVariable getPlayerClass getPlayerClassName getPlayerSkill getRuntimeVariable giveItem hasAward hasFollowerNpc hasItem hasPlayer hasSavedLocation isAtLeast isAutonoteSet isFlying isInvisible isPlayerBitSet isQBitSet moveToMap moveToSavedLocation pickRandomOption player playerClassMatches playerHasItem playerItemCount playerKnowsSpell point promotePlayers registerCanShowTopic registerEvent registerGameplayActionHook registerGlobalEvent registerGlobalNoOpEvent registerHouseTopicClickHook registerHouseTopicFilter registerInventoryOpenHook registerMapRefillHook registerMapTimerEvent registerNoOpEvent registerNpcEnterHook registerNpcExitHook registerRestFoodCostHook removeFollowerNpc removeItem removePlayerItem saveCurrentLocation setAutonote setAward setCounter setGlobalMetadata setLocalFactionRelations setMapMetadata setPartyVariable setPlayerBit setPlayerClass setPlayerSkill setQBit setRuntimeVariable setTransportRouteOverride setValue subtractValue\n\nVariable selectors (numbers; first argument of IsAtLeast, SetValue, AddValue, SubtractValue, evt.Cmp, evt.Set, evt.Add, evt.Subtract):\nAccuracyBonus ActualAccuracy ActualArmorClass ActualEndurance ActualIntellect ActualLuck ActualMight ActualPersonality ActualSpeed Afraid Age AirResistance AirResistanceBonus AirSkill AlchemySkill ArenaWinsKnight ArenaWinsLord ArenaWinsPage ArenaWinsSquire ArmorClassBonus ArmsmasterSkill Asleep AutoNotes AutonotesBits Awards AxeSkill BankGold BaseAccuracy BaseEndurance BaseIntellect BaseLevel BaseLuck BaseMight BasePersonality BaseSpeed BlasterSkill BodyResistance BodyResistanceBonus BodySkill BodybuildingSkill BowSkill ChainSkill CircusPrises ClassId ClassIs Counter1 Counter10 Counter2 Counter3 Counter4 Counter5 Counter6 Counter7 Counter8 Counter9 CurrentAccuracy CurrentEndurance CurrentHealth CurrentIntellect CurrentLuck CurrentMight CurrentPersonality CurrentSpeed CurrentSpellPoints Cursed DaggerSkill DarkResistance DarkResistanceBonus DarkSkill DayOfWeek DayOfWeekIs DayOfYear Dead DecorVarBegin DecorVarEnd DiplomacySkill DisarmTrapSkill DiseasedGreen DiseasedRed DiseasedYellow DodgeSkill Drunk EarthResistance EarthResistanceBonus EarthSkill EnduranceBonus EnergyBladesSkill EnergyGunsSkill Eradicated Experience FireResBonus FireResistance FireResistanceBonus FireSkill Food Gold GoldInBank HP HackingSkill HasFullHP HasFullSP HiredNpcHasSpeciality HistoryBegin HistoryEnd Hour IdentifyItemSkill IdentifyMonsterSkill ImplantsSkill Insane IntellectBonus Inventory Invisible IsAccuracyMoreThanBase IsEnduranceMoreThanBase IsFlying IsIntellectMoreThanBase IsLuckMoreThanBase IsMightMoreThanBase IsPersonalityMoreThanBase IsSpeedMoreThanBase ItemEquipped LearningSkill LeatherSkill LevelBonus LightResistance LightResistanceBonus LightSkill LuckBonus MaceSkill MagicResistance MagicResistanceBonus MajorCondition MapPersistentDecorVariableBegin MapPersistentDecorVariableEnd MapPersistentVariableBegin MapPersistentVariableEnd MapVarBegin MapVarEnd MaxHealth MaxSpellPoints MeditationSkill MerchantSkill MightBonus MindResistance MindResistanceBonus MindSkill MonthIs Npcs2 NumBounties NumDeaths NumSkillPoints Paralyzed PerceptionSkill PersonalityBonus PhysicalResistance PhysicalResistanceBonus PlateSkill PlayerBits PoisonedGreen PoisonedRed PoisonedYellow PrisonTerms QBits Race RandomFood RandomGold RepairSkill ReputationInCurrentLocation SP Sex ShieldSkill ShieldTechSkill SkillPoints SpearSkill SpeedBonus SpiritResistance SpiritResistanceBonus SpiritSkill StaffSkill StealingSkill Stoned SwordSkill ThieverySkill UnarmedSkill Unconscious Unknown1 UnknownTimeEventBegin UnknownTimeEventEnd WaterResistance WaterResistanceBonus WaterSkill Weak\n\nEnumerations (written Name.Key):\nActorAttribute: Active Aggressor Fleeing FullAi HasItem Hostile Invisible Nearby QuestTarget\nActorKillCheck: ActorIdOe Any Group Hostile MonsterId UniqueNameId\nChestFlag: ItemsPlaced Opened Trapped\nDamage: Air Body Cold Dark Earth Electric Energy Fire Light Magic Mind Physical Poison Spirit Water\nDoorAction: Close Open Trigger\nFaceAnimation: Afraid AfraidSilent Aged AlmostDead AlreadyIdentified AttackHit AttackMiss AvoidDamage Awaken AwardGot BankDeposit Beg BegFail Bribe BribeFail CantCarry CantEquip CantLearnSpell CantRestHere CastSpell CheatedDeath ChooseMe Cursed Damaged DamagedParty Death DeathBlow DisarmTrap Diseased DoorLocked DrinkPotion Drunk EnterDungeon Eradicated Falling FoundItem Hello HelloHouse HelloNight HireNPC HireNpc Hungry IdMonsterBig IdMonsterFail IdMonsterWeak IdentifyFail IdentifyGreat IdentifyMonsterBig ... 66 more\nFaceAttribute: Clickable Fluid HasHint Invisible PressurePlate Untouchable\nFacetBits: Fluid Invisible IsSecret MoveByDoor Untouchable\nHouseAction: BackToRootMenu BankDepositAll BankWithdrawAll BuyTeacherLedger ExtraExit GuildBuySpellbooks LearnSkill LorettaPriceFixing OpenLearnSkillsMenu OpenShopEquipmentMenu OpenTavernArcomageMenu OpenTeacherLedgerMenu ShopBuySpecial ShopBuyStandard ShopIdentify ShopRepair ShopSell TavernArcomagePlay TavernArcomageRules TavernArcomageVictoryConditions TavernBuyFood TavernRentRoom TempleDonate TempleHeal TrainingTrainActiveMember TransportRoute\nItemType: Amulet Armor_ Misc Ring_ Scroll_ Weapon_\nMechanismAction: Close Open Trigger\nMechanismState: Closed Closing Open Opening\nMonsterBits: Hostile Invisible\nPartySelector: All Current Member0 Member1 Member2 Member3 Member4 Member5\nPlayers: All Current Member0 Member1 Member2 Member3 Member4 Member5\nSeason: Autumn Spring Summer Winter\nSkillCheck: Effective Expert GM Grandmaster Master Novice\nSkillJoinedMask: Expert Level Master Normal\nSkills: DisarmTraps EnergyBlades EnergyGuns Hacking Implants Perception ShieldTech\nVarTag: AccuracyBonus ActualAccuracy ActualArmorClass ActualEndurance ActualIntellect ActualLuck ActualMight ActualPersonality ActualSpeed Afraid Age AirResistance AirResistanceBonus AirSkill AlchemySkill ArenaWinsKnight ArenaWinsLord ArenaWinsPage ArenaWinsSquire ArmorClassBonus ArmsmasterSkill Asleep AutoNotes AutonotesBits Awards AxeSkill BankGold BaseAccuracy BaseEndurance BaseIntellect BaseLevel BaseLuck BaseMight BasePersonality BaseSpeed BlasterSkill BodyResistance BodyResistanceBonus BodySkill BodybuildingSkill BowSkill ChainSkill CircusPrises ClassId ClassIs Counter1 Counter10 Counter2 ... 145 more"
   }
  },
  "23 nothing to undo yet": {
@@ -997,8 +1030,8 @@
  "24 an edit to undo": {
   "result": {
    "applied": true,
-   "revision_before": "642d90046c35fe8133d02112cc81caeb",
-   "revision_after": "65fa85abedcf3b8549afc962c710a02e",
+   "revision_before": "0208a46fee5dcd972e7fe24aa204f2e3",
+   "revision_after": "dcd199160a6eac55682aa9c800fded36",
    "changes": [
     "objects.yml: door:gate changed speed (96 -> 80)"
    ],
@@ -1283,7 +1316,7 @@
  },
  "25 undo it": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "reverts": 1,
    "sequence": 2,
    "changes": [
@@ -1568,7 +1601,7 @@
  },
  "26 the gate as before": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "file": "objects.yml",
    "list": "doors",
    "object": {
@@ -1583,7 +1616,7 @@
  },
  "27 redo it": {
   "result": {
-   "revision": "65fa85abedcf3b8549afc962c710a02e",
+   "revision": "dcd199160a6eac55682aa9c800fded36",
    "reverts": 2,
    "sequence": 3,
    "changes": [
@@ -1877,7 +1910,7 @@
  },
  "29 status: the steps are not outside edits": {
   "result": {
-   "revision": "65fa85abedcf3b8549afc962c710a02e",
+   "revision": "dcd199160a6eac55682aa9c800fded36",
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "outside_changes": []
   }

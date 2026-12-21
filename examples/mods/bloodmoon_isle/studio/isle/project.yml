@@ -6,6 +6,7 @@ kind: outdoor
 profile: odm
 new: true
 units: {plan_grid: 512}
+bounds: [-20480, 20480, -20480, 20480]
 extent: {terrain_cells: 128}
 map_stats:
   id: 9674

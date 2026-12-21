@@ -74,7 +74,7 @@ LAVA_HOT = np.array((255, 196, 80))
 
 def d1_heights():
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_odm_file
+    from tools.mm_export.map_export import parse_odm_file
     data = parse_odm_file(ROOT / 'assets_dev/worlds/xeen/maps/xeen_d1.odm')
     return np.array(data['payload']['height_map'], int).reshape(N, N) * 32
 

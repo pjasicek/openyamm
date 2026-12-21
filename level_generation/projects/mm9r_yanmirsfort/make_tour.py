@@ -86,7 +86,7 @@ def room_views() -> dict:
     """Two views per room of the built map (work/runtime): between the two floor faces farthest apart that see each
     other at eye height, each looking at the other, where the party fits (Beethoven's make_tour)."""
     sys.path.insert(0, str(PROJECT.parents[2]))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(PROJECT / "work/runtime/yanmirsfort.blv")["payload"]
     vertices = np.array([[v["x"], v["y"], v["z"]] for v in blv["vertices"]], float)
     rooms, a, e1, e2 = {}, [], [], []

@@ -3375,7 +3375,7 @@ TEST_CASE("events nobody clicks: on entering, by the clock, a floor stepped on; 
     const OutdoorEventPlan *pTree = eventOf(things, "evt:thing:tree");
     REQUIRE(pTree != nullptr);
     CHECK(pTree->body == std::vector<std::string>{"if IsAtLeast(MapVar(0), 1) then return end",
-        "if not (not (evt.CheckSeason(Season.Winter))) then", "    return", "end", "SetValue(MapVar(0), 1)",
+        "if not (not (evt.CheckSeason(3))) then", "    return", "end", "SetValue(MapVar(0), 1)",
         "evt.GiveItem(1, 0, 1432)", "evt.StatusText(\"You received an apple\")",
         "evt.SetSprite(30000, 1, \"tree37\")"});
     const OutdoorEventPlan *pPit = eventOf(things, "evt:thing:pit");
@@ -12745,4 +12745,54 @@ TEST_CASE("W-9 (Kore): a structure's `destructible`, `trigger: called` events an
         CHECK_FALSE(refused.issues.empty());
         std::filesystem::remove_all(project.root, error);
     }
+}
+
+#include "core/Mods.h"
+
+TEST_CASE("modder report 4: every outdoor wiring word lowers to names a content mod's Lua environment has")
+{
+    // Every effect and condition word of an outdoor structure or event, so that a content mod's map script (which
+    // runs in the mod Lua API's environment alone) calls nothing it lacks: the check of `oymap mod check` and `mod
+    // pack` (modScriptOutsideApi) finds nothing in the built script.
+    const std::string house = "      - {building: building:home, at: [40, 40], facing: s, house: 904, "
+        "condition: {all: [{qbit: council_hall_open}, {not: {season: winter}}, {any: [{award: 3}, {autonote: 4}, "
+        "{player_bit: 12}]}, {item: thorns_key}, {map_var: 2}, {gold: {at_least: 10}}, "
+        "{stat: {name: BaseMight, at_least: 5}}, "
+        "{kills: {group: 5}}, {destroyed: thing:pane}]}, locked_text: Shut}\n";
+    const std::string more =
+        "points:\n  - {id: entrance:north, at: [64, 20], facing: s}\n"
+        "structures:\n"
+        "  - {id: thing:pane, kind: platform, at: [46, 46], size: [256, 64], height: 256, title: Pane, "
+        "destructible: {hp: 40}}\n"
+        "  - {id: thing:tower, kind: obelisk, at: [55, 55], hidden: true}\n"
+        "  - {id: thing:tree, kind: decoration, decoration: tree12, at: [57, 57], title: Tree}\n"
+        "  - {id: thing:wall, kind: wall, line: [[70, 70], [80, 70]]}\n"
+        "  - {id: thing:well, kind: well, at: [50, 50], title: Well, once: true, "
+        "condition: {item: thorns_key, consume: true}, locked_text: Dry, effects: [{text: Hello}, {gold: 5}, "
+        "{gold: -2}, {add: {var: BaseMight, value: 2}}, {subtract: {var: Food, value: 1}}, "
+        "{set: {var: {map_var: 3}, value: 1}}, {autonote: 4}, {qbit: council_hall_open}, {clear_qbit: 60}, "
+        "{player_bit: 12}, {clear_player_bit: 12}, {give_item: thorns_key}, {take_item: thorns_key}, "
+        "{teleport: {to: [100, 200, 0], direction: 90}}, {damage: {amount: 5, kind: fire}}, "
+        "{cast: {spell: 2, from: [0, 0, 100], to: [100, 100, 0], mastery: expert, level: 3}}, "
+        "{summon: {slot: 1, at: [5232, 1424, 0], count: 2, group: 6}}, {show: thing:tower}, {hide: thing:tower}, "
+        "{set_sprite: {of: thing:tree, to: tree37}}, {set_texture: {of: thing:wall, from: T06B01, to: t06b02}}, "
+        "{show_actors: 5}, {hide_actors: 5}, {breakable: thing:pane}, {unbreakable: thing:pane}, "
+        "{destroy: thing:pane}]}\n"
+        "actors:\n  - {monster: Centaur, at: [52, 52], group: 5, hidden: true}\n";
+    Project project = buildingProject(house, more);
+    addCardTables(project);
+    const BuiltOutdoor built = builtOutdoor(project, "oymap_outdoor_contract");
+    REQUIRE(built.built);
+
+    for (const char *pCall : {"evt.CheckSeason(3)", "evt.GiveItem(1, 0, 661)", "RemoveItem(661)",
+             "evt.MoveToMap(100, 200, 0, 512", "evt.DestroyDestructible("})
+    {
+        CAPTURE(pCall);
+        CHECK(built.lua.find(pCall) != std::string::npos);
+    }
+
+    const std::vector<std::string> outside = modScriptOutsideApi("groundtest.lua", built.lua);
+    CHECK_MESSAGE(outside.empty(), (outside.empty() ? std::string() : outside.front()));
+    const std::vector<std::string> calls = modScriptCallProblems("groundtest.lua", built.lua);
+    CHECK_MESSAGE(calls.empty(), (calls.empty() ? std::string() : calls.front()));
 }

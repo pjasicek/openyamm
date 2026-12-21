@@ -1,0 +1,41 @@
+# A content mod's NPC topic moves the party to another map (MODDER_REPORT_20261221.md item 6): mr_ferry
+# (fixtures/mr_topic_travel) adds Oren the ferryman with three topics of the mod's global script. "Wrong ferry" puts
+# the map name 4th, which no form of evt.MoveToMap takes: a mod Lua error (logged "Mod mr_ferry: mods/mr_ferry/
+# scripts/ferry.lua:5: evt.MoveToMap: no call form takes ..."), and the party stays. "Ferry to Harmondale" uses the
+# short form (the map name 5th and last, arriving at the map's start) and "Ferry to Evenmorn" the legacy tuple (the
+# map name 9th): each changes the map from the conversation.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/mr_topic_travel.yml --scenario-no-color
+id: mods.mr_topic_travel
+title: "Content mods: a mod NPC's topic moves the party to another map by evt.MoveToMap"
+world: mm7
+mode: faithful
+tags: [mods, events, travel]
+mods:
+  fixture: fixtures/mr_topic_travel
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "mr_ferry 1.0.0: on, content mod"}
+
+  # The misplaced map name: the party stays on Evenmorn Island.
+  - lua_event: {source: "evt.SpeakNPC(7111)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "Ferry to Harmondale"}}
+  - select_topic: {match_label: "Wrong ferry"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: out09.odm}
+
+  # The short form, from the same conversation: Harmondale.
+  - select_topic: {match_label: "Ferry to Harmondale"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: 7out02.odm}
+
+  # The legacy tuple: back to Evenmorn Island.
+  - lua_event: {source: "evt.SpeakNPC(7111)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "Ferry to Evenmorn"}}
+  - select_topic: {match_label: "Ferry to Evenmorn"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: out09.odm}

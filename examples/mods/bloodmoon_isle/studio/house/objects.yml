@@ -1238,4 +1238,5 @@ exits:
     to: exit:isle
 relations:
   - {of: [214, 215, 216], toward: party, relation: hostile}
+  - {of: [20401, 20402, 20403], toward: party, relation: hostile}
   - {of: [214, 215, 397, 398, 399, 421, 422], toward: 220, relation: friendly, both_ways: true}

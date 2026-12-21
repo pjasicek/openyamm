@@ -73,7 +73,8 @@ oymap assets <text> --assets <asset root> [--world <w>] [--kind decoration|textu
 oymap render-sketch <project> --out <file.png> [--size n] [--region x,y,w,d] [--no-labels]   an outdoor sketch as a plan
 oymap new <folder> --id <stem> --name <name> [--world <w>] [--stats-id n]   an empty indoor project
 oymap script-reference --assets <asset root> [--world <w>]               helpers, selectors and enumerations of the scripts
-oymap event-functions                                                    the game's evt.<name> functions
+oymap event-functions [--mod [--reference]]                              the game's evt.<name> functions; --mod: the
+                                                                         mod Lua API's call forms (--reference: in full)
 oymap serve [--assets <root>]                                            JSON-RPC on standard input and output: the
                                                                          request list (schema/rpc/) and run/commands/ping
 oymap call <method> [<params JSON> | -] [--assets <root>]                one method of the request list
@@ -206,6 +207,17 @@ there). `oymap build` makes a classic ODM with its scene and script:
   travel table row (one map per side); the game reads it from a world's `edge_spans` table (`map, edge, from, to,
   to_map, side, days, at, facing`: `game/tables/MapStats.h` `MapEdgeSpan`), which the world's generator writes. The
   party meeting the side inside a span goes the span's way, elsewhere the side's own row's.
+  In a content mod (modder report 1b, 2026-12-21) `oymap mod pack` writes the map's row of the `map_navigation` mod
+  table instead (`tables/map_navigation.yml`): project.yml `bounds: [min_x, max_x, min_y, max_y]` (else build.json's
+  `outdoor_bounds`, else the classic square) and each whole-side edge to another of the mod's own new outdoor maps
+  (`days`, `direction` as the heading, `arrival: [x, y, z]`, else the map's start), with the way back unless
+  `one_way`; an edge to any other map, a span and an anchor arrival are named in a warning and left out.
+- **Minimap** (modder report item 9, 2026-12-21; `renderOutdoorMinimap` in `core/Preview`): every outdoor build writes
+  `<stem>.png` beside the map, 1024 x 1024, north up, the whole terrain: ground colours by the tile textures, lit by
+  slope, the upward faces of the models and the water. project.yml `minimap: <file>.png` copies the project's own
+  picture instead; `minimap: <name>` writes the scene's `minimap_texture` and no picture. `oymap install` puts it into
+  the world's `icons_x2/`, `oymap mod pack` into the mod's `assets/icons_x2/<mod>_<stem>.png` (a mod's icons are
+  named for the mod), and `oymap mod check` refuses a mis-named mod icon and warns of a new outdoor map with none.
 - **Named arrivals** (D-4: a dungeon with several mouths): every build lists the map's arrivals in build.json
   (`named_arrivals`): `start`, and each plan.yml entrance of kind arrival or both (outdoors where its sketch point
   stands; indoors at its objects.yml `arrivals` entry `{entrance, room, at, facing}`, else at the start when the

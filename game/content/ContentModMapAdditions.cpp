@@ -978,14 +978,19 @@ std::string contentModMapAdditionsLua(const std::vector<ContentModMapAdditionSet
                 continue;
             }
 
-            // The hint in the interface language, from the mod's catalogue when it has one.
+            // The hint in the interface language, from the mod's catalogue when it has one. The program's metadata
+            // keeps the English; its owner and context (oymap mod pot's msgctxt) let the hover text translate when
+            // shown, so a language switch reaches it too.
             const std::string event = std::to_string(eventId);
-            const std::string hint = "_ModText(" + luaString(set.mod) + ", "
-                + luaString(contentModMapAdditionHintContext(set.map, addition.id)) + ", " + luaString(addition.hint)
-                + ")";
+            const std::string context = luaString(contentModMapAdditionHintContext(set.map, addition.id));
+            const std::string hint =
+                "_ModText(" + luaString(set.mod) + ", " + context + ", " + luaString(addition.hint) + ")";
             text += "\n-- content mod " + set.mod + ": " + addition.id + "\n"
                 + eventGuard(set.mod, event, addition.kind == ContentModMapAdditionChest ? "chests" : "entrances")
-                + "RegisterEvent(" + event + ", " + hint + ", function()\n    " + action + "\nend, " + hint + ")\n";
+                + "RegisterEvent(" + event + ", " + hint + ", function()\n    " + action + "\nend, " + hint + ")\n"
+                + "do\n    local meta = evt.meta.map\n    meta.owners = meta.owners or {}\n    meta.owners[" + event
+                + "] = " + luaString(set.mod) + "\n    meta.textContexts = meta.textContexts or {}\n"
+                "    meta.textContexts[" + event + "] = {title = " + context + ", hint = " + context + "}\nend\n";
         }
     }
 

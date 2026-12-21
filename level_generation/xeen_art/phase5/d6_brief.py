@@ -31,7 +31,7 @@ POD_LAKE_LEVEL = 1450     # Corak's lava lake (the moat drains into it)
 def d1_row():
     """D1's installed border row y 19 (x 0-127), heights in map units."""
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_odm_file
+    from tools.mm_export.map_export import parse_odm_file
     data = parse_odm_file(ROOT / 'assets_dev/worlds/xeen/maps/xeen_d1.odm')
     return [int(v) for v in np.array(data['payload']['height_map'], int).reshape(128, 128)[19] * 32]
 

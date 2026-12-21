@@ -138,6 +138,12 @@ struct HouseEntry
     std::string name;
     std::string buildingName;
     std::string videoName;
+    // house_data's Picture cell when it is a number: the house_movies row whose video the house plays when neither
+    // its own cell nor its house_animations row names one (loadAnimationRows); 0 for a name.
+    uint32_t movieId = 0;
+    // A still picture (an icon by name) drawn where the video plays while no video frame shows: a mod's new house's
+    // `picture` (house_data cell ContentModHousePictureColumn); empty for the game's houses.
+    std::string pictureName;
     std::string proprietorName;
     std::string proprietorTitle;
     float priceMultiplier = 0.0f;

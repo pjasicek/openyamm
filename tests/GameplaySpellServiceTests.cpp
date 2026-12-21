@@ -854,6 +854,36 @@ TEST_CASE("an attack spell without a target swings the weapon instead")
     }
 }
 
+namespace
+{
+// A scene that carries the party's casts out, so their buffs and heals land, and keeps the requests.
+class CastingSceneAdapter : public StartingSceneAdapter
+{
+public:
+    CastingSceneAdapter(OpenYAMM::Game::Party &party, OpenYAMM::Game::IGameplayWorldRuntime &world,
+        const OpenYAMM::Game::SpellTable &spellTable)
+        : m_party(party)
+        , m_world(world)
+        , m_spellTable(spellTable)
+    {
+    }
+
+    bool tryCastSpellRequest(const OpenYAMM::Game::PartySpellCastRequest &request, const std::string &) override
+    {
+        ++casts;
+        requests.push_back(request);
+        return OpenYAMM::Game::PartySpellSystem::castSpell(m_party, m_world, m_spellTable, request).succeeded();
+    }
+
+    std::vector<OpenYAMM::Game::PartySpellCastRequest> requests;
+
+private:
+    OpenYAMM::Game::Party &m_party;
+    OpenYAMM::Game::IGameplayWorldRuntime &m_world;
+    const OpenYAMM::Game::SpellTable &m_spellTable;
+};
+}
+
 TEST_CASE("battle orders: a spell with no target passes to the next order, and a holder hands the press on")
 {
     using namespace OpenYAMM;
@@ -912,6 +942,40 @@ TEST_CASE("battle orders: a spell with no target passes to the next order, and a
         .pSpecialItemEnchantTable = &loader.getSpecialItemEnchantTable(),
     };
 
+    SUBCASE("Awaken and Stone to Flesh wait for the matching condition")
+    {
+        CastingSceneAdapter casting(party, world, loader.getSpellTable());
+        runtime.bindSceneAdapter(&casting);
+        pHealer->skills["WaterMagic"] = {"WaterMagic", 8, Game::SkillMastery::Master};
+        pHealer->skills["EarthMagic"] = {"EarthMagic", 8, Game::SkillMastery::Master};
+        pHealer->learnSpell(Game::spellIdValue(Game::SpellId::Awaken));
+        pHealer->learnSpell(Game::spellIdValue(Game::SpellId::StoneToFlesh));
+        pHealer->battleOrders = {{.spellName = "Stone to Flesh"}, {.spellName = "Awaken"}};
+        pHealer->battleOrderFallback = Game::BattleOrderFallback::Hold;
+
+        SUBCASE("neither is needed, so the next member acts")
+        {
+            CHECK_EQ(Game::GameplayActionController::executePartyAttack(config).actingMemberIndex, 1);
+            CHECK_EQ(casting.casts, 0);
+            CHECK_EQ(pHealer->spellPoints, 100);
+        }
+        SUBCASE("a sleeping member needs Awaken")
+        {
+            REQUIRE(party.applyMemberCondition(1, Game::CharacterCondition::Asleep));
+            Game::GameplayActionController::executePartyAttack(config);
+            REQUIRE_EQ(casting.casts, 1);
+            CHECK_EQ(casting.requests.front().spellId, Game::spellIdValue(Game::SpellId::Awaken));
+            CHECK_FALSE(party.member(1)->conditions.test(size_t(Game::CharacterCondition::Asleep)));
+        }
+        SUBCASE("a petrified member needs only Stone to Flesh")
+        {
+            REQUIRE(party.applyMemberCondition(1, Game::CharacterCondition::Petrified));
+            Game::GameplayActionController::executePartyAttack(config);
+            REQUIRE_EQ(casting.casts, 1);
+            CHECK_EQ(casting.requests.front().targetCharacterIndex, 1);
+            CHECK_FALSE(party.member(1)->conditions.test(size_t(Game::CharacterCondition::Petrified)));
+        }
+    }
     SUBCASE("a Heal with nobody hurt passes to Lifedrain at the target")
     {
         pHealer->battleOrders = {heal, lifedrain};
@@ -990,36 +1054,6 @@ TEST_CASE("battle orders: a spell with no target passes to the next order, and a
         CHECK_EQ(party.activeMemberIndex(), 0);
         CHECK_EQ(scene.casts, 0);
     }
-}
-
-namespace
-{
-// A scene that carries the party's casts out, so their buffs and heals land, and keeps the requests.
-class CastingSceneAdapter : public StartingSceneAdapter
-{
-public:
-    CastingSceneAdapter(OpenYAMM::Game::Party &party, OpenYAMM::Game::IGameplayWorldRuntime &world,
-        const OpenYAMM::Game::SpellTable &spellTable)
-        : m_party(party)
-        , m_world(world)
-        , m_spellTable(spellTable)
-    {
-    }
-
-    bool tryCastSpellRequest(const OpenYAMM::Game::PartySpellCastRequest &request, const std::string &) override
-    {
-        ++casts;
-        requests.push_back(request);
-        return OpenYAMM::Game::PartySpellSystem::castSpell(m_party, m_world, m_spellTable, request).succeeded();
-    }
-
-    std::vector<OpenYAMM::Game::PartySpellCastRequest> requests;
-
-private:
-    OpenYAMM::Game::Party &m_party;
-    OpenYAMM::Game::IGameplayWorldRuntime &m_world;
-    const OpenYAMM::Game::SpellTable &m_spellTable;
-};
 }
 
 TEST_CASE("upkeep: a press casts the first due spell of a ready member's list")

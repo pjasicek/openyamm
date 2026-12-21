@@ -10,6 +10,22 @@ from one past a multiple of three inside its `monsters` range), `monster_drops`,
 draws them with the mod's own model or a game model ("Binding into a mod" below). The routes below make a new 3D
 monster; check it in a development checkout first, then bind it into the mod.
 
+For scripted spawns, declare `summons: 1` and use `evt.SummonMonstersById`. It returns the number
+placed and their map actor indices. On a map you add, `map_objects: 1` lets you change an actor's
+visibility or hostility with `evt.SetMonsterBit`. See [the Lua guide](LUA.md#stock-event-functions-in-a-mod).
+
+For a new monster family, set the party relation explicitly on each map. The monster's `hostility` stat
+alone does not make the family attack the party. In `studio/isle/sketch.yml` outdoors or `studio/house/objects.yml`
+indoors, Bloodmoon Isle includes all three tiers in `relations`.
+
+```yaml
+relations:
+  - {of: [20401, 20402, 20403], toward: party, relation: hostile}
+```
+
+Run `pack.sh` so Studio sees the mod's monster tables when resolving names and IDs. For manual builds pass the
+mount from `oymap mod stage` to both `validate` and `build`. Check `actor_count` with `hostile: true` in a scenario.
+
 Before modelling, look for a model that already fits: every shipped creature GLB is a source in
 `assets_source/worlds/<world>/models/` (MM6, MM7, MM8, MM9, Xeen, Hesper), and one model can serve several
 descriptors with other colour tiers, scale and stats. A mod may bind a game model under its own descriptor

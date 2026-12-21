@@ -2,7 +2,7 @@
   "backend": "5.3.1",
   "extra_lights": [],
   "geometry_helper_sha256": "ad6d96bcb290762a5a57b52f62f7b0fbab466e51cf32bad2c327db1a8f1aca81",
-  "producer_sha256": "c688e8a8ed37da008286c1e63913205978f0a9cbd4e73945f21a682c284c1537",
+  "producer_sha256": "2de2a8b8ec24ed0ffd916f372c9f402f89e4d6eaee7e71ccc6459cb0b898b836",
   "profile": {
     "ambient_colour": [
       0.83,

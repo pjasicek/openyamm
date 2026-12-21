@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dungeon.source import ROOT, Project, Source  # noqa: E402
 
 sys.path.insert(0, str(ROOT))
-from util.map_export import parse_blv_file  # noqa: E402
+from tools.mm_export.map_export import parse_blv_file  # noqa: E402
 
 GAME = ROOT / "build/game/openyamm"
 SETTINGS_TEMPLATE = ROOT / "output/mm9_rework/scenario_run/settings.ini"

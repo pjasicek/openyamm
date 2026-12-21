@@ -36,6 +36,12 @@ steps:
       actor_visible: {actor_index: 0, current_hp: 0}
   - assert: {qbit_clear: [142901]}
 
+  # The load event restarted a one-hour timer with a one-second delay. Its handler spawned two real actors.
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:ticks", value: 1}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:watchers", value: 2}
+
   # The party's kill: the mod's own QBit.
   - damage_actor: {actor_index: 1, amount: 100000}
   - advance_runtime: {seconds: 2}
@@ -78,6 +84,11 @@ steps:
   - assert: {map: out09.odm, qbit_set: [142901, 142902]}
   - assert:
       state_dump_named_global_var: {name: "mod:fl_watch:evenmorn_arrivals", value: 3}
+  # Cross a full timer interval after loading. The stopped watch must stay stopped.
+  - advance_game_time: {minutes: 61}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:ticks", value: 1}
   # The load's arrival is the cause load; the saved counts of the other causes are as saved (one each).
   - assert:
       state_dump_named_global_var: {name: "mod:fl_watch:arrivals_load", value: 1}
@@ -102,3 +113,5 @@ steps:
       state_dump_named_global_var: {name: "mod:fl_watch:evenmorn_arrivals", value: 3}
   - assert:
       state_dump_named_global_var: {name: "mod:fl_watch:arrivals_load", value: 1}
+  - assert:
+      state_dump_named_global_var: {name: "mod:fl_watch:ticks", value: 1}

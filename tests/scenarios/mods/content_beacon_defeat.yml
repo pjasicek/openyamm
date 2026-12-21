@@ -15,7 +15,7 @@ steps:
       start_map: out09.odm
   - setup_shortcut: {kind: immortal}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
 
   # Into the mod's dungeon by its own ways: the brazier to the isle, the isle's door to the dungeon.
   - press_interact:
@@ -45,7 +45,7 @@ steps:
   - load_map: {map: oute3.odm}
   - advance_runtime: {seconds: 0.5}
   - assert: {map: oute3.odm}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
   - save_game: {name: beacon_set}
   - load_game: {name: beacon_set}
   - advance_runtime: {seconds: 0.5}
@@ -75,7 +75,7 @@ steps:
   - advance_runtime: {seconds: 1}
   - assert: {condition: {name: dead, present: false, member_index: 0}}
   - assert: {condition: {name: unconscious, present: false, member_index: 0}}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
 
   # The woken party saves and loads, and the isle is reached again.
   - save_game: {name: woke}

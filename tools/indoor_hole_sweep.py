@@ -32,7 +32,7 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from util.map_export import parse_blv_file  # noqa: E402
+from tools.mm_export.map_export import parse_blv_file  # noqa: E402
 
 PARTY_RADIUS = 37.0          # the party's collision radius: sample points keep this far from walls and floor edges
 PARTY_HEIGHT = 192.0         # free room a reachable point needs over it (the party's height)

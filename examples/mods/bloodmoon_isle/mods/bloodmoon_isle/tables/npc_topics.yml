@@ -16,3 +16,11 @@
 - number: 61005
   title: Join us
   text: 0
+# Wren's: 61006 runs scripts/wren.lua (a global event), so it has no text of its own.
+- number: 61006
+  title: Come with us
+  text: 0
+# Vela gains this topic in scripts/revenant.lua after Corvin falls.
+- number: 61008
+  title: The silent bell
+  text: 61008

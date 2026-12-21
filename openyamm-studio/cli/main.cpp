@@ -96,6 +96,7 @@ const Command Commands[] = {
             " | mod install --rollback <id> --mods <mods folder>"
             " | mod disable|enable <id> --mods <mods folder> (--layout named | --assets <root>)"
             " | mod list --mods <mods folder>"
+            " | mod tables [table]"
             " | mod check <mod folder> --assets <root> [--mods <mods folder>] [--json] [--scenario <file>]"
             " [--allocations <file>]"
             " | mod stage <mod folder> --assets <root> --mount <folder> [--mods <mods folder>]"
@@ -137,9 +138,10 @@ const Command Commands[] = {
         "what a hand-written handler may use: the scripts' helpers, selectors and enumerations, then the mod Lua "
         "API",
         OpenYAMM::Studio::runScriptReference},
-    {"event-functions", "event-functions [--mod]",
+    {"event-functions", "event-functions [--mod [--reference]]",
         "the names of the functions the game gives event scripts (evt.<name>); --mod: what a content mod's script may "
-        "call (the mod Lua API)", OpenYAMM::Studio::runEventFunctions},
+        "call (the mod Lua API), each call form as a declaration; --reference: the whole reference, with meanings",
+        OpenYAMM::Studio::runEventFunctions},
     {"fmt", "fmt <project> [--check]",
         "rewrite a project's files in canonical form", OpenYAMM::Studio::runFmt},
     {"reads", "reads <outdoor project> [--assets <asset root>] [--land] [--json]",

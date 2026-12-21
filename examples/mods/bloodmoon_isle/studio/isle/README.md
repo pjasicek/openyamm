@@ -72,7 +72,9 @@ OpenYAMM's AGENTS.md: 8 for an oymap build, install or audit, 6 for a game run);
     `reference: out09.odm` (columns left out are taken from Evenmorn's row; also picks Evenmorn's ground shades in
     step 6), `continent: 2`.
   - `encounter_chance: 10`, `treasure_level: 3`, `trap_dice: 2`, `perception_difficulty: 3`,
-    `lock_difficulty: 3`, `refill_days: 336`, `music: 21`, `environment: PLAINS`.
+    `lock_difficulty: 3`, `refill_days: 336`, `music: 100011`, `environment: PLAINS`.
+    The track is bound by the enabled mod. A map-only run with `--extra-mount` can report a missing
+    `Music/100011.mp3`. Use `--mods "$PWD/mods"` to hear the actual track.
   - Three encounter slots: Skeleton Warrior (weight 45, 1-3 per marker), Cleric Moon (35, 1-2), both tier 1, and
     the mod's Bloodmoon Ghoul (20, 1-2, tier 2). Slot numbers 1, 2, 3 are what `sketch.yml` areas and `plan.yml`
     populations name. A slot names a monster family by its picture name without the tier letter, the mod's own
@@ -105,6 +107,9 @@ OpenYAMM's AGENTS.md: 8 for an oymap build, install or audit, 6 for a game run);
     `out09.odm`, with `title` and `into`: a click moves the party).
   - `thing:shrine` (`kind: building` with `parts`: a gabled hall with a portico, a tower with a hip roof; textures
     from the Temple of the Moon, `7hhr1*`; `into` makes its door the dungeon entrance).
+  - the pier road market (house numbers 2002–2004 in `tables/houses.yml`). The inn uses `textures: {roof: bloo_tile}`.
+    The barrel (`thing:wager`) checks `evt.HasArcomageWin` and remembers payment in the party's QBits. Edit its Lua
+    here and run `pack.sh` to rebuild the map script.
   - `thing:hut` (Vela's Hut: `house: 2001` enters the mod's house 2001, where Sister Vela gives the quest),
     `thing:signpost` (three arms),
     `thing:stone_ring` (the blood-stained altar: its `lua` asks a question with `evt.AskQuestion`
@@ -115,11 +120,10 @@ OpenYAMM's AGENTS.md: 8 for an oymap build, install or audit, 6 for a game run);
     bodies `corpse04`, `dec05`.
 - `areas`: six `encounter` areas (`slot`, `count`, `circle`; the two `pop:shrine_ghouls` circles are one
   population of two groups, south-west of the shrine), one `items` area, one `keep_clear` round the pier.
-- `actors`: two hostile Clerics of the Moon at the shrine door. `relations`: the party's foes (214-216) are hostile
-  to the party; the skeleton and wight families are friendly to them both ways. Outdoor actors and relations can
-  name only the game's monsters (Studio reads the outdoor tables from `assets_dev`), so the ghouls come from
-  slot 3 here; a mod's monsters are friendly to every other monster unless a relation says otherwise.
-- `sounds`: surf loops north and south. `events`: a once-only arrival text on a timer.
+- `actors` places two hostile Clerics of the Moon at the shrine door. `relations` makes the clerics (214–216)
+  and all three Blood Moon Ghoul tiers (20401–20403) hostile to the party. Studio reads outdoor actors, relations
+  and ground items from the staged tables. Pass the same `--mount` to the build as to `oymap mod stage`.
+- `sounds`: surf loops on all four shores. `events`: a once-only arrival text on a timer.
 
 Outdoors a decoration is drawn only if `assets_dev/engine/models/decorations.yml` binds a 3D model to its name
 (`indoor_decorations.yml` covers indoor maps only). Check before you place one:
@@ -224,7 +228,7 @@ SDL_AUDIODRIVER=dummy "$OPENYAMM/tools/run_game.sh" --isolated isle_tour --world
     --set video.vsync=true --set "debug.screenshot_tour_path=$o/shots/tour.yml"
 ```
 
-The tour turns the HUD off (`render hud off`), sets 13:00 and takes twelve shots: pier, two overviews, the shrine
+The tour turns the HUD off (`render hud off`), sets 13:00 and takes shots of the pier, the market, the inn, two overviews, the shrine
 door from the road and close up, the camp twice, an aerial view from the north, the ridge, the shrine at 23:30
 and the two ghoul packs at 13:00.
 Shot positions are map units; `yaw` is radians (0 east, -1.5708 south). Look at every shot: nothing floating or

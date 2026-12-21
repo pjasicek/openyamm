@@ -365,7 +365,7 @@ class GuberlandCity(CityHooks):
     def scene(self, build, scene: dict) -> None:
         super().scene(build, scene)
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         citylua.bars_cutout(build, blv, scene)
         liquids.apply(build, scene)

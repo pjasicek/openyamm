@@ -11428,14 +11428,15 @@ private:
                     ++choice;
                     body.push_back(indent + (choice == 1 ? "if " : choice == choices.size() ? "else" : "elseif ")
                         + (choice == choices.size() ? std::string() : drawn + " == " + std::to_string(choice) + " then"));
-                    body.push_back(indent + "    GiveItem(" + std::to_string(number) + ")");
+                    body.push_back(indent + "    evt.GiveItem(" + std::to_string(number) + ")");
                 }
 
                 body.push_back(indent + "end");
             }
             else if (key == "give_item" || key == "take_item")
             {
-                body.push_back(indent + (key == "give_item" ? "GiveItem(" : "RemoveItem(")
+                // (evt.GiveItem: the mod Lua API has no bare GiveItem, and a content mod's map script runs in it.)
+                body.push_back(indent + (key == "give_item" ? "evt.GiveItem(" : "RemoveItem(")
                     + std::to_string(resolveNamedNumber(value, "items", "wiring.yml", effectPath + "." + key)) + ")");
             }
             else if (key == "text")

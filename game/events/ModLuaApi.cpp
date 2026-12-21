@@ -3,6 +3,7 @@
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
+#include <cctype>
 #include <charconv>
 #include <iostream>
 #include <regex>
@@ -37,6 +38,342 @@ std::string scalarOr(const YAML::Node &node, const char *pKey, const std::string
 {
     const YAML::Node value = node[pKey];
     return value && value.IsScalar() ? value.Scalar() : fallback;
+}
+
+// Reads the type language of ModLuaApi.yml's header: union := postfix ('|' postfix)*, postfix := primary '?'?,
+// primary := name | '{' union '}' | '{' field (',' field)* '}', field := name '?'? ':' union.
+class TypeReader
+{
+public:
+    explicit TypeReader(const std::string &text)
+        : m_text(text)
+    {
+    }
+
+    bool read(ModLuaApiType &type, std::string &errorMessage)
+    {
+        if (!readUnion(type))
+        {
+            errorMessage = "type '" + m_text + "': " + m_error;
+            return false;
+        }
+
+        skipSpaces();
+
+        if (m_at != m_text.size())
+        {
+            errorMessage = "type '" + m_text + "': unexpected '" + m_text.substr(m_at) + "'";
+            return false;
+        }
+
+        return true;
+    }
+
+private:
+    void skipSpaces()
+    {
+        while (m_at < m_text.size() && m_text[m_at] == ' ')
+        {
+            ++m_at;
+        }
+    }
+
+    bool take(char character)
+    {
+        skipSpaces();
+
+        if (m_at < m_text.size() && m_text[m_at] == character)
+        {
+            ++m_at;
+            return true;
+        }
+
+        return false;
+    }
+
+    std::string readName()
+    {
+        skipSpaces();
+        const size_t begin = m_at;
+
+        while (m_at < m_text.size()
+            && (std::isalnum(static_cast<unsigned char>(m_text[m_at])) != 0 || m_text[m_at] == '_'
+                || (m_text[m_at] == '.' && m_at > begin)))
+        {
+            ++m_at;
+        }
+
+        return m_text.substr(begin, m_at - begin);
+    }
+
+    bool readUnion(ModLuaApiType &type)
+    {
+        if (!readPostfix(type))
+        {
+            return false;
+        }
+
+        if (!take('|'))
+        {
+            return true;
+        }
+
+        ModLuaApiType alternatives;
+        alternatives.kind = ModLuaApiTypeKind::Union;
+        alternatives.items.push_back(std::move(type));
+
+        do
+        {
+            ModLuaApiType next;
+
+            if (!readPostfix(next))
+            {
+                return false;
+            }
+
+            alternatives.items.push_back(std::move(next));
+        } while (take('|'));
+
+        type = std::move(alternatives);
+        return true;
+    }
+
+    bool readPostfix(ModLuaApiType &type)
+    {
+        if (!readPrimary(type))
+        {
+            return false;
+        }
+
+        type.nilable = take('?');
+        return true;
+    }
+
+    bool readPrimary(ModLuaApiType &type)
+    {
+        if (take('{'))
+        {
+            // A record starts with `name:` or `name?:`.
+            const size_t start = m_at;
+            const std::string first = readName();
+            const bool record = !first.empty() && (take(':') || (take('?') && take(':')));
+            m_at = start;
+
+            if (record)
+            {
+                type.kind = ModLuaApiTypeKind::Record;
+
+                do
+                {
+                    ModLuaApiField field;
+                    field.name = readName();
+                    field.optional = take('?');
+
+                    if (field.name.empty() || !take(':') || !readUnion(field.type))
+                    {
+                        m_error = m_error.empty() ? "a record's field is `name: type`" : m_error;
+                        return false;
+                    }
+
+                    type.fields.push_back(std::move(field));
+                } while (take(','));
+            }
+            else
+            {
+                type.kind = ModLuaApiTypeKind::List;
+                type.items.emplace_back();
+
+                if (!readUnion(type.items.back()))
+                {
+                    return false;
+                }
+            }
+
+            if (!take('}'))
+            {
+                m_error = "a '{' without its '}'";
+                return false;
+            }
+
+            return true;
+        }
+
+        const std::string name = readName();
+        static const std::pair<const char *, ModLuaApiTypeKind> Names[] = {{"any", ModLuaApiTypeKind::Any},
+            {"nil", ModLuaApiTypeKind::Nil}, {"integer", ModLuaApiTypeKind::Integer},
+            {"number", ModLuaApiTypeKind::Number}, {"string", ModLuaApiTypeKind::String},
+            {"boolean", ModLuaApiTypeKind::Boolean}, {"function", ModLuaApiTypeKind::Function},
+            {"table", ModLuaApiTypeKind::Table}};
+
+        if (name.empty())
+        {
+            m_error = "a type name is missing";
+            return false;
+        }
+
+        for (const auto &[pName, kind] : Names)
+        {
+            if (name == pName)
+            {
+                type.kind = kind;
+                return true;
+            }
+        }
+
+        // `selector` or a constant set: an integer with a name.
+        type.kind = ModLuaApiTypeKind::Integer;
+        type.name = name;
+        return true;
+    }
+
+    const std::string &m_text;
+    size_t m_at = 0;
+    std::string m_error;
+};
+
+bool readParameter(const YAML::Node &node, bool result, ModLuaApiParameter &parameter, std::string &errorMessage)
+{
+    if (node.IsScalar() && result)
+    {
+        parameter.typeText = node.Scalar();
+    }
+    else if (node.IsMap())
+    {
+        parameter.name = scalarOr(node, "name");
+        parameter.typeText = scalarOr(node, "type");
+        parameter.optional = node["optional"].as<bool>(false);
+        parameter.defaultValue = scalarOr(node, "default");
+        parameter.doc = scalarOr(node, "doc");
+    }
+
+    if ((!result && parameter.name.empty()) || parameter.typeText.empty())
+    {
+        errorMessage = result ? "a result needs a type" : "a parameter needs a name and a type";
+        return false;
+    }
+
+    if (!parameter.defaultValue.empty() && !parameter.optional)
+    {
+        errorMessage = "parameter '" + parameter.name + "' has a default but is not optional";
+        return false;
+    }
+
+    return readModLuaApiType(parameter.typeText, parameter.type, errorMessage);
+}
+
+bool readSignature(const YAML::Node &node, ModLuaApiSignature &signature, std::string &errorMessage)
+{
+    if (!node.IsMap())
+    {
+        errorMessage = "a call form is a map {params, result, doc}";
+        return false;
+    }
+
+    signature.doc = scalarOr(node, "doc");
+
+    if (const YAML::Node params = node["params"]; params)
+    {
+        if (!params.IsSequence())
+        {
+            errorMessage = "params is a list";
+            return false;
+        }
+
+        for (const YAML::Node &param : params)
+        {
+            ModLuaApiParameter parameter;
+
+            if (!readParameter(param, false, parameter, errorMessage))
+            {
+                return false;
+            }
+
+            if (!parameter.optional && !signature.parameters.empty() && signature.parameters.back().optional)
+            {
+                errorMessage = "parameter '" + parameter.name + "' is required after an optional one";
+                return false;
+            }
+
+            signature.parameters.push_back(std::move(parameter));
+        }
+    }
+
+    if (const YAML::Node result = node["result"]; result)
+    {
+        if (result.IsSequence())
+        {
+            for (const YAML::Node &value : result)
+            {
+                ModLuaApiParameter parameter;
+
+                if (!readParameter(value, true, parameter, errorMessage))
+                {
+                    return false;
+                }
+
+                signature.results.push_back(std::move(parameter));
+            }
+        }
+        else
+        {
+            ModLuaApiParameter parameter;
+
+            if (!readParameter(result, true, parameter, errorMessage))
+            {
+                return false;
+            }
+
+            signature.results.push_back(std::move(parameter));
+        }
+    }
+
+    return true;
+}
+
+// Whether a named integer type is one the contract knows: selector, a value entry (Players) or a const table.
+bool knownIntegerName(const ModLuaApi &api, const ModLuaApiType &type, std::string &unknown)
+{
+    if (type.kind == ModLuaApiTypeKind::Integer && !type.name.empty() && type.name != "selector"
+        && !type.name.starts_with("const."))
+    {
+        const ModLuaApiEntry *pValue = api.find(type.name);
+
+        if (pValue == nullptr || pValue->kind != ModLuaApiKind::Value)
+        {
+            unknown = type.name;
+            return false;
+        }
+    }
+
+    for (const ModLuaApiType &item : type.items)
+    {
+        if (!knownIntegerName(api, item, unknown))
+        {
+            return false;
+        }
+    }
+
+    for (const ModLuaApiField &field : type.fields)
+    {
+        if (!knownIntegerName(api, field.type, unknown))
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+std::string kindsText(const std::vector<ModLuaValueKind> &arguments)
+{
+    std::string text;
+
+    for (const ModLuaValueKind kind : arguments)
+    {
+        text += (text.empty() ? "" : ", ") + std::string(modLuaValueKindName(kind));
+    }
+
+    return text;
 }
 
 // The lines of a Lua text with comments blanked, so that a commented-out call is not read as one.
@@ -148,8 +485,6 @@ bool readModLuaApi(const std::string &yamlText, ModLuaApi &api, std::string &err
         ModLuaApiEntry entry;
         entry.name = scalarOr(node, "name");
         entry.implementation = scalarOr(node, "impl", entry.name);
-        entry.arguments = scalarOr(node, "args");
-        entry.result = scalarOr(node, "result");
         entry.since = scalarOr(node, "since");
         entry.stability = scalarOr(node, "stability");
         entry.doc = scalarOr(node, "doc");
@@ -191,10 +526,264 @@ bool readModLuaApi(const std::string &yamlText, ModLuaApi &api, std::string &err
             return false;
         }
 
+        if (node["args"] || (node["result"] && !node["signatures"]))
+        {
+            errorMessage = "entry '" + entry.name + "': arguments and results are in `signatures`";
+            return false;
+        }
+
+        if (const YAML::Node signatures = node["signatures"]; signatures)
+        {
+            if (!signatures.IsSequence())
+            {
+                errorMessage = "entry '" + entry.name + "': signatures is a list of call forms";
+                return false;
+            }
+
+            for (const YAML::Node &form : signatures)
+            {
+                ModLuaApiSignature signature;
+                std::string problem;
+
+                if (!readSignature(form, signature, problem))
+                {
+                    errorMessage = "entry '" + entry.name + "': " + problem;
+                    return false;
+                }
+
+                entry.signatures.push_back(std::move(signature));
+            }
+        }
+
+        if (entry.signatures.empty() != (entry.kind == ModLuaApiKind::Value))
+        {
+            errorMessage = "entry '" + entry.name + "': a function has one or more signatures, a value none";
+            return false;
+        }
+
+        // The arguments the environment checks lie inside a form.
+        size_t widest = 0;
+
+        for (const ModLuaApiSignature &signature : entry.signatures)
+        {
+            widest = std::max(widest, signature.parameters.size());
+        }
+
+        for (const int argument : {entry.ownedArgument, entry.selectorArgument, entry.handlerArgument,
+                 entry.eventArgument, entry.textArgument})
+        {
+            if (argument < 0 || static_cast<size_t>(argument) > widest)
+            {
+                errorMessage = "entry '" + entry.name + "': argument " + std::to_string(argument)
+                    + " is past its signatures";
+                return false;
+            }
+        }
+
         api.entries.push_back(std::move(entry));
     }
 
+    for (const ModLuaApiEntry &entry : api.entries)
+    {
+        for (const ModLuaApiSignature &signature : entry.signatures)
+        {
+            for (const std::vector<ModLuaApiParameter> *pList : {&signature.parameters, &signature.results})
+            {
+                for (const ModLuaApiParameter &parameter : *pList)
+                {
+                    std::string unknown;
+
+                    if (!knownIntegerName(api, parameter.type, unknown))
+                    {
+                        errorMessage = "entry '" + entry.name + "': type '" + unknown
+                            + "' is neither a base type nor a constant set of the contract";
+                        return false;
+                    }
+                }
+            }
+        }
+    }
+
     return true;
+}
+
+size_t ModLuaApiSignature::requiredCount() const
+{
+    size_t count = 0;
+
+    for (const ModLuaApiParameter &parameter : parameters)
+    {
+        count += parameter.optional ? 0 : 1;
+    }
+
+    return count;
+}
+
+bool readModLuaApiType(const std::string &text, ModLuaApiType &type, std::string &errorMessage)
+{
+    type = {};
+    return TypeReader(text).read(type, errorMessage);
+}
+
+std::string modLuaApiTypeText(const ModLuaApiType &type)
+{
+    std::string text;
+
+    switch (type.kind)
+    {
+        case ModLuaApiTypeKind::Any: text = "any"; break;
+        case ModLuaApiTypeKind::Nil: text = "nil"; break;
+        case ModLuaApiTypeKind::Integer: text = type.name.empty() ? "integer" : type.name; break;
+        case ModLuaApiTypeKind::Number: text = "number"; break;
+        case ModLuaApiTypeKind::String: text = "string"; break;
+        case ModLuaApiTypeKind::Boolean: text = "boolean"; break;
+        case ModLuaApiTypeKind::Function: text = "function"; break;
+        case ModLuaApiTypeKind::Table: text = "table"; break;
+        case ModLuaApiTypeKind::List: text = "{" + modLuaApiTypeText(type.items.front()) + "}"; break;
+        case ModLuaApiTypeKind::Record:
+            text = "{";
+
+            for (const ModLuaApiField &field : type.fields)
+            {
+                text += (text.size() > 1 ? ", " : "") + field.name + (field.optional ? "?: " : ": ")
+                    + modLuaApiTypeText(field.type);
+            }
+
+            text += "}";
+            break;
+        case ModLuaApiTypeKind::Union:
+            for (const ModLuaApiType &item : type.items)
+            {
+                text += (text.empty() ? "" : "|") + modLuaApiTypeText(item);
+            }
+
+            if (type.nilable)
+            {
+                text = "(" + text + ")";
+            }
+
+            break;
+    }
+
+    return type.nilable ? text + "?" : text;
+}
+
+const char *modLuaValueKindName(ModLuaValueKind kind)
+{
+    switch (kind)
+    {
+        case ModLuaValueKind::Nil: return "nil";
+        case ModLuaValueKind::Integer: return "integer";
+        case ModLuaValueKind::Number: return "number";
+        case ModLuaValueKind::String: return "string";
+        case ModLuaValueKind::Boolean: return "boolean";
+        case ModLuaValueKind::Function: return "function";
+        case ModLuaValueKind::Table: return "table";
+        case ModLuaValueKind::Unknown: return "?";
+    }
+
+    return "?";
+}
+
+bool modLuaApiTypeAccepts(const ModLuaApiType &type, ModLuaValueKind kind)
+{
+    if (kind == ModLuaValueKind::Unknown || type.kind == ModLuaApiTypeKind::Any)
+    {
+        return true;
+    }
+
+    if (kind == ModLuaValueKind::Nil && (type.nilable || type.kind == ModLuaApiTypeKind::Nil))
+    {
+        return true;
+    }
+
+    switch (type.kind)
+    {
+        case ModLuaApiTypeKind::Integer: return kind == ModLuaValueKind::Integer;
+        case ModLuaApiTypeKind::Number: return kind == ModLuaValueKind::Integer || kind == ModLuaValueKind::Number;
+        case ModLuaApiTypeKind::String: return kind == ModLuaValueKind::String;
+        case ModLuaApiTypeKind::Boolean: return kind == ModLuaValueKind::Boolean;
+        case ModLuaApiTypeKind::Function: return kind == ModLuaValueKind::Function;
+        case ModLuaApiTypeKind::Table:
+        case ModLuaApiTypeKind::List:
+        case ModLuaApiTypeKind::Record: return kind == ModLuaValueKind::Table;
+        case ModLuaApiTypeKind::Union:
+            return std::any_of(type.items.begin(), type.items.end(),
+                [kind](const ModLuaApiType &item) { return modLuaApiTypeAccepts(item, kind); });
+        default: return false;
+    }
+}
+
+const ModLuaApiSignature *modLuaApiMatchSignature(const ModLuaApiEntry &entry,
+    const std::vector<ModLuaValueKind> &arguments)
+{
+    for (const ModLuaApiSignature &signature : entry.signatures)
+    {
+        const size_t count = std::max(arguments.size(), signature.parameters.size());
+        bool fits = true;
+
+        for (size_t index = 0; index < count && fits; ++index)
+        {
+            if (index >= signature.parameters.size())
+            {
+                // Past the form's parameters only nils, which Lua cannot tell from none.
+                fits = arguments[index] == ModLuaValueKind::Nil;
+                continue;
+            }
+
+            const ModLuaApiParameter &parameter = signature.parameters[index];
+            const ModLuaValueKind kind = index < arguments.size() ? arguments[index] : ModLuaValueKind::Nil;
+            fits = (kind == ModLuaValueKind::Nil && parameter.optional) || modLuaApiTypeAccepts(parameter.type, kind);
+        }
+
+        if (fits)
+        {
+            return &signature;
+        }
+    }
+
+    return nullptr;
+}
+
+std::string modLuaApiCallProblem(const ModLuaApiEntry &entry, const std::vector<ModLuaValueKind> &arguments)
+{
+    if (entry.kind == ModLuaApiKind::Value || modLuaApiMatchSignature(entry, arguments) != nullptr)
+    {
+        return {};
+    }
+
+    std::string problem = entry.name + ": no call form takes (" + kindsText(arguments) + "); "
+        + (entry.signatures.size() == 1 ? "its form: " : "its forms: ");
+
+    for (size_t index = 0; index < entry.signatures.size(); ++index)
+    {
+        problem += (index == 0 ? "" : " | ") + modLuaApiDeclaration(entry, entry.signatures[index]);
+    }
+
+    return problem;
+}
+
+std::string modLuaApiDeclaration(const ModLuaApiEntry &entry, const ModLuaApiSignature &signature)
+{
+    std::string text = entry.name + "(";
+
+    for (size_t index = 0; index < signature.parameters.size(); ++index)
+    {
+        const ModLuaApiParameter &parameter = signature.parameters[index];
+        text += (index == 0 ? "" : ", ") + parameter.name + (parameter.optional ? "?: " : ": ")
+            + modLuaApiTypeText(parameter.type) + (parameter.defaultValue.empty() ? "" : " = " + parameter.defaultValue);
+    }
+
+    text += ")";
+
+    for (size_t index = 0; index < signature.results.size(); ++index)
+    {
+        const ModLuaApiParameter &result = signature.results[index];
+        text += (index == 0 ? " -> " : ", ") + (result.name.empty() ? "" : result.name + ": ")
+            + modLuaApiTypeText(result.type);
+    }
+
+    return text;
 }
 
 const ModLuaApi &modLuaApi()
@@ -252,25 +841,47 @@ std::string modLuaApiReference()
 
     text << "\n";
 
+    text << "Types: integer, number, string, boolean, function, table, any; selector (MapVar(n), Gold, ...); a constant "
+            "set (Players, DoorAction, const.Damage): one of its integers; {T} a list; {a: T, b?: T} a table with "
+            "those fields; T? T or nil; A|B either. name?: an optional argument (= its default).\n";
+
     for (const ModLuaApiEntry &entry : api.entries)
     {
-        text << "\n" << entry.name;
+        text << "\n";
 
-        if (entry.kind != ModLuaApiKind::Value)
+        if (entry.kind == ModLuaApiKind::Value)
         {
-            text << "(" << entry.arguments << ")";
+            text << entry.name << "\n";
         }
 
-        if (!entry.result.empty())
+        for (const ModLuaApiSignature &signature : entry.signatures)
         {
-            text << " -> " << entry.result;
+            text << modLuaApiDeclaration(entry, signature) << "\n";
+
+            if (!signature.doc.empty())
+            {
+                text << "    -- " << signature.doc << "\n";
+            }
         }
 
-        text << "  [" << modLuaApiKindName(entry.kind)
-             << (entry.scope == ModLuaApiScope::Map ? ", map scripts" : "")
+        text << "    [" << modLuaApiKindName(entry.kind) << (entry.scope == ModLuaApiScope::Map ? ", map scripts" : "")
              << (entry.scope == ModLuaApiScope::Global ? ", global scripts" : "")
              << (entry.ownMapOnly ? ", the mod's own maps" : "") << ", since " << entry.since << ", "
-             << entry.stability << "]\n    " << entry.doc << "\n";
+             << entry.stability << "] " << entry.doc << "\n";
+
+        // Each parameter's meaning once, under its name.
+        std::set<std::string> described;
+
+        for (const ModLuaApiSignature &signature : entry.signatures)
+        {
+            for (const ModLuaApiParameter &parameter : signature.parameters)
+            {
+                if (!parameter.doc.empty() && described.insert(parameter.name + "\n" + parameter.doc).second)
+                {
+                    text << "    " << parameter.name << ": " << parameter.doc << "\n";
+                }
+            }
+        }
     }
 
     return text.str();
@@ -297,6 +908,8 @@ std::string ModLuaChunk::chunkName() const
 std::vector<std::string> modLuaOwnedWriteProblems(const ModLuaChunk &chunk)
 {
     static const std::regex QBitWrite(R"(\b(SetQuestBit|ClearQuestBit)\s*\(\s*(\d+)\s*\))");
+    static const std::regex NpcCall(
+        R"(\bevt\.(MoveNPC|SpeakNPC|SetNPCGreeting|SetNPCTopic)\s*\(\s*(\d+)\s*[,)])");
     static const std::regex PlayerBitWrite(
         R"(\b(SetPlayerBit|ClearPlayerBit)\s*\(\s*(?:PlayerBit\s*\(\s*(\d+)\s*\)|(\d+))\s*\))");
     std::vector<std::string> problems;
@@ -324,6 +937,18 @@ std::vector<std::string> modLuaOwnedWriteProblems(const ModLuaChunk &chunk)
                 problems.push_back(where + (*match)[1].str() + "(" + qbit + ") writes a QBit that is "
                     "not the mod's: use its own qbits range, a required mod's, or name the QBit with a reason in "
                     "mod.yml writes_qbits");
+            }
+        }
+
+        for (std::sregex_iterator match(lines[index].begin(), lines[index].end(), NpcCall), end; match != end;
+             ++match)
+        {
+            const std::string npc = (*match)[2].str();
+
+            if (!owned("npcs", npc))
+            {
+                problems.push_back(where + "evt." + (*match)[1].str() + "(" + npc + ") needs an NPC in the mod's "
+                    "npcs range or a required mod's");
             }
         }
 

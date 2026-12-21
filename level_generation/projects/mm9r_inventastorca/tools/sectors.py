@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
-from util.map_export import parse_blv_file  # noqa: E402
+from tools.mm_export.map_export import parse_blv_file  # noqa: E402
 blv = parse_blv_file(Path(__file__).resolve().parents[1] / "work/runtime/inventastorca.blv")["payload"]
 V = np.array([[v["x"], v["y"], v["z"]] for v in blv["vertices"]], float) if isinstance(blv["vertices"][0], dict) \
     else np.array(blv["vertices"], float)

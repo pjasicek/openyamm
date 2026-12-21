@@ -1338,7 +1338,7 @@ InventoryItemUseResult InventoryItemUseRuntime::useItemOnMember(
                 pItemDefinition->name.empty()
                     ? Engine::localize(pEntry->itemName)
                     : Engine::localizeRecord(pItemDefinition->name, "item", pItemDefinition->itemId, "name");
-            result.readableBody = Engine::localize(pEntry->text);
+            result.readableBody = Engine::localizeRecord(pEntry->text, "scroll", pEntry->itemId, "text");
             return result;
         }
 

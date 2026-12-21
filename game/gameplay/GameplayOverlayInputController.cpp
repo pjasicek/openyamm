@@ -2657,6 +2657,15 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
         return false;
     }
 
+    const auto zoomMap = [&view, &journalScreen, pJournalMinimapState](int delta)
+    {
+        const IGameplayWorldRuntime *pWorld = view.worldRuntime();
+        journalScreen.mapZoomStep =
+            journalMapZoomStep(journalScreen.mapZoomStep, delta, pWorld != nullptr && pWorld->isIndoorMap());
+        clampGameplayJournalMapState(journalScreen, pJournalMinimapState);
+        journalScreen.cachedMapValid = false;
+    };
+
     const auto adjustPage =
         [&journalScreen](int delta)
         {
@@ -2701,19 +2710,9 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
 
     if (journalScreen.view == GameplayUiController::JournalView::Map)
     {
-        if (zoomInPressed && !view.interactionState().journalMapKeyZoomLatch)
+        if ((zoomInPressed || zoomOutPressed) && !view.interactionState().journalMapKeyZoomLatch)
         {
-            journalScreen.mapZoomStep =
-                std::min(journalScreen.mapZoomStep + 1, static_cast<int>(GameplayJournalMapZoomLevels.size()) - 1);
-            clampGameplayJournalMapState(journalScreen, pJournalMinimapState);
-            journalScreen.cachedMapValid = false;
-            view.interactionState().journalMapKeyZoomLatch = true;
-        }
-        else if (zoomOutPressed && !view.interactionState().journalMapKeyZoomLatch)
-        {
-            journalScreen.mapZoomStep = std::max(journalScreen.mapZoomStep - 1, 0);
-            clampGameplayJournalMapState(journalScreen, pJournalMinimapState);
-            journalScreen.cachedMapValid = false;
+            zoomMap(zoomInPressed ? 1 : -1);
             view.interactionState().journalMapKeyZoomLatch = true;
         }
         else if (!zoomInPressed && !zoomOutPressed)
@@ -2721,18 +2720,9 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
             view.interactionState().journalMapKeyZoomLatch = false;
         }
 
-        if (mouseWheelDelta > 0.0f)
+        if (mouseWheelDelta != 0.0f)
         {
-            journalScreen.mapZoomStep =
-                std::min(journalScreen.mapZoomStep + 1, static_cast<int>(GameplayJournalMapZoomLevels.size()) - 1);
-            clampGameplayJournalMapState(journalScreen, pJournalMinimapState);
-            journalScreen.cachedMapValid = false;
-        }
-        else if (mouseWheelDelta < 0.0f)
-        {
-            journalScreen.mapZoomStep = std::max(journalScreen.mapZoomStep - 1, 0);
-            clampGameplayJournalMapState(journalScreen, pJournalMinimapState);
-            journalScreen.cachedMapValid = false;
+            zoomMap(mouseWheelDelta > 0.0f ? 1 : -1);
         }
     }
     else
@@ -3175,7 +3165,7 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
     }
 
     const auto activateJournalTarget =
-        [&view, &journalScreen, &adjustPage, &resolveTrainerPage, pJournalMinimapState](
+        [&view, &journalScreen, &adjustPage, &resolveTrainerPage, &zoomMap](
             const GameplayJournalPointerTarget &target)
         {
             switch (target.type)
@@ -3331,35 +3321,16 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
                 break;
 
             case GameplayJournalPointerTargetType::MapZoomInButton:
-                if (journalTrainerMapShown(journalScreen))
-                {
-                    zoomJournalTrainerMap(journalScreen, 1);
-                    break;
-                }
-
-                journalScreen.view = GameplayUiController::JournalView::Map;
-                journalScreen.mapZoomStep =
-                    std::min(journalScreen.mapZoomStep + 1, static_cast<int>(GameplayJournalMapZoomLevels.size()) - 1);
-
-                if (view.worldRuntime() != nullptr)
-                {
-                    journalScreen.mapCenterX = view.worldRuntime()->partyX();
-                    journalScreen.mapCenterY = view.worldRuntime()->partyY();
-                }
-
-                clampGameplayJournalMapState(journalScreen, pJournalMinimapState);
-                journalScreen.cachedMapValid = false;
-                break;
-
             case GameplayJournalPointerTargetType::MapZoomOutButton:
+            {
+                const int delta = target.type == GameplayJournalPointerTargetType::MapZoomInButton ? 1 : -1;
                 if (journalTrainerMapShown(journalScreen))
                 {
-                    zoomJournalTrainerMap(journalScreen, -1);
+                    zoomJournalTrainerMap(journalScreen, delta);
                     break;
                 }
 
                 journalScreen.view = GameplayUiController::JournalView::Map;
-                journalScreen.mapZoomStep = std::max(journalScreen.mapZoomStep - 1, 0);
 
                 if (view.worldRuntime() != nullptr)
                 {
@@ -3367,9 +3338,9 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
                     journalScreen.mapCenterY = view.worldRuntime()->partyY();
                 }
 
-                clampGameplayJournalMapState(journalScreen, pJournalMinimapState);
-                journalScreen.cachedMapValid = false;
+                zoomMap(delta);
                 break;
+            }
 
             case GameplayJournalPointerTargetType::MapNote:
                 journalScreen.view = GameplayUiController::JournalView::Map;

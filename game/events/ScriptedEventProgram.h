@@ -115,8 +115,10 @@ public:
 
 private:
     // A title, hint or target name of an event in the interface language (docs/LOCALIZATION.md): a mod's event
-    // through the mod's own catalogue.
-    std::string localizedText(uint16_t eventId, const std::string &english) const;
+    // through the mod's own catalogue, under the translation context its metadata records for that text (a map
+    // addition's "map_addition:<stem>/<id>.hint"), else its context-free entry.
+    std::string localizedText(uint16_t eventId, const std::string &english,
+        const std::unordered_map<uint16_t, std::string> *pContexts = nullptr) const;
     static bool populateMetadataFromLua(
         lua_State *pLuaState,
         ScriptedEventScope scope,
@@ -127,6 +129,9 @@ private:
     std::optional<std::string> m_luaSourceName;
     std::vector<ModLuaChunk> m_modChunks;
     std::unordered_map<uint16_t, std::string> m_eventOwners;
+    // The translation contexts of a mod's event's title and hint (meta.textContexts[event] = {title, hint}).
+    std::unordered_map<uint16_t, std::string> m_titleContexts;
+    std::unordered_map<uint16_t, std::string> m_hintContexts;
     uint64_t m_cacheId = 0;
     ScriptedEventScope m_scope = ScriptedEventScope::Map;
     std::vector<uint16_t> m_eventIds;

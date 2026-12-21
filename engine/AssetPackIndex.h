@@ -75,10 +75,13 @@ struct PrivateModRoot
     // Folders whose every file is an asset of its own (assets/, and its cooked Android overlay cooked/android/).
     std::vector<std::string> directories;
 
+    // Studio may stage dependencies from a different mods directory. Never read from a manifest.
+    std::filesystem::path parentDirectory = {};
+
     bool operator==(const PrivateModRoot &other) const = default;
 };
 
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) || defined(OPENYAMM_IOS)
 inline constexpr bool DefaultContentModAndroidOverlay = true;
 #else
 inline constexpr bool DefaultContentModAndroidOverlay = false;
@@ -95,9 +98,8 @@ struct InstalledContentOptions
     // The content mods that are on (format 2). None of them is ever one of namedMods: their folders are not mounted
     // over the game's files. Empty: none.
     std::vector<PrivateModRoot> privateMods;
-    // Whether a content mod's file is read from its cooked Android overlay (cooked/android/<path>, ModFileRules.h)
-    // when the mod has one there: in the Android build, whose GPUs sample ETC2/EAC/ASTC and not the desktop BC
-    // textures in assets/. Elsewhere the overlay is never read. Tests set it to check either platform's choice.
+    // Android and iOS select mobile textures under cooked/android/assets/ (modMobileTexturePath).
+    // Desktop reads the BC textures under assets/. Tests can exercise either lookup.
     bool contentModAndroidOverlay = DefaultContentModAndroidOverlay;
     // [updates] keep_modified_packs: a pack whose size differs from the index is mounted anyway.
     bool acceptModifiedPacks = false;

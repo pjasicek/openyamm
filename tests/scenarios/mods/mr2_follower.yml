@@ -1,0 +1,72 @@
+# A content mod's NPC joins the party as a follower from a topic (MODDER_REPORT_20261221.md item 12): mr2_guide
+# (fixtures/mr2_follower) adds Lina the guide, whose global script's topics call evt.AddFollower, evt.HasFollower and
+# evt.RemoveFollower (feature followers 1, the mod's own npcs). With four followers the party is full: she does not
+# join and nothing changes. With room she joins, says she follows, and goes home again; a save keeps her.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/mr2_follower.yml --scenario-no-color
+id: mods.mr2_follower
+title: "Content mods: a mod NPC follows the party from a topic, only when the party has room"
+world: mm7
+mode: faithful
+tags: [mods, events, followers]
+mods:
+  fixture: fixtures/mr2_follower
+steps:
+  - new_game_flow:
+      start_map: out09.odm
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "mr2_guide 1.0.0: on, content mod"}
+
+  # Four of the game's NPCs follow: the party is full, Lina stays.
+  - lua_event: {source: "AddFollowerNpc(1) AddFollowerNpc(2) AddFollowerNpc(3) AddFollowerNpc(4)"}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event: {source: "evt.SpeakNPC(7131)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "Follow me"}}
+  - select_topic: {match_label: "Follow me"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(not qbit(143131), "Lina joined a full party")
+  - select_topic: {match_label: "Are you with us"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(not qbit(143132), "Lina says she follows a full party")
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+
+  # One leaves: Lina joins, and says so.
+  - lua_event: {source: "RemoveFollowerNpc(4)"}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event: {source: "evt.SpeakNPC(7131)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Follow me"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(qbit(143131), "Lina did not join a party with room")
+  - lua_event: {source: "assert(HasFollowerNpc(7131), 'Lina is no follower')"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+
+  # A save and a load keep her.
+  - save_game: {name: guided}
+  - load_game: {name: guided}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "assert(HasFollowerNpc(7131), 'Lina is gone after the load')"}
+  - lua_event: {source: "evt.SpeakNPC(7131)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Are you with us"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(qbit(143132), "Lina does not say she follows")
+
+  # Sent home: she follows no more.
+  - select_topic: {match_label: "Go home"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(qbit(143133), "evt.RemoveFollower found no Lina")
+  - lua_event: {source: "assert(not HasFollowerNpc(7131), 'Lina still follows')"}

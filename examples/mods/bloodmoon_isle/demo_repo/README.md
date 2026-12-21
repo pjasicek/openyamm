@@ -1,5 +1,9 @@
 # Bloodmoon Isle: OpenYAMM's example content mod
 
+**Version 1.1.2 requires OpenYAMM 3.28 or later.** For saves started with 1.1.1, keep that version installed.
+On your first visit to the House of the Blood Moon, a bell calls a guard into the well. Defeat Abbot Corvin
+and ask Sister Vela about the silent bell.
+
 An example mod for [OpenYAMM](https://github.com/pjasicek/openyamm), made to show how content mods are built. It is
 small and not a full adventure: an island south of Evenmorn Island, a dungeon under its shrine, one quest, the Blood
 Moon Ghouls and their named Revenant, Ysolde the moon hunter who joins the party, a music track, placed sounds and a
@@ -41,13 +45,18 @@ screen. Switch it on there (or add `bloodmoon_isle` to `mods/enabled.yml`) and s
 (`cooked/android/`); it has been played on desktop builds, and a check on an Android device is still to come.
 Evenmorn Island's boat sails to the isle on Mondays and Thursdays; the brazier on Evenmorn's beach calls a rowboat.
 
+From the pier, walk south to the red roof. The barrel outside the Red Lantern offers a wager on the inn's
+Arcomage game. Win and return to it for the purse. Across the road you can buy spellbooks, bows and blades.
+The roof and the dungeon's Rain and Ash seals each start as one PNG in `mods/bloodmoon_isle/assets/textures_x4/`.
+Use a game build with the `arcomage: 1` Lua feature for this version of the example.
+
 ## Build, test, release
 
 From this folder, with the game and Map Studio built in `../openyamm`:
 
 ```sh
-bash pack.sh                                                     # rebuild the maps into the mod
-bash source/build.sh                                             # rebuild the art into the mod
+bash source/build.sh                                             # optional, regenerate the example art
+bash pack.sh                                                     # cook art and rebuild both maps
 ../openyamm/openyamm-studio/build/oymap mod check mods/bloodmoon_isle --assets ../openyamm/assets_dev --mods mods
 ../openyamm/build/game/openyamm --headless-run-scenario "$PWD/tests/bloodmoon_isle.yml" --scenario-no-color
 ../openyamm/openyamm-studio/build/oymap mod zip mods/bloodmoon_isle --out dist

@@ -111,11 +111,15 @@ std::vector<VisibleAward> buildVisibleAwards(const AwardTable &awardTable,
 
         VisibleAward award = {};
         award.key = entry.key;
-        // A counted award puts its count into the translated text; the screen translates a whole text itself.
-        award.text = entry.stateKind == AwardStateKind::CharacterAward && entry.text.find('%') != std::string::npos
-                         ? replaceFirstPrintfUnsigned(
-                               Engine::localize(entry.text), awardCounterValue(entry.stateId, party))
-                         : entry.text;
+        award.text = entry.text;
+        if (entry.stateKind == AwardStateKind::CharacterAward)
+        {
+            award.text = Engine::localizeKnownRecord(entry.text, "award", entry.stateId, "text");
+            if (entry.text.find('%') != std::string::npos)
+            {
+                award.text = replaceFirstPrintfUnsigned(award.text, awardCounterValue(entry.stateId, party));
+            }
+        }
         award.priority = entry.priority;
         awards.push_back(std::move(award));
     }

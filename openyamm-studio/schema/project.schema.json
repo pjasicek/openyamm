@@ -89,6 +89,25 @@
       },
       "additionalProperties": false
     },
+    "minimap": {
+      "description": "Outdoor: the map's minimap picture (the HUD's disc and the map screen). A PNG file in the project's folder (`art/isle_map.png`, 1024 x 1024, north up, the whole terrain from edge to edge), which the build copies as <id>.png; or the name of a picture of the game or the mod without .png (icons_x2/<name>.png), which the scene names as its minimap_texture. Left out, the build draws <id>.png itself: a north-up plan of the built terrain by its ground, its models' tops and its water. `oymap install` puts <id>.png into the world's icons_x2; `oymap mod pack` puts it into the mod's assets/icons_x2/ as <mod>_<id>.png, since a mod's icons are named for the mod (a name given here must then be one of the mod's own, <mod>_<name>).",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_./-]*$"
+    },
+    "bounds": {
+      "description": "Outdoor: the square the party walks, [min_x, max_x, min_y, max_y] in map units from the map's middle (x east, y north). Left out, the game's default: 23143 on every side of a 128-cell terrain (23143 x side / 128 on a larger one), just inside the rim. In a content mod `oymap mod pack` writes it, with the map's edges to the mod's other new outdoor maps (`neighbours` of kind edge), as the map's map_navigation row (tables/map_navigation.yml); `oymap install` leaves the world's tables alone.",
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": -32768,
+        "maximum": 32768
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "x-flow": true,
+      "x-unit": "map"
+    },
     "extent": {
       "description": "How much room the map takes.",
       "type": "object",
@@ -814,7 +833,9 @@
       [
         "units",
         "extent",
-        "terrain"
+        "terrain",
+        "minimap",
+        "bounds"
       ]
     ],
     [

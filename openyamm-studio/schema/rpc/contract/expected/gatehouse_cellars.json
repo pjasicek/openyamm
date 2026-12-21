@@ -106,7 +106,7 @@
  },
  "03 open": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "files": {
     "project.yml": {
@@ -1324,8 +1324,8 @@
  },
  "04 layout": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
-   "view_revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
+   "view_revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "stale": false,
    "kind": "indoor",
    "world": "mm6",
@@ -1882,13 +1882,13 @@
  },
  "05 mesh": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
-   "view_revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
+   "view_revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "stale": false,
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "kind": "indoor",
    "world": "mm6",
-   "file": ".oymap/view/642d90046c35fe8133d02112cc81caeb-d5bfa319-a62be0edce73.mesh",
+   "file": ".oymap/view/0208a46fee5dcd972e7fe24aa204f2e3-d5bfa319-560a85a9b946.mesh",
    "bytes": 20592,
    "counts": {
     "vertices": 492,
@@ -2191,18 +2191,18 @@
     ]
    }
   },
-  "mesh_sha256": "a62be0edce739d19ad05c3dcd03bcb35eba6cb295d4b67fffcde4e1dae117cea",
+  "mesh_sha256": "560a85a9b946497329f695af47e697c50967065eeab256c8b7ae947c1d212544",
   "mesh_bytes_match": true
  },
  "06 mesh again: kept": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
-   "view_revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
+   "view_revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "stale": false,
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "kind": "indoor",
    "world": "mm6",
-   "file": ".oymap/view/642d90046c35fe8133d02112cc81caeb-d5bfa319-a62be0edce73.mesh",
+   "file": ".oymap/view/0208a46fee5dcd972e7fe24aa204f2e3-d5bfa319-560a85a9b946.mesh",
    "bytes": 20592,
    "counts": {
     "vertices": 492,
@@ -2505,7 +2505,7 @@
     ]
    }
   },
-  "mesh_sha256": "a62be0edce739d19ad05c3dcd03bcb35eba6cb295d4b67fffcde4e1dae117cea",
+  "mesh_sha256": "560a85a9b946497329f695af47e697c50967065eeab256c8b7ae947c1d212544",
   "mesh_bytes_match": true
  },
  "07 open a missing folder": {
@@ -2546,7 +2546,7 @@
  },
  "09 read rooms.yml": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "file": "rooms.yml",
    "text": "format: 0\nthemes:\n  - id: theme:masonry\n    wall: {texture: t1w11a, size: [128, 256]}\n    floor: {texture: oflr, size: [128, 128]}\n    ceiling: {texture: d2ceil4, size: [256, 256]}\n    reveal: {texture: t1trima, size: [32, 32], scale: 2}\n    door: {texture: t1d2, size: [256, 256], fit: true}\ndefaults: {theme: theme:masonry, ambient: 14}\nrooms:\n  - id: room:entry\n    name: Entry\n    outline: [[0, 0], [768, 0], [768, 768], [0, 768]]\n    floor: 0\n    ceiling: 384\n  - id: room:guard\n    name: Guard room\n    outline: [[1088, 960], [1856, 960], [1856, 1728], [1088, 1728]]\n    floor: 0\n    ceiling: 384\n  - id: room:hall\n    name: Hall\n    outline: [[-256, 832], [1024, 832], [1024, 1856], [-256, 1856]]\n    floor: 0\n    ceiling: 512\n  - id: room:passage\n    name: Passage\n    outline: [[256, 1920], [512, 1920], [512, 2688], [256, 2688]]\n    floor: 0\n    ceiling: 320\n  - id: room:store\n    name: Store room\n    outline: [[-960, 1088], [-320, 1088], [-320, 1728], [-960, 1728]]\n    floor: 0\n    ceiling: 384\n  - id: room:vault\n    name: Strong room\n    outline: [[-64, 2752], [832, 2752], [832, 3520], [-64, 3520]]\n    floor: 0\n    ceiling: 384\nopenings:\n  - id: open:entry_hall\n    from: room:entry\n    to: room:hall\n    link: link:entry_hall\n    width: 192\n    height: 256\n  - id: open:hall_guard\n    from: room:hall\n    to: room:guard\n    link: link:hall_guard\n    width: 160\n    height: 256\n  - id: open:hall_passage\n    from: room:hall\n    to: room:passage\n    link: link:hall_passage\n    width: 192\n    height: 256\n  - id: open:hall_store\n    from: room:hall\n    to: room:store\n    link: link:hall_store\n    width: 160\n    height: 256\n  - id: open:passage_vault\n    from: room:passage\n    to: room:vault\n    link: link:passage_vault\n    width: 160\n    height: 256\n",
    "canonical": true,
@@ -2816,7 +2816,7 @@
  },
  "12 status, first sight": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "outside_changes": []
   }
@@ -2848,7 +2848,7 @@
      "heading_yaw_units": 512
     },
     "author": "user",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "open"
    }
@@ -2885,7 +2885,7 @@
     ],
     "source": "agent",
     "author": "agent:contract",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "open"
    }
@@ -2893,7 +2893,7 @@
  },
  "18 status: pins leave the revision": {
   "result": {
-   "revision": "642d90046c35fe8133d02112cc81caeb",
+   "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "outside_changes": []
   }
@@ -2920,7 +2920,7 @@
       "heading_yaw_units": 512
      },
      "author": "user",
-     "revision": "642d90046c35fe8133d02112cc81caeb",
+     "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
      "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
      "status": "open"
     },
@@ -2934,7 +2934,7 @@
      ],
      "source": "agent",
      "author": "agent:contract",
-     "revision": "642d90046c35fe8133d02112cc81caeb",
+     "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
      "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
      "status": "open"
     }
@@ -2968,7 +2968,7 @@
      "heading_yaw_units": 512
     },
     "author": "user",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "claimed",
     "claimed_by": "agent:contract"
@@ -3007,8 +3007,8 @@
  "25 patch a corner, dry run": {
   "result": {
    "applied": false,
-   "revision_before": "642d90046c35fe8133d02112cc81caeb",
-   "revision_after": "5be58965f787c322a39f84732d888dac",
+   "revision_before": "0208a46fee5dcd972e7fe24aa204f2e3",
+   "revision_after": "9f0d2f337e740088b379037ab410ad1e",
    "changes": [
     "rooms.yml: room:entry changed outline"
    ],
@@ -3307,10 +3307,10 @@
  "30 stale revision": {
   "error": {
    "code": -32000,
-   "message": "the project is at revision 642d90046c35fe8133d02112cc81caeb, not 0123456789abcdef0123456789abcdef: read it again and send the operations against the new revision",
+   "message": "the project is at revision 0208a46fee5dcd972e7fe24aa204f2e3, not 0123456789abcdef0123456789abcdef: read it again and send the operations against the new revision",
    "data": {
     "kind": "stale_revision",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "since": []
    }
   }
@@ -3372,7 +3372,7 @@
       "message": "there is no room room:entry in rooms.yml"
      }
     ],
-    "revision_after": "9b7aa14bad572429f406409dbc55fa8e"
+    "revision_after": "07e08273f575be15c509022230be8318"
    }
   }
  },
@@ -3417,8 +3417,8 @@
  "34 patch the ceiling and a list by key": {
   "result": {
    "applied": true,
-   "revision_before": "642d90046c35fe8133d02112cc81caeb",
-   "revision_after": "a3f7e88fb43917100ca526b8a60f45ff",
+   "revision_before": "0208a46fee5dcd972e7fe24aa204f2e3",
+   "revision_after": "957f0cd23a9a085ed81c9f0514e85838",
    "changes": [
     "project.yml: changed name",
     "rooms.yml: room:entry changed ceiling (384 -> 400)",
@@ -3713,8 +3713,8 @@
  "35 move and copy": {
   "result": {
    "applied": true,
-   "revision_before": "a3f7e88fb43917100ca526b8a60f45ff",
-   "revision_after": "cf761b6f546aba4451e9589f1abced8f",
+   "revision_before": "957f0cd23a9a085ed81c9f0514e85838",
+   "revision_after": "8c77bc8b219b86fc106988f4f81adf22",
    "changes": [
     "rooms.yml: room:hall changed notes (Renamed by the contract suite. -> Great hall)"
    ],
@@ -3969,8 +3969,8 @@
  "36 set": {
   "result": {
    "applied": true,
-   "revision_before": "cf761b6f546aba4451e9589f1abced8f",
-   "revision_after": "0a18c097ed61247815b73a62049cf84f",
+   "revision_before": "8c77bc8b219b86fc106988f4f81adf22",
+   "revision_after": "79ba916d841f44e6a4c6dbde2c52b758",
    "changes": [
     "rooms.yml: room:hall changed notes (Great hall -> Set by the contract suite.)"
    ],
@@ -4224,13 +4224,13 @@
  },
  "37 mesh after the edits: the new revision": {
   "result": {
-   "revision": "0a18c097ed61247815b73a62049cf84f",
-   "view_revision": "0a18c097ed61247815b73a62049cf84f",
+   "revision": "79ba916d841f44e6a4c6dbde2c52b758",
+   "view_revision": "79ba916d841f44e6a4c6dbde2c52b758",
    "stale": false,
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "kind": "indoor",
    "world": "mm6",
-   "file": ".oymap/view/0a18c097ed61247815b73a62049cf84f-d5bfa319-9cadc1938838.mesh",
+   "file": ".oymap/view/79ba916d841f44e6a4c6dbde2c52b758-d5bfa319-f661bad09f23.mesh",
    "bytes": 20592,
    "counts": {
     "vertices": 492,
@@ -4533,12 +4533,12 @@
     ]
    }
   },
-  "mesh_sha256": "9cadc19388388a911329b3e05cba29d4077e7f13b0250b18df1d2ef1dc71ee07",
+  "mesh_sha256": "f661bad09f23c1c754a6cae99a406f0f3a82222d5f6025e920dcbd3f3909156a",
   "mesh_bytes_match": true
  },
  "38 open after the edits: the trees read back": {
   "result": {
-   "revision": "0a18c097ed61247815b73a62049cf84f",
+   "revision": "79ba916d841f44e6a4c6dbde2c52b758",
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "files": {
     "project.yml": {
@@ -5786,7 +5786,7 @@
      "heading_yaw_units": 512
     },
     "author": "user",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "resolved",
     "claimed_by": "agent:contract",
@@ -5794,7 +5794,7 @@
      {
       "author": "agent:contract",
       "text": "Gave the gate a frame.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "resolved"
      }
     ]
@@ -5837,20 +5837,20 @@
      "heading_yaw_units": 512
     },
     "author": "user",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "open",
     "replies": [
      {
       "author": "agent:contract",
       "text": "Gave the gate a frame.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "resolved"
      },
      {
       "author": "user",
       "text": "It still reads as a wall from the hall.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "open"
      }
     ]
@@ -5878,26 +5878,26 @@
      "heading_yaw_units": 512
     },
     "author": "user",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "open",
     "replies": [
      {
       "author": "agent:contract",
       "text": "Gave the gate a frame.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "resolved"
      },
      {
       "author": "user",
       "text": "It still reads as a wall from the hall.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "open"
      },
      {
       "author": "agent:contract",
       "text": "Looking at it from the hall.",
-      "revision": "0a18c097ed61247815b73a62049cf84f"
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758"
      }
     ]
    }
@@ -5924,31 +5924,31 @@
      "heading_yaw_units": 512
     },
     "author": "user",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "resolved",
     "replies": [
      {
       "author": "agent:contract",
       "text": "Gave the gate a frame.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "resolved"
      },
      {
       "author": "user",
       "text": "It still reads as a wall from the hall.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "open"
      },
      {
       "author": "agent:contract",
       "text": "Looking at it from the hall.",
-      "revision": "0a18c097ed61247815b73a62049cf84f"
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758"
      },
      {
       "author": "agent:contract",
       "text": "A lintel over it now.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "resolved"
      }
     ]
@@ -5976,36 +5976,36 @@
      "heading_yaw_units": 512
     },
     "author": "user",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "accepted",
     "replies": [
      {
       "author": "agent:contract",
       "text": "Gave the gate a frame.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "resolved"
      },
      {
       "author": "user",
       "text": "It still reads as a wall from the hall.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "open"
      },
      {
       "author": "agent:contract",
       "text": "Looking at it from the hall.",
-      "revision": "0a18c097ed61247815b73a62049cf84f"
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758"
      },
      {
       "author": "agent:contract",
       "text": "A lintel over it now.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "resolved"
      },
      {
       "author": "user",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "accepted"
      }
     ]
@@ -6025,14 +6025,14 @@
     ],
     "source": "agent",
     "author": "agent:contract",
-    "revision": "642d90046c35fe8133d02112cc81caeb",
+    "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
     "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
     "status": "declined",
     "replies": [
      {
       "author": "agent:contract",
       "text": "The corner is lit by the torch.",
-      "revision": "0a18c097ed61247815b73a62049cf84f",
+      "revision": "79ba916d841f44e6a4c6dbde2c52b758",
       "status": "declined"
      }
     ]
@@ -6041,14 +6041,14 @@
  },
  "46 status, nothing outside": {
   "result": {
-   "revision": "0a18c097ed61247815b73a62049cf84f",
+   "revision": "79ba916d841f44e6a4c6dbde2c52b758",
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "outside_changes": []
   }
  },
  "48 status, the outside edit": {
   "result": {
-   "revision": "374011d3e253b252a1f60e76f0b9c435",
+   "revision": "77b549ca7c0674486811d7daebde53bd",
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "outside_changes": [
     "rooms.yml: room:store changed name (Store room -> Larder)"
@@ -6058,7 +6058,7 @@
  },
  "49 record the outside edit": {
   "result": {
-   "revision": "374011d3e253b252a1f60e76f0b9c435",
+   "revision": "77b549ca7c0674486811d7daebde53bd",
    "recorded": [
     {
      "sequence": 4,
@@ -6071,7 +6071,7 @@
  },
  "50 record again: nothing new": {
   "result": {
-   "revision": "374011d3e253b252a1f60e76f0b9c435",
+   "revision": "77b549ca7c0674486811d7daebde53bd",
    "recorded": []
   }
  },
@@ -6613,36 +6613,36 @@
       "heading_yaw_units": 512
      },
      "author": "user",
-     "revision": "642d90046c35fe8133d02112cc81caeb",
+     "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
      "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
      "status": "accepted",
      "replies": [
       {
        "author": "agent:contract",
        "text": "Gave the gate a frame.",
-       "revision": "0a18c097ed61247815b73a62049cf84f",
+       "revision": "79ba916d841f44e6a4c6dbde2c52b758",
        "status": "resolved"
       },
       {
        "author": "user",
        "text": "It still reads as a wall from the hall.",
-       "revision": "0a18c097ed61247815b73a62049cf84f",
+       "revision": "79ba916d841f44e6a4c6dbde2c52b758",
        "status": "open"
       },
       {
        "author": "agent:contract",
        "text": "Looking at it from the hall.",
-       "revision": "0a18c097ed61247815b73a62049cf84f"
+       "revision": "79ba916d841f44e6a4c6dbde2c52b758"
       },
       {
        "author": "agent:contract",
        "text": "A lintel over it now.",
-       "revision": "0a18c097ed61247815b73a62049cf84f",
+       "revision": "79ba916d841f44e6a4c6dbde2c52b758",
        "status": "resolved"
       },
       {
        "author": "user",
-       "revision": "0a18c097ed61247815b73a62049cf84f",
+       "revision": "79ba916d841f44e6a4c6dbde2c52b758",
        "status": "accepted"
       }
      ]
@@ -6657,14 +6657,14 @@
      ],
      "source": "agent",
      "author": "agent:contract",
-     "revision": "642d90046c35fe8133d02112cc81caeb",
+     "revision": "0208a46fee5dcd972e7fe24aa204f2e3",
      "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
      "status": "declined",
      "replies": [
       {
        "author": "agent:contract",
        "text": "The corner is lit by the torch.",
-       "revision": "0a18c097ed61247815b73a62049cf84f",
+       "revision": "79ba916d841f44e6a4c6dbde2c52b758",
        "status": "declined"
       }
      ]
@@ -6778,8 +6778,8 @@
  },
  "66 layout: the last one, stale": {
   "result": {
-   "revision": "c64fe89b38ac02a378c3a5d20e974cb1",
-   "view_revision": "c64fe89b38ac02a378c3a5d20e974cb1",
+   "revision": "86f7d32e663ce882574464a7e8694795",
+   "view_revision": "86f7d32e663ce882574464a7e8694795",
    "stale": false,
    "skipped": [
     "door:gate",
@@ -7307,8 +7307,8 @@
  },
  "67 mesh: the last one, stale": {
   "result": {
-   "revision": "c64fe89b38ac02a378c3a5d20e974cb1",
-   "view_revision": "c64fe89b38ac02a378c3a5d20e974cb1",
+   "revision": "86f7d32e663ce882574464a7e8694795",
+   "view_revision": "86f7d32e663ce882574464a7e8694795",
    "stale": false,
    "skipped": [
     "door:gate",
@@ -7389,7 +7389,7 @@
    "lock_hash": "d5bfa3193bdec18e86e9d468fe593d00",
    "kind": "indoor",
    "world": "mm6",
-   "file": ".oymap/view/c64fe89b38ac02a378c3a5d20e974cb1-d5bfa319-dc39fcabe399.mesh",
+   "file": ".oymap/view/86f7d32e663ce882574464a7e8694795-d5bfa319-425c435fa108.mesh",
    "bytes": 15176,
    "counts": {
     "vertices": 364,
@@ -7664,7 +7664,7 @@
     ]
    }
   },
-  "mesh_sha256": "dc39fcabe399fe25a9872867db8fb86b189152b4fcd24e7c14fedd693e64026f",
+  "mesh_sha256": "425c435fa1087ebc55c8d65e61d5c05529627cab2cf068640a481b6714dd3184",
   "mesh_bytes_match": true
  },
  "68 build: refused": {

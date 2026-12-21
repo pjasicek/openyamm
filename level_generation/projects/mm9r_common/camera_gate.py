@@ -65,7 +65,7 @@ class Geometry:
     """The drawn faces of a compiled BLV as triangles with their faces' normals."""
 
     def __init__(self, blv_path: Path):
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(Path(blv_path))["payload"]
         vertices = np.array([(v["x"], v["y"], v["z"]) for v in blv["vertices"]], float)
         a, b, c, normals = [], [], [], []

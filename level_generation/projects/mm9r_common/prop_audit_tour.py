@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[2]))
 
 import prop_audit as pa                                          # noqa: E402
-from util.map_export import parse_blv_file                       # noqa: E402
+from tools.mm_export.map_export import parse_blv_file                       # noqa: E402
 
 EYE = 160.0                 # native units: the party's eye over its feet (approximate; only the pitch uses it)
 DISTANCES = (130.0, 180.0, 240.0, 320.0)

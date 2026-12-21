@@ -144,6 +144,7 @@ public:
     const MawDimensionData *mawDimensionData() const;
     const MawTextData *mawTextData() const;
     const MergedReagentSettingTable &mergedReagentSettingTable() const;
+    const MergedComplexItemPictureOffsetTable &mergedComplexItemPictureOffsetTable() const;
     const MergedComplexItemPictureTable &mergedComplexItemPictureTable() const;
     const MergedTeacherTopicTable &mergedTeacherTopicTable() const;
     const MergedRaceSkillTable &mergedRaceSkillTable() const;
@@ -226,6 +227,7 @@ private:
     std::vector<std::string> m_rulesetWorlds;
     bool m_spellbookClassSchoolsOnly = false;
     const MergedReagentSettingTable *m_pMergedReagentSettingTable = nullptr;
+    const MergedComplexItemPictureOffsetTable *m_pMergedComplexItemPictureOffsetTable = nullptr;
     const MergedComplexItemPictureTable *m_pMergedComplexItemPictureTable = nullptr;
     const MergedTeacherTopicTable *m_pMergedTeacherTopicTable = nullptr;
     const MergedRaceSkillTable *m_pMergedRaceSkillTable = nullptr;

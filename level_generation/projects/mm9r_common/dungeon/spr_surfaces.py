@@ -191,7 +191,7 @@ def apply(build, scene: dict) -> None:
     skip = {name.lower() for name in settings.get("skip") or []}
     translucent = settings.get("translucent", True)
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     from .rooms import native_has_alpha
     blv = parse_blv_file(build.runtime / build.project.map)["payload"]
     vertices = np.array([[v["x"], v["y"], v["z"]] for v in blv["vertices"]], float)
@@ -229,7 +229,7 @@ def install_installed(project_dir: Path) -> list[str]:
     import json
     import review_root
     from types import SimpleNamespace
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     from .source import Project, Source
     project = Project.load(project_dir)
     build = SimpleNamespace(project=project, source=Source(project))

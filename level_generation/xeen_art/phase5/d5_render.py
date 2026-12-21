@@ -81,7 +81,7 @@ def load():
 
 def odm_heights(stem):
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_odm_file
+    from tools.mm_export.map_export import parse_odm_file
     data = parse_odm_file(ROOT / f'assets_dev/worlds/xeen/maps/{stem}.odm')
     return np.array(data['payload']['height_map'], int).reshape(N, N) * 32
 

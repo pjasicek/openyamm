@@ -2,14 +2,20 @@
 # added to an NPC of the game: attach fills a free topic place and never touches the ones there.
 - number: 7001
   name: Sister Vela
+  greeting: 42021
   portrait: 791
   house: 2001
   title: Moon Seer
 # Ysolde the moon hunter waits in Evenmorn Island's tavern, The Laughing Monk (house 247 of the game); she joins the
-# party (roster.yml 7001) once the pact is broken. Her dialogue picture is a game's NPC picture: an NPC picture is a
-# numbered game icon, which a mod cannot add.
+# party (roster.yml 7001) once the pact is broken. Her dialogue picture reuses a numbered game icon.
 - number: 7002
   name: Ysolde
   portrait: 5105
   house: 247
   title: Moon Hunter
+# Wren, Sister Vela's acolyte, follows the party when asked (topic 61006, scripts/wren.lua: evt.AddFollower).
+- number: 7003
+  name: Wren
+  portrait: 698
+  house: 2001
+  title: Acolyte

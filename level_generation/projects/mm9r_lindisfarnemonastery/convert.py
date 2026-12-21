@@ -569,7 +569,7 @@ class LindisfarneMonastery(dungeon.Hooks):
 
     def scene(self, build, scene: dict) -> None:
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         vertices = np.array([[v["x"], v["y"], v["z"]] for v in blv["vertices"]], np.int64)
 

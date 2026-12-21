@@ -3,5 +3,46 @@
   type_index: 2001
   type: House
   map: 9674
-  video: "246"
+  # No video (a mod ships none): its own still picture instead (source/make_hut_picture.py), the moon's hum on entering
+  # and a temple healer's greeting of the game (sound base 30100: 30101 greets).
+  picture: bloodmoon_isle_vela_hut
+  enter_sound: bloodmoon_isle_moon_hum
+  sound_base: 30100
   name: Vela's Hut
+
+# Pier road. Each type_index points to the matching row in this mod's house rules.
+- number: 2002
+  type_index: 2002
+  type: Tavern
+  map: 9674
+  video: "206"
+  name: The Red Lantern
+  proprietor_name: Nella
+  proprietor_title: Innkeeper
+  proprietor_picture: 535
+  price_multiplier: 10
+  skill_price_multiplier: 1
+- number: 2003
+  type_index: 2003
+  type: Spell Shop
+  map: 9674
+  video: "240"
+  name: Tidebound Books
+  proprietor_name: Mira
+  proprietor_title: Bookseller
+  proprietor_picture: 538
+  price_multiplier: 2
+  skill_price_multiplier: 1
+  stock_refresh_days: 7
+- number: 2004
+  type_index: 2004
+  type: Weapon Shop
+  map: 9674
+  video: "230"
+  name: Strand Outfitters
+  proprietor_name: Orin
+  proprietor_title: Bowyer
+  proprietor_picture: 536
+  price_multiplier: 2
+  skill_price_multiplier: 1
+  stock_refresh_days: 14

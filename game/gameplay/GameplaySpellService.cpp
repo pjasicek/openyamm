@@ -270,7 +270,13 @@ bool GameplaySpellService::tryPrepareQuickCastRequest(
         return tryResolveQuickCastRequest(runtime, request, fearTargetDescriptor, targetQueries);
     }
 
-    const std::optional<PartySpellDescriptor> descriptor = PartySpellSystem::describeSpell(request.spellId);
+    std::optional<PartySpellDescriptor> descriptor = PartySpellSystem::describeSpell(request.spellId);
+
+    // A quick or attack cast of Stone to Flesh looks for a petrified member. Only a manual cast targets a statue.
+    if (descriptor && descriptor->targetKind == PartySpellCastTargetKind::CharacterOrWorldTarget)
+    {
+        descriptor->targetKind = PartySpellCastTargetKind::Character;
+    }
 
     if (!descriptor || !isQuickCastable(*descriptor))
     {

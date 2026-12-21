@@ -108187,334 +108187,341 @@ msgstr "无法安装更新：{error}"
 msgid "OpenYAMM {version} is ready. Restart to play it."
 msgstr "OpenYAMM {version} 已就绪，重启后即可游玩。"
 
-#: game/app/GameApplication.cpp:11503
+#: game/app/GameApplication.cpp:11520
 msgid "test party"
 msgstr "测试队伍"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:11994
+#: game/app/GameApplication.cpp:12011
 msgid "Say: {text}"
 msgstr "发言：{text}"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:12198
+#: game/app/GameApplication.cpp:12215
 msgid "Answer: {answer}_"
 msgstr "回答：{answer}_"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:13042
+#: game/app/GameApplication.cpp:13059
 msgid "The mods that are on cannot be played with {ruleset}: {reason}"
 msgstr "已开启的模组无法在{ruleset}规则集下游玩：{reason}"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:14264
+#: game/app/GameApplication.cpp:14281
 msgid "immortal"
 msgstr "不死"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:14265
+#: game/app/GameApplication.cpp:14282
 msgid "unlimited mana"
 msgstr "无限法力"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:14266
+#: game/app/GameApplication.cpp:14283
 msgid "start flying"
 msgstr "开始飞行"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:14267
+#: game/app/GameApplication.cpp:14284
 msgid "turbo movement"
 msgstr "极速移动"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:14268
+#: game/app/GameApplication.cpp:14285
 msgid "movement speed"
 msgstr "移动速度"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:14269
+#: game/app/GameApplication.cpp:14286
 msgid "time scale"
 msgstr "时间倍率"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15656
+#: game/app/GameApplication.cpp:15673
 msgid "Fast mode is not available in a co-op game."
 msgstr "联机游戏中无法使用快速模式。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15684
+#: game/app/GameApplication.cpp:15701
 msgid "Fast mode ({speed}x)"
 msgstr "快速模式（{speed} 倍）"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:15685
+#: game/app/GameApplication.cpp:15702
 msgid "Normal mode (1x)"
 msgstr "正常模式（1 倍）"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15924
+#: game/app/GameApplication.cpp:15941
 msgid "{name}: here"
 msgstr "{name}：这里"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15964 game/app/GameApplication.cpp:17732
+#: game/app/GameApplication.cpp:15981 game/app/GameApplication.cpp:17789
 msgid "away"
 msgstr "暂离"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16098
+#: game/app/GameApplication.cpp:16115
 msgid "Travel to {place}?"
 msgstr "前往{place}？"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16099
+#: game/app/GameApplication.cpp:16116
 msgid ""
 "With the party: the other players are asked, and everyone goes when all agree."
 msgstr "与队伍同行：询问其他玩家，所有人同意后一起出发。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16101
+#: game/app/GameApplication.cpp:16118
 msgid ""
 "Alone: you leave their game for now and travel in your own. The Multiplayer menu brings you back."
 msgstr "独自前往：你暂时离开他们的游戏，在自己的游戏中旅行。可从多人游戏菜单返回。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16104
+#: game/app/GameApplication.cpp:16121
 msgid "Travel with the Party"
 msgstr "与队伍同行"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16105 game/app/GameApplication.cpp:16168
+#: game/app/GameApplication.cpp:16122 game/app/GameApplication.cpp:16185
 msgid "Go Alone"
 msgstr "独自前往"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16106 game/app/GameApplication.cpp:16178
+#: game/app/GameApplication.cpp:16123 game/app/GameApplication.cpp:16195
 msgid "Cancel the Trip"
 msgstr "取消行程"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16110
+#: game/app/GameApplication.cpp:16127
 msgid "Everyone agreed to travel to {place}."
 msgstr "所有人都同意前往{place}。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16111
+#: game/app/GameApplication.cpp:16128
 msgid "Waiting for the host to arrive there ..."
 msgstr "正在等待主机抵达那里……"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:16112 game/events/EventDialogContent.cpp:1391
-#: game/ui/screens/LoadGameScreen.cpp:2173 game/ui/screens/LoadGameScreen.cpp:2235 game/ui/screens/LoadGameScreen.cpp:2255
+#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:16129 game/events/EventDialogContent.cpp:1398
+#: game/ui/screens/LoadGameScreen.cpp:2181 game/ui/screens/LoadGameScreen.cpp:2243 game/ui/screens/LoadGameScreen.cpp:2263
 #: game/ui/screens/LoadGameScreen.cpp:844 game/ui/screens/MainMenuScreen.cpp:1026 game/ui/screens/MainMenuScreen.cpp:1048
 #: game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:788 game/ui/screens/ModsScreen.cpp:2641
 #: game/ui/screens/ModsScreen.cpp:2668 game/ui/screens/ModsScreen.cpp:2691 game/ui/screens/ModsScreen.cpp:317
-#: game/ui/screens/NewGameScreen.cpp:1922
+#: game/ui/screens/NewGameScreen.cpp:1924
 msgid "OK"
 msgstr "确定"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16118
+#: game/app/GameApplication.cpp:16135
 msgid "You want to travel to {place}."
 msgstr "你想前往{place}。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16119
+#: game/app/GameApplication.cpp:16136
 msgid "{name} wants to travel to {place}."
 msgstr "{name}想前往{place}。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16125
+#: game/app/GameApplication.cpp:16142
 msgid "The trip takes {days} day and costs each player {gold} gold."
 msgid_plural "The trip takes {days} days and costs each player {gold} gold."
 msgstr[0] "行程需要 {days} 天，每位玩家花费 {gold} 金币。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16128
+#: game/app/GameApplication.cpp:16145
 msgid "The trip takes {days} day and {food} food from each player."
 msgid_plural "The trip takes {days} days and {food} food from each player."
 msgstr[0] "行程需要 {days} 天，每位玩家消耗 {food} 份食物。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16153
+#: game/app/GameApplication.cpp:16170
 msgid "{name}: proposed it"
 msgstr "{name}：已提议"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16154
+#: game/app/GameApplication.cpp:16171
 msgid "{name}: agreed"
 msgstr "{name}：已同意"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16155
+#: game/app/GameApplication.cpp:16172
 msgid "{name}: has not answered"
 msgstr "{name}：尚未回应"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16158
+#: game/app/GameApplication.cpp:16175
 msgid "The world waits while the players decide."
 msgstr "玩家做决定时，世界会等待。"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:16162 game/events/EventDialogContent.cpp:1313 game/gameplay/GameplayDialogController.cpp:2080
+#: game/app/GameApplication.cpp:16179 game/events/EventDialogContent.cpp:1318 game/gameplay/GameplayDialogController.cpp:2080
 #: game/gameplay/GameplayInteractionController.cpp:410 game/ui/GameplayStatisticsScreen.cpp:1173 game/ui/GameplayWebOfWorlds.cpp:864
 #: game/ui/GameplayWebOfWorlds.cpp:998
 msgid "Travel"
 msgstr "旅行"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16163
+#: game/app/GameApplication.cpp:16180
 msgid "Stay Here"
 msgstr "留在这里"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16173
+#: game/app/GameApplication.cpp:16190
 msgid "Travel Anyway"
 msgstr "仍然出发"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16183
+#: game/app/GameApplication.cpp:16200
 msgid "Stay Here After All"
 msgstr "还是留下"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16189
+#: game/app/GameApplication.cpp:16206
 msgid "Drop Out"
 msgstr "退出"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16219
+#: game/app/GameApplication.cpp:16236
 msgid "Another player wants to rest. Press the Rest key to agree."
 msgstr "另一位玩家想要休息。按「休息」键表示同意。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16220
+#: game/app/GameApplication.cpp:16237
 msgid "Another player wants to wait. Press the Rest key to agree."
 msgstr "另一位玩家想要等待。按「休息」键表示同意。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16248
+#: game/app/GameApplication.cpp:16265
 msgid ""
 "You are down. Another player can heal or raise you. In {seconds} s {key} returns you to where you arrived."
 msgstr "你已倒下。其他玩家可以治疗或复活你。{seconds} 秒后按 {key} 可返回你抵达的地点。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16251
+#: game/app/GameApplication.cpp:16268
 msgid ""
 "You are down. Another player can heal or raise you, or press {key} to return to where you arrived."
 msgstr "你已倒下。其他玩家可以治疗或复活你，或按 {key} 返回你抵达的地点。"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:16719
+#: game/app/GameApplication.cpp:16736
 #| msgid " Press again to load."
 msgid "{warning} Press again to load."
 msgstr "{warning}再按一次以读取。"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:16733
+#: game/app/GameApplication.cpp:16750
 msgid "You can't save here!"
 msgstr "这里不能保存！"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16780
+#: game/app/GameApplication.cpp:16797
 msgid "Asked the host to save the game"
 msgstr "已请求主机保存游戏"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16781
+#: game/app/GameApplication.cpp:16798
 msgid "Only the host can save a co-op game"
 msgstr "只有主机可以保存联机游戏"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:16819
+#: game/app/GameApplication.cpp:16836
 msgid "Not enough food: saving here costs {food}"
 msgstr "食物不足：在此存档需要消耗 {food} 份食物"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:16873
+#: game/app/GameApplication.cpp:16890
 msgid "Quick save failed!"
 msgstr "快速保存失败！"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:16903
+#: game/app/GameApplication.cpp:16920
 msgid "Game Saved! {food} food ({left} left)"
 msgstr "游戏已保存！消耗 {food} 份食物（剩余 {left} 份）"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:16905
+#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:16922
 msgid "Game Saved!"
 msgstr "游戏已保存！"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17056
+#: game/app/GameApplication.cpp:17081
 msgid "This save's mod records do not fit the mods that are on."
 msgstr "此存档的模组记录与已开启的模组不符。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17079
+#: game/app/GameApplication.cpp:17104
 msgid "The rules this save was made with cannot be read."
 msgstr "无法读取此存档所用的规则。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17088
+#: game/app/GameApplication.cpp:17113
 msgid "The mods that are on cannot be played with {ruleset}."
 msgstr "已开启的模组无法在{ruleset}规则集下游玩。"
 
+# machine translation (Claude), review
+#: game/app/GameApplication.cpp:17200
+msgid ""
+"Loaded with changed files of the mod {mod}: what the edit removed may be missing."
+msgstr ""
+"已用模组 {mod} 更改后的文件载入：被修改删除的内容可能缺失。"
+
 # imported from engine_zz-v2.6.po
-#: game/app/GameApplication.cpp:17160
+#: game/app/GameApplication.cpp:17210
 msgid ""
 "this save was made on {map}, a map that is not installed (a mod that brought it may be off)"
 msgstr "此存档保存于 {map}，该地图未安装（提供它的模组可能已关闭）"
 
-#: game/app/GameApplication.cpp:17412 game/ui/screens/MainMenuScreen.cpp:1442
+#: game/app/GameApplication.cpp:17469 game/ui/screens/MainMenuScreen.cpp:1442
 msgid "Doomfall is locked in co-op, Nightmare and challenge games."
 msgstr "末日降临在合作、梦魇和挑战游戏中被锁定。"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:17421
+#: game/app/GameApplication.cpp:17478
 msgid "The {ruleset} ruleset does not allow that change."
 msgstr "{ruleset}规则集不允许此更改。"
 
-#: game/app/GameApplication.cpp:17434
+#: game/app/GameApplication.cpp:17491
 msgid "Only a party of one adventurer can become a solo run."
 msgstr "只有单人队伍才能转为单人冒险。"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:17538
+#: game/app/GameApplication.cpp:17595
 msgid "{world} - Day {day}"
 msgstr "{world} · 第 {day} 天"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17618
+#: game/app/GameApplication.cpp:17675
 msgid ""
 "The mod {mod} changed since the game started. Restart the game to play."
 msgstr "模组 {mod} 在游戏启动后发生了变化。请重启游戏后再游玩。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17718
+#: game/app/GameApplication.cpp:17775
 msgid "you"
 msgstr "你"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17731
+#: game/app/GameApplication.cpp:17788
 msgid "the host"
 msgstr "主机"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17733
+#: game/app/GameApplication.cpp:17790
 msgid "loading the map"
 msgstr "正在载入地图"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:17815
+#: game/app/GameApplication.cpp:17872
 msgid "That is no name for a file"
 msgstr "这不是有效的文件名"
 
-#: game/app/GameApplication.cpp:18245
+#: game/app/GameApplication.cpp:18303
 msgid "debug start"
 msgstr "调试开局"
 
-#: game/app/GameApplication.cpp:18403
+#: game/app/GameApplication.cpp:18461
 msgid "god lich party"
 msgstr "神级巫妖队伍"
 
@@ -108526,57 +108533,57 @@ msgstr "{map}在此存档之后已有更新：将重新开始"
 # imported from packs (base v1.21)
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:540 assets_dev/engine/ui/gameplay/statistics.yml:50 assets_dev/engine/ui/menu/settings_catalog.yml:316
 #: assets_dev/engine/ui/menu/settings_catalog.yml:322 assets_dev/engine/ui/menu/settings_catalog.yml:328 assets_dev/engine/ui/menu/settings_catalog.yml:334
-#: assets_dev/engine/ui/menu/settings_catalog.yml:344 game/app/GameApplication.cpp:20366 game/ui/screens/LoadGameScreen.cpp:1325
+#: assets_dev/engine/ui/menu/settings_catalog.yml:344 game/app/GameApplication.cpp:20424 game/ui/screens/LoadGameScreen.cpp:1325
 #: game/ui/screens/NewGameScreenPartySheet.cpp:1489 game/ui/screens/NewGameScreenPartySheet.cpp:2291
 msgid "Party"
 msgstr "队伍"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:20657
+#: game/app/GameApplication.cpp:20715
 msgid "Dimension Door destinations unavailable"
 msgstr "异次元门目的地不可用"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:20668
+#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:20726
 msgid "You feel high magic presence here."
 msgstr "你感到这里有强大的魔法气息。"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:20687 game/gameplay/GameplaySpellService.cpp:1152
+#: game/app/GameApplication.cpp:20745 game/gameplay/GameplaySpellService.cpp:1158
 msgid "Town Portal data missing"
 msgstr "缺少传送门数据"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:20705 game/gameplay/GameplaySpellService.cpp:1161
+#: game/app/GameApplication.cpp:20763 game/gameplay/GameplaySpellService.cpp:1167
 msgid "Choose Town Portal destination"
 msgstr "选择传送门目的地"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:20837
+#: game/app/GameApplication.cpp:20895
 msgid "Certificate saved in the certificates folder"
 msgstr "证书已保存到 certificates 文件夹"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:21335 game/ui/screens/ArcomageScreen.cpp:1600
+#: game/app/GameApplication.cpp:21393 game/ui/screens/ArcomageScreen.cpp:1600
 msgid "You have won {gold} gold!"
 msgstr "你赢得了 {gold} 金币！"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:21336
+#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:21394
 msgid "You won!"
 msgstr "你赢了！"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:21341
+#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:21399
 msgid "You lost!"
 msgstr "你输了！"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:21375
+#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:21433
 msgid "A tie!"
 msgstr "平局！"
 
-#: game/app/GameApplication.cpp:3542
+#: game/app/GameApplication.cpp:3550
 msgid "debug console"
 msgstr "调试控制台"
 
@@ -108870,12 +108877,12 @@ msgid "Statistics"
 msgstr "统计"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/app/KeyboardBindings.cpp:185 game/ui/GameplayBattleOrders.cpp:2434 game/ui/GameplayQuickItems.cpp:1245
+#: game/app/KeyboardBindings.cpp:185 game/ui/GameplayBattleOrders.cpp:2435 game/ui/GameplayQuickItems.cpp:1245
 msgid "Battle Orders"
 msgstr "战斗指令"
 
-#: game/app/KeyboardBindings.cpp:187 game/ui/GameplayBattleOrders.cpp:116 game/ui/GameplayBattleOrders.cpp:1915
-#: game/ui/GameplayBattleOrders.cpp:3500 game/ui/GameplayQuickItems.cpp:1361 game/ui/GameplayQuickItems.cpp:1497
+#: game/app/KeyboardBindings.cpp:187 game/ui/GameplayBattleOrders.cpp:116 game/ui/GameplayBattleOrders.cpp:1916
+#: game/ui/GameplayBattleOrders.cpp:3501 game/ui/GameplayQuickItems.cpp:1361 game/ui/GameplayQuickItems.cpp:1497
 #: game/ui/GameplaySoloBarSelector.cpp:182
 msgid "Upkeep"
 msgstr "维持"
@@ -109232,7 +109239,7 @@ msgstr "脱困"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/ui/gameplay/settings_game.yml:701 assets_dev/engine/ui/menu/settings_catalog.yml:956 game/content/CompletionCertificates.cpp:249
-#: game/content/RulesetOptions.cpp:499 game/ui/screens/NewGameScreen.cpp:1988 game/ui/screens/NewGameScreen.cpp:2573
+#: game/content/RulesetOptions.cpp:499 game/ui/screens/NewGameScreen.cpp:1990 game/ui/screens/NewGameScreen.cpp:2575
 msgid "Randomizer"
 msgstr "随机化"
 
@@ -109427,8 +109434,8 @@ msgstr "单人冒险"
 #: assets_dev/engine/ui/menu/settings_catalog.yml:496 assets_dev/engine/ui/menu/settings_catalog.yml:509 assets_dev/engine/ui/menu/settings_catalog.yml:570
 #: assets_dev/engine/ui/menu/settings_catalog.yml:777 assets_dev/engine/ui/menu/settings_catalog.yml:996 game/content/RulesetOptions.cpp:53
 #: game/content/RulesetOptions.cpp:74 game/ui/GameplayJournalAuras.cpp:1066 game/ui/screens/MainMenuScreen.cpp:1474
-#: game/ui/screens/MainMenuScreen.cpp:1673 game/ui/screens/ModsScreen.cpp:903 game/ui/screens/NewGameScreen.cpp:2147
-#: game/ui/screens/NewGameScreen.cpp:2297
+#: game/ui/screens/MainMenuScreen.cpp:1673 game/ui/screens/ModsScreen.cpp:903 game/ui/screens/NewGameScreen.cpp:2149
+#: game/ui/screens/NewGameScreen.cpp:2299
 msgid "Off"
 msgstr "关"
 
@@ -109464,7 +109471,7 @@ msgstr "横向"
 #: assets_dev/engine/data_tables/english/Global.txt:156 assets_dev/engine/data_tables/english/potion.txt:22 assets_dev/engine/data_tables/english/potnotes.txt:22
 #: assets_dev/engine/rulesets/maw/tables/english/potion.txt:22 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:22 assets_dev/engine/ui/menu/settings_catalog.yml:947
 #: game/content/RulesetOptions.cpp:66 game/gameplay/GameMechanics.cpp:2823 game/party/SkillData.cpp:410
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11647 game/ui/GameplayPartyOverlayRenderer.cpp:12373 game/ui/GameplayPartyOverlayRenderer.cpp:12411
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11643 game/ui/GameplayPartyOverlayRenderer.cpp:12369 game/ui/GameplayPartyOverlayRenderer.cpp:12407
 #: game/ui/GameplayPartyOverlayRenderer.cpp:1930 game/ui/GameplayPartyOverlayRenderer.cpp:9253
 msgid "None"
 msgstr "无"
@@ -109505,7 +109512,7 @@ msgid "Very strict"
 msgstr "极严格"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1001 game/content/RulesetOptions.cpp:79 game/ui/GameplayBattleOrders.cpp:2066
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1001 game/content/RulesetOptions.cpp:79 game/ui/GameplayBattleOrders.cpp:2067
 msgid "Custom"
 msgstr "自定义"
 
@@ -109783,7 +109790,7 @@ msgid "A copy of this world was saved as {name}"
 msgstr "这个世界的副本已保存为 {name}"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1331
+#: game/events/EventDialogContent.cpp:1338
 msgid ""
 "Another player wants to travel to {place}: {days} day, and {gold} gold from each player."
 msgid_plural ""
@@ -109791,7 +109798,7 @@ msgid_plural ""
 msgstr[0] "另一位玩家想前往{place}：需要 {days} 天，每位玩家支付 {gold} 金币。"
 
 # machine translation (Claude), review
-#: game/events/EventDialogContent.cpp:1339
+#: game/events/EventDialogContent.cpp:1346
 msgid ""
 "Another player wants to travel to {place}: {days} day, and {food} food from each player."
 msgid_plural ""
@@ -109799,28 +109806,28 @@ msgid_plural ""
 msgstr[0] "另一位玩家想前往{place}：需要 {days} 天，每位玩家消耗 {food} 份食物。"
 
 # imported from zh-cn-todo.po
-#: game/events/EventDialogContent.cpp:1352 game/gameplay/HouseInteraction.cpp:2220
+#: game/events/EventDialogContent.cpp:1359 game/gameplay/HouseInteraction.cpp:2220
 msgid "It will take {days} day to travel to {place}."
 msgid_plural "It will take {days} days to travel to {place}."
 msgstr[0] "前往{place}需要 {days} 天。"
 
 # imported from terms.engine.po
-#: game/events/EventDialogContent.cpp:1371 game/events/EventDialogContent.cpp:1381
+#: game/events/EventDialogContent.cpp:1378 game/events/EventDialogContent.cpp:1388
 msgid "Do you wish to leave {place}?"
 msgstr "要离开{place}吗？"
 
 # imported from terms.engine.po
-#: game/events/EventDialogContent.cpp:1376
+#: game/events/EventDialogContent.cpp:1383
 msgid "Do you wish to enter {place}?"
 msgstr "要进入{place}吗？"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1386
+#: game/events/EventDialogContent.cpp:1393
 msgid "Do you wish to leave this area?"
 msgstr "你要离开这个区域吗？"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/dialogue.yml:302 game/events/EventDialogContent.cpp:1406 game/ui/GameplayDialogueRenderer.cpp:899
+#: assets_dev/engine/ui/gameplay/dialogue.yml:302 game/events/EventDialogContent.cpp:1413 game/ui/GameplayDialogueRenderer.cpp:899
 #: game/ui/screens/MainMenuScreen.cpp:1766
 msgid "Reset"
 msgstr "重置"
@@ -109828,39 +109835,39 @@ msgstr "重置"
 # imported from packs (base v1.21)
 #: assets_dev/engine/ui/gameplay/alchemy_bench.yml:346 assets_dev/engine/ui/gameplay/alchemy_bench.yml:714 assets_dev/engine/ui/gameplay/chest.yml:478
 #: assets_dev/engine/ui/gameplay/dialogue.yml:343 assets_dev/engine/ui/gameplay/journal.yml:1036 assets_dev/engine/ui/gameplay/lloyds_beacon.yml:165
-#: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1418
-#: game/ui/GameplayAlchemyBenchRenderer.cpp:660 game/ui/GameplayBattleOrders.cpp:2442 game/ui/GameplayCraftingBenchRenderer.cpp:522
+#: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1425
+#: game/ui/GameplayAlchemyBenchRenderer.cpp:660 game/ui/GameplayBattleOrders.cpp:2443 game/ui/GameplayCraftingBenchRenderer.cpp:522
 #: game/ui/GameplayHiveMind.cpp:451 game/ui/GameplayJournalTrainers.cpp:808 game/ui/GameplayLootSummaryRenderer.cpp:403
 #: game/ui/GameplayMenuRing.cpp:443 game/ui/GameplayQuickItems.cpp:1352 game/ui/GameplayQuickItems.cpp:511
 #: game/ui/GameplaySoloBarSelector.cpp:948 game/ui/GameplayTransportSchedule.cpp:810 game/ui/GameplayWebOfWorlds.cpp:865
-#: game/ui/GameplayWebOfWorlds.cpp:999 game/ui/screens/LoadGameScreen.cpp:2311 game/ui/screens/ModsScreen.cpp:1371
+#: game/ui/GameplayWebOfWorlds.cpp:999 game/ui/screens/LoadGameScreen.cpp:2319 game/ui/screens/ModsScreen.cpp:1371
 #: game/ui/screens/ModsScreen.cpp:2655 game/ui/screens/NewGameScreenPartySheet.cpp:1564
 msgid "Close"
 msgstr "关闭"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1538
+#: game/events/EventDialogContent.cpp:1545
 msgid "Serve Sentence"
 msgstr "服刑"
 
 # imported from terms.engine.po
-#: game/events/EventDialogContent.cpp:1605
+#: game/events/EventDialogContent.cpp:1612
 msgid "News"
 msgstr "消息"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:707 game/events/EventDialogContent.cpp:1733 game/events/EventDialogContent.cpp:1782
+#: assets_dev/engine/data_tables/english/Global.txt:707 game/events/EventDialogContent.cpp:1740 game/events/EventDialogContent.cpp:1789
 #: game/ui/screens/NewGameScreenPartySheet.cpp:35
 msgid "Yes"
 msgstr "好的"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:708 game/events/EventDialogContent.cpp:1738 game/events/EventDialogContent.cpp:1787
+#: assets_dev/engine/data_tables/english/Global.txt:708 game/events/EventDialogContent.cpp:1745 game/events/EventDialogContent.cpp:1794
 msgid "No"
 msgstr "否"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1774
+#: game/events/EventDialogContent.cpp:1781
 msgid "Join guild for {cost} gold"
 msgstr "加入公会：{cost} 金币"
 
@@ -109868,33 +109875,33 @@ msgstr "加入公会：{cost} 金币"
 #: assets_dev/engine/data_tables/english/Global.txt:125 assets_dev/engine/data_tables/npc_topic.txt:103 assets_dev/engine/data_tables/npc_topic.txt:176
 #: assets_dev/engine/data_tables/npc_topic.txt:607 assets_dev/engine/data_tables/npc_topic.txt:612 assets_dev/engine/data_tables/npc_topic.txt:620
 #: assets_dev/engine/data_tables/npc_topic.txt:628 assets_dev/engine/data_tables/npc_topic.txt:636 assets_dev/engine/events/Global.lua:1637
-#: assets_dev/engine/events/Global.lua:2446 game/events/EventDialogContent.cpp:1818 game/events/EventDialogContent.cpp:1946
+#: assets_dev/engine/events/Global.lua:2446 game/events/EventDialogContent.cpp:1825 game/events/EventDialogContent.cpp:1953
 #: game/ui/screens/CoopMenuScreen.cpp:274 game/ui/screens/CoopMenuScreen.cpp:738 game/ui/screens/CoopMenuScreen.cpp:754
 msgid "Join"
 msgstr "加入"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1949 game/gameplay/GameplayDialogController.cpp:4473
+#: game/events/EventDialogContent.cpp:1956 game/gameplay/GameplayDialogController.cpp:4473
 msgid "You already have enough followers."
 msgstr "你的随从已经够多了。"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1958 game/events/EventDialogContent.cpp:1995
+#: game/events/EventDialogContent.cpp:1965 game/events/EventDialogContent.cpp:2002
 msgid "More Info"
 msgstr "更多信息"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1982 game/events/EventDialogContent.cpp:2036
+#: game/events/EventDialogContent.cpp:1989 game/events/EventDialogContent.cpp:2043
 msgid "Profession"
 msgstr "职业"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/character.yml:103 game/events/EventDialogContent.cpp:2004 game/gameplay/GameplayDialogController.cpp:2085
+#: assets_dev/engine/ui/gameplay/character.yml:103 game/events/EventDialogContent.cpp:2011 game/gameplay/GameplayDialogController.cpp:2085
 msgid "Dismiss"
 msgstr "解散"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:2192
+#: game/events/EventDialogContent.cpp:2199
 msgid "NPC interaction UI is not implemented yet."
 msgstr "NPC 交互界面尚未实现。"
 
@@ -110112,16 +110119,16 @@ msgid "{stat} +{amount} (Permanent)"
 msgstr "{stat} +{amount}（永久）"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:10845
+#: game/events/EventRuntime.cpp:10911
 msgid "Quest updated"
 msgstr "任务已更新"
 
 # machine translation (Claude), review
-#: game/events/EventRuntime.cpp:10851
+#: game/events/EventRuntime.cpp:10917
 msgid "{item} handed in"
 msgstr "已交付{item}"
 
-#: game/events/EventRuntime.cpp:12261
+#: game/events/EventRuntime.cpp:12328
 msgid "+{experience} experience"
 msgstr "+{experience} 经验"
 
@@ -110301,7 +110308,7 @@ msgid "Petrified"
 msgstr "石化"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1808 game/ui/GameplayPartyOverlayRenderer.cpp:12299
+#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1808 game/ui/GameplayPartyOverlayRenderer.cpp:12295
 msgid "Dead"
 msgstr "死亡"
 
@@ -110312,7 +110319,7 @@ msgid "Unconscious"
 msgstr "昏迷"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:165 game/gameplay/GameMechanics.cpp:1818 game/ui/GameplayPartyOverlayRenderer.cpp:12305
+#: assets_dev/engine/data_tables/english/Global.txt:165 game/gameplay/GameMechanics.cpp:1818 game/ui/GameplayPartyOverlayRenderer.cpp:12301
 msgid "Paralyzed"
 msgstr "麻痹"
 
@@ -110327,7 +110334,7 @@ msgid "Insane"
 msgstr "发疯"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:7 game/gameplay/GameMechanics.cpp:1833 game/ui/GameplayPartyOverlayRenderer.cpp:12309
+#: assets_dev/engine/data_tables/english/Global.txt:7 game/gameplay/GameMechanics.cpp:1833 game/ui/GameplayPartyOverlayRenderer.cpp:12305
 msgid "Afraid"
 msgstr "恐惧"
 
@@ -110435,81 +110442,81 @@ msgid "This character"
 msgstr "这名角色"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayActionController.cpp:2703
+#: game/gameplay/GameplayActionController.cpp:2705
 msgid "The weapon backfires"
 msgstr "武器走火了"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/gameplay/GameplayActionController.cpp:2840
+#: game/gameplay/GameplayActionController.cpp:2842
 msgid "{member} holds"
 msgstr "{member} 待命"
 
 # imported from engine_zz-v2.6.po
-#: game/gameplay/GameplayActionController.cpp:3058
+#: game/gameplay/GameplayActionController.cpp:3060
 msgid "Nothing set to keep up (Battle Orders)"
 msgstr "没有设置需要维持的内容（战斗指令）"
 
-#: game/gameplay/GameplayActionController.cpp:3060
+#: game/gameplay/GameplayActionController.cpp:3062
 msgid "Upkeep: not enough spell points for {spell}"
 msgstr "维持：魔法值不足，无法施放 {spell}"
 
 # imported from engine_zz-v2.6.po
-#: game/gameplay/GameplayActionController.cpp:3061
+#: game/gameplay/GameplayActionController.cpp:3063
 msgid "Upkeep: no {potion} left"
 msgstr "维持：{potion} 已用完"
 
-#: game/gameplay/GameplayActionController.cpp:3062
+#: game/gameplay/GameplayActionController.cpp:3064
 msgid "Upkeep: nobody is ready"
 msgstr "维持：没有人准备好"
 
-#: game/gameplay/GameplayActionController.cpp:3063
+#: game/gameplay/GameplayActionController.cpp:3065
 msgid "Upkeep: nothing to cast"
 msgstr "维持：没有需要施放的"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayActionController.cpp:3078
+#: game/gameplay/GameplayActionController.cpp:3080
 msgid "You can't do that yet"
 msgstr "你现在还不能那样做"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3111
+#: game/gameplay/GameplayActionController.cpp:3113
 msgid "Only the host can gather the loot of a co-op world"
 msgstr "只有主机可以拾取联机世界中的战利品"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3130
+#: game/gameplay/GameplayActionController.cpp:3132
 msgid "Clear the map first: {slain} of {needed} slain"
 msgstr "请先肃清地图：已消灭 {slain}/{needed}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:3135
+#: game/gameplay/GameplayActionController.cpp:3137
 msgid "Nothing left to loot"
 msgstr "没有可拾取的东西了"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayActionController.cpp:3149
+#: game/gameplay/GameplayActionController.cpp:3151
 msgid "{count} monsters"
 msgid_plural "{count} monsters"
 msgstr[0] "{count} 只怪物"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayActionController.cpp:3150
+#: game/gameplay/GameplayActionController.cpp:3152
 msgid "{count} crafting items"
 msgid_plural "{count} crafting items"
 msgstr[0] "{count} 件制作材料"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayActionController.cpp:3152
+#: game/gameplay/GameplayActionController.cpp:3154
 msgid "Teleported {monsters}"
 msgstr "已传送{monsters}"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayActionController.cpp:3153
+#: game/gameplay/GameplayActionController.cpp:3155
 msgid "Teleported {items}"
 msgstr "已传送{items}"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayActionController.cpp:3154
+#: game/gameplay/GameplayActionController.cpp:3156
 msgid "Teleported {monsters} and {items}"
 msgstr "已传送{monsters}和{items}"
 
@@ -110600,7 +110607,7 @@ msgid "{name} evades damage"
 msgstr "{name}躲开了伤害"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayCombatController.cpp:393 game/gameplay/GameplaySpellService.cpp:1042
+#: game/gameplay/GameplayCombatController.cpp:393 game/gameplay/GameplaySpellService.cpp:1048
 msgid "a spell"
 msgstr "法术"
 
@@ -112102,12 +112109,12 @@ msgid "Spell canceled"
 msgstr "法术已取消"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplaySpellService.cpp:1137
+#: game/gameplay/GameplaySpellService.cpp:1143
 msgid "Select item for {spell}"
 msgstr "为{spell}选择物品"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplaySpellService.cpp:1176
+#: game/gameplay/GameplaySpellService.cpp:1182
 msgid "Set or recall beacon"
 msgstr "设置或召回信标"
 
@@ -112117,52 +112124,52 @@ msgid "Unknown quick spell"
 msgstr "未知的快捷法术"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplaySpellService.cpp:1263
+#: game/gameplay/GameplaySpellService.cpp:1269
 msgid "Cast {spell}"
 msgstr "施放{spell}"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplaySpellService.cpp:855
-msgid "Select actor for {spell}"
-msgstr "为{spell}选择目标怪物"
-
-# imported from packs (base v1.21)
-#: game/gameplay/GameplaySpellService.cpp:857
-msgid "Select character for {spell}"
-msgstr "为{spell}选择队员"
-
-# imported from packs (base v1.21)
-#: game/gameplay/GameplaySpellService.cpp:859
-msgid "Select ground point for {spell}"
-msgstr "为{spell}选择地面位置"
-
-# imported from packs (base v1.21)
-#: game/gameplay/GameplaySpellService.cpp:785 game/gameplay/GameplaySpellService.cpp:86
+#: game/gameplay/GameplaySpellService.cpp:791 game/gameplay/GameplaySpellService.cpp:86
 msgid "Finish current action"
 msgstr "结束当前动作"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplaySpellService.cpp:860
+#: game/gameplay/GameplaySpellService.cpp:861
+msgid "Select actor for {spell}"
+msgstr "为{spell}选择目标怪物"
+
+# imported from packs (base v1.21)
+#: game/gameplay/GameplaySpellService.cpp:863
+msgid "Select character for {spell}"
+msgstr "为{spell}选择队员"
+
+# imported from packs (base v1.21)
+#: game/gameplay/GameplaySpellService.cpp:865
+msgid "Select ground point for {spell}"
+msgstr "为{spell}选择地面位置"
+
+# imported from packs (base v1.21)
+#: game/gameplay/GameplaySpellService.cpp:866
 msgid "Select target for {spell}"
 msgstr "为{spell}选择目标"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplaySpellService.cpp:869
+#: game/gameplay/GameplaySpellService.cpp:875
 msgid "  Drag target  Spell button cast  Pause cancel"
 msgstr "　拖到目标　法术键施放　暂停取消"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplaySpellService.cpp:873
+#: game/gameplay/GameplaySpellService.cpp:879
 msgid "  Tap portrait  Pause cancel"
 msgstr "　点角色头像　暂停取消"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplaySpellService.cpp:877 game/gameplay/GameplaySpellService.cpp:882 game/gameplay/GameplaySpellService.cpp:886
+#: game/gameplay/GameplaySpellService.cpp:883 game/gameplay/GameplaySpellService.cpp:888 game/gameplay/GameplaySpellService.cpp:892
 msgid "  Tap target  Pause cancel"
 msgstr "　点目标　暂停取消"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplaySpellService.cpp:889
+#: game/gameplay/GameplaySpellService.cpp:895
 msgid "  LMB cast  Esc cancel"
 msgstr "　左键施放　Esc 取消"
 
@@ -115264,7 +115271,7 @@ msgstr "长矛"
 #: assets_dev/engine/data_tables/english/Global.txt:279 assets_dev/engine/data_tables/items.txt:59 assets_dev/engine/data_tables/items.txt:60
 #: assets_dev/engine/data_tables/items.txt:61 assets_dev/engine/data_tables/items.txt:62 assets_dev/engine/data_tables/items.txt:63
 #: assets_dev/engine/ui/gameplay/settings_game.yml:932 assets_dev/engine/ui/menu/settings_catalog.yml:987 game/rules/LootFilter.cpp:58
-#: game/rules/SoloTalents.cpp:603 game/ui/screens/NewGameScreen.cpp:2598
+#: game/rules/SoloTalents.cpp:603 game/ui/screens/NewGameScreen.cpp:2600
 msgid "Bow"
 msgstr "弓箭"
 
@@ -115292,12 +115299,12 @@ msgstr "投掷武器"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/english/Global.txt:284 game/rules/LootFilter.cpp:59 game/ui/GameplayAlchemyBenchRenderer.cpp:518
-#: game/ui/screens/NewGameScreen.cpp:404
+#: game/ui/screens/NewGameScreen.cpp:405
 msgid "Chain"
 msgstr "连锁"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:283 game/rules/LootFilter.cpp:59 game/ui/screens/NewGameScreen.cpp:399
+#: assets_dev/engine/data_tables/english/Global.txt:283 game/rules/LootFilter.cpp:59 game/ui/screens/NewGameScreen.cpp:400
 msgid "Leather"
 msgstr "皮甲"
 
@@ -115313,7 +115320,7 @@ msgstr "板甲"
 #: assets_dev/engine/data_tables/items.txt:319 assets_dev/engine/data_tables/items.txt:419 assets_dev/engine/data_tables/potion_effects.yml:80
 #: assets_dev/engine/data_tables/spells.txt:19 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:34 game/rules/LootFilter.cpp:59
 #: game/rules/maw/MawClassSpells.cpp:44 game/ui/GameplayBuffHud.cpp:22 game/ui/GameplayBuffHud.h:157
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12325 game/ui/GameplayPartyOverlayRenderer.cpp:12857 game/ui/GameplayPartyOverlayRenderer.cpp:2768
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12321 game/ui/GameplayPartyOverlayRenderer.cpp:12853 game/ui/GameplayPartyOverlayRenderer.cpp:2768
 msgid "Shield"
 msgstr "盾牌"
 
@@ -116114,7 +116121,7 @@ msgstr "火焰光环"
 #: assets_dev/engine/data_tables/items.txt:231 assets_dev/engine/data_tables/items.txt:307 assets_dev/engine/data_tables/items.txt:407
 #: assets_dev/engine/data_tables/potion_effects.yml:64 assets_dev/engine/data_tables/spells.txt:6 assets_dev/engine/rulesets/maw/tables/english/potion.txt:30
 #: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:30 game/rules/maw/MawClassSpells.cpp:39 game/ui/GameplayBuffHud.cpp:22
-#: game/ui/GameplayBuffHud.h:159 game/ui/GameplayPartyOverlayRenderer.cpp:12323 game/ui/GameplayPartyOverlayRenderer.cpp:2763
+#: game/ui/GameplayBuffHud.h:159 game/ui/GameplayPartyOverlayRenderer.cpp:12319 game/ui/GameplayPartyOverlayRenderer.cpp:2763
 msgid "Haste"
 msgstr "加速"
 
@@ -117809,7 +117816,7 @@ msgstr "弓已关闭"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/Global.txt:206 assets_dev/engine/ui/gameplay/character.yml:914 assets_dev/engine/ui/gameplay/quick_reference.yml:156
-#: game/rules/maw/MawSkillRules.cpp:2093 game/ui/GameplayBattleOrders.cpp:470 game/ui/GameplayBattleOrders.cpp:654
+#: game/rules/maw/MawSkillRules.cpp:2093 game/ui/GameplayBattleOrders.cpp:470 game/ui/GameplayBattleOrders.cpp:655
 msgid "Shoot"
 msgstr "射击"
 
@@ -118726,7 +118733,7 @@ msgstr "全队，点击或拖动放置"
 #: assets_dev/engine/ui/gameplay/alchemy_bench.yml:388 assets_dev/engine/ui/gameplay/alchemy_bench.yml:509 assets_dev/engine/ui/gameplay/alchemy_bench.yml:756
 #: game/ui/GameplayAlchemyBenchRenderer.cpp:665 game/ui/GameplayCombatLogPanel.cpp:848 game/ui/GameplayCraftingBenchRenderer.cpp:166
 #: game/ui/GameplayCraftingBenchRenderer.cpp:534 game/ui/GameplayJournalProgress.cpp:56 game/ui/GameplaySoloBarSelector.cpp:97
-#: game/ui/HouseShopLedger.cpp:76 game/ui/screens/LoadGameScreen.cpp:2412 game/ui/screens/LoadGameScreen.cpp:2469
+#: game/ui/HouseShopLedger.cpp:76 game/ui/screens/LoadGameScreen.cpp:2420 game/ui/screens/LoadGameScreen.cpp:2477
 #: game/ui/screens/NewGameScreenPartySheet.cpp:1586
 msgid "All"
 msgstr "全部"
@@ -118820,12 +118827,12 @@ msgid "??? ({count} undiscovered)"
 msgstr "???（还有 {count} 个未发现）"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:673 game/ui/GameplayBattleOrders.cpp:1025
+#: assets_dev/engine/data_tables/english/Global.txt:673 game/ui/GameplayBattleOrders.cpp:1026
 msgid "Add"
 msgstr "加号"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1025
+#: game/ui/GameplayBattleOrders.cpp:1026
 msgid "Start from"
 msgstr "起始方案"
 
@@ -118880,135 +118887,135 @@ msgid "Outdoors"
 msgstr "室外"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1329 game/ui/GameplayQuickItems.cpp:1750
+#: game/ui/GameplayBattleOrders.cpp:1330 game/ui/GameplayQuickItems.cpp:1750
 #| msgid "At most {count} upkeep spells"
 msgid "At most {count} upkeep entries"
 msgstr "最多 {count} 个维持项"
 
-#: game/ui/GameplayBattleOrders.cpp:1330
+#: game/ui/GameplayBattleOrders.cpp:1331
 msgid "At most {count} orders"
 msgstr "最多 {count} 条指令"
 
-#: game/ui/GameplayBattleOrders.cpp:1349
+#: game/ui/GameplayBattleOrders.cpp:1350
 msgid "Already in the upkeep list"
 msgstr "已在维持列表中"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayBattleOrders.cpp:1662 game/ui/GameplayQuickItems.cpp:1076
+#: game/ui/GameplayBattleOrders.cpp:1663 game/ui/GameplayQuickItems.cpp:1076
 msgid "no SP"
 msgstr "无魔法值"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1685
+#: game/ui/GameplayBattleOrders.cpp:1686
 msgid "top to bottom; the first order whose conditions all hold is used"
 msgstr "从上到下；使用第一条条件全部满足的指令"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1687
+#: game/ui/GameplayBattleOrders.cpp:1688
 #| msgid "the Upkeep key (not set) casts the first that is due"
 msgid "the Upkeep key (not set) casts or drinks the first that is due"
 msgstr "维持键（未设置）会施放或饮用第一个到期的项目"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1688
+#: game/ui/GameplayBattleOrders.cpp:1689
 #| msgid "{key} casts the first that is due; hold it to go on"
 msgid "{key} casts or drinks the first that is due; hold it to go on"
 msgstr "按 {key} 施放或饮用第一个到期的项目；按住可连续进行"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:1727
+#: game/ui/GameplayBattleOrders.cpp:1728
 msgid "{points} {bar}"
 msgstr "{points} {bar}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayBattleOrders.cpp:1735 game/ui/GameplayJournalAuras.cpp:265
+#: game/ui/GameplayBattleOrders.cpp:1736 game/ui/GameplayJournalAuras.cpp:265
 msgid "{points} SP"
 msgstr "{points} SP"
 
 # machine translation (Claude 2.6), review
-#: game/ui/GameplayBattleOrders.cpp:1750
+#: game/ui/GameplayBattleOrders.cpp:1751
 msgid "{count} drink"
 msgid_plural "{count} drinks"
 msgstr[0] "{count} 份"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1810
+#: game/ui/GameplayBattleOrders.cpp:1811
 #| msgid "+ Add a spell to keep up: click it on the right"
 msgid "+ Add a spell or a potion to keep up: click it on the right"
 msgstr "+ 添加要维持的法术或药水：在右侧点击它"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1838 game/ui/GameplayBattleOrders.cpp:3489
+#: game/ui/GameplayBattleOrders.cpp:1839 game/ui/GameplayBattleOrders.cpp:3490
 msgid "Otherwise: hold"
 msgstr "否则：待命"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1838 game/ui/GameplayBattleOrders.cpp:3490
+#: game/ui/GameplayBattleOrders.cpp:1839 game/ui/GameplayBattleOrders.cpp:3491
 msgid "Otherwise: the weapon"
 msgstr "否则：武器"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1842
+#: game/ui/GameplayBattleOrders.cpp:1843
 msgid "the press goes to the next ready member"
 msgstr "按键交给下一位就绪的成员"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1843
+#: game/ui/GameplayBattleOrders.cpp:1844
 msgid "a blow in reach, the ranged weapon beyond"
 msgstr "范围内近战攻击，范围外使用远程武器"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1849 game/ui/GameplayBattleOrders.cpp:3418
+#: game/ui/GameplayBattleOrders.cpp:1850 game/ui/GameplayBattleOrders.cpp:3419
 msgid "Hold"
 msgstr "待命"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayBattleOrders.cpp:1849 game/ui/GameplayBattleOrders.cpp:3418
+#: game/ui/GameplayBattleOrders.cpp:1850 game/ui/GameplayBattleOrders.cpp:3419
 msgid "Weapon"
 msgstr "武器"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1858
+#: game/ui/GameplayBattleOrders.cpp:1859
 msgid "Choose the spell for the quick key on the right"
 msgstr "在右侧为快捷键选择法术"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1860
+#: game/ui/GameplayBattleOrders.cpp:1861
 msgid "+ Add an order: click a spell, weapon or talent on the right"
 msgstr "+ 添加指令：在右侧点击法术、武器或专长"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1861
+#: game/ui/GameplayBattleOrders.cpp:1862
 msgid "+ Add an order: click a spell or weapon on the right"
 msgstr "+ 添加指令：点击右侧的法术或武器"
 
-#: game/ui/GameplayBattleOrders.cpp:1915
+#: game/ui/GameplayBattleOrders.cpp:1916
 msgid "No upkeep"
 msgstr "没有维持法术"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1916
+#: game/ui/GameplayBattleOrders.cpp:1917
 msgid "No orders"
 msgstr "无指令"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: assets_dev/engine/ui/gameplay/quick_reference.yml:234 game/ui/GameplayBattleOrders.cpp:1916
+#: assets_dev/engine/ui/gameplay/quick_reference.yml:234 game/ui/GameplayBattleOrders.cpp:1917
 msgid "Orders"
 msgstr "指令"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1920
+#: game/ui/GameplayBattleOrders.cpp:1921
 #| msgid "Select a spell to set when it is cast."
 msgid "Select a spell or potion to set when it is used."
 msgstr "选择一个法术或药水，设置它何时使用。"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1921
+#: game/ui/GameplayBattleOrders.cpp:1922
 msgid "Select an order to set when it is used."
 msgstr "选择一条指令，设置它何时使用。"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1923
+#: game/ui/GameplayBattleOrders.cpp:1924
 #| msgid ""
 #| "The buffs, heals and cures {member} keeps up. The Upkeep key casts the first that is due, at its usual cost. Add spells on the right, or the member's buffs or healing below."
 msgid ""
@@ -119017,256 +119024,256 @@ msgstr ""
 "{member} 维持的增益、治疗、解除状态和药水。维持键会按平时的消耗施放或饮用第一个到期的项目。在右侧添加法术和药水，或在下方添加该成员的增益、治疗或携带的药水。"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1927
+#: game/ui/GameplayBattleOrders.cpp:1928
 msgid ""
 "{member} attacks with the weapon: a blow in reach, the ranged weapon beyond. Add a spell to cast it first, or start from a plan below."
 msgstr "{member}使用武器攻击：范围内近战攻击，范围外使用远程武器。添加法术即可优先施放，或从下方的方案开始。"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1948
+#: game/ui/GameplayBattleOrders.cpp:1949
 msgid "Drunk when it is due; auto-brew keeps the stock."
 msgstr "到期时饮用；自动炼制会补充库存。"
 
-#: game/ui/GameplayBattleOrders.cpp:1949
+#: game/ui/GameplayBattleOrders.cpp:1950
 msgid "Cast when it is due and every ticked condition holds."
 msgstr "到期且所有勾选的条件都满足时施放。"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:1950
+#: game/ui/GameplayBattleOrders.cpp:1951
 msgid "Used when every ticked condition holds; none ticked: always."
 msgstr "所有勾选的条件都满足时使用；未勾选任何条件：总是使用。"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayBattleOrders.cpp:1970 game/ui/GameplayJournalAuras.cpp:866
+#: game/ui/GameplayBattleOrders.cpp:1971 game/ui/GameplayJournalAuras.cpp:866
 msgid "Place"
 msgstr "此地"
 
-#: game/ui/GameplayBattleOrders.cpp:1983 game/ui/GameplayBattleOrders.cpp:2030
+#: game/ui/GameplayBattleOrders.cpp:1984 game/ui/GameplayBattleOrders.cpp:2031
 msgid "Renew when less is left than"
 msgstr "剩余时间少于以下时重新施放"
 
-#: game/ui/GameplayBattleOrders.cpp:1984 game/ui/GameplayBattleOrders.cpp:2032 game/ui/GameplayQuickItems.cpp:794
+#: game/ui/GameplayBattleOrders.cpp:1985 game/ui/GameplayBattleOrders.cpp:2033 game/ui/GameplayQuickItems.cpp:794
 msgid "{minutes} min"
 msgstr "{minutes} 分钟"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1992
+#: game/ui/GameplayBattleOrders.cpp:1993
 msgid "Keep in stock"
 msgstr "保持库存"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1993
+#: game/ui/GameplayBattleOrders.cpp:1994
 msgid "{drinks} drinks ({carried} carried)"
 msgstr "{drinks} 份（携带 {carried}）"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:1995
+#: game/ui/GameplayBattleOrders.cpp:1996
 msgid "{carried} carried"
 msgstr "携带 {carried}"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2002
+#: game/ui/GameplayBattleOrders.cpp:2003
 msgid "Brew at power at least"
 msgstr "炼制强度至少为"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2003
+#: game/ui/GameplayBattleOrders.cpp:2004
 msgid "the strongest"
 msgstr "最强的"
 
 # imported from terms.mm7.po
-#: game/ui/GameplayBattleOrders.cpp:2009
+#: game/ui/GameplayBattleOrders.cpp:2010
 msgid "Drink"
 msgstr "饮用"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2011
+#: game/ui/GameplayBattleOrders.cpp:2012
 msgid "Strongest"
 msgstr "最强"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2011
+#: game/ui/GameplayBattleOrders.cpp:2012
 msgid "Weakest"
 msgstr "最弱"
 
-#: game/ui/GameplayBattleOrders.cpp:2031
+#: game/ui/GameplayBattleOrders.cpp:2032
 msgid "buffs only"
 msgstr "仅增益"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2048
+#: game/ui/GameplayBattleOrders.cpp:2049
 msgid "the weapon's reach"
 msgstr "武器攻击范围"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2049
+#: game/ui/GameplayBattleOrders.cpp:2050
 msgid "in melee reach"
 msgstr "近战范围内"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2051
+#: game/ui/GameplayBattleOrders.cpp:2052
 msgid "beyond melee reach"
 msgstr "近战范围外"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2053
+#: game/ui/GameplayBattleOrders.cpp:2054
 msgid "{minimum} units or more"
 msgstr "{minimum} 单位或以上"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2054
+#: game/ui/GameplayBattleOrders.cpp:2055
 msgid "{minimum}-{maximum} units"
 msgstr "{minimum}-{maximum} 单位"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2056
+#: game/ui/GameplayBattleOrders.cpp:2057
 msgid "Target distance"
 msgstr "目标距离"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2065
+#: game/ui/GameplayBattleOrders.cpp:2066
 msgid "Beyond melee reach"
 msgstr "近战范围外"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2065
+#: game/ui/GameplayBattleOrders.cpp:2066
 msgid "In melee reach"
 msgstr "近战范围内"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2082
+#: game/ui/GameplayBattleOrders.cpp:2083
 msgid "melee"
 msgstr "近战"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2087 game/ui/screens/ModsScreen.cpp:1222
+#: game/ui/GameplayBattleOrders.cpp:2088 game/ui/screens/ModsScreen.cpp:1222
 msgid "any"
 msgstr "不限"
 
-#: game/ui/GameplayBattleOrders.cpp:2106
+#: game/ui/GameplayBattleOrders.cpp:2107
 msgid "HP is below"
 msgstr "生命低于"
 
-#: game/ui/GameplayBattleOrders.cpp:2108
+#: game/ui/GameplayBattleOrders.cpp:2109
 msgid "any ally"
 msgstr "任一盟友"
 
 # machine translation (Codex), review
-#: game/ui/GameplayBattleOrders.cpp:2108
+#: game/ui/GameplayBattleOrders.cpp:2109
 msgid "any pet"
 msgstr "任意召唤物"
 
-#: game/ui/GameplayBattleOrders.cpp:2109
+#: game/ui/GameplayBattleOrders.cpp:2110
 msgid "own"
 msgstr "自身"
 
 # machine translation (Claude), review
-#: game/ui/GameplayBattleOrders.cpp:2126
+#: game/ui/GameplayBattleOrders.cpp:2127
 msgid "Only when {bar} is at least"
 msgstr "仅当{bar}至少为"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2127 game/ui/GameplayBattleOrders.cpp:2139
+#: game/ui/GameplayBattleOrders.cpp:2128 game/ui/GameplayBattleOrders.cpp:2140
 msgid "spells only"
 msgstr "仅限法术"
 
 # imported from machine-drafts.reviewed.engine.po
-#: game/ui/GameplayBattleOrders.cpp:2138
+#: game/ui/GameplayBattleOrders.cpp:2139
 msgid "Keep SP after casting, at least"
 msgstr "施法后至少保留魔法值"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2161
+#: game/ui/GameplayBattleOrders.cpp:2162
 msgid "Choose the spell for {key}"
 msgstr "为{key}选择法术"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2162
+#: game/ui/GameplayBattleOrders.cpp:2163
 msgid "Add: {member}'s spells and potions"
 msgstr "添加：{member} 的法术和药水"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2163
+#: game/ui/GameplayBattleOrders.cpp:2164
 msgid "Add: spells, weapons and talents"
 msgstr "添加：法术、武器和专长"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2164
+#: game/ui/GameplayBattleOrders.cpp:2165
 msgid "Add: {member}'s spells and weapons"
 msgstr "添加：{member}的法术和武器"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayBattleOrders.cpp:2179
+#: game/ui/GameplayBattleOrders.cpp:2180
 msgid "Search"
 msgstr "搜索"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2237
+#: game/ui/GameplayBattleOrders.cpp:2238
 msgid "Clear the quick key"
 msgstr "清除快捷键"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2238
+#: game/ui/GameplayBattleOrders.cpp:2239
 msgid "Melee: a blow in reach"
 msgstr "近战：范围内攻击"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2239
+#: game/ui/GameplayBattleOrders.cpp:2240
 msgid "Shoot: the ranged weapon"
 msgstr "射击：远程武器"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2245
+#: game/ui/GameplayBattleOrders.cpp:2246
 msgid "{talent}: {effect}"
 msgstr "{talent}：{effect}"
 
 # machine translation (Claude 2.6), review
-#: game/ui/GameplayBattleOrders.cpp:2257
+#: game/ui/GameplayBattleOrders.cpp:2258
 msgid "{count} drink carried"
 msgid_plural "{count} drinks carried"
 msgstr[0] "携带 {count} 份"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2259
+#: game/ui/GameplayBattleOrders.cpp:2260
 msgid "none carried, auto-brew can brew it"
 msgstr "未携带，可自动炼制"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2279
+#: game/ui/GameplayBattleOrders.cpp:2280
 msgid "QUICK KEYS"
 msgstr "快捷键"
 
 # imported from engine.po
-#: game/ui/GameplayBattleOrders.cpp:2316
+#: game/ui/GameplayBattleOrders.cpp:2317
 msgid "empty"
 msgstr "空"
 
-#: game/ui/GameplayBattleOrders.cpp:2332
+#: game/ui/GameplayBattleOrders.cpp:2333
 msgid "Upkeep key cleared"
 msgstr "已清除维持键"
 
-#: game/ui/GameplayBattleOrders.cpp:2344
+#: game/ui/GameplayBattleOrders.cpp:2345
 msgid "{key} is taken by {action}. Choose another key."
 msgstr "{key} 已被“{action}”占用，请选择其他按键。"
 
-#: game/ui/GameplayBattleOrders.cpp:2353
+#: game/ui/GameplayBattleOrders.cpp:2354
 msgid "Upkeep key: {key}"
 msgstr "维持键：{key}"
 
-#: game/ui/GameplayBattleOrders.cpp:2361
+#: game/ui/GameplayBattleOrders.cpp:2362
 msgid "UPKEEP KEY"
 msgstr "维持键"
 
-#: game/ui/GameplayBattleOrders.cpp:2385
+#: game/ui/GameplayBattleOrders.cpp:2386
 msgid "Press the key to use. Escape keeps the old one."
 msgstr "请按下要使用的键。按 Esc 保留原来的键。"
 
-#: game/ui/GameplayBattleOrders.cpp:2386
+#: game/ui/GameplayBattleOrders.cpp:2387
 msgid "Click the box, then press a key. A right click clears it."
 msgstr "点击方框，再按一个键。右键点击可清除。"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2392
+#: game/ui/GameplayBattleOrders.cpp:2393
 #| msgid ""
 #| "One key for the whole party: each ready member casts what is due on their list."
 msgid ""
@@ -119274,136 +119281,136 @@ msgid ""
 msgstr "全队共用一个键：每位准备好的成员会使用自己列表中到期的项目。"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2409
+#: game/ui/GameplayBattleOrders.cpp:2410
 msgid "Auto-brew potions"
 msgstr "自动炼制药水"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:2411
+#: game/ui/GameplayBattleOrders.cpp:2412
 msgid "brews the stock first"
 msgstr "先炼制库存"
 
-#: game/ui/GameplayBattleOrders.cpp:2438
+#: game/ui/GameplayBattleOrders.cpp:2439
 #| msgid "Attack and the quick keys, per member"
 msgid "Attack, upkeep and the quick keys, per member"
 msgstr "每位成员的攻击、维持与快捷键"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayBattleOrders.cpp:2540
+#: game/ui/GameplayBattleOrders.cpp:2541
 msgid "Quick spell cleared"
 msgstr "快捷法术已清除"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayBattleOrders.cpp:2541
+#: game/ui/GameplayBattleOrders.cpp:2542
 msgid "Quick spell {slot} cleared"
 msgstr "快捷法术 {slot} 已清除"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayBattleOrders.cpp:2550
+#: game/ui/GameplayBattleOrders.cpp:2551
 msgid "Quick spell set to {spell}"
 msgstr "备用魔法设为{spell}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayBattleOrders.cpp:2551
+#: game/ui/GameplayBattleOrders.cpp:2552
 msgid "Quick spell {slot} set to {spell}"
 msgstr "快捷法术 {slot} 已设为{spell}"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayBattleOrders.cpp:2571
+#: game/ui/GameplayBattleOrders.cpp:2572
 msgid "Attack spell cleared"
 msgstr "攻击法术已清除"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayBattleOrders.cpp:2578
+#: game/ui/GameplayBattleOrders.cpp:2579
 msgid "Attack spell set to {spell}"
 msgstr "攻击魔法设为{spell}"
 
-#: game/ui/GameplayBattleOrders.cpp:2946
+#: game/ui/GameplayBattleOrders.cpp:2947
 msgid "Nothing to add"
 msgstr "没有可添加的"
 
-#: game/ui/GameplayBattleOrders.cpp:2979
+#: game/ui/GameplayBattleOrders.cpp:2980
 msgid "Copied {member}'s upkeep"
 msgstr "已复制 {member} 的维持列表"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:2980
+#: game/ui/GameplayBattleOrders.cpp:2981
 msgid "Copied {member}'s orders"
 msgstr "已复制{member}的指令"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:3055
+#: game/ui/GameplayBattleOrders.cpp:3056
 msgid "The Upkeep key brews the stocked potions first"
 msgstr "维持键会先炼制库存药水"
 
 # imported from engine_zz-v2.6.po
-#: game/ui/GameplayBattleOrders.cpp:3056
+#: game/ui/GameplayBattleOrders.cpp:3057
 msgid "The Upkeep key brews no potions"
 msgstr "维持键不炼制药水"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:3219
+#: game/ui/GameplayBattleOrders.cpp:3220
 msgid "assign for {member}"
 msgstr "为{member}分配"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:3247
+#: game/ui/GameplayBattleOrders.cpp:3248
 msgid "Clear {key}"
 msgstr "清除{key}"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:3248
+#: game/ui/GameplayBattleOrders.cpp:3249
 msgid "Set as Quick Cast"
 msgstr "设为快速施法"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:3249
+#: game/ui/GameplayBattleOrders.cpp:3250
 msgid "Put on {key}"
 msgstr "设到{key}"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:3254
+#: game/ui/GameplayBattleOrders.cpp:3255
 msgid "Add to {member}'s attack orders"
 msgstr "添加到{member}的攻击指令"
 
-#: game/ui/GameplayBattleOrders.cpp:3258
+#: game/ui/GameplayBattleOrders.cpp:3259
 msgid "Add to {member}'s upkeep"
 msgstr "添加到 {member} 的维持列表"
 
-#: game/ui/GameplayBattleOrders.cpp:3263
+#: game/ui/GameplayBattleOrders.cpp:3264
 msgid "Take off the action bar ({key})"
 msgstr "取下快捷栏（{key}）"
 
-#: game/ui/GameplayBattleOrders.cpp:3264
+#: game/ui/GameplayBattleOrders.cpp:3265
 msgid "Put on the action bar"
 msgstr "放上快捷栏"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:3268
+#: game/ui/GameplayBattleOrders.cpp:3269
 msgid "Open Battle Orders"
 msgstr "打开战斗指令"
 
-#: game/ui/GameplayBattleOrders.cpp:3351 game/ui/GameplayQuickItems.cpp:1895
+#: game/ui/GameplayBattleOrders.cpp:3352 game/ui/GameplayQuickItems.cpp:1895
 msgid "The action bar is full"
 msgstr "快捷栏已满"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayBattleOrders.cpp:3486 game/ui/GameplayStatisticsScreen.cpp:1256
+#: game/ui/GameplayBattleOrders.cpp:3487 game/ui/GameplayStatisticsScreen.cpp:1256
 msgid "and {count} more"
 msgstr "另有 {count} 项"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:3515
+#: game/ui/GameplayBattleOrders.cpp:3516
 msgid "{member}: on Attack"
 msgstr "{member}：攻击时"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:3564
+#: game/ui/GameplayBattleOrders.cpp:3565
 msgid "No quick keys set"
 msgstr "未设置快捷键"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayBattleOrders.cpp:468 game/ui/GameplayBattleOrders.cpp:653 game/ui/GameplayStatisticsScreen.cpp:909
+#: game/ui/GameplayBattleOrders.cpp:468 game/ui/GameplayBattleOrders.cpp:654 game/ui/GameplayStatisticsScreen.cpp:909
 #: game/ui/GameplayStatisticsScreen.cpp:978
 msgid "Melee"
 msgstr "近战"
@@ -119472,7 +119479,7 @@ msgid "keeps {drinks} drinks"
 msgstr "保持 {drinks} 份"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:550 game/ui/GameplayBattleOrders.cpp:617
+#: game/ui/GameplayBattleOrders.cpp:550 game/ui/GameplayBattleOrders.cpp:618
 msgid "when someone needs it"
 msgstr "有人需要时"
 
@@ -119534,12 +119541,12 @@ msgid "outdoors"
 msgstr "室外"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:622
+#: game/ui/GameplayBattleOrders.cpp:623
 msgid "when the party lacks it"
 msgstr "队伍缺少该效果时"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayBattleOrders.cpp:626
+#: game/ui/GameplayBattleOrders.cpp:627
 msgid "always"
 msgstr "总是"
 
@@ -119564,7 +119571,7 @@ msgstr "再生（药水）"
 #: assets_dev/engine/data_tables/items.txt:1782 assets_dev/engine/data_tables/items.txt:1850 assets_dev/engine/data_tables/items.txt:1958
 #: assets_dev/engine/data_tables/items.txt:233 assets_dev/engine/data_tables/items.txt:348 assets_dev/engine/data_tables/items.txt:448
 #: assets_dev/engine/data_tables/potion_effects.yml:72 assets_dev/engine/data_tables/spells.txt:51 assets_dev/engine/rulesets/maw/tables/english/potion.txt:32
-#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:32 game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12329
+#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:32 game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12325
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2778
 msgid "Bless"
 msgstr "祝福"
@@ -119573,7 +119580,7 @@ msgstr "祝福"
 #: assets_dev/engine/data_tables/english/Global.txt:224 assets_dev/engine/data_tables/english/spells.txt:53 assets_dev/engine/data_tables/items.txt:1151
 #: assets_dev/engine/data_tables/items.txt:1251 assets_dev/engine/data_tables/items.txt:1851 assets_dev/engine/data_tables/items.txt:1959
 #: assets_dev/engine/data_tables/items.txt:1960 assets_dev/engine/data_tables/items.txt:349 assets_dev/engine/data_tables/items.txt:449
-#: assets_dev/engine/data_tables/spells.txt:52 game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12331
+#: assets_dev/engine/data_tables/spells.txt:52 game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12327
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2783
 msgid "Fate"
 msgstr "命运"
@@ -119591,7 +119598,7 @@ msgstr "保护"
 #: assets_dev/engine/data_tables/english/Global.txt:231 assets_dev/engine/data_tables/english/spells.txt:81 assets_dev/engine/data_tables/items.txt:1177
 #: assets_dev/engine/data_tables/items.txt:1277 assets_dev/engine/data_tables/items.txt:1877 assets_dev/engine/data_tables/items.txt:1991
 #: assets_dev/engine/data_tables/items.txt:375 assets_dev/engine/data_tables/items.txt:475 assets_dev/engine/data_tables/spells.txt:80
-#: game/ui/GameplayBuffHud.cpp:19 game/ui/GameplayPartyOverlayRenderer.cpp:12321 game/ui/GameplayPartyOverlayRenderer.cpp:2758
+#: game/ui/GameplayBuffHud.cpp:19 game/ui/GameplayPartyOverlayRenderer.cpp:12317 game/ui/GameplayPartyOverlayRenderer.cpp:2758
 msgid "Hammerhands"
 msgstr "重锤之手"
 
@@ -119599,7 +119606,7 @@ msgstr "重锤之手"
 #: assets_dev/engine/data_tables/english/Global.txt:232 assets_dev/engine/data_tables/english/spells.txt:105 assets_dev/engine/data_tables/items.txt:1199
 #: assets_dev/engine/data_tables/items.txt:1299 assets_dev/engine/data_tables/items.txt:1899 assets_dev/engine/data_tables/items.txt:2017
 #: assets_dev/engine/data_tables/items.txt:397 assets_dev/engine/data_tables/items.txt:497 assets_dev/engine/data_tables/spells.txt:104
-#: game/ui/GameplayBuffHud.cpp:20 game/ui/GameplayPartyOverlayRenderer.cpp:12319 game/ui/GameplayPartyOverlayRenderer.cpp:2753
+#: game/ui/GameplayBuffHud.cpp:20 game/ui/GameplayPartyOverlayRenderer.cpp:12315 game/ui/GameplayPartyOverlayRenderer.cpp:2753
 msgid "Pain Reflection"
 msgstr "痛苦反射"
 
@@ -119629,14 +119636,14 @@ msgstr "吸血武器"
 #: assets_dev/engine/data_tables/items.txt:232 assets_dev/engine/data_tables/items.txt:353 assets_dev/engine/data_tables/items.txt:453
 #: assets_dev/engine/data_tables/potion_effects.yml:68 assets_dev/engine/data_tables/spells.txt:56 assets_dev/engine/rulesets/maw/tables/english/potion.txt:31
 #: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:31 game/ui/GameplayBuffHud.cpp:22 game/ui/GameplayBuffHud.h:158
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12333 game/ui/GameplayPartyOverlayRenderer.cpp:2788
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12329 game/ui/GameplayPartyOverlayRenderer.cpp:2788
 msgid "Heroism"
 msgstr "英勇"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/english/Global.txt:445 assets_dev/engine/data_tables/english/potion.txt:36 assets_dev/engine/data_tables/english/potnotes.txt:36
 #: assets_dev/engine/data_tables/items.txt:237 assets_dev/engine/data_tables/potion_effects.yml:87 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:36
-#: game/ui/GameplayBuffHud.cpp:23 game/ui/GameplayBuffHud.h:139 game/ui/GameplayPartyOverlayRenderer.cpp:12327
+#: game/ui/GameplayBuffHud.cpp:23 game/ui/GameplayBuffHud.h:139 game/ui/GameplayPartyOverlayRenderer.cpp:12323
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2773
 msgid "Stoneskin"
 msgstr "石肤"
@@ -120048,8 +120055,8 @@ msgstr "应用 x{count}"
 #: assets_dev/engine/ui/gameplay/dialogue.yml:322 assets_dev/engine/ui/gameplay/load_game.yml:443 assets_dev/engine/ui/gameplay/mm9_formation.yml:190
 #: assets_dev/engine/ui/gameplay/save_game.yml:463 game/ui/GameplayCraftingBenchRenderer.cpp:520 game/ui/GameplayDialogueRenderer.cpp:900
 #: game/ui/GameplayDialogueRenderer.cpp:929 game/ui/GameplayFormationBuilder.cpp:454 game/ui/screens/CoopMenuScreen.cpp:461
-#: game/ui/screens/CoopMenuScreen.cpp:478 game/ui/screens/LoadGameScreen.cpp:2138 game/ui/screens/LoadGameScreen.cpp:2302
-#: game/ui/screens/LoadGameScreen.cpp:2318 game/ui/screens/LoadGameScreen.cpp:2363 game/ui/screens/LoadGameScreen.cpp:703
+#: game/ui/screens/CoopMenuScreen.cpp:478 game/ui/screens/LoadGameScreen.cpp:2146 game/ui/screens/LoadGameScreen.cpp:2310
+#: game/ui/screens/LoadGameScreen.cpp:2326 game/ui/screens/LoadGameScreen.cpp:2371 game/ui/screens/LoadGameScreen.cpp:703
 #: game/ui/screens/LoadGameScreen.cpp:768 game/ui/screens/LoadGameScreen.cpp:860 game/ui/screens/LoadGameScreen.cpp:914
 #: game/ui/screens/MainMenuScreen.cpp:1235 game/ui/screens/MainMenuScreen.cpp:1314 game/ui/screens/MainMenuScreen.cpp:1330
 #: game/ui/screens/MainMenuScreen.cpp:1350 game/ui/screens/MainMenuScreen.cpp:1492 game/ui/screens/MainMenuScreen.cpp:2125
@@ -120792,7 +120799,7 @@ msgid "New loot: what you leave here is trash"
 msgstr "新战利品：留在这里的都是垃圾"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayHudOverlaySupport.cpp:2984 game/ui/GameplayPartyOverlayRenderer.cpp:11780
+#: game/ui/GameplayHudOverlaySupport.cpp:2984 game/ui/GameplayPartyOverlayRenderer.cpp:11776
 msgid "Rotation"
 msgstr "轮转"
 
@@ -120815,7 +120822,7 @@ msgid_plural "{value} Seconds"
 msgstr[0] "{value} 秒"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayHudOverlaySupport.cpp:359 game/ui/GameplayPartyOverlayRenderer.cpp:11974
+#: game/ui/GameplayHudOverlaySupport.cpp:359 game/ui/GameplayPartyOverlayRenderer.cpp:11970
 msgid "Level: {value}"
 msgstr "等级：{value}"
 
@@ -121466,7 +121473,7 @@ msgid_plural "{count} deaths"
 msgstr[0] "死亡 {count} 次"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/gameplay/ruleset_rules.yml:128 game/ui/GameplayJournalProgress.cpp:742 game/ui/screens/NewGameScreen.cpp:2326
+#: assets_dev/engine/ui/gameplay/ruleset_rules.yml:128 game/ui/GameplayJournalProgress.cpp:742 game/ui/screens/NewGameScreen.cpp:2328
 msgid "Player's guide"
 msgstr "玩家手册"
 
@@ -121502,7 +121509,7 @@ msgstr "大陆"
 #: assets_dev/engine/data_tables/english/Global.txt:134 assets_dev/engine/ui/gameplay/character.yml:1222 assets_dev/engine/ui/gameplay/character.yml:1301
 #: assets_dev/engine/ui/gameplay/character.yml:1315 assets_dev/engine/ui/gameplay/character.yml:1341 assets_dev/engine/ui/gameplay/character.yml:1385
 #: assets_dev/engine/ui/gameplay/character.yml:802 assets_dev/engine/ui/gameplay/quick_reference.yml:65 game/ui/GameplayJournalProgress.cpp:805
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12865 game/ui/screens/NewGameScreen.cpp:2405
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12861 game/ui/screens/NewGameScreen.cpp:2407
 msgid "Level"
 msgstr "等级"
 
@@ -121933,22 +121940,22 @@ msgid "Search items (ring might luck|speed)"
 msgstr "搜索物品（如 戒指 力量 运气|速度）"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11150
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11146
 msgid "Death Count: {count}"
 msgstr "死亡次数：{count}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11154
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11150
 msgid "the {class}"
 msgstr "{class}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11159
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11155
 msgid "Skill Points: {points}"
 msgstr "技能点：{points}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11179
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11175
 msgid ""
 "HP {health}/{maximumHealth}\n"
 "{bar} {amount}/{maximum}"
@@ -121957,7 +121964,7 @@ msgstr ""
 "{bar} {amount}/{maximum}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11184
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11180
 msgid ""
 "HP {health}/{maximumHealth}\n"
 "SP {spellPoints}/{maximumSpellPoints}"
@@ -121966,82 +121973,82 @@ msgstr ""
 "魔法值 {spellPoints}/{maximumSpellPoints}"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11606
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11602
 msgid "Select item target  LMB cast  Esc cancel"
 msgstr "选择目标  左键施放  Esc 取消"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11918
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11914
 msgid "Name: {name}"
 msgstr "姓名：{name}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11924
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11920
 msgid "Class: {class}"
 msgstr "职业：{class}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11931
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11927
 msgid "HP: {value}"
 msgstr "生命值：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11937
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11933
 msgid "AC: {value}"
 msgstr "防御：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11943
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11939
 msgid "Attack: {value}"
 msgstr "攻击：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11949
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11945
 msgid "Shoot: {value}"
 msgstr "射击：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11955
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11951
 msgid "Skills: {value}"
 msgstr "技能：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11961
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11957
 msgid "Cond: {value}"
 msgstr "状态：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11967
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11963
 msgid "QSpell: {value}"
 msgstr "快捷法术：{value}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11982
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11978
 msgid "{bar}: {value}"
 msgstr "{bar}：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11984
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11980
 msgid "SP: {value}"
 msgstr "魔法值：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11990 game/ui/GameplayPartyOverlayRenderer.cpp:11996
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11986 game/ui/GameplayPartyOverlayRenderer.cpp:11992
 msgid "Dmg: {value}"
 msgstr "伤害：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12002
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11998
 msgid "Points: {value}"
 msgstr "点数：{value}"
 
 # imported from 28-v3.6-supplement_text_engine_zz-v3.6.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12051
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12047
 msgid "Hit points: {hp} / {max}"
 msgstr "生命值：{hp} / {max}"
 
 # imported from 28-v3.6-supplement_text_engine_zz-v3.6.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12053
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12049
 msgid ""
 "{text}\n"
 "Hit points: {hp} / {max}"
@@ -122055,12 +122062,12 @@ msgid "Potion Notes"
 msgstr "药剂笔记"
 
 # machine translation (Codex), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12155
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12151
 msgid "Monster damage reduced by {percent} %."
 msgstr "受到的怪物伤害降低{percent} %。"
 
 # machine translation (Codex), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12157
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12153
 msgid "Regenerates {hp} HP every 10 s."
 msgstr "每10秒恢复{hp}点生命值。"
 
@@ -122096,9 +122103,14 @@ msgid "Arcomage"
 msgstr "魔幻牌"
 
 # imported from zh-cn-todo-2.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12293
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12289
 msgid "{effect} {duration}"
 msgstr "{effect} {duration}"
+
+# imported from packs (base v1.21)
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12299
+msgid "Stunned"
+msgstr "眩晕"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/items.txt:751 assets_dev/engine/data_tables/items.txt:752 assets_dev/engine/ui/gameplay/journal.yml:206
@@ -122106,37 +122118,32 @@ msgstr "{effect} {duration}"
 msgid "Notes"
 msgstr "笔记"
 
-# imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12303
-msgid "Stunned"
-msgstr "眩晕"
-
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/english/spells.txt:40 assets_dev/engine/data_tables/items.txt:1139 assets_dev/engine/data_tables/items.txt:1239
 #: assets_dev/engine/data_tables/items.txt:1839 assets_dev/engine/data_tables/items.txt:1945 assets_dev/engine/data_tables/items.txt:337
-#: assets_dev/engine/data_tables/items.txt:437 assets_dev/engine/data_tables/spells.txt:39 game/ui/GameplayPartyOverlayRenderer.cpp:12307
+#: assets_dev/engine/data_tables/items.txt:437 assets_dev/engine/data_tables/spells.txt:39 game/ui/GameplayPartyOverlayRenderer.cpp:12303
 msgid "Slow"
 msgstr "减速"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:595 game/ui/GameplayPartyOverlayRenderer.cpp:12311
+#: assets_dev/engine/data_tables/english/Global.txt:595 game/ui/GameplayPartyOverlayRenderer.cpp:12307
 msgid "Shrunk"
 msgstr "缩小"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/english/spells.txt:106 assets_dev/engine/data_tables/items.txt:1200 assets_dev/engine/data_tables/items.txt:1300
 #: assets_dev/engine/data_tables/items.txt:1900 assets_dev/engine/data_tables/items.txt:2018 assets_dev/engine/data_tables/items.txt:398
-#: assets_dev/engine/data_tables/items.txt:498 assets_dev/engine/data_tables/spells.txt:105 game/ui/GameplayPartyOverlayRenderer.cpp:12313
+#: assets_dev/engine/data_tables/items.txt:498 assets_dev/engine/data_tables/spells.txt:105 game/ui/GameplayPartyOverlayRenderer.cpp:12309
 msgid "Dark Grasp"
 msgstr "暗影之握"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12338
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12334
 msgid "Casting {spell}"
 msgstr "正在施放{spell}"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:594 game/ui/GameplayPartyOverlayRenderer.cpp:12345
+#: assets_dev/engine/data_tables/english/Global.txt:594 game/ui/GameplayPartyOverlayRenderer.cpp:12341
 msgid "Charmed"
 msgstr "被魅惑"
 
@@ -122144,32 +122151,32 @@ msgstr "被魅惑"
 #: assets_dev/engine/data_tables/english/Global.txt:611 assets_dev/engine/data_tables/english/spells.txt:69 assets_dev/engine/data_tables/items.txt:1166
 #: assets_dev/engine/data_tables/items.txt:1266 assets_dev/engine/data_tables/items.txt:1866 assets_dev/engine/data_tables/items.txt:1978
 #: assets_dev/engine/data_tables/items.txt:364 assets_dev/engine/data_tables/items.txt:464 assets_dev/engine/data_tables/spells.txt:68
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12348
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12344
 msgid "Berserk"
 msgstr "狂暴"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:610 game/ui/GameplayPartyOverlayRenderer.cpp:12351
+#: assets_dev/engine/data_tables/english/Global.txt:610 game/ui/GameplayPartyOverlayRenderer.cpp:12347
 msgid "Enslaved"
 msgstr "被奴役"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12354
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12350
 msgid "Controlled"
 msgstr "被控制"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12357
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12353
 msgid "Reanimated"
 msgstr "复生"
 
 # imported from 28-v3.6-supplement_text_engine_zz-v3.6.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12404
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12400
 msgid "{source} ({count})"
 msgstr "{source}（{count}）"
 
 # imported from 28-v3.6-supplement_text_engine_zz-v3.6.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12409
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12405
 msgid "Warded by {sources}"
 msgstr "受{sources}庇护"
 
@@ -122193,7 +122200,7 @@ msgstr "{spell} {mastery}{level}"
 #: assets_dev/engine/data_tables/english/Global.txt:613 assets_dev/engine/data_tables/english/spells.txt:94 assets_dev/engine/data_tables/items.txt:1189
 #: assets_dev/engine/data_tables/items.txt:1289 assets_dev/engine/data_tables/items.txt:1889 assets_dev/engine/data_tables/items.txt:2005
 #: assets_dev/engine/data_tables/items.txt:387 assets_dev/engine/data_tables/items.txt:487 assets_dev/engine/data_tables/spells.txt:93
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12315 game/ui/GameplayPartyOverlayRenderer.cpp:2743
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12311 game/ui/GameplayPartyOverlayRenderer.cpp:2743
 msgid "Day of Protection"
 msgstr "守护之日"
 
@@ -122201,7 +122208,7 @@ msgstr "守护之日"
 #: assets_dev/engine/data_tables/english/Global.txt:612 assets_dev/engine/data_tables/english/spells.txt:95 assets_dev/engine/data_tables/items.txt:1190
 #: assets_dev/engine/data_tables/items.txt:1290 assets_dev/engine/data_tables/items.txt:1890 assets_dev/engine/data_tables/items.txt:2006
 #: assets_dev/engine/data_tables/items.txt:388 assets_dev/engine/data_tables/items.txt:488 assets_dev/engine/data_tables/spells.txt:94
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12317 game/ui/GameplayPartyOverlayRenderer.cpp:2748
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12313 game/ui/GameplayPartyOverlayRenderer.cpp:2748
 msgid "Hour of Power"
 msgstr "力量时刻"
 
@@ -125072,7 +125079,7 @@ msgstr "存档 {number}"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/ui/gameplay/settings_game.yml:542 assets_dev/engine/ui/gameplay/settings_gameplay.yml:455 assets_dev/engine/ui/menu/settings_catalog.yml:36
-#: assets_dev/engine/ui/menu/settings_catalog.yml:922 game/ui/screens/LoadGameScreen.cpp:1316 game/ui/screens/NewGameScreen.cpp:2401
+#: assets_dev/engine/ui/menu/settings_catalog.yml:922 game/ui/screens/LoadGameScreen.cpp:1316 game/ui/screens/NewGameScreen.cpp:2403
 msgid "Difficulty"
 msgstr "难度"
 
@@ -125173,162 +125180,162 @@ msgid "Older saves"
 msgstr "较早的存档"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2018
+#: game/ui/screens/LoadGameScreen.cpp:2026
 msgid "Mods this save needs"
 msgstr "此存档需要的模组"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2026
+#: game/ui/screens/LoadGameScreen.cpp:2034
 msgid "Open Mods"
 msgstr "打开模组"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2041
+#: game/ui/screens/LoadGameScreen.cpp:2049
 msgid "Restore mods"
 msgstr "恢复模组"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2090
+#: game/ui/screens/LoadGameScreen.cpp:2098
 msgid "and {count} more mod"
 msgid_plural "and {count} more mods"
 msgstr[0] "及另外 {count} 个模组"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2099
+#: game/ui/screens/LoadGameScreen.cpp:2107
 msgid "Restore mods puts back the versions this save was made with."
 msgstr "「恢复模组」会恢复制作此存档时所用的版本。"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2101
+#: game/ui/screens/LoadGameScreen.cpp:2109
 msgid "Install or turn on these mods in Mods, then restart."
 msgstr "请在「模组」中安装或开启这些模组，然后重启。"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2102
+#: game/ui/screens/LoadGameScreen.cpp:2110
 msgid "Install or turn on these mods in the main menu's Mods, then restart."
 msgstr "请在主菜单的「模组」中安装或开启这些模组，然后重启。"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2137 game/ui/screens/LoadGameScreen.cpp:2322
+#: game/ui/screens/LoadGameScreen.cpp:2145 game/ui/screens/LoadGameScreen.cpp:2330
 msgid "Restore the mods this save needs?"
 msgstr "恢复此存档需要的模组？"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2138
+#: game/ui/screens/LoadGameScreen.cpp:2146
 msgid "Checking which versions the mods folder keeps..."
 msgstr "正在检查 mods 文件夹中保存的版本……"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2172 game/ui/screens/LoadGameScreen.cpp:2219 game/ui/screens/LoadGameScreen.cpp:2253
+#: game/ui/screens/LoadGameScreen.cpp:2180 game/ui/screens/LoadGameScreen.cpp:2227 game/ui/screens/LoadGameScreen.cpp:2261
 msgid "The mods could not be restored"
 msgstr "无法恢复模组"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2173 game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:728
+#: game/ui/screens/LoadGameScreen.cpp:2181 game/ui/screens/MainMenuScreen.cpp:557 game/ui/screens/MainMenuScreen.cpp:728
 #: game/ui/screens/ModsScreen.cpp:2641 game/ui/screens/ModsScreen.cpp:2668 game/ui/screens/ModsScreen.cpp:2691
-#: game/ui/screens/NewGameScreen.cpp:1922
+#: game/ui/screens/NewGameScreen.cpp:1924
 msgid "The game's log file, openyamm.log, says why."
 msgstr "原因见游戏日志文件 openyamm.log。"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2199
+#: game/ui/screens/LoadGameScreen.cpp:2207
 msgid "Downloading {mod} {version}: {done} of {total} MB"
 msgstr "正在下载 {mod} {version}：{done} / {total} MB"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2220
+#: game/ui/screens/LoadGameScreen.cpp:2228
 msgid ""
 "Not every mod could be put back as it was. The game puts the mods folder right when it starts again: restart before you play."
 msgstr "并非所有模组都能恢复原状。游戏重新启动时会修复 mods 文件夹：请先重启再游玩。"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/LoadGameScreen.cpp:2222 game/ui/screens/LoadGameScreen.cpp:2241 game/ui/screens/LoadGameScreen.cpp:2272
+#: game/ui/screens/LoadGameScreen.cpp:2230 game/ui/screens/LoadGameScreen.cpp:2249 game/ui/screens/LoadGameScreen.cpp:2280
 #: game/ui/screens/MainMenuScreen.cpp:1034 game/ui/screens/MainMenuScreen.cpp:965
 msgid "Later"
 msgstr "稍后"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/mods.yml:514 game/ui/screens/LoadGameScreen.cpp:2222 game/ui/screens/LoadGameScreen.cpp:2241
-#: game/ui/screens/LoadGameScreen.cpp:2272 game/ui/screens/ModsScreen.cpp:1452
+#: assets_dev/engine/ui/menu/mods.yml:514 game/ui/screens/LoadGameScreen.cpp:2230 game/ui/screens/LoadGameScreen.cpp:2249
+#: game/ui/screens/LoadGameScreen.cpp:2280 game/ui/screens/ModsScreen.cpp:1452
 msgid "Restart now"
 msgstr "立即重启"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2234
+#: game/ui/screens/LoadGameScreen.cpp:2242
 msgid "The mods that were on stay on."
 msgstr "原先开启的模组保持开启。"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2234
+#: game/ui/screens/LoadGameScreen.cpp:2242
 msgid "The restore was cancelled"
 msgstr "恢复已取消"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2239 game/ui/screens/LoadGameScreen.cpp:2270
+#: game/ui/screens/LoadGameScreen.cpp:2247 game/ui/screens/LoadGameScreen.cpp:2278
 msgid "The mods this save needs are in place"
 msgstr "此存档需要的模组已就绪"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2240 game/ui/screens/LoadGameScreen.cpp:2271
+#: game/ui/screens/LoadGameScreen.cpp:2248 game/ui/screens/LoadGameScreen.cpp:2279
 msgid "They load at the next start. Restart now to load the save."
 msgstr "它们将在下次启动时加载。立即重启以读取存档。"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2254
+#: game/ui/screens/LoadGameScreen.cpp:2262
 msgid ""
 "The mods that were on stay on. The game's log file, openyamm.log, says why."
 msgstr "原先开启的模组保持开启。原因见游戏日志文件 openyamm.log。"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2300
+#: game/ui/screens/LoadGameScreen.cpp:2308
 msgid ""
 "The versions on now are kept, so the saves made with them can be restored the same way. The game restarts to load the save."
 msgstr "当前开启的版本会被保留，因此用它们制作的存档也能以同样方式恢复。游戏将重启以读取存档。"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/LoadGameScreen.cpp:2302 game/ui/screens/MainMenuScreen.cpp:1235
+#: game/ui/screens/LoadGameScreen.cpp:2310 game/ui/screens/MainMenuScreen.cpp:1235
 msgid "Restore"
 msgstr "恢复"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2310
+#: game/ui/screens/LoadGameScreen.cpp:2318
 msgid ""
 "This game cannot download mods. Install the missing versions by hand, then try again."
 msgstr "本游戏无法下载模组。请手动安装缺少的版本，然后重试。"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2315
+#: game/ui/screens/LoadGameScreen.cpp:2323
 msgid ""
 "The missing versions are downloaded from the mod registry, checked against its signed list and against the save."
 msgstr "缺少的版本将从模组库下载，并与其签名列表及存档进行核对。"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2318
+#: game/ui/screens/LoadGameScreen.cpp:2326
 msgid "Download and restore"
 msgstr "下载并恢复"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2362
+#: game/ui/screens/LoadGameScreen.cpp:2370
 msgid "Putting the versions this save was made with in place..."
 msgstr "正在部署制作此存档时所用的版本……"
 
 # machine translation (Claude), review
-#: game/ui/screens/LoadGameScreen.cpp:2362
+#: game/ui/screens/LoadGameScreen.cpp:2370
 msgid "Restoring mods"
 msgstr "正在恢复模组"
 
-#: game/ui/screens/LoadGameScreen.cpp:2412
+#: game/ui/screens/LoadGameScreen.cpp:2420
 msgid "This playthrough"
 msgstr "本周目"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:152 assets_dev/engine/ui/gameplay/quick_reference.yml:52 game/ui/screens/LoadGameScreen.cpp:2491
+#: assets_dev/engine/data_tables/english/Global.txt:152 assets_dev/engine/ui/gameplay/quick_reference.yml:52 game/ui/screens/LoadGameScreen.cpp:2499
 #: game/ui/screens/ModsScreen.cpp:1959
 msgid "Name"
 msgstr "名称"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/LoadGameScreen.cpp:2497 game/ui/screens/ModsScreen.cpp:1958 game/ui/screens/ModsScreen.cpp:2383
+#: game/ui/screens/LoadGameScreen.cpp:2505 game/ui/screens/ModsScreen.cpp:1958 game/ui/screens/ModsScreen.cpp:2383
 msgid "Newest"
 msgstr "最新"
 
@@ -125471,7 +125478,7 @@ msgstr "低 {levels} 级以上"
 
 # imported from terms.engine.po
 #: assets_dev/engine/ui/gameplay/settings_game.yml:978 assets_dev/engine/ui/menu/settings_catalog.yml:993 game/ui/screens/MainMenuLootFilter.cpp:157
-#: game/ui/screens/NewGameScreen.cpp:2606
+#: game/ui/screens/NewGameScreen.cpp:2608
 msgid "Loot filter"
 msgstr "战利品筛选"
 
@@ -125833,7 +125840,7 @@ msgid ""
 "Changes apply when you first visit a map or it repopulates. Existing encounters keep their monsters and rewards."
 msgstr "更改会在首次进入地图或地图刷新怪物时生效，已有的遭遇保留原有的怪物和奖励。"
 
-#: game/ui/screens/MainMenuScreen.cpp:1452 game/ui/screens/NewGameScreen.cpp:2269
+#: game/ui/screens/MainMenuScreen.cpp:1452 game/ui/screens/NewGameScreen.cpp:2271
 msgid "Monster difficulty"
 msgstr "怪物难度"
 
@@ -125842,7 +125849,7 @@ msgid ""
 "Health {hp}% · Damage {damage}% · Speed {speed}% · Spell skill {spell}% · Loot upgrade {loot}%"
 msgstr "生命 {hp}% · 伤害 {damage}% · 速度 {speed}% · 法术技能 {spell}% · 战利品升级 {loot}%"
 
-#: game/ui/screens/MainMenuScreen.cpp:1458 game/ui/screens/NewGameScreen.cpp:2277
+#: game/ui/screens/MainMenuScreen.cpp:1458 game/ui/screens/NewGameScreen.cpp:2279
 msgid "Monster density"
 msgstr "怪物密度"
 
@@ -125851,30 +125858,30 @@ msgid ""
 "Encounters {encounters}% · Placed groups {placed}% where space permits"
 msgstr "遭遇 {encounters}% · 固定怪群 {placed}%（空间允许时）"
 
-#: game/ui/screens/MainMenuScreen.cpp:1463 game/ui/screens/NewGameScreen.cpp:2283
+#: game/ui/screens/MainMenuScreen.cpp:1463 game/ui/screens/NewGameScreen.cpp:2285
 msgid "Bosses"
 msgstr "首领"
 
 # machine translation (Claude), review
-#: game/ui/screens/MainMenuScreen.cpp:1465 game/ui/screens/NewGameScreen.cpp:2285
+#: game/ui/screens/MainMenuScreen.cpp:1465 game/ui/screens/NewGameScreen.cpp:2287
 msgid "Give some enemies Doomfall boss powers. Elite bosses have several."
 msgstr "让部分敌人获得 Doomfall 首领能力。精英首领拥有多种能力。"
 
-#: game/ui/screens/MainMenuScreen.cpp:1466 game/ui/screens/NewGameScreen.cpp:2286
+#: game/ui/screens/MainMenuScreen.cpp:1466 game/ui/screens/NewGameScreen.cpp:2288
 msgid "Adjust the number of bosses. Off keeps MAW's own boss rules."
 msgstr "调整首领数量。关闭时沿用 MAW 自身的首领规则。"
 
-#: game/ui/screens/MainMenuScreen.cpp:1468 game/ui/screens/NewGameScreen.cpp:2291
+#: game/ui/screens/MainMenuScreen.cpp:1468 game/ui/screens/NewGameScreen.cpp:2293
 msgid "Scale XP and gold with density"
 msgstr "经验与金币随密度缩放"
 
 # imported from packs (base v1.21)
 #: game/ui/screens/MainMenuScreen.cpp:1474 game/ui/screens/MainMenuScreen.cpp:1673 game/ui/screens/ModsScreen.cpp:903
-#: game/ui/screens/NewGameScreen.cpp:2147 game/ui/screens/NewGameScreen.cpp:2297
+#: game/ui/screens/NewGameScreen.cpp:2149 game/ui/screens/NewGameScreen.cpp:2299
 msgid "On"
 msgstr "开"
 
-#: game/ui/screens/MainMenuScreen.cpp:1476 game/ui/screens/NewGameScreen.cpp:2299
+#: game/ui/screens/MainMenuScreen.cpp:1476 game/ui/screens/NewGameScreen.cpp:2301
 msgid "With these settings, kills grant {xp}% XP and {gold}% gold."
 msgstr "按当前设置，击杀可获得 {xp}% 经验和 {gold}% 金币。"
 
@@ -126927,37 +126934,37 @@ msgid "Refused: {problem}"
 msgstr "已拒绝：{problem}"
 
 # imported from zh-cn-todo.po
-#: game/ui/screens/NewGameScreen.cpp:1382
+#: game/ui/screens/NewGameScreen.cpp:1383
 msgid "Only {count} additional skills can be selected."
 msgstr "最多只能再选择 {count} 项技能。"
 
 # imported from zh-cn-todo-2.po
-#: game/ui/screens/NewGameScreen.cpp:1557
+#: game/ui/screens/NewGameScreen.cpp:1558
 msgid "{mastery}: {skills}"
 msgstr "{mastery}：{skills}"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:1566
+#: game/ui/screens/NewGameScreen.cpp:1567
 msgid "* after a promotion"
 msgstr "* 晋升后"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:1807
+#: game/ui/screens/NewGameScreen.cpp:1809
 msgid "Character name cannot be empty."
 msgstr "角色名不能为空。"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:1920
+#: game/ui/screens/NewGameScreen.cpp:1922
 msgid "The {ruleset} ruleset could not be loaded"
 msgstr "无法加载{ruleset}规则集"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:1963
+#: game/ui/screens/NewGameScreen.cpp:1965
 msgid "Choose a continent to create your party."
 msgstr "选择一块大陆来创建你的队伍。"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:1978
+#: game/ui/screens/NewGameScreen.cpp:1980
 msgid "{difficulty} difficulty · {progression} progression"
 msgstr "{difficulty} 难度 · {progression} 成长"
 
@@ -126965,18 +126972,18 @@ msgstr "{difficulty} 难度 · {progression} 成长"
 #: assets_dev/engine/ui/gameplay/settings_game.yml:455 assets_dev/engine/ui/gameplay/settings_game.yml:489 assets_dev/engine/ui/menu/settings_catalog.yml:915
 #: assets_dev/engine/ui/menu/settings_catalog.yml:916 assets_dev/engine/ui/menu/settings_catalog.yml:921 assets_dev/engine/ui/menu/settings_catalog.yml:934
 #: assets_dev/engine/ui/menu/settings_catalog.yml:943 assets_dev/engine/ui/menu/settings_catalog.yml:955 assets_dev/engine/ui/menu/settings_catalog.yml:961
-#: game/ui/screens/NewGameScreen.cpp:2074
+#: game/ui/screens/NewGameScreen.cpp:2076
 msgid "Ruleset"
 msgstr "规则集"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2167
+#: game/ui/screens/NewGameScreen.cpp:2169
 msgid ""
 "Explore the original campaigns of Enroth, Antagarich and Jadame. Towns and dungeons keep the encounters of your chosen ruleset."
 msgstr "探索恩洛斯、安塔格里克和贾丹姆的原版战役。城镇与地下城中的遭遇战沿用你所选规则的设定。"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2170
+#: game/ui/screens/NewGameScreen.cpp:2172
 msgid ""
 "The Cult of Baa offers a cure for the plague in exchange for obedience. In MM6, MM7 and MM8, its soldiers occupy towns and corrupted creatures roam the countryside.\n"
 "\n"
@@ -126987,7 +126994,7 @@ msgstr ""
 "击溃驻军，遏制各地的疫情。当心，有些感染者死后还会爬起来。"
 
 # machine translation (Claude), review
-#: game/ui/screens/NewGameScreen.cpp:2175
+#: game/ui/screens/NewGameScreen.cpp:2177
 msgid ""
 "Play Enroth as the Kreegans. A party of Brutes, Stalkers, Tenders and Invokers wakes at Ashfall before the Hive and answers to the Queen's hive mind.\n"
 "\n"
@@ -126998,12 +127005,12 @@ msgstr ""
 "攻破人类的坚固城市，夺取它们的钥匙。仅限恩洛斯。"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2236
+#: game/ui/screens/NewGameScreen.cpp:2238
 msgid ""
 "Both scenarios keep the main quests, teachers, shops and travel routes. Other worlds are unchanged."
 msgstr "两种剧本都保留主线任务、教师、商店和交通路线。其他世界不受影响。"
 
-#: game/ui/screens/NewGameScreen.cpp:2271
+#: game/ui/screens/NewGameScreen.cpp:2273
 msgid ""
 "Health {hp}% · Damage {damage}%\n"
 "Speed {speed}% · Spell skill {spell}%\n"
@@ -127013,7 +127020,7 @@ msgstr ""
 "速度 {speed}% · 法术技能 {spell}%\n"
 "击杀经验 +{xp}% · 战利品升级几率 {loot}%"
 
-#: game/ui/screens/NewGameScreen.cpp:2278
+#: game/ui/screens/NewGameScreen.cpp:2280
 msgid ""
 "Group size where space permits\n"
 "Encounters {encounters}% · Placed groups {placed}%"
@@ -127021,203 +127028,203 @@ msgstr ""
 "空间允许时扩大怪群规模\n"
 "遭遇 {encounters}% · 固定怪群 {placed}%"
 
-#: game/ui/screens/NewGameScreen.cpp:2281
+#: game/ui/screens/NewGameScreen.cpp:2283
 msgid "High monster density can lower FPS."
 msgstr "怪物密度较高时可能降低帧数。"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2315
+#: game/ui/screens/NewGameScreen.cpp:2317
 msgid "Adventure scenario"
 msgstr "冒险剧本"
 
-#: game/ui/screens/NewGameScreen.cpp:2316
+#: game/ui/screens/NewGameScreen.cpp:2318
 msgid "Doomfall"
 msgstr "末日降临"
 
 # imported from zh-cn-todo.po
-#: game/ui/screens/NewGameScreen.cpp:2317
+#: game/ui/screens/NewGameScreen.cpp:2319
 msgid "{ruleset} Rules"
 msgstr "{ruleset}规则"
 
-#: game/ui/screens/NewGameScreen.cpp:2339
+#: game/ui/screens/NewGameScreen.cpp:2341
 msgid "Change future encounters in Settings under Gameplay."
 msgstr "要更改今后的遭遇，请到“设置”中的“玩法”。"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/screens/NewGameScreen.cpp:2340
+#: game/ui/screens/NewGameScreen.cpp:2342
 msgid "Chosen once for the whole adventure."
 msgstr "整个冒险只选择一次。"
 
 # imported from zh-cn-todo.po
-#: game/ui/screens/NewGameScreen.cpp:2342
+#: game/ui/screens/NewGameScreen.cpp:2344
 msgid ""
 "{challenge} sets the difficulty for the whole adventure; preferences can change."
 msgstr "{challenge}决定了整个冒险的难度；偏好设置可以随时更改。"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2345
+#: game/ui/screens/NewGameScreen.cpp:2347
 msgid ""
 "{difficulty} cannot be lowered later; progression and preferences can change."
 msgstr "{difficulty} 之后无法下调；成长曲线与偏好设置仍可更改。"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2347
+#: game/ui/screens/NewGameScreen.cpp:2349
 msgid "Difficulty, progression and preferences can change during play."
 msgstr "难度、成长曲线与偏好设置可在游戏进行中更改。"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2371
+#: game/ui/screens/NewGameScreen.cpp:2373
 msgid "Use This Scenario"
 msgstr "选用此剧本"
 
 # imported from zh-cn-todo.po
-#: game/ui/screens/NewGameScreen.cpp:2403
+#: game/ui/screens/NewGameScreen.cpp:2405
 msgid "Fixed by {challenge}"
 msgstr "由{challenge}固定"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2444
+#: game/ui/screens/NewGameScreen.cpp:2446
 msgid "default"
 msgstr "默认"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2445
+#: game/ui/screens/NewGameScreen.cpp:2447
 msgid "locks"
 msgstr "锁定"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2486
+#: game/ui/screens/NewGameScreen.cpp:2488
 msgid "Credits: {credits}"
 msgstr "制作人员：{credits}"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/gameplay/settings_game.yml:595 assets_dev/engine/ui/menu/settings_catalog.yml:935 game/ui/screens/NewGameScreen.cpp:2502
+#: assets_dev/engine/ui/gameplay/settings_game.yml:595 assets_dev/engine/ui/menu/settings_catalog.yml:935 game/ui/screens/NewGameScreen.cpp:2504
 msgid "Progression"
 msgstr "成长曲线"
 
 # imported from zh-cn-todo.po
-#: game/ui/screens/NewGameScreen.cpp:2503
+#: game/ui/screens/NewGameScreen.cpp:2505
 msgid "Set by {challenge}"
 msgstr "由{challenge}设定"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2529
+#: game/ui/screens/NewGameScreen.cpp:2531
 msgctxt "rules section"
 msgid "Challenge"
 msgstr "挑战"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2530
+#: game/ui/screens/NewGameScreen.cpp:2532
 msgid "Chosen once · fixed for the adventure"
 msgstr "开始时选定 · 整个冒险固定"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2531
+#: game/ui/screens/NewGameScreen.cpp:2533
 msgid "Coming in a later update"
 msgstr "将在后续更新中推出"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/settings_game.yml:648 assets_dev/engine/ui/menu/settings_catalog.yml:944 game/ui/screens/NewGameScreen.cpp:2534
+#: assets_dev/engine/ui/gameplay/settings_game.yml:648 assets_dev/engine/ui/menu/settings_catalog.yml:944 game/ui/screens/NewGameScreen.cpp:2536
 msgid "Challenge mode"
 msgstr "挑战模式"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2544
+#: game/ui/screens/NewGameScreen.cpp:2546
 msgid "Challenge Mode"
 msgstr "挑战模式"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2544
+#: game/ui/screens/NewGameScreen.cpp:2546
 msgid "Fixed for the whole adventure."
 msgstr "整段冒险中固定不变。"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2585
+#: game/ui/screens/NewGameScreen.cpp:2587
 msgid "Change any time"
 msgstr "随时可改"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/ui/gameplay/settings_game.yml:472 assets_dev/engine/ui/menu/settings_catalog.yml:1007 assets_dev/engine/ui/menu/settings_catalog.yml:968
 #: assets_dev/engine/ui/menu/settings_catalog.yml:974 assets_dev/engine/ui/menu/settings_catalog.yml:980 assets_dev/engine/ui/menu/settings_catalog.yml:986
-#: assets_dev/engine/ui/menu/settings_catalog.yml:992 game/ui/screens/NewGameScreen.cpp:2585
+#: assets_dev/engine/ui/menu/settings_catalog.yml:992 game/ui/screens/NewGameScreen.cpp:2587
 msgid "Preferences"
 msgstr "偏好"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/settings_game.yml:794 assets_dev/engine/ui/menu/settings_catalog.yml:969 game/ui/screens/NewGameScreen.cpp:2586
+#: assets_dev/engine/ui/gameplay/settings_game.yml:794 assets_dev/engine/ui/menu/settings_catalog.yml:969 game/ui/screens/NewGameScreen.cpp:2588
 msgid "Homing projectiles"
 msgstr "追踪弹道"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/gameplay/settings_game.yml:811 assets_dev/engine/ui/menu/settings_catalog.yml:971 game/ui/screens/NewGameScreen.cpp:2587
+#: assets_dev/engine/ui/gameplay/settings_game.yml:811 assets_dev/engine/ui/menu/settings_catalog.yml:971 game/ui/screens/NewGameScreen.cpp:2589
 msgid "Your missiles follow their target."
 msgstr "你的飞行法术与箭矢会追踪目标。"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/gameplay/settings_game.yml:840 assets_dev/engine/ui/menu/settings_catalog.yml:975 game/ui/screens/NewGameScreen.cpp:2590
+#: assets_dev/engine/ui/gameplay/settings_game.yml:840 assets_dev/engine/ui/menu/settings_catalog.yml:975 game/ui/screens/NewGameScreen.cpp:2592
 msgid "Friendly fire"
 msgstr "误伤友军"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/gameplay/settings_game.yml:857 assets_dev/engine/ui/menu/settings_catalog.yml:977 game/ui/screens/NewGameScreen.cpp:2591
+#: assets_dev/engine/ui/gameplay/settings_game.yml:857 assets_dev/engine/ui/menu/settings_catalog.yml:977 game/ui/screens/NewGameScreen.cpp:2593
 msgid "Your attacks and spells can hurt peaceful townsfolk and guards."
 msgstr "你的攻击与法术可能伤及无辜镇民与守卫。"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/settings_game.yml:886 assets_dev/engine/ui/menu/settings_catalog.yml:981 game/ui/screens/NewGameScreen.cpp:2594
+#: assets_dev/engine/ui/gameplay/settings_game.yml:886 assets_dev/engine/ui/menu/settings_catalog.yml:981 game/ui/screens/NewGameScreen.cpp:2596
 msgid "Trainer hints"
 msgstr "导师提示"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/gameplay/settings_game.yml:903 assets_dev/engine/ui/menu/settings_catalog.yml:983 game/ui/screens/NewGameScreen.cpp:2595
+#: assets_dev/engine/ui/gameplay/settings_game.yml:903 assets_dev/engine/ui/menu/settings_catalog.yml:983 game/ui/screens/NewGameScreen.cpp:2597
 msgid "Skill popups name the nearest teacher of the next mastery."
 msgstr "技能弹窗会显示下一级精通最近的导师。"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/gameplay/settings_game.yml:949 assets_dev/engine/ui/menu/settings_catalog.yml:989 game/ui/screens/NewGameScreen.cpp:2599
+#: assets_dev/engine/ui/gameplay/settings_game.yml:949 assets_dev/engine/ui/menu/settings_catalog.yml:989 game/ui/screens/NewGameScreen.cpp:2601
 msgid ""
 "Off: bows, crossbows and dragon breath do not shoot. A melee-only challenge."
 msgstr "关闭：弓、弩和龙息不会射击。纯近战挑战。"
 
 # imported from terms.engine.po
-#: game/ui/screens/NewGameScreen.cpp:2607
+#: game/ui/screens/NewGameScreen.cpp:2609
 msgid ""
 "Drops you would rather not carry turn into gold. The pause menu's Settings show what each preset filters."
 msgstr "你不想携带的掉落物会自动换成金币。暂停菜单的设置里可查看各预设的过滤内容。"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2619
+#: game/ui/screens/NewGameScreen.cpp:2621
 msgid "Loot Filter"
 msgstr "拾取过滤"
 
 # imported from packs (base v1.21)
-#: game/ui/screens/NewGameScreen.cpp:2620
+#: game/ui/screens/NewGameScreen.cpp:2622
 msgid ""
 "Drops you would rather not carry turn into gold (40 % of their value)."
 msgstr "你不想带的战利品会自动换成金币（按其价值的 40%）。"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/gameplay/settings_game.yml:1031 assets_dev/engine/ui/menu/settings_catalog.yml:1008 game/ui/screens/NewGameScreen.cpp:2633
+#: assets_dev/engine/ui/gameplay/settings_game.yml:1031 assets_dev/engine/ui/menu/settings_catalog.yml:1008 game/ui/screens/NewGameScreen.cpp:2635
 msgid "Disintegration"
 msgstr "化尘而逝"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/gameplay/settings_game.yml:1048 assets_dev/engine/ui/menu/settings_catalog.yml:1010 game/ui/screens/NewGameScreen.cpp:2634
+#: assets_dev/engine/ui/gameplay/settings_game.yml:1048 assets_dev/engine/ui/menu/settings_catalog.yml:1010 game/ui/screens/NewGameScreen.cpp:2636
 msgid ""
 "A companion slain far past death leaves the party for the Adventurer's Inn."
 msgstr "队友倒下超过极限后离队，前往冒险者旅店。"
 
 # machine translation (Codex), review
-#: game/ui/screens/NewGameScreen.cpp:2789
+#: game/ui/screens/NewGameScreen.cpp:2791
 msgid "Scenario · {name}"
 msgstr "剧本 · {name}"
 
-#: game/ui/screens/NewGameScreen.cpp:2794
+#: game/ui/screens/NewGameScreen.cpp:2796
 msgid "Doomfall · On"
 msgstr "末日降临 · 开"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:415 game/ui/screens/NewGameScreen.cpp:55
+#: assets_dev/engine/data_tables/english/Global.txt:415 game/ui/screens/NewGameScreen.cpp:56
 msgid ""
 "Create Party cannot be completed unless you have assigned all characters 2 extra skills and have spent all of your bonus points."
 msgstr "必须为每名角色分配 2 项额外技能并用完所有奖励点数，才能完成创建队伍。"

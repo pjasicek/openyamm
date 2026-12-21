@@ -301,8 +301,8 @@ As built so far (2026-12-20):
   paths. Tests: `tests/ContentModHandInTests.cpp`, the marker and full-hand steps of `bloodmoon_isle.yml`. Open: the
   journal map draws a door marker only where the map script declares an `enter_house` context action, which Studio's
   generated map scripts do not yet (Vela's hut has its marker, but no door on the journal map).
-- As built, the loader (package H, 2026-12-20): every mod item is `NoRandom` (no flag opts in before step 8's
-  generated loot) and of its mod's package (`composeContentModItems`); a mod's `item_effects` rows get the profile
+- As built, the loader (package H, 2026-12-20): mod items default to `NoRandom`. Positive `random_items`
+  weights now opt eligible items into loot in the mod's worlds. Each item keeps its mod's package (`composeContentModItems`); a mod's `item_effects` rows get the profile
   `<mod>:item_effect/<item>` and go through `composeKeyedAppendTableRows` with the mod's items range; `kill_credits`
   become `ContentModKillCredit` with events after the additions' on the same map, appended to the owner's script;
   additions to a required mod's map get their handlers (B3, `composeMapLuaSource`, also for a map without a script);
@@ -471,9 +471,10 @@ author's source folder into `<mod>/assets/models/<name>.glb` with all its textur
 
 As built (2026-12-20, MT): cooked for desktop and Android. `tools/cook_mod.py <mod> [--verify|--force]` cooks what
 changed for both profiles: the models `install_model.py --mod` staged (it now cooks both itself) and each portrait
-face set of 40 or more frames into one atlas (`assets/icons_x2/faces_<set>.oytex` and `.yml`). The Android textures
-are the mod's `cooked/android/assets/...` at their desktop paths (`engine/ModFileRules.h`: only `.oytex` there);
-`AssetFileSystem` on Android reads that file in place of its counterpart
+face set of 40 or more frames into one atlas (`assets/icons_x2/faces_<set>.oytex` and `.yml`). Android and iOS
+use `cooked/android/assets/...`. [Map face masters](../modding/TEXTURES_AND_PROPS.md#new-face-textures) in
+`assets/textures_x4/` produce x4 desktop and x2 mobile cooks. Other relative paths match.
+`AssetFileSystem` on mobile selects the overlay
 (`InstalledContentOptions::contentModAndroidOverlay`), and the save fingerprint hashes the same bytes on every
 platform. Receipts and staged sources stay in `<mod repo>/.cook/<id>/`. `checkModCook`
 (`openyamm-studio/core/Mods.cpp`) gives `oymap mod check` and `oymap mod zip` their refusals (a half cook, a stale
@@ -564,6 +565,20 @@ sounds (`IndoorLowering` `worldSoundNames`); `oymap mod check` (`checkModMedia`)
 (`source/make_audio.py`) and its framed isle capture (`source/make_loading.py`). Docs: `docs/modding/AUDIO.md`,
 MAPS.md "Music, placed sounds and loading pictures". Proof: `tests/ContentModMediaTests.cpp` (`*content mod media*`),
 `tests/scenarios/mods/bloodmoon_isle.yml`. Open: voices; other music formats (OGG); a mod track on a shipped map.
+
+As built (2026-12-21, M2 of [the modder's report](modding_finish/MODDER_REPORT_20261221.md)): table `map_navigation`
+(a mod's new outdoor map's box and edge travel to its other new maps; the merged `outdoor_travels` table is now also exposed); houses'
+`picture`, `enter_sound`, `sound_base`, numeric videos through `house_movies.txt` for every house, entry audio
+without a video; the house_rules section tables (shop stock, spellbooks, training halls, Arcomage, boat and stable
+rows by append) numbered in the mod's `houses` range; one icon-name rule (`contentModIconNameProblem`: `<mod>_...`
+or a portrait `npc<number>` in the mod's `npcs` range) and the `<mod>_<stem>` minimap; `[debug] allow_changed_mods`;
+`evt.AddFollower`/`HasFollower`/`RemoveFollower` (feature `followers` 1, `JoinFollowerNpc`); MAW bands derived from
+the mod's `scripts:` too. Proof: `tests/ModderReportTablesTests.cpp` (`*modder report tables*`),
+`tests/scenarios/mods/mr2_house.yml`, `mr2_follower.yml`, `mr2_changed_files.yml`.
+
+As built (2026-12-21, after M1–M3): [the coverage review](modding_finish/HANDOFF.md#table-and-asset-review-after-m1m3-2026-12-21-local-changes)
+compares the catalog to the proposed inventory. `oymap mod tables [table]` reads the descriptors. The loader
+checks patched item pictures and house rules, and Studio checks item and house picture references and icon headers.
 
 ### 9. Ship an example mod and an index for modding agents
 

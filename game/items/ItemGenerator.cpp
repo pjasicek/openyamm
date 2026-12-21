@@ -304,7 +304,8 @@ std::optional<InventoryItem> ItemGenerator::generateRandomInventoryItem(
             // Implants never come from random loot or shops, whatever their flags: only scripts and placed chests
             // give them (Hesper's Archive, bosses, vaults).
             return entry.equipStat != "Implant" && entry.availableInWorld(request.worldId)
-                && shopPoolAllows(entry, shopPool)
+                && (shopPoolAllows(entry, shopPool)
+                    || (request.mode != ItemGenerationMode::Shop && entry.hasContentFlag("ModLoot")))
                 && (!ownGame || ownGameAllows(entry, itemTable, request.worldId))
                 && (!callerFilter || callerFilter(entry))
                 && (!request.boss || ItemEnchantRuntime::isEnchantable(entry))

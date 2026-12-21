@@ -240,7 +240,7 @@ class CityHooks(dungeon.Hooks):
     def scene(self, build, scene: dict) -> None:
         settings = structure.settings_of(build.project)
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         sky_alias = settings.get("sky_alias", "sky04").lower()
         sky = [f for f in blv["faces"] if str(f.get("texture_name", "")).lower() == sky_alias and not f["is_portal"]]

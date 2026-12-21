@@ -724,7 +724,7 @@ class Build:
         spr_surfaces.apply(self, scene)
         self.merge_face_lists(scene)
         if self.detail_rings:
-            from util.map_export import parse_blv_file
+            from tools.mm_export.map_export import parse_blv_file
             outlines.restore(self, scene, parse_blv_file(self.runtime / project.map)["payload"])
         self.two_sided_where_air_behind(scene)
         self.water_checks(scene)
@@ -759,7 +759,7 @@ class Build:
         the shared glass already is (rooms.GLASS_DEFAULTS), and this takes the maps' own entries too (webs, chains,
         .spr surfaces): each such face moves to a two-sided twin of its entry."""
         from . import blv_checks
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         entries = scene.get("translucent_faces") or []
         if not entries:
             return
@@ -857,7 +857,7 @@ class Build:
     def reports(self, doors: list, transition_changes: list) -> None:
         project, work = self.project, self.project.work
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(self.runtime / project.map)["payload"]
         sector_faces = list(Counter(f["room_number"] for f in blv["faces"] if not f["is_portal"]).values())
         report = {"map": project.map, "stats": dict(self.stats), "native": {

@@ -42,6 +42,13 @@ std::vector<SchemaIssue> manifestIssues(const std::string &text)
 }
 }
 
+TEST_CASE("content mods: the manifest schema lists every table the game publishes")
+{
+    const YAML::Node schema = SchemaSet::builtIn().root("mod2.schema.json");
+    const std::vector<std::string> examples = schema["$defs"]["tableName"]["examples"].as<std::vector<std::string>>();
+    CHECK(examples == OpenYAMM::Game::contentModTableNames());
+}
+
 TEST_CASE("content mods: the format 2 schema and the game's reader accept the design's examples")
 {
     for (const char *pMod : {"design/saltwatch", "design/saltwatch_cs", "first_change/fc_cellar",
@@ -227,6 +234,27 @@ std::string allLines(const std::vector<std::string> &lines)
 
     return all;
 }
+}
+
+TEST_CASE("content mods: an unpublished table cannot silently disappear from a mount or ship in a ZIP")
+{
+    const std::filesystem::path root = modScratch("unknown");
+    const std::filesystem::path folder = root / "probe";
+    writeModFile(folder / "mod.yml", "format: 2\nid: probe\nname: Probe\nversion: \"1.0.0\"\napi: \"1.0\"\n"
+        "save_schema: 1\nworlds: [mm7]\ntables:\n  - {table: spells, append: rows.yml}\n");
+    writeModFile(folder / "rows.yml", "- {number: 1}\n");
+    std::vector<std::string> tables;
+    std::vector<std::string> warnings;
+    std::string error;
+    CHECK_FALSE(stageContentMod(folder, OPENYAMM_DEV_ASSETS_DIR, root / "mount", tables, warnings, error));
+    CHECK(error.find("table 'spells'") != std::string::npos);
+    CHECK_FALSE(std::filesystem::exists(root / "mount"));
+    ModZipResult result;
+    error.clear();
+    CHECK_FALSE(zipMod(folder, root / "dist", result, error));
+    CHECK(error.find("table 'spells'") != std::string::npos);
+    CHECK_FALSE(std::filesystem::exists(root / "dist"));
+    std::filesystem::remove_all(root);
 }
 
 TEST_CASE("content mods: mod check of the example is clean, with its contributions, numbers and maps")

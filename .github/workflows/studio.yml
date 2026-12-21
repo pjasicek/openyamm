@@ -31,13 +31,15 @@ jobs:
   studio:
     name: Native and WebAssembly
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Check out sources
         uses: actions/checkout@v4
 
-      - name: Install the toolchain
-        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Install the toolchain and mod packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build python3-numpy python3-pil python3-yaml
 
       - name: Install Emscripten
         uses: mymindstorm/setup-emsdk@v14

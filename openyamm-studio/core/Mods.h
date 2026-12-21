@@ -89,8 +89,10 @@ struct ModPackResult
 
 // Packs the projects' builds (`<project>/build` or `<builds>/<project id>`, made first when `build`) into
 // `<out>/<id>/`. Format 1 writes the folder anew. Format 2 writes only the files a pack owns: each map with its
-// companions (maps/), an outdoor map's terrain material files (assets/terrain_materials/), tables/maps.yml,
-// tables/bolster_maps.yml and the sky themes of its outdoor maps (rendering/sky.yml); mod.yml only when the folder has
+// companions (maps/), an outdoor map's terrain material files (assets/terrain_materials/) and minimap
+// (assets/icons_x2/<id>_<stem>.png), tables/maps.yml, tables/bolster_maps.yml, tables/map_navigation.yml (the outdoor
+// maps' squares and their edges between the mod's own maps) and the sky themes of its outdoor maps
+// (rendering/sky.yml); mod.yml only when the folder has
 // none (one written by hand is kept, and what it fails to declare is named in a warning). A file that no pack wrote,
 // or that was changed since a pack wrote it (ModPackRecordFolder), is never overwritten without `replace`: the pack
 // is refused before anything is written. A map script that calls what the mod Lua API (game/events/ModLuaApi.yml)
@@ -308,7 +310,7 @@ struct ModIdBlock
     uint32_t end = 0;
 };
 
-extern const std::array<ModIdBand, 16> ModIdBands;
+extern const std::array<ModIdBand, 23> ModIdBands;
 
 struct ModIdRequest
 {
@@ -424,4 +426,15 @@ std::string applyTableRows(const std::string &baseText, const std::string &overr
 // texts of a mod's table.
 void diffTableRows(const std::string &baseText, const std::string &changedText, std::string &overrideText,
     std::string &appendText);
+
+// What one script, alone, names that a content mod's Lua environment lacks (the checks of `mod check` and `mod pack`):
+// `evt.` functions outside the mod Lua API, calls of other bare globals and reads of global tables it has not
+// (`Season.Winter`), as "<path>:<line>: <name>".
+std::vector<std::string> modScriptOutsideApi(const std::string &path, const std::string &text);
+
+// The calls of one script to the mod Lua API whose argument count or literal arguments fit none of the function's
+// call forms (ModLuaApi.yml `signatures`), with the error the game raises when such a call runs
+// (Game::modLuaApiCallProblem), as "<path>:<line>: <message>". An argument that is no literal fits any type, and a
+// call whose last argument may be several values is not checked. `oymap mod check` reports them as problems.
+std::vector<std::string> modScriptCallProblems(const std::string &path, const std::string &text);
 }

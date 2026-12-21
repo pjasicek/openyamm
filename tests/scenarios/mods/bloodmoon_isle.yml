@@ -4,7 +4,8 @@
 # seal is missing, the seal looted from the dungeon's treasury chest, a save and a load, the dungeon's ghouls and its
 # named Revenant whose death the mod's script observes, the hand-in that takes the seal and gives the Moonsilver
 # Blade, gold and experience once, with another item on the cursor that goes back to the packs, and Ysolde the moon
-# hunter recruited in Evenmorn's tavern once the pact is broken. Also the walkable ruined arch on Evenmorn (a
+# hunter recruited in Evenmorn's tavern once the pact is broken, and Wren who follows the party from Vela's Hut, whose
+# still picture and greeting play with no video. Also the walkable ruined arch on Evenmorn (a
 # decoration with its own collision mesh), the isle's landings counted by a map_enter observer for travel and not for
 # a load, and the isle's altar that asks (evt.AskQuestion) before it marks each member once (a PlayerBit). Vela's quest marker
 # (assert quest_marker, from the hand-in's generated questHandIns metadata): none before the quest, grey once taken,
@@ -23,7 +24,7 @@ steps:
       start_map: out09.odm
   - setup_shortcut: {kind: immortal}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod"}
   # The mod counts landings on the isle (scripts/isle.lua, a map_enter observer with cause travel): none yet.
   - assert:
       state_dump_named_global_var: {name: "mod:bloodmoon_isle:landings", value: 0}
@@ -38,6 +39,7 @@ steps:
   # Arriving by boat is travel: the landing is counted (and its status line shown).
   - assert:
       state_dump_named_global_var: {name: "mod:bloodmoon_isle:landings", value: 1}
+  - assert: {autonote: {id: 42021}}
   # The isle plays the mod's own track (tables/music.yml, its map_stats music_track) from the mod's file, and its
   # loading picture is the mod's own (tables/loading_pictures.yml), not MM7's pages.
   - assert:
@@ -50,11 +52,11 @@ steps:
   # The isle's encounter slot 3 is the mod's Blood Moon Ghouls (studio/isle): ghouls at the shrine's and the dead
   # trees' spawn markers (which tiers is the encounter's roll), and none of the MM7 Wights the slot held before.
   - assert:
-      actor_count: {near: [-2144, -3008, 1200], monster_ids: [20401, 20402, 20403], min: 1}
+      actor_count: {near: [-2144, -3008, 1200], monster_ids: [20401, 20402, 20403], hostile: true, min: 1}
   - assert:
       actor_count: {near: [-2144, -3008, 1200], not_monster_ids: [20401, 20402, 20403], max: 0}
   - assert:
-      actor_count: {near: [-4128, -2560, 1200], monster_ids: [20401, 20402, 20403], min: 1}
+      actor_count: {near: [-4128, -2560, 1200], monster_ids: [20401, 20402, 20403], hostile: true, min: 1}
   - assert:
       actor_count: {near: [-4128, -2560, 1200], not_monster_ids: [20401, 20402, 20403], max: 0}
   - assert:
@@ -157,6 +159,7 @@ steps:
   - assert: {quest_marker: {house: 2001, state: none, map_door: false, hand_ins: []}}
   - execute_event: {id: 3}
   - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Sister Vela"}
   - assert:
       dialog: {active: true, action_label_present: "The cult", action_label_absent: "The seal"}
   - select_topic: {match_label: "The Blood Moon"}
@@ -184,6 +187,8 @@ steps:
   # The seal lies in the dungeon's treasury chest (studio/house/objects.yml, chest:tithe; event 18).
   - press_action: {action: cancel_dialog}
   - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
   - assert: {dialog: {active: false}}
   - execute_event: {id: 1}
   - advance_runtime: {seconds: 0.2, present_dialogs: true}
@@ -195,6 +200,12 @@ steps:
       music_track: 28
       music_file: Music/28.mp3
       loading_pictures: [bloodmoon_isle_loading]
+  # The map load starts a timer. Its first toll summons the well guard by monster ID.
+  - advance_runtime: {seconds: 1}
+  - assert:
+      state_dump_named_global_var: {name: "mod:bloodmoon_isle:bell_guard", value: 1}
+  - assert:
+      actor_count: {monster_id: 20402, hostile: true, min: 1}
   - play_lua: {source: "loot_chest(18)"}
   - assert:
       inventory_any_member: [{item_id: 14002, count: 1}]
@@ -207,13 +218,14 @@ steps:
   # name the mod gives it (tables/placed_monster_names.yml). Killing it runs the mod's script (scripts/revenant.lua):
   # its own QBit, sound and status line, once.
   - assert:
-      actor_count: {monster_id: 20401, min: 1}
+      actor_count: {monster_id: 20401, hostile: true, min: 1}
   - assert:
-      actor_count: {name: "Abbot Corvin", monster_id: 20403, min: 1, max: 1}
+      actor_count: {name: "Abbot Corvin", monster_id: 20403, hostile: true, min: 1, max: 1}
   - assert: {qbit_clear: [140010]}
   - damage_actor: {all: true, name: "Abbot Corvin", monster_ids: [20403], amount: 100000}
   - advance_runtime: {seconds: 0.1}
   - assert: {qbit_set: [140010]}
+  - assert: {award_acquired: [{id: 42022, member_index: 0}]}
   - assert: {sound_played: {sound_id: 38001, min: 1, max: 1}}
   - play_lua:
       source: |
@@ -266,6 +278,8 @@ steps:
         for member = 0, 3 do remember("xp" .. member, experience(member)) end
   - execute_event: {id: 3}
   - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Sister Vela"}
+  - assert: {dialog: {active: true, action_label_present: "The silent bell"}}
   - select_topic: {match_label: "The seal"}
   - advance_runtime: {seconds: 0.5}
   - assert: {qbit_set: [140002], qbit_clear: [140001]}
@@ -283,6 +297,8 @@ steps:
         assert(line ~= nil and string.find(line, "broke the pact", 1, true), "journal: " .. tostring(line))
   # The blade comes to the hand once the dialogue closes, as every item an event gives; the item held there goes back
   # to the packs. Nothing is lost.
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
   - press_action: {action: cancel_dialog}
   - advance_runtime: {seconds: 0.5}
   - assert: {dialog: {active: false}, held_item: {active: true, item_id: 14001}}
@@ -313,8 +329,11 @@ steps:
       inventory_any_member: [{item_id: 14001, count: 1}, {item_id: 14002, count: 0}]
   - execute_event: {id: 3}
   - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Sister Vela"}
   - assert:
       dialog: {active: true, action_label_absent: "The seal"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
   - press_action: {action: cancel_dialog}
   - advance_runtime: {seconds: 0.5}
   - assert: {dialog: {active: false}, gold: 1000}
@@ -370,3 +389,133 @@ steps:
   - assert: {input_prompt: {active: false}}
   - assert:
       state_dump_named_global_var: {name: "mod:bloodmoon_isle:altar_marks", value: 2}
+
+  # The barrel by the Red Lantern opens a wager. Read the actual house rules, then record a win through
+  # the game's normal settlement code. Reload before claiming the hunters' extra purse.
+  - console: {line: "gold set 5000"}
+  - press_interact:
+      pose: {map: bloodmoonisle.odm, x: -160, y: 6359, z: 321, yaw_degrees: 180, pitch_degrees: -24}
+      expect: {kind: event_target, name: "The moon hunters' wager"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {qbit_set: [140011], qbit_clear: [140012]}
+  - press_interact:
+      pose: {map: bloodmoonisle.odm, x: -300, y: 5952, z: 321, yaw_degrees: 180, pitch_degrees: -8}
+      expect: {kind: event_target, name: "The Red Lantern"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, house_dialog: true, source_id: 2002}}
+  - select_topic: {match_label: "Nella, Innkeeper"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Play Arcomage"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Victory Conditions"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, text_contains: "Build a tower of 25"}}
+  - console: {line: arcomage win 2002, expect_contains: "Arcomage wins: 2002(first)"}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+  - assert: {gold: 6000}
+  - save_game: {name: lantern}
+  - load_game: {name: lantern}
+  - advance_runtime: {seconds: 0.5}
+  - press_interact:
+      pose: {map: bloodmoonisle.odm, x: -160, y: 6359, z: 321, yaw_degrees: 180, pitch_degrees: -24}
+      expect: {kind: event_target, name: "The moon hunters' wager"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {qbit_clear: [140011], qbit_set: [140012], gold: 6250}
+  - assert: {award_acquired: [{id: 42021, member_index: 0}, {id: 42021, member_index: 1}]}
+  - console: {line: arcomage win 2002, expect_contains: "2002(repeat)"}
+  - press_interact:
+      pose: {map: bloodmoonisle.odm, x: -160, y: 6359, z: 321, yaw_degrees: 180, pitch_degrees: -24}
+      expect: {kind: event_target, name: "The moon hunters' wager"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {gold: 6250}
+
+  # Cross the road. Buy a Fire spellbook at Tidebound Books, then a special weapon at Strand Outfitters.
+  - press_interact:
+      pose: {map: bloodmoonisle.odm, x: 430, y: 6208, z: 321, yaw_degrees: 0, pitch_degrees: -8}
+      expect: {kind: event_target, name: "Tidebound Books"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, house_dialog: true, source_id: 2003}}
+  - select_topic: {match_label: "Buy Fire Spells"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: coop shop, expect_contains: "stock of Tidebound Books"}
+  - play_lua:
+      source: |
+        local item, price = shop_slot(0)
+        assert(item > 0 and price > 0 and price <= gold(), "item " .. item .. " for " .. price)
+        remember("item", item)
+        remember("count", item_count(item))
+        remember("balance", gold() - price)
+  - console: {line: coop shop buy 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(gold() == recall("balance"), "wrong price charged")
+        assert(item_count(recall("item")) == recall("count") + 1, "missing purchase: " .. pack_items())
+        assert(shop_slot(0) == 0, "sold slot still occupied")
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+  - press_interact:
+      pose: {map: bloodmoonisle.odm, x: 430, y: 4800, z: 385, yaw_degrees: 0, pitch_degrees: -8}
+      expect: {kind: event_target, name: "Strand Outfitters"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, house_dialog: true, source_id: 2004}}
+  - select_topic: {match_label: "Buy Standard"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: coop shop, expect_contains: "stock of Strand Outfitters"}
+  - play_lua:
+      source: |
+        local bow = shop_slot(0)
+        assert(bow > 0, "empty bow shelf")
+        remember("bow", bow)
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Buy Special"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: 'assert(shop_slot(0) ~= recall("bow"), "same weapon on both shelves")'}
+  - play_lua:
+      source: |
+        local item, price = shop_slot(0)
+        assert(item > 0 and price > 0 and price <= gold(), "item " .. item .. " for " .. price)
+        remember("item", item)
+        remember("count", item_count(item))
+        remember("balance", gold() - price)
+  - console: {line: coop shop buy 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(gold() == recall("balance"), "wrong price charged")
+        assert(item_count(recall("item")) == recall("count") + 1, "missing purchase: " .. pack_items())
+        assert(shop_slot(0) == 0, "sold slot still occupied")
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+
+  # Vela's Hut has no video: its own still picture (houses.picture), the moon's hum on entering (enter_sound, the
+  # mod's sound 38003) and a temple healer's greeting of the game (sound_base 30100: 30101). The game refuses the mod
+  # at the start when the picture or a sound is missing, so the run above already checked them; scenario frames play
+  # no house presentation, so they are not heard here. Wren, Vela's acolyte, follows the party from his topic
+  # (scripts/wren.lua: evt.AddFollower), and the topic hides once he does.
+  - execute_event: {id: 3}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "Wren"}}
+  - select_topic: {match_label: "Wren"}
+  - assert: {dialog: {active: true, action_label_present: "Come with us"}}
+  - select_topic: {match_label: "Come with us"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "assert(HasFollowerNpc(7003), 'Wren does not follow')"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 3}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_absent: "Wren"}}

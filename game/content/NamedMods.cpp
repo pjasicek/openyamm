@@ -964,16 +964,15 @@ std::optional<std::string> contentModGameplayFingerprint(
         const std::optional<std::vector<uint8_t>> bytes = readFile(file);
         return bytes ? std::string(bytes->begin(), bytes->end()) : std::string();
     };
-    // Portrait frames a face atlas holds and loading pictures' PNGs a cooked page replaces: a release ZIP leaves them
-    // out (`oymap mod zip`), and the atlas's and the page's bytes count.
+    // Count the same cooked pictures as the ZIP, excluding their source frames and PNGs.
     const std::set<std::string> atlasFrames = contentModFaceAtlasFramesLeftOut(served, readText);
-    const std::set<std::string> pageSources = contentModCookedLoadingPicturesLeftOut(manifestText, served, readText);
+    const std::set<std::string> cookedSources = contentModCookedSourcesLeftOut(manifestText, served, readText);
 
     for (const std::string &file : served)
     {
         const std::string key = contentModPathKey(file);
 
-        if (!contentModTranslationLanguage(key) && !atlasFrames.contains(key) && !pageSources.contains(key))
+        if (!contentModTranslationLanguage(key) && !atlasFrames.contains(key) && !cookedSources.contains(key))
         {
             files.push_back(file);
         }

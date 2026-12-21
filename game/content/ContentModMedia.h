@@ -92,13 +92,14 @@ std::string contentModPictureProblem(
     const std::string &picture,
     const std::optional<std::string> &iconOwner);
 
-// Of a mod's files (relative to its folder), the loading pictures' PNG sources that a cooked page replaces, as path
+// PNG sources excluded from ZIPs and save fingerprints when cooked. Includes x4 face masters with both
+// platform outputs and the loading pictures' PNG sources that a cooked page replaces, as path
 // keys (contentModPathKey): assets/icons_x2/<picture>.png of a picture its loading_pictures table names, when
 // assets/icons_x2/<picture>.oytex is among the files too (tools/cook_mod.py). The loading screen and the checks read
 // the page first (Engine::findCookedOrImageAssetPath), so `oymap mod zip` leaves the PNG out and the gameplay
 // fingerprint does not count it, as with the frames a face atlas covers. `manifestText`: the mod's mod.yml;
 // `readText(file)` reads one of the files.
-std::set<std::string> contentModCookedLoadingPicturesLeftOut(
+std::set<std::string> contentModCookedSourcesLeftOut(
     const std::string &manifestText,
     const std::vector<std::string> &files,
     const std::function<std::string(const std::string &file)> &readText);

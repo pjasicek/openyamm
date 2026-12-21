@@ -1,9 +1,15 @@
 format: 0
 events:
   evt:arrival_text: 13
+  evt:door:thing:books: 17
   evt:door:thing:hut: 3
+  evt:door:thing:lantern: 15
+  evt:door:thing:outfitters: 19
   evt:door:thing:shrine: 1
+  evt:name:thing:books: 18
   evt:name:thing:hut: 4
+  evt:name:thing:lantern: 16
+  evt:name:thing:outfitters: 20
   evt:name:thing:shrine: 2
   evt:studio_relations: 14
   evt:thing:boat: 5
@@ -14,6 +20,7 @@ events:
   evt:thing:signpost.arm2: 11
   evt:thing:signpost.arm3: 12
   evt:thing:stone_ring: 6
+  evt:thing:wager: 21
 containers:
   chest:thing:camp_chest: 0
   chest:thing:ridge_chest: 2

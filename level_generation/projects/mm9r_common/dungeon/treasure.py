@@ -195,7 +195,7 @@ def apply(build, scene: dict) -> None:
     if outdoor:
         walk.GRID = REGION_GRID
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv_path = build.runtime / project.map
     blv = parse_blv_file(blv_path)["payload"]
     vertices = np.array([(v["x"], v["y"], v["z"]) for v in blv["vertices"]], float)

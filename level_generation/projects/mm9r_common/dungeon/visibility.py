@@ -372,7 +372,7 @@ def project_work(stem: str) -> Path | None:
 
 def check_blv(blv_path: Path, scene: dict, work: Path, air: Path | None = None, spacing: float = SPACING,
               per_sector: int = ORIGINS_PER_SECTOR, grid: int = GRID, dense: float | None = DENSE_SPACING) -> dict:
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(blv_path)["payload"]
     faces, floors, portals = blv_faces(blv, scene)
     accept = AirFilter(air) if air is not None and air.exists() else None

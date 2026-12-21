@@ -1319,8 +1319,8 @@ export type CheckAuditParams = {
    */
   solve?: boolean;
   /**
-   * Also the props' dressing rules (docs/xeen/formats/DRESSING.md) on a map of any world; a Xeen map always
-   * has them.
+   * Also the props' dressing rules (docs/xeen/formats/DRESSING.md) on a map of any world; a Xeen map always has
+   * them.
    */
   dressing?: boolean;
   /**
@@ -1329,13 +1329,13 @@ export type CheckAuditParams = {
    */
   lights?: boolean;
   /**
-   * Also the door leaves' pictures (docs/xeen/formats/DOORS.md: tiled, half wings, unmirrored pairs) on a map
-   * of any world; a Xeen map always has them.
+   * Also the door leaves' pictures (docs/xeen/formats/DOORS.md: tiled, half wings, unmirrored pairs) on a map of
+   * any world; a Xeen map always has them.
    */
   doors?: boolean;
   /**
-   * Also the pictures' fit (docs/xeen/formats/TEXTURE_FIT.md: pictures meant once repeated or cut, bands
-   * tiled up a face, seams, unlike borders and walls) on a map of any world; a Xeen map always has it.
+   * Also the pictures' fit (docs/xeen/formats/TEXTURE_FIT.md: pictures meant once repeated or cut, bands tiled
+   * up a face, seams, unlike borders and walls) on a map of any world; a Xeen map always has it.
    */
   textures?: boolean;
 };
@@ -2862,13 +2862,13 @@ export type ViewTerrainQueryResult = {
 };
 
 /**
- * view.overlay: An overlay project's scene things on its base map (docs/map_studio/S6_PLAN.md, item O; S8a),
- * for the plan view and agents: the base map's pulsing lights, ambient sounds, destructibles, water volumes,
- * spawn points and ladders, each with its id in ids.lock.yml and what the project does to it (kept, changed,
- * removed), and the project's own additions (objects.yml `scene`: also monsters and floor items, which the game
- * appends after the base map's) where the built overlay puts them; with the base map's bounds and profile
- * (region, city, dungeon), and its cinematics with what the project's of the same name do to them. Read from the
- * session's asset root (the base map's own scene, without other overlays).
+ * view.overlay: An overlay project's scene things on its base map (docs/map_studio/S6_PLAN.md, item O; S8a), for
+ * the plan view and agents: the base map's pulsing lights, ambient sounds, destructibles, water volumes, spawn
+ * points and ladders, each with its id in ids.lock.yml and what the project does to it (kept, changed, removed),
+ * and the project's own additions (objects.yml `scene`: also monsters and floor items, which the game appends
+ * after the base map's) where the built overlay puts them; with the base map's bounds and profile (region, city,
+ * dungeon), and its cinematics with what the project's of the same name do to them. Read from the session's
+ * asset root (the base map's own scene, without other overlays).
  */
 export type ViewOverlayParams = {
   project: ProjectPath;

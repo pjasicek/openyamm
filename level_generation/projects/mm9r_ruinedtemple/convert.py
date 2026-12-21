@@ -632,7 +632,7 @@ class RuinedTemple(dungeon.Hooks):
         """MM9's translucent faces (webs, chains, the rail, the glass; found in the compiled BLV by texture) and the
         perception hints at their brushes' Alpha."""
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         hint_alias = build.source.aliases[PERCEPTION_TEXTURE]["alias"]
         faces, hints = {}, []

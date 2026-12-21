@@ -43,7 +43,7 @@ COMMON = Path(__file__).resolve().parent
 ROOT = COMMON.parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools/mm9_import_discovery"))
-from util.map_export import parse_blv_file  # noqa: E402
+from tools.mm_export.map_export import parse_blv_file  # noqa: E402
 from mm9_density_targets import wall_segments  # noqa: E402
 
 MAPS = ROOT / "assets_dev/worlds/mm9/maps"

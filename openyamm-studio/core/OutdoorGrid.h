@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/Project.h"
+#include "game/outdoor/OutdoorMapData.h"
 
 namespace OpenYAMM::Studio
 {
@@ -15,9 +16,9 @@ namespace OpenYAMM::Studio
 
 // Samples along each side of a classic ODM.
 constexpr int OutdoorClassicSide = 128;
-// The half-width of the square the party walks on a classic map, map units from the middle (the game's merged
-// outdoor bounds, game/tables/MapStats.cpp).
-constexpr int OutdoorClassicPartyBounds = 23143;
+// The half-width of the square the party walks on a classic map, map units from the middle: the game's own
+// (OutdoorMapData::ClassicPartyBounds, the edge of every MM6-MM8 map and of a map no navigation row bounds).
+constexpr int OutdoorClassicPartyBounds = Game::OutdoorMapData::ClassicPartyBounds;
 
 struct OutdoorGrid
 {

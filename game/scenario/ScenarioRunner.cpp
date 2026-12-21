@@ -11542,8 +11542,10 @@ bool runSaveGame(
 
     // as_ruleset: maw rewrites the save as one of that ruleset, so its load switches rulesets and checks the content
     // mods under it first; content_mods: [ids] keeps only those of the mods it records (a save made without the
-    // others), so its load is refused while they are on.
-    if (step.payload.IsMap() && (step.payload["as_ruleset"] || step.payload["content_mods"]))
+    // others), so its load is refused while they are on; changed_mod_files: [ids] gives those mods another fingerprint
+    // (a save made before their files changed under the same version), which only [debug] allow_changed_mods loads.
+    if (step.payload.IsMap()
+        && (step.payload["as_ruleset"] || step.payload["content_mods"] || step.payload["changed_mod_files"]))
     {
         std::optional<GameSaveData> rewritten = loadGameDataFromPath(path, failure);
 
@@ -11575,6 +11577,26 @@ bool runSaveGame(
 
             std::erase_if(rewritten->contentMods.mods, [&ids](const SavedContentMod &mod)
                 { return std::find(ids.begin(), ids.end(), mod.id) == ids.end(); });
+        }
+
+        if (const YAML::Node changed = step.payload["changed_mod_files"])
+        {
+            if (!changed.IsSequence())
+            {
+                failures.push_back(stepLocation(step) + ": changed_mod_files needs a list of mod ids");
+                return false;
+            }
+
+            for (const YAML::Node &id : changed)
+            {
+                for (SavedContentMod &mod : rewritten->contentMods.mods)
+                {
+                    if (mod.id == id.as<std::string>())
+                    {
+                        mod.fingerprint = std::string(mod.fingerprint.size(), '0');
+                    }
+                }
+            }
         }
 
         if (!saveGameDataToPath(path, *rewritten, failure))

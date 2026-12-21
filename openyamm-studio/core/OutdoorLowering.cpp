@@ -162,6 +162,9 @@ constexpr double CliffShift = 1.0e-3;
 constexpr double CliffEndReach = 1.0e-2;
 constexpr double Unknown = std::numeric_limits<double>::quiet_NaN();
 constexpr double Far = std::numeric_limits<double>::infinity();
+// The most a terrain triangle rises from its lowest to its highest corner before the party no longer steps onto it
+// from gentle ground (game/outdoor/OutdoorMovementController.cpp terrainSlopeTooHigh; core/OutdoorPits).
+constexpr double OutdoorPitStep = 512.0;
 // A sculpt patch on described land (heights.patches): at most this many cells across each way, and this many.
 constexpr int SculptPatchCells = 32;
 constexpr size_t SculptPatchCount = 16;
@@ -226,6 +229,9 @@ struct Cut
     double floor = 0.0;
     std::vector<bool> open;
     double slope = 3.0;
+    // heights.cuts[i], and whether it has `ramps` (a way out without an open edge).
+    std::string path;
+    bool ramps = false;
 };
 
 // A one- or two-node needle (heights.spires): its nodes set to `height`, the neighbours untouched.
@@ -1930,6 +1936,9 @@ private:
             }
 
             readRamps(childOf(node, "ramps"), path + ".ramps");
+            const YAML::Node ramps = childOf(node, "ramps");
+            cut.path = path;
+            cut.ramps = ramps.IsDefined() && ramps.IsSequence() && ramps.size() > 0;
             m_cuts.push_back(cut);
         }
     }
@@ -2629,6 +2638,7 @@ private:
         for (const Cut &cut : m_cuts)
         {
             std::vector<double> next = m_lowered.ground;
+            std::set<int> floorNodes;
 
             for (int y = 0; y < sideNodes(); ++y)
             {
@@ -2667,6 +2677,7 @@ private:
                     if (inside)
                     {
                         next[node] = cut.floor;
+                        floorNodes.insert(node);
                     }
                     else if (ground > cut.floor)
                     {
@@ -2696,6 +2707,38 @@ private:
                         low += 1;
                     }
                 }
+            }
+
+            // A hollow with no way in (no open edge, no ramp) whose walls everywhere rise more than the party steps
+            // up onto (a terrain triangle over 512 from its lowest to its highest corner is too steep to step onto,
+            // core/OutdoorPits): a party that falls in stays there (the modder's report after v3.27).
+            const bool closed = !cut.ramps && std::none_of(cut.open.begin(), cut.open.end(), [](bool open)
+            {
+                return open;
+            });
+            double rim = Far;
+
+            for (const int node : closed ? floorNodes : std::set<int>())
+            {
+                const int x = node % sideNodes();
+                const int y = node / sideNodes();
+
+                for (int aroundY = std::max(0, y - 1); aroundY <= std::min(sideNodes() - 1, y + 1); ++aroundY)
+                {
+                    for (int aroundX = std::max(0, x - 1); aroundX <= std::min(sideNodes() - 1, x + 1); ++aroundX)
+                    {
+                        const int around = nodeIndex(aroundX, aroundY);
+                        rim = floorNodes.contains(around) ? rim : std::min(rim, next[around]);
+                    }
+                }
+            }
+
+            if (closed && rim < Far && rim - cut.floor > OutdoorPitStep)
+            {
+                m_lowered.warnings.push_back(cut.path + ": no edge of the cut is `open` and its walls stand at least "
+                    + formatNumber(std::round(rim - cut.floor)) + " over its floor (more than 512: too steep to "
+                    "step up onto), so a party that falls in cannot walk out. Open an edge (`open: [<edge>]`), give it "
+                    "a ramp, or raise its floor to within 512 of the land round it");
             }
 
             m_lowered.ground = next;

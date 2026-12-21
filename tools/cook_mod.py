@@ -8,8 +8,8 @@
 <mod folder> holds the mod's mod.yml (mods/<id>/ of a mod repository). Inside it:
 
     assets/...                  the desktop profile, where the game reads it on every platform
-    cooked/android/assets/...   the Android profile: the same relative paths, cooked textures only (.oytex). The game
-                                on Android prefers a file here over its assets/ counterpart; desktop never reads it.
+    cooked/android/assets/...   the mobile profile for Android and iOS, cooked textures only (.oytex). Surface
+                                textures change from textures_x4 to textures_x2. Other relative paths stay the same.
 
 Beside mods/, in the mod's repository (git-ignored, never in the mod folder, which holds only what the game reads):
 
@@ -28,6 +28,10 @@ What is cooked (the game's own cook rules, ASSET_COOKING_PLAN.md):
   (BC7) with faces_<set>.yml listing its frames, and cooked/android/assets/icons_x2/faces_<set>.oytex (ASTC 4x4). The
   HUD draws a party member's face from the atlas; the frames stay in the folder as its sources, and `oymap mod zip`
   ships frame 01 (character creation and menus) with the atlas, as the game's release packs do.
+
+- Dungeon and outdoor building faces: provide only assets/textures_x4/<stem>.png, a power of two on each axis.
+  The surface job writes assets/textures_x4/<stem>.oytex (BC7) and cooked/android/assets/textures_x2/<stem>.oytex
+  (half resolution ASTC 4x4), both with mips. The release ZIP omits the master PNG.
 
 - Loading pictures: each picture the mod's loading_pictures table names (docs/modding/MAPS.md "Loading pictures"),
   from assets/icons_x2/<picture>.png, as the game's own loading pages are cooked (tools/cook_ui_textures.py, kind
@@ -90,6 +94,7 @@ FACE_REVISION = 1
 # Loading pictures: tools/cook_ui_textures.py's loading pages (kind page, no mips), the same codecs.
 PAGE_CODECS = FACE_CODECS
 PAGE_REVISION = 1
+SURFACE_REVISION = 1
 
 # The .oytex header (engine/render/CookedTexture.cpp): fifteen little-endian u64 fields.
 HEADER_BYTES = 120
@@ -110,7 +115,8 @@ def sha256_file(path):
 
 def header(path):
     """The header fields a check needs, or a ValueError naming what is wrong."""
-    data = path.read_bytes()[:HEADER_BYTES]
+    with path.open("rb") as stream:
+        data = stream.read(HEADER_BYTES)
     if len(data) < HEADER_BYTES:
         raise ValueError("truncated")
     fields = struct.unpack("<15Q", data)
@@ -118,6 +124,9 @@ def header(path):
         raise ValueError("not a cooked texture")
     if fields[1] != VERSION:
         raise ValueError(f"version {fields[1]}, not {VERSION}")
+    if path.parent.name in ("textures_x4", "textures_x2") and (
+            not fields[11] or path.stat().st_size != HEADER_BYTES + fields[11]):
+        raise ValueError("truncated surface or wrong payload size")
     return {"codec": fields[2], "semantic": SEMANTICS.get(fields[3], "?"), "cutoff": fields[4], "width": fields[5],
             "height": fields[6], "levels": fields[7], "source": fields[8]}
 
@@ -379,28 +388,60 @@ def page_outputs(mod, name):
             "android": mod.android / "icons_x2" / f"{name}.oytex"}
 
 
-def cook_pages(mod, cooker, force):
-    receipts_path = mod.receipts / "pages.json"
-    receipts = {} if force or not receipts_path.is_file() else json.loads(receipts_path.read_text())
-    pictures = loading_pictures(mod)
+def surface_masters(mod):
+    pictures = {}
+    for folder in ("bitmaps", "textures", "textures_x1", "textures_x2", "textures_x4"):
+        for path in sorted((mod.assets / folder).rglob("*")):
+            if not path.is_file() or path.suffix.lower() not in (".png", ".oytex"):
+                continue
+            if path.parent != mod.assets / "textures_x4" or path.name != path.name.lower():
+                raise SystemExit(f"{mod.relative(path)}: provide only lower-case PNG masters in assets/textures_x4/")
+            if not re.fullmatch(r"[a-z0-9_]{1,10}", path.stem) or not any(
+                    path.stem.startswith(prefix + "_") and len(path.stem) > len(prefix) + 1
+                    for prefix in (mod.id, mod.id[:4])):
+                raise SystemExit(f"{mod.relative(path)}: use {mod.id[:4]}_<name>, up to 10 letters, digits and _")
+            if path.suffix == ".oytex":
+                continue
+            try:
+                with Image.open(path) as image:
+                    if image.format != "PNG" or any(n < 8 or n > 8192 or n & (n - 1) for n in image.size):
+                        raise SystemExit(f"{mod.relative(path)}: expected PNG, dimensions powers of two from 8 to 8192")
+                    image.verify()
+            except (OSError, ValueError, SyntaxError) as error:
+                raise SystemExit(f"{mod.relative(path)}: invalid PNG: {error}") from error
+            pictures[path.stem] = path
+    return pictures
+
+
+def surface_outputs(mod, name):
+    return {"desktop": mod.assets / "textures_x4" / f"{name}.oytex",
+            "android": mod.android / "textures_x2" / f"{name}.oytex"}
+
+
+def cook_pictures(mod, cooker, force, *, surfaces):
+    kind = "surfaces" if surfaces else "pages"
+    receipts_path = mod.receipts / f"{kind}.json"
+    receipts = json.loads(receipts_path.read_text()) if receipts_path.is_file() else {}
+    pictures = surface_masters(mod) if surfaces else loading_pictures(mod)
+    outputs = surface_outputs if surfaces else page_outputs
     pending, expected = [], set()
     for name, source_path in pictures.items():
-        source = frames_hash([source_path])
-        for profile, output in page_outputs(mod, name).items():
+        source = sha256_file(source_path) if surfaces else frames_hash([source_path])
+        for profile, output in outputs(mod, name).items():
             key = mod.relative(output)
             expected.add(key)
-            settings = {"codec": PAGE_CODECS[profile], "revision": PAGE_REVISION}
-            receipt = receipts.get(key)
+            settings = {"codec": PAGE_CODECS[profile], "revision": SURFACE_REVISION if surfaces else PAGE_REVISION}
+            receipt = None if force else receipts.get(key)
             if receipt and output.is_file() and receipt["settings"] == settings and receipt["source"] == source \
                     and receipt["output"] == sha256_file(output):
                 continue
             pending.append((key, output, profile, source_path, settings, source))
-    # The cooked pages of pictures the table no longer names (this tool's receipts say which files it wrote).
+    # Remove only this cook's own outputs. Installed ZIPs have no sources or receipts.
     for key in sorted(set(receipts) - expected):
         path = mod.folder / key
-        if path.is_file():
+        if path.is_file() and path in outputs(mod, path.stem).values() and sha256_file(path) == receipts[key]["output"]:
             path.unlink()
-            print(f"pages: removed {key} (no loading picture of that name)")
+            print(f"{kind}: removed {key} (source removed)")
         receipts.pop(key)
     if pending:
         cooker = require_cooker(cooker)
@@ -408,8 +449,14 @@ def cook_pages(mod, cooker, force):
             lines = []
             for _, output, profile, source_path, _, source in pending:
                 output.parent.mkdir(parents=True, exist_ok=True)
-                lines.append("\t".join((str(source_path), str(output), PAGE_CODECS[profile], "linear", "0", "0",
-                                        "8192", "0", source[:16], "ui")) + "\n")
+                # The same surface job as cook_surface_textures.py. Dropping the top mip halves both axes.
+                limit = 8192
+                if surfaces and profile == "android":
+                    with Image.open(source_path) as image:
+                        limit = max(image.size) // 2
+                lines.append("\t".join((str(source_path), str(output), PAGE_CODECS[profile], "linear", "0",
+                                        "1" if surfaces else "0", str(limit), "0", source[:16],
+                                        "surface" if surfaces else "ui")) + "\n")
             jobs = Path(scratch) / "jobs.tsv"
             jobs.write_text("".join(lines))
             result = subprocess.run([str(cooker), str(jobs)], text=True, capture_output=True)
@@ -420,9 +467,9 @@ def cook_pages(mod, cooker, force):
                 output.chmod(0o644)
                 receipts[key] = {"settings": settings, "source": source, "output": sha256_file(output)}
         if len(done) != len(pending):
-            raise SystemExit(f"{len(pending) - len(done)} of {len(pending)} loading pictures failed to cook")
+            raise SystemExit(f"{len(pending) - len(done)} of {len(pending)} {kind} failed to cook")
     write_atomically(receipts_path, (json.dumps(receipts, indent=1, sort_keys=True) + "\n").encode())
-    print(f"pages: {len(pictures)} loading pictures, {len(pending)} pages cooked")
+    print(f"{kind}: {len(pictures)} pictures, {len(pending)} outputs cooked")
     return len(pictures)
 
 
@@ -434,7 +481,6 @@ def verify(mod):
     problems, notes = [], []
     desktop = {path.relative_to(mod.assets).as_posix(): path for path in sorted(mod.assets.rglob("*.oytex"))} \
         if mod.assets.is_dir() else {}
-    android_root = mod.folder / ANDROID
     android = {}
     for path in sorted((mod.folder / "cooked").rglob("*")) if (mod.folder / "cooked").is_dir() else []:
         if not path.is_file():
@@ -443,7 +489,13 @@ def verify(mod):
         if not relative.startswith(f"{ANDROID.as_posix()}/assets/") or path.suffix != ".oytex":
             problems.append(f"{relative}: cooked/ holds only cooked/android/assets/**.oytex (the Android overlay)")
             continue
-        android[path.relative_to(mod.android).as_posix()] = path
+        key = path.relative_to(mod.android).as_posix()
+        if key.startswith("textures_x4/"):
+            problems.append(f"{relative}: mobile surfaces belong in textures_x2/")
+            continue
+        if key.startswith("textures_x2/"):
+            key = "textures_x4/" + key.removeprefix("textures_x2/")
+        android[key] = path
 
     headers = {}
     for profile, files, codecs in (("desktop", desktop, DESKTOP_CODECS), ("android", android, ANDROID_CODECS)):
@@ -464,7 +516,7 @@ def verify(mod):
             problems.append(f"assets/{relative}: no Android counterpart in {ANDROID.as_posix()}/assets/ "
                             "(a half cook: Android cannot sample desktop BC textures)")
         elif relative not in desktop:
-            problems.append(f"{ANDROID.as_posix()}/assets/{relative}: no desktop counterpart in assets/ "
+            problems.append(f"{mod.relative(android[relative])}: no desktop counterpart in assets/ "
                             "(a half cook)")
         else:
             first, second = headers.get(("desktop", relative)), headers.get(("android", relative))
@@ -472,6 +524,26 @@ def verify(mod):
                     (second["source"], second["semantic"], second["cutoff"], second["levels"] > 1):
                 problems.append(f"assets/{relative}: its Android counterpart was cooked from another source or for "
                                 "another use (stale: cook again)")
+
+    masters = surface_masters(mod)
+    for name, path in masters.items():
+        key = f"textures_x4/{name}.oytex"
+        fields = headers.get(("desktop", key))
+        if not fields:
+            problems.append(f"{mod.relative(path)}: missing surface cook, run tools/cook_mod.py {mod.folder}")
+        elif fields["source"] != int(sha256_file(path)[:16], 16):
+            problems.append(f"assets/{key}: older than its master (stale: cook again)")
+    for key in desktop:
+        if not key.startswith("textures_x4/"):
+            continue
+        first, second = headers.get(("desktop", key)), headers.get(("android", key))
+        if first and second:
+            size = first["width"], first["height"]
+            if (first["codec"] != 1 or second["codec"] != 9 or first["semantic"] != "linear"
+                    or any(n < 8 or n > 8192 or n & (n - 1) for n in size)
+                    or size != (second["width"] * 2, second["height"] * 2)
+                    or first["levels"] != max(size).bit_length() or first["levels"] != second["levels"] + 1):
+                problems.append(f"assets/{key}: expected x4 BC7 and half-size x2 ASTC with full mip chains")
 
     staged = staged_models(mod)
     for path in sorted(mod.models.glob("*.glb")) if mod.models.is_dir() else []:
@@ -576,9 +648,10 @@ def main():
     with locked(mod):
         models = cook_models(mod, cooker, args.force)
         faces = cook_faces(mod, cooker, args.force)
-        pages = cook_pages(mod, cooker, args.force)
-        print(f"cooked {mod.id}: {models} staged models, {faces} portrait sets, {pages} loading pictures, desktop in "
-              f"assets/, Android in {ANDROID.as_posix()}/assets/")
+        pages = cook_pictures(mod, cooker, args.force, surfaces=False)
+        surfaces = cook_pictures(mod, cooker, args.force, surfaces=True)
+        print(f"cooked {mod.id}: {models} staged models, {faces} portrait sets, {pages} loading pictures, "
+              f"{surfaces} surfaces, desktop in assets/, mobile in {ANDROID.as_posix()}/assets/")
         return report(*verify(mod))
 
 

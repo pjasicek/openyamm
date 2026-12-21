@@ -64,6 +64,15 @@ struct SketchPreviewOptions
 // as they are, so a sketch with issues still draws what can be read.
 Image renderSketch(const Project &project, const SketchPreviewOptions &options);
 
+// The minimap picture of an outdoor map (modder report item 9): what the HUD's disc and the map screen draw for a map
+// whose scene names no `minimap_texture`, as icons_x2/<stem>.png. A north-up plan of the whole terrain frame, the
+// square of +-terrainHalfExtent that the game maps the picture to, `size` pixels a side (1024: the shipped maps'
+// pictures): the land coloured by the kind of ground its tiles' textures name (`tileTextures` and `tileWater` by tile
+// number, as OutdoorView resolves them; empty names draw grass), lit from the north-west by its slopes, and the
+// models' faces that look up (roofs, decks, water) over it with darker edges. The same input gives the same pixels.
+Image renderOutdoorMinimap(const Game::OutdoorMapData &map, const std::array<std::string, 256> &tileTextures,
+    const std::array<bool, 256> &tileWater, int size = 1024);
+
 // A point drawn over a plan: a stand point of a comparison, a finding.
 struct PlanMark
 {

@@ -1031,7 +1031,7 @@ class VerhoffinRuins(dungeon.Hooks):
         """The trap water (two-sided, translucent, untouchable mover faces), the perception hints (translucent, two
         sided), the animated textures' frames."""
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         faces = {f["index"]: f for f in blv["faces"]}
 

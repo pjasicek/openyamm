@@ -892,7 +892,7 @@ def apply(build, scene: dict, script: str) -> str:
         build.density = result["summary"]
         return script
     sys.path.insert(0, str(ROOT))
-    from util.map_export import parse_blv_file
+    from tools.mm_export.map_export import parse_blv_file
     blv = parse_blv_file(build.runtime / project.map)["payload"]
     actors = scene["initial_state"]["actors"]
     report_actors = build.content.report["actors"]

@@ -1,4 +1,5 @@
 #include "engine/AssetFileSystem.h"
+#include "game/content/ContentModSurfaces.h"
 #include "tests/ContentPackTestSupport.h"
 #include "engine/AssetScaleTier.h"
 #include "engine/Localization.h"
@@ -552,6 +553,9 @@ TEST_CASE("AssetFileSystem keeps a content mod's folder private: declared files 
     writeTextFile(modsRoot / "lantern" / "mod.yml", "format: 2\nid: lantern\nname: Lantern\nversion: \"1.0.0\"\n");
     writeTextFile(modsRoot / "lantern" / "tables" / "maps.yml", "lantern-maps");
 
+    const std::string header("\x89PNG\r\n\x1a\n\0\0\0\rIHDR\0\0\0\x80\0\0\0\x40\x08\x06\0\0\0"
+        "\xd2\xd6\x7f\x7f", 33);
+    writeTextFile(modsRoot / "lantern/assets/textures_x4/Lant_Wall.png", header);
     const PrivateModRoot cellar{"cellar", {"tables/maps.yml"}, {"assets"}};
     const PrivateModRoot lantern{"lantern", {"tables/maps.yml"}, {"assets"}};
 
@@ -568,6 +572,18 @@ TEST_CASE("AssetFileSystem keeps a content mod's folder private: declared files 
         CHECK_FALSE(fs.exists(declared));
 
         REQUIRE(fs.setPrivateMods({cellar, lantern}));
+        DirectoryAssetPathCache directories;
+        AssetPathLookupCache paths;
+        const auto size = findSurfaceTextureLogicalSize(fs, "lant_wall", directories, paths);
+        REQUIRE(size);
+        CHECK((*size)[0] == 32);
+        CHECK((*size)[1] == 16);
+        OpenYAMM::Game::ContentModSurfaces surfaces;
+        const std::vector<uint8_t> bytes(header.begin(), header.end());
+        CHECK(surfaces.add("lantern", "assets/textures_x4/lant_wall.png", bytes).empty());
+        CHECK_FALSE(surfaces.add("lantern", "assets/textures/lant_wall.png", bytes).empty());
+        CHECK_FALSE(surfaces.add("lantern", "assets/textures/wood.png", bytes).empty());
+        CHECK_FALSE(surfaces.add("lant", "assets/textures_x2/lant_wall.png", bytes).empty());
         // Each mod's declared file and own assets, at its own folder; two mods' equal names do not meet.
         CHECK(fs.readTextFile(declared) == std::optional<std::string>("cellar-maps"));
         CHECK(fs.readTextFile(AssetFileSystem::privateModPath("lantern", "tables/maps.yml"))

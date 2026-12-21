@@ -275,6 +275,16 @@ struct OutdoorMapData
     static constexpr int MaxTerrainSide = 256;
     // The journal reveal mask's side on a classic map; it keeps its cell size on larger maps.
     static constexpr int ClassicJournalRevealSide = 88;
+    // How far from the middle the party may walk on a classic map (MM6-MM8's map edge, in every map_navigation and
+    // outdoor_travels row); Map Studio's playable area follows the same rule.
+    static constexpr int ClassicPartyBounds = 23143;
+
+    // The party's reach on a map of `side` cells: 23143 on a classic map, the same share of a larger or smaller one.
+    // The edge of an outdoor map no navigation row bounds (MapAssetLoader).
+    static constexpr int partyBoundsForSide(int side)
+    {
+        return ClassicPartyBounds * side / TerrainWidth;
+    }
 
     // Height samples per side (side x side samples, side - 1 cells); 128 on every classic map.
     int terrainSide = TerrainWidth;

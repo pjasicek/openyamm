@@ -5,6 +5,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <string>
 #include <utility>
@@ -32,14 +33,80 @@ ContentModTableDescriptor questsModTable();
 ContentModTableDescriptor npcsModTable();
 ContentModTableDescriptor npcTopicsModTable();
 ContentModTableDescriptor npcTextsModTable();
+// houses: house_data.txt's columns, and past them three cells only a mod's new house fills (HouseTable::loadFromRows):
+// its still picture (an icon of the mod), the sound played on entering (a sound's name) and its speech sounds' base
+// number (base + 1 greets). Not patchable: a shipped house takes them from its house_animations row.
 ContentModTableDescriptor housesModTable();
+inline constexpr size_t ContentModHousePictureColumn = 26;
+inline constexpr size_t ContentModHouseEnterSoundColumn = 27;
+inline constexpr size_t ContentModHouseSoundBaseColumn = 28;
+inline constexpr size_t ContentModHouseColumnCount = 29;
 // items.txt, a row by item number ("engine:item/1201"), its first columns published.
 ContentModTableDescriptor itemsModTable();
 // transport_locations.txt ("engine:transport_location/120"), and the destinations of a boat or a stable
-// (house_rules.txt's Boats or Stables section, "engine:boat/7"), which take attach records only.
+// (house_rules.txt's Boats or Stables section, "engine:boat/7"): attach adds a destination to a row, append adds the
+// row of a mod's own boat or stable (destination_1..4) inside its houses range.
 ContentModTableDescriptor transportLocationsModTable();
 ContentModTableDescriptor transportRoutesModTable(const std::string &table, const std::string &kind);
+
+// The tables over the sections of house_rules.txt, each composed on its own section's rows (the loader cuts it out):
+// a house's service reads the row its type_index names in the section of its type. Every table but the routes is
+// append only, rows numbered inside the mod's idRanges houses.
+enum class ContentModHouseRuleKind
+{
+    Routes,
+    WeaponStock,
+    ArmorStock,
+    Quality,
+    Spellbooks,
+    Training,
+    Arcomage
+};
+
+struct ContentModHouseRuleSection
+{
+    const char *table;
+    const char *section;
+    ContentModHouseRuleKind kind;
+};
+
+inline constexpr std::array<ContentModHouseRuleSection, 13> ContentModHouseRuleSections = {{
+    {"boat_routes", "Boats", ContentModHouseRuleKind::Routes},
+    {"stable_routes", "Stables", ContentModHouseRuleKind::Routes},
+    {"weapon_shop_standard", "Weapon shops Standart", ContentModHouseRuleKind::WeaponStock},
+    {"weapon_shop_special", "Weapon shops Special", ContentModHouseRuleKind::WeaponStock},
+    {"armor_shop_standard", "Armor shops Standart", ContentModHouseRuleKind::ArmorStock},
+    {"armor_shop_special", "Armor shops Special", ContentModHouseRuleKind::ArmorStock},
+    {"magic_shop_standard", "Magic shops Standart", ContentModHouseRuleKind::Quality},
+    {"magic_shop_special", "Magic shops Special", ContentModHouseRuleKind::Quality},
+    {"alchemist_standard", "Alchem shops Standart", ContentModHouseRuleKind::Quality},
+    {"alchemist_special", "Alchem shops Special", ContentModHouseRuleKind::Quality},
+    {"spellbook_shops", "Spellbook shops", ContentModHouseRuleKind::Spellbooks},
+    {"training_halls", "Training halls", ContentModHouseRuleKind::Training},
+    {"arcomage_taverns", "Arcomage in taverns", ContentModHouseRuleKind::Arcomage},
+}};
+
+// The game and Studio resolve a house's service against the same sections of house_rules.txt.
+std::optional<std::pair<std::string, std::string>> stockSectionNamesForHouseType(const std::string &houseType);
+bool isSpellbookHouseType(const std::string &houseType);
+void checkContentModHouseRules(const ContentModSource &writer, uint32_t houseId, const std::string &type,
+    uint32_t typeIndex, uint32_t mapId, float priceMultiplier,
+    const std::function<bool(const std::string &, uint32_t)> &hasRule, std::vector<std::string> &problems);
+
+// The descriptor of a house_rules section table other than the routes (weapon_shop_standard, ..., arcomage_taverns).
+ContentModTableDescriptor houseRulesModTable(const std::string &table);
 ContentModTableDescriptor bolsterMapsModTable();
+// map_navigation over map_navigation.txt, append only: a row by map file ("engine:map_navigation/isle.odm") for one of
+// the mod's own new outdoor maps: its edge box (min_x, max_x, min_y, max_y) and, per edge (north, south, east, west),
+// the map the party travels to over it (another of the mod's new maps; 0 none), the days, the heading and the arrival
+// point (x, y, z together, or none: the map's start). The selection checks the maps (contentModOwnedRecordProblems).
+ContentModTableDescriptor mapNavigationModTable();
+inline constexpr size_t ContentModNavigationMapColumn = 0;
+inline constexpr size_t ContentModNavigationBoundsColumn = 1;
+inline constexpr size_t ContentModNavigationFirstEdgeColumn = 5;
+inline constexpr size_t ContentModNavigationFirstArrivalColumn = 17;
+inline constexpr size_t ContentModNavigationColumnCount = 29;
+inline constexpr std::array<const char *, 4> ContentModNavigationEdges = {"north", "south", "east", "west"};
 // The problem of a mod's new map that neither its bolster_maps row nor its world (the continent of the world's start
 // map) puts on a continent: the game's loader and oymap mod check refuse such a map with it.
 std::string contentModMapWithoutContinentProblem(const std::string &modId, const std::string &mapFile, int mapId);

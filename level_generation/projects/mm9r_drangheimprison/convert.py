@@ -688,7 +688,7 @@ class DrangheimPrison(dungeon.Hooks):
         """The sink's water at MM9's SurfaceAlpha 0.7, seen from above, and the perception hints at their brushes'
         Alpha (faces.yml lists static nodes only: the faces are found in the compiled BLV by texture)."""
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
 
         def faces_of(texture: str) -> list[int]:

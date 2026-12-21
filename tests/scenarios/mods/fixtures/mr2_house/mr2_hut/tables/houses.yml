@@ -1,0 +1,9 @@
+# The hut: no video, the mod's still picture (assets/icons_x2/mr2_hut_hall.png), its chime on entering and its
+# greeting (sound_base 38120: 38121 greets).
+- {number: 2121, type: House, map: 68, name: Moon Hut, picture: mr2_hut_hall, enter_sound: mr2_hut_chime,
+   sound_base: 38120}
+# The bowyer and the tavern read the house_rules rows numbered as the houses (type_index).
+- {number: 2122, type_index: 2122, type: Weapon Shop, map: 68, video: "246", name: Moon Bowyer}
+- {number: 2123, type_index: 2123, type: Tavern, map: 68, name: Moon Tavern}
+# Reuse the Grog and Grub's rules, without its first-win award.
+- {number: 2124, type_index: 1, type: Tavern, map: 68, name: Tide Tavern}

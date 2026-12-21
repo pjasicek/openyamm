@@ -6,6 +6,7 @@
 
 #include "engine/AssetFileSystem.h"
 #include "engine/AudioSystem.h"
+#include "engine/Localization.h"
 #include "game/FaceEnums.h"
 #include "game/audio/SoundIds.h"
 #include "game/tables/CharacterDollTable.h"
@@ -3947,7 +3948,8 @@ bool executeDialogActionInScenario(
 
                 if (victoryText.has_value() && !victoryText->empty())
                 {
-                    scenario.pEventRuntimeState->messages.push_back(*victoryText);
+                    scenario.pEventRuntimeState->messages.push_back(
+                        Engine::localizeKnownRecord(*victoryText, "npc_text", pRule->victoryTextId, "text"));
                 }
             }
         }

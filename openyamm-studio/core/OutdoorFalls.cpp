@@ -2,6 +2,7 @@
 
 #include "core/CoreMath.h"
 #include "core/OutdoorGrid.h"
+#include "core/OutdoorPits.h"
 #include "core/SketchRead.h"
 
 #include <algorithm>
@@ -891,6 +892,27 @@ void shapeOutdoorFallLand(
         warnings.push_back(fall.path + ": the land is cut for the waterfall " + fall.id + ": "
             + std::to_string(lowered) + " nodes lowered, " + std::to_string(dried)
             + " of the stream's made its bank, so no land stands in front of the sheet");
+
+        // The cut must not leave a pit the party cannot walk out of (the modder's report after v3.27: the party fell
+        // in at a fall's foot): from the land it lowered the party walks to land the cut did not touch, or into the
+        // pool, by the game's rules for steep ground (core/OutdoorPits).
+        OutdoorPitLand land;
+        land.side = sideNodes();
+        land.bounds = outdoorGrid().partyBounds;
+
+        for (size_t node = 0; node < ground.size(); ++node)
+        {
+            land.heights.push_back(std::isnan(waterNode[node]) ? ground[node] : waterNode[node]);
+        }
+
+        if (!cut.empty() && !outdoorRegionHasWayOut(land, cut))
+        {
+            warnings.push_back(fall.path + ": the waterfall " + fall.id + " leaves a pit at its foot: the land cut "
+                "in front of the sheet (down to " + std::to_string(static_cast<int>(std::round(fall.foot)))
+                + ") rises more than 512 a cell on every side, so a party that falls in cannot walk out. Lay the "
+                "foot in its pool (water at `foot` in front of the sheet: a lake, or the river running on), or "
+                "bring the land round the foot down to it (a slope of 512 a cell or less, a cut's `open` edge)");
+        }
     }
 }
 

@@ -540,7 +540,7 @@ private:
 
         std::string monsterText;
 
-        if (!readWorldTable(m_assetRoot, m_lowered.world, "monster_data.txt", "monster_data", monsterText))
+        if (!readWorldTable(m_assetRoot, m_lowered.world, "monster_data.txt", "monster_data", monsterText, m_mountRoot))
         {
             m_warnings.push_back("relations: " + std::to_string(relations.size()) + " entries are left out: naming "
                 "monsters needs the monster tables of an asset root (--assets)");
@@ -7176,9 +7176,10 @@ private:
         std::string monsterText;
         std::string descriptorText;
 
-        if (!readWorldTable(m_assetRoot, m_lowered.world, "monster_data.txt", "monster_data", monsterText)
+        if (!readWorldTable(m_assetRoot, m_lowered.world, "monster_data.txt", "monster_data", monsterText, m_mountRoot)
             || !readWorldTable(
-                m_assetRoot, m_lowered.world, "monster_descriptors.txt", "monster_descriptors", descriptorText))
+                m_assetRoot, m_lowered.world, "monster_descriptors.txt", "monster_descriptors",
+                descriptorText, m_mountRoot))
         {
             m_warnings.push_back("actors: " + std::to_string(actors.size()) + " entries are left out: placing "
                 "people needs the monster tables of an asset root (--assets)");
@@ -7387,8 +7388,8 @@ private:
         std::string itemText;
         std::string objectText;
 
-        if (!readWorldTable(m_assetRoot, m_lowered.world, "items.txt", "items", itemText)
-            || !readWorldTable(m_assetRoot, m_lowered.world, "object_list.txt", "object_list", objectText))
+        if (!readWorldTable(m_assetRoot, m_lowered.world, "items.txt", "items", itemText, m_mountRoot)
+            || !readWorldTable(m_assetRoot, m_lowered.world, "object_list.txt", "object_list", objectText, m_mountRoot))
         {
             m_warnings.push_back("items: " + std::to_string(items.size()) + " entries are left out: an item on the "
                 "ground needs the item tables of an asset root (--assets)");

@@ -29,6 +29,12 @@ struct GameplayJournalMapTransform
     float vSpan = 1.0f;
 };
 
+inline int journalMapZoomStep(int step, int delta, bool indoor)
+{
+    const int maximum = indoor ? int(GameplayJournalMapZoomLevels.size()) - 1 : GameplayJournalMapStandardMaxZoomStep;
+    return std::clamp(step + delta, 0, maximum);
+}
+
 inline int clampedGameplayJournalMapZoomValue(int zoomStep)
 {
     const int clampedStep = std::clamp(zoomStep, 0, static_cast<int>(GameplayJournalMapZoomLevels.size()) - 1);

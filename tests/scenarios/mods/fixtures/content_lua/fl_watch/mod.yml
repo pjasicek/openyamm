@@ -3,6 +3,7 @@ id: fl_watch
 name: The watchful eye
 version: "1.0.0"
 api: "1.0"
+lua_api: {version: "1.0", features: {observers: 2, aliases: 1, map_timers: 1, summons: 1}}
 save_schema: 1
 worlds: [mm7]
 idRanges:

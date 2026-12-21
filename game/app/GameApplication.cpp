@@ -2334,6 +2334,14 @@ Character debugCreatePlayerCharacter(
     return character;
 }
 
+// [debug] allow_changed_mods, outside a co-op session (whose players must hold the same mods).
+bool allowsChangedContentMods(const GameSettings &settings, const CoopSession *pCoopSession)
+{
+    return settings.allowChangedMods
+        && (pCoopSession == nullptr
+            || !(pCoopSession->hosting() || pCoopSession->joined() || pCoopSession->joining()));
+}
+
 constexpr size_t DebugMaxNpcFollowerCount = 4;
 constexpr uint32_t DebugMaxNpcFollowerFeePercent = 100;
 
@@ -10728,8 +10736,8 @@ void GameApplication::registerDebugConsoleCommands()
                 return commandResult(
                     false,
                     "Usage: config get|set|toggle "
-                    "immortal|unlimited_mana|invisible|start_flying|terrain_decorations|baked_sun_strength|"
-                    "baked_sky_strength|baked_sun_color|baked_sky_color [value]");
+                    "immortal|unlimited_mana|invisible|start_flying|terrain_decorations|allow_changed_mods|"
+                    "baked_sun_strength|baked_sky_strength|baked_sun_color|baked_sky_color [value]");
             }
 
             const std::string action = toLowerCopy(context.args[0]);
@@ -10780,6 +10788,11 @@ void GameApplication::registerDebugConsoleCommands()
                     return m_settings.startFlying;
                 }
 
+                if (name == "allow_changed_mods")
+                {
+                    return m_settings.allowChangedMods;
+                }
+
                 if (name == "invisible" || name == "invisibility")
                 {
                     Party *pParty = activeParty();
@@ -10808,6 +10821,10 @@ void GameApplication::registerDebugConsoleCommands()
                 else if (name == "start_flying" || name == "flying")
                 {
                     m_settings.startFlying = value;
+                }
+                else if (name == "allow_changed_mods")
+                {
+                    m_settings.allowChangedMods = value;
                 }
                 else
                 {
@@ -17045,10 +17062,18 @@ std::string GameApplication::contentModLoadProblem(const GameSaveData &saveData,
         }
 
         const ContentModSaveRecord &current = m_gameDataLoader.contentModSaveRecord();
+        // [debug] allow_changed_mods takes a mod whose files changed under its version as the one the save was made
+        // with; never in a co-op session, whose players must hold the same mods.
+        ContentModSaveRecord saved = saveData.contentMods;
 
-        if (std::string mismatch = contentModSaveMismatch(saveData.contentMods, current); !mismatch.empty())
+        if (allowsChangedContentMods(m_settings, m_pCoopSession.get()))
         {
-            playerText = contentModLoadRefusalText(checkSavedContentMods(saveData.contentMods.mods, current.mods),
+            saved.mods = savedContentModsAcceptingChangedFiles(saved.mods, current.mods);
+        }
+
+        if (std::string mismatch = contentModSaveMismatch(saved, current); !mismatch.empty())
+        {
+            playerText = contentModLoadRefusalText(checkSavedContentMods(saved.mods, current.mods),
                 [this](const std::string &id) { return contentModName(id); });
 
             if (playerText.empty())
@@ -17150,6 +17175,31 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
         m_lastLoadRefusal = playerText;
         reportQuickSaveStatus(playerText);
         return false;
+    }
+
+    // A save that [debug] allow_changed_mods let through with a mod whose files changed under its version: said in the
+    // log now and on the status line once it is loaded. Records the edit removed may be gone (dangling numbers).
+    std::string changedModsWarning;
+
+    if (allowsChangedContentMods(m_settings, m_pCoopSession.get()))
+    {
+        const std::vector<std::string> changed = savedContentModsWithChangedFiles(
+            saveData->contentMods.mods, m_gameDataLoader.contentModSaveRecord().mods);
+
+        if (!changed.empty())
+        {
+            std::string names;
+
+            for (const std::string &id : changed)
+            {
+                names += (names.empty() ? "" : ", ") + id;
+            }
+
+            std::cerr << "Load: allow_changed_mods: the files of " << names << " changed since the save was made "
+                      << "under the same version; records the edit removed may be missing\n";
+            changedModsWarning = Engine::tr("Loaded with changed files of the mod {mod}: what the edit removed may be "
+                "missing.", {{"mod", contentModName(changed.front())}});
+        }
     }
 
     // The party's map must exist: a map a named mod brought is gone while the mod is off. Refused here, before the
@@ -17314,7 +17364,14 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
             traceSaveDataStateDump("load_applied", path, *appliedSaveData, &m_gameDataLoader.getItemTable());
         );
     }
-    reportQuickSaveStatus("Quick load applied");
+    reportQuickSaveStatus(changedModsWarning.empty() ? std::string("Quick load applied") : changedModsWarning);
+
+    if (EventRuntimeState *pEventRuntimeState = m_gameplayController.eventRuntimeState();
+        pEventRuntimeState != nullptr && !changedModsWarning.empty())
+    {
+        pEventRuntimeState->statusMessages.push_back(changedModsWarning);
+    }
+
     return true;
 }
 
@@ -17964,6 +18021,7 @@ void GameApplication::openLoadGameScreen(bool returnToGameplayMenu, const std::s
     }
 
     contentMods.lastLoadRefusal = [this]() { return m_lastLoadRefusal; };
+    contentMods.allowChangedFiles = allowsChangedContentMods(m_settings, m_pCoopSession.get());
 
     if (!returnToGameplayMenu)
     {

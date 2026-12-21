@@ -8,8 +8,8 @@
 #
 #   bash examples/mods/bloodmoon_isle/pack.sh
 #
-# Needs Map Studio built (openyamm-studio/build.sh) and python3 with PyYAML, NumPy, SciPy and Pillow (the terrain
-# material tool). Environment:
+# Needs Map Studio (openyamm-studio/build.sh), openyamm_model_texture_cook and python3 with PyYAML, NumPy,
+# SciPy and Pillow. Environment:
 #   HEAVY=<cap GB>  run each oymap build, install and pack through tools/heavy.sh <cap> (our machine's memory guard,
 #                   Linux with systemd only; 8 is our cap for a map build). Unset (the default): run them directly.
 #   PACK_OUT=<dir>  the output folder instead of output/bloodmoon_isle.
@@ -39,6 +39,9 @@ heavy=()
 if [[ -n "${HEAVY:-}" ]]; then
     heavy=("$root/tools/heavy.sh" "$HEAVY")
 fi
+
+# Cook any changed art before the projects resolve the mod's private textures.
+${heavy[@]+"${heavy[@]}"} python3 "$root/tools/cook_mod.py" "$mod"
 
 # Each project's build goes to $out/builds/<project id>/, where mod pack --builds reads it.
 builds="$out/builds"

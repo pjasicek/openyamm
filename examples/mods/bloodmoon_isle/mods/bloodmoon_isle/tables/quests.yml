@@ -10,3 +10,7 @@
 - number: 140010
   text: You destroyed Abbot Corvin, the Revenant in the ossuary under the House of the Blood Moon.
   notes: "Set by scripts/revenant.lua when the party kills it (mod.yml alias revenant_destroyed)."
+- number: 140011
+  text: Win a game of Arcomage at the Red Lantern on Bloodmoon Isle, then claim the purse from the barrel outside.
+- number: 140012
+  text: You won the Red Lantern wager and collected the moon hunters' purse.

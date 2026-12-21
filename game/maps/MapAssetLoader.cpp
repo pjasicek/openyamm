@@ -5034,6 +5034,15 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
             assetInfo.outdoorMapData->fileName = map.fileName;
             assetInfo.outdoorMapData->mapPresentation = mapPresentation;
 
+            // A map no map_navigation or outdoor_travels row bounds (a content mod's, Hesper's Cinder Reach) still has
+            // an edge: the classic rule scaled to its grid, so the party never walks off the terrain. Every consumer
+            // reads the loaded map's bounds.
+            if (!assetInfo.map.outdoorBounds.enabled)
+            {
+                const int extent = OutdoorMapData::partyBoundsForSide(assetInfo.outdoorMapData->terrainSide);
+                assetInfo.map.outdoorBounds = {true, -extent, extent, -extent, extent};
+            }
+
             if (sceneText)
             {
                 OutdoorSceneYmlLoader sceneLoader = {};

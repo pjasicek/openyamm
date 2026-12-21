@@ -405,7 +405,7 @@ class Bathhouse(dungeon.Hooks):
     def scene(self, build, scene: dict) -> None:
         """MM9's water surfaces as translucent faces; the drained room's water two-sided (the party walks under it)."""
         sys.path.insert(0, str(ROOT))
-        from util.map_export import parse_blv_file
+        from tools.mm_export.map_export import parse_blv_file
         blv = parse_blv_file(build.runtime / build.project.map)["payload"]
         alias = build.source.aliases[POOL]["alias"].upper()
         flood = [f for d in scene["initial_state"]["doors"] if d["door_id"] in self.flood_doors for f in d["face_ids"]]

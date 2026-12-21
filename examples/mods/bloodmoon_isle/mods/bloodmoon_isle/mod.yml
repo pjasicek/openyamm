@@ -1,14 +1,15 @@
 format: 2
 id: bloodmoon_isle
 name: Bloodmoon Isle
-version: "1.1.1"
+version: "1.1.2"
 api: "1.0"
 save_schema: 1
 author: OpenYAMM
 description: >-
   The example content mod (docs/modding/README.md): a new MM7 island south of Evenmorn with the House of the Blood
   Moon under it, Sister Vela and her quest, the Blood Moon Ghouls and their named Revenant, Ysolde the moon hunter
-  who joins the party, two new items, a boat route, a signal brazier, an altar and a ruined arch on Evenmorn Island,
+  who joins the party, Wren the acolyte who follows it, the Red Lantern and its Arcomage wager, two shops,
+  two new items, a boat route, a signal brazier, an altar and a ruined arch on Evenmorn Island,
   and an altar on the isle that marks each adventurer once.
 worlds: [mm7]
 idRanges:
@@ -18,6 +19,10 @@ idRanges:
   npc_topics: {begin: 61001, end: 61099}
   npc_texts: {begin: 61001, end: 61099}
   houses: {begin: 2001, end: 2099}
+  awards: {begin: 42021, end: 42022}
+  autonotes: {begin: 42021, end: 42021}
+  npc_greetings: {begin: 42021, end: 42022}
+  transitions: {begin: 42021, end: 42021}
   items: {begin: 14001, end: 14099}
   transport_locations: {begin: 900, end: 909}
   # Ysolde the moon hunter: her adventurer and her portrait (source/portraits/ makes its frames).
@@ -39,10 +44,22 @@ tables:
   # The two new maps' rows (written by pack.sh from the Map Studio projects) and the isle's weather.
   - {table: map_stats, append: tables/maps.yml}
   - {table: bolster_maps, append: tables/bolster_maps.yml}
+  # The square the party walks on the isle (studio/isle/project.yml bounds; written by pack.sh): a little inside the
+  # game's default, so the party stays in the sea round the isle.
+  - {table: map_navigation, append: tables/map_navigation.yml}
   # The quest: its journal lines, the items, Sister Vela, her hut, her topics and what they do.
   - {table: quests, append: tables/quests.yml}
   - {table: items, append: tables/items.yml}
   - {table: houses, append: tables/houses.yml}
+  - {table: arcomage_taverns, append: tables/arcomage_taverns.yml}
+  - {table: spellbook_shops, append: tables/spellbook_shops.yml}
+  - {table: weapon_shop_standard, append: tables/weapon_shop_standard.yml}
+  - {table: weapon_shop_special, append: tables/weapon_shop_special.yml}
+  - {table: awards, append: tables/awards.yml}
+  - {table: autonotes, append: tables/autonotes.yml}
+  - {table: npc_greetings, append: tables/npc_greetings.yml}
+  - {table: transitions, append: tables/transitions.yml}
+  - {table: transition_map_texts, append: tables/transition_map_texts.yml}
   - {table: npcs, append: tables/npcs.yml}
   - {table: npcs, attach: tables/npc_topic_slots.yml}
   - {table: npc_texts, append: tables/npc_texts.yml}
@@ -85,11 +102,30 @@ scripts:
   # The isle's: a counted line on each landing, not on a loaded save (map_enter's cause). The isle altar's question
   # and mark are the map's own script (studio/isle/sketch.yml thing:stone_ring), which runs in the mod's environment.
   - {file: scripts/isle.lua, map: bloodmoonisle.odm}
+  # Wren's topic in Vela's Hut: he follows the party (evt.AddFollower). A topic is a global event, so its script is
+  # global (no map).
+  - scripts/wren.lua
 # The mod Lua API its scripts need (game/events/ModLuaApi.yml `features`): map_enter's cause is observers 2, the
-# altar's question and mark are questions 1 and player_bits 1, mod.qbit and mod.ref are aliases 1. A game without
-# them refuses the mod before it goes on, instead of a script failing in play.
-lua_api: {version: "1.0", features: {observers: 2, aliases: 1, questions: 1, player_bits: 1}}
+# altar's question and mark are questions 1 and player_bits 1, mod.qbit and mod.ref are aliases 1, Wren's following
+# is followers 1. The inn reads saved victories with arcomage 1.
+# A game without them refuses the mod before it goes on, instead of a script failing in play.
+lua_api:
+  version: "1.0"
+  features:
+    observers: 2
+    aliases: 1
+    questions: 1
+    player_bits: 1
+    followers: 1
+    arcomage: 1
+    npc_dialogue: 1
+    map_timers: 1
+    map_objects: 1
+    summons: 1
 # Names the scripts use instead of numbers (mod.qbit("revenant_destroyed"), mod.ref("player_bits", "moon_mark")).
 aliases:
-  qbits: {revenant_destroyed: 140010}
+  qbits: {revenant_destroyed: 140010, wager_open: 140011, wager_paid: 140012}
+  houses: {red_lantern: 2002}
+  awards: {lantern: 42021, corvin: 42022}
+  autonotes: {pier_road: 42021}
   player_bits: {moon_mark: 51520}

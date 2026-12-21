@@ -15,7 +15,7 @@ steps:
       start_map: out09.odm
   - setup_shortcut: {kind: immortal}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.1: on, content mod (Bloodmoon Isle)"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.2: on, content mod (Bloodmoon Isle)"}
   - console:
       line: mods
       expect_contains: "fc_trader: refused, it requires bloodmoon_isle 1.0.1, which enabled.yml lists after it: move

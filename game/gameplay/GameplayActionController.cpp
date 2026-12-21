@@ -1336,7 +1336,9 @@ bool castableOrderSpell(
     // A buff, on the party or on members (Bless, Preservation) or several at once (Hour of Power), waits until it is
     // gone from someone, as an upkeep order without early renewal does (OY-487). A spell the rules cast as an aura
     // keeps the party buff test: a press while it is on would switch it off.
-    if (PartySpellSystem::isUpkeepBuffSpell(spellId) && !party.rules().spells.castsAsAura(party, memberIndex, spellId))
+    if (isSpellId(castsAsSpellId(spellId), SpellId::Awaken)
+        || (PartySpellSystem::isUpkeepBuffSpell(spellId)
+            && !party.rules().spells.castsAsAura(party, memberIndex, spellId)))
     {
         if (!PartySpellSystem::upkeepNeed(party, memberIndex, spellId, config.pSpellTable, std::nullopt))
         {
