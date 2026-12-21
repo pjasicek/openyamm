@@ -4,8 +4,8 @@ usage: python portrait_frames.py <girl> <master painting> <paintings dir> <out d
 
 The master is laid on the original frame 01 by eyes, nose and mouth. STILL frames take the master's place and outline
 (only a small drift of the painting is taken back), so the head stands still in the game. TURNED frames are laid on
-their own original. No outline leaves the original's; where the painted hair is narrower it follows the hair. Frame 12
-(stone) is the new face in the original's stone.
+their own original. No outline leaves the originals' oval; where the painted hair is narrower it follows the hair.
+Frame 12 (stone) is the new face in the original's stone.
 """
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -21,6 +21,10 @@ W = portrait_paint.W
 SIZE = (708, 948)
 LOOSE = getattr(W, 'LOOSE', False)  # loose hair: gaps and missing strands at the rim are filled
 BRUISE = 1.0  # strength of the original's bruises in frame 11
+# the originals' outlines together; one alone has notches in the hair that cut into the new heads
+ROWS, COLUMNS = np.mgrid[:158, :118]
+OVAL = (1 - np.hypot((ROWS - 78.4) / 79.8, (COLUMNS - 58.6) / 58.3)) * 58.3 + 0.5
+OVAL = (OVAL.clip(0, 1) * 255).round().astype(np.uint8)
 FEATURES = (slice(125, 235), slice(45, 190))  # eyes to mouth, at a third of the size
 
 
@@ -87,18 +91,27 @@ def lifted(p):
     return p
 
 
-def lay(picture, p, frame, mode='nearest', behind=None):
+def lay(picture, p, behind=None):
     """behind: a finished frame that shows where the painting's hair is narrower than the frame."""
     pixels, shape = cut(picture)
     rgb = small(np.dstack([warp(pixels[..., c], p) for c in range(3)]))
-    alpha = small(warp(shape, p, mode).clip(0, 1) * 255)
+    alpha = small(warp(shape, p).clip(0, 1) * 255)
     if behind is not None and not LOOSE:
         alpha = behind[..., 3]
     elif behind is not None:
         share = alpha[..., None] / 255
         rgb = (rgb * share + behind[..., :3] * (1 - share)).round().astype(np.uint8)
         alpha = behind[..., 3]
-    return np.dstack([rgb, np.minimum(alpha, np.asarray(frame)[..., 3])])
+    alpha = np.minimum(alpha, OVAL)
+    # rows and columns of the painting under each pixel; past its sides and bottom a few pixels of rim do no harm
+    rows, columns = (ROWS * 6 + 3) * p[0] + p[2], (COLUMNS * 6 + 3) * p[1] + p[3]
+    alpha = np.where((np.abs(columns - SIZE[0] / 2) > SIZE[0] / 2 + 26) | (rows > SIZE[1] + 26), 0, alpha)
+    crown = np.flatnonzero(shape[4] > 0.5)  # hair that the painting's upper edge cuts off is closed with a flat arch
+    if len(crown):
+        half = np.ptp(crown) / 2 + 1
+        arch = (half > 60) * 0.35 * half * (1 - ((columns - crown[0] - half) / half) ** 2)
+        alpha = np.where(rows < 0, alpha * ((rows + arch) / 6 + 0.5).clip(0, 1), alpha).astype(np.uint8)
+    return np.dstack([rgb, alpha])
 
 
 def painting(path):
@@ -116,9 +129,9 @@ def frame(job):
     master, original = painting(master_path), portrait_paint.original(i)
     home, quality = place(master)
     if i == 1:
-        return i, quality, lay(master, lifted(home), original)
+        return i, quality, lay(master, lifted(home))
     if i == 12:  # the light and dark of the original's stone on the new face
-        face = lay(master, lifted(home), portrait_paint.original(1))
+        face = lay(master, lifted(home))
         stone = np.asarray(original).astype(float)
         move = lifted((1, 1, 0, 0)) / (1, 1, 6, 6)  # the grain goes with the face, else its mouth shows twice
         stone[..., :3] = np.dstack([warp(stone[..., c], move) for c in range(3)])
@@ -157,8 +170,8 @@ def frame(job):
         drift, quality = fit(edges(picture), edges(master), window, 1.0, 0.04, [(0, 0), (4, 0), (-4, 0)])
         p = np.array([drift[0] * home[0], drift[1] * home[1], drift[0] * home[2] + drift[2],
                       drift[1] * home[3] + drift[3]])
-        own = lay(master, lifted(home), portrait_paint.original(1))
-        result = lay(picture, lifted(p), portrait_paint.original(1), behind=own)
+        own = lay(master, lifted(home))
+        result = lay(picture, lifted(p), behind=own)
         if i in W.SKIN:  # the painting's light with a tint between its colour and her own skin
             face = result[..., :3].astype(float)
             own = own[..., :3].astype(float)
@@ -175,18 +188,18 @@ def frame(job):
             result[..., :3] = (face + (light * tint * 1.03 - face) * share).clip(0, 255)
         return i, quality, result
     if i in getattr(W, 'HOME', ()):  # painted from the master with the same shoulders: they stay in place
-        return i, quality, lay(picture, lifted(home), original)
+        return i, quality, lay(picture, lifted(home))
     if i in W.PLACED:  # already painted in place: only a small drift from its start picture
         window = (slice(20, 296), slice(20, 216))
         p, quality = fit(edges(picture), edges(painting(Path(folder) / f's{i:02}.png')), window, 1.0, 0.04, [(0, 0)])
-        return i, quality, lay(picture, p, original, 'nearest' if LOOSE else 'constant')
+        return i, quality, lay(picture, p)
     goal = edges(on_grey(original))
     inside = small(np.asarray(original.resize(SIZE, Image.LANCZOS))[..., 3])
     inside = np.asarray(Image.fromarray(inside).resize((236, 316))) > 200
     window = ndimage.binary_erosion(inside, iterations=22)
     shifts = [(dy, dx) for dy in (-14, 0, 14) for dx in (-12, 0, 12)]
     p, quality = fit(edges(picture), goal, window, 1.0, 0.15, shifts)
-    return i, quality, lay(picture, lifted(p), original)
+    return i, quality, lay(picture, lifted(p))
 
 
 def main():

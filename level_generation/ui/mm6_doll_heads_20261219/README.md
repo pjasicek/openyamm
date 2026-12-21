@@ -255,6 +255,7 @@ girlb's neck had a dent and a dark crease under the hair on the left: `girlb/nec
 3. `python portrait_frames.py <girl> <master> <paintings> <out dir>` cuts them to the oval of the originals; straight
    frames share the master's place and outline, so nothing jumps. It also computes 08 (part of the poison tint), 11 (04
    plus the original's bruises), 12 (stone) and 36 (another frame moved down).
+   The oval is all the originals' outlines together: a single one has notches that cut into the new hair (girla 38).
    Settings in `expressions.py` for girlc: NECK makes the head a little smaller and lifts it, so that her long neck and
    the choker fit into the oval (moving the choker up made the neck too short for the user); LOOSE fills the gaps of
    loose hair at the rim; HOME frames keep the master's shoulders.
