@@ -6,6 +6,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -185,12 +186,24 @@ float outdoorDrawnTerrainHeight(
 std::vector<float> outdoorTerrainVertexFaceUp(const std::vector<float> &heights, int side, float spacing);
 bx::Vec3 sampleOutdoorRenderedTerrainNormal(const OutdoorMapData &outdoorMapData, float x, float y);
 float sampleOutdoorTerrainNormalZ(const OutdoorMapData &outdoorMapData, float x, float y);
+// Whether the terrain triangle under the point is too steep to walk up (a height range over 512, as in the original).
 bool outdoorTerrainSlopeTooHigh(const OutdoorMapData &outdoorMapData, float x, float y);
+bool outdoorTerrainTriangleTooSteep(float heightA, float heightB, float heightC);
 uint8_t sampleOutdoorTerrainTileAttributes(const OutdoorMapData &outdoorMapData, float x, float y);
+// The tileset of the terrain tile at the point; empty when the map's tile table was not read.
+std::optional<uint8_t> sampleOutdoorTerrainTileset(const OutdoorMapData &outdoorMapData, float x, float y);
 bool isOutdoorTerrainWater(const OutdoorMapData &outdoorMapData, float x, float y);
 bool isOutdoorTerrainBurning(const OutdoorMapData &outdoorMapData, float x, float y);
 // Whether a terrain cell lies in the map's void (terrain.void); false on maps without one.
 bool isOutdoorVoidCell(const OutdoorMapData &outdoorMapData, int cellX, int cellY);
+// The terrain cells ((terrainSide - 1) squared, row by row) a walker can reach from the point's cell over land: 1 for
+// each cell joined to it by cells with no water, void or slope too steep to walk up. pLandMask (0: water), when given,
+// adds the map's own water cells. Models, so bridges and walls too, are not looked at. Empty without terrain.
+std::vector<uint8_t> outdoorWalkableCellsFrom(
+    const OutdoorMapData &outdoorMapData,
+    const std::vector<uint8_t> *pLandMask,
+    float x,
+    float y);
 bool buildOutdoorFaceGeometry(
     const OutdoorBModel &bModel,
     size_t bModelIndex,

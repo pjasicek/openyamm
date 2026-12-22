@@ -526,6 +526,13 @@ std::array<float, 3> partyStandOffPoint(const std::array<float, 3> &partyEyes, c
     return {partyEyes[0] + delta[0] * reach, partyEyes[1] + delta[1] * reach, partyEyes[2] + delta[2] * reach};
 }
 
+// The middle of an actor above its feet: half its height, or where the party aims at its 3D model when that is lower
+// (a Skeletal Dragon is 450 high in the monster table and its model about 250; OY-556).
+float actorMiddleHeight(const GameplayRuntimeActorState &state)
+{
+    return std::min(static_cast<float>(state.height) * 0.5f, state.targetHeight);
+}
+
 // The middle of an actor's drawn body (with its ground lift), where effects on it play.
 std::optional<std::array<float, 3>> actorCenterPosition(
     GameSession &session, const WorldFxSystem &fx, size_t actorIndex)
@@ -541,7 +548,7 @@ std::optional<std::array<float, 3>> actorCenterPosition(
         actorState.preciseX,
         actorState.preciseY,
         actorState.preciseZ + fx.groundLift(actorIndex, actorState.preciseX, actorState.preciseY, actorState.preciseZ)
-            + static_cast<float>(actorState.height) * 0.5f
+            + actorMiddleHeight(actorState)
     };
 }
 
@@ -2276,7 +2283,7 @@ void WorldFxSystem::syncActorModelRange(const IGameplayWorldRuntime &world, floa
             explosion.recipe = FxRecipes::ProjectileRecipe::Fireball;
             explosion.x = state.preciseX;
             explosion.y = state.preciseY;
-            explosion.z = state.preciseZ + binding.zOffset + float(state.height) * 0.5f;
+            explosion.z = state.preciseZ + binding.zOffset + actorMiddleHeight(state);
             FxRecipes::spawnImpactParticles(m_particleSystem, explosion);
         }
         if (binding.burn)

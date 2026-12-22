@@ -40,6 +40,7 @@
 #include "game/outdoor/OutdoorMapData.h"
 #include "game/outdoor/OutdoorMovementController.h"
 #include "game/outdoor/OutdoorWeatherProfile.h"
+#include "game/outdoor/OutdoorWideSearches.h"
 #include "game/party/Party.h"
 #include "game/rules/CorpseLoot.h"
 #include "game/tables/SpellTable.h"
@@ -1222,6 +1223,7 @@ public:
     bool partyIsActivelyFlyingForHud() const override;
     bool partyIsWalkingOnWaterForHud() const override;
     bool partyNeedsTurnBasedPhysicsUpdate() const override;
+    bool partyNeedsTurnBasedFlightUpdate(bool flightKeyHeld) const override;
     bool partyDashActive() const override;
     void syncSpellMovementStatesFromPartyBuffs() override;
     void requestPartyJump(float verticalVelocity = 0.0f, float lift = 1.0f) override;
@@ -1399,6 +1401,7 @@ public:
     void showActorSpellBuff(size_t actorIndex, uint32_t spellId) override;
     void showActorTalentLook(size_t actorIndex, const std::string &talentId) override;
     bool removePetBody(uint32_t actorId, bool fade = true) override;
+    bool removeSummonedMonster(size_t actorIndex, bool onlyUnseen) override;
     bool movePetBody(uint32_t actorId, float x, float y, float z) override;
     std::vector<ReplicaWorldLook> takeReplicaWorldLooks() override;
     void playReplicaWorldLook(const ReplicaWorldLook &look) override;
@@ -1657,9 +1660,12 @@ private:
     // Whether a monster's body (its collision radius and height) can stand at (x, y) on the floor under z: no
     // decoration's collision model holds it, no wall cuts it and no decoration's cylinder overlaps it.
     bool outdoorBodySpotFree(float x, float y, float z, float radius, float height) const;
-    // The place round a spawn of its ordinal-th monster (calculateEncounterSpawnPosition), or when its body would stand
-    // in a solid there, the first free of its later ring places (ordinal + count, + 2 count, ...); the first place
-    // when none of them is free.
+    // The models round the middle of a body with its feet at (x, y, z): those a line straight up from it leaves through
+    // an odd number of faces (a house without its floor holds a body too).
+    std::vector<size_t> outdoorModelsHolding(float x, float y, float z, float height) const;
+    // Whether a walker's body at (x, y, z) stands on nothing: its floor is over 512 below and no floor face, a tower's
+    // parapet say, is under any part of its circle.
+    bool outdoorBodyHangs(float x, float y, float z, float radius, float height) const;
     // An allied actor of the row beside the point (a summon, a pet's body); its index.
     std::optional<size_t> spawnFriendlyActor(int16_t monsterId, float x, float y, float z, uint32_t ordinal,
         uint32_t count, float durationSeconds, int32_t summonerMemberIndex);
@@ -1675,6 +1681,10 @@ private:
     // Each frame: a pet's death (its fade and sound) and its ward shown while it holds (SummonerPetLooks::Tracker).
     void showPetLooks(float deltaSeconds);
     static void applyPetBodyNumbers(MapActorState &actor, const PetBodyNumbers &numbers);
+    // The place round a spawn of its ordinal-th monster (calculateEncounterSpawnPosition), or when its body would stand
+    // in a solid there, in a model that does not hold the spawn point itself (a house beside it), or over a drop the
+    // point has not (a tower's edge), the first good one of its later ring places (ordinal + count, + 2 count, ...);
+    // the first place when none of them is good.
     bx::Vec3 freeEncounterSpawnPosition(float x, float y, float z, uint16_t spawnRadius,
         const MonsterTable::MonsterStatsEntry &stats, const MonsterEntry *pMonsterEntry, uint32_t ordinal,
         uint32_t count) const;
@@ -1767,6 +1777,9 @@ private:
     // The body launch point: max(24, 0.7 x height) above the feet, the height capped by the drawn model's top while
     // models are on (actorLaunchHeight).
     std::array<float, 3> mapActorBodyLaunchPoint(const MapActorState &actor) const;
+    // factor of the actor's height above its feet, or of its drawn model's top when that is lower, so an effect on a
+    // model shorter than its table height plays on the body and not in the air above it (OY-556).
+    float mapActorDrawnHeightShare(const MapActorState &actor, float factor) const;
     bool castSpellFromMapActor(
         const MapActorState &actor,
         const MonsterTable::MonsterStatsEntry &stats,
@@ -2145,6 +2158,7 @@ private:
     bool m_logOutdoorPathfinding = false;
     std::shared_ptr<const PathMap> m_outdoorPathMapSnapshot;
     std::shared_ptr<const PathMap> m_outdoorLandPathMapSnapshot;
+    OutdoorWideSearches m_outdoorWideSearches;
     ActorPathRuntime m_actorPathRuntime;
     double m_actorPathRuntimeSeconds = 0.0;
     // Actor detection rays (actor to party, actor to actor) are reused for 0.125-0.23 s while both ends stay within
@@ -2168,6 +2182,8 @@ private:
     std::vector<uint16_t> m_pendingDestructibleEvents;
     std::unordered_map<int16_t, MonsterVisualState> m_monsterVisualsById;
     float m_actorUpdateAccumulatorSeconds = 0.0f;
+    // The time a turn-based pause owes the falling bodies' fixed physics steps (updateTurnBasedPausedActorAnimations).
+    float m_turnBasedFallAccumulatorSeconds = 0.0f;
     float m_mm9FoundPlayerAccumulatorSeconds = 0.0f;
     float m_actorAiTraceAccumulatorSeconds = 0.0f;
     float m_projectileUpdateAccumulatorSeconds = 0.0f;

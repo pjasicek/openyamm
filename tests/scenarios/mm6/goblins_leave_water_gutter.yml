@@ -1,0 +1,22 @@
+id: mm6.goblins_leave_water_gutter
+title: "Snergle's Iron Mines: monsters in the water gutter climb its riser and slope to the party"
+world: mm6
+mode: faithful
+tags: [mm6, monsters, pathing]
+# OY-878. The gutter (x -3840..-2560, y 1632..1792) is 64 deep; its side is a 32 high riser with a 45 degree slope on
+# it. Monsters that slid in never came out.
+steps:
+  - new_game_flow: {start_map: 6d09.blv, ruleset: standard, party: {gold: 1000, food: 20, members: [{name: Ann, class: Knight, level: 300, skills: [], equipment: {}}]}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: 6d09.blv, x: -3200, y: 1200, z: 0, yaw_degrees: 90}
+  - spawn_actor: {monster_id: 271, count: 1, x: -3400, y: 1712, z: -64}
+  - damage_actor: {actor_index: last, amount: 1}
+  - spawn_actor: {monster_id: 271, count: 1, x: -3000, y: 1712, z: -64}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 15}
+  # On the floor (0) and nearer than the gutter's side (y 1632, 432 away): a blow reaches about 360 between the middles.
+  - assert: {actor_visible: {actor_index: last, report_state: true, near: {x: -3200, y: 1200, max_distance: 400, min_z: -8}}}
+  - assert: {actor_visible: {actor_index: last-1, report_state: true, near: {x: -3200, y: 1200, max_distance: 400, min_z: -8}}}

@@ -1,0 +1,26 @@
+id: mm7.titan_finds_way_round
+title: "Titans' Stronghold: a Titan behind a wall takes the long way round instead of standing in the corner"
+world: mm7
+mode: faithful
+tags: [mm7, monsters, pathing]
+# OY-878. The party stands beyond the hall's wall; the way there leads back through the hall's far door and needs about
+# 10000 planner grid points. Searches used to stop at 8000 each time: the Titan stood in the corner at (-804, -3588).
+# A Titan's own attack is a missile: it stops at the hall's corner (-8064, -5120), the first place with a clear shot
+# along the party's passage (range 5120), and fights from there. The Minotaur Lord has only its axe and must arrive.
+# The map's own monsters are slain first, so each one spawned walks alone.
+steps:
+  - new_game_flow: {start_map: 7d09.blv, ruleset: standard, party: {gold: 1000, food: 20, members: [{name: Ann, class: Knight, level: 300, skills: [], equipment: {}}]}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: 7d09.blv, x: -3188, y: -5436, z: 0, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 411, count: 1, x: 1000, y: -3000, z: 192}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 75}
+  - assert: {actor_visible: {actor_index: last, report_state: true, near: {x: -8120, y: -5200, max_distance: 300}}}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - spawn_actor: {monster_id: 303, count: 1, x: 1000, y: -3000, z: 192}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 75}
+  - assert: {actor_visible: {actor_index: last, report_state: true, near: {x: -3188, y: -5436, max_distance: 600}}}

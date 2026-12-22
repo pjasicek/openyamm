@@ -21,6 +21,10 @@ constexpr float MaximumRise = 50.0f;
 constexpr float MaximumDrop = 160.0f;
 constexpr float MaximumStepUpFromCurrentFootZ = MaximumRise;
 constexpr float MaximumUphillSlopeNormalZ = 0.70767211914f;
+// A monster climbs what counts as a walkable floor, from normal Z 45000/65536 up as in MM8 (IndoorGeometryUtils'
+// WalkableSlopeNormalZ): routes are planned over those floors, and MM6-MM8 build most of their ramps at exactly 45
+// degrees (0.70711), which the limit above refused (OY-878).
+constexpr float ActorUphillSlopeNormalZ = 0.68664550781f;
 constexpr float SlideFactor = 0.89263916f;
 constexpr float SteepFloorSlideHorizontalSpeed = 10.0f;
 constexpr float SteepFloorSlideDownSpeed = 20.0f;
@@ -99,13 +103,14 @@ bool indoorFloorTooSteepForUphillStep(
     const IndoorMapData &indoorMapData,
     const MapDeltaData *pMapDeltaData,
     const IndoorFloorSample &floor,
-    float currentFootZ
+    float currentFootZ,
+    float uphillSlopeNormalZ
 )
 {
     if (!floor.hasFloor
         || floor.faceIndex >= indoorMapData.faces.size()
         || floor.normalZ <= 0.0f
-        || floor.normalZ >= MaximumUphillSlopeNormalZ)
+        || floor.normalZ >= uphillSlopeNormalZ)
     {
         return false;
     }
@@ -134,9 +139,12 @@ bool indoorFloorTooSteepForUphillStep(
     return true;
 }
 
-bool indoorFaceIsSteepFloorCollisionSurface(const IndoorFaceGeometryData &geometry)
+// The limit matters only where a floor (IndoorFaceKind::Floor) and a steep one are told apart; callers that ask about
+// walls, or treat both alike, leave the default.
+bool indoorFaceIsSteepFloorCollisionSurface(
+    const IndoorFaceGeometryData &geometry, float uphillSlopeNormalZ = MaximumUphillSlopeNormalZ)
 {
-    if (geometry.normal.z < IndoorMinimumSteepFloorNormalZ || geometry.normal.z >= MaximumUphillSlopeNormalZ)
+    if (geometry.normal.z < IndoorMinimumSteepFloorNormalZ || geometry.normal.z >= uphillSlopeNormalZ)
     {
         return false;
     }
@@ -162,7 +170,7 @@ bool indoorFaceBlocksAsWallOverlap(const IndoorFaceGeometryData &geometry, float
     return !indoorFaceIsSteepFloorCollisionSurface(geometry);
 }
 
-bool indoorFaceBlocksPathRecovery(const IndoorFaceGeometryData &geometry, float footZ)
+bool indoorFaceBlocksPathRecovery(const IndoorFaceGeometryData &geometry, float footZ, float uphillSlopeNormalZ)
 {
     if (indoorFaceBlocksAsWallOverlap(geometry, footZ))
     {
@@ -172,7 +180,7 @@ bool indoorFaceBlocksPathRecovery(const IndoorFaceGeometryData &geometry, float 
     if (geometry.isPortal
         || hasFaceAttribute(geometry.attributes, FaceAttribute::Untouchable)
         || geometry.maxZ <= footZ + MaximumRise
-        || !indoorFaceIsSteepFloorCollisionSurface(geometry))
+        || !indoorFaceIsSteepFloorCollisionSurface(geometry, uphillSlopeNormalZ))
     {
         return false;
     }
@@ -245,10 +253,11 @@ bool indoorBodyStartsInsideSteepFloorSweepRadius(
     const IndoorBodyDimensions &body,
     float x,
     float y,
-    float footZ
+    float footZ,
+    float uphillSlopeNormalZ
 )
 {
-    if (!indoorFaceIsSteepFloorCollisionSurface(geometry) || geometry.vertices.empty())
+    if (!indoorFaceIsSteepFloorCollisionSurface(geometry, uphillSlopeNormalZ) || geometry.vertices.empty())
     {
         return false;
     }
@@ -290,10 +299,11 @@ bool indoorBodyStartsInsideSteepFloorSweepRadius(
 bx::Vec3 applySteepFloorCollisionResponse(
     const bx::Vec3 &step,
     const IndoorFaceGeometryData *pGeometry,
-    float deltaSeconds
+    float deltaSeconds,
+    float uphillSlopeNormalZ
 )
 {
-    if (pGeometry == nullptr || !indoorFaceIsSteepFloorCollisionSurface(*pGeometry))
+    if (pGeometry == nullptr || !indoorFaceIsSteepFloorCollisionSurface(*pGeometry, uphillSlopeNormalZ))
     {
         return step;
     }
@@ -2276,14 +2286,19 @@ IndoorMoveState IndoorMovementController::resolveFlyingActorMove(
     }
 
     // How far a flyer's back passes the lowest ceiling over its feet in the sectors its body may be in (a cave's roof
-    // slopes down to its walls, and at a room's edge the floor and the roof can belong to different rooms).
+    // slopes down to its walls, and at a room's edge the floor and the roof can belong to different rooms). A body
+    // lower than two radii is swept as a ball at foot + radius, so it needs the ball's height, as in MM8 (its upper
+    // sphere never lies under the lower one): held at its own height, a Dragonfly (30 high, radius 60) had the ball's
+    // centre over a flat ceiling, where the walls end, and slid into the wall (OY-681).
+    const float ceilingBodyHeight = indoorFlyerClearanceHeight(body);
     struct CeilingOverlap
     {
         float depth = 0.0f;
         size_t faceIndex = static_cast<size_t>(-1);
     };
     const auto ceilingOverlap =
-        [this, &body](float x, float y, float footZ, const std::array<int16_t, 5> &sectorIds) -> CeilingOverlap
+        [this, ceilingBodyHeight](
+            float x, float y, float footZ, const std::array<int16_t, 5> &sectorIds) -> CeilingOverlap
     {
         const RuntimeGeometryCache &runtimeCache = runtimeGeometryCache();
         CeilingOverlap overlap = {};
@@ -2308,9 +2323,9 @@ IndoorMoveState IndoorMovementController::resolveFlyingActorMove(
                 &runtimeCache.nonBlockingMechanismFaceMask,
                 &m_runtimeGeometryCache.geometryCache);
 
-            if (ceiling.hasCeiling && footZ + body.height - ceiling.height > overlap.depth)
+            if (ceiling.hasCeiling && footZ + ceilingBodyHeight - ceiling.height > overlap.depth)
             {
-                overlap = {footZ + body.height - ceiling.height, ceiling.faceIndex};
+                overlap = {footZ + ceilingBodyHeight - ceiling.height, ceiling.faceIndex};
             }
         }
 
@@ -2498,16 +2513,22 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
     const MapDeltaData *pMapDeltaData =
         m_pMapDeltaData != nullptr && m_pMapDeltaData->has_value() ? &m_pMapDeltaData->value() : nullptr;
     const bool steepSlopesClimbable = m_slopeRule == IndoorSlopeRule::Party;
+    // An open-air map whose scene blocks steep slopes has its cliffs drawn at the higher limit, for the party and the
+    // monsters alike.
+    const float uphillSlopeNormalZ = steepSlopesClimbable || m_pIndoorMapData->partySteepSlopesBlock
+        ? MaximumUphillSlopeNormalZ : ActorUphillSlopeNormalZ;
     const auto floorTooSteepForUphillStep =
         [&](const IndoorFloorSample &floor, float currentFootZ) -> bool
     {
         return !steepSlopesClimbable
-            && indoorFloorTooSteepForUphillStep(*m_pIndoorMapData, pMapDeltaData, floor, currentFootZ);
+            && indoorFloorTooSteepForUphillStep(
+                *m_pIndoorMapData, pMapDeltaData, floor, currentFootZ, uphillSlopeNormalZ);
     };
     const auto steepFloorCollisionResponse =
         [&](const bx::Vec3 &step, const IndoorFaceGeometryData *pGeometry) -> bx::Vec3
     {
-        return steepSlopesClimbable ? step : applySteepFloorCollisionResponse(step, pGeometry, deltaSeconds);
+        return steepSlopesClimbable
+            ? step : applySteepFloorCollisionResponse(step, pGeometry, deltaSeconds, uphillSlopeNormalZ);
     };
 
     const SweptCollisionRequest sweptRequest = buildSweptCollisionRequest(
@@ -2572,6 +2593,41 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
     // movement is resolved at the centre, which is still short of the tread; the body ends the step standing on it.
     size_t liftedTreadFaceIndex = static_cast<size_t>(-1);
     float liftedTreadFootZ = 0.0f;
+    // The height of the ground at a point ahead when it can be walked to from here: followed in parts whose rise stays
+    // within a step up the steepest walkable slope (tan 1.06).
+    const auto walkedGroundHeight = [&](const bx::Vec3 &from, float toX, float toY) -> std::optional<float>
+    {
+        constexpr float SteepestWalkableRise = 1.06f;
+        const float distance = movementDistance(toX - from.x, toY - from.y, 0.0f);
+        const int partCount =
+            std::max(1, static_cast<int>(std::ceil(distance * SteepestWalkableRise / MaximumRise)));
+        float groundZ = from.z;
+
+        for (int part = 1; part <= partCount; ++part)
+        {
+            const float fraction = static_cast<float>(part) / static_cast<float>(partCount);
+            const IndoorFloorSample ground = sampleSupportedFloor(
+                vertices,
+                geometryCache,
+                from.x + (toX - from.x) * fraction,
+                from.y + (toY - from.y) * fraction,
+                groundZ,
+                MaximumRise,
+                IndoorActorMaxDropHeight,
+                body,
+                preferredSectorId,
+                &supportFaceMask);
+
+            if (!ground.hasFloor || !ground.isWalkable || ground.normalZ < uphillSlopeNormalZ)
+            {
+                return std::nullopt;
+            }
+
+            groundZ = ground.height;
+        }
+
+        return groundZ;
+    };
     const auto finalizeFallState = [&](IndoorMoveState result) -> IndoorMoveState
     {
         if (!result.grounded
@@ -2846,7 +2902,18 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
                 preferredSectorId,
                 &supportFaceMask);
 
-            if (guardGroundActorAgainstLedgeDrop && floorDropsBelowActorLedgeGuard(leadingFootprintFloor))
+            // Up 45 degrees the ground a radius over 50 ahead is out of the sample's reach: the missing floor passed
+            // for a drop and held every such body at the ramp's foot (OY-878).
+            const auto groundRisesAhead = [&]() -> bool
+            {
+                const std::optional<float> groundZ =
+                    walkedGroundHeight({candidateX, candidateY, positionFootZ}, probeX, probeY);
+                return groundZ.has_value() && *groundZ > positionFootZ;
+            };
+
+            if (guardGroundActorAgainstLedgeDrop
+                && floorDropsBelowActorLedgeGuard(leadingFootprintFloor)
+                && !groundRisesAhead())
             {
                 recordInvalidPosition(
                     IndoorMoveInvalidPositionReason::LeadingActorLedgeDrop,
@@ -3001,7 +3068,7 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
                 && state.grounded
                 && floor.faceIndex != state.supportFaceIndex
                 && pSteepFloorGeometry != nullptr
-                && indoorFaceBlocksPathRecovery(*pSteepFloorGeometry, state.footZ))
+                && indoorFaceBlocksPathRecovery(*pSteepFloorGeometry, state.footZ, uphillSlopeNormalZ))
             {
                 pWallCollision->hit = true;
                 pWallCollision->normal = pSteepFloorGeometry->normal;
@@ -3277,7 +3344,7 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
             if (pGeometry == nullptr
                 || !(indoorFaceBlocksAsWallOverlap(*pGeometry, moveState.footZ)
                     || (sweptRequest.allowBlockedWallRecovery
-                        && indoorFaceBlocksPathRecovery(*pGeometry, moveState.footZ)))
+                        && indoorFaceBlocksPathRecovery(*pGeometry, moveState.footZ, uphillSlopeNormalZ)))
                 || (moveState.grounded
                     && pGeometry->faceIndex == moveState.supportFaceIndex
                     && indoorFaceIsSteepFloorCollisionSurface(*pGeometry))
@@ -3367,7 +3434,7 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
 
             if (pFace->kind == IndoorFaceKind::Floor
                 && pFace->isWalkable
-                && pFace->normal.z >= MaximumUphillSlopeNormalZ)
+                && pFace->normal.z >= uphillSlopeNormalZ)
             {
                 continue;
             }
@@ -3945,13 +4012,13 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
     }
 
     const auto lockVerticalStep =
-        [lockVerticalPosition](
+        [lockVerticalPosition, uphillSlopeNormalZ](
             const bx::Vec3 &step,
             const IndoorFaceGeometryData *pGeometry = nullptr) -> bx::Vec3
     {
         if (!lockVerticalPosition
             || step.z <= 0.0f
-            || (pGeometry != nullptr && !indoorFaceIsSteepFloorCollisionSurface(*pGeometry)))
+            || (pGeometry != nullptr && !indoorFaceIsSteepFloorCollisionSurface(*pGeometry, uphillSlopeNormalZ)))
         {
             return step;
         }
@@ -3971,6 +4038,9 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
         {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}
     }};
     size_t contactCount = 0;
+    // Faces met ahead that the feet walk onto (groundWalkedOnto below): no obstacle to the body.
+    std::array<size_t, MaxSweptIterations> walkedGroundFaces = {};
+    size_t walkedGroundFaceCount = 0;
 
     // The nearest face a move of the body from moveState meets, of those the swept response answers.
     const auto sweepResponseFaces =
@@ -4013,7 +4083,15 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
                 continue;
             }
 
-            if (indoorBodyStartsInsideSteepFloorSweepRadius(*pFace, body, moveState.x, moveState.y, moveState.footZ))
+            if (indoorBodyStartsInsideSteepFloorSweepRadius(
+                    *pFace, body, moveState.x, moveState.y, moveState.footZ, uphillSlopeNormalZ))
+            {
+                continue;
+            }
+
+            const auto walkedEnd = walkedGroundFaces.begin() + walkedGroundFaceCount;
+
+            if (std::find(walkedGroundFaces.begin(), walkedEnd, pFace->faceIndex) != walkedEnd)
             {
                 continue;
             }
@@ -4107,7 +4185,7 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
         bx::Vec3 slideDirection = normalizeVec(projectIndoorVelocityAlongPlane(step, hit.normal, 1.0f));
         if (!steepSlopesClimbable
             && pHitGeometry != nullptr
-            && indoorFaceIsSteepFloorCollisionSurface(*pHitGeometry)
+            && indoorFaceIsSteepFloorCollisionSurface(*pHitGeometry, uphillSlopeNormalZ)
             && slideDirection.z > 0.0f)
         {
             const bx::Vec3 horizontalSlideDirection = normalizeVec({slideDirection.x, slideDirection.y, 0.0f});
@@ -4121,6 +4199,51 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
         return lockVerticalStep(
             steepFloorCollisionResponse(responseStep, pHitGeometry),
             pHitGeometry);
+    };
+
+    // A monster on a slope has its body's round bottom in the ground ahead: the floor at a 45 degree ramp's top edge,
+    // or the other slope of a crease, met it as a wall and held it below the top for good (OY-878). Where the feet walk
+    // to the contact it is no obstacle; the floor under them sets the height. A tread within a step of the feet, met at
+    // its edge, is left to the step-up unless the slope itself leads up to it.
+    const auto groundWalkedOnto =
+        [&](const IndoorMoveState &moveState, const SweptCollisionHit &hit, const IndoorFaceGeometryData *pHitGeometry)
+        -> bool
+    {
+        if (hit.type != SweptCollisionHitType::Floor
+            || steepSlopesClimbable
+            || flying
+            || lockVerticalPosition
+            || !moveState.grounded
+            || moveState.supportFaceIndex == static_cast<size_t>(-1)
+            || walkedGroundFaceCount >= walkedGroundFaces.size()
+            || pHitGeometry == nullptr
+            || !pHitGeometry->isWalkable
+            || pHitGeometry->normal.z < uphillSlopeNormalZ)
+        {
+            return false;
+        }
+
+        const IndoorFaceGeometryData *pSupport =
+            geometryCache.geometryForFace(*m_pIndoorMapData, vertices, moveState.supportFaceIndex);
+        const float contactZ = calculateIndoorFaceHeight(*pHitGeometry, hit.point.x, hit.point.y);
+
+        if (pSupport == nullptr
+            || !pSupport->isWalkable
+            || pSupport->normal.z >= FlatTreadNormalZ)
+        {
+            return false;
+        }
+
+        if (hit.boundaryHit
+            && contactZ < moveState.footZ + MaximumStepUpFromCurrentFootZ
+            && std::fabs(calculateIndoorFaceHeight(*pSupport, hit.point.x, hit.point.y) - contactZ) > GroundSnapSlack)
+        {
+            return false;
+        }
+
+        const std::optional<float> groundZ =
+            walkedGroundHeight({moveState.x, moveState.y, moveState.footZ}, hit.point.x, hit.point.y);
+        return groundZ.has_value() && std::fabs(*groundZ - contactZ) <= GroundSnapSlack;
     };
 
     if (movementDistance(remainingStep.x, remainingStep.y, remainingStep.z) <= 0.0001f)
@@ -4308,6 +4431,12 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
             break;
         }
 
+        if (groundWalkedOnto(iterativeState, *nearestHit, pNearestHitGeometry))
+        {
+            walkedGroundFaces[walkedGroundFaceCount++] = nearestHit->faceIndex;
+            continue;
+        }
+
         sweptFaceHit =
             sweptFaceHit
             || nearestHit->type == SweptCollisionHitType::Face
@@ -4364,7 +4493,7 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
                 sweptRequest.allowBlockedWallRecovery
                 && nearestHit->type == SweptCollisionHitType::Face
                 && pNearestHitGeometry != nullptr
-                && indoorFaceBlocksPathRecovery(*pNearestHitGeometry, iterativeState.footZ);
+                && indoorFaceBlocksPathRecovery(*pNearestHitGeometry, iterativeState.footZ, uphillSlopeNormalZ);
 
             if (canRecoverFromUnresolvedFaceHit)
             {
@@ -4474,7 +4603,7 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
                 && stepX * pNearestHitGeometry->normal.x + stepY * pNearestHitGeometry->normal.y < 0.0f;
             const float minimumStepDelta = climbsSlope ? SlopeFootStepSlack : GroundSnapSlack;
 
-            if (pNearestHitGeometry->normal.z >= MaximumUphillSlopeNormalZ
+            if (pNearestHitGeometry->normal.z >= uphillSlopeNormalZ
                 && stepDelta >= minimumStepDelta
                 && stepDelta < MaximumStepUpFromCurrentFootZ
                 && liftsOntoTread())
@@ -4489,6 +4618,60 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
                 advancedState.eyeSectorId = advancedState.sectorId;
                 iterativeVerticalVelocity = 0.0f;
                 nearestHit->normal = pNearestHitGeometry->normal;
+            }
+        }
+
+        // A monster falling onto a slope it can walk rests on its body's round bottom, with its feet radius / normal.z
+        // - radius over the ground under them: more than the landing's snap on any steep slope, so it never landed and
+        // slid along in the air (OY-878). It lands where the slope carries it.
+        if (nearestHit->type == SweptCollisionHitType::Floor
+            && !steepSlopesClimbable
+            && !flying
+            && !lockVerticalPosition
+            && !sweptRequest.jumpRequested
+            && !advancedState.grounded
+            && iterativeVerticalVelocity <= 0.0f
+            && pNearestHitGeometry != nullptr
+            && pNearestHitGeometry->isWalkable
+            && pNearestHitGeometry->normal.z >= uphillSlopeNormalZ
+            && pNearestHitGeometry->normal.z < FlatTreadNormalZ)
+        {
+            const float restingGap = body.radius / pNearestHitGeometry->normal.z - body.radius;
+            const IndoorFloorSample ground = sampleSupportedFloor(
+                vertices,
+                geometryCache,
+                advancedState.x,
+                advancedState.y,
+                advancedState.footZ,
+                0.0f,
+                restingGap + GroundSnapSlack,
+                body,
+                preferredSectorId,
+                &supportFaceMask);
+            IndoorMoveState landedState = {};
+
+            if (ground.hasFloor
+                && ground.isWalkable
+                && ground.normalZ >= uphillSlopeNormalZ
+                && tryResolvePosition(
+                    advancedState.x,
+                    advancedState.y,
+                    advancedState.x,
+                    advancedState.y,
+                    ground.height,
+                    0.0f,
+                    landedState,
+                    true,
+                    nullptr,
+                    nullptr)
+                && landedState.grounded)
+            {
+                if (pDebugInfo != nullptr)
+                {
+                    pDebugInfo->collisionResponseSucceeded = true;
+                }
+
+                return finalizeFallState(landedState);
             }
         }
 
@@ -4582,7 +4765,7 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
             sweptRequest.allowBlockedWallRecovery
             && nearestHit->type == SweptCollisionHitType::Face
             && pNearestHitGeometry != nullptr
-            && indoorFaceBlocksPathRecovery(*pNearestHitGeometry, advancedState.footZ)
+            && indoorFaceBlocksPathRecovery(*pNearestHitGeometry, advancedState.footZ, uphillSlopeNormalZ)
             && movementDistance(remainingStep.x, remainingStep.y, remainingStep.z)
                 <= BlockedWallMinimumUsefulResponseDistance;
 

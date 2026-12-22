@@ -34,7 +34,7 @@ steps:
   - console: {line: coop rest, expect_contains: "no rest is asked"}
   - console: {line: "coop check 0 hurt = 0"}
   - console: {line: "coop check 1 hurt = 0"}
-  - console: {line: "coop check 1 food = 5"}
+  - console: {line: "coop check 1 food = 6"}
   - assert: {party_health: {full: true}}
     game: guest
   - console: {line: coop net, expect_contains: "joined as player 1"}

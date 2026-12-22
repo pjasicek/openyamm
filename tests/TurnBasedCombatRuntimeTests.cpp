@@ -348,6 +348,56 @@ TEST_CASE("turn based runtime lets classic turn keys turn freely in every stage"
     CHECK_EQ(runtime.movementActionPoints(), 98);
 }
 
+TEST_CASE("turn based runtime leaves Fly Up and Fly Down free in the movement stage only (OY-654)")
+{
+    using OpenYAMM::Game::KeyboardAction;
+    using OpenYAMM::Game::keyboardActionIndex;
+
+    OpenYAMM::Game::Party party = makeTurnBasedParty(1);
+    OpenYAMM::Game::TurnBasedCombatRuntime runtime = {};
+    REQUIRE(runtime.begin(party, nullptr));
+
+    OpenYAMM::Game::GameplayInputFrame input = {};
+    const auto holdFlightKeys = [&input](bool forward)
+    {
+        input = {};
+        input.actions[keyboardActionIndex(KeyboardAction::FlyUp)].held = true;
+        input.actions[keyboardActionIndex(KeyboardAction::FlyDown)].held = true;
+        input.actions[keyboardActionIndex(KeyboardAction::Jump)].held = true;
+        input.actions[keyboardActionIndex(KeyboardAction::Forward)].held = forward;
+    };
+
+    // The wait stage and a member's turn drop the keys.
+    holdFlightKeys(false);
+    CHECK_FALSE(runtime.noteMovementInput(input, 0.25f));
+    CHECK_FALSE(input.action(KeyboardAction::FlyUp).held);
+    runtime.update(&party, nullptr, 0.6f);
+    REQUIRE(runtime.stage() == OpenYAMM::Game::TurnBasedCombatStage::Attack);
+    holdFlightKeys(false);
+    CHECK_FALSE(runtime.noteMovementInput(input, 0.25f));
+    CHECK_FALSE(input.action(KeyboardAction::FlyUp).held);
+    CHECK_FALSE(input.action(KeyboardAction::FlyDown).held);
+
+    REQUIRE(runtime.applyPlayerAction(party, 0, 5.0f));
+    runtime.update(&party, nullptr, 0.016f);
+    REQUIRE(runtime.stage() == OpenYAMM::Game::TurnBasedCombatStage::Movement);
+
+    // In the movement stage they stay, alone or while walking; only walking spends points and nothing jumps.
+    holdFlightKeys(false);
+    CHECK_FALSE(runtime.noteMovementInput(input, 0.25f));
+    CHECK(input.action(KeyboardAction::FlyUp).held);
+    CHECK(input.action(KeyboardAction::FlyDown).held);
+    CHECK_FALSE(input.action(KeyboardAction::Jump).held);
+    CHECK_FALSE(input.turnBasedMovementStep);
+    CHECK_EQ(runtime.movementActionPoints(), 130);
+
+    holdFlightKeys(true);
+    CHECK(runtime.noteMovementInput(input, 0.25f));
+    CHECK(input.action(KeyboardAction::FlyUp).held);
+    CHECK_FALSE(input.action(KeyboardAction::Jump).held);
+    CHECK_EQ(runtime.movementActionPoints(), 98);
+}
+
 TEST_CASE("turn based runtime cycles party actions before OE movement phase")
 {
     OpenYAMM::Game::Party party = makeTurnBasedParty(2);

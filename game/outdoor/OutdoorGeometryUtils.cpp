@@ -391,9 +391,17 @@ bool outdoorTerrainSlopeTooHigh(const OutdoorMapData &outdoorMapData, float x, f
     const int z01 = static_cast<int>(outdoorMapData.heightMap[index01]) * OutdoorMapData::TerrainHeightScale;
     const int z10 = static_cast<int>(outdoorMapData.heightMap[index10]) * OutdoorMapData::TerrainHeightScale;
     const int z11 = static_cast<int>(outdoorMapData.heightMap[index11]) * OutdoorMapData::TerrainHeightScale;
-    const int minZ = std::min({z00, z01, z10, z11});
-    const int maxZ = std::max({z00, z01, z10, z11});
-    return static_cast<float>(maxZ - minZ) > TerrainSteepTileHeight;
+    const float fractionX = std::clamp(gridXFloat - static_cast<float>(gridX), 0.0f, 1.0f);
+    const float fractionY = std::clamp(gridYFloat - static_cast<float>(gridY), 0.0f, 1.0f);
+    // The triangle under the point, not its whole cell; the same diagonal as the rendered height and normal samples.
+    const int sideZ = fractionX >= fractionY ? z10 : z01;
+    return outdoorTerrainTriangleTooSteep(
+        static_cast<float>(z00), static_cast<float>(sideZ), static_cast<float>(z11));
+}
+
+bool outdoorTerrainTriangleTooSteep(float heightA, float heightB, float heightC)
+{
+    return std::max({heightA, heightB, heightC}) - std::min({heightA, heightB, heightC}) > TerrainSteepTileHeight;
 }
 
 uint8_t sampleOutdoorTerrainTileAttributes(const OutdoorMapData &outdoorMapData, float x, float y)
@@ -417,6 +425,23 @@ uint8_t sampleOutdoorTerrainTileAttributes(const OutdoorMapData &outdoorMapData,
     return outdoorMapData.attributeMap[tileIndex];
 }
 
+std::optional<uint8_t> sampleOutdoorTerrainTileset(const OutdoorMapData &outdoorMapData, float x, float y)
+{
+    const int tileX = std::clamp(static_cast<int>(std::floor(outdoorWorldToGridXFloat(outdoorMapData, x))), 0,
+        outdoorMapData.terrainSide - 2);
+    const int tileY = std::clamp(static_cast<int>(std::floor(outdoorWorldToGridYFloat(outdoorMapData, y))), 0,
+        outdoorMapData.terrainSide - 2);
+    const size_t tileIndex = static_cast<size_t>(tileY * outdoorMapData.terrainSide + tileX);
+
+    if (tileIndex >= outdoorMapData.tileMap.size()
+        || outdoorMapData.tileMap[tileIndex] >= outdoorMapData.tileTilesets.size())
+    {
+        return std::nullopt;
+    }
+
+    return outdoorMapData.tileTilesets[outdoorMapData.tileMap[tileIndex]];
+}
+
 bool isOutdoorTerrainWater(const OutdoorMapData &outdoorMapData, float x, float y)
 {
     return (sampleOutdoorTerrainTileAttributes(outdoorMapData, x, y) & TerrainTileWater) != 0;
@@ -436,6 +461,82 @@ bool isOutdoorVoidCell(const OutdoorMapData &outdoorMapData, int cellX, int cell
     }
 
     return outdoorMapData.voidCells[size_t(cellY) * outdoorMapData.terrainSide + size_t(cellX)] != 0;
+}
+
+std::vector<uint8_t> outdoorWalkableCellsFrom(
+    const OutdoorMapData &outdoorMapData,
+    const std::vector<uint8_t> *pLandMask,
+    float x,
+    float y)
+{
+    const int side = outdoorMapData.terrainSide;
+    const int cells = side - 1;
+
+    if (cells <= 0 || outdoorMapData.heightMap.size() < size_t(side) * size_t(side))
+    {
+        return {};
+    }
+
+    const auto height = [&outdoorMapData, side](int gridX, int gridY) -> float
+    {
+        return float(int(outdoorMapData.heightMap[size_t(gridY) * size_t(side) + size_t(gridX)])
+            * OutdoorMapData::TerrainHeightScale);
+    };
+    const auto walkable = [&](int cellX, int cellY) -> bool
+    {
+        const size_t maskIndex = size_t(cellY) * size_t(cells) + size_t(cellX);
+
+        if (isOutdoorVoidCell(outdoorMapData, cellX, cellY)
+            || (pLandMask != nullptr && maskIndex < pLandMask->size() && (*pLandMask)[maskIndex] == 0))
+        {
+            return false;
+        }
+
+        const float middle = float(OutdoorMapData::TerrainTileSize) * 0.5f;
+
+        if (isOutdoorTerrainWater(outdoorMapData, outdoorGridCornerWorldX(outdoorMapData, cellX) + middle,
+                outdoorGridCornerWorldY(outdoorMapData, cellY) - middle))
+        {
+            return false;
+        }
+
+        const float corner = height(cellX, cellY);
+        const float farCorner = height(cellX + 1, cellY + 1);
+        return !outdoorTerrainTriangleTooSteep(corner, height(cellX + 1, cellY), farCorner)
+            && !outdoorTerrainTriangleTooSteep(corner, height(cellX, cellY + 1), farCorner);
+    };
+
+    std::vector<uint8_t> reached(size_t(cells) * size_t(cells), 0);
+    const int startX = std::clamp(int(std::floor(outdoorWorldToGridXFloat(outdoorMapData, x))), 0, cells - 1);
+    const int startY = std::clamp(int(std::floor(outdoorWorldToGridYFloat(outdoorMapData, y))), 0, cells - 1);
+    std::vector<int> open = {startY * cells + startX};
+    reached[size_t(open.front())] = 1;
+
+    for (size_t next = 0; next < open.size(); ++next)
+    {
+        const int cellX = open[next] % cells;
+        const int cellY = open[next] / cells;
+        const int neighbours[4][2] = {
+            {cellX + 1, cellY}, {cellX - 1, cellY}, {cellX, cellY + 1}, {cellX, cellY - 1}};
+
+        for (const int (&neighbour)[2] : neighbours)
+        {
+            if (neighbour[0] < 0 || neighbour[1] < 0 || neighbour[0] >= cells || neighbour[1] >= cells)
+            {
+                continue;
+            }
+
+            const int index = neighbour[1] * cells + neighbour[0];
+
+            if (reached[size_t(index)] == 0 && walkable(neighbour[0], neighbour[1]))
+            {
+                reached[size_t(index)] = 1;
+                open.push_back(index);
+            }
+        }
+    }
+
+    return reached;
 }
 
 bool buildOutdoorFaceGeometry(

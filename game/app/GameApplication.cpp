@@ -13862,6 +13862,8 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             if (!m_gameSession.coopReplica())
             {
                 spawnPendingBountyHunt(*m_pOutdoorWorldRuntime, &m_pOutdoorPartyRuntime->party());
+                // A loaded game may show an old hunt's target: only a map entered anew loses it whatever is in sight.
+                removeExpiredBountyTargets(*m_pOutdoorWorldRuntime, m_loadingSavedGameRuntime);
             }
         }
 
@@ -14189,6 +14191,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             if (!m_gameSession.coopReplica())
             {
                 spawnPendingBountyHunt(pIndoorSceneRuntime->worldRuntime(), &pIndoorSceneRuntime->party());
+                removeExpiredBountyTargets(pIndoorSceneRuntime->worldRuntime(), m_loadingSavedGameRuntime);
             }
         }
 

@@ -1,0 +1,80 @@
+# OY-415: goblins (271) woken behind a steep hill near Harmondale walk round it to the party. Their routes led straight
+# up the hill, where a terrain triangle over 512 high pushes a walker back, so they stood at its foot, 1400-3500 units
+# away, with an active route. Routes no longer climb such a triangle (PathFacet::steepSlope). Four places, three
+# goblins each; the last place is a control without a hill, which the old game passes too. Fails on the 2026-12-22 game.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm7/goblins_walk_round_steep_hills.yml
+id: mm7.goblins_walk_round_steep_hills
+title: "OY-415: goblins walk round a steep hill to the party (7out02.odm)"
+world: mm7
+mode: faithful
+tags: [mm7, ai, movement, pathfinding, regression]
+steps:
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: standard
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - {name: Ann, class: Knight, level: 300, skills: [], equipment: {}}
+          - {name: Bob, class: Knight, level: 300, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 90000}
+  - advance_runtime: {seconds: 1}
+  # East of the hill at (8100, 12500).
+  - clear_hostiles: {radius: 90000}
+  - set_pose: {map: 7out02.odm, x: 9472, y: 12544, z: 20, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 271, count: 3, x: 6400, y: 12032, z: 140}
+  - damage_actor: {actor_index: last, amount: 1}
+  - damage_actor: {actor_index: last-1, amount: 1}
+  - damage_actor: {actor_index: last-2, amount: 1}
+  - advance_runtime: {seconds: 45}
+  - assert: {actor_visible: {actor_index: last, near: {x: 9472, y: 12544, max_distance: 500}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: 9472, y: 12544, max_distance: 500}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-2, near: {x: 9472, y: 12544, max_distance: 500}, report_state: true}}
+  # East of the hill at (9100, -17600).
+  - clear_hostiles: {radius: 90000}
+  - set_pose: {map: 7out02.odm, x: 12032, y: -17664, z: 20, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 271, count: 3, x: 8448, y: -17152, z: 20}
+  - damage_actor: {actor_index: last, amount: 1}
+  - damage_actor: {actor_index: last-1, amount: 1}
+  - damage_actor: {actor_index: last-2, amount: 1}
+  - advance_runtime: {seconds: 45}
+  - assert: {actor_visible: {actor_index: last, near: {x: 12032, y: -17664, max_distance: 500}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: 12032, y: -17664, max_distance: 500}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-2, near: {x: 12032, y: -17664, max_distance: 500}, report_state: true}}
+  # South-east of the hill at (1900, 3000). One of Harmondale's Swordsmen stands by the way round: the goblins
+  # turn on him 13 s after they set out and die there. So this place checks them on the way, past the hill, at 15 s;
+  # the old game's goblins are then still 1650 from there, at the hill's north foot.
+  - clear_hostiles: {radius: 90000}
+  - set_pose: {map: 7out02.odm, x: 2816, y: 2304, z: 20, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 271, count: 3, x: -256, y: 4352, z: 20}
+  - damage_actor: {actor_index: last, amount: 1}
+  - damage_actor: {actor_index: last-1, amount: 1}
+  - damage_actor: {actor_index: last-2, amount: 1}
+  - advance_runtime: {seconds: 15}
+  - assert: {actor_visible: {actor_index: last, near: {x: 1650, y: 1400, max_distance: 700}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: 1650, y: 1400, max_distance: 700}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-2, near: {x: 1650, y: 1400, max_distance: 700}, report_state: true}}
+  # East of the hill at (-6700, -12400).
+  - clear_hostiles: {radius: 90000}
+  - set_pose: {map: 7out02.odm, x: -4352, y: -12544, z: 20, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 271, count: 3, x: -7936, y: -10496, z: 20}
+  - damage_actor: {actor_index: last, amount: 1}
+  - damage_actor: {actor_index: last-1, amount: 1}
+  - damage_actor: {actor_index: last-2, amount: 1}
+  - advance_runtime: {seconds: 45}
+  - assert: {actor_visible: {actor_index: last, near: {x: -4352, y: -12544, max_distance: 500}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: -4352, y: -12544, max_distance: 500}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-2, near: {x: -4352, y: -12544, max_distance: 500}, report_state: true}}
+  # Control: level ground.
+  - clear_hostiles: {radius: 90000}
+  - set_pose: {map: 7out02.odm, x: 9472, y: 12544, z: 20, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 271, count: 3, x: 9472, y: 15600, z: 140}
+  - damage_actor: {actor_index: last, amount: 1}
+  - damage_actor: {actor_index: last-1, amount: 1}
+  - damage_actor: {actor_index: last-2, amount: 1}
+  - advance_runtime: {seconds: 20}
+  - assert: {actor_visible: {actor_index: last, near: {x: 9472, y: 12544, max_distance: 500}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: 9472, y: 12544, max_distance: 500}, report_state: true}}
+  - assert: {actor_visible: {actor_index: last-2, near: {x: 9472, y: 12544, max_distance: 500}, report_state: true}}

@@ -2380,6 +2380,8 @@ bool CoopSession::hostSendWorldState(HostPeer &peer)
 
     // Until its game says the map is loaded, the guest is not in the map for monsters and missiles.
     pGuest->loadingMap = true;
+    // A cinematic it watched ended with its map.
+    pGuest->watchingCinematic = false;
     peer.readyMapRevision = 0;
     peer.sentPartyBytes.clear();
     peer.waitingMapMessages.clear();
@@ -2412,12 +2414,18 @@ void CoopSession::hostHandlePosition(HostPeer &peer, Engine::ByteReader &reader)
     const uint32_t bodyOrderSerial = reader.u32();
     const GameplayPlayerBody body = readBody(reader);
     const PlayerAction action = readAction(reader);
+    const bool watchingCinematic = reader.boolean();
     GameSession::GuestPlayer *pGuest = m_session.guestPlayer(peer.player);
 
     // What its character does shows wherever the host has it standing.
     if (reader.ok())
     {
         peer.action = action;
+    }
+
+    if (reader.ok() && mapRevision == m_mapRevision && pGuest != nullptr && !pGuest->loadingMap)
+    {
+        pGuest->watchingCinematic = watchingCinematic;
     }
 
     // A position from the map the players have left is dropped ("Old packets"), and so is one sent before the
@@ -6253,6 +6261,9 @@ void CoopSession::guestSendPosition()
         pWorldRuntime->partyFootZ(), pWorldRuntime->gameplayCameraYawRadians(),
         pWorldRuntime->partyIsFlyingForEventChecks()});
     writeAction(message, m_ownAction);
+    // The host spares this party while its player watches (GameSession::GuestPlayer::watchingCinematic).
+    const CinematicRuntime &cinematics = std::as_const(m_session).cinematicRuntime();
+    message.boolean(cinematics.active() && cinematics.takesOverView());
     send(m_guestHostPeer, Coop::ChannelPosition, Engine::NetDelivery::UnreliableNewest, message);
 }
 

@@ -1,0 +1,49 @@
+id: coop.net_cinematic_spares_watcher
+title: "Co-op - a cinematic spares only the players whose game shows it"
+world: mm9
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        CO-247. The host's game starts a cinematic and the guest's shows it too: three monsters beside them hurt
+        neither party. The host skips it and is fought again at once, while the guest, still watching, is not hurt:
+        the world does not stand still for one player's cinematic.
+  - new_game_flow:
+      start_map: yorwick.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: H, class: Knight, level: 100, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: yorwick.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Knight, level: 100, skills: [], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "cinematic play battlefield_sven"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "cinematic list", expect_contains: "playing"}
+    game: guest
+  - spawn_actor: {monster_id: 9114, count: 3, near_player: 1}
+  - console: {line: "coop mark 0"}
+  - console: {line: "coop mark 1"}
+  - advance_runtime: {seconds: 5}
+  - console: {line: "coop check 0 hp_lost = 0"}
+  - console: {line: "coop check 1 hp_lost = 0"}
+  - console: {line: "cinematic skip"}
+  - advance_runtime: {seconds: 8}
+  - console: {line: "cinematic list", expect_not_contains: "playing"}
+  - console: {line: "cinematic list", expect_contains: "playing"}
+    game: guest
+  - console: {line: "coop check 0 hurt = 1"}
+  - console: {line: "coop check 1 hp_lost = 0"}
+  - console: {line: coop net, expect_contains: "joined as player 1"}
+    game: guest

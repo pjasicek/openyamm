@@ -377,6 +377,80 @@ TEST_CASE("path planner rejects stairs above step height")
     CHECK(result.status == PathPlanStatus::NoRoute);
 }
 
+TEST_CASE("path planner climbs a riser with a 45 degree slope on it, whatever its grid's phase (OY-878)")
+{
+    // Snergle's gutter: a step of the 40-unit grid across the riser (32) and the slope's foot rises more than a step
+    // height, though the ground never does.
+    PathFacet slope = {};
+    slope.kind = PathFacetKind::Floor;
+    // As the indoor builder makes them: a floor stops lines. The ground a radius ahead up this slope is higher than the
+    // body's lower probe.
+    slope.blocking = true;
+    slope.walkableFloor = true;
+    slope.vertices = {{0.0f, -120.0f, 32.0f}, {168.0f, -120.0f, 200.0f}, {168.0f, 120.0f, 200.0f},
+        {0.0f, 120.0f, 32.0f}};
+    PathMap map;
+    map.setFacets({
+        makePlannerFloor(-300.0f, 0.0f, -120.0f, 120.0f, 0.0f),
+        makePlannerWall(0.0f, -120.0f, 120.0f, 0.0f, 32.0f),
+        slope,
+        makePlannerFloor(168.0f, 600.0f, -120.0f, 120.0f, 200.0f)
+    });
+
+    for (float phase : {0.0f, 10.0f, 20.0f, 30.0f})
+    {
+        CAPTURE(phase);
+        PathPlanRequest request = makeRequest();
+        request.object.radius = 60.0f;
+        request.object.stepLength = 40.0f;
+        request.object.dropHeight = 100.0f;
+        request.object.riserHeight = 80.0f;
+        request.source = {-190.0f + phase, 0.0f, 0.0f};
+        request.target = {500.0f, 0.0f, 200.0f};
+        request.allowDirect = false;
+
+        PathPlanner planner;
+        CHECK(planner.plan(map, request).status == PathPlanStatus::Success);
+    }
+
+    // A ledge higher than a step stays one.
+    slope.vertices = {{0.0f, -120.0f, 60.0f}, {168.0f, -120.0f, 200.0f}, {168.0f, 120.0f, 200.0f},
+        {0.0f, 120.0f, 60.0f}};
+    map.setFacets({
+        makePlannerFloor(-300.0f, 0.0f, -120.0f, 120.0f, 0.0f),
+        makePlannerWall(0.0f, -120.0f, 120.0f, 0.0f, 60.0f),
+        slope,
+        makePlannerFloor(168.0f, 600.0f, -120.0f, 120.0f, 200.0f)
+    });
+    PathPlanRequest request = makeRequest();
+    request.object.stepLength = 40.0f;
+    request.object.riserHeight = 80.0f;
+    request.source = {-190.0f, 0.0f, 0.0f};
+    request.target = {500.0f, 0.0f, 200.0f};
+    request.allowDirect = false;
+    PathPlanner planner;
+    CHECK(planner.plan(map, request).status != PathPlanStatus::Success);
+}
+
+TEST_CASE("a flyer standing on the floor can rise and leave over the floor's edge (OY-878)")
+{
+    // As the indoor builder makes them: floors stop a flyer's line.
+    PathFacet upper = makePlannerFloor(-200.0f, 0.0f, -120.0f, 120.0f, 64.0f);
+    PathFacet lower = makePlannerFloor(0.0f, 400.0f, -120.0f, 120.0f, 0.0f);
+    upper.blocking = true;
+    lower.blocking = true;
+    PathMap map;
+    map.setFacets({upper, lower});
+    PathObject flyer = makeGroundObject();
+    flyer.canFly = true;
+    flyer.radius = 60.0f;
+    flyer.height = 300.0f;
+    CHECK(map.canReachDirectly({-60.0f, 0.0f, 64.0f}, {-60.0f, 0.0f, 124.0f}, flyer));
+    CHECK(map.canReachDirectly({-60.0f, 0.0f, 64.0f}, {60.0f, 0.0f, 64.0f}, flyer));
+    // Down through the floor it stands on is no way.
+    CHECK_FALSE(map.canReachDirectly({-60.0f, 0.0f, 64.0f}, {-60.0f, 0.0f, 4.0f}, flyer));
+}
+
 TEST_CASE("path planner lets flying movement pass over low ground obstacles")
 {
     PathMap map;

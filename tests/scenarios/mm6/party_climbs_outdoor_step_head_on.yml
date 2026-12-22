@@ -1,0 +1,91 @@
+# OY-664: walking straight at a 32 high outdoor step climbs it. The step's riser and tread share the edge that the
+# party's body touches, at the same distance, and the face stored first in the model decided: with the riser first
+# the party stopped its radius (37) short, head-on, and climbed only at an angle. Three such steps (two
+# teleporter pads, a bank), running and walking, from 300 units away with the forward key. Controls, blocked before
+# and after: a 32 high base with a wall flush above it, a 64 high fountain rim and an obelisk's ledge too narrow to
+# stand on. The steps fail on the 2026-12-22 game.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm6/party_climbs_outdoor_step_head_on.yml
+id: mm6.party_climbs_outdoor_step_head_on
+title: "OY-664: the party climbs a 32 high outdoor step head-on (outd3.odm, oute3.odm)"
+world: mm6
+mode: faithful
+tags: [mm6, movement, regression]
+steps:
+  - new_game_flow:
+      start_map: outd3.odm
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - {name: Ann, class: Knight, level: 60, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 90000}
+  # A walking leg switches always-run off after its set_pose, which puts it back on.
+  # The two teleporter pads (events 201 and 203), riser first: once on the pad the party is taken to the other one, and
+  # walks on there while the key is held. A blocked party stays before the pad.
+  - set_pose: {map: outd3.odm, x: 17004, y: 14336, z: 2084, yaw_degrees: 180.00}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 0.9}
+  - assert: {party_position: {x: -12045, y: -6073, radius: 700, z_min: 0, z_max: 40}}
+  - set_pose: {map: outd3.odm, x: 17004, y: 14336, z: 2084, yaw_degrees: 180.00}
+  - press_action: {action: always_run_toggle}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 1.6}
+  - assert: {party_position: {x: -12045, y: -6073, radius: 700, z_min: 0, z_max: 40}}
+  - set_pose: {map: outd3.odm, x: -12644, y: -3800, z: 4, yaw_degrees: 0.00}
+  - press_action: {action: always_run_toggle}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 0.9}
+  - assert: {party_position: {x: 17920, y: 14344, radius: 700, z_min: 2070, z_max: 2120}}
+  - set_pose: {map: outd3.odm, x: -12644, y: -3800, z: 4, yaw_degrees: 0.00}
+  - press_action: {action: always_run_toggle}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 1.6}
+  - assert: {party_position: {x: 17920, y: 14344, radius: 700, z_min: 2070, z_max: 2120}}
+  - press_action: {action: always_run_toggle}
+  - load_map: {map: oute3.odm}
+  - clear_hostiles: {radius: 90000}
+  # The bank.
+  - set_pose: {map: oute3.odm, x: -10516, y: -7416, z: 164, yaw_degrees: 180.00}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 0.55}
+  - assert: {party_position: {x: -10938, y: -7416, radius: 40, z_min: 191, z_max: 195}}
+  - set_pose: {map: oute3.odm, x: -10516, y: -7416, z: 164, yaw_degrees: 180.00}
+  - press_action: {action: always_run_toggle}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 1.1}
+  - assert: {party_position: {x: -10938, y: -7416, radius: 40, z_min: 191, z_max: 195}}
+  - press_action: {action: always_run_toggle}
+  # Control: a building base, its wall flush above.
+  - set_pose: {map: oute3.odm, x: -5820, y: -6496, z: 164, yaw_degrees: 180.00}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 0.55}
+  - assert: {party_position: {x: -6083, y: -6496, radius: 6, z_min: 159, z_max: 163}}
+  - set_pose: {map: oute3.odm, x: -5820, y: -6496, z: 164, yaw_degrees: 180.00}
+  - press_action: {action: always_run_toggle}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 1.1}
+  - assert: {party_position: {x: -6083, y: -6496, radius: 6, z_min: 159, z_max: 163}}
+  - press_action: {action: always_run_toggle}
+  # Control: the obelisk's ledge, 32 high and narrower than the body.
+  - set_pose: {map: oute3.odm, x: -14484, y: 16048, z: 100, yaw_degrees: 0.00}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 0.55}
+  - assert: {party_position: {x: -14221, y: 16048, radius: 6, z_min: 95, z_max: 99}}
+  - set_pose: {map: oute3.odm, x: -14484, y: 16048, z: 100, yaw_degrees: 0.00}
+  - press_action: {action: always_run_toggle}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 1.1}
+  - assert: {party_position: {x: -14221, y: 16048, radius: 6, z_min: 95, z_max: 99}}
+  - press_action: {action: always_run_toggle}
+  # Control: 64 high.
+  - set_pose: {map: oute3.odm, x: -8892, y: -5400, z: 164, yaw_degrees: 0.00}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 0.55}
+  - assert: {party_position: {x: -8629, y: -5400, radius: 6, z_min: 159, z_max: 163}}
+  - set_pose: {map: oute3.odm, x: -8892, y: -5400, z: 164, yaw_degrees: 0.00}
+  - press_action: {action: always_run_toggle}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: forward, seconds: 1.1}
+  - assert: {party_position: {x: -8629, y: -5400, radius: 6, z_min: 159, z_max: 163}}
+  - press_action: {action: always_run_toggle}

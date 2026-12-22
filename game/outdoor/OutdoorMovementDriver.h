@@ -145,6 +145,10 @@ public:
     void toggleFlying();
     // Descends at fly-down speed until the party touches down, then ends flight; no fall damage.
     void requestLanding();
+    bool landingRequested() const
+    {
+        return m_landingRequested;
+    }
     void toggleWaterWalk();
     void toggleFeatherFall();
     void setFlying(bool active);

@@ -1,0 +1,26 @@
+# OY-866: while a cinematic has the view the party cannot answer, so monsters beside it start no attacks, nothing hurts
+# it and its buffs keep their time (30 game seconds pass a second). When it is skipped the fight goes on.
+id: mm9.cinematic_holds_the_fight
+title: "MM9: monsters leave the party alone while a cinematic plays, and fight on after it"
+world: mm9
+mode: faithful
+tags: [cinematics, regression]
+steps:
+  - new_game_flow: {start_map: out01.odm, party: {gold: 0, food: 10, members: [{name: Ann, class: Knight, level: 60, skills: [], equipment: {}}, {name: Bob, class: Lich, level: 100, skills: [{name: FireMagic, level: 10, mastery: 4}], equipment: {}}]}}
+  - load_map: {map: yorwick.blv}
+  - advance_runtime: {seconds: 0.5}
+  - spawn_actor: {monster_id: 9114, count: 3, near_party: true}
+  - advance_runtime: {seconds: 2}
+  - cast_spell: {member_index: 1, spell_id: 3, skill: 10, mastery: 4}
+  - console: {line: "cinematic play battlefield_sven"}
+  - advance_runtime: {seconds: 0.1}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 340}
+  - advance_runtime: {seconds: 5}
+  - console: {line: "cinematic list", expect_contains: "playing"}
+  - assert: {member_points: {member_index: 0, health_min: 340}}
+  - assert: {buff: {spell_id: 3, remaining_min: 35950}}
+  - console: {line: "cinematic skip"}
+  - advance_runtime: {seconds: 6}
+  - console: {line: "cinematic list", expect_not_contains: "playing"}
+  - assert: {member_points: {member_index: 0, health_max: 339}}
+  - assert: {buff: {spell_id: 3, remaining_max: 35950}}

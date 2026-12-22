@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdint>
 #include <limits>
+#include <optional>
 #include <queue>
 #include <unordered_map>
 
@@ -256,6 +257,42 @@ PathPoint snapGroundPoint(
     return {point.x, point.y, floor.z};
 }
 
+// The floor at `to` when a walker's feet follow the ground there from `from`. A grid step can climb more than one step
+// height (the diagonal of a 45 degree ramp, a riser with a slope on it) although no part of the way does; looked for
+// within a step height of the start, the floor at its end was out of reach (OY-878).
+std::optional<PathFloorSample> followClimbingGround(
+    const PathMap &map, const PathPoint &from, const PathPoint &to, const PathObject &object)
+{
+    constexpr int SampleCount = 8;
+    // The rise of the steepest walkable floor (normal Z 45000/65536) along a level step.
+    constexpr float SteepestFloorRise = 1.06f;
+    const float reach = object.stepHeight + distance2d(from, to) * SteepestFloorRise;
+    PathFloorSample floor = map.floorAt({to.x, to.y, from.z + object.stepHeight});
+
+    if (!floor.hasFloor || floor.z <= from.z + object.stepHeight || floor.z > from.z + reach)
+    {
+        return std::nullopt;
+    }
+
+    float footZ = from.z;
+
+    for (int index = 1; index <= SampleCount; ++index)
+    {
+        const float share = float(index) / float(SampleCount);
+        floor = map.floorAt({from.x + (to.x - from.x) * share, from.y + (to.y - from.y) * share,
+            footZ + object.stepHeight});
+
+        if (!floor.hasFloor || floor.inVoid)
+        {
+            return std::nullopt;
+        }
+
+        footZ = floor.z;
+    }
+
+    return floor;
+}
+
 bool flyingPointIsValid(const PathMap &map, const PathPoint &point)
 {
     const PathFloorSample floor = map.floorAt(point);
@@ -293,6 +330,7 @@ PathPlanResult searchRoute(const PathMap &map, const PathPlanRequest &request)
 {
     PathPlanResult result = {};
     result.mapRevision = request.mapRevision;
+    result.nodeLimit = request.nodeLimit;
     result.debug.requestSource = request.source;
     result.debug.requestTarget = request.target;
     result.debug.preferredSourceFacetSourceId = request.preferredSourceFacetSourceId;
@@ -454,6 +492,8 @@ PathPlanResult searchRoute(const PathMap &map, const PathPlanRequest &request)
 
         if (result.analyzedNodeCount > request.nodeLimit)
         {
+            result.nodeLimitReached = true;
+
             if (request.allowPartialPath && bestPartialNodeIndex != 0)
             {
                 result.waypoints = rebuildPathToNode(nodes, bestPartialNodeIndex);
@@ -492,8 +532,10 @@ PathPlanResult searchRoute(const PathMap &map, const PathPlanRequest &request)
             return result;
         }
 
+        // Whether the last walking candidate had no floor within a step height of the feet.
+        bool floorOutOfReach = false;
         auto visitCandidate =
-            [&](PathPoint candidate) -> void
+            [&](PathPoint candidate, const PathFloorSample *pClimbedFloor = nullptr) -> void
         {
             ++result.debug.generatedCandidates;
             PathFloorSample candidateFloor = {};
@@ -506,10 +548,17 @@ PathPlanResult searchRoute(const PathMap &map, const PathPlanRequest &request)
                     return;
                 }
             }
+            else if (pClimbedFloor != nullptr)
+            {
+                candidateFloor = *pClimbedFloor;
+                candidate.z = candidateFloor.z;
+            }
             else
             {
+                const PathPoint gridPoint = candidate;
                 bool candidateValid = false;
                 candidate = snapGroundPoint(map, candidate, request.object, candidateValid, &candidateFloor);
+                floorOutOfReach = !candidateValid || candidate.x != gridPoint.x || candidate.y != gridPoint.y;
 
                 if (!candidateValid)
                 {
@@ -639,11 +688,25 @@ PathPlanResult searchRoute(const PathMap &map, const PathPlanRequest &request)
         {
             for (const int *direction : directions2d)
             {
-                visitCandidate({
+                const PathPoint gridPoint = {
                     currentPoint.x + static_cast<float>(direction[0]) * stepSize,
                     currentPoint.y + static_cast<float>(direction[1]) * stepSize,
                     currentPoint.z
-                });
+                };
+                floorOutOfReach = false;
+                visitCandidate(gridPoint);
+
+                // Indoors only, as PathObject::riserHeight: outdoors the terrain has its own slope rule.
+                if (floorOutOfReach && request.object.riserHeight > 0.0f)
+                {
+                    const std::optional<PathFloorSample> climbedFloor =
+                        followClimbingGround(map, currentPoint, gridPoint, request.object);
+
+                    if (climbedFloor)
+                    {
+                        visitCandidate(gridPoint, &*climbedFloor);
+                    }
+                }
             }
         }
     }

@@ -17,6 +17,9 @@ constexpr int64_t MaxSpatialCellsPerFacet = 4096;
 constexpr uint64_t PathGridScanCostRatio = 8;
 // The top of a flyer's body is traced this far below its height, clear of a ceiling it touches.
 constexpr float FlyingBodyTopClearance = 4.0f;
+// Its feet are traced this far above their height, clear of the floor they touch: from the floor's own plane every step
+// up, and every step over the floor's edge, met that floor, so a flyer on the ground had no route off it (OY-878).
+constexpr float FlyingBodyFootClearance = 4.0f;
 // A step's underside is a ceiling face with the step's tread at most this far above it (MM9's slab treads: 15-16).
 constexpr float StepSlabMaxThickness = 24.0f;
 // A riser's top meets its tread within this height, and the tread is looked for this far past the riser's face.
@@ -24,6 +27,8 @@ constexpr float RiserTreadHeightTolerance = 2.0f;
 constexpr float RiserTreadProbeDistance = 4.0f;
 // A riser faces the body's move within 60 degrees (cos 60).
 constexpr float RiserMinimumFacing = 0.5f;
+// A walk along a steep slope's contour may gain this much per 2-unit floor sample (rounding), no more.
+constexpr float SteepSlopeRiseTolerance = 0.01f;
 
 PathPoint pointAdd(const PathPoint &left, const PathPoint &right)
 {
@@ -1182,6 +1187,14 @@ PathTraceResult PathMap::traceLineInternal(
                     continue;
                 }
 
+                // Nor is the walkable slope an indoor walker climbs in its way: up 45 degrees the ground a radius ahead
+                // is as high as the probe, and a ramp or its next face stopped every route (OY-878). The floor
+                // sampling limits the rise.
+                if (traceIndex > 0 && riserHeight > 0.0f && facet.walkableFloor)
+                {
+                    continue;
+                }
+
                 result.blocked = true;
                 result.facetIndex = facetIndex;
                 result.point = hitPoint;
@@ -1649,7 +1662,12 @@ bool PathMap::traceWalkSegmentInternal(
             return false;
         }
 
-        if (!walkStepDeltaAllowed(previousFloor.z, floor.z, object))
+        // Both floors must be steep, so a step from a model's floor onto a hillside stays free.
+        const bool climbsSteepSlope = floor.z > previousFloor.z + SteepSlopeRiseTolerance
+            && m_facets[floor.facetIndex].steepSlope
+            && m_facets[previousFloor.facetIndex].steepSlope;
+
+        if (climbsSteepSlope || !walkStepDeltaAllowed(previousFloor.z, floor.z, object))
         {
             if (pDebug != nullptr)
             {
@@ -1723,7 +1741,9 @@ bool PathMap::traceWalkSegmentInternal(
 PathTraceResult PathMap::traceFlyingBody(const PathPoint &from, const PathPoint &to, const PathObject &object) const
 {
     TraceCandidateCache cache;
-    PathTraceResult result = traceLineInternal(from, to, object.radius, true, &cache, 0.0f, true);
+    const PathPoint footOffset = {0.0f, 0.0f, std::min(FlyingBodyFootClearance, std::max(0.0f, object.height) * 0.5f)};
+    PathTraceResult result = traceLineInternal(
+        pointAdd(from, footOffset), pointAdd(to, footOffset), object.radius, true, &cache, 0.0f, true);
     const float topOffset = object.height - FlyingBodyTopClearance;
 
     if (result.blocked || topOffset <= PathEpsilon)

@@ -16,7 +16,8 @@ namespace OpenYAMM::Game::Coop
 // 35: a guest's missile carries the spell cast when it casts as another (a Kreegan spell's own look), and buffs
 // their displaySpellId.
 // 36: a guest's Ice Blast ball carries its shards' damages (GameplayPartySpellProjectileRequest::falloutDamages).
-constexpr uint32_t ProtocolVersion = 37;
+// 38: a guest's position says whether its game shows a cinematic, so the host spares its party meanwhile (CO-247).
+constexpr uint32_t ProtocolVersion = 38;
 
 // A message of PackFromBytes or more is sent packed when that makes it smaller: its kind's byte with PackedFlag set,
 // then the rest of it packed (Engine::packBytes). The three messages of the admission are never packed, so that a

@@ -7680,7 +7680,9 @@ int luaDamagePlayer(lua_State *pLuaState)
 {
     Party *pParty = writableParty(pLuaState);
 
-    if (pParty == nullptr)
+    // A map's timed hazards (vents, spikes, clouds) spare a party whose player watches a cinematic. The cinematic's own
+    // events still hurt it: GameSession lifts the mark while one runs.
+    if (pParty == nullptr || pParty->watchingCinematic())
     {
         return 0;
     }

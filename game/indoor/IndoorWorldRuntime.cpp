@@ -151,6 +151,11 @@ constexpr float ImmolationEffectRangeSquared = ImmolationEffectRange * Immolatio
 constexpr size_t ImmolationMaxAffectedActors = 100;
 constexpr bool IndoorActorPathfindingEnabled = true;
 constexpr size_t IndoorActorPathNodeLimit = 8000;
+// An actor whose search ran into the limit searches wider when it tries again (ActorPathRuntime): a way out of a great
+// hall on the far side from the party needs about 10000 grid points (OY-878, the Titans' Stronghold). A flyer looks at
+// 26 neighbours of each point, not 8, so it widens less.
+constexpr size_t IndoorGroundPathWidestNodeLimit = 32000;
+constexpr size_t IndoorFlyingPathWidestNodeLimit = 16000;
 constexpr size_t IndoorActorPathPlanBudgetPerStep = 2;
 constexpr size_t IndoorActorReachabilityChecksPerFrame = 4;
 constexpr size_t IndoorActorPathWorkerCount = 2;
@@ -6305,7 +6310,7 @@ std::vector<MonsterTargetCandidate> IndoorWorldRuntime::monsterTargetCandidates(
     const ActorPartyBody local = actorPartyBody(LocalPlayer);
     const Party *pLocalParty = m_pPartyRuntime != nullptr ? &m_pPartyRuntime->party() : m_pParty;
     candidates.push_back(MonsterTargetCandidate{LocalPlayer, local.x, local.y, local.footZ,
-        pLocalParty != nullptr && pLocalParty->hasActableMember(),
+        pLocalParty != nullptr && pLocalParty->inTheFight(),
         pLocalParty != nullptr && pLocalParty->hasPartyBuff(PartyBuffId::Invisibility)});
 
     for (const GameplayGuestBody &guest : m_guestBodies)
@@ -6313,7 +6318,7 @@ std::vector<MonsterTargetCandidate> IndoorWorldRuntime::monsterTargetCandidates(
         if (guest.pParty != nullptr)
         {
             candidates.push_back(MonsterTargetCandidate{guest.player, guest.body.x, guest.body.y, guest.body.footZ,
-                guest.pParty->hasActableMember(), guest.pParty->hasPartyBuff(PartyBuffId::Invisibility)});
+                guest.pParty->inTheFight(), guest.pParty->hasPartyBuff(PartyBuffId::Invisibility)});
         }
     }
 
@@ -6404,6 +6409,8 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
         m_pGameplayActorService != nullptr ? m_pGameplayActorService->meleeVerticalReach() : 0.0f;
     facts.partyHitReach = partyHitReach();
     facts.monsterSpellcastingAllowed = allowsMonsterSpellcasting();
+    facts.cinematicHoldsFight =
+        cinematicHoldsFight(m_pPartyRuntime != nullptr ? &m_pPartyRuntime->party() : m_pParty, m_guestBodies);
     facts.deltaSeconds = deltaSeconds;
     facts.fixedStepSeconds = ActorUpdateStepSeconds;
     facts.party.collisionRadius = PartyCollisionRadius;
@@ -11637,7 +11644,8 @@ void IndoorWorldRuntime::applyIndoorActorMovementIntegration(
             PathObject pathObject = {};
             pathObject.canFly = actorCanFly;
             pathObject.radius = collisionRadius;
-            pathObject.height = collisionHeight;
+            // A flyer's route keeps the room under a ceiling that its movement holds it to (resolveFlyingActorMove).
+            pathObject.height = actorCanFly ? indoorFlyerClearanceHeight(body) : collisionHeight;
             pathObject.stepLength = actorCanFly ? std::max(collisionRadius, 24.0f) : IndoorGroundPathStepLength;
             pathObject.stepHeight = 40.0f;
             pathObject.dropHeight = actorDropsFollow() ? IndoorActorFollowDropHeight : IndoorActorMaxDropHeight;
@@ -11654,7 +11662,7 @@ void IndoorWorldRuntime::applyIndoorActorMovementIntegration(
                 movementIntent.targetPosition.y,
                 actorCanFly
                     ? flyingFootZUnderCeiling(movementIntent.targetPosition.x, movementIntent.targetPosition.y,
-                        movementIntent.targetPosition.z, flyingAimFootZ, collisionHeight)
+                        movementIntent.targetPosition.z, flyingAimFootZ, pathObject.height)
                     : movementIntent.targetPosition.z
             };
             pathRequest.object = pathObject;
@@ -11670,6 +11678,8 @@ void IndoorWorldRuntime::applyIndoorActorMovementIntegration(
                         ? static_cast<int32_t>(aiState.supportFaceIndex)
                         : -1;
             pathRequest.nodeLimit = IndoorActorPathNodeLimit;
+            pathRequest.widestNodeLimit =
+                actorCanFly ? IndoorFlyingPathWidestNodeLimit : IndoorGroundPathWidestNodeLimit;
             pathRequest.mapRevision = pathMap->revision();
             pathRequest.planningRange = actorCanFly ? IndoorFlyingPathPlanningRange : IndoorGroundPathPlanningRange;
             pathRequest.waypointReachDistance =
@@ -13559,26 +13569,7 @@ const std::vector<uint8_t> *IndoorWorldRuntime::journalMapPartiallyRevealedCells
 
 int IndoorWorldRuntime::restFoodRequired() const
 {
-    int foodRequired = 2;
-
-    if (m_pPartyRuntime == nullptr)
-    {
-        return foodRequired;
-    }
-
-    constexpr uint32_t DragonRaceId = 5;
-    const Party &partyState = m_pPartyRuntime->party();
-
-    for (const Character &member : partyState.members())
-    {
-        if (member.raceId == DragonRaceId)
-        {
-            ++foodRequired;
-            break;
-        }
-    }
-
-    return std::max(1, foodRequired);
+    return 2;
 }
 
 float IndoorWorldRuntime::currentGameMinutes() const
@@ -13631,7 +13622,14 @@ void IndoorWorldRuntime::advanceGameMinutes(float minutes)
         return;
     }
 
+    constexpr double MinutesPerDay = 24.0 * 60.0;
+    const double previousDay = std::floor(m_gameMinutes / MinutesPerDay);
     m_gameMinutes += minutes;
+
+    if (std::floor(m_gameMinutes / MinutesPerDay) > previousDay)
+    {
+        removeExpiredBountyTargets(*this, true);
+    }
 
     if (m_pParty != nullptr)
     {
@@ -19066,7 +19064,7 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
                 : static_cast<int>(2 * skillLevel);
 
         spawnImmediateSpellImpactVisualAt(
-            {aiState.preciseX, aiState.preciseY, aiState.preciseZ + aiState.collisionHeight * 0.8f},
+            {aiState.preciseX, aiState.preciseY, aiState.preciseZ + actorDrawnHeightShare(actorIndex, 0.8f)},
             spellId,
             false,
             false);
@@ -19161,7 +19159,7 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
             if (directImpact.visualKind == GameplayActorService::DirectSpellImpactVisualKind::ActorCenter)
             {
                 spawnImmediateSpellImpactVisualAt(
-                    {aiState.preciseX, aiState.preciseY, aiState.preciseZ + aiState.collisionHeight * 0.5f},
+                    {aiState.preciseX, aiState.preciseY, aiState.preciseZ + actorDrawnHeightShare(actorIndex, 0.5f)},
                     spellId,
                     directImpact.centerVisual,
                     directImpact.preferImpactObject,
@@ -19170,7 +19168,7 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
             else if (directImpact.visualKind == GameplayActorService::DirectSpellImpactVisualKind::ActorUpperBody)
             {
                 spawnImmediateSpellImpactVisualAt(
-                    {aiState.preciseX, aiState.preciseY, aiState.preciseZ + aiState.collisionHeight * 0.8f},
+                    {aiState.preciseX, aiState.preciseY, aiState.preciseZ + actorDrawnHeightShare(actorIndex, 0.8f)},
                     spellId,
                     directImpact.centerVisual,
                     directImpact.preferImpactObject,
@@ -20355,6 +20353,61 @@ bool IndoorWorldRuntime::removePetBody(uint32_t actorId, bool fade)
     return false;
 }
 
+bool IndoorWorldRuntime::removeSummonedMonster(size_t actorIndex, bool onlyUnseen)
+{
+    MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (m_replica || pMapDeltaData == nullptr || actorIndex >= pMapDeltaData->actors.size()
+        || actorIndex >= m_mapActorAiStates.size())
+    {
+        return false;
+    }
+
+    MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
+    MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+    const uint32_t invisible = static_cast<uint32_t>(EvtActorAttribute::Invisible);
+
+    if (!actor.spawnedAfterFill || actor.petKind != SummonedPetKind::None || actor.hp <= 0
+        || (actor.attributes & invisible) != 0 || aiState.motionState == ActorAiMotionState::Dying
+        || aiState.motionState == ActorAiMotionState::Dead)
+    {
+        return false;
+    }
+
+    if (onlyUnseen && m_pPartyRuntime != nullptr)
+    {
+        const float eyeHeight = m_pPartyRuntime->movementState().eyeZ() - m_pPartyRuntime->partyFootZ();
+        const float headZ = aiState.preciseZ + float(actor.height);
+
+        if (hasLineOfSight(m_pPartyRuntime->partyX(), m_pPartyRuntime->partyY(),
+                m_pPartyRuntime->partyFootZ() + eyeHeight, aiState.preciseX, aiState.preciseY, headZ))
+        {
+            return false;
+        }
+
+        for (const GameplayGuestBody &guest : m_guestBodies)
+        {
+            if (hasLineOfSight(guest.body.x, guest.body.y, guest.body.footZ + eyeHeight, aiState.preciseX,
+                    aiState.preciseY, headZ))
+            {
+                return false;
+            }
+        }
+    }
+
+    // As a dead monster that left no corpse, without the death: no kill is counted.
+    actor.hp = 0;
+    actor.attributes |= invisible;
+    actor.currentActionAnimation = indoorActionAnimationFromActorAi(ActorAiAnimationState::Dead);
+    aiState.motionState = ActorAiMotionState::Dead;
+    aiState.animationState = ActorAiAnimationState::Dead;
+    aiState.velocityX = 0.0f;
+    aiState.velocityY = 0.0f;
+    aiState.velocityZ = 0.0f;
+    m_actorPathRuntime.resetActor(actorIndex);
+    return true;
+}
+
 bool IndoorWorldRuntime::movePetBody(uint32_t actorId, float x, float y, float z)
 {
     const std::optional<size_t> actorIndex = m_replica ? std::nullopt : petBodyIndex(actorId);
@@ -20649,7 +20702,8 @@ bool IndoorWorldRuntime::summonHostileMonsterById(
         const float radius = 96.0f + 24.0f * float(summonIndex % 3u);
         MapDeltaActor actor = {};
         actor.diagnosticSourceActorIndex = pMapDeltaData->actors.size();
-        actor.spawnedAfterFill = !m_firstFillOpen;
+        // Never one of the map's own, on a first visit either: a bounty posted elsewhere is placed as the map loads.
+        actor.spawnedAfterFill = true;
         actor.name = pStats->name;
         actor.attributes = defaultActorAttributes(true);
         actor.hp = std::max(0, pStats->hitPoints);
@@ -28976,8 +29030,23 @@ std::optional<GameplayWorldPoint> IndoorWorldRuntime::actorImpactPoint(size_t ac
     return GameplayWorldPoint{
         .x = actorState.preciseX,
         .y = actorState.preciseY,
-        .z = actorState.preciseZ + std::max(24.0f, static_cast<float>(actorState.height) * 0.6f),
+        .z = actorState.preciseZ + std::max(24.0f, actorDrawnHeightShare(actorIndex, 0.6f)),
     };
+}
+
+float IndoorWorldRuntime::actorDrawnHeightShare(size_t actorIndex, float factor) const
+{
+    GameplayRuntimeActorState actorState = {};
+
+    if (!actorRuntimeState(actorIndex, actorState))
+    {
+        return 0.0f;
+    }
+
+    return m_pMonsterTable != nullptr
+        ? actorLaunchHeight(*m_pMonsterTable, m_pActorSpriteFrameTable, actorState.monsterId, actorState.height,
+            actorState.bodyHeight, actorState.drawScale, actorState.visualScale, factor)
+        : GameMechanics::actorLaunchHeight(actorState.height, factor, 0.0f);
 }
 
 bool IndoorWorldRuntime::spawnIndoorProjectileImpactVisual(

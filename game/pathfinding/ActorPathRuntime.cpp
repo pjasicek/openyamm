@@ -345,7 +345,8 @@ ActorPathResolveResult ActorPathRuntime::resolveWaypointInternal(
         discardPlans(request.actorIndex);
     }
 
-    if (distanceSquared3d(request.source, request.target) > planningRangeSquared)
+    // A route already found is followed to its end: the way round a great hall leads away from the target first.
+    if (distanceSquared3d(request.source, request.target) > planningRangeSquared && pathIsStale(state, request))
     {
         state = {};
         result.outOfRange = true;
@@ -680,14 +681,16 @@ bool ActorPathRuntime::queuePlan(
 {
     result.requested = true;
 
+    const ActorPathResolveRequest searchRequest = widenedRequest(request);
+
     if (m_workers.empty())
     {
-        const PathPlanResult planResult = m_planner.plan(pathMap, planRequestFor(request));
+        const PathPlanResult planResult = m_planner.plan(pathMap, planRequestFor(searchRequest));
         return installPlanResult(state, request, planResult, result);
     }
 
     PendingPlanJob job = {};
-    job.request = request;
+    job.request = searchRequest;
     job.pathMap =
         pathMapSnapshot != nullptr
             ? pathMapSnapshot
@@ -741,6 +744,33 @@ bool ActorPathRuntime::shortSearchHolds(const ActorPathResolveRequest &request) 
         && shortSearchMatches(m_shortSearches[request.actorIndex], request);
 }
 
+ActorPathResolveRequest ActorPathRuntime::widenedRequest(const ActorPathResolveRequest &request) const
+{
+    ActorPathResolveRequest widened = request;
+
+    if (request.actorIndex >= m_shortSearches.size() || request.widestNodeLimit <= request.nodeLimit)
+    {
+        return widened;
+    }
+
+    const ShortSearch &search = m_shortSearches[request.actorIndex];
+
+    if (search.nodeLimit <= request.nodeLimit || (search.valid && !shortSearchMatches(search, request)))
+    {
+        return widened;
+    }
+
+    widened.nodeLimit = std::min(search.nodeLimit, request.widestNodeLimit);
+
+    // A flyer fills the room's height as well as its floor: longer steps take it further than more of them.
+    if (request.object.canFly)
+    {
+        widened.object.stepLength *= 2.0f;
+    }
+
+    return widened;
+}
+
 void ActorPathRuntime::recordSearchResult(const ActorPathResolveRequest &request, const PathPlanResult &planResult)
 {
     if (planResult.status == PathPlanStatus::NotRequested || planResult.status == PathPlanStatus::StaleRevision)
@@ -758,14 +788,19 @@ void ActorPathRuntime::recordSearchResult(const ActorPathResolveRequest &request
     if (planResult.status == PathPlanStatus::Success)
     {
         search = {};
+        search.nodeLimit = planResult.nodeLimit;
         return;
     }
 
-    // A repeat of the last short search waits twice as long, up to the maximum; any other starts over.
+    // A repeat of the last short search waits twice as long, up to the maximum for a search of its size; any other
+    // starts over.
+    const double maxBackoffSeconds = ShortSearchMaxBackoffSeconds
+        * std::max(1.0, double(planResult.nodeLimit) / double(std::max<size_t>(request.nodeLimit, 1)));
     const double backoffSeconds = shortSearchMatches(search, request)
-        ? std::min(search.backoffSeconds * 2.0, ShortSearchMaxBackoffSeconds)
+        ? std::min(search.backoffSeconds * 2.0, maxBackoffSeconds)
         : ShortSearchFirstBackoffSeconds;
     search.valid = true;
+    search.nodeLimit = planResult.nodeLimitReached ? planResult.nodeLimit * 2 : planResult.nodeLimit;
     search.mapRevision = static_cast<uint32_t>(request.mapRevision);
     search.source = planResult.debug.requestSource;
     search.bestPoint = planResult.debug.bestPoint;

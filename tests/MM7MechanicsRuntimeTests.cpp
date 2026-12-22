@@ -248,6 +248,57 @@ TEST_CASE("A town's bounty differs between playthroughs and stays the same withi
     CHECK_GE(std::unique(targets.begin(), targets.end()) - targets.begin(), 6);
 }
 
+TEST_CASE("The targets of past bounties leave, this month's and the map's own monsters stay (OY-742)")
+{
+    // The world refuses the actors listed as its own (placed or from a spawn point), as the maps' runtimes do.
+    class BountyWorld : public OpenYAMM::Tests::PartySpellTestWorldRuntime
+    {
+    public:
+        bool removeSummonedMonster(size_t actorIndex, bool onlyUnseen) override
+        {
+            asked.push_back(actorIndex);
+            unseenOnly = onlyUnseen;
+            return true;
+        }
+
+        std::vector<size_t> asked;
+        bool unseenOnly = false;
+    };
+
+    BountyWorld world;
+    EventRuntimeState state = {};
+    world.bindEventRuntimeState(&state);
+    world.setMapName("map_b.odm");
+    const auto add = [&world](int16_t monsterId, uint32_t group)
+    {
+        GameplayRuntimeActorState actor = {};
+        actor.monsterId = monsterId;
+        actor.group = group;
+        actor.currentHp = 10;
+        return world.addActor(actor);
+    };
+    add(10, 5);
+    const size_t firstMonth = add(10, 39);
+    const size_t secondMonth = add(12, 39);
+    const size_t thisMonth = add(10, 39);
+    add(12, 0);
+    state.namedGlobalVars["MMerge.BountyHunt.map_b.odm.Month"] = 2;
+    state.namedGlobalVars["MMerge.BountyHunt.map_b.odm.MonsterId"] = 10;
+    world.advanceGameMinutes(2.0f * 28.0f * 24.0f * 60.0f);
+
+    // The newest of this month's kind is this month's; the first month asked for the same monster.
+    removeExpiredBountyTargets(world, false);
+    CHECK_FALSE(world.unseenOnly);
+    CHECK(world.asked == std::vector<size_t>{secondMonth, firstMonth});
+
+    // The month over, that one goes too, unless a player sees it.
+    world.asked.clear();
+    world.advanceGameMinutes(28.0f * 24.0f * 60.0f);
+    removeExpiredBountyTargets(world, true);
+    CHECK(world.unseenOnly);
+    CHECK(world.asked == std::vector<size_t>{thisMonth, secondMonth, firstMonth});
+}
+
 TEST_CASE("MMerge runtime bounty kill marker scans all active monthly entries")
 {
     MonsterTable monsterTable = makeBountyMonsterTable();

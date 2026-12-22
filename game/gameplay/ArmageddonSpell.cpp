@@ -159,6 +159,11 @@ int armageddonMonsterDamage(
 
 void applyArmageddonToParty(const ArmageddonState &state, Party &party, int mapSpellDamagePercent)
 {
+    if (party.watchingCinematic())
+    {
+        return;
+    }
+
     const int damage =
         MapRuntimeRestrictions::scaledSpellDamage(50 + static_cast<int>(state.skillLevel), mapSpellDamagePercent);
 

@@ -1,0 +1,46 @@
+id: mm7.camp_food_by_ground
+title: A camp takes the food of the ground under the party (OY-619)
+world: mm7
+mode: faithful
+tags: [mm7, rest, regression]
+steps:
+  - note:
+      text: >-
+        The original's costs (MM8 0x488ccc): 1 on grass, 3 on snow and swamp, 4 on volcanic ground and badlands, 5 in
+        the desert, 2 anywhere else. Every camp used to take 2.
+  - new_game_flow: {start_map: out01.odm, party: {gold: 1000, food: 60, members: [{name: Ann, class: Knight, level: 100, skills: [], equipment: {}}]}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - load_map: {map: 7out02.odm}
+  - note: {text: "Harmondale's bare ground: 2."}
+  - console: {line: "tp 1280 -1280 0"}
+  - clear_hostiles: {radius: 90000}
+  - advance_runtime: {seconds: 3}
+  - console: {line: "rest heal 480"}
+  - advance_runtime: {seconds: 4}
+  - console: {line: "rest close"}
+  - assert: {food: 58}
+  - note: {text: "Its grass: 1."}
+  - console: {line: "tp -4352 9472 0"}
+  - clear_hostiles: {radius: 90000}
+  - advance_runtime: {seconds: 3}
+  - console: {line: "rest heal 480"}
+  - advance_runtime: {seconds: 4}
+  - console: {line: "rest close"}
+  - assert: {food: 57}
+  - note: {text: "The snow on its southern hills: 3."}
+  - console: {line: "tp 3328 -10496 1984"}
+  - clear_hostiles: {radius: 90000}
+  - advance_runtime: {seconds: 3}
+  - console: {line: "rest heal 480"}
+  - advance_runtime: {seconds: 4}
+  - console: {line: "rest close"}
+  - assert: {food: 54}
+  - load_map: {map: 7out06.odm}
+  - note: {text: "The Bracada Desert's sand: 5."}
+  - console: {line: "tp 6400 1280 0"}
+  - clear_hostiles: {radius: 90000}
+  - advance_runtime: {seconds: 3}
+  - console: {line: "rest heal 480"}
+  - advance_runtime: {seconds: 4}
+  - console: {line: "rest close"}
+  - assert: {food: 49}

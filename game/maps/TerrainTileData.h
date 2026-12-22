@@ -23,6 +23,9 @@ struct TerrainTileDescriptor
     uint16_t flags = 0;
 };
 
+// Food a night's camp takes on a tileset's ground, as the original has it (MM8 0x488ccc); 2 on any other ground.
+int terrainTilesetCampFood(uint16_t tileset);
+
 std::string terrainTileDataPath(uint8_t masterTile);
 
 std::optional<std::vector<TerrainTileDescriptor>> loadTerrainTileDescriptors(

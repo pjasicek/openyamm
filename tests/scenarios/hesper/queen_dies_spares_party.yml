@@ -1,0 +1,25 @@
+# OY-866 as players met it: the Hive Queen falls to blows, the map's timer starts queen_dies, and her brood killed the
+# party while the scene played.
+id: hesper.queen_dies_spares_party
+title: "Hesper: the Queen's brood leaves the party alone while queen_dies plays"
+world: hesper
+mode: faithful
+tags: [cinematics, regression]
+steps:
+  - new_game_flow: {start_map: out01.odm, party: {gold: 0, food: 10, members: [{name: Ann, class: Lich, level: 400, skills: [{name: FireMagic, level: 10, mastery: 4}], equipment: {}}, {name: Bob, class: Knight, level: 400, skills: [], equipment: {}}]}}
+  - load_map: {map: hh_d14.blv}
+  - set_pose: {map: hh_d14.blv, x: 500, y: 4448, z: -4608, yaw_degrees: 0}
+  - setup_shortcut: {kind: immortal, value: true}
+  - execute_event: {id: 71}
+  - advance_runtime: {seconds: 21}
+  - cast_spell: {member_index: 0, spell_id: 3, skill: 10, mastery: 4}
+  - setup_shortcut: {kind: immortal, value: false}
+  - damage_actor: {all: true, monster_ids: [10239], amount: 999999}
+  - advance_runtime: {seconds: 1.5}
+  - console: {line: "cinematic list", expect_contains: "playing queen_dies"}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, health: 2000}
+  - advance_runtime: {seconds: 6}
+  - console: {line: "cinematic list", expect_contains: "playing queen_dies"}
+  - assert: {member_points: {member_index: 1, health_min: 2000}}
+  # 1.5 s of the fight before the scene; the scene's 6 s would have taken 180 game seconds more.
+  - assert: {buff: {spell_id: 3, remaining_min: 35900}}

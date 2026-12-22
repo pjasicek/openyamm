@@ -343,6 +343,8 @@ struct OutdoorMapData
     std::array<uint16_t, 4> tileSetLookupIndices = {};
     std::vector<uint8_t> heightMap;
     std::vector<uint8_t> tileMap;
+    // Tileset of each of the 256 tile ids (applyTerrainTileDescriptorAttributes); empty when the table was not read.
+    std::vector<uint8_t> tileTilesets;
     std::vector<uint8_t> attributeMap;
     std::vector<uint32_t> someOtherMap;
     std::vector<uint16_t> normalMap;

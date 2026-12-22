@@ -1,0 +1,22 @@
+id: mm7.goblins_climb_45_degree_ramp
+title: "7d17: Goblins climb a staircase's 45 degree ramp (288 wide, 640 high) to the party at its top"
+world: mm7
+mode: faithful
+tags: [mm7, monsters, pathing]
+# OY-878. Up 45 degrees the ground a radius (60) ahead is higher than a step: the ledge guard took it for a drop at the
+# ramp's foot, the ramp blocked its own routes, and the landing's edge stopped the body below the top.
+steps:
+  - new_game_flow: {start_map: 7d17.blv, ruleset: standard, party: {gold: 1000, food: 20, members: [{name: Ann, class: Knight, level: 300, skills: [], equipment: {}}]}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: 7d17.blv, x: 624, y: 4700, z: 832, yaw_degrees: 270}
+  - spawn_actor: {monster_id: 271, count: 1, x: 560, y: 3000, z: 128}
+  - damage_actor: {actor_index: last, amount: 1}
+  - spawn_actor: {monster_id: 271, count: 1, x: 690, y: 3000, z: 128}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 20}
+  # On the floor over the staircase, within a blow's reach (about 360 between the middles).
+  - assert: {actor_visible: {actor_index: last, report_state: true, near: {x: 624, y: 4700, max_distance: 420, min_z: 824}}}
+  - assert: {actor_visible: {actor_index: last-1, report_state: true, near: {x: 624, y: 4700, max_distance: 420, min_z: 824}}}

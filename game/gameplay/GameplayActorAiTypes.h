@@ -1410,6 +1410,9 @@ struct ActorAiFrameFacts
     // False on a map whose ward bars monster magic (IGameplayWorldRuntime::allowsMonsterSpellcasting): every actor
     // chooses as if it had no castable spell, in real time and turn-based combat alike.
     bool monsterSpellcastingAllowed = true;
+    // A cinematic has the view of every party monsters could fight here (cinematicHoldsFight): no actor starts an
+    // attack or a cast at a party. Actors still fight each other, as the scripted fights some cinematics show.
+    bool cinematicHoldsFight = false;
     std::vector<ActorAiFacts> backgroundActors;
     std::vector<ActorAiFacts> activeActors;
 };

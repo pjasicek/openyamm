@@ -771,6 +771,23 @@ public:
     // party is done here and sent to the host (game/coop/CoopSession.h).
     void setMirror(bool mirror);
     bool mirror() const;
+    // Its player's game shows a cinematic that takes the view (CinematicRuntime::takesOverView), so nobody steers the
+    // party (OY-866): no monster picks it, hits, water, burning floors, falls and the map's timed hazards take nothing
+    // from it, and its buffs, conditions and spell cooldowns keep their time. GameSession sets it every frame and
+    // clears it whenever a cinematic ends; it is no part of a snapshot, so no save has it.
+    void setWatchingCinematic(bool watching)
+    {
+        m_watchingCinematic = watching;
+    }
+    bool watchingCinematic() const
+    {
+        return m_watchingCinematic;
+    }
+    // Whether monsters may pick it as their target: a member can act and no cinematic has its view.
+    bool inTheFight() const
+    {
+        return !m_watchingCinematic && hasActableMember();
+    }
     // Whether this game only shows the quest pouch: in a co-op session a guest's game holds a copy of the world's
     // quest pouch, which is the host's world's. A copy that its player changed would differ from the host's until
     // the host's next state put it back, and what was lifted out of it meanwhile came back as a second item. So
@@ -792,7 +809,13 @@ public:
     void seed(const PartySeed &seed);
     const std::string &lastOutdoorMapFileName() const;
     void setLastOutdoorMapFileName(const std::string &mapFileName);
-    void applyMovementEffects(const OutdoorMovementEffects &effects);
+    // Which hazards took hit points from a member: water every member is protected from drowns nobody (OY-679).
+    struct MovementEffectsResult
+    {
+        bool drowning = false;
+        bool burning = false;
+    };
+    MovementEffectsResult applyMovementEffects(const OutdoorMovementEffects &effects);
     void applyEventRuntimeState(const EventRuntimeState &runtimeState, bool grantItemsToInventory = true);
     void setDebugDamageImmune(bool enabled);
     // The solo HUD's self combat text (GameplaySoloHud): what befell a member, pushed as it happens and taken where
@@ -1533,6 +1556,7 @@ private:
     std::array<std::vector<InventoryItem>, ItemPouchCount> m_pouches;
     PartyRulesetState m_rulesetState;
     bool m_mirror = false;
+    bool m_watchingCinematic = false;
     // The snapshot's fields that are the party's own, as they are: what restoreSnapshot and applyMirror share.
     void assignSnapshotFields(const Snapshot &snapshot);
     // Where each pouch's items are kept, in ItemPouch order.

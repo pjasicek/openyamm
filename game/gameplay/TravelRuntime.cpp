@@ -31,6 +31,8 @@ bool applyTravelCost(
         return false;
     }
 
+    // A journey ends the cinematic that sent the party on it: the days on the road age its buffs as any do.
+    party.setWatchingCinematic(false);
     std::vector<Party *> parties = {&party};
     parties.insert(parties.end(), otherParties.begin(), otherParties.end());
     const int waitDays = std::max(0, cost.waitDays);

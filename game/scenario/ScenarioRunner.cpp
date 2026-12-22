@@ -13120,6 +13120,20 @@ bool assertActorVisible(
 
     bool success = true;
 
+    // z_min, z_max: the height its feet are at.
+    if (actorNode["z_min"] || actorNode["z_max"])
+    {
+        const float minimum = actorNode["z_min"].as<float>(std::numeric_limits<float>::lowest());
+        const float maximum = actorNode["z_max"].as<float>(std::numeric_limits<float>::max());
+
+        if (!hasRuntimeState || runtimeState.preciseZ < minimum || runtimeState.preciseZ > maximum)
+        {
+            failures.push_back(stepLocation(step) + ": actor_visible height is "
+                + (hasRuntimeState ? std::to_string(runtimeState.preciseZ) : std::string("unknown")));
+            success = false;
+        }
+    }
+
     if (actorNode["monster_id"] && actorNode["monster_id"].IsScalar()
         && inspectState.monsterId != actorNode["monster_id"].as<uint32_t>())
     {

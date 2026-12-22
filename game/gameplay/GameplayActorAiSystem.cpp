@@ -4394,6 +4394,12 @@ void AI_PursueByMode(ActorAiCommandContext &ai, PursueActionMode mode, float min
 
 bool actorAttackReady(const ActorAiFacts &actor, const ActorAiFrameFacts &frame)
 {
+    // While a cinematic plays the party cannot answer: its enemies wait, and fight on when it ends (OY-866).
+    if (frame.cinematicHoldsFight && actor.target.currentKind == ActorAiTargetKind::Party)
+    {
+        return false;
+    }
+
     if (frame.turnBased.mode == ActorTurnBasedMode::RealTime)
     {
         return actor.runtime.attackCooldownSeconds <= 0.0f;

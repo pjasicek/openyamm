@@ -1,0 +1,59 @@
+# A spawn point's pack stands in a ring round the point, while the original puts all of it on the point, so the ring must
+# not carry a monster where its point does not lead (OY-877). Before the fix one Fire Archer of the Frozen Highlands'
+# towers stood in the air past the parapet and fell 658 to the ground on this visit, one Agar's Monster of the Eel
+# Infested Waters stood inside the house beside its beach (HFe1_S) on every visit, and New Sorpigal's spawn point 29,
+# at z 19499, dropped its Goblins onto the castle (1984) in the party's view.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm6/packs_stay_by_their_point.yml --scenario-no-color
+id: mm6.packs_stay_by_their_point
+title: "MM6: no monster of a pack hangs in the air, falls off its tower or stands in a house beside its spawn point"
+world: mm6
+mode: faithful
+tags: [mm6, spawns, regression]
+steps:
+  - new_game_flow: {start_map: outb2.odm, ruleset: standard}
+  - setup_shortcut: {kind: immortal, value: true}
+  - load_map: {map: outb2.odm}
+  - load_map: {map: outb3.odm}
+  - load_map: {map: outc1.odm}
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      source: |
+        local n, guards = 0, 0
+        while evt.GetMapActorHp(n) do
+          local x, y, z = evt.GetMapActorPosition(n)
+          -- The tower at (1596, 13739): its archers' places reach 250 from it; the ground is at 640, the top at 1284.
+          if evt.GetMapActorMonsterId(n) == 477 and math.abs(x - 1596) < 400 and math.abs(y - 13739) < 400 then
+            guards = guards + 1
+            assert(z > 1200, string.format("archer %d fell off its tower to %.0f %.0f %.0f", n, x, y, z))
+          end
+          n = n + 1
+        end
+        assert(guards >= 3, "the tower has " .. guards .. " archers")
+  - load_map: {map: oute1.odm}
+  - lua_event:
+      source: |
+        local n, pack = 0, 0
+        while evt.GetMapActorHp(n) do
+          local x, y, z = evt.GetMapActorPosition(n)
+          -- Point 43's pack and the house east of it.
+          if math.abs(x - 16752) < 1000 and math.abs(y + 16864) < 1000 and evt.GetMapActorMonsterId(n) > 0 then
+            pack = pack + 1
+            assert(not (x > 16960 and x < 17408 and y > -17296 and y < -16720 and z < 200),
+              string.format("monster %d stands in the house at %.0f %.0f %.0f", n, x, y, z))
+          end
+          n = n + 1
+        end
+        assert(pack >= 2, "the beach has " .. pack .. " monsters")
+  - load_map: {map: oute3.odm}
+  - lua_event:
+      source: |
+        local n, castle = 0, 0
+        while evt.GetMapActorHp(n) do
+          local x, y, z = evt.GetMapActorPosition(n)
+          if math.abs(x + 17703) < 700 and math.abs(y + 15498) < 700 then
+            castle = castle + 1
+            assert(z < 2100, string.format("monster %d hangs at %.0f %.0f %.0f", n, x, y, z))
+          end
+          n = n + 1
+        end
+        assert(castle >= 3, "the castle has " .. castle .. " monsters")

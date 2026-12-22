@@ -1151,6 +1151,66 @@ TEST_CASE("actor path runtime limits ground shortcuts to local route progress")
     CHECK(shortcutDistance <= request.object.stepLength * 6.0f + 0.001f);
 }
 
+TEST_CASE("a search cut by its node limit is repeated wider, and a found way keeps the width (OY-878)")
+{
+    PathMap map;
+    map.setFacets({
+        makeRuntimeFloor(-480.0f, 480.0f, -480.0f, 480.0f, 0.0f),
+        makeRuntimeWall(72.0f, -400.0f, 400.0f, 0.0f, 120.0f)
+    });
+
+    ActorPathResolveRequest request = makeRuntimeRequest();
+    request.source = {0.0f, 0.0f, 0.0f};
+    request.target = {144.0f, 0.0f, 0.0f};
+    request.mapRevision = map.revision();
+    request.allowPartialPath = true;
+    request.nodeLimit = 60;
+    const auto searchFrom = [&map, &request](ActorPathRuntime &runtime, double nowSeconds)
+    {
+        runtime.resetActor(request.actorIndex);
+        request.nowSeconds = nowSeconds;
+        return runtime.resolveWaypoint(map, request);
+    };
+
+    // Not widened unless asked for.
+    ActorPathRuntime fixedLimit;
+    CHECK(searchFrom(fixedLimit, 10.0).planStatus != PathPlanStatus::Success);
+    const ActorPathResolveResult repeated = searchFrom(fixedLimit, 20.0);
+    REQUIRE(repeated.planned);
+    CHECK_LE(repeated.analyzedNodeCount, 61u);
+
+    request.widestNodeLimit = 60 * 64;
+    ActorPathRuntime runtime;
+    ActorPathResolveResult result = searchFrom(runtime, 10.0);
+    CHECK_LE(result.analyzedNodeCount, 61u);
+    result = searchFrom(runtime, 20.0);
+    REQUIRE(result.planned);
+    CHECK_GT(result.analyzedNodeCount, 61u);
+    CHECK_LE(result.analyzedNodeCount, 121u);
+    double nowSeconds = 20.0;
+
+    for (int repeat = 0; repeat < 6 && result.planStatus != PathPlanStatus::Success; ++repeat)
+    {
+        nowSeconds += 2000.0;
+        result = searchFrom(runtime, nowSeconds);
+    }
+
+    REQUIRE_EQ(result.planStatus, PathPlanStatus::Success);
+    const size_t neededNodes = result.analyzedNodeCount;
+    REQUIRE_GT(neededNodes, 121u);
+    // The next search finds the way at once.
+    result = searchFrom(runtime, nowSeconds + 2.0);
+    CHECK_EQ(result.planStatus, PathPlanStatus::Success);
+    CHECK_EQ(result.analyzedNodeCount, neededNodes);
+
+    // The route is kept when it leads out of the planning range.
+    request.planningRange = 100.0f;
+    request.nowSeconds = nowSeconds + 2.1;
+    const ActorPathResolveResult followed = runtime.resolveWaypoint(map, request);
+    CHECK_FALSE(followed.outOfRange);
+    CHECK(followed.pathActive);
+}
+
 TEST_CASE("actor path runtime reports out of range without suppressing direct fallback")
 {
     PathMap map;

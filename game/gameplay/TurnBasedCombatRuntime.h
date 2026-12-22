@@ -84,6 +84,7 @@ public:
 
     // Movement-stage input spends the movement budget by walking time (one point per 1/128 s held).
     // In the classic scheme Left/Right turn the party, which is free in every turn-based stage like the original.
+    // Fly Up and Fly Down stay in the input during the movement stage and cost nothing; other stages drop them.
     bool noteMovementInput(GameplayInputFrame &input, float deltaSeconds, bool classicTurnKeys = false);
     float movementDeltaSecondsForFrame(float fallbackDeltaSeconds) const;
     float consumePendingGameTimeAdvanceMinutes();

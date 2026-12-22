@@ -677,6 +677,7 @@ public:
     void showActorSpellBuff(size_t actorIndex, uint32_t spellId) override;
     void showActorTalentLook(size_t actorIndex, const std::string &talentId) override;
     bool removePetBody(uint32_t actorId, bool fade = true) override;
+    bool removeSummonedMonster(size_t actorIndex, bool onlyUnseen) override;
     bool movePetBody(uint32_t actorId, float x, float y, float z) override;
     std::vector<ReplicaWorldLook> takeReplicaWorldLooks() override;
     void playReplicaWorldLook(const ReplicaWorldLook &look) override;
@@ -1387,6 +1388,9 @@ private:
         IndoorActorAiPerformanceDiagnostics *pDiagnostics = nullptr);
     bool applyIndoorActorPhysicsStep(IndoorMovementController &movementController, size_t actorIndex);
     std::optional<GameplayWorldPoint> actorImpactPoint(size_t actorIndex) const;
+    // factor of the actor's height above its feet, or of its drawn model's top when that is lower (OY-556; outdoors
+    // OutdoorWorldRuntime::mapActorDrawnHeightShare).
+    float actorDrawnHeightShare(size_t actorIndex, float factor) const;
     bool spawnIndoorProjectileImpactVisual(
         const GameplayProjectileService::ProjectileState &projectile,
         const GameplayWorldPoint &point,

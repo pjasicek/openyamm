@@ -870,6 +870,14 @@ TEST_CASE("shared actor AI uses a missile attack outside melee range when the me
     CHECK(*update.state.queuedAttackAbility == GameplayActorAttackAbility::Attack1);
     REQUIRE(update.animation.animationState.has_value());
     CHECK(*update.animation.animationState == ActorAiAnimationState::AttackRanged);
+
+    // The same monster while a cinematic has the party's view starts nothing (OY-866).
+    frame.cinematicHoldsFight = true;
+    const OpenYAMM::Game::ActorAiFrameResult held = system.updateActors(frame);
+    REQUIRE_EQ(held.actorUpdates.size(), 1u);
+    CHECK_FALSE(held.actorUpdates.front().state.queuedAttackAbility.has_value());
+    CHECK_FALSE(held.actorUpdates.front().state.motionState == ActorAiMotionState::Attacking);
+    CHECK(held.projectileRequests.empty());
 }
 
 TEST_CASE("shared actor AI closes in on a far party with only a missile")

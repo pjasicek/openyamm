@@ -2314,6 +2314,13 @@ void GameplayCombatController::handlePendingCombatEvents(
             continue;
         }
 
+        // Every blow, missile, blast and charge at a party lands here: none hurts one whose player watches a cinematic
+        // and cannot answer (OY-866). What the party's own missiles do to monsters is worked out above as ever.
+        if (context.party.watchingCinematic())
+        {
+            continue;
+        }
+
         uint32_t sourceAttackPreferences = 0;
 
         // A party's own missile has no monster behind it: no attack preferences, hit roll, evasion, cover, special

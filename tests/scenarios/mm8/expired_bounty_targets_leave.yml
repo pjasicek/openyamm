@@ -1,0 +1,36 @@
+# A bounty's target stays past its month as long as nobody kills it and pays nothing then, so old ones piled up on the
+# town's map (OY-742: fourteen after fourteen months; MMMerge's BountyHunt.lua leaves them too). An expired living
+# target now leaves: as a day begins when no player could see it, else when the party next enters the map. spawn_actor
+# summons as the bounty office does; its group 39 is the hunts'. The party stands on Ravenshore's south shore: the first
+# target is in plain view, the second behind the rise to the north-east, and beside it a monster of no hunt.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm8/expired_bounty_targets_leave.yml --scenario-no-color
+id: mm8.expired_bounty_targets_leave
+title: "MM8: an expired bounty's target leaves unseen or when the map is entered again; its corpse stays"
+world: mm8
+mode: faithful
+tags: [mm8, bounty, regression]
+steps:
+  - new_game_flow:
+      start_map: out02.odm
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: out02.odm, x: 0, y: -4800, z: 81, yaw_degrees: 180, pitch: 0}
+  - spawn_actor: {monster_id: 181, x: 0, y: -6000, z: 1, group: 39}
+  - spawn_actor: {monster_id: 181, x: 2000, y: -3000, z: 129, group: 39}
+  - spawn_actor: {monster_id: 181, x: 2000, y: -2700, z: 129}
+  - advance_game_time: {hours: 24}
+  # In sight it stays, out of sight it is gone, and a monster of no hunt is left alone.
+  - assert: {actor_visible: {actor_index: last-2, dead: false, hidden: false}}
+  - assert: {actor_visible: {actor_index: last-1, hidden: true}}
+  - assert: {actor_visible: {actor_index: last, dead: false, hidden: false}}
+  # A slain target stays a corpse with its loot, however old.
+  - spawn_actor: {monster_id: 181, x: 2000, y: -3000, z: 129, group: 39}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - advance_game_time: {hours: 24}
+  - assert: {actor_visible: {actor_index: last, dead: true, hidden: false}}
+  # The map entered again: the one that was in sight is gone as well, the corpse and the other monster are not.
+  - load_map: {map: d19.blv}
+  - load_map: {map: out02.odm}
+  - assert: {actor_visible: {actor_index: last-3, hidden: true}}
+  - assert: {actor_visible: {actor_index: last-1, dead: false, hidden: false}}
+  - assert: {actor_visible: {actor_index: last, dead: true, hidden: false}}

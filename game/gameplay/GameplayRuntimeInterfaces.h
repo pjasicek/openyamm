@@ -996,6 +996,34 @@ struct GameplayGuestBody
     GameplayPlayerBody body = {};
 };
 
+// Whether a cinematic holds the fight for the whole map (OY-866): a party's player watches one and no other party can
+// be fought. Both worlds ask this for their actors' AI. In a co-op session the players who do not watch are fought as
+// ever, and only the parties that do are left out (Party::inTheFight).
+inline bool cinematicHoldsFight(const Party *pLocalParty, const std::vector<GameplayGuestBody> &guests)
+{
+    bool watched = pLocalParty != nullptr && pLocalParty->watchingCinematic();
+
+    for (const GameplayGuestBody &guest : guests)
+    {
+        watched = watched || (guest.pParty != nullptr && guest.pParty->watchingCinematic());
+    }
+
+    if (!watched || (pLocalParty != nullptr && pLocalParty->inTheFight()))
+    {
+        return false;
+    }
+
+    for (const GameplayGuestBody &guest : guests)
+    {
+        if (guest.pParty != nullptr && guest.pParty->inTheFight())
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 // A face's attributes as a co-op host tells its guests' replicas of them when they change
 // (IGameplayWorldRuntime::applyReplicaFaceAttributes): indoors by the face's index, outdoors by its place among the
 // BModels' faces taken one after another.
@@ -1569,6 +1597,13 @@ public:
     {
         return false;
     }
+    // The movement stage of turn-based combat: the party rises or sinks by the Fly spell (flightKeyHeld: Fly Up or Fly
+    // Down) or still comes down after Land, which costs no movement points, as in the original (OY-654).
+    virtual bool partyNeedsTurnBasedFlightUpdate(bool flightKeyHeld) const
+    {
+        static_cast<void>(flightKeyHeld);
+        return false;
+    }
     // A dash (dashParty) still carries the party: turn-based combat moves it and waits for it to end.
     virtual bool partyDashActive() const
     {
@@ -1969,6 +2004,14 @@ public:
     {
         (void)request;
         return std::nullopt;
+    }
+    // Takes a living monster summoned here during play (no placed one, no spawn point's, no pet) off the map: no death,
+    // no loot, no kill. With onlyUnseen it stays while any player could see it. False when it stays.
+    virtual bool removeSummonedMonster(size_t actorIndex, bool onlyUnseen)
+    {
+        (void)actorIndex;
+        (void)onlyUnseen;
+        return false;
     }
     // Every pet body of the map that has not been removed, living or dead.
     virtual void collectPetBodies(std::vector<GameplayPetBodyState> &bodies) const

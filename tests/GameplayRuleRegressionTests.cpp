@@ -681,6 +681,35 @@ TEST_CASE("outdoor water damage tick reports drowning status text")
     CHECK_EQ(partyRuntime.movementStatusText(), "You are drowning!");
 }
 
+TEST_CASE("the drowning line shows only while the water hurts a member (OY-679)")
+{
+    const SyntheticOutdoorWaterBoundaryScenario boundary = createSyntheticOutdoorWaterBoundaryScenario();
+    OpenYAMM::Game::OutdoorMovementDriver movementDriver(
+        boundary.mapData, std::nullopt, std::nullopt, std::nullopt, std::nullopt);
+    OpenYAMM::Game::ItemTable itemTable = {};
+    OpenYAMM::Game::OutdoorPartyRuntime partyRuntime(std::move(movementDriver), itemTable);
+    partyRuntime.initialize(boundary.waterX, boundary.waterY, 0.0f, true);
+    OpenYAMM::Game::Party &party = partyRuntime.party();
+    party.seed(createRegressionPartySeed());
+
+    // Every member has Water Walking of their own (an item or potion): the water ticks, nobody loses a point.
+    for (size_t index = 0; index < party.members().size(); ++index)
+    {
+        party.member(index)->waterWalking = true;
+    }
+
+    const int health = party.totalHealth();
+    partyRuntime.update(OpenYAMM::Game::OutdoorMovementInput{}, 1.0f);
+    CHECK_EQ(party.totalHealth(), health);
+    CHECK(partyRuntime.movementStatusText().empty());
+
+    // One member without it drowns, and the line says so.
+    party.member(1)->waterWalking = false;
+    partyRuntime.update(OpenYAMM::Game::OutdoorMovementInput{}, 1.0f);
+    CHECK_LT(party.totalHealth(), health);
+    CHECK_EQ(partyRuntime.movementStatusText(), "You are drowning!");
+}
+
 TEST_CASE("outdoor fluid BModel floors do not drown the party")
 {
     // Fountains and the pools before dungeon entrances are Fluid BModel floors: the original drowns only on water
@@ -3181,6 +3210,34 @@ TEST_CASE("outdoor terrain descriptors use mm6 and mm7 merged tile tables")
     CHECK((*nighonDescriptors)[126].textureName == "7wtrtyl");
 }
 
+TEST_CASE("a camp takes the food of the ground under it (OY-619)")
+{
+    // The original's costs by tileset (MM8 0x488ccc).
+    const std::array<int, 9> expectedFood = {1, 3, 5, 4, 2, 2, 4, 3, 2};
+
+    for (uint16_t tileset = 0; tileset < expectedFood.size(); ++tileset)
+    {
+        CAPTURE(tileset);
+        CHECK_EQ(OpenYAMM::Game::terrainTilesetCampFood(tileset), expectedFood[tileset]);
+    }
+
+    OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+    REQUIRE(initializeTestAssetFileSystem(assetFileSystem));
+    OpenYAMM::Game::OutdoorMapData mapData = {};
+    mapData.fileName = "out04.odm";
+    mapData.masterTile = 1;
+    mapData.tileSetLookupIndices = {594, 558, 450, 522};
+    mapData.tileMap.assign(mapData.terrainSampleCount(), 90);
+    CHECK_FALSE(OpenYAMM::Game::sampleOutdoorTerrainTileset(mapData, 256.0f, -256.0f).has_value());
+    REQUIRE(OpenYAMM::Game::applyTerrainTileDescriptorAttributes(assetFileSystem, mapData));
+    const std::optional<std::vector<OpenYAMM::Game::TerrainTileDescriptor>> descriptors =
+        OpenYAMM::Game::loadTerrainTileDescriptors(assetFileSystem, mapData);
+    REQUIRE(descriptors.has_value());
+    const std::optional<uint8_t> tileset = OpenYAMM::Game::sampleOutdoorTerrainTileset(mapData, 256.0f, -256.0f);
+    REQUIRE(tileset.has_value());
+    CHECK_EQ(uint16_t(*tileset), (*descriptors)[90].tileset);
+}
+
 TEST_CASE("outdoor terrain descriptor flags are applied to movement attributes")
 {
     OpenYAMM::Engine::AssetFileSystem assetFileSystem;
@@ -3666,6 +3723,95 @@ TEST_CASE("incoming monster hits do not add character recovery")
 
     CHECK_LT(pMember->health, pMember->maxHealth);
     CHECK_EQ(pMember->recoverySecondsRemaining, doctest::Approx(0.0f));
+}
+
+TEST_CASE("nothing hurts a party whose player watches a cinematic and its buffs keep their time (OY-866)")
+{
+    constexpr uint32_t ActorId = 65;
+
+    OpenYAMM::Game::Party party = makeMonsterSpecialAttackTestParty();
+    MonsterSpecialAttackTestWorldRuntime world = {};
+    world.actorInfo = OpenYAMM::Game::GameplayCombatActorInfo{
+        .actorId = ActorId,
+        .monsterLevel = 1,
+        .attackBonus = 1000,
+        .displayName = "Cinematic Test Striker",
+    };
+    party.applyPartyBuff(OpenYAMM::Game::PartyBuffId::FireResistance, 600.0f, 10,
+        OpenYAMM::Game::spellIdValue(OpenYAMM::Game::SpellId::FireResistance), 5,
+        OpenYAMM::Game::SkillMastery::Expert, 0);
+
+    // A blow, a missile, a tick of water and of a burning floor, a fall, and a minute of the clock.
+    const auto harm = [&party, &world]()
+    {
+        OpenYAMM::Game::GameplayCombatController controller = {};
+        controller.recordMonsterMeleeImpact(ActorId, 4, 1000, OpenYAMM::Game::CombatDamageType::Irresistible,
+            OpenYAMM::Game::GameplayActorAttackAbility::Attack1);
+        controller.recordPartyProjectileImpact(ActorId, 4, 1000, 0, false,
+            OpenYAMM::Game::CombatDamageType::Irresistible, OpenYAMM::Game::GameplayActorAttackAbility::Attack1);
+        OpenYAMM::Game::GameplayCombatController::PendingCombatEventContext context{party, &world, nullptr};
+        controller.handleAndClearPendingCombatEvents(context);
+
+        OpenYAMM::Game::OutdoorMovementEffects effects = {};
+        effects.waterDamageTicks = 1;
+        effects.burningDamageTicks = 1;
+        effects.maxFallDamageDistance = 1024.0f;
+        effects.playLandingSound = true;
+        party.advanceTimedStates(60.0f);
+        return party.applyMovementEffects(effects);
+    };
+    const auto buffSeconds = [&party]()
+    {
+        const OpenYAMM::Game::PartyBuffState *pBuff =
+            party.partyBuff(OpenYAMM::Game::PartyBuffId::FireResistance);
+        return pBuff != nullptr ? pBuff->remainingSeconds : 0.0f;
+    };
+
+    party.setWatchingCinematic(true);
+    const uint32_t landingsBefore = party.landingSoundCount();
+    const OpenYAMM::Game::Party::MovementEffectsResult watched = harm();
+    CHECK_FALSE(watched.drowning);
+    CHECK_FALSE(watched.burning);
+    CHECK_EQ(party.landingSoundCount(), landingsBefore + 1);
+    CHECK_EQ(party.member(0)->health, party.member(0)->maxHealth);
+    CHECK_EQ(buffSeconds(), doctest::Approx(600.0f));
+    CHECK_FALSE(party.inTheFight());
+
+    // A loaded game never starts out marked.
+    OpenYAMM::Game::Party loaded = party;
+    loaded.restoreSnapshot(party.snapshot());
+    CHECK_FALSE(loaded.watchingCinematic());
+
+    // The scene is over: everything counts again.
+    party.setWatchingCinematic(false);
+    CHECK(party.inTheFight());
+    const OpenYAMM::Game::Party::MovementEffectsResult after = harm();
+    CHECK(after.drowning);
+    CHECK(after.burning);
+    CHECK_LT(party.member(0)->health, party.member(0)->maxHealth);
+    CHECK_EQ(buffSeconds(), doctest::Approx(540.0f));
+}
+
+TEST_CASE("a cinematic holds the fight only while every party that can be fought watches it (OY-866)")
+{
+    using OpenYAMM::Game::cinematicHoldsFight;
+
+    OpenYAMM::Game::Party host = makeMonsterSpecialAttackTestParty();
+    OpenYAMM::Game::Party guest = makeMonsterSpecialAttackTestParty();
+    const std::vector<OpenYAMM::Game::GameplayGuestBody> guests = {
+        OpenYAMM::Game::GameplayGuestBody{1, &guest, {}}};
+
+    CHECK_FALSE(cinematicHoldsFight(nullptr, {}));
+    CHECK_FALSE(cinematicHoldsFight(&host, {}));
+    host.setWatchingCinematic(true);
+    CHECK(cinematicHoldsFight(&host, {}));
+
+    // Another player's party that does not watch keeps the fight going, whichever of the two watches.
+    CHECK_FALSE(cinematicHoldsFight(&host, guests));
+    guest.setWatchingCinematic(true);
+    CHECK(cinematicHoldsFight(&host, guests));
+    host.setWatchingCinematic(false);
+    CHECK_FALSE(cinematicHoldsFight(&host, guests));
 }
 
 TEST_CASE("monster hour of power resistance bonus only affects OE elemental damage types")

@@ -814,11 +814,6 @@ void IndoorPartyRuntime::update(
             effects.burningDamageTicks += 1;
             m_burningDamageTimerSeconds -= DamageTickSeconds;
         }
-
-        if (effects.burningDamageTicks > 0)
-        {
-            m_movementStatusText = Engine::tr("You are burning!");
-        }
     }
     else
     {
@@ -826,11 +821,16 @@ void IndoorPartyRuntime::update(
     }
 
     effects.indoor = !m_openAir;
-    m_party.applyMovementEffects(effects);
+
+    if (m_party.applyMovementEffects(effects).burning)
+    {
+        m_movementStatusText = Engine::tr("You are burning!");
+    }
 
     if (inWaterMap)
     {
-        updateWaterBreath(turnBasedStep ? 0.0f : deltaSeconds);
+        // Held breath waits while a cinematic has the view: nobody can bring the party up for air.
+        updateWaterBreath(turnBasedStep || m_party.watchingCinematic() ? 0.0f : deltaSeconds);
     }
 }
 
@@ -945,8 +945,11 @@ void IndoorPartyRuntime::advanceTurnBasedHazards(float seconds)
         OutdoorMovementEffects effects = {};
         effects.burningDamageTicks = 1;
         effects.indoor = !m_openAir;
-        m_party.applyMovementEffects(effects);
-        m_movementStatusText = Engine::tr("You are burning!");
+
+        if (m_party.applyMovementEffects(effects).burning)
+        {
+            m_movementStatusText = Engine::tr("You are burning!");
+        }
     }
 
     if (waterActive())

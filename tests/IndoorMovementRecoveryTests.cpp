@@ -59,6 +59,132 @@ IndoorMoveState pressIntoWall(IndoorMovementController &controller, const Indoor
 }
 }
 
+TEST_CASE("a flyer lower than two radii stays under a flat ceiling and out of the wall (OY-681)")
+{
+    // A Fire Dragonfly (30 high, radius 60) held at its own height under the ceiling had the centre of its ball above
+    // it, where the wall (x 0) ends, and passed into the wall.
+    IndoorMapData map = recoveryRoom();
+    const size_t firstVertex = map.vertices.size();
+    map.vertices.insert(map.vertices.end(), {{-512, -512, 256}, {512, -512, 256}, {512, 512, 256}, {-512, 512, 256}});
+    IndoorFace ceiling;
+
+    for (size_t corner : {3, 2, 1, 0})
+    {
+        ceiling.vertexIndices.push_back(static_cast<uint16_t>(firstVertex + corner));
+    }
+
+    ceiling.facetType = 5;
+    ceiling.roomNumber = 1;
+    map.faces.push_back(ceiling);
+    IndoorSector &sector = map.sectors[1];
+    sector.ceilingFaceIds = {2};
+    sector.ceilingCount = 1;
+    sector.faceIds = sector.nonBspFaceIds = {0, 1, 2};
+    sector.faceCount = sector.nonBspFaceCount = 3;
+
+    std::optional<MapDeltaData> delta = MapDeltaData{};
+    std::optional<EventRuntimeState> events = EventRuntimeState{};
+    IndoorMovementController controller(map, &delta, &events);
+    const IndoorBodyDimensions body = {60.0f, 30.0f};
+    IndoorMoveState state = controller.initializeStateFromEyePosition(400.0f, 0.0f, 100.0f + body.height, body);
+
+    for (int step = 0; step < 256; ++step)
+    {
+        state.verticalVelocity = 200.0f;
+        state = controller.resolveFlyingActorMove(state, body, -300.0f, 0.0f, 1.0f / 128.0f);
+    }
+
+    CHECK_GT(state.footZ, 100.0f);
+    CHECK_LT(state.footZ, 256.0f - 2.0f * body.radius + 2.0f);
+    CHECK_GT(state.x, 55.0f);
+    // It reached the wall and was not held up on the way.
+    CHECK_LT(state.x, 100.0f);
+}
+
+namespace
+{
+// A floor at 0 (x -400..0), a riser of the given height, a 45 degree slope up to 200 and a floor there (to x 600).
+IndoorMapData rampOf45Degrees(int riserHeight)
+{
+    const int slopeEnd = 200 - riserHeight;
+    IndoorMapData map;
+    map.vertices = {
+        {-400, -256, 0}, {0, -256, 0}, {0, 256, 0}, {-400, 256, 0},
+        {0, -256, riserHeight}, {slopeEnd, -256, 200}, {slopeEnd, 256, 200}, {0, 256, riserHeight},
+        {600, -256, 200}, {600, 256, 200}
+    };
+    std::vector<std::pair<std::vector<uint16_t>, uint8_t>> faces = {
+        {{0, 1, 2, 3}, 3}, {{4, 5, 6, 7}, 4}, {{5, 8, 9, 6}, 3}
+    };
+
+    if (riserHeight > 0)
+    {
+        faces.push_back({{1, 4, 7, 2}, 1});
+    }
+
+    map.sectors.resize(2);
+    IndoorSector &sector = map.sectors[1];
+
+    for (const auto &[vertexIndices, facetType] : faces)
+    {
+        const uint16_t faceId = static_cast<uint16_t>(map.faces.size());
+        IndoorFace face;
+        face.vertexIndices = vertexIndices;
+        face.facetType = facetType;
+        face.roomNumber = 1;
+        map.faces.push_back(face);
+        (facetType == 1 ? sector.wallFaceIds : sector.floorFaceIds).push_back(faceId);
+        sector.faceIds.push_back(faceId);
+    }
+
+    sector.minX = -400;
+    sector.maxX = 600;
+    sector.minY = -256;
+    sector.maxY = 256;
+    sector.minZ = 0;
+    sector.maxZ = 1024;
+    sector.nonBspFaceIds = sector.faceIds;
+    sector.floorCount = static_cast<uint16_t>(sector.floorFaceIds.size());
+    sector.wallCount = static_cast<uint16_t>(sector.wallFaceIds.size());
+    sector.faceCount = sector.nonBspFaceCount = static_cast<uint16_t>(sector.faceIds.size());
+    return map;
+}
+
+IndoorMoveState monsterWalksEast(const IndoorMapData &map)
+{
+    std::optional<MapDeltaData> delta = MapDeltaData{};
+    std::optional<EventRuntimeState> events = EventRuntimeState{};
+    IndoorMovementController controller(map, &delta, &events);
+    const IndoorBodyDimensions body = {56.0f, 145.0f};
+    IndoorMoveState state = controller.initializeStateFromEyePosition(-200.0f, 0.0f, body.height, body);
+    REQUIRE(state.grounded);
+
+    for (int step = 0; step < 384; ++step)
+    {
+        state = controller.resolveMove(state, body, 255.0f, 0.0f, false, 1.0f / 128.0f,
+            nullptr, 0, false, nullptr, false, false, 420.0f, 1.0f, false, true, false, true, true);
+    }
+
+    return state;
+}
+}
+
+TEST_CASE("a monster climbs a 45 degree ramp, also with a riser at its foot (OY-878)")
+{
+    for (int riserHeight : {0, 32})
+    {
+        CAPTURE(riserHeight);
+        const IndoorMoveState state = monsterWalksEast(rampOf45Degrees(riserHeight));
+        CHECK_GT(state.x, 250.0f);
+        CHECK_EQ(state.footZ, doctest::Approx(200.0f).epsilon(0.02));
+    }
+
+    // An open-air map whose scene blocks steep slopes keeps them blocked for monsters as for the party.
+    IndoorMapData blocked = rampOf45Degrees(0);
+    blocked.partySteepSlopesBlock = true;
+    CHECK_LT(monsterWalksEast(blocked).footZ, 110.0f);
+}
+
 TEST_CASE("a party that leaves an open-air map is put back where it last stood")
 {
     // Solid ground west of x 0; east of it a sky face 300 lower, and nothing at all beyond x 512.

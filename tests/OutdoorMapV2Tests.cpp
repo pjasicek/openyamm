@@ -4,6 +4,7 @@
 
 #include <doctest/doctest.h>
 
+#include <algorithm>
 #include <cstring>
 #include <optional>
 #include <string>
@@ -220,6 +221,44 @@ TEST_CASE("odm v2 terrain sampling reaches the far edge of a 160 map")
     CHECK(isOutdoorVoidCell(voidMap, 155, 150));
     CHECK_FALSE(isOutdoorVoidCell(voidMap, 150, 155));
     CHECK_FALSE(isOutdoorVoidCell(voidMap, 160, 150));
+}
+
+TEST_CASE("a walker reaches the land its cell is joined to, past no water, cliff or void (OY-742)")
+{
+    // Flat land of 31 x 31 cells: a river in column 10 with a ford in row 5, a cliff in columns 20 and 21.
+    OutdoorMapData map = testMap(32);
+    std::fill(map.heightMap.begin(), map.heightMap.end(), uint8_t(0));
+    std::fill(map.attributeMap.begin(), map.attributeMap.end(), uint8_t(0));
+    for (int row = 0; row < 32; ++row)
+    {
+        map.heightMap[size_t(row) * 32 + 21] = 20;
+        map.attributeMap[size_t(row) * 32 + 10] = row == 5 ? 0 : 0x02;
+    }
+
+    const float x = outdoorGridCornerWorldX(map, 2) + 256.0f;
+    const float y = outdoorGridCornerWorldY(map, 2) - 256.0f;
+    const auto cell = [](const std::vector<uint8_t> &cells, int cellX, int cellY)
+    {
+        return int(cells.at(size_t(cellY) * 31 + size_t(cellX)));
+    };
+    const std::vector<uint8_t> reached = outdoorWalkableCellsFrom(map, nullptr, x, y);
+    REQUIRE(reached.size() == size_t(31) * 31);
+    CHECK(cell(reached, 2, 2) == 1);
+    CHECK(cell(reached, 9, 30) == 1);
+    CHECK(cell(reached, 10, 6) == 0);
+    CHECK(cell(reached, 10, 5) == 1);
+    CHECK(cell(reached, 19, 30) == 1);
+    CHECK(cell(reached, 20, 15) == 0);
+    CHECK(cell(reached, 25, 15) == 0);
+
+    // The map's own water, or the end of the world, in the ford cuts the far bank off.
+    std::vector<uint8_t> landMask(size_t(31) * 31, 1);
+    landMask[size_t(5) * 31 + 10] = 0;
+    CHECK(cell(outdoorWalkableCellsFrom(map, &landMask, x, y), 15, 5) == 0);
+    map.voidCells.assign(map.terrainSampleCount(), 0);
+    map.voidCells[size_t(5) * 32 + 10] = 1;
+    CHECK(cell(outdoorWalkableCellsFrom(map, nullptr, x, y), 15, 5) == 0);
+    CHECK(outdoorWalkableCellsFrom(OutdoorMapData{}, nullptr, x, y).empty());
 }
 
 TEST_CASE("odm v2 meadow field covers the 160 grid")

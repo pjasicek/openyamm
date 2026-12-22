@@ -244,6 +244,8 @@ water with no deck under it, as the water rule tests it (`xeen/x1_bridge_walkers
 by is the room its place lies in (`coop/net_replica_monsters_indoor.yml`).
 `assert: {actor_visible: {actor_index, got_hit: bool, dying: bool}}` checks whether a monster plays its hit reaction
 or its dying clip (`arcane/standard_time_stop_held_death.yml`).
+`assert: {actor_visible: {actor_index, z_min, z_max}}` checks the height a monster's feet are at, dead or alive
+(`turn_based/falling_bodies_land.yml`).
 
 For monster AI (AI arenas, [mm9/ai/README.md](mm9/ai/README.md)): `ai_arena: {path, log}` sets an arena up (the map's
 actors hidden, the arena's monsters spawned, the party placed, the decision trace on), `assert: {ai_trace:

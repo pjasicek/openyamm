@@ -1,0 +1,23 @@
+id: mm7.dragonfly_keeps_under_ceiling
+title: "Hall under the Hill: a Fire Dragonfly under the party's floor keeps two radii under the ceiling"
+world: mm7
+mode: faithful
+tags: [mm7, monsters, flying]
+# OY-681. The party stands in the storey above a flat ceiling at z -3968. The Dragonfly (30 high, radius 60) is swept as
+# a ball 120 high; held under the ceiling by its own height only, it hung at -3998 with the ball's centre and its drawn
+# body in the ceiling, where no wall stops it.
+steps:
+  - new_game_flow: {start_map: 7d22.blv, ruleset: standard, party: {gold: 1000, food: 20, members: [{name: Ann, class: Knight, level: 300, skills: [], equipment: {}}]}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: 7d22.blv, x: 3500, y: -16000, z: -4352, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 227, count: 1, x: 3312, y: -16559, z: -4300}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 7d22.blv, x: 2304, y: -17408, z: -3968, yaw_degrees: 0}
+  - advance_runtime: {seconds: 5}
+  - assert: {actor_visible: {actor_index: last, report_state: true, z_max: -4086}}
+  - advance_runtime: {seconds: 5}
+  - assert: {actor_visible: {actor_index: last, report_state: true, z_max: -4086}}

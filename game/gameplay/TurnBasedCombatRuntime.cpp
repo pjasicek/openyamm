@@ -649,7 +649,13 @@ bool TurnBasedCombatRuntime::noteMovementInputHeld(
                 + " finished=" + (m_movementFinished ? "true" : "false"));
         }
 
+        // Rising and sinking by the Fly spell cost no movement points, as in the original (OY-654): GameSession moves
+        // the party by these keys alone when it can fly here, and drops them when it cannot.
+        const GameplayButtonInputState flyUp = input.action(KeyboardAction::FlyUp);
+        const GameplayButtonInputState flyDown = input.action(KeyboardAction::FlyDown);
         clearMovementInput(input);
+        input.actions[keyboardActionIndex(KeyboardAction::FlyUp)] = flyUp;
+        input.actions[keyboardActionIndex(KeyboardAction::FlyDown)] = flyDown;
         return false;
     }
 
@@ -663,8 +669,6 @@ bool TurnBasedCombatRuntime::noteMovementInputHeld(
     input.keyboardHeld[SDL_SCANCODE_D] = rightHeld;
     input.keyboardHeld[SDL_SCANCODE_X] = false;
     setActionState(input, KeyboardAction::Jump, false);
-    setActionState(input, KeyboardAction::FlyUp, false);
-    setActionState(input, KeyboardAction::FlyDown, false);
     input.turnBasedMovementStep = true;
     m_movementStepThisFrame = true;
     m_movementStepSeconds = stepSeconds;

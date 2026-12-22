@@ -88,3 +88,19 @@ party, through the wall between them: back the way it came.
 - Each actor still replans at most once a second (`minReplanIntervalSeconds`, also after a failed plan
   `failedRetrySeconds`); the map-wide clock is gone. The per-step budget (two new plans per 1/128 s AI step) counts
   only plans started (`ActorPathResolveResult::requested`), not finished plans taken up.
+- Indoors a search that ran into its node limit (8000) is repeated with twice the limit, up to 32000 for walkers and
+  16000 (with steps twice as long) for flyers, and waits longer in proportion (`ActorPathRuntime`, `widestNodeLimit`).
+  A route once found is followed even where it leads out of the planning range (2026-12-22, OY-878).
+
+## Slopes and low flyers indoors
+
+Status (2026-12-22, OY-878 and OY-681).
+
+- Monsters climb every floor the planner counts as walkable (normal z from 0.68665, MM8's own limit), so also ramps of
+  exactly 45 degrees. Maps with `partySteepSlopesBlock` keep the higher limit (0.70767) for party and monsters.
+- Up such a slope the ground a body's radius (60) ahead is higher than a step. The ledge guard, the contact with the
+  ramp's top edge or a crease's other slope, and the planner's radius probes therefore let ground pass that the feet
+  can walk to (`walkedGroundHeight` and `groundWalkedOnto` in `IndoorMovementController`, `PathMap::traceLineInternal`).
+- A monster that falls onto a walkable slope lands on it; its round bottom used to keep it sliding above the ground.
+- A flyer lower than two radii keeps two radii under a ceiling (`indoorFlyerClearanceHeight`), in its movement and in
+  its routes: its sweep ball otherwise passes over the ceiling and over the walls' top edges.

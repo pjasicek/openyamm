@@ -90,6 +90,11 @@ BountyHuntInteractionResult performBountyHuntInteraction(
     const BountyHuntRemoteMap *pRemoteMap = nullptr);
 // On entering a map: places the target of this month's hunt another office posted on it (BountyHuntEntry::pending).
 void spawnPendingBountyHunt(IGameplayWorldRuntime &worldRuntime, Party *pParty);
+// Takes the living targets of past months' hunts off the current map (OY-742), after spawnPendingBountyHunt when the
+// party enters it and as each day begins; onlyUnseen leaves one a player could see for a later day. This month's
+// target and the dead stay. Only the plain targets: a boss the rules spawned (MAW) is one of its map's monsters, which
+// has to be cleared before the town posts another hunt.
+void removeExpiredBountyTargets(IGameplayWorldRuntime &worldRuntime, bool onlyUnseen);
 std::string bountyHuntTargetText(
     const MonsterTable::MonsterStatsEntry &stats,
     const NpcDialogTable *pNpcDialogTable = nullptr);

@@ -1,0 +1,19 @@
+id: mm8.drowning_line_protected_party
+title: "The drowning line shows only while the water hurts someone (OY-679)"
+world: mm8
+mode: faithful
+tags: [mm8, movement, regression]
+steps:
+  - new_game_flow: {start_map: out01.odm, party: {gold: 0, food: 60, members: [{name: Ann, class: Knight, level: 60, skills: [], equipment: {}}, {name: Bob, class: Knight, level: 60, skills: [], equipment: {}}]}}
+  - grant_item: {item_id: 235, power: 200, member_index: 0}
+  - grant_item: {item_id: 235, power: 200, member_index: 1}
+  - set_pose: {map: out01.odm, x: -20000, y: 20000, z: 300, yaw_degrees: 0}
+  - advance_runtime: {seconds: 3}
+  - play_lua: {source: "log('control, unprotected: ' .. party()) log('status ' .. status())"}
+  - use_item: {item_id: 235, member_index: 0}
+  - use_item: {item_id: 235, member_index: 1}
+  - advance_runtime: {seconds: 3}
+  - play_lua: {source: "status()"}
+  - play_lua: {source: "log('protected, start: ' .. party()) log('status ' .. status())"}
+  - advance_runtime: {seconds: 12}
+  - play_lua: {source: "local s = status() log('protected: ' .. party() .. ' status: ' .. s) if s:find('drown') then error('drowning line shown to a protected party') end"}

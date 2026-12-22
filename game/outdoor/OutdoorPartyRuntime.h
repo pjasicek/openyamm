@@ -67,6 +67,10 @@ public:
     void toggleRunning();
     void toggleFlying();
     void requestLanding();
+    bool landingRequested() const
+    {
+        return m_movementDriver.landingRequested();
+    }
     void toggleWaterWalk();
     void toggleFeatherFall();
     void setRunning(bool active);

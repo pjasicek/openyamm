@@ -185,6 +185,25 @@ std::string terrainTileDataFileName(uint8_t)
     return "terrain_tile_data.txt";
 }
 
+int terrainTilesetCampFood(uint16_t tileset)
+{
+    switch (tileset)
+    {
+        case 0: // grass
+            return 1;
+        case 1: // snow
+        case 7: // swamp
+            return 3;
+        case 3: // volcanic
+        case 6: // badlands
+            return 4;
+        case 2: // desert
+            return 5;
+        default: // dirt, water, roads
+            return 2;
+    }
+}
+
 std::string terrainTileDataPath(uint8_t masterTile)
 {
     return "engine/data_tables/" + terrainTileDataFileName(masterTile);
@@ -319,6 +338,13 @@ bool applyTerrainTileDescriptorAttributes(
     if (!tileDescriptors)
     {
         return false;
+    }
+
+    outdoorMapData.tileTilesets.assign(tileDescriptors->size(), 0);
+
+    for (size_t tileId = 0; tileId < tileDescriptors->size(); ++tileId)
+    {
+        outdoorMapData.tileTilesets[tileId] = static_cast<uint8_t>((*tileDescriptors)[tileId].tileset);
     }
 
     if (outdoorMapData.attributeMap.size() != outdoorMapData.terrainSampleCount())

@@ -1,0 +1,34 @@
+# OY-255 (TB-22): outdoors a falling body hung in the air for as long as the party's turn lasted. The stables' roof in
+# New Sorpigal ends at z 622, the ground beside it lies at 160.
+id: turn_based.falling_bodies_land
+title: "Turn-based outdoors: a monster that ran off a roof and a killed flyer land on the party's turn"
+world: mm6
+mode: faithful
+tags: [turn_based, regression]
+steps:
+  - new_game_flow: {start_map: oute3.odm, party: {gold: 1000, food: 20, members: [{name: Ann, class: Knight, level: 300, skills: [], equipment: {}}]}}
+  - set_pose: {map: oute3.odm, x: -10944, y: -10400, z: 200, yaw_degrees: 90}
+  - clear_hostiles: {radius: 9000}
+  - setup_shortcut: {kind: immortal, value: true}
+  # A walker runs off the roof after the party; the player presses Enter while it is over the edge.
+  - spawn_actor: {monster_id: 195, x: -10944, y: -9060, z: 440}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {actor_visible: {actor_index: last, z_min: 400, report_state: true}}
+  - press_action: combat
+  - advance_runtime: {seconds: 2.5}
+  - assert: {turn_based: {active: true, stage: attack, report: true}}
+  - assert: {actor_visible: {actor_index: last, dead: false, z_max: 200, report_state: true}}
+  - press_action: combat
+  - damage_actor: {actor_index: last, amount: 99999}
+  # A flyer killed in the air on the party's turn. Alive, it keeps its height.
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 118, x: -8928, y: -11600, z: 1400}
+  - console: {line: "actor immobile last on"}
+  - press_action: combat
+  - advance_runtime: {seconds: 3}
+  - assert: {turn_based: {active: true, stage: attack}}
+  - assert: {actor_visible: {actor_index: last, dead: false, z_min: 1200, report_state: true}}
+  - damage_actor: {actor_index: last, amount: 99999}
+  - advance_runtime: {seconds: 3}
+  - assert: {actor_visible: {actor_index: last, z_max: 200, report_state: true}}
+  - assert: {turn_based: {active: true, stage: attack}}

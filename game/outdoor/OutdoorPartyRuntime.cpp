@@ -96,13 +96,13 @@ void OutdoorPartyRuntime::update(
 void OutdoorPartyRuntime::applyPendingMovementEffects()
 {
     const OutdoorMovementEffects effects = m_movementDriver.consumePendingEffects();
-    m_party.applyMovementEffects(effects);
+    const Party::MovementEffectsResult result = m_party.applyMovementEffects(effects);
 
-    if (effects.burningDamageTicks > 0)
+    if (result.burning)
     {
         m_movementStatusText = Engine::tr("You are burning!");
     }
-    else if (effects.waterDamageTicks > 0)
+    else if (result.drowning)
     {
         m_movementStatusText = Engine::tr("You are drowning!");
     }

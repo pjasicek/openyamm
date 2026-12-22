@@ -4,6 +4,7 @@
 #include "game/maps/MapDeltaData.h"
 #include "game/outdoor/OutdoorMovementController.h"
 #include "game/outdoor/OutdoorPathfindingBuilder.h"
+#include "game/outdoor/OutdoorWideSearches.h"
 #include "game/pathfinding/ActorPathRuntime.h"
 #include "game/pathfinding/PathPlanner.h"
 #include "tests/RegressionMapLoader.h"
@@ -1689,6 +1690,313 @@ TEST_CASE("a decoration behind another in the sweep box still stops the body")
         velocity, velocity, 0.0f, false, false, false, false, false, 512.0f, 0.0f, 4000.0f, 0.5f);
     CHECK_GE(axisDistance(party, 85.0f, 85.0f), 30.0f + 37.0f - 1.0f);
     CHECK_LT(axisDistance(party, 0.0f, 0.0f), 60.0f);
+}
+
+namespace
+{
+// OY-664: a model step at x 0 on level ground at 0, seen by a party that comes from -x.
+struct PartyStepShape
+{
+    int rise = 32;
+    // How deep the tread is; 0: none, the wall stands flush over the riser.
+    int treadDepth = 512;
+    // A 300 high wall at the tread's back.
+    bool wallBehind = false;
+    // A second step of the same rise at the tread's back, 512 deep.
+    bool secondStep = false;
+    // The height of a ceiling over the tread; 0: none.
+    int ceiling = 0;
+    bool notAStep = false;
+    // The riser's face comes before the tread's in the model.
+    bool riserFirst = true;
+};
+
+OutdoorMapData makePartyStepMap(const PartyStepShape &shape)
+{
+    OutdoorBModel bModel = {};
+    bModel.name = "party_step_test";
+
+    const auto addFace =
+        [&bModel](const std::vector<OpenYAMM::Game::OutdoorBModelVertex> &vertices, uint8_t polygonType)
+    {
+        std::vector<uint16_t> indices;
+
+        for (const OpenYAMM::Game::OutdoorBModelVertex &vertex : vertices)
+        {
+            indices.push_back(uint16_t(bModel.vertices.size()));
+            bModel.vertices.push_back(vertex);
+        }
+
+        bModel.faces.push_back(makeOutdoorFace(std::move(indices), polygonType));
+    };
+    const auto addWall = [&addFace](int x, int bottom, int top)
+    {
+        addFace({{x, 512, bottom}, {x, -512, bottom}, {x, -512, top}, {x, 512, top}}, OutdoorPolygonWall);
+    };
+    const auto addTread = [&addFace, &bModel, &shape](int minX, int maxX, int z)
+    {
+        addFace({{minX, -512, z}, {maxX, -512, z}, {maxX, 512, z}, {minX, 512, z}}, OutdoorPolygonFloor);
+        bModel.faces.back().reserved = shape.notAStep ? 1 : 0;
+    };
+
+    if (shape.riserFirst)
+    {
+        addWall(0, 0, shape.rise);
+    }
+
+    if (shape.treadDepth > 0)
+    {
+        addTread(0, shape.treadDepth, shape.rise);
+    }
+
+    if (!shape.riserFirst)
+    {
+        addWall(0, 0, shape.rise);
+    }
+
+    if (shape.wallBehind)
+    {
+        addWall(shape.treadDepth, shape.rise, shape.rise + 300);
+    }
+
+    if (shape.secondStep)
+    {
+        addWall(shape.treadDepth, shape.rise, shape.rise * 2);
+        addTread(shape.treadDepth, shape.treadDepth + 512, shape.rise * 2);
+    }
+
+    if (shape.ceiling > 0)
+    {
+        addFace({{0, -512, shape.ceiling}, {0, 512, shape.ceiling}, {512, 512, shape.ceiling},
+            {512, -512, shape.ceiling}}, OutdoorPolygonCeiling);
+    }
+
+    OutdoorMapData mapData = makeOutdoorMapWithTerrain();
+    mapData.bmodels.push_back(std::move(bModel));
+    return mapData;
+}
+
+// The party goes at the step from 300 units away, `degrees` off its normal, until it is 100 past the edge or 320 of
+// the game's 1/128 s steps are over.
+OpenYAMM::Game::OutdoorMoveState movePartyAtStep(const PartyStepShape &shape, float speed, float degrees = 0.0f)
+{
+    const OutdoorMapData mapData = makePartyStepMap(shape);
+    const OutdoorMovementController controller(mapData, std::nullopt, std::nullopt, std::nullopt, std::nullopt);
+    const OpenYAMM::Game::OutdoorBodyDimensions body = {};
+    const float angle = degrees * 3.14159265f / 180.0f;
+    OpenYAMM::Game::OutdoorMoveState state = controller.initializeStateForBody(-300.0f, 0.0f, 1.0f, body.radius);
+
+    for (int step = 0; step < 320 && state.x < 100.0f; ++step)
+    {
+        state = controller.resolveMoveForBody(state, body, speed * std::cos(angle), speed * std::sin(angle), 0.0f,
+            false, false, false, false, false, 480.0f, 1536.0f, 4000.0f, 1.0f / 128.0f);
+    }
+
+    return state;
+}
+}
+
+TEST_CASE("the party climbs a 32 high outdoor step head-on whichever of its faces comes first (OY-664)")
+{
+    for (bool riserFirst : {true, false})
+    {
+        for (int rise : {16, 24, 32})
+        {
+            for (float speed : {384.0f, 768.0f})
+            {
+                for (float degrees : {0.0f, 5.0f, 10.0f, 30.0f})
+                {
+                    PartyStepShape shape = {};
+                    shape.riserFirst = riserFirst;
+                    shape.rise = rise;
+                    const OpenYAMM::Game::OutdoorMoveState state = movePartyAtStep(shape, speed, degrees);
+                    INFO("riserFirst=" << riserFirst << " rise=" << rise << " speed=" << speed << " degrees="
+                        << degrees << " at " << state.x << "," << state.footZ);
+                    CHECK_GE(state.x, 100.0f);
+                    CHECK(state.footZ == doctest::Approx(float(rise + 1)).epsilon(0.05));
+                }
+            }
+        }
+    }
+}
+
+TEST_CASE("the party climbs outdoor stairs with treads narrower than its radius head-on (OY-664)")
+{
+    PartyStepShape shape = {};
+    shape.treadDepth = 32;
+    shape.secondStep = true;
+
+    for (float speed : {384.0f, 768.0f})
+    {
+        const OpenYAMM::Game::OutdoorMoveState state = movePartyAtStep(shape, speed);
+        INFO("speed=" << speed << " at " << state.x << "," << state.footZ);
+        CHECK_GE(state.x, 100.0f);
+        CHECK(state.footZ == doctest::Approx(65.0f).epsilon(0.05));
+    }
+}
+
+TEST_CASE("a step the party may not climb stays a wall head-on (OY-664)")
+{
+    PartyStepShape flushWall = {};
+    flushWall.treadDepth = 0;
+    flushWall.wallBehind = true;
+    PartyStepShape narrowLedge = {};
+    narrowLedge.treadDepth = 20;
+    narrowLedge.wallBehind = true;
+    PartyStepShape highStep = {};
+    highStep.rise = 64;
+    PartyStepShape lowCeiling = {};
+    lowCeiling.ceiling = 210;
+    PartyStepShape notAStep = {};
+    notAStep.notAStep = true;
+    PartyStepShape bareWall = {};
+    bareWall.treadDepth = 0;
+
+    for (const auto &[name, shape] : {std::pair{"flush wall", flushWall}, std::pair{"narrow ledge", narrowLedge},
+             std::pair{"64 high", highStep}, std::pair{"low ceiling", lowCeiling},
+             std::pair{"not a step", notAStep}, std::pair{"low wall without a tread", bareWall}})
+    {
+        for (float speed : {384.0f, 768.0f})
+        {
+            const OpenYAMM::Game::OutdoorMoveState state = movePartyAtStep(shape, speed);
+            INFO(name << " speed=" << speed << " at " << state.x << "," << state.footZ);
+            CHECK_LT(state.x, -30.0f);
+            CHECK_LT(state.footZ, 5.0f);
+        }
+    }
+}
+
+TEST_CASE("the party stands on a ledge deeper than its radius in front of a wall (OY-664)")
+{
+    PartyStepShape shape = {};
+    shape.treadDepth = 60;
+    shape.wallBehind = true;
+    const OpenYAMM::Game::OutdoorMoveState state = movePartyAtStep(shape, 384.0f);
+    INFO("at " << state.x << "," << state.footZ);
+    CHECK_GT(state.x, 0.0f);
+    CHECK_LT(state.x, 24.0f);
+    CHECK(state.footZ == doctest::Approx(33.0f).epsilon(0.05));
+}
+
+namespace
+{
+// OY-415: terrain with a ridge along the grid column 66 (x 1024), `height` samples of 32 high, from grid row 60 to 68
+// (y 2048 to -2048), its flanks one cell (512) wide.
+OutdoorMapData makeRidgeMap(uint8_t height)
+{
+    OutdoorMapData mapData = makeOutdoorMapWithTerrain();
+
+    for (size_t gridY = 60; gridY <= 68; ++gridY)
+    {
+        mapData.heightMap[terrainSampleIndex(66, gridY)] = height;
+    }
+
+    return mapData;
+}
+
+PathPlanRequest makeWalkerRequest()
+{
+    PathPlanRequest request = {};
+    request.object.radius = 40.0f;
+    request.object.height = 128.0f;
+    request.object.stepLength = 64.0f;
+    request.object.stepHeight = 128.0f;
+    request.object.dropHeight = 128.0f;
+    request.nodeLimit = 8000;
+    request.allowDirect = false;
+    return request;
+}
+}
+
+TEST_CASE("a terrain slope is measured on the triangle under the point, not on its whole cell (OY-415)")
+{
+    OutdoorMapData mapData = makeOutdoorMapWithTerrain();
+    mapData.heightMap[terrainSampleIndex(65, 64)] = 20;
+    // The cell's corner at (512, 0) is 640 high: the triangle with it is steep, the other one level.
+    CHECK(OpenYAMM::Game::outdoorTerrainSlopeTooHigh(mapData, 384.0f, -128.0f));
+    CHECK_FALSE(OpenYAMM::Game::outdoorTerrainSlopeTooHigh(mapData, 128.0f, -384.0f));
+    // A range of exactly 512 is still walkable.
+    mapData.heightMap[terrainSampleIndex(65, 64)] = 16;
+    CHECK_FALSE(OpenYAMM::Game::outdoorTerrainSlopeTooHigh(mapData, 384.0f, -128.0f));
+}
+
+TEST_CASE("an outdoor route goes round a steep ridge and over a gentle one (OY-415)")
+{
+    for (bool steep : {true, false})
+    {
+        const OutdoorMapData mapData = makeRidgeMap(steep ? 20 : 8);
+        const OutdoorPathMapBuildResult buildResult = OutdoorPathfindingBuilder::buildPathMap(mapData);
+        PathPlanRequest request = makeWalkerRequest();
+        request.source = {256.0f, 32.0f, 0.0f};
+        request.target = {1792.0f, 32.0f, 0.0f};
+        request.mapRevision = uint32_t(buildResult.pathMap.revision());
+        PathPlanner planner;
+        const PathPlanResult result = planner.plan(buildResult.pathMap, request);
+        REQUIRE(result.status == PathPlanStatus::Success);
+        float highest = 0.0f;
+        float widest = 0.0f;
+
+        for (const PathPoint &waypoint : result.waypoints)
+        {
+            highest = std::max(highest, waypoint.z);
+            widest = std::max(widest, std::fabs(waypoint.y));
+        }
+
+        INFO("steep=" << steep << " nodes=" << result.analyzedNodeCount << " highest=" << highest << " widest="
+            << widest);
+
+        if (steep)
+        {
+            CHECK_LT(highest, 8.0f);
+            CHECK_GT(widest, 2048.0f);
+        }
+        else
+        {
+            CHECK_GT(highest, 200.0f);
+            CHECK_LT(widest, 512.0f);
+        }
+    }
+}
+
+TEST_CASE("a walker goes down and along steep terrain but not up, and a flyer anywhere (OY-415)")
+{
+    const OutdoorMapData mapData = makeRidgeMap(20);
+    const OutdoorPathMapBuildResult buildResult = OutdoorPathfindingBuilder::buildPathMap(mapData);
+    const PathObject walker = makeWalkerRequest().object;
+    // The west flank rises from 0 at x 512 to 640 at x 1024.
+    const PathPoint foot = {400.0f, 32.0f, 0.0f};
+    const PathPoint flank = {768.0f, 32.0f, 320.0f};
+    CHECK_FALSE(buildResult.pathMap.canReachDirectly(foot, flank, walker));
+    CHECK(buildResult.pathMap.canReachDirectly(flank, foot, walker));
+    CHECK(buildResult.pathMap.canReachDirectly(flank, {768.0f, 900.0f, 320.0f}, walker));
+
+    PathObject flyer = walker;
+    flyer.canFly = true;
+    CHECK(buildResult.pathMap.canReachDirectly({400.0f, 32.0f, 400.0f}, {768.0f, 32.0f, 700.0f}, flyer));
+}
+
+TEST_CASE("one walker of a pack at a time searches the land to the full node limit (OY-415)")
+{
+    OpenYAMM::Game::OutdoorWideSearches searches;
+    const PathPoint pack = {0.0f, 0.0f, 0.0f};
+    const PathPoint packMate = {600.0f, 300.0f, 90.0f};
+    const PathPoint otherPack = {1500.0f, 0.0f, 0.0f};
+    const PathPoint party = {3000.0f, 0.0f, 640.0f};
+    const PathPoint partyLater = {3300.0f, 200.0f, 640.0f};
+    const PathPoint partyElsewhere = {3000.0f, 900.0f, 640.0f};
+    CHECK_FALSE(searches.held(pack, party, 1.0));
+
+    searches.hold(pack, party, 1.0);
+    CHECK(searches.held(packMate, party, 1.0));
+    CHECK(searches.held(packMate, partyLater, 5.0));
+    CHECK_FALSE(searches.held(otherPack, party, 5.0));
+    CHECK_FALSE(searches.held(packMate, partyElsewhere, 5.0));
+    // After ten seconds, or as soon as a way is found, the next one has its turn.
+    CHECK_FALSE(searches.held(packMate, party, 11.5));
+    searches.release(otherPack, party);
+    CHECK(searches.held(packMate, party, 5.0));
+    searches.release(packMate, partyLater);
+    CHECK_FALSE(searches.held(packMate, party, 5.0));
 }
 
 TEST_SUITE_END();

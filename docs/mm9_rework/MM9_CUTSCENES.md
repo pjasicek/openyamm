@@ -208,6 +208,14 @@ Shared gameplay code, indoors and outdoors (`game/gameplay/CinematicRuntime.{h,c
   A solo run's first-person arms and weapon are not drawn either (`GameplayScreenRuntime::firstPersonArmsShown`; they
   rise back into view when it ends); an ambient cinematic keeps the party's view, its HUD and its arms.
   The world keeps running (actors, timers, doors, projectiles), as in MM9.
+- **The party is spared** (the user, 2026-12-22, OY-866; MM9 let it be hurt): while a cinematic takes the view, monsters
+  start no attacks or casts at the party, and blows and missiles already on their way, water, burning floors, held
+  breath, falls and the map timers' `evt.DamagePlayer` take nothing from it. Its buffs, conditions and cooldowns keep
+  their time, and in turn-based combat the attack stage waits. Actors still walk, play clips and fight each other, and
+  scripts hurt or kill actors as ever. The cinematic's own `event` cues and done event may still hurt the party. All of
+  it reads one mark, `Party::watchingCinematic`, which `GameSession::updateGameplay` sets every frame; both worlds ask
+  `cinematicHoldsFight` for their monsters. It is never saved. An ambient cinematic changes nothing. In co-op only the
+  players whose own game shows the cinematic are spared (CO-247).
 - **Pace**: cues are timed against real-time audio (voice lines, sound ends), so fast mode (Double Speed) and the
   turn-based speeds do not apply while a cinematic takes the view: the whole frame runs at 1x
   (`GameApplication::gameplaySpeed`). An ambient one runs its own timeline at real pace while the party around it

@@ -362,6 +362,7 @@ const PlaythroughStatistics &GameSession::playthroughStatistics() const
 void GameSession::setPartyState(const Party &party)
 {
     m_partyState = party;
+    m_partyState->setWatchingCinematic(false);
     bindPartyStateCampaign();
     m_partyState->setRules(rulesetGameRules());
     m_partyState->setSoloRun(m_ruleset.options.soloRun);
@@ -372,6 +373,7 @@ void GameSession::setPartyState(const Party &party)
 void GameSession::setPartyState(Party &&party)
 {
     m_partyState = std::move(party);
+    m_partyState->setWatchingCinematic(false);
     bindPartyStateCampaign();
     m_partyState->setRules(rulesetGameRules());
     m_partyState->setSoloRun(m_ruleset.options.soloRun);
@@ -1128,12 +1130,15 @@ void GameSession::updateGuestPlayers(IGameplayWorldRuntime &worldRuntime, float 
 
     for (const std::unique_ptr<GuestPlayer> &pGuest : m_guestPlayers)
     {
-        // As a party's own movement frame does for it: recovery in real time, timed states by the game's clock.
+        // As a party's own movement frame does for it: recovery in real time, timed states by the game's clock. While
+        // its own game shows a cinematic they stand still (Party::advanceTimedStates), and are not caught up after it.
+        pGuest->party.setWatchingCinematic(pGuest->watchingCinematic);
         pGuest->party.setGameMinutes(gameMinutes);
         pGuest->party.updateRecovery(deltaSeconds);
 
         // The class bars drain in real time only, as the host's own party's (updateClassResources).
-        pGuest->party.updateClassResources(deltaSeconds, !m_turnBasedCombatRuntime.active());
+        pGuest->party.updateClassResources(
+            deltaSeconds, !m_turnBasedCombatRuntime.active() && !pGuest->watchingCinematic);
         pGuest->party.advanceTimedStates(std::max(0.0f, gameMinutes - pGuest->timedStatesGameMinutes) * 60.0f);
         pGuest->timedStatesGameMinutes = gameMinutes;
         pGuest->downSeconds = pGuest->party.hasActableMember() ? 0.0f : pGuest->downSeconds + deltaSeconds;
@@ -2037,6 +2042,23 @@ void GameSession::updateGameplay(
     const uint64_t totalBeginTickCount = collectPerformanceDiagnostics ? SDL_GetTicksNS() : 0;
     // While a cinematic plays the party takes no input: the frame runs on an input with nothing held.
     const bool cinematicPlaying = updateCinematics(rawInput, deltaSeconds);
+    // Nor is it fought or hurt, and its buffs keep their time (OY-866). Set anew every frame, so that no way out of a
+    // cinematic (its end, a skip, a map change, a load) can leave a party marked.
+    if (IGameplayWorldRuntime *pWatchedWorld = activeWorldRuntime())
+    {
+        if (Party *pOwnParty = pWatchedWorld->party())
+        {
+            pOwnParty->setWatchingCinematic(cinematicPlaying);
+        }
+    }
+
+    // In a co-op session the others fight on, unless each of them watches too or is down.
+    const bool cinematicStopsFight = cinematicPlaying
+        && std::none_of(m_guestPlayers.begin(), m_guestPlayers.end(),
+            [](const std::unique_ptr<GuestPlayer> &pGuest)
+            {
+                return !pGuest->loadingMap && pGuest->party.inTheFight();
+            });
     m_gameplayScreenRuntime.updateVoiceLines(deltaSeconds, cinematicPlaying);
     const GameplayInputFrame &unownedInput = cinematicPlaying ? m_cinematicInputFrame : rawInput;
     // A press belongs to the screen it began on. When another screen opens under a finger or button still down (a tap
@@ -2299,10 +2321,26 @@ void GameSession::updateGameplay(
             turnBasedMovementStep =
                 m_turnBasedCombatRuntime.noteMovementInput(worldInput, deltaSeconds, classicTurnKeys);
             worldMovementDeltaSeconds = m_turnBasedCombatRuntime.movementDeltaSecondsForFrame(deltaSeconds);
-            if (!turnBasedMovementStep && pWorldRuntime->partyNeedsTurnBasedPhysicsUpdate())
+            if (!turnBasedMovementStep)
             {
-                worldInput.turnBasedPhysicsStep = true;
-                worldMovementDeltaSeconds = deltaSeconds;
+                GameplayButtonInputState &flyUp = worldInput.actions[keyboardActionIndex(KeyboardAction::FlyUp)];
+                GameplayButtonInputState &flyDown = worldInput.actions[keyboardActionIndex(KeyboardAction::FlyDown)];
+                // In the movement stage the party rises, sinks and lands without spending movement points (OY-654).
+                const bool flightStep = m_turnBasedCombatRuntime.stage() == TurnBasedCombatStage::Movement
+                    && pWorldRuntime->partyNeedsTurnBasedFlightUpdate(flyUp.held || flyDown.held);
+
+                if (!flightStep)
+                {
+                    // The same keys climb ladders and swim: neither is free.
+                    flyUp = {};
+                    flyDown = {};
+                }
+
+                if (flightStep || pWorldRuntime->partyNeedsTurnBasedPhysicsUpdate())
+                {
+                    worldInput.turnBasedPhysicsStep = true;
+                    worldMovementDeltaSeconds = deltaSeconds;
+                }
             }
         }
 
@@ -2373,8 +2411,11 @@ void GameSession::updateGameplay(
             // A ruleset's timers (MAW's poison, monster regeneration and auras, solo talents) follow the game clock,
             // which turn-based combat moves once per completed turn (GameplayController); actor AI time is not it.
             const bool turnBased = m_turnBasedCombatRuntime.active();
-            const float rulesSeconds = turnBased ? 0.0f : deltaSeconds;
-            gameRulesFor(pWorldRuntime->party()).monsters.updateMonsters(*pWorldRuntime, rulesSeconds);
+            // A cinematic holds them for the party that watches it (OY-866), and the monsters' once nobody fights.
+            const bool partyTimersHeld = turnBased || cinematicPlaying;
+            const float rulesSeconds = partyTimersHeld ? 0.0f : deltaSeconds;
+            gameRulesFor(pWorldRuntime->party()).monsters.updateMonsters(
+                *pWorldRuntime, turnBased || cinematicStopsFight ? 0.0f : deltaSeconds);
 
             if (Party *pParty = pWorldRuntime->party())
             {
@@ -2394,14 +2435,14 @@ void GameSession::updateGameplay(
                 updateLentAuras(deltaSeconds);
 
                 // A zero step applies the auras at once, so turn-based frames leave them to the turn.
-                if (!turnBased)
+                if (!partyTimersHeld)
                 {
                     pParty->rules().spells.updateAuras(*pParty, deltaSeconds);
                     pParty->rules().skills.updateRegeneration(*pParty, *pWorldRuntime, deltaSeconds);
                 }
 
                 // The class bars drain in real time only (user, 2026-12-11); their per-second limit counts always.
-                pParty->updateClassResources(deltaSeconds, !turnBased);
+                pParty->updateClassResources(deltaSeconds, !partyTimersHeld);
 
                 pParty->rules().combat.updateCombat(*pParty, *pWorldRuntime, rulesSeconds);
                 pParty->rules().classes.update(*pParty, *pWorldRuntime, rulesSeconds);
@@ -2449,7 +2490,9 @@ void GameSession::updateGameplay(
             m_gameplayScreenRuntime.setStatusBarEvent(Engine::tr("Realtime mode"));
         }
 
-        if (!gameplayWorldPaused)
+        // A cinematic holds the attack stage where it is: the monsters' queued turns would pass without a blow.
+        if (!gameplayWorldPaused
+            && !(cinematicStopsFight && m_turnBasedCombatRuntime.stage() == TurnBasedCombatStage::Attack))
         {
             m_turnBasedCombatRuntime.update(pWorldRuntime->party(), pWorldRuntime, deltaSeconds);
         }
@@ -2586,11 +2629,26 @@ public:
             return;
         }
 
+        // What the story does to the party during its own cinematic counts: a cue that hurts it hurts it, and one
+        // that lets time pass ages its buffs.
+        Party *pParty = m_world.party();
+        const bool watching = pParty != nullptr && pParty->watchingCinematic();
+
+        if (watching)
+        {
+            pParty->setWatchingCinematic(false);
+        }
+
         size_t previousMessageCount = 0;
 
         if (!m_world.executeMapEvent(eventId, previousMessageCount))
         {
             std::cerr << "Cinematic: map event " << eventId << " did not run\n";
+        }
+
+        if (watching)
+        {
+            pParty->setWatchingCinematic(true);
         }
     }
 
@@ -3674,6 +3732,7 @@ void GameSession::captureOutdoorRuntimeState(
     m_currentSceneKind = SceneKind::Outdoor;
     m_currentMapFileName = mapFileName;
     m_partyState = party;
+    m_partyState->setWatchingCinematic(false);
     bindPartyStateCampaign();
     m_partyState->setStatistics(&m_playthroughStatistics);
     m_outdoorPartyState = partySnapshot;
@@ -3705,6 +3764,7 @@ void GameSession::captureIndoorRuntimeState(
     m_currentSceneKind = SceneKind::Indoor;
     m_currentMapFileName = mapFileName;
     m_partyState = party;
+    m_partyState->setWatchingCinematic(false);
     bindPartyStateCampaign();
     m_partyState->setStatistics(&m_playthroughStatistics);
     m_gameMinutes = std::max(0.0f, snapshot.worldRuntime.gameMinutes);

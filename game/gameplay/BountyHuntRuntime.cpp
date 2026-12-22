@@ -433,6 +433,39 @@ void spawnPendingBountyHunt(IGameplayWorldRuntime &worldRuntime, Party *pParty)
     writeRuntimeBountyHuntEntry(*pEventRuntimeState, prefix, entry);
 }
 
+void removeExpiredBountyTargets(IGameplayWorldRuntime &worldRuntime, bool onlyUnseen)
+{
+    const EventRuntimeState *pEventRuntimeState = worldRuntime.eventRuntimeState();
+
+    if (pEventRuntimeState == nullptr)
+    {
+        return;
+    }
+
+    const BountyHuntEntry entry =
+        readRuntimeBountyHuntEntry(*pEventRuntimeState, bountyHuntVarPrefix(worldRuntime));
+    // The newest target of this month's kind is this month's; an older hunt may have named the same monster.
+    bool currentTargetAhead = !bountyHuntEntryExpired(entry, monthFromGameMinutes(worldRuntime.gameMinutes()));
+
+    for (size_t actorIndex = worldRuntime.mapActorCount(); actorIndex-- > 0;)
+    {
+        GameplayRuntimeActorState actor = {};
+
+        if (!worldRuntime.actorRuntimeState(actorIndex, actor) || actor.group != BountyHuntGroup)
+        {
+            continue;
+        }
+
+        if (currentTargetAhead && actor.monsterId == entry.monsterId)
+        {
+            currentTargetAhead = false;
+            continue;
+        }
+
+        worldRuntime.removeSummonedMonster(actorIndex, onlyUnseen);
+    }
+}
+
 BountyHuntInteractionResult performBountyHuntInteraction(
     IGameplayWorldRuntime &worldRuntime,
     Party *pParty,

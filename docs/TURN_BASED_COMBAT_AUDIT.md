@@ -49,6 +49,7 @@ see [RIZIN_GUIDE](reverse_engineering/RIZIN_GUIDE.md)). OpenYAMM's engine is `ga
   nearby monsters at 1. There is no actor-10 skip here.
 - **Who may act.** `SortTurnQueue` gives every queued member recovery for its initiative, so only the front member is
   "active". Potions, scrolls and casts check that recovery (`Character::useItem`: "Player is not active").
+- **Flight.** Fly Up, Fly Down and Land have no turn-based case and cost no movement points; a jump is refused (TB-21).
 - **Time.** The game clock is turn-based while TB is on (OE `pEventTimer->isTurnBased()`): frames run no timed
   effects, so buffs, regeneration and monster spell effects advance only by each turn's 213 ticks. MAW's timers follow
   `Game.Time` (`zzMaw-Timers.lua`), so they also advance per turn.
@@ -94,6 +95,8 @@ is what most of the "3 attacks" and "party turn, enemy turn" reports describe.
 | TB-17 | medium | fixed | travelling to another map ended turn-based mode (user decision 2026-11-17: it carries over) | `kept_across_map_change.yml` |
 | TB-19 | medium | fixed | Charm removed the monster from the turn queue, so it could never attack | `charmed_actor_attacks.yml` |
 | TB-20 | high | fixed | a hidden monster frozen mid-attack stalled every group of monster actions | `hidden_attack.yml` |
+| TB-21 | medium | fixed | a flying party could not rise, sink or land in TB (OY-654) | `fly_up_down.yml` |
+| TB-22 | medium | fixed | outdoors a falling body hung in the air for the whole of the party's turn (OY-255) | `falling_bodies_land.yml` |
 
 ### TB-1: one press acts for two members
 
@@ -186,7 +189,7 @@ is what most of the "3 attacks" and "party turn, enemy turn" reports describe.
 - **Fix.** In TB the actor AI step leaves the timers alone (`ActorTurnBasedMode` other than `RealTime`), and
   `IGameplayWorldRuntime::advanceTurnBasedWorldTime` runs every actor's effects down by the turn's time from
   `advanceTurnBasedGameMinutes` (outdoor and indoor).
-- **Scenario.** A paralysis of 1800 s is untouched by the wait and the monsters' actions and is 1783.36 s after ten
+- **Scenario.** A paralysis of 60 s is untouched by the wait and the monsters' actions and is 43.36 s after ten
   turns (`assert: {turn_based: {actor_effect: paralyze, ...}}`).
 
 ### TB-7: entry order ignores attack recovery
@@ -317,6 +320,23 @@ one-second limit after movement and the three-second limit for every group of mo
 
 Both worlds now check combat availability before counting an attack as in progress. `hidden_attack.yml` hides a
 Master Swordsman mid-swing in Goblinwatch and outdoors in New Sorpigal. The party must be ready within one second.
+
+### TB-21: a flying party could not change its height
+
+`TurnBasedCombatRuntime` cleared Fly Up and Fly Down in every stage, so a party that entered TB in the air stayed at
+that height, and Land waited for real time. The original has no turn-based case for them: only the walking keys check
+and spend the 130 movement points, and only a jump is refused (MM8-Rel.exe and OpenEnroth agree). OpenYAMM's rule since
+2026-12-22: in the movement stage, and only there, Fly Up, Fly Down and Land move the party at their real-time speed,
+cost no points and need no walking key. In the wait and attack stages the party keeps its place, as it does on foot.
+Ladders and swimming use the same keys and stay unavailable without a walking step.
+
+### TB-22: a falling body hung in the air
+
+Outdoors `updateTurnBasedPausedActorAnimations` gave a dying monster one physics step a frame and a living one none, so
+a walker that ran off a roof stood in the air until its next action, and a flyer killed on the party's turn stopped a
+few units below where it died. Falling now runs at the real-time pace while the actors are held, as indoors (Kore K-24):
+only living, non-flying bodies already in the air and corpses, straight down. Walking, flying and decisions stay held,
+so nobody gains ground. A paralysed flyer keeps its height, as in real time.
 
 ## Scenario support
 

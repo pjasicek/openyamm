@@ -46,6 +46,8 @@ struct PathFacet
     PathFacetAttributes attributes;
     bool blocking = true;
     bool walkableFloor = false;
+    // A floor a walker may cross and go down but not climb (steep outdoor terrain).
+    bool steepSlope = false;
     bool dynamic = false;
     int32_t sourceId = -1;
 };
@@ -184,6 +186,10 @@ struct PathPlanResult
     std::vector<PathPoint> waypoints;
     PathPlanDebugInfo debug;
     size_t analyzedNodeCount = 0;
+    // The request's node limit, and whether the search stopped at it with ground left to look at: a wider one may
+    // still find the way.
+    size_t nodeLimit = 0;
+    bool nodeLimitReached = false;
     uint32_t mapRevision = 0;
 };
 

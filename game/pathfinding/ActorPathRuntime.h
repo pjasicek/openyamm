@@ -30,6 +30,9 @@ struct ActorPathResolveRequest
     PathObject object;
     int32_t preferredSourceFacetSourceId = -1;
     size_t nodeLimit = 8000;
+    // The most grid points a search that ran into nodeLimit may look at when it is repeated (doubled each time);
+    // 0: always nodeLimit.
+    size_t widestNodeLimit = 0;
     size_t mapRevision = 0;
     float sourceSnapDistance = 0.0f;
     // PathPlanRequest::goalDistance.
@@ -117,9 +120,13 @@ private:
     // same place toward about the same target, on the same map, it gives the same answer: none starts before
     // `retrySeconds` (2, 4, then 8 s while the answer repeats). Kept across an actor reset (leaving pursuit) and a
     // finished route; a success, a clear straight line, a map change or moving away from it ends it.
+    // One that ran into its node limit is repeated with twice the limit (widestNodeLimit), and waits longer in
+    // proportion, so an actor with no way through costs its worker no more than before. A success keeps the limit it
+    // needed: the next plan from further along would otherwise fall short again and send the actor back.
     struct ShortSearch
     {
         bool valid = false;
+        size_t nodeLimit = 0;
         uint32_t mapRevision = 0;
         PathPoint source;
         PathPoint bestPoint;
@@ -174,6 +181,7 @@ private:
     void discardPlans(size_t actorIndex);
     bool shortSearchMatches(const ShortSearch &search, const ActorPathResolveRequest &request) const;
     bool shortSearchHolds(const ActorPathResolveRequest &request) const;
+    ActorPathResolveRequest widenedRequest(const ActorPathResolveRequest &request) const;
     void recordSearchResult(const ActorPathResolveRequest &request, const PathPlanResult &planResult);
     void stopWorkers();
     void workerLoop();

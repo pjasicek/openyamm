@@ -3170,6 +3170,7 @@ Party::Snapshot Party::characterSnapshot() const
 
 void Party::restoreSnapshot(const Snapshot &snapshot)
 {
+    m_watchingCinematic = false;
     assignSnapshotFields(snapshot);
     campaign().restoreSnapshot(snapshot.campaign);
     m_waitingGivenItems = snapshot.waitingGivenItems;
@@ -3565,9 +3566,14 @@ const PartyRulesetState &Party::rulesetState() const
     return m_rulesetState;
 }
 
-void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
+Party::MovementEffectsResult Party::applyMovementEffects(const OutdoorMovementEffects &effects)
 {
-    for (uint32_t i = 0; i < effects.waterDamageTicks; ++i)
+    MovementEffectsResult result = {};
+    // While a cinematic has the view nothing here takes hit points; the splash and landing below still sound.
+    const uint32_t waterDamageTicks = m_watchingCinematic ? 0 : effects.waterDamageTicks;
+    const uint32_t burningDamageTicks = m_watchingCinematic ? 0 : effects.burningDamageTicks;
+
+    for (uint32_t i = 0; i < waterDamageTicks; ++i)
     {
         for (size_t memberIndex = 0; memberIndex < m_members.size(); ++memberIndex)
         {
@@ -3579,6 +3585,7 @@ void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
 
             const int damage = rules().combat.environmentDamage(*this, memberIndex,
                 std::max(1, m_members[memberIndex].maxHealth / 10), CombatDamageType::Water, effects.indoor);
+            result.drowning = result.drowning || damage > 0;
             applyDamageToMember(memberIndex, damage, "");
         }
 
@@ -3586,7 +3593,7 @@ void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
         m_lastStatus = Engine::trNoop("water damage");
     }
 
-    for (uint32_t i = 0; i < effects.burningDamageTicks; ++i)
+    for (uint32_t i = 0; i < burningDamageTicks; ++i)
     {
         for (size_t memberIndex = 0; memberIndex < m_members.size(); ++memberIndex)
         {
@@ -3606,6 +3613,7 @@ void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
                 damage = 0;
             }
 
+            result.burning = result.burning || damage > 0;
             applyDamageToMember(memberIndex, damage, "");
         }
 
@@ -3617,7 +3625,7 @@ void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
     // cast outdoors keeps running in a dungeon, where it cannot be used, so it does not protect indoor falls.
     const bool flyProtects = !effects.indoor && hasPartyBuff(PartyBuffId::Fly);
 
-    if (effects.maxFallDamageDistance > 0.0f && !flyProtects)
+    if (effects.maxFallDamageDistance > 0.0f && !flyProtects && !m_watchingCinematic)
     {
         m_lastFallDamageDistance = std::max(m_lastFallDamageDistance, effects.maxFallDamageDistance);
 
@@ -3660,6 +3668,8 @@ void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
         m_hardLandingSoundCount += 1;
         m_lastStatus = Engine::trNoop("hard landing");
     }
+
+    return result;
 }
 
 void Party::applyEventRuntimeState(const EventRuntimeState &runtimeState, bool grantItemsToInventory)
@@ -9246,7 +9256,8 @@ void Party::applyWeeklyItemEffects()
 
 void Party::advanceTimedStates(float deltaSeconds)
 {
-    if (deltaSeconds <= 0.0f || m_mirror)
+    // A party whose player watches a cinematic keeps its buffs' time and gets no worse of its conditions.
+    if (deltaSeconds <= 0.0f || m_mirror || m_watchingCinematic)
     {
         return;
     }

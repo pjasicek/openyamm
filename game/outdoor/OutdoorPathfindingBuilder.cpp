@@ -76,6 +76,8 @@ PathFacet buildTerrainTriangle(const PathPoint &a, const PathPoint &b, const Pat
     facet.vertices = {a, b, c};
     facet.kind = PathFacetKind::Floor;
     facet.walkableFloor = true;
+    // Movement pushes walkers back from such a triangle: routes straight up a hill held them at its foot (OY-415).
+    facet.steepSlope = outdoorTerrainTriangleTooSteep(a.z, b.z, c.z);
     facet.blocking = false;
     return facet;
 }

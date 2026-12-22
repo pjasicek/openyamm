@@ -179,6 +179,9 @@ public:
         // Its game is loading the map (a guest of another game, game/coop): until it is ready its party is not in
         // the map for monsters and missiles.
         bool loadingMap = false;
+        // Its own game shows a cinematic that takes the view (told with its position): its party is spared as the
+        // host's own is during one (Party::setWatchingCinematic), and the other players' are fought as ever.
+        bool watchingCinematic = false;
         // Counts the places the host put its party at (a teleport by an event, an arrival, a return): its own game
         // moves it there, and a position it sent before it knew is not taken.
         uint32_t bodyOrderSerial = 0;

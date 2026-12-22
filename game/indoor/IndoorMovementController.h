@@ -46,6 +46,12 @@ struct IndoorBodyDimensions
     float height = 160.0f;
 };
 
+// The height a flying body needs under a ceiling: its own, but never less than the ball it is swept as.
+inline float indoorFlyerClearanceHeight(const IndoorBodyDimensions &body)
+{
+    return body.height > body.radius * 2.0f ? body.height : body.radius * 2.0f;
+}
+
 struct IndoorActorCollision
 {
     size_t actorIndex = 0;

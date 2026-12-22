@@ -19,3 +19,6 @@ turn_based/start_order_by_recovery.yml
 turn_based/immolation_per_turn.yml
 turn_based/drowning_per_turn.yml
 turn_based/kept_across_map_change.yml
+turn_based/fly_up_down.yml
+turn_based/falling_bodies_land.yml
+mm9/cinematic_holds_the_fight.yml

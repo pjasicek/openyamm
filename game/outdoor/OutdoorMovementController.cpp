@@ -196,46 +196,6 @@ bool bboxIntersects(
         || minAz > maxBz);
 }
 
-bool terrainSlopeTooHigh(const OutdoorMapData &outdoorMapData, float x, float y)
-{
-    const float gridXFloat = outdoorWorldToGridXFloat(outdoorMapData, x);
-    const float gridYFloat = outdoorWorldToGridYFloat(outdoorMapData, y);
-    const int gridX = std::clamp(static_cast<int>(std::floor(gridXFloat)), 0, outdoorMapData.terrainSide - 2);
-    const int gridY = std::clamp(static_cast<int>(std::floor(gridYFloat)), 0, outdoorMapData.terrainSide - 2);
-    const size_t index00 = static_cast<size_t>(gridY * outdoorMapData.terrainSide + gridX);
-    const size_t index01 = static_cast<size_t>((gridY + 1) * outdoorMapData.terrainSide + gridX);
-    const size_t index10 = static_cast<size_t>(gridY * outdoorMapData.terrainSide + (gridX + 1));
-    const size_t index11 = static_cast<size_t>((gridY + 1) * outdoorMapData.terrainSide + (gridX + 1));
-    const int z00 = static_cast<int>(outdoorMapData.heightMap[index00]) * OutdoorMapData::TerrainHeightScale;
-    const int z01 = static_cast<int>(outdoorMapData.heightMap[index01]) * OutdoorMapData::TerrainHeightScale;
-    const int z10 = static_cast<int>(outdoorMapData.heightMap[index10]) * OutdoorMapData::TerrainHeightScale;
-    const int z11 = static_cast<int>(outdoorMapData.heightMap[index11]) * OutdoorMapData::TerrainHeightScale;
-
-    const float fractionX = std::clamp(gridXFloat - static_cast<float>(gridX), 0.0f, 1.0f);
-    const float fractionY = std::clamp(gridYFloat - static_cast<float>(gridY), 0.0f, 1.0f);
-    int triangleZ1 = 0;
-    int triangleZ2 = 0;
-    int triangleZ3 = 0;
-
-    // Use the same diagonal as the rendered terrain height and normal samples.
-    if (fractionX >= fractionY)
-    {
-        triangleZ1 = z00;
-        triangleZ2 = z10;
-        triangleZ3 = z11;
-    }
-    else
-    {
-        triangleZ1 = z00;
-        triangleZ2 = z01;
-        triangleZ3 = z11;
-    }
-
-    const int minZ = std::min({triangleZ1, triangleZ2, triangleZ3});
-    const int maxZ = std::max({triangleZ1, triangleZ2, triangleZ3});
-    return (maxZ - minZ) > OutdoorMapData::TerrainTileSize;
-}
-
 bool isOutdoorLandMaskWater(
     const OutdoorMapData &outdoorMapData,
     const std::optional<std::vector<uint8_t>> &outdoorLandMask,
@@ -2025,7 +1985,7 @@ OutdoorMoveState OutdoorMovementController::resolveMoveForBody(
         currentFloor.hasFloor
         && !currentFloor.fromBModel
         && !bModelGround
-        && terrainSlopeTooHigh(*m_pOutdoorMapData, state.x, state.y);
+        && outdoorTerrainSlopeTooHigh(*m_pOutdoorMapData, state.x, state.y);
     bool partyNotTouchingFloor = state.footZ > currentGroundLevel + GroundSnapHeight;
     const bool partyCloseToGround = state.footZ <= currentGroundLevel + CloseToGroundHeight;
     const bool partyOnSteepBModel =
@@ -2284,6 +2244,76 @@ OutdoorMoveState OutdoorMovementController::resolveMoveForBody(
             }
         };
 
+        // The tread of a riser whose top edge the low sphere touched, or null. The riser and its tread share that edge
+        // and are touched at the same distance, so the face stored first in the model was the one hit: with the riser
+        // first a 32 high step stopped a party walking straight at it (OY-664). The original's faces have no edges to
+        // touch: the body goes on until its centre is over the tread. So the tread must let the centre get there; a
+        // ledge in front of a wall, or one under a low ceiling, stays a wall.
+        auto findRiserTread =
+            [&](const OutdoorFaceGeometryData &riser, const CollisionHit &hit) -> const OutdoorFaceGeometryData *
+        {
+            constexpr float TopEdgeTolerance = 1.0f;
+            constexpr float TreadProbeDepth = 1.0f;
+
+            if (passKind != 1
+                || bModelGround
+                || hit.heightOffset != 0.0f
+                || std::fabs(riser.normal.z) > CollisionEpsilon
+                || std::fabs(hit.collisionPoint.z - riser.maxZ) > TopEdgeTolerance)
+            {
+                return nullptr;
+            }
+
+            const float probeX = hit.collisionPoint.x - riser.normal.x * TreadProbeDepth;
+            const float probeY = hit.collisionPoint.y - riser.normal.y * TreadProbeDepth;
+            std::vector<size_t> nearbyFaceIndices;
+            collectFaceCandidates(
+                probeX - bodyRadius,
+                probeY - bodyRadius,
+                probeX + bodyRadius,
+                probeY + bodyRadius,
+                nearbyFaceIndices);
+            const OutdoorFaceGeometryData *pTread = nullptr;
+
+            for (size_t faceIndex : nearbyFaceIndices)
+            {
+                if (faceIndex >= m_faces.size())
+                {
+                    continue;
+                }
+
+                const OutdoorFaceGeometryData &geometry = m_faces[faceIndex];
+
+                if (!outdoorFaceBlocksMovement(geometry))
+                {
+                    continue;
+                }
+
+                if (geometry.polygonType == PolygonFloor
+                    && geometry.isWalkable
+                    && !geometry.notAStep
+                    && std::fabs(geometry.vertices[0].z - riser.maxZ) <= TopEdgeTolerance
+                    && geometry.vertices[0].z > passPosition.z
+                    && geometry.vertices[0].z - passPosition.z < maxStepHeight
+                    && isPointInsideOutdoorPolygon(probeX, probeY, geometry.vertices))
+                {
+                    pTread = &geometry;
+                    continue;
+                }
+
+                // What tops out below the sphere's centre over the tread (the next stair) is a step again, not a wall.
+                if (geometry.maxZ > riser.maxZ + bodyRadius
+                    && geometry.minZ < riser.maxZ + bodyHeight - CollisionEpsilon
+                    && isPointInsideOrNearPolygon(
+                        probeX, probeY, geometry.vertices, bodyRadius - TreadProbeDepth - ClosestDistance))
+                {
+                    return nullptr;
+                }
+            }
+
+            return pTread;
+        };
+
         for (int attempt = 0; attempt < 5; ++attempt)
         {
             if (pDebugInfo != nullptr)
@@ -2487,13 +2517,13 @@ OutdoorMoveState OutdoorMovementController::resolveMoveForBody(
                 const float maxSteepTerrainAdvanceHeight =
                     passPosition.z - GroundSnapHeight + CollisionEpsilon;
 
-                if (terrainSlopeTooHigh(*m_pOutdoorMapData, newPosLow.x, passPosition.y)
+                if (outdoorTerrainSlopeTooHigh(*m_pOutdoorMapData, newPosLow.x, passPosition.y)
                     && xAdvanceFloor.height > maxSteepTerrainAdvanceHeight)
                 {
                     moveInX = false;
                 }
 
-                if (terrainSlopeTooHigh(*m_pOutdoorMapData, passPosition.x, newPosLow.y)
+                if (outdoorTerrainSlopeTooHigh(*m_pOutdoorMapData, passPosition.x, newPosLow.y)
                     && yAdvanceFloor.height > maxSteepTerrainAdvanceHeight)
                 {
                     moveInY = false;
@@ -2522,7 +2552,7 @@ OutdoorMoveState OutdoorMovementController::resolveMoveForBody(
                 {
                     passPosition.y = newPosLow.y;
                 }
-                else if (terrainSlopeTooHigh(*m_pOutdoorMapData, newPosLow.x, newPosLow.y)
+                else if (outdoorTerrainSlopeTooHigh(*m_pOutdoorMapData, newPosLow.x, newPosLow.y)
                     && allNewFloor.height <= maxSteepTerrainAdvanceHeight)
                 {
                     passPosition.x = newPosLow.x;
@@ -2742,18 +2772,29 @@ OutdoorMoveState OutdoorMovementController::resolveMoveForBody(
                 pDebugInfo->lastPassOutputVelocity = passInputSpeed;
             }
 
+            float hitFloorHeight = hit.floorHeight;
+
+            if (pGeometry->polygonType != PolygonFloor)
+            {
+                if (const OutdoorFaceGeometryData *pTread = findRiserTread(*pGeometry, hit))
+                {
+                    pGeometry = pTread;
+                    hitFloorHeight = pTread->vertices[0].z;
+                }
+            }
+
             if (pGeometry->polygonType == PolygonFloor || pGeometry->polygonType == PolygonInBetweenFloorAndWall)
             {
                 if (pGeometry->polygonType == PolygonFloor)
                 {
-                    const float floorRise = hit.floorHeight - passPosition.z;
+                    const float floorRise = hitFloorHeight - passPosition.z;
 
                     if (!pGeometry->notAStep && floorRise > 0.0f && floorRise < maxStepHeight)
                     {
-                        passPosition.z = hit.floorHeight;
+                        passPosition.z = hitFloorHeight;
                         steppedBModelFloorSupport = FloorSample{
                             true,
-                            hit.floorHeight,
+                            hitFloorHeight,
                             std::fabs(pGeometry->normal.z),
                             true,
                             hasFaceAttribute(pGeometry->attributes, FaceAttribute::Fluid),
