@@ -1,0 +1,109 @@
+id: mm6.town_guards
+title: "Enroth's town guards suit their towns, keep the peace with the party and fight the monsters round the town"
+world: mm6
+mode: faithful
+tags: [mm6, actors, regression]
+# Silver Cove's Magicians became Arch Druids (monster 12000, worlds/mm6/data_tables); the Frozen Highlands gained
+# White Cap's archers, Castle Stone's swordsmen and archers in place of its four towers' hostile Fire Archers
+# (monsters 12001/12002), Free Haven its swordsmen, Blackshire six Fire Archers (maps/outc1_guards.scene.yml,
+# maps/outc2_guards.scene.yml). Each map's <stem>_guards.lua sets their factions at war with the wild monsters round
+# the town, which they must engage: a monster is spawned beside the first guard, the party some 4,000 off (monsters
+# take on one another only near the party).
+steps:
+  - note: {text: "Silver Cove (outd1): seven Arch Druids, no Magicians; the first (actor 28) takes on a gargoyle"}
+  - new_game_flow: {start_map: outd1.odm}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_count: {monster_id: 12000, hostile: false, min: 7, max: 7}
+  - assert:
+      actor_count: {monster_id: 632, max: 0}
+  - assert:
+      actor_count: {monster_id: 12000, hostile: true, max: 0}
+  - set_pose: {map: outd1.odm, x: 16832, y: -12019, z: 2500, yaw_degrees: 90}
+  - spawn_actor: {monster_id: 543, x: 14232, y: -15019, z: 900}
+  - console: {line: "arena trace on"}
+  - advance_runtime: {seconds: 10}
+  - assert:
+      ai_trace: {actor_index: 28, event: target, target: actor, min_count: 1}
+
+  - note: {text: "Frozen Highlands (outc1): White Cap's archers and swordsmen, Castle Stone's swordsmen, tower archers"}
+  - new_game_flow: {start_map: outc1.odm}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_count: {monster_id: 12002, hostile: false, min: 26, max: 26}
+  - assert:
+      actor_count: {monster_id: 12002, near: [21300, -3900, 1000], min: 5, max: 5}
+  - assert:
+      actor_count: {monster_id: 477, near: [21300, -3900, 1000], max: 0}
+  - assert:
+      actor_count: {monster_id: 12002, near: [-14000, 16050, 1000], min: 5, max: 5}
+  - assert:
+      actor_count: {monster_id: 477, near: [-14000, 16050, 1000], max: 0}
+  - assert:
+      actor_count: {monster_id: 12002, near: [10300, 15930, 1000], min: 5, max: 5}
+  - assert:
+      actor_count: {monster_id: 477, near: [10300, 15930, 1000], max: 0}
+  - assert:
+      actor_count: {monster_id: 12002, near: [1590, 13730, 1000], min: 5, max: 5}
+  - assert:
+      actor_count: {monster_id: 477, near: [1590, 13730, 1000], max: 0}
+  - assert:
+      actor_count: {monster_id: 12001, hostile: false, min: 2, max: 2}
+  - assert:
+      actor_count: {monster_id: 588, hostile: false, min: 8, max: 8}
+  - assert:
+      actor_count: {monster_id: 587, hostile: false, min: 5, max: 5}
+  - assert:
+      actor_count: {monster_id: 219, max: 0}
+  - assert:
+      actor_count: {monster_id: 588, near: [11500, 16900, 1500], min: 2, max: 2}
+  - assert:
+      actor_count: {monster_id: 587, near: [11500, 16900, 1500], min: 1, max: 1}
+  - set_pose: {map: outc1.odm, x: -2408, y: 20552, z: 2500, yaw_degrees: 90}
+  - spawn_actor: {monster_id: 480, x: -5008, y: 17552, z: 400}
+  - console: {line: "arena trace on"}
+  - advance_runtime: {seconds: 10}
+  - assert:
+      ai_trace: {actor_index: 40, event: target, target: actor, min_count: 1}
+  - note: {text: "The first of Castle Stone's swordsmen (actor 52) takes on a Fire Archer"}
+  - set_pose: {map: outc1.odm, x: 15008, y: 1112, z: 2500, yaw_degrees: 90}
+  - spawn_actor: {monster_id: 477, x: 13408, y: -1888, z: 400}
+  - advance_runtime: {seconds: 10}
+  - assert:
+      ai_trace: {actor_index: 52, event: target, target: actor, min_count: 1}
+
+  - note: {text: "Free Haven (outc2): eight Master Swordsmen, four at the central fountain, four at the Oracle"}
+  - new_game_flow: {start_map: outc2.odm}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_count: {monster_id: 588, hostile: false, min: 8, max: 8}
+  - assert:
+      actor_count: {monster_id: 588, near: [7296, 13440, 800], min: 4, max: 4}
+  - assert:
+      actor_count: {monster_id: 588, near: [12182, 5379, 800], min: 4, max: 4}
+  - assert:
+      actor_count: {monster_id: 588, near: [-4864, 8600, 4000], max: 0}
+  - set_pose: {map: outc2.odm, x: 9688, y: 16376, z: 2500, yaw_degrees: 90}
+  - spawn_actor: {monster_id: 477, x: 7088, y: 13376, z: 600}
+  - console: {line: "arena trace on"}
+  - advance_runtime: {seconds: 10}
+  - assert:
+      ai_trace: {actor_index: 58, event: target, target: actor, min_count: 1}
+
+  - note: {text: "Blackshire (outb2): six guard Fire Archers, four on the tower; a swordsman takes on a werewolf"}
+  - new_game_flow: {start_map: outb2.odm}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_count: {monster_id: 12002, hostile: false, min: 6, max: 6}
+  - assert:
+      actor_count: {monster_id: 12002, near: [-14330, 16840, 600], min: 4, max: 4}
+  - assert:
+      actor_count: {monster_id: 476, max: 0}
+  - assert:
+      actor_count: {monster_id: 588, hostile: false, min: 6, max: 6}
+  - set_pose: {map: outb2.odm, x: -12120, y: 13694, z: 2500, yaw_degrees: 90}
+  - spawn_actor: {monster_id: 644, x: -14720, y: 10694, z: 400}
+  - console: {line: "arena trace on"}
+  - advance_runtime: {seconds: 10}
+  - assert:
+      ai_trace: {actor_index: 27, event: target, target: actor, min_count: 1}

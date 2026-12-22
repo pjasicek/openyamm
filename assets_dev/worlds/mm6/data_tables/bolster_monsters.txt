@@ -1,0 +1,4 @@
+#	Note	Type	ExtraType	Creed	Gender	Style	Pref magic	No bounty hunt	New ranged attacks	New spells	Size affects HP	Replicate	New summons	Summon Id	Extra points	Max HP Boost (%)
+12000	Arch Druid	Human		Neutral	F	Magic	Any	-	x	x	-	-	-			300
+12001	Master Archer	Human		Neutral	F	Strength	Fire	-	x	-	-	-	-			300
+12002	Fire Archer	Human		Neutral	F	Strength	Fire	-	x	x	-	-	-			300
