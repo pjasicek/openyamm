@@ -216,6 +216,31 @@ bool CombatRules::characterEvades(const MonsterAttackOnCharacter &attack) const
     return std::uniform_int_distribution<int>(1, 100)(*attack.pRng) <= std::min(100, unarmedLevel);
 }
 
+namespace
+{
+// Whether a blow's paralysis takes hold under Standard rules, as in the original (MM8-Rel 0x43828e-0x4382ac): not on a
+// monster it holds already, never on one immune to Earth, else 30 chances in 30 + the Earth resistance + a quarter of
+// the monster's level.
+bool blowParalysisTakesHold(const CharacterAttackOnMonster &context)
+{
+    constexpr int ImmuneResistance = 200;
+    constexpr int BaseChances = 30;
+
+    if (context.targetParalyzed || context.targetEarthResistance >= ImmuneResistance)
+    {
+        return false;
+    }
+
+    if (context.pRng == nullptr)
+    {
+        return true;
+    }
+
+    const int chances = BaseChances + std::max(0, context.targetEarthResistance) + std::max(0, context.targetLevel) / 4;
+    return std::uniform_int_distribution<int>(0, chances - 1)(*context.pRng) < BaseChances;
+}
+}
+
 uint64_t mapActorKey(const std::string &mapName, size_t actorIndex)
 {
     return std::hash<std::string>{}(mapName) ^ (uint64_t(actorIndex) << 40);
@@ -239,6 +264,11 @@ void CombatRules::resolveCharacterAttack(CharacterAttackResult &attack, const Ch
             attack.paralyzeTarget = false;
             attack.fearTarget = false;
             attack.enrageTarget = false;
+        }
+
+        if (attack.paralyzeTarget && !blowParalysisTakesHold(context))
+        {
+            attack.paralyzeTarget = false;
         }
     }
 

@@ -32,8 +32,8 @@ steps:
   - advance_runtime: {seconds: 0.2}
   - cast_spell: {member_index: 0, spell_id: 135, skill: 10, mastery: 2, actor_index: last-1}
   - cast_spell: {member_index: 0, spell_id: 135, skill: 10, mastery: 2, actor_index: last}
-  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_silence, effect_min: 600.0}}
-  - assert: {turn_based: {actor_index: last, actor_effect: arcane_silence, effect_min: 600.0}}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_silence, effect_min: 29.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_silence, effect_min: 29.0}}
   - advance_runtime: {seconds: 10}
   - ai_trace_dump: {actor_index: last-1, decisions_only: true}
   - assert: {actor_visible: {actor_index: last-1, near: {x: -9728, y: -11319, max_distance: 450}}}

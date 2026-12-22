@@ -1,6 +1,7 @@
 #include "game/gameplay/GameplayActorService.h"
 
 #include "game/events/EventRuntime.h"
+#include "game/gameplay/ActorEffectTime.h"
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/party/SpellIds.h"
 #include "game/rules/ArcaneSpellRules.h"
@@ -18,16 +19,6 @@ constexpr float HostilityCloseRange = 1024.0f;
 constexpr float HostilityShortRange = 2560.0f;
 constexpr float HostilityMediumRange = 5120.0f;
 constexpr float HostilityLongRange = GameplayActorService::MaximumPartyEngagementRange;
-
-float minutesToSeconds(float minutes)
-{
-    return minutes * 60.0f;
-}
-
-float hoursToSeconds(float hours)
-{
-    return hours * 3600.0f;
-}
 
 float hostilityRangeForRelation(int relation)
 {
@@ -419,7 +410,7 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
             : skillMastery == SkillMastery::Expert
             ? 2
             : 1;
-        state.fateRemainingSeconds = minutesToSeconds(5.0f);
+        state.fateRemainingSeconds = actorEffectSecondsFromGameMinutes(5.0f);
         state.fatePower = powerPerLevel * static_cast<int>(skillLevel);
         result.disposition = SharedSpellDisposition::Applied;
         return result;
@@ -479,14 +470,16 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
         }
 
         // Under a ruleset's crowd control the paralysis holds the monster and the stun is the original's short
-        // stagger, so diminishing returns bind the whole effect.
+        // stagger, so diminishing returns bind the whole effect. Without one the paralysis is MMerge's: a game minute
+        // plus skill x mastery ticks (SpellsTweaks.lua).
         state.stunRemainingSeconds = std::max(
             state.stunRemainingSeconds,
             rulesetSeconds ? std::min(StaggerStunSeconds, *rulesetSeconds) : 0.5f + 0.35f * skillLevel);
         state.paralyzeRemainingSeconds = std::max(
             state.paralyzeRemainingSeconds,
             rulesetSeconds.value_or(
-                60.0f + static_cast<float>(skillLevel * std::max(1, static_cast<int>(skillMastery)))));
+                ActorEffectSecondsPerGameMinute
+                    + float(skillLevel * std::max(1, int(skillMastery))) / ActorEffectTicksPerSecond));
         result.disposition = SharedSpellDisposition::Applied;
         result.effectKind = SharedSpellEffectKind::Stun;
         return result;
@@ -504,12 +497,12 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
             state.slowRemainingSeconds,
             rulesetSeconds ? *rulesetSeconds
             : skillMastery == SkillMastery::Grandmaster
-                ? minutesToSeconds(5.0f * skillLevel)
+                ? actorEffectSecondsFromGameMinutes(5.0f * skillLevel)
                 : skillMastery == SkillMastery::Master
-                ? minutesToSeconds(5.0f * skillLevel)
+                ? actorEffectSecondsFromGameMinutes(5.0f * skillLevel)
                 : skillMastery == SkillMastery::Expert
-                ? minutesToSeconds(5.0f * skillLevel)
-                : minutesToSeconds(3.0f * skillLevel));
+                ? actorEffectSecondsFromGameMinutes(5.0f * skillLevel)
+                : actorEffectSecondsFromGameMinutes(1.0f * skillLevel));
         state.slowMoveMultiplier =
             skillMastery == SkillMastery::Grandmaster
                 ? 0.125f
@@ -526,7 +519,8 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
     if (spellName == "paralyze")
     {
         state.paralyzeRemainingSeconds = std::max(
-            state.paralyzeRemainingSeconds, rulesetSeconds.value_or(minutesToSeconds(3.0f * skillLevel)));
+            state.paralyzeRemainingSeconds,
+            rulesetSeconds.value_or(actorEffectSecondsFromGameMinutes(3.0f * skillLevel)));
         result.disposition = SharedSpellDisposition::Applied;
         result.effectKind = SharedSpellEffectKind::Paralyze;
         return result;
@@ -540,15 +534,15 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
             return result;
         }
 
-        float durationSeconds = minutesToSeconds(3.0f + static_cast<float>(skillLevel));
+        float durationSeconds = actorEffectSecondsFromGameMinutes(3.0f + static_cast<float>(skillLevel));
 
         if (skillMastery == SkillMastery::Expert)
         {
-            durationSeconds = minutesToSeconds(3.0f + 3.0f * static_cast<float>(skillLevel));
+            durationSeconds = actorEffectSecondsFromGameMinutes(3.0f + 3.0f * static_cast<float>(skillLevel));
         }
         else if (skillMastery == SkillMastery::Master)
         {
-            durationSeconds = minutesToSeconds(3.0f + 5.0f * static_cast<float>(skillLevel));
+            durationSeconds = actorEffectSecondsFromGameMinutes(3.0f + 5.0f * static_cast<float>(skillLevel));
         }
 
         durationSeconds = rulesetSeconds.value_or(durationSeconds);
@@ -565,11 +559,11 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
         const float durationSeconds =
             spellName == "mass fear"
                 ? (skillMastery == SkillMastery::Grandmaster
-                    ? minutesToSeconds(5.0f * skillLevel)
-                    : minutesToSeconds(3.0f + 5.0f * static_cast<float>(skillLevel)))
-                : (skillMastery == SkillMastery::Expert
-                    ? minutesToSeconds(5.0f + static_cast<float>(skillLevel))
-                    : minutesToSeconds(3.0f + static_cast<float>(skillLevel)));
+                    ? actorEffectSecondsFromGameMinutes(5.0f * skillLevel)
+                    : actorEffectSecondsFromGameMinutes(3.0f + 5.0f * static_cast<float>(skillLevel)))
+                : (skillMastery >= SkillMastery::Expert
+                    ? actorEffectSecondsFromGameMinutes(5.0f + static_cast<float>(skillLevel))
+                    : actorEffectSecondsFromGameMinutes(3.0f + static_cast<float>(skillLevel)));
         state.fearRemainingSeconds = std::max(state.fearRemainingSeconds, rulesetSeconds.value_or(durationSeconds));
         state.hasDetectedParty = false;
         result.disposition = SharedSpellDisposition::Applied;
@@ -591,7 +585,8 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
         // duration replaces the table's.
         const float minutesPerPoint = skillMastery == SkillMastery::Grandmaster ? 10.0f : 5.0f;
         state.blindRemainingSeconds = std::max(state.blindRemainingSeconds,
-            rulesetSeconds.value_or(minutesToSeconds(minutesPerPoint * float(std::max<uint32_t>(1, skillLevel)))));
+            rulesetSeconds.value_or(
+                actorEffectSecondsFromGameMinutes(minutesPerPoint * float(std::max<uint32_t>(1, skillLevel)))));
         state.hasDetectedParty = false;
         result.disposition = SharedSpellDisposition::Applied;
         result.effectKind = SharedSpellEffectKind::Blind;
@@ -623,25 +618,25 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
             rulesetSeconds ? *rulesetSeconds
             : spellName == "charm"
                 ? (skillMastery == SkillMastery::Grandmaster
-                    ? hoursToSeconds(24.0f)
+                    ? ActorEffectUntilMapLeftSeconds
                     : skillMastery == SkillMastery::Master
-                    ? minutesToSeconds(10.0f * skillLevel)
-                    : minutesToSeconds(5.0f * skillLevel))
+                    ? actorEffectSecondsFromGameMinutes(10.0f * skillLevel)
+                    : actorEffectSecondsFromGameMinutes(5.0f * skillLevel))
                 : spellName == "berserk"
                 ? (skillMastery == SkillMastery::Grandmaster
-                    ? hoursToSeconds(1.0f * skillLevel)
+                    ? actorEffectSecondsFromGameMinutes(60.0f * skillLevel)
                     : skillMastery == SkillMastery::Master
-                    ? minutesToSeconds(10.0f * skillLevel)
-                    : minutesToSeconds(5.0f * skillLevel))
+                    ? actorEffectSecondsFromGameMinutes(10.0f * skillLevel)
+                    : actorEffectSecondsFromGameMinutes(5.0f * skillLevel))
                 : spellName == "enslave"
-                ? minutesToSeconds(10.0f * skillLevel)
+                ? actorEffectSecondsFromGameMinutes(10.0f * skillLevel)
                 : spellName == "vampire charm"
-                ? minutesToSeconds(10.0f * skillLevel)
+                ? actorEffectSecondsFromGameMinutes(10.0f * skillLevel)
                 : (skillMastery == SkillMastery::Grandmaster
-                    ? hoursToSeconds(24.0f)
+                    ? ActorEffectUntilMapLeftSeconds
                     : skillMastery == SkillMastery::Master
-                    ? minutesToSeconds(5.0f * skillLevel)
-                    : minutesToSeconds(3.0f * skillLevel)));
+                    ? actorEffectSecondsFromGameMinutes(5.0f * skillLevel)
+                    : actorEffectSecondsFromGameMinutes(3.0f * skillLevel)));
         state.controlMode =
             spellName == "charm"
                 ? GameplayActorControlMode::Charm
@@ -662,7 +657,7 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
     {
         state.shrinkRemainingSeconds = std::max(
             state.shrinkRemainingSeconds,
-            rulesetSeconds.value_or(minutesToSeconds(5.0f * std::max<uint32_t>(1, skillLevel))));
+            rulesetSeconds.value_or(actorEffectSecondsFromGameMinutes(5.0f * std::max<uint32_t>(1, skillLevel))));
         state.shrinkDamageMultiplier =
             skillMastery == SkillMastery::Grandmaster
                 ? 0.25f
@@ -683,8 +678,8 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
             state.darkGraspRemainingSeconds,
             rulesetSeconds ? *rulesetSeconds
             : skillMastery == SkillMastery::Grandmaster
-                ? minutesToSeconds(10.0f * std::max<uint32_t>(1, skillLevel))
-                : minutesToSeconds(5.0f * std::max<uint32_t>(1, skillLevel)));
+                ? actorEffectSecondsFromGameMinutes(10.0f * std::max<uint32_t>(1, skillLevel))
+                : actorEffectSecondsFromGameMinutes(5.0f * std::max<uint32_t>(1, skillLevel)));
         state.slowRemainingSeconds = std::max(state.slowRemainingSeconds, state.darkGraspRemainingSeconds);
         state.slowMoveMultiplier = std::min(state.slowMoveMultiplier, 0.5f);
         state.slowRecoveryMultiplier = std::max(state.slowRecoveryMultiplier, 2.0f);

@@ -2201,6 +2201,8 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
         if (const MonsterTable::MonsterStatsEntry *pStats = config.pMonsterTable->findStatsById(target->monsterId))
         {
             attackContext.targetKindFlags = pStats->kindFlags;
+            attackContext.targetLevel = pStats->level;
+            attackContext.targetEarthResistance = pStats->earthResistance;
         }
     }
 
@@ -2211,6 +2213,11 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
         attackContext.nowSeconds = double(config.pWorldRuntime->gameMinutes()) * 2.0;
 
         attackContext.targetHostile = target->hostileToParty;
+
+        GameplayActorInspectState targetState = {};
+        attackContext.targetParalyzed = attack.paralyzeTarget
+            && config.pWorldRuntime->actorInspectState(target->actorIndex, 0, targetState)
+            && targetState.paralyzeRemainingSeconds > 0.0f;
 
         // The crowd around a blow's target (MAW's Assassination thins its bonus by it, MCC:414-421).
         if (attack.mode == CharacterAttackMode::Melee)

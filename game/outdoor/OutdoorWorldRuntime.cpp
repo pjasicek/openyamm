@@ -4,6 +4,7 @@
 #include "game/coop/ReplicaWorldCalls.h"
 #include "game/maps/SaveSections.h"
 
+#include "game/gameplay/ActorEffectTime.h"
 #include "game/gameplay/MonsterTargetChoice.h"
 #include "game/gameplay/CinematicRuntime.h"
 #include "game/gameplay/ArcaneWorldEffects.h"
@@ -2378,16 +2379,6 @@ bool resolveObjectProjectileDefinition(
     }
 
     return true;
-}
-
-float minutesToSeconds(float minutes)
-{
-    return minutes * 60.0f;
-}
-
-float hoursToSeconds(float hours)
-{
-    return hours * 3600.0f;
 }
 
 GameplayProjectileService::ProjectilePartyImpactDamageInput buildProjectilePartyImpactDamageInput(
@@ -22462,7 +22453,7 @@ void OutdoorWorldRuntime::applyPartyAttackMeleeEffects(
     const GameplayActorModifiers::BossBlowControl bossControl = m_actorModifiers.applyBossBlowCrowdControl(
         blow, actor.monsterId, mapActorKey(mapName(), actorIndex), m_gameMinutes * 2.0);
     const uint32_t skillLevel = std::max<uint32_t>(1, blow.skillLevel);
-    const float skillSeconds = static_cast<float>(skillLevel) * 60.0f;
+    const float skillSeconds = blowEffectSeconds(skillLevel);
 
     if (blow.stunTarget)
     {
@@ -23124,9 +23115,8 @@ bool OutdoorWorldRuntime::applyPartySpellToMapActor(
         {
             actor.fearRemainingSeconds = std::max(
                 actor.fearRemainingSeconds,
-                skillMastery == SkillMastery::Expert
-                    ? minutesToSeconds(5.0f + static_cast<float>(skillLevel))
-                    : minutesToSeconds(3.0f + static_cast<float>(skillLevel)));
+                actorEffectSecondsFromGameMinutes(
+                    (skillMastery >= SkillMastery::Expert ? 5.0f : 3.0f) + static_cast<float>(skillLevel)));
             actor.hasDetectedParty = false;
             spawnTargetDebuffParticles();
         }
@@ -23451,7 +23441,7 @@ bool OutdoorWorldRuntime::resurrectMapActor(size_t actorIndex, int health, bool 
     effectState.hostileToParty = false;
     effectState.hasDetectedParty = false;
     effectState.controlMode = friendlyToParty ? GameplayActorControlMode::Reanimated : GameplayActorControlMode::None;
-    effectState.controlRemainingSeconds = friendlyToParty ? hoursToSeconds(24.0f) : 0.0f;
+    effectState.controlRemainingSeconds = friendlyToParty ? ActorEffectUntilMapLeftSeconds : 0.0f;
     applyGameplayActorSpellEffectState(effectState, actor);
     actor.hostilityType = friendlyToParty ? 0 : actor.hostilityType;
     actor.alertStatusBit = false;

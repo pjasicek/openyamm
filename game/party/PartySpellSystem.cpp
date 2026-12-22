@@ -2,6 +2,7 @@
 #include "engine/Localization.h"
 #include "game/party/PlaythroughStatistics.h"
 
+#include "game/gameplay/ActorEffectTime.h"
 #include "game/gameplay/CorpseLootRuntime.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/PartyHostileAlert.h"
@@ -307,7 +308,7 @@ int16_t summonWispMonsterIdForMastery(SkillMastery skillMastery)
 float summonWispDurationSeconds(uint32_t skillLevel, SkillMastery skillMastery)
 {
     const uint32_t minutesPerPoint = skillMastery >= SkillMastery::Master ? 15 : 5;
-    return secondsFromMinutes(static_cast<float>(minutesPerPoint * skillLevel));
+    return actorEffectSecondsFromGameMinutes(static_cast<float>(minutesPerPoint * skillLevel));
 }
 
 bool isSpellOutdoorOnly(SpellId spellId)

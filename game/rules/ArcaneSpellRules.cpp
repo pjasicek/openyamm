@@ -1,5 +1,6 @@
 #include "game/rules/ArcaneSpellRules.h"
 
+#include "game/gameplay/ActorEffectTime.h"
 #include "game/party/SkillData.h"
 #include "game/party/SpellIds.h"
 #include "game/rules/CrowdControlDiminishing.h"
@@ -84,7 +85,7 @@ float silenceSeconds(SkillMastery mastery, uint32_t skillLevel)
 {
     const float minutesPerPoint =
         mastery >= SkillMastery::Expert ? SilenceMinutesPerPoint : SilenceNoviceMinutesPerPoint;
-    return minutesPerPoint * float(std::max<uint32_t>(1, skillLevel)) * SecondsPerGameMinute;
+    return actorEffectSecondsFromGameMinutes(minutesPerPoint * float(std::max<uint32_t>(1, skillLevel)));
 }
 
 int markDamagePercent(SkillMastery mastery)
@@ -94,7 +95,7 @@ int markDamagePercent(SkillMastery mastery)
 
 float markSeconds(uint32_t skillLevel)
 {
-    return MarkMinutesPerPoint * float(std::max<uint32_t>(1, skillLevel)) * SecondsPerGameMinute;
+    return actorEffectSecondsFromGameMinutes(MarkMinutesPerPoint * float(std::max<uint32_t>(1, skillLevel)));
 }
 
 float reaverRadius(SkillMastery mastery)
@@ -105,7 +106,7 @@ float reaverRadius(SkillMastery mastery)
 
 float reaverSeconds(uint32_t skillLevel)
 {
-    return ReaverMinutesPerPoint * float(std::max<uint32_t>(1, skillLevel)) * SecondsPerGameMinute;
+    return actorEffectSecondsFromGameMinutes(ReaverMinutesPerPoint * float(std::max<uint32_t>(1, skillLevel)));
 }
 
 int reavedResistance(int resistance)

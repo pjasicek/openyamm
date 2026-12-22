@@ -22,13 +22,11 @@ struct ArcaneHitModifiers
 // docs/plans/arcane_implementation/PHASE2A_SPELLS.md): every number spells.txt has no column for, and the pure rules
 // built on them. Costs, recovery and damage dice stay in spells.txt (MAW: rulesets/maw/content/spells_patch.txt); MAW's
 // Silence and Cage durations are its crowd-control rows (mawCrowdControlSpell). Distances are world units, 105 to the
-// metre as the effects are authored; durations are actor effect seconds with a game minute counted as 60, as
-// GameplayActorService's minutesToSeconds counts every other monster debuff, except Arcane Cage's, which the study
-// gives in seconds.
+// metre as the effects are authored; durations are the real seconds of the actor effects, two to a game
+// minute as for every other monster debuff (ActorEffectTime.h); the study gives Arcane Cage's in seconds.
 namespace ArcaneSpell
 {
 constexpr float UnitsPerMetre = 105.0f;
-constexpr float SecondsPerGameMinute = 60.0f;
 
 // Force Wave: a 90 degree cone within 4 m of the caster; pushed 2/3/4/5 m by mastery, staggered half a second.
 constexpr float ForceWaveRange = 4.0f * UnitsPerMetre;

@@ -591,8 +591,8 @@ TEST_CASE("shared actor blind keeps the monster hostile through and after it, an
     CHECK(result.effectKind == Service::SharedSpellEffectKind::Blind);
     CHECK(state.hostileToParty);
     CHECK_FALSE(state.hasDetectedParty);
-    CHECK_EQ(state.blindRemainingSeconds, doctest::Approx(1200.0f));
-    service.updateSpellEffectTimers(state, 1201.0f, true);
+    CHECK_EQ(state.blindRemainingSeconds, doctest::Approx(40.0f));
+    service.updateSpellEffectTimers(state, 41.0f, true);
     CHECK_EQ(state.blindRemainingSeconds, 0.0f);
     CHECK(state.hostileToParty);
 
@@ -627,7 +627,69 @@ TEST_CASE("shared actor fate buffs the monster regardless of its spirit resistan
         result.disposition
         == OpenYAMM::Game::GameplayActorService::SharedSpellDisposition::Applied);
     CHECK_EQ(state.fatePower, 20);
-    CHECK_EQ(state.fateRemainingSeconds, doctest::Approx(300.0f));
+    CHECK_EQ(state.fateRemainingSeconds, doctest::Approx(10.0f));
+}
+
+TEST_CASE("shared actor spell effects last the game minutes of their descriptions, two real seconds each")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    GameplayActorService service = {};
+    service.bindTables(&gameData.monsterTable, &gameData.spellTable);
+
+    struct Case
+    {
+        SpellId spell;
+        SkillMastery mastery;
+        float GameplayActorSpellEffectState::*pSeconds;
+        float gameMinutes;
+        bool undead = false;
+    };
+
+    // Skill 10 throughout.
+    using State = GameplayActorSpellEffectState;
+    const std::vector<Case> cases = {
+        {SpellId::Paralyze, SkillMastery::Expert, &State::paralyzeRemainingSeconds, 30.0f},
+        {SpellId::Slow, SkillMastery::Normal, &State::slowRemainingSeconds, 10.0f},
+        {SpellId::Slow, SkillMastery::Expert, &State::slowRemainingSeconds, 50.0f},
+        {SpellId::Charm, SkillMastery::Expert, &State::controlRemainingSeconds, 50.0f},
+        {SpellId::Charm, SkillMastery::Master, &State::controlRemainingSeconds, 100.0f},
+        {SpellId::Berserk, SkillMastery::Master, &State::controlRemainingSeconds, 100.0f},
+        {SpellId::Berserk, SkillMastery::Grandmaster, &State::controlRemainingSeconds, 600.0f},
+        {SpellId::MassFear, SkillMastery::Master, &State::fearRemainingSeconds, 53.0f},
+        {SpellId::MassFear, SkillMastery::Grandmaster, &State::fearRemainingSeconds, 50.0f},
+        {SpellId::Fear, SkillMastery::Normal, &State::fearRemainingSeconds, 13.0f},
+        {SpellId::Fear, SkillMastery::Expert, &State::fearRemainingSeconds, 15.0f},
+        {SpellId::Fear, SkillMastery::Master, &State::fearRemainingSeconds, 15.0f},
+        {SpellId::TurnUndead, SkillMastery::Expert, &State::fearRemainingSeconds, 33.0f, true},
+        {SpellId::Enslave, SkillMastery::Grandmaster, &State::controlRemainingSeconds, 100.0f},
+        {SpellId::ControlUndead, SkillMastery::Expert, &State::controlRemainingSeconds, 30.0f, true},
+        {SpellId::ShrinkingRay, SkillMastery::Normal, &State::shrinkRemainingSeconds, 50.0f},
+        {SpellId::DarkGrasp, SkillMastery::Master, &State::darkGraspRemainingSeconds, 50.0f},
+    };
+
+    for (const Case &entry : cases)
+    {
+        CAPTURE(int(entry.spell));
+        CAPTURE(int(entry.mastery));
+        State state = {};
+        const GameplayActorService::SharedSpellEffectResult result = service.tryApplySharedSpellEffect(
+            spellIdValue(entry.spell), 10, entry.mastery, entry.undead, true, 0, state);
+        REQUIRE(result.disposition == GameplayActorService::SharedSpellDisposition::Applied);
+        CHECK_EQ(state.*entry.pSeconds, doctest::Approx(entry.gameMinutes * 2.0f));
+    }
+
+    // MMerge's Stun: a game minute plus skill x mastery ticks of 1/128 s.
+    State stunned = {};
+    service.tryApplySharedSpellEffect(
+        spellIdValue(SpellId::Stun), 10, SkillMastery::Expert, false, true, 0, stunned);
+    CHECK_EQ(stunned.paralyzeRemainingSeconds, doctest::Approx(2.0f + 20.0f / 128.0f));
+
+    // A Grandmaster's Charm holds until the party leaves the map.
+    State charmed = {};
+    service.tryApplySharedSpellEffect(
+        spellIdValue(SpellId::Charm), 1, SkillMastery::Grandmaster, false, true, 0, charmed);
+    CHECK_GE(charmed.controlRemainingSeconds, 86400.0f);
 }
 
 TEST_CASE("shared actor slow doubles recovery at every mastery")
@@ -2281,7 +2343,7 @@ TEST_CASE("party spell backend summon wisp keeps each caster's own summons to th
         REQUIRE_EQ(worldRuntime.friendlySummonRequests().size(), castIndex + 1);
         CHECK_EQ(worldRuntime.friendlySummonRequests().back().monsterId, 99);
         CHECK_EQ(worldRuntime.friendlySummonRequests().back().count, 1u);
-        CHECK_EQ(worldRuntime.friendlySummonRequests().back().durationSeconds, 3.0f * 15.0f * 60.0f);
+        CHECK_EQ(worldRuntime.friendlySummonRequests().back().durationSeconds, 3.0f * 15.0f * 2.0f);
         CHECK_EQ(worldRuntime.friendlySummonRequests().back().summonerMemberIndex, 0);
     }
 
@@ -2307,7 +2369,7 @@ TEST_CASE("party spell backend summon wisp keeps each caster's own summons to th
     {
         REQUIRE(cast().succeeded());
         CHECK_EQ(worldRuntime.friendlySummonRequests().back().monsterId, 98);
-        CHECK_EQ(worldRuntime.friendlySummonRequests().back().durationSeconds, 3.0f * 15.0f * 60.0f);
+        CHECK_EQ(worldRuntime.friendlySummonRequests().back().durationSeconds, 3.0f * 15.0f * 2.0f);
     }
 
     CHECK_FALSE(cast().succeeded());
@@ -2317,7 +2379,7 @@ TEST_CASE("party spell backend summon wisp keeps each caster's own summons to th
     request.skillMasteryOverride = OpenYAMM::Game::SkillMastery::Expert;
     REQUIRE(cast().succeeded());
     CHECK_EQ(worldRuntime.friendlySummonRequests().back().monsterId, 97);
-    CHECK_EQ(worldRuntime.friendlySummonRequests().back().durationSeconds, 3.0f * 5.0f * 60.0f);
+    CHECK_EQ(worldRuntime.friendlySummonRequests().back().durationSeconds, 3.0f * 5.0f * 2.0f);
     CHECK_FALSE(cast().succeeded());
 
     // A dead wisp no longer counts.

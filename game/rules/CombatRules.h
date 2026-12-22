@@ -180,6 +180,11 @@ struct CharacterAttackOnMonster
     int monstersNearTarget = 0;
     // Whether the target is hostile to the party (a hit with friendly fire on is not; MAW's Assassination).
     bool targetHostile = true;
+    // The target's monster level, its Earth resistance and whether it is paralysed already: Standard's mace paralysis
+    // is resisted as Earth and never renews itself.
+    int targetLevel = 0;
+    int targetEarthResistance = 0;
+    bool targetParalyzed = false;
     int partyCount = 1;
     std::mt19937 *pRng = nullptr;
     // A solo talent's extra blow (Cleave's other monsters, Sweeping Blows): no stun or paralysis, and Retaliation's

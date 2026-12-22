@@ -5,6 +5,7 @@
 #include "game/content/RulesetDefinition.h"
 #include "game/content/RulesetOptions.h"
 #include "game/data/GameDataLoader.h"
+#include "game/gameplay/ActorEffectTime.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/items/ItemRuntime.h"
 #include "game/party/Party.h"
@@ -548,6 +549,43 @@ TEST_CASE("class weapons: a mace's stun or paralysis rolls once a swing, from th
     }
 
     CHECK_EQ(offHandRolls, 0);
+}
+
+TEST_CASE("a Grandmaster mace's paralysis is resisted as Earth, never renews itself and lasts a game minute a point")
+{
+    const CombatRules &combat = standardGameRules().combat;
+    const ActorRulesetFacts facts = {};
+    const auto holds = [&](int level, int earthResistance, bool paralyzed)
+    {
+        int held = 0;
+
+        for (uint32_t seed = 0; seed < 2000; ++seed)
+        {
+            std::mt19937 rng(seed);
+            CharacterAttackOnMonster context;
+            context.pTargetFacts = &facts;
+            context.targetLevel = level;
+            context.targetEarthResistance = earthResistance;
+            context.targetParalyzed = paralyzed;
+            context.pRng = &rng;
+            CharacterAttackResult attack;
+            attack.mode = CharacterAttackMode::Melee;
+            attack.hit = true;
+            attack.paralyzeTarget = true;
+            combat.resolveCharacterAttack(attack, context);
+            held += attack.paralyzeTarget ? 1 : 0;
+        }
+
+        return held;
+    };
+
+    CHECK_EQ(holds(1, 0, false), 2000);
+    CHECK_EQ(holds(1, 0, true), 0);
+    // Queen Medusa (level 40, immune to Earth).
+    CHECK_EQ(holds(40, 200, false), 0);
+    // 30 chances in 30 + 20 + 40 / 4.
+    CHECK_EQ(double(holds(40, 20, false)) / 2000.0, doctest::Approx(0.5).epsilon(0.1));
+    CHECK_EQ(blowEffectSeconds(10), doctest::Approx(20.0f));
 }
 
 TEST_CASE("Knight-only items: the Barbarian and Jarl lines pass at every step, the Marksman does not")

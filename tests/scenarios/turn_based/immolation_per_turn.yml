@@ -17,7 +17,7 @@ steps:
   - set_pose: {map: out01.odm, x: 12296, y: 8216, z: 736, yaw_degrees: -78}
   - spawn_actor: {monster_id: 195, count: 1, near_party: true}
   - advance_runtime: {seconds: 0.1}
-  # Paralysed, it never acts (Paralyze has no resistance roll); 30 minutes outlast every turn below.
+  # Paralysed, it never acts (Paralyze has no resistance roll); its 60 s outlast the 13 s of turns below.
   - cast_spell: {member_index: 0, spell_id: 81, skill: 10, mastery: 2, actor_index: last}
   - cast_spell: {member_index: 0, spell_id: 8, skill: 10, mastery: 3}
   - assert:

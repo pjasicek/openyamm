@@ -120,12 +120,12 @@ TEST_CASE("arcane spell numbers follow the study by mastery and skill")
 {
     CHECK_EQ(ArcaneSpell::forceWavePushDistance(SkillMastery::Normal), doctest::Approx(210.0f));
     CHECK_EQ(ArcaneSpell::forceWavePushDistance(SkillMastery::Grandmaster), doctest::Approx(525.0f));
-    // A game minute is 60 effect seconds, as the engine's other monster debuffs count it.
-    CHECK_EQ(ArcaneSpell::silenceSeconds(SkillMastery::Normal, 4), doctest::Approx(240.0f));
-    CHECK_EQ(ArcaneSpell::silenceSeconds(SkillMastery::Expert, 4), doctest::Approx(360.0f));
+    // A game minute is two effect seconds, as the engine's other monster debuffs count it.
+    CHECK_EQ(ArcaneSpell::silenceSeconds(SkillMastery::Normal, 4), doctest::Approx(8.0f));
+    CHECK_EQ(ArcaneSpell::silenceSeconds(SkillMastery::Expert, 4), doctest::Approx(12.0f));
     CHECK_EQ(ArcaneSpell::markDamagePercent(SkillMastery::Normal), 10);
     CHECK_EQ(ArcaneSpell::markDamagePercent(SkillMastery::Grandmaster), 25);
-    CHECK_EQ(ArcaneSpell::markSeconds(10), doctest::Approx(600.0f));
+    CHECK_EQ(ArcaneSpell::markSeconds(10), doctest::Approx(20.0f));
     CHECK_EQ(ArcaneSpell::reaverRadius(SkillMastery::Expert), doctest::Approx(315.0f));
     CHECK_EQ(ArcaneSpell::reaverRadius(SkillMastery::Grandmaster), doctest::Approx(525.0f));
     CHECK_EQ(ArcaneSpell::cageRadius(SkillMastery::Master), doctest::Approx(315.0f));
@@ -241,9 +241,9 @@ TEST_CASE("standard silence and cage hold by the study and shorten under diminis
     cast.pHistory = &history;
     cast.spellId = Silence;
     cast.mastery = SkillMastery::Normal;
-    cast.skillLevel = 2;
+    cast.skillLevel = 10;
     cast.nowSeconds = 104.0;
-    CHECK_EQ(rules.crowdControlSeconds(cast).value_or(-1.0f), doctest::Approx(120.0f));
+    CHECK_EQ(rules.crowdControlSeconds(cast).value_or(-1.0f), doctest::Approx(20.0f));
     cast.nowSeconds = 120.0;
     CHECK_EQ(rules.crowdControlSeconds(cast).value_or(-1.0f), doctest::Approx(0.0f));
 
@@ -296,7 +296,7 @@ TEST_CASE("silence, mark and cage land on a monster's effect state and run down 
     GameplayActorService::SharedSpellEffectResult result = service.tryApplySharedSpellEffect(
         Silence, 4, SkillMastery::Expert, false, true, 0, state);
     CHECK(result.disposition == GameplayActorService::SharedSpellDisposition::Applied);
-    CHECK_EQ(state.arcane.silenceRemainingSeconds, doctest::Approx(360.0f));
+    CHECK_EQ(state.arcane.silenceRemainingSeconds, doctest::Approx(12.0f));
     // The solo talent's silence is another effect.
     CHECK_EQ(state.silenceRemainingSeconds, 0.0f);
 
@@ -325,7 +325,7 @@ TEST_CASE("silence, mark and cage land on a monster's effect state and run down 
     CHECK(GameplayActorService::hasRunningSpellEffectTimer(state));
     service.updateSpellEffectTimers(state, 3.0f, true);
     CHECK_EQ(state.arcane.cageRemainingSeconds, 0.0f);
-    CHECK_EQ(state.arcane.silenceRemainingSeconds, doctest::Approx(357.0f));
+    CHECK_EQ(state.arcane.silenceRemainingSeconds, doctest::Approx(9.0f));
     service.updateSpellEffectTimers(state, 600.0f, true);
     CHECK_EQ(state.arcane.markRemainingSeconds, 0.0f);
     CHECK_EQ(state.arcane.markDamagePercent, 0);

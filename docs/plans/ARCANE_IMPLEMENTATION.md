@@ -116,9 +116,9 @@ This file is the hand-off: each phase lists what is done, where, and what is lef
      `markDamagePercent`, `reaverRadius`, `reavedResistance`, `powerDrawRefund`, `cageSeconds`, `manaStormRange`,
      `insideCone`, `standardCrowdControl`). Costs, recovery and dice stay in `spells.txt` / MAW's `spells_patch.txt`.
      Units: 105 world units to the metre (Force Wave 4 m = 420, pushes 2/3/4/5 m = 210-525, Silence GM 5 m = 525,
-     Reaver 3/4/5 m = 315-525, Cage 3/4 m = 315/420, Mana Storm 15/20 m = 1575/2100). Durations: a game minute is 60
-     effect seconds, as `GameplayActorService::minutesToSeconds` counts every monster debuff (Silence 1/1.5 min a
-     point = 60/90 s, Mark and Reaver 1 min a point); Cage's are the study's seconds. MAW's Silence and Cage come from
+     Reaver 3/4/5 m = 315-525, Cage 3/4 m = 315/420, Mana Storm 15/20 m = 1575/2100). Durations: a game minute is 2
+     effect seconds, as `ActorEffectTime.h` counts every monster debuff (Silence 1/1.5 min a
+     point = 2/3 s, Mark and Reaver 1 min a point); Cage's are the study's seconds. MAW's Silence and Cage come from
      its crowd-control rows (`MawSpellFormulas.cpp` CCMAP: `{135, 6, 2, ...}`, `{141, 3, 3, ...}`; a game minute is
      2 s there, doubled for a party of one); Cage never holds past 6 s under any ruleset.
    - **Cast routing** (`PartySpellSystem.cpp` `resolveBackendSpellRule`): 133 actor/projectile (homing: the request's

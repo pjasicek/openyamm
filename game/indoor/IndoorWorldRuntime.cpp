@@ -4,6 +4,7 @@
 #include "game/coop/ReplicaWorldCalls.h"
 #include "game/maps/SaveSections.h"
 
+#include "game/gameplay/ActorEffectTime.h"
 #include "game/gameplay/MonsterTargetChoice.h"
 #include "game/gameplay/CinematicRuntime.h"
 #include "game/gameplay/ArcaneWorldEffects.h"
@@ -19094,7 +19095,7 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
         effectState.hostileToParty = false;
         effectState.hasDetectedParty = false;
         effectState.controlMode = GameplayActorControlMode::Reanimated;
-        effectState.controlRemainingSeconds = 24.0f * 60.0f * 60.0f;
+        effectState.controlRemainingSeconds = ActorEffectUntilMapLeftSeconds;
         if (pStats != nullptr)
         {
             pushIndoorMonsterSound(actorIndex, pStats->deathSoundId);
@@ -24417,7 +24418,7 @@ void IndoorWorldRuntime::applyPartyAttackMeleeEffects(
     const GameplayActorModifiers::BossBlowControl bossControl = m_actorModifiers.applyBossBlowCrowdControl(
         blow, resolveIndoorActorStatsId(actor), mapActorKey(mapName(), actorIndex), m_gameMinutes * 2.0);
     const uint32_t skillLevel = std::max<uint32_t>(1, blow.skillLevel);
-    const float skillSeconds = static_cast<float>(skillLevel) * 60.0f;
+    const float skillSeconds = blowEffectSeconds(skillLevel);
     GameplayActorSpellEffectState &spellEffects = m_mapActorAiStates[actorIndex].spellEffects;
 
     if (blow.stunTarget)
