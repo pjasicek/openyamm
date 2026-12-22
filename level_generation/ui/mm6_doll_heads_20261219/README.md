@@ -275,3 +275,36 @@ girla's scripts are in `girla_mm6/`, work in `work/girla_mm6/` (row 39).
    the alpha only shrinks, `girla_mm6/hand_soften.py --from-row 96` smooths the outline over the body (`soft_edge.py`
    leaves joints opaque) and `girla_mm6/finger_smooth.py --box 6,112,22,132 --fit-from 115 --tip 1.6` redraws the
    thin index finger as a smooth tapering shape with a round tip: blurring it instead cut the tip off.
+
+## girlb in MM6's own style (accepted 2026-12-22)
+
+Same rules as girla: MM6's clothing, the MMerge outline, the portrait unchanged (`girlb01.png` is the face pixel for
+pixel). Scripts in `girlb_mm6/` (and girla's in `girla_mm6/`), work in `work/girlb_mm6/` (row 41), final layers in
+`work/girlb_mm6/fin`.
+
+1. Outfit: `prompts/girlb_mm6.txt` on pose A with `ref_mm6.png` and `ref_mm6_arm.png`, seed 3 (red-brown tooled
+   bodice with a bare midriff, scale-lappet skirt, sandals; the boots and the recoloured leather were rejected), then
+   `backdrop_magenta.txt` and `fit_warp.py --rigid 380,125,60,85`. Poses B and C: the same prompt on in_poseC, seed 4
+   (its narrow studded cuffs match pose A), fitted onto mask_B and mask_C with `--rigid 316,125,60,85`.
+2. Head: `girla_mm6/mm6_head_on.py work/mm6_orig/grlbbod.png <pose A> <mask_A> <out> --eyes 403.5,130 --xknots
+   312,403.5,492 --mm6-eyes 65.5,26 --edges 45,89 --hair dark --lock 50,66,66,0.3`, `prompts/mm6head_girlb.txt` 0.6
+   seed 2 (a bob with bangs; the long strand over the shoulder was rejected), cut, then `girla_mm6/portrait_head.py
+   <body> girlb01.png <out> --scale 0.575 --drop 0 --doll-eyes 67.5,61 --portrait-eyes 56.5,76 --chin 152 --band 0,0
+   --face-only` and `girlb_mm6/hair_match.py`: Qwen's hair came out blue, it takes the portrait's colours.
+3. Hands: the open hand (rhd, row 88) and the fists in B/C (lhu, lhd, row 84; the thumb lies on the far side of a
+   grip) from `c0a6debb37` with `girla_mm6/hand_from.py --alpha`. The hip hand (lho) was too narrow: widened up to
+   main's silhouette (it may grow over the body, not into the backdrop), `prompts/hand_hip_girlb.txt` 0.75 seed 3,
+   `hand_merge.py` and `girlb_mm6/hand_fit_right.py` (moves the hand left, row by row, into the allowed outline). Its
+   cuff: `prompts/cuff_girlb.txt` 0.7 seed 2, only the lower half merged (the upper one changed the forearm's tone).
+4. Elbow of the hanging arm in B/C: `girlb_mm6/joint_fade.py --arm-at 258,296 --body-at 120,94 --rows 16` on lhu and
+   lhd (layer points are doubled on the canvas), then `elbow_seam.py`.
+5. Hip in B/C (the hip hand painted into the skirt): `girlb_mm6/hip_in.py` + `prompts/hip_girlb_mm6.txt`, then
+   `prompts/hip_clean_girlb.txt` 0.75 seed 2, both through `pose_repaint.py 41 <dir> B ... --only bod`.
+6. Skirt, right side (the user wanted it to fall straight): `girlb_mm6/skirt_straight.py --rows 368,432` (right edge
+   straight down from the widest row, inside main's silhouette), `girlb_mm6/skirt_tail.py --box 224,420,256,448
+   --ref-row 449` (the tail down the thigh becomes leg), `prompts/hem_right_girlb.txt` 0.6 seed 3,
+   `girlb_mm6/corner_taper.py`, then a level hem over the right leg: `girlb_mm6/hem_level_right.py --cols 198,247
+   --top 404 --hem 424 --ref-row 442 --edge 246` and `prompts/hem_level_right_girlb.txt` 0.7 seed 1, each repaint
+   followed by `girlb_mm6/backdrop_cut.py`. Levelling the left side too (a shorter skirt) was rejected.
+7. Grey backdrop between bodice and left arm in A: `repair_colour.py 41 <dir> --key rhd|bod --box 134,272,146,290
+   --bad notred` (a wider box takes gold off the bodice). `fill_holes.py`, `check_doll.py` green, `all_poses.sh 41`.

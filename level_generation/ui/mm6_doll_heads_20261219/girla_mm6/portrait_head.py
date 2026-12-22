@@ -2,6 +2,8 @@
 
 usage: python girla_mm6/portrait_head.py <body layer.png> <portrait frame.png> <out.png> [--scale F] [--drop N]
        [--over <outline layer>] [--mask-out <png>] [--face-only] [--shift-x N]
+       [--portrait-eyes X,Y] [--chin Y] [--band y0,y1] [--doll-eyes X,Y]
+Defaults are girla's: portrait eyes 58.7,73.7, chin row 148, headband rows 37-50, doll eye middle of head_in.py.
 --over: lay the portrait over the body without trimming the body (its hair ends were painted already), the alpha only
 limited by the outline layer's; --face-only takes only the portrait's face skin (with eyes, brows, mouth) and its
 headband, so the body layer's own hair and earrings stay; --mask-out writes the portrait's coverage (0-255) in layer pixels.
@@ -18,8 +20,12 @@ from scipy import ndimage
 body_path, portrait_path, out = sys.argv[1:4]
 scale = float(sys.argv[sys.argv.index('--scale') + 1]) if '--scale' in sys.argv else 0.5
 drop = float(sys.argv[sys.argv.index('--drop') + 1]) if '--drop' in sys.argv else 3.0
-PORTRAIT_EYES = (58.7, 73.7)
-DOLL_EYES = (13.33 + 442 / 9, 467 / 9)  # head_in.py's measured eye middle of girla's body layer
+pair = lambda name, default: tuple(float(v) for v in sys.argv[sys.argv.index(name) + 1].split(',')) \
+    if name in sys.argv else default
+PORTRAIT_EYES = pair('--portrait-eyes', (58.7, 73.7))
+DOLL_EYES = pair('--doll-eyes', (13.33 + 442 / 9, 467 / 9))  # head_in.py's measured eye middle of girla's body layer
+PORTRAIT_CHIN = float(sys.argv[sys.argv.index('--chin') + 1]) if '--chin' in sys.argv else 148.0
+BAND = tuple(int(v) for v in pair('--band', (37, 50)))
 body = np.asarray(Image.open(body_path).convert('RGBA')).astype(float)
 portrait = Image.open(portrait_path).convert('RGBA')
 h, w = body.shape[:2]
@@ -41,7 +47,7 @@ if '--face-only' in sys.argv:
     face = ndimage.binary_fill_holes(ndimage.binary_closing(face, iterations=3))
     face = ndimage.binary_opening(face, iterations=2)
     band = np.zeros_like(face)
-    band[37:50, 14:104] = True
+    band[BAND[0]:BAND[1], 14:104] = True
     face = face | (band & (q[..., 3] > 128))
     keep_p = ndimage.gaussian_filter(face.astype(float), 1.2)
     q[..., 3] = q[..., 3] * keep_p
@@ -54,7 +60,7 @@ colour = np.dstack([ndimage.map_coordinates(smooth(pm[..., c]), [sy * K, sx * K]
                     for c in range(3)])
 a = alpha / 255
 colour = colour / np.maximum(a[..., None], 1e-3)
-chin = ey + (148 - PORTRAIT_EYES[1]) * scale  # the portrait's chin row in the layer
+chin = ey + (PORTRAIT_CHIN - PORTRAIT_EYES[1]) * scale  # the portrait's chin row in the layer
 rows = np.arange(h)[:, None]
 # below the chin the portrait's neck fades into the doll's neck over 8 rows
 keep = a * np.clip((chin + 6 - rows) / 8, 0, 1)
@@ -63,7 +69,10 @@ r, g, b = body[..., 0], body[..., 1], body[..., 2]
 skin = lambda q: (q[..., 0] - q[..., 2] > 30) & (q[..., 0] > 120) & (q[..., 1] > 0.55 * q[..., 0])
 band_p = (np.abs(rows - (chin - 2)) < 3) & (a > 0.95) & skin(colour)
 band_d = (np.abs(rows - (chin + 6)) < 4) & (body[..., 3] > 250) & skin(body)
-gain = np.clip(np.median(colour[band_p], 0) / np.median(body[band_d][:, :3], 0), 0.92, 1.08)
+if band_p.sum() > 10 and band_d.sum() > 10:
+    gain = np.clip(np.median(colour[band_p], 0) / np.median(body[band_d][:, :3], 0), 0.92, 1.08)
+else:
+    gain = np.ones(3)  # no skin found in one of the bands: leave the neck as it is
 print('neck gain', gain.round(3), 'chin row %.1f' % chin)
 fade = np.clip((chin + 30 - rows) / 30, 0, 1)
 neck = skin(body) & (rows > chin - 10) & (rows < chin + 30)
