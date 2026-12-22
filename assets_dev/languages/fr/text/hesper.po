@@ -7,6 +7,34 @@ msgstr ""
 "Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/forgemaster.lua:14
+msgid ""
+"The Forgemaster: \"My columns sing. Every wound you give me, they mend.\" (Break the capacitor columns.)"
+msgstr ""
+"Le Maître de forge : « Mes colonnes chantent. Chaque blessure que vous m’infligez, elles la referment. » (Brisez les colonnes condensatrices.)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hierarch.lua:29
+msgid ""
+"The Hierarch: \"You broke my wards and burned my city. Kneel, and I will make it quick.\""
+msgstr ""
+"Le Hiérarque : « Vous avez brisé mes protections et brûlé ma cité. Agenouillez-vous, et je ferai vite. »"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hive_queen.lua:29
+msgid ""
+"The Hive Queen turns all her eyes on you. The whole hive screams with her."
+msgstr ""
+"La Reine de la Fourmilière tourne tous ses yeux vers vous. La fourmilière entière hurle avec elle."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/sin_harvester.lua:5
+msgid ""
+"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
+msgstr ""
+"Le Moissonneur de péchés : « Chaque péché que vous portez est mûr. Mes berceaux les coudront en moi. » (Les berceaux bleu froid peuvent être brisés.)"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
@@ -2844,6 +2872,11 @@ msgid ""
 "This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
 msgstr ""
 "Nous sommes au fond de la Fourmilière. Elle sait que vous arrivez. Jusqu’ici, elle n’avait jamais eu à s’inquiéter."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:799
+msgid "The gate will not open while something is hunting you."
+msgstr "La porte ne s’ouvrira pas tant que quelque chose vous traque."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:94

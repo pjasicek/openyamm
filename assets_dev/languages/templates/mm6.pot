@@ -33,6 +33,17 @@ msgstr ""
 msgid "Excellent specimen!"
 msgstr ""
 
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:15 assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:444 assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
+msgid ""
+"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:18
+msgid ""
+"\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing-I hope I wasn't too much trouble to find.  I'll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I'll remember this, and I owe you a favor! \""
+msgstr ""
+
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
 msgid ""
 "You hand the Sacred Chalice to the monks of the temple who ensconce it in the main altar."
@@ -42,7 +53,27 @@ msgstr ""
 msgid "The stone cutter and carpenter begin rebuilding the temple."
 msgstr ""
 
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:459
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:424
+msgid "The shrine is silent. Ask the Seer about your next pilgrimage."
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:435
+msgid "Electricity resistance"
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:436
+msgid "Cold resistance"
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:437
+msgid "Poison resistance"
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:442
+msgid "Mind, Body and Spirit resistance"
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:471
 msgid "+{amount} {stat} permanent"
 msgstr ""
 
@@ -1726,12 +1757,6 @@ msgstr ""
 #: assets_dev/worlds/mm6/events/maps/outd2.lua:752
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            d_re_e_Hpfotyhz_"
-msgstr ""
-
-#: assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197 assets_dev/worlds/mm6/events/maps/outd3.lua:444
-#: assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
-msgid ""
-"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
 msgstr ""
 
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:190

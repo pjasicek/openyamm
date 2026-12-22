@@ -1486,12 +1486,6 @@ msgstr ""
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
-"\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing-I hope I wasn't too much trouble to find.  I'll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I'll remember this, and I owe you a favor! \""
-msgstr ""
-"\"Что ж, спасибо, что тайком вывели меня из Замка. Простите за эту историю с цирком — надеюсь, меня было не слишком трудно отыскать. Внутрь я пойду без вас, чтобы никто не увидел, что это вы меня похитили. Еще раз спасибо и прощайте. Я этого не забуду, и за мной должок! \""
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
 "%02, eh?\n"
 "I hear you might be a sheriff in disguise.\n"
 "I don't talk to sheriffs. Or guards…. or King's men.\n"
@@ -10246,10 +10240,6 @@ msgstr ""
 "Катализаторы можно смешивать с другими зельями, чтобы изменить их силу. Смешайте зелье с катализатором, и зелье обретет силу катализатора. (Чтобы смешать два зелья, возьмите одно и щелкните им правой кнопкой мыши по другому.) "
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "You can't do that here."
-msgstr "Здесь этого делать нельзя."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "You cannot be promoted to Champion until you have proven yourself worthy!  "
 msgstr "Вы не можете стать Чемпионом, пока не докажете, что достойны этого!  "
@@ -10578,10 +10568,6 @@ msgstr ""
 "Если мы объединим силы, то легко попадем в храм. Что скажете?\n"
 "\n"
 "Фредерик Талимер предлагает присоединиться к вашему отряду."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "You must all be wearing your wetsuits!"
-msgstr "Все должны быть в гидрокостюмах!"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""

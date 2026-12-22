@@ -7,6 +7,34 @@ msgstr ""
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/forgemaster.lua:14
+msgid ""
+"The Forgemaster: \"My columns sing. Every wound you give me, they mend.\" (Break the capacitor columns.)"
+msgstr ""
+"Der Schmiedemeister: „Meine Säulen singen. Jede Wunde, die Ihr mir schlagt, heilen sie.“ (Zerstört die Kondensatorsäulen.)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hierarch.lua:29
+msgid ""
+"The Hierarch: \"You broke my wards and burned my city. Kneel, and I will make it quick.\""
+msgstr ""
+"Der Hierarch: „Ihr habt meine Schutzzauber gebrochen und meine Stadt verbrannt. Kniet nieder, und ich mache es kurz.“"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hive_queen.lua:29
+msgid ""
+"The Hive Queen turns all her eyes on you. The whole hive screams with her."
+msgstr ""
+"Die Königin des Horts richtet all ihre Augen auf Euch. Der ganze Hort schreit mit ihr."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/sin_harvester.lua:5
+msgid ""
+"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
+msgstr ""
+"Der Sündenernter: „Jede Sünde, die Ihr tragt, ist reif. Meine Wiegen werden sie in mich einnähen.“ (Die kaltblauen Wiegen lassen sich zerstören.)"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
@@ -2837,6 +2865,11 @@ msgid ""
 "This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
 msgstr ""
 "Wir sind ganz unten im Hort. Sie weiß, dass Ihr kommt. Bisher musste sie sich noch nie Sorgen machen."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:799
+msgid "The gate will not open while something is hunting you."
+msgstr "Das Tor öffnet sich nicht, solange Euch etwas jagt."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:94

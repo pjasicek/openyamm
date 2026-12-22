@@ -3822,10 +3822,6 @@ msgid "Recall to {target}"
 msgstr "召回至{target}"
 
 # imported from packs (base v1.21)
-msgid "Recovery"
-msgstr "恢复"
-
-# imported from packs (base v1.21)
 msgid "Recovery time: {n#}"
 msgstr "恢复时间：{n#}"
 
@@ -7375,11 +7371,6 @@ msgstr "硫磺台地"
 # imported from pr134_zh-cn.po
 msgid "The Creepmire"
 msgstr "菌毯沼泽"
-
-# imported from pr134_zh-cn.po
-msgid ""
-"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
-msgstr "罪孽收割者：“你们身上的每一桩罪孽都熟透了。我的摇篮会把它们缝进我的身体。”（冷蓝色的摇篮可以被打破。）"
 
 # imported from pr134_zh-cn.po
 msgid ""

@@ -7,6 +7,33 @@ msgstr ""
 "Language: cs\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);\n"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/forgemaster.lua:14
+msgid ""
+"The Forgemaster: \"My columns sing. Every wound you give me, they mend.\" (Break the capacitor columns.)"
+msgstr ""
+"Mistr kovář: „Mé sloupy zpívají. Každou ránu, kterou mi zasadíte, zacelí.“ (Zničte kondenzátorové sloupy.)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hierarch.lua:29
+msgid ""
+"The Hierarch: \"You broke my wards and burned my city. Kneel, and I will make it quick.\""
+msgstr ""
+"Hierarcha: „Zlomili jste mé ochrany a spálili mé město. Poklekněte a skončím to rychle.“"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hive_queen.lua:29
+msgid ""
+"The Hive Queen turns all her eyes on you. The whole hive screams with her."
+msgstr "Královna Úlu na vás upírá všechny své oči. Celý úl křičí s ní."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/sin_harvester.lua:5
+msgid ""
+"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
+msgstr ""
+"Žnec hříchů: „Každý hřích, který nesete, je zralý. Mé kolébky je do mě všijí.“ (Chladně modré kolébky lze rozbít.)"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
@@ -2789,6 +2816,11 @@ msgid ""
 "This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
 msgstr ""
 "Tady je dno Úlu. Ví, že přicházíte. Nikdy dřív si nemusela dělat starosti."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:799
+msgid "The gate will not open while something is hunting you."
+msgstr "Brána se neotevře, dokud vás něco loví."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:94

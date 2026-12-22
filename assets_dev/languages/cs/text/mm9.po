@@ -40826,6 +40826,46 @@ msgid "MM9 promotion service"
 msgstr "Služba povýšení MM9"
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:403
+msgid "+{amount} Hit Points!"
+msgstr "Zdraví +{amount}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:406
+msgid "+{amount} Spell Points!"
+msgstr "Mana +{amount}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:413
+msgid "The party gains +{amount} {stat}!"
+msgstr "Celá družina: {stat} +{amount}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:416
+msgid "+{amount} {stat} temporarily"
+msgstr "{stat} +{amount} dočasně"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:422
+msgid "+{amount} {school} Resistance!"
+msgstr "Odolnost ({school}) +{amount}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:426 assets_dev/worlds/mm9/events/common/mm9_common.lua:450
+msgid "+{amount} {school} Resistance temporarily"
+msgstr "Odolnost ({school}) +{amount} dočasně"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:439
+msgid "The party gains +{amount} {school} Resistance!"
+msgstr "Celá družina: odolnost ({school}) +{amount}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:459
+msgid "A four-leaf clover!"
+msgstr "Čtyřlístek!"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1000
 msgid "Cinema njam_freeze_win: switch"
 msgstr "Scéna njam_freeze_win: přepnutí"
@@ -41444,6 +41484,38 @@ msgstr "Scéna gate_writ: konec"
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:56 assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:247
 msgid "The door is locked."
 msgstr "Dveře jsou zamčené."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: Concubine!!  Get my towel!!"
+msgstr "Ebora: Konkubíno!! Podej mi ručník!!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: Gosh this bathhouse is soooo lovely... aaahhhh..."
+msgstr "Ebora: Páni, tyhle lázně jsou táák krásné... ááách..."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid ""
+"Ebora: Thank you my large friend for inviting me to this cozy bathhouse!"
+msgstr ""
+"Ebora: Děkuji ti, můj velký příteli, za pozvání do těchto útulných lázní!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: What's that?  Did you three concubines hear something?"
+msgstr "Ebora: Co to bylo? Slyšely jste něco, vy tři konkubíny?"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
+msgid "Ebora: Bah! Luck is with you! But you shall not prevail!"
+msgstr "Ebora: Pche! Štěstí je s vámi! Ale nezvítězíte!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
+msgid "Ebora: Do not defy me! My concubines will slay you!"
+msgstr "Ebora: Nevzpírejte se mi! Mé konkubíny vás zabijí!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:270
@@ -44168,6 +44240,21 @@ msgid "Flames burn by stone {stones} (from the left)."
 msgstr "Plameny hoří u kamene {stones} (počítáno zleva)."
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 1 chance left!!!"
+msgstr "Zbývá už jen 1 pokus!!!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 2 chances left!!!"
+msgstr "Zbývají už jen 2 pokusy!!!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 3 chances left!!!"
+msgstr "Zbývají už jen 3 pokusy!!!"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:292
 msgid "Five..."
 msgstr "Pět..."
@@ -45462,18 +45549,6 @@ msgstr ""
 # machine translation (Claude), review
 #~ msgid "{result} {count} chances left."
 #~ msgstr "{result} Zbývající pokusy: {count}."
-
-# machine translation (Claude), review
-#~ msgid "Only 1 chance left!!!"
-#~ msgstr "Zbývá už jen 1 pokus!!!"
-
-# machine translation (Claude), review
-#~ msgid "Only 2 chances left!!!"
-#~ msgstr "Zbývají už jen 2 pokusy!!!"
-
-# machine translation (Claude), review
-#~ msgid "Only 3 chances left!!!"
-#~ msgstr "Zbývají už jen 3 pokusy!!!"
 
 # machine translation (Claude), review
 #~ msgid "{result} You Lost."

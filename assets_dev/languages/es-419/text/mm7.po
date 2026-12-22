@@ -33,6 +33,16 @@ msgstr ""
 msgid "The Door is Locked"
 msgstr "La puerta está cerrada"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/mm7/events/common/mm7_common.lua:513
+msgid "You must all be wearing your wetsuits!"
+msgstr "¡Todos deben llevar puesto el traje de buceo!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm7/events/common/mm7_common.lua:524
+msgid "You can't do that here."
+msgstr "No puedes hacer eso aquí."
+
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm7/events/maps/7d05.lua:184 assets_dev/worlds/mm7/events/maps/7d05.lua:186
 msgid "Leave the Arena"

@@ -7,6 +7,34 @@ msgstr ""
 "Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/forgemaster.lua:14
+msgid ""
+"The Forgemaster: \"My columns sing. Every wound you give me, they mend.\" (Break the capacitor columns.)"
+msgstr ""
+"El Maestro Forjador: «Mis columnas cantan. Cada herida que me hacéis, ellas la curan». (Rompe las columnas condensadoras.)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hierarch.lua:29
+msgid ""
+"The Hierarch: \"You broke my wards and burned my city. Kneel, and I will make it quick.\""
+msgstr ""
+"El Jerarca: «Habéis roto mis protecciones y quemado mi ciudad. Arrodillaos y seré rápido»."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hive_queen.lua:29
+msgid ""
+"The Hive Queen turns all her eyes on you. The whole hive screams with her."
+msgstr ""
+"La Reina de la Colmena vuelve todos sus ojos hacia vosotros. La colmena entera grita con ella."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/sin_harvester.lua:5
+msgid ""
+"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
+msgstr ""
+"El Cosechador de Pecados: «Cada pecado que lleváis está maduro. Mis cunas los coserán en mí». (Las cunas de azul frío se pueden romper.)"
+
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
@@ -2845,6 +2873,11 @@ msgid ""
 "This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
 msgstr ""
 "Este es el fondo de la Colmena. Ella sabe que os aproximáis. Nunca antes ha tenido motivo para preocuparse."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:799
+msgid "The gate will not open while something is hunting you."
+msgstr "La puerta no se abrirá mientras algo os persiga."
 
 # imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:94

@@ -42,6 +42,20 @@ msgstr "Urrà!"
 msgid "Excellent specimen!"
 msgstr "Un esemplare eccellente!"
 
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:15 assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:444 assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
+msgid ""
+"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
+msgstr ""
+"Il principe è stato rapito! Non sono ammessi visitatori finché questa crisi non sarà risolta!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:18
+msgid ""
+"\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing-I hope I wasn't too much trouble to find.  I'll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I'll remember this, and I owe you a favor! \""
+msgstr ""
+"«Grazie per avermi fatto uscire di nascosto dal castello. Mi dispiace per la faccenda del circo, spero di non essere stato troppo difficile da trovare. Entrerò da solo, così nessuno vedrà che siete stati voi a rapirmi. Grazie ancora e addio. Me ne ricorderò, e vi devo un favore!»"
+
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
 msgid ""
 "You hand the Sacred Chalice to the monks of the temple who ensconce it in the main altar."
@@ -52,7 +66,33 @@ msgstr ""
 msgid "The stone cutter and carpenter begin rebuilding the temple."
 msgstr "Il tagliapietra e il carpentiere cominciano a ricostruire il tempio."
 
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:459
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:424
+msgid "The shrine is silent. Ask the Seer about your next pilgrimage."
+msgstr ""
+"Il santuario tace. Chiedi al Veggente del tuo prossimo pellegrinaggio."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:435
+msgid "Electricity resistance"
+msgstr "Resistenza all’elettricità"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:436
+msgid "Cold resistance"
+msgstr "Resistenza al freddo"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:437
+msgid "Poison resistance"
+msgstr "Resistenza al veleno"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:442
+msgid "Mind, Body and Spirit resistance"
+msgstr "Resistenza di mente, corpo e spirito"
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:471
 #, python-brace-format
 msgid "+{amount} {stat} permanent"
 msgstr "+{amount} {stat} permanente"
@@ -1768,13 +1808,6 @@ msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            d_re_e_Hpfotyhz_"
 msgstr ""
 "La superficie dell'obelisco è calda come il sangue al tatto.  Togliendo la mano, vedete affiorare un messaggio:                                                                                                                                                            aaeisi.eiv_eise"
-
-#: assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197 assets_dev/worlds/mm6/events/maps/outd3.lua:444
-#: assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
-msgid ""
-"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
-msgstr ""
-"Il principe è stato rapito! Non sono ammessi visitatori finché questa crisi non sarà risolta!"
 
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:190
 msgid ""

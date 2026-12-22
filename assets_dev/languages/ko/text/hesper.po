@@ -7,6 +7,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/forgemaster.lua:14
+msgid ""
+"The Forgemaster: \"My columns sing. Every wound you give me, they mend.\" (Break the capacitor columns.)"
+msgstr "대장간 군주: \"내 기둥들이 노래한다. 너희가 입히는 모든 상처를 기둥이 아물게 하지.\" (축전 기둥을 부수세요.)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hierarch.lua:29
+msgid ""
+"The Hierarch: \"You broke my wards and burned my city. Kneel, and I will make it quick.\""
+msgstr "대사제: \"너희는 내 결계를 부수고 내 도시를 불태웠다. 무릎 꿇어라. 그러면 빨리 끝내 주마.\""
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hive_queen.lua:29
+msgid ""
+"The Hive Queen turns all her eyes on you. The whole hive screams with her."
+msgstr "군체 여왕이 모든 눈을 당신에게 돌립니다. 군체 전체가 여왕과 함께 비명을 지릅니다."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/sin_harvester.lua:5
+msgid ""
+"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
+msgstr ""
+"죄악 수확자: \"너희가 짊어진 모든 죄가 무르익었다. 내 요람이 그것을 내 몸에 꿰매어 넣으리라.\" (차가운 푸른빛 요람은 부술 수 있습니다.)"
+
 #: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
 msgstr "헤스퍼"
@@ -2186,6 +2211,11 @@ msgstr "임프 도가니는 크리그폴 한가운데의 군영, 애시게이트
 msgid ""
 "This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
 msgstr "이곳이 군락의 바닥입니다. 그녀는 당신들이 오고 있다는 걸 알고 있습니다. 이전에는 걱정할 필요조차 없었지요."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:799
+msgid "The gate will not open while something is hunting you."
+msgstr "무언가가 당신을 쫓는 동안에는 문이 열리지 않습니다."
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:94
 msgid ""

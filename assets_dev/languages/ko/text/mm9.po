@@ -31639,6 +31639,46 @@ msgstr "들어오세요! 둘러보세요!"
 msgid "MM9 promotion service"
 msgstr "MM9 승급 서비스"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:403
+msgid "+{amount} Hit Points!"
+msgstr "생명력 +{amount}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:406
+msgid "+{amount} Spell Points!"
+msgstr "주문력 +{amount}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:413
+msgid "The party gains +{amount} {stat}!"
+msgstr "파티 전체 {stat} +{amount}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:416
+msgid "+{amount} {stat} temporarily"
+msgstr "일시적으로 {stat} +{amount}"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:422
+msgid "+{amount} {school} Resistance!"
+msgstr "{school} 저항 +{amount}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:426 assets_dev/worlds/mm9/events/common/mm9_common.lua:450
+msgid "+{amount} {school} Resistance temporarily"
+msgstr "일시적으로 {school} 저항 +{amount}"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:439
+msgid "The party gains +{amount} {school} Resistance!"
+msgstr "파티 전체 {school} 저항 +{amount}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:459
+msgid "A four-leaf clover!"
+msgstr "네잎클로버!"
+
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1000
 msgid "Cinema njam_freeze_win: switch"
 msgstr "Cinema njam_freeze_win: switch"
@@ -32164,6 +32204,37 @@ msgstr "Cinema gate_writ: done"
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:56 assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:247
 msgid "The door is locked."
 msgstr "문이 잠겨 있습니다."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: Concubine!!  Get my towel!!"
+msgstr "에보라: 시녀!! 수건 가져와!!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: Gosh this bathhouse is soooo lovely... aaahhhh..."
+msgstr "에보라: 아, 이 목욕탕은 정말 너무 좋아... 아아아..."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid ""
+"Ebora: Thank you my large friend for inviting me to this cozy bathhouse!"
+msgstr "에보라: 덩치 큰 친구, 이렇게 아늑한 목욕탕에 초대해 줘서 고마워요!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: What's that?  Did you three concubines hear something?"
+msgstr "에보라: 무슨 소리지? 너희 셋, 무슨 소리 못 들었느냐?"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
+msgid "Ebora: Bah! Luck is with you! But you shall not prevail!"
+msgstr "에보라: 흥! 운이 너희 편이구나! 하지만 이기지는 못할 것이다!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
+msgid "Ebora: Do not defy me! My concubines will slay you!"
+msgstr "에보라: 내게 맞서지 마라! 내 시녀들이 너희를 죽일 것이다!"
 
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:270
 msgid "Gas valve"
@@ -34471,6 +34542,21 @@ msgstr "불꽃이 타오르지 않습니다."
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:261
 msgid "Flames burn by stone {stones} (from the left)."
 msgstr "왼쪽부터 센 {stones}번 돌 옆에 불꽃이 타오릅니다."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 1 chance left!!!"
+msgstr "기회가 1번 남았습니다!!!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 2 chances left!!!"
+msgstr "기회가 2번 남았습니다!!!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 3 chances left!!!"
+msgstr "기회가 3번 남았습니다!!!"
 
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:292
 msgid "Five..."

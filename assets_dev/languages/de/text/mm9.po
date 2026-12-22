@@ -39669,6 +39669,46 @@ msgid "MM9 promotion service"
 msgstr "MM9-Beförderungsdienst"
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:403
+msgid "+{amount} Hit Points!"
+msgstr "+{amount} Trefferpunkte!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:406
+msgid "+{amount} Spell Points!"
+msgstr "+{amount} Zauberpunkte!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:413
+msgid "The party gains +{amount} {stat}!"
+msgstr "Die Gruppe erhält +{amount} {stat}!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:416
+msgid "+{amount} {stat} temporarily"
+msgstr "+{amount} {stat} (vorübergehend)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:422
+msgid "+{amount} {school} Resistance!"
+msgstr "+{amount} Resistenz ({school})!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:426 assets_dev/worlds/mm9/events/common/mm9_common.lua:450
+msgid "+{amount} {school} Resistance temporarily"
+msgstr "+{amount} Resistenz ({school}), vorübergehend"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:439
+msgid "The party gains +{amount} {school} Resistance!"
+msgstr "Die Gruppe erhält +{amount} Resistenz ({school})!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:459
+msgid "A four-leaf clover!"
+msgstr "Ein vierblättriges Kleeblatt!"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1000
 msgid "Cinema njam_freeze_win: switch"
 msgstr "Zwischensequenz njam_freeze_win: Schalter"
@@ -40287,6 +40327,38 @@ msgstr "Zwischensequenz gate_writ: fertig"
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:56 assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:247
 msgid "The door is locked."
 msgstr "Die Tür ist verschlossen."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: Concubine!!  Get my towel!!"
+msgstr "Ebora: Konkubine!! Hol mein Handtuch!!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: Gosh this bathhouse is soooo lovely... aaahhhh..."
+msgstr "Ebora: Ach, dieses Badehaus ist sooo schön ... aaahhhh ..."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid ""
+"Ebora: Thank you my large friend for inviting me to this cozy bathhouse!"
+msgstr ""
+"Ebora: Danke, mein großer Freund, dass du mich in dieses gemütliche Badehaus eingeladen hast!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: What's that?  Did you three concubines hear something?"
+msgstr "Ebora: Was war das? Habt ihr drei Konkubinen etwas gehört?"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
+msgid "Ebora: Bah! Luck is with you! But you shall not prevail!"
+msgstr "Ebora: Pah! Das Glück ist mit Euch! Aber Ihr werdet nicht siegen!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
+msgid "Ebora: Do not defy me! My concubines will slay you!"
+msgstr "Ebora: Widersetzt Euch mir nicht! Meine Konkubinen werden Euch töten!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:270
@@ -43013,6 +43085,21 @@ msgid "Flames burn by stone {stones} (from the left)."
 msgstr "Flammen brennen bei Stein {stones} (von links gezählt)."
 
 # machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 1 chance left!!!"
+msgstr "Nur noch 1 Versuch!!!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 2 chances left!!!"
+msgstr "Nur noch 2 Versuche!!!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 3 chances left!!!"
+msgstr "Nur noch 3 Versuche!!!"
+
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:292
 msgid "Five..."
 msgstr "Fünf..."
@@ -44308,18 +44395,6 @@ msgstr ""
 # machine translation (Claude), review
 #~ msgid "{result} {count} chances left."
 #~ msgstr "{result} Noch {count} Versuche übrig."
-
-# machine translation (Claude), review
-#~ msgid "Only 1 chance left!!!"
-#~ msgstr "Nur noch 1 Versuch!!!"
-
-# machine translation (Claude), review
-#~ msgid "Only 2 chances left!!!"
-#~ msgstr "Nur noch 2 Versuche!!!"
-
-# machine translation (Claude), review
-#~ msgid "Only 3 chances left!!!"
-#~ msgstr "Nur noch 3 Versuche!!!"
 
 # machine translation (Claude), review
 #~ msgid "{result} You Lost."

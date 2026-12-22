@@ -400,29 +400,31 @@ function MM9.useWell(index, stat, statType, amount, seconds, perDay)
     if not takeDose(index, perDay) then bonusFailed() return end
     if stat == 0 then
         evt.ForPlayer(Players.Current); AddValue(CurrentHealth, amount)
-        bonusDone("+" .. amount .. " Hit Points!")
+        bonusDone(tr("+{amount} Hit Points!", {amount = amount}))
     elseif stat == 1 then
         evt.ForPlayer(Players.Current); AddValue(CurrentSpellPoints, amount)
-        bonusDone("+" .. amount .. " Spell Points!")
+        bonusDone(tr("+{amount} Spell Points!", {amount = amount}))
     elseif stat == 2 and BONUS_STATS[statType] ~= nil then
         if seconds == 0 then
             evt.ForPlayer(Players.All)
             for _, name in ipairs(BONUS_STATS[statType]) do AddValue(VarTag["Base" .. name], amount) end
             evt.ForPlayer(Players.Current)
             evt.SetMapVar(bonusVar(index, "Spent"), 1)
-            bonusDone("The party gains +" .. amount .. " " .. BONUS_STAT_NAMES[statType] .. "!")
+            bonusDone(tr("The party gains +{amount} {stat}!", {amount = amount, stat = tr(BONUS_STAT_NAMES[statType])}))
         else
             temporaryBonus(BONUS_STATS[statType], "Bonus", amount)
-            bonusDone("+" .. amount .. " " .. BONUS_STAT_NAMES[statType] .. " temporarily")
+            bonusDone(tr("+{amount} {stat} temporarily", {amount = amount, stat = tr(BONUS_STAT_NAMES[statType])}))
         end
     elseif stat == 3 and BONUS_SCHOOLS[statType] ~= nil then
         if seconds == 0 then
             evt.ForPlayer(Players.Current)
             for _, name in ipairs(BONUS_SCHOOLS[statType]) do AddValue(VarTag[name .. "Resistance"], amount) end
-            bonusDone("+" .. amount .. " " .. BONUS_SCHOOL_NAMES[statType] .. " Resistance!")
+            bonusDone(tr("+{amount} {school} Resistance!",
+                {amount = amount, school = tr(BONUS_SCHOOL_NAMES[statType])}))
         else
             temporaryBonus(BONUS_SCHOOLS[statType], "ResistanceBonus", amount)
-            bonusDone("+" .. amount .. " " .. BONUS_SCHOOL_NAMES[statType] .. " Resistance temporarily")
+            bonusDone(tr("+{amount} {school} Resistance temporarily",
+                {amount = amount, school = tr(BONUS_SCHOOL_NAMES[statType])}))
         end
     end
 end
@@ -434,7 +436,8 @@ function MM9.useCauldron(index, school, amount)
     evt.ForPlayer(Players.All)
     for _, name in ipairs(BONUS_SCHOOLS[school]) do AddValue(VarTag[name .. "Resistance"], amount) end
     evt.ForPlayer(Players.Current)
-    bonusDone("The party gains +" .. amount .. " " .. BONUS_SCHOOL_NAMES[school] .. " Resistance!")
+    bonusDone(tr("The party gains +{amount} {school} Resistance!",
+        {amount = amount, school = tr(BONUS_SCHOOL_NAMES[school])}))
 end
 
 -- Cookpot (PoisonChance, PoisonPower, Resistance, BonusAmt, BonusSeconds, DosesPerDay): a temporary resistance for the
@@ -444,7 +447,8 @@ function MM9.useCookpot(index, poisonChance, school, amount, perDay)
     evt.ForPlayer(Players.Current)
     if evt.RandomBetween(1, 100) < poisonChance then SetValue(VarTag.PoisonedGreen, 1) end
     temporaryBonus(BONUS_SCHOOLS[school], "ResistanceBonus", amount)
-    bonusDone("+" .. amount .. " " .. BONUS_SCHOOL_NAMES[school] .. " Resistance temporarily")
+    bonusDone(tr("+{amount} {school} Resistance temporarily",
+        {amount = amount, school = tr(BONUS_SCHOOL_NAMES[school])}))
 end
 
 -- Clover: once, a four-leaf clover (MM9 item 590).
@@ -452,5 +456,5 @@ function MM9.useClover(index, provenance)
     if evt.GetMapVar(bonusVar(index, "Used"), 0) ~= 0 then return end
     evt.SetMapVar(bonusVar(index, "Used"), 1)
     MM9.giveItem(590, provenance)
-    bonusDone("A four-leaf clover!")
+    bonusDone(tr("A four-leaf clover!"))
 end

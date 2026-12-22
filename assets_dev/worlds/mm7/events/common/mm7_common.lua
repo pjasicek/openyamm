@@ -510,7 +510,7 @@ function MM7.BlockShoalsTravelWithoutWetsuits(context)
         return
     end
 
-    evt.SetHookBlocked(true, "You must all be wearing your wetsuits!")
+    evt.SetHookBlocked(true, tr("You must all be wearing your wetsuits!"))
 end
 
 function MM7.BlockShoalsUnderwaterAction(context)
@@ -521,7 +521,7 @@ function MM7.BlockShoalsUnderwaterAction(context)
     if context.actionId == 133 or context.actionId == 105
         or (context.heldItemId == MM7.WetsuitItemId and context.actionId ~= 120 and context.actionId ~= 12) then
         evt.PlaySound(27)
-        evt.SetHookBlocked(true, "You can't do that here.")
+        evt.SetHookBlocked(true, tr("You can't do that here."))
     end
 end
 

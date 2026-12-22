@@ -43,6 +43,19 @@ msgid "Excellent specimen!"
 msgstr "绝佳的标本！"
 
 # imported from terms.mm6.po
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:15 assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:444 assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
+msgid ""
+"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
+msgstr "王子被绑架了！在危机解除之前，谢绝一切访客！"
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:18
+msgid ""
+"\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing-I hope I wasn't too much trouble to find.  I'll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I'll remember this, and I owe you a favor! \""
+msgstr ""
+"“好吧，谢谢你们把我偷偷带出城堡。马戏团那件事真是抱歉——希望没让你们找得太辛苦。我自己进去就行了，这样谁都不会看见是你们绑架了我。再次感谢，再见。我会记住这份情，我欠你们一个人情！”"
+
+# imported from terms.mm6.po
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
 msgid ""
 "You hand the Sacred Chalice to the monks of the temple who ensconce it in the main altar."
@@ -53,8 +66,28 @@ msgstr "你把圣杯交给神庙的修士们，他们将它安放在主祭坛上
 msgid "The stone cutter and carpenter begin rebuilding the temple."
 msgstr "石匠和木匠开始重建神庙。"
 
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:424
+msgid "The shrine is silent. Ask the Seer about your next pilgrimage."
+msgstr "神龛一片沉寂。去向先知询问你们的下一次朝圣吧。"
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:435
+msgid "Electricity resistance"
+msgstr "电系抗性"
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:436
+msgid "Cold resistance"
+msgstr "寒冷抗性"
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:437
+msgid "Poison resistance"
+msgstr "毒素抗性"
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:442
+msgid "Mind, Body and Spirit resistance"
+msgstr "心智、肢体和灵魂抗性"
+
 # imported from zh-cn-todo-2.po
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:459
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:471
 msgid "+{amount} {stat} permanent"
 msgstr "{stat}永久+{amount}"
 
@@ -2108,13 +2141,6 @@ msgstr ""
 "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
 "\n"
 "d_re_e_Hpfotyhz_"
-
-# imported from terms.mm6.po
-#: assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197 assets_dev/worlds/mm6/events/maps/outd3.lua:444
-#: assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
-msgid ""
-"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
-msgstr "王子被绑架了！在危机解除之前，谢绝一切访客！"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:190

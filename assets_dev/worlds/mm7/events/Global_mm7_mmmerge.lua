@@ -30,7 +30,7 @@ RegisterGlobalHouseTopicClickHook(65071, "MMMerge Antagarich Arcomage deck requi
         return
     end
 
-    evt.SetHookBlocked(true, "You must have your own card deck to play here.")
+    evt.SetHookBlocked(true, tr("You must have your own card deck to play here."))
 end)
 
 -- The hatchling's own topic. MMMerge's Quest_DragonHatchling.lua only borrows topic 789's title ("Dragon"); event

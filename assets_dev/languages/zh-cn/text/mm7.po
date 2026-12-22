@@ -32,6 +32,14 @@ msgstr "幼龙饿了，但你需要五份食物才能喂它。"
 msgid "The Door is Locked"
 msgstr "门被锁上了"
 
+#: assets_dev/worlds/mm7/events/common/mm7_common.lua:513
+msgid "You must all be wearing your wetsuits!"
+msgstr "你们所有人都必须穿上潜水服！"
+
+#: assets_dev/worlds/mm7/events/common/mm7_common.lua:524
+msgid "You can't do that here."
+msgstr "在这里不能这么做。"
+
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm7/events/maps/7d05.lua:184 assets_dev/worlds/mm7/events/maps/7d05.lua:186
 msgid "Leave the Arena"

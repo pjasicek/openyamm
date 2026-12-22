@@ -44,6 +44,21 @@ msgid "Excellent specimen!"
 msgstr "Ein prächtiges Exemplar!"
 
 # imported from GR (MMMerge localization)
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:15 assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:444 assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
+msgid ""
+"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
+msgstr ""
+"Der Prinz wurde entführt! Besucher haben keinen Zugang, bis diese Krise gelöst ist!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:18
+msgid ""
+"\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing-I hope I wasn't too much trouble to find.  I'll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I'll remember this, and I owe you a favor! \""
+msgstr ""
+"„Danke, dass Ihr mich aus dem Schloss geschmuggelt habt. Das mit dem Zirkus tut mir leid, hoffentlich war ich nicht zu schwer zu finden. Ich gehe allein hinein, damit niemand sieht, dass Ihr mich entführt habt. Nochmals danke und lebt wohl. Ich werde das nicht vergessen und schulde Euch einen Gefallen!“"
+
+# imported from GR (MMMerge localization)
 # address made plural (Claude)
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
 msgid ""
@@ -58,7 +73,33 @@ msgstr ""
 "Der Steinmetz und der Zimmermann beginnen mit dem Neuaufbau des Tempels."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:459
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:424
+msgid "The shrine is silent. Ask the Seer about your next pilgrimage."
+msgstr ""
+"Der Schrein schweigt. Fragt den Seher nach Eurer nächsten Pilgerreise."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:435
+msgid "Electricity resistance"
+msgstr "Elektrizitätsresistenz"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:436
+msgid "Cold resistance"
+msgstr "Kälteresistenz"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:437
+msgid "Poison resistance"
+msgstr "Giftresistenz"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:442
+msgid "Mind, Body and Spirit resistance"
+msgstr "Geist-, Körper- und Seelenresistenz"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:471
 msgid "+{amount} {stat} permanent"
 msgstr "+{amount} {stat} dauerhaft"
 
@@ -2139,14 +2180,6 @@ msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            d_re_e_Hpfotyhz_"
 msgstr ""
 "Die Oberfläche des Obelisken fühlt sich lauwarm an. Eine Botschaft erscheint, als Ihr Eure Hand wegnehmt:                                                                                                                                                            d_re_e_Hpfotyhz_"
-
-# imported from GR (MMMerge localization)
-#: assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197 assets_dev/worlds/mm6/events/maps/outd3.lua:444
-#: assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
-msgid ""
-"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
-msgstr ""
-"Der Prinz wurde entführt! Besucher haben keinen Zugang, bis diese Krise gelöst ist!"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:190

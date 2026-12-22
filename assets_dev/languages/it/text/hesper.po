@@ -7,6 +7,34 @@ msgstr ""
 "Language: it\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/forgemaster.lua:14
+msgid ""
+"The Forgemaster: \"My columns sing. Every wound you give me, they mend.\" (Break the capacitor columns.)"
+msgstr ""
+"Il Maestro della Forgia: «Le mie colonne cantano. Ogni ferita che mi infliggete, loro la risanano.» (Distruggi le colonne condensatrici.)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hierarch.lua:29
+msgid ""
+"The Hierarch: \"You broke my wards and burned my city. Kneel, and I will make it quick.\""
+msgstr ""
+"Lo Ierarca: «Avete infranto le mie difese e bruciato la mia città. Inginocchiatevi e farò in fretta.»"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/hive_queen.lua:29
+msgid ""
+"The Hive Queen turns all her eyes on you. The whole hive screams with her."
+msgstr ""
+"La Regina dell’Alveare volge su di voi tutti i suoi occhi. L’intero alveare urla con lei."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/behaviors/sin_harvester.lua:5
+msgid ""
+"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
+msgstr ""
+"Il Mietitore di Peccati: «Ogni peccato che portate è maturo. Le mie culle li cuciranno dentro di me.» (Le culle blu freddo si possono distruggere.)"
+
 #: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
 msgstr "Hesper"
@@ -2336,6 +2364,11 @@ msgid ""
 "This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
 msgstr ""
 "Siamo in fondo all’alveare. Sa che state arrivando. Prima d’ora non ha mai avuto motivo di preoccuparsi."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:799
+msgid "The gate will not open while something is hunting you."
+msgstr "Il portale non si aprirà finché qualcosa vi dà la caccia."
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:94
 msgid ""

@@ -37762,6 +37762,38 @@ msgstr "进来！四处看看！"
 msgid "MM9 promotion service"
 msgstr "MM9 转职服务"
 
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:403
+msgid "+{amount} Hit Points!"
+msgstr "生命值 +{amount}！"
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:406
+msgid "+{amount} Spell Points!"
+msgstr "魔法值 +{amount}！"
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:413
+msgid "The party gains +{amount} {stat}!"
+msgstr "全队{stat} +{amount}！"
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:416
+msgid "+{amount} {stat} temporarily"
+msgstr "{stat}暂时 +{amount}"
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:422
+msgid "+{amount} {school} Resistance!"
+msgstr "{school}抗性 +{amount}！"
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:426 assets_dev/worlds/mm9/events/common/mm9_common.lua:450
+msgid "+{amount} {school} Resistance temporarily"
+msgstr "{school}抗性暂时 +{amount}"
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:439
+msgid "The party gains +{amount} {school} Resistance!"
+msgstr "全队{school}抗性 +{amount}！"
+
+#: assets_dev/worlds/mm9/events/common/mm9_common.lua:459
+msgid "A four-leaf clover!"
+msgstr "一株四叶草！"
+
 # machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1000
 msgid "Cinema njam_freeze_win: switch"
@@ -38381,6 +38413,31 @@ msgstr "过场动画 gate_writ：done"
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:56 assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:247
 msgid "The door is locked."
 msgstr "门被锁上了。"
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: Concubine!!  Get my towel!!"
+msgstr "艾波拉：侍妾！！把我的毛巾拿来！！"
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: Gosh this bathhouse is soooo lovely... aaahhhh..."
+msgstr "艾波拉：天哪，这浴场真是太——舒服了……啊——……"
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid ""
+"Ebora: Thank you my large friend for inviting me to this cozy bathhouse!"
+msgstr "艾波拉：我的大块头朋友，谢谢你邀请我来这么舒适的浴场！"
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:121
+msgid "Ebora: What's that?  Did you three concubines hear something?"
+msgstr "艾波拉：什么声音？你们三个侍妾听见什么了吗？"
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
+msgid "Ebora: Bah! Luck is with you! But you shall not prevail!"
+msgstr "艾波拉：呸！算你们走运！但你们赢不了的！"
+
+#: assets_dev/worlds/mm9/events/maps/bathhouse.lua:122
+msgid "Ebora: Do not defy me! My concubines will slay you!"
+msgstr "艾波拉：别想违抗我！我的侍妾会杀了你们！"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:270
@@ -41101,6 +41158,18 @@ msgstr "没有火焰在燃烧。"
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:261
 msgid "Flames burn by stone {stones} (from the left)."
 msgstr "火焰在第 {stones} 块石头旁燃烧（从左数起）。"
+
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 1 chance left!!!"
+msgstr "只剩 1 次机会了！！！"
+
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 2 chances left!!!"
+msgstr "只剩 2 次机会了！！！"
+
+#: assets_dev/worlds/mm9/events/maps/thjorgard.lua:262
+msgid "Only 3 chances left!!!"
+msgstr "只剩 3 次机会了！！！"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:292

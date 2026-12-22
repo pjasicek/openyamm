@@ -37,6 +37,19 @@ msgstr "만세!"
 msgid "Excellent specimen!"
 msgstr "훌륭한 표본이군요!"
 
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:15 assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:444 assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
+msgid ""
+"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
+msgstr "왕자님이 납치되었습니다! 사태가 해결될 때까지 방문객의 출입을 금합니다!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:18
+msgid ""
+"\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing-I hope I wasn't too much trouble to find.  I'll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I'll remember this, and I owe you a favor! \""
+msgstr ""
+"\"성에서 몰래 빼내 줘서 고맙습니다. 서커스 일은 미안합니다. 찾느라 너무 고생하지 않았으면 좋겠군요. 당신들이 나를 납치했다는 것을 아무도 모르도록 혼자 들어가겠습니다. 다시 한번 고맙고, 안녕히 가십시오. 이 일을 기억하겠습니다. 신세를 졌습니다!\""
+
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
 msgid ""
 "You hand the Sacred Chalice to the monks of the temple who ensconce it in the main altar."
@@ -46,7 +59,32 @@ msgstr "성배를 신전의 수도사들에게 건네자, 그들이 중앙 제�
 msgid "The stone cutter and carpenter begin rebuilding the temple."
 msgstr "석공과 목수가 신전 재건을 시작합니다."
 
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:459
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:424
+msgid "The shrine is silent. Ask the Seer about your next pilgrimage."
+msgstr "성소가 침묵합니다. 다음 순례에 대해 예언가에게 물어보세요."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:435
+msgid "Electricity resistance"
+msgstr "전기 저항"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:436
+msgid "Cold resistance"
+msgstr "냉기 저항"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:437
+msgid "Poison resistance"
+msgstr "독 저항"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:442
+msgid "Mind, Body and Spirit resistance"
+msgstr "정신, 육체, 영혼 저항"
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:471
 msgid "+{amount} {stat} permanent"
 msgstr "{stat} +{amount} (영구)"
 
@@ -1734,12 +1772,6 @@ msgstr "마나 +20 회복."
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            d_re_e_Hpfotyhz_"
 msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: d_re_e_Hpfotyhz_"
-
-#: assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197 assets_dev/worlds/mm6/events/maps/outd3.lua:444
-#: assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
-msgid ""
-"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
-msgstr "왕자님이 납치되었습니다! 사태가 해결될 때까지 방문객의 출입을 금합니다!"
 
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:190
 msgid ""

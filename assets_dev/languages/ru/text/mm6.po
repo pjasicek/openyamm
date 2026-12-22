@@ -44,6 +44,21 @@ msgid "Excellent specimen!"
 msgstr "Превосходный экземпляр!"
 
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:15 assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:444 assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
+msgid ""
+"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
+msgstr ""
+"Принц был похищен!  До тех пор, пока кризис не будет разрешен, посетители не допускаются!"
+
+# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:18
+msgid ""
+"\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing-I hope I wasn't too much trouble to find.  I'll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I'll remember this, and I owe you a favor! \""
+msgstr ""
+"\"Что ж, спасибо, что тайком вывели меня из Замка. Простите за эту историю с цирком — надеюсь, меня было не слишком трудно отыскать. Внутрь я пойду без вас, чтобы никто не увидел, что это вы меня похитили. Еще раз спасибо и прощайте. Я этого не забуду, и за мной должок! \""
+
+# imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
 msgid ""
 "You hand the Sacred Chalice to the monks of the temple who ensconce it in the main altar."
@@ -56,7 +71,32 @@ msgid "The stone cutter and carpenter begin rebuilding the temple."
 msgstr "Каменотёс и плотник начинают вновь возводить храм."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/events/common/mm6_common.lua:459
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:424
+msgid "The shrine is silent. Ask the Seer about your next pilgrimage."
+msgstr "Святилище молчит. Спросите Прорицателя о следующем паломничестве."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:435
+msgid "Electricity resistance"
+msgstr "Сопротивление электричеству"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:436
+msgid "Cold resistance"
+msgstr "Сопротивление холоду"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:437
+msgid "Poison resistance"
+msgstr "Сопротивление яду"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:442
+msgid "Mind, Body and Spirit resistance"
+msgstr "Сопротивление разума, тела и духа"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:471
 msgid "+{amount} {stat} permanent"
 msgstr "{stat}: +{amount} навсегда"
 
@@ -2096,14 +2136,6 @@ msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            d_re_e_Hpfotyhz_"
 msgstr ""
 "Поверхность обелиска - кровь, теплая на ощупь. Вы убираете руку и перед глазами появляется надпись:                                                                                                                                                            хнта,рн_у.тщ_"
-
-# imported from LocRU_Maslyonok_anims (MMMerge localization)
-#: assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197 assets_dev/worlds/mm6/events/maps/outd3.lua:444
-#: assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
-msgid ""
-"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
-msgstr ""
-"Принц был похищен!  До тех пор, пока кризис не будет разрешен, посетители не допускаются!"
 
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:190
